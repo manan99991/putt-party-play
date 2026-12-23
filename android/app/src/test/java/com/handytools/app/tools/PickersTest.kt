@@ -6,6 +6,8 @@ import com.handytools.app.tools.builder.Kind
 import com.handytools.app.tools.power.FileSniff
 import com.handytools.app.tools.power.ManyPlan
 import com.handytools.app.tools.power.PileKind
+import com.handytools.app.tools.receipts.ReceiptExtras
+import com.handytools.app.tools.receipts.ReceiptRows
 import com.handytools.app.ui.ALL_TOOLS
 import com.handytools.app.ui.several
 import org.junit.Assert.assertEquals
@@ -57,6 +59,21 @@ class PickersTest {
         assertEquals(PileKind.PRIVATE, ManyPlan.kindOf("4111 1111 1111 1111", receipt = false, card = false))
         assertEquals(PileKind.PAGE, ManyPlan.kindOf("word ".repeat(60), receipt = false, card = false))
         assertEquals(PileKind.OTHER, ManyPlan.kindOf("EXIT", receipt = false, card = false))
+    }
+
+    @Test fun twoReceiptsInOnePhotoAreTwo() {
+        fun slip(x: Int, y: Int, shop: String, day: String, total: String) = listOf(shop to x, "Date: $day" to x, "Milk" to x, "Subtotal" to x, "TOTAL" to x).mapIndexed { i, (t, l) -> ReceiptRows.Spot(t, l, y + i * 60, l + 200, y + i * 60 + 40) } +
+            listOf(ReceiptRows.Spot("4.00", x + 400, y + 120, x + 480, y + 160), ReceiptRows.Spot(total, x + 400, y + 240, x + 480, y + 280))
+        val one = slip(0, 0, "A SHOP", "2026-12-01", "4.20"); assertEquals("names and prices of one stay together", 1, ReceiptRows.apart(one).size)
+        assertEquals(2, ReceiptRows.apart(one + slip(900, 10, "B SHOP", "2026-12-02", "5.10")).size)
+        val under = one.map { it.copy(text = it.text.replace("TOTAL", "TOTAL 4.20")) }; val below = slip(0, 700, "B SHOP", "2026-12-02", "5.10").map { it.copy(text = it.text.replace("TOTAL", "TOTAL 5.10")) }
+        assertEquals("one above the other", 2, ReceiptRows.apart(under + below).size)
+        assertEquals("a card slip under its own receipt is the same one", 1, ReceiptRows.apart(under + slip(0, 700, "VISA", "2026-12-01", "4.20").map { it.copy(text = it.text.replace("TOTAL", "TOTAL 4.20")) }).size)
+    }
+    @Test fun theOtherColumns() {
+        val t = "HARBOUR CAFE\nReceipt #A-10482\nTotal $8.93\nVISA **** 4417"
+        assertEquals("USD", ReceiptExtras.currency(t)); assertEquals("Visa 4417", ReceiptExtras.payment(t)); assertEquals("A-10482", ReceiptExtras.number(t)); assertEquals("Meals", ReceiptExtras.category(t))
+        assertEquals("Other", ReceiptExtras.category("Dinner drinks")); assertEquals("", ReceiptExtras.number("Date: 2026-12-04"))
     }
 
     @Test fun aFileIsWhatIsInIt() {

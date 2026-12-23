@@ -106,18 +106,28 @@ object PaperFinds {
         receipts += receiptPdfs(ctx, window)
         receipts to dedupedCards(cards).map { it.copy(already = existing(ctx, it)) }
     }
-    /** Reads [uris] (true: a PDF, its first page) and says of each, the moment it's read, its words and the receipt or card it is. */
-    suspend fun readThese(ctx: Context, uris: Map<Uri, Boolean>, progress: (Int, Int) -> Unit, seen: (Uri, String, Receipt?, Card?) -> Unit) = withContext(Dispatchers.Default) {
-        val now = System.currentTimeMillis(); val order = uris.keys.toList(); val told = java.util.Collections.synchronizedSet(HashSet<Uri>())
-        val shots = order.mapIndexed { i, u -> Shot(u.toString(), now, now - i) {
-            (if (uris[u] == true) com.handytools.app.tools.power.DocEngine.loadPage(ctx, u, true, 0) else PhotoDays.small(ctx, u, 1600))?.let { com.handytools.app.tools.receipts.ReceiptRows.readable(it) } } }
-        reader { words -> sweep(shots, words = words, progress = progress) { s, text, b ->
-            val u = Uri.parse(s.id); told += u
-            val r = receipt(s.id, s.created, 0L, text, look(b))
-            seen(u, text, r, if (r == null) card(s, text) else null)
-        } }
-        order.filter { it !in told }.forEach { seen(it, "", null, null) }
+    /** What one photo turned out to be: its words, the receipts in it (two can lie side by side), or a card. [words] null: the reader didn't answer. */
+    class Seen(val words: String?, val receipts: List<Receipt> = emptyList(), val texts: List<String> = emptyList(), val card: Card? = null)
+    /** Reads [uris] (true: a PDF, its first page) and says what each is the moment it's read. The whole picture is read, never a part cut out of it. */
+    suspend fun readThese(ctx: Context, uris: Map<Uri, Boolean>, progress: (Int, Int) -> Unit, seen: (Uri, Seen) -> Unit) = withContext(Dispatchers.Default) {
+        val now = System.currentTimeMillis(); val told = java.util.Collections.synchronizedSet(HashSet<Uri>())
+        val shots = uris.keys.mapIndexed { i, u -> Shot(u.toString(), taken(ctx, u) ?: now, now - i) {
+            (if (uris[u] == true) com.handytools.app.tools.power.DocEngine.loadPage(ctx, u, true, 0) else PhotoDays.small(ctx, u, 2400))?.let { com.handytools.app.tools.receipts.ReceiptRows.readable(it) } } }
+        val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+        fun read(b: Bitmap) = com.handytools.app.tools.receipts.ReceiptRows.parts(Tasks.await(r.process(InputImage.fromBitmap(b, 0)))).joinToString("\u000C")
+        try {
+            Deadline.run(30_000) { read(Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)) }
+            sweep(shots, words = ::read, progress = progress) { s, text, b ->
+                val u = Uri.parse(s.id); told += u; val parts = text.split("\u000C"); val looks = if (parts.size == 1) look(b) else 0L
+                val found = parts.mapIndexedNotNull { i, t -> receipt(if (i == 0) s.id else "${s.id}#$i", s.created, 0L, t, looks)?.let { it to t } }
+                seen(u, Seen(text, found.map { it.first }, found.map { it.second }, if (found.isEmpty()) card(s, text) else null))
+            }
+        } finally { r.close() }
+        uris.keys.filter { it !in told }.forEach { seen(it, Seen(null)) }
     }
+    /** The day a photo was taken, from the photo itself. */
+    private fun taken(ctx: Context, u: Uri): Long? = runCatching { ctx.contentResolver.openInputStream(u)?.use { androidx.exifinterface.media.ExifInterface(it).getAttribute(androidx.exifinterface.media.ExifInterface.TAG_DATETIME_ORIGINAL) }
+        ?.let { SimpleDateFormat("yyyy:MM:dd HH:mm:ss", Locale.US).parse(it)?.time } }.getOrNull()
     private fun card(s: Shot, text: String): Card? {
         if (text.isBlank()) return null
         val r = CaptureClassifier.classify(text)

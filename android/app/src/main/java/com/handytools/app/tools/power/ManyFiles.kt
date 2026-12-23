@@ -26,6 +26,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AudioFile
 import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.InsertDriveFile
@@ -75,9 +76,9 @@ import com.handytools.app.tools.builder.ChainStore
 import com.handytools.app.tools.builder.ExtraSteps
 import com.handytools.app.tools.builder.Kind
 import com.handytools.app.tools.builder.SheetStore
-import com.handytools.app.tools.builder.TextTidy
 import com.handytools.app.tools.builder.kindOf
 import com.handytools.app.tools.receipts.ExpenseCheck
+import com.handytools.app.tools.receipts.ReceiptExtras
 import com.handytools.app.tools.scancsv.DataGrab
 import com.handytools.app.ui.HCard
 import com.handytools.app.ui.HPrimaryButton
@@ -98,6 +99,9 @@ import java.util.Locale
 fun countLabel(n: Int, kind: Kind?): String = "$n " + I18n.t(when (kind) {
     Kind.IMAGE -> if (n == 1) "photo" else "photos"; Kind.VIDEO -> if (n == 1) "video" else "videos"
     Kind.AUDIO -> if (n == 1) "recording" else "recordings"; Kind.PDF -> if (n == 1) "PDF" else "PDFs"; else -> if (n == 1) "file" else "files" })
+
+/** "The 3 photos", over the jobs for one kind when several kinds came together. */
+private fun groupTitle(n: Int, kind: Kind): String = if (n == 1) countLabel(1, kind) else I18n.fmt(when (kind) { Kind.IMAGE -> "The %d photos"; Kind.VIDEO -> "The %d videos"; Kind.AUDIO -> "The %d recordings"; else -> "The %d PDFs" }, n)
 
 /** A small picture of a file: the photo, a video's frame, a PDF's first page. Null for a kind that has none. */
 private suspend fun small(ctx: Context, u: Uri, kind: Kind?): Bitmap? = withContext(Dispatchers.IO) {
@@ -174,14 +178,36 @@ fun ThumbRow(uris: List<Uri>, out: MutableList<Uri>? = null) {
     }
 }
 
+/** One receipt on the check list. [text] is all its words, for the Excel file's other columns. */
+class Slip(val from: Uri, val receipt: PaperFinds.Receipt, val text: String, val right: Boolean = false, val out: Boolean = false) {
+    /** Held back until the person has looked: no shop, no total, or a tax that can't be. */
+    val needsLook: Boolean get() = !right && (receipt.merchant.isBlank() || receipt.total.toDoubleOrNull() == null || receipt.taxOdd)
+    fun with(r: PaperFinds.Receipt = receipt, right: Boolean = this.right, out: Boolean = this.out) = Slip(from, r, text, right, out)
+}
+
 /** What was read from the pictures: [looked] of [of], and what each one is. */
 class PileLook {
     val kinds = mutableStateMapOf<Uri, PileKind>()
-    val receipts = mutableStateMapOf<Uri, PaperFinds.Receipt>()
+    val slips = mutableStateListOf<Slip>()
     val cards = mutableStateMapOf<Uri, PaperFinds.Card>()
+    /** Photos that are a receipt already on the list. */
+    val twice = mutableStateListOf<Uri>()
     var looked by mutableStateOf(0)
     var of by mutableStateOf(0)
-    val done: Boolean get() = looked >= of
+    var stopped by mutableStateOf(false)
+    var turn by mutableStateOf(0)
+    val done: Boolean get() = looked >= of || stopped
+    fun change(at: Int, s: Slip) { slips[at] = s }
+
+    internal fun take(u: Uri, s: PaperFinds.Seen) {
+        s.card?.let { cards[u] = it }
+        kinds[u] = if (s.words == null) PileKind.UNREAD else ManyPlan.kindOf(s.words, s.receipts.isNotEmpty(), s.card != null)
+        s.receipts.forEachIndexed { i, r ->
+            fun row(x: PaperFinds.Receipt) = ExpenseCheck.Row(if (x.dated) x.dateMs?.let { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it)) }.orEmpty() else "", x.merchant, x.total.toDoubleOrNull(), x.tax.toDoubleOrNull())
+            if (slips.any { o -> o.from != u && (ExpenseCheck.alike(o.receipt.looks, r.looks) && o.receipt.total == r.total || ExpenseCheck.same(row(o.receipt), row(r))) }) twice += u
+            else slips += Slip(u, r, s.texts[i])
+        }
+    }
 }
 
 /** Reads the pictures and PDFs in [uris] on the phone, a few at once; each shows as soon as it's read. */
@@ -189,74 +215,110 @@ class PileLook {
 fun rememberPileLook(uris: List<Uri>, kinds: Map<Uri, Kind?>): PileLook {
     val ctx = LocalContext.current
     val look = remember(uris) { PileLook() }
-    LaunchedEffect(uris, kinds) {
-        val readable = uris.filter { kinds[it] == Kind.IMAGE || kinds[it] == Kind.PDF }.filter { it !in look.kinds }
+    LaunchedEffect(uris, kinds, look.turn, look.stopped) {
+        if (look.stopped) return@LaunchedEffect
+        val readable = uris.filter { kinds[it] == Kind.IMAGE || kinds[it] == Kind.PDF }.filter { look.kinds[it].let { k -> k == null || k == PileKind.UNREAD } }
         if (readable.isEmpty()) return@LaunchedEffect
-        look.of = readable.size
-        PaperFinds.readThese(ctx, readable.associateWith { kinds[it] == Kind.PDF }, progress = { d, _ -> look.looked = d }) { u, text, receipt, card ->
-            receipt?.let { look.receipts[u] = it }; card?.let { look.cards[u] = it }
-            look.kinds[u] = ManyPlan.kindOf(text, receipt != null, card != null)
-        }
+        look.looked = 0; look.of = readable.size
+        PaperFinds.readThese(ctx, readable.associateWith { kinds[it] == Kind.PDF }, progress = { d, _ -> look.looked = minOf(d, look.of - 1) }) { u, s -> androidx.compose.runtime.snapshots.Snapshot.withMutableSnapshot { look.take(u, s) } }
         look.looked = look.of
     }
     return look
 }
 
-/** The receipts found, to check, then into the expense sheet or out as an Excel file. */
+@Composable
+private fun Note(words: String, tag: String = "receipts-note") = Text(words, Modifier.testTag(tag), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+
+/**
+ * The receipts found, to check, then into the expense sheet or out as an Excel file. The words and steps are the iPhone's
+ * (docs/RECEIPTS-JOURNEY.md).
+ */
 @Composable
 fun ReceiptsCard(uris: List<Uri>, look: PileLook) {
-    val ctx = LocalContext.current
+    val ctx = LocalContext.current; val openTool = com.handytools.app.LocalOpenTool.current
     val day = remember { SimpleDateFormat("d MMM yyyy", Locale.getDefault()) }
-    var fixing by remember { mutableStateOf<Uri?>(null) }
+    var fixing by remember { mutableStateOf<Slip?>(null) }
     var said by remember { mutableStateOf<String?>(null) }
-    val found = uris.mapNotNull { u -> look.receipts[u]?.let { u to it } }
-    val none = uris.filter { it in look.kinds && it !in look.receipts }
+    var added by remember { mutableStateOf<Set<PaperFinds.Receipt>>(emptySet()) }
+    var gone by remember { mutableStateOf<Int?>(null) }
+    val list = look.slips.withIndex().filter { it.value.from in uris }.sortedBy { uris.indexOf(it.value.from) }
+    val shown = list.filter { !it.value.out }; val ready = shown.filter { !it.value.needsLook }; val toAdd = ready.filter { it.value.receipt !in added }
+    val held = shown.size - ready.size
+    fun count(n: Int, one: String, many: String) = if (n == 1) I18n.t(one) else I18n.fmt(many, n)
     HCard(Modifier.fillMaxWidth().testTag("receipts-card")) {
         Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
-            Text(if (uris.size == 1) I18n.t("Read this receipt") else I18n.fmt("Read %d receipts", if (look.done && found.isNotEmpty()) found.size else uris.size), style = MaterialTheme.typography.titleLarge)
-            if (!look.done) Reading(look)
-            found.forEachIndexed { i, (u, r) ->
+            Text(count(if (look.done) shown.size.coerceAtLeast(1) else uris.size, "Read 1 receipt", "Read %d receipts"), style = MaterialTheme.typography.titleLarge)
+            Note(I18n.t("Check them, then add to your expense sheet or send as Excel"))
+            if (!look.done) {
+                Text(I18n.t("Reading photo %1\$d of %2\$d").replace("%1\$d", "${minOf(look.of, look.looked + 1)}").replace("%2\$d", "${look.of}"), Modifier.testTag("pile-reading"), style = MaterialTheme.typography.bodyMedium)
+                LinearProgressIndicator(progress = { if (look.of == 0) 0f else look.looked.toFloat() / look.of }, Modifier.fillMaxWidth())
+                HTextButton("Stop", Modifier.testTag("receipts-stop")) { look.stopped = true }
+            }
+            shown.forEachIndexed { i, (at, s) ->
+                val r = s.receipt; val on = fixing?.receipt?.photo == r.photo
                 Column(Modifier.fillMaxWidth().testTag("receipt-row-$i")) {
-                    Row(Modifier.fillMaxWidth().clickable { fixing = if (fixing == u) null else u }.padding(vertical = HandyTokens.Space8), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth().clickable { fixing = if (on) null else s }.padding(vertical = HandyTokens.Space4), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
+                        var pic by remember(s.from) { mutableStateOf<Bitmap?>(null) }
+                        LaunchedEffect(s.from) { pic = small(ctx, s.from, withContext(Dispatchers.IO) { kindOf(FileArrivals.mimeOf(ctx, s.from), false) }) }
+                        Box(Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)).background(Handy.palette.accentSoft)) { pic?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } }
                         Column(Modifier.weight(1f)) {
-                            Text(r.merchant.ifBlank { I18n.t("Which shop?") }, style = MaterialTheme.typography.titleSmall)
-                            Text(listOfNotNull(r.dateMs?.let { day.format(Date(it)) }, r.tax.takeIf { it.isNotBlank() }?.let { I18n.t("Tax") + " " + it }).joinToString(" · "),
+                            Text(r.merchant.ifBlank { I18n.t("Which shop?") }, style = MaterialTheme.typography.titleSmall, color = if (r.merchant.isBlank()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
+                            Text(listOfNotNull(r.dateMs?.let { day.format(Date(it)) + if (r.dated) "" else " ?" }, r.tax.takeIf { it.isNotBlank() }?.let { I18n.t("Tax") + " " + it }).joinToString(" · "),
                                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                         }
-                        Text(r.total, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Text(r.total.ifBlank { "?" }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        androidx.compose.material3.IconButton({ look.change(at, s.with(out = true)); gone = at; if (on) fixing = null }, Modifier.size(44.dp).testTag("receipt-out-$i")) { Icon(Icons.Outlined.Close, I18n.t("Leave this one out"), Modifier.size(18.dp), tint = Handy.palette.textSecondary) }
                     }
-                    if (fixing == u) Row(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
-                        OutlinedTextField(r.merchant, { look.receipts[u] = r.copy(merchant = it); said = null }, Modifier.weight(1.6f), singleLine = true, label = { Text(I18n.t("Shop")) })
-                        OutlinedTextField(r.total, { look.receipts[u] = r.copy(total = it.filter { c -> c.isDigit() || c == '.' }); said = null }, Modifier.weight(1f), singleLine = true, label = { Text(I18n.t("Total")) },
-                            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal))
+                    if (!r.dated) Note(I18n.t("No day could be read, so it's the photo's."))
+                    if (r.taxOdd) Text(I18n.t("The tax is too big for this total. One of the two was read wrong: check them against the receipt."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                    if (s.needsLook) Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(false, { look.change(at, s.with(right = true)) }, Modifier.testTag("receipt-right-$i")); Text(I18n.t("It's right"), style = MaterialTheme.typography.bodyMedium) }
+                    if (on) Column(verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+                        fun put(x: PaperFinds.Receipt) { look.change(at, s.with(x)); fixing = s; said = null }
+                        fun money(t: String) = t.filter { c -> c.isDigit() || c == '.' }
+                        OutlinedTextField(r.merchant, { put(r.copy(merchant = it)) }, Modifier.fillMaxWidth().testTag("receipt-shop-$i"), singleLine = true, label = { Text(I18n.t("Shop")) })
+                        Row(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+                            val keys = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal)
+                            OutlinedTextField(r.total, { put(r.copy(total = money(it), taxOdd = false)) }, Modifier.weight(1f).testTag("receipt-total-$i"), singleLine = true, label = { Text(I18n.t("Total")) }, keyboardOptions = keys)
+                            OutlinedTextField(r.tax, { put(r.copy(tax = money(it), taxOdd = false)) }, Modifier.weight(1f), singleLine = true, label = { Text(I18n.t("Tax")) }, keyboardOptions = keys)
+                        }
+                        var typed by remember(r.photo) { mutableStateOf(r.dateMs?.let { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it)) }.orEmpty()) }
+                        OutlinedTextField(typed, { t -> typed = t; runCatching { java.time.LocalDate.parse(t.trim()).atTime(12, 0).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli() }.getOrNull()?.let { put(r.copy(dateMs = it, dated = true)) } },
+                            Modifier.fillMaxWidth(), singleLine = true, label = { Text(I18n.t("Date") + " (2026-12-31)") })
                     }
                 }
             }
-            if (found.isNotEmpty() && look.done) Text(I18n.t("Tap a row to correct it."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-            if (look.done && none.isNotEmpty()) Text(if (found.isEmpty()) I18n.t("No total could be read in these. A flat, bright photo of the whole receipt works best.")
-                else I18n.fmt("No total could be read in %d of them.", none.size), Modifier.testTag("receipts-unread"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-            if (found.isNotEmpty()) {
-                HPrimaryButton("Add to my expense sheet", Modifier.testTag("receipts-to-sheet"), enabled = look.done) {
-                    val r = PaperFinds.addToSheet(ctx, found.map { it.second })
-                    said = I18n.fmt("%d added to %@.", r.rows, r.sheet.nameWithoutExtension) + (if (r.already > 0) " " + I18n.fmt("%d were in it already.", r.already) else "")
-                }
-                HSecondaryButton("Send as Excel", Modifier.testTag("receipts-to-excel"), enabled = look.done) {
-                    val f = ReceiptSheet.excel(ctx, found.map { it.second })
-                    if (f != null) com.handytools.app.tools.LookFirst.show(f, SheetStore.XLSX) else said = I18n.t("That sheet couldn't be made. Please try again.")
-                }
+            if (shown.isNotEmpty() && look.done) Note(I18n.t("Tap anything that isn't right and change it."))
+            gone?.let { g -> look.slips.getOrNull(g)?.let { s -> HTextButton("${I18n.t("Put it back")} · ${s.receipt.merchant.ifBlank { I18n.t("Receipt") }}", Modifier.testTag("receipts-undo")) { look.change(g, s.with(out = false)); gone = null } } }
+            if (look.done) {
+                if (held > 0) Note(count(held, "1 needs a look first. Fix it above, or tick that it's right.", "%d need a look first. Fix them above, or tick that they're right."), "receipts-held")
+                val twice = look.twice.count { it in uris }; if (twice > 0) Note(count(twice, "1 photo is the same receipt again. It counts once.", "%d photos are the same receipts again. They count once."), "receipts-twice")
+                val unread = uris.count { look.kinds[it] == PileKind.UNREAD || it !in look.kinds }
+                val other = uris.count { look.kinds[it].let { k -> k != null && k != PileKind.RECEIPT && k != PileKind.UNREAD } }
+                if (other > 0) Note(count(other, "1 photo isn't a receipt, so it's left out.", "%d photos aren't receipts, so they're left out."), "receipts-unread")
+                if (unread > 0) Row(verticalAlignment = Alignment.CenterVertically) { Box(Modifier.weight(1f)) { Note(count(unread, "1 photo couldn't be read just now.", "%d photos couldn't be read just now.")) }
+                    HTextButton("Try again", Modifier.testTag("receipts-try")) { look.stopped = false; look.turn++ } }
+                if (list.isEmpty() && unread == 0) Text(I18n.t("No receipts here"), Modifier.testTag("receipts-none"), style = MaterialTheme.typography.titleSmall)
             }
             said?.let { Text(it, Modifier.testTag("receipts-said"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
+            if (said != null && toAdd.isEmpty()) HPrimaryButton("Open my sheets", Modifier.testTag("receipts-open-sheet")) { com.handytools.app.tools.builder.BuilderHandoff.openSheets = true; openTool?.invoke("builder") }
+            else if (toAdd.isNotEmpty()) HPrimaryButton(count(toAdd.size, "Add 1 to my expense sheet", "Add %d to my expense sheet"), Modifier.testTag("receipts-to-sheet"), enabled = look.done) {
+                val these = toAdd.map { it.value.receipt }; val r = PaperFinds.addToSheet(ctx, these); added = added + these
+                said = "${r.rows} ${I18n.t(if (r.rows == 1) "receipt added to" else "receipts added to")} “${r.sheet.nameWithoutExtension}”." + (if (r.already > 0) " ${r.already} ${I18n.t("were already in it.")}" else "")
+            }
+            if (ready.isNotEmpty()) HSecondaryButton(count(ready.size, "Send 1 as Excel", "Send %d as Excel"), Modifier.testTag("receipts-to-excel"), enabled = look.done) {
+                val f = ReceiptSheet.excel(ctx, ready.map { it.value })
+                if (f != null) com.handytools.app.tools.LookFirst.show(f, SheetStore.XLSX) else said = I18n.t("The Excel file couldn't be made. Try again.")
+            }
         }
     }
 }
 
 object ReceiptSheet {
-    /** These receipts, a row each, as an Excel file. */
-    fun excel(ctx: Context, receipts: List<PaperFinds.Receipt>): File? {
-        var csv = ""
-        receipts.forEach { r -> csv = TextTidy.mergedList(csv, TextTidy.expenseRow(r.dateMs, r.merchant, r.total, r.tax)) }
-        val rows = csv.lines().filter { it.isNotBlank() }.map { ExpenseCheck.fields(it) }
-        val bytes = DataGrab.workbook(rows, I18n.t("Receipts"), rows.size > 1) ?: return null
+    /** These receipts, a row each, with the same columns as the iPhone's. */
+    fun table(slips: List<Slip>): List<List<String>> = listOf(ReceiptExtras.HEADER.split(',')) + slips.map { s -> val r = s.receipt
+        listOf(r.dateMs?.let { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it)) }.orEmpty(), r.merchant.trim(), r.total, r.tax, ReceiptExtras.currency(s.text), ReceiptExtras.payment(s.text), ReceiptExtras.category(r.merchant + " " + s.text), ReceiptExtras.number(s.text), "Photo") }
+    fun excel(ctx: Context, slips: List<Slip>): File? {
+        val bytes = DataGrab.workbook(table(slips), I18n.t("Receipts"), true) ?: return null
         val name = "Receipts " + SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) + ".xlsx"
         return runCatching { File(File(ctx.cacheDir, "out").also { it.mkdirs() }, name).also { it.writeBytes(bytes) } }.getOrNull()
     }
@@ -264,7 +326,7 @@ object ReceiptSheet {
 
 @Composable
 private fun Reading(look: PileLook) {
-    Text("${I18n.t("Reading")} ${minOf(look.of, look.looked + 1)} ${I18n.t("of")} ${look.of}", Modifier.testTag("pile-reading"), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+    Text(I18n.t("Looking for receipts…"), Modifier.testTag("pile-reading"), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
     LinearProgressIndicator(progress = { if (look.of == 0) 0f else look.looked.toFloat() / look.of }, Modifier.fillMaxWidth())
 }
 
@@ -343,7 +405,7 @@ internal fun ManyFiles(all: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Un
         val zip = uris.size > 1
         groups.forEach { (kind, list) ->
             if (kind == null) return@forEach
-            if (groups.size > 1) Text(countLabel(list.size, kind), Modifier.padding(top = HandyTokens.Space8).testTag("group-${kind.name}"), style = MaterialTheme.typography.titleMedium)
+            if (groups.size > 1) Text(groupTitle(list.size, kind), Modifier.padding(top = HandyTokens.Space8).testTag("group-${kind.name}"), style = MaterialTheme.typography.titleMedium)
             val own = ManyPlan.own(kind, mine).filter { ExtraSteps.unavailable(ctx, it.chain!!) == null }
             if (own.isNotEmpty()) { Text(I18n.t("My tools"), style = MaterialTheme.typography.titleSmall, color = Handy.palette.textSecondary); own.forEach { j -> JobCard(j) { go(j, list) } } }
             val jobs = ManyPlan.jobs(kind).filter { it.id !in led && (list.size > 1 || !it.id.startsWith("join")) && (it.chain == null || it.chain.steps.isEmpty() || ExtraSteps.unavailable(ctx, it.chain) == null) }

@@ -12,7 +12,7 @@ import com.handytools.app.ui.HomeShelves
 import com.handytools.app.ui.several
 
 /** What the pictures in a pile are, once read. */
-enum class PileKind { RECEIPT, CARD, PRIVATE, PAGE, OTHER }
+enum class PileKind { RECEIPT, CARD, PRIVATE, PAGE, OTHER, /** The reader didn't answer: never called "not a receipt". */ UNREAD }
 
 /**
  * What the page for several files offers, and in what order: the job for what the files ARE first, then every tool that
@@ -36,7 +36,7 @@ object ManyPlan {
     }
     /** What to lead with: what at least half of them are. Null when it isn't clear, and then nothing is guessed. */
     fun lead(seen: Collection<PileKind>, of: Int): PileKind? =
-        seen.groupingBy { it }.eachCount().filterKeys { it != PileKind.OTHER }.maxByOrNull { it.value }?.takeIf { it.value * 2 >= of }?.key
+        seen.groupingBy { it }.eachCount().filterKeys { it != PileKind.OTHER && it != PileKind.UNREAD }.maxByOrNull { it.value }?.takeIf { it.value * 2 >= of }?.key
 
     private fun ready(id: String) = ChainTemplates.all.first { it.id == id }
     val ONE_PDF = Chain("many-one-pdf", "Make one PDF", listOf(Step(Block.PHOTO_PDF)), combine = true)

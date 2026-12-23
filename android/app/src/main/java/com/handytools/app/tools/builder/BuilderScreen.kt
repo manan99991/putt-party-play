@@ -219,6 +219,7 @@ fun BuilderScreen() {
     }
     // Said on Home's ask box: built here straight away.
     val openMineNow = BuilderHandoff.openMine
+    LaunchedEffect(BuilderHandoff.openSheets) { if (BuilderHandoff.openSheets) { BuilderHandoff.openSheets = false; showSheets = true } }
     LaunchedEffect(openMineNow) { if (openMineNow) { BuilderHandoff.openMine = false; showMine = true } }
     val handed = BuilderHandoff.ask
     LaunchedEffect(handed) {
@@ -1527,6 +1528,8 @@ private fun ChoiceChips(options: List<Pair<String, String>>, now: String, onPick
 
 /** Words typed or said in Home's ask box, waiting for the Build page to make them into a tool (iPhone: Home builds in place). */
 object BuilderHandoff {
+    /** Open the sheets straight away (after receipts were added to one). */
+    var openSheets by androidx.compose.runtime.mutableStateOf(false)
     var ask: String? by mutableStateOf(null)
     /** My stuff › helpers count: open straight on My tools. */
     var openMine: Boolean by mutableStateOf(false)

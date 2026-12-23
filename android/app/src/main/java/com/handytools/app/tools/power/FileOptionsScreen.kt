@@ -210,7 +210,7 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
             lead = if (kind != Kind.IMAGE) null else ({
                 val one = remember(u) { listOf(u) }
                 val look = rememberPileLook(one, remember(u) { mapOf(u to Kind.IMAGE) })
-                if (look.receipts.isNotEmpty()) ReceiptsCard(one, look)
+                if (look.slips.isNotEmpty()) ReceiptsCard(one, look)
             }))
         return
     }

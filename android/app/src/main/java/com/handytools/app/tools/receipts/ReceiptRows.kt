@@ -30,10 +30,43 @@ object ReceiptRows {
         return android.graphics.Bitmap.createScaledBitmap(b, (b.width * k).toInt().coerceAtLeast(1), (b.height * k).toInt().coerceAtLeast(1), true)
     }
 
-    /** What was read, in whichever order adds up better. */
-    fun text(t: Text): String {
+    /** A line and where it stands, for telling two receipts in one photo apart. */
+    data class Spot(val text: String, val left: Int, val top: Int, val right: Int, val bottom: Int)
+    private val total = Regex("(?i)(?<!sub)(?<!sub )(?<!sub-)\\btotal\\b|\\b(amount|balance) due\\b"); private val sum = Regex("\\d+[.,]\\d{2}\\b"); private val day = Regex("\\d{1,4}[-/.]\\d{1,2}[-/.]\\d{1,4}|(?i)\\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.? \\d")
+    private fun whole(l: List<Spot>) = l.size >= 4 && l.any { total.containsMatchIn(it.text) } && l.any { sum.containsMatchIn(it.text) }
+
+    /**
+     * Two receipts laid side by side, or one above the other, in one photo: which lines belong to which. Only when each side is a whole
+     * receipt of its own (a total, and money). Names and prices of ONE receipt stand apart too, but only one of those sides says "total".
+     */
+    fun apart(all: List<Spot>): List<List<Spot>> {
+        fun cut(from: (Spot) -> Int, to: (Spot) -> Int, least: Int, ok: (List<Spot>, List<Spot>) -> Boolean): Pair<List<Spot>, List<Spot>>? {
+            val s = all.sortedBy(from); var end = Int.MIN_VALUE; val at = ArrayList<Pair<Int, Int>>()
+            s.forEachIndexed { i, l -> if (i > 0 && from(l) - end >= least) at += (from(l) - end) to i; end = maxOf(end, to(l)) }
+            return at.sortedByDescending { it.first }.map { s.take(it.second) to s.drop(it.second) }.firstOrNull { (a, b) -> whole(a) && whole(b) && ok(a, b) }
+        }
+        if (all.size < 8) return listOf(all)
+        val h = all.map { it.bottom - it.top }.sorted()[all.size / 2].coerceAtLeast(1)
+        val parts = cut({ it.left }, { it.right }, h) { _, _ -> true }
+            // One above the other: a card slip under its own receipt has a total too, so both need their own day, and different money.
+            ?: cut({ it.top }, { it.bottom }, h * 2) { a, b -> a.any { day.containsMatchIn(it.text) } && b.any { day.containsMatchIn(it.text) } &&
+                a.lastOrNull { total.containsMatchIn(it.text) }?.let { sum.find(it.text)?.value } != b.lastOrNull { total.containsMatchIn(it.text) }?.let { sum.find(it.text)?.value } }
+            ?: return listOf(all)
+        return apart(parts.first) + apart(parts.second)
+    }
+
+    /** The words of each receipt in the photo: usually one. */
+    fun parts(t: Text): List<String> {
         val lines = t.textBlocks.flatMap { it.lines }.filter { it.boundingBox != null && it.text.isNotBlank() }
-        if (lines.size < 2) return t.text
+        val spots = lines.map { l -> l.boundingBox!!.let { Spot(l.text, it.left, it.top, it.right, it.bottom) } }
+        val groups = apart(spots); if (groups.size < 2) return listOf(text(t))
+        return groups.map { g -> val mine = lines.filterIndexed { i, _ -> spots[i] in g }; inRows(mine, mine.joinToString("\n") { it.text }) }
+    }
+
+    /** What was read, in whichever order adds up better. */
+    fun text(t: Text): String = inRows(t.textBlocks.flatMap { it.lines }.filter { it.boundingBox != null && it.text.isNotBlank() }, t.text)
+    private fun inRows(lines: List<Text.Line>, plain: String): String {
+        if (lines.size < 2) return plain
         // How crooked the photo is: the middle one of the longer lines' own slopes.
         val slopes = lines.sortedByDescending { it.boundingBox!!.width() }.take(9).mapNotNull { l -> l.cornerPoints?.takeIf { it.size == 4 }?.let { atan2((it[1].y - it[0].y).toDouble(), (it[1].x - it[0].x).toDouble()) } }.sorted()
         val a = -(slopes.getOrNull(slopes.size / 2) ?: 0.0); val c = cos(a).toFloat(); val s = sin(a).toFloat()
@@ -43,6 +76,6 @@ object ReceiptRows {
             val h = p?.let { q -> kotlin.math.hypot((q[3].x - q[0].x).toDouble(), (q[3].y - q[0].y).toDouble()).toFloat() } ?: b.height().toFloat()
             Bit(l.text, x * c - y * s, x * s + y * c, h.coerceAtLeast(1f))
         }
-        return ReceiptRules.best(t.text, rows(bits))
+        return ReceiptRules.best(plain, rows(bits))
     }
 }

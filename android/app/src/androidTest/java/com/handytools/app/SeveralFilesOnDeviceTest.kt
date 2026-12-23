@@ -71,14 +71,16 @@ class SeveralFilesOnDeviceTest {
     @After fun shut() { runCatching { open?.close() }; LookFirst.show(emptyList(), "*/*") }
     private object Onboard { fun done(c: Context) = com.handytools.app.ui.Onboarding.markSeen(c) }
 
-    private class Slip(val shop: String, val date: String, val total: String, val tax: String, val items: List<Pair<String, String>>)
+    private class Slip(val shop: String, val date: String, val total: String, val tax: String, val items: List<Pair<String, String>> = emptyList())
     private val slips = listOf(
+        Slip("HARBOUR CAFE", "2026-12-14", "8.93", "0.68"), Slip("PINE HARDWARE", "2026-12-16", "22.44", "1.71"),
+        Slip("LAKESIDE BOOKS", "2026-12-18", "21.43", "1.63"), Slip("CORNER MARKET", "2026-12-19", "14.16", "0.41"))
+    private val made = listOf(
         Slip("GREEN GROCER", "2026-12-04", "13.13", "0.98", listOf("Apples" to "4.20", "Bread" to "3.45", "Olive oil" to "4.50")),
-        Slip("CITY HARDWARE", "2026-12-09", "27.54", "2.04", listOf("Hammer" to "18.00", "Nails" to "7.50")),
-        Slip("BLUE CAFE", "2026-12-11", "10.80", "0.80", listOf("Latte" to "4.50", "Sandwich" to "5.50")),
-        Slip("BOOK CORNER", "2026-12-15", "21.60", "1.60", listOf("Atlas" to "12.00", "Notebook" to "8.00")))
-    private fun drawn(s: Slip, k: Float): Bitmap {
-        val b = Bitmap.createBitmap((900 * k).toInt(), (1300 * k).toInt(), Bitmap.Config.ARGB_8888); val c = Canvas(b); c.drawColor(Color.rgb(250, 249, 246)); c.scale(k, k)
+        Slip("CITY TOOLS SHOP", "2026-12-09", "27.54", "2.04", listOf("Hammer" to "18.00", "Nails" to "7.50")))
+    private fun drawn(s: Slip, k: Float): Bitmap = drawnOn(s, 1300, k)
+    private fun drawnOn(s: Slip, tall: Int, k: Float = 1f): Bitmap {
+        val b = Bitmap.createBitmap((900 * k).toInt(), (tall * k).toInt(), Bitmap.Config.ARGB_8888); val c = Canvas(b); c.drawColor(Color.rgb(250, 249, 246)); c.scale(k, k)
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(25, 25, 30); textSize = 60f; isFakeBoldText = true }
         c.drawText(s.shop, 120f, 130f, p); p.isFakeBoldText = false; p.textSize = 46f
         c.drawText("Date: " + s.date, 80f, 240f, p)
@@ -89,14 +91,10 @@ class SeveralFilesOnDeviceTest {
         p.isFakeBoldText = false; c.drawText("Thank you for shopping", 80f, y + 60, p)
         return b
     }
-    @Suppress("DEPRECATION")
     private fun saved(b: Bitmap, name: String, f: Bitmap.CompressFormat, q: Int): File = File(File(ctx.cacheDir, "several").also { it.mkdirs() }, name).also { o -> FileOutputStream(o).use { b.compress(f, q, it) } }
-    /** As they come out of a chat: a JPG, a PNG, a WebP, and small ones of 14 to 32 KB; one with a name that lies. */
-    @Suppress("DEPRECATION")
-    private fun receipts(): List<File> = listOf(
-        saved(drawn(slips[0], 1.2f), "IMG_1.jpg", Bitmap.CompressFormat.JPEG, 85), saved(drawn(slips[1], 0.9f), "shot.png", Bitmap.CompressFormat.PNG, 100),
-        saved(drawn(slips[2], 0.62f), "forwarded.webp", Bitmap.CompressFormat.WEBP, 60), saved(drawn(slips[3], 0.55f), "small.png", Bitmap.CompressFormat.JPEG, 62))
-        .also { l -> android.util.Log.i("NEWWORK", "NEWWORK|receipt files " + l.joinToString { "${it.name} ${it.length() / 1024} KB" }) }
+    /** The iPhone's own four (docs/RECEIPTS-JOURNEY.md): a JPG, a PNG and two WebP, 15 to 21 KB each, as they come out of a chat. */
+    private fun receipts(): List<File> = listOf("harbour-cafe.jpg", "pine-hardware.png", "lakeside-books.webp", "corner-market.webp").map { n ->
+        File(File(ctx.cacheDir, "several").also { it.mkdirs() }, n).also { f -> inst.context.assets.open("receipts/$n").use { i -> f.outputStream().use { i.copyTo(it) } } } }
 
     private fun share(files: List<File>, mime: String = "*/*") {
         val uris = ArrayList(files.map { Share.address(ctx, it) })
@@ -120,7 +118,7 @@ class SeveralFilesOnDeviceTest {
         val at = rows[0].withIndex().associate { it.value to it.index }
         for (s in slips) {
             val r = rows.drop(1).firstOrNull { it[at["Date"]!!] == s.date }; assertTrue("${s.shop} is there: $rows", r != null)
-            assertEquals(s.shop, r!![at["Merchant"]!!].uppercase()); assertEquals(s.total.toDouble(), r[at["Total"]!!].toDouble(), 0.001); assertEquals(s.tax.toDouble(), r[at["Tax"]!!].toDouble(), 0.001)
+            assertEquals(s.shop, r!![at["Merchant"]!!].uppercase()); assertTrue("a category", at["Category"]?.let { r[it].isNotBlank() } ?: true); assertEquals(s.total.toDouble(), r[at["Total"]!!].toDouble(), 0.001); assertEquals(s.tax.toDouble(), r[at["Tax"]!!].toDouble(), 0.001)
         }
     }
 
@@ -139,6 +137,31 @@ class SeveralFilesOnDeviceTest {
         assertEquals(4, com.handytools.app.tools.builder.TextTidy.sheetRows(PaperFinds.expenseSheet(ctx).readText()))
         tap("receipts-to-sheet"); assertEquals("adding twice adds nothing", 4, com.handytools.app.tools.builder.TextTidy.sheetRows(PaperFinds.expenseSheet(ctx).readText()))
         shot("several-receipts-4-added")
+    }
+
+    /** One picture with a dark table around it, so where the paper ends matters. */
+    private fun scene(w: Int, h: Int, ground: Int, draw: (Canvas) -> Unit): Bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { val c = Canvas(it); c.drawColor(ground); draw(c) }
+    /** The iPhone read one line of a receipt because the photo was cut to its last quarter first. Here the whole picture is read. */
+    @Test fun hardPhotosAreReadWhole() {
+        val long = Slip("GREEN GROCER", "2026-12-04", "81.35", "1.35", (1..16).map { "Item $it" to "5.00" })
+        val tall = scene(1100, 2700, Color.rgb(70, 52, 40)) { c -> c.drawBitmap(Bitmap.createBitmap(900, 2300, Bitmap.Config.ARGB_8888).also { b -> val k = Canvas(b); k.drawColor(Color.WHITE); k.drawBitmap(drawnOn(long, 2300), 0f, 0f, null) }, 100f, 200f, null)
+            c.drawRect(100f, 1720f, 1000f, 1752f, Paint().apply { color = Color.argb(150, 20, 18, 16) }) }                       // a fold with a dark band above its last quarter
+        val white = scene(1500, 1900, Color.rgb(247, 246, 243)) { it.drawBitmap(drawn(made[1], 1f), 300f, 300f, null) }
+        val both = scene(2100, 1500, Color.rgb(60, 48, 40)) { it.drawBitmap(drawn(made[0], 1f), 80f, 100f, null); it.drawBitmap(drawn(made[1], 1f), 1120f, 100f, null) }
+        val got = HashMap<Uri, PaperFinds.Seen>()
+        val files = listOf(tall, white, both).mapIndexed { i, b -> Share.address(ctx, saved(b, "hard-$i.jpg", Bitmap.CompressFormat.JPEG, 80)) }
+        kotlinx.coroutines.runBlocking { PaperFinds.readThese(ctx, files.associateWith { false }, { _, _ -> }) { u, s -> synchronized(got) { got[u] = s } } }
+        fun said(i: Int) = got[files[i]]!!.receipts.map { "${it.merchant.uppercase()} ${it.total} ${it.tax}" }
+        android.util.Log.i("NEWWORK", "NEWWORK|hard photos: ${files.indices.map(::said)}")
+        assertEquals("a long one with a fold", listOf("GREEN GROCER 81.35 1.35"), said(0)); assertEquals("on a white table", listOf("CITY TOOLS SHOP 27.54 2.04"), said(1))
+        assertEquals("two in one photo", listOf("GREEN GROCER 13.13 0.98", "CITY TOOLS SHOP 27.54 2.04"), said(2))
+    }
+    @Test fun aHolidayPhotoAndTheSameReceiptTwiceAreSaid() {
+        val r = receipts(); val sea = saved(scene(900, 700, Color.rgb(90, 160, 220)) { it.drawCircle(600f, 200f, 80f, Paint().apply { color = Color.YELLOW }) }, "sea.jpg", Bitmap.CompressFormat.JPEG, 80)
+        val again = File(r[0].parentFile, "again.jpg").also { r[0].copyTo(it, true) }
+        share(listOf(r[0], r[1], sea, again)); until(120_000) { there("receipts-twice") && there("receipts-unread") }
+        assertTrue(says("1 photo is the same receipt again. It counts once.")); assertTrue(says("1 photo isn't a receipt, so it's left out.")); assertTrue(says("Read 2 receipts"))
+        tap("receipt-out-1"); assertTrue(says("Send 1 as Excel")); tap("receipts-undo"); assertTrue(says("Send 2 as Excel")); shot("several-receipts-5-notes")
     }
 
     @Test fun oneReceiptLeadsWithItsOwnJob() {
