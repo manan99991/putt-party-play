@@ -80,7 +80,7 @@ struct ActionRow: View {
     var best: String? = nil
     /// The tool this row opens: a Pro one says so to someone on the free plan, before they tap it.
     var tool: String? = nil
-    private var pro: Bool { tool.map(ProTag.shows) ?? false }
+    private var pro: Bool { tool.map(ProMark.shows) ?? false }
 
     var body: some View {
         HStack(spacing: HandySpacing.s16) {
@@ -105,7 +105,7 @@ struct ActionRow: View {
                 HStack(spacing: 6) {
                     Text(title).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                         .lineLimit(1).minimumScaleFactor(0.8)
-                    if pro { ProTag() }
+                    if pro { ProMark() }
                 }
                 Text(line).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     .lineLimit(1).minimumScaleFactor(0.8)
@@ -128,7 +128,7 @@ struct ActionRow: View {
 }
 
 /// The small lock and "Pro" beside a tool's name, the same as on its tile.
-struct ProTag: View {
+struct ProMark: View {
     @MainActor static func shows(_ tool: String) -> Bool { !StoreManager.shared.isPremium && !Launch.screenshots && (TOOLS.first { $0.id == tool }?.pro ?? false) }
     var body: some View {
         HStack(spacing: 2) { Image(systemName: "lock.fill").font(.nunito(size: 8, weight: .bold)); Text(verbatim: "Pro").font(.nunito(size: 10, weight: .semibold)).fixedSize() }

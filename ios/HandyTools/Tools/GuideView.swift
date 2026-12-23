@@ -581,7 +581,7 @@ struct OptionRow: View {
                     Text(Guide.title(option, count: count, kind: kind)).font(big ? HandyFont.cardTitle : HandyFont.bodyStrong)
                         .foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
-                    if case .tool(let id) = option, ProTag.shows(id) { ProTag() }
+                    if case .tool(let id) = option, ProMark.shows(id) { ProMark() }
                 }
                 Text(L(Guide.gets(option, kind: kind))).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
@@ -606,7 +606,7 @@ struct OptionRow: View {
 
     private var accessibilityText: String {
         var parts = [Guide.title(option, count: count, kind: kind), L(Guide.gets(option, kind: kind))]
-        if case .tool(let id) = option, ProTag.shows(id) { parts.append("Pro") }
+        if case .tool(let id) = option, ProMark.shows(id) { parts.append("Pro") }
         if let snippet, !snippet.isEmpty { parts.append(snippet) }
         return parts.joined(separator: ". ")
     }
