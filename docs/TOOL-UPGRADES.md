@@ -1,6 +1,6 @@
 # Tool upgrades (branch `tenzy-upgrades-21dec`)
 
-For the release after 1.2.69. Updated 22 Dec 2026.
+For the release after 1.2.69. Updated 23 Dec 2026.
 
 How to read it. **State** is what the tool was like when its code was read, before any fix. "Works" means the working code was read and no
 fault was found or a small one was fixed; it is a reading, not a test, unless the CI column names a test. **Written**: the change is in the
@@ -8,7 +8,7 @@ code. **CI**: the tests named, how many passed, and the run. **Phone**: someone 
 
 **CI.** The full check 51194966093 (commit 7c713dd9, on the restarted build Mac) is green from start to end: the changed tools' tests, every unit test,
 the page tests and the freeze tests. Rows below that name the narrow runs 51182045801, 51187381286 and 51190247405 were proved there first.
-Newer than that check, and not compiled yet: Stop on Soundboard, Long Screenshot, Sign and Scan.
+Newer than that check: everything in the strength pass below.
 
 **The freeze tests were the Mac.** With memory free, all 6 passed twice. Longest hold: 0.7 to 1.1 s with the test driving the app (limit 1.8 s),
 0.4 to 0.6 s when the app is simply opened. A real phone has not been measured.
@@ -144,6 +144,46 @@ and Swift looking up types. The app's own longest piece is about 50 ms, laying o
 | Audio Editor (`audiostudio`) | works | A page that leads to the audio tools. | see those | no output test of its own found | - | no | no |
 
 All 85 have been read, a few only in part (Pro Camera, Sticker Maker, GPS Dashboard, Scan and the ones that say so). What needs a camera, a microphone, GPS or Apple Intelligence can't be judged from code.
+
+## Strength pass: against the best alternative
+
+What made each tool weaker than the best thing people use instead, what was done about it, and what is still weaker. **Proven** names the
+run where its real output was tested; "written" means not even compiled yet.
+
+| Tool | Weaker because | Now | Output test | Proven | Still weaker |
+|---|---|---|---|---|---|
+| Audio Cleanup | One fixed filter; hiss under the voice stayed | Learns the noise and takes it out under the voice; steady music is left alone | StrengthAudioTests | written | Street noise that changes all the time |
+| Join & Speed | Files joined at different loudness, held whole in memory | Same loudness, optional 2 s blend, written as it goes, Stop | StrengthAudioTests | written | No waveform to set each join |
+| Trim & Fade | Could only keep a part | Can also cut a part out of the middle | StrengthAudioTests | written | One cut at a time |
+| Audio Convert | No lossless small format | FLAC | StrengthAudioTests | written | No MP3: iPhone has no MP3 writer |
+| Compress Audio | Smallest level still big for hours of talk | A level for hours of talk | StrengthAudioTests | written | - |
+| Ringtone | Made a file that needed a computer | A file iPhone can set as the ringtone itself, 29.8 s at most, with the steps | EngineTests, ToolOutputQualityTests | written | Setting it needs a phone to check |
+| Soundboard, Long Screenshot, Sign, Scan | No Stop | Stop, and the work ends | StopJobTests | written | - |
+| Fill a Form | Only PDFs with real form fields | Finds the blanks on flat and scanned forms and fills them, also from My details | StrengthFormTests | written | Tick boxes and tables on scanned forms |
+| Privacy Scrubber, and every ready-made or own tool that hides things | Said "hidden" when nothing was found | Says nothing was found, and to look before sharing: tool page, ready-made tools, own tools, batches, step log, Share sheet | StrengthFormTests | written | Names written as words aren't found |
+| Data Grabber | "1,200" and "Smith, John" split over two cells when pasted; a comma broke a contact card | Pasted cells stay whole; contact cards escaped | StrengthListsTests | written | Photos only, not PDFs; the table preview scrolls sideways |
+| Business Cards | Same contact card fault | Same fix | StrengthListsTests | written | - |
+| QR & Wi-Fi | Contact codes filed under the wrong name; many codes only one by one | Right name; a page of twelve codes with their words, to print | StrengthListsTests | written | No logo in the middle of a code |
+| Home Inventory | Long names cut in the PDF, no spreadsheet, delete was final, big photos slowed the list | All four | StrengthListsTests | written | One photo an item |
+| Price Watch, My reminders | Delete was final | Recently deleted, 30 days | StrengthListsTests | written | Pages that hide the price from other apps |
+| Warranty & Receipts | Said a delete couldn't be undone, which was false | Says it stays 30 days | none (wording) | written | - |
+| Price Check | Label reader took "eggplant" for egg, "buckwheat" for wheat and coconut milk for dairy, and never looked for sesame, fish, mustard, celery, lupin or sulphites. The cart was emptied by leaving the page | 14 allergens as whole words in nine languages, "may contain" told apart; no health advice. The cart is kept, with how many and tax | StrengthFilesTests | written | No product database |
+| Format Fixer | Photos only from Photos, all in memory, own names lost; a moving GIF became a still; a long video as a GIF played too fast | From Files too, one at a time, own names, GIF to video, one PDF for all, GIF size, opened from Home and the file page | StrengthFilesTests | written | No RAW settings |
+| Video, and GIFs in ready-made tools | GIFs over 72 frames played too fast | Real speed | StrengthFilesTests | written | - |
+| Long Screenshot | 12 shots; put the shots back in its own order after you changed it; joined shots that don't meet without a word; PDF pages cut through a line of text | 30 shots; your order kept; says which two don't meet; pages cut at an empty line | StrengthFilesTests | written | Joins can't be moved by hand |
+| Name My Audio | One file at a time; WhatsApp voice notes failed | A whole folder in one list, names changed there, saved together | StrengthFilesTests | written | Songs need the internet (Shazam) |
+| Vault | One tap in a menu destroyed a file for good; a note couldn't be read in full or changed; no search | Its own Recently deleted, still encrypted, 30 days; notes and secrets open and change; search that never gives a secret away | StrengthFilesTests | written | No password generator |
+| Scan | Leaving the page lost every scanned page; photos of pages were never cut to the page though it said so; a deleted page was gone | "Go on with your last scan"; photos cut to the page, corners can be moved; Put the page back | StrengthPaperTests | written | No curved-book flattening |
+| Morning Summary | Only the next morning was booked: not opening Tenzy for a day ended it | Five mornings ahead, each with that day's facts | StrengthPaperTests | written | Doesn't read the calendar (would need a new permission) |
+| Fit Under a Limit | A PDF always became pictures; turned pages came out cut off; photos and videos only from Photos | Pictures inside are made smaller first and the text stays; turned pages right; from Files | StrengthPaperTests | written | One file at a time |
+| Split the Bill | A misread line couldn't be put right; nothing without a photo; one message per person | Change, add or remove lines and tax, type it in, one message for the group | StrengthPaperTests | written | No payment links |
+| Audio Lab | Five tunings | Thirteen, with drop D, open G and more | StrengthPaperTests | written | No metronome |
+| Collage | Photo strip scrolled sideways; every slider step drew all photos on the main thread; a removed photo was gone | Wraps; drawn in the background; Put it back | SmartCollageTests (older) | written | A photo can't be moved inside its frame |
+| Invoices & Quotes | Quotes and paid invoices couldn't be opened again; no discount, no logo; leaving lost the form | A list to send again, turn into an invoice or copy; discount; logo; past customers; the form is kept | StrengthBusinessTests | written | No part payments |
+| Business Miles | US miles and US rate only; a drive couldn't be changed; last year's log couldn't be sent in January | Kilometres, own rate, change a drive, pick the year | StrengthBusinessTests | written | - |
+| Meme Maker | The finished file was made again on every redraw, on the main thread | Made once, in the background; starter words in the person's language | MemeWriterTests (older) | written | - |
+| Measure and Instruments: ruler | Set with a card's long side, which is wider than the screen | The short side, which fits | StrengthBusinessTests | written | - |
+| Expense sheets | Wide sheets slid off the side | One block an entry, with the column's name | none | written | - |
 
 ## Ways in
 

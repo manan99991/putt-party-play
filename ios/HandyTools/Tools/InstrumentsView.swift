@@ -385,10 +385,12 @@ struct InstrumentsView: View {
                 Text(L("Calibrate: hold a bank card upright over the bar and slide until the bar is as wide as the card (54 mm).")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 // The card's short side (53.98 mm, the same on every bank card) fits on every iPhone; its long side doesn't, so
                 // the bar for it ran off the screen and couldn't be matched.
-                Rectangle().fill(HandyColor.accentSoft)
-                    .frame(width: SensorMath.cardShortSide * SensorMath.pointsPerMM(nativeScale: UIScreen.main.nativeScale, calibration: rulerCal), height: 34)
-                    .overlay(Text(L("card's short side")).font(HandyFont.micro).foregroundStyle(HandyColor.accent))
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                // Laid over the row, so on the narrowest phones it reaches towards the screen's edges without widening the page.
+                Color.clear.frame(height: 34).overlay {
+                    Rectangle().fill(HandyColor.accentSoft)
+                        .frame(width: SensorMath.cardShortSide * SensorMath.pointsPerMM(nativeScale: UIScreen.main.nativeScale, calibration: rulerCal))
+                        .overlay(Text(L("card's short side")).font(HandyFont.micro).foregroundStyle(HandyColor.accent))
+                }
                 Slider(value: $rulerCal, in: 0.85...1.15).tint(HandyColor.accent)
                 HStack { Button(L("Reset calibration")) { rulerCal = 1 }.textButton(); Spacer() }
             }.frame(maxWidth: .infinity).cardStyle(padding: HandySpacing.s12)

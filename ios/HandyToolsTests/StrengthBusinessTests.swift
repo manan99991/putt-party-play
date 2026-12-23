@@ -46,7 +46,7 @@ final class StrengthBusinessTests: XCTestCase {
         XCTAssertEqual(MileageStore(folder: dir).trips.map(\.miles), [12.4])
     }
     func testTheRulersCardFitsOnEveryPhone() {
-        // 375 pt is the narrowest screen Tenzy runs on; the page and card margins take 64.
-        XCTAssertLessThan(SensorMath.cardShortSide * SensorMath.pointsPerMM(nativeScale: 3) * 1.0, 375 - 48); XCTAssertGreaterThan(85.6 * SensorMath.pointsPerMM(nativeScale: 3), 430)
+        // 375 pt is the narrowest screen Tenzy runs on.
+        XCTAssertLessThan(SensorMath.cardShortSide * SensorMath.pointsPerMM(nativeScale: 3), 375 - 16); XCTAssertGreaterThan(85.6 * SensorMath.pointsPerMM(nativeScale: 3), 430)
     }
 }
