@@ -1,0 +1,95 @@
+# Format Fixer, Fit Under a Limit
+pick cat.jpg|coffee.jpg|bike.jpg|person.jpg
+tool converter
+tap Choose several photos
+sleep 4
+whole conv-several
+tapn Convert|0
+sleep 1
+tap Convert
+wait Save all||Couldn't|60
+whole conv-done
+tap Share all
+sleep 3
+tap Combine
+sleep 1
+tap Convert
+wait Share||Couldn't|60
+whole conv-pdf
+tap Share
+sleep 2
+pick contract.pdf
+tap Choose a file
+sleep 4
+whole conv-from-pdf
+tap Convert
+wait Save all||Share all||Couldn't|60
+whole conv-pdf-photos
+pick party.mp4
+tap Choose a file
+sleep 4
+whole conv-video
+tap Convert
+sleep 2
+shot conv-video-working
+wait Share||Couldn't|200
+whole conv-video-done
+pick notes.txt
+tap Choose a file
+sleep 3
+whole conv-text
+pick broken.mp4
+tap Choose a file
+sleep 3
+try Convert
+sleep 6
+shot conv-broken
+===
+pick big.jpg|cat.jpg
+tool fitit
+tap From Photos
+sleep 4
+whole fit-photo
+tap Fit under
+sleep 2
+shot fit-working
+wait Fits||Smallest||Couldn't|90
+whole fit-done
+tap Share
+sleep 2
+tap Save
+sleep 3
+shot fit-saved
+newest images|1
+tool fitit
+pick contract.pdf
+sleep 1
+shot fit-return
+try Different PDF||A PDF||Choose a PDF
+sleep 4
+shot fit-pdf
+tap Fit under
+wait Fits||Smallest||Couldn't|90
+whole fit-pdf-done
+tap Share
+sleep 2
+pick locked.pdf
+try Different PDF||A PDF||Choose a PDF
+sleep 4
+try Fit under
+sleep 8
+shot fit-locked
+pick party.mp4
+try Different photo/video
+sleep 4
+shot fit-video
+type 0|3
+sleep 1
+back
+tap Fit under
+sleep 5
+shot fit-video-working
+wait Fits||Smallest||Couldn't|240
+whole fit-video-done
+tap Share
+sleep 3

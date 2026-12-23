@@ -1,0 +1,90 @@
+tool medreminder
+sleep 1
+tap Add a medicine
+sleep 1
+whole med-form
+type 0|Amoxicillin
+type 1|500 mg
+back
+sleep 1
+tap Save
+sleep 2
+whole med-saved
+tap Test run
+sleep 2
+notifs
+shot med-test
+pick receipt1.jpg
+tap Add
+sleep 1
+tap From Photos
+sleep 6
+shot med-label-receipt
+tap Cancel
+sleep 1
+sh dumpsys alarm | grep -A3 -i tenzy
+===
+tool medreminder
+sleep 1
+whole med-restart
+tap Amoxicillin
+sleep 2
+shot med-edit
+tap Delete this medicine
+sleep 2
+shot med-deleted
+===
+tool daydiary
+sleep 2
+whole diary-open
+try Good day||Good
+sleep 2
+whole diary-good
+tap Record a short message
+sleep 4
+shot diary-recording
+tap Stop and save
+sleep 3
+whole diary-saved
+tap That's all||Done
+sleep 2
+whole diary-done
+tap Review my days
+sleep 2
+whole diary-review
+back
+sleep 1
+shot diary-review-back
+tap Look back on the month
+sleep 2
+whole diary-month
+===
+tool daydiary
+sleep 2
+whole diary-restart
+===
+tool brief
+sleep 2
+whole brief-open
+try Test run
+sleep 3
+notifs
+whole brief-after
+tool pricewatch
+sleep 1
+tap Watch a page
+sleep 1
+whole price-form
+type 0|https://example.com/
+back
+sleep 1
+tap Check now
+sleep 10
+whole price-checked
+try Any change||It changes||Changes
+tap Start watching
+sleep 3
+whole price-watching
+try Test run
+sleep 2
+notifs

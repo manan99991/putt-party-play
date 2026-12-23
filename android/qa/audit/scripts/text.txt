@@ -1,0 +1,79 @@
+tool textstudio
+type 0|hey i cant make it to teh meeting tomorow becuase my car broke down. can we do thursday insted? write me at sam.taylor@example.com or see www.example.com/plan
+back
+sleep 1
+whole ts-typed
+tap Fix
+sleep 1
+tapn Fix|1
+sleep 4
+whole ts-fixed
+tap Shorten||Shorter
+sleep 1
+at 540|1500
+whole ts-shorten
+tap Reply
+sleep 2
+whole ts-reply
+tap Share
+sleep 1
+tool textstudio
+sleep 1
+shot ts-return
+===
+tool thinking
+type 0|Should I take the job in Denver for 20k more or stay near my parents in Chicago? My lease ends in March.
+back
+sleep 1
+shot think-typed
+tapn Think it through|1
+sleep 8
+whole think-answer
+back
+sleep 1
+tool thinking
+shot think-return
+try New
+type 0|plan a birthday party for a 6 year old on Saturday January 9 with a $200 budget
+back
+sleep 1
+tap Think it through
+sleep 6
+whole think-plan
+try New
+type 0|my landlord won't fix the heating what do i do
+back
+tap Think it through
+sleep 6
+whole think-landlord
+===
+tool untangle
+type 0|shower, dentist at 2pm, groceries milk eggs bread, call mom, finish the budget report, pretty tired today
+back
+sleep 1
+tap Make my plan
+sleep 3
+whole day-plan
+tap Nudge me
+sleep 2
+tap Share as text
+sleep 1
+tap Share as a picture
+sleep 3
+shot day-picture
+tap Send the picture
+sleep 3
+tap Add the plan to my calendar
+sleep 2
+tool untangle
+sleep 1
+shot day-return
+pick board.jpg|week.jpg
+tap Clear
+tap Screenshot
+sleep 6
+shot day-from-photo
+===
+tool untangle
+sleep 1
+shot day-restart

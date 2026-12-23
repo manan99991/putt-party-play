@@ -1,0 +1,27 @@
+pick party.mp4|cat.mp4|coffee.mp4|launch.mp4|cat.jpg
+tool beatreel
+tap Choose
+sleep 8
+whole reel-picked
+tap Make my reel
+sleep 5
+shot reel-working
+wait Share||Couldn't|600
+whole reel-done
+tap Share
+sleep 3
+===
+pick party.mp4|cat.mp4|coffee.mp4|launch.mp4
+tool trailer
+tap Choose
+sleep 8
+type 0|Lake Weekend
+back
+whole trailer-picked
+tap Make my trailer
+sleep 5
+shot trailer-working
+wait Share||Couldn't|600
+whole trailer-done
+tap Share
+sleep 3

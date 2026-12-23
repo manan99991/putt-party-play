@@ -1,0 +1,87 @@
+# Photo Studio (media)
+pick big.jpg|cat.jpg|person.jpg
+tool media
+tap Choose photo
+wait original|15
+shot media-loaded
+tap Under 1 MB
+tap Shrink
+tapn Shrink|1
+wait Done ·|40
+whole media-shrunk
+tap Save
+sleep 3
+shot media-saved
+newest images|1
+tap Share
+sleep 2
+back
+sleep 1
+tool media
+shot media-after-back
+pick person.jpg
+tap Choose photo||Choose another
+sleep 4
+tap Remove bg
+tap White
+tapn Remove background|0
+wait Done ·||Couldn't||model|90
+whole media-bg
+tap Passport
+tap Crop to passport size
+wait Done ·||centred crop||Couldn't|60
+whole media-passport
+tap Make print sheet
+sleep 5
+shot media-sheet
+tap Product photo
+sleep 25
+whole media-product
+tap Profile picture
+sleep 20
+whole media-profile
+tap Fix a photo
+sleep 15
+whole media-fix
+pick private.jpg
+tap Choose photo
+sleep 4
+tap Strip location
+sleep 1
+whole media-strip
+tap Strip metadata
+sleep 4
+shot media-stripped
+tap Share
+sleep 2
+tapn Redact|0
+sleep 1
+tap Find numbers & emails
+sleep 5
+shot media-redact
+tap Black it out
+sleep 5
+shot media-redacted
+tap Share
+sleep 2
+pick broken.jpg
+tap Choose photo
+sleep 4
+shot media-broken
+pick party.mp4|cat.mp4
+tapn Video|0
+sleep 4
+tapn Shrink|0
+sleep 1
+whole media-video
+tap Convert
+tap Video → GIF
+tapn Convert|1
+sleep 3
+shot media-gif-working
+wait GIF ready||Couldn't|120
+whole media-gif
+===
+# after a restart: is anything kept?
+tool media
+shot media-restart

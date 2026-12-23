@@ -1,0 +1,85 @@
+gallery Pictures/Screenshots|chat1.png|chat2.png|chat3.png
+gallery DCIM/Camera|cat.jpg|coffee.jpg|bike.jpg|person.jpg|receipt1.jpg|blurry.jpg|big.jpg|party.mp4
+gallery Download|cat.jpg|coffee.jpg
+tool cleanup
+sleep 3
+whole clean-open
+tap Scan photos & videos
+wait Rescan||Couldn't|120
+whole clean-scanned
+tap Review
+sleep 4
+whole clean-review-first
+tap Back to categories
+sleep 1
+tapn Review|1
+sleep 6
+whole clean-review-second
+real on
+tap Back to categories
+tap Review
+sleep 3
+tap Move
+sleep 3
+shot clean-system-ask
+tap Allow||Move to trash
+sleep 4
+real off
+shot clean-after
+tapn Trash|0
+sleep 3
+whole clean-trash
+newest images|14
+tapn Contacts|0
+sleep 4
+whole clean-contacts
+tapn Space|0
+sleep 2
+tap Off
+sleep 2
+tap Send me a test
+sleep 2
+shot clean-notify
+notifs
+tool cleanup
+sleep 2
+tap Quick Sort
+sleep 4
+shot clean-quicksort
+back
+sleep 2
+shot clean-quicksort-back
+===
+gallery DCIM/Camera|big.jpg|big.jpg|big.jpg|party.mp4
+tool shrinkphotos
+tap Find big photos
+sleep 5
+whole shrinkp-pick
+tap Shrink
+sleep 3
+shot shrinkp-working
+wait Keep||None of||Stopped|200
+whole shrinkp-results
+real on
+try Keep the smaller||Keep
+sleep 4
+shot shrinkp-ask
+tap Allow||Move to trash
+sleep 4
+shot shrinkp-done
+real off
+newest images|3
+tool shrinkvideos
+tap Find big videos
+sleep 5
+whole shrinkv-pick
+tool reclaim
+tap Find the biggest
+sleep 5
+whole reclaim-pick
+tap Shrink
+wait Keep||None of||Stopped|200
+whole reclaim-results
+home
+sleep 2
+notifs

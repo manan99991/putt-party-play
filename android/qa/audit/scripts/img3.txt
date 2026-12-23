@@ -1,0 +1,82 @@
+# Privacy Scrubber, Identify, Long Screenshot
+pick private.jpg|receipt1.jpg
+tool scrubber
+tap Pick photos
+wait Hiding|60
+whole scrub-found
+tap Black bar||Solid||Black
+sleep 3
+shot scrub-black
+tap Hide faces
+sleep 2
+shot scrub-nofaces
+tap Hide faces
+sleep 2
+tap Save
+sleep 3
+shot scrub-saved
+tap Share all
+sleep 5
+tap Strip location & metadata
+sleep 1
+tap Share all
+sleep 5
+shot scrub-strip-off
+pick broken.jpg|private.jpg
+tap Pick photos
+sleep 10
+shot scrub-one-broken
+pick party.mp4
+tap Video
+sleep 3
+whole scrub-video
+tap Scrub video
+sleep 4
+shot scrub-video-working
+wait Watch it through||No faces||Couldn't|400
+whole scrub-video-done
+tap Share
+sleep 3
+===
+pick cat.jpg|coffee.jpg
+tool identify
+tap Choose a photo
+wait Identify another||Couldn't|60
+whole identify-cat
+back
+sleep 1
+tool identify
+pick receipt1.jpg
+tap Choose a photo||Identify another
+sleep 12
+whole identify-receipt
+pick broken.jpg
+tap Choose a photo||Identify another
+sleep 5
+shot identify-broken
+===
+pick chat1.png|chat2.png|chat3.png
+tool stitch
+tap Pick screenshots
+sleep 4
+whole stitch-picked
+tap Stitch into one
+sleep 2
+wait Save & share||Couldn't|90
+whole stitch-done
+tap Save & share
+sleep 4
+shot stitch-saved
+tap Save as PDF
+sleep 5
+shot stitch-pdf
+tap Hide private details
+sleep 10
+shot stitch-hidden
+tap Start over
+pick cat.jpg|coffee.jpg
+tap Pick screenshots
+sleep 3
+tap Stitch into one
+sleep 10
+whole stitch-nomatch

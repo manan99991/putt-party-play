@@ -1,0 +1,86 @@
+pick bill.jpg|letter.jpg
+tool sorted
+tap Photo
+sleep 8
+whole sorted-bill
+tap Save||Keep it||Keep this
+sleep 2
+whole sorted-kept
+pick letter.jpg
+tap Photo
+sleep 8
+whole sorted-letter
+pick broken.jpg
+tap Photo
+sleep 4
+shot sorted-broken
+back
+===
+tool sorted
+sleep 1
+whole sorted-restart
+sh dumpsys alarm | grep -B2 -A4 -i letter
+===
+pick warranty.jpg|receipt3.jpg
+tool receipts
+tap From Photos
+wait Save receipt||Couldn't|40
+whole warranty-draft
+tap 2 years
+tapn Save|1
+sleep 2
+whole warranty-list
+tap BRIGHT ELECTRONICS
+sleep 2
+whole warranty-detail
+type 0|Screen flickers
+back
+pick cat.jpg
+tap From Photos
+sleep 3
+tap Make the claim pack
+sleep 8
+whole warranty-claim
+try Share
+sleep 3
+back
+sleep 1
+shot warranty-back-from-detail
+tool receipts
+pick receipt3.jpg
+tap From Photos
+sleep 8
+back
+sleep 2
+shot warranty-back-from-draft
+tool receipts
+tap Notify me
+sleep 1
+tap Test run
+sleep 2
+whole warranty-notify
+notifs
+tap BRIGHT
+sleep 2
+tap Delete
+sleep 1
+shot warranty-deleted
+===
+tool receipts
+sleep 1
+shot warranty-restart
+tool memory
+sleep 2
+whole memory-open
+tap Read my photos
+sleep 40
+whole memory-read
+type 0|electricity bill
+sleep 4
+whole memory-search
+type 0|how much was the drill
+sleep 4
+whole memory-ask
+type 0|cat
+sleep 4
+shot memory-cat

@@ -1,0 +1,38 @@
+pick party.mp4|cat.mp4
+tool funny
+tap Choose a video
+sleep 6
+whole funny-open
+tap Make it
+sleep 4
+shot funny-working
+wait Try another joke||Couldn't|400
+whole funny-done
+tap Share
+sleep 3
+===
+pick party.mp4|cat.mp4
+tool post
+tap Choose a video
+sleep 5
+shot post-working
+wait Post on||Get||Try again|400
+whole post-ready
+tap Share another way
+sleep 3
+try Keep it in my videos
+sleep 3
+shot post-kept
+===
+pick cat.jpg|coffee.jpg|bike.jpg|person.jpg|rocket.jpg
+tool animate
+tap Choose photos
+sleep 6
+whole anim-open
+tap Make the video
+sleep 5
+shot anim-working
+wait Share or post||Couldn't|500
+whole anim-done
+tap Share or post
+sleep 3

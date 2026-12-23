@@ -1,0 +1,78 @@
+pick board.jpg|week.jpg
+tool planner
+tap Read a photo
+sleep 8
+whole plan-read
+try Add||Add them||Save||Add to my planner
+sleep 2
+whole plan-added
+tap Lists
+sleep 1
+whole plan-lists
+pick week.jpg
+tap Read a photo
+sleep 8
+whole plan-week
+try Add||Add them||Save
+sleep 2
+tap This week
+sleep 1
+whole plan-thisweek
+back
+===
+tool planner
+sleep 1
+whole plan-restart
+===
+pick menu.jpg
+tool menu
+tap Choose menu photos
+wait dishes||couldn't||too long|60
+whole menu-read
+tap What should I order
+sleep 4
+shot menu-picks
+tap Translate dishes
+sleep 40
+whole menu-translated
+tap Another menu
+pick menu.jpg|bill.jpg
+tap Choose menu photos
+sleep 15
+whole menu-two
+===
+pick card1.jpg|card2.jpg|card3.jpg
+tool cards
+tap Choose card photos
+wait Save all||Couldn't|60
+whole cards-read
+tap QR code
+sleep 2
+shot cards-qr
+tap Share contact
+sleep 2
+tap Save all
+sleep 3
+whole cards-saved
+pick cards-together.jpg
+tap Choose card photos||more
+sleep 12
+whole cards-together
+sh content query --uri content://com.android.contacts/contacts --projection display_name
+===
+pick cat.jpg|contract.pdf|notes.txt|party.mp4
+tool zipmaker
+tap Add files
+sleep 3
+pick coffee.jpg|person.jpg
+tap Add photos
+sleep 2
+whole zip-items
+tap Make zip
+sleep 5
+whole zip-made
+tap Share
+sleep 3
+try Save
+sleep 2
+shot zip-saved

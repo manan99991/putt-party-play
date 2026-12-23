@@ -1,0 +1,102 @@
+# Scan, Data Grabber
+pick receipt1.jpg|receipt2.jpg|contract.pdf|bill.jpg
+tool docs
+sleep 2
+shot docs-open
+tap Library
+sleep 6
+whole docs-pages
+tap Export PDF
+sleep 1
+shot docs-export-working
+wait Have a look first||Couldn't|90
+shot docs-look
+tap Share
+sleep 3
+tap Save
+sleep 2
+shot docs-saved
+tap Close
+sleep 1
+tap Find a due date
+sleep 8
+shot docs-due
+back
+sleep 1
+tool docs
+sleep 2
+shot docs-again
+pick bill.jpg
+tap Library
+sleep 5
+tap Find a due date
+sleep 8
+shot docs-bill
+try Remind me the day before
+sleep 2
+try Test run
+sleep 2
+shot docs-bill-set
+notifs
+sh dumpsys alarm | grep -A3 tenzy
+tapn Sign & fill|0
+sleep 1
+whole docs-sign
+tapn Merge & split|0
+sleep 1
+whole docs-merge
+tapn Word Finder||Find|0
+sleep 1
+whole docs-finder
+===
+pick table.jpg|receipt1.jpg
+tool scancsv
+tap Choose a photo or screenshot
+wait Save as Excel||No text||spreadsheet|40
+whole grab-table
+tap Save as Excel
+sleep 3
+tap Save CSV
+sleep 2
+tap Start over
+pick receipt1.jpg|receipt2.jpg|receipt3.jpg|receipt4.jpg
+tap Choose a photo or screenshot
+wait spreadsheet||No text|40
+whole grab-receipt
+tap Open as a spreadsheet
+sleep 2
+tap Keep it in Warranty
+sleep 2
+shot grab-filed
+tap Start over
+pick two-receipts.jpg
+tap Choose a photo or screenshot
+sleep 10
+whole grab-two
+tap Start over
+pick card1.jpg
+tap Choose a photo or screenshot
+sleep 10
+whole grab-card
+tap Add to Contacts
+sleep 2
+tap Start over
+pick letter.jpg
+tap Choose a photo or screenshot
+sleep 10
+whole grab-event
+tap Add to Calendar
+sleep 2
+tap Start over
+pick broken.jpg
+tap Choose a photo or screenshot
+sleep 5
+shot grab-broken
+back
+sleep 1
+tool scancsv
+shot grab-return
+===
+tool receipts
+sleep 1
+whole warranty-with-grabbed

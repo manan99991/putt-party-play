@@ -1,0 +1,79 @@
+pick party.mp4|cat.mp4|coffee.mp4
+tool video
+tap Choose a video
+sleep 5
+whole video-open
+tap 5 MB
+tap Shrink under
+sleep 3
+shot video-shrinking
+wait Save||Couldn't|240
+whole video-shrunk
+tap Share
+sleep 3
+tap Trim
+sleep 2
+whole video-trim
+tap 5 s
+sleep 8
+tap Trim it
+wait Save||Couldn't|120
+shot video-trimmed
+tap Share
+sleep 3
+tap Mute
+sleep 1
+tap Remove the sound
+wait Save||Couldn't|120
+tap Share
+sleep 3
+tap GIF
+sleep 1
+shot video-gif
+tap Make a GIF
+wait Save||Couldn't|120
+shot video-gif-done
+tap Share
+sleep 3
+tap Audio only
+sleep 1
+tap Save the audio
+wait Save||no sound|60
+shot video-audio-done
+tap Share
+sleep 3
+tap For social
+sleep 1
+whole video-social
+tap Reshape it
+wait Save||Couldn't|240
+shot video-social-done
+tap Share
+sleep 3
+back
+tool video
+sleep 1
+shot video-return
+pick silent.mp4
+tap Choose a different video
+sleep 3
+tap Audio only
+tap Save the audio
+sleep 8
+shot video-silent-audio
+pick broken.mp4
+tap Choose a different video
+sleep 4
+shot video-broken
+===
+pick party.mp4
+tool videofx
+tap Choose a video or photo
+sleep 6
+whole fx-open
+tap Fun||Funny||Faces
+sleep 1
+whole fx-tab2
+tap Preview
+sleep 2
+shot fx-nothing

@@ -1,0 +1,72 @@
+# QR & Wi-Fi, Pro Camera
+tool codes
+sleep 3
+shot codes-open
+pick wifi-qr.png|link-qr.png
+tap Scan from image
+sleep 5
+whole codes-wifi
+tap Scan again
+pick cat.jpg
+tap Scan from image
+sleep 5
+shot codes-none
+tap Create
+sleep 1
+whole codes-create
+tap Wi-Fi
+type 0|Lake House
+type 1|sunny-days-42
+back
+sleep 1
+whole codes-create-wifi
+tapn Share|0
+sleep 2
+tap Save to gallery
+sleep 2
+newest images|1
+tool share
+sleep 1
+whole share-send
+tap Make QR
+sleep 1
+shot share-makeqr
+pick contract.pdf|scan.pdf
+tap Send a file
+tap Choose file
+sleep 3
+whole share-sending
+===
+tool procam
+sleep 6
+whole procam-photo
+tap Manual
+sleep 2
+whole procam-manual
+tap Long exposure
+sleep 1
+whole procam-long
+tap Auto
+tap Take||Shoot||Take photo
+sleep 8
+whole procam-shot
+tap Love it
+sleep 4
+shot procam-saved
+newest images|1
+tool procam
+sleep 3
+tapn Video|0
+sleep 3
+whole procam-video
+tap Start recording
+sleep 5
+shot procam-recording
+tap Stop
+sleep 6
+whole procam-clip
+tool procam
+sleep 3
+tap Guided shots
+sleep 2
+whole procam-guided
