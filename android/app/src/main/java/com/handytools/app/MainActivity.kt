@@ -235,6 +235,7 @@ class MainActivity : ComponentActivity() {
                     composable("settings") { SettingsScreen(onOpen = { openTool(it) }) }
                     composable("alltools") { com.handytools.app.ui.AllToolsScreen(onOpen = { openTool(it) }) }
                     composable("privacy") { PrivacyScreen() }
+                    composable("ask") { com.handytools.app.tools.ask.AskStuffScreen { r -> if (r == "sheets" || r == "results") { com.handytools.app.ui.HomeAsk.list = r; com.handytools.app.ui.HomeAsk.tab = 1; go("home") } else openTool(r) } }
                     composable("recentlydeleted") { UnderClock { com.handytools.app.tools.bin.RecentlyDeletedScreen() } }
                     if (com.handytools.app.BuildConfig.DEBUG) composable("onboarding2") { OnboardingScreen(startPage = 1, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }
                     if (com.handytools.app.BuildConfig.DEBUG) composable("onboarding3") { OnboardingScreen(startPage = 2, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }

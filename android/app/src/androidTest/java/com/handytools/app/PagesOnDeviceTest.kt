@@ -35,7 +35,7 @@ class PagesOnDeviceTest {
     private val ctx: Context get() = inst.targetContext
     private val device = UiDevice.getInstance(inst)
     private fun sh(c: String) = device.executeShellCommand(c)
-    private val extra = listOf("home", "settings", "alltools", "privacy", "recentlydeleted", "onboarding", "paywall", "autoruns", "builder", "shortcut", "wallet", "lock/collage", "have", "oldmedicines", "medreminder", "daydiary", "rest", "voice", "audiolab", "contacts", "cards", "sticker", "menu", "textstudio", "planner", "untangle", "seeread", "measure", "video",
+    private val extra = listOf("home", "settings", "ask", "alltools", "privacy", "recentlydeleted", "onboarding", "paywall", "autoruns", "builder", "shortcut", "wallet", "lock/collage", "have", "oldmedicines", "medreminder", "daydiary", "rest", "voice", "audiolab", "contacts", "cards", "sticker", "menu", "textstudio", "planner", "untangle", "seeread", "measure", "video",
         "audioconvert", "audiocompress", "ringtone", "audioedit", "audiomix", "audioclean", "audiotags", "soundboard", "meetingnotes", "audiostudio", "speechnotes")
     private val routes = (extra + ALL_TOOLS.map { it.route }).distinct()
     @After fun back() { sh("wm size reset"); sh("wm density reset"); sh("settings put system font_scale 1.0"); sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural") }

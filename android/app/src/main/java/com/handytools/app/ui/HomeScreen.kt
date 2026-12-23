@@ -755,4 +755,4 @@ fun GroupScreen(route: String, entries: List<HTool>, onOpen: (String) -> Unit) {
 }
 
 /** Which of Home's tabs to open, asked for from outside it. */
-object HomeAsk { var tab by mutableStateOf<Int?>(null) }
+object HomeAsk { var tab by mutableStateOf<Int?>(null); /** "sheets" or "results": open that list on My stuff. */ var list by mutableStateOf<String?>(null) }

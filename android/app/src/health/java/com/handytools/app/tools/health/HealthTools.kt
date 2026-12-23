@@ -110,6 +110,9 @@ object HealthTools {
     fun running(ctx: Context): Running? = runCatching { MedStore.load(ctx).first }.getOrDefault(emptyList()).takeIf { it.isNotEmpty() }
         ?.let { m -> Running("Medicine reminders", m.joinToString(", ") { it.name }.take(80), "medreminder") }
 
+    /** Their medicines by name, with the dose and note, for Ask your stuff. */
+    fun kept(ctx: Context): List<Pair<String, String>> = MedStore.load(ctx).first.map { it.name to listOf(it.dose, it.note).filter { s -> s.isNotBlank() }.joinToString(" \u00B7 ") }
+
     fun summaryLines(ctx: Context, day: Long, is24: Boolean): List<String> =
         dosesLine(MedLogic.today(MedStore.load(ctx).first, day).map { it.first.name to it.second }, is24)
     fun dosesLine(doses: List<Pair<String, Long>>, is24: Boolean = false): List<String> {

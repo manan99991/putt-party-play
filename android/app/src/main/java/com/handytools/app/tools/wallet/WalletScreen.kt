@@ -111,6 +111,7 @@ fun WalletScreen() {
         note = if (found == null) "No barcode was found in that photo. Fill the frame with it and try again, or type the number." else null
     } }
     val camera = com.handytools.app.ui.rememberCamera { read(it) }
+    // One only: a card has one barcode, and each card gets its own name.
     val photo = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { it?.let(::read) }
     if (adding) AddCardDialog(found, note, onCamera = camera,
         onPhoto = { photo.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) },
