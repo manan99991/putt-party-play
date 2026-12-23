@@ -1,251 +1,645 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SeveralFilesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=everyToolGetsTheFiles
+com.handytools.app.ToolsBOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aRecordingIsNotFrom1904
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyToolGetsTheFiles
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Recordings · January 1904
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.aRecordingIsNotFrom1904(ToolsBOnDeviceTest.kt:202)
+
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=hardPhotosAreReadWhole
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+Error in aRecordingIsNotFrom1904(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: Recordings · January 1904
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.aRecordingIsNotFrom1904(ToolsBOnDeviceTest.kt:202)
+
+INSTRUMENTATION_STATUS: test=aRecordingIsNotFrom1904
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: a long one with a fold expected:<[GREEN GROCER 81.35 1.35]> but was:<[]>
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aScamsAnswerIsOnScreen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Assert failed: The component is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.handytools.app.ToolsBOnDeviceTest.aScamsAnswerIsOnScreen(ToolsBOnDeviceTest.kt:172)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aScamsAnswerIsOnScreen(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: Assert failed: The component is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.handytools.app.ToolsBOnDeviceTest.aScamsAnswerIsOnScreen(ToolsBOnDeviceTest.kt:172)
+
+INSTRUMENTATION_STATUS: test=aScamsAnswerIsOnScreen
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aThingTakenOffTheListCanComeBack
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: it's in Recently deleted
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.aThingTakenOffTheListCanComeBack(ToolsBOnDeviceTest.kt:193)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aThingTakenOffTheListCanComeBack(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: it's in Recently deleted
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.aThingTakenOffTheListCanComeBack(ToolsBOnDeviceTest.kt:193)
+
+INSTRUMENTATION_STATUS: test=aThingTakenOffTheListCanComeBack
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aCardKeepsItsEmail
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=org.junit.ComparisonFailure: expected:<[priya@northwindlabs.example]> but was:<[]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.ToolsBOnDeviceTest.aCardKeepsItsEmail(ToolsBOnDeviceTest.kt:159)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aCardKeepsItsEmail(com.handytools.app.ToolsBOnDeviceTest):
+org.junit.ComparisonFailure: expected:<[priya@northwindlabs.example]> but was:<[]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.ToolsBOnDeviceTest.aCardKeepsItsEmail(ToolsBOnDeviceTest.kt:159)
+
+INSTRUMENTATION_STATUS: test=aCardKeepsItsEmail
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theComicFillsItsFrame
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 0 of 5478
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.theComicFillsItsFrame(ToolsBOnDeviceTest.kt:226)
+
+INSTRUMENTATION_STATUS: stream=
+Error in theComicFillsItsFrame(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: 0 of 5478
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.theComicFillsItsFrame(ToolsBOnDeviceTest.kt:226)
+
+INSTRUMENTATION_STATUS: test=theComicFillsItsFrame
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theAccidentReportSaysWhatIsMissing
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.ToolsBOnDeviceTest.theAccidentReportSaysWhatIsMissing(ToolsBOnDeviceTest.kt:239)
+
+INSTRUMENTATION_STATUS: stream=
+Error in theAccidentReportSaysWhatIsMissing(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.ToolsBOnDeviceTest.theAccidentReportSaysWhatIsMissing(ToolsBOnDeviceTest.kt:239)
+
+INSTRUMENTATION_STATUS: test=theAccidentReportSaysWhatIsMissing
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aRecordingIsKeptAsSoonAsItStops
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: kept before Save is tapped expected:<1> but was:<0>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.SeveralFilesOnDeviceTest.hardPhotosAreReadWhole(SeveralFilesOnDeviceTest.kt:161)
+	at com.handytools.app.ToolsBOnDeviceTest.aRecordingIsKeptAsSoonAsItStops(ToolsBOnDeviceTest.kt:132)
 
 INSTRUMENTATION_STATUS: stream=
-Error in hardPhotosAreReadWhole(com.handytools.app.SeveralFilesOnDeviceTest):
-java.lang.AssertionError: a long one with a fold expected:<[GREEN GROCER 81.35 1.35]> but was:<[]>
+Error in aRecordingIsKeptAsSoonAsItStops(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: kept before Save is tapped expected:<1> but was:<0>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.SeveralFilesOnDeviceTest.hardPhotosAreReadWhole(SeveralFilesOnDeviceTest.kt:161)
+	at com.handytools.app.ToolsBOnDeviceTest.aRecordingIsKeptAsSoonAsItStops(ToolsBOnDeviceTest.kt:132)
 
-INSTRUMENTATION_STATUS: test=hardPhotosAreReadWhole
+INSTRUMENTATION_STATUS: test=aRecordingIsKeptAsSoonAsItStops
 INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=leavingOneOutLeavesItOut
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=leavingOneOutLeavesItOut
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theBuilderReadsFourReceiptsIntoOneSheet
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theBuilderReadsFourReceiptsIntoOneSheet
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=oneReceiptLeadsWithItsOwnJob
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=oneReceiptLeadsWithItsOwnJob
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aHolidayPhotoAndTheSameReceiptTwiceAreSaid
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aHolidayPhotoAndTheSameReceiptTwiceAreSaid
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeACollage
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.fourPhotosBecomeACollage(SeveralFilesOnDeviceTest.kt:227)
-
-INSTRUMENTATION_STATUS: stream=
-Error in fourPhotosBecomeACollage(com.handytools.app.SeveralFilesOnDeviceTest):
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.fourPhotosBecomeACollage(SeveralFilesOnDeviceTest.kt:227)
-
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeACollage
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=twoPdfsBecomeOne
+INSTRUMENTATION_STATUS: test=aStickerOfACatOrTheTruth
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=twoPdfsBecomeOne
+INSTRUMENTATION_STATUS: test=aStickerOfACatOrTheTruth
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=fourReceiptsBecomeAnExcelFileAndAnExpenseSheet
+INSTRUMENTATION_STATUS: test=aRecordingMadeInAnotherToolIsKeptToo
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(SeveralFilesOnDeviceTest.kt:131)
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: kept as a voice note expected:<1> but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.ToolsBOnDeviceTest.aRecordingMadeInAnotherToolIsKeptToo(ToolsBOnDeviceTest.kt:137)
 
 INSTRUMENTATION_STATUS: stream=
-Error in fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(com.handytools.app.SeveralFilesOnDeviceTest):
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(SeveralFilesOnDeviceTest.kt:131)
+Error in aRecordingMadeInAnotherToolIsKeptToo(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: kept as a voice note expected:<1> but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.ToolsBOnDeviceTest.aRecordingMadeInAnotherToolIsKeptToo(ToolsBOnDeviceTest.kt:137)
 
-INSTRUMENTATION_STATUS: test=fourReceiptsBecomeAnExcelFileAndAnExpenseSheet
+INSTRUMENTATION_STATUS: test=aRecordingMadeInAnotherToolIsKeptToo
 INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeOnePdf
+INSTRUMENTATION_STATUS: test=aStickerOfAPerson
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeOnePdf
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<null> but was:<Cutting out needs a one-time download from Google that couldn't finish. Connect to the internet and try again.>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.ToolsBOnDeviceTest.aStickerOfAPerson(ToolsBOnDeviceTest.kt:98)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aStickerOfAPerson(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: expected:<null> but was:<Cutting out needs a one-time download from Google that couldn't finish. Connect to the internet and try again.>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.ToolsBOnDeviceTest.aStickerOfAPerson(ToolsBOnDeviceTest.kt:98)
+
+INSTRUMENTATION_STATUS: test=aStickerOfAPerson
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=documentsAreShownBeforeTheyAreSaved
+INSTRUMENTATION_STATUS: test=aLongJobCanBeStopped
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=documentsAreShownBeforeTheyAreSaved
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ShellOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: a Stop beside the progress
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.aLongJobCanBeStopped(ToolsBOnDeviceTest.kt:214)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aLongJobCanBeStopped(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: a Stop beside the progress
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.aLongJobCanBeStopped(ToolsBOnDeviceTest.kt:214)
+
+INSTRUMENTATION_STATUS: test=aLongJobCanBeStopped
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=12
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.ShellOnDeviceTest:
-INSTRUMENTATION_STATUS: test=threeButtons
+INSTRUMENTATION_STATUS: test=subscriptionsKeepTheirOwnPrices
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ShellOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=12
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=threeButtons
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ShellOnDeviceTest
-INSTRUMENTATION_STATUS: current=13
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Netflix: Subscriptions | Subscriptions | Screenshot your bank or card statement and see every subscription you pay for, what it costs a year, when it charges next, and how to cancel. Read on your phone; nothing is uploaded. | Pick other screenshots | You pay about | $185.88 | a year for 1 subscription | Spotify | $15.49 a month · $185.88 a year | How to cancel | Read from your screenshots on your phone; nothing is uploaded. Prices are what your statement shows.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.subscriptionsKeepTheirOwnPrices(ToolsBOnDeviceTest.kt:152)
+
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=gestures
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ShellOnDeviceTest
+Error in subscriptionsKeepTheirOwnPrices(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: Netflix: Subscriptions | Subscriptions | Screenshot your bank or card statement and see every subscription you pay for, what it costs a year, when it charges next, and how to cancel. Read on your phone; nothing is uploaded. | Pick other screenshots | You pay about | $185.88 | a year for 1 subscription | Spotify | $15.49 a month · $185.88 a year | How to cancel | Read from your screenshots on your phone; nothing is uploaded. Prices are what your statement shows.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.subscriptionsKeepTheirOwnPrices(ToolsBOnDeviceTest.kt:152)
+
+INSTRUMENTATION_STATUS: test=subscriptionsKeepTheirOwnPrices
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=13
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aLetterIsReadInOrder
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=gestures
+INSTRUMENTATION_STATUS: test=aLetterIsReadInOrder
 INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aMenuIsTranslatedFromItsOwnLanguage
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to inject touch input.
+Can't retrieve node at index '0' of 'Text + EditableText contains 'Camera' (ignoreCase: false)'
+There are no existing nodes for that selector.
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at com.handytools.app.ToolsBOnDeviceTest.press(ToolsBOnDeviceTest.kt:88)
+	at com.handytools.app.ToolsBOnDeviceTest.aMenuIsTranslatedFromItsOwnLanguage(ToolsBOnDeviceTest.kt:178)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aMenuIsTranslatedFromItsOwnLanguage(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: Failed to inject touch input.
+Can't retrieve node at index '0' of 'Text + EditableText contains 'Camera' (ignoreCase: false)'
+There are no existing nodes for that selector.
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at com.handytools.app.ToolsBOnDeviceTest.press(ToolsBOnDeviceTest.kt:88)
+	at com.handytools.app.ToolsBOnDeviceTest.aMenuIsTranslatedFromItsOwnLanguage(ToolsBOnDeviceTest.kt:178)
+
+INSTRUMENTATION_STATUS: test=aMenuIsTranslatedFromItsOwnLanguage
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theFaceEmojiIsWhole
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: cut off: 453 of 542.5
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.theFaceEmojiIsWhole(ToolsBOnDeviceTest.kt:234)
+
+INSTRUMENTATION_STATUS: stream=
+Error in theFaceEmojiIsWhole(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: cut off: 453 of 542.5
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.theFaceEmojiIsWhole(ToolsBOnDeviceTest.kt:234)
+
+INSTRUMENTATION_STATUS: test=theFaceEmojiIsWhole
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=termsSayThePriceCanGoUp
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: What Am I Agreeing To? | What Am I Agreeing To? | Paste, screenshot or link a terms page, a privacy policy or a 'we've updated our terms' email. See what it is, what you're agreeing to and what it means for you, with the sentences it found. Next time, see only what changed. Not legal advice. | We have updated our Terms of Service. By continuing to use the service you agree to binding arbitration and waive your right to a class action. Your subscription renews automatically each month at $14.99 unless you cancel at least 24 hours before renewal. We may share your data with advertising partners. We can change prices at any time. | Paste the email or terms here |  | …or the link to the terms | Paste | Explain it | Screenshots | In plain words | Terms from a company. Here are the parts that matter most, in plain words. | What you're agreeing to | •   | Disputes go to private arbitration, not court | •   | You give up joining group lawsuits | •   | It renews and charges you automatically | •   | Keep using it and you've said yes | •   | Your information is shared with other companies | •   | A deadline to cancel | What it means for you | •   | If something goes wrong, you usually can't take them to court. A private arbitrator decides, and the decision is hard to appeal. | •   | You can't team up with other customers to sue them together. Each person has to bring their own claim. | •   | You'll keep paying until you cancel. Set a reminder before the renewal date if you might not want it. | •   | You don't have to click anything. Just using it after the change date counts as agreeing. | What you can do | •   | → Note the renewal or cancel-by date in your calendar. | Where it says so  ▾ | Share this summary | Found by Tenzy's checks on your phone. | This explains the text in everyday words. It isn't legal advice. For questions about your rights, ask a lawyer or the company.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.termsSayThePriceCanGoUp(ToolsBOnDeviceTest.kt:166)
+
+INSTRUMENTATION_STATUS: stream=
+Error in termsSayThePriceCanGoUp(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: What Am I Agreeing To? | What Am I Agreeing To? | Paste, screenshot or link a terms page, a privacy policy or a 'we've updated our terms' email. See what it is, what you're agreeing to and what it means for you, with the sentences it found. Next time, see only what changed. Not legal advice. | We have updated our Terms of Service. By continuing to use the service you agree to binding arbitration and waive your right to a class action. Your subscription renews automatically each month at $14.99 unless you cancel at least 24 hours before renewal. We may share your data with advertising partners. We can change prices at any time. | Paste the email or terms here |  | …or the link to the terms | Paste | Explain it | Screenshots | In plain words | Terms from a company. Here are the parts that matter most, in plain words. | What you're agreeing to | •   | Disputes go to private arbitration, not court | •   | You give up joining group lawsuits | •   | It renews and charges you automatically | •   | Keep using it and you've said yes | •   | Your information is shared with other companies | •   | A deadline to cancel | What it means for you | •   | If something goes wrong, you usually can't take them to court. A private arbitrator decides, and the decision is hard to appeal. | •   | You can't team up with other customers to sue them together. Each person has to bring their own claim. | •   | You'll keep paying until you cancel. Set a reminder before the renewal date if you might not want it. | •   | You don't have to click anything. Just using it after the change date counts as agreeing. | What you can do | •   | → Note the renewal or cancel-by date in your calendar. | Where it says so  ▾ | Share this summary | Found by Tenzy's checks on your phone. | This explains the text in everyday words. It isn't legal advice. For questions about your rights, ask a lawyer or the company.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.termsSayThePriceCanGoUp(ToolsBOnDeviceTest.kt:166)
+
+INSTRUMENTATION_STATUS: test=termsSayThePriceCanGoUp
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aVeryLargeTotalStandsClear
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: INVOICE
+INV-0042 23 Dec 2026
+FROM
+Oak Street Joinery
+Description
+Fitted staircase and library
+BILL TO
+A Very Large Customer
+Qty
+3
+Price
+$41,234,567.89
+Subtotal
+Tax (8.25%)
+Amount
+$123,703,703.67
+$123,703,703.67
+$10,205,555.55
+Totậ133,909,259.22
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.aVeryLargeTotalStandsClear(ToolsBOnDeviceTest.kt:249)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aVeryLargeTotalStandsClear(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: INVOICE
+INV-0042 23 Dec 2026
+FROM
+Oak Street Joinery
+Description
+Fitted staircase and library
+BILL TO
+A Very Large Customer
+Qty
+3
+Price
+$41,234,567.89
+Subtotal
+Tax (8.25%)
+Amount
+$123,703,703.67
+$123,703,703.67
+$10,205,555.55
+Totậ133,909,259.22
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.aVeryLargeTotalStandsClear(ToolsBOnDeviceTest.kt:249)
+
+INSTRUMENTATION_STATUS: test=aVeryLargeTotalStandsClear
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=someonePutInAScene
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: nothing went wrong
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.handytools.app.ToolsBOnDeviceTest.someonePutInAScene(ToolsBOnDeviceTest.kt:117)
+
+INSTRUMENTATION_STATUS: stream=
+Error in someonePutInAScene(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: nothing went wrong
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.handytools.app.ToolsBOnDeviceTest.someonePutInAScene(ToolsBOnDeviceTest.kt:117)
+
+INSTRUMENTATION_STATUS: test=someonePutInAScene
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aRecordingLeftHalfwayIsKept
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the recording is kept expected:<1> but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.ToolsBOnDeviceTest.aRecordingLeftHalfwayIsKept(ToolsBOnDeviceTest.kt:126)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aRecordingLeftHalfwayIsKept(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: the recording is kept expected:<1> but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.ToolsBOnDeviceTest.aRecordingLeftHalfwayIsKept(ToolsBOnDeviceTest.kt:126)
+
+INSTRUMENTATION_STATUS: test=aRecordingLeftHalfwayIsKept
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 600.331
-There were 3 failures:
-1) hardPhotosAreReadWhole(com.handytools.app.SeveralFilesOnDeviceTest)
-java.lang.AssertionError: a long one with a fold expected:<[GREEN GROCER 81.35 1.35]> but was:<[]>
+Time: 129.102
+There were 17 failures:
+1) aRecordingIsNotFrom1904(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: Recordings · January 1904
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.aRecordingIsNotFrom1904(ToolsBOnDeviceTest.kt:202)
+2) aScamsAnswerIsOnScreen(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: Assert failed: The component is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.handytools.app.ToolsBOnDeviceTest.aScamsAnswerIsOnScreen(ToolsBOnDeviceTest.kt:172)
+3) aThingTakenOffTheListCanComeBack(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: it's in Recently deleted
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.aThingTakenOffTheListCanComeBack(ToolsBOnDeviceTest.kt:193)
+4) aCardKeepsItsEmail(com.handytools.app.ToolsBOnDeviceTest)
+org.junit.ComparisonFailure: expected:<[priya@northwindlabs.example]> but was:<[]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.ToolsBOnDeviceTest.aCardKeepsItsEmail(ToolsBOnDeviceTest.kt:159)
+5) theComicFillsItsFrame(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: 0 of 5478
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.theComicFillsItsFrame(ToolsBOnDeviceTest.kt:226)
+6) theAccidentReportSaysWhatIsMissing(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.ToolsBOnDeviceTest.theAccidentReportSaysWhatIsMissing(ToolsBOnDeviceTest.kt:239)
+7) aRecordingIsKeptAsSoonAsItStops(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: kept before Save is tapped expected:<1> but was:<0>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.SeveralFilesOnDeviceTest.hardPhotosAreReadWhole(SeveralFilesOnDeviceTest.kt:161)
-2) fourPhotosBecomeACollage(com.handytools.app.SeveralFilesOnDeviceTest)
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.fourPhotosBecomeACollage(SeveralFilesOnDeviceTest.kt:227)
-3) fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(com.handytools.app.SeveralFilesOnDeviceTest)
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(SeveralFilesOnDeviceTest.kt:131)
+	at com.handytools.app.ToolsBOnDeviceTest.aRecordingIsKeptAsSoonAsItStops(ToolsBOnDeviceTest.kt:132)
+8) aRecordingMadeInAnotherToolIsKeptToo(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: kept as a voice note expected:<1> but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.ToolsBOnDeviceTest.aRecordingMadeInAnotherToolIsKeptToo(ToolsBOnDeviceTest.kt:137)
+9) aStickerOfAPerson(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: expected:<null> but was:<Cutting out needs a one-time download from Google that couldn't finish. Connect to the internet and try again.>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.ToolsBOnDeviceTest.aStickerOfAPerson(ToolsBOnDeviceTest.kt:98)
+10) aLongJobCanBeStopped(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: a Stop beside the progress
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.aLongJobCanBeStopped(ToolsBOnDeviceTest.kt:214)
+11) subscriptionsKeepTheirOwnPrices(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: Netflix: Subscriptions | Subscriptions | Screenshot your bank or card statement and see every subscription you pay for, what it costs a year, when it charges next, and how to cancel. Read on your phone; nothing is uploaded. | Pick other screenshots | You pay about | $185.88 | a year for 1 subscription | Spotify | $15.49 a month · $185.88 a year | How to cancel | Read from your screenshots on your phone; nothing is uploaded. Prices are what your statement shows.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.subscriptionsKeepTheirOwnPrices(ToolsBOnDeviceTest.kt:152)
+12) aMenuIsTranslatedFromItsOwnLanguage(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: Failed to inject touch input.
+Can't retrieve node at index '0' of 'Text + EditableText contains 'Camera' (ignoreCase: false)'
+There are no existing nodes for that selector.
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at com.handytools.app.ToolsBOnDeviceTest.press(ToolsBOnDeviceTest.kt:88)
+	at com.handytools.app.ToolsBOnDeviceTest.aMenuIsTranslatedFromItsOwnLanguage(ToolsBOnDeviceTest.kt:178)
+13) theFaceEmojiIsWhole(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: cut off: 453 of 542.5
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.theFaceEmojiIsWhole(ToolsBOnDeviceTest.kt:234)
+14) termsSayThePriceCanGoUp(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: What Am I Agreeing To? | What Am I Agreeing To? | Paste, screenshot or link a terms page, a privacy policy or a 'we've updated our terms' email. See what it is, what you're agreeing to and what it means for you, with the sentences it found. Next time, see only what changed. Not legal advice. | We have updated our Terms of Service. By continuing to use the service you agree to binding arbitration and waive your right to a class action. Your subscription renews automatically each month at $14.99 unless you cancel at least 24 hours before renewal. We may share your data with advertising partners. We can change prices at any time. | Paste the email or terms here |  | …or the link to the terms | Paste | Explain it | Screenshots | In plain words | Terms from a company. Here are the parts that matter most, in plain words. | What you're agreeing to | •   | Disputes go to private arbitration, not court | •   | You give up joining group lawsuits | •   | It renews and charges you automatically | •   | Keep using it and you've said yes | •   | Your information is shared with other companies | •   | A deadline to cancel | What it means for you | •   | If something goes wrong, you usually can't take them to court. A private arbitrator decides, and the decision is hard to appeal. | •   | You can't team up with other customers to sue them together. Each person has to bring their own claim. | •   | You'll keep paying until you cancel. Set a reminder before the renewal date if you might not want it. | •   | You don't have to click anything. Just using it after the change date counts as agreeing. | What you can do | •   | → Note the renewal or cancel-by date in your calendar. | Where it says so  ▾ | Share this summary | Found by Tenzy's checks on your phone. | This explains the text in everyday words. It isn't legal advice. For questions about your rights, ask a lawyer or the company.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.termsSayThePriceCanGoUp(ToolsBOnDeviceTest.kt:166)
+15) aVeryLargeTotalStandsClear(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: INVOICE
+INV-0042 23 Dec 2026
+FROM
+Oak Street Joinery
+Description
+Fitted staircase and library
+BILL TO
+A Very Large Customer
+Qty
+3
+Price
+$41,234,567.89
+Subtotal
+Tax (8.25%)
+Amount
+$123,703,703.67
+$123,703,703.67
+$10,205,555.55
+Totậ133,909,259.22
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.aVeryLargeTotalStandsClear(ToolsBOnDeviceTest.kt:249)
+16) someonePutInAScene(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: nothing went wrong
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.handytools.app.ToolsBOnDeviceTest.someonePutInAScene(ToolsBOnDeviceTest.kt:117)
+17) aRecordingLeftHalfwayIsKept(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: the recording is kept expected:<1> but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.ToolsBOnDeviceTest.aRecordingLeftHalfwayIsKept(ToolsBOnDeviceTest.kt:126)
 
 FAILURES!!!
-Tests run: 13,  Failures: 3
+Tests run: 19,  Failures: 17
 
 
 INSTRUMENTATION_CODE: -1
