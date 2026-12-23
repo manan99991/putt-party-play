@@ -325,9 +325,9 @@ fun BuilderScreen() {
                     onDuplicate = { if (BuilderLimits.canSave(mine.size, premium)) { val k = c.copy(id = java.util.UUID.randomUUID().toString(), name = c.name + " copy", schedule = null, auto = AutoRun.OFF); mine.add(k); saveAll(); note = "Duplicated as ${k.name}." } else proForSave() })
             }
             val sheetCount = SheetStore.all(ctx).size
-            if (sheetCount > 0) HCard(Modifier.fillMaxWidth(), onClick = { showSheets = true }) { Column(Modifier.padding(HandyTokens.Space12)) { Text(com.handytools.app.I18n.t("My sheets"), style = MaterialTheme.typography.titleSmall); Text(if (sheetCount == 1) "1 sheet your tools add to" else "$sheetCount sheets your tools add to", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) } }
+            if (sheetCount > 0) HCard(Modifier.fillMaxWidth(), onClick = { showSheets = true }) { Column(Modifier.padding(HandyTokens.Space12)) { Text(com.handytools.app.I18n.t("My sheets"), style = MaterialTheme.typography.titleSmall); Text(if (sheetCount == 1) com.handytools.app.I18n.t("1 sheet your tools add to") else com.handytools.app.I18n.f("%@ sheets your tools add to", sheetCount), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) } }
             val historyCount = RunHistory.all(ctx).size
-            if (historyCount > 0) HCard(Modifier.fillMaxWidth(), onClick = { showHistory = true }) { Column(Modifier.padding(HandyTokens.Space12)) { Text(com.handytools.app.I18n.t("Recent results"), style = MaterialTheme.typography.titleSmall); Text(if (historyCount == 1) "The last thing a tool made" else "The last $historyCount things your tools made", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) } }
+            if (historyCount > 0) HCard(Modifier.fillMaxWidth(), onClick = { showHistory = true }) { Column(Modifier.padding(HandyTokens.Space12)) { Text(com.handytools.app.I18n.t("Recent results"), style = MaterialTheme.typography.titleSmall); Text(if (historyCount == 1) com.handytools.app.I18n.t("The last thing a tool made") else com.handytools.app.I18n.f("The last %@ things your tools made", historyCount), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) } }
         }
         return
     }
@@ -443,7 +443,7 @@ fun BuilderScreen() {
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
             val footPad = androidx.compose.foundation.layout.PaddingValues(horizontal = HandyTokens.Space8, vertical = HandyTokens.Space12)
-            OutlinedButton({ showMine = true }, Modifier.weight(1f), contentPadding = footPad) { Text(if (mine.isEmpty()) "My tools" else "My tools · ${mine.size}", maxLines = 1, style = MaterialTheme.typography.labelLarge) }
+            OutlinedButton({ showMine = true }, Modifier.weight(1f), contentPadding = footPad) { Text(if (mine.isEmpty()) com.handytools.app.I18n.t("My tools") else com.handytools.app.I18n.t("My tools") + " · ${mine.size}", maxLines = 1, style = MaterialTheme.typography.labelLarge) }
             OutlinedButton({ showTemplates = true }, Modifier.weight(1f), contentPadding = footPad) { Text(com.handytools.app.I18n.t("Templates"), maxLines = 1, style = MaterialTheme.typography.labelLarge) }
             OutlinedButton({ showGuide = true }, Modifier.weight(1f), contentPadding = footPad) { Text(com.handytools.app.I18n.t("Guide"), maxLines = 1, style = MaterialTheme.typography.labelLarge) }
         }
@@ -507,7 +507,7 @@ private fun ToolLinkDialog(c: Chain, onDone: () -> Unit) {
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 if (code != null) Image(code.asImageBitmap(), "QR code for this tool", Modifier.fillMaxWidth())
-                Text(if (code != null) "Point another phone's camera at this, or send the link. It opens the tool in Tenzy." else "This tool is too big to fit in a QR code. Send the link instead.", style = MaterialTheme.typography.bodySmall)
+                Text(if (code != null) com.handytools.app.I18n.t("Point another phone's camera at this, or send the link. It opens the tool in Tenzy.") else com.handytools.app.I18n.t("This tool is too big to fit in a QR code. Send the link instead."), style = MaterialTheme.typography.bodySmall)
                 Text(com.handytools.app.I18n.t("The link never carries your email addresses, phone numbers, reminders or a PDF password."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             }
         },
@@ -556,7 +556,7 @@ private fun ChainRow(c: Chain, onRun: () -> Unit, onEdit: () -> Unit, onCopy: ()
             TextButton(onRun) { Text(com.handytools.app.I18n.t("Run")) }
             TextButton({ menu = true }) { Text(com.handytools.app.I18n.t("More")) }
             DropdownMenu(menu, { menu = false }) {
-                DropdownMenuItem(text = { Text(if (onDelete == null) "Edit a copy" else "Edit") }, onClick = { menu = false; onEdit() })
+                DropdownMenuItem(text = { Text(if (onDelete == null) com.handytools.app.I18n.t("Edit a copy") else com.handytools.app.I18n.t("Edit")) }, onClick = { menu = false; onEdit() })
                 if (onRename != null) DropdownMenuItem(text = { Text(com.handytools.app.I18n.t("Rename")) }, onClick = { menu = false; onRename() })
                 if (onPin != null) DropdownMenuItem(text = { Text(com.handytools.app.I18n.t("Add to Home screen")) }, onClick = { menu = false; onPin() })
                 if (onTop != null) DropdownMenuItem(text = { Text(com.handytools.app.I18n.t("Move to top")) }, onClick = { menu = false; onTop() })
@@ -591,7 +591,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
         val first = chain.steps.firstOrNull() ?: return@LaunchedEffect
         if (first.takes == Kind.VIDEO || first.takes == Kind.AUDIO || first.takes == Kind.PDF) {
             // There is no sample video, recording or PDF to try steps on, so say what each one will do instead of showing a result.
-            chain.steps.forEachIndexed { i, s -> previews[i] = ExtraSteps.unavailable(ctx, s.block)?.let { Preview.Bad("Not available on this phone. $it") } ?: Preview.Doc(s.block.blurb) }
+            chain.steps.forEachIndexed { i, s -> previews[i] = ExtraSteps.unavailable(ctx, s.block)?.let { Preview.Bad(com.handytools.app.I18n.f("Not available on this phone. %@", it)) } ?: Preview.Doc(com.handytools.app.I18n.t(s.block.blurb)) }
             return@LaunchedEffect
         }
         delay(250)
@@ -608,9 +608,9 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
             if (why != null) { previews[i] = Preview.Bad("Not available on this phone. $why"); return@LaunchedEffect }
             if (s.block in ExtraSteps.NO_PREVIEW) {
                 // These need a voice, a translator or a download, so the sample isn't run through them.
-                previews[i] = Preview.Doc(s.block.blurb)
+                previews[i] = Preview.Doc(com.handytools.app.I18n.t(s.block.blurb))
                 if (s.block.gives == Kind.TEXT) continue          // the steps below still preview, on the text as it was
-                for (j in i + 1 until chain.steps.size) previews[j] = Preview.Doc(chain.steps[j].block.blurb)
+                for (j in i + 1 until chain.steps.size) previews[j] = Preview.Doc(com.handytools.app.I18n.t(chain.steps[j].block.blurb))
                 return@LaunchedEffect
             }
             when (val r = ChainRunner.apply(s, v, dryRun = true)) {   // a preview never saves anything
@@ -626,12 +626,12 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
         if ((chain.name.isBlank() || chain.name.trim() == "My tool") && chain.steps.isNotEmpty())
             Text("No name yet. It will be saved as \u201C${ChainPlanner.autoName(chain)}\u201D.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         hint?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
-        Text(if (chain.steps.isEmpty()) "You give it a photo, text, a video, a recording or a PDF. The first step decides which." else "You give it ${chain.start.label}", style = MaterialTheme.typography.titleSmall)
+        Text(if (chain.steps.isEmpty()) com.handytools.app.I18n.t("You give it a photo, text, a video, a recording or a PDF. The first step decides which.") else com.handytools.app.I18n.f("You give it %@", com.handytools.app.I18n.t(chain.start.label)), style = MaterialTheme.typography.titleSmall)
         chain.steps.forEachIndexed { i, s ->
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
-                    Text("${i + 1}. ${s.block.title}" + if (s.block.isProStep && !premium) "   · PRO" else "", style = MaterialTheme.typography.titleSmall)
-                    Text(s.block.blurb, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    Text("${i + 1}. ${com.handytools.app.I18n.t(s.block.title)}" + if (s.block.isProStep && !premium) "   · PRO" else "", style = MaterialTheme.typography.titleSmall)
+                    Text(com.handytools.app.I18n.t(s.block.blurb), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                     StepRuleRow(s, chain.given(i)) { ns -> chain = chain.copy(steps = chain.steps.toMutableList().also { it[i] = ns }) }
                     StepSettings(s) { ns -> chain = chain.copy(steps = chain.steps.toMutableList().also { it[i] = ns }) }
                     PreviewStrip(previews.getOrNull(i))
@@ -658,22 +658,22 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
             Text(com.handytools.app.I18n.t("A photo tool also takes scans, PDF pages and QR codes. A text tool also takes a link, what you say, a contact, where you are, or the words in a PDF. A recording tool writes out what was said."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         } else {
             if (chain.steps.isEmpty()) {
-                Text("You start with ${startChoice?.label}. You only see steps that work with it.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                Text(com.handytools.app.I18n.f("You start with %@. You only see steps that work with it.", com.handytools.app.I18n.t(startChoice?.label.orEmpty())), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 TextButton({ startChoice = null }) { Text(com.handytools.app.I18n.t("Start with something else")) }
             }
             HSecondaryButton(if (chain.steps.isEmpty()) "Add the first step" else "Add a step") { addMenu = true }
             DropdownMenu(addMenu, { addMenu = false }) {
                 // Grouped by what you want to get done; only steps that fit what the tool has at this point.
                 BlockGoals.grouped(options).forEach { (goal, blocks) ->
-                    Text(goal, style = MaterialTheme.typography.labelMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = HandyTokens.Space12, vertical = HandyTokens.Space4))
+                    Text(com.handytools.app.I18n.t(goal), style = MaterialTheme.typography.labelMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = HandyTokens.Space12, vertical = HandyTokens.Space4))
                     blocks.forEach { b ->
-                        if (b.isProStep && !premium) DropdownMenuItem(text = { Text("${b.title} — Pro") }, onClick = { addMenu = false; openPaywall?.invoke() })
-                        else DropdownMenuItem(text = { Text(b.title) }, onClick = { addMenu = false; chain = chain.copy(steps = chain.steps + Step(b, defaults(b))) })
+                        if (b.isProStep && !premium) DropdownMenuItem(text = { Text(com.handytools.app.I18n.t(b.title) + " — Pro") }, onClick = { addMenu = false; openPaywall?.invoke() })
+                        else DropdownMenuItem(text = { Text(com.handytools.app.I18n.t(b.title)) }, onClick = { addMenu = false; chain = chain.copy(steps = chain.steps + Step(b, defaults(b))) })
                     }
                 }
                 if (missing.isNotEmpty()) {
                     Text(com.handytools.app.I18n.t("Not on this phone"), style = MaterialTheme.typography.labelMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = HandyTokens.Space12, vertical = HandyTokens.Space4))
-                    missing.forEach { b -> DropdownMenuItem(text = { Text(b.title) }, onClick = {}, enabled = false) }
+                    missing.forEach { b -> DropdownMenuItem(text = { Text(com.handytools.app.I18n.t(b.title)) }, onClick = {}, enabled = false) }
                 }
             }
             if (!premium) Text(com.handytools.app.I18n.t("Free tools use the basic steps. The ones marked Pro unlock with Tenzy Pro."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
@@ -683,7 +683,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
             }
         }
         chain.end?.let {
-            Text("You get ${it.label}. Then:", style = MaterialTheme.typography.titleSmall)
+            Text(com.handytools.app.I18n.f("You get %@. Then:", com.handytools.app.I18n.t(it.label)), style = MaterialTheme.typography.titleSmall)
             val fin = chain.finish ?: Finish()
             // "Open" only makes sense when the tool ends with text (a link).
             Finish.KINDS.filter { k -> k != "open" || it == Kind.TEXT }.chunked(2).forEach { pair ->
@@ -696,7 +696,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
             }
             if (fin.kind == "mail" || fin.kind == "message") {
                 OutlinedTextField(fin.to, { v -> chain = chain.copy(finish = fin.copy(to = v)) }, Modifier.fillMaxWidth(), singleLine = true,
-                    label = { Text(if (fin.kind == "mail") "Email address (optional)" else "Phone number (optional)") })
+                    label = { Text(if (fin.kind == "mail") com.handytools.app.I18n.t("Email address (optional)") else com.handytools.app.I18n.t("Phone number (optional)")) })
             }
             if (it != Kind.TEXT) {
                 OutlinedTextField(chain.fileName, { v -> chain = chain.copy(fileName = v) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(com.handytools.app.I18n.t("File name (optional), e.g. Signed form {date}")) })
@@ -800,7 +800,7 @@ private fun StepSettings(s: Step, onChange: (Step) -> Unit) {
             val n = s.settings["sentences"]?.toIntOrNull() ?: 3
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 TextButton({ set("sentences", (n - 1).coerceAtLeast(1).toString()) }) { Text(com.handytools.app.I18n.t("−")) }
-                Text("$n sentences", style = MaterialTheme.typography.bodyMedium)
+                Text(com.handytools.app.I18n.f("%@ sentences", n), style = MaterialTheme.typography.bodyMedium)
                 TextButton({ set("sentences", (n + 1).coerceAtMost(8).toString()) }) { Text(com.handytools.app.I18n.t("+")) }
             }
             Row {
@@ -1250,7 +1250,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
             ToolHeader(chain.name, "A Pro tool")
             val pro = chain.proSteps.joinToString(", ") { it.title }
-            Text("This tool uses ${if (chain.proSteps.size == 1) "a Pro step" else "Pro steps"} ($pro). Go Pro to run it — plus every Pro step, all the built-in tools, and no daily limits.",
+            Text(com.handytools.app.I18n.f("This tool uses Pro steps: %@. Go Pro to run it, with every other Pro step, all the built-in tools and no daily limits.", pro),
                 style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
             HPrimaryButton("Go Pro") { openPaywall?.invoke() }
             HSecondaryButton("Back") { onDone() }
@@ -1272,7 +1272,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             Text(com.handytools.app.I18n.t("Pick one recording or several. They never leave this phone."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         } else if (chain.start == Kind.PDF) {
             HPrimaryButton("Choose PDFs", enabled = !busy) { pdfFiles.launch(arrayOf("application/pdf")) }
-            Text(if (chain.combine) "Pick the PDFs to join. They go into one PDF in the order the phone lists them." else "Pick one, or several at once. Each one gets the same steps.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Text(if (chain.combine) com.handytools.app.I18n.t("Pick the PDFs to join. They go into one PDF in the order the phone lists them.") else com.handytools.app.I18n.t("Pick one, or several at once. Each one gets the same steps."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         } else if (chain.start == Kind.TEXT) {
             com.handytools.app.ui.ChipRow {
                 TextButton({
@@ -1359,7 +1359,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                         }
                     }
                 } else if (looks.isNotEmpty() && from != null && chain.steps.size == 1) {
-                    Text(if (last?.block == Block.EMOJI_FACES) "Try another emoji" else "Try another look", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    Text(if (last?.block == Block.EMOJI_FACES) com.handytools.app.I18n.t("Try another emoji") else com.handytools.app.I18n.t("Try another look"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                     ChoiceChips(looks, look) { id ->
                         if (restyling || id == look || last == null) return@ChoiceChips
                         restyling = true
@@ -1474,7 +1474,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             if (remaking) {
                 var secs by remember { mutableStateOf(0L) }
                 LaunchedEffect(remakeStart) { while (true) { secs = (System.currentTimeMillis() - remakeStart) / 1000; kotlinx.coroutines.delay(1000) } }
-                Text("Making it… $secs s", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                Text(com.handytools.app.I18n.f("Making it… %@ s", secs), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             }
         }
         // The tool's own ending: open email, messages or WhatsApp already filled in. If that app isn't on this phone,

@@ -168,7 +168,7 @@ fun GifMakerScreen() {
             Image(bmp.asImageBitmap(), contentDescription = "First frame", modifier = Modifier.fillMaxWidth().heightIn(max = 300.dp))
             gif?.let { f ->
                 val kb = (f.length() / 1024)
-                Text("GIF ready · ${kb} KB", color = Handy.palette.textSecondary, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
+                Text(com.handytools.app.I18n.f("GIF ready · %@ KB", kb), color = Handy.palette.textSecondary, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
                 Spacer(Modifier.size(10.dp))
                 HSecondaryButton("Share GIF", modifier = Modifier.fillMaxWidth()) { Share.file(ctx, f, "image/gif"); HandyHaptics.light(ctx) }
             }

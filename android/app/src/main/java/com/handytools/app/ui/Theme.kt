@@ -403,7 +403,7 @@ fun HPrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean
         onClick = onClick, enabled = enabled, interactionSource = src,
         modifier = modifier.fillMaxWidth().heightIn(min = HandyTokens.PrimaryButtonHeight).scale(if (pressed) 0.98f else 1f)
             .then(if (isAurora() && enabled) Modifier.shadow(12.dp, CircleShape, ambientColor = HandyColors.Accent, spotColor = HandyColors.Accent) else Modifier)
-            .semantics { contentDescription = text },
+            .semantics { contentDescription = com.handytools.app.I18n.t(text) },
         colors = ButtonDefaults.buttonColors(
             containerColor = if (pressed) HandyColors.AccentPressed else HandyColors.Accent, contentColor = HandyColors.OnAccent,
             disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant, disabledContentColor = Handy.palette.textSecondary
@@ -419,7 +419,7 @@ fun HPrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean
 fun HSecondaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick, enabled = enabled,
-        modifier = modifier.fillMaxWidth().heightIn(min = HandyTokens.PrimaryButtonHeight).semantics { contentDescription = text },
+        modifier = modifier.fillMaxWidth().heightIn(min = HandyTokens.PrimaryButtonHeight).semantics { contentDescription = com.handytools.app.I18n.t(text) },
         // Aurora: an outlined pill lit violet-to-blue on glass, like "Shrink another" in the concepts.
         border = if (isAurora()) BorderStroke(1.5.dp, Brush.horizontalGradient(listOf(Look.Violet, Look.Blue, Look.Violet.copy(alpha = 0.7f)))) else BorderStroke(1.5.dp, Handy.palette.border),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface,
@@ -431,13 +431,13 @@ fun HSecondaryButton(text: String, modifier: Modifier = Modifier, enabled: Boole
 /** Text: no chrome, accent label, 44dp. */
 @Composable
 fun HTextButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    TextButton(onClick = onClick, modifier = modifier.heightIn(min = 44.dp).semantics { contentDescription = text }) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelLarge, color = HandyColors.Accent) }
+    TextButton(onClick = onClick, modifier = modifier.heightIn(min = 44.dp).semantics { contentDescription = com.handytools.app.I18n.t(text) }) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelLarge, color = HandyColors.Accent) }
 }
 
 /** Compact primary used inside cards (40dp). */
 @Composable
 fun HCompactButton(text: String, onClick: () -> Unit) {
-    Button(onClick = onClick, modifier = Modifier.heightIn(min = HandyTokens.CompactButtonHeight).semantics { contentDescription = text },
+    Button(onClick = onClick, modifier = Modifier.heightIn(min = HandyTokens.CompactButtonHeight).semantics { contentDescription = com.handytools.app.I18n.t(text) },
         contentPadding = ButtonDefaults.ButtonWithIconContentPadding) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp)) }
 }
 
@@ -609,7 +609,7 @@ fun HChip(text: String, selected: Boolean, leading: ImageVector? = null, onClick
         // state in the accessibility tree (a child-level contentDescription wasn't surfacing, so screen
         // readers — and the QA a11y check — saw an unlabeled checkable control). The icon is decorative,
         // so the label still fully describes the chip.
-        shape = CircleShape, modifier = Modifier.heightIn(min = HandyTokens.ChipHeight).clearAndSetSemantics { contentDescription = if (selected) "$text, selected" else text },
+        shape = CircleShape, modifier = Modifier.heightIn(min = HandyTokens.ChipHeight).clearAndSetSemantics { contentDescription = com.handytools.app.I18n.t(text).let { if (selected) "$it, " + com.handytools.app.I18n.t("selected") else it } },
         // Aurora: the picked choice is a lime pill (the concepts' "Under 2 MB").
         colors = FilterChipDefaults.filterChipColors(
             selectedContainerColor = if (isAurora()) HandyColors.Accent else Handy.palette.accentSoft,

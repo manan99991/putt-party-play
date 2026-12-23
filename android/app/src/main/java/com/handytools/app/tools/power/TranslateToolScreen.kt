@@ -151,7 +151,7 @@ fun TranslateToolScreen() {
     }
 
     fun hasRoom() = Usage.hasRoom(ctx, QUOTA, Limits.FREE_TRANSLATE_PER_DAY)
-    val quotaLine = "You've used today's ${Limits.FREE_TRANSLATE_PER_DAY} free translations. Go Pro for unlimited."
+    val quotaLine = com.handytools.app.I18n.f("You've used today's %@ free translations. Go Pro for unlimited.", Limits.FREE_TRANSLATE_PER_DAY)
 
     fun speak(text: String, code: String) {
         val engine = tts.value ?: return
@@ -347,7 +347,7 @@ fun TranslateToolScreen() {
         Spacer(Modifier.height(HandyTokens.Space12))
         if (downloading) {
             LinearProgressIndicator(Modifier.fillMaxWidth().clip(RoundedCornerShape(50)))
-            Text("Downloading the $packName pack (one-time, about 30 MB) — after this it works offline.",
+            Text(com.handytools.app.I18n.f("Downloading the %@ pack (one-time, about 30 MB) — after this it works offline.", packName),
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp, bottom = 10.dp))
         }
 
@@ -385,9 +385,9 @@ fun TranslateToolScreen() {
                 HCard(Modifier.fillMaxWidth()) {
                     Row(Modifier.padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text("$packName pack", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                            Text(com.handytools.app.I18n.f("%@ pack", packName), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                             Text(
-                                when (packReady) { true -> "Ready — translates offline"; false -> "Not on this phone yet — downloads on first use"; null -> "Checking…" },
+                                when (packReady) { true -> com.handytools.app.I18n.t("Ready — translates offline"); false -> com.handytools.app.I18n.t("Not on this phone yet — downloads on first use"); null -> com.handytools.app.I18n.t("Checking…") },
                                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary
                             )
                         }

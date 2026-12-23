@@ -403,7 +403,7 @@ internal fun DocScanPanel(st: DocScanState) {
             }
         }
     }
-    if (!hasRoom) Text("You've used today's ${Limits.FREE_SCAN_PAGES} free exports. Go Pro for unlimited.",
+    if (!hasRoom) Text(com.handytools.app.I18n.f("You've used today's %@ free exports. Go Pro for unlimited.", Limits.FREE_SCAN_PAGES),
         style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))
     st.status?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 10.dp)) }
 
@@ -502,7 +502,7 @@ internal fun DocSignPanel(st: DocSignState) {
     if (page == null) {
         PreviewBox(minHeight = 200.dp) {
             Text(
-                if (st.loading) "Opening…" else "Pick a PDF or a photo of a form, then sign and fill it right here.",
+                if (st.loading) com.handytools.app.I18n.t("Opening…") else com.handytools.app.I18n.t("Pick a PDF or a photo of a form, then sign and fill it right here."),
                 color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(24.dp)
             )
         }
@@ -569,7 +569,7 @@ internal fun DocSignPanel(st: DocSignState) {
 
     Spacer(Modifier.height(10.dp))
     if (page == null) {
-        HPrimaryButton(if (st.loading) "Opening…" else "Choose a PDF or photo", enabled = !st.loading) { picker.launch(arrayOf("application/pdf", "image/*")) }
+        HPrimaryButton(if (st.loading) com.handytools.app.I18n.t("Opening…") else "Choose a PDF or photo", enabled = !st.loading) { picker.launch(arrayOf("application/pdf", "image/*")) }
     } else {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             HSecondaryButton("Change file", Modifier.weight(1f)) { picker.launch(arrayOf("application/pdf", "image/*")) }
@@ -580,7 +580,7 @@ internal fun DocSignPanel(st: DocSignState) {
     }
     st.pending?.let {
         Text(
-            if (it.isSignature) "Now tap the page where the signature goes." else "Now tap the page where “${it.text}” goes.",
+            if (it.isSignature) com.handytools.app.I18n.t("Now tap the page where the signature goes.") else com.handytools.app.I18n.f("Now tap the page where “%@” goes.", it.text),
             color = HandyColors.Accent, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp)
         )
     }
@@ -667,7 +667,7 @@ internal fun DocSignPanel(st: DocSignState) {
             } else st.status = "Couldn't save the PDF. Please try again."
         }
     }
-    if (!hasRoom) Text("You've used today's ${Limits.FREE_SIGN_PER_DAY} free signed exports. Go Pro for unlimited.",
+    if (!hasRoom) Text(com.handytools.app.I18n.f("You've used today's %@ free signed exports. Go Pro for unlimited.", Limits.FREE_SIGN_PER_DAY),
         style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))
     st.status?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 10.dp)) }
     NoteText(com.handytools.app.I18n.t("The signed copy is flattened on the phone and never uploaded. Tap a placed item and drag to move it."))

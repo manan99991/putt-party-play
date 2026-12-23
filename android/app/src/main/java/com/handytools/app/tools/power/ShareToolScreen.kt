@@ -250,8 +250,8 @@ private fun ShareSendPanel(st: ShareSendState) {
             Spacer(Modifier.height(6.dp))
             Text(
                 when (st.phase) {
-                    1 -> "Waiting for the other device…"
-                    2 -> "Other device connected — tap Download there"
+                    1 -> com.handytools.app.I18n.t("Waiting for the other device…")
+                    2 -> com.handytools.app.I18n.t("Other device connected — tap Download there")
                     3 -> if (st.size > 0) "Sending… ${(frac * 100).toInt()}% · ${LocalFileServer.prettySize(st.sent)} of ${LocalFileServer.prettySize(st.size)}" else "Sending… ${LocalFileServer.prettySize(st.sent)}"
                     4 -> "✓ Delivered"
                     else -> ""
@@ -387,7 +387,7 @@ private fun ShareScanPanel(st: ShareScanState) {
     } else {
         PreviewBox(minHeight = 150.dp) {
             Text(
-                if (st.busy) "Reading…" else st.decoded?.let { "Scanned. Scan again or pick an image." } ?: "Scan any QR or barcode.",
+                if (st.busy) com.handytools.app.I18n.t("Reading…") else st.decoded?.let { com.handytools.app.I18n.t("Scanned. Scan again or pick an image.") } ?: com.handytools.app.I18n.t("Scan any QR or barcode."),
                 color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(24.dp)
             )
         }
@@ -438,7 +438,7 @@ private fun ShareScanResult(d: QrDecoded) {
                     }
                     Pill("🛡 Safety check: ${report.verdict.label}", tint)
                     val why = report.links.flatMap { it.issues }.firstOrNull() ?: report.findings.firstOrNull()?.detail
-                    Text(why ?: "No look-alike domain, shortener or login bait spotted. Still only open links you expected.",
+                    Text(why ?: com.handytools.app.I18n.t("No look-alike domain, shortener or login bait spotted. Still only open links you expected."),
                         style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(bottom = 10.dp))
                     val safe = report.verdict == ScamAnalyzer.Verdict.LOW_RISK
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -591,8 +591,8 @@ private fun ShareWifiPanel(st: ShareWifiState, onShareQr: (String) -> Unit) {
                 Column(Modifier.padding(14.dp)) {
                     Text(com.handytools.app.I18n.t("Network name hidden"), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        if (locGranted) "Android also needs Location switched on to show the Wi-Fi name. Everything else above is live."
-                        else "Android only shows the Wi-Fi name to apps with location access. Tenzy never stores or sends your location.",
+                        if (locGranted) com.handytools.app.I18n.t("Android also needs Location switched on to show the Wi-Fi name. Everything else above is live.")
+                        else com.handytools.app.I18n.t("Android only shows the Wi-Fi name to apps with location access. Tenzy never stores or sends your location."),
                         style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 4.dp, bottom = 10.dp)
                     )
                     if (locGranted) HCompactButton("Open location settings") {

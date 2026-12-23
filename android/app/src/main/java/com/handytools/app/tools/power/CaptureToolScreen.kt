@@ -153,7 +153,7 @@ fun ColumnScope.CapturePanel() {
         bitmap = bmp; reset(); busy = true
         if (!Usage.hasRoom(ctx, "ocr", Limits.FREE_OCR_PER_DAY)) {
             busy = false; noText = true
-            quotaNote = "You've used today's ${Limits.FREE_OCR_PER_DAY} free scans — Go Pro for unlimited. The photo still saves as PDF and shares below."
+            quotaNote = com.handytools.app.I18n.f("You've used today's %@ free scans — Go Pro for unlimited. The photo still saves as PDF and shares below.", Limits.FREE_OCR_PER_DAY)
             return
         }
         scope.launch {
@@ -464,7 +464,7 @@ private fun InlineTranslate(text: String) {
     com.handytools.app.ui.ChipRow {
         TRANSLATE_LANGS.forEach { (code, nm) -> HChip(nm, other == code) { other = code; output = "" } }
     }
-    if (overQuota) Text("You've used today's ${Limits.FREE_TRANSLATE_PER_DAY} free translations. Go Pro for unlimited — or copy the text into any translator.",
+    if (overQuota) Text(com.handytools.app.I18n.f("You've used today's %@ free translations. Go Pro for unlimited — or copy the text into any translator.", Limits.FREE_TRANSLATE_PER_DAY),
         style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = HandyTokens.Space8))
     Spacer(Modifier.height(HandyTokens.Space8))
     HPrimaryButton(if (working) "Translating…" else "Translate", enabled = !working && !overQuota) {

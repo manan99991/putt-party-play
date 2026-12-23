@@ -132,7 +132,7 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
                     Spacer(Modifier.height(12.dp))
                     HCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(14.dp)) {
-                            Text("${o.copied} added", style = MaterialTheme.typography.titleMedium)
+                            Text(com.handytools.app.I18n.f("%@ added", o.copied), style = MaterialTheme.typography.titleMedium)
                             if (o.alreadyThere > 0) NoteText("${o.alreadyThere} already there, so skipped")
                             if (o.failed > 0) NoteText("${o.failed} couldn't be added. They were left where they are.")
                             if (o.kept > 0) NoteText(com.handytools.app.I18n.fmt("%d stayed where they were: they hold something the other account doesn't.", o.kept))
@@ -147,8 +147,8 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
 
     if (confirm) AlertDialog(
         onDismissRequest = { confirm = false },
-        title = { Text("Move ${fromAcc?.count ?: 0} contacts?") },
-        text = { Text("They're copied into ${toAcc?.title ?: "the new account"} first, then removed from ${fromAcc?.title ?: "the old one"}. Contacts have no Trash, so removing can't be undone. A backup file is saved first.") },
+        title = { Text(com.handytools.app.I18n.f("Move %@ contacts?", fromAcc?.count ?: 0)) },
+        text = { Text(com.handytools.app.I18n.f("They're copied into %@ first, then removed from %@. Contacts have no Trash, so removing can't be undone. A backup file is saved first.", toAcc?.title ?: com.handytools.app.I18n.t("the new account"), fromAcc?.title ?: com.handytools.app.I18n.t("the old one"))) },
         confirmButton = { TextButton(onClick = { confirm = false; run() }) { Text(com.handytools.app.I18n.t("Move")) } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text(com.handytools.app.I18n.t("Cancel")) } }
     )
@@ -160,7 +160,7 @@ private fun AccountRow(a: ContactAccount, selected: Boolean, onClick: () -> Unit
         RadioButton(selected = selected, onClick = onClick)
         Column(Modifier.padding(start = 4.dp)) {
             Text(a.name?.takeIf { it.isNotBlank() } ?: a.kind, style = MaterialTheme.typography.titleSmall)
-            Text("${a.count} contacts · ${a.kind}", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Text(com.handytools.app.I18n.f("%@ contacts · %@", a.count, a.kind), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
     }
 }

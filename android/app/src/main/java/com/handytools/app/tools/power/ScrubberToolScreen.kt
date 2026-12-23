@@ -305,7 +305,7 @@ fun ScrubberToolScreen() {
             }
             Spacer(Modifier.height(HandyTokens.Space8))
             Text(
-                "Hiding ${rectsFor(shot).size} area${if (rectsFor(shot).size == 1) "" else "s"} · tap one to show it.",
+                if (rectsFor(shot).size == 1) com.handytools.app.I18n.t("Hiding 1 area. Tap it to show it.") else com.handytools.app.I18n.f("Hiding %@ areas. Tap one to show it.", rectsFor(shot).size),
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary,
             )
             Spacer(Modifier.height(HandyTokens.Space8))

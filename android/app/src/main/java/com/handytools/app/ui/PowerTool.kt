@@ -172,7 +172,7 @@ fun PowerToolPage(
                 // What the tool does — full text, never chopped.
                 if (tool.about.isNotEmpty()) {
                     Text(
-                        tool.about, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,
+                        com.handytools.app.I18n.t(tool.about), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,
                         modifier = Modifier.padding(horizontal = HandyTokens.Gutter).padding(top = 2.dp, bottom = 12.dp)
                     )
                 }
