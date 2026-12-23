@@ -13,10 +13,8 @@ import com.handytools.app.tools.untangle.ThinkKind
  * iPhone has three engines, best first: Apple's Private Cloud Compute model, Apple's on-device model, and a
  * built-in reader that needs no model. Android has no on-device language model that every phone can run, so it
  * ships the built-in reader — pure, deterministic and unit-tested — which gives a real, specific answer for the
- * kinds a reader can handle (worry, decision, to-dos, how a message comes across, places near you). Kinds that
- * truly need a language model to write new prose (a plain-English explanation, a reworded message, a brand-new
- * plan, a recipe, a time estimate) say so plainly rather than faking one — the same fallback the iPhone shows on
- * a phone without Apple Intelligence. This is the closest real alternative, never a dead end.
+ * kinds a reader can handle (worry, decision, to-dos, how a message comes across, places near you), and a general starting plan for a trip,
+ * a party, a dispute, getting ready or a message ([ThinkStarts]). A fact to look up opens the web search with the words filled in.
  */
 object ThinkBrain {
 
@@ -79,6 +77,7 @@ object ThinkBrain {
         val options: List<Option> = emptyList(),
         val places: List<String>? = null,
         val needsModel: Boolean = false,
+        /** What to search the web for, when the answer is a fact to look up. */ val web: String? = null,
     )
 
     /** The option the weights favour, and by how much — null when they tie. Twin of iOS `lean`. */
@@ -395,18 +394,7 @@ object ThinkBrain {
                     places = qs
                 )
             }
-            Kind.QUESTION, Kind.MESSAGE, Kind.PREP, Kind.IDEA, Kind.RECIPE, Kind.ESTIMATE -> {
-                val head = text.take(160)
-                Answer(
-                    kind = k,
-                    understood = "You asked: \u201C$head${if (text.length > 160) "…" else ""}\u201D",
-                    headline = "This one needs an AI model",
-                    sections = listOf(Section("Why", listOf(
-                        "Explaining, rewording and planning something new need a language model to write fresh prose. Tenzy answers worries, decisions, to-do lists, how a message comes across and places near you right here on your phone — this kind arrives on Android when an on-device model lands."))),
-                    recommendation = "For now, try rephrasing it as a decision (\"should I…\"), a worry, or a to-do list, and Tenzy will answer it on your phone.",
-                    needsModel = true
-                )
-            }
+            Kind.QUESTION, Kind.MESSAGE, Kind.PREP, Kind.IDEA, Kind.RECIPE, Kind.ESTIMATE -> ThinkStarts.answer(text, k)
         }
     }
 

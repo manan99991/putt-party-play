@@ -180,10 +180,10 @@ private fun AnswerView(
     // Headline card.
     HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
-            Text(a.headline, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(I18n.t(a.headline), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             if (a.understood.isNotEmpty()) {
                 Spacer(Modifier.size(4.dp))
-                Text(a.understood, color = secondary)
+                Text(I18n.t(a.understood), color = secondary)
             }
             if (a.support == null) a.tone?.let { t ->
                 Spacer(Modifier.size(6.dp))
@@ -224,12 +224,12 @@ private fun AnswerView(
     for (s in a.sections) {
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
-                Text(s.title, fontWeight = FontWeight.Bold)
+                Text(I18n.t(s.title), fontWeight = FontWeight.Bold)
                 for (b in s.bullets) {
                     Spacer(Modifier.size(6.dp))
                     Row {
                         Text("•  ", color = accent)
-                        Text(b)
+                        Text(I18n.t(b))
                     }
                 }
             }
@@ -256,6 +256,11 @@ private fun AnswerView(
         Spacer(Modifier.size(12.dp))
     }
 
+    a.web?.let { q ->
+        com.handytools.app.ui.HPrimaryButton(I18n.t("Search the web"), Modifier.fillMaxWidth().testTag("think-web")) { open(ctx, "https://www.google.com/search?q=" + Uri.encode(q)) }
+        Spacer(Modifier.size(12.dp))
+    }
+
     // Decision board — tap a reason to make it matter more or less, add your own; the lean updates.
     if (board.isNotEmpty()) {
         DecisionBoard(ctx, board, accent, onWeigh, onAdd)
@@ -270,7 +275,7 @@ private fun AnswerView(
                     Spacer(Modifier.size(8.dp))
                     Row(verticalAlignment = Alignment.Top) {
                         Text("${i + 1}", color = accent, fontWeight = FontWeight.Bold, modifier = Modifier.padding(end = 10.dp))
-                        Column(Modifier.weight(1f)) { Text(s.text) }
+                        Column(Modifier.weight(1f)) { Text(I18n.t(s.text)) }
                         s.minutes?.let { Text("$it ${I18n.t("min")}", style = MaterialTheme.typography.bodySmall, color = secondary) }
                     }
                     broken[s.text]?.let { smalls ->
@@ -319,7 +324,7 @@ private fun RecommendationCard(a: ThinkBrain.Answer, accent: Color) {
         Column(Modifier.padding(16.dp)) {
             Text(I18n.t("What I'd do"), fontWeight = FontWeight.Bold, color = accent)
             Spacer(Modifier.size(4.dp))
-            Text(a.recommendation)
+            Text(I18n.t(a.recommendation))
         }
     }
     Spacer(Modifier.size(12.dp))

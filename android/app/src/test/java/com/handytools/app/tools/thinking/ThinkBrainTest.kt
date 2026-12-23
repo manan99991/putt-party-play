@@ -78,8 +78,22 @@ class ThinkBrainTest {
         val a = ThinkBrain.builtIn("explain how compound interest works")
         assertEquals(ThinkBrain.Kind.QUESTION, a.kind)
         assertTrue(a.needsModel)
-        assertTrue("doesn't dead-end — tells them what it can answer", a.recommendation.isNotEmpty())
+        assertTrue("doesn't dead-end", a.recommendation.isNotEmpty()); assertEquals("explain how compound interest works", a.web)
     }
+
+    /** 23 Dec: these three ended in "needs an AI model" and nothing else. Every one now gets steps to start with. */
+    @Test fun aTripAPartyAndADisputeGetAPlan() {
+        val trip = ThinkBrain.builtIn("Plan a 3 day trip to Boston with two kids")
+        assertEquals("You're planning 3 days in Boston with children.", trip.understood); assertFalse(trip.needsModel)
+        assertEquals(4, trip.sections[0].bullets.size); assertTrue(trip.sections[0].bullets[2].startsWith("Day 3")); assertTrue(trip.steps.size >= 3)
+        val party = ThinkBrain.builtIn("plan a birthday party"); assertTrue(party.steps.isNotEmpty() && party.sections.size == 3)
+        val home = ThinkBrain.builtIn("my landlord won't fix the heating, what do I do")
+        assertTrue(home.understood, home.rewrite.contains("[address]")); assertTrue(home.steps.isNotEmpty())
+        for (q in listOf("what should I do about my noisy neighbour", "getting ready for a job interview", "write a message to my boss that I'm ill today", "what can I cook with eggs and rice", "how long will it take to paint a room",
+            "I have an idea for a dog walking app", "shop won't refund my broken kettle", "my son is being bullied at school what can I do", "plan a weekend in Rome", "plan my vacation"))
+            ThinkBrain.builtIn(q).let { a -> assertFalse(q, a.needsModel); assertTrue(q, a.sections.isNotEmpty() && a.recommendation.isNotEmpty()) }
+    }
+    @Test fun daysInATrip() { assertEquals(3, ThinkStarts.days("2 nights in Paris")); assertEquals(2, ThinkStarts.days("a weekend away")); assertEquals(3, ThinkStarts.days("three-day trip")); assertEquals(null, ThinkStarts.days("a trip")) }
 
     @Test fun breakingDownAStep() {
         val small = ThinkBrain.breakDown(ThinkBrain.Step("Clean the kitchen", 30), ThinkBrain.Detail.TINY)

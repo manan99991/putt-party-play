@@ -75,12 +75,17 @@ class CleanerKeepsOneOnDeviceTest {
         val a = picture(1); val b = picture(2)
         repeat(3) { add("a$it.jpg", a) }; repeat(2) { add("b$it.jpg", b) }; add("c.jpg", picture(3))
         assertEquals(mapOf('a' to 3, 'b' to 2, 'c' to 1), left())
+        // The gallery writes a new picture's size down a moment after it is saved.
+        val until = System.currentTimeMillis() + 20_000
+        while (sizes().let { s -> s.size != 6 || s.any { it <= 0 } || s.toSet().size > 3 } && System.currentTimeMillis() < until) Thread.sleep(300)
+        assertEquals("sizes " + sizes(), 3, sizes().toSet().size)
     }
+    private fun sizes(): List<Long> = added.mapNotNull { u -> ctx.contentResolver.query(u, arrayOf(MediaStore.MediaColumns.SIZE), null, null, null)?.use { if (it.moveToFirst()) it.getLong(0) else null } }
     @After fun clear() { runCatching { open?.close() }; added.forEach { runCatching { ctx.contentResolver.delete(it, null, null) } } }
 
-    private fun says(t: String) = rule.onAllNodesWithText(t, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    private fun says(t: String) = rule.onAllNodesWithText(t, substring = true, ignoreCase = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun until(ms: Long = 60_000, what: () -> Boolean) = rule.waitUntil(ms) { runCatching(what).getOrDefault(false) }
-    private fun tap(t: String) { until { says(t) }; rule.onAllNodesWithText(t, substring = true, useUnmergedTree = true).onFirst().let { n -> runCatching { n.performScrollTo() }; n.performClick() }; rule.waitForIdle() }
+    private fun tap(t: String) { until { says(t) }; rule.onAllNodesWithText(t, substring = true, ignoreCase = true, useUnmergedTree = true).onFirst().let { n -> runCatching { n.performScrollTo() }; n.performClick() }; rule.waitForIdle() }
     private fun allow() { val b = device.wait(Until.findObject(By.text("Allow")), 15_000); assertTrue("Android asks", b != null); Shots.save("cleaner-android-asks"); b.click(); device.waitForIdle() }
     private fun review() {
         open = ActivityScenario.launch<MainActivity>(android.content.Intent(ctx, MainActivity::class.java).putExtra("route", "cleanup"))
