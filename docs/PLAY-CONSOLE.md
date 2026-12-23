@@ -81,7 +81,7 @@ Core purpose: broad access is needed. For both photos and videos:
 
 > Clean Up, Free up gigabytes, Shrink and Storage compare the whole library to find duplicates and the largest files, and
 > show how much space each takes. Search My Photos finds a photo by the words or things in it. Autoruns the person switches on
-> find today's receipts, papers and cards. The photo picker can't do this, because the person doesn't know which files are
+> find new receipts, papers and cards. The photo picker can't do this, because the person doesn't know which files are
 > duplicates or largest until the whole library has been looked at. Tools that work on chosen pictures use the picker. Nothing
 > is uploaded.
 

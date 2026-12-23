@@ -51,7 +51,7 @@ enum class NotYet(val title: String, val line: String) {
         private val sleep = listOf(
             r("^\\W*(sleep|sleeping|insomnia|snoring|snore)\\W*$"),
             r("\\bsleep(ing)? (sounds?|timer|noises?|music|tracker|tracking|recorder|better|log)\\b"),
-            r("\\b(white|pink|brown) noise\\b"), r("\\bsnor(e|es|ing)\\b"), r("\\bnight recorder\\b"),
+            r("\\b(white|pink|brown) noise\\b"), r("\\bsnor(e|es|ing)\\b"), r("\\bnight.recorder\\b"),
             r("\\b(fall|falling|get|getting|help me|help|sound|sounds|music|noise) (?:[\\w'’]+ ){0,3}?(asleep|to sleep|sleep)\\b"),
             r("\\b(track|record|monitor) (?:[\\w'’]+ ){0,3}?(sleep|sleeping|asleep)\\b"),
             r("\\b(relaxing|calming|rain|ocean|wave|fan) (sounds?|noises?)\\b"),

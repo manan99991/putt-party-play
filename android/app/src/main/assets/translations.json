@@ -5129,7 +5129,6 @@
  "See clearer": {"de": "Klarer sehen", "es": "Ver más claro", "fr": "Mieux voir", "hi": "साफ़ देखें", "it": "Vedi meglio", "ja": "見やすく", "pt": "Ver melhor", "zh": "看得更清"},
  "Simulate": {"de": "Simulieren", "es": "Simular", "fr": "Simuler", "hi": "सिम्युलेट करें", "it": "Simula", "ja": "シミュレート", "pt": "Simular", "zh": "模拟"},
  "Sample a colour": {"de": "Farbe aufnehmen", "es": "Tomar un color", "fr": "Prélever une couleur", "hi": "रंग चुनें", "it": "Preleva un colore", "ja": "色を拾う", "pt": "Capturar uma cor", "zh": "取色"},
- "Which type?": {"de": "Welcher Typ?", "es": "¿Qué tipo?", "fr": "Quel type ?", "hi": "कौन-सा प्रकार?", "it": "Quale tipo?", "ja": "どのタイプ？", "pt": "Que tipo?", "zh": "哪种类型？"},
  "Pick a photo to begin.": {"de": "Wähle ein Foto zum Start.", "es": "Elige una foto para empezar.", "fr": "Choisissez une photo pour commencer.", "hi": "शुरू करने के लिए एक फ़ोटो चुनें।", "it": "Scegli una foto per iniziare.", "ja": "写真を選んで開始。", "pt": "Escolhe uma foto para começar.", "zh": "选择一张照片开始。"},
  "Showing: original": {"de": "Anzeige: Original", "es": "Mostrando: original", "fr": "Affichage : original", "hi": "दिखा रहे हैं: मूल", "it": "Mostra: originale", "ja": "表示：元の画像", "pt": "A mostrar: original", "zh": "显示：原图"},
  "Showing: corrected": {"de": "Anzeige: korrigiert", "es": "Mostrando: corregido", "fr": "Affichage : corrigé", "hi": "दिखा रहे हैं: सुधारा हुआ", "it": "Mostra: corretto", "ja": "表示：補正後", "pt": "A mostrar: corrigido", "zh": "显示：校正后"},
