@@ -96,7 +96,7 @@ fun PdfSearchableScreen() {
                         src = f; count = n; name = PdfCore.name(ctx, uri); note = null
                     }
                 }
-                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.padding(top = 8.dp)) }
                 ExampleCard("A scan that used to be just a picture — now Find and copy work on its words.") {
                     Column {
                         Text("Invoice 2041 · Total due $412.50", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
@@ -110,7 +110,7 @@ fun PdfSearchableScreen() {
                 Text("$count " + I18n.t(if (count == 1) "page" else "pages"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 if (already) Text(I18n.t("This PDF already has searchable text. Pages that have words are left as they are; only picture pages are read."),
                     fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp))
-                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger) }
                 Spacer(Modifier.height(12.dp))
                 if (working) WorkProgress(I18n.f("Reading page %@ of %@…", minOf(count, done + 1), count), done, count, started)
                 HPrimaryButton(if (working) "Working…" else "Make it searchable", enabled = !working, modifier = Modifier.testTag("search-go")) {

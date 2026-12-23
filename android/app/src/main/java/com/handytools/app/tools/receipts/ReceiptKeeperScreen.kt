@@ -79,7 +79,7 @@ import java.time.format.FormatStyle
 
 private fun t(s: String) = I18n.t(s)
 private val Amber = Color(0xFFF5A623)
-private val Danger = Color(0xFFE53935)
+private val Danger get() = com.handytools.app.ui.HandyColors.Danger
 private fun dateText(d: LocalDate) = d.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
 private fun phrase(p: String, d: Int?) = if (p.contains("%d")) I18n.fmt(p, d ?: 0) else t(p)
 

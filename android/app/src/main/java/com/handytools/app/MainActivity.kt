@@ -495,6 +495,7 @@ internal fun UnderClock(content: @androidx.compose.runtime.Composable () -> Unit
 private fun MainActivity.landing(route: String?): String? =
     (if (!com.handytools.app.tools.health.HealthTools.ON && route == com.handytools.app.tools.notice.OldMedicines.OLD_ROUTE && com.handytools.app.tools.notice.OldMedicines.saved(this)) "oldmedicines"
      else if (com.handytools.app.tools.health.HealthTools.ON && route == "oldmedicines") com.handytools.app.tools.notice.OldMedicines.OLD_ROUTE      // a notice left by a build without them
+     else if (route == "mystuff") "home".also { com.handytools.app.ui.HomeAsk.tab = 1 }
      else route)
         .also { if (it == "oldmedicines") com.handytools.app.tools.notice.OldMedicines.read(this) }      // that page is the notice
 

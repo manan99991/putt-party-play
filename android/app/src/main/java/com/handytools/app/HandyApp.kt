@@ -20,6 +20,12 @@ class HandyApp : Application() {
     lateinit var reviewer: com.handytools.app.billing.ReviewerAccess; internal set
     private var deferredInitDone = false
 
+    /** The phone's language changed while Tenzy was open: its words change too. */
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (I18n.lang != newConfig.locales[0].language.lowercase()) I18n.load(this)
+    }
+
     override fun onCreate() {
         super.onCreate()
         instance = this

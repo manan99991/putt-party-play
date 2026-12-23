@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -75,6 +76,7 @@ import com.handytools.app.tools.health.HealthTools
  * yours in one place. A hero with your counts (each one opens its list), Build a helper and Set an autorun,
  * Recently deleted, then reminders: make your own in one sentence, and everything set, each with a Test run.
  */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun MyStuffScreen(onOpen: (String) -> Unit) {
     val ctx = LocalContext.current
@@ -95,6 +97,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
     val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
 
     var said by remember { mutableStateOf("") }
+    val typing = androidx.compose.ui.platform.LocalFocusManager.current
     var justSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }
     var note by remember { mutableStateOf<String?>(null) }
     var tested by remember { mutableStateOf<String?>(null) }
@@ -123,7 +126,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
             ) {
                 CountChip(counts.helpers, if (counts.helpers == 1) "helper" else "helpers", Modifier.weight(1f)) { com.handytools.app.tools.builder.BuilderHandoff.openMine = true; onOpen("builder") }
                 ChipDivider()
-                CountChip(counts.on, if (counts.on == 1) "autorun on" else "autoruns on", Modifier.weight(1f)) { onOpen("autoruns") }
+                CountChip(counts.on, "running", Modifier.weight(1f)) { onOpen("autoruns") }
                 ChipDivider()
                 CountChip(counts.results, if (counts.results == 1) "result kept" else "results kept", Modifier.weight(1f)) { page = "results" }
                 ChipDivider()
@@ -175,13 +178,18 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
                 else {
                     val r = OwnReminders.from(parsed)
                     OwnReminders.add(ctx, r)
-                    justSet = r; said = ""; note = null; refresh++
+                    justSet = r; said = ""; note = null; refresh++; typing.clearFocus()
                 }
             }
             note?.let { Text(com.handytools.app.I18n.t(it), color = Color.White, style = MaterialTheme.typography.bodySmall) }
         }
         notYet?.let { (n, words) -> com.handytools.app.tools.health.NotYetCard(n, words) }
-        justSet?.let { r -> ReminderSetCard(r) { justSet = null; refresh++ } }
+        justSet?.let { r ->
+            // The answer comes into view: it was under the fold, and nothing seemed to happen.
+            val here = remember(r.id) { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+            androidx.compose.runtime.LaunchedEffect(r.id) { kotlinx.coroutines.delay(350); here.bringIntoView() }
+            Box(Modifier.bringIntoViewRequester(here)) { ReminderSetCard(r) { justSet = null; refresh++ } }
+        }
 
         if (!allowed) {
             HCard(Modifier.fillMaxWidth()) {
@@ -210,7 +218,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
                 tag = "reminder-${r.id}",
                 onTest = { OwnReminders.show(ctx, r); tested = r.id },
                 secondLabel = "Remove", onSecond = {
-                    OwnReminders.remove(ctx, r.id); refresh++
+                    OwnReminders.toBin(ctx, r); refresh++
                 })
         }
         health?.let { h -> RunningRow(I18n.t(h.title), h.line, testLabel = "Open", tag = "running-${h.route}", onTest = { onOpen(h.route) }) }

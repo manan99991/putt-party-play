@@ -14,8 +14,6 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.segmentation.subject.SubjectSegmentation
-import com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions
 import com.handytools.app.HandyApp
 import com.handytools.app.tools.gifmaker.GifEncoder
 import com.handytools.app.tools.power.MediaEngine
@@ -40,17 +38,11 @@ object FunSteps {
         fun fail(): Outcome = Outcome.Stopped("${b.title} couldn't finish. Try again.")
         return when {
             b == Block.STICKER && input is Payload.Pic -> {
-                // Google's on-device cut-out. Its model is a one-time download; without it the step says so plainly.
-                val seg = SubjectSegmentation.getClient(SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
-                try {
-                    val cut = seg.process(InputImage.fromBitmap(input.bmp, 0)).await().foregroundBitmap
-                    val made = cut?.let { sticker(it) }
+                when (val r = com.handytools.app.tools.cutout.Cutout.of(ctx, input.bmp)) {
                     // Saved as a PNG so the see-through background survives being shared.
-                    if (made == null) stop("Make a sticker couldn't find a person, pet or object to cut out. Try a photo where it stands clear of the background.")
-                    else Outcome.Done(Payload.Doc(MediaEngine.png(made), "png"))
-                } catch (_: Throwable) {
-                    stop("Make a sticker needs a one-time download that isn't on this phone yet. Open Media Studio, remove a background once while online, then run this again.")
-                } finally { runCatching { seg.close() } }
+                    is com.handytools.app.tools.cutout.Cutout.Result.Cut -> sticker(r.bitmap)?.let { Outcome.Done(Payload.Doc(MediaEngine.png(it), "png")) } ?: fail()
+                    else -> stop(com.handytools.app.tools.cutout.Cutout.message(r) ?: "The photo couldn't be cut out. Try again.")
+                }
             }
 
             b == Block.EMOJI_FACES && input is Payload.Pic -> {

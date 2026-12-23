@@ -123,7 +123,7 @@ fun FitItScreen() {
             }
             Spacer(Modifier.height(8.dp))
             HPrimaryButton("Choose a PDF", modifier = Modifier.testTag("fitit-pdf")) { pickPdf.launch(arrayOf("application/pdf")) }
-            note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 6.dp)) }
+            note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.padding(top = 6.dp)) }
             Text(I18n.t("Typical limits: email 25 MB, most portals 2 MB, government photo uploads 50–200 KB."),
                 fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 8.dp))
             ExampleCard("A 4.8 MB phone photo for a 240 KB visa form: full size kept, 236 KB, still sharp.") {
@@ -158,7 +158,7 @@ fun FitItScreen() {
                 HChip("KB", !mb) { mb = false; FitPlan.custom(custom, false)?.let { target = it } }
             }
         }
-        note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 6.dp)) }
+        note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.padding(top = 6.dp)) }
         Spacer(Modifier.height(12.dp))
         if (working) WorkProgress(if (k == FitKind.VIDEO) "Fitting your video…" else "Fitting…", if (k == FitKind.VIDEO) (progress * 100).toInt() else 0, if (k == FitKind.VIDEO) 100 else 0, started)
         val out = outFile

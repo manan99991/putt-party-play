@@ -85,7 +85,7 @@ fun PdfRedactScreen() {
                 val p = proof
                 if (p != null && proofOk) { Text(I18n.t("Redacted — the hidden text is gone, not just covered."), fontSize = 13.sp, color = Color(0xFF22C55E)); Spacer(Modifier.height(6.dp)) }
                 if (p == null) WorkProgress("Checking the hidden words are really gone…")
-                else Text(p, fontSize = 13.sp, color = if (proofOk) Color(0xFF22C55E) else Color(0xFFE53935), modifier = Modifier.testTag("redact-proof"))
+                else Text(p, fontSize = 13.sp, color = if (proofOk) Color(0xFF22C55E) else com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.testTag("redact-proof"))
                 Spacer(Modifier.height(8.dp))
                 ResultCard(r, "application/pdf", preview, "$total " + I18n.t("regions") + " · " + r.name) { result = null; preview = null; proof = null; src = null; boxes.clear(); shown = null; note = null }
                 HTextButton(I18n.t("Edit the redactions")) { result = null; preview = null; proof = null }
@@ -99,7 +99,7 @@ fun PdfRedactScreen() {
                         src = f; count = n; page = 0; boxes.clear(); name = PdfCore.name(ctx, uri); note = null
                     }
                 }
-                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.padding(top = 8.dp)) }
                 ExampleCard("Card and account numbers blacked out for good — then checked that they're really gone.") { RedactExample() }
             }
             else -> {
@@ -128,7 +128,7 @@ fun PdfRedactScreen() {
                             drawing?.let { b -> drawRect(Color.Black.copy(alpha = 0.5f), Offset(b.l * w, b.t * h), Size(b.width * w, b.height * h)) }
                         }
                     }
-                } else Box(Modifier.fillMaxWidth().height(380.dp))
+                } else Box(Modifier.fillMaxWidth().height(380.dp), contentAlignment = Alignment.Center) { com.handytools.app.ui.Coming("Opening the page…", Modifier.testTag("pdf-coming")) }
                 Text(I18n.t("Drag on the page to black out a region. Tap a box to remove it."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (here.isNotEmpty()) HTextButton(I18n.t("Clear this page")) { boxes[page] = emptyList() }

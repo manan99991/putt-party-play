@@ -53,7 +53,7 @@ import java.util.UUID
  */
 object OwnReminders {
     data class Reminder(val id: String, val text: String, val once: Boolean, val onceAtMs: Long?, val schedule: Schedule,
-                        /** The page a tapped alert opens: the tool that set it. */ val route: String = "builder") {
+                        /** The page a tapped alert opens: the tool that set it. */ val route: String = "mystuff") {
         /** "Fri 27 Nov, 9:00 AM" for a one-off; "Weekdays at 7:30 AM" for a repeat. */
         fun label(uses24h: Boolean, zone: ZoneId = ZoneId.systemDefault()): String =
             if (once && onceAtMs != null) {
@@ -82,22 +82,26 @@ object OwnReminders {
     private fun one(o: JSONObject): Reminder {
                 val days = o.optJSONArray("days")?.let { d -> (0 until d.length()).map { d.getInt(it) } } ?: emptyList()
                 return Reminder(o.getString("id"), o.getString("text"), o.optBoolean("once"), if (o.has("at")) o.getLong("at") else null,
-                    Schedule(o.optInt("hour", 9), o.optInt("minute", 0), days), o.optString("route", "builder"))
+                    Schedule(o.optInt("hour", 9), o.optInt("minute", 0), days), o.optString("route", "mystuff").let { if (it == "builder") "mystuff" else it })
     }
 
     private fun save(ctx: Context, all: List<Reminder>) {
         val a = JSONArray()
         all.forEach { r ->
-            a.put(JSONObject().apply {
-                put("id", r.id); put("text", r.text); put("once", r.once); r.onceAtMs?.let { put("at", it) }
-                put("hour", r.schedule.hour); put("minute", r.schedule.minute); put("days", JSONArray(r.schedule.days)); put("route", r.route)
-            })
+            a.put(json(r))
         }
         val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         p.edit().putString(KEY, SavedList.keeping(p.getString(KEY, null), a, this::one).toString()).apply()
     }
 
     fun add(ctx: Context, r: Reminder) { save(ctx, (load(ctx) + r).takeLast(LIMIT)); sync(ctx) }
+    private fun json(r: Reminder) = JSONObject().apply {
+        put("id", r.id); put("text", r.text); put("once", r.once); r.onceAtMs?.let { put("at", it) }
+        put("hour", r.schedule.hour); put("minute", r.schedule.minute); put("days", JSONArray(r.schedule.days)); put("route", r.route)
+    }
+    /** Taken off by the person: it waits in Recently deleted like everything else. */
+    fun toBin(ctx: Context, r: Reminder) { com.handytools.app.tools.bin.AppBin.keep(ctx, "reminder", r.text, null, whole = json(r)); remove(ctx, r.id) }
+    fun putBack(ctx: Context, o: JSONObject) { val r = one(o); if (load(ctx).none { it.id == r.id }) { save(ctx, load(ctx) + r); sync(ctx) } }
     fun remove(ctx: Context, id: String) { save(ctx, load(ctx).filter { it.id != id }); sync(ctx) }
 
     /** Arm every reminder's next time; one-offs that have passed are dropped. */
@@ -122,7 +126,7 @@ object OwnReminders {
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
         nm.createNotificationChannel(NotificationChannel(CHANNEL, I18n.t("Your reminders"), NotificationManager.IMPORTANCE_HIGH))
         val open = PendingIntent.getActivity(ctx, ("own-${r.id}").hashCode(),
-            // 30 Nov (Manan): a tapped alert opens the page that made it — Build, where this reminder lives — not Home.
+            // 30 Nov (Manan): a tapped alert opens the page that made it: My stuff, where this reminder lives, or the tool that set it.
             Intent(ctx, MainActivity::class.java).putExtra("route", r.route).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val n = NotificationCompat.Builder(ctx, CHANNEL)

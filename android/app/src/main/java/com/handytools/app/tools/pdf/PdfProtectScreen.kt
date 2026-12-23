@@ -67,7 +67,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 private fun t(s: String) = I18n.t(s)
-private val Danger = Color(0xFFE53935)
+private val Danger get() = com.handytools.app.ui.HandyColors.Danger
 private val Ok = Color(0xFF34B37E)
 
 /** Kept for older callers: the lock's strength words and the plain lock/unlock. */

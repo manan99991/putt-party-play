@@ -1061,7 +1061,9 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         if (clips.size < n) message = com.handytools.app.I18n.fmt("%d of %d couldn't be used and were left out.", n - clips.size, n)
         return true
     }
+    var waiting by remember { mutableStateOf<List<Uri>>(emptyList()) }; var waitingKind by remember { mutableStateOf(Kind.IMAGE) }
     fun runBatch(uris: List<Uri>, kind: Kind = Kind.IMAGE) {
+        waiting = uris.drop(MAX_BATCH); waitingKind = kind
         val picked = uris.take(MAX_BATCH); run.lines = emptyList(); run.point = null; val leftOut = uris.size - picked.size
         busy = true; result = null; message = null; batch = emptyList(); joined = emptyList(); runInput = null; runTool = null; picks = emptyMap()
         run.work {
@@ -1093,7 +1095,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 }
                 batch = out.toList()                     // what's done shows while the rest go on, and stays if it's stopped
             }
-            if (leftOut > 0) message = com.handytools.app.I18n.fmt("%d at a time: the last %d weren't used.", MAX_BATCH, leftOut)
+            if (leftOut > 0) message = com.handytools.app.I18n.fmt("%d at a time. %d more to go.", MAX_BATCH, leftOut)
             if (chain.versus) {
                 // Before and after: the first and the last result side by side.
                 if (joinable && pages.size >= 2) {
@@ -1434,9 +1436,9 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                     // The PDF, sound, sheet or picture itself, not just its size.
                     var peek by remember(r) { mutableStateOf<File?>(null) }
                     LaunchedEffect(r) { peek = withContext(Dispatchers.IO) { runCatching { File(ctx.cacheDir, chain.outName(r.ext)).also { it.writeBytes(r.bytes) } }.getOrNull() } }
-                    peek?.let { f -> Column(Modifier.testTag("run-preview")) { com.handytools.app.tools.power.FilePreview(com.handytools.app.tools.Share.address(ctx, f)) } }
+                    if (r.ext == "vcf") ContactCard(String(r.bytes)) else peek?.let { f -> Column(Modifier.testTag("run-preview")) { com.handytools.app.tools.power.FilePreview(com.handytools.app.tools.Share.address(ctx, f)) } }
                 }
-                Text("${r.bytes.size / 1024} KB · ${r.ext.uppercase()}", style = MaterialTheme.typography.bodySmall)
+                if (r.ext != "vcf") Text("${MediaEngine.human(r.bytes.size.toLong())} · ${r.ext.uppercase()}", style = MaterialTheme.typography.bodySmall)
                 HPrimaryButton("Save or share") {
                     val f = File(ctx.cacheDir, chain.outName(r.ext)).also { it.writeBytes(r.bytes) }
                     Share.file(ctx, f, mimeFor(r.ext))
@@ -1510,14 +1512,9 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         if (batch.isNotEmpty()) {
             val ok = batch.filter { it.note == null }
             if (!busy) Text(if (ok.isEmpty() && result != null) com.handytools.app.I18n.t("Left out") else "${ok.size} ${com.handytools.app.I18n.t("of")} ${batch.size} ${com.handytools.app.I18n.t("done")}", Modifier.testTag("batch-done"), style = MaterialTheme.typography.titleMedium)
-            batch.forEach { b ->
-                HCard(Modifier.fillMaxWidth()) {
-                    Row(Modifier.padding(HandyTokens.Space12), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                        Text(b.name.ifBlank { "$noun ${b.n}" }, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                        Text(b.note?.let { com.handytools.app.I18n.t(it) } ?: b.summary, Modifier.weight(1f, fill = false).padding(start = HandyTokens.Space8), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                    }
-                }
-            }
+            batch.forEach { b -> BatchCard(b, b.name.ifBlank { "$noun ${b.n}" }) }
+            // More than one go's worth were picked: the rest are one tap away, never dropped.
+            if (!busy && waiting.isNotEmpty()) HPrimaryButton(com.handytools.app.I18n.fmt("Do the other %d", waiting.size), Modifier.testTag("batch-more")) { val more = waiting; runBatch(more, waitingKind) }
             val files = ok.mapNotNull { it.file }
             if (files.isNotEmpty() && !busy) {
                 val mime = files.map { it.extension }.distinct().singleOrNull()?.let { mimeFor(it) } ?: "*/*"
@@ -1530,6 +1527,42 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             }
         }
         HSecondaryButton("Done") { onDone() }
+    }
+}
+
+/** A contact as a contact: who, where, and the ways to reach them, with one tap into the phone's Contacts. */
+@Composable
+private fun ContactCard(vcf: String) {
+    val ctx = LocalContext.current
+    fun of(k: String) = vcf.lines().firstOrNull { it.substringBefore(':').substringBefore(';').equals(k, true) }?.substringAfter(':')?.replace(";", " ")?.replace("\\,", ",")?.trim().orEmpty()
+    val rows = listOf("Title" to of("TITLE"), "Company" to of("ORG"), "Phone" to of("TEL"), "Email" to of("EMAIL")).filter { it.second.isNotBlank() }
+    HCard(Modifier.fillMaxWidth().testTag("contact-card")) {
+        Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+            Text(of("FN").ifBlank { com.handytools.app.I18n.t("No name found") }, style = MaterialTheme.typography.titleLarge)
+            rows.forEach { (k, v) -> Row { Text(com.handytools.app.I18n.t(k), Modifier.weight(0.3f), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary); Text(v, Modifier.weight(0.7f), style = MaterialTheme.typography.bodyMedium) } }
+            HPrimaryButton("Add to contacts", Modifier.fillMaxWidth().testTag("contact-add")) {
+                com.handytools.app.ui.Outside.open(ctx, android.content.Intent(android.content.Intent.ACTION_INSERT, android.provider.ContactsContract.Contacts.CONTENT_URI).apply {
+                    putExtra(android.provider.ContactsContract.Intents.Insert.NAME, of("FN")); putExtra(android.provider.ContactsContract.Intents.Insert.PHONE, of("TEL")); putExtra(android.provider.ContactsContract.Intents.Insert.EMAIL, of("EMAIL"))
+                    putExtra(android.provider.ContactsContract.Intents.Insert.COMPANY, of("ORG")); putExtra(android.provider.ContactsContract.Intents.Insert.JOB_TITLE, of("TITLE")) })
+            }
+        }
+    }
+}
+
+/** One of several results: its picture or its words, the file it came from, and what went wrong if it did. Tap it to see all of it. */
+@Composable
+private fun BatchCard(b: BatchItem, name: String) {
+    val ctx = LocalContext.current; var open by remember(b) { mutableStateOf(false) }
+    HCard(Modifier.fillMaxWidth().testTag("batch-${b.n}"), onClick = if (b.note == null) ({ open = !open }) else null) {
+        Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space4)) {
+            Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            b.note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+            b.text?.let { Text(it, style = MaterialTheme.typography.bodyMedium, maxLines = if (open) Int.MAX_VALUE else 4, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
+            b.file?.let { f ->
+                Text(b.summary, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                if (open) com.handytools.app.tools.power.FilePreview(Share.address(ctx, f))
+            }
+        }
     }
 }
 

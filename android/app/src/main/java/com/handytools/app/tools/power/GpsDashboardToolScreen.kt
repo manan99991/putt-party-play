@@ -88,7 +88,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 private fun t(s: String) = I18n.t(s)
-private val Danger = Color(0xFFE53935)
+private val Danger get() = com.handytools.app.ui.HandyColors.Danger
 
 /** The fixes the page and the HUD share, with the trip counting under them. */
 object GpsFeed {

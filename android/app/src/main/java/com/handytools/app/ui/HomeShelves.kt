@@ -104,6 +104,13 @@ object HomeShelves {
         Loved("collage", "Make a collage", "Many photos, one", 0xFFEC4899),
     )
 
+    /** Home's three tiles: what the person said they want help with first (two of its tools), then the most loved. */
+    fun lovedFor(tab: String?): List<Loved> {
+        val shelf = tabs(true).firstOrNull { it.id == tab } ?: return mostLoved.take(3)
+        val theirs = shelf.tools.filter { r -> r !in onHome }.take(2).map { r -> mostLoved.firstOrNull { it.route == r } ?: Loved(r, titleOn(shelf.id, r) ?: r, ALL_TOOLS.firstOrNull { it.route == r }?.blurb.orEmpty(), colors[shelf.id] ?: 0xFF8B5CF6) }
+        return (theirs + mostLoved.filter { m -> theirs.none { it.route == m.route } }).take(3)
+    }
+
     /** "Try something new" (Manan, 12 Dec: no greeting — show a tool they haven't used that would help them): helpful
      *  everyday tools, best first, with the one line that says why. Most loved ones aren't repeated here. */
     data class Suggest(val route: String, val title: String, val why: String, val art: String)

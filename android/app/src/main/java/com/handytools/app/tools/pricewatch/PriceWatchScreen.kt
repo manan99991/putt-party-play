@@ -132,7 +132,7 @@ fun PriceWatchScreen() {
                     }
                     Text(if (p.watch.condition == Condition.CHANGES) I18n.t("Tells you when it changes") else I18n.t("Tells you when it") + " " + I18n.t(p.watch.condition.label) + " " + NumberReader.plain(p.watch.value),
                         fontSize = 12.sp, color = Handy.palette.textSecondary)
-                    if (p.problem != null) Text(I18n.t(p.problem), fontSize = 12.sp, color = Color(0xFFE53935))
+                    if (p.problem != null) Text(I18n.t(p.problem), fontSize = 12.sp, color = com.handytools.app.ui.HandyColors.Danger)
                     else p.lastChecked?.let { Text(I18n.t("Checked") + " " + android.text.format.DateUtils.getRelativeTimeSpanString(it), fontSize = 11.sp, color = Handy.palette.textSecondary) }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         HTextButton(I18n.t("Open page")) { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(p.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }

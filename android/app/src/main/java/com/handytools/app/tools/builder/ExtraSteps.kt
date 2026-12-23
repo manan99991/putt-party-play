@@ -332,7 +332,7 @@ object ExtraSteps {
         try {
             for (p in pages) {
                 val bmp = withContext(Dispatchers.IO) { p.path?.let { BitmapFactory.decodeFile(it) } } ?: continue
-                val words = runCatching { reader.process(InputImage.fromBitmap(bmp, 0)).await().text.trim() }.getOrDefault("")
+                val words = runCatching { com.handytools.app.tools.ReadingOrder.of(reader.process(InputImage.fromBitmap(bmp, 0)).await()).trim() }.getOrDefault("")
                 bmp.recycle()
                 if (words.isNotEmpty()) parts.add(words)
             }

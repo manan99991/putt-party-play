@@ -120,7 +120,7 @@ fun PdfSignScreen() {
                         src = f; count = n; page = 0; stamps.clear(); name = PdfCore.name(ctx, uri); note = null
                     }
                 }
-                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.padding(top = 8.dp)) }
                 ExampleCard("Your signature and the date, placed on the line — the page stays sharp.") { SignExample() }
             }
             else -> {
@@ -150,7 +150,7 @@ fun PdfSignScreen() {
                             }?.id
                         }
                     }) { PicturesLayer(here, size, selected) }
-                } else Box(Modifier.fillMaxWidth().height(380.dp))
+                } else Box(Modifier.fillMaxWidth().height(380.dp), contentAlignment = Alignment.Center) { com.handytools.app.ui.Coming("Opening the page…", Modifier.testTag("pdf-coming")) }
                 Text(I18n.t("Drag to move. Tap one to pick it, then resize or remove it."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 val sel = here.firstOrNull { it.id == selected }
                 if (sel != null) Row(verticalAlignment = Alignment.CenterVertically) {

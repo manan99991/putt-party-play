@@ -136,7 +136,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
                         Text(u.who.ifEmpty { u.number }, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
                         val dueText = u.due?.let { SimpleDateFormat("d MMM", Locale.getDefault()).format(Date(it)) } ?: ""
                         Text("${u.number} · ${I18n.t(if (late) "Overdue since" else "Due")} $dueText", fontSize = 12.sp,
-                            color = if (late) Color(0xFFE53935) else Handy.palette.textSecondary)
+                            color = if (late) com.handytools.app.ui.HandyColors.Danger else Handy.palette.textSecondary)
                     }
                     Text(money(u.total, u.currency), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
                     Spacer(Modifier.width(8.dp))

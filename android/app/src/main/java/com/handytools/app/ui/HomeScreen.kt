@@ -92,6 +92,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -140,7 +141,7 @@ val TOOLS = listOf(
         about = "Point your camera at paper and get something useful back — turn a receipt or table into a spreadsheet, file a receipt with its warranty, drop a bill's due date on your calendar, or translate text in a photo. All on your phone.",
         tint = Color(0xFF4F46E5), vicon = Icons.Outlined.DocumentScanner),
     HTool("media", "Media Studio", "Shrink, cut out, redact", R.drawable.tool_media, R.drawable.card_media,
-        listOf("photo","video","shrink","compress","resize","smaller","background","remove","cutout","redact","passport","id","convert","heic","jpg","gif","metadata","exif","send","upload"),
+        listOf("photo","video","shrink","compress","resize","smaller","background","remove","remove background","cut out","cutout","fix","fix a blurry photo","blurry","sharpen","brighten","redact","passport","id","convert","heic","jpg","gif","metadata","exif","send","upload"),
         about = "Shrink photos and videos to a target size, cut out backgrounds, make passport photos, and strip location and metadata — all before you share."),
     HTool("cleanup", "Clean Up", "Free space & tidy", R.drawable.tool_cleanup, R.drawable.card_cleanup,
         listOf("clean","cleaner","space","storage","duplicate","duplicates","photos","screenshots","videos","large","big","free up","full","contacts","merge","declutter"),
@@ -491,6 +492,8 @@ fun HomeScreen(onOpen: (String) -> Unit) {
     // Test report TZ-06: saved, so opening a tool from Settings (or Build) and coming back lands on that same tab,
     // not Home with Settings' old state showing through on the next switch.
     var tab by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }   // 0 Home · 1 My stuff · 2 Settings · 3 See all
+    // An alert or a shortcut to My stuff opens that tab.
+    LaunchedEffect(HomeAsk.tab) { HomeAsk.tab?.let { tab = it; HomeAsk.tab = null } }
 
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         // A soft wash in the current theme's primary colour so the home page has some life AND follows
@@ -750,3 +753,6 @@ fun GroupScreen(route: String, entries: List<HTool>, onOpen: (String) -> Unit) {
         }
     }
 }
+
+/** Which of Home's tabs to open, asked for from outside it. */
+object HomeAsk { var tab by mutableStateOf<Int?>(null) }
