@@ -1,41 +1,5 @@
-NEWWORK| film1080.mp4 at 25036664: 20023534
-NEWWORK| film1080.mp4 film 1920 x 1080, 8023 ms, turned 0
-NEWWORK| film1080.mp4 film at 0 option 3: 1920 x 1080 in 367 ms
-NEWWORK| film1080.mp4 film at 0 option 2: 1920 x 1080 in 114 ms
-NEWWORK| film1080.mp4 film at 1000000 option 3: 1920 x 1080 in 339 ms
-NEWWORK| film1080.mp4 film at 1000000 option 2: 1920 x 1080 in 87 ms
-NEWWORK| film1080.mp4 film at 2500000 option 3: 1920 x 1080 in 665 ms
-NEWWORK| film1080.mp4 film at 2500000 option 2: 1920 x 1080 in 82 ms
-NEWWORK| film1080.mp4 film small: Success(640)
-NEWWORK| film1080.mp4 copy 1920 x 1080, 8034 ms, turned 0
-NEWWORK| film1080.mp4 copy at 0 option 3: 1920 x 1080 in 88 ms
-NEWWORK| film1080.mp4 copy at 0 option 2: 1920 x 1080 in 43 ms
-NEWWORK| film1080.mp4 copy at 1000000 option 3: 1920 x 1080 in 255 ms
-NEWWORK| film1080.mp4 copy at 1000000 option 2: 1920 x 1080 in 42 ms
-NEWWORK| film1080.mp4 copy at 2500000 option 3: 1920 x 1080 in 519 ms
-NEWWORK| film1080.mp4 copy at 2500000 option 2: 1920 x 1080 in 41 ms
-NEWWORK| film1080.mp4 copy small: Success(640)
-NEWWORK| film1080.mp4 match 46.63802430789702
-NEWWORK| film1080.mp4 is 45885478
-NEWWORK| film1080.mp4: left as it is
-NEWWORK| film4k.mp4 is 45269237
-NEWWORK| film4k.mp4: left as it is
-NEWWORK| film4k.mp4 at 39526518: 12453106
-NEWWORK| film4k.mp4 film 3840 x 2160, 5023 ms, turned 0
-NEWWORK| film4k.mp4 film at 0 option 3: 3840 x 2160 in 641 ms
-NEWWORK| film4k.mp4 film at 0 option 2: 3840 x 2160 in 222 ms
-NEWWORK| film4k.mp4 film at 1000000 option 3: 3840 x 2160 in 650 ms
-NEWWORK| film4k.mp4 film at 1000000 option 2: 3840 x 2160 in 244 ms
-NEWWORK| film4k.mp4 film at 2500000 option 3: null in 1717 ms
-NEWWORK| film4k.mp4 film at 2500000 option 2: 3840 x 2160 in 257 ms
-NEWWORK| film4k.mp4 film small: Success(640)
-NEWWORK| film4k.mp4 copy 1920 x 1080, 5039 ms, turned 0
-NEWWORK| film4k.mp4 copy at 0 option 3: 1920 x 1080 in 86 ms
-NEWWORK| film4k.mp4 copy at 0 option 2: 1920 x 1080 in 40 ms
-NEWWORK| film4k.mp4 copy at 1000000 option 3: 1920 x 1080 in 232 ms
-NEWWORK| film4k.mp4 copy at 1000000 option 2: 1920 x 1080 in 38 ms
-NEWWORK| film4k.mp4 copy at 2500000 option 3: 1920 x 1080 in 460 ms
-NEWWORK| film4k.mp4 copy at 2500000 option 2: 1920 x 1080 in 39 ms
-NEWWORK| film4k.mp4 copy small: Success(640)
-NEWWORK| film4k.mp4 match 41.46583505363836
+NEWWORK| film1080.mp4 is 45436423
+NEWWORK| film1080.mp4: made smaller
+NEWWORK| film1080.mp4 now 20045189, 1920 x 1080
+NEWWORK| 4K: left as it is, said so: true
 NEWWORK| counted 1 of 1 over 1 GB
