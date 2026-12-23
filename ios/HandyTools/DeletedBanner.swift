@@ -45,6 +45,11 @@ struct DeletedBanner: View {
             dontShow = false; warning = false
             withAnimation { message = text }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .recordingKept)) { n in
+            guard let text = n.object as? String else { return }
+            dontShow = false; warning = true
+            withAnimation { message = text }
+        }
         .onReceive(NotificationCenter.default.publisher(for: .contactCameBack)) { n in
             guard let text = n.object as? String else { return }
             dontShow = false; warning = true

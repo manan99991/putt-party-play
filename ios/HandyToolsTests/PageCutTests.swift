@@ -102,6 +102,24 @@ final class PageCutTests: XCTestCase {
             XCTAssertEqual(mine.size.width, h.photo.size.width * 0.8, accuracy: 4)
         }
     }
+    /// A marked copy is for a bank or a landlord: every line of it can still be read, in small print and on dark paper too, and the mark is
+    /// plainly there.
+    func testEveryLineOfAMarkedCopyCanStillBeRead() throws {
+        for (name, paper, ink) in [("light", UIColor(white: 0.96, alpha: 1), UIColor(white: 0.1, alpha: 1)), ("blue card", UIColor(red: 0.75, green: 0.85, blue: 0.95, alpha: 1), UIColor(red: 0.1, green: 0.12, blue: 0.3, alpha: 1)), ("dark", UIColor(red: 0.08, green: 0.12, blue: 0.25, alpha: 1), .white)] {
+            let words = ["NAME SAMPLE PERSON", "NUMBER D123 4567 8901", "BORN 04 MAR 1990", "EXPIRES 11 JUN 2031", "ADDRESS 41 PIER ROAD", "CLASS D"]
+            let card = UIGraphicsImageRenderer(size: CGSize(width: 1400, height: 880), format: f()).image { c in
+                paper.setFill(); c.fill(CGRect(x: 0, y: 0, width: 1400, height: 880))
+                for (i, w) in words.enumerated() { (w as NSString).draw(at: CGPoint(x: 90, y: 90 + i * 125), withAttributes: [.font: UIFont.systemFont(ofSize: i % 2 == 0 ? 46 : 30, weight: .medium), .foregroundColor: ink]) }
+            }
+            let made = ChainImage.watermark(card, text: "For verification only 23 Dec 2026")
+            if let dir = ProcessInfo.processInfo.environment["LOOKS_DIR"] { try? made.jpegData(compressionQuality: 0.85)?.write(to: URL(fileURLWithPath: dir).appendingPathComponent("marked-\(name).jpg")) }
+            let t = DocEngine.recognize(made).map(\.text).joined(separator: " ").uppercased()
+            for w in ["SAMPLE PERSON", "D123 4567 8901", "04 MAR 1990", "11 JUN 2031", "41 PIER ROAD"] { XCTAssertTrue(t.contains(w), "\(name): \(w) can't be read: \(t)") }
+            let a = try XCTUnwrap(GrayPixels.read(XCTUnwrap(card.cgImage), w: 200, h: 126)), b = try XCTUnwrap(GrayPixels.read(XCTUnwrap(made.cgImage), w: 200, h: 126))
+            let changed = Double(zip(a, b).filter { abs(Int($0) - Int($1)) > 18 }.count) / Double(a.count); print("DIAG| mark on \(name): \(changed)")
+            XCTAssertGreaterThan(changed, 0.04, "\(name): the mark can hardly be seen")
+        }
+    }
     /// The ID copy: the whole card is on it, with its mark, never a strip of it.
     func testTheIDCopyKeepsTheWholeCardWhenTheOutlineIsWrong() async throws {
         // A page on a dark desk, so the cut is really looked for; the wrong outline is well inside the paper and leaves three lines out.
@@ -113,6 +131,7 @@ final class PageCutTests: XCTestCase {
         // before the mark goes on: the mark's own words lie over some lines, as they should.)
         let base = PageFlatten.cropToPage(photo.photo) ?? photo.photo
         XCTAssertEqual(missing(["MAPLE GARDEN", "14.00", "31.12", "THANK YOU"], in: base), [], "a part of the page was taken for all of it")
+        XCTAssertEqual(missing(["MAPLE GARDEN", "14.00", "8.50", "6.25", "28.75", "2.37", "31.12", "THANK YOU"], in: made), [], "the mark hides something on the finished copy")
         XCTAssertEqual(made.size.height / made.size.width, base.size.height / base.size.width, accuracy: 0.01, "the copy isn't of the same picture")
         // A right outline is still used: the page is cut out of the desk.
         PageFlatten.wrongOutline = quad(300 / 1500, 245 / 2000, 1190 / 1500, 1720 / 2000)

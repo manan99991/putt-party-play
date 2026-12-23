@@ -215,7 +215,7 @@ struct DayDiaryView: View {
 
     private func startRecording(_ mood: DayDiary.Mood) {
         errorText = nil; thanks = nil
-        recordingMood = mood
+        recordingMood = mood; rec.tag = "diary-" + mood.rawValue
         rec.start { p in
             recordingMood = nil
             errorText = MicCheck.text(p, denied: "Tenzy needs the microphone to record — allow it in Settings, or just tap Good or Bad.", meanwhile: "just tap Good or Bad for now")

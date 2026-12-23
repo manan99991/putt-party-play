@@ -1,5 +1,6 @@
 import XCTest
 import Vision
+import AVFoundation
 @testable import HandyTools
 
 /// 23 Dec: about 180 faults were found on Android by hand. Each one that could be on the iPhone too is tried here with the tester's own words
@@ -84,6 +85,24 @@ import Vision
         XCTAssertEqual(s.items.count, before.count + 1); XCTAssertTrue(VoiceNoteStore().items.contains { $0.id == id && $0.text.contains("paint") }, "it isn't there when Tenzy is opened again")
         XCTAssertNil(s.keep(" ", id: nil))
         if let n = s.items.first(where: { $0.id == id }) { s.delete(n) }
+    }
+
+    /// Closed in the middle of a recording: the safety copy, cut off where it stood, becomes a recording that plays.
+    func testARecordingCutOffInTheMiddleIsKept() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("cut-\(UUID().uuidString)"); try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let u = dir.appendingPathComponent("1766500000_sound_abc123.aac")
+        do {
+            let f = try AVAudioFile(forWriting: u, settings: [AVFormatIDKey: Int(kAudioFormatMPEG4AAC), AVSampleRateKey: 44100, AVNumberOfChannelsKey: 1, AVEncoderBitRateKey: 64_000])
+            let b = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: 44100)); b.frameLength = 44100
+            for i in 0..<44100 { b.floatChannelData![0][i] = 0.3 * sin(Float(i) * 0.06) }
+            for _ in 0..<20 { try f.write(from: b) }
+        }
+        let whole = try Data(contentsOf: u); XCTAssertGreaterThan(whole.count, 20_000); XCTAssertEqual(whole.first, 0xFF, "not the kind of file that survives being cut")
+        try whole.prefix(whole.count * 6 / 10).write(to: u)
+        let got = await RecordingSafety.leftovers(in: dir, before: Date()); XCTAssertEqual(got.count, 1)
+        let r = try XCTUnwrap(got.first); XCTAssertEqual(r.seconds, 12, accuracy: 1.5); XCTAssertEqual(r.file.pathExtension, "m4a"); XCTAssertEqual(r.tag, "sound")
+        let d = try await AVURLAsset(url: r.file).load(.duration).seconds; XCTAssertEqual(d, 12, accuracy: 1.5)
+        let none = await RecordingSafety.leftovers(in: dir, before: Date(timeIntervalSince1970: 1_000)); XCTAssertEqual(none, [], "one still being written was touched")
     }
 
     // MARK: wrong results

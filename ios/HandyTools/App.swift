@@ -121,6 +121,7 @@ struct TenzyApp: App {
                 if crashReport == nil, !Launch.uitest { crashReport = Diagnostics.shared.takePendingCrash() }
                 RatingAsk.noteLaunch()
                 Task { await JobLive.clearLeftovers() }
+                Task { await Launch.settled(); await RecordingSafety.rescue() }      // a recording Tenzy was closed in the middle of
                 FileLanding.runTestHooks()   // UI tests only: a file handed in the way each door does
                 if Launch.shownAt == nil { Launch.shownAt = Date() }
                 Task { await Launch.settled(); TenzyShortcuts.updateAppShortcutParameters() }   // Siri learns every tool name, in the chosen language

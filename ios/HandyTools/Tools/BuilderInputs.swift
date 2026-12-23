@@ -170,6 +170,9 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
     /// Every recording is kept in My stuff › Results the moment it stops, however it stops (23 Dec: Back threw it away). The diary keeps
     /// its own, behind its PIN, so it turns this off.
     var keeps = true
+    /// Where the safety copy belongs if Tenzy is closed in the middle (RecordingSafety).
+    var tag = "sound"
+    private var safety: AVAudioRecorder?
 
     /// Starts recording once the microphone is allowed and free. `failed` says why it couldn't:
     /// not allowed, on a call, or another app holding the microphone.
@@ -182,7 +185,7 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
                 guard self.begin() else { failed(MicCheck.diagnose()); return }
                 self.watch = MicCheck.watchInterruptions { [weak self] in
                     guard let self, self.running else { return }
-                    self.recorder?.stop(); self.keep(); self.running = false; self.startedAt = nil; self.interrupted = true
+                    self.recorder?.stop(); self.keep(); RecordingSafety.end(self.safety); self.safety = nil; self.running = false; self.startedAt = nil; self.interrupted = true
                 }
             }
         }
@@ -196,9 +199,10 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
         let settings: [String: Any] = [AVFormatIDKey: Int(kAudioFormatMPEG4AAC), AVSampleRateKey: 44100, AVNumberOfChannelsKey: 1, AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue]
         guard let r = try? AVAudioRecorder(url: url, settings: settings), r.record() else { return false }
         recorder = r; file = url; running = true; startedAt = Date(); kept = false
+        safety = RecordingSafety.begin(tag: tag)
         // Tenzy closed while recording: the file is finished and kept first.
         closing = NotificationCenter.default.addObserver(forName: UIApplication.willTerminateNotification, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { guard let self, self.running else { return }; self.recorder?.stop(); self.keep() }
+            MainActor.assumeIsolated { guard let self, self.running else { return }; self.recorder?.stop(); self.keep(); if self.keeps { RecordingSafety.end(self.safety) } }      // the diary's is picked up when Tenzy opens again
         }
         return true
     }
@@ -214,7 +218,7 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
     func stop() -> URL? {
         if let watch { NotificationCenter.default.removeObserver(watch) }; watch = nil
         if let closing { NotificationCenter.default.removeObserver(closing) }; closing = nil
-        recorder?.stop(); recorder = nil; keep(); running = false; startedAt = nil
+        recorder?.stop(); recorder = nil; keep(); RecordingSafety.end(safety); safety = nil; running = false; startedAt = nil
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         return file
     }

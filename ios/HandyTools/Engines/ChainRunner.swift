@@ -2300,29 +2300,39 @@ enum ChainImage {
         }
     }
 
-    /// Repeats the line diagonally across the whole picture, see-through, so it can't be cropped away.
+    /// Repeats the line diagonally across the whole picture, so it can't be cropped away, without hiding anything on it. 23 Dec: it was
+    /// half-white with a black edge and lay over the printing; "31.12" couldn't be read under it, and a bank couldn't have either. Now it
+    /// tints the paper and leaves ink as dark as it was (on a dark picture it lightens instead, and light words stay light).
     static func watermark(_ img: UIImage, text: String) -> UIImage {
         let size = CGSize(width: img.size.width * img.scale, height: img.size.height * img.scale)
         let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1; fmt.opaque = true
+        // How light the picture is, in small squares, so each word suits what it lies on.
+        let grid = 24, light = img.normalizedUp().cgImage.flatMap { GrayPixels.read($0, w: grid, h: grid) } ?? [UInt8](repeating: 255, count: grid * grid)
         return UIGraphicsImageRenderer(size: size, format: fmt).image { ctx in
             img.draw(in: CGRect(origin: .zero, size: size))
             let fontSize = max(14, min(size.width, size.height) / 20)
-            let line = NSAttributedString(string: text, attributes: [
-                .font: UIFont.boldSystemFont(ofSize: fontSize),
-                .foregroundColor: UIColor.white.withAlphaComponent(0.45),
-                .strokeColor: UIColor.black.withAlphaComponent(0.45), .strokeWidth: -2.0,
-            ])
-            let ts = line.size()
-            let cg = ctx.cgContext
+            func line(_ c: UIColor) -> NSAttributedString { NSAttributedString(string: text, attributes: [.font: UIFont.boldSystemFont(ofSize: fontSize), .foregroundColor: c]) }
+            let onLight = line(UIColor(red: 0.58, green: 0.66, blue: 0.82, alpha: 1)), onDark = line(UIColor(red: 0.26, green: 0.31, blue: 0.42, alpha: 1))
+            let ts = onLight.size(), cg = ctx.cgContext, turn = -CGFloat.pi / 6
             cg.translateBy(x: size.width / 2, y: size.height / 2)
-            cg.rotate(by: -.pi / 6)
+            cg.rotate(by: turn)
             let reach = hypot(size.width, size.height) / 2
             var y = -reach, row = 0
             while y < reach {
                 var x = -reach - (row % 2 == 0 ? 0 : ts.width / 2)
-                while x < reach { line.draw(at: CGPoint(x: x, y: y)); x += ts.width + fontSize * 2 }
+                while x < reach {
+                    // The middle of this word, back on the picture.
+                    let mx = x + ts.width / 2, my = y + ts.height / 2
+                    let px = mx * cos(turn) - my * sin(turn) + size.width / 2, py = mx * sin(turn) + my * cos(turn) + size.height / 2
+                    let gx = min(grid - 1, max(0, Int(px / size.width * CGFloat(grid)))), gy = min(grid - 1, max(0, Int(py / size.height * CGFloat(grid))))
+                    let dark = light[gy * grid + gx] < 110
+                    cg.setBlendMode(dark ? .screen : .multiply)
+                    (dark ? onDark : onLight).draw(at: CGPoint(x: x, y: y))
+                    x += ts.width + fontSize * 2
+                }
                 y += ts.height * 3; row += 1
             }
+            cg.setBlendMode(.normal)
         }
     }
 }
