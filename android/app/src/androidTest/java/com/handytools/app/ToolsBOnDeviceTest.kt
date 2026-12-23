@@ -355,7 +355,7 @@ class ToolsBOnDeviceTest {
     @Test fun aPhotoTakenOutOfACollageGoesBack() {
         go("collage", file("cat.jpg"), file("person.jpg"), file("menu.jpg")); until { there("collage-make") }
         val three = rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Make this photo first")); until { three.fetchSemanticsNodes().size == 2 }
-        three[1].performScrollTo(); three[1].performSemanticsActionLong(); until { there("collage-undo") }; assertEquals(1, three.fetchSemanticsNodes().size); shot("collage-1-out"); tap("collage-undo"); until { three.fetchSemanticsNodes().size == 2 && !there("collage-undo") }
+        three[1].performScrollTo(); three[1].performSemanticsActionLong(); until { there("collage-undo") }; assertEquals(1, three.fetchSemanticsNodes().size); shot("collage-1-out"); tap("collage-undo"); Thread.sleep(1_500); rule.waitForIdle(); log("collage: ${three.fetchSemanticsNodes().size} besides the first, undo there: ${there("collage-undo")}; " + rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("said") { it.config.getOrNull(SemanticsProperties.ContentDescription) != null }).fetchSemanticsNodes().map { it.config[SemanticsProperties.ContentDescription] }); shot("collage-2-back"); until { chip("Make this photo first").fetchSemanticsNodes().size == 2 && !there("collage-undo") }
     }
     private fun androidx.compose.ui.test.SemanticsNodeInteraction.performSemanticsActionLong() { performTouchInput { longClick() }; rule.waitForIdle() }
 

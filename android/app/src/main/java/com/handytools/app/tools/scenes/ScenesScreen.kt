@@ -158,7 +158,7 @@ fun ScenesScreen() {
             HSecondaryButton("Make it move", Modifier.testTag("scenes-move")) {
                 scope.launch {
                     val f = withContext(Dispatchers.IO) { File(File(ctx.cacheDir, "scenes").also { it.mkdirs() }, "Tenzy ${scene?.name ?: "Scene"}.png").also { o -> o.outputStream().use { r.compress(Bitmap.CompressFormat.PNG, 100, it) } } }
-                    com.handytools.app.tools.ToolInbox.give(ctx, "animate", listOf(Share.address(ctx, f))); openTool?.invoke("animate")
+                    withContext(Dispatchers.Main) { com.handytools.app.tools.ToolInbox.give(ctx, "animate", listOf(Share.address(ctx, f))); openTool?.invoke("animate") }
                 }
             }
             Spacer(Modifier.height(8.dp))
