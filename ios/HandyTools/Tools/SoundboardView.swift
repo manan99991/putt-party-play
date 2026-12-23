@@ -21,6 +21,7 @@ struct SoundboardView: View {
     @State private var fileName = "Clip"
     @State private var loading = false       // reading / normalizing the picked file
     @State private var working = false       // rendering a voice
+    @State private var runTask: Task<Void, Never>?
     @State private var selected: String?
     @State private var resultURL: URL?
     @State private var errorText: String?
@@ -90,7 +91,7 @@ struct SoundboardView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
 
-            if working { ToolProgressBar(label: "Changing the voice…", showsTime: false) }
+            if working { ToolProgressBar(label: "Changing the voice…"); StopJob { runTask?.cancel(); working = false; selected = nil; HandyHaptics.light() } }
 
             if let url = resultURL, !working {
                 result(url)
@@ -188,12 +189,13 @@ struct SoundboardView: View {
         resultURL = nil
         errorText = nil
         working = true
-        Task {
-            let data = await Task.detached(priority: .userInitiated) { () -> Data? in
+        runTask = Task {
+            let data = await offMain { () -> Data? in
                 guard let ready = await ChainMedia.voiceSource(src) else { return nil }
-                return ChainMedia.soundboardVoice(ready, voice: id)
-            }.value
+                return Task.isCancelled ? nil : ChainMedia.soundboardVoice(ready, voice: id)
+            }
             await MainActor.run {
+                if Task.isCancelled { return }
                 working = false
                 guard let data, data.count > 44 else {
                     errorText = "Couldn't change that recording. Try another clip."

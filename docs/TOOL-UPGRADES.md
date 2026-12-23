@@ -374,6 +374,6 @@ empty one. See its CI state above. Flows that need speech, translation, Apple In
 
 1. The full check once more on the newest commit.
 2. The strength pass over all 85 tools, weakest first.
-3. A Stop button on the remaining long jobs (Soundboard, Long Screenshot, Sign, Scan).
+3. Stop buttons for Soundboard, Long Screenshot, Sign and Scan are written, not compiled yet.
 4. The gaps in "Ways in": very long videos, own cameras and recorders.
 5. On a real iPhone: everything marked "needs a phone" or "to check".

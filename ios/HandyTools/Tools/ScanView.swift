@@ -23,6 +23,7 @@ struct ScanView: View {
     @State private var photoItems: [PhotosPickerItem] = []
     @StateObject private var previews = PreviewStore()
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
     @State private var errorText: String?
 
     // sign & fill
@@ -308,7 +309,7 @@ struct ScanView: View {
             Button { export() } label: {
                 HStack { if working { BusySpinner().tint(.white) }; Text(working ? "Building PDF…" : exportLabel) }.frame(maxWidth: .infinity)
             }.primaryButton().disabled(working || overQuota)
-            if working { ToolProgressBar(label: "Building your PDF…") }
+            if working { ToolProgressBar(label: "Building your PDF…"); StopJob { stop() } }
 
             if !outputs.isEmpty {
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
@@ -533,6 +534,9 @@ struct ScanView: View {
         }
     }
 
+    /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; HandyHaptics.light() }
+
     private func export() {
         guard !pages.isEmpty, Usage.hasRoom("scan", limit: Limits.freeScanPerDay) else { return }
         commitInk(to: selected)
@@ -540,7 +544,7 @@ struct ScanView: View {
         let snapshot = pages, opts = DocEngine.PDFOptions(searchable: searchable, pageSize: pageSize)
         let limit = limitIdx.map { limits[$0].1 } ?? 0, split = splitting, spec = splitSpec
         let base = smart?.name ?? "Scan \(Date().formatted(.dateTime.day().month(.abbreviated).year()))", mark = smart?.kind == .id && watermarkID, markLine = IDCopyCheck.line(idWords)
-        Task.detached(priority: .userInitiated) {
+        runTask = Task.detached(priority: .userInitiated) {
             let data: Data? = limit > 0 ? DocEngine.pdfUnder(snapshot, targetBytes: limit, base: opts) : DocEngine.pdf(snapshot, options: opts)
             var files: [URL] = []
             if let data {
@@ -554,6 +558,7 @@ struct ScanView: View {
             }
             let out = files, total = files.reduce(0) { $0 + (SizeTarget.fileSize($1) ?? 0) }
             await MainActor.run {
+                if Task.isCancelled { return }
                 working = false
                 if out.isEmpty { errorText = limit > 0 ? "Couldn't get it under that size. Try Black & white, fewer pages, or a larger limit." : "Couldn't build the PDF." }
                 else { _ = Usage.use("scan", limit: Limits.freeScanPerDay); outputs = out; outputBytes = total; HandyHaptics.success(); Interstitials.shared.showIfReady() }

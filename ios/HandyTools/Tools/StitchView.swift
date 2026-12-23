@@ -12,6 +12,7 @@ struct StitchView: View {
     @State private var result: UIImage?
     @State private var resultPNG: Data?        // encoded once off-main, not on every body render
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
     @State private var errorText: String?
     @State private var finding = false
     @State private var resultPDF: Data?
@@ -72,7 +73,7 @@ struct StitchView: View {
                 Button { run() } label: {
                     HStack { if working { BusySpinner().tint(.white) }; Text(L(working ? "Stitching…" : "Stitch into one image")) }.frame(maxWidth: .infinity)
                 }.primaryButton().disabled(working || overQuota || shots.count < 2)
-                if working { ToolProgressBar(label: "Stitching your screenshots into one tall image…") }
+                if working { ToolProgressBar(label: "Stitching your screenshots into one tall image…"); StopJob { stop() } }
             }
 
             if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
@@ -168,20 +169,26 @@ struct StitchView: View {
         }
     }
 
+    /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; HandyHaptics.light() }
+
     private func run() {
         guard Usage.hasRoom("stitch", limit: Limits.freeStitchPerDay) else { return }
         working = true; errorText = nil
         let input = shots
-        Task { @MainActor in
+        runTask = Task { @MainActor in
             // Stitch (per-image re-render, overlap search, tall composite) and the PNG encode both run
             // off the main thread — a 12-shot tall image would otherwise lock the UI for seconds.
-            let made = await Task.detached(priority: .userInitiated) { Stitcher.stitchWithSeams(input) }.value
+            let made = await offMain { Stitcher.stitchWithSeams(input) }
+            if Task.isCancelled { return }
             seams = made?.seams ?? []; hiddenCount = nil
             if let out = made?.image {
+                let png = await offMain { out.pngData() }
+                if Task.isCancelled { return }
                 _ = Usage.use("stitch", limit: Limits.freeStitchPerDay)
-                result = out
-                resultPNG = await Task.detached(priority: .userInitiated) { out.pngData() }.value
+                result = out; resultPNG = png
                 resultPDF = await Task.detached(priority: .utility) { StitchExtras.pdf(out) }.value
+                if Task.isCancelled { return }
                 working = false
                 HandyHaptics.success()
             } else {

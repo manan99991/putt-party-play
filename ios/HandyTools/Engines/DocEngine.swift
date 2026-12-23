@@ -202,9 +202,19 @@ enum DocEngine {
     /// recognized words, so find/select/copy work in Preview, Acrobat, Chrome and mail clients.
     static func pdf(_ pages: [Page], options: PDFOptions) -> Data? {
         guard !pages.isEmpty else { return nil }
-        let rendered = pages.map { render($0) }
-        let ocr: [[OCRLine]?] = pages.enumerated().map { i, p in options.searchable ? (p.ocr ?? recognize(rendered[i])) : nil }
+        guard let (rendered, ocr) = ready(pages, searchable: options.searchable) else { return nil }
         return pdf(images: rendered, ocr: ocr, options: options)
+    }
+
+    /// Every page cleaned and read. nil once Stop is tapped.
+    private static func ready(_ pages: [Page], searchable: Bool) -> ([UIImage], [[OCRLine]?])? {
+        var pics: [UIImage] = [], ocr: [[OCRLine]?] = []
+        for p in pages {
+            if Task.isCancelled { return nil }
+            let img = autoreleasepool { render(p) }
+            pics.append(img); ocr.append(searchable ? (p.ocr ?? recognize(img)) : nil)
+        }
+        return (pics, ocr)
     }
 
     static func pdf(images: [UIImage], ocr: [[OCRLine]?], options: PDFOptions) -> Data? {
@@ -260,10 +270,10 @@ enum DocEngine {
 
     /// Re-encode with a quality/size ladder until under `targetBytes`, keeping the text layer.
     static func pdfUnder(_ pages: [Page], targetBytes: Int, base: PDFOptions) -> Data? {
-        let rendered = pages.map { render($0) }
-        let ocr: [[OCRLine]?] = pages.enumerated().map { i, p in base.searchable ? (p.ocr ?? recognize(rendered[i])) : nil }
+        guard let (rendered, ocr) = ready(pages, searchable: base.searchable) else { return nil }
         let ladder: [(CGFloat, CGFloat)] = [(1600, 0.8), (1400, 0.6), (1200, 0.5), (1000, 0.4), (800, 0.35), (640, 0.3), (480, 0.25)]
         for (w, q) in ladder {
+            if Task.isCancelled { return nil }
             var o = base; o.maxWidth = min(o.maxWidth, w); o.quality = q
             if let d = pdf(images: rendered, ocr: ocr, options: o), d.count <= targetBytes { return d }
         }

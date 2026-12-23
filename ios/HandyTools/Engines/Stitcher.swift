@@ -42,6 +42,7 @@ enum Stitcher {
         // Per-pair overlap in small-image rows.
         var skipTop: [Int] = []
         for i in 1..<small.count {
+            if Task.isCancelled { return nil }
             let L = bestOverlap(small[i - 1], small[i], header: header, footer: footer)
             skipTop.append(header + L)
         }
@@ -49,6 +50,7 @@ enum Stitcher {
         // Compose at full resolution.
         var pieces: [(UIImage, CGRect)] = []
         var totalH: CGFloat = 0
+        if Task.isCancelled { return nil }
         for (i, img) in norm.enumerated() {
             let fullH = img.size.height
             let rowScale = fullH / CGFloat(small[i].rows)

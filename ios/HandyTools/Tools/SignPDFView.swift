@@ -17,6 +17,7 @@ struct SignPDFView: View {
     @State private var resultURL: URL?
     @State private var resultPreview: UIImage?
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
     @State private var errorText: String?
     @State private var showFiles = false
     @State private var showPad = false
@@ -145,7 +146,7 @@ struct SignPDFView: View {
             Button { run() } label: {
                 Label(L("Sign & preview"), systemImage: "checkmark.seal.fill").frame(maxWidth: .infinity)
             }.primaryButton().disabled(total == 0 || working)
-            if working { ToolProgressBar(label: "Signing your PDF…") }
+            if working { ToolProgressBar(label: "Signing your PDF…"); StopJob { stop() } }
             Button(L("Choose a different PDF")) { reset() }.textButton().font(HandyFont.caption)
         }
     }
@@ -277,21 +278,25 @@ struct SignPDFView: View {
         sourceData = nil; pages = PageImages(images: []); stamps = [:]; selected = nil; resultURL = nil; resultPreview = nil; errorText = nil
     }
 
+    /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; HandyHaptics.light() }
+
     private func run() {
         guard let data = sourceData else { return }
         working = true; errorText = nil; selected = nil
         let plan = stamps
         let firstSigned = plan.keys.filter { !(plan[$0] ?? []).isEmpty }.min() ?? 0
         let name = fileName.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
-        Task { @MainActor in
-            let out: URL? = await Task.detached(priority: .userInitiated) {
+        runTask = Task { @MainActor in
+            let out: URL? = await offMain {
                 guard let signed = PDFOverlay.stamp(data, stamps: plan) else { return nil }
                 let url = FileManager.default.temporaryDirectory
                     .appendingPathComponent("\(name.isEmpty ? "Document" : String(name.prefix(50))) (signed).pdf")
                 try? FileManager.default.removeItem(at: url)
                 guard (try? signed.write(to: url)) != nil else { return nil }
                 return url
-            }.value
+            }
+            if Task.isCancelled { return }
             working = false
             // Preview the REAL output: reopen the saved file and show the first signed page.
             if let url = out, let doc = PDFDocument(url: url), let p = doc.page(at: min(firstSigned, doc.pageCount - 1)) {
