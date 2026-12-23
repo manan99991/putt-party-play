@@ -1,0 +1,35 @@
+gallery DCIM/Camera|big.jpg|big.jpg|big.jpg|cat.jpg|cat.jpg|person.jpg|blurry.jpg
+tool cleanup
+tap Scan photos & videos
+wait Rescan||Couldn't|120
+whole dup-scanned
+tap Review
+sleep 4
+whole dup-review
+real on
+tap to Trash
+sleep 3
+shot dup-ask
+tap Allow||Move to trash
+sleep 4
+real off
+shot dup-after
+newest images|9
+===
+tool shrinkphotos
+tap Find big photos
+sleep 4
+tap Shrink 2||Shrink 1||Shrink 3||Shrink 4
+sleep 2
+shot shrink-working
+wait You'll get back||None of||get back|240
+whole shrink-results
+real on
+try Keep
+sleep 4
+shot shrink-ask
+try Allow
+sleep 4
+shot shrink-done
+real off
+newest images|3
