@@ -50,6 +50,11 @@ enum PageFlatten {
             guard let r = lightPanel(cg), let c = cg.cropping(to: r) else { return nil }
             return UIImage(cgImage: c)
         }
+        return cut(cg, to: q)
+    }
+
+    /// The page inside these four corners, made square, in its own colours.
+    static func cut(_ cg: CGImage, to q: Quad) -> UIImage? {
         let w = CGFloat(cg.width), h = CGFloat(cg.height)
         let f = CIFilter.perspectiveCorrection()
         f.inputImage = CIImage(cgImage: cg)
@@ -58,6 +63,15 @@ enum PageFlatten {
         guard let out = f.outputImage, out.extent.width > 200, out.extent.height > 200,
               let c = ctx.createCGImage(out, from: out.extent.integral) else { return nil }
         return UIImage(cgImage: c)
+    }
+
+    /// A photo of a page as a scan page: cut to its edges when they're found, with the whole photo and the edges kept so
+    /// they can be moved. 23 Dec: Scan said "auto-crop and flatten" but did it only with its own camera, never for photos.
+    static func page(_ image: UIImage) -> DocEngine.Page {
+        let up = image.normalizedUp()
+        guard let cg = up.cgImage, !edgesAreBlankPaper(cg), let q = corners(cg), let flat = cut(cg, to: q) else { return DocEngine.Page(source: up) }
+        var p = DocEngine.Page(source: flat); p.photo = up; p.edges = q
+        return p
     }
 
     /// A page photo (scanned or taken) with the fingers and hands that held it painted out. Use on every image
@@ -218,7 +232,16 @@ enum PageFlatten {
             .integral.intersection(CGRect(x: 0, y: 0, width: W, height: H))
     }
 
-    struct Quad { let topLeft, topRight, bottomLeft, bottomRight: CGPoint }
+    struct Quad: Codable, Equatable {
+        var topLeft, topRight, bottomLeft, bottomRight: CGPoint
+        static let whole = Quad(topLeft: CGPoint(x: 0, y: 1), topRight: CGPoint(x: 1, y: 1), bottomLeft: .zero, bottomRight: CGPoint(x: 1, y: 0))
+        /// Four corners that make a shape without crossing sides: anything else can't be made into a page.
+        var fits: Bool {
+            let p = [topLeft, topRight, bottomRight, bottomLeft]
+            let turns = (0..<4).map { i -> CGFloat in let a = p[i], b = p[(i + 1) % 4], c = p[(i + 2) % 4]; return (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x) }
+            return turns.allSatisfy { $0 < -0.002 }
+        }
+    }
 
     /// The page's corners, normalised, when a page clearly fills a good part of the photo but not all of it.
     static func corners(_ cg: CGImage) -> Quad? {

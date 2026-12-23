@@ -92,18 +92,46 @@ enum DailyBrief {
         return f
     }
 
-    /// Re-write tomorrow's (or today's) brief with fresh facts. Off → removed.
+    /// How many mornings are written ahead. 23 Dec: only the next one was, so if Tenzy wasn't opened that day (and iPhone
+    /// gave it no time in the background) the summary stopped coming after a single morning.
+    static let ahead = 5
+    static let ids = (0..<ahead).map { $0 == 0 ? id : "\(id)-\($0)" }
+
+    /// The next mornings, soonest first.
+    static func mornings(after now: Date = Date(), hour: Int, minute: Int, cal: Calendar = .current) -> [Date] {
+        let first = nextFire(after: now, hour: hour, minute: minute, cal: cal)
+        return (0..<ahead).compactMap { cal.date(byAdding: .day, value: $0, to: first).flatMap { cal.date(bySettingHour: hour, minute: minute, second: 0, of: $0) } }
+    }
+
+    /// What one of those mornings will say. What the phone looks like now (screenshots, free space) is only true for the next
+    /// one; the last one asks for a visit, because nothing is written after it.
+    static func morning(_ n: Int, facts: Facts, for day: Date, cal: Calendar = .current) -> (title: String, body: String) {
+        var f = facts
+        if n > 0 { f.screenshots = nil; f.screenshotLimit = nil; f.freeGB = nil }
+        let m = compose(f, for: day, cal: cal)
+        return (m.title, n == ahead - 1 ? m.body + "\n" + L("Open Tenzy to keep these coming.") : m.body)
+    }
+
+    /// Re-write the coming mornings with fresh facts. Off → removed.
     @MainActor static func refresh(now: Date = Date()) async {
         let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: [id])
-        guard on, await NotifyPermission.state() == .allowed else { return }
-        let fire = nextFire(after: now, hour: hour, minute: minute)
-        let m = compose(await gather(for: fire), for: fire)
-        let c = UNMutableNotificationContent()
-        c.title = m.title; c.body = m.body; c.sound = .default
-        c.userInfo = ["open": "brief"]
-        let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
-        try? await center.add(UNNotificationRequest(identifier: id, content: c, trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)))
+        guard on, await NotifyPermission.state() == .allowed else { center.removePendingNotificationRequests(withIdentifiers: ids); return }
+        // iPhone holds 64 alerts for an app: medicines and bills come before mornings further ahead.
+        let others = await center.pendingNotificationRequests().filter { !ids.contains($0.identifier) }.count
+        let days = mornings(after: now, hour: hour, minute: minute).prefix(max(1, min(ahead, 60 - others)))
+        var made: [UNNotificationRequest] = []
+        for (n, fire) in days.enumerated() {
+            let m = morning(n, facts: await gather(for: fire), for: fire)
+            let c = UNMutableNotificationContent()
+            c.title = m.title; c.body = m.body; c.sound = .default
+            c.userInfo = ["open": "brief"]
+            let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
+            made.append(UNNotificationRequest(identifier: ids[n], content: c, trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)))
+        }
+        // Switched off while the facts were being gathered: nothing is booked.
+        center.removePendingNotificationRequests(withIdentifiers: ids)
+        guard on else { return }
+        for r in made { try? await center.add(r) }
     }
 
     /// Today's brief, right now — what tomorrow morning will look like.

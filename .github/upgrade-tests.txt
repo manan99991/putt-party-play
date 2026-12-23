@@ -58,3 +58,4 @@ HandyToolsTests/StrengthAudioTests
 HandyToolsTests/StrengthFormTests
 HandyToolsTests/StrengthListsTests
 HandyToolsTests/StrengthFilesTests
+HandyToolsTests/StrengthPaperTests

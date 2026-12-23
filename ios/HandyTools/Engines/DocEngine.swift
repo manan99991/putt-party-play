@@ -35,6 +35,8 @@ enum DocEngine {
         let id = UUID()
         var source: UIImage              // upright, as captured/imported
         var rotation = 0                 // quarter turns clockwise
+        var photo: UIImage?              // the whole photo the page was cut from
+        var edges: PageFlatten.Quad?     // where it was cut
         var filter: Filter = .enhance
         var ink = PKDrawing()
         var inkCanvas = CGSize.zero      // canvas size `ink` was drawn in (points)
