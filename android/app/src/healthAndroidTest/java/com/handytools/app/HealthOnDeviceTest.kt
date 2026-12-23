@@ -11,7 +11,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
-import androidx.test.uiautomator.UiSelector
 import androidx.test.uiautomator.Until
 import com.handytools.app.tools.TimeOfDay
 import com.handytools.app.tools.brief.MorningSummary
@@ -57,6 +56,8 @@ class HealthOnDeviceTest {
     private fun open(route: String? = null) = ctx.startActivity(Intent(ctx, MainActivity::class.java).apply { route?.let { putExtra("route", it) } }
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
     private fun see(t: String, ms: Long = 30_000) = ui.wait(Until.hasObject(By.textContains(t).pkg(ctx.packageName)), ms) == true
+    /** A tab says its name only to a screen reader when it has a look of its own. */
+    private fun named(t: String) = ui.wait(Until.hasObject(By.descContains(t).pkg(ctx.packageName)), 5_000) == true
     private fun until(ms: Long = 10_000, ok: () -> Boolean): Boolean { val end = System.currentTimeMillis() + ms; while (System.currentTimeMillis() < end) { if (ok()) return true; Thread.sleep(150) }; return ok() }
     private fun alarms(name: String) = ui.executeShellCommand("dumpsys alarm").substringBefore("Past-due non-wakeup alarms").lines().count { l -> "PendingIntent" !in l && l.trim().startsWith("tag=") && name in l }
     /** Due twice a day, never within the next minutes, so no alert of its own comes during the test. */
@@ -74,8 +75,7 @@ class HealthOnDeviceTest {
         // An icon, an alert or a link: the page itself, closed app and open app.
         for ((route, said) in listOf("medreminder" to "not medical advice", "daydiary" to "Good day", "rest" to "Night recorder")) {
             open(route)
-            // Further down a long page: scroll to it.
-            assertTrue("$route opens its page", see(said, 15_000) || runCatching { androidx.test.uiautomator.UiScrollable(UiSelector().scrollable(true)).scrollTextIntoView(said) }.getOrDefault(false))
+            assertTrue("$route opens its page", see(said, 15_000) || named(said))
         }
         open("daydiary-month"); assertTrue(see("month")); assertFalse("the monthly review isn't Home", see("What do you need?", 4_000))
         // Home: the second card, and each found by typing, with nothing saying it isn't here.

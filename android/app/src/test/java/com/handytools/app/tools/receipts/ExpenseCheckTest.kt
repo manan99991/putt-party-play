@@ -53,4 +53,11 @@ class ExpenseCheckTest {
         assertEquals("Harbour Hotel", r.merchant); assertEquals(100.45, r.total!!, 0.001); assertEquals(null, r.tax); assertTrue(r.taxOdd)
         val ok = ReceiptRules.read("Corner Cafe\nLatte  4.50\nTax  0.36\nTotal  4.86"); assertEquals(0.36, ok.tax!!, 0.001); assertFalse(ok.taxOdd)
     }
+
+    @Test fun aFormsOwnWordsNeverMakeAnItemTheShop() {
+        fun shop(t: String) = com.handytools.app.tools.power.CaptureClassifier.classify(t).let { assertEquals(t, com.handytools.app.tools.power.CaptureKind.RECEIPT, it.kind); it.merchant }
+        assertEquals("", shop("SHOP NAME\n12 Main Street\n12/03/2026\nSandwiches\nSubtotal\nTax\nTotal\n41.95\n41.95\n58.50\n100.45\nThank you"))
+        assertEquals("a real name under it is still read", "Harbour Hotel", shop("SHOP NAME\nHarbour Hotel\n12/03/2026\nRoom  41.95\nTax  4.10\nTotal  46.05"))
+        assertEquals("CORNER CAFE", shop("CORNER CAFE\n12/02/2026\nSandwiches  13.72\nTax  1.10\nTotal  14.82"))
+    }
 }

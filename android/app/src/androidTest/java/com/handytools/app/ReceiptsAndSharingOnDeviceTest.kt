@@ -128,7 +128,7 @@ class ReceiptsAndSharingOnDeviceTest {
         log("waiting: ${w.map { listOf(it.merchant, it.total, it.tax, it.taxOdd, it.dated) }}")
         assertEquals("the one saved twice waits once", 2, w.size)
         val cafe = w.single { it.total == "14.82" }; assertEquals("1.10", cafe.tax); assertTrue(cafe.merchant, cafe.merchant.contains("CORNER", true)); assertTrue(cafe.saved > 0)
-        val odd = w.single { it.total == "100.45" }; assertFalse(odd.merchant, odd.merchant.contains("shop name", true)); assertTrue(odd.taxOdd); assertEquals("", odd.tax)
+        val odd = w.single { it.total == "100.45" }; assertEquals("no shop can be read, and none is made up", "", odd.merchant); assertTrue(odd.taxOdd); assertEquals("", odd.tax)
         rule.onAllNodesWithTag("receipt-tax-odd", useUnmergedTree = true).onFirst().performScrollTo().assertIsDisplayed()
         rule.onAllNodesWithTag("receipt-saved", useUnmergedTree = true).onFirst().performScrollTo().assertIsDisplayed()
         // The day's reminder: said once, whatever time it's asked again, and again the next day while any wait.

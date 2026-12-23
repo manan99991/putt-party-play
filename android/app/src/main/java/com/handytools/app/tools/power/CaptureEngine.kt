@@ -174,7 +174,11 @@ object CaptureClassifier {
     }
 
     private fun receiptResult(text: String, lines: List<String>, money: List<MatchResult>, dates: List<MatchResult>): CaptureResult {
-        val merchant = lines.firstOrNull { l ->
+        // A form's own "Shop name" at the top: a real name can still stand under it, but once a day or an amount has been, the next
+        // words are what was bought, and a wrong shop is worse than none (the person is asked which shop it was).
+        val form = lines.indexOfFirst { com.handytools.app.tools.receipts.ExpenseCheck.isPlaceholder(it) }
+        val head = if (form < 0) lines else lines.drop(form).takeWhile { !moneyRe.containsMatchIn(it) && !dateRe.containsMatchIn(it) }.let { lines.take(form) + it }
+        val merchant = head.firstOrNull { l ->
             l.length in 3..40 && l.any { it.isLetter() } && !com.handytools.app.tools.receipts.ExpenseCheck.isPlaceholder(l) && !moneyRe.containsMatchIn(l) && !dateRe.containsMatchIn(l) &&
                 !Regex("""(?i)^(receipt|invoice|tel|phone|www|http|\d)""").containsMatchIn(l)
         } ?: lines.firstOrNull()?.takeUnless { com.handytools.app.tools.receipts.ExpenseCheck.isPlaceholder(it) }.orEmpty()

@@ -276,7 +276,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.11.1" }
       - name: Unit tests and a release bundle without them
-        run: gradle --no-daemon testDebugUnitTest compileDebugAndroidTestKotlin bundleRelease -PhealthTools=false --warning-mode none
+        # One at a time, as above: together they run the compiler out of memory.
+        run: |
+          for t in testDebugUnitTest compileDebugAndroidTestKotlin bundleRelease; do gradle --no-daemon $t -PhealthTools=false --warning-mode none; done
       - name: Nothing of theirs is in it
         run: python3 qa/health_check.py off
 
