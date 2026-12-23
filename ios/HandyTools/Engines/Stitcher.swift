@@ -169,16 +169,20 @@ enum Stitcher {
         return n
     }
 
-    /// How much is printed on each row (0 for an empty one), added up from the top: the ink in any stretch is one subtraction.
+    /// How much there is to compare on each row, added up from the top, so any stretch is one subtraction: what's printed on
+    /// it, or for a row of one plain colour how far that is from the page's own background (an empty row of the page counts 0).
     private static func ink(_ g: Gray) -> [Int] {
-        var out = [0]; out.reserveCapacity(g.rows + 1); var sum = 0
+        var out = [0], counts = [Int](repeating: 0, count: 256); out.reserveCapacity(g.rows + 1); var sum = 0
         g.px.withUnsafeBufferPointer { p in
+            for v in p { counts[Int(v)] += 1 }
+            let paper = counts.indices.max { counts[$0] < counts[$1] } ?? 255
             for r in 0..<g.rows {
                 let o = r * g.width; var t = 0, d = 0
                 for x in 0..<g.width { t += Int(p[o + x]) }
                 let mean = t / max(1, g.width)
                 for x in 0..<g.width { d += abs(Int(p[o + x]) - mean) }
-                sum += d * 10 / max(1, g.width); out.append(sum)
+                let printed = d * 10 / max(1, g.width)
+                sum += printed < 10 ? abs(mean - paper) * 10 : printed; out.append(sum)
             }
         }
         return out

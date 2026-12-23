@@ -20,11 +20,11 @@ final class StrengthFormTests: XCTestCase {
     }
     func testEachAnswerIsOnItsOwnLine() throws {
         let data = flat(), b = PDFForm.blanks(data)
-        var me = MyDetails(); me.first = "Maria"; me.last = "Lindqvist"; me.email = "maria@example.com"; me.phone = "312 555 0142"; me.street = "48 Harbour Street"
+        var me = MyDetails(); me.first = "Maria"; me.last = "Lindgren"; me.email = "maria@example.com"; me.phone = "312 555 0142"; me.street = "48 Harbour Street"
         let made = try XCTUnwrap(PDFForm.type(data, blanks: b, answers: b.map { me.value(for: $0.label) ?? "" }))
         let page = try XCTUnwrap(PDFDocument(data: made)?.page(at: 0)), lines = DocEngine.recognize(DocEngine.renderPage(page, maxWidth: 1700))
         func row(_ w: String) -> CGFloat? { lines.first { $0.text.lowercased().contains(w) }?.box.midY }
-        for (label, answer) in [("first name", "maria"), ("last name", "lindqvist"), ("email", "maria@example"), ("phone", "0142"), ("address", "harbour")] {
+        for (label, answer) in [("first name", "maria"), ("last name", "lindgren"), ("email", "maria@example"), ("phone", "0142"), ("address", "harbour")] {
             let a = try XCTUnwrap(row(label), "\(label) is gone"), z = try XCTUnwrap(row(answer), "\(answer) isn't on the page: \(lines.map(\.text))")
             XCTAssertEqual(a, z, accuracy: 0.02, "\(answer) isn't on the \(label) line")
         }
