@@ -1,0 +1,18 @@
+Allow Tenzy to access photos and videos on this device? | Select photos and videos | Allow all | Don’t allow
+{‹ Back} | ‹ Back | Receipts waiting | Looking at photo 1 of 46 | 0:05 | {Stop} | Stop | {Also read receipts saved as PDFs} | Also read receipts saved as PDFs
+0 [' Looking at photo 1 of 46 ', ' {Also read receipts saved as PDFs} ', ' Also read receipts saved as PDFs']
+20 [' Looking at photo 6 of 46 ', ' {Also read receipts saved as PDFs} ', ' Also read receipts saved as PDFs']
+41 [' Looking at photo 11 of 46 ', ' {Also read receipts saved as PDFs} ', ' Also read receipts saved as PDFs']
+61 [' Looking at photo 15 of 46 ', ' {Also read receipts saved as PDFs} ', ' Also read receipts saved as PDFs']
+82 [' Looking at photo 20 of 46 ', ' {Also read receipts saved as PDFs} ', ' Also read receipts saved as PDFs']
+102 [' Looking at photo 25 of 46 ', ' {Also read receipts saved as PDFs} ', ' Also read receipts saved as PDFs']
+123 [' Looking at photo 30 of 46 ', ' {Also read receipts saved as PDFs} ', ' Also read receipts saved as PDFs']
+143 [' Looking at photo 35 of 46 ', ' {Also read receipts saved as PDFs} ', ' Also read receipts saved as PDFs']
+{‹ Back} | ‹ Back | Receipts waiting | Looking at photo 37 of 46 | 0.7826087 | 2:37 | {Stop} | Stop | They wait here until you add or skip them. | GREENFIELD MARDWARE | 23 Dec 2026 · 186.38 | Saved to your phone 23 Dec 2026 | No day could be read, so it's the photo's. | {See the photo} | See the photo | {Skip} | Skip | {Add 1 to my expense sheet} | Add 1 to my expense sheet | {Also read receipts saved as PDFs} | Also read receipts saved as PDFs
+
+## duplicates
+{Back} | Free up space | Free up space | Delete copies, old screenshots and big files | {Space, selected} | {Contacts} | {Trash} | Tap Scan to find what you can free up. | {Scan photos & videos} | Scan photos & videos | Quick Sort: swipe to tidy | Keep or delete one photo at a time | Notify me when it's time to clean | A daily check — a nudge when your screenshots pile up. | {Off} | Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act. | {Free up space in bulk (photos + videos)} | Free up space in bulk (photos + videos)
+{Back} | Free up space | Free up space | Delete copies, old screenshots and big files | {Space, selected} | {Contacts} | {Trash} | Up to 0 B | Checked all 46 photos and 0 videos for copies. | {Rescan} | Rescan | Nothing to clean — your photos are tidy. | Quick Sort: swipe to tidy | Keep or delete one photo at a time | Notify me when it's time to clean | A daily check — a nudge when your screenshots pile up. | {Off}
+{Back} | Free up space | Delete copies, old screenshots and big files | {Space, selected} | {Contacts} | {Trash} | Up to 0 B | Checked all 46 photos and 0 videos for copies. | {Rescan} | Rescan | Nothing to clean — your photos are tidy. | Quick Sort: swipe to tidy | Keep or delete one photo at a time | Notify me when it's time to clean | A daily check — a nudge when your screenshots pile up. | {Off} | Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act. | {Free up space in bulk (photos + videos)} | Free up space in bulk (photos + videos)
+
+[254 s]
