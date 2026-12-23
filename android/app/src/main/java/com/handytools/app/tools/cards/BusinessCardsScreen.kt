@@ -118,6 +118,9 @@ suspend fun cardsIn(photo: Bitmap): List<Pair<Bitmap, String>> {
     } catch (_: Throwable) { listOf(photo to "") } finally { r.close() }
 }
 
+/** All the words of a card photo, one card after another. */
+suspend fun cardText(photo: Bitmap): String = cardsIn(photo).joinToString("\n") { it.second }
+
 /**
  * Business Cards (the iPhone's BusinessCardsView, ported 14 Dec): scan one card or a whole stack (front and back), see
  * each as a contact you can fix before anything is saved, then save to Contacts (never a duplicate), set a follow-up
