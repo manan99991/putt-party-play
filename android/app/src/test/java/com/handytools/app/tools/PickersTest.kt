@@ -74,11 +74,19 @@ class PickersTest {
         for (s in listOf("read my receipts into Excel", "put these receipts in a spreadsheet", "receipts to an excel sheet")) assertEquals(s, want, ChainPlanner.plan(s)!!.steps.map { it.block })
     }
 
+    /** The computer's own picture reader, which the Android build can't see by name. */
+    private class Pic(private val p: Any) {
+        private val at = p.javaClass.getMethod("getRGB", Int::class.java, Int::class.java)
+        val width = p.javaClass.getMethod("getWidth").invoke(p) as Int; val height = p.javaClass.getMethod("getHeight").invoke(p) as Int
+        fun getRGB(x: Int, y: Int): Int = at.invoke(p, x, y) as Int
+    }
+    private fun picture(f: File) = Pic(Class.forName("javax.imageio.ImageIO").getMethod("read", File::class.java).invoke(null, f)!!)
+
     /** The old mark was a white t with a star on blue. */
     @Test fun theIconIsTheNeonBolt() {
         val res = File("src/main/res"); val densities = listOf("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi")
         for (d in densities) {
-            val dir = File(res, "mipmap-$d"); fun read(n: String) = javax.imageio.ImageIO.read(File(dir, "ic_launcher_$n.png"))
+            val dir = File(res, "mipmap-$d"); fun read(n: String) = picture(File(dir, "ic_launcher_$n.png"))
             val back = read("background"); val front = read("foreground"); val mono = read("monochrome")
             for (x in 0 until back.width step 3) for (y in 0 until back.height step 3) {
                 val b = back.getRGB(x, y); val r = b shr 16 and 255; val g = b shr 8 and 255; val u = b and 255
@@ -89,9 +97,9 @@ class PickersTest {
             val c = mono.width / 2.0; val far = solid.maxOf { (x, y) -> Math.hypot(x + .5 - c, y + .5 - c) }
             assertTrue("$d mark is inside the 66 dp safe circle", far <= mono.width * 33.0 / 108); assertTrue(solid.size > mono.width * mono.height / 40)
         }
-        val store = javax.imageio.ImageIO.read(File("../fastlane/metadata/android/en-US/images/icon.png")); assertEquals(512, store.width)
+        val store = picture(File("../fastlane/metadata/android/en-US/images/icon.png")); assertEquals(512, store.width)
         val corner = store.getRGB(8, 8); assertTrue("store icon isn't blue", (corner and 255) < 60)
-        val fg = javax.imageio.ImageIO.read(File("../fastlane/metadata/android/en-US/images/featureGraphic.png")); assertEquals(1024 to 500, fg.width to fg.height)
+        val fg = picture(File("../fastlane/metadata/android/en-US/images/featureGraphic.png")); assertEquals(1024 to 500, fg.width to fg.height)
         assertTrue("HandyTools" !in File(res, "values/strings.xml").readText())
     }
 }
