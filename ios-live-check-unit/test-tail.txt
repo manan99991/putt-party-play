@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testIdentifyNamesWrittenThingsByKind]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testPassportPhotosMeetEachCountrysRules]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolOutputQualityTests.swift:34: -[HandyToolsTests.ToolOutputQualityTests testPassportPhotosMeetEachCountrysRules] : Test skipped - runs in the QA lab
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testPassportPhotosMeetEachCountrysRules]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolOutputQualityTests.swift:235: -[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay] : Test skipped - runs in the QA lab
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolOutputQualityTests.swift:34: -[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay] : Test skipped - runs in the QA lab
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolOutputQualityTests.swift:34: -[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace] : Test skipped - runs in the QA lab
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace]' skipped (0.001 seconds).
-Test Suite 'ToolOutputQualityTests' passed at 2026-12-23 03:30:22.121.
-	 Executed 9 tests, with 8 tests skipped and 0 failures (0 unexpected) in 0.008 (0.010) seconds
-Test Suite 'ToughPhotoTests' started at 2026-12-23 03:30:22.121.
-Test Case '-[HandyToolsTests.ToughPhotoTests testCORDReceipts]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testCORDReceipts] : Test skipped - runs in the accuracy job
-Test Case '-[HandyToolsTests.ToughPhotoTests testCORDReceipts]' skipped (0.002 seconds).
-Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble] : Test skipped - runs in the accuracy job
-Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble] : Test skipped - runs in the accuracy job
-Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.ToughPhotoTests testHandwritingIsRead]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testHandwritingIsRead] : Test skipped - runs in the accuracy job
-Test Case '-[HandyToolsTests.ToughPhotoTests testHandwritingIsRead]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble] : Test skipped - runs in the accuracy job
-Test Case '-[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble]' skipped (0.001 seconds).
-Test Suite 'ToughPhotoTests' passed at 2026-12-23 03:30:22.128.
-	 Executed 5 tests, with 5 tests skipped and 0 failures (0 unexpected) in 0.004 (0.006) seconds
-Test Suite 'TrailerTests' started at 2026-12-23 03:30:22.128.
-Test Case '-[HandyToolsTests.TrailerTests testATrailerIsReallyMade]' started.
-2026-12-23 03:30:22.128485-0600 HandyTools[12552:1691161] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 03:30:22.129048-0600 HandyTools[12552:1691161] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 03:30:22.306961-0600 HandyTools[12552:1691134] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 03:30:22.307457-0600 HandyTools[12552:1691134] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 03:30:24.357578-0600 HandyTools[12552:1694102] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+2026-12-23 07:35:09.955832-0600 HandyTools[65401:2208226] [default] CSU exception: Failed to create espresso context.
+ENTRY|sticker|image|good|PASS|0.008|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|sticker|image|damaged|n/a|0.000|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|animate|image|good|PASS|0.226|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|animate|image|damaged|n/a|0.000|
+2026-12-23 07:35:50.176783-0600 HandyTools[65401:2208711] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 07:35:50.217517-0600 HandyTools[65401:2208711] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 07:35:52.340504-0600 HandyTools[65401:2209559] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 07:35:52.340561-0600 HandyTools[65401:2209559] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 07:35:52.547575-0600 HandyTools[65401:2196704] [AVKit] Unable to get Enhance Dialogue enhancement level: need xpcConnection to access Enhance Dialogue preferences
+ENTRY|celebrate|image|good|PASS|0.534|
+ENTRY|celebrate|image|damaged|PASS|0.005|O Take a photo / Couldn't turn that photo into a video - try another.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|collage|image|good|PASS|0.272|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|collage|image|damaged|n/a|0.000|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|faceemoji|image|good|PASS|0.284|
