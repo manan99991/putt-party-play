@@ -81,7 +81,12 @@ jobs:
       - run: df -h . | tail -1 | awk '{print "ROOM " $4 " free after the build and the simulator"}'
       - name: The named tests
         timeout-minutes: 130
-        run: SPLIT_LIST=../.github/quick/tests.txt bash ../.github/split/run.sh quick 115
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          mkdir -p shots; export TEST_RUNNER_SHOTS_DIR="$PWD/shots"
+          SPLIT_LIST=../.github/quick/tests.txt bash ../.github/split/run.sh quick 115; r=$?
+          [ -z "$(ls shots)" ] || (cd .. && bash .github/publish-log.sh ios-quick-shots "$PWD/ios/shots") || true
+          exit $r
       # A page or two at normal and at the largest text, light and dark, for a person to look at: .github/quick/looks.txt names them.
       - name: Pictures of the named pages
         if: ${{ !cancelled() && env.SIM_UDID != '' && hashFiles('.github/quick/looks.txt') != '' }}
@@ -98,5 +103,5 @@ jobs:
           cd "$GITHUB_WORKSPACE/ios" || exit 0
           df -h . | tail -1 | awk '{print "ROOM " $4 " free before clearing up"}'
           [ -n "$SIM_UDID" ] && { xcrun simctl shutdown "$SIM_UDID" 2>/dev/null; xcrun simctl erase "$SIM_UDID"; } || true      # the one test iPhone, emptied
-          for x in DD *.xcresult looks; do [ -e "$x" ] && du -sh "$x" | sed 's/^/ROOM removed /' && rm -rf "$x"; done
+          for x in DD *.xcresult looks shots; do [ -e "$x" ] && du -sh "$x" | sed 's/^/ROOM removed /' && rm -rf "$x"; done
           df -h . | tail -1 | awk '{print "ROOM " $4 " free at the end"}'

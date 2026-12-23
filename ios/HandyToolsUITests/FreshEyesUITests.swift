@@ -9,14 +9,16 @@ final class FreshEyesUITests: XCTestCase {
         let app = XCUIApplication.tenzy(); app.launchArguments = ["-route", "home", "-uitest", "-landfile", u.path, "-via", via]; app.launch()
         return app
     }
-    private func keep(_ name: String) { let s = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); s.name = name; s.lifetime = .keepAlways; add(s) }
+    private func keep(_ name: String) {
+        if let d = ProcessInfo.processInfo.environment["SHOTS_DIR"] { try? XCUIScreen.main.screenshot().image.jpegData(compressionQuality: 0.6)?.write(to: URL(fileURLWithPath: d).appendingPathComponent(name.replacingOccurrences(of: " ", with: "-") + ".jpg")) }
+        let s = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); s.name = name; s.lifetime = .keepAlways; add(s) }
 
     private func unlock(via: String) throws {
         let app = try open("locked-letter.pdf", via: via), ask = app.alerts.firstMatch
         XCTAssertTrue(ask.waitForExistence(timeout: 60), "\(via): the password wasn't asked for")
         XCTAssertTrue(ask.label.contains("This PDF is locked"), ask.label)
-        let box = ask.secureTextFields.firstMatch; box.tap(); box.typeText("wrong"); keep("before Open \(via)"); ask.buttons["Open"].tap()
-        let again = app.alerts["That password didn't open it"]; if !again.waitForExistence(timeout: 20) { print("DIAG| alerts: \(app.alerts.allElementsBoundByIndex.map(\.label)); on screen: \(app.staticTexts.allElementsBoundByIndex.prefix(30).map(\.label))"); XCTFail("a wrong password wasn't answered") }; keep("wrong password \(via)")
+        let box = ask.secureTextFields.firstMatch; box.tap(); box.typeText("wrong"); sleep(1); keep("before Open \(via)"); print("DIAG| alerts: buttons \(ask.buttons.allElementsBoundByIndex.map { "\($0.label) \($0.frame) \($0.isHittable)" })"); ask.buttons["Open"].tap(); sleep(1); keep("after Open \(via)")
+        let again = app.alerts["That password didn't open it"]; if !again.waitForExistence(timeout: 20) { keep("stuck \(via)"); print("DIAG| alerts: \(app.alerts.allElementsBoundByIndex.map(\.label)); on screen: \(app.staticTexts.allElementsBoundByIndex.prefix(30).map(\.label))"); XCTFail("a wrong password wasn't answered") }; keep("wrong password \(via)")
         let second = again.secureTextFields.firstMatch; second.tap(); second.typeText("plum42"); again.buttons["Open"].tap()
         let row = app.buttons["file-open"].firstMatch; XCTAssertTrue(row.waitForExistence(timeout: 45), "\(via): its page didn't open"); keep("unlocked \(via)")
         XCTAssertFalse(app.alerts.firstMatch.exists)
