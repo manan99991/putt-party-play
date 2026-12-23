@@ -1,0 +1,29 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,99,681,164
+             {Shrink} @53,231,250,357
+             {Remove bg} @266,231,545,357
+             {Redact, selected} @561,231,767,357
+             {Passport} @783,231,1022,357
+             {Strip location} @53,373,373,499
+             {Convert} @389,373,612,499
+             {Product photo} @628,373,960,499
+             {Profile picture} @53,515,385,641
+             {Fix a photo} @401,515,681,641
+             {Preview} @53,667,1027,1315
+            Drag a box over anything to hide it. Undo removes the last one. @53,1331,1027,1427
+             {Choose photo} @53,1453,625,1590
+            Choose photo @204,1493,474,1550
+             {Video} @646,1453,1027,1590
+            Video @779,1493,894,1550
+            1 KB @158,1642,259,1703
+            original @149,1703,267,1746
+            — @517,1642,563,1703
+            result @494,1703,585,1746
+            1804×1200 @752,1642,992,1703
+            size @842,1703,902,1746
+            Drag on the photo to black out faces, names, card numbers. Numbers and emails can be auto-found on the phone. @53,1804,1027,1900
+             {Find numbers & emails} @53,1926,537,2052
+             {Undo} @53,2084,450,2221
+            Undo @198,2124,305,2181
+             {Black it out} @471,2084,1027,2221
+            Black it out @638,2124,860,2181

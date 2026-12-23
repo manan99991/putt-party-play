@@ -1,0 +1,26 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,99,681,164
+             {Strip location} @53,200,373,202
+             {Convert} @389,200,612,202
+             {Product photo} @628,200,960,202
+             {Profile picture} @53,218,385,344
+             {Fix a photo} @401,218,681,344
+             {Preview} @68,370,1013,1315
+             {Choose photo} @53,1341,625,1478
+            Choose photo @204,1381,474,1438
+             {Video} @646,1341,1027,1478
+            Video @779,1381,894,1438
+            331 KB @131,1530,285,1591
+            original @149,1591,267,1634
+            295 KB @463,1530,617,1591
+            result @494,1591,585,1634
+            1536×1536 @752,1530,992,1591
+            size @842,1591,902,1634
+            Drag on the photo to black out faces, names, card numbers. Numbers and emails can be auto-found on the phone. @53,1692,1027,1788
+             {Find numbers & emails} @53,1814,537,1940
+             {7 boxes, selected} @558,1814,779,1940
+             {Undo} @53,1972,450,2109
+            Undo @198,2012,305,2069
+             {Black it out} @471,1972,1027,2109
+            Black it out @638,2012,860,2069
+            Done · 295 KB @53,2141,313,2199

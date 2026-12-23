@@ -1,0 +1,31 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,99,681,164
+             {Shrink, selected} @53,243,250,369
+             {Remove bg} @266,243,545,369
+             {Redact} @561,243,767,369
+             {Passport} @783,243,1022,369
+             {Strip location} @53,385,373,511
+             {Convert} @389,385,612,511
+             {Product photo} @628,385,960,511
+             {Profile picture} @53,527,385,653
+             {Fix a photo} @401,527,681,653
+            Tap the video to play or pause @53,1299,545,1347
+             {Choose photo} @53,1373,625,1510
+            Choose photo @204,1413,474,1470
+             {Video} @646,1373,1027,1510
+            Video @779,1413,894,1470
+            7.1 MB @134,1562,282,1623
+            original @149,1623,267,1666
+            — @517,1562,563,1623
+            result @494,1623,585,1666
+            1920×1080 @752,1562,992,1623
+            size @842,1623,902,1666
+            TARGET @58,1724,189,1767
+             {Keep 4K / original} @53,1783,448,1909
+             {Under 10 MB} @469,1783,786,1909
+             {Under 25 MB, selected} @53,1930,370,2056
+             {Under 50 MB} @391,1930,708,2056
+             {1080p} @729,1930,930,2056
+             {720p} @53,2077,231,2203
+             {480p} @252,2077,430,2203
+            2 videos queued — they'll be shrunk one after another with the target above. @53,2235,1027,2274

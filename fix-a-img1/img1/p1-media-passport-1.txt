@@ -1,0 +1,27 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,99,681,164
+             {Profile picture} @53,200,385,202
+             {Fix a photo} @401,200,681,202
+             {Preview} @68,228,1013,1173
+             {Choose photo} @53,1199,625,1336
+            Choose photo @204,1239,474,1296
+             {Video} @646,1199,1027,1336
+            Video @779,1239,894,1296
+            347 KB @131,1388,285,1449
+            original @149,1449,267,1492
+            109 KB @463,1388,617,1449
+            result @494,1449,585,1492
+            2×2 in @300dpi @716,1388,1027,1510
+            size @842,1510,902,1553
+             {US 2×2 in, selected} @53,1605,312,1731
+             {EU 35×45 mm} @333,1605,670,1731
+             {India 2×2} @691,1605,942,1731
+             {UK 35×45} @53,1752,317,1878
+             {Crop to passport size} @53,1910,1027,2047
+            Crop to passport size @334,1950,747,2007
+            QUICK CHECK @58,2079,284,2122
+            ✗ @53,2146,116,2207
+            Neutral face @116,2146,339,2204
+            That's a big smile. Most countries want a neutral face. @116,2204,993,2252
+            ✗ @53,2268,116,2274
+            Light, plain background @116,2268,542,2274

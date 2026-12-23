@@ -1,0 +1,139 @@
+===== img1 part 1
+> pick big.jpg|cat.jpg|person.jpg
+> tool media
+> tap Choose photo
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=3
+> wait original|15
+  MISS wait 'original' after 15.425s
+> shot media-loaded
+  shot media-loaded
+> tap Under 1 MB
+> tap Shrink
+> tapn Shrink|1
+> wait Done ·|40
+  MISS wait 'Done ·' after 40.047s
+> whole media-shrunk
+  shot media-shrunk-1
+  shot media-shrunk-2
+> tap Save
+> sleep 3
+> shot media-saved
+  shot media-saved
+> newest images|1
+  4 in images
+  big-small.jpg in Pictures/Tenzy/ 911458 bytes
+    FILE p1-kept1-big-small.jpg 911458 bytes, type said image/jpeg
+> tap Share
+  OUT android.intent.action.SEND type=image/jpeg data=null pkg=null files=1 text=null extras=
+    FILE p1-out2-big-small.jpg 911458 bytes, type said image/jpeg
+> sleep 2
+> back
+> sleep 1
+> tool media
+> shot media-after-back
+  shot media-after-back
+> pick person.jpg
+> tap Choose photo||Choose another
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=1
+> sleep 4
+> tap Remove bg
+> tap White
+> tapn Remove background|0
+> wait Done ·||Couldn't||model|90
+  MISS wait 'Done ·||Couldn't||model' after 90.117s
+> whole media-bg
+  shot media-bg-1
+  shot media-bg-2
+> tap Passport
+> tap Crop to passport size
+> wait Done ·||centred crop||Couldn't|60
+  MISS wait 'Done ·||centred crop||Couldn't' after 60.285s
+> whole media-passport
+  shot media-passport-1
+  shot media-passport-2
+  shot media-passport-3
+> tap Make print sheet
+> sleep 5
+> shot media-sheet
+  shot media-sheet
+> tap Product photo
+> sleep 25
+> whole media-product
+  shot media-product-1
+  shot media-product-2
+> tap Profile picture
+> sleep 20
+> whole media-profile
+  shot media-profile-1
+  shot media-profile-2
+  shot media-profile-3
+> tap Fix a photo
+> sleep 15
+> whole media-fix
+  shot media-fix-1
+  shot media-fix-2
+  shot media-fix-3
+  shot media-fix-4
+> pick private.jpg
+> tap Choose photo
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=1
+> sleep 4
+> tap Strip location
+> sleep 1
+> whole media-strip
+  shot media-strip-1
+  shot media-strip-2
+> tap Strip metadata
+> sleep 4
+> shot media-stripped
+  shot media-stripped
+> tap Share
+  OUT android.intent.action.SEND type=image/jpeg data=null pkg=null files=1 text=null extras=
+    FILE p1-out3-private-clean.jpg 390510 bytes, type said image/jpeg
+> sleep 2
+> tapn Redact|0
+> sleep 1
+> tap Find numbers & emails
+> sleep 5
+> shot media-redact
+  shot media-redact
+> tap Black it out
+> sleep 5
+> shot media-redacted
+  shot media-redacted
+> tap Share
+  OUT android.intent.action.SEND type=image/jpeg data=null pkg=null files=1 text=null extras=
+    FILE p1-out4-private-redacted.jpg 302013 bytes, type said image/jpeg
+> sleep 2
+> pick broken.jpg
+> tap Choose photo
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=1
+> sleep 4
+> shot media-broken
+  shot media-broken
+> pick party.mp4|cat.mp4
+> tapn Video|0
+  PICKER OPEN_DOCUMENT type=video/* null several=true offered=2
+> sleep 4
+> tapn Shrink|0
+> sleep 1
+> whole media-video
+  shot media-video-1
+  shot media-video-2
+> tap Convert
+> tap Video → GIF
+> tapn Convert|1
+> sleep 3
+> shot media-gif-working
+  shot media-gif-working
+> wait GIF ready||Couldn't|120
+  ok after 0.025s
+> whole media-gif
+  shot media-gif-1
+  shot media-gif-2
+===== end img1 part 1
+===== img1 part 2
+> tool media
+> shot media-restart
+  shot media-restart
+===== end img1 part 2

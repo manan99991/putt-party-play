@@ -1,0 +1,24 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,99,681,164
+            Shrink photos and videos to a target size, cut out backgrounds, make passport photos, and strip location and metadata — all before you share. @95,208,985,382
+             {Shrink} @53,451,250,577
+             {Remove bg} @266,451,545,577
+             {Redact} @561,451,767,577
+             {Passport} @783,451,1022,577
+             {Strip location} @53,593,373,719
+             {Convert} @389,593,612,719
+             {Product photo, selected} @628,593,960,719
+             {Profile picture} @53,735,385,861
+             {Fix a photo} @401,735,681,861
+             {Preview} @68,887,1013,1832
+             {Choose photo} @53,1858,625,1995
+            Choose photo @204,1898,474,1955
+             {Video} @646,1858,1027,1995
+            Video @779,1898,894,1955
+            347 KB @131,2047,285,2108
+            original @149,2108,267,2151
+            — @517,2047,563,2108
+            result @494,2108,585,2151
+            1536×1536 @752,2047,992,2108
+            size @842,2108,902,2151
+            On pure white, centred, square — sized for Amazon, eBay, Etsy or Marketplace @53,2203,1027,2274

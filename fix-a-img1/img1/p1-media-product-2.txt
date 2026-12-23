@@ -1,0 +1,25 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,99,681,164
+             {Strip location} @53,200,373,207
+             {Convert} @389,200,612,207
+             {Product photo, selected} @628,200,960,207
+             {Profile picture} @53,223,385,349
+             {Fix a photo} @401,223,681,349
+             {Preview} @68,375,1013,1320
+             {Choose photo} @53,1346,625,1483
+            Choose photo @204,1386,474,1443
+             {Video} @646,1346,1027,1483
+            Video @779,1386,894,1443
+            347 KB @131,1535,285,1596
+            original @149,1596,267,1639
+            — @517,1535,563,1596
+            result @494,1596,585,1639
+            1536×1536 @752,1535,992,1596
+            size @842,1596,902,1639
+            On pure white, centred, square — sized for Amazon, eBay, Etsy or Marketplace @53,1691,1027,1791
+             {Amazon, selected} @53,1817,280,1943
+             {eBay} @301,1817,472,1943
+             {Etsy} @493,1817,653,1943
+             {Marketplace} @674,1817,973,1943
+            Soft shadow @53,2002,890,2063
+            Couldn't find a clear product in that photo. Try one with the item filling more of the frame. @53,2121,1027,2221

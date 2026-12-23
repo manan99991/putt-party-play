@@ -1,0 +1,28 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,99,681,164
+             {Strip location} @53,206,373,332
+             {Convert, selected} @389,206,612,332
+             {Product photo} @628,206,960,332
+             {Profile picture} @53,348,385,474
+             {Fix a photo} @401,348,681,474
+             {Preview} @53,500,1027,1048
+             {Choose photo} @53,1074,625,1211
+            Choose photo @204,1114,474,1171
+             {Video} @646,1074,1027,1211
+            Video @779,1114,894,1171
+            7.1 MB @134,1263,282,1324
+            original @149,1324,267,1367
+            335 KB @463,1263,617,1324
+            result @494,1324,585,1367
+            320×180 @778,1263,965,1324
+            size @842,1324,902,1367
+             {HEIC → JPG} @53,1419,348,1545
+             {PNG → JPG} @369,1419,657,1545
+             {MOV → MP4} @678,1419,988,1545
+             {Video → GIF, selected} @53,1566,357,1692
+             {Video → Audio} @378,1566,725,1692
+             {Convert} @53,1724,1027,1861
+            Convert @463,1764,617,1821
+            Works on your phone @77,1901,408,1944
+            HEIC and video conversion use the phone's own codecs. Nothing is uploaded. @53,2005,1027,2101
+            GIF ready · 335 KB @53,2133,390,2191

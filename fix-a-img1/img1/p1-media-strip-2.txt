@@ -1,0 +1,24 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,99,681,164
+             {Profile picture} @53,200,385,286
+             {Fix a photo} @401,200,681,286
+             {Preview} @68,312,1013,1257
+             {Choose photo} @53,1283,625,1420
+            Choose photo @204,1323,474,1380
+             {Video} @646,1283,1027,1420
+            Video @779,1323,894,1380
+            331 KB @131,1472,285,1533
+            original @149,1533,267,1576
+            — @517,1472,563,1533
+            result @494,1533,585,1576
+            1536×1536 @752,1472,992,1533
+            size @842,1533,902,1576
+            GPS location @90,1681,325,1739
+            41.7508, -88.1503 @650,1681,990,1739
+            Camera / device @90,1771,377,1829
+            TestPhone Model X @635,1771,990,1829
+            Date taken @90,1861,289,1919
+            None @892,1861,990,1919
+             {Strip metadata} @53,2004,1027,2141
+            Strip metadata @395,2044,686,2101
+            Re-encodes the image so nothing hidden travels with it. @53,2173,962,2221

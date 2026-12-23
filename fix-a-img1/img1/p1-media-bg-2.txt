@@ -1,0 +1,24 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,99,681,164
+             {Preview} @68,200,1013,975
+             {Choose photo} @53,1001,625,1138
+            Choose photo @204,1041,474,1098
+             {Video} @646,1001,1027,1138
+            Video @779,1041,894,1098
+            347 KB @131,1190,285,1251
+            original @149,1251,267,1294
+            — @517,1190,563,1251
+            result @494,1251,585,1294
+            1536×1536 @752,1190,992,1251
+            size @842,1251,902,1294
+            Works on your phone @77,1354,408,1397
+             {Transparent} @53,1426,347,1552
+             {White, selected} @368,1426,563,1552
+             {Blur} @584,1426,743,1552
+             {Colour} @764,1426,964,1552
+             {Your photo} @53,1573,327,1699
+             {Remove background} @53,1731,1027,1868
+            Remove background @341,1771,740,1828
+             {Go to Shrink} @53,1889,355,2015
+             {Go to Redact} @376,1889,686,2015
+            Couldn't fetch the cut-out model — it needs Google Play services and a connection. Try Shrink or Redact meanwhile. @53,2047,1027,2221
