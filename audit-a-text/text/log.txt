@@ -1,0 +1,128 @@
+===== text part 1
+> tool textstudio
+> type 0|hey i cant make it to teh meeting tomorow becuase my car broke down. can we do thursday insted? write me at sam.taylor@example.com or see www.example.com/plan
+> back
+> sleep 1
+> whole ts-typed
+  shot ts-typed-1
+> tap Fix
+> sleep 1
+> tapn Fix|1
+> sleep 4
+> whole ts-fixed
+  shot ts-fixed-1
+> tap Shorten||Shorter
+> sleep 1
+> at 540|1500
+> whole ts-shorten
+  shot ts-shorten-1
+> tap Reply
+> sleep 2
+> whole ts-reply
+  shot ts-reply-1
+  shot ts-reply-2
+> tap Share
+  MISS nothing says 'Share'
+> sleep 1
+> tool textstudio
+> sleep 1
+> shot ts-return
+  shot ts-return
+===== end text part 1
+===== text part 2
+> tool thinking
+> type 0|Should I take the job in Denver for 20k more or stay near my parents in Chicago? My lease ends in March.
+> back
+> sleep 1
+> shot think-typed
+  shot think-typed
+> tapn Think it through|1
+> sleep 8
+> whole think-answer
+  shot think-answer-1
+  shot think-answer-2
+  shot think-answer-3
+  shot think-answer-4
+  shot think-answer-5
+> back
+> sleep 1
+> tool thinking
+> shot think-return
+  shot think-return
+> try New
+  (not there)
+> type 0|plan a birthday party for a 6 year old on Saturday January 9 with a $200 budget
+> back
+> sleep 1
+> tap Think it through
+> sleep 6
+> whole think-plan
+  shot think-plan-1
+  shot think-plan-2
+  shot think-plan-3
+> try New
+  tapped
+> type 0|my landlord won't fix the heating what do i do
+> back
+> tap Think it through
+> sleep 6
+> whole think-landlord
+  shot think-landlord-1
+  shot think-landlord-2
+  shot think-landlord-3
+===== end text part 2
+===== text part 3
+> tool untangle
+> type 0|shower, dentist at 2pm, groceries milk eggs bread, call mom, finish the budget report, pretty tired today
+> back
+> sleep 1
+> tap Make my plan
+> sleep 3
+> whole day-plan
+  shot day-plan-1
+  shot day-plan-2
+  shot day-plan-3
+  shot day-plan-4
+> tap Nudge me
+> sleep 2
+> tap Share as text
+  OUT android.intent.action.SEND type=text/plain data=null pkg=null files=0 text=My plan · 3h 52m · done by 3:55 PM
+
+○ 11:59 AM  Two-minute start — 2 min
+○ 12:01 PM  Shower — 15 min
+○ 12:16 PM  Short rest — 10 min
+○ 12:26 PM  Groceries milk eggs bread — 65 min incl. travel
+○ 1:31 PM  Short rest — 10 min
+○ 1:45 PM  Dentist at 2pm — 75 min incl. travel
+○ 3:00 PM  Call mom — 10 min
+○ 3:10 PM  Finish the budget report — 45 min extras=
+> sleep 1
+> tap Share as a picture
+> sleep 3
+> shot day-picture
+  shot day-picture
+> tap Send the picture
+  OUT android.intent.action.SEND type=image/png data=null pkg=null files=1 text=null extras=
+    FILE p3-out1-My plan.png 221277 bytes, type said image/png
+> sleep 3
+> tap Add the plan to my calendar
+  OUT android.intent.action.VIEW type=text/calendar data=content://com.tenzy.toolkit.fileprovider/cache/untangle/My%20plan.ics pkg=null files=0 text=null
+> sleep 2
+> tool untangle
+> sleep 1
+> shot day-return
+  shot day-return
+> pick board.jpg|week.jpg
+> tap Clear
+> tap Screenshot
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=2  <<< ONLY ONE CAN BE CHOSEN
+> sleep 6
+> shot day-from-photo
+  shot day-from-photo
+===== end text part 3
+===== text part 4
+> tool untangle
+> sleep 1
+> shot day-restart
+  shot day-restart
+===== end text part 4

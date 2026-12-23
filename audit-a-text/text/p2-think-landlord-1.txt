@@ -1,0 +1,11 @@
+            * {Back} @43,69,169,195
+            Thinking tools @387,101,693,162
+            Thinking tools @286,495,795,596
+            Dump everything on your mind and get it back as clean, deduped tasks — each already wired to your phone's apps: Directions on Maps, a one-tap Call, and dated steps added to your Calendar in a tap. All on your phone. @95,607,985,897
+             {New} @53,1138,1027,1275
+            New @494,1176,586,1237
+            This one needs an AI model @95,1509,827,1587
+            You asked: “my landlord won't fix the heating what do i do” @95,1598,985,1720
+            Why @95,1836,196,1897
+            •   @95,1913,144,1974
+            Explaining, rewording and planning something new need a language model to write fresh prose. Tenzy answers worries, decisions, to-do lists, how a message comes across and places near you right here on your phone — this kind arrives on Android when an on-device model lands. @144,1913,985,2274

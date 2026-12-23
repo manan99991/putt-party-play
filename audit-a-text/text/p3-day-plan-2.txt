@@ -1,0 +1,33 @@
+            * {Back} @43,69,169,195
+            Plan My Day @405,101,676,162
+             {Full of energy} @53,200,380,267
+             {Start now, selected} @53,268,311,374
+             {Start in 30 min} @332,268,680,394
+             {Start in 1h} @701,268,973,394
+             {Start in 2h} @53,374,325,500
+            🌅 @85,548,159,621
+            Two-minute start @191,548,547,609
+            11:59 AM · 2 min @191,609,429,670
+            Now @908,556,974,617
+            The hardest part is the first move — this one is tiny on purpose. @85,691,995,813
+            ○  Sit up and put your feet on the floor @85,834,665,895
+            ○  Open the curtains — let light in @85,916,601,977
+            ✨ You're up. That was the hardest step of the day. @85,998,856,1059
+             {Done} @85,1081,263,1207
+             {+10 min} @284,1081,514,1207
+            Skip @568,1113,654,1174
+            🚿 @85,1302,159,1375
+            Shower @191,1302,349,1363
+            12:01 PM · 15 min @191,1363,445,1424
+            💗 @85,1520,159,1593
+            Short rest @191,1520,356,1581
+            12:16 PM · 10 min @191,1581,445,1642
+            🛒 @85,1738,159,1811
+            Groceries milk eggs bread @191,1738,726,1799
+            12:26 PM · 1h 5m (incl. 30 min travel) @191,1799,715,1860
+            💗 @85,1956,159,2029
+            Short rest @191,1956,356,2017
+            1:31 PM · 10 min @191,2017,427,2078
+            📅 @85,2174,159,2247
+            Dentist at 2pm @191,2174,496,2235
+            1:45 PM · 1h 15m (incl. 30 min travel) @191,2235,715,2274

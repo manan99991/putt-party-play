@@ -1,0 +1,24 @@
+            * {Back} @43,69,169,195
+            Thinking tools @387,101,693,162
+            Questions that settle it @95,200,705,232
+            You're deciding whether to take the job in Denver for 20k more or stay near my parents in Chicago? My lease ends in March. @95,243,985,426
+            What I'd do @95,542,342,603
+            Weigh each side below — tap a point to make it matter more or less, and add your own. The lean updates as you go. @95,614,985,797
+            Ask yourself @95,913,355,974
+            •   @95,990,144,1051
+            A year from now, which would I regret more — doing it or not doing it? @144,990,985,1112
+            •   @95,1128,144,1189
+            Can I undo it if it goes wrong? Easy to undo means try it. @144,1128,985,1250
+            •   @95,1266,144,1327
+            What does it cost — money, time, and what I'd give up? @144,1266,985,1388
+            •   @95,1404,144,1465
+            If a friend asked me this, what would I tell them? @144,1404,985,1526
+            Even so far — tap a reason to make it matter more, or add your own @53,1600,1027,1722
+            Take the job in Denver for 20k more @85,1775,941,1836
+            +0 @941,1775,995,1836
+            *[field]  @85,1852,995,2020
+            Add your own reason… @127,1916,587,1977
+             {Pro} @85,2031,995,2168
+            Pro @506,2069,575,2130
+             {Con} @85,2168,995,2274
+            Con @502,2206,579,2267

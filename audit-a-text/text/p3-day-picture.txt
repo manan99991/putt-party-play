@@ -1,0 +1,4 @@
+            Your plan as a picture @183,267,744,345
+             {Your plan as a picture} @183,387,897,1722
+            Send the picture @544,1818,865,1879
+            Save to Photos @572,1976,865,2037

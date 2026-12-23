@@ -1,0 +1,10 @@
+            * {Back} @43,69,169,195
+            Plan My Day @405,101,676,162
+            Plan My Day @318,495,762,596
+            Your to-do list → a timed plan built around how you feel today. @95,607,985,723
+            *[field] Saturday / [J Buy paint - 2 cans / []Call the plumber / [x] Book dentist / J Pick up Leo at 4pm / []Groceries: milk, eggs, rice / [J Return library books by Dec 30 @53,792,1027,1303
+             {Screenshot} @53,1320,333,1446
+             {Paste} @354,1320,536,1446
+             {Clear} @557,1320,735,1446
+             {Make my plan} @53,1462,1027,1599
+            Make my plan @404,1500,677,1561

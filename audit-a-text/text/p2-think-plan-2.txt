@@ -1,0 +1,14 @@
+            * {Back} @43,69,169,195
+            Thinking tools @387,101,693,162
+            This one needs an AI model @95,442,827,520
+            You asked: “plan a birthday party for a 6 year old on Saturday January 9 with a $200 budget” @95,531,985,714
+            What I'd do @95,830,342,891
+            For now, try rephrasing it as a decision ("should I…"), a worry, or a to-do list, and Tenzy will answer it on your phone. @95,902,985,1085
+            Why @95,1201,196,1262
+            •   @95,1278,144,1339
+            Explaining, rewording and planning something new need a language model to write fresh prose. Tenzy answers worries, decisions, to-do lists, how a message comes across and places near you right here on your phone — this kind arrives on Android when an on-device model lands. @144,1278,985,1705
+            Built-in answer, worked out on your phone. Nothing left your phone. A fuller AI-written answer comes to Android when an on-device model lands. @53,1779,1027,1923
+             {Share} @53,1949,1027,2086
+            Share @483,1987,598,2048
+            *[field]  @53,2128,1027,2274
+            Ask a follow-up… @95,2192,444,2253

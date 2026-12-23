@@ -1,0 +1,31 @@
+            * {Back} @43,69,169,195
+            Text Studio @418,101,663,137
+            *[field] hey i cant make it to teh meeting tomorow becuase my car broke down. can we do thursday insted? write me at sam.taylor@example.com or see www.example.com/plan @53,200,1027,579
+            Paste @85,638,194,699
+            Clear @279,638,385,699
+            26 words · 6s read · grade 7 @53,757,478,818
+             {Fix} @53,829,191,940
+             {Rewrite} @212,829,433,955
+             {Shorten} @454,829,678,955
+             {Expand} @699,829,914,955
+             {Bullets} @53,940,262,1051
+             {Summarize} @283,940,561,1066
+             {Reply, selected} @582,940,767,1066
+             {Subject line} @53,1051,344,1177
+            Your answer @53,1187,246,1248
+             {Yes} @53,1259,197,1370
+             {Yes, but later} @218,1259,531,1385
+             {No, sorry} @552,1259,795,1385
+             {Ask for details} @53,1370,390,1496
+             {Thank them} @411,1370,705,1496
+            Tone @53,1506,129,1567
+             {Clearer, selected} @53,1578,265,1689
+             {Friendlier} @286,1578,539,1704
+             {More formal} @560,1578,857,1704
+             {More casual} @53,1689,347,1815
+             {Confident} @368,1689,624,1815
+             {Apologetic} @645,1689,920,1815
+             {Neutral} @53,1800,269,1926
+            This phone has no on-device AI, so Tenzy does this with its built-in rules. @53,1936,1027,2058
+             {Draft a clearer reply} @53,2084,1027,2221
+            Draft a clearer reply @343,2122,737,2183

@@ -1,0 +1,33 @@
+            * {Back} @43,69,169,195
+            Plan My Day @405,101,676,157
+!! SMALL TARGET 910x83 🚿
+            🚿 @85,200,159,232
+            Shower @191,200,349,220
+            12:01 PM · 15 min @191,220,445,281
+            💗 @85,377,159,450
+            Short rest @191,377,356,438
+            12:16 PM · 10 min @191,438,445,499
+            🛒 @85,595,159,668
+            Groceries milk eggs bread @191,595,726,656
+            12:26 PM · 1h 5m (incl. 30 min travel) @191,656,715,717
+            💗 @85,813,159,886
+            Short rest @191,813,356,874
+            1:31 PM · 10 min @191,874,427,935
+            📅 @85,1031,159,1104
+            Dentist at 2pm @191,1031,496,1092
+            1:45 PM · 1h 15m (incl. 30 min travel) @191,1092,715,1153
+            📞 @85,1249,159,1322
+            Call mom @191,1249,386,1310
+            3:00 PM · 10 min @191,1310,427,1371
+            💻 @85,1467,159,1540
+            Finish the budget report @191,1467,688,1528
+            3:10 PM · 45 min @191,1528,427,1589
+             {Add the plan to my calendar, with alerts} @53,1653,1027,1790
+            Add the plan to my calendar, with alerts @147,1691,933,1752
+             {Nudge me as each step starts} @53,1822,1027,1959
+            Nudge me as each step starts @252,1860,828,1921
+             {Share as a picture} @53,1991,529,2128
+            Share as a picture @116,2029,466,2090
+             {Share as text} @550,1991,1027,2128
+            Share as text @661,2029,917,2090
+            Made on your phone. What you type or say never leaves it. @53,2160,861,2221

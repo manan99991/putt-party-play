@@ -1,0 +1,30 @@
+            * {Back} @43,69,169,195
+            Plan My Day @405,101,676,162
+            *[field] shower, dentist at 2pm, groceries milk eggs bread, call mom, finish the budget report, pretty tired today @53,221,1027,488
+             {Screenshot} @53,505,333,631
+             {Paste} @354,505,536,631
+             {Clear} @557,505,735,631
+             {Re-plan} @53,647,1027,784
+            Re-plan @462,685,619,746
+            0% @140,899,192,960
+            Done by 3:55 PM @269,859,740,938
+            3h 52m · 6 steps · Low energy @269,938,728,999
+            Low days count too. 6 small steps, one at a time — you only ever have to do the next one. @95,1021,985,1204
+             {Quick & light} @53,1263,365,1389
+             {Balanced, selected} @386,1263,632,1389
+             {Detailed} @653,1263,887,1389
+             {Read my mood, selected} @53,1390,396,1516
+             {Low energy} @417,1390,706,1516
+             {Normal} @727,1390,941,1516
+             {Full of energy} @53,1496,380,1622
+             {Start now, selected} @53,1623,311,1729
+             {Start in 30 min} @332,1623,680,1749
+             {Start in 1h} @701,1623,973,1749
+             {Start in 2h} @53,1729,325,1855
+            🌅 @85,1903,159,1976
+            Two-minute start @191,1903,547,1964
+            11:59 AM · 2 min @191,1964,429,2025
+            Now @908,1911,974,1972
+            The hardest part is the first move — this one is tiny on purpose. @85,2046,995,2168
+            ○  Sit up and put your feet on the floor @85,2189,665,2250
+            ○  Open the curtains — let light in @85,2271,601,2274

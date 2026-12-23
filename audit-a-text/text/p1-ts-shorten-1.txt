@@ -1,0 +1,18 @@
+            * {Back} @43,69,169,195
+            Text Studio @418,101,663,162
+            Text Studio @338,495,742,596
+            Fix, rewrite, shorten, bullet, summarize, or draft a reply — then send it on. @95,607,985,723
+            *[field] hey i cant make it to teh meeting tomorow becuase my car broke down. can we do thursday insted? write me at sam.taylor@example.com or see www.example.com/plan @53,792,1027,1242
+            Paste @85,1301,194,1362
+            Clear @279,1301,385,1362
+            26 words · 6s read · grade 7 @53,1420,478,1481
+             {Fix} @53,1492,191,1603
+             {Rewrite} @212,1492,433,1618
+             {Shorten, selected} @454,1492,678,1618
+             {Expand} @699,1492,914,1618
+             {Bullets} @53,1603,262,1714
+             {Summarize} @283,1603,561,1729
+             {Reply} @582,1603,767,1729
+             {Subject line} @53,1714,344,1840
+             {Make it shorter} @53,1850,1027,1987
+            Make it shorter @393,1888,688,1949

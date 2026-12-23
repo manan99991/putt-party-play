@@ -1,0 +1,12 @@
+            * {Back} @43,69,169,195
+            Thinking tools @387,101,693,162
+            Thinking tools @286,495,795,596
+            Dump everything on your mind and get it back as clean, deduped tasks — each already wired to your phone's apps: Directions on Maps, a one-tap Call, and dated steps added to your Calendar in a tap. All on your phone. @95,607,985,897
+            *[field] Should I take the job in Denver for 20k more or stay near my parents in Chicago? My lease ends in March. @53,966,1027,1376
+            What's on your mind? @95,963,451,1011
+            How much detail in the steps @53,1402,529,1450
+             {A few big steps} @53,1451,409,1577
+             {Balanced, selected} @430,1451,676,1577
+             {Tiny steps} @697,1451,963,1577
+             {Think it through} @53,1593,1027,1730
+            Think it through @384,1631,696,1692

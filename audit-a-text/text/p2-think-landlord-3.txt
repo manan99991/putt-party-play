@@ -1,0 +1,16 @@
+            * {Back} @43,69,169,195
+            Thinking tools @387,101,693,162
+            This one needs an AI model @95,270,827,348
+            You asked: “my landlord won't fix the heating what do i do” @95,359,985,481
+            Why @95,597,196,658
+            •   @95,674,144,735
+            Explaining, rewording and planning something new need a language model to write fresh prose. Tenzy answers worries, decisions, to-do lists, how a message comes across and places near you right here on your phone — this kind arrives on Android when an on-device model lands. @144,674,985,1101
+            What I'd do @95,1217,342,1278
+            For now, try rephrasing it as a decision ("should I…"), a worry, or a to-do list, and Tenzy will answer it on your phone. @95,1289,985,1472
+            Built-in answer, worked out on your phone. Nothing left your phone. A fuller AI-written answer comes to Android when an on-device model lands. @53,1546,1027,1690
+             {Share} @53,1716,1027,1853
+            Share @483,1754,598,1815
+            *[field]  @53,1895,1027,2063
+            Ask a follow-up… @95,1959,444,2020
+             {Ask} @53,2084,1027,2221
+            Ask @503,2122,578,2183

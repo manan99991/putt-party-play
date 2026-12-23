@@ -1,0 +1,10 @@
+            * {Back} @43,69,169,195
+            Thinking tools @387,101,693,162
+            Thinking tools @286,495,795,596
+            Dump everything on your mind and get it back as clean, deduped tasks — each already wired to your phone's apps: Directions on Maps, a one-tap Call, and dated steps added to your Calendar in a tap. All on your phone. @95,607,985,897
+             {New} @53,1282,1027,1419
+            New @494,1320,586,1381
+            This one needs an AI model @95,1797,827,1875
+            You asked: “plan a birthday party for a 6 year old on Saturday January 9 with a $200 budget” @95,1886,985,2069
+            What I'd do @95,2185,342,2246
+            For now, try rephrasing it as a decision ("should I…"), a worry, or a to-do list, and Tenzy will answer it on your phone. @95,2257,985,2274

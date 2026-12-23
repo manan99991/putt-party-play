@@ -1,0 +1,27 @@
+            * {Back} @43,69,169,195
+            Thinking tools @387,101,693,162
+            Even so far — tap a reason to make it matter more, or add your own @53,245,1027,367
+            Take the job in Denver for 20k more @85,420,941,481
+            +0 @941,420,995,481
+            *[field]  @85,497,995,665
+            Add your own reason… @127,561,587,622
+             {Pro} @85,676,995,813
+            Pro @506,714,575,775
+             {Con} @85,813,995,950
+            Con @502,851,579,912
+            Stay near my parents in Chicago? My lease ends in March @85,1035,941,1157
+            +0 @941,1066,995,1127
+            *[field]  @85,1173,995,1341
+            Add your own reason… @127,1237,587,1298
+             {Pro} @85,1352,995,1489
+            Pro @506,1390,575,1451
+             {Con} @85,1489,995,1626
+            Con @502,1527,579,1588
+            Dots show how much each reason matters — tap to change it. @53,1674,1027,1770
+            Ask next @53,1802,199,1850
+             {What are the pros and cons?} @53,1866,1027,2003
+            What are the pros and cons? @260,1904,821,1965
+             {What would change your answer?} @53,2019,1027,2156
+            What would change your answer? @205,2057,875,2118
+            Built-in answer, worked out on your phone. Nothing left your phone. A fuller AI-written answer comes to Android when an on-device model lands. @53,2188,1027,2274
+!! TWICE  x2

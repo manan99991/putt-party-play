@@ -1,0 +1,26 @@
+            * {Back} @43,69,169,195
+            Thinking tools @387,101,693,137
+             {Con} @85,200,995,308
+            Con @502,209,579,270
+            Stay near my parents in Chicago? My lease ends in March @85,393,941,515
+            +0 @941,424,995,485
+            *[field]  @85,531,995,699
+            Add your own reason… @127,595,587,656
+             {Pro} @85,710,995,847
+            Pro @506,748,575,809
+             {Con} @85,847,995,984
+            Con @502,885,579,946
+            Dots show how much each reason matters — tap to change it. @53,1032,1027,1128
+            Ask next @53,1160,199,1208
+             {What are the pros and cons?} @53,1224,1027,1361
+            What are the pros and cons? @260,1262,821,1323
+             {What would change your answer?} @53,1377,1027,1514
+            What would change your answer? @205,1415,875,1476
+            Built-in answer, worked out on your phone. Nothing left your phone. A fuller AI-written answer comes to Android when an on-device model lands. @53,1546,1027,1690
+             {Share} @53,1716,1027,1853
+            Share @483,1754,598,1815
+            *[field]  @53,1895,1027,2063
+            Ask a follow-up… @95,1959,444,2020
+             {Ask} @53,2084,1027,2221
+            Ask @503,2122,578,2183
+!! TWICE  x2
