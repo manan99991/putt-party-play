@@ -1,4 +1,4 @@
-commit a1a4dc86ce2a39a6451bfa1177cb8857a821e714 run 51449038459 (still running, 22:18:02)
+commit a1a4dc86ce2a39a6451bfa1177cb8857a821e714 run 51449038459 (still running, 22:21:04)
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' started.
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' passed (0.732 seconds).
 Test Case '-[HandyToolsTests.AlertWordsTests testEveryBlankIsKept]' started.
@@ -718,3 +718,100 @@ MATRIX|video-post|PASS|0.0s|
 MATRIX|video-boomerang|PASS|0.7s|
 MATRIX|video-fast|PASS|0.4s|
 MATRIX|photo-sketch|PASS|0.9s|
+MATRIX|photo-comic|PASS|16.6s|
+MATRIX|voice-chipmunk|PASS|0.3s|
+MATRIX|voice-deep|PASS|0.1s|
+MATRIX|voice-helium|PASS|0.1s|
+MATRIX|voice-giant|PASS|0.1s|
+MATRIX|voice-robot|PASS|0.1s|
+MATRIX|voice-alien|PASS|0.1s|
+MATRIX|voice-monster|PASS|0.1s|
+MATRIX|voice-walkie|PASS|0.1s|
+MATRIX|voice-cave|PASS|0.1s|
+MATRIX|voice-ghost|PASS|0.1s|
+MATRIX|voice-autotune|PASS|0.2s|
+MATRIX|voice-announcer|PASS|0.1s|
+MATRIX|voice-radio|PASS|0.1s|
+MATRIX|voice-whisper|PASS|0.6s|
+MATRIX|video-voice|PASS|0.1s|
+MATRIX|before-after|PASS|0.0s|
+MATRIX|photo-sell|PASS|0.1s|
+MATRIX|letter-listen|UNPROVEN|0.7s|needs translation pack: invalid("Translate couldn\'t finish. Keep Tenzy open, and if the phone asks to download English, allow it once. After that it works with no connection.")
+MATRIX|lecture-summary|UNPROVEN|0.0s|needs someone to allow speech recognition
+MATRIX|meeting-email|UNPROVEN|0.0s|needs someone to allow speech recognition
+MATRIX|voice-spanish|UNPROVEN|0.0s|needs someone to allow speech recognition
+MATRIX|form-portal|UNPROVEN|1.0s|needs a saved signature: invalid("Sign and stamp needs your signature first. In Tenzy, open this tool and tap Draw my signature — it\'s kept for next time.")
+MATRIX|doc-portal|PASS|1.5s|
+MATRIX|id-portal|PASS|0.2s|
+MATRIX|reel-captions|UNPROVEN|0.0s|needs someone to allow speech recognition
+MATRIX|video-minute-email|PASS|0.0s|
+MATRIX|pdf-summary|PASS|0.7s|
+MATRIX|pdf-english|PASS|0.0s|
+MATRIX|pdf-listen|PASS|30.6s|
+MATRIX|page-listen|PASS|25.5s|
+MATRIX|whiteboard-email|PASS|1.5s|
+MATRIX|photo-words|PASS|0.7s|
+MATRIX|photo-listen|PASS|26.1s|
+MATRIX|chat-scam|PASS|0.7s|
+MATRIX|rewrite-clear|UNPROVEN|0.4s|needs Apple Intelligence: failed(HandyTools.Block.rewrite)
+MATRIX|signature-contact|PASS|0.0s|
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile]' passed (165.643 seconds).
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' started.
+MATRIX|step-convertImage|PASS|0.0s|
+MATRIX|step-describe|PASS|0.3s|
+MATRIX|step-videoRotate|PASS|0.8s|
+MATRIX|step-pdfLock|PASS|0.0s|
+MATRIX|step-emojiMosaic|PASS|0.1s|
+MATRIX|enhance+shrinkImage|PASS|0.1s|
+MATRIX|hideSensitive+shrinkImage|PASS|0.8s|
+MATRIX|watermark+photoPdf|PASS|1.2s|
+MATRIX|stripLocation+convertImage|PASS|0.0s|
+MATRIX|resizePhoto+convertImage|PASS|0.0s|
+MATRIX|enhance+watermark|PASS|0.1s|
+MATRIX|photoPdf+pdfLock|PASS|1.4s|
+MATRIX|photoPdf+pdfText|PASS|1.4s|
+MATRIX|readText+cleanText|PASS|0.6s|
+MATRIX|readText+textPdf|PASS|0.6s|
+MATRIX|readText+summarize|PASS|0.6s|
+MATRIX|readText+makeQr|PASS|0.6s|
+MATRIX|cleanText+textPdf|PASS|0.0s|
+MATRIX|cleanText+summarize|PASS|0.0s|
+MATRIX|cleanLinks+makeQr|PASS|0.0s|
+MATRIX|summarize+readAloud|PASS|25.3s|
+MATRIX|textPdf+pdfLock|PASS|0.0s|
+MATRIX|pdfPages+pdfShrink|PASS|0.0s|
+MATRIX|pdfText+cleanText|PASS|0.0s|
+MATRIX|videoTrim+videoGif|PASS|0.3s|
+MATRIX|videoTrim+videoMute|PASS|0.0s|
+MATRIX|videoMute+videoShrink|PASS|0.5s|
+MATRIX|videoVertical+videoShrink|PASS|0.4s|
+MATRIX|videoRotate+videoShrink|PASS|1.4s|
+MATRIX|videoStill+shrinkImage|PASS|0.2s|
+MATRIX|videoSpeed+videoShrink|PASS|2.0s|
+MATRIX|videoAudio+voiceChange|PASS|0.1s|
+MATRIX|videoTrim+videoAudio|PASS|0.0s|
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' passed (45.108 seconds).
+Test Case '-[HandyToolsTests.FlowMatrixTests testRunningFlowsAgainAndAgainStaysStable]' started.
+MATRIX|photo-under-2mb|repeat|952,952,952,952,952,952MB
+MATRIX|share-shield|repeat|964,960,960,967,967,967MB
+MATRIX|photo-to-pdf|repeat|981,964,974,982,982,982MB
+MATRIX|receipt-to-row|repeat|950,950,950,950,950,950MB
+MATRIX|tidy-text|repeat|950,950,950,950,950,950MB
+MATRIX|text-to-qr|repeat|950,950,950,950,950,950MB
+MATRIX|pdf-join|repeat|950,950,950,950,950,950MB
+MATRIX|photo-sketch|repeat|950,950,951,950,950,950MB
+MATRIX|video-quiet|repeat|952,952,952,952,952,952MB
+MATRIX|video-gif|repeat|953,953,953,953,953,953MB
+MATRIX|voice-robot|repeat|953,953,953,953,953,953MB
+Test Case '-[HandyToolsTests.FlowMatrixTests testRunningFlowsAgainAndAgainStaysStable]' passed (32.133 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 243.047 (243.056) seconds
+Test Case '-[HandyToolsTests.JobKeeperTests testAJobEndsCleanWhateverIOSSays]' started.
+Test Case '-[HandyToolsTests.JobKeeperTests testAJobEndsCleanWhateverIOSSays]' passed (0.015 seconds).
+Test Case '-[HandyToolsTests.JobKeeperTests testEveryToolThatDrawsIsKnown]' started.
+Test Case '-[HandyToolsTests.JobKeeperTests testEveryToolThatDrawsIsKnown]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.JobKeeperTests testTheBarFollowsTheJobAndNeverStandsStillOrClaimsToBeDone]' started.
+Test Case '-[HandyToolsTests.JobKeeperTests testTheBarFollowsTheJobAndNeverStandsStillOrClaimsToBeDone]' passed (0.004 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.026 (0.027) seconds
+Test Case '-[HandyToolsTests.JobLiveTests testAPausedJobLooksDifferentFromALiveOne]' started.
+Test Case '-[HandyToolsTests.JobLiveTests testAPausedJobLooksDifferentFromALiveOne]' passed (0.598 seconds).
+Test Case '-[HandyToolsTests.JobLiveTests testAQuickJobNeverShowsOne]' started.
