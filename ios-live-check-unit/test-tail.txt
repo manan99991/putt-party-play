@@ -1,40 +1,40 @@
-2026-12-23 03:19:50.963807-0600 HandyTools[12552:1671346] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 03:19:50.963879-0600 HandyTools[12552:1671346] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 03:19:50.969364-0600 HandyTools[12552:1670493] [] (Fig) signalled err=-12482 at <>:125
-2026-12-23 03:19:50.969446-0600 HandyTools[12552:1670493] [] (Fig) signalled err=-12482 at <>:125
-2026-12-23 03:19:50.969690-0600 HandyTools[12552:1670493] [] (Fig) signalled err=-12482 at <>:125
-2026-12-23 03:19:50.969800-0600 HandyTools[12552:1670493] [] (Fig) signalled err=-12482 at <>:125
-2026-12-23 03:19:50.970002-0600 HandyTools[12552:1670493] [] (Fig) signalled err=-12482 at <>:125
-2026-12-23 03:19:50.970147-0600 HandyTools[12552:1670493] [] (Fig) signalled err=-12482 at <>:125
-DIAG| read-aloud m4a: ok in 0s
-MATRIX|pdf-listen|PASS|25.1s|
-2026-12-23 03:19:51.003870-0600 HandyTools[12552:1671360] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
-2026-12-23 03:19:51.004269-0600 HandyTools[12552:1635486] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-2026-12-23 03:19:51.014851-0600 HandyTools[12552:1671362] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
-DIAG| read-aloud speech: 0/5 sentences, 3s of audio in 25s
-2026-12-23 03:20:16.113564-0600 HandyTools[12552:1671358] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 03:20:16.113763-0600 HandyTools[12552:1671358] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 03:20:16.128910-0600 HandyTools[12552:1671358] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-23 03:20:16.129083-0600 HandyTools[12552:1671358] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-23 03:20:16.129194-0600 HandyTools[12552:1671358] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-23 03:20:16.129250-0600 HandyTools[12552:1671358] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-23 03:20:16.131078-0600 HandyTools[12552:1671865] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 03:20:16.131149-0600 HandyTools[12552:1671865] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 03:20:16.138941-0600 HandyTools[12552:1671358] [] (Fig) signalled err=-12482 at <>:125
-2026-12-23 03:20:16.139025-0600 HandyTools[12552:1671358] [] (Fig) signalled err=-12482 at <>:125
-2026-12-23 03:20:16.139162-0600 HandyTools[12552:1671358] [] (Fig) signalled err=-12482 at <>:125
-2026-12-23 03:20:16.139227-0600 HandyTools[12552:1671358] [] (Fig) signalled err=-12482 at <>:125
-2026-12-23 03:20:16.139403-0600 HandyTools[12552:1671358] [] (Fig) signalled err=-12482 at <>:125
-2026-12-23 03:20:16.139474-0600 HandyTools[12552:1671358] [] (Fig) signalled err=-12482 at <>:125
-DIAG| read-aloud m4a: ok in 0s
-MATRIX|page-listen|PASS|25.2s|
-2026-12-23 03:20:16.189367-0600 HandyTools[12552:1671876] [] CVPixelBufferCreate returned err -6680. width 1300, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|whiteboard-email|PASS|1.2s|
-2026-12-23 03:20:17.406812-0600 HandyTools[12552:1671884] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|photo-words|PASS|0.6s|
-2026-12-23 03:20:17.994000-0600 HandyTools[12552:1671884] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-23 03:20:18.538747-0600 HandyTools[12552:1670493] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
-2026-12-23 03:20:18.539084-0600 HandyTools[12552:1635486] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-2026-12-23 03:20:18.540749-0600 HandyTools[12552:1671886] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testIdentifyNamesWrittenThingsByKind]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPassportPhotosMeetEachCountrysRules]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolOutputQualityTests.swift:34: -[HandyToolsTests.ToolOutputQualityTests testPassportPhotosMeetEachCountrysRules] : Test skipped - runs in the QA lab
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPassportPhotosMeetEachCountrysRules]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolOutputQualityTests.swift:235: -[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay] : Test skipped - runs in the QA lab
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolOutputQualityTests.swift:34: -[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay] : Test skipped - runs in the QA lab
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolOutputQualityTests.swift:34: -[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace] : Test skipped - runs in the QA lab
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace]' skipped (0.001 seconds).
+Test Suite 'ToolOutputQualityTests' passed at 2026-12-23 03:30:22.121.
+	 Executed 9 tests, with 8 tests skipped and 0 failures (0 unexpected) in 0.008 (0.010) seconds
+Test Suite 'ToughPhotoTests' started at 2026-12-23 03:30:22.121.
+Test Case '-[HandyToolsTests.ToughPhotoTests testCORDReceipts]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testCORDReceipts] : Test skipped - runs in the accuracy job
+Test Case '-[HandyToolsTests.ToughPhotoTests testCORDReceipts]' skipped (0.002 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble] : Test skipped - runs in the accuracy job
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble] : Test skipped - runs in the accuracy job
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testHandwritingIsRead]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testHandwritingIsRead] : Test skipped - runs in the accuracy job
+Test Case '-[HandyToolsTests.ToughPhotoTests testHandwritingIsRead]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble] : Test skipped - runs in the accuracy job
+Test Case '-[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble]' skipped (0.001 seconds).
+Test Suite 'ToughPhotoTests' passed at 2026-12-23 03:30:22.128.
+	 Executed 5 tests, with 5 tests skipped and 0 failures (0 unexpected) in 0.004 (0.006) seconds
+Test Suite 'TrailerTests' started at 2026-12-23 03:30:22.128.
+Test Case '-[HandyToolsTests.TrailerTests testATrailerIsReallyMade]' started.
+2026-12-23 03:30:22.128485-0600 HandyTools[12552:1691161] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 03:30:22.129048-0600 HandyTools[12552:1691161] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 03:30:22.306961-0600 HandyTools[12552:1691134] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 03:30:22.307457-0600 HandyTools[12552:1691134] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 03:30:24.357578-0600 HandyTools[12552:1694102] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
