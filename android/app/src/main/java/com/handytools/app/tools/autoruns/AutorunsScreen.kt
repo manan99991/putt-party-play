@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -84,10 +85,10 @@ fun AutorunsScreen() {
     val r = running
     if (r != null) { AutorunRun(r) { running = null }; return }
 
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter)) {
         BackArrow(Modifier.padding(top = HandyTokens.Space4))
         Text(I18n.t("Smart autoruns"), style = MaterialTheme.typography.headlineMedium)
-        Text(I18n.t("Jobs Tenzy does for you at the end of the day"),
+        Text(I18n.t("Small jobs done for you each day"),
             style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
         Spacer(Modifier.height(HandyTokens.Space12))
         SmartRuns.Section.entries.forEach { section ->
@@ -208,7 +209,7 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
         }
     }
 
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t("Smaller videos"), style = MaterialTheme.typography.headlineMedium)
@@ -270,7 +271,7 @@ private fun OverdueInvoicesRun(onClose: () -> Unit) {
     var docs by remember { mutableStateOf(OverdueInvoices.overdue(com.handytools.app.tools.invoice.InvoiceStore.load(ctx), now)) }
     var showing by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { Autoruns.markRun(ctx, k, now); Autoruns.clearReady(ctx, k) }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)
@@ -333,7 +334,7 @@ private fun ContactsBackupRun(onClose: () -> Unit) {
         runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW).setDataAndType(uri, "text/x-vcard")
             .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { onClose() }
         Text(I18n.t("My contacts backup"), style = MaterialTheme.typography.headlineSmall)
@@ -396,7 +397,7 @@ private fun ReadyToPostRun(onClose: () -> Unit) {
             finished = true
         }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t("Ready to post"), style = MaterialTheme.typography.headlineSmall)
@@ -475,7 +476,7 @@ internal fun ReceiptsRun(onClose: () -> Unit, gather: suspend (Context, (Int, In
     }
     fun settle(s: ReceiptsWaiting.State) { state = s; if (s.waiting.isEmpty()) Autoruns.quiet(ctx, k) }
     val day = remember { java.text.SimpleDateFormat("d MMM yyyy", Locale.getDefault()) }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t("Receipts waiting"), style = MaterialTheme.typography.headlineSmall)
@@ -567,7 +568,7 @@ private fun DayCollageRun(onClose: () -> Unit) {
             finished = true
         }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)
@@ -616,7 +617,7 @@ private fun WeekFilmRun(onClose: () -> Unit) {
             finished = true
         }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)
@@ -668,7 +669,7 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
             Autoruns.markRun(ctx, k, now); Autoruns.clearReady(ctx, k)
         }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t("Tidy up"), style = MaterialTheme.typography.headlineSmall)
@@ -734,7 +735,7 @@ private fun PaperRun(k: SmartRuns.Kind, onClose: () -> Unit) {
             Autoruns.markRun(ctx, k, now); Autoruns.clearReady(ctx, k)
         }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)
@@ -792,7 +793,7 @@ private fun PaperPdfsRun(onClose: () -> Unit) {
             Autoruns.markRun(ctx, k, now); Autoruns.clearReady(ctx, k)
         }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)
@@ -846,7 +847,7 @@ private fun VoiceNotesRun(onClose: () -> Unit) {
             Autoruns.markRun(ctx, k, now); Autoruns.clearReady(ctx, k)
         }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)

@@ -162,11 +162,11 @@ fun MeasureScreen() {
                     Text(t(if (ar.support == ArMeasure.Support.READY) "Or without the camera" else "Measure another way"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (ar.support == ArMeasure.Support.READY) {
-                            HSecondaryButton("Ruler on the screen", Modifier.weight(1f).testTag("measure-ruler")) { other = 1 }
+                            HSecondaryButton("Screen ruler", Modifier.weight(1f).testTag("measure-ruler")) { other = 1 }
                             HSecondaryButton("From a photo", Modifier.weight(1f).testTag("measure-photo")) { other = 2 }
                         } else {
-                            HPrimaryButton("Measure from a photo", Modifier.weight(1f).testTag("measure-photo")) { other = 2 }
-                            HSecondaryButton("Ruler on the screen", Modifier.weight(1f).testTag("measure-ruler")) { other = 1 }
+                            HPrimaryButton("From a photo", Modifier.weight(1f).testTag("measure-photo")) { other = 2 }
+                            HSecondaryButton("Screen ruler", Modifier.weight(1f).testTag("measure-ruler")) { other = 1 }
                         }
                     }
                 }

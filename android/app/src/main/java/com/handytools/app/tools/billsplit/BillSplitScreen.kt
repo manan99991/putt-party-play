@@ -169,7 +169,7 @@ fun BillSplitScreen() {
 
     PowerToolPage("billsplit") {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            HPrimaryButton("Photograph receipt", modifier = Modifier.weight(1f)) { camera() }
+            HPrimaryButton("Take a photo", modifier = Modifier.weight(1f)) { camera() }
             HSecondaryButton("From Photos", modifier = Modifier.weight(1f)) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
         }
         if (items.isEmpty() && !busy && fixing == null) { Spacer(Modifier.height(8.dp)); HSecondaryButton("Type it in", modifier = Modifier.fillMaxWidth().testTag("billsplit-type")) { start() } }

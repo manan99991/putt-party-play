@@ -49,7 +49,7 @@ private fun ReminderCard() {
     var limit by remember { mutableStateOf(ShrinkReminder.limit(ctx)) }
     var custom by remember { mutableStateOf("") }
     val notifPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
-    HCard(Modifier.fillMaxWidth()) {
+    HCard(Modifier.padding(top = 10.dp).fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(I18n.t("When I have lots of videos over 1 GB"), fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))

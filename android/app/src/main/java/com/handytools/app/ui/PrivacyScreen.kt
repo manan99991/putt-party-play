@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 /** The privacy policy, written to be read: what stays, what leaves, in two lists. Same text is hosted at PRIVACY_URL. */
 @Composable
 fun PrivacyScreen() {
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = HandyTokens.Gutter)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter)) {
         Spacer(Modifier.height(HandyTokens.Space8))
         BackArrow(Modifier.offset(x = (-12).dp))
         Text(com.handytools.app.I18n.t("Privacy"), style = MaterialTheme.typography.headlineMedium)

@@ -9,6 +9,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -53,7 +54,7 @@ fun PaywallScreen(onBack: () -> Unit) {
     ModalBottomSheet(
         onDismissRequest = onBack, sheetState = state,
         containerColor = Handy.palette.surfaceRaised, shape = MaterialTheme.shapes.large
-    ) { PaywallContent(onBack) }
+    ) { SheetBars(); PaywallContent(onBack) }
 }
 
 @Composable
@@ -65,7 +66,7 @@ fun PaywallContent(onBack: () -> Unit) {
     var pickYearly by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(true) }
     val activity = LocalContext.current.findActivity()
 
-    Column(Modifier.fillMaxWidth().padding(horizontal = HandyTokens.Space24).padding(bottom = HandyTokens.Space24).navigationBarsPadding(),
+    Column(Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = HandyTokens.Space24).padding(bottom = HandyTokens.Space24).navigationBarsPadding(),
         horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(64.dp).background(Handy.palette.accentSoft, CircleShape), contentAlignment = Alignment.Center) {
             Icon(Icons.Outlined.WorkspacePremium, null, Modifier.size(32.dp), tint = HandyColors.Accent)

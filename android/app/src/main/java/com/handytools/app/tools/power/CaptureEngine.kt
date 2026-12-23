@@ -179,7 +179,7 @@ object CaptureClassifier {
         val form = lines.indexOfFirst { com.handytools.app.tools.receipts.ExpenseCheck.isBlankName(it) }
         val head = if (form < 0) lines else lines.drop(form + 1).take(1)
         val merchant = head.firstOrNull { l ->
-            l.length in 3..40 && l.any { it.isLetter() } && !com.handytools.app.tools.receipts.ExpenseCheck.isPlaceholder(l) && !moneyRe.containsMatchIn(l) && !dateRe.containsMatchIn(l) &&
+            l.length in 3..40 && l.any { it.isLetter() } && !com.handytools.app.tools.receipts.ExpenseCheck.isPlaceholder(l) && !moneyRe.containsMatchIn(l) && !dateRe.containsMatchIn(l) && !com.handytools.app.tools.receipts.ReceiptRules.notShop(l) &&
                 !Regex("""(?i)^(receipt|invoice|tel|phone|www|http|\d)""").containsMatchIn(l)
         } ?: (if (form < 0) lines.firstOrNull()?.takeUnless { com.handytools.app.tools.receipts.ExpenseCheck.isPlaceholder(it) } else null).orEmpty()
         // The receipt rules shared with the iPhone (labels and amounts in two columns, rounded totals, cash minus change);

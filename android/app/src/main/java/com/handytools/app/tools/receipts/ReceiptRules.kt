@@ -80,8 +80,20 @@ object ReceiptRules {
         val lines = r.items.sumOf { it.second }; val gap = kotlin.math.abs(total - lines - (r.tax ?: 0.0) - (r.tip ?: 0.0))
         return if (gap < 0.02) 0 else if (gap <= 0.4 * lines) 1 else 2
     }
-    /** The same receipt as the reader gave it ([plain]) and put back in rows by where the words stand ([rows]): whichever adds up better. */
-    fun best(plain: String, rows: String): String = if (rows.isNotBlank() && fit(read(rows)) < fit(read(plain))) rows else plain
+    /** The same receipt as the reader gave it ([plain]) and put back in rows by where the words stand ([rows]): whichever adds up better; when
+     *  neither does, the rows, whose first line is really the top of the paper (where the shop's name is). */
+    fun best(plain: String, rows: String): String = if (rows.isNotBlank() && fit(read(rows)) <= fit(read(plain))) rows else plain
+
+    /** A line that can't be the shop's name: a heading ("Receipt"), a greeting, "Date…", "Tel…". */
+    fun notShop(l: String): Boolean = l.lowercase().trim(' ', ':', '#').let { has(NOT_SHOP, it) || has(NOT_SHOP_LINE, it) || has("^(thank|welcome|please|hello|order|table|server|cashier|guest|store ?#|store \\d|reg)\\b", it) }
+
+    /** Paper with prices on it that isn't a receipt: a bank or card statement (a day and a sum on line after line), or a menu (prices and no total). */
+    fun notReceipt(text: String): Boolean {
+        if (has("\\b(account summary|opening balance|closing balance|previous balance|statement (period|date)|minimum payment|transaction history|beginning balance|ending balance)\\b", text)) return true
+        val lines = text.lines(); val day = Regex("(?i)^\\W*(\\d{1,2}[/.-]\\d{1,2}([/.-]\\d{2,4})?|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.? \\d{1,2}|\\d{1,2} (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)\\b")
+        if (lines.count { day.containsMatchIn(it) } >= 4) return true
+        return money(text).size >= 5 && !has("\\b(total|amount due|balance due|amount paid|to pay|summe|gesamt|totale|importe|montant|a pagar|kul|कुल)\\b|合計|总计|合计", text)
+    }
 
     fun read(text: String): Read {
         // Lines that are only punctuation (":" "=") or only a currency ("RM", "$") sit between a label and its amount.

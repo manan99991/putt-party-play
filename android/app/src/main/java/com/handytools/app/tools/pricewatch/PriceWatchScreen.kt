@@ -186,7 +186,7 @@ fun PriceWatchScreen() {
                 }
                 HTextButton(I18n.t("Cancel")) { adding = false }
             }
-        } else if (pages.size < PageWatcher.LIMIT) HPrimaryButton("Watch a page", modifier = Modifier.testTag("pricewatch-add")) { startAdding() }
+        } else if (pages.size < PageWatcher.LIMIT) HPrimaryButton("Watch a page", modifier = Modifier.padding(top = 10.dp).testTag("pricewatch-add")) { startAdding() }
         else Text(I18n.t("Up to 10 pages, to keep it light on your battery."), fontSize = 12.sp, color = Handy.palette.textSecondary)
         if (pages.isNotEmpty() && !adding) {
             Spacer(Modifier.height(8.dp))

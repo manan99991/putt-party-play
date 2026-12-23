@@ -8,9 +8,11 @@ import com.handytools.app.tools.power.ManyPlan
 import com.handytools.app.tools.power.PileKind
 import com.handytools.app.tools.receipts.ReceiptExtras
 import com.handytools.app.tools.receipts.ReceiptRows
+import com.handytools.app.tools.receipts.ReceiptRules
 import com.handytools.app.ui.ALL_TOOLS
 import com.handytools.app.ui.several
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -81,6 +83,19 @@ class PickersTest {
         val under = one.map { it.copy(text = it.text.replace("TOTAL", "TOTAL 4.20")) }; val below = slip(0, 700, "B SHOP", "2026-12-02", "5.10").map { it.copy(text = it.text.replace("TOTAL", "TOTAL 5.10")) }
         assertEquals("one above the other", 2, ReceiptRows.apart(under + below).size)
         assertEquals("a card slip under its own receipt is the same one", 1, ReceiptRows.apart(under + slip(0, 700, "VISA", "2026-12-01", "4.20").map { it.copy(text = it.text.replace("TOTAL", "TOTAL 4.20")) }).size)
+    }
+    @Test fun theShopIsTheTopOfThePaper() {
+        fun shop(t: String) = com.handytools.app.tools.power.CaptureClassifier.classify(t).merchant
+        // As the reader gave it: names as one column first, the heading after them.
+        val plain = "Bread\nCheese\nApples\nSubtotal\nTax\nTOTAL\nCORNER MARKET\n77 Oak Avenue\n12/19/2026 18:22\n3.20\n6.45\n4.10\n13.75\n0.41\n14.16"
+        val rows = "CORNER MARKET\n77 Oak Avenue\n12/19/2026 18:22\nBread  3.20\nCheese  6.45\nApples  4.10\nSubtotal  13.75\nTax  0.41\nTOTAL  14.16"
+        assertEquals("CORNER MARKET", shop(ReceiptRules.best(plain, rows))); assertEquals("Portillo's", shop("Portillo's\nHOT DOG  4.29\nFries  3.10\nTax  0.60\nTotal  7.99"))
+        assertEquals("Best Buy", shop("Welcome to\nReceipt\nBest Buy\nUSB-C CABLE  12.99\nTax  1.10\nTotal  14.09"))
+    }
+    @Test fun aStatementAndAMenuAreNotReceipts() {
+        assertTrue(ReceiptRules.notReceipt("First Bank\n12/01 Netflix 15.49\n12/03 Spotify 11.99\n12/04 Hulu 7.99\n12/09 Gym 25.00\nTotal 60.47"))
+        assertTrue(ReceiptRules.notReceipt("LUNCH\nSoup 6.00\nSalad 9.50\nPasta 14.00\nFish 19.00\nCake 7.00"))
+        assertFalse(ReceiptRules.notReceipt("CORNER MARKET\n12/19/2026\nBread 3.20\nCheese 6.45\nApples 4.10\nTax 0.41\nTOTAL 14.16"))
     }
     @Test fun theOtherColumns() {
         val t = "HARBOUR CAFE\nReceipt #A-10482\nTotal $8.93\nVISA **** 4417"

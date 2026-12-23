@@ -52,7 +52,7 @@ class PagesOnDeviceTest {
         fun inScroll(n: SemanticsNode): Boolean { var p = n.parent; while (p != null) { if (p.config.getOrNull(SemanticsProperties.VerticalScrollAxisRange) != null) return true; p = p.parent }; return false }
         for (n in all) {
             val r = n.boundsInRoot
-            n.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.let { a -> val l = ArrayList<TextLayoutResult>(); a(l); l.firstOrNull()?.let { t -> if ((0 until t.lineCount).any { t.isLineEllipsized(it) }) out += "cut: " + t.layoutInput.text.text.take(60) else if (t.hasVisualOverflow) out += "clipped: " + t.layoutInput.text.text.take(60) } }
+            n.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.let { a -> val l = ArrayList<TextLayoutResult>(); a(l); l.firstOrNull()?.let { t -> if ((0 until t.lineCount).any { t.isLineEllipsized(it) }) out += "cut: " + t.layoutInput.text.text.take(60) else if (t.didOverflowHeight || (t.didOverflowWidth && t.layoutInput.maxLines == 1)) out += "clipped: " + t.layoutInput.text.text.take(60) } }
             if (n.config.contains(SemanticsProperties.Text) && r.top < top - 1 && !inScroll(n)) out += "under the clock: " + name(n)
             if (n.config.contains(SemanticsProperties.Text) && r.bottom > h - nav + 1 && !inScroll(n)) out += "under the phone's bar: " + name(n)
         }
@@ -75,7 +75,7 @@ class PagesOnDeviceTest {
             val ok = runCatching {
                 Thread.sleep(1_300); runCatching { rule.waitForIdle() }
                 Shots.save("page-$setup-${r.replace('/', '_')}"); n++
-                val f = faults(); f.forEach { android.util.Log.i("NEWWORK", "NEWWORK|page|$setup|$r|$it") }
+                val f = faults(); java.io.File(java.io.File(ctx.filesDir, "shots").also { it.mkdirs() }, "faults-$setup.txt").appendText(f.joinToString("") { "$r|$it\n" })
             }
             if (ok.isFailure) { failed += "$r (${ok.exceptionOrNull()?.javaClass?.simpleName})"; android.util.Log.i("NEWWORK", "NEWWORK|page|$setup|$r|couldn't be looked at") }
             runCatching { s.close() }

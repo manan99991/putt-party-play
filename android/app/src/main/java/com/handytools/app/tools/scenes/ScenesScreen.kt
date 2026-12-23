@@ -111,7 +111,7 @@ fun ScenesScreen() {
     PowerToolPage("scenes") {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             photo?.let { Image(remember(it) { it.asImageBitmap() }, null, contentScale = ContentScale.Crop, modifier = Modifier.size(56.dp).clip(RoundedCornerShape(12.dp))) }
-            if (photo == null) HPrimaryButton("Choose a photo of someone", Modifier.weight(1f).testTag("scenes-pick")) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+            if (photo == null) HPrimaryButton("Choose a photo", Modifier.weight(1f).testTag("scenes-pick")) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
             else HSecondaryButton("Different photo", Modifier.weight(1f)) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
             HSecondaryButton("Camera", Modifier.width(110.dp).testTag("tool-camera")) { camera() }
         }

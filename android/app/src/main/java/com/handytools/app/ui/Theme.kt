@@ -344,6 +344,8 @@ fun HandyTheme(content: @Composable () -> Unit) {
     val view = androidx.compose.ui.platform.LocalView.current
     androidx.compose.runtime.SideEffect {
         com.handytools.app.tools.hostActivity(view.context)?.window?.let { w ->
+            // The phone's own buttons too: light on a dark theme, whatever the phone's light or dark setting is.
+            if (android.os.Build.VERSION.SDK_INT >= 29) w.isNavigationBarContrastEnforced = false
             androidx.core.view.WindowCompat.getInsetsController(w, view).run { isAppearanceLightStatusBars = !t.isDark; isAppearanceLightNavigationBars = !t.isDark }
         }
     }
@@ -383,6 +385,12 @@ fun HandyTheme(content: @Composable () -> Unit) {
 // Components. Three button styles, one card, one permission card, rows, chips.
 // ---------------------------------------------------------------------------------------------
 
+/** The words in a button: centred, and as many lines as they need. A button grows with them, so nothing is ever cut in half. */
+@Composable
+private fun ButtonWords(text: String, style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.labelLarge) =
+    Text(com.handytools.app.I18n.t(text), style = style.copy(lineHeight = 1.2.em), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+private val ButtonRoom = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 8.dp)
+
 /** Primary: pill, accent, 52dp, full width. Scales 0.98 while pressed. */
 @Composable
 fun HPrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, icon: ImageVector? = null, onClick: () -> Unit) {
@@ -390,16 +398,16 @@ fun HPrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean
     val pressed by src.collectIsPressedAsState()
     Button(
         onClick = onClick, enabled = enabled, interactionSource = src,
-        modifier = modifier.fillMaxWidth().height(HandyTokens.PrimaryButtonHeight).scale(if (pressed) 0.98f else 1f)
+        modifier = modifier.fillMaxWidth().heightIn(min = HandyTokens.PrimaryButtonHeight).scale(if (pressed) 0.98f else 1f)
             .then(if (isAurora() && enabled) Modifier.shadow(12.dp, CircleShape, ambientColor = HandyColors.Accent, spotColor = HandyColors.Accent) else Modifier)
             .semantics { contentDescription = text },
         colors = ButtonDefaults.buttonColors(
             containerColor = if (pressed) HandyColors.AccentPressed else HandyColors.Accent, contentColor = HandyColors.OnAccent,
             disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant, disabledContentColor = Handy.palette.textSecondary
-        )
+        ), contentPadding = ButtonRoom
     ) {
         if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(HandyTokens.Space8)) }
-        Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelLarge)
+        ButtonWords(text)
     }
 }
 
@@ -408,25 +416,25 @@ fun HPrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean
 fun HSecondaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick, enabled = enabled,
-        modifier = modifier.fillMaxWidth().height(HandyTokens.PrimaryButtonHeight).semantics { contentDescription = text },
+        modifier = modifier.fillMaxWidth().heightIn(min = HandyTokens.PrimaryButtonHeight).semantics { contentDescription = text },
         // Aurora: an outlined pill lit violet-to-blue on glass, like "Shrink another" in the concepts.
         border = if (isAurora()) BorderStroke(1.5.dp, Brush.horizontalGradient(listOf(Look.Violet, Look.Blue, Look.Violet.copy(alpha = 0.7f)))) else BorderStroke(1.5.dp, Handy.palette.border),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface,
             disabledContentColor = Handy.palette.textSecondary.copy(alpha = 0.75f),
-            containerColor = if (isAurora()) Look.GlassFill.copy(alpha = 0.55f) else Color.Transparent)
-    ) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelLarge) }
+            containerColor = if (isAurora()) Look.GlassFill.copy(alpha = 0.55f) else Color.Transparent), contentPadding = ButtonRoom
+    ) { ButtonWords(text) }
 }
 
 /** Text: no chrome, accent label, 44dp. */
 @Composable
 fun HTextButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    TextButton(onClick = onClick, modifier = modifier.height(44.dp).semantics { contentDescription = text }) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelLarge, color = HandyColors.Accent) }
+    TextButton(onClick = onClick, modifier = modifier.heightIn(min = 44.dp).semantics { contentDescription = text }) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelLarge, color = HandyColors.Accent) }
 }
 
 /** Compact primary used inside cards (40dp). */
 @Composable
 fun HCompactButton(text: String, onClick: () -> Unit) {
-    Button(onClick = onClick, modifier = Modifier.height(HandyTokens.CompactButtonHeight).semantics { contentDescription = text },
+    Button(onClick = onClick, modifier = Modifier.heightIn(min = HandyTokens.CompactButtonHeight).semantics { contentDescription = text },
         contentPadding = ButtonDefaults.ButtonWithIconContentPadding) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp)) }
 }
 
@@ -561,10 +569,10 @@ fun BigToggle(label: String, on: Boolean, onToggle: (Boolean) -> Unit) {
     val ctx: Context = LocalContext.current
     Column {
         Row(
-            Modifier.fillMaxWidth().height(56.dp),
-            horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically
+            Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.bodyLarge)
+            Text(com.handytools.app.I18n.t(label), Modifier.weight(1f).padding(vertical = 6.dp), style = MaterialTheme.typography.bodyLarge)
             Switch(checked = on, onCheckedChange = { v -> HandyHaptics.light(ctx); onToggle(v) },
                 modifier = Modifier.semantics { contentDescription = label },
                 colors = SwitchDefaults.colors(checkedTrackColor = HandyColors.Accent, checkedThumbColor = Color.White))
@@ -598,7 +606,7 @@ fun HChip(text: String, selected: Boolean, leading: ImageVector? = null, onClick
         // state in the accessibility tree (a child-level contentDescription wasn't surfacing, so screen
         // readers — and the QA a11y check — saw an unlabeled checkable control). The icon is decorative,
         // so the label still fully describes the chip.
-        shape = CircleShape, modifier = Modifier.height(HandyTokens.ChipHeight).clearAndSetSemantics { contentDescription = if (selected) "$text, selected" else text },
+        shape = CircleShape, modifier = Modifier.heightIn(min = HandyTokens.ChipHeight).clearAndSetSemantics { contentDescription = if (selected) "$text, selected" else text },
         // Aurora: the picked choice is a lime pill (the concepts' "Under 2 MB").
         colors = FilterChipDefaults.filterChipColors(
             selectedContainerColor = if (isAurora()) HandyColors.Accent else Handy.palette.accentSoft,

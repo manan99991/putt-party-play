@@ -88,7 +88,7 @@ object PaperFinds {
 
     fun receipt(id: String, created: Long, saved: Long, text: String, looks: Long = 0L): Receipt? {
         val r = CaptureClassifier.classify(text)
-        if (r.kind != CaptureKind.RECEIPT) return null
+        if (r.kind != CaptureKind.RECEIPT || com.handytools.app.tools.receipts.ReceiptRules.notReceipt(text)) return null
         val total = com.handytools.app.tools.receipts.ReceiptRules.amount(r.total)?.let { String.format(Locale.US, "%.2f", it) } ?: return null
         val read = com.handytools.app.tools.receipts.ReceiptRules.read(text)
         // A date still to come was read wrong: the photo's own day stands in, as when none is printed.

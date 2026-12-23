@@ -201,7 +201,7 @@ fun ScrubberToolScreen() {
 
     PowerToolPage("scrubber") {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
-            HPrimaryButton("Pick photos", Modifier.weight(1f), icon = Icons.Outlined.AddPhotoAlternate) {
+            HPrimaryButton("Pick photos", Modifier.weight(1.3f)) {
                 imagePicker.launch(arrayOf("image/*"))
             }
             HSecondaryButton(com.handytools.app.I18n.t("Camera"), Modifier.weight(1f).testTag("tool-camera")) { camera() }

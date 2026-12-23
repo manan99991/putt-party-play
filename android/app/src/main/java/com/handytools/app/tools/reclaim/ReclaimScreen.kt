@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -181,8 +182,10 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                     ShrinkKind.PHOTOS -> "JPEG photos are saved again with all their details (date, place, camera), then checked over the whole picture. Only copies that look the same and save real space are offered."
                 }),
                      color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(10.dp))
                 HPrimaryButton(I18n.t(when (kind) { ShrinkKind.BOTH -> "Find the biggest photos & videos"; ShrinkKind.VIDEOS -> "Find big videos"; ShrinkKind.PHOTOS -> "Find big photos" }),
                     Modifier.fillMaxWidth().testTag("${kind.tag}-find")) { askAndScan() }
+                if (kind != ShrinkKind.BOTH) Spacer(Modifier.height(8.dp))
                 if (kind != ShrinkKind.BOTH) HSecondaryButton(I18n.t("Free up space in bulk (photos + videos)"), Modifier.fillMaxWidth()) { openTool?.invoke("reclaim") }
             }
             "picking" -> {
