@@ -1,0 +1,4 @@
+NEWWORK|waiting: [[CORNER CAFE, 14.82, 1.10, false, true], [, 100.45, , true, true]]
+NEWWORK|sheet: Date,Merchant,Total,Tax,Currency / 2026-12-02,CORNER CAFE,14.82,1.10,
+NEWWORK|25 photos, 4 stuck: first read at 402 ms, all done in 3774 ms
+NEWWORK|60 MB ready to share in 530 ms
