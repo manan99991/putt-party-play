@@ -1,40 +1,40 @@
-2026-12-22 22:03:02.839520-0600 HandyTools[36948:972036] [default] CSU exception: Failed to create espresso context.
-ENTRY|sticker|image|good|PASS|0.008|
-ENTRY|sticker|image|damaged|n/a|0.000|
-ENTRY|animate|image|good|PASS|0.226|
-ENTRY|animate|image|damaged|n/a|0.000|
-2026-12-22 22:03:41.724817-0600 HandyTools[36948:972719] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 22:03:41.725490-0600 HandyTools[36948:972719] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 22:03:43.624344-0600 HandyTools[36948:973297] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 22:03:43.624400-0600 HandyTools[36948:973297] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 22:03:43.751789-0600 HandyTools[36948:960480] [AVKit] Unable to get Enhance Dialogue enhancement level: need xpcConnection to access Enhance Dialogue preferences
-ENTRY|celebrate|image|good|PASS|0.534|
-2026-12-22 22:03:44.056982-0600 HandyTools[36948:960480] includesStylesSubmenu changed value to true from true
-2026-12-22 22:03:44.057392-0600 HandyTools[36948:960480] includesStylesSubmenu changed value to true from true
-2026-12-22 22:03:44.059383-0600 HandyTools[36948:960480] includesStylesSubmenu changed value to true from true
-2026-12-22 22:03:44.059648-0600 HandyTools[36948:960480] includesStylesSubmenu changed value to true from true
-ENTRY|celebrate|image|damaged|PASS|0.005|O Take a photo / Couldn't turn that photo into a video - try another.
-ENTRY|collage|image|good|PASS|0.272|
-ENTRY|collage|image|damaged|n/a|0.000|
-ENTRY|faceemoji|image|good|PASS|0.284|
-ENTRY|faceemoji|image|damaged|n/a|0.000|
-2026-12-22 22:04:25.485303-0600 HandyTools[36948:960480] [availability] Default to unavailable since accessNotGrantedUseCases is unknown
-2026-12-22 22:04:28.722059-0600 HandyTools[36948:973239] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 22:04:28.722245-0600 HandyTools[36948:973239] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 22:04:28.722438-0600 HandyTools[36948:973239] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 22:04:28.725532-0600 HandyTools[36948:973239] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-)}
-2026-12-22 22:04:28.730255-0600 HandyTools[36948:973797] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 22:04:28.730392-0600 HandyTools[36948:973797] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 22:04:28.730505-0600 HandyTools[36948:973797] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 22:04:28.730688-0600 HandyTools[36948:973797] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-)}
-2026-12-22 22:04:28.773147-0600 HandyTools[36948:974042] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 22:04:28.773453-0600 HandyTools[36948:974042] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 22:04:28.773730-0600 HandyTools[36948:974042] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 22:04:28.781445-0600 HandyTools[36948:974042] [textAnalyzer] End sanitizeText with error: Error Domain=com.apple.SensitiveContentAnalysisML Code=15 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x12a712580 {Error Domain=SensitiveContentAnalysisML.CombinedTextSanitizerBackend.BackendError Code=1 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x13c3f33e0 {Error Domain=ModelManagerServices.ModelManagerError Code=1001 "InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={AppleIntelligenceMultipleUnderlyingErrors=operationNotAllowed, AppleIntelligenceErrorCategory=illegalOperation, AppleIntelligenceRequestFeedbackKey=false, NSLocalizedDescription=InferenceError::operationNotAllowed::Simulator is not supported, AppleIntelligenceRetryAfterDate=, AppleIntelligenceUnderlyingError=operationNotAllowed::Simulator is not supported, NSDebugDescription=InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x12ee30420 {Error Domain=ModelManagerServices.InferenceError Code=2009 "operationNotAllowed::Simulator is not supported" UserInfo=0x126195aa0 (not displayed)}}}}}}
-ENTRY|comicstrip|image|good|PASS|0.218|
-ENTRY|comicstrip|image|damaged|n/a|0.000|
-ENTRY|scenes|image|good|PASS|0.087|
+MATRIX|videoSpeed+videoShrink|PASS|1.6s|
+2026-12-22 22:14:43.436483-0600 HandyTools[36948:987094] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 22:14:43.436903-0600 HandyTools[36948:987094] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 22:14:43.877314-0600 HandyTools[36948:987560] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 22:14:43.877364-0600 HandyTools[36948:987560] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 22:14:43.881981-0600 HandyTools[36948:987560] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-22 22:14:43.882014-0600 HandyTools[36948:987560] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-22 22:14:43.882049-0600 HandyTools[36948:987560] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-22 22:14:43.882071-0600 HandyTools[36948:987560] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-22 22:14:43.883014-0600 HandyTools[36948:987974] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 22:14:43.883055-0600 HandyTools[36948:987974] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+MATRIX|videoAudio+voiceChange|PASS|0.0s|
+2026-12-22 22:14:43.945366-0600 HandyTools[36948:986869] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 22:14:43.945753-0600 HandyTools[36948:986869] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 22:14:44.370453-0600 HandyTools[36948:986252] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 22:14:44.370510-0600 HandyTools[36948:986252] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 22:14:44.375471-0600 HandyTools[36948:986252] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-22 22:14:44.375494-0600 HandyTools[36948:986252] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-22 22:14:44.375518-0600 HandyTools[36948:986252] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-22 22:14:44.375542-0600 HandyTools[36948:986252] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-22 22:14:44.376467-0600 HandyTools[36948:987974] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 22:14:44.376505-0600 HandyTools[36948:987974] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+MATRIX|videoTrim+videoAudio|PASS|0.0s|
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' passed (41.364 seconds).
+Test Case '-[HandyToolsTests.FlowMatrixTests testRunningFlowsAgainAndAgainStaysStable]' started.
+MATRIX|photo-under-2mb|repeat|840,840,840,840,840,840MB
+2026-12-22 22:14:44.432518-0600 HandyTools[36948:987753] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 22:14:44.919109-0600 HandyTools[36948:987615] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 22:14:45.396167-0600 HandyTools[36948:987753] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 22:14:45.873666-0600 HandyTools[36948:987549] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 22:14:46.346411-0600 HandyTools[36948:987756] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 22:14:46.822460-0600 HandyTools[36948:987755] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+MATRIX|share-shield|repeat|847,847,847,847,847,847MB
+2026-12-22 22:14:47.323685-0600 HandyTools[36948:987755] [] CVPixelBufferCreate returned err -6680. width 1754, height 1240, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 22:14:48.763135-0600 HandyTools[36948:987755] [] CVPixelBufferCreate returned err -6680. width 1132, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 22:14:48.770197-0600 HandyTools[36948:987094] [] CVPixelBufferCreate returned err -6680. width 1754, height 1240, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 22:14:50.092177-0600 HandyTools[36948:987094] [] CVPixelBufferCreate returned err -6680. width 1132, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 22:14:50.099312-0600 HandyTools[36948:987753] [] CVPixelBufferCreate returned err -6680. width 1754, height 1240, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 22:14:51.424466-0600 HandyTools[36948:987753] [] CVPixelBufferCreate returned err -6680. width 1132, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 22:14:51.431641-0600 HandyTools[36948:987539] [] CVPixelBufferCreate returned err -6680. width 1754, height 1240, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
