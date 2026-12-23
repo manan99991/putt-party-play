@@ -10,6 +10,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
@@ -196,8 +197,9 @@ class JoinedFaultsOnDeviceTest {
         assertTrue(com.handytools.app.tools.pdf.PdfSecure.apply(ctx, file("files/letter.pdf"), shut, com.handytools.app.tools.pdf.PdfSecureRules.Protection(watermark = "", openPassword = "maple7")))
         send(shut, type = "application/pdf"); until { says("locked with a password") && tag("file-open") }
         rule.onNode(hasTestTag("file-open")).performScrollTo().performClick(); until { tag("pdf-password") }; Shots.save("joined-locked")
-        rule.onNode(hasTestTag("pdf-password")).performTextInput("wrong"); rule.onNode(hasTestTag("pdf-unlock")).performClick(); until { tag("pdf-pick-note") }
-        rule.onNode(hasTestTag("pdf-password")).performTextReplacement("maple7"); rule.onNode(hasTestTag("pdf-unlock")).performClick(); until { tag("pdf-page") }; Shots.save("joined-unlocked")
+        rule.onNode(hasTestTag("pdf-password")).performTextInput("wrong"); rule.onNode(hasTestTag("pdf-unlock")).performScrollTo().performClick(); until { tag("pdf-pick-note") }
+        rule.onNode(hasTestTag("pdf-password")).performTextReplacement("maple7"); Thread.sleep(800); rule.waitForIdle(); Shots.save("joined-keyboard"); rule.onNode(hasTestTag("pdf-unlock")).assertIsDisplayed()
+        rule.onNode(hasTestTag("pdf-password")).performImeAction(); until { tag("pdf-page") }; Shots.save("joined-unlocked")
     }
 
     // One file out of many, and what's done to it afterwards
@@ -251,7 +253,7 @@ class JoinedFaultsOnDeviceTest {
     /** A tool is named for its steps and says in one line what it will do; when nothing can be built, the nearest tools are there to tap. */
     @Test fun whatItWillDoIsSaidAndTheNearestIsOffered() {
         inst.runOnMainSync { BuilderHandoff.ask = "make my photo black and white and shrink it" }; page("builder"); until { tag("plan-page") }
-        assertTrue(says("1. Change the look: Black and white") && says("2. Make the photo smaller than 2 MB")); assertEquals("nothing is saved before Build it", 0, com.handytools.app.tools.builder.ChainStore.load(ctx).size); Shots.save("joined-plan")
+        assertTrue(says("1. Change the look: Black and white") && says("2. Make the photo smaller than 2 MB")); assertEquals("nothing is saved before Build it", 0, com.handytools.app.tools.builder.ChainStore.load(ctx).size); rule.waitForIdle(); Thread.sleep(400); rule.waitForIdle(); Shots.save("joined-plan")
         rule.onNode(hasTestTag("plan-change-0")).performScrollTo().performClick(); until { tag("plan-swap-0") }; Shots.save("joined-plan-change")
         rule.onNode(hasTestTag("plan-remove-1")).performScrollTo().performClick(); until { !tag("plan-line-1") }; rule.onNode(hasTestTag("plan-edit")).performScrollTo().assertIsDisplayed()
         rule.onNode(hasTestTag("plan-build")).performScrollTo().performClick(); until { !tag("plan-page") && com.handytools.app.tools.builder.ChainStore.load(ctx).size == 1 }
@@ -262,9 +264,9 @@ class JoinedFaultsOnDeviceTest {
 
     /** Words that don't say which way round get one question with two buttons; the answer is a plan, still not a tool. */
     @Test fun anUnclearRequestIsAskedAboutFirst() {
-        inst.runOnMainSync { BuilderHandoff.ask = "split pdf pages 3-5" }; page("builder"); until { tag("which-way") }; assertTrue(says("What should happen to page 3-5?")); Shots.save("joined-which-way")
+        inst.runOnMainSync { BuilderHandoff.ask = "split pdf pages 3-5" }; page("builder"); until { tag("which-way") }; assertTrue(says("What should happen to page 3-5?")); rule.waitForIdle(); Thread.sleep(400); rule.waitForIdle(); Shots.save("joined-which-way")
         rule.onNode(hasTestTag("which-first")).performScrollTo().performClick(); until { tag("plan-page") }; assertTrue(says("1. Keep only these pages: 3-5")); assertEquals(0, com.handytools.app.tools.builder.ChainStore.load(ctx).size)
-        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "lock my pdf with a password" }; page("builder"); until { tag("plan-page") }; rule.onNode(hasTestTag("plan-build")).assertIsNotEnabled(); Shots.save("joined-plan-password")
+        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "lock my pdf with a password" }; page("builder"); until { tag("plan-page") }; rule.onNode(hasTestTag("plan-build")).assertIsNotEnabled(); rule.waitForIdle(); Thread.sleep(400); rule.waitForIdle(); Shots.save("joined-plan-password")
         rule.onNode(hasSetTextAction()).performScrollTo().performTextInput("maple7"); until { runCatching { rule.onNode(hasTestTag("plan-build")).assertIsEnabled() }.isSuccess }
     }
 
@@ -300,8 +302,8 @@ class JoinedFaultsOnDeviceTest {
 
     @Test fun whatAToolCantDoIsSaidBeforeItIsBuilt() {
         inst.runOnMainSync { BuilderHandoff.ask = "take the password off a pdf and shrink it" }; page("builder"); until { tag("plan-hint") }
-        assertTrue(says("It asks for your PDF's password")); assertFalse(says("Lock with a password")); Shots.save("joined-said-first")
-        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "remove the background from my photo and put me on a beach and shrink it" }; page("builder"); until { tag("plan-not") || tag("built-in-not") }; assertTrue(says("Not included:")); Shots.save("joined-beach")
+        assertTrue(says("It asks for your PDF's password")); assertFalse(says("Lock with a password")); rule.waitForIdle(); Thread.sleep(400); rule.waitForIdle(); Shots.save("joined-said-first")
+        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "remove the background from my photo and put me on a beach and shrink it" }; page("builder"); until { tag("plan-not") || tag("built-in-not") }; assertTrue(says("Not included:")); rule.waitForIdle(); Thread.sleep(400); rule.waitForIdle(); Shots.save("joined-beach")
         open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "call mum at 6" }; page("builder"); until { tag("builder-remind-offer") && says("No tool does that, but Tenzy can remind you.") }; Shots.save("joined-remind-offer")
         rule.onNode(hasTestTag("builder-remind-set")).performScrollTo().performClick(); until { tag("reminder-set-text") }
     }

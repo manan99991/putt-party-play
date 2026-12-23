@@ -90,7 +90,7 @@ object NearTools {
         "pricecheck" to listOf("compare prices", "which pack is cheaper", "best value", "is the big one cheaper", "price per ounce", "sale price", "convert a price to euros", "discount"),
         "pricewatch" to listOf("tell me when the price drops", "watch a price"),
         "billsplit" to listOf("split the bill", "who owes what", "share the dinner cost", "split a receipt between friends"),
-        "receipts" to listOf("keep my receipts", "warranty", "when can I return this", "save a receipt", "add receipts to my expenses", "add up my receipts", "expense sheet"),
+        "receipts" to listOf("read my receipts into excel", "keep my receipts", "warranty", "when can I return this", "save a receipt", "add receipts to my expenses", "add up my receipts", "expense sheet"),
         "sorted" to listOf("when is this bill due", "track a bill", "remind me to pay a bill", "put this letter in my calendar", "when does this expire"),
         "subfinder" to listOf("find my subscriptions", "what do I pay every month", "cancel a subscription"),
         "terms" to listOf("explain the fine print", "is there anything bad in this contract", "what am I agreeing to", "summarize a contract", "tell me what matters in this contract", "what does this lease say", "privacy policy"),
