@@ -872,12 +872,16 @@ internal fun TodayCard(art: String, tint: Color, title: String, line: String, bu
             if (res != 0) Image(painterResource(res), null, Modifier.size(40.dp))
             Spacer(Modifier.width(6.dp))
             Column(Modifier.weight(1f)) {
-                Text(title, fontWeight = FontWeight.Bold, fontSize = 14.sp, lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurface)
-                Text(line, fontSize = 11.sp, color = Handy.palette.textSecondary, lineHeight = 13.sp)
+                WholeWords(title, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold, fontSize = 14.sp), color = MaterialTheme.colorScheme.onSurface)
+                WholeWords(line, style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp), color = Handy.palette.textSecondary)
             }
+        }
+        // The Pro mark sits beside the button: beside the name it took its room, and "Medicines" broke in two.
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(button, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = HandyColors.OnAccent, maxLines = 1,
+                modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary).padding(horizontal = 14.dp, vertical = 6.dp))
+            Spacer(Modifier.weight(1f))
             if (route != null && ToolGate.isPro(route)) ProMark()
         }
-        Text(button, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = HandyColors.OnAccent, maxLines = 1,
-            modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary).padding(horizontal = 14.dp, vertical = 6.dp))
     }
 }

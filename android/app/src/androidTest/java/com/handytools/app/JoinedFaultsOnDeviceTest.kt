@@ -314,6 +314,17 @@ class JoinedFaultsOnDeviceTest {
         open?.close(); inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "fileviewer", listOf(Share.address(ctx, none))) }; page("fileviewer"); until { says("This file is empty") }; assertFalse(says("Hex"))
     }
 
+    /** Home as someone without Pro sees it: no word on it is broken in two, with the Pro mark on ("Medi / cines"). */
+    @Test fun homeKeepsItsWordsWholeWithoutPro() {
+        val b = HandyApp.instance.billing; val was = b.isPremium.value; b.setPreviewPremium(false)
+        try {
+            open = ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java)); until { tag("today-car") }; rule.waitForIdle(); Shots.save("joined-home-free")
+            val split = rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult), true).fetchSemanticsNodes().mapNotNull { n ->
+                val l = ArrayList<androidx.compose.ui.text.TextLayoutResult>(); n.config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action?.invoke(l); l.firstOrNull()?.takeIf { com.handytools.app.ui.splitsAWord(it) }?.layoutInput?.text?.text }
+            assertEquals(emptyList<String>(), split); assertTrue("the mark is still there", tag("pro-mark"))
+        } finally { b.setPreviewPremium(was) }
+    }
+
     @Test fun toolsThatNeedProSayItInEveryList() {
         val b = HandyApp.instance.billing; val was = b.isPremium.value; b.setPreviewPremium(false)
         fun marks() = rule.onAllNodes(hasTestTag("pro-mark"), useUnmergedTree = true).fetchSemanticsNodes().size

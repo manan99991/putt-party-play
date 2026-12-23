@@ -25,6 +25,8 @@ object Describe {
     fun read(ask: String): Said {
         question(ask)?.let { return it }
         val a = ChainPlanner.answer(ask).let { r -> if (r.cannot.none { ORIGINALS in it }) r else ChainPlanner.Answer(r.chain, r.sure, r.cannot.filter { ORIGINALS !in it }, r.tool, r.elsewhere, r.unlocks) }; val near = NearTools.nearest(ask, 4)
+        // "The closest there is" was a plan nobody asked for ("what is the capital of france" read a photo): the nearest tools are named, or nothing.
+        if (a.cannot.any { "this is the closest" in it }) return Said.None(emptyList(), near.take(3))
         a.tool?.let { t -> return Said.Own(t.route, a.cannot, near.filter { it != t.route }.take(2)) }
         a.chain?.let { yours(it, ask) }?.let { c ->
             doubt(ask, c)?.let { return it }

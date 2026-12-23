@@ -229,7 +229,7 @@ fun BuilderScreen() {
                 plan = if (these.isEmpty()) said else Describe.Said.Plan(said.chain.fitted(theseKind), said.sure, said.not, said.elsewhere, said.unlocks, said.near)
             }
             is Describe.Said.None -> {
-                near = here(said.near).ifEmpty { com.handytools.app.ui.HomeSearch.find(ask, limit = 12).mapNotNull { (it as? com.handytools.app.ui.HomeSearch.Hit.Tool)?.tool?.route }.take(3) }
+                near = here(said.near)
                 note = if (near.isEmpty()) "Tenzy can't do that. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it."
                     else if (said.cannot.isNotEmpty()) com.handytools.app.I18n.fmt("No steps do this: %@. These tools come closest.", said.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) }) else "These tools come closest."
             }

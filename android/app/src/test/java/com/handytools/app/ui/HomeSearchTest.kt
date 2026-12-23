@@ -8,6 +8,8 @@ import org.junit.Test
 class HomeSearchTest {
     private fun keys(q: String, n: Int = 5) = HomeSearch.find(q).take(n).map { it.key }
 
+    @Test fun autorunsAreFound() { for (q in listOf("autorun", "auto-run", "smart autoruns", "automatic jobs")) assertEquals(q, "t-autoruns", keys(q).first()) }
+
     /** 21 Dec, his own words: this brought up watermark, fine print, insurance and sign-a-form, and no expense tool. */
     @Test fun expensesFromPhotosIntoExcelFindsTheExpenseJobs() {
         val top = keys("organize expenses, read from images, into Excel")

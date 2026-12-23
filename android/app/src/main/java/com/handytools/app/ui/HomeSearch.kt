@@ -1,5 +1,6 @@
 package com.handytools.app.ui
 
+import androidx.compose.material.icons.outlined.AutoAwesome
 import com.handytools.app.tools.builder.Block
 import com.handytools.app.tools.builder.Chain
 import com.handytools.app.tools.builder.ChainTemplates
@@ -34,7 +35,16 @@ object HomeSearch {
         return k.toList()
     }
 
+    /** The page for the small jobs Tenzy does by itself: not a tool, but people look for it. */
+    private val autoruns = HTool("autoruns", "Smart autoruns", "Small jobs done for you each day", 0, 0, vicon = androidx.compose.material.icons.Icons.Outlined.AutoAwesome)
+    private val autorun = Regex("""\bauto ?-?runs?\b|\bsmart runs?\b|\bautomat\w*|\bby itself\b""")
+
     fun find(raw: String, mine: List<Chain> = emptyList(), limit: Int = 40): List<Hit> {
+        val found = search(raw, mine, limit)
+        return if (autorun.containsMatchIn(raw.lowercase())) (listOf(Hit.Tool(autoruns)) + found).take(limit) else found
+    }
+
+    private fun search(raw: String, mine: List<Chain>, limit: Int): List<Hit> {
         if (com.handytools.app.tools.builder.ReminderWords.isReminder(raw)) return emptyList()          // "remind me to call Mum at 6" is a reminder to set, not a search
         val tools = searchTools(raw)
         val byRoute = SEARCHABLE.associateBy { it.route }
