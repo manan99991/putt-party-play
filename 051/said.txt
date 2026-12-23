@@ -1,0 +1,16 @@
+image/jpeg shared: 0
+0 Looking for receipts…  / Reading photo 1 of 4 
+131 Looking for receipts…  / Reading photo 2 of 4  / About 6:38 left
+142 Looking for receipts…  / Reading photo 2 of 4  / About 7:18 left
+153 Looking for receipts…  / Reading photo 2 of 4  / About 7:52 left
+164 Looking for receipts…  / Reading photo 2 of 4  / About 8:15 left
+175 Looking for receipts…  / Reading photo 2 of 4  / About 8:53 left
+182 Looking for receipts…  / Reading photo 2 of 4  / About 9:26 left
+186 Looking for receipts…  / Reading photo 2 of 4  / About 9:39 left
+192 Looking for receipts…  / Reading photo 2 of 4  / About 9:53 left
+196 Looking for receipts…  / Reading photo 2 of 4  / About 10:10 left
+201 Looking for receipts…  / Reading photo 2 of 4  / About 10:22 left
+206 Read 4 receipts  / Reading photo 3 of 4  / About 3:34 left
+{Back} | 4 photos | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | {File 3} | {In use. Tap to leave it out.} | {File 4} | {In use. Tap to leave it out.} | Read 4 receipts | Check them, then add to your expense sheet or send as Excel | Reading photo 3 of 4 | 0.5 | About 3:39 left | {Stop} | Stop | Bäckerei Löwenherz GmbH | 3 Dec 2026 · Tax 1.48 | 16.55 | {Leave this one out} | ANNAPURNA SWEETS & SAVOURIES | 5 Dec 2026 · Tax 50.76 | 1065.76 | {Leave this one out} | {Add 2 to my expense sheet} | Add 2 to my expense sheet | {Send 2 as Excel} | Send 2 as Excel | Make one PDF | Every photo a page, in this order
+
+[260 s]
