@@ -1,0 +1,11 @@
+            * {Back} @43,134,169,260
+            Animate @450,166,630,227
+             {Save to Photos} @53,1507,1027,1644
+            Save to Photos @394,1545,687,1606
+             {Share or post} @53,1665,1027,1802
+            Share or post @409,1703,671,1764
+             {Also make a GIF (for chats)} @53,1823,1027,1960
+            Also make a GIF (for chats) @277,1861,804,1922
+             {Print it as a paper flipbook} @53,1981,1027,2118
+            Print it as a paper flipbook @283,2019,798,2080
+            Made on your phone — nothing is uploaded. @53,2160,719,2221

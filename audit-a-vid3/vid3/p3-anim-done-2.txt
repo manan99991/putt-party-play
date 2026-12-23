@@ -1,0 +1,12 @@
+            * {Back} @43,134,169,260
+            Animate @450,166,630,227
+             {Relaxed} @53,265,279,322
+             {Normal, selected} @300,265,514,322
+             {Quick} @535,265,719,322
+            Music (optional) @53,338,320,399
+             {Add a song} @53,415,1027,552
+            Add a song @429,453,652,514
+             {Make the video} @53,594,1027,731
+            Make the video @392,632,689,693
+             {Choose different photos} @53,752,1027,889
+            Choose different photos @306,790,774,851

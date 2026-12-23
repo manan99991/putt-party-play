@@ -1,0 +1,17 @@
+            * {Back} @43,134,169,260
+            Animate @450,166,630,227
+            Animate @391,560,689,661
+            Pick photos and a style and Tenzy makes a video: a real 3D cube turning, a flipbook riffling on a table, cards flipping, doors opening, Polaroids dropping onto a pile — or one of 20 smooth and fun transitions. Made on your phone. @95,672,985,962
+             {Preview} @53,1031,1027,1703
+            5 photos · 13 s @53,1719,281,1780
+            Smooth @53,1812,181,1873
+             {Ken Burns, selected} @53,1874,317,1985
+             {Crossfade} @338,1874,597,2000
+             {Slide} @618,1874,792,1985
+             {Boomerang} @53,1985,338,2111
+             {Whoosh} @359,1985,592,2111
+             {Light leak} @613,1985,871,2111
+            Paper & film @53,2127,259,2188
+             {Polaroid stack} @53,2189,384,2274
+             {Film strip} @405,2189,657,2274
+             {Flipbook} @678,2189,915,2274
