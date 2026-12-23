@@ -310,7 +310,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
                 com.handytools.app.ui.HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("video-stop")) { job?.cancel(); job = null; working = false }
             }
         } else {
-            HPrimaryButton(I18n.t(actionLabel(mode, if (own.isBlank()) SIZE_PRESETS[sizeIdx].second else "${limit / 1_048_576.0}".take(5).trimEnd('0', '.') + " MB")), Modifier.fillMaxWidth().testTag("video-run"), enabled = hasRoom && canRun(mode, trimStart, trimEnd, durationMs)) { run() }
+            HPrimaryButton(I18n.t(actionLabel(mode, if (own.isBlank()) SIZE_PRESETS[sizeIdx].second else com.handytools.app.tools.Amount.typed(com.handytools.app.tools.Amount.parse(own) ?: (limit / 1_048_576.0)) + " MB")), Modifier.fillMaxWidth().testTag("video-run"), enabled = hasRoom && canRun(mode, trimStart, trimEnd, durationMs)) { run() }
             Spacer(Modifier.size(8.dp))
             HSecondaryButton(I18n.t("Choose a different video")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
         }

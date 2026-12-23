@@ -211,7 +211,7 @@ object CaptureClassifier {
             ?: ""
         // By where the receipt is from: 05/12 on a rupee receipt is the 5th of December. A day still to come is a last day to return it, not the day it was bought.
         val late = java.time.LocalDate.now().plusDays(1); val days = com.handytools.app.tools.receipts.PaperPlace.days(text)
-        val date = (days.firstOrNull { it <= late } ?: days.firstOrNull())?.atStartOfDay(java.time.ZoneId.systemDefault())?.toInstant()?.toEpochMilli() ?: dates.firstNotNullOfOrNull { parseDate(it.value) }
+        val date = days.firstOrNull { it <= late }?.atStartOfDay(java.time.ZoneId.systemDefault())?.toInstant()?.toEpochMilli() ?: dates.firstNotNullOfOrNull { parseDate(it.value) }?.takeIf { days.isEmpty() && it < System.currentTimeMillis() + 86_400_000L }
         val card = Regex("""(?i)\b(visa|mastercard|master card|amex|american express|discover|debit|credit)\b[^\d\n]*(\*{2,}|x{2,}|•{2,})?\s?(\d{4})""").find(text)
             ?.let { "${it.groupValues[1].replaceFirstChar { c -> c.uppercase() }} ••${it.groupValues[3]}" }
             ?: Regex("""(?i)\b(visa|mastercard|amex|discover|cash)\b""").find(text)?.value?.replaceFirstChar { it.uppercase() }.orEmpty()
