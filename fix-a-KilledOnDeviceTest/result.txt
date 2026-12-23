@@ -1,5 +1,13 @@
 INSTRUMENTATION_STATUS: test=b_after
 INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.io.FileNotFoundException: /data/user/0/com.tenzy.toolkit/files/killed-pid.txt: open failed: ENOENT (No such file or directory)
+Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+Error in b_after(com.handytools.app.KilledOnDeviceTest):
+java.io.FileNotFoundException: /data/user/0/com.tenzy.toolkit/files/killed-pid.txt: open failed: ENOENT (No such file or directory)
+Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
 INSTRUMENTATION_STATUS: test=b_after
-INSTRUMENTATION_STATUS_CODE: 0
-OK (1 test)
+INSTRUMENTATION_STATUS_CODE: -2
+java.io.FileNotFoundException: /data/user/0/com.tenzy.toolkit/files/killed-pid.txt: open failed: ENOENT (No such file or directory)
+Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+FAILURES!!!
+Tests run: 1,  Failures: 1

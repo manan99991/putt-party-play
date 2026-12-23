@@ -10,14 +10,65 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.KilledOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
-INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: stack=java.io.FileNotFoundException: /data/user/0/com.tenzy.toolkit/files/killed-pid.txt: open failed: ENOENT (No such file or directory)
+	at libcore.io.IoBridge.open(IoBridge.java:492)
+	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+	at kotlin.io.FilesKt__FileReadWriteKt.readText(FileReadWrite.kt:135)
+	at kotlin.io.FilesKt__FileReadWriteKt.readText$default(FileReadWrite.kt:135)
+	at com.handytools.app.KilledOnDeviceTest.b_after(KilledOnDeviceTest.kt:47)
+	... 35 trimmed
+Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+	at libcore.io.Linux.open(Native Method)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:7542)
+	at libcore.io.IoBridge.open(IoBridge.java:478)
+	... 40 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in b_after(com.handytools.app.KilledOnDeviceTest):
+java.io.FileNotFoundException: /data/user/0/com.tenzy.toolkit/files/killed-pid.txt: open failed: ENOENT (No such file or directory)
+	at libcore.io.IoBridge.open(IoBridge.java:492)
+	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+	at kotlin.io.FilesKt__FileReadWriteKt.readText(FileReadWrite.kt:135)
+	at kotlin.io.FilesKt__FileReadWriteKt.readText$default(FileReadWrite.kt:135)
+	at com.handytools.app.KilledOnDeviceTest.b_after(KilledOnDeviceTest.kt:47)
+	... 35 trimmed
+Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+	at libcore.io.Linux.open(Native Method)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:7542)
+	at libcore.io.IoBridge.open(IoBridge.java:478)
+	... 40 more
+
 INSTRUMENTATION_STATUS: test=b_after
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 15.464
+Time: 1.761
+There was 1 failure:
+1) b_after(com.handytools.app.KilledOnDeviceTest)
+java.io.FileNotFoundException: /data/user/0/com.tenzy.toolkit/files/killed-pid.txt: open failed: ENOENT (No such file or directory)
+	at libcore.io.IoBridge.open(IoBridge.java:492)
+	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+	at kotlin.io.FilesKt__FileReadWriteKt.readText(FileReadWrite.kt:135)
+	at kotlin.io.FilesKt__FileReadWriteKt.readText$default(FileReadWrite.kt:135)
+	at com.handytools.app.KilledOnDeviceTest.b_after(KilledOnDeviceTest.kt:47)
+	... 35 trimmed
+Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+	at libcore.io.Linux.open(Native Method)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:7542)
+	at libcore.io.IoBridge.open(IoBridge.java:478)
+	... 40 more
 
-OK (1 test)
+FAILURES!!!
+Tests run: 1,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
