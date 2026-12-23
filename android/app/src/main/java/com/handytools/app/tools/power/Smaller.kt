@@ -9,7 +9,7 @@ import java.io.File
  * Shrinking never hands back a bigger file (23 Dec: a 15.2 MB video came back as 20.3 MB). The aim is set under what the file already
  * uses, a miss is tried again lower, and when nothing smaller comes out the person's own file is what they get, and they're told so.
  */
-internal object Smaller {
+object Smaller {
     const val ALREADY = "It's already as small as it gets without spoiling it. This is your original."
 
     /** The picture's bits a second for a try: what the limit allows, but always under what the video has now. Pure, tested. [limit] 0 = no size asked for. */
@@ -48,5 +48,5 @@ internal object Smaller {
     }.getOrNull()?.takeIf { it.length() > 0L }
 
     /** A JPEG of [src] under [limit] and under the [had] bytes it came in with (0 = not known). */
-    fun photo(src: Bitmap, limit: Long, had: Long): MediaEngine.Encoded = MediaEngine.shrinkToBytes(src, if (had > 0L) minOf(limit, had - 1) else limit)
+    internal fun photo(src: Bitmap, limit: Long, had: Long): MediaEngine.Encoded = MediaEngine.shrinkToBytes(src, if (had > 0L) minOf(limit, had - 1) else limit)
 }

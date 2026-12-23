@@ -530,5 +530,19 @@ object PlannerCases {
         Triple("split my pdf into single pages", "@docs", ""),
         Triple("make one long picture out of these screenshots", "@stitch", ""),
         Triple("read this qr code and tell me if it's safe", "READ_CODE,SCAM_CHECK", "!"),
-        Triple("save the photos inside this pdf as separate pictures", "@pdfconvert", ""))
+        Triple("save the photos inside this pdf as separate pictures", "@pdfconvert", ""),
+        Triple("turn this english pdf into a spanish audio", "PDF_TEXT,TRANSLATE,READ_ALOUD", "!"),
+        Triple("hide everything except the total on this receipt", "CANNOT", "PULL_RECEIPT"),
+        Triple("make the voices clearer in my recording and send it on whatsapp", "@audioclean", ""),
+        Triple("mets ces deux pdf ensemble et envoie-les par mail", "PDF_PAGES|mail", "PDF_SHRINK"),
+        Triple("make a copy of this pdf without the last page", "@pdfpages", ""),
+        Triple("reverse the order of the pages in my pdf", "@pdfpages", ""),
+        Triple("put subtitles on my video in spanish", "VIDEO_CAPTIONS!", ""),
+        Triple("tell me what plant this is and how to water it", "IDENTIFY!", ""),
+        Triple("unlock this zip", "CANNOT", "PHOTO_PDF"),
+        Triple("how much did I spend at costco this month", "@ask", ""),
+        Triple("put the two sides of my driving licence on one page", "WATERMARK", ""),
+        Triple("make this song slower without changing the pitch", "@audiomix", ""),
+        Triple("get the words off this screenshot", "READ_TEXT", "SCAM_CHECK"),
+        Triple("stabilise my shaky video", "CANNOT", "VIDEO_SHRINK"))
 }

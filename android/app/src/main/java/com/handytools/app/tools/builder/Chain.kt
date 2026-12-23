@@ -67,6 +67,7 @@ enum class Block(val id: String, val title: String, val takes: Kind, val gives: 
     PAGE_TEXT("pageText", "Read the page at a link", Kind.TEXT, Kind.TEXT, "Opens the link and keeps only the words: no menus, ads or pop-ups."),
     TEXT_PDF("textPdf", "Text to PDF", Kind.TEXT, Kind.PDF, "Lays the text out as a clean PDF."),
     PDF_SHRINK("pdfShrink", "Shrink the PDF", Kind.PDF, Kind.PDF, "Makes a PDF smaller, so it fits in an email or an upload form."),
+    PDF_UNLOCK("pdfUnlock", "Take the password off", Kind.PDF, Kind.PDF, "Asks for the PDF's password when it runs, then leaves it open."),
     PDF_LOCK("pdfLock", "Lock with a password", Kind.PDF, Kind.PDF, "Asks for a password before the PDF opens."),
     PDF_PAGES("pdfPages", "Keep some pages", Kind.PDF, Kind.PDF, "Keeps only the pages you list. Leave it empty to keep them all."),
     PDF_TEXT("pdfText", "Read the PDF's words", Kind.PDF, Kind.TEXT, "Pulls the words out of a PDF."),
@@ -87,7 +88,7 @@ enum class Block(val id: String, val title: String, val takes: Kind, val gives: 
 /** What the person is trying to get done. The builder groups steps under these goals. Same wording as iOS. */
 val Block.goal: String get() = when (this) {
     Block.SHRINK, Block.CONVERT, Block.RESIZE_PHOTO, Block.VIDEO_SHRINK, Block.VIDEO_TRIM, Block.PDF_SHRINK, Block.POST_TO -> "Make it easy to send"
-    Block.STRIP_LOCATION, Block.HIDE_SENSITIVE, Block.WATERMARK, Block.VIDEO_MUTE, Block.PDF_LOCK -> "Keep it private"
+    Block.STRIP_LOCATION, Block.HIDE_SENSITIVE, Block.WATERMARK, Block.VIDEO_MUTE, Block.PDF_LOCK, Block.PDF_UNLOCK -> "Keep it private"
     Block.READ_TEXT, Block.IDENTIFY, Block.DESCRIBE, Block.READ_CODE, Block.SPEECH_TEXT, Block.PAGE_TEXT, Block.PDF_TEXT -> "Read what's in it"
     Block.CUTOUT, Block.ENHANCE, Block.VIDEO_ROTATE, Block.VIDEO_VERTICAL, Block.VIDEO_CAPTIONS -> "Make it look better"
     Block.PHOTO_PDF, Block.STAMP, Block.TEXT_PDF, Block.PDF_PAGES -> "Paperwork"
@@ -643,7 +644,9 @@ object ChainPlanner {
         }
         val (c, sure) = guess(plain) ?: return Answer(null, false, extra + PlanComplete.beyond(s))
         if (c.steps.any { it.only != null || it.each }) return Answer(c, sure, extra)
-        val done = PlanComplete.finish(c, plain)
+        val done = PlanComplete.finish(c, plain).let { d ->
+            // The bar: every step asked for by a word, and the thing named is the thing it starts from.
+            PlanProof.settle(s, d.chain)?.let { PlanComplete.Done(it, d.cannot) } ?: return Answer(null, false, extra + d.cannot.ifEmpty { listOf("“${whole.take(80)}”") }) }
         // Only a kind of thing was recognised ("a photo"), and the rest is beyond any step: nothing is built, and why is said.
         if (!sure && PlanComplete.beyond(s).isNotEmpty()) return Answer(null, false, extra + done.cannot)
         val clean = s.trim()
@@ -652,7 +655,7 @@ object ChainPlanner {
         if (!sure && PlanReader.read(clean).jobs.isEmpty() && (PlanSaid.orders(clean) || whole.any { it.code > 0x24F && it.isLetter() })) return Answer(null, false, (extra + done.cannot).ifEmpty { listOf("“${whole.take(80)}”") })
         // Several photos into one PDF is one file, however the plan was reached.
         val together = if (done.chain.steps.any { it.block == Block.PHOTO_PDF } && Regex("""\b(?:one|single|same|a single) pdf\b|\binto one\b""").containsMatchIn(clean)) done.chain.copy(combine = true) else done.chain
-        val said = (extra + done.cannot + PlanSaid.dropped(clean, done.chain) + PlanSaid.leftOver(clean, done.chain, if (turned || plain != text) clean else whole)).distinct()
+        val said = (extra + done.cannot + PlanProof.extras(clean, done.chain) + PlanSaid.dropped(clean, done.chain) + PlanSaid.leftOver(clean, done.chain, if (turned || plain != text) clean else whole)).distinct()
         val cannot = said + if (!sure && said.isEmpty()) listOf("exactly what you described (this is the closest)") else emptyList()
         val name = if (cannot.isEmpty() && !turned) toolName(whole, done.chain) else autoName(done.chain)
         return Answer(together.copy(name = withEnding(name, done.chain.finish)), sure, cannot, elsewhere = heard.route?.let { PlanCheck.BuiltIn(it) })
@@ -794,10 +797,11 @@ object ChainPlanner {
 
         // Just for fun. These requests name exactly what they want, so they are read before anything else.
         val film = has("video", " clip", "movie", "footage", "live photo")
+        if (Regex("""\b(?:both|two|2) sides\b.{0,50}\b(?:one|same|single|a) (?:page|sheet)\b|\b(?:one|same|single) (?:page|sheet)\b.{0,50}\b(?:both|two) sides\b""").containsMatchIn(s)) ChainTemplates.all.firstOrNull { it.id == "id-both-sides" }?.let { return it.copy(id = UUID.randomUUID().toString()) }
         if (has("boomerang")) return made(listOf(Step(Block.VIDEO_LOOP, mapOf("style" to "boomerang"))))
         // "Post on TikTok", "make it a reel", "upload to YouTube Shorts": made ready for that platform, then the app opens.
         postPlatform(s)?.let { platform ->
-            if (!has(" photo", " pic", "picture", "image", "selfie", "screenshot") &&
+            if (!has(" qr", " link", " code") && !has(" photo", " pic", "picture", "image", "selfie", "screenshot") &&
                 (film || has("post", "upload", "publish", "share", " put ", " for ", " on ", " to ", " make it", "ready"))) return made(listOf(Step(Block.POST_TO, mapOf("platform" to platform))))
         }
         // "Christmas video", "add fireworks to my clip", "Diwali greeting video": decorate it for that celebration.
