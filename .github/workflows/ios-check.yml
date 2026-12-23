@@ -84,6 +84,13 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           grep -hE "error:" build.log setup.log 2>/dev/null | sort -u | head -200 > compile-errors.txt; bash ../.github/publish-small.sh ios-check-compile compile-errors.txt || true
+      # Nothing of ours stays on the Mac: this job's own build, results and pictures, in its own folder and nowhere else.
+      - name: Leave nothing behind
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE/ios" || exit 0
+          for x in DD testbuild.tgz *.xcresult journey ipad; do [ -e "$x" ] && du -sh "$x" | sed 's/^/ROOM removed /' && rm -rf "$x"; done
+          df -h . | tail -1 | awk '{print "ROOM " $4 " free at the end"}'
 
   # 22 Dec: GitHub's Macs compile this in 12 minutes but starve once a simulator runs on them (listing a few files took over two
   # minutes; three tests ran in 75), so the tests run on Manan's Mac mini, as the release's do. It takes one job at a time.
@@ -249,3 +256,10 @@ jobs:
           set +e  # diagnostics: a grep with no match must never fail this publish step
           { echo "== setup.log"; cat ios/setup.log 2>/dev/null; echo "== build.log (compile errors)"; grep -E "error:|\*\* .*(SUCCEEDED|FAILED)" ios/build.log 2>/dev/null | head -200; echo "== unit ($(grep -cE "Test Case .*passed" ios/unit.log 2>/dev/null) passed) + smoke ($(grep -cE "Test Case .*passed" ios/smoke.log 2>/dev/null) passed) failures"; grep -hE "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|with [1-9][0-9]* failures?|\*\* (TEST|BUILD)" ios/unit.log ios/smoke.log 2>/dev/null | sort -u | head -60; echo "== tests (last 80; a final 'started' with no result is the one that hung)"; grep -hE "Test Case|Executed|exceeded|timed out|Restarting after|SMOKE\\|" ios/unit.log ios/smoke.log 2>/dev/null | tail -80; echo "== unit.log raw tail (for when nothing ran)"; tail -30 ios/unit.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; echo "== smoke.log raw tail"; tail -30 ios/smoke.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; } > ios-check.log
           bash .github/publish-log.sh ios-check ios-check.log || true
+      # Nothing of ours stays on the Mac: this job's own build, results and pictures, in its own folder and nowhere else.
+      - name: Leave nothing behind
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE/ios" || exit 0
+          for x in DD testbuild.tgz *.xcresult journey ipad; do [ -e "$x" ] && du -sh "$x" | sed 's/^/ROOM removed /' && rm -rf "$x"; done
+          df -h . | tail -1 | awk '{print "ROOM " $4 " free at the end"}'

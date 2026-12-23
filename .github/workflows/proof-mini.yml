@@ -159,3 +159,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && env.SIM_UDID != ''
         with: { name: "mini-profile-${{ github.run_attempt }}", path: ios/profile-out.txt, retention-days: 7, if-no-files-found: ignore }
+      # Nothing of ours stays on the Mac: this job's own build, results and pictures, in its own folder and nowhere else.
+      - name: Leave nothing behind
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE/ios" || exit 0
+          for x in DD testbuild.tgz *.xcresult journey ipad; do [ -e "$x" ] && du -sh "$x" | sed 's/^/ROOM removed /' && rm -rf "$x"; done
+          df -h . | tail -1 | awk '{print "ROOM " $4 " free at the end"}'
