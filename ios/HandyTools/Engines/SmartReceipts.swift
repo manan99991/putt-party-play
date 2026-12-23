@@ -135,8 +135,8 @@ enum SmartReceipts {
         let old = RunningList.fields(h).count == RunningList.fields(oldHeader).count
         let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
         let body = entries.map { e -> String in
-            // No date printed on it: the day the photo was taken or the PDF saved, which the review card says.
-            let base = [f.string(from: e.date ?? e.taken), cell(e.merchant), e.total.map { String(format: "%.2f", $0) } ?? "",
+            // No date could be read: the cell stays empty, and the card asks for it. Never another day in its place.
+            let base = [e.date.map { f.string(from: $0) } ?? "", cell(e.merchant), e.total.map { String(format: "%.2f", $0) } ?? "",
                         e.tax.map { String(format: "%.2f", $0) } ?? "", e.currency]
             return (old ? base : base + [cell(e.payment), cell(e.category), cell(e.number), cell(e.from)]).joined(separator: ",")
         }
@@ -404,9 +404,9 @@ enum SmartReceipts {
         for e in entries where e.ready && e.keep == true {
             guard let img = await picture(e) else { continue }
             let f = NumberFormatter(); f.numberStyle = .currency; f.currencySymbol = e.currency.isEmpty ? "$" : e.currency
-            let scan = ReceiptScan.Result(store: e.merchant, date: e.date ?? e.taken, total: e.total.flatMap { f.string(from: NSNumber(value: $0)) } ?? "",
+            let scan = ReceiptScan.Result(store: e.merchant, date: e.date, total: e.total.flatMap { f.string(from: NSNumber(value: $0)) } ?? "",
                                           items: e.lines, rawText: ([e.merchant] + e.lines).joined(separator: "\n"))
-            _ = store.add(image: img, scan: scan, warrantyMonths: e.warrantyMonths, returnDays: e.returnDays)
+            _ = store.add(image: img, scan: scan, warrantyMonths: e.date == nil ? nil : e.warrantyMonths, returnDays: e.date == nil ? nil : e.returnDays)      // both are counted from the date
             n += 1
         }
         return n

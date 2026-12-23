@@ -250,7 +250,8 @@ private struct DraftSheet: View {
     @State private var storeName = ""
     @State private var total = ""
     @State private var months: Int? = nil
-    @State private var bought = Date()
+    @State private var bought: Date?
+    @State private var dateFound = false
     @State private var returnDays: Int? = nil
     @State private var foundReturn: Int? = nil
     private var options: [(String, Int?)] {
@@ -276,8 +277,9 @@ private struct DraftSheet: View {
                     if let why = draft.scan.check, total == draft.scan.total {
                         Label("\(L("Check this total.")) \(L(why))", systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("warranty-check")
                     }
-                    DatePicker(L("Bought on"), selection: $bought, in: ...Date(), displayedComponents: .date).font(HandyFont.bodyStrong).frame(minHeight: 44)
-                    if draft.scan.date == nil { Text(L("No date was found on it, so this is today. Change it if that's not right.")).font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
+                    if dateFound { DatePicker(L("Bought on"), selection: Binding(get: { bought ?? Date() }, set: { bought = $0 }), in: ...Date(), displayedComponents: .date).font(HandyFont.bodyStrong).frame(minHeight: 44) }
+                    else { DateAsk(date: bought) { bought = $0 } }
+                    if bought == nil, months != nil || returnDays != nil { Text(L("The warranty and the return day are counted from the date, so it's needed.")).font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
                     Text(L("Warranty")).font(HandyFont.bodyStrong)
                     HandyFlow(spacing: HandySpacing.s8) {
                         ForEach(options, id: \.0) { o in HChip(text: o.0, selected: months == o.1) { months = o.1 } }
@@ -291,7 +293,7 @@ private struct DraftSheet: View {
                         Label("\(L("Found on the receipt")): \(f)-\(L("day returns"))", systemImage: "text.viewfinder")
                             .font(HandyFont.caption).foregroundStyle(HandyColor.success)
                     }
-                    if let d = returnDays, let by = Calendar.current.date(byAdding: .day, value: d, to: Calendar.current.startOfDay(for: draft.scan.date ?? Date())) {
+                    if let d = returnDays, let bought, let by = Calendar.current.date(byAdding: .day, value: d, to: Calendar.current.startOfDay(for: bought)) {
                         Text("\(L("Return by")) \(by.formatted(date: .abbreviated, time: .omitted)) — \(L("we'll remind you 2 days before and on the last day."))")
                             .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     }
@@ -307,11 +309,11 @@ private struct DraftSheet: View {
                                                   total: total, items: scan.items, rawText: scan.rawText)
                         _ = store.add(image: draft.image, scan: scan, warrantyMonths: months, returnDays: returnDays)
                         HandyHaptics.success(); dismiss()
-                    }
+                    }.disabled(bought == nil && (months != nil || returnDays != nil))
                 }
             }
             .onAppear {
-                storeName = draft.scan.store; total = draft.scan.total; bought = min(draft.scan.date ?? Date(), Date())
+                storeName = draft.scan.store; total = draft.scan.total; bought = draft.scan.date.map { min($0, Date()) }; dateFound = bought != nil
                 if months == nil { months = ReceiptScan.guessWarrantyMonths(draft.scan.rawText) }
                 foundReturn = ReceiptScan.guessReturnDays(draft.scan.rawText, purchase: draft.scan.date)
                 returnDays = foundReturn

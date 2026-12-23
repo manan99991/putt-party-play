@@ -114,7 +114,7 @@ struct ReceiptsExcelView: View {
                     Divider()
                     ForEach(entries) { e in
                         GridRow {
-                            Text((e.date ?? e.taken).formatted(.dateTime.day().month(.abbreviated))).foregroundStyle(HandyColor.textSecondary)
+                            Text(e.date?.formatted(.dateTime.day().month(.abbreviated)) ?? "–").foregroundStyle(HandyColor.textSecondary)
                             Text(e.merchant).fixedSize(horizontal: false, vertical: true)
                             Text(money(e.tax, e.currency)).monospacedDigit().foregroundStyle(HandyColor.textSecondary)
                             Text(money(e.total, e.currency)).monospacedDigit().fontWeight(.semibold)

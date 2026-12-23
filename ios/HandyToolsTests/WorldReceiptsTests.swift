@@ -167,6 +167,23 @@ import Vision
         }
     }
 
+    /// A date that can't be read stays empty everywhere it goes, and is asked for; it's never today's, or the photo's, without a word.
+    func testADateThatCantBeReadStaysEmpty() async throws {
+        let f = UIGraphicsImageRendererFormat.default(); f.scale = 1; f.opaque = true
+        let img = UIGraphicsImageRenderer(size: CGSize(width: 900, height: 1100), format: f).image { c in
+            UIColor.white.setFill(); c.fill(CGRect(x: 0, y: 0, width: 900, height: 1100))
+            for (i, l) in [("PRAIRIE DINER", ""), ("48 Main St, Dayton OH", ""), ("Pancakes", "9.00"), ("Coffee", "3.00"), ("Subtotal", "12.00"), ("Tax", "0.96"), ("TOTAL", "12.96"), ("VISA", "12.96")].enumerated() {
+                for (t, x) in [(l.0, 70.0), (l.1, 660.0)] { (t as NSString).draw(at: CGPoint(x: x, y: 80 + Double(i) * 110), withAttributes: [.font: UIFont.monospacedSystemFont(ofSize: 44, weight: .medium), .foregroundColor: UIColor.black]) }
+            }
+        }
+        let d = try XCTUnwrap(img.jpegData(compressionQuality: 0.9)), m = ManyReceipts(); m.start([.file(d, ext: "jpg")], single: true)
+        let end = Date().addingTimeInterval(90); while m.reading, Date() < end { try await Task.sleep(for: .milliseconds(200)) }
+        let e = try XCTUnwrap(m.entries.first); XCTAssertEqual(e.total ?? 0, 12.96, accuracy: 0.001); XCTAssertNil(e.date); XCTAssertTrue(e.unsure.contains("date"))
+        XCTAssertEqual(ManyReceipts.table([e]).last?.first, "", "a day nobody read is in the Excel file"); XCTAssertEqual(ManyReceipts.table([e]).last?[2], "12.96")
+        let kept = await ReceiptScan.read(img); XCTAssertNil(kept.date); XCTAssertNil(DataGrab.receipt(kept.rawText).date)
+        XCTAssertTrue(DataGrab.expenseRow(DataGrab.receipt(kept.rawText)).components(separatedBy: "\n").last?.hasPrefix(",") ?? false)
+    }
+
     // MARK: shrinking and joining
 
     func testShrinkNeverGivesABiggerFile() async throws {

@@ -104,13 +104,7 @@ struct ReceiptResult: View {
                     TextField(L("Shop"), text: $r.merchant).font(HandyFont.cardTitle).accessibilityIdentifier("receipt-shop")
                         .padding(.horizontal, 4).background(unsure("shop") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
                     if !meta.isEmpty { Text(meta).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
-                    if r.date == nil || dateTouched {
-                        // No date on the receipt: pick it (today until changed), marked until looked at.
-                        DatePicker(L("Date"), selection: Binding(get: { r.date ?? Date() }, set: { r.date = $0; dateTouched = true }), displayedComponents: .date)
-                            .font(HandyFont.caption).padding(.horizontal, 4)
-                            .background(dateTouched ? .clear : HandyColor.amber.opacity(0.18), in: RoundedRectangle(cornerRadius: 6))
-                            .accessibilityIdentifier("receipt-date")
-                    }
+                    DateAsk(date: r.date) { r.date = $0; dateTouched = true }       // none on the receipt: empty until it's picked
                 }
             }
             if !r.lines.isEmpty {

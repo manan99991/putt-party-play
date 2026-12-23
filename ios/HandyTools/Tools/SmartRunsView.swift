@@ -646,10 +646,8 @@ struct ReceiptEntryCard: View {
                 .padding(4).background(entry.unsure.contains("shop") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
                 .onSubmit(save)
             HStack {
-                Text(entry.date.map { $0.formatted(date: .abbreviated, time: .omitted) } ?? L(entry.dated == false ? "No date on it, so today is used" : "No date on it — the day it was taken is used"))
-                    .font(HandyFont.caption).padding(4)
-                    .background(entry.unsure.contains("date") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
-                Text("· \(L(entry.category))").lineLimit(1).minimumScaleFactor(0.75).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                if let d = entry.date { Text(d.formatted(date: .abbreviated, time: .omitted) + " ·").font(HandyFont.caption).padding(.leading, 4) }
+                Text(L(entry.category)).lineLimit(1).minimumScaleFactor(0.75).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 Spacer()
                 Text(entry.currency).font(HandyFont.cardTitle)
                 TextField("0.00", text: $total).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
@@ -657,10 +655,7 @@ struct ReceiptEntryCard: View {
                     .padding(4).background(entry.unsure.contains("total") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
                     .onSubmit(save)
             }
-            if entry.unsure.contains("date") {
-                DatePicker(L("Date"), selection: Binding(get: { entry.date ?? entry.taken }, set: { d in var e = entry; e.date = d; keep(e) }), in: ...Date(), displayedComponents: .date)
-                    .font(HandyFont.caption).tint(HandyColor.accent).accessibilityIdentifier("receipt-date")
-            }
+            DateAsk(date: entry.date, start: entry.dated == false ? nil : entry.taken) { d in var e = entry; e.date = d; keep(e) }
             if entry.tax != nil || entry.unsure.contains("tax") {
                 HStack {
                     Text(L("Tax")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary); Spacer(); Text(entry.currency).font(HandyFont.caption)
@@ -699,10 +694,10 @@ struct ReceiptEntryCard: View {
     /// "Return by Dec 25 · 1-year warranty reminder", from what the small print said.
     private var keepLine: String {
         var parts: [String] = []
-        if let d = entry.returnDays, let by = Calendar.current.date(byAdding: .day, value: d, to: entry.date ?? entry.taken) {
+        if let d = entry.returnDays, let bought = entry.date, let by = Calendar.current.date(byAdding: .day, value: d, to: bought) {
             parts.append("\(L("Return by")) \(by.formatted(date: .abbreviated, time: .omitted))")
         }
-        if entry.warrantyMonths != nil { parts.append(L("a reminder before the warranty ends")) }
+        if entry.warrantyMonths != nil, entry.date != nil { parts.append(L("a reminder before the warranty ends")) }
         return parts.isEmpty ? L("With its photo, to find it again") : parts.joined(separator: " · ")
     }
 
