@@ -1,5 +1,6 @@
 package com.handytools.app.ui
 
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.material.icons.outlined.Close
@@ -31,6 +32,14 @@ import androidx.compose.ui.unit.dp
 /** The unlock screen a free user lands on when they open a Pro tool — iPhone-style: it names the
  *  tool, says it's part of Pro, and offers the one upgrade that unlocks every Pro tool. Never a
  *  dead end: "Not now" takes them straight back. */
+/** On a tool that needs Pro, wherever tools are listed. Nothing for someone who has it. */
+@Composable
+fun ProMark() {
+    if (com.handytools.app.ToolsOpen.watch()) return
+    Text(com.handytools.app.I18n.t("PRO"), Modifier.padding(horizontal = 6.dp).background(HandyColors.Accent, androidx.compose.foundation.shape.RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 2.dp).testTag("pro-mark"),
+        color = HandyColors.OnAccent, style = MaterialTheme.typography.labelSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 1)
+}
+
 @Composable
 fun ProLockScreen(route: String, onBack: () -> Unit, onPro: () -> Unit) {
     val tool = (TOOLS + SCANSORT_TOOLS + MORE_TOOLS).firstOrNull { it.route == route }

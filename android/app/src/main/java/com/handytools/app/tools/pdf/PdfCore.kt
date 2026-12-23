@@ -104,6 +104,37 @@ object PdfCore {
     }
 }
 
+/** Asks for the password of [f], a copy of the PDF called [called], and hands over one that opens. Every page that meets a locked PDF asks the same way. */
+@Composable
+fun PdfPassword(f: File, called: String, why: String, onOpen: (Uri) -> Unit) {
+    val ctx = LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var password by remember(f) { mutableStateOf("") }
+    var note by remember(f) { mutableStateOf<String?>(null) }
+    var busy by remember(f) { mutableStateOf(false) }
+    Text("$called.pdf", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, maxLines = 2)
+    Text(I18n.t(why), fontSize = 13.sp, color = Handy.palette.textSecondary)
+    Spacer(Modifier.size(8.dp))
+    androidx.compose.material3.OutlinedTextField(password, { password = it; note = null }, singleLine = true, label = { Text(I18n.t("Its password")) },
+        visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
+        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Password), modifier = Modifier.fillMaxWidth().testTag("pdf-password"))
+    note?.let { Text(I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 6.dp).testTag("pdf-pick-note")) }
+    Spacer(Modifier.size(10.dp))
+    HPrimaryButton(if (busy) "Opening…" else "Open it", enabled = password.isNotEmpty() && !busy, modifier = Modifier.testTag("pdf-unlock")) {
+        busy = true
+        scope.launch {
+            val out = File(File(ctx.cacheDir, "unlocked").also { it.mkdirs() }, called.replace("/", "-") + ".pdf")
+            val ok = withContext(Dispatchers.IO) { PdfSecure.unlock(ctx, f, password, out) }
+            busy = false
+            when (ok) {
+                true -> { f.delete(); onOpen(Uri.fromFile(out)) }
+                null -> note = "That password didn't open it — check it and try again."
+                false -> note = "That password is right, but the file couldn't be read. It may be damaged."
+            }
+        }
+    }
+}
+
 /**
  * "Choose a PDF" — the first screen of every PDF tool. One with a password is asked for it here and handed on unlocked, and
  * one that can't be opened says so, so no tool starts on a file it can't read. [unlocks] false: the tool deals with locks itself.
@@ -114,12 +145,11 @@ fun PdfPicker(line: String, mime: String = "application/pdf", unlocks: Boolean =
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     var locked by remember { mutableStateOf<File?>(null) }
     var called by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
     var note by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     fun open(uri: Uri) {
         if (!unlocks) { onPicked(uri); return }
-        locked = null; note = null; password = ""; busy = true
+        locked = null; note = null; busy = true
         scope.launch {
             val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
             val lock = f != null && withContext(Dispatchers.IO) { PdfSecure.isLocked(ctx, f) }
@@ -135,27 +165,7 @@ fun PdfPicker(line: String, mime: String = "application/pdf", unlocks: Boolean =
     val pick = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { it?.let(::open) }
     val f = locked
     if (f != null) {
-        Text("$called.pdf", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, maxLines = 2)
-        Text(I18n.t("This PDF is locked. Type its password to go on. What you make from it opens without one."), fontSize = 13.sp, color = Handy.palette.textSecondary)
-        Spacer(Modifier.size(8.dp))
-        androidx.compose.material3.OutlinedTextField(password, { password = it; note = null }, singleLine = true, label = { Text(I18n.t("Its password")) },
-            visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
-            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Password), modifier = Modifier.fillMaxWidth().testTag("pdf-password"))
-        note?.let { Text(I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 6.dp).testTag("pdf-pick-note")) }
-        Spacer(Modifier.size(10.dp))
-        HPrimaryButton(if (busy) "Opening…" else "Open it", enabled = password.isNotEmpty() && !busy, modifier = Modifier.testTag("pdf-unlock")) {
-            busy = true
-            scope.launch {
-                val out = File(File(ctx.cacheDir, "unlocked").also { it.mkdirs() }, called.replace("/", "-") + ".pdf")
-                val ok = withContext(Dispatchers.IO) { PdfSecure.unlock(ctx, f, password, out) }
-                busy = false
-                when (ok) {
-                    true -> { f.delete(); locked = null; onPicked(Uri.fromFile(out)) }
-                    null -> note = "That password didn't open it — check it and try again."
-                    false -> note = "That password is right, but the file couldn't be read. It may be damaged."
-                }
-            }
-        }
+        PdfPassword(f, called, "This PDF is locked. Type its password to go on. What you make from it opens without one.") { locked = null; onPicked(it) }
         Spacer(Modifier.size(8.dp))
         HSecondaryButton("Choose a different PDF", modifier = Modifier.testTag("pdf-pick")) { pick.launch(arrayOf(mime)) }
         return

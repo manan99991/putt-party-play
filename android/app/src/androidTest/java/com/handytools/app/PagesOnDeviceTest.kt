@@ -41,14 +41,18 @@ class PagesOnDeviceTest {
         repeat(4) {
             sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar." + if (three) "threebutton" else "gestural")
             val end = System.currentTimeMillis() + 10_000
-            while (System.currentTimeMillis() < end) { if (sh("settings get secure navigation_mode").trim() == want) { Thread.sleep(3_000); return }; Thread.sleep(500) }
+            while (System.currentTimeMillis() < end) { if (sh("settings get secure navigation_mode").trim() == want) {
+                // The change before this one may still be on its way: it has to stay so for a while.
+                var held = 0; while (held < 6 && sh("settings get secure navigation_mode").trim() == want) { Thread.sleep(1_000); held++ }
+                if (held == 6) return else break
+            }; Thread.sleep(500) }
         }
         android.util.Log.i("NEWWORK", "NEWWORK|pages|the phone's buttons didn't change to $want")
     }
     private val extra = listOf("home", "settings", "ask", "alltools", "privacy", "recentlydeleted", "onboarding", "paywall", "autoruns", "builder", "shortcut", "wallet", "lock/collage", "have", "oldmedicines", "medreminder", "daydiary", "rest", "voice", "audiolab", "contacts", "cards", "sticker", "menu", "textstudio", "planner", "untangle", "seeread", "measure", "video",
         "audioconvert", "audiocompress", "ringtone", "audioedit", "audiomix", "audioclean", "audiotags", "soundboard", "meetingnotes", "audiostudio", "speechnotes")
     private val routes = (extra + ALL_TOOLS.map { it.route }).distinct()
-    @After fun back() { sh("wm size reset"); sh("wm density reset"); sh("settings put system font_scale 1.0"); sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural") }
+    @After fun back() { sh("wm size reset"); sh("wm density reset"); sh("settings put system font_scale 1.0"); bar(three = false) }
 
     private fun under(n: SemanticsNode, list: ArrayList<SemanticsNode> = ArrayList()): List<SemanticsNode> { n.children.forEach { list += it; under(it, list) }; return list }
     private fun name(n: SemanticsNode): String = (n.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull() ?: n.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text ?: under(n).firstNotNullOfOrNull { it.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text ?: it.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull() } ?: n.config.getOrNull(SemanticsProperties.TestTag) ?: "?").take(40)
@@ -100,6 +104,7 @@ class PagesOnDeviceTest {
         }
         android.util.Log.i("NEWWORK", "NEWWORK|pages|$setup|photographed $n of ${list.size}, not opened: $failed")
         assertEquals("pages that couldn't be opened", emptyList<String>(), failed)
+        if (setup == "3b" || setup == "big") assertEquals("photographed with the three buttons", "0", sh("settings get secure navigation_mode").trim())
         val file = java.io.File(java.io.File(ctx.filesDir, "shots"), "faults-$setup.txt")
         val broken = file.takeIf { it.exists() }?.readLines().orEmpty().filter { "|split word: " in it || "|loses words: " in it }.distinct()
         broken.forEach { android.util.Log.i("NEWWORK", "NEWWORK|broken|$setup|$it") }
@@ -146,6 +151,8 @@ class PagesOnDeviceTest {
     @Test fun a3Buttons() { bar(three = true); look("3b") }
     @Test fun gestures() { bar(three = false); look("gest", listOf("home", "settings", "builder", "collage", "receipts", "paywall", "autoruns", "contacts", "scancsv", "translate", "onboarding", "fileviewer", "vault", "docs", "wallet", "shortcut", "alltools", "procam", "codes", "pdfsign")) }
     @Test fun bigText() { bar(three = true); sh("wm size 1080x2340"); sh("wm density 480"); sh("settings put system font_scale 1.3"); Thread.sleep(4_000); look("big") }
+    /** The largest text the phone has. */
+    @Test fun hugeText() { bar(three = true); sh("settings put system font_scale 2.0"); Thread.sleep(4_000); look("huge") }
     @Test fun lightTheme() {
         val was = com.handytools.app.ui.ThemeStore.load(ctx); val light = com.handytools.app.ui.TenzyTheme.DAYLIGHT
         com.handytools.app.ui.ThemeStore.set(ctx, light)

@@ -352,7 +352,11 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
         if (!forSharing && auto.isNotEmpty()) o.put("auto", auto) }
 
     /** For a one-PDF run each page keeps its picture: the steps without a trailing "Make a PDF", which the join replaces. */
-    val stepsPerPage: List<Step> get() = if (combine && steps.lastOrNull()?.block == Block.PHOTO_PDF) steps.dropLast(1) else steps
+    val stepsPerPage: List<Step> get() = if (joinAt < 0) steps else steps.take(joinAt)
+    /** What is done to the one file once everything is in it: shrinking or locking each page by itself never made one PDF (23 Dec). */
+    val stepsAfterJoin: List<Step> get() = if (joinAt < 0) emptyList() else steps.drop(joinAt).let { if (it.firstOrNull()?.block == Block.PHOTO_PDF) it.drop(1) else it }
+    private val joinAt: Int get() = if (!combine) -1 else steps.indexOfFirst { it.block == Block.PHOTO_PDF }.takeIf { it >= 0 }
+        ?: if (start == Kind.PDF) steps.indexOfFirst { it.block != Block.PDF_PAGES }.let { if (it < 0) steps.size else it } else -1
 
     val shareText: String get() = PREFIX + toJson(forSharing = true).toString()
 
@@ -489,7 +493,7 @@ object ChainTemplates {
         Chain("tidy-text", "Tidy up pasted text", listOf(Step(Block.CLEAN_TEXT))),
         Chain("scam-check", "Check if a message is a scam", listOf(Step(Block.SCAM_CHECK))),
         Chain("clean-link", "Strip the tracking from a link", listOf(Step(Block.CLEAN_LINKS))),
-        Chain("photo-to-pdf", "Turn a photo into a searchable PDF", listOf(Step(Block.PHOTO_PDF))),
+        Chain("photo-to-pdf", "Turn a photo into a PDF", listOf(Step(Block.PHOTO_PDF))),
         Chain("text-to-qr", "Turn text or a link into a QR code", listOf(Step(Block.MAKE_QR))),
         Chain("scan-to-pdf", "Scan pages into one PDF", listOf(Step(Block.PHOTO_PDF)), combine = true),
         Chain("sign-and-send", "Sign a form and send it", listOf(Step(Block.STAMP, mapOf("marks" to StampPlan.STANDARD)), Step(Block.PHOTO_PDF)),
@@ -609,20 +613,56 @@ object ChainPlanner {
     }
 
     /** What "Describe it" answers: a tool to build ([chain]), what it can't do of what was asked ([cannot]), or the tool of Tenzy's own that does this ([tool]). */
-    class Answer(val chain: Chain?, val sure: Boolean, val cannot: List<String> = emptyList(), val tool: PlanCheck.BuiltIn? = null)
+    class Answer(val chain: Chain?, val sure: Boolean, val cannot: List<String> = emptyList(), val tool: PlanCheck.BuiltIn? = null, /** The tool of Tenzy's own that does the missing part. */ val elsewhere: PlanCheck.BuiltIn? = null)
 
     /** Every job the sentence names is in the tool, or said to be missing. A tool is only called what was asked when it does it. */
     fun answer(ask: String): Answer {
-        val text = ask.trim(); if (text.isEmpty()) return Answer(null, false)
-        PlanCheck.builtIn(text)?.let { return Answer(null, true, tool = it) }
-        val s = " " + PlannerWords.tidy(PlanReader.english(text)) + " "
-        val (c, sure) = guess(text) ?: return Answer(null, false, PlanComplete.beyond(s))
-        if (c.steps.any { it.only != null || it.each }) return Answer(c, sure)
-        val done = PlanComplete.finish(c, text)
+        val whole = ask.trim(); if (whole.isEmpty()) return Answer(null, false)
+        // Which way round each job goes is settled first: "take the password off" must never reach a rule as "password".
+        val heard = PlanSaid.hear(PlannerWords.tidy(PlanReader.english(whole)), whole)
+        val turned = heard.missing.isNotEmpty() || heard.rest != PlannerWords.tidy(PlanReader.english(whole)).trim().trim(',', ';', '.').trim()
+        val text = if (turned) heard.rest else whole
+        if (heard.missing.isNotEmpty()) {
+            val left = PlanReader.read(heard.rest).jobs.map { it.block }
+            // That is all that was asked, or all but the cutting out that the tool does by itself.
+            if (left.isEmpty() && !PlanSaid.asks(heard.rest) || heard.route in listOf("videofx", "scenes", "media") && left.all { it == Block.CUTOUT })
+                return heard.route?.let { Answer(null, true, tool = PlanCheck.BuiltIn(it)) } ?: Answer(null, false, heard.missing)
+        }
+        PlanCheck.builtIn(text)?.let { tool ->
+            // One tool for one part, steps for the others ("make my recording louder and turn it into text"): the steps are built and the tool is named.
+            val (own, rest) = PlanSaid.apart(text, tool)
+            if (own.isNotEmpty() && rest.isNotEmpty()) answer(rest).let { a -> if (a.chain != null) return Answer(a.chain.copy(name = withEnding(autoName(a.chain), a.chain.finish)), a.sure, (heard.missing + own.map { "“$it”" } + a.cannot).distinct(), elsewhere = tool) }
+        }
+        PlanCheck.builtIn(text)?.let { return if (heard.missing.isEmpty()) Answer(null, true, tool = it) else Answer(null, false, heard.missing + "the rest is a job for one tool: ask for it by itself") }
+        var plain = text; var s = " " + PlannerWords.tidy(PlanReader.english(text)) + " "; val extra = ArrayList(heard.missing)
+        // Something no step does, beside something they do: the rest is built, and this is named.
+        if (PlanComplete.hopeless(s)) {
+            val rest = PlanComplete.without(s)
+            if (!PlanSaid.asks(rest)) return Answer(null, false, extra + PlanComplete.beyond(s))
+            extra += PlanComplete.beyond(s).filter { it !in PlanComplete.beyond(rest) }; plain = rest.trim(); s = rest
+        }
+        val (c, sure) = guess(plain) ?: return Answer(null, false, extra + PlanComplete.beyond(s))
+        if (c.steps.any { it.only != null || it.each }) return Answer(c, sure, extra)
+        val done = PlanComplete.finish(c, plain)
         // Only a kind of thing was recognised ("a photo"), and the rest is beyond any step: nothing is built, and why is said.
-        if (PlanComplete.hopeless(s) || !sure && PlanComplete.beyond(s).isNotEmpty()) return Answer(null, false, done.cannot)
-        val cannot = done.cannot + if (!sure) listOf("exactly what you described (this is the closest)") else emptyList()
-        return Answer(done.chain.copy(name = if (cannot.isEmpty()) toolName(text, done.chain) else autoName(done.chain)), sure, cannot)
+        if (!sure && PlanComplete.beyond(s).isNotEmpty()) return Answer(null, false, extra + done.cannot)
+        val clean = s.trim()
+        if (PlanSaid.leftOver(clean, done.chain, whole).let { it.size == 1 && done.chain.steps.size == 1 && done.chain.steps[0].block in listOf(Block.SPEECH_TEXT, Block.VIDEO_SHRINK) && it[0].length >= minOf(clean.length, 60) }) return Answer(null, false, listOf("“$whole”"))
+        // The nearest tool to an order nobody understood is a wrong tool: what was asked is said back instead.
+        if (!sure && PlanReader.read(clean).jobs.isEmpty() && (PlanSaid.orders(clean) || whole.any { it.code > 0x24F && it.isLetter() })) return Answer(null, false, (extra + done.cannot).ifEmpty { listOf("“${whole.take(80)}”") })
+        // Several photos into one PDF is one file, however the plan was reached.
+        val together = if (done.chain.steps.any { it.block == Block.PHOTO_PDF } && Regex("""\b(?:one|single|same|a single) pdf\b|\binto one\b""").containsMatchIn(clean)) done.chain.copy(combine = true) else done.chain
+        val said = (extra + done.cannot + PlanSaid.dropped(clean, done.chain) + PlanSaid.leftOver(clean, done.chain, if (turned || plain != text) clean else whole)).distinct()
+        val cannot = said + if (!sure && said.isEmpty()) listOf("exactly what you described (this is the closest)") else emptyList()
+        val name = if (cannot.isEmpty() && !turned) toolName(whole, done.chain) else autoName(done.chain)
+        return Answer(together.copy(name = withEnding(name, done.chain.finish)), sure, cannot, elsewhere = heard.route?.let { PlanCheck.BuiltIn(it) })
+    }
+
+    /** A name that leaves out the sending isn't what was asked: "Write out what is said, then email it". */
+    private fun withEnding(name: String, f: Finish?): String = when {
+        f?.kind == "mail" && !Regex("(?i)mail").containsMatchIn(name) -> "$name, then email it"
+        f?.kind == "message" && !Regex("(?i)message|text|whatsapp|send").containsMatchIn(name) -> "$name, then message it"
+        else -> name
     }
 
     /** The tool for a sentence with no conditions in it. */
@@ -634,8 +674,12 @@ object ChainPlanner {
         val steps = PlanReader.steps(read) ?: return if (outside) null else first
         if (outside && !read.said) return null
         // A voice, a celebration, a post or a meme named outright: the reader below knows only the everyday jobs.
-        if (first?.second == true && first.first.steps.any { it.block in setOf(Block.VOICE_CHANGE, Block.VIDEO_CELEBRATE, Block.POST_TO, Block.MEME, Block.EMOJI_MOSAIC) }) return first
-        if (first != null && (first.first.start == steps[0].block.takes || !read.said) && first.first.steps.map { it.block }.containsAll(steps.map { it.block })) return first
+        // Getting ready to post is a step for videos: a photo is changed first, then shared from its own page.
+        val photoFirst = first?.first?.steps?.singleOrNull()?.block == Block.POST_TO && steps[0].block.takes == Kind.IMAGE && !Regex("""\b(?:videos?|clips?|movies?)\b""").containsMatchIn(clean)
+        if (!photoFirst && first?.second == true && first.first.steps.any { it.block in setOf(Block.VOICE_CHANGE, Block.VIDEO_CELEBRATE, Block.POST_TO, Block.MEME, Block.EMOJI_MOSAIC) }) return first
+        if (first != null && (first.first.start == steps[0].block.takes || !read.said) && first.first.steps.map { it.block }.containsAll(steps.map { it.block }) &&
+            // A starter that was only the nearest one may do more than was said ("read this letter out loud" isn't a translation).
+            (first.second || !read.said || first.first.steps.none { it.block == Block.TRANSLATE } || steps.any { it.block == Block.TRANSLATE })) return first
         var c = Chain(UUID.randomUUID().toString(), "", steps.take(8)); if (c.problem() != null) return first
         val many = Regex("""\b(?:photos|pictures|images|receipts|pages|screenshots|scans|these|all|one pdf|single pdf|several)\b""").containsMatchIn(clean)
         c = c.copy(finish = PlanReader.ending(clean), schedule = timing(clean),
@@ -716,13 +760,21 @@ object ChainPlanner {
         // A step with "only if" or on every page isn't what the ready-made tool of the same steps does, so it's named for itself.
         if (chain.steps.any { it.only != null || it.each }) return chain.steps[0].title + (if (blocks.size > 1) " + ${blocks.size - 1} more" else "")
         // A ready-made tool's name only when the settings say the same too: "…into English" must never sit on a tool set to Spanish.
-        val alike = ChainTemplates.all.filter { t -> t.steps.map { it.block } == blocks && t.collage == chain.collage && t.gif == chain.gif && t.versus == chain.versus && t.flipbook == chain.flipbook && t.onePage == chain.onePage }
+        val alike = ChainTemplates.all.filter { t -> t.steps.map { it.block } == blocks && t.collage == chain.collage && t.gif == chain.gif && t.versus == chain.versus && t.flipbook == chain.flipbook && t.onePage == chain.onePage &&
+            // "Shrink a PDF and email it" isn't the name of one that is only shrunk.
+            (t.finish?.kind == chain.finish?.kind || t.finish == null || !Regex("(?i)mail|send|text|message").containsMatchIn(t.name)) }
         fun differ(t: Chain) = t.steps.zip(chain.steps).flatMap { (a, b) -> a.settings.keys.filter { k -> b.settings[k] != null && b.settings[k] != a.settings[k] } }
         alike.firstOrNull { differ(it).isEmpty() }?.let { return it.name }
         fun language(c: Chain) = c.steps.firstNotNullOfOrNull { it.settings["to"] }?.let { java.util.Locale.forLanguageTag(it).getDisplayLanguage(java.util.Locale.ENGLISH) }.orEmpty()
         alike.firstOrNull { t -> differ(t) == listOf("to") && language(t).isNotEmpty() && t.name.contains(language(t)) && language(chain).isNotEmpty() }
             ?.let { return it.name.replace(language(it), language(chain)) }
-        return when (blocks.size) { 1 -> blocks[0].title; 2 -> blocks[0].title + " + " + blocks[1].title; else -> blocks[0].title + " + ${blocks.size - 1} more" }
+        fun title(i: Int): String = when {
+            blocks[i] == Block.ART_FILTER -> when (chain.steps[i].settings["style"]) { "noir" -> "Black and white photo"; "comic" -> "Photo as a comic"; "pop" -> "Pop art photo"; "sketch" -> "Pencil sketch of a photo"; else -> blocks[i].title }
+            blocks[i] == Block.PDF_PAGES && chain.combine && chain.steps[i].settings["pages"].isNullOrEmpty() -> "Join PDFs"
+            blocks[i] == Block.VIDEO_SPEED -> if (chain.steps[i].settings["speed"] == "slow") "Slow it down" else "Speed it up"
+            else -> blocks[i].title
+        }
+        return when (blocks.size) { 1 -> title(0); 2 -> title(0) + " + " + title(1); else -> title(0) + " + ${blocks.size - 1} more" }
     }
     /** The name "Describe it" gives a tool: the request itself when it is short enough to read as a name, otherwise [autoName]. */
     fun toolName(ask: String, chain: Chain): String {
@@ -907,7 +959,7 @@ object ChainPlanner {
         // Picture jobs, in the order that gives the best result.
         if (has("cut out", "cutout", "remove background", "remove the background", "background", "isolate")) steps.add(Step(Block.CUTOUT))
         if (has("enhance", "sharpen", "improve", "fix the photo", "better quality", "clearer", "brighten")) steps.add(Step(Block.ENHANCE))
-        if (has("blur", "hide", "redact", "private", "faces", "face ", "anonym", "censor", "personal", "sensitive", "confidential", "identity")) steps.add(Step(Block.HIDE_SENSITIVE))
+        if (has("blur", "hide", "redact", "private", "anonym", "censor", "personal", "sensitive", "confidential", "identity") || Regex("""\b(?:cover\w*|remov\w*|without|no|pixel\w*|mask\w*|block\w*|obscur\w*|protect\w*|black out) .{0,16}\bfaces?\b""").containsMatchIn(s)) steps.add(Step(Block.HIDE_SENSITIVE))
         if (has("passport", "id photo", "visa photo", "headshot size")) steps.add(Step(Block.PASSPORT_PHOTO, mapOf("country" to "us")))
         if (has("watermark")) steps.add(Step(Block.WATERMARK, mapOf("text" to "For verification only")))
         // Posting a photo, or taking the personal details out of it, also means leaving behind where it was taken.
@@ -970,7 +1022,7 @@ object PlannerWords {
         "chinese japanese korean russian turkish dutch polish indonesian vietnamese thai ukrainian boomerang reverse backwards motion slowmo speed faster timelapse meme memes stickers emoji emojis mosaic slideshow funny sketch pencil drawing cartoon comic chipmunk helium comparison black white").split(" ").toSet()
 
     /** Ordinary words that sit one letter away from a word above and must never be "corrected" into it. */
-    val REAL: Set<String> = ("carton cosmic spend fasten notion store phone strap plane plate price point their there where which about would could should these those other after before every later thing things something anything everything people person month today tomorrow title state place right light night great small large please thanks really always never maybe while without within between through because again being doing going having making taking getting using wants wanted needs needed friend friends family client clients office house school second flame world paper print").split(" ").toSet()
+    val REAL: Set<String> = ("shorter longer write wrote written writes bright brighter darker lighter bigger larger louder quieter slower older younger thinner lecture picnic birthday wedding mother father sister brother daughter teacher doctor customer garden kitchen beach forest mountain river ocean music dance dinner lunch breakfast recipe grocery shopping market travel flight hotel ticket money dollar euros pound salary apartment window floor chair letters colour color colors colours green yellow orange purple brown square circle round corner middle center front behind below inside outside third fourth fifth begin finish close opened paint printed border shape crown heart smile happy silly angry crazy pretty dirty wrong broken fixed found heavy early twice least extra enough double triple whole entire parts piece pieces stick stuck laminate mirror shirt shirts cover covers carton cosmic spend fasten notion store phone strap plane plate price point their there where which about would could should these those other after before every later thing things something anything everything people person month today tomorrow title state place right light night great small large please thanks really always never maybe while without within between through because again being doing going having making taking getting using wants wanted needs needed friend friends family client clients office house school second flame world paper print").split(" ").toSet()
 
     /** Words too general to tell one starter from another. */
     val PLAIN: Set<String> = ("photo photos picture pictures image images text video videos into from with that this your mine make turn want need have please some them then just only also file files thing something anything notes words page pages link links code list sheet").split(" ").toSet()

@@ -110,7 +110,7 @@ fun IdentifyToolScreen() {
         }
     }
 
-    PowerToolPage("identify") {
+    PowerToolPage("identify", compactHeader = preview != null) {
         PreviewBox(minHeight = 200.dp) {
             val p = preview
             if (p != null) Image(p.asImageBitmap(), null, Modifier.fillMaxWidth().height(200.dp).clip(RoundedCornerShape(16.dp)), contentScale = ContentScale.Fit)

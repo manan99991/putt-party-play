@@ -154,6 +154,7 @@ fun BuilderScreen() {
     fun setIntro(seen: Boolean) { introSeen = seen; prefs.edit().putBoolean("introSeen", seen).apply() }
     var have by remember { mutableStateOf<Kind?>(null) }     // "What do you have?": narrows the starters
     var runOn by remember { mutableStateOf<Uri?>(null) }      // the new photo a tapped "run this tool" notification came with
+    var remindOffer by remember { mutableStateOf<ReminderWords.Said?>(null) }   // "call mum at 6": no tool, but a reminder it could be
     var editHint by remember { mutableStateOf<String?>(null) }   // shown above the steps after Describe it, when the request was only half said
     var reminderSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }   // "remind me…" set in one tap
     var notYet by remember { mutableStateOf<Pair<com.handytools.app.tools.health.NotYet, String>?>(null) }   // asked for something this version doesn't have
@@ -193,7 +194,7 @@ fun BuilderScreen() {
         else note = "Pick files of one kind at a time: photos together, or PDFs together."
         }
     }
-    val havePhoto = com.handytools.app.tools.rememberManyPhotos(MAX_BATCH, NOTHING_WAITING) { give(it) }
+    val havePhoto = com.handytools.app.tools.rememberManyPhotos(100, NOTHING_WAITING) { give(it) }
     val haveFile = com.handytools.app.tools.rememberManyFiles(NOTHING_WAITING) { give(it) }
 
     /** A tool of Tenzy's own that does what was described. */
@@ -222,13 +223,17 @@ fun BuilderScreen() {
             reminderSet = r; ask = ""; note = null
             return
         }
-        val a = ChainPlanner.answer(ask); offer = null
+        // "Call mum at 6" names no reminder, so it's offered, not set.
+        remindOffer = ReminderWords.offered(ask); offer = null
+        if (remindOffer != null) { note = null; return }
+        val a = ChainPlanner.answer(ask)
         // A tool of Tenzy's own does this better than any steps: it's offered, with what was picked already in it.
         if (a.tool != null) { note = null; offer = a.tool; return }
         val c = a.chain
         if (c != null) {
             editHint = when {
-                a.cannot.isNotEmpty() -> com.handytools.app.I18n.fmt("This does part of it. Not done: %@.", a.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) })
+                a.cannot.isNotEmpty() -> com.handytools.app.I18n.fmt("This does part of it. Not done: %@.", a.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) }) +
+                    (a.elsewhere?.let { e -> " " + com.handytools.app.I18n.f("For that part, open “%@”.", com.handytools.app.I18n.t(com.handytools.app.ui.HomeShelves.jobName(e.route) ?: com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == e.route }?.name ?: "Tenzy")) } ?: "")
                 !a.sure -> "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
                 // A condition that can't sit on any step isn't dropped in silence.
                 c.steps.none { it.only != null } && RuleReader.condition(PlannerWords.tidy(ask)) != null -> "Tenzy can't check that condition here, so these steps always run. Under each step you can choose when it runs."
@@ -390,7 +395,7 @@ fun BuilderScreen() {
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 Text(com.handytools.app.I18n.t("Describe it"), style = MaterialTheme.typography.titleMedium)
-                OutlinedTextField(ask, { ask = it; notYet = null }, Modifier.fillMaxWidth().testTag("describe-field"), placeholder = { Text(com.handytools.app.I18n.t("e.g. shrink a photo under 1 MB and hide where it was taken")) }, minLines = 1, maxLines = 2)
+                OutlinedTextField(ask, { ask = it; notYet = null; remindOffer = null }, Modifier.fillMaxWidth().testTag("describe-field"), placeholder = { Text(com.handytools.app.I18n.t("e.g. shrink a photo under 1 MB and hide where it was taken")) }, minLines = 1, maxLines = 2)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     HPrimaryButton("Build it for me", Modifier.weight(1f), enabled = ask.isNotBlank()) { describe() }
                     // A request someone sent, a link, or a screenshot of either: its words go in the box.
@@ -438,6 +443,12 @@ fun BuilderScreen() {
 
         note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
         notYet?.let { (n, words) -> com.handytools.app.tools.health.NotYetCard(n, words) }
+        remindOffer?.let { said ->
+            HCard(Modifier.fillMaxWidth().testTag("builder-remind-offer")) {
+                Text(com.handytools.app.I18n.t("No tool does that, but Tenzy can remind you."), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground)
+                HPrimaryButton("Set this reminder", Modifier.fillMaxWidth().testTag("builder-remind-set")) { val r = OwnReminders.from(said); OwnReminders.add(ctx, r); reminderSet = r; ask = ""; remindOffer = null }
+            }
+        }
         reminderSet?.let { r -> ReminderSetCard(r) { reminderSet = null } }
 
         Spacer(Modifier.weight(1f))
@@ -626,7 +637,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
         OutlinedTextField(chain.name, { chain = chain.copy(name = it) }, Modifier.fillMaxWidth(), label = { Text(com.handytools.app.I18n.t("Name your tool")) }, singleLine = true)
         if ((chain.name.isBlank() || chain.name.trim() == "My tool") && chain.steps.isNotEmpty())
             Text("No name yet. It will be saved as \u201C${ChainPlanner.autoName(chain)}\u201D.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-        hint?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
+        hint?.let { Text(com.handytools.app.I18n.t(it), Modifier.testTag("builder-hint"), style = MaterialTheme.typography.bodyLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary) }
         Text(if (chain.steps.isEmpty()) com.handytools.app.I18n.t("You give it a photo, text, a video, a recording or a PDF. The first step decides which.") else com.handytools.app.I18n.f("You give it %@", com.handytools.app.I18n.t(chain.start.label)), style = MaterialTheme.typography.titleSmall)
         chain.steps.forEachIndexed { i, s ->
             HCard(Modifier.fillMaxWidth()) {
@@ -1076,8 +1087,8 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
     var waiting by remember { mutableStateOf<List<Uri>>(emptyList()) }; var waitingKind by remember { mutableStateOf(Kind.IMAGE) }
     /** [quietly]: the same again with the finer cut-out, with the first results staying on the page until the new ones are there. */
     fun runBatch(uris: List<Uri>, kind: Kind = Kind.IMAGE, quietly: Boolean = false) {
-        waiting = uris.drop(MAX_BATCH); waitingKind = kind
-        val picked = uris.take(MAX_BATCH); run.lines = emptyList(); run.point = null; val leftOut = uris.size - picked.size
+        waiting = uris.drop(chain.most); waitingKind = kind
+        val picked = uris.take(chain.most); run.lines = emptyList(); run.point = null; val leftOut = uris.size - picked.size
         if (!quietly) { busy = true; result = null; batch = emptyList(); joined = emptyList() }
         message = null; runInput = null; runTool = null; picks = emptyMap()
         val rough = Cutout.Roughly()
@@ -1094,6 +1105,8 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             // For "one PDF for everything" each page keeps its picture and the pictures are joined at the end.
             val perPage = live().let { it.copy(steps = it.stepsPerPage) }
             val pages = ArrayList<android.graphics.Bitmap>()
+            val sheets = ArrayList<JpegPdf.Page>()      // for one PDF each page is kept as a small JPEG, so a hundred fit
+            fun hold(b: android.graphics.Bitmap) { if (chain.combine && !chain.onePage) sheets.add(JpegPdf.page(b)) else pages.add(b) }
             var joinable = chain.combine || chain.collage || chain.gif || chain.versus || chain.flipbook
             noun = if (kind == Kind.IMAGE) "Photo" else "File"
             val keptSmall = ArrayList<Payload>(); val pdfs = ArrayList<ByteArray>()
@@ -1107,17 +1120,18 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                         ManyRun.small(r.value)?.let { keptSmall.add(it) }
                         if (kind != Kind.IMAGE) { joinable = false; (r.value as? Payload.Doc)?.takeIf { chain.combine && it.kind == Kind.PDF }?.let { pdfs.add(it.bytes) } }
                         else if (chain.combine || chain.collage || chain.gif || chain.versus || chain.flipbook) when (val v = r.value) {
-                            is Payload.Pic -> pages.add(v.bmp)
-                            is Payload.Doc -> BitmapFactory.decodeByteArray(v.bytes, 0, v.bytes.size)?.takeIf { v.kind == Kind.PHOTO_FILE }?.let { pages.add(it) } ?: run { joinable = false }
+                            is Payload.Pic -> withContext(Dispatchers.Default) { hold(v.bmp) }
+                            is Payload.Doc -> BitmapFactory.decodeByteArray(v.bytes, 0, v.bytes.size)?.takeIf { v.kind == Kind.PHOTO_FILE }?.let { b -> withContext(Dispatchers.Default) { hold(b) } } ?: run { joinable = false }
                             else -> joinable = false
                         }
-                        out.add(BatchItem.of(i + 1, r.value, dir, name))
+                        val had = (given as? Payload.Pic)?.size ?: 0L; val got = (r.value as? Payload.Doc)?.bytes?.size?.toLong() ?: 0L
+                        out.add(BatchItem.of(i + 1, r.value, dir, name, if (had > 0 && got > 0 && perPage.steps.all { it.block == Block.SHRINK }) shrunk(had, got, perPage.steps[0]) else null))
                     }
                     is Outcome.Stopped -> out.add(BatchItem(i + 1, note = r.why, name = name))
                 }
                 if (!quietly) batch = out.toList()       // what's done shows while the rest go on, and stays if it's stopped
             }
-            if (leftOut > 0) message = com.handytools.app.I18n.fmt("%d at a time. %d more to go.", MAX_BATCH, leftOut)
+            if (leftOut > 0) message = com.handytools.app.I18n.fmt("%d at a time. %d more to go.", chain.most, leftOut)
             if (chain.versus) {
                 // Before and after: the first and the last result side by side.
                 if (joinable && pages.size >= 2) {
@@ -1151,7 +1165,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 val skipped = out.count { it.note != null }
                 val one = withContext(Dispatchers.Default) { FunSteps.photosGif(pages) }
                 if (one != null) {
-                    result = Payload.Doc(one, "gif"); keep(Payload.Doc(one, "gif")); joined = withContext(Dispatchers.Default) { keepSmall(pages) }; look = "normal"
+                    result = Payload.Doc(one, "gif"); keep(Payload.Doc(one, "gif")); joined = withContext(Dispatchers.Default) { keepSmall(pages) }; look = "normal"; batch = out.filter { it.note != null }
                     if (skipped > 0) message = "$skipped of ${picked.size} couldn't be used and were left out."
                     busy = false; progress = ""
                     return@work
@@ -1162,23 +1176,30 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 val skipped = out.count { it.note != null }
                 val one = withContext(Dispatchers.Default) { ChainRunner.collage(pages) }
                 if (one != null) {
-                    result = Payload.Pic(one); joined = withContext(Dispatchers.Default) { keepSmall(pages) }; look = "grid"
+                    result = Payload.Pic(one); joined = withContext(Dispatchers.Default) { keepSmall(pages) }; look = "grid"; batch = out.filter { it.note != null }
                     if (skipped > 0) message = "$skipped of ${picked.size} couldn't be used and were left out."
                     busy = false; progress = ""
                     return@work
                 }
             }
-            if (chain.combine && joinable && pages.isNotEmpty()) {
+            // The steps after "make one PDF" (shrink it, lock it) are done to the one file. When one can't be, its reason is given, not the unfinished file.
+            suspend fun finished(pdf: Payload): Payload? = if (chain.stepsAfterJoin.isEmpty()) pdf else when (val r = ChainRunner.run(live().let { it.copy(steps = it.stepsAfterJoin, combine = false) }, pdf)) {
+                is Outcome.Done -> r.value
+                is Outcome.Stopped -> { message = r.why; null }
+            }
+            if (chain.combine && joinable && (pages.isNotEmpty() || sheets.isNotEmpty())) {
                 val skipped = out.count { it.note != null }
                 val pdfSize = chain.steps.firstOrNull { it.block == Block.PHOTO_PDF }?.settings?.get("pagesize") ?: "auto"
-                result = Payload.Doc(withContext(Dispatchers.Default) { ChainRunner.onePdf(pages, chain.onePage, pdfSize) }, "pdf")
-                if (skipped > 0) message = "$skipped of ${picked.size} couldn't be used and were left out."
+                progress = com.handytools.app.I18n.t("Working…")
+                finished(Payload.Doc(withContext(Dispatchers.Default) { if (sheets.isNotEmpty()) JpegPdf.make(sheets, pdfSize) else ChainRunner.onePdf(pages, chain.onePage, pdfSize) }, "pdf"))?.let { result = it; keep(it) }
+                batch = out.filter { it.note != null }          // the one PDF is the result; its photos aren't listed again under it
+                if (skipped > 0 && result != null) message = "$skipped of ${picked.size} couldn't be used and were left out."
                 busy = false; progress = ""
                 return@work
             }
             val good = out.count { it.note == null }
             if (kind == Kind.VIDEO && chain.combine && good > 1) { joinClips(out, picked.size); busy = false; progress = ""; return@work }
-            val one = if (kind == Kind.PDF && chain.combine && pdfs.size == good && good > 1) withContext(Dispatchers.IO) { BuilderInputs.joinPdfs(ctx, pdfs) }?.let { Payload.Doc(it, "pdf") }
+            val one = if (kind == Kind.PDF && chain.combine && pdfs.size == good && good > 1) withContext(Dispatchers.IO) { BuilderInputs.joinPdfs(ctx, pdfs) }?.let { finished(Payload.Doc(it, "pdf")) ?: run { batch = emptyList(); busy = false; progress = ""; return@work } }
                 else if (keptSmall.size == good) withContext(Dispatchers.Default) { ManyRun.together(chain, keptSmall) } else null
             if (one != null) {
                 // One result for everything. The list stays only when something couldn't be used, to say which.
@@ -1213,7 +1234,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         val uris = com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult.fromActivityResultIntent(res.data)?.pages?.map { it.imageUri } ?: emptyList()
         if (uris.isNotEmpty()) runBatch(uris)
     }
-    val picker = com.handytools.app.tools.rememberManyPhotos(MAX_BATCH, NOTHING_WAITING) { take(it, Kind.IMAGE) }
+    val picker = com.handytools.app.tools.rememberManyPhotos(chain.most, NOTHING_WAITING) { take(it, Kind.IMAGE) }
 
     // More ways in: what you say, one contact, a PDF (its words for a text tool, its pages for a photo tool).
     // Listened to on this phone only (never the voice-typing app, which may send the sound away).
@@ -1237,13 +1258,13 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 if (words.any { it.isNullOrBlank() }) message = "That PDF has no words Tenzy can read (it may be a scan). Use a photo tool with Read text, and choose the PDF there."
                 words.forEach { w -> if (!w.isNullOrBlank()) text = TextTidy.joined(text, w) }
             } else {
-                val pages = withContext(Dispatchers.IO) { uris.flatMap { BuilderInputs.pdfPages(ctx, it, MAX_BATCH) } }
+                val pages = withContext(Dispatchers.IO) { uris.flatMap { BuilderInputs.pdfPages(ctx, it, chain.most) } }
                 busy = false
                 if (pages.isEmpty()) message = "That PDF couldn't be opened. Try another." else runBatch(pages)
             }
         }
     }
-    val videoPicker = com.handytools.app.tools.rememberManyPhotos(MAX_BATCH, NOTHING_WAITING) { take(it, Kind.VIDEO) }
+    val videoPicker = com.handytools.app.tools.rememberManyPhotos(chain.most, NOTHING_WAITING) { take(it, Kind.VIDEO) }
     val audioPicker = com.handytools.app.tools.rememberManyFiles(NOTHING_WAITING) { take(it, Kind.AUDIO) }
     val pdfFiles = com.handytools.app.tools.rememberManyFiles(NOTHING_WAITING) { take(it, Kind.PDF) }
     val locationAsk = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
@@ -1261,7 +1282,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         val activity = com.handytools.app.tools.power.DocEngine.findActivity(ctx) ?: return noScanner()
         try {
             val options = com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.Builder()
-                .setGalleryImportAllowed(true).setPageLimit(MAX_BATCH)
+                .setGalleryImportAllowed(true).setPageLimit(chain.most)
                 .setResultFormats(com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
                 .setScannerMode(com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.SCANNER_MODE_FULL).build()
             com.google.mlkit.vision.documentscanner.GmsDocumentScanning.getClient(options).getStartScanIntent(activity)
@@ -1290,6 +1311,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             OutlinedTextField(memeTop, { memeTop = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(com.handytools.app.I18n.t("Top line")) })
             OutlinedTextField(memeBottom, { memeBottom = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(com.handytools.app.I18n.t("Bottom line")) })
         }
+        val ways: @Composable () -> Unit = {
         if (initialMany.isNotEmpty()) {
             // They came with the tool: a small picture of each instead of the ways to pick.
             com.handytools.app.tools.power.ThumbRow(initialMany)
@@ -1332,6 +1354,10 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             HSecondaryButton("Choose a PDF") { pdf.launch(arrayOf("application/pdf")) }
             Text(if (chain.combine) com.handytools.app.I18n.t("Pick or scan as many pages as you need. They all go into one PDF.") else if (chain.collage) com.handytools.app.I18n.f("Pick up to %@ photos. They are laid out as one picture.", MAX_BATCH) else if (chain.gif) com.handytools.app.I18n.f("Pick up to %@ photos. They play one after another as a GIF.", MAX_BATCH) else if (chain.versus) com.handytools.app.I18n.t("Pick two photos: the before, then the after.") else if (chain.flipbook) com.handytools.app.I18n.t("Pick 2–20 photos. They flip like the pages of a book.") else com.handytools.app.I18n.f("Pick one, or up to %@ at once. Each one gets the same steps.", MAX_BATCH), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
+        }
+        // What was made comes first; the ways to start again go under it. Written text stays where it is, to be changed and run again.
+        val made = !busy && chain.start != Kind.TEXT && (result != null || batch.isNotEmpty())
+        if (!made) ways()
         if (busy) {
             RunProgressLine(progress.ifEmpty { "Working…" }, busySince)
             if (run.stoppable) HSecondaryButton("Stop", Modifier.testTag("run-stop")) { run.stop() }
@@ -1459,16 +1485,17 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                     }
                     if (restyling) Text(com.handytools.app.I18n.t("Making that look…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 }
+                // Above the preview: a PDF's pages are tall, and the button was under all of them.
+                if (r.ext != "vcf") Text("${MediaEngine.human(r.bytes.size.toLong())} · ${r.ext.uppercase()}", style = MaterialTheme.typography.bodySmall)
+                HPrimaryButton("Save or share") {
+                    val f = File(ctx.cacheDir, chain.outName(r.ext)).also { it.writeBytes(r.bytes) }
+                    Share.file(ctx, f, mimeFor(r.ext))
+                }
                 if (!r.ext.equals("gif", ignoreCase = true)) {
                     // The PDF, sound, sheet or picture itself, not just its size.
                     var peek by remember(r) { mutableStateOf<File?>(null) }
                     LaunchedEffect(r) { peek = withContext(Dispatchers.IO) { runCatching { File(ctx.cacheDir, chain.outName(r.ext)).also { it.writeBytes(r.bytes) } }.getOrNull() } }
                     if (r.ext == "vcf") ContactCard(String(r.bytes)) else peek?.let { f -> Column(Modifier.testTag("run-preview")) { com.handytools.app.tools.power.FilePreview(com.handytools.app.tools.Share.address(ctx, f)) } }
-                }
-                if (r.ext != "vcf") Text("${MediaEngine.human(r.bytes.size.toLong())} · ${r.ext.uppercase()}", style = MaterialTheme.typography.bodySmall)
-                HPrimaryButton("Save or share") {
-                    val f = File(ctx.cacheDir, chain.outName(r.ext)).also { it.writeBytes(r.bytes) }
-                    Share.file(ctx, f, mimeFor(r.ext))
                 }
             }
             null -> {}
@@ -1553,6 +1580,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 if (android.os.Build.VERSION.SDK_INT < 33) android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), android.widget.Toast.LENGTH_SHORT).show()
             }
         }
+        if (made) ways()
         HSecondaryButton("Done") { onDone() }
     }
 }
@@ -1594,6 +1622,8 @@ private fun BatchCard(b: BatchItem, name: String) {
 }
 
 internal const val MAX_BATCH = 20
+/** How many go in at once: things kept as files as they're made can be a hundred; a collage or a flipbook holds every picture at the same time. */
+internal val Chain.most: Int get() = if (collage || gif || versus || flipbook || (combine && onePage)) MAX_BATCH else 100
 
 internal fun mimeFor(ext: String): String = when (ext) {
     "jpg", "jpeg" -> "image/jpeg"; "png" -> "image/png"; "mp4" -> "video/mp4"; "m4a" -> "audio/mp4"; "wav" -> "audio/wav"; "mp3" -> "audio/mpeg"; "gif" -> "image/gif"; "vcf" -> "text/x-vcard"; "ics" -> "text/calendar"; "csv" -> "text/csv"; "xlsx" -> SheetStore.XLSX; "pdf" -> "application/pdf"; else -> "*/*"
@@ -1603,7 +1633,7 @@ internal fun mimeFor(ext: String): String = when (ext) {
  *  results never sit in memory together. */
 internal class BatchItem(val n: Int, val file: File? = null, val text: String? = null, val summary: String = "", val note: String? = null, val name: String = "") {
     companion object {
-        fun of(n: Int, p: Payload, dir: File, name: String = ""): BatchItem = made(n, p, dir).let { BatchItem(it.n, it.file, it.text, it.summary, it.note, name) }
+        fun of(n: Int, p: Payload, dir: File, name: String = "", said: String? = null): BatchItem = made(n, p, dir).let { BatchItem(it.n, it.file, it.text, said?.takeIf { _ -> it.note == null } ?: it.summary, it.note, name) }
         private fun made(n: Int, p: Payload, dir: File): BatchItem = try {
             when (p) {
                 is Payload.Words -> BatchItem(n, text = p.text, summary = "${p.text.length} characters")
@@ -1614,6 +1644,11 @@ internal class BatchItem(val n: Int, val file: File? = null, val text: String? =
         } catch (_: Exception) { BatchItem(n, note = "Couldn't save this result.") }
     }
 }
+
+/** What shrinking did: from and to, or that it was small enough already. */
+private fun shrunk(had: Long, got: Long, s: Step): String =
+    if (had <= ((s.settings["mb"]?.toDoubleOrNull() ?: 2.0) * 1_048_576).toLong()) com.handytools.app.I18n.f("Already small enough: %@", MediaEngine.human(got))
+    else MediaEngine.human(had) + " → " + MediaEngine.human(got)
 
 /** A step's choices as chips that wrap onto as many lines as they need (no sideways scrolling), the current one picked. */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)

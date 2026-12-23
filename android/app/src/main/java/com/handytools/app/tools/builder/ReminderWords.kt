@@ -22,6 +22,20 @@ object ReminderWords {
             " don't let me forget", " dont let me forget", " remind us", " ping me", " nudge me", " i need a reminder").any { s.contains(it) }
     }
 
+    private const val WHEN = """\b(?:at|by|around) (?:\d{1,2}(?:[:.]\d{2})?|noon|midday|midnight|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b(?! (?:%|percent|seconds?|secs?|minutes?|mb|kb|times|people|px))|\b\d{1,2}(?:[:.]\d{2})? ?(?:am|pm)\b|\b(?:tomorrow|tonight|this (?:morning|afternoon|evening|weekend)|next week|first thing)\b|\b(?:on|next|this|every|each) (?:mon|tues|wednes|thurs|fri|satur|sun)days?\b|\bevery (?:day|morning|evening|night|week)\b|\bin (?:an?|\d+|half an) (?:minutes?|mins?|hours?|hrs?|days?|weeks?)\b"""
+    private const val TODO = """^(?:please |i (?:need|have|want|must|should|ought) (?:to )?|i've got to |i gotta |must |gotta |to )*(?:call|phone|ring|buy|pick up|collect|drop off|water|feed|walk|pay|meet|visit|take|bring|renew|cancel|book|clean|wash|do|go|leave|get|put|turn|check|order|return|start|wake|tidy|cook|charge|change|move|empty|text|tell|ask|say|give|send|finish|prepare|pack|iron|mow|defrost|study|practi[sc]e|see|talk|speak)\b"""
+    private const val FILES = """\b(?:pdfs?|photos?|pictures?|images?|videos?|clips?|recordings?|audio|screenshots?|receipts?|files?|scans?|captions?|gifs?|stickers?|voice notes?|spreadsheets?|albums?|passwords?|watermarks?|links?|websites?)\b"""
+    /** Something to do at a time, said without "remind me" ("call mum at 6"). A file in it makes it a job for a tool instead. */
+    fun offered(text: String, now: ZonedDateTime = ZonedDateTime.now()): Said? {
+        val s = text.trim().replace("’", "'"); val low = s.lowercase()
+        if (isReminder(s) || !Regex(TODO).containsMatchIn(low) || !Regex(WHEN).containsMatchIn(low) || Regex(FILES).containsMatchIn(low)) return null
+        return parse("remind me to " + s.replace(Regex("^(?:please |i (?:need|have|want|must|should|ought) (?:to )?|i've got to |i gotta |must |gotta |to )+", RegexOption.IGNORE_CASE), ""), now)
+    }
+    /** A reminder, asked for outright or only said as a thing to do. */
+    fun asked(text: String): Said? = parse(text) ?: offered(text)
+    /** In a box that only makes reminders, "remind me" needn't be said. */
+    fun inItsOwnBox(text: String): Said? = parse(text) ?: if (Regex(WHEN).containsMatchIn(text.lowercase())) parse("remind me to " + text.trim()) else null
+
     private val dayNames = listOf("sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday")
     private val months = listOf("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
     private const val WD = "(sun|mon|tues?|wed(nes)?|thu(rs)?|fri|sat(ur)?)"

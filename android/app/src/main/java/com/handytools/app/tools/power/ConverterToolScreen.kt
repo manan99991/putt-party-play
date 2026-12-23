@@ -281,7 +281,7 @@ fun ConverterToolScreen() {
         }
     }
 
-    PowerToolPage("converter") {
+    PowerToolPage("converter", compactHeader = single != null || batch != null) {
         HPrimaryButton("Choose a file", icon = Icons.Outlined.InsertDriveFile) { pickOne.launch(arrayOf("*/*")) }
         Spacer(Modifier.height(HandyTokens.Space8))
         HSecondaryButton("Choose several photos or videos") {
