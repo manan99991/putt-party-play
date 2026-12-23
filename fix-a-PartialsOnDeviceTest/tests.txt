@@ -351,7 +351,7 @@ INSTRUMENTATION_STATUS: test=zipShrinksPhotosAndTakesOutTheirPlace
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 168.189
+Time: 204.499
 
 OK (25 tests)
 
