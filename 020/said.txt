@@ -1,0 +1,24 @@
+
+===== table
+image/png shared: 0
+{Back} | Copy a table | {Receipt} | {Card} | {Event} | {Table, selected} | 9 rows × 5 columns · 5 short rows filled with blanks | 9:41: 6261.00 · : 1281.49 · : 3703.75 | 9:41 | Orders - November | Order Customer | City | Qty | Amount | 1041 | Maria Gonzalez-Hernandez | Aurora | $1,204.50 | 1042 | Lee & Sons | Joliet | 12 | $88.00 | 1043 | A. Okonkwo | Naperville | $15.99 | 1044 | Wrzesniewski Plumbing | Chicago | 40 | $3,310.00 | 1045 | Bright Kids Daycare | Lisle | 7 | $245.75 | 1046 | J. Smith | Aurora | 2 | $60.00 | First row is the header | {Save as Excel (.xlsx)} | Save as Excel (.xlsx) | {Save CSV} | Save CSV | {Copy for a spreadsheet} | Copy for a spreadsheet | Excel keeps numbers as numbers, so they add up and sort. Opens in Excel, Google Sheets and Numbers. | Text that was read ▼ | Different photo | Start over
+{Back} | Copy a table | {Receipt} | {Card} | {Event} | {Table, selected} | 9 rows × 5 columns · 5 short rows filled with blanks | 9:41: 6261.00 · : 1281.49 · : 3703.75 | 9:41 | Orders - November | Order Customer | City | Qty | Amount | 1041 | Maria Gonzalez-Hernandez | Aurora | $1,204.50 | 1042 | Lee & Sons | Joliet | 12 | $88.00 | 1043 | A. Okonkwo | Naperville | $15.99 | 1044 | Wrzesniewski Plumbing | Chicago | 40 | $3,310.00 | 1045 | Bright Kids Daycare | Lisle | 7 | $245.75 | 1046 | J. Smith | Aurora | 2 | $60.00 | First row is the header | {Save as Excel (.xlsx)} | Save as Excel (.xlsx) | {Save CSV} | Save CSV | {Copy for a spreadsheet} | Copy for a spreadsheet | Excel keeps numbers as numbers, so they add up and sort. Opens in Excel, Google Sheets and Numbers. | Text that was read ▼ | Different photo | Start over
+./files/arrived/3804697953936/0/Screenshot_20261201-094100.png
+./files/arrived/list.json
+
+
+===== bill
+image/jpeg shared: 0
+{Back} | Track a bill | {Text that was read ▼} | Text that was read ▼ | {Photo} | Photo | {Camera} | Camera | {Paste} | Paste | BILL | Check it and fix anything | NORTHSIDE WATER & SEWER | What it is | $75.45 | Amount | {Jan 9, 2027, selected} | {No date} | Remind me | {No reminder} | {On the day} | {Day before, selected} | {3 days before} | {A week before} | {7:00 AM} | {9:00 AM, selected} | {12:00 PM} | {6:00 PM} | And again on the day | {And again on the day} [x] | {Test run} | Test run
+{Back} | Track a bill | {Jan 9, 2027, selected} | {No date} | Remind me | {No reminder} | {On the day} | {Day before, selected} | {3 days before} | {A week before} | {7:00 AM} | {9:00 AM, selected} | {12:00 PM} | {6:00 PM} | And again on the day | {And again on the day} [x] | {Test run} | Test run | From the letter | {Copy 0098-2231} | {Keep it in My letters} | Keep it in My letters | {Add to Calendar} | Add to Calendar | {Copy / Share} | Copy / Share | A reading aid, not official advice — always check the original for the exact terms and deadline.
+pulled unlocked.pdf 3339
+
+===== chat
+image/png shared: 0
+{Back} | Join screenshots | 3 shots ready — put them in order, then Stitch. | {Add more} | Add more | {Start over} | Start over | 3 IN THIS ORDER | {Reverse order} | Reverse order | 1 | {Move up} | {Remove} | {Move down} | 2 | {Move up} | {Remove} | {Move down} | 3 | {Move up} | {Remove} | {Move down} | {Stitch into one} | Stitch into one | Works best on screenshots of the same screen taken as you scroll. Tenzy finds the overlap between each pair and the shared bars, and joins them — all on your phone.
+
+===== qr
+image/jpeg shared: 0
+{Back} | What is this? | What is this? | Plants, animals and things, from a photo | {Identify another} | Identify another | {Take a photo} | Take a photo | LOOKS LIKE | Pattern | 61% | Paper | 52% | {Get the exact name} | Get the exact name | Opens Google Lens with this photo. The photo goes to Google when you do.
+
+[292 s]
