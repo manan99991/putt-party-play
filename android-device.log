@@ -1,643 +1,317 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.FaceFunOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.FaceFunOnDeviceTest:
-INSTRUMENTATION_STATUS: test=musicIsUnderTheWholeVideoAndNoSoundHasNone
+com.handytools.app.Upgrades25OnDeviceTest:
+INSTRUMENTATION_STATUS: test=vaultNotesAreFoundAndChanged
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.FaceFunOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=musicIsUnderTheWholeVideoAndNoSoundHasNone
+INSTRUMENTATION_STATUS: test=vaultNotesAreFoundAndChanged
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.FaceFunOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=everyFaceEffectOnADrawnFace
+INSTRUMENTATION_STATUS: test=aSubscriptionsReminderIsSetFromItsButton
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.FaceFunOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyFaceEffectOnADrawnFace
+INSTRUMENTATION_STATUS: test=aSubscriptionsReminderIsSetFromItsButton
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.FaceFunOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theEngineFollowsSmallMovingRealFaces
+INSTRUMENTATION_STATUS: test=aScanLeftHalfwayComesBackAsItWas
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.FaceFunOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theEngineFollowsSmallMovingRealFaces
+INSTRUMENTATION_STATUS: test=aScanLeftHalfwayComesBackAsItWas
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.FaceFunOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=everyFaceEffectOnRealFaces
+INSTRUMENTATION_STATUS: test=aSmallerPdfKeepsItsWordsAndItsTurnedPages
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.FaceFunOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyFaceEffectOnRealFaces
+INSTRUMENTATION_STATUS: test=aSmallerPdfKeepsItsWordsAndItsTurnedPages
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PartialsOnDeviceTest:
-INSTRUMENTATION_STATUS: test=pdfConvertChoosesPagesSizeAndPng
+INSTRUMENTATION_STATUS: test=aDiscountOnThePhotographedReceiptIsShared
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=pdfConvertChoosesPagesSizeAndPng
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.Upgrades25OnDeviceTest.aDiscountOnThePhotographedReceiptIsShared(Upgrades25OnDeviceTest.kt:282)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aDiscountOnThePhotographedReceiptIsShared(com.handytools.app.Upgrades25OnDeviceTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.Upgrades25OnDeviceTest.aDiscountOnThePhotographedReceiptIsShared(Upgrades25OnDeviceTest.kt:282)
+
+INSTRUMENTATION_STATUS: test=aDiscountOnThePhotographedReceiptIsShared
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=pdfConvertReadsATableIntoASpreadsheet
+INSTRUMENTATION_STATUS: test=scannedPagesAreThereAfterLeavingThePage
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=pdfConvertReadsATableIntoASpreadsheet
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains '↻ Rotate' (ignoreCase: false))
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
+	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
+	at com.handytools.app.Upgrades25OnDeviceTest.scannedPagesAreThereAfterLeavingThePage(Upgrades25OnDeviceTest.kt:247)
+
+INSTRUMENTATION_STATUS: stream=
+Error in scannedPagesAreThereAfterLeavingThePage(com.handytools.app.Upgrades25OnDeviceTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains '↻ Rotate' (ignoreCase: false))
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
+	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
+	at com.handytools.app.Upgrades25OnDeviceTest.scannedPagesAreThereAfterLeavingThePage(Upgrades25OnDeviceTest.kt:247)
+
+INSTRUMENTATION_STATUS: test=scannedPagesAreThereAfterLeavingThePage
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=pdfProtectWatermarksLocksAndBlocks
+INSTRUMENTATION_STATUS: test=fitUnderALimitPageMakesAPdfThatCanStillBeSearched
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=pdfProtectWatermarksLocksAndBlocks
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains 'KB' (ignoreCase: false))
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
+	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
+	at com.handytools.app.Upgrades25OnDeviceTest.fitUnderALimitPageMakesAPdfThatCanStillBeSearched(Upgrades25OnDeviceTest.kt:216)
+
+INSTRUMENTATION_STATUS: stream=
+Error in fitUnderALimitPageMakesAPdfThatCanStillBeSearched(com.handytools.app.Upgrades25OnDeviceTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains 'KB' (ignoreCase: false))
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
+	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
+	at com.handytools.app.Upgrades25OnDeviceTest.fitUnderALimitPageMakesAPdfThatCanStillBeSearched(Upgrades25OnDeviceTest.kt:216)
+
+INSTRUMENTATION_STATUS: test=fitUnderALimitPageMakesAPdfThatCanStillBeSearched
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=videoHubTrimsMutesConvertsReframesExtractsAndMakesAGif
+INSTRUMENTATION_STATUS: test=theCleanerTicksOnlyScreenshotsItCouldLookAt
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=videoHubTrimsMutesConvertsReframesExtractsAndMakesAGif
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Action performScrollTo() failed.
+Can't retrieve node at index '0' of 'Text + EditableText contains 'Review' (ignoreCase: false)'
+There are no existing nodes for that selector.
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
+	at com.handytools.app.Upgrades25OnDeviceTest.theCleanerTicksOnlyScreenshotsItCouldLookAt(Upgrades25OnDeviceTest.kt:340)
+
+INSTRUMENTATION_STATUS: stream=
+Error in theCleanerTicksOnlyScreenshotsItCouldLookAt(com.handytools.app.Upgrades25OnDeviceTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Can't retrieve node at index '0' of 'Text + EditableText contains 'Review' (ignoreCase: false)'
+There are no existing nodes for that selector.
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
+	at com.handytools.app.Upgrades25OnDeviceTest.theCleanerTicksOnlyScreenshotsItCouldLookAt(Upgrades25OnDeviceTest.kt:340)
+
+INSTRUMENTATION_STATUS: test=theCleanerTicksOnlyScreenshotsItCouldLookAt
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=proCameraLooksGuidedShotsAndReport
+INSTRUMENTATION_STATUS: test=pagesThatMustBeDrawnKeepTheirWordsWhereTheyArePrinted
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=proCameraLooksGuidedShotsAndReport
+INSTRUMENTATION_STATUS: test=pagesThatMustBeDrawnKeepTheirWordsWhereTheyArePrinted
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=searchMyPhotosReadsAllPhotosAndRanksWithWhy
+INSTRUMENTATION_STATUS: test=aPdfThatFitsIsLeftAloneAndOneThatCantFitIsRefused
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=searchMyPhotosReadsAllPhotosAndRanksWithWhy
+INSTRUMENTATION_STATUS: test=aPdfThatFitsIsLeftAloneAndOneThatCantFitIsRefused
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=thinkItThroughAnswersAWorry
+INSTRUMENTATION_STATUS: test=aBillTypedInPutRightAndSentToTheGroup
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=thinkItThroughAnswersAWorry
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=12
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains 'Add' (ignoreCase: false))
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
+	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
+	at com.handytools.app.Upgrades25OnDeviceTest.aBillTypedInPutRightAndSentToTheGroup(Upgrades25OnDeviceTest.kt:270)
+
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=gpsDashboardTripMeterAndHud
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=12
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=gpsDashboardTripMeterAndHud
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=13
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=flashlightEmergencyLightAndAutoOff
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=13
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=flashlightEmergencyLightAndAutoOff
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=14
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=photoStudioJobsFixAndPlaceOnWhite
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=14
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=photoStudioJobsFixAndPlaceOnWhite
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=15
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=animateMakesAPrintablePaperFlipbook
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=15
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=animateMakesAPrintablePaperFlipbook
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=16
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=whereDidIParkSavesAndFindsForeground
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=16
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=whereDidIParkSavesAndFindsForeground
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=17
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=cleanReminderTestRunPostsAndOpensCleaner
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=17
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=cleanReminderTestRunPostsAndOpensCleaner
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=18
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=scanSplitProducesSeparatePdfsPerPartKeepingText
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=18
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=scanSplitProducesSeparatePdfsPerPartKeepingText
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=19
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=warrantyFindsLooselyRemindsAndMakesAClaimPack
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=19
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=warrantyFindsLooselyRemindsAndMakesAClaimPack
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=20
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=thinkItThroughAnswersADecision
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=20
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=thinkItThroughAnswersADecision
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=21
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=scamCheckReadsTheNewestScreenshotAndWarnsTheFamily
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=21
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=scamCheckReadsTheNewestScreenshotAndWarnsTheFamily
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=22
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=animateFindsTheBeatSyncsCutsAndMuxesTheSong
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=22
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=animateFindsTheBeatSyncsCutsAndMuxesTheSong
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=23
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=billReminderReadsDueDateSetsItAndTestRuns
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=23
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=billReminderReadsDueDateSetsItAndTestRuns
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=24
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=dataGrabberTurnsTextIntoTablesContactsAndEvents
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=24
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=dataGrabberTurnsTextIntoTablesContactsAndEvents
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=25
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=scanSizeLimitKeepsSearchableTextUnderTheLimit
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=25
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=scanSizeLimitKeepsSearchableTextUnderTheLimit
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=26
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=quickSortOpensWithItsSourcePicker
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=26
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=quickSortOpensWithItsSourcePicker
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=27
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=organizePagesTurnsAllAndReordersInTheRealPdf
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=27
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=organizePagesTurnsAllAndReordersInTheRealPdf
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=28
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=priceCheckDoesEveryJob
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=28
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=priceCheckDoesEveryJob
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=29
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=zipShrinksPhotosAndTakesOutTheirPlace
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PartialsOnDeviceTest
-INSTRUMENTATION_STATUS: current=29
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=zipShrinksPhotosAndTakesOutTheirPlace
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=30
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.StudioOnDeviceTest:
-INSTRUMENTATION_STATUS: test=sparklesAndCelebrationsAreDrawnAndMove
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=30
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=sparklesAndCelebrationsAreDrawnAndMove
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=31
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=videoGoesIntoAScene
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=31
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=videoGoesIntoAScene
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=32
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aPhotoBecomesATallClip
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=32
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aPhotoBecomesATallClip
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=33
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=videoEffectsAreReallyPutOn
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=33
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=videoEffectsAreReallyPutOn
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=34
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=colourPopGreysWhatIsntAPerson
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=34
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=colourPopGreysWhatIsntAPerson
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=35
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=realPeopleGetTheirBackgroundAndFunnyFace
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=35
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=realPeopleGetTheirBackgroundAndFunnyFace
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=36
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aTrailerIsReallyMade
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=36
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aTrailerIsReallyMade
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=37
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aBeatReelIsReallyMade
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=37
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aBeatReelIsReallyMade
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=38
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aFunnyMomentIsReallyMade
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StudioOnDeviceTest
-INSTRUMENTATION_STATUS: current=38
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aFunnyMomentIsReallyMade
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.December21OnDeviceTest
-INSTRUMENTATION_STATUS: current=39
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.December21OnDeviceTest:
-INSTRUMENTATION_STATUS: test=aRunKeepsGoingAfterItsPageIsClosedAndIsThereWhenYouComeBack
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.December21OnDeviceTest
-INSTRUMENTATION_STATUS: current=39
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aRunKeepsGoingAfterItsPageIsClosedAndIsThereWhenYouComeBack
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.December21OnDeviceTest
-INSTRUMENTATION_STATUS: current=40
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aReceiptSavedTodayIsFoundEvenIfThePhotoSaysAnOlderDay
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.December21OnDeviceTest
-INSTRUMENTATION_STATUS: current=40
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aReceiptSavedTodayIsFoundEvenIfThePhotoSaysAnOlderDay
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.December21OnDeviceTest
-INSTRUMENTATION_STATUS: current=41
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aCopiedScreenshotPastesItsWordsAndACopiedLinkPastesTheLink
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.December21OnDeviceTest
-INSTRUMENTATION_STATUS: current=41
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aCopiedScreenshotPastesItsWordsAndACopiedLinkPastesTheLink
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.December21OnDeviceTest
-INSTRUMENTATION_STATUS: current=42
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aLongScreenshotBecomesPdfPagesAndItsPhoneNumberIsHidden
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.December21OnDeviceTest
-INSTRUMENTATION_STATUS: current=42
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aLongScreenshotBecomesPdfPagesAndItsPhoneNumberIsHidden
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
-INSTRUMENTATION_STATUS: current=43
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SafetyFixesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=aLongAccountIsWholeInTheReport
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
-INSTRUMENTATION_STATUS: current=43
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aLongAccountIsWholeInTheReport
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
-INSTRUMENTATION_STATUS: current=44
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aNumberThatShowsForASecondIsNeverReadable
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
-INSTRUMENTATION_STATUS: current=44
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aNumberThatShowsForASecondIsNeverReadable
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
-INSTRUMENTATION_STATUS: current=45
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aVideoWithNothingPrivateSaysSo
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyFixesOnDeviceTest
-INSTRUMENTATION_STATUS: current=45
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=45
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aVideoWithNothingPrivateSaysSo
-INSTRUMENTATION_STATUS_CODE: 0
+Error in aBillTypedInPutRightAndSentToTheGroup(com.handytools.app.Upgrades25OnDeviceTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains 'Add' (ignoreCase: false))
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
+	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
+	at com.handytools.app.Upgrades25OnDeviceTest.aBillTypedInPutRightAndSentToTheGroup(Upgrades25OnDeviceTest.kt:270)
+
+INSTRUMENTATION_STATUS: test=aBillTypedInPutRightAndSentToTheGroup
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 4,052.877
+Time: 80.243
+There were 5 failures:
+1) aDiscountOnThePhotographedReceiptIsShared(com.handytools.app.Upgrades25OnDeviceTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.Upgrades25OnDeviceTest.aDiscountOnThePhotographedReceiptIsShared(Upgrades25OnDeviceTest.kt:282)
+2) scannedPagesAreThereAfterLeavingThePage(com.handytools.app.Upgrades25OnDeviceTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains '↻ Rotate' (ignoreCase: false))
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
 
-OK (45 tests)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
+	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
+	at com.handytools.app.Upgrades25OnDeviceTest.scannedPagesAreThereAfterLeavingThePage(Upgrades25OnDeviceTest.kt:247)
+3) fitUnderALimitPageMakesAPdfThatCanStillBeSearched(com.handytools.app.Upgrades25OnDeviceTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains 'KB' (ignoreCase: false))
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
+	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
+	at com.handytools.app.Upgrades25OnDeviceTest.fitUnderALimitPageMakesAPdfThatCanStillBeSearched(Upgrades25OnDeviceTest.kt:216)
+4) theCleanerTicksOnlyScreenshotsItCouldLookAt(com.handytools.app.Upgrades25OnDeviceTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Can't retrieve node at index '0' of 'Text + EditableText contains 'Review' (ignoreCase: false)'
+There are no existing nodes for that selector.
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
+	at com.handytools.app.Upgrades25OnDeviceTest.theCleanerTicksOnlyScreenshotsItCouldLookAt(Upgrades25OnDeviceTest.kt:340)
+5) aBillTypedInPutRightAndSentToTheGroup(com.handytools.app.Upgrades25OnDeviceTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains 'Add' (ignoreCase: false))
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
+	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
+	at com.handytools.app.Upgrades25OnDeviceTest.aBillTypedInPutRightAndSentToTheGroup(Upgrades25OnDeviceTest.kt:270)
+
+FAILURES!!!
+Tests run: 11,  Failures: 5
 
 
 INSTRUMENTATION_CODE: -1
