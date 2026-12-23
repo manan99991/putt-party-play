@@ -1,0 +1,25 @@
+# Scrubber on a video
+pick party.mp4
+tool scrubber
+tap Video
+sleep 3
+tap Scrub video
+sleep 4
+shot sv-working
+wait Watch it through||No faces||Couldn't|500
+whole sv-done
+===
+pick receipt2.jpg|bill.jpg
+tool docs
+sleep 2
+tap Scan
+sleep 1
+tap Library
+sleep 8
+whole sc-cut
+===
+pick party.mp4
+tool videofx
+tap Choose a video or photo
+sleep 6
+shot fx-picked
