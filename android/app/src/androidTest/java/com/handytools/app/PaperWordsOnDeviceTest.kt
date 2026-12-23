@@ -27,8 +27,9 @@ class PaperWordsOnDeviceTest {
             val b = inst.context.assets.open("receipts/$n").use { BitmapFactory.decodeStream(it) }
             for ((name, r) in eyes) if (name == "latin" || n.startsWith("in_h") || n.startsWith("jp") || n.startsWith("cn")) {
                 val t0 = System.currentTimeMillis(); val t = Tasks.await(r.process(InputImage.fromBitmap(b, 0))); val ms = System.currentTimeMillis() - t0
-                say(n, "$name rows ${ms}ms", ReceiptRows.text(t)); if (name == "latin") say(n, "$name plain", t.text)
-                if (n == "table.png") t.textBlocks.flatMap { it.lines }.forEach { l -> say(n, "line", "${l.boundingBox!!.flattenToString()} ${l.text}") }
+                val lines = t.textBlocks.flatMap { it.lines }.filter { it.boundingBox != null && it.text.isNotBlank() }
+                say(n, "$name plain ${ms}ms", t.text)
+                say(n, "$name bits", ReceiptRows.bits(lines).joinToString("¦") { "%.0f,%.0f,%.0f,%s".format(java.util.Locale.US, it.x, it.y, it.height, it.text) })
                 Thread.sleep(150)
             }
         }

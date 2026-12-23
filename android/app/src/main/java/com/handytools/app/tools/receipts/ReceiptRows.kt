@@ -76,7 +76,7 @@ object ReceiptRows {
     /** What was read, in whichever order adds up better. */
     fun text(t: Text): String = inRows(t.textBlocks.flatMap { it.lines }.filter { it.boundingBox != null && it.text.isNotBlank() }, t.text)
     private fun inRows(lines: List<Text.Line>, plain: String): String = if (lines.size < 2) plain else ReceiptRules.best(plain, rows(bits(lines)))
-    private fun bits(lines: List<Text.Line>): List<Bit> {
+    internal fun bits(lines: List<Text.Line>): List<Bit> {
         // How crooked the photo is: the middle one of the longer lines' own slopes.
         val slopes = lines.sortedByDescending { it.boundingBox!!.width() }.take(9).mapNotNull { l -> l.cornerPoints?.takeIf { it.size == 4 }?.let { atan2((it[1].y - it[0].y).toDouble(), (it[1].x - it[0].x).toDouble()) } }.sorted()
         val a = -(slopes.getOrNull(slopes.size / 2) ?: 0.0); val c = cos(a).toFloat(); val s = sin(a).toFloat()
