@@ -113,4 +113,20 @@ class ToolsBTest {
 
     /** Bug 40, looked at rather than judged: what each search gives, printed. */
     @Test fun whatSearchGives() = listOf("remove background", "fix blurry photo", "remind me to call Mum at 6").forEach { q -> println("NEWWORK|search|$q|" + com.handytools.app.ui.HomeSearch.find(q).take(7).map { it.key }) }
+
+    // A meeting's to-dos as reminders
+
+    @Test fun aToDoIsRemindedOnItsDay() {
+        val now = java.time.LocalDateTime.of(2026, 12, 23, 15, 0); val m = com.handytools.app.tools.audio.MeetingReminders      // a Wednesday
+        assertEquals(java.time.LocalDateTime.of(2026, 12, 25, 9, 0), m.at("Friday", now)); assertEquals(java.time.LocalDateTime.of(2026, 12, 24, 9, 0), m.at("tomorrow", now))
+        assertEquals("no day said: tomorrow morning", java.time.LocalDateTime.of(2026, 12, 24, 9, 0), m.at(null, now)); assertEquals("today at nine has gone", java.time.LocalDateTime.of(2026, 12, 24, 9, 0), m.at("today", now))
+        val a = com.handytools.app.tools.audio.MeetingDigest.Action("send the budget", "Priya", "Friday")
+        val r = m.of(listOf(a, a, a.copy(task = "book the room", owner = "Me")), now); assertEquals(listOf("Priya: send the budget", "book the room"), r.map { it.text }); assertTrue(r.all { it.once && it.route == "mystuff" })
+    }
+
+    /** How long is left is only said once there's something to work it out from. */
+    @Test fun theDownloadsTimeIsHonest() {
+        val c = com.handytools.app.tools.cutout.CutoutComing
+        assertEquals("0:12 so far. Usually one to two minutes.", c.words(12_000, 0f, 0)); assertEquals("About 0:10 left", c.words(30_000, 0.5f, 10_000)); assertEquals("2:40 so far. Slower than usual; it carries on.", c.words(160_000, 0f, 0))
+    }
 }

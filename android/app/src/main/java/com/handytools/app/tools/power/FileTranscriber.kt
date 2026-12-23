@@ -11,14 +11,12 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.ParcelFileDescriptor
-import androidx.annotation.RequiresApi
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -37,7 +35,10 @@ object FileTranscriber {
 
     /** True when this device can transcribe a file (needs Android 13+ and an available recognizer). */
     fun isSupported(ctx: Context): Boolean =
-        Build.VERSION.SDK_INT >= 33 && com.handytools.app.tools.PhoneSpeech.available(ctx)
+        stand != null || Build.VERSION.SDK_INT >= 33 && com.handytools.app.tools.PhoneSpeech.available(ctx)
+
+    /** A stand-in for the phone's speech reader, for the tests: it is given what the real one would be, and answers as it does. */
+    internal var stand: ((RecognitionListener, Intent) -> Unit)? = null
 
     /**
      * Recognition timeout for a clip of [durationMs]: ~2.5x its length, floored at 20s and capped at
@@ -51,11 +52,11 @@ object FileTranscriber {
     /** Decodes [file] + runs recognition. Null if unsupported or nothing decoded/recognised. */
     suspend fun transcribe(ctx: Context, file: File, durationMs: Long, langTag: String? = null): String? {
         // Only ever the phone's own recogniser: with none on the phone, nothing is listened to and nothing is sent.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !com.handytools.app.tools.PhoneSpeech.available(ctx)) return null
+        if (!isSupported(ctx)) return null
         lastError = 0
         val pcm = try { withContext(Dispatchers.IO) { decodeToPcm(file) } } catch (_: Exception) { null } ?: return null
         try {
-            return withTimeoutOrNull(budgetMs(durationMs)) { recognise(ctx, pcm.file, pcm.sampleRate, langTag) }
+            return recognise(ctx, pcm.file, pcm.sampleRate, langTag, budgetMs(durationMs))
         } finally {
             try { pcm.file.delete() } catch (_: Exception) {}
         }
@@ -63,8 +64,8 @@ object FileTranscriber {
 
     /** Recognises one piece of plain 16-bit mono sound already on disk (a caption's stretch of a video). Null if nothing was heard or it can't run. */
     suspend fun recognisePcm(ctx: Context, pcm: File, sampleRate: Int, langTag: String? = null, timeoutMs: Long = 30_000): String? {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !com.handytools.app.tools.PhoneSpeech.available(ctx)) return null
-        return withTimeoutOrNull(timeoutMs) { recognise(ctx, pcm, sampleRate, langTag) }
+        if (!isSupported(ctx)) return null
+        return recognise(ctx, pcm, sampleRate, langTag, timeoutMs)
     }
 
     /** The recogniser's own error for the last file, or 0. */
@@ -166,15 +167,16 @@ object FileTranscriber {
     }
 
     /** Runs the on-device recogniser against a PCM file, accumulating every segment it returns. */
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private suspend fun recognise(ctx: Context, pcm: File, sampleRate: Int, langTag: String? = null): String? =
+    private suspend fun recognise(ctx: Context, pcm: File, sampleRate: Int, langTag: String?, timeoutMs: Long): String? =
         suspendCancellableCoroutine { cont ->
             val main = Handler(Looper.getMainLooper())
             main.post {
-                val recognizer = com.handytools.app.tools.PhoneSpeech.create(ctx) ?: run { if (cont.isActive) cont.resume(null); return@post }
+                val fake = stand
+                val recognizer = if (fake != null) null else com.handytools.app.tools.PhoneSpeech.create(ctx) ?: run {
+                    lastError = SpeechRecognizer.ERROR_CLIENT; if (cont.isActive) cont.resume(null); return@post }
 
                 val pfd = try { ParcelFileDescriptor.open(pcm, ParcelFileDescriptor.MODE_READ_ONLY) } catch (_: Exception) {
-                    try { recognizer.destroy() } catch (_: Exception) {}
+                    try { recognizer?.destroy() } catch (_: Exception) {}
                     if (cont.isActive) cont.resume(null); return@post
                 }
 
@@ -198,7 +200,8 @@ object FileTranscriber {
                 fun finish() {
                     if (done) return
                     done = true
-                    try { recognizer.destroy() } catch (_: Exception) {}
+                    main.removeCallbacksAndMessages(null)
+                    try { recognizer?.destroy() } catch (_: Exception) {}
                     try { pfd.close() } catch (_: Exception) {}
                     if (cont.isActive) cont.resume(acc.toString().trim().ifEmpty { null })
                 }
@@ -208,7 +211,7 @@ object FileTranscriber {
                     }
                 }
 
-                recognizer.setRecognitionListener(object : RecognitionListener {
+                val ears = object : RecognitionListener {
                     override fun onReadyForSpeech(p: Bundle?) {}
                     override fun onBeginningOfSpeech() {}
                     override fun onRmsChanged(r: Float) {}
@@ -216,7 +219,7 @@ object FileTranscriber {
                     override fun onEndOfSpeech() {}
                     override fun onPartialResults(p: Bundle?) {}
                     override fun onEvent(t: Int, p: Bundle?) {}
-                    override fun onResults(b: Bundle?) { add(b) }               // non-segmented fallback
+                    override fun onResults(b: Bundle?) { add(b); finish() }     // a reader without segments ends here: waiting on lost the words
                     override fun onSegmentResults(b: Bundle) { add(b) }          // one utterance of the file
                     override fun onEndOfSegmentedSession() { finish() }          // whole file consumed
                     override fun onError(code: Int) {
@@ -224,9 +227,12 @@ object FileTranscriber {
                         if (acc.isEmpty()) lastError = code
                         finish()
                     }
-                })
-                cont.invokeOnCancellation { main.post { try { recognizer.cancel(); recognizer.destroy() } catch (_: Exception) {}; try { pfd.close() } catch (_: Exception) {} } }
-                try { recognizer.startListening(intent) } catch (_: Exception) { finish() }
+                }
+                recognizer?.setRecognitionListener(ears)
+                // Out of time: what was heard so far is kept.
+                main.postDelayed({ if (!done) { if (acc.isEmpty()) lastError = SpeechRecognizer.ERROR_NETWORK_TIMEOUT; try { recognizer?.cancel() } catch (_: Exception) {}; finish() } }, timeoutMs)
+                cont.invokeOnCancellation { main.post { try { recognizer?.cancel(); recognizer?.destroy() } catch (_: Exception) {}; try { pfd.close() } catch (_: Exception) {} } }
+                try { if (fake != null) fake(ears, intent) else recognizer?.startListening(intent) } catch (_: Exception) { if (acc.isEmpty()) lastError = SpeechRecognizer.ERROR_CLIENT; finish() }
             }
         }
 }

@@ -28,10 +28,10 @@ class MicTest {
         assertEquals("these must use PhoneSpeech", emptyList<String>(), bad)
     }
 
-    /** Everything that opens the microphone signs in with Mic, except the two background listeners with their own notification. */
+    /** Everything that opens the microphone signs in with Mic, except the two background listeners with their own notification, a sound already on file, and asking which languages the phone can do. */
     @Test fun everyMicrophoneUserSignsIn() {
         val main = File("src/main/java").takeIf { it.isDirectory } ?: File("app/src/main/java")
-        val own = setOf("FindPhoneService.kt", "RestEngine.kt", "Mic.kt", "FileTranscriber.kt")
+        val own = setOf("FindPhoneService.kt", "RestEngine.kt", "Mic.kt", "FileTranscriber.kt", "SpokenWords.kt")
         val bad = main.walkTopDown().filter { it.extension == "kt" && it.name !in own }.filter { f ->
             val s = f.readText()
             val opens = "AudioRecord(MediaRecorder" in s || Regex("""\bMediaRecorder\(""").containsMatchIn(s) && "fun newRecorder" !in s || "newRecorder(ctx" in s && "fun newRecorder" !in s || "PhoneSpeech.create(" in s
