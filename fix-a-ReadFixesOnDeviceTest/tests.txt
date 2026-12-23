@@ -10,22 +10,9 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.ReadFixesOnDeviceTest.thePassportSheetIsGoneWhenAnotherJobIsChosen(ReadFixesOnDeviceTest.kt:61)
-
-INSTRUMENTATION_STATUS: stream=
-Error in thePassportSheetIsGoneWhenAnotherJobIsChosen(com.handytools.app.ReadFixesOnDeviceTest):
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.ReadFixesOnDeviceTest.thePassportSheetIsGoneWhenAnotherJobIsChosen(ReadFixesOnDeviceTest.kt:61)
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=thePassportSheetIsGoneWhenAnotherJobIsChosen
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -41,7 +28,7 @@ INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
 	at org.junit.Assert.fail(Assert.java:87)
 	at org.junit.Assert.assertTrue(Assert.java:42)
 	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.ReadFixesOnDeviceTest.onlyTheUpsideDownPageIsTurned(ReadFixesOnDeviceTest.kt:85)
+	at com.handytools.app.ReadFixesOnDeviceTest.onlyTheUpsideDownPageIsTurned(ReadFixesOnDeviceTest.kt:90)
 
 INSTRUMENTATION_STATUS: stream=
 Error in onlyTheUpsideDownPageIsTurned(com.handytools.app.ReadFixesOnDeviceTest):
@@ -49,7 +36,7 @@ java.lang.AssertionError
 	at org.junit.Assert.fail(Assert.java:87)
 	at org.junit.Assert.assertTrue(Assert.java:42)
 	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.ReadFixesOnDeviceTest.onlyTheUpsideDownPageIsTurned(ReadFixesOnDeviceTest.kt:85)
+	at com.handytools.app.ReadFixesOnDeviceTest.onlyTheUpsideDownPageIsTurned(ReadFixesOnDeviceTest.kt:90)
 
 INSTRUMENTATION_STATUS: test=onlyTheUpsideDownPageIsTurned
 INSTRUMENTATION_STATUS_CODE: -2
@@ -78,20 +65,9 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the test's photo has a face
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.ReadFixesOnDeviceTest.aPixelatedFaceIsNobody(ReadFixesOnDeviceTest.kt:65)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aPixelatedFaceIsNobody(com.handytools.app.ReadFixesOnDeviceTest):
-java.lang.AssertionError: the test's photo has a face
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.ReadFixesOnDeviceTest.aPixelatedFaceIsNobody(ReadFixesOnDeviceTest.kt:65)
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aPixelatedFaceIsNobody
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -101,38 +77,38 @@ INSTRUMENTATION_STATUS: test=aScanCutByHand
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.ReadFixesOnDeviceTest.aScanCutByHand(ReadFixesOnDeviceTest.kt:89)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aScanCutByHand(com.handytools.app.ReadFixesOnDeviceTest):
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.ReadFixesOnDeviceTest.aScanCutByHand(ReadFixesOnDeviceTest.kt:89)
-
-INSTRUMENTATION_STATUS: test=aScanCutByHand
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=10
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut
+INSTRUMENTATION_STATUS: test=aScanCutByHand
 INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Choose photo
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.Hands.tap(Hands.kt:78)
+	at com.handytools.app.ReadFixesOnDeviceTest.aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut(ReadFixesOnDeviceTest.kt:54)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut(com.handytools.app.ReadFixesOnDeviceTest):
+java.lang.AssertionError: on the page: Choose photo
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.Hands.tap(Hands.kt:78)
+	at com.handytools.app.ReadFixesOnDeviceTest.aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut(ReadFixesOnDeviceTest.kt:54)
+
+INSTRUMENTATION_STATUS: test=aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -144,17 +120,19 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: it says so
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Watch a page
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.ReadFixesOnDeviceTest.aPageWithNoPriceIsNotWatched(ReadFixesOnDeviceTest.kt:77)
+	at com.handytools.app.Hands.tap(Hands.kt:78)
+	at com.handytools.app.ReadFixesOnDeviceTest.aPageWithNoPriceIsNotWatched(ReadFixesOnDeviceTest.kt:81)
 
 INSTRUMENTATION_STATUS: stream=
 Error in aPageWithNoPriceIsNotWatched(com.handytools.app.ReadFixesOnDeviceTest):
-java.lang.AssertionError: it says so
+java.lang.AssertionError: on the page: Watch a page
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.ReadFixesOnDeviceTest.aPageWithNoPriceIsNotWatched(ReadFixesOnDeviceTest.kt:77)
+	at com.handytools.app.Hands.tap(Hands.kt:78)
+	at com.handytools.app.ReadFixesOnDeviceTest.aPageWithNoPriceIsNotWatched(ReadFixesOnDeviceTest.kt:81)
 
 INSTRUMENTATION_STATUS: test=aPageWithNoPriceIsNotWatched
 INSTRUMENTATION_STATUS_CODE: -2
@@ -169,9 +147,24 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Find big photos
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.Hands.tap(Hands.kt:78)
+	at com.handytools.app.ReadFixesOnDeviceTest.shrink(ReadFixesOnDeviceTest.kt:108)
+	at com.handytools.app.ReadFixesOnDeviceTest.shrinkPhotosToTheEnd(ReadFixesOnDeviceTest.kt:120)
+
+INSTRUMENTATION_STATUS: stream=
+Error in shrinkPhotosToTheEnd(com.handytools.app.ReadFixesOnDeviceTest):
+java.lang.AssertionError: on the page: Find big photos
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.Hands.tap(Hands.kt:78)
+	at com.handytools.app.ReadFixesOnDeviceTest.shrink(ReadFixesOnDeviceTest.kt:108)
+	at com.handytools.app.ReadFixesOnDeviceTest.shrinkPhotosToTheEnd(ReadFixesOnDeviceTest.kt:120)
+
 INSTRUMENTATION_STATUS: test=shrinkPhotosToTheEnd
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -183,9 +176,22 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Choose a photo or screenshot
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.Hands.tap(Hands.kt:78)
+	at com.handytools.app.ReadFixesOnDeviceTest.oneCardIsThePersonNotTheCompany(ReadFixesOnDeviceTest.kt:75)
+
+INSTRUMENTATION_STATUS: stream=
+Error in oneCardIsThePersonNotTheCompany(com.handytools.app.ReadFixesOnDeviceTest):
+java.lang.AssertionError: on the page: Choose a photo or screenshot
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.Hands.tap(Hands.kt:78)
+	at com.handytools.app.ReadFixesOnDeviceTest.oneCardIsThePersonNotTheCompany(ReadFixesOnDeviceTest.kt:75)
+
 INSTRUMENTATION_STATUS: test=oneCardIsThePersonNotTheCompany
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -197,44 +203,69 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.ReadFixesOnDeviceTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Find big videos
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.Hands.tap(Hands.kt:78)
+	at com.handytools.app.ReadFixesOnDeviceTest.shrink(ReadFixesOnDeviceTest.kt:108)
+	at com.handytools.app.ReadFixesOnDeviceTest.shrinkVideosToTheEnd(ReadFixesOnDeviceTest.kt:135)
+
+INSTRUMENTATION_STATUS: stream=
+Error in shrinkVideosToTheEnd(com.handytools.app.ReadFixesOnDeviceTest):
+java.lang.AssertionError: on the page: Find big videos
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.Hands.tap(Hands.kt:78)
+	at com.handytools.app.ReadFixesOnDeviceTest.shrink(ReadFixesOnDeviceTest.kt:108)
+	at com.handytools.app.ReadFixesOnDeviceTest.shrinkVideosToTheEnd(ReadFixesOnDeviceTest.kt:135)
+
 INSTRUMENTATION_STATUS: test=shrinkVideosToTheEnd
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 530.328
-There were 5 failures:
-1) thePassportSheetIsGoneWhenAnotherJobIsChosen(com.handytools.app.ReadFixesOnDeviceTest)
+Time: 337.392
+There were 6 failures:
+1) onlyTheUpsideDownPageIsTurned(com.handytools.app.ReadFixesOnDeviceTest)
 java.lang.AssertionError
 	at org.junit.Assert.fail(Assert.java:87)
 	at org.junit.Assert.assertTrue(Assert.java:42)
 	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.ReadFixesOnDeviceTest.thePassportSheetIsGoneWhenAnotherJobIsChosen(ReadFixesOnDeviceTest.kt:61)
-2) onlyTheUpsideDownPageIsTurned(com.handytools.app.ReadFixesOnDeviceTest)
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.ReadFixesOnDeviceTest.onlyTheUpsideDownPageIsTurned(ReadFixesOnDeviceTest.kt:85)
-3) aPixelatedFaceIsNobody(com.handytools.app.ReadFixesOnDeviceTest)
-java.lang.AssertionError: the test's photo has a face
+	at com.handytools.app.ReadFixesOnDeviceTest.onlyTheUpsideDownPageIsTurned(ReadFixesOnDeviceTest.kt:90)
+2) aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut(com.handytools.app.ReadFixesOnDeviceTest)
+java.lang.AssertionError: on the page: Choose photo
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.ReadFixesOnDeviceTest.aPixelatedFaceIsNobody(ReadFixesOnDeviceTest.kt:65)
-4) aScanCutByHand(com.handytools.app.ReadFixesOnDeviceTest)
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.ReadFixesOnDeviceTest.aScanCutByHand(ReadFixesOnDeviceTest.kt:89)
-5) aPageWithNoPriceIsNotWatched(com.handytools.app.ReadFixesOnDeviceTest)
-java.lang.AssertionError: it says so
+	at com.handytools.app.Hands.tap(Hands.kt:78)
+	at com.handytools.app.ReadFixesOnDeviceTest.aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut(ReadFixesOnDeviceTest.kt:54)
+3) aPageWithNoPriceIsNotWatched(com.handytools.app.ReadFixesOnDeviceTest)
+java.lang.AssertionError: on the page: Watch a page
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.ReadFixesOnDeviceTest.aPageWithNoPriceIsNotWatched(ReadFixesOnDeviceTest.kt:77)
+	at com.handytools.app.Hands.tap(Hands.kt:78)
+	at com.handytools.app.ReadFixesOnDeviceTest.aPageWithNoPriceIsNotWatched(ReadFixesOnDeviceTest.kt:81)
+4) shrinkPhotosToTheEnd(com.handytools.app.ReadFixesOnDeviceTest)
+java.lang.AssertionError: on the page: Find big photos
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.Hands.tap(Hands.kt:78)
+	at com.handytools.app.ReadFixesOnDeviceTest.shrink(ReadFixesOnDeviceTest.kt:108)
+	at com.handytools.app.ReadFixesOnDeviceTest.shrinkPhotosToTheEnd(ReadFixesOnDeviceTest.kt:120)
+5) oneCardIsThePersonNotTheCompany(com.handytools.app.ReadFixesOnDeviceTest)
+java.lang.AssertionError: on the page: Choose a photo or screenshot
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.Hands.tap(Hands.kt:78)
+	at com.handytools.app.ReadFixesOnDeviceTest.oneCardIsThePersonNotTheCompany(ReadFixesOnDeviceTest.kt:75)
+6) shrinkVideosToTheEnd(com.handytools.app.ReadFixesOnDeviceTest)
+java.lang.AssertionError: on the page: Find big videos
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.Hands.tap(Hands.kt:78)
+	at com.handytools.app.ReadFixesOnDeviceTest.shrink(ReadFixesOnDeviceTest.kt:108)
+	at com.handytools.app.ReadFixesOnDeviceTest.shrinkVideosToTheEnd(ReadFixesOnDeviceTest.kt:135)
 
 FAILURES!!!
-Tests run: 10,  Failures: 5
+Tests run: 10,  Failures: 6
 
 
 INSTRUMENTATION_CODE: -1

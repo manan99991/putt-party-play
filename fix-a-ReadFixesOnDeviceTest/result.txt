@@ -1,10 +1,7 @@
 INSTRUMENTATION_STATUS: test=thePassportSheetIsGoneWhenAnotherJobIsChosen
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-Error in thePassportSheetIsGoneWhenAnotherJobIsChosen(com.handytools.app.ReadFixesOnDeviceTest):
-java.lang.AssertionError
 INSTRUMENTATION_STATUS: test=thePassportSheetIsGoneWhenAnotherJobIsChosen
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=onlyTheUpsideDownPageIsTurned
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
@@ -18,45 +15,52 @@ INSTRUMENTATION_STATUS: test=freeUpSpaceToTheEnd
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aPixelatedFaceIsNobody
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the test's photo has a face
-Error in aPixelatedFaceIsNobody(com.handytools.app.ReadFixesOnDeviceTest):
-java.lang.AssertionError: the test's photo has a face
 INSTRUMENTATION_STATUS: test=aPixelatedFaceIsNobody
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: test=aScanCutByHand
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-Error in aScanCutByHand(com.handytools.app.ReadFixesOnDeviceTest):
-java.lang.AssertionError
-INSTRUMENTATION_STATUS: test=aScanCutByHand
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: test=aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut
 INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=aScanCutByHand
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=aScanCutByHand
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Choose photo
+Error in aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut(com.handytools.app.ReadFixesOnDeviceTest):
+java.lang.AssertionError: on the page: Choose photo
+INSTRUMENTATION_STATUS: test=aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=aPageWithNoPriceIsNotWatched
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: it says so
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Watch a page
 Error in aPageWithNoPriceIsNotWatched(com.handytools.app.ReadFixesOnDeviceTest):
-java.lang.AssertionError: it says so
+java.lang.AssertionError: on the page: Watch a page
 INSTRUMENTATION_STATUS: test=aPageWithNoPriceIsNotWatched
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=shrinkPhotosToTheEnd
 INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Find big photos
+Error in shrinkPhotosToTheEnd(com.handytools.app.ReadFixesOnDeviceTest):
+java.lang.AssertionError: on the page: Find big photos
 INSTRUMENTATION_STATUS: test=shrinkPhotosToTheEnd
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=oneCardIsThePersonNotTheCompany
 INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Choose a photo or screenshot
+Error in oneCardIsThePersonNotTheCompany(com.handytools.app.ReadFixesOnDeviceTest):
+java.lang.AssertionError: on the page: Choose a photo or screenshot
 INSTRUMENTATION_STATUS: test=oneCardIsThePersonNotTheCompany
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=shrinkVideosToTheEnd
 INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Find big videos
+Error in shrinkVideosToTheEnd(com.handytools.app.ReadFixesOnDeviceTest):
+java.lang.AssertionError: on the page: Find big videos
 INSTRUMENTATION_STATUS: test=shrinkVideosToTheEnd
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS_CODE: -2
 java.lang.AssertionError
-java.lang.AssertionError
-java.lang.AssertionError: the test's photo has a face
-java.lang.AssertionError
-java.lang.AssertionError: it says so
+java.lang.AssertionError: on the page: Choose photo
+java.lang.AssertionError: on the page: Watch a page
+java.lang.AssertionError: on the page: Find big photos
+java.lang.AssertionError: on the page: Choose a photo or screenshot
+java.lang.AssertionError: on the page: Find big videos
 FAILURES!!!
-Tests run: 10,  Failures: 5
+Tests run: 10,  Failures: 6
