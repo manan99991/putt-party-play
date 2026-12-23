@@ -1,0 +1,5 @@
+COULD NOT TAP Build it for me
+{Back} | Build a tool | Each step is tried on a sample so you can see it work. | Strip location + Shrink to size | Name your tool | You give it a photo | 1. Strip location | Removes where and when a photo was taken. | Always runs ▾ | {Do it on every page of a PDF} | Do it on every page of a PDF | Down | Remove | 2. Shrink to size | Makes a photo fit under a size you pick. | Always runs ▾ | {Do it on every page of a PDF} | Do it on every page of a PDF
+Down | Remove | 2. Shrink to size | Makes a photo fit under a size you pick. | Always runs ▾ | {Do it on every page of a PDF} | Do it on every page of a PDF | − | Under 300 KB | + | Up | Remove | {Add a step} | Add a step | You get a photo. Then: | Share | Email | Message | WhatsApp
+
+[43 s]
