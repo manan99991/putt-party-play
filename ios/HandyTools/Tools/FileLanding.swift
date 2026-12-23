@@ -56,7 +56,7 @@ enum FileLanding {
             // into a bare list of files.
             if staged.allSatisfy({ FileSniff.pictureExt($0) != nil }), case let photos = staged.compactMap({ u in autoreleasepool { photo(u) } }), photos.count == staged.count {
                 let rest = photos.dropFirst()
-                var g = Given(payload: photos[0].item, label: "\(staged.count) photos", more: rest.map(\.small), moreFiles: rest.map(\.item))
+                var g = Given(payload: photos[0].item, label: "\(staged.count) photos", more: rest.map { $0.small }, moreFiles: rest.map { $0.item })
                 g.files = staged
                 return g
             }

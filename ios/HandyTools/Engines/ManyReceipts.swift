@@ -47,13 +47,13 @@ import Vision
         reading = true; progress = 0.01
         let all = given
         job = Task { [weak self] in
-            let bar = LiveBar(total: Double(which.count)) { v, w in Task { @MainActor in guard let self, self.reading else { return }; self.progress = v; self.words = w } }
+            let bar = LiveBar(total: Double(which.count)) { v, w in Task { @MainActor [weak self] in guard let self, self.reading else { return }; self.progress = v; self.words = w } }
             var done = 0
             for i in which {
                 if Task.isCancelled { break }
                 done += 1
                 bar.say(String(format: L("Reading photo %1$d of %2$d"), done, which.count)); bar.begin("\(i)", limit: 6)
-                let r = await Self.one(all[i], i) { early, thumb in await MainActor.run { self?.take(early, thumb, i) } }
+                let r = await Self.one(all[i], i) { [weak self] early, thumb in await MainActor.run { self?.take(early, thumb, i) } }
                 if Task.isCancelled { break }
                 switch r {
                 case .receipt(let e, let t): self?.take(e, t, i)

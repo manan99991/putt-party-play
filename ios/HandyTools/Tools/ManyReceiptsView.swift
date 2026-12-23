@@ -100,7 +100,7 @@ enum ManyFiles {
     }
     static func thumb(_ u: URL) async -> UIImage? {
         let r = QLThumbnailGenerator.Request(fileAt: u, size: CGSize(width: 52, height: 52), scale: 3, representationTypes: .thumbnail)
-        let made = await Deadline.run(6) { try? await QLThumbnailGenerator.shared.generateBestRepresentation(for: r) }
-        return (made ?? nil)?.uiImage
+        let made = await Deadline.run(6) { () -> UIImage? in try? await QLThumbnailGenerator.shared.generateBestRepresentation(for: r).uiImage }
+        return made ?? nil
     }
 }

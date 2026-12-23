@@ -609,6 +609,9 @@ struct ReceiptEntryCard: View {
     /// Where an edit goes: the autorun's list, unless the page keeps its own.
     var change: ((SmartReceipts.Entry) -> Void)? = nil
     let skip: () -> Void
+    init(entry: SmartReceipts.Entry, picture: UIImage? = nil, change: ((SmartReceipts.Entry) -> Void)? = nil, skip: @escaping () -> Void) {
+        self.entry = entry; self.picture = picture; self.change = change; self.skip = skip
+    }
     private func keep(_ e: SmartReceipts.Entry) { if let change { change(e) } else { store.update(e) } }
     @ObservedObject private var store = SmartRunStore.shared
     @State private var shop = ""
