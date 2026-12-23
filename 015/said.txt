@@ -1,0 +1,4 @@
+{Back} | Read the text | Read text | {File 1} | {File 2} | Bäckerei Löwenherz GmbH / Königstraße l4, 70173 Stuttgart / Steuer-Nr. 99/123/45678 / 03.12. 2026 08:17 / Brezel 4 X 0, 95  3,80 A / Käsekuch
+{File 1} | {File 2} | Bäckerei Löwenherz GmbH / Königstraße l4, 70173 Stuttgart / Steuer-Nr. 99/123/45678 / 03.12. 2026 08:17 / Brezel 4 X 0, 95  3,80 A / Käsekuchen Stück  3,60 A / Milchkaffee groß  4,20 B / Vollkornbrot 750g  4,95 A / SUMME EUR  16,55 / davon MwSt 7%  0,81 / davon MwSt 19%  0,67 / Bar  20,00 / Rückgeld  3,45 /  / ANNAPURNA SWEETS & SAVOURIES / MG Road, Bengaluru 560001 / GSTIN 29ABCDE1234F1Z5 / 05/12/2026 19:20 / Kaju Katli 500g  7640.00 / Masala Dosa x2  7240.00 / Filter Coffee x3  135.00 / CGST 2.5%  F25.38 / SGST 2.5%  25.38 / GRAND TOTAL  F1,065.76 / UPI Paid  F1,065.76 | {Copy} | Copy | {Done} | Done
+
+[38 s]
