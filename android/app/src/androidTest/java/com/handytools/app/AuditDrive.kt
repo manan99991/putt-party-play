@@ -62,7 +62,7 @@ class AuditDrive {
     }
     private fun answer(i: Intent): Instrumentation.ActivityResult? {
         val a = i.action.orEmpty()
-        if (i.component?.packageName == ctx.packageName || a.contains("REQUEST_PERMISSIONS") || real) return null
+        if (i.component?.packageName == ctx.packageName || i.`package` == ctx.packageName || a.contains("REQUEST_PERMISSIONS") || real) return null
         val none = Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null)
         return when {
             a.contains("PICK_IMAGES") || a == Intent.ACTION_OPEN_DOCUMENT || a == Intent.ACTION_GET_CONTENT || a == Intent.ACTION_PICK -> {
@@ -154,7 +154,7 @@ class AuditDrive {
         val lines = String(sh("cat /data/local/tmp/audit/scripts/$name.txt")).split(Regex("(?m)^===.*$"))[part - 1].lines().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }
         log("===== $name part $part")
         for (l in lines) {
-            val cmd = l.substringBefore(' '); val rest = l.substringAfter(' ', ""); val a = rest.split("|").map { it.trim() }; val t0 = System.currentTimeMillis()
+            val cmd = l.substringBefore(' '); val rest = l.substringAfter(' ', ""); val a = rest.split(Regex("""(?<!\|)\|(?!\|)""")).map { it.trim() }; val t0 = System.currentTimeMillis()
             log("> $l")
             runCatching {
                 when (cmd) {
