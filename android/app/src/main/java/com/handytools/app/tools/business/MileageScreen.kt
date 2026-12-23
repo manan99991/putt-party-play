@@ -212,7 +212,7 @@ fun MileageScreen() {
 private fun Stat(v: String, label: String, modifier: Modifier) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(v, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
-        Text(label, fontSize = 11.sp, color = Handy.palette.textSecondary, maxLines = 1)
+        com.handytools.app.ui.WholeWords(label, style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp), color = Handy.palette.textSecondary, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 

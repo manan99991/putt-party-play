@@ -19,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -285,7 +286,7 @@ private fun groupNames(ctx: Context): Map<String, String> = runCatching {
 private fun FinderButton(f: Filter, count: Int, modifier: Modifier, onClick: () -> Unit) {
     Row(modifier.clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp))
         .clickable(onClick = onClick).padding(horizontal = 10.dp, vertical = 10.dp).testTag("finder-${f.name.lowercase()}"), verticalAlignment = Alignment.CenterVertically) {
-        Text(t(f.title), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        com.handytools.app.ui.WholeWords(t(f.title), Modifier.weight(1f), MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp), MaterialTheme.colorScheme.onSurface, maxLines = 3)
         Text("$count", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (count > 0) HandyColors.Accent else Handy.palette.textSecondary)
     }
 }
@@ -477,11 +478,11 @@ private fun Results(start: Finding, people: List<Person>, tagsIn: Map<String, Se
 @Composable
 private fun Tile(title: String, icon: String, modifier: Modifier, enabled: Boolean, danger: Boolean = false, onClick: () -> Unit) {
     val ink = if (!enabled) Handy.palette.textSecondary.copy(alpha = 0.5f) else if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
-    Column(modifier.height(64.dp).clip(RoundedCornerShape(12.dp)).background(Handy.palette.accentSoft.copy(alpha = 0.4f))
+    Column(modifier.defaultMinSize(minHeight = 64.dp).clip(RoundedCornerShape(12.dp)).background(Handy.palette.accentSoft.copy(alpha = 0.4f))
         .clickable(enabled = enabled, onClick = onClick).padding(6.dp).testTag("results-" + title.lowercase().replace(' ', '-')),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Text(icon, fontSize = 18.sp, color = ink)
-        Text(t(title), fontSize = 11.sp, maxLines = 1, color = ink)
+        com.handytools.app.ui.WholeWords(t(title), style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp), color = ink, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 

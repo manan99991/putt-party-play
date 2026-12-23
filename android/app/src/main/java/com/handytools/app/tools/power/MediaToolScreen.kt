@@ -265,7 +265,7 @@ fun MediaToolScreen() {
     }
     fun runVideo(edited: EditedMediaItem, configure: (Transformer.Builder) -> Transformer.Builder, outName: String, mime: String, kind: MediaEngine.Kind, onFail: (String) -> Unit) {
         ready.clear()
-        job = page.long { export(edited, configure, outName, mime, kind, onFail) }
+        job = page.long { export(edited, configure, outName, mime, kind, onFail = onFail) }
     }
 
     suspend fun shrinkOne(v: Uri): Boolean {

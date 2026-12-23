@@ -251,7 +251,7 @@ fun DayDiaryScreen() {
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(I18n.t("Ask me every evening"), color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
+                    Text(I18n.t("Ask me every evening"), color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f).padding(end = 8.dp))
                     Switch(remind, { remind = it; applyReminder(it) }, modifier = Modifier.testTag("day-remind"))
                 }
                 if (remind) {

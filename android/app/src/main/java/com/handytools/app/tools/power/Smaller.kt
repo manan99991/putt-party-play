@@ -9,7 +9,7 @@ import java.io.File
  * Shrinking never hands back a bigger file (23 Dec: a 15.2 MB video came back as 20.3 MB). The aim is set under what the file already
  * uses, a miss is tried again lower, and when nothing smaller comes out the person's own file is what they get, and they're told so.
  */
-object Smaller {
+internal object Smaller {
     const val ALREADY = "It's already as small as it gets without spoiling it. This is your original."
 
     /** The picture's bits a second for a try: what the limit allows, but always under what the video has now. Pure, tested. [limit] 0 = no size asked for. */
