@@ -1,0 +1,29 @@
+            * {Back} @43,134,169,260
+            Video @477,166,604,227
+            Do one thing to it @53,277,343,338
+             {Shrink, selected} @53,339,250,450
+             {Trim} @271,339,434,465
+             {To MP4} @455,339,672,465
+             {Mute} @693,339,866,465
+             {Audio only} @53,450,327,576
+             {GIF} @348,450,492,576
+             {For social} @513,450,766,576
+            Must be under @53,592,291,653
+             {100 MB} @53,654,276,780
+             {25 MB} @297,654,497,780
+             {16 MB} @518,654,718,780
+             {10 MB} @739,654,939,780
+             {8 MB} @53,765,230,891
+             {5 MB, selected} @251,765,428,891
+             {2 MB} @449,765,626,891
+             {Shrink under 5 MB} @53,917,1027,1054
+            Shrink under 5 MB @359,955,722,1016
+             {Choose a different video} @53,1075,1027,1212
+            Choose a different video @303,1113,778,1174
+             {Save} @53,1828,529,1965
+            Save @243,1866,339,1927
+             {Share} @550,1828,1027,1965
+            Share @731,1866,846,1927
+             {Save and bin the original} @53,1986,1027,2123
+            Save and bin the original @298,2024,782,2085
+            Made on your phone — nothing is uploaded. @53,2160,719,2221

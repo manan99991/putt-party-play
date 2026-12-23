@@ -1,0 +1,78 @@
+===== vid1 part 1
+> pick party.mp4|cat.mp4|coffee.mp4
+> tool video
+> tap Choose a video
+  PICKER PICK_IMAGES type=video/* null several=false offered=3  <<< ONLY ONE CAN BE CHOSEN
+> sleep 5
+> whole video-open
+  shot video-open-1
+> tap 5 MB
+> tap Shrink under
+> sleep 3
+> shot video-shrinking
+  shot video-shrinking
+> wait Save||Couldn't|240
+  MISS wait 'Save||Couldn't' after 240.287s
+> whole video-shrunk
+  shot video-shrunk-1
+  shot video-shrunk-2
+> tap Share
+  OUT android.intent.action.SEND type=video/mp4 data=null pkg=null files=1 text=null extras=
+    FILE p1-out1-tenzy-1798025363284.mp4 4823381 bytes, type said video/mp4
+> sleep 3
+> tap Trim
+> sleep 2
+> whole video-trim
+  shot video-trim-1
+  shot video-trim-2
+> tap 5 s
+> sleep 8
+> tap Trim it
+> wait Save||Couldn't|120
+  MISS wait 'Save||Couldn't' after 120.289s
+> shot video-trimmed
+  shot video-trimmed
+> tap Share
+  OUT android.intent.action.SEND type=video/mp4 data=null pkg=null files=1 text=null extras=
+    FILE p1-out2-tenzy-1798025816000.mp4 5855048 bytes, type said video/mp4
+> sleep 3
+> tap Mute
+> sleep 1
+> tap Remove the sound
+> wait Save||Couldn't|120
+  MISS wait 'Save||Couldn't' after 120.204s
+> tap Share
+  OUT android.intent.action.SEND type=video/mp4 data=null pkg=null files=1 text=null extras=
+    FILE p1-out3-tenzy-1798025968306.mp4 7373614 bytes, type said video/mp4
+> sleep 3
+> tap GIF
+> sleep 1
+> shot video-gif
+  shot video-gif
+> tap Make a GIF
+> wait Save||Couldn't|120
+  MISS wait 'Save||Couldn't' after 120.032s
+> shot video-gif-done
+  shot video-gif-done
+> tap Share
+  OUT android.intent.action.SEND type=image/gif data=null pkg=null files=1 text=null extras=
+    FILE p1-out4-Tenzy-1798026111037.gif 632921 bytes, type said image/gif
+> sleep 3
+> tap Audio only
+> sleep 1
+> tap Save the audio
+> wait Save||no sound|60
+  ok after 1.002s
+> shot video-audio-done
+  shot video-audio-done
+> tap Share
+  OUT android.intent.action.SEND type=audio/mp4 data=null pkg=null files=1 text=null extras=
+    FILE p1-out5-Tenzy-audio-1798026228772.m4a 89937 bytes, type said audio/mpeg
+> sleep 3
+> tap For social
+> sleep 1
+> whole video-social
+  shot video-social-1
+  shot video-social-2
+> tap Reshape it
+> wait Save||Couldn't|240

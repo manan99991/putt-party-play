@@ -1,0 +1,27 @@
+            * {Back} @43,134,169,260
+            Video @477,166,604,227
+            Video @436,560,645,661
+            One clip in, the things people hunt across six apps for: shrink to a size limit, trim, convert to MP4, mute, pull the audio out, make a GIF, or reshape it for TikTok, Reels and Shorts. All on your phone. @95,672,985,962
+            Your video @85,1031,282,1092
+            0:00 · — @85,1092,215,1153
+            Do one thing to it @53,1185,343,1246
+             {Shrink, selected} @53,1247,250,1358
+             {Trim} @271,1247,434,1373
+             {To MP4} @455,1247,672,1373
+             {Mute} @693,1247,866,1373
+             {Audio only} @53,1358,327,1484
+             {GIF} @348,1358,492,1484
+             {For social} @513,1358,766,1484
+            Must be under @53,1500,291,1561
+             {100 MB} @53,1562,276,1688
+             {25 MB, selected} @297,1562,497,1688
+             {16 MB} @518,1562,718,1688
+             {10 MB} @739,1562,939,1688
+             {8 MB} @53,1673,230,1799
+             {5 MB} @251,1673,428,1799
+             {2 MB} @449,1673,626,1799
+             {Shrink under 25 MB} @53,1825,1027,1962
+            Shrink under 25 MB @346,1863,734,1924
+             {Choose a different video} @53,1983,1027,2120
+            Choose a different video @303,2021,778,2082
+            Made on your phone — nothing is uploaded. @53,2157,719,2218
