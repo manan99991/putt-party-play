@@ -93,19 +93,28 @@ enum DocEngine {
         // asking it the same way again doesn't help. The quicker finder says how many rows of writing there are; with fewer lines
         // than that, the page is read another way: the older model on the plain processor, then the quick reader. The fullest is kept.
         if found.count < 8, !Task.isCancelled {
-            let marks = VNDetectTextRectanglesRequest()
-            let looked = VNImageRequestHandler(cgImage: cg, orientation: .up).surely(marks)
-            let rows = Self.rows(of: (marks.results ?? []).map(\.boundingBox))
-            // The finder silent too: nothing says the page is empty, so the other ways are tried all the same.
-            let enough = !looked ? 1 : rows < 4 ? rows : (rows + 1) / 2
-            for way in [Way.plain, .quick] where found.count < enough {
-                // With everything silent so far, the other ways get a few seconds each: a page never waits a minute to hear nothing.
-                let more = pass(cg, way: way, seconds: silent && !looked ? 4 : nil) ?? []
-                print("UPG| DIAG| \(rows) rows of writing, \(found.count) read; \(way): \(more.count)")
-                // The quick reader's guesses aren't handed over as the page's words.
-                if way == .quick, more.isEmpty || more.map(\.1).reduce(0, +) / Float(more.count) < 0.4 { continue }
-                if more.count > found.count { found = more }
+            func look(_ c: CGImage) -> Int? {
+                if blind { return 0 }
+                let marks = VNDetectTextRectanglesRequest()
+                return VNImageRequestHandler(cgImage: c, orientation: .up).surely(marks) ? Self.rows(of: (marks.results ?? []).map(\.boundingBox)) : nil
             }
+            let seen = look(cg), looked = seen != nil, rows = seen ?? 0
+            // Dim writing can hide from the finder too, so "no rows" is never taken as proof of an empty page: with nothing read, the
+            // other ways are always tried, on the picture and then on its brightened copy.
+            let enough = rows < 4 ? max(1, rows) : (rows + 1) / 2
+            func tryWays(_ c: CGImage, _ name: String) {
+                for way in [Way.plain, .quick] where found.count < enough && !Task.isCancelled {
+                    // With everything silent so far, the other ways get a few seconds each: a page never waits a minute to hear nothing.
+                    let more = pass(c, way: way, seconds: silent && !looked ? 4 : nil) ?? []
+                    let sure = more.isEmpty ? 0 : more.map(\.1).reduce(0, +) / Float(more.count)
+                    print("UPG| DIAG| \(looked ? "\(rows)" : "unknown") rows of writing, \(found.count) read; \(name) \(way): \(more.count), sure \(sure)")
+                    // The quick reader's guesses aren't handed over as the page's words, least of all where no writing was seen.
+                    if way == .quick, more.isEmpty || sure < (rows == 0 ? 0.5 : 0.4) { continue }
+                    if more.count > found.count { found = more }
+                }
+            }
+            tryWays(cg, "as it is,")
+            if found.isEmpty, looked, let clean = enhanced(cg) { tryWays(clean, "brightened,") }
         }
         let sure = found.isEmpty ? 0 : found.map(\.1).reduce(0, +) / Float(found.count)
         if found.count < 12 || sure < 0.75, !(silent && found.isEmpty) {
@@ -130,6 +139,8 @@ enum DocEngine {
     enum Way: String { case careful, plain, quick }
     /// Tests only: these ways find nothing, as when the reader has worn down.
     nonisolated(unsafe) static var worn: Set<Way> = []
+    /// Tests only: the finder of rows sees no writing.
+    nonisolated(unsafe) static var blind = false
 
     private static func pass(_ cg: CGImage, again: Bool = true, guessLanguage: Bool = true, way: Way = .careful, seconds: Double? = nil) -> [(OCRLine, Float)]? {
         if worn.contains(way) { return [] }

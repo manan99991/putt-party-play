@@ -65,6 +65,31 @@ final class RunCheckTests: XCTestCase {
             XCTAssertTrue(t.contains("BLUE BOTTLE") && t.contains("13.72") && t.contains("TOTAL"), "\(name): \(t)")
         }
     }
+    /// 23 Dec, full check: the careful reader gave nothing for the dim photo and the finder saw no writing in it, so no other way was tried.
+    func testADimPhotoIsReadWhenTheReaderAndTheFinderBothMissIt() async throws {
+        defer { DocEngine.worn = []; DocEngine.blind = false }
+        DocEngine.worn = [.careful]; DocEngine.blind = true
+        try await testAnotherWayReadsADimPhoto()
+        DocEngine.worn = [.careful, .plain]
+        let t = DocEngine.recognize(SampleAssets.receipt()).map(\.text).joined(separator: "\n").uppercased()
+        XCTAssertTrue(t.contains("BLUE BOTTLE") && t.contains("13.72"), t)
+    }
+    /// Trying harder never makes up words: a picture with no writing stays without, and doesn't take long.
+    func testAPictureWithoutWritingGetsNoMadeUpWords() {
+        let f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = true
+        let hills = UIGraphicsImageRenderer(size: CGSize(width: 1600, height: 1200), format: f).image { c in
+            UIColor(red: 0.5, green: 0.7, blue: 0.95, alpha: 1).setFill(); c.fill(CGRect(x: 0, y: 0, width: 1600, height: 1200))
+            UIColor(red: 1, green: 0.9, blue: 0.5, alpha: 1).setFill(); c.cgContext.fillEllipse(in: CGRect(x: 1100, y: 120, width: 220, height: 220))
+            for i in 0..<5 {
+                UIColor(red: 0.1, green: 0.3 + 0.1 * CGFloat(i), blue: 0.2, alpha: 1).setFill()
+                c.cgContext.fillEllipse(in: CGRect(x: -300 + i * 380, y: 620 + i * 60, width: 900, height: 900))
+            }
+        }
+        let t0 = Date()
+        XCTAssertEqual(DocEngine.recognize(hills).map(\.text), [])
+        let took = Date().timeIntervalSince(t0)
+        print("UPG| a picture without writing: \(took) s"); XCTAssertLessThan(took, 10)
+    }
     func testAReportHoldsTheToolAndStepsAndNothingElse() throws {
         let u = try XCTUnwrap(NotRight.mail(tool: "Tidy receipts", steps: "Read text, Pull receipt fields", version: "1.3"))
         XCTAssertEqual(u.scheme, "mailto")
