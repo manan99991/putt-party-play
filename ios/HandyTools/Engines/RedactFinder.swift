@@ -19,7 +19,7 @@ enum RedactFinder {
                 || t.range(of: #"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}"#, options: [.regularExpression, .caseInsensitive]) != nil
                 || t.range(of: #"\b(account|acct|sort code|routing|iban|swift|ssn|social security|passport|licen[cs]e|member|policy)\b.{0,12}[A-Z0-9-]{4,}"#, options: [.regularExpression, .caseInsensitive]) != nil
                 || (address?.firstMatch(in: t, range: NSRange(t.startIndex..., in: t)) != nil)
-            return personal ? l.box.insetBy(dx: -0.004, dy: -0.003) : nil
+            return personal ? Scrubber.overTheEdges(l.box, of: page.size) : nil
         }
     }
 

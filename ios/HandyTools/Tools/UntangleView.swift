@@ -59,7 +59,7 @@ struct UntangleView: View {
                 }
             }
         }
-        .onChange(of: speech.transcript) { _, t in if speech.running, !t.isEmpty { input = t } }
+        .onChange(of: speech.transcript) { _, t in if speech.running || speech.closing, !t.isEmpty { input = t } }
         .onChange(of: shot) { _, item in readShot(item) }
         .onChange(of: detail) { _, _ in if plan != nil { build() } }
         .onChange(of: energy) { _, _ in if plan != nil { build() } }
@@ -107,7 +107,7 @@ struct UntangleView: View {
             if speech.running { Text(L("Listening… say everything you need to do, and how you feel.")).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
             if reading { ToolProgressBar(label: "Reading your screenshot…", showsTime: false) }
             if let e = errorText ?? speech.errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
-            Button { speech.stop(); focused = false; build() } label: {
+            Button { speech.stopNow(); focused = false; build() } label: {
                 Label(plan == nil ? L("Make my plan") : L("Re-plan"), systemImage: "sparkles").frame(maxWidth: .infinity)
             }.primaryButton().disabled(trimmed.isEmpty)
         }

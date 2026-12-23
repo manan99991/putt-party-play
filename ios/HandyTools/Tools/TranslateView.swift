@@ -99,7 +99,7 @@ struct TranslateView: View {
                 }
             }
         }
-        .onChange(of: speech.running) { was, now in if was, !now, let side = talkingSide { heard(side) } }
+        .onChange(of: speech.running) { was, now in if was, !now, let side = talkingSide { Task { @MainActor in await speech.finish(); heard(side) } } }
         .fullScreenCover(item: $big) { b in BigTextView(text: b.text) }
         .fullScreenCover(isPresented: $faceToFace) {
             FaceToFaceView(meCode: fromCode, themCode: toCode,

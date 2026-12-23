@@ -18,8 +18,9 @@ enum Pitch {
     static func frequency(midi: Int, a4: Double = 440) -> Double { a4 * pow(2, Double(midi - 69) / 12) }
 
     /// Fundamental frequency of a mono buffer via normalized autocorrelation (McLeod-style peak pick).
+    /// From 29 Hz: a bass guitar's low E is 41 Hz, dropped to D 37, and a five-string's B 31 (it began at 50, and a bass wasn't heard at all).
     /// Returns nil when the signal is too quiet or too noisy to trust (clarity < 0.85).
-    static func detect(_ x: [Float], sampleRate: Double, minHz: Double = 50, maxHz: Double = 1500) -> (hz: Double, clarity: Double)? {
+    static func detect(_ x: [Float], sampleRate: Double, minHz: Double = 29, maxHz: Double = 1500) -> (hz: Double, clarity: Double)? {
         let n = x.count
         guard n >= 1024 else { return nil }
         var rms: Float = 0

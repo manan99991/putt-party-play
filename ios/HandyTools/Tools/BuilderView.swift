@@ -2114,9 +2114,12 @@ struct BuilderView: View {
     /// The ask box's mic: listening fills the box as you speak; Stop keeps what was said for Build.
     private func dictateAsk() {
         if askVoice.running {
-            askVoice.stop()
-            ask = InputText.joined("", askVoice.committed.joined(separator: " "))
-            askVoice.clear()
+            Task { @MainActor in
+                await askVoice.finish()
+                let words = SpeechStream.tidy(askVoice.committed.joined(separator: " "))
+                if !words.isEmpty { ask = InputText.joined("", words) }
+                askVoice.clear()
+            }
         } else {
             ask = ""; askVoice.clear(); askVoice.start()
         }
@@ -3797,9 +3800,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     /// Speak: starts listening, and on Stop adds what was said to the text box.
     private func toggleSpeech() {
         if speech.running {
-            speech.stop()
-            text = InputText.joined(text, speech.committed.joined(separator: " "))
-            speech.clear()
+            Task { @MainActor in
+                await speech.finish()       // the last words come a moment after Stop
+                text = InputText.joined(text, speech.committed.joined(separator: " "))
+                speech.clear()
+            }
         } else {
             message = nil; speech.clear(); speech.start()
         }

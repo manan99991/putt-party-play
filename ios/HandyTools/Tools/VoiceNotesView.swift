@@ -167,7 +167,7 @@ private struct KeepWords: ViewModifier {
     private func keep() { let words = speech.transcript; if words.isEmpty { id = nil } else { id = notes.keep(words, id: id, title: title) } }
     func body(content: Content) -> some View {
         content
-            .onChange(of: speech.committed.count) { _, _ in keep() }
+            .onChange(of: speech.committed) { _, _ in keep() }
             .onChange(of: speech.running) { _, on in if !on { keep() } }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in keep() }
             .onDisappear {

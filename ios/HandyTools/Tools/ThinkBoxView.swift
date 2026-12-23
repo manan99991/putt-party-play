@@ -53,7 +53,7 @@ struct ThinkBoxView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .onChange(of: speech.transcript) { _, t in if speech.running, !t.isEmpty { input = t } }
+        .onChange(of: speech.transcript) { _, t in if speech.running || speech.closing, !t.isEmpty { input = t } }
         .onChange(of: shot) { _, item in readShot(item) }
         .onDisappear { speech.stop() }
         .onAppear {
@@ -342,7 +342,7 @@ struct ThinkBoxView: View {
     private func ask(_ text: String) {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !t.isEmpty, !thinking else { return }
-        speech.stop(); focused = false; errorText = nil; added = nil
+        speech.stopNow(); focused = false; errorText = nil; added = nil
         thinking = true
         Task { await talk.ask(t); thinking = false; tone = nil; HandyHaptics.success() }
     }

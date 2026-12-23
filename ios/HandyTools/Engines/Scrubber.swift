@@ -48,6 +48,14 @@ enum Scrubber {
     nonisolated(unsafe) static var silent: ((VNRequest) -> Bool)?
     private static func ask(_ h: VNImageRequestHandler, _ r: VNRequest) -> Bool { silent?(r) == true ? false : h.surely(r) }
 
+    /// A line's box, wide enough to hide all of its first and last letters: the reader draws it through them, and the edge of a "4" was left
+    /// showing beside the black. Half a line's height to each side, a sixth above and below.
+    static func overTheEdges(_ b: CGRect, of size: CGSize) -> CGRect {
+        guard size.width > 0, size.height > 0 else { return b }
+        let h = b.height * size.height
+        return b.insetBy(dx: -h * 0.5 / size.width, dy: -b.height * 0.17).intersection(CGRect(x: 0, y: 0, width: 1, height: 1))
+    }
+
     /// Faces and text regions as normalized UIKit rects (origin top-left, 0…1). Text hits are
     /// classified so the view can switch personal ones (plates, numbers) ON automatically.
     static func detect(_ image: UIImage) -> (faces: [CGRect], text: [TextHit], missed: Set<Missed>) {
@@ -59,7 +67,7 @@ enum Scrubber {
         if !ask(VNImageRequestHandler(cgImage: cg, orientation: .up), tr) { missed.insert(.text) }
         let read = (tr.results as? [VNRecognizedTextObservation] ?? []).map { (text: $0.topCandidates(1).first?.string ?? "", box: flip($0.boundingBox)) }
         let whole = SplitNumbers.parts(read)
-        let text: [TextHit] = read.enumerated().map { i, r in TextHit(rect: r.box, personal: looksPersonal(r.text) || whole.contains(i)) }
+        let text: [TextHit] = read.enumerated().map { i, r in TextHit(rect: overTheEdges(r.box, of: image.size), personal: looksPersonal(r.text) || whole.contains(i)) }
         let f = lookForFaces(in: image); if !f.looked { missed.insert(.faces) }
         return (f.rects, text, missed)
     }
@@ -227,7 +235,7 @@ enum Scrubber {
         }
         let read = (tr.results as? [VNRecognizedTextObservation] ?? []).map { (text: $0.topCandidates(1).first?.string ?? "", box: flip($0.boundingBox)) }
         let whole = SplitNumbers.parts(read)
-        rects += read.enumerated().compactMap { i, r in looksPersonal(r.text) || whole.contains(i) ? r.box : nil }
+        rects += read.enumerated().compactMap { i, r in looksPersonal(r.text) || whole.contains(i) ? overTheEdges(r.box, of: ci.extent.size) : nil }
         return rects
     }
 
