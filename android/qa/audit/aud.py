@@ -122,3 +122,14 @@ def step(fn):
 def pull(pat):
     """Copies of what the app itself has kept (debug build), to open and check here."""
     return sh(f"run-as {PKG} sh -c 'ls -la {pat}'")
+_t = [0]
+def front(names):
+    """Makes these the newest photos, first name first, so they are the first tiles in the phone's photo picker."""
+    for n in reversed(names):
+        _t[0] += 1; p = "/storage/emulated/0/" + ("Movies" if n.endswith(".mp4") else "Pictures") + "/Audit/" + n
+        sh(f"touch -m -d @$(( $(date +%s) + {_t[0]} )) {p} || touch {p}; content call --uri content://media --method scan_file --arg {p}"); time.sleep(1.1)
+def show(route, label, button, files, wait, t=45, shots=3):
+    front(files); open_(route); shot(label + " first"); tap(button); allow(); pick(files); until(wait, t); time.sleep(3)
+    for i in range(shots): shot(f"{label} result {i+1}"); up()
+def sharesheet(label):
+    time.sleep(2.5); ns = nodes(); log("  share sheet:", " | ".join(words(ns))[:400]); shot(label + " share sheet", True); back()

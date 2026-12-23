@@ -13,8 +13,8 @@ def accident(): open_("accident"); shot("accident first"); up(); shot("accident 
 def measure(): open_("measure"); time.sleep(2); allow(); shot("measure first"); tap("photo"); time.sleep(2); shot("measure photo")
 def gps(): open_("gpsdash"); allow(); shot("gps first"); up(); shot("gps 2"); up(); shot("gps 3")
 def rest(): open_("rest"); shot("rest first"); up(); shot("rest 2"); up(); shot("rest 3")
-def seeread(): open_("seeread"); shot("seeread first"); tap("From Photos") or tap("Photo"); allow(); pick(["letter.jpg"]); time.sleep(6); shot("seeread letter"); up(); shot("seeread letter 2"); down(3); tap("Magnify"); allow(); time.sleep(4); shot("seeread magnify"); tap("Describe"); time.sleep(4); shot("seeread describe")
+def seeread(): open_("seeread"); shot("seeread first"); front(["letter.jpg"]); tap("From Photos") or tap("Photo"); allow(); pick(["letter.jpg"]); time.sleep(6); shot("seeread letter"); up(); shot("seeread letter 2"); down(3); tap("Magnify"); allow(); time.sleep(4); shot("seeread magnify"); tap("Describe"); time.sleep(4); shot("seeread describe")
 def lens(): open_("lens"); shot("lens first")
-def color(): open_("colorvision"); shot("color first"); tap("Choose a photo"); allow(); pick(["coffee.jpg"]); time.sleep(5); shot("color picked"); up(); shot("color picked 2")
+def color(): front(["coffee.jpg"]); open_("colorvision"); shot("color first"); tap("Choose a photo"); allow(); pick(["coffee.jpg"]); time.sleep(5); shot("color picked"); up(); shot("color picked 2")
 def files(): open_("fileviewer"); shot("fileviewer first"); tap("Open"); pick(["budget.xlsx"]); time.sleep(4); shot("fileviewer xlsx"); up(); shot("fileviewer xlsx 2")
 [step(f) for f in (voice, translate, safety, contacts, light, findphone, accident, measure, gps, rest, seeread, lens, color, files)]
