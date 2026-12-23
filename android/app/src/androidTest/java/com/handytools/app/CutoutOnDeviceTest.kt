@@ -42,7 +42,7 @@ class CutoutOnDeviceTest {
     private val inst = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation(); private val ctx get() = inst.targetContext
     @get:org.junit.Rule val rule = androidx.compose.ui.test.junit4.createEmptyComposeRule()
     private var open: androidx.test.core.app.ActivityScenario<*>? = null
-    @org.junit.After fun shut() { runCatching { open?.close() }; Cutout.stand = null; inst.runOnMainSync { com.handytools.app.tools.sticker.StickerSession.reset() } }
+    @org.junit.After fun shut() { runCatching { open?.close() }; Cutout.stand = null; Cutout.patience = 300_000L; inst.runOnMainSync { com.handytools.app.tools.sticker.StickerSession.reset() } }
 
     /** Google's part held back until the test lets it come. */
     private class Slow(val crude: Boolean = true, val comes: Boolean = true) : Cutout.Parts {
@@ -86,7 +86,7 @@ class CutoutOnDeviceTest {
     }
 
     @Test fun withNothingToShowItWaitsAndSaysSo() {
-        val g = Slow(crude = false, comes = false); Cutout.stand = g; openWithCat("sticker"); until { tag("cutout-coming") }; assertTrue(says("You can leave this page")); assertTrue("another photo can be picked meanwhile", tag("sticker-pick")); shot("5-nothing-yet")
+        val g = Slow(crude = false, comes = false); Cutout.stand = g; Cutout.patience = 0; openWithCat("sticker"); until { tag("cutout-coming") }; assertTrue(says("You can leave this page")); assertTrue("another photo can be picked meanwhile", tag("sticker-pick")); shot("5-nothing-yet")
         g.go = true; until { tag("sticker-error") }; assertTrue(says("one-time download")); assertTrue(tag("sticker-again")); shot("6-didnt-come")
     }
 
