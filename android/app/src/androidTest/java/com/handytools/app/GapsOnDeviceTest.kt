@@ -68,7 +68,7 @@ class GapsOnDeviceTest {
     @Test fun aReminderForEachPlannerItem() {
         for (r in OwnReminders.load(h.ctx)) OwnReminders.remove(h.ctx, r.id)
         h.offer = listOf(File(h.room, "board.jpg").also { f -> InstrumentationRegistry.getInstrumentation().context.assets.open("tools-a/board.jpg").use { i -> f.outputStream().use { i.copyTo(it) } } })
-        h.open("planner"); h.tap("Read a photo||Another photo"); assertTrue(h.until(60, "Pick up Leo")); h.tap("Add"); Thread.sleep(1500)
+        h.open("planner"); h.tap("Read a photo||Another photo"); assertTrue(h.until(60, "Pick up Leo")); h.tap("Add to my planner"); Thread.sleep(1500)
         h.tap("Remind me of each one"); h.ui.wait(Until.findObject(By.text("Allow")), 3000)?.click(); Thread.sleep(1000); h.shot("planner-reminders")
         val n = OwnReminders.load(h.ctx).size; assertTrue("some were set: $n", n > 0); assertTrue(OwnReminders.load(h.ctx).all { it.once && it.onceAtMs!! > System.currentTimeMillis() && it.route == "planner" })
         h.tap("Remind me of each one"); Thread.sleep(800); assertEquals("not twice", n, OwnReminders.load(h.ctx).size)
