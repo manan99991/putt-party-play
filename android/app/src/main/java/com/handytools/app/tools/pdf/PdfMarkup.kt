@@ -48,7 +48,7 @@ sealed class Mark {
 object PdfMarkup {
     class Locked : Exception()
 
-    private fun open(ctx: Context, src: File): PDDocument {
+    internal fun open(ctx: Context, src: File): PDDocument {
         PdfCore.init(ctx)
         val doc = try { PDDocument.load(src) } catch (e: com.tom_roush.pdfbox.pdmodel.encryption.InvalidPasswordException) { throw Locked() }
         if (doc.isEncrypted) doc.isAllSecurityToBeRemoved = true   // opened without a password: save a plain copy
@@ -203,7 +203,7 @@ object PdfMarkup {
     }.getOrNull()
 
     /** Only the letters the built-in font can write (the reader's alphabet), so one odd sign never loses a line. */
-    private fun encodable(font: PDType1Font, s: String): String = buildString {
+    internal fun encodable(font: PDType1Font, s: String): String = buildString {
         for (ch in s) if (runCatching { font.encode(ch.toString()) }.isSuccess) append(ch) else append(' ')
     }.trim()
 

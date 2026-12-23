@@ -184,9 +184,14 @@ fun FitItScreen() {
                     FitKind.PDF -> {
                         val src = pdf
                         val f = File(File(ctx.cacheDir, "fitit").also { it.mkdirs() }, MediaEngine.baseName(srcName) + " (fitted).pdf")
-                        val ok = src != null && withContext(Dispatchers.IO) { FitEngine.pdf(ctx, src, t, f) { d, n -> progress = d.toFloat() / n } }
-                        if (!ok) note = I18n.f("Couldn't get this PDF under %@. Try a larger limit or fewer pages.", FitPlan.format(t))
-                        else { outPreview = withContext(Dispatchers.IO) { PdfCore.render(f, 0, 900) }; info = I18n.t("Pages are flattened to reach the size, so text won't be selectable in the copy."); outFile = f }
+                        val how = src?.let { s -> withContext(Dispatchers.IO) { PdfShrink.fit(ctx, s, t, f) { d, n -> progress = d.toFloat() / n } } }
+                        if (how == null) note = I18n.f("Couldn't get this PDF under %@. Try a larger limit or fewer pages.", FitPlan.format(t))
+                        else { outPreview = withContext(Dispatchers.IO) { PdfCore.render(f, 0, 900) }; info = when (how) {
+                                PdfShrink.How.AS_IT_WAS -> I18n.t("It was already under the limit, so nothing was changed.")
+                                PdfShrink.How.PICTURES -> I18n.t("Only the pictures inside were made smaller. The words are as they were.")
+                                PdfShrink.How.DRAWN_WITH_WORDS -> I18n.t("To reach this size the pages became pictures. Their words can still be searched and copied.")
+                                PdfShrink.How.DRAWN -> I18n.t("Pages are flattened to reach the size, so text won't be selectable in the copy.")
+                            }; outFile = f }
                     }
                     FitKind.VIDEO -> {
                         val r = u?.let { FitEngine.video(ctx, it, t) { p -> progress = p } }

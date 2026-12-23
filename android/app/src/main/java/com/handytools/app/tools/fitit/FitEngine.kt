@@ -2,9 +2,7 @@ package com.handytools.app.tools.fitit
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.pdf.PdfRenderer
 import android.net.Uri
-import android.os.ParcelFileDescriptor
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.effect.Presentation
@@ -17,13 +15,7 @@ import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.ProgressHolder
 import androidx.media3.transformer.Transformer
 import androidx.media3.transformer.VideoEncoderSettings
-import com.handytools.app.tools.pdf.PdfCore
 import com.handytools.app.tools.power.MediaEngine
-import com.tom_roush.pdfbox.pdmodel.PDDocument
-import com.tom_roush.pdfbox.pdmodel.PDPage
-import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
-import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
-import com.tom_roush.pdfbox.pdmodel.graphics.image.JPEGFactory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -37,7 +29,7 @@ import kotlin.coroutines.resume
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-/** Photo, PDF and video brought just under a size limit, on the phone. Always off the main thread. */
+/** Photo and video ([PdfShrink] does PDFs) brought just under a size limit, on the phone. Always off the main thread. */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 object FitEngine {
     data class Photo(val bytes: ByteArray, val width: Int, val height: Int, val quality: Int)
@@ -82,36 +74,6 @@ object FitEngine {
             cur = scaled(cur, (longest * 0.75).toInt())
         }
         return null
-    }
-
-    /** A PDF re-drawn page by page at a falling size and quality until it fits. Null when even the smallest is over. */
-    fun pdf(ctx: Context, src: File, target: Long, out: File, step: (Int, Int) -> Unit = { _, _ -> }): Boolean {
-        if (src.length() <= target) { src.copyTo(out, overwrite = true); return true }
-        PdfCore.init(ctx)
-        val sizes = runCatching {
-            ParcelFileDescriptor.open(src, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
-                PdfRenderer(fd).use { r -> (0 until r.pageCount).map { i -> r.openPage(i).use { it.width to it.height } } }
-            }
-        }.getOrNull() ?: return false
-        FitPlan.pdfLadder.forEachIndexed { k, (scale, q) ->
-            step(k, FitPlan.pdfLadder.size)
-            val ok = runCatching {
-                PDDocument().use { doc ->
-                    sizes.forEachIndexed { i, (w, h) ->
-                        val b = PdfCore.render(src, i, (w * scale).toInt().coerceAtLeast(64)) ?: return@runCatching false
-                        val page = PDPage(PDRectangle(w.toFloat(), h.toFloat()))
-                        doc.addPage(page)
-                        val img = JPEGFactory.createFromImage(doc, b, q / 100f)
-                        PDPageContentStream(doc, page).use { it.drawImage(img, 0f, 0f, w.toFloat(), h.toFloat()) }
-                        b.recycle()
-                    }
-                    doc.save(out)
-                }
-                true
-            }.getOrDefault(false)
-            if (ok && out.length() in 1..target) return true
-        }
-        return false
     }
 
     /**

@@ -48,6 +48,13 @@ object BillSplit {
 
     fun money(v: Double): String = NumberFormat.getCurrencyInstance().apply { maximumFractionDigits = 2 }.format(v)
 
+    /** The whole split in one message for the group chat. */
+    fun group(people: List<String>, shares: List<Double>, place: String, plain: String, at: String, total: String): String =
+        (listOf(if (place.isEmpty()) plain else at.replace("%@", place)) + people.zip(shares).map { (p, s) -> "$p: ${money(s)}" } + "$total: ${money(shares.sum())}").joinToString("\n")
+
+    /** One person taken off the table: their things are shared by who's left on them, and everyone after moves up a place. */
+    fun without(person: Int, who: List<Set<Int>>): List<Set<Int>> = who.map { w -> w.filter { it != person }.map { if (it > person) it - 1 else it }.toSet() }
+
     /** The message to send someone: their items and what they owe. `template` is "Hi %1$s, your share%2$s is %3$s." */
     fun message(name: String, owes: Double, items: List<String>, place: String, template: String, at: String): String {
         val what = if (items.isEmpty()) "" else " (" + items.take(4).joinToString(", ") + (if (items.size > 4) "…" else "") + ")"

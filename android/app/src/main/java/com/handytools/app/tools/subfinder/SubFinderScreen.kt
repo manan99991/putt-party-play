@@ -26,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -132,8 +133,8 @@ fun SubFinderScreen() {
                             HSecondaryButton("How to cancel", modifier = Modifier.weight(1f)) {
                                 ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SubFinder.howToCancel(s))))
                             }
-                            if (next != null && next.minusDays(2).isAfter(today)) {
-                                HSecondaryButton(if (s.name in reminded) "Reminder set" else "Remind me first", modifier = Modifier.weight(1f), enabled = s.name !in reminded) { remind(s, next) }
+                            if (next != null && !next.isBefore(today)) {
+                                HSecondaryButton(if (s.name in reminded) "Reminder set" else "Remind me first", modifier = Modifier.weight(1f).testTag("subfinder-remind"), enabled = s.name !in reminded) { remind(s, next) }
                             }
                         }
                     } }

@@ -78,6 +78,7 @@ import com.handytools.app.Limits
 import com.handytools.app.Permissions
 import com.handytools.app.Usage
 import com.handytools.app.tools.Share
+import com.handytools.app.ui.HCard
 import com.handytools.app.ui.HChip
 import com.handytools.app.ui.HPrimaryButton
 import com.handytools.app.ui.HSecondaryButton
@@ -119,6 +120,9 @@ internal class DocScanState {
     var billFound by mutableStateOf<BillDue.Found?>(null)
     var billSet by mutableStateOf(false)
     var billStatus by mutableStateOf<String?>(null)
+    // The scan left halfway last time, and the page just taken out.
+    var waiting by mutableStateOf<ScanDraft.Waiting?>(null)
+    var removed by mutableStateOf<Pair<Int, DocScanPage>?>(null)
 }
 
 internal class DocSignState {
@@ -220,6 +224,31 @@ internal fun DocScanPanel(st: DocScanState) {
         value = if (page == null) null else withContext(Dispatchers.Default) { DocEngine.process(page.source, page.rotation, st.filter) }
     }
 
+    // What's scanned is kept as it grows, so leaving this page or a phone call doesn't lose it.
+    LaunchedEffect(Unit) { if (st.pages.isEmpty() && !st.working) { val w = withContext(Dispatchers.IO) { ScanDraft.waiting(ctx) }; if (st.pages.isEmpty()) st.waiting = w } }
+    val now = st.pages.map { it.id + "/" + it.rotation } + st.filter.name
+    LaunchedEffect(now) { if (st.pages.isNotEmpty()) { st.waiting = null; ScanDraft.keep(ctx, st.pages.toList(), st.filter) } }
+
+    st.waiting?.takeIf { st.pages.isEmpty() }?.let { w ->
+        HCard(Modifier.fillMaxWidth().testTag("scan-resume"), onClick = {
+            if (!st.working) { st.working = true
+            scope.launch {
+                val was = withContext(Dispatchers.IO) { ScanDraft.load(ctx) }
+                st.working = false; st.waiting = null
+                if (was == null) st.status = "Couldn't open that scan again."
+                else if (st.pages.isEmpty()) { st.filter = was.filter; st.pages.addAll(was.pages); st.current = 0; st.status = null }
+            } }
+        }) {
+            Column(Modifier.padding(14.dp)) {
+                Text(com.handytools.app.I18n.t("Go on with your last scan"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+                Text("${w.pages} " + com.handytools.app.I18n.t(if (w.pages == 1) "page" else "pages") + " · " +
+                    java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT).format(java.util.Date(w.saved)),
+                    style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+    }
+
     // Preview-first: the current page, big.
     if (page == null) {
         PreviewBox(minHeight = 190.dp) {
@@ -264,7 +293,7 @@ internal fun DocScanPanel(st: DocScanState) {
         DocScanFilter.values().forEach { f -> HChip(f.label, st.filter == f) { st.filter = f } }
         HChip("↻ Rotate", false) {
             val i = st.current
-            if (i in st.pages.indices) { val p = st.pages[i]; st.pages[i] = DocScanPage(p.source, (p.rotation + 90) % 360) }
+            if (i in st.pages.indices) { val p = st.pages[i]; st.pages[i] = DocScanPage(p.source, (p.rotation + 90) % 360, p.id) }
             else st.status = "Scan or pick a page first."
         }
         if (st.pages.size > 1) {
@@ -279,8 +308,11 @@ internal fun DocScanPanel(st: DocScanState) {
         }
         HChip("Remove page", false) {
             val i = st.current
-            if (i in st.pages.indices) { st.pages.removeAt(i); st.current = minOf(i, st.pages.lastIndex); st.status = "Page removed" }
+            if (i in st.pages.indices) { st.removed = i to st.pages.removeAt(i); st.current = minOf(i, st.pages.lastIndex); st.status = "Page removed" }
             else st.status = "Nothing to remove yet."
+        }
+        st.removed?.let { (at, p) ->
+            HChip("Put the page back", false) { val i = minOf(at, st.pages.size); st.pages.add(i, p); st.current = i; st.removed = null; st.status = null }
         }
     }
 
