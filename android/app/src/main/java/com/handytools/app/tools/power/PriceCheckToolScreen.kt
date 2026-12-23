@@ -1,5 +1,7 @@
 package com.handytools.app.tools.power
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -175,23 +177,46 @@ private fun ComparePanel() {
     }
 }
 
-private class CartLine { var name by mutableStateOf(""); var price by mutableStateOf("") }
+private class CartLine(name: String = "", price: String = "", count: Int = 1) { var name by mutableStateOf(name); var price by mutableStateOf(price); var count by mutableStateOf(count) }
 
+/** The cart as it's kept between visits. */
+internal object CartKept {
+    private fun prefs(ctx: android.content.Context) = ctx.getSharedPreferences("pricecheck", 0)
+    fun lines(ctx: android.content.Context): List<Triple<String, String, Int>> = runCatching {
+        val a = org.json.JSONArray(prefs(ctx).getString("cart", "[]")); (0 until a.length()).map { a.getJSONObject(it) }.map { Triple(it.optString("name"), it.optString("price"), it.optInt("count", 1)) } }.getOrDefault(emptyList())
+    fun save(ctx: android.content.Context, l: List<Triple<String, String, Int>>) = prefs(ctx).edit().putString("cart", org.json.JSONArray().apply { l.filter { it.first.isNotBlank() || it.second.isNotBlank() }.forEach { put(org.json.JSONObject().put("name", it.first).put("price", it.second).put("count", it.third)) } }.toString()).apply()
+    fun get(ctx: android.content.Context, k: String) = prefs(ctx).getString(k, "").orEmpty()
+    fun put(ctx: android.content.Context, k: String, v: String) = prefs(ctx).edit().putString(k, v).apply()
+}
+
+/** The cart stays until it's cleared: a call, a glance at a message or closing the app no longer empties it in the aisle. */
 @Composable
 private fun CartPanel() {
-    var budget by remember { mutableStateOf("") }
-    val lines = remember { mutableStateListOf(CartLine()) }
-    val total = lines.sumOf { PriceDeal.price(it.price) ?: 0.0 }
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    var budget by remember { mutableStateOf(CartKept.get(ctx, "budget")) }
+    var tax by remember { mutableStateOf(CartKept.get(ctx, "carttax")) }
+    val lines = remember { mutableStateListOf<CartLine>().also { l -> l.addAll(CartKept.lines(ctx).map { CartLine(it.first, it.second, it.third) }); if (l.isEmpty()) l.add(CartLine()) } }
+    var cleared by remember { mutableStateOf<List<CartLine>>(emptyList()) }
+    val now = lines.map { Triple(it.name, it.price, it.count) }
+    androidx.compose.runtime.LaunchedEffect(now) { CartKept.save(ctx, now) }
+    val goods = lines.sumOf { (PriceDeal.price(it.price) ?: 0.0) * it.count }
+    val taxed = goods * (PriceDeal.price(tax) ?: 0.0) / 100
+    val total = goods + taxed
+    val filled = now.any { it.first.isNotBlank() || it.second.isNotBlank() }
     val b = PriceDeal.price(budget)
     val left = b?.let { it - total }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Field(budget, { budget = it }, "Budget (optional)", number = true, tag = "budget")
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Field(budget, { budget = it; CartKept.put(ctx, "budget", it) }, "Budget (optional)", Modifier.weight(1.4f), number = true, tag = "budget")
+            Field(tax, { tax = it; CartKept.put(ctx, "carttax", it) }, "Tax %", Modifier.weight(1f), number = true, tag = "cart-tax")
+        }
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row {
                     Text(t("Running total"), Modifier.weight(1f), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                     Text(money(total), Modifier.testTag("cart-total"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                 }
+                if (taxed > 0) Text(t("Includes tax") + " " + money(taxed), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 if (left != null) {
                     Row {
                         Text(t(if (left < 0) "Over budget by" else "Left to spend"), Modifier.weight(1f), fontSize = 13.sp, color = Handy.palette.textSecondary)
@@ -203,14 +228,28 @@ private fun CartPanel() {
             }
         }
         lines.forEachIndexed { i, line ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 Field(line.name, { line.name = it }, "Item", Modifier.weight(1f))
-                Field(line.price, { line.price = it }, "Price", Modifier.width(110.dp), number = true, tag = "cart-price-$i")
+                Field(line.price, { line.price = it }, "Price", Modifier.width(96.dp), number = true, tag = "cart-price-$i")
+                androidx.compose.foundation.layout.Box {
+                    var open by remember { mutableStateOf(false) }
+                    TextButton({ open = true }, Modifier.width(56.dp).testTag("cart-count-$i")) { Text("× ${line.count}", color = HandyColors.Accent, maxLines = 1) }
+                    androidx.compose.material3.DropdownMenu(open, { open = false }, containerColor = com.handytools.app.tools.menuGround()) {
+                        (1..12).forEach { n -> androidx.compose.material3.DropdownMenuItem(text = { Text("× $n") }, onClick = { line.count = n; open = false }) }
+                    }
+                }
+                androidx.compose.material3.IconButton({ lines.removeAt(i); if (lines.isEmpty()) lines.add(CartLine()) }, Modifier.testTag("cart-remove-$i")) { Text("✕", color = Handy.palette.textSecondary, modifier = Modifier.semantics { contentDescription = t("Remove") }) }
             }
         }
-        Row {
+        com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth()) {
             TextButton({ lines += CartLine() }, Modifier.testTag("cart-add")) { Text("+ " + t("Add item"), color = HandyColors.Accent) }
-            if (lines.size > 1) TextButton({ lines.removeAt(lines.lastIndex) }) { Text("− " + t("Remove"), color = MaterialTheme.colorScheme.error) }
+            if (filled) {
+                TextButton({
+                    val text = now.filter { it.first.isNotBlank() || it.second.isNotBlank() }.joinToString("\n") { (n, p, c) -> n.ifBlank { t("Item") } + (if (c > 1) " × $c" else "") + "  " + money((PriceDeal.price(p) ?: 0.0) * c) } + (if (taxed > 0) "\n" + t("Tax") + "  " + money(taxed) else "") + "\n" + t("Total") + "  " + money(total)
+                    (ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Tenzy", text))
+                }) { Text(t("Copy"), color = HandyColors.Accent) }
+                TextButton({ cleared = lines.toList(); lines.clear(); lines.add(CartLine()) }, Modifier.testTag("cart-clear")) { Text(t("Start over"), color = HandyColors.Accent) }
+            } else if (cleared.isNotEmpty()) TextButton({ lines.clear(); lines.addAll(cleared); cleared = emptyList() }, Modifier.testTag("cart-back")) { Text(t("Put it back"), color = HandyColors.Accent) }
         }
     }
 }

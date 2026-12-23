@@ -1,5 +1,6 @@
 package com.handytools.app.tools.inventory
 
+import androidx.compose.ui.platform.testTag
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.pdf.PdfRenderer
@@ -170,6 +171,13 @@ fun HomeInventoryScreen() {
             preview?.let {
                 Spacer(Modifier.height(8.dp))
                 Image(it.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 360.dp).clip(RoundedCornerShape(10.dp)))
+            }
+            Spacer(Modifier.height(8.dp))
+            HSecondaryButton("Share as a spreadsheet", modifier = Modifier.testTag("inventory-sheet")) {
+                com.handytools.app.tools.scancsv.DataGrab.workbook(HomeInventory.rows(items.toList()) { I18n.t(it) }, "Inventory")?.let { b ->
+                    val f = File(ctx.cacheDir, "Home inventory " + LocalDate.now() + ".xlsx"); f.writeBytes(b)
+                    com.handytools.app.tools.LookFirst.show(f, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+                }
             }
             pdf?.let { f -> Spacer(Modifier.height(8.dp)); HPrimaryButton("Share or save the PDF") { Share.file(ctx, f, "application/pdf") } }
         }

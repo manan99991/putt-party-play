@@ -104,6 +104,8 @@ fun CollageScreen() {
     val backgrounds = listOf("White" to 0xFFFFFFFF.toInt(), "Black" to 0xFF000000.toInt(), "Cream" to 0xFFF7F0E0.toInt(),
         "Blush" to 0xFFFAE0E0.toInt(), "Sage" to 0xFFD4E0CC.toInt())
 
+    /** The one just taken out, with where it was, to put it back. */
+    var taken by remember { mutableStateOf<Triple<Int, Bitmap, Focus?>?>(null) }
     fun changed() { result = null; resultBmp = null; version++ }
 
     val picker = com.handytools.app.tools.rememberManyPhotos(12) { uris: List<Uri> ->
@@ -113,7 +115,8 @@ fun CollageScreen() {
             val imgs = withContext(Dispatchers.IO) { uris.take(12).mapNotNull { SafeBitmap.decode(ctx, it, 1600) } }
             loading = false
             if (imgs.isEmpty()) { note = t("Couldn't open those photos — try others."); return@launch }
-            photos.clear(); photos.addAll(imgs); focus.clear()
+            photos.clear(); photos.addAll(imgs); focus.clear(); taken = null
+            (uris.take(12).size - imgs.size).let { if (it > 0) note = I18n.f("%d of those photos couldn't be opened. The rest are here.", it) }
             layout = CollageLayout.suited(imgs.size); changed()
             // Faces, off the main thread, so every crop keeps them in frame.
             val found = withContext(Dispatchers.Default) { imgs.map { faceFocus(it) } }
@@ -182,7 +185,7 @@ fun CollageScreen() {
                             .combinedClickable(onClick = {
                                 if (i > 0) { photos.add(0, photos.removeAt(i)); if (focus.size == photos.size) focus.add(0, focus.removeAt(i)); changed() }
                             }, onLongClick = {
-                                if (photos.size > 2) { photos.removeAt(i); if (focus.size == photos.size + 1) focus.removeAt(i); changed() }
+                                if (photos.size > 2) { val at = if (focus.size == photos.size) focus.removeAt(i) else null; taken = Triple(i, photos.removeAt(i), at); changed() }
                             }),
                         contentScale = ContentScale.Crop)
                 }
@@ -195,6 +198,10 @@ fun CollageScreen() {
                 }
             }
         }
+
+        taken?.let { (i, p, f) -> HSecondaryButton("Put it back", Modifier.testTag("collage-undo")) {
+            val at = i.coerceAtMost(photos.size); if (focus.size == photos.size) focus.add(at, f); photos.add(at, p); taken = null; changed() } }
+        if (photos.size == 1) NoteText(t("A collage needs two photos or more. Pick them together."))
 
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(caption, { caption = it.take(48); changed() }, Modifier.weight(1f).testTag("collage-caption"),
@@ -234,7 +241,7 @@ fun CollageScreen() {
                 HSecondaryButton("Share", Modifier.weight(1f).testTag("collage-share")) { Share.file(ctx, file, "image/jpeg") }
             }
         } else {
-            HPrimaryButton(if (working) "Making…" else "Make collage", Modifier.fillMaxWidth().testTag("collage-make"), enabled = !working) { make() }
+            HPrimaryButton(if (working) "Making…" else "Make collage", Modifier.fillMaxWidth().testTag("collage-make"), enabled = !working && photos.size > 1) { make() }
         }
         TextButton({ picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, Modifier.fillMaxWidth()) {
             Text(t("Choose different photos"))
