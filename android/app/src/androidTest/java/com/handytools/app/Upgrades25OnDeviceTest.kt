@@ -72,6 +72,7 @@ import com.tom_roush.pdfbox.pdmodel.graphics.image.JPEGFactory
 import com.tom_roush.pdfbox.text.PDFTextStripper
 import com.tom_roush.pdfbox.text.TextPosition
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.tasks.await
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -128,7 +129,7 @@ class Upgrades25OnDeviceTest {
     private fun says(t: String) = rule.onAllNodesWithText(t, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun until(ms: Long = 20_000, what: () -> Boolean) = rule.waitUntil(ms) { what() }
     private fun tap(tag: String) { rule.onNodeWithTag(tag).performScrollTo().performClick(); rule.waitForIdle() }
-    private fun tapText(t: String) { rule.onNodeWithText(t).performScrollTo().performClick(); rule.waitForIdle() }
+    private fun tapText(t: String) { rule.onAllNodesWithText(t, useUnmergedTree = true).onFirst().performScrollTo().performClick(); rule.waitForIdle() }
     private fun type(tag: String, t: String) { rule.onNodeWithTag(tag).performScrollTo().performTextReplacement(t); rule.waitForIdle() }
     private fun read(tag: String) = rule.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().config[SemanticsProperties.Text].joinToString { it.text }
 
@@ -279,7 +280,9 @@ class Upgrades25OnDeviceTest {
         val receipt = paper("CORNER CAFE", "Burger          12.00", "Salad           10.00", "Tax              1.80", "Discount        -3.00", "Total           20.80")
         show(picks(save(receipt))) { BillSplitScreen() }
         tapText("From Photos"); until(60_000) { there("billsplit-other") }
-        assertTrue(says("Discount on the receipt")); assertEquals(BillSplit.money(-3.0), read("billsplit-other")); assertEquals(BillSplit.money(20.80), read("billsplit-total"))
+        val seen = runBlocking { com.google.mlkit.vision.text.TextRecognition.getClient(com.google.mlkit.vision.text.latin.TextRecognizerOptions.DEFAULT_OPTIONS).process(com.google.mlkit.vision.common.InputImage.fromBitmap(receipt, 0)).await().text }
+        log("receipt read: " + seen.replace("\n", " / ") + " -> " + com.handytools.app.tools.receipts.ReceiptRules.read(seen))
+        assertEquals(BillSplit.money(-3.0), read("billsplit-other")); assertTrue(says("Discount on the receipt")); assertEquals(BillSplit.money(20.80), read("billsplit-total"))
         // A price read wrong and put right: the discount is worked out again from the receipt's own total.
         tap("billsplit-fix-0"); type("billsplit-price", "11"); tap("billsplit-keep")
         assertEquals(BillSplit.money(-2.0), read("billsplit-other")); assertEquals(BillSplit.money(20.80), read("billsplit-total"))
@@ -336,7 +339,7 @@ class Upgrades25OnDeviceTest {
         screenshot("Screenshot_${run}_bad.png", ByteArray(40_000) { (it * 7).toByte() })
         show { CleanupToolScreen() }
         tapText("Scan photos & videos"); until(120_000) { says("Rescan") }
-        val card = rule.onAllNodesWithText("Review"); val order = listOf("Duplicate copies", "Large videos", "Screenshots", "Blurry & dark shots").filter { says(it) }
+        val card = rule.onAllNodesWithText("Review", useUnmergedTree = true); val order = listOf("Duplicate copies", "Large videos", "Screenshots", "Blurry & dark shots").filter { says(it) }
         card[order.indexOf("Screenshots")].performScrollTo().performClick()
         until(120_000) { says("Keep the newest") && !says("Checking for people") }
         fun ticked(n: String) = rule.onAllNodesWithContentDescription("Screenshot_${run}_$n.png, selected").fetchSemanticsNodes().isNotEmpty()

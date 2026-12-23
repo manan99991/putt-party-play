@@ -44,6 +44,29 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import kotlin.math.max
+import kotlin.math.min
+
+/** How long the clips fade into each other when they're blended. */
+private const val BLEND = 2.0
+/** What the pauses add to the clips' own length, or the blends take off. */
+private fun joinExtra(lengths: List<Double>, gap: Double): Double =
+    if (gap >= 0) gap * (lengths.size - 1) else -lengths.zipWithNext { a, b -> min(BLEND, min(a, b) / 3) }.sum()
+
+/** [sources] one after another as one M4A, with [gap] seconds between them or each fading into the next for [blend] seconds. [even]:
+ *  every clip is brought to the same loudness first. */
+internal fun joinSounds(ctx: android.content.Context, sources: List<Uri>, out: File, gap: Double = 0.0, blend: Double = 0.0, even: Boolean = true,
+                        cancelled: () -> Boolean = { false }, progress: (Float) -> Unit = {}): File {
+    val listen = if (even) 0.4f else 0f
+    val gains = sources.mapIndexed { i, u ->
+        if (cancelled()) throw AudioCore.Failure("Stopped.")
+        val g = if (even) AudioCore.analyze(ctx, u, cancelled)?.let { it.boost(0.0, it.duration, lowest = -24.0) } ?: 1f else 1f
+        progress(listen * (i + 1) / sources.size); g
+    }
+    val lengths = sources.map { AudioCore.info(ctx, it)?.durationSec ?: 0.0 }
+    return AudioCore.render(ctx, sources.map { AudioCore.Piece(it) }, out, AudioMath.Format.M4A, bitRate = 160_000, channels = 2, rate = 44_100, gapSec = gap,
+        shaper = JoinShaper(gains, lengths, blend), cancelled = cancelled) { progress(listen + (1 - listen) * it) }
+}
 
 private class Clip(val uri: Uri, val name: String, var seconds: Double = 0.0, var readable: Boolean = true)
 
@@ -59,7 +82,8 @@ fun AudioMixScreen() {
     val job = remember { AudioJobs.state("audiomix") }
     var join by remember { mutableStateOf(true) }
     val clips = remember { mutableStateListOf<Clip>() }
-    var gap by remember { mutableStateOf(0.0) }
+    var gap by remember { mutableStateOf(0.0) }                // below zero: each fades into the next
+    var even by remember { mutableStateOf(true) }
     var rate by remember { mutableStateOf(1.5f) }
     var alsoJoin by remember { mutableStateOf(false) }
     var version by remember { mutableStateOf(0) }       // bumps when a clip's length is read
@@ -78,18 +102,17 @@ fun AudioMixScreen() {
     val picker = rememberSoundPicker(multiple = true) { uris ->
         scope.launch { add(uris.take(30).mapNotNull { takeLocal(ctx, it) }) }
     }
-    val total = remember(version, clips.size, gap) { clips.sumOf { it.seconds } + if (clips.size > 1) gap * (clips.size - 1) else 0.0 }
+    val total = remember(version, clips.size, gap) { clips.sumOf { it.seconds } + if (clips.size > 1) joinExtra(clips.map { it.seconds }, gap) else 0.0 }
 
     fun runJoin() {
-        val list = clips.filter { it.readable }.toList(); val g = gap
+        val list = clips.filter { it.readable }.toList(); val g = gap; val same = even
         job.clear()
         AudioJobs.start(ctx, "audiomix", t("Joining…"), "Join & Speed") { report, cancelled ->
             if (list.size < 2) throw AudioCore.Failure("Add at least two clips to join.")
             val out = AudioCore.outFile(ctx, list[0].name + " (joined)", "m4a")
-            AudioCore.render(ctx, list.map { AudioCore.Piece(it.uri) }, out, AudioMath.Format.M4A, bitRate = 160_000, channels = 2, rate = 44_100,
-                gapSec = g, cancelled = cancelled, progress = report)
-            AudioJobs.Result(listOf(out), "audio/mp4", t("Joined") + " — " + AudioMath.clock(list.sumOf { it.seconds } + g * (list.size - 1)),
-                listOf("${list.size} " + t("clips")))
+            joinSounds(ctx, list.map { it.uri }, out, gap = max(0.0, g), blend = if (g < 0) BLEND else 0.0, even = same, cancelled = cancelled, progress = report)
+            AudioJobs.Result(listOf(out), "audio/mp4", t("Joined") + " — " + AudioMath.clock(list.sumOf { it.seconds } + joinExtra(list.map { it.seconds }, g)),
+                listOfNotNull("${list.size} " + t("clips"), t("Same loudness").takeIf { same }))
         }
     }
 
@@ -155,9 +178,11 @@ fun AudioMixScreen() {
                     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (join) {
                             Caption(t("Pause between clips"))
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                listOf(0.0, 0.5, 1.0, 2.0).forEach { g -> HChip(if (g == 0.0) "None" else "${if (g % 1.0 == 0.0) g.toInt().toString() else g.toString()} s", gap == g) { gap = g; job.clear() } }
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                listOf(0.0, 0.5, 1.0, 2.0, -1.0).forEach { g -> HChip(if (g == 0.0) "None" else if (g < 0) "Blend" else "${if (g % 1.0 == 0.0) g.toInt().toString() else g.toString()} s", gap == g) { gap = g; job.clear() } }
                             }
+                            if (gap < 0) Caption(t("Each clip fades into the next."))
+                            FixRow("Same loudness", t("Quiet clips come up and loud ones down, so they match."), even) { even = it; job.clear() }
                             Text(t("Total") + " " + AudioMath.clock(total), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                         } else {
                             Caption(t("Speed"))

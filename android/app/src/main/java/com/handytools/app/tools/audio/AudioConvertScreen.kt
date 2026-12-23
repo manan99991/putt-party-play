@@ -56,7 +56,7 @@ fun AudioConvertScreen() {
     var srcIsMp3 by remember { mutableStateOf(false) }
     var format by remember { mutableStateOf(AudioMath.Format.M4A) }
     var purpose by remember { mutableStateOf<String?>(null) }
-    val formats = remember { AudioMath.Format.values().filter { it != AudioMath.Format.OGG || AudioCore.canOpus } }
+    val formats = remember { AudioMath.Format.values().filter { (it != AudioMath.Format.OGG || AudioCore.canOpus) && (it != AudioMath.Format.FLAC || AudioCore.canFlac) } }
     DisposableEffect(Unit) { onDispose { job.clear() } }
     LaunchedEffect(Unit) { AudioInbox.take("audioconvert")?.let { files = listOf(it); job.clear() } }
     LaunchedEffect(files) {

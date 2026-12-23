@@ -25,6 +25,7 @@ object AudioMath {
     enum class Format(val ext: String, val title: String, val mime: String, val detail: String) {
         M4A("m4a", "M4A (AAC)", "audio/mp4", "Small file, plays everywhere"),
         WAV("wav", "WAV", "audio/wav", "Uncompressed, universally supported"),
+        FLAC("flac", "FLAC", "audio/flac", "Every detail kept, about half the size of WAV"),
         OGG("ogg", "OGG (Opus)", "audio/ogg", "Tiny, made for voice notes and the web");
 
         val isPCM get() = this == WAV
@@ -38,6 +39,7 @@ object AudioMath {
         Purpose("Works everywhere", Format.WAV, "WAV opens in every app, website and car stereo — it's just bigger."),
         Purpose("Edit in an audio app", Format.WAV, "WAV keeps every bit of the sound, the way audio editors like it."),
         Purpose("Burn to a CD or DJ software", Format.WAV, "WAV is what CD burners and DJ apps expect."),
+        Purpose("Keep every detail, half the size", Format.FLAC, "FLAC sounds exactly like the original and takes about half the space of WAV."),
         Purpose("Smallest for voice", Format.OGG, "Opus keeps a voice clear at a fraction of the size."),
         Purpose("Very long recording", Format.M4A, "M4A has no 4 GB limit, so hours of audio stay in one small file."),
     )
@@ -47,6 +49,7 @@ object AudioMath {
         Format.M4A -> (seconds * 128_000 / 8).toLong()
         Format.OGG -> (seconds * 48_000 / 8).toLong()
         Format.WAV -> (seconds * sampleRate * channels * 2).toLong()
+        Format.FLAC -> (seconds * sampleRate * channels * 2 * 0.55).toLong()
     }
 
     // ---------------------------------------------------------------- compress levels
@@ -132,13 +135,13 @@ object AudioMath {
         }
 
         /** Gain that brings the spoken / played parts of from…to to a clear, steady level (-20 dBFS RMS), -6…+15 dB. */
-        fun boost(from: Double, to: Double): Float {
+        fun boost(from: Double, to: Double, lowest: Double = -6.0): Float {
             val thr = 10.0.pow(quietDB / 20).toFloat()
             var sum = 0.0; var n = 0
             for (w in idx(from) until max(idx(from), idx(to))) if (env[w] >= thr) { sum += env[w].toDouble() * env[w]; n++ }
             if (n == 0) return 1f
             val level = 10 * log10(sum / n)
-            var g = min(15.0, max(-6.0, -20 - level))
+            var g = min(15.0, max(lowest, -20 - level))
             if (abs(g) < 1) g = 0.0
             return 10.0.pow(g / 20).toFloat()
         }
@@ -290,6 +293,9 @@ object AudioMath {
             return gain
         }
     }
+
+    /** A sample as a file keeps it. The same step up and down as when it's read, so a copy without loss is the same to the last bit. */
+    fun pcm16(v: Float): Int = (v * 32768f).roundToInt().coerceIn(-32768, 32767)
 
     /** The steady background level: the 20th-percentile 20 ms window of the envelope. */
     fun noiseFloor(env: FloatArray): Float {
