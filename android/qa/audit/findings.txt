@@ -3,6 +3,13 @@ intro: SEEN = watched on the emulator, with a screenshot or the file it made ope
 intro: Papers, clips and photos are made up (android/qa/audit/make_fixtures.py). The scripts are in android/qa/audit/scripts. Pictures and files of each run are on the ci-logs branch under audit-a-(script).
 
 ## all | Every page (shared parts) | shared | yes | partly | The same fault shows in many tools; one fix each.
+BUG | blocks | SEEN | Sharing or opening ONE file into Tenzy doesn't offer the tool for it. A PDF gets five ready-made jobs (shrink, join, sum up, translate, listen) and no Sign, Fill, Redact, Annotate, Organize, Convert, Protect or Searchable. A photo gets about 33 ready-made rows and no Photo Studio, Scrubber, Fit, Stitch, Cards, Menu, Planner, Bills or Warranty. A video gets no Video, Video Studio, Social Video, Funny or Reel. | tools/builder/BuilderScreen.kt:84-111. The iPhone's list per kind is Engines/ToolHandoff.swift:52. | Put the real tools first, in the iPhone's order, then the ready-made ones.
+BUG | wrong | SEEN | On that page the lines under the names are wrong: "Photos into one collage: Strip location", "Turn photos into a GIF: Strip location", "Join PDFs into one: Keep some pages", "Both sides of an ID: Add a watermark". | tools/builder/BuilderScreen.kt, the ready-made list | Say what the job does.
+BUG | annoying | SEEN | That page doesn't show what was shared (no picture, no name), shows the same list whatever the photo is (receipt first for a photo of a person), and gives a damaged photo or a locked PDF the full list with no warning. | tools/builder/BuilderScreen.kt:84-111 | Thumbnail and name at the top, order by what it is, and a plain word when it can't be read.
+BUG | annoying | SEEN | Mood Diary's PIN, review and page dialogs are see-through in the same way as the preview, so the PIN page can't be read. | ui/Theme.kt:362 makes the background clear on Aurora; used in DayDiaryScreen.kt:282-287 and 433-434, MonthlyReviewScreen.kt:239, VaultScreen.kt:383, FaceToFace.kt:47, ContactsTransferDialog.kt:95. Port says fixed (32691577), not run by me. | One shared dialog ground.
+BUG | annoying | SEEN | The words beside a switch run under the switch: "A note at 8:00 with what's due that day", "My cards have a back side". | ui/Theme.kt:556 | Give the words the space left over and let them wrap.
+LOOKS | small | SEEN | Two-line titles on the shared-file page lie on top of each other. | tools/builder/BuilderScreen.kt | Line height that follows the size. Port says fixed.
+LOOKS | small | SEEN | Home's tile text is cut ("find your pho...", "big vi..."). | ui/HomeTabsScreen.kt | Shorter words. Port changes Home (32691577).
 BUG | annoying | SEEN | The "Have a look first" preview is see-through: the page behind shows through it, so names, buttons and text lie on top of each other. Every tool that ends in this preview has it (Scan, Merge, Convert "Share all", Converter "See them all"). | tools/LookFirst.kt:66 paints with colorScheme.background, which is clear on the Aurora theme. Still in port. | Paint AuroraGround (or Look.Navy) behind the dialog.
 BUG | annoying | SEEN | At the largest text size button labels are cut: "Pic", "Cam", "Vide", "Take a", "From", "Photogra", "Read a", "Scan cards with the", "Choose a photo or"; Share & Connect's main button shows a paperclip and no word at all. | ui/Theme.kt:390 and :408, a fixed height and no line limit. | heightIn(min) instead of height, centred text, and let a row of buttons wrap to one per line at large text.
 LOOKS | annoying | SEEN | A darker box with hard edges shows inside the header card and other glass cards on almost every page. | ui/Glass.kt, the shadow under a see-through panel. Port says "no dark box in cards" (9e5cafc5). | Draw the glow outside the panel only.
@@ -11,7 +18,12 @@ LOOKS | annoying | SEEN | Page names don't match the tile that opens them or the
 LOOKS | annoying | SEEN | The header card and the line under it often say the same thing twice (Free up space, Shrink Photos, Animate, Redact, Funny Moments), and at large text the first button is pushed off the screen (Video, Animate, Social Video). | ui/PowerTool.kt:109-119 | One line only, and the short header once text is large.
 LOOKS | small | SEEN | A cold start shows a plain black screen with nothing on it for about 3 seconds on the emulator. | MainActivity / launch theme | Show the brand mark until the first page is drawn. How long it lasts on a phone isn't known.
 
-## studio | Photo Studio | media | yes | partly | Shrinking a 5.7 MB photo to under 1 MB gave a real 890 KB file at full size; Save and Share both handed it over.
+## studio | Photo Studio | media | yes | partly | Shrink, strip location (nothing hidden left in the file), GIF, passport sheet, profile and fix gave real files. Shrinking 5.7 MB to under 1 MB gave 890 KB at full size.
+BUG | wrong | SEEN | Redact's "Find numbers & emails" misses a card number written in groups of four (4111 1111 1111 1111) and leaves the area code of a phone number showing. It says "2 boxes" as if done. | tools/power/MediaToolScreen.kt:128 and :382: each word is tested alone and needs five characters. Still in port. | Test the whole line, then box the words the match covers.
+BUG | wrong | SEEN | After Passport, the bottom "Save / Share" card stays while you use Product photo, Profile picture or Fix a photo. It still holds the passport sheet, so Save there gives the wrong picture. Two Save buttons are on the page, for two different pictures. | tools/power/MediaToolScreen.kt:184 clearResult isn't called when the tab changes | Clear it on a tab change and keep one Save and Share.
+BUG | annoying | SEEN | Result size and "Done" from the job before stay when the tab changes (Redact opens with "381 KB result" from Strip location; Product photo fails and still says "Done"). | tools/power/MediaToolScreen.kt:184 | As above.
+BUG | small | SEEN | A damaged photo opens as an empty dark box with no word. | tools/power/MediaToolScreen.kt | "This photo is damaged".
+BUG | small | SEEN | The finished GIF can't be watched; a still picture is shown. | tools/power/MediaToolScreen.kt | Play it.
 BUG | annoying | SEEN | Photos can only be chosen one at a time, on every tab. | MediaToolScreen.kt:210. Port: several, in line. | Several, with one shared result list.
 BUG | annoying | SEEN | Leave the page after a photo is done and come back: the photo and the result are gone, with no word about it. | MediaToolScreen.kt:101 (kept only while a job runs) | Keep the last result until a new photo is chosen.
 BUG | small | SEEN | The size box cuts its text: "2×2 in" loses "@300dpi", "4×6 in · 6" loses "copies". | MediaToolScreen.kt:546 | Short text, or two lines.
@@ -19,7 +31,11 @@ BUG | annoying | CODE | "Remove bg" and "Passport" need a part from Google Play 
 GAP | annoying | SEEN | 9 tabs in tool words (Shrink, Remove bg, Strip location…). The iPhone asks "What's it for?" and "Where is it going?", then does the right steps. | MediaToolScreen.kt:88 | Port the iPhone's first question.
 GAP | small | CODE | No camera button. The iPhone has Take a photo. | MediaToolScreen.kt:533-540 | Add rememberCamera, as the other tools do.
 
-## scrub | Privacy Scrubber | scrubber | first page | partly |
+## scrub | Privacy Scrubber | scrubber | yes | partly | Faces, text, both photos and a video were covered.
+BUG | wrong | SEEN | "Pixelate", the style it starts with, doesn't hide a face: the person is easy to recognise, and digits can nearly be read. The blocks are 12 dots wide whatever the photo's size, so a normal phone photo is hidden even less. | tools/power/ScrubberEngine.kt:189-190. The iPhone uses 12 blocks across the whole face and starts with solid black (Engines Scrubber, ScrubView.swift:30). Still in port. | 12 blocks across, never dots; start with black bars.
+BUG | annoying | SEEN | Scrolling with a finger on the photo paints a stripe down it instead ("Hiding 62 areas", then 121, 180, 239). The photo fills the width, so this happens to everyone. | tools/power/ScrubberToolScreen.kt:282 | A "Brush" switch, or two fingers to scroll and a plain word.
+BUG | annoying | SEEN | After choosing photos the page stays at the top; the photo is below the fold and nothing says it's ready. | tools/power/ScrubberToolScreen.kt:203-260 | Photo first, switches after.
+BUG | small | SEEN | A damaged photo in a pair is taken as a photo ("Photo 1") with nothing said. | tools/power/ScrubberToolScreen.kt:134 | Say which one can't be opened.
 BUG | wrong | CODE | The switch "Strip location & metadata" does nothing. Off or on, the copy is the same. | ScrubberToolScreen.kt:99 and :236 are its only uses. Still in port. | Remove it and say the copy never carries location, as the iPhone does, or make it work.
 BUG | annoying | SEEN | The main button is cut at normal text size: "Pick phot". | ScrubberToolScreen.kt:203, three buttons in one row with an icon | Two rows.
 BUG | annoying | CODE | With several photos, "Save" saves only the one on screen, while "Share all" sends all. Nothing says so. | ScrubberToolScreen.kt:326-331 | "Save all" when there are several.
@@ -27,46 +43,68 @@ BUG | small | CODE | A photo that can't be opened is dropped in silence when oth
 BUG | small | CODE | "Style" is shown for a video but the video is always covered with the same dark block. | ScrubberToolScreen.kt:236-243, ScrubberEngine.kt:347 takes no style | Hide it for video, or use it.
 GAP | annoying | CODE | No Stop and no time left while a video is scrubbed. | ScrubberToolScreen.kt:355-362 | WorkProgress with Stop.
 
-## video | Video | video | first page | partly |
+## video | Video | video | yes | mostly | Under 5 MB gave 4.8 MB; trim 5 s, mute, GIF, sound only and 9:16 all gave right files.
+BUG | annoying | SEEN | Leave after a result and come back: video and result are gone. | tools/power/VideoHubScreen.kt | Keep the last result.
+BUG | small | SEEN | The result lands below the fold with no scroll to it, and right after choosing the video it reads "0:00 · -". | tools/power/VideoHubScreen.kt:271-300 | Scroll to it; "Reading..." until known.
 BUG | annoying | CODE | One video at a time. | VideoHubScreen.kt:126. Port: several, in line. | As port.
 GAP | annoying | CODE | No Stop, and a bar that only slides: "Working… 12s", no time left. | VideoHubScreen.kt:271-275 | Media3 gives real progress; use it, with Stop.
 GAP | annoying | CODE | Missing against the iPhone: speed up or slow down, slow the best moment, GIF from photos, GIF start point and speed, your own size limit, record a clip, "Use this as the source" for a second job. | VideoHubScreen.kt:62-75, iPhone VideoView | Port them.
 
-## formatfix | Format Fixer | converter | first page | partly |
+## formatfix | Format Fixer | converter | partly | partly | 
 LOOKS | annoying | SEEN | The first thing on the page is "Free up space in bulk", which has nothing to do with changing a format, and it touches the button under it. | ConverterToolScreen.kt:286. Still in port. | Take it out here.
 
-## fitit | Fit Under a Limit | fitit | first page | partly |
+## fitit | Fit Under a Limit | fitit | partly | partly | 
+BUG | wrong | SEEN | After a photo, choose a PDF: contract.pdf (4 KB) says "Now 6.0 MB", the photo's size. | tools/fitit/FitItScreen.kt:104-109 | Read the PDF's own size and wait for it.
+LOOKS | small | SEEN | "Different photo/video" is cut in its button. | tools/fitit/FitItScreen.kt | "Another photo".
 LOOKS | annoying | SEEN | The first thing on the page is "Free up space in bulk", touching the row under it; the tool's own "From Photos" is a plain button and "Choose a PDF" the bright one. | FitItScreen.kt:119-128. Still in port. | Take it out; lead with one "Choose a photo, video or PDF".
 BUG | annoying | CODE | One file at a time. | FitItScreen.kt:101-104 | Several, each fitted.
 GAP | annoying | CODE | No Stop, and for a photo no real progress. | FitItScreen.kt:172 | WorkProgress with Stop.
 
-## identify | Identify | identify | first page | partly |
+## identify | Identify | identify | yes | mostly | Cat 99%. A receipt is only "Paper".
+BUG | small | SEEN | A damaged photo is called "Sky 83%". | tools/power/IdentifyToolScreen.kt | Say it can't be read.
+GAP | small | CODE | No exact name (breed, plant, product). The iPhone hands the photo to Apple's visual lookup. | iPhone IdentifyView | Offer Google Lens with the photo.
 BUG | annoying | CODE | One photo at a time. | IdentifyToolScreen.kt:91 | Several, one answer each.
 
-## stitch | Long Screenshot | stitch | first page | partly |
+## stitch | Long Screenshot | stitch | yes | no | 
+BUG | wrong | SEEN | Three chat screenshots picked in the right order came out as 2, 3, 1: the start of the chat is at the bottom. The page asks you to put them in order, then ignores it. It says "Joined in 2 places" although one join has nothing in common. | tools/power/StitchEngine.kt:132 always reorders with inferOrder. Still in port. My screenshots have evenly spaced bubbles, which is harder than some chats. | Keep the person's order unless it clearly fails, and say which pair shares nothing, as the iPhone does.
+BUG | annoying | SEEN | "Save & share" only opens the share sheet. Nothing says whether it was saved. | tools/power/StitchToolScreen.kt | Save and Share as two buttons.
+LOOKS | small | SEEN | "3 in this order" touches "Reverse order", and Up and Down are three full-width buttons away from their pictures. | tools/power/StitchToolScreen.kt:192-215 | Arrows on each picture.
+GAP | annoying | CODE | No warning that a part between two shots is missing, and no "take one more". | iPhone StitchView | Port it.
 GAP | small | SEEN | Both buttons are plain ones; nothing leads. The iPhone leads with the screenshots you just took. | StitchToolScreen.kt:182-190 | Make the latest screenshots the bright button when there are any.
 
-## qrwifi | QR & Wi‑Fi | codes, share | first page | partly |
+## qrwifi | QR & Wi‑Fi | codes, share | yes | mostly | Read a Wi-Fi code from a picture, made one, saved it.
+BUG | annoying | SEEN | "Send another way (AirDrop, Nearby Share...)" is cut off in its button. | tools/power/ShareToolScreen.kt:263 | Two or three words.
+BUG | annoying | SEEN | Only one file can be sent at a time, and one picture scanned at a time. | tools/power/ShareToolScreen.kt, CodesToolScreen.kt | Several.
+LOOKS | small | SEEN | "Tested: a phone camera reads it" is dark green on dark blue and can hardly be read. | tools/power/CodesToolScreen.kt | Lime.
 LOOKS | annoying | SEEN | Two tools make and scan QR codes (Codes, and Share & Connect with Make QR, Scan and Wi-Fi). The same job is offered twice. | CodesToolScreen.kt, ShareToolScreen.kt:131 | One QR & Wi-Fi tool; Share & Connect keeps only sending a file.
 BUG | small | SEEN | Share & Connect tells Android people to use AirDrop, which only Apple has. | ShareToolScreen.kt:263, :274. Still in port. | "Quick Share, or a messaging app".
-GAP | annoying | CODE | Missing against the iPhone: many codes from a list of links with one printable page, a picture in the middle of the code, a caption under it. | iPhone QRWifiView | Port them.
 
-## procam | Pro Camera | procam | first page | partly | The emulator's camera draws a cartoon room; lens, exposure and focus need a phone.
+## procam | Pro Camera | procam | yes | partly | A 10-second clip was filmed, played and offered Save and Share. No photo was taken in my run.
+GAP | annoying | CODE | Missing against the iPhone: the Pro finish on a photo and clip (level, light, colour), red edges that show what is sharp, stripes on what is too bright. | iPhone ProCameraView, tools/power/ProCameraToolScreen.kt | Port them.
 
-## cleaner | Cleaner | cleanup | first page | partly |
-BUG | wrong | CODE | "Review" on Duplicate copies opens with every copy already picked, the one to keep too. "Move to Trash" then bins all copies of the photo. The iPhone says "keep one". | CleanupToolScreen.kt:295 (picks all items of any group), CleanupEngine.kt:61-63. Still in port. | Start with all but the best of each group picked, and never let the last one be picked without a warning.
+## cleaner | Cleaner | cleanup | yes | partly | Moving to the bin and the "Trash (5)" tab work.
+BUG | blocks | SEEN | Duplicate copies: Review opens with EVERY copy ticked, the one to keep too. One tap on "Move 5 to Trash" and Android's Allow took all three copies of one photo and both of another. None was left in the gallery. They can be brought back from the bin for 30 days. | tools/power/CleanupToolScreen.kt:295. Still in port at 0da9e63f. | Open with "Keep best" already applied, and never let the last copy be ticked without asking.
+BUG | annoying | SEEN | Quick Sort's title sits under the clock and its Close under the phone's own buttons, and Back from it leaves the whole tool. | QuickSortScreen.kt:177, no bar padding and no BackHandler | Page insets and a BackHandler.
+BUG | annoying | SEEN | It says "694.7 MB of photos and videos scanned" with 18 MB of photos on the phone. That's the storage in use, not photos. | tools/power/CleanupEngine.kt:77 | Add up what was scanned.
+BUG | small | SEEN | "The older ones are already selected" shows with nothing selected when there are few screenshots. | tools/power/CleanupToolScreen.kt | Only when it is true.
 BUG | wrong | CODE | "Free 1 GB, the biggest first" takes from the same list, so it can bin every copy of a photo as well. | CleanupEngine.kt:49-50 | Leave one of each group out.
 BUG | annoying | CODE | "Review" on Large videos also starts with every video picked. | CleanupToolScreen.kt:295 | Start with none.
 LOOKS | small | SEEN | "Free up space in bulk" is the first button on this page too, above its own Scan. | CleanupToolScreen.kt:286 | Below the scan.
 
-## shrinkvideos | Shrink Videos | shrinkvideos | first page | partly |
+## shrinkvideos | Shrink Videos | shrinkvideos | partly | partly | 
 LOOKS | small | SEEN | The two buttons and the card below touch each other with no gap. | ReclaimScreen.kt:200-203 | 8 dp between.
-## shrinkphotos | Shrink Photos | shrinkphotos | first page | partly |
+
+## shrinkphotos | Shrink Photos | shrinkphotos | partly | partly | 
+LOOKS | small | SEEN | "Biggest 20" and "Biggest 50" both light up when there are few photos, and the tick boxes touch the pictures. | tools/reclaim/ReclaimScreen.kt:205-214 | Hide the ones that make no difference.
 LOOKS | small | SEEN | Text, button and second button touch with no gap. | ReclaimScreen.kt:193-203 | 8 dp between.
-## reclaim | Free up space | reclaim | first page | partly |
+
+## reclaim | Free up space | reclaim | partly | partly | 
 LOOKS | small | SEEN | No header picture; the text touches the button; the header says the same as the text. | ReclaimScreen.kt:193 | As above.
 
-## scan | Scan | docs | yes | partly |
+## scan | Scan | docs | yes | partly | 
+BUG | wrong | SEEN | An electricity bill is called a Receipt, dated 15 Nov 2026 (the start of the period), and offered a warranty reminder instead of its due date. | tools/power/CaptureToolScreen.kt, ReceiptRules.kt | Bills first: "amount due" and "due date" on the page make it a bill.
+BUG | annoying | SEEN | "Save receipt + total" gives a grocery receipt a one-year warranty ("356d"). | tools/power/CaptureToolScreen.kt | No warranty unless the paper says so or the person picks one.
+LOOKS | small | SEEN | "Merge → one PDF" is cut at normal text size, and Word Finder shows Add folder and Add files twice. | tools/power/DocumentsToolScreen.kt | One pair of buttons.
 BUG | wrong | SEEN | Capture reads the wrong total off a clear receipt: 2.49 (the first item) where the receipt says TOTAL $28.36. "Save receipt + total" would file 2.49. | ReceiptRules.kt:52-68: labels and amounts come back as two columns and are paired from the wrong end. The port branch changes this; it needs this receipt as a test. | Pair by where the words stand on the page, and check the items add up.
 BUG | annoying | SEEN | The first tab, Capture, takes one photo at a time, so a stack of receipts can't go in. | CaptureToolScreen.kt:183 | Several.
 BUG | annoying | CODE | Scanned pages are kept only while the page is open: Back or a tab of another tool throws them away with no warning. | DocumentsToolScreen.kt:88-91. Port: the last scan is kept (ac39fed8). | As port.
@@ -74,64 +112,140 @@ LOOKS | annoying | SEEN | "Detected: Receipt" is dark green on dark blue and can
 LOOKS | small | CODE | Scanned pages lie in a strip that scrolls sideways. | DocumentsToolScreen.kt:240. Still in port. | Wrap.
 GAP | annoying | CODE | Missing against the iPhone: corner handles to fix the page edges by hand, pages as JPGs, look for every page at once, a PDF opened as pages, put a removed page back. | DocumentsToolScreen.kt, iPhone ScanView and PageEdges | Port them.
 
-## datagrab | Data Grabber | scancsv | first page | partly |
+## datagrab | Data Grabber | scancsv | yes | partly | A receipt came out right (28.36, every line) as .xlsx; an appointment letter became the right calendar entry.
+BUG | wrong | SEEN | A business card gives the company "Brightwave Solar" as the person's name and loses "Maria Lopez". It goes into Contacts that way. | tools/scancsv, shared with tools/cards (CardReader) | The line above the job title, or the one that matches the email, is the name.
 BUG | annoying | CODE | One photo at a time: four receipts can't become one sheet. | ScanCsvScreen.kt:128 | Several, one row each, as iPhone's ManyReceiptsView.
 BUG | small | CODE | "Save as Excel" and "Save CSV" don't save: they open the share sheet, with no look at the file first. | ScanCsvScreen.kt:180, :304-308 | Show it, then Save and Share.
 
-## pdfredact | Redact | pdfredact | first page | partly |
-## pdfannotate | Annotate | pdfannotate | first page | partly |
+## pdfredact | Redact | pdfredact | partly | partly | Boxes were found and drawn; the finished file is checked in the next run.
+BUG | blocks | SEEN | A finger on the page draws instead of scrolling, and the page fills most of the screen, so the "Redact & preview" button below it is hard to reach. My swipes up the middle never got there. Only a swipe in the narrow edge beside the page can scroll. | tools/pdf/PdfRedactScreen.kt:108-110. The same in Annotate (PdfAnnotateScreen.kt:135) and in Sign. | Keep the main button fixed at the bottom of the screen.
+BUG | annoying | SEEN | "Find personal details" blacks out whole lines: the rent clause and the deposit went, but the tenant's name, Sam Taylor, stayed. | tools/pdf/PdfMarks.kt, the finder | Box the number or address only, and offer names.
+BUG | annoying | SEEN | A PDF with a password: "It may be damaged or locked with a password", and nowhere to type it. | tools/pdf/PdfCore.kt | Ask for the password.
+BUG | annoying | CODE | Back loses every box with no warning. | tools/pdf/PdfRedactScreen.kt, all kept with remember | Keep the work, or ask.
+
+## pdfannotate | Annotate | pdfannotate | partly | partly | 
+BUG | blocks | SEEN | Swiping up the page to reach "Apply & preview" draws a line down the page each time (19 marks in my run). The button wasn't reached. | tools/pdf/PdfAnnotateScreen.kt:135-138 | Button fixed at the bottom; two fingers scroll.
+BUG | annoying | CODE | "Start again" on the finished page only goes back to editing, the same as the button under it (Redact, Sign and Form too). | tools/pdf/PdfCore.kt | Start again = choose a PDF.
+BUG | small | CODE | "Save to my files" never says it saved, and says nothing if it fails. All PDF tools. | tools/pdf/PdfCore.kt:110-112 | "Saved", or why not.
+
 ## pdfconvert | Convert | pdfconvert | yes | partly | A 3-page PDF became 3 sharp photos; a table became a right .xlsx (numbers as numbers).
+BUG | wrong | CODE | "Turn into text" ignores the pages you chose, and when a PDF mixes typed and scanned pages only the typed words come out. | tools/pdf/PdfConvertScreen.kt:198 and :66-67 | Use the chosen pages, and read the scanned ones too.
 BUG | blocks | SEEN | A PDF with a password shows "locked.pdf · 0 pages". "Turn into photos" then does nothing at all, and there is no way to pick another file except leaving. | PdfConvertScreen.kt:167. Still in port. | Ask for the password, or say it's locked with a button to Protect, and always offer "Choose a different PDF".
 BUG | annoying | SEEN | After turning 3 pages into photos the bright "Share" sends only page 1. The button for all 3 is the last one, under "Start again". | PdfConvertScreen.kt:125 | Share and Save mean all pages.
 BUG | annoying | SEEN | Leave and come back: the photos are gone. | PdfConvertScreen.kt (state not kept) | Keep the last result.
 GAP | small | SEEN | Only page 1 of the photos is shown; the iPhone shows them all. | PdfConvertScreen.kt | A grid of pages.
+
 ## pdfpages | Organize Pages | pdfpages | yes | mostly | Contract plus scan, reversed: 6 pages in the right order in the file.
+BUG | annoying | CODE | Leaving loses the new order. | tools/pdf/PdfPagesScreen.kt, kept with remember | Keep the work.
 BUG | annoying | SEEN | A page moves one place per tap. In a 60-page file, page 60 to the front is 59 taps. | PdfPagesScreen.kt | Hold and drag, plus "move to…".
 BUG | annoying | SEEN | Only one PDF can be added at a time. | PdfPagesScreen.kt:117 | OpenMultipleDocuments.
-BUG | annoying | SEEN | A removed page can't be put back, and leaving loses the order. | PdfPagesScreen.kt | "Undo all" as on the iPhone; keep the work.
 GAP | small | CODE | No "Fix upside-down pages". | iPhone PDFPagesView | Port it.
-## pdfsign | Sign | pdfsign | first page | partly |
-## pdfprotect | Protect | pdfprotect | first page | partly |
-## pdfsearchable | Make Searchable | pdfsearchable | first page | partly |
-## pdfform | Fill a Form | pdfform | first page | partly |
 
-## sorted | Receipts & Bills | sorted | first page | partly |
+## pdfsign | Sign | pdfsign | partly | partly | 
+BUG | annoying | SEEN | The signature box opens half under the bottom edge, and a finger in it or on the page draws or does nothing, so "Use this signature" is out of reach until you find the edge to scroll by. | tools/pdf/PdfSignScreen.kt, PdfUi.kt:163-185 | Open the pad as its own page with its buttons in view.
+LOOKS | small | SEEN | "Sign where it asks" is cut to "Sign where it". | tools/pdf/PdfSignScreen.kt | One line each. Port says buttons grow.
+
+## pdfprotect | Protect | pdfprotect | yes | mostly | Unlocking works, and a wrong password gets a plain word.
+LOOKS | small | SEEN | "Bottom edge" is cut, and the strength slider is squeezed beside the colours. | tools/pdf/PdfProtectScreen.kt | Own line.
+BUG | annoying | SEEN | It opens with a CONFIDENTIAL watermark and a password both switched on. With no password typed the Protect button is grey and nothing says why. | tools/pdf/PdfProtectScreen.kt | "Type a password, or switch it off".
+
+## pdfsearchable | Make Searchable | pdfsearchable | yes | yes | A 3-page scan came back with every word right when searched.
+
+## pdfform | Fill a Form | pdfform | yes | partly | The file holds the answers.
+BUG | wrong | SEEN | After "Fill & preview" the picture shows an EMPTY form: no text, no tick, no choice. The file itself is filled. Anyone would think it failed. | tools/pdf/PdfCore.kt:71-77 draws the page with PdfRenderer, which leaves form answers out. | Draw it with pdfbox, or from a flattened copy.
+LOOKS | small | SEEN | The choice shows as "[Monthly]" with brackets, and its list is see-through over the fields. | tools/pdf/PdfMarkup.kt:230 | Take the value out of the list.
+GAP | annoying | CODE | A form with no real boxes can't be filled here. The iPhone reads its lines and makes the boxes. Port says done (cb783d0e). | iPhone PDFFormView | As port.
+
+## sorted | Receipts & Bills | sorted | yes | partly | An electricity bill was read right ($142.67, due Jan 8 2027) and was still there after a restart.
+BUG | wrong | SEEN | An appointment letter for Jan 12 2027, 2:30 PM is given the date the letter was written (Dec 10 2026), then says "That moment has passed". | tools/sorted/SortedEngine.kt:13 takes the first date | Prefer a date with a time or near "appointment", "due", "on".
+LOOKS | annoying | SEEN | The whole raw text comes before the answer and pushes it under the fold; "Make sense of it" stays bright once done. | tools/sorted/SortedScreen.kt | Answer first, text folded away.
 BUG | annoying | CODE | A photo that can't be opened does nothing: no message. | SortedScreen.kt:78 returns in silence. Still in port. | Say so.
 BUG | annoying | CODE | The photo is opened on the main thread, so the page stands still with a big one. | SortedScreen.kt:78 | Off the main thread.
 BUG | annoying | CODE | One photo at a time. | SortedScreen.kt:84. Port: several. | As port.
+
 ## memory | Search My Photos | memory | first page | partly |
-## warranty | Warranty & Receipts | receipts | first page | partly |
+
+## warranty | Warranty & Receipts | receipts | yes | partly | Delete says "Recently deleted"; the test notice came.
+BUG | wrong | SEEN | A $784.28 receipt was read as 2210.24, and the claim pack prints that. | tools/receipts, ReceiptRules.kt | Pair words and amounts by row (port does this; test with warranty.jpg).
+BUG | wrong | SEEN | "2 YEAR MANUFACTURER WARRANTY" is on the receipt, but "No warranty" is picked. | tools/receipts/ReceiptKeeperScreen.kt | Read "N year" near "warranty" and "return within N days".
+BUG | annoying | SEEN | Back from a receipt leaves the whole tool, and an unsaved one is lost. | tools/receipts/ReceiptKeeperScreen.kt has no BackHandler. Still in port. | BackHandler, and ask before dropping one.
+BUG | annoying | SEEN | The items list holds the shop, its address, the serial number and "RETURN WITHIN 30 DAYS". | ReceiptRules.kt | Only lines with a price.
 BUG | annoying | CODE | The date read off the receipt can't be changed, though the warranty and the return day are counted from it. A receipt with no date gets today. | ReceiptKeeperScreen.kt:285 | Tap the date to change it; say when it was guessed.
 BUG | annoying | CODE | One receipt at a time. | ReceiptKeeperScreen.kt:133 | Several.
-## textstudio | Text Studio | textstudio | first page | partly |
-## thinking | Think it through | thinking | first page | partly |
+
+## textstudio | Text Studio | textstudio | yes | partly | Fix put five spelling slips right (not the small t in "thursday"); reply and subject lines are usable.
+BUG | wrong | SEEN | "Make it shorter" dropped the request itself: "Can you send me the budget file by Friday?" went and only the background stayed. | tools/textstudio/TextStudioScreen.kt:122, TextRules.kt | Never drop a question or a date.
+BUG | annoying | SEEN | "Rewrite, more formal" gave back the very same words and said "Rewritten". | tools/textstudio/TextRules.kt:92-96 only swaps slang and short forms | Say nothing needed changing, or change "Can you" to "Could you please".
+BUG | annoying | SEEN | Text and result are gone when you leave and come back. | tools/textstudio/TextStudioScreen.kt:107 | Keep the draft.
+
+## thinking | Think it through | thinking | yes | partly | A to-do list and a worry are handled well.
+BUG | blocks | SEEN | "Plan a 3 day trip to Boston with two kids", "plan a birthday party" and "my landlord won't fix the heating, what do I do" all answer "This one needs an AI model" and nothing more. | tools/thinking/ThinkBrain.kt:403. The iPhone always gives an answer. | Give a starter plan for trips, parties and disputes, never an empty page.
+BUG | annoying | SEEN | Denver or Chicago: no for or against and no pick, only empty boxes, and "My lease ends in March" became part of the second option's name. | tools/thinking/ThinkBrain.kt | End the option at the full stop and fill in what the text says.
+LOOKS | annoying | SEEN | A big empty gap above and below "New", so the answer starts under the fold. | tools/thinking | Remove the gap.
 LOOKS | small | SEEN | The header still describes an older tool ("deduped tasks, each already wired to your phone's apps"). | ui/HomeScreen.kt:164 | The iPhone's words.
-## medreminder | Medicine Reminders | medreminder | first page | partly |
+
+## medreminder | Medicine Reminders | medreminder | yes | mostly | Kept after a restart; the notice has Taken and Snooze.
+BUG | annoying | SEEN | A medicine added at 11:51 for 8:00 is at once "Missed?" in red and counts as 0 of 1. | tools/health | Start counting from the next time.
+BUG | small | SEEN | The test notice isn't marked as a test. | tools/health | Add "Test".
 LOOKS | small | SEEN | At the largest text the two lines of the name run into each other and the bar shows only "Medicine". | ui/PowerTool.kt:101, :114 | A line height that follows the size.
-## pricewatch | Price Watch | pricewatch | first page | partly |
+
+## pricewatch | Price Watch | pricewatch | yes | partly | 
+BUG | wrong | SEEN | With no price found on the page it still starts to watch, and the test notice says "example.com is 0". | tools/pricewatch | Say no price was found and ask for the number.
 LOOKS | small | SEEN | "Watch a page" touches the example card above it. | PriceWatchScreen.kt | 8 dp.
-## planner | Photo to Checklist | planner | first page | partly |
+
+## planner | Photo to Checklist | planner | yes | partly | Lists were kept after a restart.
+BUG | wrong | SEEN | "Return library books by Dec 30" gets no date, and "Pick up Leo at 4pm" no time, so Today and This week stay empty after 10 things were added. Only weekday names, today and tomorrow are understood. | tools/planner/BoardReader.kt:143-155 | Read month and day, 12/30 and times.
+BUG | annoying | SEEN | An empty box on the board is read as a letter: "J Buy paint", "J Pick up Leo". The heading "Saturday" became a task. | tools/planner/BoardReader.kt:88 knows only o, O, 0 and D | When several lines start with the same lone letter, drop it.
+GAP | annoying | CODE | No "To Reminders", and no test of the 8:00 note until it is on. | iPhone PlannerView | Tenzy's own reminder for each item.
 BUG | annoying | CODE | One photo at a time. | PlannerScreen.kt:208 | Several.
-## brief | Morning Summary | brief | first page | partly |
-## daydiary | Mood Diary | daydiary | first page | partly |
-## untangle | Plan My Day | untangle | first page | partly |
-## menu | Menu Assistant | menu | first page | partly |
-## cards | Business Cards | cards | first page | partly |
+
+## brief | Morning Summary | brief | first page | partly | 
+GAP | annoying | SEEN | No weather or what to wear, and the time and test aren't shown until it's switched on. | tools/brief | Show them with the switch off.
+
+## daydiary | Mood Diary | daydiary | yes | mostly | Mood, words and voice note kept after a restart.
+BUG | annoying | SEEN | The PIN page is see-through and calls itself "My Day". | DayDiaryScreen.kt:282-287 | Solid ground, right name.
+
+## untangle | Plan My Day | untangle | yes | mostly | A sensible plan; picture and calendar file shared.
+BUG | annoying | SEEN | The plan is gone once the app is closed. | tools/untangle/UntangleScreen.kt:97, kept in memory only | Save today's plan.
+
+## menu | Menu Assistant | menu | yes | no | The emulator is slow, so a phone may manage. It read a receipt in under 10 s there.
+BUG | blocks | SEEN | A clear one-page menu was never read: after a minute "Reading this menu is taking too long", four times out of four, and nothing of what it had read was shown. | tools/menu/MenuScreen.kt:98, the time limit; MenuOcr.kt reads the photo many times | Read once and show it, then improve; at the limit show what there is.
+
+## cards | Business Cards | cards | yes | partly | Two of three cards right; Save all adds each once and skips those already there.
+BUG | wrong | SEEN | The first card is saved as "Brightwave Solar", with no company and no "Maria Lopez". | tools/cards, CardReader | As Data Grabber.
+BUG | wrong | SEEN | Three cards in one photo become one person: Brightwave Solar, Head of Sales, at Studio Nair. | tools/cards | Split the photo by card, or say "one card per photo".
 BUG | annoying | SEEN | "My cards have a back side" is cut by its switch, and the switch hangs over the edge of the card. | BusinessCardsScreen.kt:211, Theme.kt:556. Still in port. | Give the words the space left over (weight) and let them wrap.
-## zipmaker | Make a Zip | zipmaker | first page | partly |
-## celebrate | Video Studio | videofx | first page | partly |
-## post | Social Video | post | first page | partly |
+
+## zipmaker | Make a Zip | zipmaker | yes | yes | Six files in, six files out, right names, location removed.
+BUG | small | SEEN | After Save nothing says it saved. | tools/zip/ZipScreen.kt | "Saved".
+LOOKS | small | SEEN | A video has a page icon. | tools/zip/ZipScreen.kt | Its first picture.
+
+## celebrate | Video Studio | videofx | partly | partly | 
+BUG | annoying | SEEN | After choosing a video the page doesn't show it. The first thing is a slider "How much" that does nothing yet, and Preview and Save are grey. | tools/videofx | The video on top; slider after a style is picked.
+LOOKS | small | SEEN | "Party" shows an empty box for its picture on Android 11 (here and in Beat Reel). | the mirror-ball sign isn't on older phones | Another picture.
+
+## post | Social Video | post | yes | no | 
+BUG | blocks | SEEN | A normal wide 10-second video: "That couldn't be made from this video, try another", within seconds, and again on Try again. The cause is being looked at in the next run. | tools/builder/VideoSteps.kt:131-142, called from tools/postit/PostIt.kt:168. The same clip was made tall in Video, which crops instead. | If the blurred edges fail, crop or add plain bars, and never end here.
+BUG | annoying | SEEN | One video at a time, and after it fails there is no button to choose another. | tools/postit/PostItScreen.kt:125, :133 | Add it.
 LOOKS | annoying | SEEN | 14 app tiles come first; "Choose a video" is under the fold, so the first screen has no way to start. The apps are shown as single letters (T, I, F). | PostItScreen.kt:160-193 | Video first, apps after; real app marks where allowed.
-## funny | Funny Moments | funny | first page | partly |
+
+## funny | Funny Moments | funny | yes | mostly | Record scratch: freeze, words and sound in the file, 12.6 s.
+LOOKS | small | SEEN | Progress has no time left. | tools/studio/StudioParts.kt | As other tools.
 BUG | annoying | CODE | The finished video can't be saved, only shared. | FunnyScreen.kt:103. Still in port. | Save next to Share.
+
 ## beatreel | Beat Reel | beatreel | yes | mostly | 5 clips and photos became a 19-second tall reel with music in 2 min 16 s on the emulator; the file plays.
 BUG | annoying | SEEN | The finished reel can't be saved, only shared. | BeatReelScreen.kt:71. Still in port. | Save next to Share.
 BUG | annoying | SEEN | After "Make my reel" the progress and Stop are under the bottom edge of the screen; only a sliver of a line shows. | BeatReelScreen.kt:95-103 | Scroll to it, or put it in place of the button.
 LOOKS | small | SEEN | The finished tall video sits against the left edge with an empty strip beside it. | StudioParts.kt ResultPlayer | Centre it.
 GAP | small | SEEN | "Share" where the iPhone has "Post it", which goes on to the right app. | BeatReelScreen.kt:71 | Offer Social Video.
+
 ## trailer | Movie Trailer | trailer | yes | mostly | 4 clips became a trailer in 6 min 13 s on the emulator.
 BUG | annoying | SEEN | The finished trailer can't be saved, only shared. | TrailerScreen.kt:69. Still in port. | Save next to Share.
 BUG | annoying | SEEN | Progress and Stop are under the bottom edge after "Make my trailer". | TrailerScreen.kt | As Beat Reel.
-## animate | Animate | animate | first page | partly |
+
+## animate | Animate | animate | yes | mostly | Five photos became a 13-second tall video. It took over 8 minutes on the emulator.
+BUG | small | SEEN | While it works there is a thin line and Stop: no words, no time left. | tools/animate | WorkProgress.
+LOOKS | small | SEEN | The finished tall video sits against the left edge. | tools/animate | Centre it.
+
 cant: Pro Camera's lens, exposure, focus, long exposure: the emulator's camera is a drawing.
 cant: Cutting people out (Remove bg, Passport, Product photo, Profile picture): the part comes from Google Play and the test phone has no Play account.
