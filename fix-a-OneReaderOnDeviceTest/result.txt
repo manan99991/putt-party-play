@@ -1,0 +1,26 @@
+INSTRUMENTATION_STATUS: test=tooBlurredIsNeverFiledWrong
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: copy a table: null 86.38
+Error in tooBlurredIsNeverFiledWrong(com.handytools.app.OneReaderOnDeviceTest):
+java.lang.AssertionError: copy a table: null 86.38
+INSTRUMENTATION_STATUS: test=tooBlurredIsNeverFiledWrong
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=theSameAnswerEveryWay
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=theSameAnswerEveryWay
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=onThePages
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=onThePages
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=aClipIsNeverMadeBigger
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the limit starts below its size
+Error in aClipIsNeverMadeBigger(com.handytools.app.OneReaderOnDeviceTest):
+java.lang.AssertionError: the limit starts below its size
+INSTRUMENTATION_STATUS: test=aClipIsNeverMadeBigger
+INSTRUMENTATION_STATUS_CODE: -2
+java.lang.AssertionError: copy a table: null 86.38
+java.lang.AssertionError: the limit starts below its size
+FAILURES!!!
+Tests run: 4,  Failures: 2

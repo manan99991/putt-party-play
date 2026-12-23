@@ -1,0 +1,5 @@
+NEWWORK| blurry.jpg {copy a table=null 86.38, one shared photo=null 86.38, several photos=null 86.38, autoruns=null 186.38, a built tool=2027-03-22 86.38, scan a document=2027-03-22 86.38}
+NEWWORK| ft_2042.jpg {copy a table=2026-12-03 16.55, one shared photo=2026-12-03 16.55, several photos=2026-12-03 16.55, autoruns=2026-12-03 16.55, a built tool=2026-12-03 16.55, scan a document=2026-12-03 16.55}
+NEWWORK| ft_2041.jpg {copy a table=2026-11-28 186.38, one shared photo=2026-11-28 186.38, several photos=2026-11-28 186.38, autoruns=2026-11-28 186.38, a built tool=2026-11-28 186.38, scan a document=2026-11-28 186.38}
+NEWWORK| ft_2043.jpg {copy a table=2026-12-05 1065.76, one shared photo=2026-12-05 1065.76, several photos=2026-12-05 1065.76, autoruns=2026-12-05 1065.76, a built tool=2026-12-05 1065.76, scan a document=2026-12-05 1065.76}
+NEWWORK|reading 2 files took 21.9 s, 11.0 s each
