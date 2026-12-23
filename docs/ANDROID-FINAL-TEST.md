@@ -38,7 +38,7 @@ Faults as found on f051058d8. **Fixed** means I saw it fixed myself, on the phon
 | 21 | Free up space misses two pairs of the same picture, saved again as a messenger does. The iPhone finds them | The iPhone's rule (sameContent) | P035-036 | CleanupEngine (fix-a) |
 | 22 | A full phone: "Couldn't convert this video. It may be protected or damaged" | Say the phone is full | P031 | video tool (fix-a) |
 | 23 | Home's box: "autorun" finds "No tool does that yet", though Smart autoruns exists | Offer Smart autoruns | F020 | Home (af3446) |
-| 24 | Lock a PDF: "Watermark every page, CONFIDENTIAL" is already on. Someone who only wants a password sends a stamped contract | Off until asked for | P040-041 | Lock a PDF (sent to af3446) |
+| 24 | Lock a PDF: "Watermark every page, CONFIDENTIAL" is already on. Someone who only wants a password sends a stamped contract. The iPhone starts the same way (PDFProtectView, useMark = true) | Off until asked for, on both phones | P040-041 | Lock a PDF (sent to af3446) |
 | 25 | Free phone: Home's "Medicines, Never miss a dose, Add" has no Pro mark and leads to the Pro page | A Pro mark | F026 | Home (af3446) |
 | 26 | Translate without internet: "Downloading the Spanish pack" for the 75 seconds I watched, never that there's no internet | "No internet" at once | F027 | Translate (sent to af3446) |
 | 27 | Large and largest text: a shop's name breaks inside the word ("GREENFI / ELD") on the receipts card | Break between words | F025 | ManyFiles (af3446) |
