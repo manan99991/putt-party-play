@@ -296,7 +296,7 @@ enum LabelDecode {
         ("Egg", #"eggs?|egg ?yolks?|albumen|albumin|(?:oe|œ)ufs?|huevos?|uov[oa]|ovos?|eier|ei|eigelb|vollei\w*|huhnerei\w*"#, "अंडा|अंडे|अण्डा|卵|たまご|鸡蛋|蛋黄|蛋清|蛋粉|全蛋"),
         ("Peanuts", #"peanuts?|groundnuts?|arachides?|cacahuetes?|erdnuss\w*|erdnusse\w*|cacahuates?|mani|arachidi|amendoins?|amendoim"#, "मूंगफली|落花生|ピーナッツ|花生"),
         ("Tree nuts", #"tree nuts?|nuts?|almonds?|cashews?|hazelnuts?|walnuts?|pecans?|pistachios?|macadamias?|brazil nuts?|amandes?|noisettes?|noix|pistaches?|mandel\w*|haselnuss\w*|haselnusse\w*|walnuss\w*|walnusse\w*|schalenfruchte|pistazien?\w*|almendras?|avellanas?|nueces|nuez|anacardos?|pistachos?|mandorle?|nocciol[ea]|noci|anacardi|pistacchi\w*|amendoas?|avelas?|nozes|noz|caju"#, "बादाम|काजू|अखरोट|アーモンド|くるみ|カシュー|ヘーゼルナッツ|杏仁|腰果|核桃|榛子|坚果"),
-        ("Soy", #"soy|soya|soybeans?|soja\w*|soia"#, "सोया|大豆|黄豆"),
+        ("Soy", #"soy|soya|soybeans?|soja\w*|soia"#, "सोया|大豆|黄豆|豆乳|豆奶"),
         ("Fish", #"fish|anchov(?:y|ies)|salmon|tuna|poissons?|fisch\w*|pescado|pesce|peixes?|merluza|thon|saumon"#, "मछली|魚|さけ|さば|鱼"),
         ("Shellfish", #"shellfish|crustaceans?|shrimps?|prawns?|crabs?|lobsters?|crayfish|crustaces?|crevettes?|krebstiere?\w*|garnelen?\w*|crustaceos?|gambas?|camaron(?:es)?|crostacei|gamber(?:i|etti)|camarao|camaroes|marisco"#, "झींगा|केकड़ा|えび|エビ|かに|カニ|虾|蟹"),
         ("Molluscs", #"mollus[ck]s?|mussels?|oysters?|clams?|scallops?|squid|octopus|mollusques?|moules?|huitres?|weichtiere?\w*|moluscos?|mejillon(?:es)?|calamares|molluschi|cozze|vongole"#, "いか|イカ|あわび|软体动物"),

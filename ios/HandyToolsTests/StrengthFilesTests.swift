@@ -1,0 +1,165 @@
+import XCTest
+import AVFoundation
+import CryptoKit
+import ImageIO
+import PDFKit
+@testable import HandyTools
+
+/// Batch 3: labels, the cart, format changes, GIF speed, long screenshots, many recordings named at once, and the Vault.
+final class StrengthFilesTests: XCTestCase {
+    // MARK: Price Check
+
+    func testALabelsAllergensAreWholeWordsInNineLanguages() {
+        func has(_ t: String) -> Set<String> { Set(LabelDecode.decode(t).allergens) }
+        func names(_ n: String...) -> Set<String> { Set(n.map { L($0) }) }
+        XCTAssertEqual(has("Eggplant, buckwheat flour, coconut milk, nutmeg, butternut squash, crabapple"), [])
+        XCTAssertEqual(has("CONTAINS: SOY\nMILK"), names("Soy", "Milk")); XCTAssertEqual(has("Contains soy, milk"), names("Soy", "Milk"))
+        XCTAssertEqual(has("Gluten-free oats, almond milk"), names("Tree nuts"))
+        XCTAssertEqual(has("peanut butter, sesame oil, mustard seed, celery salt, sodium metabisulfite"), names("Peanuts", "Sesame", "Mustard", "Celery", "Sulphites"))
+        XCTAssertEqual(has("Zutaten: Weizenmehl, Vollmilchpulver, Hühnereiweiß, Sellerie."), names("Gluten", "Milk", "Egg", "Celery"))
+        XCTAssertEqual(has("Zutaten: Kokosmilch, Kakaobutter, Milchsäure. Eiweiß 5 g"), [])
+        XCTAssertEqual(has("Ingrédients : farine de blé, beurre, œufs, lait de coco"), names("Gluten", "Milk", "Egg"))
+        XCTAssertEqual(has("Harina de trigo, leche en polvo, huevo"), names("Gluten", "Milk", "Egg"))
+        XCTAssertEqual(has("Farina di frumento, burro di cacao, latte scremato, nocciole"), names("Gluten", "Milk", "Tree nuts"))
+        XCTAssertEqual(has("Farinha de trigo, leite em pó"), names("Gluten", "Milk"))
+        XCTAssertEqual(has("सामग्री: गेहूं का आटा, दूध, तिल"), names("Gluten", "Milk", "Sesame"))
+        XCTAssertEqual(has("原材料名：小麦粉、豆乳、卵、乳化剤"), names("Gluten", "Egg", "Soy"))
+        XCTAssertEqual(has("配料：小麦粉、鸡蛋、大豆油、蛋白质"), names("Gluten", "Egg", "Soy"))
+    }
+    func testMayContainIsNotSaidToBeInIt() {
+        let r = LabelDecode.decode("Contains soy, milk. May contain peanuts and tree nuts."); XCTAssertEqual(Set(r.allergens), [L("Soy"), L("Milk")]); XCTAssertEqual(Set(r.traces), [L("Peanuts"), L("Tree nuts")])
+        let broken = LabelDecode.decode("MAY CONTAIN TRACES OF\nNUTS CONTAINS MILK"); XCTAssertEqual(broken.allergens, [L("Milk")], "what it does contain was called a maybe"); XCTAssertEqual(broken.traces, [L("Tree nuts")])
+        XCTAssertEqual(Set(LabelDecode.decode("Zucker. Kann Spuren von Haselnüssen und Sesam enthalten.").traces), [L("Tree nuts"), L("Sesame")])
+    }
+    func testTheCartCountsHowManyAndTheTax() throws {
+        let lines = [PriceMath.CartLine(name: "Milk", price: "3,49", count: 2), PriceMath.CartLine(name: "Eggs", price: "2 for $5"), PriceMath.CartLine()]
+        let t = PriceMath.cart(lines, taxPercent: 10); XCTAssertEqual(t.goods, 9.48, accuracy: 0.001); XCTAssertEqual(t.tax, 0.95, accuracy: 0.001); XCTAssertEqual(t.total, 10.43, accuracy: 0.001)
+        XCTAssertEqual(try JSONDecoder().decode([PriceMath.CartLine].self, from: JSONEncoder().encode(lines)), lines, "the kept cart comes back different")
+        XCTAssertTrue(PriceMath.cartText(lines, taxPercent: 0).hasPrefix("Milk × 2")); XCTAssertEqual(PriceMath.cartText(lines, taxPercent: 0).components(separatedBy: "\n").count, 3)
+    }
+
+    // MARK: Format Fixer
+
+    private func file(_ d: Data, _ name: String) throws -> URL { let u = ResultFile.spot(name); try d.write(to: u); return u }
+    private func pixel(_ cg: CGImage, _ x: CGFloat, _ y: CGFloat) -> [Int] {
+        var p = [UInt8](repeating: 0, count: 4)
+        let c = CGContext(data: &p, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        c.draw(cg, in: CGRect(x: -x * CGFloat(cg.width), y: -(1 - y) * CGFloat(cg.height), width: CGFloat(cg.width), height: CGFloat(cg.height))); return p.map(Int.init)
+    }
+    private func plain(_ c: UIColor, _ w: CGFloat = 200, _ h: CGFloat = 120) -> UIImage {
+        let f = UIGraphicsImageRendererFormat.default(); f.scale = 1
+        return UIGraphicsImageRenderer(size: CGSize(width: w, height: h), format: f).image { x in c.setFill(); x.fill(CGRect(x: 0, y: 0, width: w, height: h)) }
+    }
+
+    func testPhotosKeepTheirNameAndBecomeTheKindAsked() async throws {
+        let e = try XCTUnwrap(FormatFix.entry(file(XCTUnwrap(ImageStudio.encode(SampleAssets.photo(), as: .heic, quality: 0.9)), "IMG_4788.heic")))
+        XCTAssertEqual(e.kind, .image)
+        for f in FormatFix.ImageOut.allCases {
+            let made = await FormatFix.run([e], look: .init(image: f)); let u = try XCTUnwrap(made.first, f.rawValue); XCTAssertEqual(u.lastPathComponent, "IMG_4788.\(f.ext)")
+            if f == .pdf { XCTAssertEqual(PDFDocument(url: u)?.pageCount, 1); continue }
+            let type = try XCTUnwrap(CGImageSourceCreateWithURL(u as CFURL, nil).flatMap { CGImageSourceGetType($0) as String? })
+            XCTAssertEqual(type, ["JPG": "public.jpeg", "PNG": "public.png", "HEIC": "public.heic", "TIFF": "public.tiff", "GIF": "com.compuserve.gif"][f.rawValue])
+        }
+    }
+    func testSeeThroughPartsAreWhiteInAJPG() async throws {
+        let f = UIGraphicsImageRendererFormat.default(); f.scale = 1; f.opaque = false
+        let logo = UIGraphicsImageRenderer(size: CGSize(width: 100, height: 100), format: f).image { c in UIColor.red.setFill(); c.fill(CGRect(x: 0, y: 0, width: 50, height: 100)) }
+        let made = await FormatFix.run([try XCTUnwrap(FormatFix.entry(file(XCTUnwrap(logo.pngData()), "logo.png")))], look: .init(image: .jpg))
+        let cg = try XCTUnwrap(UIImage(contentsOfFile: XCTUnwrap(made.first).path)?.cgImage); XCTAssertGreaterThan(pixel(cg, 0.75, 0.5).prefix(3).min()!, 245, "the see-through half went dark")
+    }
+    func testSeveralPhotosMakeOnePDFInOrder() async throws {
+        let batch = try [UIColor.red, .green, .blue].enumerated().map { i, c in try XCTUnwrap(FormatFix.entry(file(XCTUnwrap(plain(c, i == 1 ? 120 : 200, i == 1 ? 200 : 120).pngData()), "page\(i).png"))) }
+        let one = await FormatFix.run(batch, look: .init(image: .pdf)); XCTAssertEqual(one.count, 1)
+        let doc = try XCTUnwrap(PDFDocument(url: XCTUnwrap(one.first))); XCTAssertEqual(doc.pageCount, 3)
+        for (i, strong) in [0, 1, 2].enumerated() {
+            let page = try XCTUnwrap(doc.page(at: i)), p = pixel(try XCTUnwrap(DocEngine.renderPage(page, maxWidth: 300).cgImage), 0.5, 0.5); XCTAssertEqual(p.prefix(3).firstIndex(of: p.prefix(3).max()!), strong, "page \(i + 1): \(p)")
+        }
+        XCTAssertLessThan(doc.page(at: 1)!.bounds(for: .mediaBox).width, doc.page(at: 1)!.bounds(for: .mediaBox).height)
+        let apart = await FormatFix.run(batch, look: .init(image: .pdf, onePDF: false)); XCTAssertEqual(apart.count, 3)
+    }
+    func testAMovingGIFBecomesAVideoAtItsOwnSpeed() async throws {
+        let gif = try XCTUnwrap(tenzyWriteGIF(frames: [UIColor.red, .green, .blue, .white].map { plain($0).cgImage! }, delay: 0.5)), e = try XCTUnwrap(FormatFix.entry(gif, name: "wave"))
+        XCTAssertEqual(e.kind, .movingGIF)
+        let made = await FormatFix.run([e], look: .init(video: .mp4)); let u = try XCTUnwrap(made.first); XCTAssertEqual(u.lastPathComponent, "wave.mp4")
+        let secs = await VideoEngine.duration(u); XCTAssertEqual(secs, 4, accuracy: 0.2, "2 seconds, shown twice")
+        let gen = AVAssetImageGenerator(asset: AVURLAsset(url: u)); gen.requestedTimeToleranceBefore = .zero; gen.requestedTimeToleranceAfter = .zero
+        let p = pixel(try gen.copyCGImage(at: CMTime(seconds: 0.75, preferredTimescale: 600), actualTime: nil), 0.5, 0.5); XCTAssertGreaterThan(p[1], p[0] + 80, "the second picture isn't on at 0.75 s: \(p)")
+    }
+    func testALongVideoAsAGIFPlaysAtItsRealSpeed() async throws {
+        let frames = (0..<30).map { plain(UIColor(white: CGFloat($0) / 29, alpha: 1), 160, 90).cgImage! }
+        let made = await ChainMotion.framesToMP4(frames, fps: 1, size: CGSize(width: 160, height: 90)); let film = try XCTUnwrap(made)
+        let made2 = await tenzyGIFFromVideo(url: film, start: 0, duration: 30, fps: 12, speed: 1, maxDim: 160)
+        let src = try XCTUnwrap(CGImageSourceCreateWithURL(XCTUnwrap(made2) as CFURL, nil)); var total = 0.0
+        for i in 0..<CGImageSourceGetCount(src) { let p = CGImageSourceCopyPropertiesAtIndex(src, i, nil) as? [CFString: Any]; total += ((p?[kCGImagePropertyGIFDictionary] as? [CFString: Any])?[kCGImagePropertyGIFDelayTime] as? Double) ?? 0 }
+        XCTAssertEqual(total, 30, accuracy: 2, "a 30-second video plays in \(total) s")
+    }
+
+    // MARK: Long Screenshot
+
+    /// A page of numbered lines, and what a phone shows of it from `y` on.
+    private func page(_ lines: Int = 200) -> UIImage {
+        let f = UIGraphicsImageRendererFormat.default(); f.scale = 1; f.opaque = true
+        return UIGraphicsImageRenderer(size: CGSize(width: 390, height: CGFloat(lines) * 40), format: f).image { c in
+            UIColor.white.setFill(); c.fill(CGRect(x: 0, y: 0, width: 390, height: CGFloat(lines) * 40))
+            for i in 0..<lines { ("Line \(i) " + String(repeating: ["abc ", "mn ", "xyzw ", "k "][i % 4], count: 3 + i * 7 % 9) as NSString).draw(at: CGPoint(x: 12, y: CGFloat(i) * 40 + 9), withAttributes: [.font: UIFont.systemFont(ofSize: 19), .foregroundColor: UIColor.black]) }
+        }
+    }
+    private func shot(_ page: UIImage, _ y: CGFloat, _ h: CGFloat = 700) -> UIImage { UIImage(cgImage: page.cgImage!.cropping(to: CGRect(x: 0, y: y, width: 390, height: h))!) }
+
+    func testTwentyShotsJoinIntoTheWholePage() throws {
+        let p = page(), shots = (0..<20).map { shot(p, CGFloat($0) * 380) }, r = try XCTUnwrap(Stitcher.stitchWithSeams(shots))
+        XCTAssertEqual(r.loose, []); XCTAssertEqual(r.seams.count, 19); XCTAssertEqual(r.image.size.height, 19 * 380 + 700, accuracy: 60)
+        let words = DocEngine.recognize(shot(r.image, r.image.size.height - 700)).map(\.text).joined(separator: " "); XCTAssertTrue(words.contains("Line 19"), words)
+    }
+    func testAMissingPartIsNamedAndTheOrderChosenIsKept() throws {
+        let p = page(), gap = try XCTUnwrap(Stitcher.stitchWithSeams([shot(p, 0), shot(p, 400), shot(p, 2400)], keepOrder: true)); XCTAssertEqual(gap.loose, [2])
+        let mine = try XCTUnwrap(Stitcher.stitchWithSeams([shot(p, 400), shot(p, 0)], keepOrder: true)); XCTAssertEqual(mine.loose, [1], "their order was changed back")
+        XCTAssertEqual(try XCTUnwrap(Stitcher.stitchWithSeams([shot(p, 400), shot(p, 0)])).loose, [], "picked in any order, it still finds the right one")
+    }
+    func testNoLineOfTextIsCutBetweenPages() throws {
+        let cg = try XCTUnwrap(page(60).cgImage), cuts = StitchExtras.cuts(cg, pageHeight: 551); XCTAssertGreaterThan(cuts.count, 4)
+        XCTAssertEqual(cuts.reduce(0) { $0 + $1.height }, CGFloat(cg.height), accuracy: 0.5); XCTAssertTrue(cuts.allSatisfy { $0.height <= 551.5 })
+        for c in cuts.dropLast() { let row = Stitcher.grayscale(UIImage(cgImage: cg.cropping(to: CGRect(x: 0, y: c.maxY - 1, width: 390, height: 2))!), width: 390); XCTAssertGreaterThan(row.px.min() ?? 0, 200, "a line is cut at \(c.maxY)") }
+        XCTAssertEqual(PDFDocument(data: try XCTUnwrap(StitchExtras.pdf(UIImage(cgImage: cg))))?.pageCount, StitchExtras.cuts(cg, pageHeight: (390 * 1.414).rounded()).count)
+    }
+
+    // MARK: Name My Audio
+
+    func testSeveralRecordingsAreSavedUnderTheirNamesAndNoneReplacesAnother() async throws {
+        var out: [URL] = []
+        for (i, name) in ["Plumber quote", "Plumber quote", "Mum: Sunday/lunch"].enumerated() {
+            let src = try file(SampleAssets.tone(seconds: 2), "Recording \(i).wav")
+            switch await AudioNamer.save(src, tags: AudioTags.Tags(title: name, artist: "Ana", album: "Calls", artwork: AudioTags.coverJPEG(from: SampleAssets.photo()))) {
+            case .success(let u): out.append(u)
+            case .failure(let f): XCTFail(f.message)
+            }
+        }
+        XCTAssertEqual(Set(out).count, 3); XCTAssertEqual(out.first?.lastPathComponent, "Ana - Plumber quote.m4a")
+        for (u, name) in zip(out, ["Plumber quote", "Plumber quote", "Mum: Sunday/lunch"]) {
+            let t = await AudioTags.read(u); XCTAssertEqual(t.title, name); XCTAssertEqual(t.artist, "Ana"); XCTAssertNotNil(t.artwork)
+            let secs = await VideoEngine.duration(u); XCTAssertEqual(secs, 2, accuracy: 0.2)
+        }
+    }
+
+    // MARK: Vault
+
+    @MainActor func testTheVaultKeepsWhatWasDeletedForThirtyDaysStillLocked() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("vault-\(UUID().uuidString)", isDirectory: true); try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true); defer { try? FileManager.default.removeItem(at: dir) }
+        let key = SymmetricKey(size: .bits256), v = VaultStore(folder: dir); await v.open(with: key); XCTAssertTrue(v.unlocked)
+        v.addNote(title: "Boiler", text: "Serviced in May"); v.addSecret(title: "Garage", value: "4471#"); let photo = try XCTUnwrap(v.addBlob(Data("picture".utf8), kind: .photo, title: "Passport", ext: "jpg"))
+        v.edit(try XCTUnwrap(v.items.first { $0.kind == .note }).id, title: "Boiler", text: "Serviced in June")
+        v.delete(try XCTUnwrap(v.items.first { $0.id == photo })); XCTAssertEqual(v.items.count, 2); XCTAssertEqual(v.deleted.map(\.title), ["Passport"])
+        for f in try FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil) { let d = try Data(contentsOf: f); XCTAssertNil(d.range(of: Data("picture".utf8))); XCTAssertNil(d.range(of: Data("4471#".utf8))) }
+        // Locked, opened again: still there, and it comes back whole.
+        v.lock(); XCTAssertTrue(v.deleted.isEmpty); let again = VaultStore(folder: dir); await again.open(with: key); XCTAssertEqual(again.items.first { $0.kind == .note }?.text, "Serviced in June")
+        again.restore(try XCTUnwrap(again.deleted.first)); XCTAssertEqual(again.data(for: try XCTUnwrap(again.items.first { $0.id == photo })), Data("picture".utf8))
+        // 31 days after a delete it is shredded.
+        again.delete(try XCTUnwrap(again.items.first { $0.id == photo })); again.lock(); await again.open(with: key, now: Date().addingTimeInterval(31 * 86_400)); XCTAssertTrue(again.deleted.isEmpty); XCTAssertEqual(again.items.count, 2)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: dir.path), ["index.enc"])
+        let wrong = VaultStore(folder: dir); await wrong.open(with: SymmetricKey(size: .bits256)); XCTAssertFalse(wrong.unlocked); XCTAssertNotNil(wrong.errorText)
+    }
+    @MainActor func testASearchNeverGivesASecretAway() {
+        let items = [VaultStore.Item(kind: .note, title: "Boiler", text: "Serviced in May"), VaultStore.Item(kind: .secret, title: "Garage", text: "4471#")]
+        XCTAssertEqual(VaultStore.find("may", in: items).map(\.title), ["Boiler"]); XCTAssertEqual(VaultStore.find("4471", in: items), []); XCTAssertEqual(VaultStore.find("GAR", in: items).map(\.title), ["Garage"]); XCTAssertEqual(VaultStore.find("", in: items).count, 2)
+    }
+}

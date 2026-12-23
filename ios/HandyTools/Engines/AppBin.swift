@@ -5,7 +5,7 @@ import WidgetKit
 /// Tenzy — a saved tool, a voice note, a receipt, a kept result… — is moved here first with its files, kept for 30 days,
 /// and can be put back with one tap from My stuff › Recently deleted. After 30 days it is removed for good.
 ///
-/// The Vault is the one exception: its Delete shreds on purpose, and a copy here would sit outside its lock.
+/// The Vault is the one exception: a copy here would sit outside its lock, so it keeps its own Recently deleted inside.
 enum AppBin {
     static let days = 30
 

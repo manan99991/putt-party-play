@@ -134,7 +134,8 @@ enum VaultCrypto {
         errorText = nil
         do {
             // Face ID / passcode (the system sheet; does not block main). Unlock must be INSTANT.
-            await open(with: try await VaultCrypto.unlockKey())
+            let k = try await VaultCrypto.unlockKey()
+            await open(with: k)
         } catch { errorText = error.localizedDescription; unlocked = false }
     }
 
