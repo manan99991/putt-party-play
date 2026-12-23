@@ -113,7 +113,7 @@ INSTRUMENTATION_STATUS: test=everyMoveMakesALoopingSeeThroughGif
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 40.937
+Time: 56.468
 
 OK (8 tests)
 
