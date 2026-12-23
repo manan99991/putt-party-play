@@ -59,7 +59,7 @@ private val ILLOS = listOf(R.drawable.illo_clipboard, R.drawable.illo_alarm, R.d
 
 /** What the welcome's optional "What do you want help with?" offers, and the Home tab each opens (same as iPhone). */
 enum class WelcomeChoice(val title: String, val homeTab: String) {
-    PHOTOS("Photos and space", "photos"), DOCUMENTS("Documents and PDFs", "pdf"), DAILY("Daily life and health", "day"),
+    PHOTOS("Photos and space", "photos"), DOCUMENTS("Documents and PDFs", "pdf"), DAILY(com.handytools.app.tools.health.HealthTools.dailyLife, "day"),
     CAR("Car and travel", "phone"), CONTACTS("Contacts and phone", "phone"), WORDS("Words and messages", "words"),
     BUSINESS("Running a small business", "business");
     companion object {
@@ -105,7 +105,7 @@ fun OnboardingScreen(startPage: Int = 0, onDone: () -> Unit, onSeePro: () -> Uni
             Text(com.handytools.app.I18n.t("Everyday jobs, done on your phone"), color = MaterialTheme.colorScheme.onBackground, fontSize = 30.sp, lineHeight = 36.sp,
                 fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             Spacer(Modifier.height(HandyTokens.Space8))
-            Text(com.handytools.app.I18n.t("Sign a PDF, shrink a video, find your car, remember your pills. Nothing is uploaded."),
+            Text(com.handytools.app.I18n.t(com.handytools.app.tools.health.HealthTools.welcome),
                 color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyLarge, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             Spacer(Modifier.weight(1f))
             Text(com.handytools.app.I18n.t("What do you want help with? (optional)"), color = MaterialTheme.colorScheme.onBackground, fontWeight = FontWeight.SemiBold,

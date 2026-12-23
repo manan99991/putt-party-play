@@ -43,7 +43,7 @@ object Autoruns {
     /** What an autorun does, in Android's words where Android does it differently (pages are straightened, not
      *  flattened), otherwise the iPhone's. */
     fun line(k: SmartRuns.Kind): String = when (k) {
-        SmartRuns.Kind.PAPER_PDFS -> "Turns the letters, bills and forms you photographed today into clean PDFs you can search — each page cropped and straightened, pages taken together in one file, named from what it says."
+        SmartRuns.Kind.PAPER_PDFS -> "Turns new photos of letters, bills and forms into clean PDFs you can search — each page cropped and straightened, pages taken together in one file, named from what it says."
         else -> k.line
     }
 
@@ -121,21 +121,28 @@ object Autoruns {
                 if (found.isEmpty()) null else HeavyVideos.notice(found)
             }
             SmartRuns.Kind.READY_TO_POST -> ReadyToPost.find(ctx, window).size.let { n ->
-                if (n == 0) null else if (n == 1) I18n.t("1 clip from today can be made ready to post.") else I18n.fmt("%d clips from today can be made ready to post.", n)
+                if (n == 0) null else if (n == 1) I18n.t("1 new clip can be made ready to post.") else I18n.fmt("%d new clips can be made ready to post.", n)
             }
             SmartRuns.Kind.DAY_COLLAGE -> PhotoDays.find(ctx, window).count { !it.screenshot }.let { n ->
-                if (n < 4) null else I18n.fmt("%d photos from today — tap to see the best of them as one collage.", n)
+                if (n < 4) null else I18n.fmt("%d new photos — tap to see the best of them as one collage.", n)
             }
             SmartRuns.Kind.WEEK_FILM -> PhotoDays.find(ctx, weekWindow(now)).count { !it.screenshot }.let { n ->
                 if (n < 8) null else I18n.fmt("%d photos this week — tap to make them into one short film.", n)
             }
-            // Receipts and cards need each photo read, so the quick look only counts today's photos; the reading happens when it's opened.
-            SmartRuns.Kind.RECEIPTS, SmartRuns.Kind.BUSINESS_CARDS, SmartRuns.Kind.PAPER_PDFS -> PhotoDays.find(ctx, window).count { k != SmartRuns.Kind.PAPER_PDFS || !it.screenshot }.let { n ->
-                if (n == 0) null else I18n.fmt("%d photos from today — tap to find the receipts and business cards in them.", n)
+            // Receipts wait until they're added or skipped, however old they are, and that's said once a day at most. What can be read in
+            // a few seconds is read now; the rest when it's opened.
+            SmartRuns.Kind.RECEIPTS -> {
+                val before = ReceiptsWaiting.load(ctx).waiting.size
+                val unread = PaperFinds.gatherReceipts(ctx, now, PaperFinds.Limits(all = 8_000))
+                receiptsNews(ctx, maxOf(before, ReceiptsWaiting.load(ctx).waiting.size), unread, ReceiptsWaiting.day(now))
+            }
+            // Cards need each photo read, so the quick look only counts the new photos; the reading happens when it's opened.
+            SmartRuns.Kind.BUSINESS_CARDS, SmartRuns.Kind.PAPER_PDFS -> PhotoDays.find(ctx, window).count { k != SmartRuns.Kind.PAPER_PDFS || !it.screenshot }.let { n ->
+                if (n == 0) null else I18n.fmt(if (k == SmartRuns.Kind.PAPER_PDFS) "%d new photos — tap to turn any pages of paper into PDFs." else "%d new photos — tap to find the business cards in them.", n)
             }
             SmartRuns.Kind.VOICE_NOTES -> VoiceNotes.memos(ctx, window).size.let { n ->
-                if (n == 0 || !VoiceNotes.canListen(ctx)) null else if (n == 1) I18n.t("1 voice memo from today — tap to have it written up.")
-                else I18n.fmt("%d voice memos from today — tap to have them written up.", n)
+                if (n == 0 || !VoiceNotes.canListen(ctx)) null else if (n == 1) I18n.t("1 new voice memo — tap to have it written up.")
+                else I18n.fmt("%d new voice memos — tap to have them written up.", n)
             }
             // A quick count of old screenshots; the full look (copies, look-alikes) happens when it's opened.
             SmartRuns.Kind.TIDY_PHOTOS -> TidyPhotos.oldScreenshotCount(ctx, now).let { n ->
@@ -157,6 +164,14 @@ object Autoruns {
         if (news != null) notify(ctx, k, news)
     }
 
+    /** What the receipts reminder says, or null for nothing: none waiting and none unread, or already said today. Remembers that it was said. */
+    fun receiptsNews(ctx: Context, waiting: Int, unread: Int, today: String): String? {
+        if (waiting == 0 && unread == 0) return null
+        if (prefs(ctx).getString("receipts.said", null) == today) return null
+        prefs(ctx).edit().putString("receipts.said", today).apply()
+        return if (waiting > 0) ReceiptsWaiting.notice(waiting) else I18n.t("Tap and Tenzy looks for receipts that aren't in your expense sheet yet.")
+    }
+
     /** The week's film looks at the last seven days. */
     fun weekWindow(now: Long): LongRange = (now - 7L * 24 * 3600_000)..now
 
@@ -167,6 +182,9 @@ object Autoruns {
         val from = p.getLong("ready.from." + k.id, 0L); val to = p.getLong("ready.to." + k.id, 0L)
         return if (from in 1 until to) from..to else SmartRuns.openedWindow(lastRun(ctx, k), now)
     }
+
+    /** Nothing left to say: its alert goes. */
+    fun quiet(ctx: Context, k: SmartRuns.Kind) { ctx.getSystemService(NotificationManager::class.java)?.cancel(("autorun." + k.id).hashCode()) }
 
     fun clearReady(ctx: Context, k: SmartRuns.Kind) { prefs(ctx).edit().remove("ready.from." + k.id).remove("ready.to." + k.id).apply() }
 

@@ -1,9 +1,9 @@
 package com.handytools.app.tools.untangle
 
+import com.handytools.app.tools.health.HealthTools
 import com.handytools.app.tools.untangle.DayPlan.Kind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -11,6 +11,7 @@ import java.time.LocalDateTime
 
 /** The iPhone's UntanglePlan tests (EngineTests + UntangleFixedTimeTests), on the Android port. */
 class DayPlanTest {
+    private val care = if (HealthTools.ON) Kind.CARE else null
     private fun at(day: Int, h: Int, m: Int = 0) = LocalDateTime.of(2026, 12, day, h, m)
 
     @Test fun readsTimes() {
@@ -41,15 +42,15 @@ class DayPlanTest {
     @Test fun plansAroundHowYouFeel() {
         val nine = LocalDateTime.of(2026, 11, 18, 9, 0)
         val p = DayPlan.make("Shower, groceries, office work, not feeling well,", start = nine)
-        assertTrue(p.situation.unwell); assertEquals(DayPlan.Energy.LOW, p.energy)
+        assertEquals(HealthTools.ON, p.situation.unwell); assertEquals(DayPlan.Energy.LOW, p.energy)
         val real = p.steps.filter { !it.isRest }
         assertFalse("a feeling isn't a task", real.any { it.title.lowercase().contains("feeling") })
-        assertEquals(listOf(Kind.GET_UP, Kind.CARE, Kind.HYGIENE, Kind.GROCERIES, Kind.WORK), real.map { it.kind })
+        assertEquals(listOfNotNull(Kind.GET_UP, care, Kind.HYGIENE, Kind.GROCERIES, Kind.WORK), real.map { it.kind })
         assertTrue(p.steps.any { it.isRest })
         val g = real.first { it.kind == Kind.GROCERIES }
         assertEquals(30, g.tripMinutes)
-        assertTrue(g.items.any { it.contains("pharmacy") })
-        assertNotNull(p.careNote); assertTrue(p.encouragement.isNotEmpty())
+        assertEquals(HealthTools.ON, g.items.any { it.contains("pharmacy") })
+        assertEquals(HealthTools.ON, p.careNote != null); assertTrue(p.encouragement.isNotEmpty())
         p.steps.zipWithNext().forEach { (a, b) -> assertEquals(a.end, b.start) }
         assertEquals(nine.plusMinutes(p.totalMinutes.toLong()), p.finishAt)
         assertTrue(p.steps.all { it.why.isNotEmpty() && it.feel.isNotEmpty() })
@@ -102,9 +103,9 @@ class DayPlanTest {
 
     @Test fun theScreenTestsDump() {
         val p = DayPlan.make("Shower\ngroceries: milk, eggs, bread\noffice work, not feeling well", start = at(11, 9))
-        assertEquals(listOf(Kind.GET_UP, Kind.CARE, Kind.HYGIENE, Kind.GROCERIES, Kind.WORK), p.steps.filter { !it.isRest }.map { it.kind })
+        assertEquals(listOfNotNull(Kind.GET_UP, care, Kind.HYGIENE, Kind.GROCERIES, Kind.WORK), p.steps.filter { !it.isRest }.map { it.kind })
         assertEquals("Groceries: milk, eggs, bread", p.steps.first { it.kind == Kind.GROCERIES }.title)
         val q = DayPlan.markDone(p, p.steps[0].id, at(11, 9))
-        assertEquals(0.2, q.progress, 0.001)
+        assertEquals(if (HealthTools.ON) 0.2 else 0.25, q.progress, 0.001)
     }
 }

@@ -328,7 +328,7 @@ fun AudioLabScreen() {
                         HSecondaryButton("Right", Modifier.weight(1f)) { playFor(440.0, 1f, 1200) }
                     }
                     HSecondaryButton("Full sweep 40 Hz → 16 kHz (10 s)") { sweep(40.0, 16000.0, 10.0, 0.6f) }
-                    HSecondaryButton("How high can you hear? 8 → 20 kHz") { sweep(8000.0, 20000.0, 12.0, 0.5f) }
+                    if (com.handytools.app.tools.health.HealthTools.ON) HSecondaryButton("How high can you hear? 8 → 20 kHz") { sweep(8000.0, 20000.0, 12.0, 0.5f) }
                     HSecondaryButton("Bass rattle check — 45 Hz") {
                         job?.cancel(); tone.synth.gain = 0.8f; tone.synth.wave = ToneSynth.Wave.SINE; tone.synth.pan = 0f; tone.synth.hz = 45.0; freq = 45.0; tone.start()
                     }
@@ -336,7 +336,7 @@ fun AudioLabScreen() {
                         Text(ToneSynth.label(freq), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                         HPrimaryButton("Stop") { stopAll() }
                     }
-                    Text(t("Left/Right confirms a swapped or dead channel; the sweep exposes buzzes and dropouts. The hearing sweep is a fun check, not a medical test."),
+                    Text(t(if (com.handytools.app.tools.health.HealthTools.ON) "Left/Right confirms a swapped or dead channel; the sweep exposes buzzes and dropouts. The hearing sweep is a fun check, not a medical test." else "Left/Right confirms a swapped or dead channel; the sweep exposes buzzes and dropouts."),
                         fontSize = 12.sp, color = Handy.palette.textSecondary)
                 }
                 else -> {

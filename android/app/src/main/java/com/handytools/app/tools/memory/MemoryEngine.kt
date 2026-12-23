@@ -92,11 +92,14 @@ object MemoryEngine {
                 val image = if (r.video) frame?.let { InputImage.fromBitmap(it, 0) }
                             else runCatching { InputImage.fromFilePath(ctx, uri) }.getOrNull()
                 if (image == null) { frame?.recycle(); onProgress((i + 1).toFloat() / total); continue }  // unreadable — retried later
-                val text = runCatching { ocr.process(image).await().text }.getOrNull() ?: ""
-                val labels = runCatching { labeler.process(image).await() }.getOrNull()
+                // One that isn't read in ten seconds is passed over and tried again next time; nothing waits behind it.
+                var late = false
+                val text = kotlinx.coroutines.withTimeoutOrNull(10_000) { runCatching { ocr.process(image).await().text }.getOrDefault("") } ?: "".also { late = true }
+                if (late) { onProgress((i + 1).toFloat() / total); continue }
+                val labels = kotlinx.coroutines.withTimeoutOrNull(10_000) { runCatching { labeler.process(image).await() }.getOrDefault(emptyList()) }.also { late = it == null }
                     ?.filter { it.confidence >= 0.5f }?.sortedByDescending { it.confidence }?.take(6)?.map { MemLabel(it.text, it.confidence) } ?: emptyList()
                 merged[key(r.video, r.id)] = MemEntry(r.id, r.date, text, labels, r.video)
-                frame?.recycle()
+                if (!late) frame?.recycle()
                 if (i % 12 == 11) saveCache(ctx, merged.values.sortedByDescending { it.date })   // persist so we never lose work
                 onProgress((i + 1).toFloat() / total)
             }

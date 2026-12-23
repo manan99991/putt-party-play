@@ -1,5 +1,6 @@
 package com.handytools.app.tools.meds
 
+import com.handytools.app.tools.TimeOfDay
 import java.util.Calendar
 import java.util.UUID
 
@@ -9,13 +10,6 @@ import java.util.UUID
  * optional end date and follow-up, and an optional pill count with a refill alert. Pure, so it's JVM-tested with the
  * same cases as the iPhone. A reminder tool, not medical advice: it never suggests a dose.
  */
-data class TimeOfDay(val hour: Int, val minute: Int) : Comparable<TimeOfDay> {
-    override fun compareTo(other: TimeOfDay) = compareValuesBy(this, other, { it.hour }, { it.minute })
-    fun label(is24: Boolean): String =
-        if (is24) "%02d:%02d".format(hour, minute)
-        else "%d:%02d %s".format(if (hour % 12 == 0) 12 else hour % 12, minute, if (hour < 12) "AM" else "PM")
-}
-
 enum class Pattern(val key: String) { DAILY("daily"), WEEKDAYS("weekdays"), EVERY_HOURS("everyHours");
     companion object { fun of(k: String) = values().firstOrNull { it.key == k } ?: DAILY }
 }

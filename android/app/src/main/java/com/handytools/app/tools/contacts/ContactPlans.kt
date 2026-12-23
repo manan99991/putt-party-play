@@ -139,7 +139,9 @@ object ContactPlans {
     /** A new group in the account most of [people] are saved in. Its id, or null if that account won't take groups. */
     fun makeGroup(ctx: Context, name: String, people: List<Person>): String? = runCatching {
         val accounts = people.flatMap { raws(ctx, it.id) }.map { it.second to it.third }
-        val (type, acct) = accounts.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key ?: (null to null)
+        // Not `groupingBy{}.eachCount()`: the compiler's helper can't read the class that makes ("Couldn't load KotlinClass"), starts
+        // over without itself, and can then run out of memory (see PriceDeal, the same thing).
+        val (type, acct) = accounts.groupBy { it }.maxByOrNull { it.value.size }?.key ?: (null to null)
         val v = ContentValues().apply {
             put(ContactsContract.Groups.TITLE, name.trim()); put(ContactsContract.Groups.GROUP_VISIBLE, 1)
             put(ContactsContract.Groups.ACCOUNT_TYPE, type); put(ContactsContract.Groups.ACCOUNT_NAME, acct)

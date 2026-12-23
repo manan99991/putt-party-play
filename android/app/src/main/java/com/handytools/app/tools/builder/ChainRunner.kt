@@ -268,7 +268,7 @@ object ChainRunner {
                 }
                 b == Block.EXPENSE_ROW && input is Payload.Words -> {
                     val r = CaptureClassifier.classify(input.text)
-                    if (r.total.isBlank() && r.items.isEmpty()) none() else Outcome.Done(Payload.Words(TextTidy.expenseRow(r.purchaseMs, r.merchant, r.total)))
+                    if (r.total.isBlank() && r.items.isEmpty()) none() else Outcome.Done(Payload.Words(TextTidy.expenseRow(r.purchaseMs, r.merchant, r.total, r.tax)))
                 }
                 b == Block.ADD_TO_LIST && input is Payload.Words -> {
                     // Every run adds to the same sheet (one per month by default) and hands back the whole sheet.

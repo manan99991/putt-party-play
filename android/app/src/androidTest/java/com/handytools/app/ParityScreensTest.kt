@@ -52,14 +52,15 @@ class ParityScreensTest {
         val p = UntangleSession.plan!!
         // The feeling shaped the plan: a gentle start and care first, the trip out before work, rests built in.
         val real = p.steps.filter { !it.isRest }
-        assertEquals(listOf(DayPlan.Kind.GET_UP, DayPlan.Kind.CARE, DayPlan.Kind.HYGIENE, DayPlan.Kind.GROCERIES, DayPlan.Kind.WORK), real.map { it.kind })
+        val health = com.handytools.app.tools.health.HealthTools.ON
+        assertEquals(listOfNotNull(DayPlan.Kind.GET_UP, if (health) DayPlan.Kind.CARE else null, DayPlan.Kind.HYGIENE, DayPlan.Kind.GROCERIES, DayPlan.Kind.WORK), real.map { it.kind })
         // On the page: one card per step, the finish time, the care note and the shopping list.
         assertEquals(p.steps.size, rule.onAllNodesWithTag("untangle-step").fetchSemanticsNodes().size)
         val doneBy = rule.onNodeWithTag("untangle-doneby").fetchSemanticsNode().config[SemanticsProperties.Text].joinToString { it.text }
         assertTrue(doneBy, doneBy.startsWith("Done by"))
         rule.onNodeWithText("Two-minute start").performScrollTo().assertIsDisplayed()
-        rule.onNodeWithText("Rest, water and something light to eat").performScrollTo().assertIsDisplayed()
-        rule.onAllNodesWithText("Not a diagnosis", substring = true).fetchSemanticsNodes().let { assertEquals(1, it.size) }
+        if (health) rule.onNodeWithText("Rest, water and something light to eat").performScrollTo().assertIsDisplayed()
+        rule.onAllNodesWithText("Not a diagnosis", substring = true).fetchSemanticsNodes().let { assertEquals("care advice only with the health tools", if (health) 1 else 0, it.size) }
         rule.onNodeWithText("0%").assertExists()
 
         // Done on the step that's on now: progress moves and everything after starts sooner.
@@ -69,7 +70,7 @@ class ParityScreensTest {
         val q = UntangleSession.plan!!
         assertEquals(DayPlan.Status.DONE, q.steps.first().status)
         assertTrue("finish moved: $finishBefore → ${q.finishAt}", !q.finishAt.isAfter(finishBefore))
-        rule.onNodeWithText("20%").assertExists()
+        rule.onNodeWithText(if (health) "20%" else "25%").assertExists()
 
         // The groceries step opened shows its list.
         rule.onNodeWithText("Groceries: milk, eggs, bread").performScrollTo().performClick()

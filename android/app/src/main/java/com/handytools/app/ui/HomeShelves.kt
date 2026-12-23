@@ -1,6 +1,7 @@
 package com.handytools.app.ui
 
 import android.content.Context
+import com.handytools.app.tools.health.HealthTools
 
 /**
  * Home's tabs, the same design as the iPhone (Manan, 23 Nov: "make sure nothing is missing from the home page"; UX
@@ -26,7 +27,7 @@ object HomeShelves {
 
     /** Android's tabs. Same ids and words as the iPhone where the tools match; Android has its own mix of tools,
      *  so Photos and video share a tab and Files holds the file tools. */
-    val all: List<Shelf> = listOf(
+    val all: List<Shelf> = HealthTools.shelves(listOf(
         Shelf("camera", "Camera", "Point your camera at something",
             listOf("fixit", "parksign", "docs", "identify", "procam", "measure", "codes", "menu", "cards", "scancsv", "colorvision", "instruments")),
         Shelf("photos", "Photos", "Fix, cut out, hide and have fun with your photos",
@@ -37,22 +38,22 @@ object HomeShelves {
         // 14 Dec: the iPhone's Documents tab (Sign, Black out, Fill, Mark up, Searchable); Join screenshots moved to Photos, as there.
         Shelf("pdf", "Documents", "Sign, black out, fill, organize, lock and open files",
             listOf("pdfsign", "pdfredact", "pdfform", "pdfannotate", "pdfpages", "pdfconvert", "pdfprotect", "pdfsearchable", "zipmaker", "fileviewer", "converter", "share")),
-        Shelf("audio", "Audio", "Edit recordings, ringtones, voices, sounds to sleep to",
-            listOf("audioedit", "ringtone", "audiomix", "audioclean", "audiocompress", "audioconvert", "audiotags", "soundboard", "voice", "rest", "hearing", "audiolab")),
-        Shelf("words", "Words", "Translate, read aloud, check, plan and keep a diary",
-            listOf("textstudio", "terms", "translate", "lens", "seeread", "safety", "texttools", "thinking", "untangle", "planner", "daydiary", "meetingnotes")),
+        Shelf("audio", "Audio", "Edit recordings, ringtones, voices and sounds",
+            listOf("audioedit", "ringtone", "audiomix", "audioclean", "audiocompress", "audioconvert", "audiotags", "soundboard", "voice", "hearing", "audiolab")),
+        Shelf("words", "Words", "Translate, read aloud, check and plan",
+            listOf("textstudio", "terms", "translate", "lens", "seeread", "safety", "texttools", "thinking", "untangle", "planner", "meetingnotes")),
         // No Alarm tile: that tool was cut on 2 Nov (Google reserves exact alarms for alarm apps), so its screen
         // can't ring. Timers runs only while open, so it isn't offered either.
         // 29 Nov: the car moved here from Phone so Phone fits Shrink Videos and Shrink Photos on one screen (9 a tab).
         // 14 Dec: Price Watch joins (as on the iPhone); Find a photo moved to Photos, where the iPhone has it.
-        Shelf("day", "Everyday", "Medicines, your morning, bills, receipts, prices and your car",
-            listOf("inventory", "subfinder", "billsplit", "medreminder", "brief", "sorted", "receipts", "pricecheck", "pricewatch", "wallet", "parked", "gpsdash")),
+        Shelf("day", "Everyday", "Your morning, bills, receipts, prices and your car",
+            listOf("inventory", "subfinder", "billsplit", "brief", "sorted", "receipts", "pricecheck", "pricewatch", "wallet", "parked", "gpsdash")),
         Shelf("phone", "Phone", "Contacts, find your phone, space, shrinking, network and light",
             listOf("contacts", "accident", "findphone", "cleanup", "reclaim", "shrinkvideos", "storage", "myphone", "network", "flashlight", "quick", "vault")),
-    )
+    ))
 
     /** What each tile says: the job, in the words people search with. Matches the iPhone's names where it can. */
-    val jobNames: Map<String, String> = mapOf(
+    val jobNames: Map<String, String> = HealthTools.jobNames + mapOf(
         "docs" to "Scan a document", "identify" to "What is this?", "procam" to "Take better photos", "measure" to "Measure a room",
         "codes" to "Scan a QR code", "scancsv" to "Copy a table", "colorvision" to "Tell colors apart",
         "media" to "Shrink or cut out", "sticker" to "Make a sticker", "menu" to "Read a menu", "contacts" to "Contacts and backup", "cards" to "Save a business card", "scrubber" to "Hide faces and location", "stitch" to "Join screenshots",
@@ -61,15 +62,15 @@ object HomeShelves {
         "pdfprotect" to "Lock a PDF", "pdfsign" to "Sign a PDF", "pdfredact" to "Black out text", "pdfform" to "Fill in a form",
         "pdfannotate" to "Mark up a PDF", "pdfsearchable" to "Make a PDF searchable",
         "fitit" to "Fit under a size limit", "vault" to "Hide private photos", "scenes" to "Put me in a scene",
-        "daydiary" to "Mood diary", "pricewatch" to "Watch a price", "zipmaker" to "Zip files together", "converter" to "Change a file's format", "share" to "Send files nearby",
-        "voice" to "Record and transcribe", "rest" to "Sleep sounds", "hearing" to "Hear better", "audiolab" to "Tune or test speakers",
+        "pricewatch" to "Watch a price", "zipmaker" to "Zip files together", "converter" to "Change a file's format", "share" to "Send files nearby",
+        "voice" to "Record and transcribe", "hearing" to "Make sound louder", "audiolab" to "Tune or test speakers",
         "audioedit" to "Trim a recording", "ringtone" to "Make a ringtone", "audiomix" to "Join or speed up",
         "audioclean" to "Clean up a recording", "audiocompress" to "Shrink a recording", "audioconvert" to "Change audio format",
         "audiotags" to "Name a recording", "soundboard" to "Change your voice", "meetingnotes" to "Notes from a meeting",
         "audiostudio" to "Edit a recording", "speechnotes" to "Notes from speech",
         "seeread" to "See, read or magnify", "translate" to "Translate anything", "lens" to "Read it aloud", "safety" to "Is this a scam?",
         "texttools" to "Change case and count", "textstudio" to "Fix or rewrite text", "planner" to "Photo to checklist", "thinking" to "Think it through", "untangle" to "Plan my day",
-        "medreminder" to "Medicine reminders", "brief" to "Morning summary", "sorted" to "Track a bill", "receipts" to "Keep receipts", "pricecheck" to "Compare prices",
+        "brief" to "Morning summary", "sorted" to "Track a bill", "receipts" to "Keep receipts", "pricecheck" to "Compare prices",
         "wallet" to "Keep my cards",
         "cleanup" to "Free up space", "reclaim" to "Free up gigabytes", "shrinkvideos" to "Shrink big videos", "shrinkphotos" to "Shrink big photos", "storage" to "See what's using space", "myphone" to "About my phone",
         "network" to "Test my internet", "instruments" to "Level and compass", "flashlight" to "Flashlight and SOS",
@@ -106,10 +107,9 @@ object HomeShelves {
     /** "Try something new" (Manan, 12 Dec: no greeting — show a tool they haven't used that would help them): helpful
      *  everyday tools, best first, with the one line that says why. Most loved ones aren't repeated here. */
     data class Suggest(val route: String, val title: String, val why: String, val art: String)
-    val tryNext = listOf(
-        Suggest("rest", "Sleep sounds", "Rain, waves or fan noise to fall asleep to", "rest"),
+    val tryNext: List<Suggest> = HealthTools.tryNext + listOf(
         Suggest("subfinder", "Find your subscriptions", "What you pay for each month, and how to cancel", "fy_bill"),
-        Suggest("brief", "Morning summary", "Your day in one note: doses, bills, birthdays", "brief"),
+        Suggest("brief", "Morning summary", "Your day in one note: birthdays, bills, your car", "brief"),
         Suggest("scrubber", "Hide faces and location", "Before you post a photo anywhere", "scrub"),
         Suggest("docs", "Scan a document", "Paper to a clean, searchable PDF", "scan"),
         Suggest("translate", "Translate anything", "Point at a sign or menu, read it in yours", "translate"),
@@ -117,12 +117,12 @@ object HomeShelves {
         Suggest("meme", "Make a meme", "Funny lines written for your photo", "meme"),
         Suggest("terms", "Explain the fine print", "What an email or contract really means", "textstudio"),
         Suggest("inventory", "List what you own", "A photo list for insurance, room by room", "warranty"),
-    )
+    ).map { HealthTools.worded(it) }
 
     /** The suggestion for today: one they haven't used, changing day by day so it never nags with the same one. */
-    val onHome = setOf("medreminder", "parked", "gpsdash")
+    val onHome = setOf("parked", "gpsdash", if (HealthTools.ON) "medreminder" else "untangle")
     fun suggestion(used: Set<String>, day: Int): Suggest? {
-        // Never one Home already shows: Most loved, or the car and medicines in Today for you.
+        // Never one Home already shows: Most loved, or what Today for you holds.
         val fresh = tryNext.filter { it.route !in used && it.route !in onHome && mostLoved.none { m -> m.route == it.route } }
         return if (fresh.isEmpty()) null else fresh[Math.floorMod(day, fresh.size)]
     }

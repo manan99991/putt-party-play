@@ -56,7 +56,7 @@ val PARITY_TOOLS = listOf(
         tint = Color(0xFF22C55E), vicon = Icons.Outlined.EventNote),
     HTool("audiolab", "Audio Lab", "Tune an instrument, test speakers", 0, 0,
         listOf("tuner", "guitar", "guitar tuner", "pitch", "tone", "frequency", "generator", "tone generator", "speaker", "speaker test", "earbuds",
-            "left right", "water", "eject water", "water in speaker", "hearing test", "bass", "ukulele", "violin", "hz"),
+            "left right", "water", "eject water", "water in speaker", "bass", "ukulele", "violin", "hz"),
         about = "Tune an instrument, generate any tone, test your speakers and earbuds, or shake water out of them.",
         tint = Color(0xFF8B5CF6), vicon = Icons.Outlined.GraphicEq),
     HTool("seeread", "See & Read", "Magnify and read small print aloud", 0, 0,

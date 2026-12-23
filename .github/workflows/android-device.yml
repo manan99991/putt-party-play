@@ -9,6 +9,9 @@ on:
       classes:
         description: "Test classes to run (comma-separated, without the package), 'upgrade' for the update check, or empty for the usual set"
         default: ""
+      health:
+        description: "'false' builds without Medicine Reminders, Mood Diary and Sleep Sounds (for NoHealthOnDeviceTest)"
+        default: "true"
   push:
     branches: [handytools]
     paths:
@@ -33,7 +36,7 @@ jobs:
   upgrade:
     if: ${{ github.event.inputs.classes == 'upgrade' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -41,6 +44,8 @@ jobs:
           - { code: 82, sha: 74eb7523 }     # 1.0.2, the closed test
           - { code: 280, sha: 3ad3d1dd }     # 1.0.14, the production release
           - { code: 398, sha: 23b663f8 }     # 1.0.19, internal testing
+          # 1.0.19, then a build without the health tools (which says reminders have stopped), then this one: they must be back.
+          - { code: 398, sha: 23b663f8, via: without }
     steps:
       - uses: actions/checkout@v4
         with: { path: new, fetch-depth: 0, filter: "blob:none" }
@@ -66,6 +71,10 @@ jobs:
           }
           G
           (cd old/android && VERSION_CODE=${{ matrix.code }} gradle --no-daemon assembleDebug assembleDebugAndroidTest -PinternalUnlock=false --warning-mode none)
+          if [ "${{ matrix.via }}" = without ]; then
+            (cd new/android && VERSION_CODE=9000 gradle --no-daemon assembleDebug -PinternalUnlock=false -PhealthTools=false --warning-mode none)
+            cp new/android/app/build/outputs/apk/debug/app-debug.apk without.apk
+          fi
           (cd new/android && VERSION_CODE=$((10000 + ${{ github.run_number }})) gradle --no-daemon assembleDebug assembleDebugAndroidTest -PinternalUnlock=false --warning-mode none)
       - name: Enable KVM
         run: |
@@ -87,9 +96,22 @@ jobs:
           C=com.handytools.app.SeedOldVersion; [ "${{ matrix.code }}" -ge 280 ] && C=$C,com.handytools.app.SeedLaterVersion
           adb shell am instrument -w -e class $C com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner | tee seed.log
           grep -q "^OK (" seed.log
+          old() { adb shell dumpsys alarm | sed '/Past-due non-wakeup/,$d' | grep -E "^ *tag=.*(MedReceiver|DiaryReceiver|BedtimeReceiver|com\.tenzy\.(med|diary|rest)\.)" | sort | uniq -c || true; }
+          titles() { adb shell dumpsys notification --noredact | grep -A25 "NotificationRecord.*com.tenzy.toolkit" | grep -E "android.title" || true; }
+          # Android runs the "just updated" step when it gets round to it, so what should follow is waited for, up to two minutes.
+          wait_for() { for i in $(seq 1 60); do "$@" && return 0; sleep 2; done; echo "::error::never happened: $*"; return 1; }
+          none_left() { [ -z "$(old)" ]; }; some_set() { [ -n "$(old)" ]; }; told() { titles | grep -q "Medicine reminders have stopped"; }; untold() { ! told; }
+          echo "medicine, diary and bedtime alarms before the update:"; old | tee before.log
+          if [ "${{ matrix.via }}" = without ]; then
+            adb install -r -g without.apk
+            wait_for none_left; wait_for told; echo "the build without them: alarms gone, and it said so"; titles
+          fi
           adb shell dumpsys package com.tenzy.toolkit | grep -m1 versionCode
           adb install -r -g new/$O/debug/app-debug.apk; adb install -r -g new/$O/androidTest/debug/app-debug-androidTest.apk
           adb shell dumpsys package com.tenzy.toolkit | grep -m1 versionCode
+          if [ "${{ matrix.code }}" -ge 280 ]; then
+            wait_for some_set; wait_for untold; echo "after it (as many as before):"; old | tee after.log; diff before.log after.log
+          else sleep 20; none_left; untold; fi
           adb logcat -c
           adb shell am instrument -w -e from ${{ matrix.code }} -e class com.handytools.app.UpgradeOnDeviceTest com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner | tee up.log
           adb logcat -d -v brief | grep -E "NEWWORK|AndroidRuntime" | head -30 || true
@@ -116,7 +138,7 @@ jobs:
 
       - name: Build the app and its on-device tests
         working-directory: android
-        run: gradle --no-daemon assembleDebug assembleDebugAndroidTest -PinternalUnlock=true --warning-mode none
+        run: gradle --no-daemon assembleDebug assembleDebugAndroidTest -PinternalUnlock=true -PhealthTools=${{ github.event.inputs.health || 'true' }} --warning-mode none
 
       - name: Enable KVM
         run: |

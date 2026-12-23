@@ -12,7 +12,7 @@ import com.handytools.app.R
 /** Per-theme home CARD art for a route, or 0 if none (caller falls back to cardRes/gradient). */
 @Composable fun themedCardRes(route: String): Int = themedCard(route, activeThemeKey())
 
-fun themedIcon(route: String, themeKey: String): Int = when("${route}_$themeKey") {
+fun themedIcon(route: String, themeKey: String): Int = com.handytools.app.tools.health.HealthTools.themedIcon(route, themeKey) ?: when("${route}_$themeKey") {
         "cleanup_daylight" -> R.drawable.ic_cleanup_daylight
         "cleanup_midnight" -> R.drawable.ic_cleanup_midnight
         "cleanup_mono" -> R.drawable.ic_cleanup_mono
@@ -128,11 +128,6 @@ fun themedIcon(route: String, themeKey: String): Int = when("${route}_$themeKey"
         "receipts_mono" -> R.drawable.ic_receipts_mono
         "receipts_neopop" -> R.drawable.ic_receipts_neopop
         "receipts_warmpaper" -> R.drawable.ic_receipts_warmpaper
-        "rest_daylight" -> R.drawable.ic_rest_daylight
-        "rest_midnight" -> R.drawable.ic_rest_midnight
-        "rest_mono" -> R.drawable.ic_rest_mono
-        "rest_neopop" -> R.drawable.ic_rest_neopop
-        "rest_warmpaper" -> R.drawable.ic_rest_warmpaper
         "safety_daylight" -> R.drawable.ic_safety_daylight
         "safety_midnight" -> R.drawable.ic_safety_midnight
         "safety_mono" -> R.drawable.ic_safety_mono

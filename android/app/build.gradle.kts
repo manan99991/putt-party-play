@@ -5,6 +5,9 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+// Set in gradle.properties, so every build (CI, the upload, a developer's own) gets the same; -PhealthTools=false builds without them.
+val healthTools = project.property("healthTools").toString().also { require(it == "true" || it == "false") { "healthTools is true or false" } } == "true"
+
 android {
     namespace = "com.handytools.app"
     compileSdk = 36
@@ -18,13 +21,16 @@ android {
         // Auto-incrementing versionCode from the CI run number so every uploaded bundle is unique
         // and strictly increasing (Play rejects reused codes; a stale code leaves old bundles active).
         versionCode = (System.getenv("VERSION_CODE")?.toIntOrNull() ?: 3)
-        versionName = "1.0.22"
+        versionName = "1.0.23"
 
         // INTERNAL TESTING ONLY: -PinternalUnlock=true makes every install behave as Tenzy Pro —
         // no ads, no quotas, no paywall — so testers exercise every tool at full. Defaults to
         // false; CI sets it for the internal track. MUST be false for any production release
         // (a Pro-unlock backdoor in production is a store-rejection risk).
         buildConfigField("boolean", "INTERNAL_UNLOCK", (project.findProperty("internalUnlock")?.toString() ?: "false"))
+        // Medicine Reminders, Mood Diary and Sleep Sounds. Google takes health features only from an organization account (ours
+        // is one since December 2026). Off means not compiled in (see sourceSets below); qa/health_check.py proves either way.
+        buildConfigField("boolean", "HEALTH_TOOLS", "$healthTools")
     }
 
     // Upload key. CI decodes ANDROID_KEYSTORE_B64 into android/upload.jks; locally, put your
@@ -43,7 +49,17 @@ android {
         }
     }
     // The Video Studio's face models (repo models/face, Apache 2.0) ship as assets under face/, uncompressed so LiteRT can map them.
-    sourceSets { getByName("main") { assets.srcDirs("src/main/assets", "../../models") } }
+    sourceSets {
+        getByName("main") { assets.srcDirs("src/main/assets", "../../models") }
+        // The health tools' code, pictures, words, receivers and tests are in the build only when the flag is on.
+        val set = if (healthTools) "health" else "nohealth"
+        getByName("main").java.srcDirs("src/$set/java")
+        if (healthTools) {
+            getByName("main").res.srcDirs("src/health/res"); getByName("main").assets.srcDirs("src/health/assets")
+            listOf("debug", "release").forEach { getByName(it).manifest.srcFile("src/health/AndroidManifest.xml") }
+        }
+        getByName("test").java.srcDirs("src/${set}Test/java"); getByName("androidTest").java.srcDirs("src/${set}AndroidTest/java")
+    }
     androidResources { noCompress += "tflite" }
 
     buildTypes {
@@ -73,6 +89,7 @@ dependencies {
     // runtime, not MediaPipe Tasks or Play-services TFLite, so nothing is reported anywhere.
     implementation("com.google.ai.edge.litert:litert:1.0.1")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")          // the real one, so a saved file can be read back in a plain test
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("junit:junit:4.13.2")

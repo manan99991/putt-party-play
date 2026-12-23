@@ -138,7 +138,7 @@ class MainActivity : ComponentActivity() {
         intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
         importTool(intent)
         if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
-        val routeExtra = intent.getStringExtra("route")
+        val routeExtra = landing(intent.getStringExtra("route"))
         // Pro-preview unlock exists ONLY for the CI screenshot capture and is compiled out of
         // release builds, so a crafted intent can never grant entitlement on a shipped app.
         if (routeExtra == "homepro" && com.handytools.app.BuildConfig.DEBUG) HandyApp.instance.billing.setPreviewPremium(true)
@@ -270,7 +270,6 @@ class MainActivity : ComponentActivity() {
                     composable("network") { com.handytools.app.tools.power.NetworkToolScreen() }
                     composable("identify") { com.handytools.app.tools.power.IdentifyToolScreen() }
                     composable("gpsdash") { com.handytools.app.tools.power.GpsDashboardToolScreen() }
-                    composable("rest") { com.handytools.app.tools.power.RestToolScreen() }
                     composable("pricecheck") { com.handytools.app.tools.power.PriceCheckToolScreen() }
                     composable("stitch") { com.handytools.app.tools.power.StitchToolScreen() }
                     composable("colorvision") { com.handytools.app.tools.power.ColorVisionToolScreen() }
@@ -305,7 +304,6 @@ class MainActivity : ComponentActivity() {
                     composable("audiostudio") { com.handytools.app.tools.audio.AudioHubScreen("audiostudio") { openTool(it) } }
                     composable("speechnotes") { com.handytools.app.tools.audio.AudioHubScreen("speechnotes") { openTool(it) } }
                     composable("wallet") { WalletScreen() }
-                    composable("medreminder") { com.handytools.app.tools.meds.MedRemindersScreen() }
                     composable("pdfpages") { com.handytools.app.tools.pdf.PdfPagesScreen() }
                     composable("pdfconvert") { com.handytools.app.tools.pdf.PdfConvertScreen() }
                     composable("pdfprotect") { com.handytools.app.tools.pdf.PdfProtectScreen() }
@@ -319,8 +317,8 @@ class MainActivity : ComponentActivity() {
                     composable("fitit") { com.handytools.app.tools.fitit.FitItScreen() }
                     composable("vault") { com.handytools.app.tools.vault.VaultScreen() }
                     composable("scenes") { com.handytools.app.tools.scenes.ScenesScreen() }
-                    composable("daydiary") { com.handytools.app.tools.diary.DayDiaryScreen() }
-                    composable("daydiary-month") { com.handytools.app.tools.diary.MonthlyReviewScreen { if (!nav.popBackStack()) nav.navigate("home") } }
+                    with(com.handytools.app.tools.health.HealthTools) { routes { if (!nav.popBackStack()) nav.navigate("home") } }   // none in a build without them
+                    composable("oldmedicines") { UnderClock { com.handytools.app.tools.notice.OldMedicinesScreen() } }
                     composable("pricewatch") { com.handytools.app.tools.pricewatch.PriceWatchScreen() }
                     composable("mileage") { com.handytools.app.tools.business.MileageScreen() }
                     composable("pricelist") { com.handytools.app.tools.business.PriceListScreen() }
@@ -367,6 +365,8 @@ class MainActivity : ComponentActivity() {
                             onOpenInstead = { nav.navigate(if (sharedUrl != null) "shortcut" else "home") })
                     } }
                 }
+                // Someone who had medicines saved is told once, before anything else, that the reminders have stopped.
+                com.handytools.app.tools.notice.OldMedicinesNotice { nav.navigate("oldmedicines") { launchSingleTop = true } }
                 // A video or other long job that finished while they were on another page.
                 androidx.compose.foundation.layout.Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.BottomCenter) {
                     com.handytools.app.tools.ReadyLine { r -> nav.navigate(r) { launchSingleTop = true } }
@@ -420,7 +420,7 @@ class MainActivity : ComponentActivity() {
         intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
         importTool(intent)
         if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
-        val routeExtra = intent.getStringExtra("route")
+        val routeExtra = landing(intent.getStringExtra("route"))
         if (routeExtra == "homepro" && com.handytools.app.BuildConfig.DEBUG) HandyApp.instance.billing.setPreviewPremium(true)
         val arrived = com.handytools.app.tools.power.FileArrivals.from(intent)
         if (arrived.isNotEmpty()) com.handytools.app.tools.power.FileArrivals.give(arrived, intent.type)
@@ -472,5 +472,12 @@ class MainActivity : ComponentActivity() {
 internal fun UnderClock(content: @androidx.compose.runtime.Composable () -> Unit) =
     androidx.compose.foundation.layout.Box(Modifier.statusBarsPadding().navigationBarsPadding().imePadding()) { content() }
 
+/** An alert or icon left by an earlier version, for a page this one doesn't have: the medicine ones open the notice and the saved list. */
+private fun MainActivity.landing(route: String?): String? =
+    (if (!com.handytools.app.tools.health.HealthTools.ON && route == com.handytools.app.tools.notice.OldMedicines.OLD_ROUTE && com.handytools.app.tools.notice.OldMedicines.saved(this)) "oldmedicines"
+     else if (com.handytools.app.tools.health.HealthTools.ON && route == "oldmedicines") com.handytools.app.tools.notice.OldMedicines.OLD_ROUTE      // a notice left by a build without them
+     else route)
+        .also { if (it == "oldmedicines") com.handytools.app.tools.notice.OldMedicines.read(this) }      // that page is the notice
+
 /** Pages earlier versions had. Google keeps what they needed (exact alarms, drawing over apps, reading notifications) for other kinds of app. */
-private val GONE = setOf("clipboard", "screenshot", "alarm", "ocr", "notifs", "timer", "ring")
+private val GONE = setOf("clipboard", "screenshot", "alarm", "ocr", "notifs", "timer", "ring") + com.handytools.app.tools.health.HealthTools.gone

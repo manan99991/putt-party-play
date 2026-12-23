@@ -58,11 +58,12 @@ import com.handytools.app.ui.SectionLabel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.handytools.app.tools.health.HealthTools
 import java.io.File
 import java.io.FileOutputStream
 
 private val TYPES = listOf("Red (protan)", "Green (deutan)", "Blue (tritan)")
-private val MODES = listOf("See clearer", "Simulate", "Sample a colour", "Which type?")
+private val MODES = listOfNotNull("See clearer", "Simulate", "Sample a colour", if (HealthTools.ON) "Which type?" else null)
 
 /**
  * Color Vision — the twin of the iPhone's tool, in four jobs: See clearer (daltonise a photo so confusable
@@ -140,7 +141,7 @@ fun ColorVisionToolScreen() {
             0 -> PhotoJob(ctx, src, if (showOriginal) src else (corrected ?: src), working,
                 pick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
                 Spacer(Modifier.height(6.dp)); Text(I18n.t(if (showOriginal) "Showing: original" else "Showing: corrected"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                Spacer(Modifier.height(10.dp)); SectionLabel(I18n.t("Colour-blindness type"))
+                Spacer(Modifier.height(10.dp)); SectionLabel(I18n.t(if (HealthTools.ON) "Colour-blindness type" else "Colours that look alike"))
                 ChipRow { TYPES.forEachIndexed { i, t -> HChip(I18n.t(t), type == i) { type = i; recomputeCorrected(); recomputeSimulated() } } }
                 Spacer(Modifier.height(10.dp))
                 HSecondaryButton(I18n.t(if (showOriginal) "Show corrected" else "Compare with original"), Modifier.fillMaxWidth()) { showOriginal = !showOriginal }
@@ -149,7 +150,7 @@ fun ColorVisionToolScreen() {
             1 -> PhotoJob(ctx, src, simulated ?: src, working,
                 pick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
                 Spacer(Modifier.height(6.dp)); Text("${I18n.t("How")} ${I18n.t(TYPES[type])} ${I18n.t("sees it")}", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                Spacer(Modifier.height(10.dp)); SectionLabel(I18n.t("Colour-blindness type"))
+                Spacer(Modifier.height(10.dp)); SectionLabel(I18n.t(if (HealthTools.ON) "Colour-blindness type" else "Colours that look alike"))
                 ChipRow { TYPES.forEachIndexed { i, t -> HChip(I18n.t(t), type == i) { type = i; recomputeSimulated() } } }
                 if (simulated != null) { Spacer(Modifier.height(8.dp)); HPrimaryButton(I18n.t("Save & share"), Modifier.fillMaxWidth()) { save(simulated) } }
             }
@@ -157,12 +158,12 @@ fun ColorVisionToolScreen() {
                 pick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                 onSample = { c -> samples = (samples + c).takeLast(2) },
                 clear = { samples = emptyList() })
-            else -> CheckJob(rounds, roundIdx, checkLine, checkType,
+            else -> if (HealthTools.ON) CheckJob(rounds, roundIdx, checkLine, checkType,
                 start = { startCheck() }, pick = { pickTile(it) },
                 useType = { d -> type = d.ordinal; mode = 0; if (src != null) recomputeCorrected() })
         }
 
-        NoteText(I18n.t("All on your phone. Daltonisation and the simulation help you tell colours apart or see how others see them; the check is a helper, not a medical test."))
+        NoteText(I18n.t(if (HealthTools.ON) "All on your phone. Daltonisation and the simulation help you tell colours apart or see how others see them; the check is a helper, not a medical test." else "All on your phone. It shifts colours that look alike so you can tell them apart, or shows a photo the way others see it."))
     }
 }
 

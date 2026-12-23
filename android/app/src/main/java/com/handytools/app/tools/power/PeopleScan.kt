@@ -49,7 +49,8 @@ internal object PeopleScan {
 
     private fun hasPeople(ctx: Context, detector: com.google.mlkit.vision.face.FaceDetector, uri: Uri): Boolean? = runCatching {
         val bmp = decode(ctx, uri, 640) ?: return null
-        try { Tasks.await(detector.process(InputImage.fromBitmap(bmp, 0))).isNotEmpty() } finally { bmp.recycle() }
+        // Given up on after ten seconds; the picture is then left to the reader still holding it.
+        Tasks.await(detector.process(InputImage.fromBitmap(bmp, 0)), 10, java.util.concurrent.TimeUnit.SECONDS).isNotEmpty().also { bmp.recycle() }
     }.getOrNull()
 
     // Robust + upright via the shared decoder, so a valid photo never dead-ends the face scan.

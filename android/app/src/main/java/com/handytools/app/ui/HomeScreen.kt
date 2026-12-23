@@ -51,7 +51,6 @@ import androidx.compose.material.icons.outlined.Gif
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Hearing
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Medication
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material.icons.outlined.FolderZip
 import androidx.compose.material.icons.outlined.Lock
@@ -280,25 +279,21 @@ val TOOLS = listOf(
         listOf("phone","device","info","specs","battery","storage","ram","memory","model","android","screen","hardware","about"),
         about = "A clear read-out of your phone — battery, storage, RAM, screen, model and network — with a one-tap copy for support.",
         tint = Color(0xFF475569), vicon = Icons.Outlined.PhoneAndroid),
-    HTool("hearing", "Hearing Boost", "Amplify what's around you", 0, 0,
-        listOf("hearing","boost","amplify","sound","listen","ear","loud","hard of hearing","assist","mic"),
-        about = "Turns your phone and earbuds into a live listening aid — it picks up the sound around you and plays it back louder, at a level you control. Best with wired or low-latency earbuds.",
+    HTool("hearing", "Sound Boost", "Make what's around you louder", 0, 0,
+        listOf("boost","amplify","amplifier","sound","listen","loud","louder","lecture","tv","quiet","earbuds","mic"),
+        about = "Picks up the sound around you and plays it louder in your earbuds, at a level you control — a quiet talk, a far TV. Best with wired or low-latency earbuds.",
         tint = Color(0xFF0891B2), vicon = Icons.Outlined.Hearing),
     HTool("quick", "Quick Buttons", "One-tap handy actions", 0, 0,
         listOf("quick","buttons","easy","flashlight","torch","brightness","camera","selfie","video","hotspot","shortcut","toggle","web page","website","bookmark","home screen icon"),
         about = "The things you reach for in a hurry on big one-tap buttons — flashlight, brightness, camera, selfie, video, hotspot, and a web page on your Home screen.",
         tint = Color(0xFF7C3AED), vicon = Icons.Outlined.GridView),
     HTool("more", "Everything else", "The rest of the toolbox", 0, 0,
-        listOf("more","everything","else","other","extra","pro camera","color vision","long screenshot","price check","rest","gps","identify","see and read","lens"),
+        listOf("more","everything","else","other","extra","pro camera","color vision","long screenshot","price check","gps","identify","see and read","lens"),
         about = "A handful of more specialised tools, kept together here so the main grid stays tidy — tap in to find them.",
         tint = Color(0xFF64748B), vicon = Icons.Outlined.Apps),
-    HTool("medreminder", "Medicine Reminders", "Dose alerts with a Taken button and refills", 0, 0,
-        listOf("medicine","medication","pill","pills","tablet","dose","doses","reminder","remind","vitamin","refill","pharmacy","caregiver","parent","health","schedule"),
-        about = "Add a medicine and when you take it — Tenzy reminds you, and you tap Taken right from the alert. Counts pills for a refill alert and can nudge someone who helps. Stays on this phone.",
-        tint = Color(0xFF22C55E), vicon = Icons.Outlined.Medication),
-    HTool("brief", "Morning Summary", "One note each morning: doses, birthdays, what's due", 0, 0,
-        listOf("morning","summary","brief","daily","today","my day","agenda","digest","birthday","birthdays","doses","overview","wake"),
-        about = "One short note each morning with what matters today — your medicines, late invoices, birthdays, your parked car and a tidy-up nudge. Set it once and it just comes.",
+    HTool("brief", "Morning Summary", "One note each morning: birthdays, what's due, your car", 0, 0,
+        listOf("morning","summary","brief","daily","today","my day","agenda","digest","birthday","birthdays","overview","wake"),
+        about = "One short note each morning with what matters today — late invoices, birthdays, your parked car and a tidy-up nudge. Set it once and it just comes.",
         tint = Color(0xFFF59E0B), vicon = Icons.Outlined.WbSunny),
     HTool("pdfpages", "Organize Pages", "Reorder, rotate or remove pages", 0, 0,
         listOf("organize","pages","reorder","rotate","delete page","remove page","merge","combine","split","blank page","pdf"),
@@ -345,10 +340,6 @@ val TOOLS = listOf(
         listOf("put me in","scene","funny","cartoon","jail","plane","toilet","bull","superhero","romantic","scary","fire","astronaut","wanted poster","situation","prank"),
         about = "Put anyone in a funny scene — jail, a bull chase, a wanted poster, outer space.",
         tint = Color(0xFFEC4899), vicon = Icons.Outlined.TheaterComedy),
-    HTool("daydiary", "Mood Diary", "Good day or bad? One tap, plus a voice note", 0, 0,
-        listOf("my day","diary","journal","mood","how was my day","log my day","daily log","good day","bad day","feelings","gratitude","evening","reflect","private diary"),
-        about = "How did today go? One tap saves it — then say why if you like. Private and locked.",
-        tint = Color(0xFF22C55E), vicon = Icons.Outlined.Mood),
     HTool("pricewatch", "Price Watch", "Watch a shop's page, get told when it drops", 0, 0,
         listOf("price watch","price drop","price alert","tell me when","watch a price","deal alert","cheaper","back in stock","track price","rate alert","web page","notify me"),
         about = "Tell me when a price on a web page drops — set it once; the phone checks quietly.",
@@ -365,7 +356,7 @@ val TOOLS = listOf(
         listOf("zip","compress","archive","bundle","many files","attachment","send files"),
         about = "Put photos, PDFs or any files into one zip, to send as a single attachment.",
         tint = Color(0xFF64748B), vicon = Icons.Outlined.FolderZip),
-) + com.handytools.app.tools.audio.AUDIO_TOOLS + PARITY_TOOLS   // the iPhone's audio tools (tools/audio) and the tools Android was missing (ui/ParityTools.kt)
+) + com.handytools.app.tools.audio.AUDIO_TOOLS + PARITY_TOOLS + com.handytools.app.tools.health.HealthTools.tools   // the iPhone's audio tools (tools/audio) and the tools Android was missing (ui/ParityTools.kt)
 
 /** The tools folded into the "Scan & Sort" tile — snap paper, get data/actions back. Off the main
  *  grid but reached from Scan & Sort and by search; kept here for PowerToolPage + group rendering. */
@@ -395,9 +386,6 @@ val MORE_TOOLS = listOf(
     HTool("gpsdash", "GPS Dashboard", "Speed, heading & altitude", R.drawable.ic_gpsdash, R.drawable.card_gpsdash,
         listOf("gps","speed","speedometer","heading","bearing","altitude","elevation","hud","trip","drive","bike","hike","mph","kph","km/h","dashboard","location"),
         about = "A live read-out of your speed, heading, altitude and GPS fix quality for a drive, ride or hike — straight from the phone's GNSS, nothing uploaded."),
-    HTool("rest", "Rest", "Sleep sounds & timer", R.drawable.ic_rest, R.drawable.card_rest,
-        listOf("sleep","rest","white noise","pink noise","brown noise","noise","rain","ocean","waves","fan","sound","focus","relax","calm","timer","night","baby","tinnitus"),
-        about = "Soft, steady sleep and focus sound — noise (white, pink, brown) plus rain, ocean and a fan, generated on your phone so it never loops, with a sleep timer that stops it for you."),
     HTool("pricecheck", "Price Check", "Best value per unit", R.drawable.ic_pricecheck, R.drawable.card_pricecheck,
         listOf("price","unit price","compare","deal","cheaper","per 100g","per litre","per unit","budget","shopping","grocery","value","cost","bulk"),
         about = "Enter the price and size of two or more products and Tenzy works out the real cost per 100 g, per litre or per unit — so the bigger pack can't trick you."),
@@ -406,11 +394,11 @@ val MORE_TOOLS = listOf(
         about = "Stitch a set of scrolling screenshots into one tall image — Tenzy finds the overlap between each shot and joins them seamlessly, so a chat or page reads as one picture."),
     HTool("colorvision", "Color Vision", "Tell colours apart", R.drawable.ic_colorvision, R.drawable.card_colorvision,
         listOf("color","colour","blind","colorblind","colourblind","daltonize","correct","vision","red green","protan","deutan","tritan","accessibility"),
-        about = "Shifts the colours a given type of colour blindness confuses into differences the eye can still tell apart — pick a photo, pick your type, and compare. All on your phone."),
+        about = "Shifts colours that look alike into ones you can tell apart — pick a photo, pick which colours, and compare. Tap any spot to name its colour. All on your phone."),
     HTool("procam", "Pro Camera", "Manual ISO & shutter", R.drawable.ic_procam, R.drawable.card_procam,
         listOf("camera","pro","manual","iso","shutter","exposure","raw","long exposure","night","photography","sensor","aperture"),
         about = "Manual control of the camera sensor — ISO and shutter speed with a live preview — on phones that allow it, falling back to auto elsewhere. Photos save to your gallery."),
-)
+) + com.handytools.app.tools.health.HealthTools.moreTools
 
 /** The payment wall, iPhone-style: a few basic tools are free, the rest need Pro. The Builder's
  *  first two custom tools stay free too (see [com.handytools.app.tools.builder.BuilderLimits]).
@@ -441,11 +429,11 @@ val EXTRA_TOOLS = listOf(
 )
 
 /** Every tool's scaffold metadata, grid + folded-in, for PowerToolPage lookup. */
-val ALL_TOOLS = TOOLS + SCANSORT_TOOLS + MORE_TOOLS + EXTRA_TOOLS
+val ALL_TOOLS = (TOOLS + SCANSORT_TOOLS + MORE_TOOLS + EXTRA_TOOLS).map { com.handytools.app.tools.health.HealthTools.worded(it) }
 
 /** Everything a user can search for and open directly — grid tiles plus the tools folded into the
  *  Scan & Sort and Everything-else groups. */
-val SEARCHABLE = TOOLS + SCANSORT_TOOLS + MORE_TOOLS
+val SEARCHABLE = (TOOLS + SCANSORT_TOOLS + MORE_TOOLS).map { com.handytools.app.tools.health.HealthTools.worded(it) }
 
 /** Count of real, usable tools (excludes the two group-launcher tiles, which aren't themselves tools). */
 val TENZY_TOOL_COUNT = SEARCHABLE.count { it.route != "scansort" && it.route != "more" }

@@ -20,17 +20,19 @@ object I18n {
         lang = Locale.getDefault().language.lowercase()
         if (lang == "en") return
         runCatching {
-            val json = ctx.assets.open("translations.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
-            val root = org.json.JSONObject(json)
             val out = HashMap<String, Map<String, String>>()
-            val keys = root.keys()
-            while (keys.hasNext()) {
-                val en = keys.next()
-                val o = root.getJSONObject(en)
-                val inner = HashMap<String, String>()
-                val lk = o.keys()
-                while (lk.hasNext()) { val l = lk.next(); inner[l] = o.getString(l) }
-                out[en] = inner
+            // The health tools' words are a file of their own, in the build only when those tools are.
+            for (file in listOfNotNull("translations.json", if (com.handytools.app.tools.health.HealthTools.ON) "translations-health.json" else null)) {
+                val root = org.json.JSONObject(ctx.assets.open(file).bufferedReader(Charsets.UTF_8).use { it.readText() })
+                val keys = root.keys()
+                while (keys.hasNext()) {
+                    val en = keys.next()
+                    val o = root.getJSONObject(en)
+                    val inner = HashMap<String, String>()
+                    val lk = o.keys()
+                    while (lk.hasNext()) { val l = lk.next(); inner[l] = o.getString(l) }
+                    out[en] = inner
+                }
             }
             table = out
         }

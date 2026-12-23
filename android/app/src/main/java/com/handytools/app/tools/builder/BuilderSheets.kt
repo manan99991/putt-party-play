@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import com.handytools.app.tools.Share
@@ -58,6 +59,24 @@ object SheetStore {
         return runCatching { sheet.file.writeText(next) }.isSuccess
     }
 
+    // The sheet as it was before rows were taken out, for a month: "Put back" still works tomorrow.
+    private fun before(ctx: Context, sheet: Sheet) = File(File(ctx.filesDir, "lists-before").also { it.mkdirs() }, sheet.file.name)
+    fun canPutBack(ctx: Context, sheet: Sheet): Boolean = before(ctx, sheet).let { it.exists() && System.currentTimeMillis() - it.lastModified() < 30L * 86_400_000 }
+    fun repeats(sheet: Sheet): Int = com.handytools.app.tools.receipts.ExpenseCheck.repeats(runCatching { sheet.file.readText() }.getOrDefault("")).size
+    /** Takes out rows that repeat a receipt already in the sheet. How many went. */
+    fun removeRepeats(ctx: Context, sheet: Sheet): Int = runCatching {
+        val was = sheet.file.readText(); val twice = com.handytools.app.tools.receipts.ExpenseCheck.repeats(was)
+        if (twice.isEmpty()) return 0
+        before(ctx, sheet).writeText(was)
+        sheet.file.writeText(com.handytools.app.tools.receipts.ExpenseCheck.without(twice, was)); twice.size
+    }.getOrDefault(0)
+    /** Puts them back. Rows added since stay. */
+    fun putBack(ctx: Context, sheet: Sheet): Boolean = runCatching {
+        fun rows(f: File) = f.readLines().filter { it.isNotBlank() }
+        val old = rows(before(ctx, sheet)); val added = rows(sheet.file).filter { it !in old }
+        sheet.file.writeText((old + added).joinToString("\n")); before(ctx, sheet).delete()
+    }.getOrDefault(false)
+
     fun delete(ctx: Context, sheet: Sheet) { com.handytools.app.tools.bin.AppBin.keep(ctx, "sheet", sheet.file.nameWithoutExtension, null, files = listOf(sheet.file)) }
 }
 
@@ -93,6 +112,14 @@ fun SheetsScreen(onBack: () -> Unit) {
                             }
                         }
                     }
+                    if (open == key) {
+                        val twice = remember(key, sheets) { SheetStore.repeats(s) }
+                        if (twice > 0) {
+                            Text(if (twice == 1) com.handytools.app.I18n.t("1 row looks like a receipt that's already in this sheet.") else com.handytools.app.I18n.fmt("%d rows look like receipts that are already in this sheet.", twice),
+                                Modifier.testTag("sheet-repeats"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                            TextButton({ if (SheetStore.removeRepeats(ctx, s) > 0) note = "Removed. The fullest row of each receipt stayed."; reload() }, Modifier.testTag("sheet-remove-repeats")) { Text(com.handytools.app.I18n.t("Remove the repeats")) }
+                        } else if (SheetStore.canPutBack(ctx, s)) TextButton({ if (SheetStore.putBack(ctx, s)) note = "The rows are back."; reload() }, Modifier.testTag("sheet-put-back")) { Text(com.handytools.app.I18n.t("Put the removed rows back")) }
+                    }
                     if (renaming == key) {
                         OutlinedTextField(newName, { newName = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(com.handytools.app.I18n.t("New name")) })
                         Text(com.handytools.app.I18n.t("Tools that add to this sheet by its old name will start a new one."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
@@ -110,7 +137,7 @@ fun SheetsScreen(onBack: () -> Unit) {
                             TextButton({ deleting = null }) { Text(com.handytools.app.I18n.t("Keep it")) }
                         }
                     } else com.handytools.app.ui.ChipRow {
-                        TextButton({ Share.file(ctx, s.file, "text/csv") }) { Text(com.handytools.app.I18n.t("Send")) }
+                        TextButton({ Share.file(ctx, s.file, "text/csv") }, Modifier.testTag("sheet-send")) { Text(com.handytools.app.I18n.t("Send")) }
                         TextButton({ newName = s.name; renaming = key }) { Text(com.handytools.app.I18n.t("Rename")) }
                         if (s.rows > 0) TextButton({ if (SheetStore.removeLastRow(s)) { note = "Removed the last entry from ${s.name}."; reload() } }) { Text(com.handytools.app.I18n.t("Undo last")) }
                         TextButton({ deleting = key }) { Text(com.handytools.app.I18n.t("Delete")) }

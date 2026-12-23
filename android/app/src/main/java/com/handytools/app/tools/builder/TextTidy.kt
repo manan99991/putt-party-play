@@ -168,7 +168,9 @@ object TextTidy {
     const val DEFAULT_LIST = "Expenses {month}"
 
     /** The old sheet plus the new rows. If the new rows start with the sheet's own header line it is not repeated. Blank lines are dropped. */
-    fun mergedList(existing: String, incoming: String): String {
+    fun mergedList(existing: String, incoming: String, today: java.util.Date = java.util.Date()): String {
+        // An expense sheet also refuses a receipt it already has under another name, a blank date, a form's own words and a tax that can't be.
+        com.handytools.app.tools.receipts.ExpenseCheck.merged(existing, incoming, today)?.let { return it }
         fun rows(s: String) = s.split(NEWLINE).map { it.trim() }.filter { it.isNotEmpty() }
         val old = rows(existing)
         var new = rows(incoming)
@@ -205,9 +207,9 @@ object TextTidy {
     }
 
     /** One row for an expense sheet from what the receipt reader found. */
-    fun expenseRow(dateMs: Long?, merchant: String, total: String): String {
+    fun expenseRow(dateMs: Long?, merchant: String, total: String, tax: String = ""): String {
         val date = dateMs?.let { java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date(it)) } ?: ""
-        return "Date,Merchant,Total,Tax,Currency\n$date,${csv(merchant.trim())},${total.filter { it.isDigit() || it == '.' }},,"
+        return "Date,Merchant,Total,Tax,Currency\n$date,${csv(merchant.trim())},${total.filter { it.isDigit() || it == '.' }},${tax.filter { it.isDigit() || it == '.' }},"
     }
 
     // MARK: WhatsApp without saving a number (same rules as iOS ChainText.chatLink)

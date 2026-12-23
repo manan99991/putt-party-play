@@ -232,7 +232,6 @@ fun toolTint(route: String): Color = when (route) {
     "lens" -> Color(0xFF0D9488)         // teal
     "identify" -> Color(0xFF9333EA)     // purple
     "gpsdash" -> Color(0xFF0284C7)      // sky blue
-    "rest" -> Color(0xFF5B21B6)         // deep violet
     "pricecheck" -> Color(0xFFCA8A04)   // gold
     "stitch" -> Color(0xFFDB2777)       // pink
     "colorvision" -> Color(0xFF7C3AED)  // violet
@@ -270,7 +269,7 @@ fun toolTint(route: String): Color = when (route) {
     "audiolab" -> Color(0xFF8B5CF6)
     "seeread" -> Color(0xFF0EA5E9)
     "measure" -> Color(0xFF0EA5E9)
-    else -> HandyColors.Accent
+    else -> com.handytools.app.tools.health.HealthTools.tint(route) ?: HandyColors.Accent
 }
 
 /** Small uppercase section label, like the prototype's .lbl */

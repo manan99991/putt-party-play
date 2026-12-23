@@ -168,6 +168,11 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                 }
             }
 
+            // Only for someone who saved medicines in an earlier version: their list, to read or export.
+            if (com.handytools.app.tools.notice.OldMedicines.saved(ctx)) Group {
+                Row2(Icons.Outlined.Description, 0xFFEF4444, t.t("Your saved medicine list"), t.t("Reminders have stopped. View or export it")) { onOpen("oldmedicines") }
+            }
+
             // 4 — privacy and legal.
             Group {
                 Row2(Icons.Outlined.Lock, 0xFF10B981, t.t("Privacy"), t.t("Your photos, files and words stay on your phone")) { onOpen("privacy") }

@@ -160,7 +160,7 @@ fun AutorunRun(k: SmartRuns.Kind, onClose: () -> Unit) {
         SmartRuns.Kind.DAY_COLLAGE -> DayCollageRun(onClose)
         SmartRuns.Kind.WEEK_FILM -> WeekFilmRun(onClose)
         SmartRuns.Kind.TIDY_PHOTOS -> TidyPhotosRun(onClose)
-        SmartRuns.Kind.RECEIPTS -> PaperRun(k, onClose)
+        SmartRuns.Kind.RECEIPTS -> ReceiptsRun(onClose)
         SmartRuns.Kind.BUSINESS_CARDS -> PaperRun(k, onClose)
         SmartRuns.Kind.PAPER_PDFS -> PaperPdfsRun(onClose)
         SmartRuns.Kind.VOICE_NOTES -> VoiceNotesRun(onClose)
@@ -195,7 +195,7 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
         job = scope.launch {
             val now = System.currentTimeMillis()
             val window = Autoruns.windowFor(ctx, k, now)
-            stage = I18n.t("Looking at today's videos…")
+            stage = I18n.t("Looking at your new videos…")
             val found = HeavyVideos.find(ctx, window)
             found.forEachIndexed { i, item ->
                 stage = "${I18n.t("Making it smaller")} · ${i + 1} / ${found.size}"
@@ -215,7 +215,7 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
         if (!allowed) { Text(I18n.t("Tenzy needs to see your videos to find the heavy ones."), color = Handy.palette.textSecondary); return@Column }
         if (!finished) {
             Text(stage, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
+            RunBar(progress) { job?.cancel(); onClose() }
             return@Column
         }
         if (ready.isNotEmpty()) {
@@ -223,7 +223,7 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
                 style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("smartvideos-total"))
         }
         done?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
-        if (ready.isEmpty() && left.isEmpty()) Text(I18n.t("Nothing heavy today — every video is already a sensible size."), color = Handy.palette.textSecondary)
+        if (ready.isEmpty() && left.isEmpty()) Text(I18n.t("Nothing heavy — every new video is already a sensible size."), color = Handy.palette.textSecondary)
         ready.forEach { s ->
             HCard(Modifier.fillMaxWidth().testTag("smartvideo-row")) {
                 Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -294,7 +294,7 @@ private fun OverdueInvoicesRun(onClose: () -> Unit) {
                             OverdueInvoices.email(d.to)?.let { putExtra(android.content.Intent.EXTRA_EMAIL, arrayOf(it)) }
                             putExtra(android.content.Intent.EXTRA_SUBJECT, subject); putExtra(android.content.Intent.EXTRA_TEXT, body)
                             pdf?.let {
-                                putExtra(android.content.Intent.EXTRA_STREAM, androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", it))
+                                putExtra(android.content.Intent.EXTRA_STREAM, com.handytools.app.tools.Share.address(ctx, com.handytools.app.tools.Share.steady(ctx, it)))
                                 addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
                             }
                         }
@@ -386,7 +386,7 @@ private fun ReadyToPostRun(onClose: () -> Unit) {
         if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_VIDEO else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
         job = scope.launch {
             val now = System.currentTimeMillis()
-            stage = I18n.t("Looking at today's videos…")
+            stage = I18n.t("Looking at your new videos…")
             val clips = ReadyToPost.find(ctx, Autoruns.windowFor(ctx, k, now))
             clips.forEachIndexed { i, c ->
                 stage = "${I18n.t("Making it ready to post")} · ${i + 1} / ${clips.size}"
@@ -400,13 +400,13 @@ private fun ReadyToPostRun(onClose: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t("Ready to post"), style = MaterialTheme.typography.headlineSmall)
-        if (!allowed) { Text(I18n.t("Tenzy needs to see your videos to find today's clips."), color = Handy.palette.textSecondary); return@Column }
+        if (!allowed) { Text(I18n.t("Tenzy needs to see your videos to find new clips."), color = Handy.palette.textSecondary); return@Column }
         if (!finished) {
             Text(stage, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
+            RunBar(progress) { job?.cancel(); onClose() }
             return@Column
         }
-        if (made.isEmpty()) Text(I18n.t("No clips from today to make ready — film something and try again."), color = Handy.palette.textSecondary)
+        if (made.isEmpty()) Text(I18n.t("No new clips to make ready — film something and try again."), color = Handy.palette.textSecondary)
         made.forEach { (c, f) ->
             com.handytools.app.tools.studio.ResultPlayer(f, "ready-${c.uri.lastPathSegment}")
             Row(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
@@ -422,6 +422,121 @@ private fun ReadyToPostRun(onClose: () -> Unit) {
 
 private fun canReadPhotos(ctx: Context): Boolean = ContextCompat.checkSelfPermission(ctx,
     if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+
+/** How far a run is, how long it's been, and Stop (what it already made or found is kept). */
+@Composable
+private fun RunBar(progress: Double, onStop: () -> Unit) {
+    var seconds by remember { mutableStateOf(0) }
+    LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(1000); seconds++ } }
+    val p = progress.toFloat().coerceIn(0f, 1f)
+    if (p <= 0f) LinearProgressIndicator(modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))     // moving, not an empty bar, until there's something to show
+    else LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text("%d:%02d".format(seconds / 60, seconds % 60), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        HTextButton(I18n.t("Stop"), Modifier.testTag("autorun-stop")) { onStop() }
+    }
+}
+
+/**
+ * Receipts that aren't in the expense sheet yet, however old. Each shows up the moment it's read and can be looked over while the
+ * rest are still being looked for; it waits here until it's added or skipped, and then it never comes back.
+ */
+@Composable
+internal fun ReceiptsRun(onClose: () -> Unit, gather: suspend (Context, (Int, Int) -> Unit, () -> Unit) -> Int =
+        { c, progress, found -> PaperFinds.gatherReceipts(c, progress = progress, found = found) }) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val k = SmartRuns.Kind.RECEIPTS
+    var allowed by remember { mutableStateOf(canReadPhotos(ctx)) }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
+    var state by remember { mutableStateOf(ReceiptsWaiting.load(ctx)) }
+    var at by remember { mutableStateOf(0 to 0) }
+    var working by remember { mutableStateOf(false) }
+    var missed by remember { mutableStateOf(0) }
+    var stopped by remember { mutableStateOf(false) }
+    var turn by remember { mutableStateOf(0) }
+    val left = remember { mutableStateListOf<String>() }      // unticked: they go on waiting
+    var done by remember { mutableStateOf<String?>(null) }
+    var skipped by remember { mutableStateOf<PaperFinds.Receipt?>(null) }
+    var job by remember { mutableStateOf<Job?>(null) }
+    var folder by remember { mutableStateOf(PaperFinds.pdfFolder(ctx)) }
+    val pickFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree -> tree?.let { PaperFinds.setPdfFolder(ctx, it); folder = it; turn++ } }
+    LaunchedEffect(allowed, turn) {
+        if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
+        job?.cancel()
+        working = true; stopped = false; at = 0 to 0; missed = 0
+        val mine = scope.launch {
+            val now = System.currentTimeMillis()
+            missed = gather(ctx, { d, n -> scope.launch { if (d >= at.first) at = d to n } }) { scope.launch { state = ReceiptsWaiting.load(ctx) } }
+            Autoruns.markRun(ctx, k, now); Autoruns.clearReady(ctx, k)
+        }
+        job = mine
+        mine.invokeOnCompletion { scope.launch { if (job === mine) { state = ReceiptsWaiting.load(ctx); working = false } } }
+    }
+    fun settle(s: ReceiptsWaiting.State) { state = s; if (s.waiting.isEmpty()) Autoruns.quiet(ctx, k) }
+    val day = remember { java.text.SimpleDateFormat("d MMM yyyy", Locale.getDefault()) }
+    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+        verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
+        HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
+        Text(I18n.t("Receipts waiting"), style = MaterialTheme.typography.headlineSmall)
+        if (!allowed) { Text(I18n.t("To find your receipts, Tenzy needs to look through your photos. It reads them on this phone only — nothing is uploaded."), color = Handy.palette.textSecondary); return@Column }
+        if (working) {
+            val (d, n) = at
+            Text(if (n == 0) I18n.t("Looking for photos…") else "${I18n.t("Looking at photo")} ${minOf(n, d + 1)} ${I18n.t("of")} $n", Modifier.testTag("receipts-stage"), style = MaterialTheme.typography.bodyMedium)
+            RunBar(if (n == 0) 0.0 else d.toDouble() / n) { stopped = true; job?.cancel(); working = false; state = ReceiptsWaiting.load(ctx) }
+        } else {
+            if (stopped) Text(I18n.t("Stopped. What was found is kept."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            if (missed > 0) Text(if (missed == 1) I18n.t("1 photo couldn't be opened in time.") else I18n.fmt("%d photos couldn't be opened in time.", missed), Modifier.testTag("receipts-missed"),
+                style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            if (stopped || missed > 0) HSecondaryButton("Look again", Modifier.fillMaxWidth().testTag("receipts-again")) { turn++ }
+        }
+        done?.let { Text(it, Modifier.testTag("receipts-done"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
+        skipped?.let { r -> HTextButton("${I18n.t("Put it back")} · ${r.merchant.ifBlank { I18n.t("Receipt") }}", Modifier.testTag("receipt-undo")) { settle(ReceiptsWaiting.update(ctx) { it.putBack(r) }); skipped = null } }
+        val list = state.waiting
+        if (list.isEmpty() && !working && !stopped && done == null) Text(I18n.t("No receipt that isn't in your sheet or skipped already."), Modifier.testTag("receipts-none"), color = Handy.palette.textSecondary)
+        if (list.isNotEmpty()) Text(I18n.t("They wait here until you add or skip them."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        list.forEach { r ->
+            val id = r.photo
+            HCard(Modifier.fillMaxWidth().testTag("receipt-row")) {
+                Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space4)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(r.merchant.ifBlank { I18n.t("Receipt") }, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(listOf(r.dateMs?.let { day.format(java.util.Date(it)) } ?: "", r.total, if (r.tax.isBlank()) "" else "${I18n.t("Tax")} ${r.tax}").filter { it.isNotBlank() }.joinToString(" · "),
+                                style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1)
+                        }
+                        androidx.compose.material3.Checkbox(id !in left, { on -> if (on) left.remove(id) else left.add(id) }, Modifier.testTag("receipt-tick"))
+                    }
+                    // Why an older one is here.
+                    if (r.saved > 0) Text(I18n.fmt("Saved to your phone %@", day.format(java.util.Date(r.saved))), Modifier.testTag("receipt-saved"), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary, maxLines = 1)
+                    if (!r.dated) Text(I18n.t("No day could be read, so it's the photo's."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+                    if (r.taxOdd) Text(I18n.t("The tax is too big for this total. One of the two was read wrong: check them against the receipt."), Modifier.testTag("receipt-tax-odd"),
+                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                    if (r.merchant.isBlank()) {
+                        var shop by remember(id) { mutableStateOf("") }
+                        androidx.compose.material3.OutlinedTextField(shop, { shop = it }, Modifier.fillMaxWidth().testTag("receipt-shop"), singleLine = true, label = { Text(I18n.t("Which shop?")) },
+                            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { if (shop.isNotBlank()) state = ReceiptsWaiting.update(ctx) { it.changed(r.copy(merchant = shop.trim())) } }),
+                            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done))
+                    }
+                    Row {
+                        HTextButton(I18n.t("See the photo")) { runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse(id)).addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)) } }
+                        HTextButton(I18n.t("Skip"), Modifier.testTag("receipt-skip")) { settle(ReceiptsWaiting.update(ctx) { it.dealt(listOf(r)) }); skipped = r; done = null }
+                    }
+                }
+            }
+        }
+        val chosen = list.filter { it.photo !in left }
+        if (chosen.isNotEmpty()) HPrimaryButton(I18n.fmt("Add %d to my expense sheet", chosen.size), Modifier.fillMaxWidth().testTag("receipts-add")) {
+            val r = PaperFinds.addToSheet(ctx, chosen)
+            settle(ReceiptsWaiting.update(ctx) { it.dealt(chosen) }); skipped = null
+            done = listOfNotNull(if (r.rows > 0) I18n.fmt("Added to %@.", r.sheet.nameWithoutExtension) else null,
+                if (r.already > 0) I18n.fmt("%d already in it, so not added again.", r.already) else null).joinToString(" ")
+        }
+        // PDFs: Android only shows an app the folder it's given, so the person says where theirs are saved, once.
+        HTextButton(I18n.t(if (folder == null) "Also read receipts saved as PDFs" else "Change the PDF folder"), Modifier.fillMaxWidth().testTag("receipts-pdf-folder")) { pickFolder.launch(null) }
+        Spacer(Modifier.height(HandyTokens.Space24))
+    }
+}
 
 /** Today's best photos of people as one picture: see it, then save it or send it. */
 @Composable
@@ -442,7 +557,7 @@ private fun DayCollageRun(onClose: () -> Unit) {
         if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
         job = scope.launch {
             val now = System.currentTimeMillis()
-            stage = I18n.t("Looking at today's photos…")
+            stage = I18n.t("Looking at your new photos…")
             val photos = PhotoDays.find(ctx, Autoruns.windowFor(ctx, k, now))
             val picks = SmartRuns.collagePicks(PhotoDays.read(ctx, photos) { p -> progress = p * 0.8 })
             count = picks.size
@@ -456,14 +571,14 @@ private fun DayCollageRun(onClose: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)
-        if (!allowed) { Text(I18n.t("Tenzy needs to see your photos to find today's."), color = Handy.palette.textSecondary); return@Column }
+        if (!allowed) { Text(I18n.t("Tenzy needs to see your photos to find new ones."), color = Handy.palette.textSecondary); return@Column }
         if (!finished) {
             Text(stage, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
+            RunBar(progress) { job?.cancel(); onClose() }
             return@Column
         }
         val f = made
-        if (f == null) { Text(I18n.t("Not enough sharp photos of people today for a collage."), color = Handy.palette.textSecondary); return@Column }
+        if (f == null) { Text(I18n.t("Not enough new sharp photos of people for a collage."), color = Handy.palette.textSecondary); return@Column }
         val pic = remember(f) { android.graphics.BitmapFactory.decodeFile(f.absolutePath)?.asImageBitmap() }
         pic?.let { androidx.compose.foundation.Image(it, I18n.t(k.title), Modifier.fillMaxWidth().testTag("collage")) }
         Text(I18n.fmt("%d photos, the best of each moment.", count), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
@@ -508,7 +623,7 @@ private fun WeekFilmRun(onClose: () -> Unit) {
         if (!allowed) { Text(I18n.t("Tenzy needs to see your photos to find this week's."), color = Handy.palette.textSecondary); return@Column }
         if (!finished) {
             Text(stage, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
+            RunBar(progress) { job?.cancel(); onClose() }
             return@Column
         }
         val f = made
@@ -561,7 +676,7 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
         val g = groups
         if (g == null) {
             Text(I18n.t("Looking through your photos…"), style = MaterialTheme.typography.bodyMedium)
-            LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
+            RunBar(progress) { job?.cancel(); onClose() }
             return@Column
         }
         done?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
@@ -601,7 +716,6 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
 private fun PaperRun(k: SmartRuns.Kind, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-    val cards = k == SmartRuns.Kind.BUSINESS_CARDS
     var allowed by remember { mutableStateOf(canReadPhotos(ctx)) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
     val contacts = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { }
@@ -610,12 +724,10 @@ private fun PaperRun(k: SmartRuns.Kind, onClose: () -> Unit) {
     val left = remember { mutableStateListOf<String>() }      // photos the person left out
     var done by remember { mutableStateOf<String?>(null) }
     var job by remember { mutableStateOf<Job?>(null) }
-    val window = remember { Autoruns.windowFor(ctx, k, System.currentTimeMillis()) }   // the same day's things if the folder is changed and it looks again
-    var folder by remember { mutableStateOf(PaperFinds.pdfFolder(ctx)) }
-    val pickFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree -> tree?.let { PaperFinds.setPdfFolder(ctx, it); found = null; done = null; progress = 0.0; folder = it } }
-    LaunchedEffect(allowed, folder) {
+    val window = remember { Autoruns.windowFor(ctx, k, System.currentTimeMillis()) }
+    LaunchedEffect(allowed) {
         if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
-        if (cards && !ContactsBackup.canRead(ctx)) contacts.launch(arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS))
+        if (!ContactsBackup.canRead(ctx)) contacts.launch(arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS))
         job = scope.launch {
             val now = System.currentTimeMillis()
             found = PaperFinds.read(ctx, window) { p -> progress = p }
@@ -626,41 +738,17 @@ private fun PaperRun(k: SmartRuns.Kind, onClose: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)
-        if (!allowed) { Text(I18n.t("Tenzy needs to see your photos to find today's."), color = Handy.palette.textSecondary); return@Column }
+        if (!allowed) { Text(I18n.t("Tenzy needs to see your photos to find new ones."), color = Handy.palette.textSecondary); return@Column }
         val f = found
         if (f == null) {
-            Text(I18n.t("Looking at today's photos…"), style = MaterialTheme.typography.bodyMedium)
-            LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
+            Text(I18n.t("Looking at your new photos…"), style = MaterialTheme.typography.bodyMedium)
+            RunBar(progress) { job?.cancel(); onClose() }
             return@Column
         }
         done?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
-        val day = java.text.SimpleDateFormat("d MMM yyyy", java.util.Locale.getDefault())
-        if (!cards) {
-            val list = f.first
-            if (list.isEmpty() && done == null) Text(I18n.t("No receipts in today's photos."), color = Handy.palette.textSecondary)
-            if (list.isNotEmpty()) Text(I18n.t("Check them before they're added."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-            list.forEach { r ->
-                val id = r.photo
-                HCard(Modifier.fillMaxWidth().testTag("receipt-row")) {
-                    Row(Modifier.padding(HandyTokens.Space12), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
-                            Text(r.merchant.ifBlank { I18n.t("Receipt") }, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Text("${r.dateMs?.let { day.format(java.util.Date(it)) } ?: ""} · ${r.total}", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1)
-                        }
-                        androidx.compose.material3.Checkbox(id !in left, { on -> if (on) left.remove(id) else left.add(id) })
-                    }
-                }
-            }
-            val chosen = list.filter { it.photo !in left }
-            if (chosen.isNotEmpty() && done == null) HPrimaryButton(I18n.fmt("Add %d to my expense sheet", chosen.size), Modifier.fillMaxWidth().testTag("receipts-add")) {
-                val sheet = PaperFinds.addToSheet(ctx, chosen)
-                done = I18n.fmt("Added to %@.", sheet.nameWithoutExtension)
-            }
-            // PDFs: Android only shows an app the folder it's given, so the person says where theirs are saved, once.
-            HTextButton(I18n.t(if (folder == null) "Also read receipts saved as PDFs" else "Change the PDF folder"), Modifier.fillMaxWidth().testTag("receipts-pdf-folder")) { pickFolder.launch(null) }
-        } else {
+        run {
             val list = f.second
-            if (list.isEmpty() && done == null) Text(I18n.t("No business cards in today's photos."), color = Handy.palette.textSecondary)
+            if (list.isEmpty() && done == null) Text(I18n.t("No business cards in your new photos."), color = Handy.palette.textSecondary)
             list.forEach { c ->
                 val id = c.photo
                 HCard(Modifier.fillMaxWidth().testTag("card-row")) {
@@ -708,14 +796,14 @@ private fun PaperPdfsRun(onClose: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)
-        if (!allowed) { Text(I18n.t("Tenzy needs to see your photos to find today's."), color = Handy.palette.textSecondary); return@Column }
+        if (!allowed) { Text(I18n.t("Tenzy needs to see your photos to find new ones."), color = Handy.palette.textSecondary); return@Column }
         val d = docs
         if (d == null) {
-            Text(I18n.t("Looking at today's photos…"), style = MaterialTheme.typography.bodyMedium)
-            LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
+            Text(I18n.t("Looking at your new photos…"), style = MaterialTheme.typography.bodyMedium)
+            RunBar(progress) { job?.cancel(); onClose() }
             return@Column
         }
-        if (d.isEmpty()) Text(I18n.t("No pages of paper in today's photos."), color = Handy.palette.textSecondary)
+        if (d.isEmpty()) Text(I18n.t("No pages of paper in your new photos."), color = Handy.palette.textSecondary)
         d.forEach { doc ->
             HCard(Modifier.fillMaxWidth().testTag("paper-row")) {
                 Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space4)) {
@@ -770,11 +858,11 @@ private fun VoiceNotesRun(onClose: () -> Unit) {
         }
         val n = notes
         if (n == null) {
-            Text(I18n.t("Listening to today's memos…"), style = MaterialTheme.typography.bodyMedium)
-            LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
+            Text(I18n.t("Listening to your new memos…"), style = MaterialTheme.typography.bodyMedium)
+            RunBar(progress) { job?.cancel(); onClose() }
             return@Column
         }
-        if (n.isEmpty()) Text(I18n.t("No voice memos from today in that folder."), color = Handy.palette.textSecondary)
+        if (n.isEmpty()) Text(I18n.t("No new voice memos in that folder."), color = Handy.palette.textSecondary)
         n.forEach { note ->
             HCard(Modifier.fillMaxWidth().testTag("memo-note")) {
                 Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space4)) {

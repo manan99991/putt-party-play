@@ -1,5 +1,7 @@
 package com.handytools.app.tools.meds
 
+import com.handytools.app.tools.TimeOfDay
+import com.handytools.app.tools.health.HealthTools
 import com.handytools.app.ui.ForYouAndroid
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -71,9 +73,9 @@ class MedLogicTest {
     }
 
     @Test fun homeOffersTheNextDoseFirst() {
-        val c = ForYouAndroid.cards(now - 60_000L, now, emptyMap(), doses = listOf(Triple("Vitamin D", at(9, 0), false)))
+        val c = ForYouAndroid.cards(now - 60_000L, now, emptyMap(), first = HealthTools.card(listOf(Triple("Vitamin D", at(9, 0), false)), now))
         assertEquals("Vitamin D: did you take it?", c.single().title)
         assertEquals("medreminder", c.single().route)
-        assertEquals("car", ForYouAndroid.cards(now - 60_000L, now, emptyMap(), doses = listOf(Triple("Vitamin D", at(9, 0), true))).single().kind)
+        assertEquals("car", ForYouAndroid.cards(now - 60_000L, now, emptyMap(), first = HealthTools.card(listOf(Triple("Vitamin D", at(9, 0), true)), now)).single().kind)
     }
 }

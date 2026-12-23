@@ -2,60 +2,156 @@ package com.handytools.app.tools.autoruns
 
 import android.content.ContentProviderOperation
 import android.content.Context
+import android.graphics.Bitmap
 import android.net.Uri
 import android.provider.ContactsContract
 import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import com.handytools.app.tools.Deadline
 import com.handytools.app.tools.builder.TextTidy
 import com.handytools.app.tools.power.CaptureClassifier
 import com.handytools.app.tools.power.CaptureKind
+import com.handytools.app.tools.receipts.ExpenseCheck
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
- * Today's receipts into my expense sheet, and business cards into my contacts (the iPhone's autoruns): the day's photos
+ * New receipts into my expense sheet, and business cards into my contacts (the iPhone's autoruns): new photos
  * are read on the phone (ML Kit text), and the ones that are receipts or business cards are picked out with the same
  * reading Capture uses — shop, date and total; name, title, company, phone and email. Nothing is added until the person
  * has looked them over; a card already in Contacts (same phone or email) is shown, not added twice.
  */
 object PaperFinds {
-    /** A receipt found in a photo (the photo's uri as text, so the rules stay pure). */
-    data class Receipt(val photo: String, val merchant: String, val total: String, val dateMs: Long?)
+    /** A receipt found in a photo (the photo's uri as text, so the rules stay pure). [dated]: the day was printed on it, not taken from
+     *  the photo. [taxOdd]: the tax read can't be right, so it's left out. [saved]: when the photo reached the phone. [looks]: see [look]. */
+    data class Receipt(val photo: String, val merchant: String, val total: String, val dateMs: Long?, val tax: String = "", val taxOdd: Boolean = false,
+                       val dated: Boolean = false, val saved: Long = 0L, val looks: Long = 0L)
     data class Card(val photo: String, val name: String, val title: String, val company: String, val phone: String, val email: String,
                     val taken: Long, val already: String? = null)
 
-    /** Every photo in [window] read and sorted into receipts and cards. [progress] runs 0…1. */
-    suspend fun read(ctx: Context, window: LongRange, progress: (Double) -> Unit = {}): Pair<List<Receipt>, List<Card>> = withContext(Dispatchers.Default) {
-        // Everything that reached the phone in the window: photographed, downloaded, or a screenshot of an emailed receipt. (A saved
-        // file often carries an old date of its own; what counts is when it arrived — PhotoDays asks by that.)
-        val photos = PhotoDays.find(ctx, window)
-        val reader = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-        val receipts = ArrayList<Receipt>(); val cards = ArrayList<Card>()
-        try {
-            photos.forEachIndexed { i, p ->
-                ensureActive()
-                progress((i + 1).toDouble() / photos.size)
-                val b = PhotoDays.small(ctx, p.uri, 1600) ?: return@forEachIndexed
-                val text = runCatching { Tasks.await(reader.process(InputImage.fromBitmap(b, 0))).text }.getOrDefault("")
-                b.recycle()
-                if (text.isBlank()) return@forEachIndexed
-                val r = CaptureClassifier.classify(text)
-                when {
-                    r.kind == CaptureKind.RECEIPT && r.total.isNotBlank() -> receipts += Receipt(p.uri.toString(), r.merchant, r.total, r.purchaseMs ?: p.created)
-                    r.kind == CaptureKind.CARD && (r.phone.isNotBlank() || r.email.isNotBlank()) && com.handytools.app.tools.cards.CardReader.looksLikeCard(text) ->
-                        cards += Card(p.uri.toString(), r.name, r.title, r.company, r.phone, r.email, p.created)
+    /** One photo to look at, however it's fetched (a real one, or a made-up one in tests). */
+    class Shot(val id: String, val created: Long, val saved: Long, val load: () -> Bitmap?)
+
+    /** How long anything is waited for: opening one photo, reading its words, and the whole look (then what's left is for next time). */
+    data class Limits(val atOnce: Int = 3, val open: Long = 6_000, val read: Long = 10_000, val all: Long = Long.MAX_VALUE)
+
+    /**
+     * Looks through [shots], a few at once, newest first. Nothing waits for one that's stuck: a photo that
+     * doesn't open at once, or a reading that takes too long, goes to the back and is tried once more after the others; each has a
+     * deadline, and [seen] is told about every photo the moment it's been read. Returns the ids that couldn't be read in time.
+     */
+    suspend fun sweep(shots: List<Shot>, limits: Limits = Limits(), words: (Bitmap) -> String?, progress: (done: Int, of: Int) -> Unit = { _, _ -> },
+                      seen: (Shot, String, Bitmap) -> Unit): List<String> = coroutineScope {
+        val queue = shots.sortedByDescending { it.saved }
+        val later = ConcurrentLinkedQueue<Shot>()
+        val next = AtomicInteger(); val done = AtomicInteger(); val missed = java.util.Collections.synchronizedList(ArrayList<String>()); val one = Mutex()
+        val end = if (limits.all == Long.MAX_VALUE) Long.MAX_VALUE else System.nanoTime() / 1_000_000 + limits.all
+        progress(0, queue.size)
+        // Twice over: the ones that open quickly, then the slow ones with the whole wait.
+        for (patient in listOf(false, true)) (1..limits.atOnce).map {
+            launch(Dispatchers.Default) {
+                while (true) {
+                    ensureActive()
+                    val s = (if (patient) later.poll() else queue.getOrNull(next.getAndIncrement())) ?: break
+                    if (System.nanoTime() / 1_000_000 > end) { missed += s.id; continue }
+                    val b = Deadline.run(if (patient) limits.open else limits.open / 4) { s.load() }
+                    if (b == null && !patient) { later += s; continue }
+                    val t = b?.let { pic -> Deadline.run(limits.read) { words(pic) ?: "" } }
+                    if (b != null && t == null && !patient) { later += s; continue }          // a busy phone reads it the second time
+                    // A picture still being read is left to the reader; anything else is let go here.
+                    if (b == null || t == null) missed += s.id else one.withLock { runCatching { seen(s, t, b) }; b.recycle() }
+                    progress(done.incrementAndGet(), queue.size)
                 }
             }
-        } finally { reader.close() }
+        }.joinAll()
+        missed.toList()
+    }
+
+    /** What reached the phone in [window]: photographed, downloaded, or a screenshot of an emailed receipt. (A saved file often carries an
+     *  old date of its own; what counts is when it arrived.) */
+    fun shots(ctx: Context, window: LongRange, skip: Set<String> = emptySet()): List<Shot> =
+        PhotoDays.find(ctx, window).filter { it.uri.toString() !in skip }.map { p -> Shot(p.uri.toString(), p.created, p.added) { PhotoDays.small(ctx, p.uri, 1600) } }
+
+    fun receipt(id: String, created: Long, saved: Long, text: String, looks: Long = 0L): Receipt? {
+        val r = CaptureClassifier.classify(text)
+        if (r.kind != CaptureKind.RECEIPT) return null
+        val total = com.handytools.app.tools.receipts.ReceiptRules.amount(r.total)?.let { String.format(Locale.US, "%.2f", it) } ?: return null
+        val read = com.handytools.app.tools.receipts.ReceiptRules.read(text)
+        // A date still to come was read wrong: the photo's own day stands in, as when none is printed.
+        val printed = r.purchaseMs?.takeIf { it <= System.currentTimeMillis() + 86_400_000L }
+        return Receipt(id, r.merchant.takeUnless { ExpenseCheck.isPlaceholder(it) }.orEmpty(), total, printed ?: created,
+            read.tax?.let { String.format(Locale.US, "%.2f", it) }.orEmpty(), read.taxOdd, printed != null, saved, looks)
+    }
+
+    /** Every photo in [window] read and sorted into receipts and cards. [progress] runs 0…1. */
+    suspend fun read(ctx: Context, window: LongRange, progress: (Double) -> Unit = {}): Pair<List<Receipt>, List<Card>> = withContext(Dispatchers.Default) {
+        val receipts = ArrayList<Receipt>(); val cards = ArrayList<Card>()
+        reader { words -> sweep(shots(ctx, window), words = words, progress = { d, n -> progress(d.toDouble() / maxOf(1, n)) }) { s, text, b ->
+            receipt(s.id, s.created, s.saved, text, look(b))?.let { receipts += it } ?: card(s, text)?.let { cards += it }
+        } }
         receipts += receiptPdfs(ctx, window)
         receipts to dedupedCards(cards).map { it.copy(already = existing(ctx, it)) }
+    }
+    private fun card(s: Shot, text: String): Card? {
+        if (text.isBlank()) return null
+        val r = CaptureClassifier.classify(text)
+        return if (r.kind == CaptureKind.CARD && (r.phone.isNotBlank() || r.email.isNotBlank()) && com.handytools.app.tools.cards.CardReader.looksLikeCard(text))
+            Card(s.id, r.name, r.title, r.company, r.phone, r.email, s.created) else null
+    }
+    private suspend fun <T> reader(start: Long = 30_000, use: suspend ((Bitmap) -> String?) -> T): T {
+        val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+        fun read(b: Bitmap) = Tasks.await(r.process(InputImage.fromBitmap(b, 0))).text
+        // The reader takes a while to start, the first time and on a busy phone. That's waited for here, once, so it isn't
+        // counted against the first photos (they'd be given up on, and their receipts not found until the next look).
+        Deadline.run(start) { read(Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)) }
+        try { return use { b -> read(b) } } finally { r.close() }
+    }
+
+    /**
+     * Looks for receipts that aren't in the sheet yet and puts each with the ones waiting as soon as it's read. Photos looked at
+     * before are skipped; ones that couldn't be opened in time are tried again next time. Returns how many those were.
+     */
+    suspend fun gatherReceipts(ctx: Context, now: Long = System.currentTimeMillis(), limits: Limits = Limits(), progress: (done: Int, of: Int) -> Unit = { _, _ -> },
+                               found: () -> Unit = {}): Int = withContext(Dispatchers.Default) {
+        val was = ReceiptsWaiting.update(ctx) { it.started(now) }
+        val window = was.window(now)
+        val looked = ArrayList<String>()
+        fun keep() { val ids = synchronized(looked) { looked.toList().also { looked.clear() } }; if (ids.isNotEmpty()) ReceiptsWaiting.update(ctx) { it.looked(ids) } }
+        try {
+            // At an alarm there are only seconds for all of it, the reader's start included.
+            val brief = limits.all != Long.MAX_VALUE; val t0 = System.nanoTime()
+            fun left() = if (brief) limits.copy(all = (limits.all - (System.nanoTime() - t0) / 1_000_000).coerceAtLeast(0)) else limits
+            val missed = reader(if (brief) limits.all / 2 else 30_000) { words -> sweep(shots(ctx, window, was.read), left(), words, progress) { s, text, b ->
+                synchronized(looked) { looked += s.id }
+                receipt(s.id, s.created, s.saved, text, look(b))?.let { r -> ReceiptsWaiting.update(ctx) { it.offered(r) }; found() }
+            } }
+            // Files in a folder can be in the cloud too: a minute for all of them, then what came is what there is.
+            if (limits.all == Long.MAX_VALUE) Deadline.run(60_000) { receiptPdfs(ctx, window).filter { it.photo !in was.dealtIds } }?.forEach { r -> ReceiptsWaiting.update(ctx) { it.offered(r) }; found() }
+            missed.size
+        } finally { keep() }        // stopped halfway: what was read isn't read again, the rest is
+    }
+
+    /** What a picture looks like in 64 bits: light against the light next to it, on a 9 by 8 grid. */
+    fun look(b: Bitmap): Long {
+        val s = Bitmap.createScaledBitmap(b, 9, 8, true); val px = IntArray(72); s.getPixels(px, 0, 9, 0, 0, 9, 8); if (s !== b) s.recycle()
+        fun lum(c: Int) = 299 * android.graphics.Color.red(c) + 587 * android.graphics.Color.green(c) + 114 * android.graphics.Color.blue(c)
+        var out = 0L
+        for (y in 0 until 8) for (x in 0 until 8) if (lum(px[y * 9 + x]) > lum(px[y * 9 + x + 1])) out = out or (1L shl (y * 8 + x))
+        return out
     }
 
     /** Could these be the same person's name: one is missing, they match, or one holds the other ("Kim" and "Kim Lou Wan"). Pure. */
@@ -102,8 +198,7 @@ object PaperFinds {
                 if (c.getString(1) != "application/pdf" || c.getLong(2) !in window) continue
                 val uri = android.provider.DocumentsContract.buildDocumentUriUsingTree(tree, c.getString(0))
                 val text = com.handytools.app.tools.builder.BuilderInputs.pdfText(ctx, uri).orEmpty()
-                val r = CaptureClassifier.classify(text)
-                if (r.kind == CaptureKind.RECEIPT && r.total.isNotBlank()) out += Receipt(uri.toString(), r.merchant, r.total, r.purchaseMs ?: c.getLong(2))
+                receipt(uri.toString(), c.getLong(2), c.getLong(2), text)?.let { out += it }
             }
         }
         out
@@ -121,14 +216,18 @@ object PaperFinds {
     /** The expense sheet the receipts go into (the Build steps' own sheet: "Expenses yyyy-MM"). */
     fun expenseSheet(ctx: Context): File = File(File(ctx.filesDir, "lists").also { it.mkdirs() }, TextTidy.fileName(TextTidy.DEFAULT_LIST, "List", ext = "csv"))
 
-    /** Adds [receipts] to the expense sheet; the sheet. */
-    fun addToSheet(ctx: Context, receipts: List<Receipt>): File {
+    /** Adds [receipts] to the expense sheet, each once. */
+    fun addToSheet(ctx: Context, receipts: List<Receipt>): Added {
         val f = expenseSheet(ctx)
         var sheet = if (f.exists()) f.readText() else ""
-        receipts.forEach { r -> sheet = TextTidy.mergedList(sheet, TextTidy.expenseRow(r.dateMs, r.merchant, r.total)) }
+        receipts.forEach { r -> sheet = TextTidy.mergedList(sheet, TextTidy.expenseRow(r.dateMs ?: r.saved.takeIf { it > 0 }, r.merchant, r.total, r.tax)) }
+        val was = if (f.exists()) TextTidy.sheetRows(f.readText()) else 0
         f.writeText(sheet)
-        return f
+        val n = TextTidy.sheetRows(sheet) - was
+        return Added(f, n, receipts.size - n)
     }
+    /** The sheet, how many rows went in, and how many receipts were in it already. */
+    data class Added(val sheet: File, val rows: Int, val already: Int)
 
     /** Saves the new cards (not already in Contacts) with "Met on <day>". How many were added. */
     fun saveCards(ctx: Context, cards: List<Card>): Int {
