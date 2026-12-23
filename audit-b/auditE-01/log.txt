@@ -1,0 +1,69 @@
+  ?? no 'Dismiss' on screen
+
+#### <lambda>
+  picker: Files | Audio / Videos / Large files / This week / Recent files / List view / Show roots / Recent / Search / More options / Preview the file clip2.mp4 / clip2.mp4 / 6.19 MB / 12:54 PM / Preview the file clip1.mp4 / clip1.mp4 / 1.29 MB / 12:54 PM
+buttons [(540, 1550), (540, 1550)]
+  .. 'Save' there after 14s
+[001] converted M4A (AAC): Back | Home | Recents | Back | Audio Convert | Converted — play it below, then save or share. | 482 KB → 327 KB (32% smaller) | Play preview | Play preview | 0.0 | Save | Save | Share | Share | Convert another
+[002] saved M4A (AAC): Back | Home | Recents | Back | Audio Convert | Converted — play it below, then save or share. | 482 KB → 327 KB (32% smaller) | Play preview | Play preview | 0.0 | Save | Save | Share | Share | Saved to Music › Tenzy. | Convert another
+
+#### <lambda>
+  picker: Files | Audio / Videos / Large files / This week / Recent files / List view / Show roots / Recent / Search / More options / Preview the file clip2.mp4 / clip2.mp4 / 6.19 MB / 12:54 PM / Preview the file clip1.mp4 / clip1.mp4 / 1.29 MB / 12:54 PM
+buttons [(540, 1550), (540, 1550)]
+  .. 'Save' there after 8s
+[003] converted WAV: Back | Home | Recents | Back | Audio Convert | Converted — play it below, then save or share. | 482 KB → 1.8 MB (266% bigger) | Play preview | Play preview | 0.0 | Save | Save | Share | Share | Convert another
+[004] saved WAV: Back | Home | Recents | Back | Audio Convert | Converted — play it below, then save or share. | 482 KB → 1.8 MB (266% bigger) | Play preview | Play preview | 0.0 | Save | Save | Share | Share | Saved to Music › Tenzy. | Convert another
+
+#### <lambda>
+  picker: Files | Audio / Videos / Large files / This week / Recent files / List view / Show roots / Recent / Search / More options / Preview the file clip2.mp4 / clip2.mp4 / 6.19 MB / 12:54 PM / Preview the file clip1.mp4 / clip1.mp4 / 1.29 MB / 12:54 PM
+buttons [(540, 1550), (540, 1550)]
+  .. 'Save' there after 15s
+[005] converted OGG: Back | Audio Convert | Converted — play it below, then save or share. | 482 KB → 189 KB (60% smaller) | Play preview | Play preview | 0.0 | Save | Save | Share | Share | Convert another | Back | Home | Recents
+[006] saved OGG: Back | Audio Convert | Converted — play it below, then save or share. | 482 KB → 189 KB (60% smaller) | Play preview | Play preview | 0.0 | Save | Save | Share | Share | Saved to Music › Tenzy. | Convert another | Back | Home | Recents
+total 2244
+-rwxrwx--- 1 u0_a187 media_rw  327228 2026-12-23 12:56 song.m4a
+-rwxrwx--- 1 u0_a187 media_rw  189258 2026-12-23 12:57 song.ogg
+-rwxrwx--- 1 u0_a187 media_rw 1764044 2026-12-23 12:57 song.wav
+
+#### last
+[007] built remind me to take out the trash every Tuesday at 7pm: Back | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | e.g. shrink a photo under 1 MB and hide where it was taken | Build it for me | Build it for me | Paste | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | Reminder set | Take out the trash | Tue at 7:00 PM | Test it | Undo | My tools | Templates | Guide | Back | Home | Recents
+[008] built lower remind me to take out the trash every Tuesday at 7pm: Back | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | e.g. shrink a photo under 1 MB and hide where it was taken | Build it for me | Build it for me | Paste | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | Reminder set | Take out the trash | Tue at 7:00 PM | Test it | Undo | My tools | Templates | Guide | Back | Home | Recents
+[009] built black out names in a pdf: Back | Home | Recents | Back | Build a tool | Each step is tried on a sample so you can see it work. | Black out names in a pdf | Name your tool | You give it a photo | 1. Make a PDF | Turns the photo into a PDF. | ● Fit photo | A4 | US Letter | PDF file · 17 KB | Remove | Add a step | Add a step | You get a PDF. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go.
+[010] built lower black out names in a pdf: Back | Home | Recents | PDF file · 17 KB | Remove | Add a step | Add a step | You get a PDF. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Put all pages or photos into one PDF | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Save | Cancel | Cancel
+    ~ small 276x92 '' @(85, 65, 361, 157)
+    ~ small 152x92 '' @(382, 65, 534, 157)
+    ~ small 249x92 '' @(555, 65, 804, 157)
+[011] built order me a pizza: Back | Home | Recents | Back | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | e.g. shrink a photo under 1 MB and hide where it was taken | Build it for me | Build it for me | Paste | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | My tools | Templates | Guide
+[012] built lower order me a pizza: Back | Home | Recents | Back | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | e.g. shrink a photo under 1 MB and hide where it was taken | Build it for me | Build it for me | Paste | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | My tools | Templates | Guide
+
+#### runs
+[013] autorun New paper into searchable PDFs: Back | Home | Recents | Back | Smart autoruns | Jobs Tenzy does for you at the end of the day | Money & paperwork | New receipts into my expense sheet | Off | Nudge me about overdue invoices | Off | Business cards into my contacts | Off | New paper into searchable PDFs | Off | Turns new photos of letters, bills and forms into clean PDFs you can search — each page cropped and straightened, pages taken together in one file, named from what it says. | 8:00 PM | Once a day, selected | Twice a day | Test run | Test run | Voice memos into written notes | Off | Photos & videos
+  permission asked: Back / Home / Recents / Allow Tenzy to access photos and videos on this device? / Allow limited access / Allow all / Don’t allow
+[014] autorun result New paper into searchable PDFs: Back | Home | Recents | ‹ Back | ‹ Back | New paper into searchable PDFs | No pages of paper in your new photos.
+[015] autorun My newest photos as one collage: Back | Home | Recents | Back | Smart autoruns | Jobs Tenzy does for you at the end of the day | Money & paperwork | New receipts into my expense sheet | Off | Nudge me about overdue invoices | Off | Business cards into my contacts | Off | New paper into searchable PDFs | Off | Voice memos into written notes | Off | Photos & videos | My newest photos as one collage | Off | Picks the best photos of people you took since the last one — sharp, no repeats — and lays them out as one beautiful picture to keep or send. | 8:00 PM | Once a day, selected | Twice a day | Test run | Test run
+[016] autorun result My newest photos as one collage: Back | Home | Recents | ‹ Back | ‹ Back | My newest photos as one collage | Not enough new sharp photos of people for a collage.
+[017] autorun Business cards into my contacts: Back | Smart autoruns | Jobs Tenzy does for you at the end of the day | Money & paperwork | New receipts into my expense sheet | Off | Nudge me about overdue invoices | Off | Business cards into my contacts | Off | Reads new photos of business cards and turns each into a contact, skipping anyone you already have. | 8:00 PM | Once a day, selected | Twice a day | Test run | Test run | New paper into searchable PDFs | Off | Voice memos into written notes | Off | Photos & videos | My newest photos as one collage | Off | Back | Home | Recents
+  permission asked: Allow Tenzy to access your contacts? / Allow / Don’t allow / Back / Home / Recents
+[018] autorun result Business cards into my contacts: ‹ Back | ‹ Back | Business cards into my contacts | Priya Raman | Senior Product Designer · Northwind Labs | Save 1 to Contacts | Save 1 to Contacts | Back | Home | Recents
+[019] autorun My week, as one short film: Back | Smart autoruns | Jobs Tenzy does for you at the end of the day | Money & paperwork | New receipts into my expense sheet | Off | Nudge me about overdue invoices | Off | Business cards into my contacts | Off | New paper into searchable PDFs | Off | Voice memos into written notes | Off | Photos & videos | My newest photos as one collage | Off | My week, as one short film | Off | Once a week, picks the best moments — sharp photos of your people, the liveliest seconds of your clips — and cuts them into one tall film, day by day, with a title. Watch it, add your music, keep it. | Back | Home | Recents
+[020] autorun result My week, as one short film: ‹ Back | ‹ Back | My week, as one short film | Not enough photos of people this week for a film. | Back | Home | Recents
+[021] autorun Nudge me about overdue invoices: Back | Smart autoruns | Jobs Tenzy does for you at the end of the day | Money & paperwork | New receipts into my expense sheet | Off | Nudge me about overdue invoices | Off | When an invoice passes its pay-by day, a reminder email is ready — the invoice attached, the right tone for how late it is. You read it and tap Send. | 8:00 PM | Once a day, selected | Twice a day | Test run | Test run | Business cards into my contacts | Off | New paper into searchable PDFs | Off | Voice memos into written notes | Off | Photos & videos | My newest photos as one collage | Back | Home | Recents
+[022] autorun result Nudge me about overdue invoices: ‹ Back | ‹ Back | Nudge me about overdue invoices | Nothing is overdue — every invoice is paid or not due yet. | Back | Home | Recents
+[023] autorun Back up my contacts every week: Back | Home | Recents | Nudge me about overdue invoices | Off | Business cards into my contacts | Off | New paper into searchable PDFs | Off | Voice memos into written notes | Off | Photos & videos | My newest photos as one collage | Off | My week, as one short film | Off | Get my best new videos ready to post | Off | Make new heavy videos smaller | Off | Looking after your phone | Tidy up screenshots, duplicates and bursts | Off | Back up my contacts every week | Off
+[024] autorun result Back up my contacts every week: Back | Home | Recents | ‹ Back | ‹ Back | My contacts backup | There are no contacts on this phone to copy.
+
+#### bin_
+  ?? no 'More' on screen
+[025] tool menu: Back | Home | Recents | ‹ Back | My tools | Nothing saved yet. Build one from the start screen and it lands here.
+  ?? no 'Delete' on screen
+[026] tool deleted: Back | Home | Recents | ‹ Back | My tools | Nothing saved yet. Build one from the start screen and it lands here.
+[027] bin: Back | Home | Recents | Back | Recently deleted | Deleted things stay here for 30 days. Put one back with a tap; after 30 days it's removed for good. | Nothing deleted in the last 30 days.
+  ?? no 'Put back' on screen
+[028] put back: Back | Home | Recents | Back | Recently deleted | Deleted things stay here for 30 days. Put one back with a tap; after 30 days it's removed for good. | Nothing deleted in the last 30 days.
+
+#### paywallfree
+  ?? no 'All helpers' on screen
+  ?? no 'Photos' on screen
+[029] locks in lists: Back | Home | Recents | Skip | Everyday jobs, done on your phone | Sign a PDF, shrink a video, find your car, remember your pills. Nothing is uploaded. | What do you want help with? (optional) | Photos and space | Documents and PDFs | Daily life and health | Car and travel | Contacts and phone | Words and messages | Running a small business | Start
+[030] free build saved: Close sheet | Drag handle | Tenzy Pro | Every helper and every builder step, no limits. | Unlock every tool | Every Build-your-own step, unlimited saved tools | Every theme | No daily limits — build and run freely | Yearly | Renews yearly · cancel anytime | $29.99 | Monthly | Renews monthly · cancel anytime | $2.99 | Go Pro · $29.99 a year | Go Pro · $29.99 a year | Renews automatically until you cancel in Google Play › Subscriptions. | Not now | Not now | Back | Home | Recents
+exit 0
