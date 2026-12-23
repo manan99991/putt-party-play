@@ -100,4 +100,53 @@ class HomeExtrasOnDeviceTest {
         assertEquals("es", I18n.lang); Shots.save("settings-spanish")
         I18n.choose(ctx, ""); assertEquals("en", I18n.lang)
     }
+
+    private fun settings() {
+        go("home")
+        rule.waitUntil(30_000) { rule.onAllNodesWithTag("tab-bar").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText("Settings").performClick()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("set-language").fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test fun helpSaysTheThreeThingsAndCloses() {
+        settings(); rule.onNodeWithText("Help and how-tos").performScrollTo().performClick()
+        rule.waitUntil(10_000) { rule.onAllNodesWithText("Say what you need").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText("Do the same job often?").assertExists(); Shots.save("settings-help")
+        rule.onNodeWithText("Close").performClick()
+        rule.waitUntil(10_000) { rule.onAllNodesWithText("Say what you need").fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Test fun alertsOpensThePhonesOwnPageForTenzy() {
+        settings()
+        val seen = java.util.Collections.synchronizedList(ArrayList<Intent>())
+        val watch = object : android.app.Instrumentation.ActivityMonitor() {
+            override fun onStartActivity(i: Intent): android.app.Instrumentation.ActivityResult? = if (i.action == android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS) { seen += i; android.app.Instrumentation.ActivityResult(0, null) } else null
+        }
+        inst.addMonitor(watch)
+        try { rule.onNodeWithText("Alerts").performScrollTo().performClick(); rule.waitUntil(10_000) { seen.isNotEmpty() } } finally { inst.removeMonitor(watch) }
+        assertEquals(ctx.packageName, seen[0].getStringExtra(android.provider.Settings.EXTRA_APP_PACKAGE))
+        assertTrue("the phone has that page", seen[0].resolveActivity(ctx.packageManager) != null)
+    }
+
+    /** A job goes on while the person is in another app: a quiet line says so, and it's gone when they come back or the job ends. */
+    @Test fun aJobStillGoingSaysSoOnlyWhileTheyAreAway() {
+        val ui = androidx.test.uiautomator.UiDevice.getInstance(inst)
+        if (android.os.Build.VERSION.SDK_INT >= 33) ui.executeShellCommand("pm grant ${ctx.packageName} android.permission.POST_NOTIFICATIONS")
+        val nm = ctx.getSystemService(android.app.NotificationManager::class.java)
+        fun line() = nm.activeNotifications.firstOrNull { it.notification.channelId == "job-going" }
+        fun until(ms: Long, what: () -> Boolean): Boolean { val end = System.currentTimeMillis() + ms; while (System.currentTimeMillis() < end) { if (what()) return true; Thread.sleep(300) }; return what() }
+        go("gifmaker"); rule.waitForIdle(); Thread.sleep(1_500)
+        var job: kotlinx.coroutines.Job? = null
+        inst.runOnMainSync { job = com.handytools.app.tools.KeptPages.of(ctx, "gifmaker").long { kotlinx.coroutines.delay(120_000) } }
+        assertTrue("nothing is said while Tenzy is in front", !until(3_000) { line() != null })
+        ui.pressHome()
+        assertTrue("away: the line is there", until(15_000) { line() != null })
+        assertEquals("Make a GIF", line()!!.notification.extras.getString("android.title")); assertTrue(line()!!.notification.extras.getBoolean("android.progressIndeterminate"))
+        ui.openNotification(); Thread.sleep(1_500); Shots.save("still-working"); ui.pressBack(); ui.pressHome()
+        ctx.startActivity(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+        assertTrue("back in Tenzy: it's gone", until(15_000) { line() == null })
+        ui.pressHome(); assertTrue(until(15_000) { line() != null })
+        inst.runOnMainSync { job!!.cancel() }
+        assertTrue("the job ended: it's gone", until(10_000) { line() == null })
+    }
 }
