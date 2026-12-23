@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
@@ -143,7 +144,9 @@ fun FaceEmojiScreen() {
                         .clickable { covers = FaceEmoji.tap(covers, c.id, current); focused = covers.firstOrNull { it.id == c.id && it.emoji != null }?.id; result = null }
                         .testTag("faceemoji-face"), contentAlignment = Alignment.Center) {
                         if (c.emoji != null) {
-                            Text(c.emoji, fontSize = with(d) { (max(w, h) * 1.2f * scale).toSp() })
+                            // As wide as it is: held inside the tap area its right and lower edge were cut off.
+                            Text(c.emoji, fontSize = with(d) { (max(w, h) * 1.2f * scale).toSp() }, style = androidx.compose.ui.text.TextStyle(), softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Visible,
+                                modifier = Modifier.wrapContentSize(unbounded = true).testTag("faceemoji-emoji"))
                             if (focused == c.id) Box(Modifier.size(with(d) { side.toDp() }).border(3.dp, MaterialTheme.colorScheme.primary, CircleShape))
                         } else Box(Modifier.size(with(d) { w.toDp() }, with(d) { h.toDp() }).border(2.dp, Color.White, RoundedCornerShape(6.dp)))
                     }

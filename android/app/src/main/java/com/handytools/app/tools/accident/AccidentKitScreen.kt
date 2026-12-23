@@ -227,6 +227,7 @@ fun AccidentKitScreen() {
             CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp); Spacer(Modifier.size(8.dp)); Text(t("Reading…"), fontSize = 13.sp)
         }
         Spacer(Modifier.height(12.dp))
+        if (other.isEmpty && photos.isEmpty()) Text(t("Take a photo or fill in the other driver first. Then Tenzy can make the report."), fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(bottom = 6.dp))
         HPrimaryButton("Make the report", enabled = !busy && !(other.isEmpty && photos.isEmpty())) {
             val f = File(ctx.cacheDir, "Accident report " + LocalDate.now() + ".pdf")
             runCatching { AccidentKit.pdf(report.copy(photos = photos.toList()), f) { I18n.t(it) } }

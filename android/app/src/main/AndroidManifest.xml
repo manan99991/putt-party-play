@@ -218,6 +218,10 @@
 
         <!-- Measure: ARCore is optional, so the app installs on every phone; Measure checks for it and falls back to the
              on-screen ruler and measuring from a photo. No required uses-feature for AR. -->
+        <!-- Play fetches the cut-out for stickers and scenes along with the app, so it's there before anyone asks. -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="subject_segment" />
         <meta-data
             android:name="com.google.ar.core"
             android:value="optional" />

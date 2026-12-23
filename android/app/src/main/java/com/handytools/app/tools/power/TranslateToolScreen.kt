@@ -207,6 +207,7 @@ fun TranslateToolScreen() {
     }
 
     fun runCamera(uri: Uri) {
+        tab = 1     // a photo that was shared here is on the page for photos
         camBusy = true; camStatus = null; camLines.clear()
         camJob = scope.launch {
             // Opening the photo can't be stopped once started (a photo still coming from the cloud), so wait on it
@@ -218,8 +219,12 @@ fun TranslateToolScreen() {
             if (from == to) { camBusy = false; camStatus = "Pick two different languages to translate."; return@launch }
             if (!hasRoom()) { camBusy = false; camStatus = quotaLine; return@launch }
             try {
-                val (painted, lines) = TranslateEngine.translateImage(bmp, from, to) { downloading = true }
+                val done = TranslateEngine.translateImage(bmp, from, to) { downloading = true }
+                val painted = done.picture; val lines = done.lines
                 downloading = false
+                if (lines.isNotEmpty() && done.from == to) { camStatus = com.handytools.app.I18n.t("This is already in %@.").replace("%@", TranslateEngine.name(to)); camBusy = false; return@launch }
+                // The words say what language they are in: a menu in Italian isn't read as English because that was set.
+                if (lines.isNotEmpty() && done.from != from) { camStatus = com.handytools.app.I18n.t("Translated from %@.").replace("%@", TranslateEngine.name(done.from)); from = done.from }
                 if (lines.isEmpty()) { camStatus = "No readable text found — try a sharper, closer photo." }
                 else {
                     camBitmap = painted
@@ -495,7 +500,7 @@ private fun LangPicker(label: String, code: String, modifier: Modifier, onPick: 
                 Text(TranslateEngine.name(code), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
             }
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.heightIn(max = 380.dp)) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = com.handytools.app.tools.menuGround(), modifier = Modifier.heightIn(max = 380.dp)) {
             TranslateEngine.LANGS.forEach { l ->
                 DropdownMenuItem(
                     text = { Text(l.name, color = if (l.code == code) HandyColors.Accent else MaterialTheme.colorScheme.onSurface) },

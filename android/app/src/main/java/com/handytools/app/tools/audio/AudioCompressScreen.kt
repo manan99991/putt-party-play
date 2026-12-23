@@ -59,8 +59,10 @@ fun AudioCompressScreen() {
         seconds = r.first; srcBytes = r.second
         // A voice memo is best at Small; music keeps Balanced.
         if (seconds > 0 && srcBytes > 0 && srcBytes / seconds < 12_000) level = AudioMath.Level.SMALL
+        AudioMath.levelsFor(srcBytes, seconds).let { if (level !in it) level = it.first() }
     }
-    val chosen = if (fit) AudioMath.levelFitting(targetMB * 1_000_000L, seconds) else level to true
+    val levels = AudioMath.levelsFor(srcBytes, seconds)
+    val chosen = if (fit) AudioMath.levelFitting(targetMB * 1_000_000L, seconds).let { (l, ok) -> (if (l in levels) l else levels.first()) to ok } else level to true
 
     fun run() {
         val f = file ?: return
@@ -103,7 +105,7 @@ fun AudioCompressScreen() {
                     if (!fit) {
                         HCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(vertical = 4.dp)) {
-                                AudioMath.Level.values().forEach { l ->
+                                levels.forEach { l ->
                                     Row(Modifier.fillMaxWidth().clickable { level = l; job.clear() }.padding(horizontal = 8.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                                         RadioButton(selected = level == l, onClick = { level = l; job.clear() })
                                         Column(Modifier.weight(1f)) {

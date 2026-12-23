@@ -62,7 +62,7 @@ suspend fun meetingNotes(ctx: Context, uri: Uri, name: String, report: (Float) -
         report(0.1f)
         FileTranscriber.transcribe(ctx, wav, (info.durationSec * 1000).toLong())
     } finally { wav.delete() }
-    if (text.isNullOrBlank()) throw AudioCore.Failure("No speech was found in this recording. Try a clearer one, or check the phone's speech language in Settings.")
+    if (text.isNullOrBlank()) throw AudioCore.Failure(FileTranscriber.whyNot("No speech was found in this recording. Try a clearer one, or check the phone's speech language in Settings."))
     report(0.8f)
     val d = MeetingDigest.onDevice(text, { i, p -> OnDeviceAI.ask(i, p, 50_000) }) { i, n -> report(0.8f + 0.18f * i / n) } ?: MeetingDigest.builtIn(text)
     val (subject, body) = MeetingDigest.email(d, MeetingDigest.people(d), name)

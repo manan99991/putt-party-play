@@ -30,6 +30,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -82,6 +83,9 @@ fun HomeInventoryScreen() {
     var pdf by remember { mutableStateOf<File?>(null) }
     var preview by remember { mutableStateOf<Bitmap?>(null) }
     val (roomTotals, total) = HomeInventory.totals(items)
+    // One put back from Recently deleted is here again when this page is.
+    val binned by com.handytools.app.tools.bin.AppBin.changed.collectAsState()
+    androidx.compose.runtime.LaunchedEffect(binned) { val now = HomeInventory.load(ctx); if (now.map { it.id } != items.map { it.id }) { items.clear(); items.addAll(now) } }
 
     fun saveAll() { HomeInventory.save(ctx, items.toList()); pdf = null; preview = null }
     fun add(uris: List<Uri>) {
@@ -109,14 +113,14 @@ fun HomeInventoryScreen() {
 
     editing?.let { e -> ItemEditor(e, onDone = { saved ->
         val k = items.indexOfFirst { it.id == e.id }
-        if (k >= 0) { if (saved != null) items[k] = saved else items.removeAt(k) }
+        if (k >= 0) { if (saved != null) items[k] = saved else { HomeInventory.remove(ctx, items[k]); items.removeAt(k) } }
         saveAll(); editing = null
     }); return }
 
     PowerToolPage("inventory") {
         HCard { Column(Modifier.fillMaxWidth().padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(HomeInventory.money(total), fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = HandyColors.Accent)
-            Text("${items.size} " + t("items") + " · ${roomTotals.size} " + t("rooms"), color = Handy.palette.textSecondary, fontSize = 13.sp)
+            Text(t(if (items.size == 1) "1 item" else "%d items").replace("%d", "${items.size}") + " · " + t(if (roomTotals.size == 1) "1 room" else "%d rooms").replace("%d", "${roomTotals.size}"), color = Handy.palette.textSecondary, fontSize = 13.sp)
         } }
         Text(t("Room"), fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 12.dp, bottom = 6.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

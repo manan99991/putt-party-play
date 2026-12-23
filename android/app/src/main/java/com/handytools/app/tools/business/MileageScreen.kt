@@ -114,7 +114,7 @@ fun MileageScreen() {
                         SheetRow(listOf(I18n.t("Total"), "", "", String.format(Locale.US, "%.1f", yr.total)), true)
                     }
                     Spacer(Modifier.height(8.dp))
-                    HPrimaryButton("Send spreadsheet", modifier = Modifier.testTag("mileage-send")) { MileageStore.csvFile(ctx, year)?.let { com.handytools.app.tools.LookFirst.show(it, "text/csv") } }
+                    HPrimaryButton("Send spreadsheet", modifier = Modifier.testTag("mileage-send")) { MileageStore.sheetFile(ctx, year)?.let { com.handytools.app.tools.LookFirst.show(it, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") } }
                     Text(I18n.t("Opens in Excel, Google Sheets or Numbers. Each drive is a row, with the rate and estimate beside it."), fontSize = 11.sp, color = Handy.palette.textSecondary)
                 }
             }
@@ -126,8 +126,8 @@ fun MileageScreen() {
                 val usual = Mileage.usual(trips)
                 if (usual.isNotEmpty()) {
                     Text(I18n.t("Your usual trips — tap to fill in"), fontSize = 11.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(vertical = 4.dp))
-                    ChipRow { usual.forEach { t -> HChip((t.to.ifBlank { t.why }) + " · " + String.format(Locale.US, "%g", t.miles) + " mi", false) {
-                        from = t.from; to = t.to; why = t.why; miles = String.format(Locale.US, "%g", t.miles); round = t.roundTrip; purpose = t.purpose } } }
+                    ChipRow { usual.forEach { t -> HChip((t.to.ifBlank { t.why }) + " · " + Mileage.plain(t.miles) + " mi", false) {
+                        from = t.from; to = t.to; why = t.why; miles = Mileage.plain(t.miles); round = t.roundTrip; purpose = t.purpose } } }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(from, { from = it }, singleLine = true, label = { Text(I18n.t("From")) }, modifier = Modifier.weight(1f).testTag("mileage-from"))

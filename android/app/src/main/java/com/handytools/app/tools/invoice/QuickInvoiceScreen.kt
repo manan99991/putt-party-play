@@ -160,7 +160,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
                     }
                     Text(money(e.total, e.currency), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
                     androidx.compose.foundation.layout.Box {
-                        androidx.compose.material3.DropdownMenu(menu, { menu = false }) {
+                        androidx.compose.material3.DropdownMenu(menu, { menu = false }, containerColor = com.handytools.app.tools.menuGround()) {
                             @Composable fun act(label: String, tag: String, todo: () -> Unit) = androidx.compose.material3.DropdownMenuItem(text = { Text(I18n.t(label)) }, onClick = { menu = false; todo() }, modifier = Modifier.testTag(tag))
                             act("Send again", "invoice-again") { show(e) }
                             if (e.kind == InvoiceLogic.Kind.QUOTE) act("Turn into an invoice", "invoice-accept") { fill(InvoiceLogic.accepted(e, docs)); openList = false }
@@ -213,7 +213,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
         if (before.isNotEmpty()) androidx.compose.foundation.layout.Box {
             var who by remember { mutableStateOf(false) }
             androidx.compose.material3.TextButton({ who = true }, Modifier.testTag("invoice-customers")) { Text(I18n.t("Someone you've billed before")) }
-            androidx.compose.material3.DropdownMenu(who, { who = false }) { before.forEach { b -> androidx.compose.material3.DropdownMenuItem(text = { Text(b.lineSequence().first()) }, onClick = { billTo = b; who = false }) } }
+            androidx.compose.material3.DropdownMenu(who, { who = false }, containerColor = com.handytools.app.tools.menuGround()) { before.forEach { b -> androidx.compose.material3.DropdownMenuItem(text = { Text(b.lineSequence().first()) }, onClick = { billTo = b; who = false }) } }
         }
 
         Spacer(Modifier.size(16.dp))
@@ -239,7 +239,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
             Spacer(Modifier.size(6.dp))
             androidx.compose.foundation.layout.Box {
                 HSecondaryButton("From price list", modifier = Modifier.fillMaxWidth()) { pick = true }
-                androidx.compose.material3.DropdownMenu(pick, { pick = false }) {
+                androidx.compose.material3.DropdownMenu(pick, { pick = false }, containerColor = com.handytools.app.tools.menuGround()) {
                     priced.forEach { pi ->
                         androidx.compose.material3.DropdownMenuItem(text = { Text(pi.label + " · " + com.handytools.app.tools.business.PriceList.money(pi.price, currency)) }, onClick = {
                             pick = false
@@ -344,6 +344,9 @@ internal fun wrapped(s: String, width: Float, p: Paint): List<String> {
     return out.ifEmpty { listOf("") }
 }
 
+/** Where the name before an amount ends: in its column, or further left when the amount needs the room. */
+internal fun invoiceLabelEnd(column: Float, right: Float, amount: Float): Float = minOf(column, right - amount - 14f)
+
 /** US Letter where people use it, A4 elsewhere; long lists continue on more pages with the column heads repeated. */
 internal fun buildInvoicePdf(ctx: Context, d: InvoiceLogic.Doc): File {
     val letter = Locale.getDefault().country in setOf("US", "CA", "MX", "PH", "CL", "CO", "VE")
@@ -362,7 +365,12 @@ internal fun buildInvoicePdf(ctx: Context, d: InvoiceLogic.Doc): File {
     val accent = Paint().apply { color = AndroidColor.rgb(13, 148, 136) }
 
     val colAmt = w - margin; val colUnit = colAmt - 96f; val colQty = colUnit - 92f
-    fun right(c: android.graphics.Canvas, s: String, x: Float, y: Float, p: Paint) = c.drawText(s, x - p.measureText(s), y, p)
+    fun right(c: android.graphics.Canvas, s: String, x: Float, y: Float, p: Paint, width: Float = Float.MAX_VALUE) {
+        val was = p.textSize; while (p.measureText(s) > width && p.textSize > 6f) p.textSize -= 0.5f
+        c.drawText(s, x - p.measureText(s), y, p); p.textSize = was
+    }
+    /** A line of the sum: its name stands clear of a long amount. */
+    fun sum(c: android.graphics.Canvas, name: String, value: String, y: Float, np: Paint, vp: Paint) { right(c, value, colAmt, y, vp); right(c, name, invoiceLabelEnd(colUnit, colAmt, vp.measureText(value)), y, np) }
 
     var pageNo = 1
     var page = doc.startPage(PdfDocument.PageInfo.Builder(w, h, pageNo).create())
@@ -397,16 +405,16 @@ internal fun buildInvoicePdf(ctx: Context, d: InvoiceLogic.Doc): File {
             heads()
         }
         desc.forEachIndexed { i, s -> c.drawText(s, margin, y + i * 14f, body) }
-        right(c, InvoiceLogic.qty(l.qty), colQty, y, body); right(c, money(l.price), colUnit, y, body); right(c, money(l.amount), colAmt, y, body)
+        right(c, InvoiceLogic.qty(l.qty), colQty, y, body); right(c, money(l.price), colUnit, y, body, colUnit - colQty - 8f); right(c, money(l.amount), colAmt, y, body, colAmt - colUnit - 8f)
         y += 20f + (desc.size - 1) * 14f
     }
 
     if (y > h - margin - 110f) { doc.finishPage(page); pageNo += 1; page = doc.startPage(PdfDocument.PageInfo.Builder(w, h, pageNo).create()); c = page.canvas; y = margin + 10f }
     y += 4f; c.drawLine(colQty - 40f, y, w - margin, y, rule); y += 18f
-    right(c, I18n.t("Subtotal"), colUnit, y, meta); right(c, money(d.subtotal), colAmt, y, body); y += 17f
-    if (d.off > 0) { right(c, "${I18n.t("Discount")} (${InvoiceLogic.qty(d.discount)}%)", colUnit, y, meta); right(c, "−" + money(d.off), colAmt, y, body); y += 17f }
-    if (d.taxPercent > 0) { right(c, "${I18n.t("Tax")} (${InvoiceLogic.qty(d.taxPercent)}%)", colUnit, y, meta); right(c, money(d.tax), colAmt, y, body); y += 17f }
-    right(c, I18n.t("Total"), colUnit, y, bold); right(c, money(d.total), colAmt, y, bold); y += 34f
+    sum(c, I18n.t("Subtotal"), money(d.subtotal), y, meta, body); y += 17f
+    if (d.off > 0) { sum(c, "${I18n.t("Discount")} (${InvoiceLogic.qty(d.discount)}%)", "−" + money(d.off), y, meta, body); y += 17f }
+    if (d.taxPercent > 0) { sum(c, "${I18n.t("Tax")} (${InvoiceLogic.qty(d.taxPercent)}%)", money(d.tax), y, meta, body); y += 17f }
+    sum(c, I18n.t("Total"), money(d.total), y, bold, bold); y += 34f
 
     if (d.notes.isNotBlank()) {
         c.drawText(I18n.t("NOTES"), margin, y, label); y += 15f
