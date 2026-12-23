@@ -57,11 +57,12 @@ object Cutout {
         suspend fun rough(photo: Bitmap): Bitmap? = null
     }
 
-    suspend fun of(ctx: Context, photo: Bitmap, progress: (Float) -> Unit = {}): Result = run(parts(ctx), photo, progress).also { android.util.Log.i("NEWWORK", "NEWWORK|cutout|" + if (it is Result.Cut) "cut out by ${if (it.shipped) "Tenzy's person finder" else "Google"}" else it.javaClass.simpleName) }
+    /** [whole]: left where it stood, in a picture as big as [photo], for putting something else behind it. Otherwise cut close round it. */
+    suspend fun of(ctx: Context, photo: Bitmap, whole: Boolean = false, progress: (Float) -> Unit = {}): Result = run(parts(ctx, whole), photo, progress).also { android.util.Log.i("NEWWORK", "NEWWORK|cutout|" + if (it is Result.Cut) "cut out by ${if (it.shipped) "Tenzy's person finder" else "Google"}" else it.javaClass.simpleName) }
     internal fun google(ctx: Context): Parts = Google(ctx.applicationContext)
     /** A stand-in for Google's part, for the tests. */
     internal var stand: Parts? = null
-    private fun parts(ctx: Context): Parts = stand ?: google(ctx)
+    private fun parts(ctx: Context, whole: Boolean = false): Parts = stand ?: if (whole) Google(ctx.applicationContext, whole = true) else google(ctx)
 
     /** What can be shown without waiting: Google's when it's here, else a person by Tenzy's own finder, else whatever stands out, roughly.
      *  Null when there is nothing to show until the download comes. */
@@ -76,8 +77,6 @@ object Cutout {
         CutoutComing.start()
         return try { com.handytools.app.tools.KeepGoing.during(ctx.applicationContext) { quiet { parts(ctx).fetch { CutoutComing.at(it) } } == true } } finally { CutoutComing.stop() }
     }
-    /** The same, left where it stood in a picture as big as [photo]: for putting something else behind it. */
-    suspend fun inPlace(ctx: Context, photo: Bitmap, progress: (Float) -> Unit = {}): Result = run(Google(ctx.applicationContext, whole = true), photo, progress)
 
     private val later = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
