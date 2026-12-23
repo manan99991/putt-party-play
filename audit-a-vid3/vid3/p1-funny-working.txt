@@ -1,28 +1,30 @@
-            * {Back} @43,134,169,260
-            Funny Moments @371,166,710,227
-            Pick a video and a classic joke — a record-scratch freeze, a dramatic zoom, crickets, air horns — and Tenzy finds the funniest moment and puts it in with its sound. @95,265,985,366
+            * {Back} @43,69,169,195
+            Funny Moments @371,101,710,162
+            Pick a video and a classic joke — a record-scratch freeze, a dramatic zoom, crickets, air horns — and Tenzy finds the funniest moment and puts it in with its sound. @95,200,985,366
             Which joke? @53,435,307,496
-            💿 @79,543,167,636
+            💿 @79,543,166,636
             Record scratch @79,636,323,689
             Freeze! "Yep. That's me." @79,689,479,737
-            😱 @576,543,664,636
+            😱 @576,543,663,636
             Dramatic zoom @576,636,826,689
             Zooms in on a face — dun dun dun @576,689,1001,785
-            🦗 @79,858,167,951
+            🦗 @79,858,166,951
             Awkward silence @79,951,361,1004
             Everything stops. Crickets. @79,1004,503,1100
-            📯 @576,858,664,951
+            📯 @576,858,663,951
             Air horns @576,951,729,1004
             Horns, a flash and a shake @576,1004,1001,1100
-            🪀 @79,1173,167,1266
+            🪀 @79,1173,166,1266
             Boing @79,1266,177,1319
             The picture bounces like a spring @79,1319,503,1415
-            🥁 @576,1173,664,1266
+            🥁 @576,1173,663,1266
             Ba-dum-tss @576,1266,773,1319
             The ending freezes on a drum hit @576,1319,1001,1415
             The moment @85,1494,880,1547
             0:08.4 @880,1494,995,1552
             Found for you: the loudest moment. Slide to move it. @85,1678,939,1726
+            *[field] Yep. That's me. @53,1779,1027,1947
+            Words on the freeze (optional) @95,1776,593,1824
              {Make it} @53,1968,1027,2105
             Make it @469,2006,612,2067
             Putting the joke in… @53,2137,375,2180

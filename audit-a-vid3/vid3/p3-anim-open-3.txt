@@ -1,0 +1,36 @@
+            * {Back} @43,69,169,195
+            Animate @450,101,630,162
+            3D @53,230,102,291
+             {3D cube} @53,292,282,418
+             {Card flip} @303,292,538,418
+             {Carousel} @559,292,797,418
+             {Doors} @818,292,1007,418
+            Fun @53,434,115,495
+             {Beat zoom} @53,496,322,622
+             {Ripple} @343,496,541,622
+             {Swirl} @562,496,739,622
+             {Pixelate} @760,496,987,622
+             {Glitch} @53,607,243,718
+             {Iris} @264,607,403,733
+             {Heart} @424,607,609,733
+             {Blinds} @630,607,826,733
+             {Shatter} @53,718,267,844
+             {Dust} @288,718,455,844
+            Slow cinematic pan and zoom @53,844,501,905
+            Shape @53,937,157,998
+             {Reels · TikTok · Shorts · 9:16, selected} @53,999,633,1125
+             {Square post · 1:1} @53,1110,432,1221
+             {Portrait post · 4:5} @453,1110,844,1236
+             {YouTube (wide) · 16:9} @53,1221,516,1347
+            Pace @53,1363,133,1424
+             {Relaxed} @53,1425,279,1551
+             {Normal, selected} @300,1425,514,1551
+             {Quick} @535,1425,719,1551
+            Music (optional) @53,1567,320,1628
+             {Add a song} @53,1644,1027,1781
+            Add a song @429,1682,652,1743
+             {Make the video} @53,1823,1027,1960
+            Make the video @392,1861,689,1922
+             {Choose different photos} @53,1981,1027,2118
+            Choose different photos @306,2019,774,2080
+            Made on your phone — nothing is uploaded. @53,2160,719,2221

@@ -1,17 +1,20 @@
-            * {Back} @43,134,169,260
-            Animate @450,166,630,227
-            Animate @391,560,689,661
-            Pick photos and a style and Tenzy makes a video: a real 3D cube turning, a flipbook riffling on a table, cards flipping, doors opening, Polaroids dropping onto a pile — or one of 20 smooth and fun transitions. Made on your phone. @95,672,985,962
-             {Preview} @53,1031,1027,1703
-            5 photos · 13 s @53,1719,281,1780
-            Smooth @53,1812,181,1873
-             {Ken Burns, selected} @53,1874,317,1985
-             {Crossfade} @338,1874,597,2000
-             {Slide} @618,1874,792,1985
-             {Boomerang} @53,1985,338,2111
-             {Whoosh} @359,1985,592,2111
-             {Light leak} @613,1985,871,2111
-            Paper & film @53,2127,259,2188
-             {Polaroid stack} @53,2189,384,2274
-             {Film strip} @405,2189,657,2274
-             {Flipbook} @678,2189,915,2274
+            * {Back} @43,69,169,195
+            Animate @450,101,630,162
+            Animate @391,495,689,596
+            Pick photos and a style and Tenzy makes a video: a real 3D cube turning, a flipbook riffling on a table, cards flipping, doors opening, Polaroids dropping onto a pile — or one of 20 smooth and fun transitions. Made on your phone. @95,607,985,897
+             {Preview} @53,966,1027,1638
+            5 photos · 13 s @53,1654,281,1715
+            Smooth @53,1747,181,1808
+             {Ken Burns, selected} @53,1809,317,1920
+             {Crossfade} @338,1809,597,1935
+             {Slide} @618,1809,792,1920
+             {Boomerang} @53,1920,338,2046
+             {Whoosh} @359,1920,592,2046
+             {Light leak} @613,1920,871,2046
+            Paper & film @53,2062,259,2123
+             {Polaroid stack} @53,2124,384,2250
+             {Film strip} @405,2124,657,2250
+             {Flipbook} @678,2124,915,2250
+             {Page turn} @53,2235,307,2274
+             {Fold} @328,2235,490,2274
+             {Scanner} @511,2235,737,2274

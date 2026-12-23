@@ -1,47 +1,48 @@
-            * {Back} @43,134,169,260
-            Social Video @406,166,675,227
-            Social Video @319,560,761,661
-            Pick every app you post on and a video. Tenzy makes it the right shape, length and size for TikTok, Instagram, YouTube, Facebook, Snapchat, WhatsApp, X, Threads, LinkedIn or Pinterest, then opens that app on it, with your caption copied. @95,672,985,1020
-            Where do you post? Pick every app — it's remembered. @53,1089,1027,1211
-             {TikTok} @53,1232,363,1426
-            T @195,1272,223,1333
-            TikTok @157,1358,260,1401
-             {Instagram Reels} @384,1232,695,1426
-            I @533,1272,547,1333
-            Instagram Reels @413,1358,666,1401
-             {Instagram Stories} @716,1232,1027,1426
-            I @865,1272,879,1333
-            Instagram Stories @735,1358,1009,1401
-             {Instagram post} @53,1447,363,1641
-            I @202,1487,216,1548
-            Instagram post @91,1573,325,1616
-             {YouTube Shorts} @384,1447,695,1641
-            Y @526,1487,554,1548
-            YouTube Shorts @418,1573,662,1616
-             {YouTube} @716,1447,1027,1641
-            Y @858,1487,886,1548
-            YouTube @805,1573,939,1616
-             {Facebook Reels} @53,1662,363,1856
-            F @196,1702,222,1763
-            Facebook Reels @87,1788,329,1831
-             {Facebook post} @384,1662,695,1856
-            F @527,1702,553,1763
-            Facebook post @428,1788,651,1831
-             {Snapchat} @716,1662,1027,1856
-            S @857,1702,886,1763
-            Snapchat @799,1788,945,1831
-             {X} @53,1877,363,2071
-            X @194,1917,224,1978
-            X @197,2003,220,2046
-             {WhatsApp Status} @384,1877,695,2071
-            W @515,1917,564,1978
-            WhatsApp Status @400,2003,679,2046
-             {Threads} @716,1877,1027,2071
-            T @858,1917,886,1978
-            Threads @808,2003,936,2046
-             {LinkedIn} @53,2092,363,2274
-            L @196,2132,222,2193
-            LinkedIn @142,2218,275,2261
-             {Pinterest} @384,2092,695,2274
-            P @525,2132,555,2193
-            Pinterest @469,2218,611,2261
+            * {Back} @43,69,169,195
+            Social Video @406,101,675,162
+            Social Video @319,495,761,596
+            Pick every app you post on and a video. Tenzy makes it the right shape, length and size for TikTok, Instagram, YouTube, Facebook, Snapchat, WhatsApp, X, Threads, LinkedIn or Pinterest, then opens that app on it, with your caption copied. @95,607,985,955
+            Where do you post? Pick every app — it's remembered. @53,1024,1027,1146
+             {TikTok} @53,1167,363,1361
+            T @195,1207,223,1268
+            TikTok @157,1293,260,1336
+             {Instagram Reels} @384,1167,695,1361
+            I @533,1207,547,1268
+            Instagram Reels @413,1293,666,1336
+             {Instagram Stories} @716,1167,1027,1361
+            I @865,1207,879,1268
+            Instagram Stories @735,1293,1009,1336
+             {Instagram post} @53,1382,363,1576
+            I @202,1422,216,1483
+            Instagram post @91,1508,325,1551
+             {YouTube Shorts} @384,1382,695,1576
+            Y @526,1422,554,1483
+            YouTube Shorts @418,1508,662,1551
+             {YouTube} @716,1382,1027,1576
+            Y @858,1422,886,1483
+            YouTube @805,1508,939,1551
+             {Facebook Reels} @53,1597,363,1791
+            F @196,1637,222,1698
+            Facebook Reels @87,1723,329,1766
+             {Facebook post} @384,1597,695,1791
+            F @527,1637,553,1698
+            Facebook post @428,1723,651,1766
+             {Snapchat} @716,1597,1027,1791
+            S @857,1637,886,1698
+            Snapchat @799,1723,945,1766
+             {X} @53,1812,363,2006
+            X @194,1852,224,1913
+            X @197,1938,220,1981
+             {WhatsApp Status} @384,1812,695,2006
+            W @515,1852,564,1913
+            WhatsApp Status @400,1938,679,1981
+             {Threads} @716,1812,1027,2006
+            T @858,1852,886,1913
+            Threads @808,1938,936,1981
+             {LinkedIn} @53,2027,363,2221
+            L @196,2067,222,2128
+            LinkedIn @142,2153,275,2196
+             {Pinterest} @384,2027,695,2221
+            P @525,2067,555,2128
+            Pinterest @469,2153,611,2196
+            That couldn't be made from this video — try another. @53,2263,915,2274

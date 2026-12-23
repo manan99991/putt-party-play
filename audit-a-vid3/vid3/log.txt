@@ -2,7 +2,7 @@
 > pick party.mp4|cat.mp4
 > tool funny
 > tap Choose a video
-  PICKER PICK_IMAGES type=video/* null several=false offered=2  <<< ONLY ONE CAN BE CHOSEN
+  PICKER OPEN_DOCUMENT type=video/* null several=false offered=2  <<< ONLY ONE CAN BE CHOSEN
 > sleep 6
 > whole funny-open
   shot funny-open-1
@@ -12,27 +12,28 @@
 > shot funny-working
   shot funny-working
 > wait Try another joke||Couldn't|400
-  ok after 61.71s
+  ok after 106.799s
 > whole funny-done
   shot funny-done-1
 > tap Share
   OUT android.intent.action.SEND type=video/mp4 data=null pkg=null files=1 text=null extras=
-    FILE p1-out1-Tenzy funny 1798025470781.mp4 14694941 bytes, type said video/mp4
+    FILE p1-out1-Tenzy funny 1798026794698.mp4 14435383 bytes, type said video/mp4
 > sleep 3
 ===== end vid3 part 1
 ===== vid3 part 2
 > pick party.mp4|cat.mp4
 > tool post
 > tap Choose a video
-  PICKER PICK_IMAGES type=video/* null several=false offered=2  <<< ONLY ONE CAN BE CHOSEN
+  PICKER OPEN_DOCUMENT type=video/* null several=false offered=2  <<< ONLY ONE CAN BE CHOSEN
 > sleep 5
 > shot post-working
   shot post-working
 > wait Post on||Get||Try again|400
-  ok after 0.089s
+  ok after 0.047s
 > whole post-ready
   shot post-ready-1
   shot post-ready-2
+  shot post-ready-3
 > tap Share another way
   MISS nothing says 'Share another way'
 > sleep 3
@@ -46,18 +47,24 @@
 > pick cat.jpg|coffee.jpg|bike.jpg|person.jpg|rocket.jpg
 > tool animate
 > tap Choose photos
-  PICKER PICK_IMAGES type=image/* null several=true offered=5
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=5
 > sleep 6
 > whole anim-open
   shot anim-open-1
   shot anim-open-2
+  shot anim-open-3
 > tap Make the video
 > sleep 5
 > shot anim-working
   shot anim-working
 > wait Share or post||Couldn't|500
-  MISS wait 'Share or post||Couldn't' after 500.747s
+  MISS wait 'Share or post||Couldn't' after 500.152s
 > whole anim-done
   shot anim-done-1
   shot anim-done-2
   shot anim-done-3
+> tap Share or post
+  OUT android.intent.action.SEND type=video/mp4 data=null pkg=null files=1 text=null extras=
+    FILE p3-out1-animate-507429979558.mp4 15166268 bytes, type said video/mp4
+> sleep 3
+===== end vid3 part 3

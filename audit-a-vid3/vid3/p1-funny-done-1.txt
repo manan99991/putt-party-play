@@ -1,10 +1,10 @@
-            * {Back} @43,134,169,260
-            Funny Moments @371,166,710,227
-            Funny Moments @260,560,820,661
-            Pick a video and a classic joke — a record-scratch freeze, a dramatic zoom, crickets, air horns — and Tenzy finds the funniest moment and puts it in with its sound. @95,672,985,904
-             {Share} @53,1553,1027,1690
-            Share @483,1591,598,1652
-             {Try another joke} @53,1690,529,1827
-            Try another joke @133,1728,450,1789
-             {Another video} @550,1690,1027,1827
-            Another video @650,1728,927,1789
+            * {Back} @43,69,169,195
+            Funny Moments @371,101,710,162
+            Funny Moments @260,495,820,596
+            Pick a video and a classic joke — a record-scratch freeze, a dramatic zoom, crickets, air horns — and Tenzy finds the funniest moment and puts it in with its sound. @95,607,985,839
+             {Share} @53,1488,1027,1625
+            Share @483,1526,598,1587
+             {Try another joke} @53,1625,529,1762
+            Try another joke @133,1663,450,1724
+             {Another video} @550,1625,1027,1762
+            Another video @650,1663,927,1724
