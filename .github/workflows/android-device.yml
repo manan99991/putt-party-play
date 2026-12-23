@@ -53,12 +53,12 @@ jobs:
         run: |
           export ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"; export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME" pulled
-          IMG="system-images;android-34;google_apis;x86_64"
+          API=$(grep -oE "^# api [0-9]+" "android/qa/audit/scripts/$S.txt" | grep -oE "[0-9]+$" || echo 30); IMG="system-images;android-$API;google_apis;x86_64"
           yes | sdkmanager "$IMG" >/dev/null 2>&1
           echo no | avdmanager create avd --force --name dev --package "$IMG" --device pixel_6 | tail -1
           echo "disk.dataPartition.size=8G" >> "$ANDROID_AVD_HOME/dev.avd/config.ini"
           up() {
-            nohup emulator -avd dev -no-window -no-audio -no-metrics -camera-back emulated -no-boot-anim -gpu swiftshader_indirect -no-snapshot -memory 3072 -cores 3 >> pulled/emulator.txt 2>&1 &
+            nohup emulator -avd dev -no-window -no-audio -no-metrics -camera-back emulated -no-boot-anim -gpu swiftshader_indirect -no-snapshot >> pulled/emulator.txt 2>&1 &
             timeout 240 adb wait-for-device
             for i in $(seq 1 80); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && { echo booted; break; }; sleep 4; done
             sleep 25
@@ -81,7 +81,12 @@ jobs:
             fi
             adb shell am force-stop com.tenzy.toolkit; sleep 1
             timeout 1500 adb shell am instrument -w -e script "$S" -e part $p -e class com.handytools.app.AuditDrive com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner >> pulled/instrument.txt 2>&1 &
-            w=$!; while kill -0 $w 2>/dev/null; do sleep 15; pull; done
+            w=$!; bad=0
+            while kill -0 $w 2>/dev/null; do
+              sleep 12; pull
+              if [ "$(timeout 25 adb shell echo ok 2>/dev/null | tr -d '\r')" = ok ]; then bad=0; else bad=$((bad+1)); fi
+              if [ $bad -ge 3 ]; then echo "== the emulator hung in part $p" | tee -a pulled/instrument.txt; pkill -9 -f "am instrument"; pkill -9 qemu; pkill -9 emulator; kill -9 $w; sleep 3; fi
+            done
             pull
             adb logcat -d -v time '*:E' | grep -E "AndroidRuntime|FATAL|ANR in|media3|OutOfMemory" | head -200 >> pulled/errors-$p.txt
           done
