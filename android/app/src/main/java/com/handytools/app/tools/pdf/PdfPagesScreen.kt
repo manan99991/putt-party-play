@@ -141,7 +141,7 @@ fun PdfPagesScreen() {
     }
     val more = com.handytools.app.tools.rememberManyFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { it.forEach { u -> add(u, false) } }
 
-    PowerToolPage("pdfpages") {
+    PowerToolPage("pdfpages", compactHeader = items.isNotEmpty()) {
         com.handytools.app.tools.AskBeforeLeaving(result == null && items.isNotEmpty() && !working && items != PdfPages.original(thumbs.keys))
         moving?.let { from ->
             var to by remember(from) { mutableStateOf("") }

@@ -117,7 +117,7 @@ fun FitItScreen() {
         if (d != null && f != null) runCatching { ctx.contentResolver.openOutputStream(d)?.use { o -> f.inputStream().use { i -> i.copyTo(o) } } }
     }
 
-    PowerToolPage("fitit") {
+    PowerToolPage("fitit", compactHeader = uri != null) {
         val k = kind
         if (k == null) {
             HPrimaryButton("From Photos") { media.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }

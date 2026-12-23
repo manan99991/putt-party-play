@@ -108,7 +108,7 @@ object TermsExplainer {
     /** The company the text is about: a name ending in LLC/Inc./Ltd…, else the "Your X account" name. */
     fun company(text: String): String? {
         Regex("""\b([A-Z][\w&.'-]*(?: [A-Z][\w&.'-]*){0,4}) (LLC|L\.L\.C\.|Inc\.?|Ltd\.?|Limited|Corp\.?|Corporation|GmbH|PLC|N\.A\.)""").find(text)?.let { return it.value.trim() }
-        Regex("""(?i)\byour ([A-Z][\w+]*(?: [A-Z][\w+]*){0,2}) (account|subscription|card|membership)\b""").find(text)?.let { m ->
+        Regex("""\b[Yy]our ([A-Z][\w+]*(?: [A-Z][\w+]*){0,2}) (account|subscription|card|membership)\b""").find(text)?.let { m ->
             val words = m.value.split(" ").drop(1).dropLast(1)
             if (words.isNotEmpty()) return words.joinToString(" ")
         }
@@ -192,14 +192,18 @@ object TermsExplainer {
         val lang = Locale.getDefault().getDisplayLanguage(Locale.ENGLISH).ifEmpty { "English" }
         val ai = OnDeviceAI.ask("$INSTRUCTIONS Write your answer in $lang.", prompt, 30_000)?.let { parse(it) }
         if (ai != null) return Explanation(who, ai.first, ai.second[0], ai.second[1], ai.second[2], flags, true, notice, changed)
-        return fallback(flags, notice, who, changed, tr)
+        return fallback(flags, notice, who, changed, tr, legal(text))
     }
 
+    /** Words that terms, policies and contracts are made of. */
+    fun legal(text: String): Boolean = Regex("""(?i)\b(terms|agreement|policy|policies|contract|conditions|hereby|herein|liab(?:le|ility)|arbitration|subscription|auto-?renew\w*|governing law|licen[sc]e|consent|you agree)\b""").findAll(text).map { it.value.lowercase() }.toSet().size >= 2
+
     /** Without a model: the same cards, from the clauses the rules found. */
-    fun fallback(flags: List<Flag>, notice: Boolean, company: String?, changed: Pair<Int, Int>?, tr: (String) -> String): Explanation {
+    fun fallback(flags: List<Flag>, notice: Boolean, company: String?, changed: Pair<Int, Int>?, tr: (String) -> String, legal: Boolean = true): Explanation {
         val lead = company?.let { "$it: " } ?: ""
         val what = lead + tr(when {
             notice -> "A reminder about the terms and policies. This email doesn't say what's in them or what changed; that's behind the link in the email."
+            flags.isEmpty() && !legal -> "This doesn't read like terms or a contract, and nothing in it looks like a clause to worry about."
             flags.isEmpty() -> "Terms from a company. Tenzy didn't find any of the clauses people most often regret, but read anything about money closely."
             else -> "Terms from a company. Here are the parts that matter most, in plain words."
         })

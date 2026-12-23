@@ -193,7 +193,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     }
     val askLibrary = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { saveAndBin() }
 
-    PowerToolPage("video") {
+    PowerToolPage("video", compactHeader = source != null) {
         if (source == null) {
             Spacer(Modifier.size(14.dp))
             HPrimaryButton(I18n.t("Choose a video"), Modifier.fillMaxWidth().testTag("video-pick")) {

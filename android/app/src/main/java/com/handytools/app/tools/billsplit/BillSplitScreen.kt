@@ -167,7 +167,7 @@ fun BillSplitScreen() {
         people.add(n); current = people.size - 1; newName = ""; focus.clearFocus()
     }
 
-    PowerToolPage("billsplit") {
+    PowerToolPage("billsplit", compactHeader = items.isNotEmpty()) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HPrimaryButton("Take a photo", modifier = Modifier.weight(1f)) { camera() }
             HSecondaryButton("From Photos", modifier = Modifier.weight(1f)) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
