@@ -1,0 +1,9 @@
+            * {Back} @43,69,169,195
+            Docs & Capture @373,101,707,162
+            Docs & Capture @265,495,816,596
+            A full document workflow in one place: scan paper to clean PDFs, pull out text and tables with OCR, then merge, split or compress. Signing and filling forms have their own tools. @95,607,985,839
+             {Capture} @53,893,275,1004
+             {Scan, selected} @291,893,460,1019
+             {Merge & split} @476,893,795,1019
+             {Word Finder} @53,1004,357,1130
+             {Page 3} @53,1140,1027,2274

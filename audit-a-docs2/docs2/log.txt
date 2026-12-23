@@ -1,0 +1,105 @@
+===== docs2 part 1
+> pick receipt1.jpg|receipt2.jpg|contract.pdf|bill.jpg
+> tool docs
+> sleep 2
+> tap Scan
+> sleep 2
+> whole d2-scan
+  shot d2-scan-1
+  shot d2-scan-2
+> tap Library
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=4
+> sleep 8
+> whole d2-pages
+  shot d2-pages-1
+  shot d2-pages-2
+  shot d2-pages-3
+  shot d2-pages-4
+> tap Export PDF
+> wait Have a look first||Couldn't|90
+  ok after 18.015s
+> sleep 2
+> shot d2-look
+  shot d2-look
+> tap Share
+  OUT android.intent.action.SEND type=application/pdf data=null pkg=null files=1 text=null extras=
+    FILE p1-out1-Tenzy-scan-1798028960303.pdf 3608323 bytes, type said application/pdf
+> sleep 3
+> tap Save
+  SAVE AS p1-saved-Tenzy-scan-1798028960303.pdf type=application/pdf
+> sleep 2
+> shot d2-saved
+  shot d2-saved
+> tap Close
+> tap Find a due date
+> sleep 8
+> whole d2-due
+  shot d2-due-1
+> back
+> sleep 1
+> tool docs
+> tap Scan
+> sleep 2
+> shot d2-again
+  shot d2-again
+===== end docs2 part 1
+===== docs2 part 2
+> pick table.jpg
+> tool scancsv
+> tap Choose a photo or screenshot
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=1
+> wait Save as Excel||No text||Start over|60
+  ok after 16.204s
+> whole d2-table
+  shot d2-table-1
+> try Save as Excel
+  (not there)
+> sleep 3
+===== end docs2 part 2
+===== docs2 part 3
+> gallery DCIM/Camera|receipt1.jpg|cat.jpg|letter.jpg|wifi-qr.png|person.jpg|bill.jpg
+> tool memory
+> sleep 2
+> shot d2-mem
+  shot d2-mem
+> try Allow access
+  (not there)
+> sleep 1
+> try Allow
+  (not there)
+> tap Read my photos
+  MISS nothing says 'Read my photos'
+> wait Done||Keep reading|120
+  MISS wait 'Done||Keep reading' after 120.344s
+> shot d2-mem-read
+  shot d2-mem-read
+> try Done
+  (not there)
+> whole d2-mem-ready
+  shot d2-mem-ready-1
+> type 0|milk
+> sleep 2
+> sh input keyevent 66
+  
+> sleep 2
+> shot d2-mem-enter
+  shot d2-mem-enter
+> try Search
+  tapped
+> sleep 3
+> whole d2-mem-milk
+  shot d2-mem-milk-1
+  shot d2-mem-milk-2
+> type 0|electric bill
+> try Search
+  tapped
+> sleep 3
+> shot d2-mem-bill
+  shot d2-mem-bill
+> type 0|cat
+> try Search
+  tapped
+> sleep 3
+> shot d2-mem-cat
+  shot d2-mem-cat
+===== end docs2 part 3

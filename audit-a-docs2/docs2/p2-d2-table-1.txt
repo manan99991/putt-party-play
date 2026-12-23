@@ -1,0 +1,26 @@
+            * {Back} @43,69,169,195
+            Data Grabber @395,101,685,162
+             {Receipt, selected} @53,206,269,332
+             {Card} @290,206,457,332
+             {Event} @478,206,662,332
+             {Table} @683,206,864,332
+            Supplies order - December @85,380,638,441
+            Desk lamp 4 @85,457,877,518
+            98.00 @877,457,995,518
+            Office chair 2 @85,534,851,595
+            298.00 @851,534,995,595
+            Notebook A5 30 @85,611,877,672
+            96.00 @877,611,995,672
+            Whiteboard 1 @85,688,877,749
+            85.75 @877,688,995,749
+            Printer paper 12 @85,765,877,826
+            76.80 @877,765,995,826
+            Total @85,842,851,903
+            654.55 @851,842,995,903
+             {Open as a spreadsheet (.xlsx)} @53,967,1027,1104
+            Open as a spreadsheet (.xlsx) @252,1005,828,1066
+             {Keep it in Warranty & Receipts} @53,1136,1027,1273
+            Keep it in Warranty & Receipts @242,1174,839,1235
+            Text that was read ▼ @85,1338,503,1399
+            Different photo @85,1496,384,1557
+            Start over @448,1496,643,1557

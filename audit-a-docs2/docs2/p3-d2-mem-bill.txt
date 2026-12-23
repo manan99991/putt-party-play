@@ -1,0 +1,13 @@
+            * {Back} @43,69,169,195
+            Memory @453,101,628,162
+            Memory @396,495,684,596
+            Ask your own screenshots anything — the Wi-Fi password, a confirmation number, where you parked. Read on your phone, never uploaded. @95,607,985,781
+            *[field] electric bill @90,877,739,1003
+             {Search} @765,888,990,993
+            Search @807,916,927,966
+             {Match} @85,1093,253,1261
+            Says: “ELECTRICITY BILL” @285,1120,808,1181
+            Tap to open the photo @285,1186,645,1234
+             {Match} @85,1346,253,1514
+            Says: “ELECTRICITY BILL” @285,1373,808,1434
+            Tap to open the photo @285,1439,645,1487

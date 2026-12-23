@@ -1,0 +1,24 @@
+            * {Back} @43,69,169,195
+            Docs & Capture @373,101,707,162
+            A full document workflow in one place: scan paper to clean PDFs, pull out text and tables with OCR, then merge, split or compress. Signing and filling forms have their own tools. @95,200,985,228
+             {Capture} @53,282,275,393
+             {Scan, selected} @291,282,460,408
+             {Merge & split} @476,282,795,408
+             {Word Finder} @53,393,357,519
+            Scan a page — edges are found automatically. @122,750,959,808
+             {Scan page} @53,1060,527,1197
+            Scan page @225,1098,429,1159
+             {Library} @553,1060,1027,1197
+            Library @721,1098,860,1159
+             {Color, selected} @53,1208,231,1324
+             {Grayscale} @252,1208,508,1334
+             {B&W} @529,1208,706,1334
+             {↻ Rotate} @727,1208,975,1334
+             {Remove page} @53,1324,373,1450
+            *[field]  @53,1466,1027,1634
+            Watermark for a copy (optional) @95,1530,733,1591
+             {Split into separate PDFs} @53,1645,561,1766
+             {Keep it under a size limit} @53,1766,568,1892
+             {Export PDF (searchable)} @53,1908,1027,2045
+            Export PDF (searchable) @302,1946,779,2007
+            Edge detection and the text layer run on the phone. The PDF is searchable — the recognised text sits invisibly under each page. @53,2077,1027,2221
