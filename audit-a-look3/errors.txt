@@ -1,6 +1,0 @@
-12-23 11:00:46.330 E/AppHibernationService(  519): Package com.tenzy.toolkit is not installed for user 0
-12-23 11:00:46.330 E/AppHibernationService(  519): Package com.tenzy.toolkit is not installed for any user
-12-23 11:00:48.351 E/AppHibernationService(  519): Package com.tenzy.toolkit is not installed for user 0
-12-23 11:00:48.351 E/AppHibernationService(  519): Package com.tenzy.toolkit is not installed for any user
-12-23 11:00:48.351 E/AppHibernationService(  519): Package com.tenzy.toolkit is not installed for user 0
-12-23 11:00:48.351 E/AppHibernationService(  519): Package com.tenzy.toolkit is not installed for any user
