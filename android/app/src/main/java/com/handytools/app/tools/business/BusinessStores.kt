@@ -37,7 +37,13 @@ object MileageStore {
         save(ctx, load(ctx).filter { it.id != t.id })
     }
 
-    /** The year's drives as a spreadsheet file, named for sending. */
+    /** The year's drives as a real Excel file ("Send spreadsheet" sent a .csv). */
+    fun sheetFile(ctx: Context, year: Int): File? = csvFile(ctx, year)?.let { csv ->
+        val rows = csv.readLines().filter { it.isNotBlank() }.map { com.handytools.app.tools.receipts.ExpenseCheck.fields(it) }
+        com.handytools.app.tools.scancsv.DataGrab.workbook(rows, "Mileage $year")?.let { b -> File(csv.parentFile, csv.nameWithoutExtension + ".xlsx").also { it.writeBytes(b) } }
+    }
+
+    /** The year's drives as a table in a text file. */
     fun csvFile(ctx: Context, year: Int): File? = runCatching {
         val trips = load(ctx).filter { java.util.Calendar.getInstance().apply { timeInMillis = it.date }.get(java.util.Calendar.YEAR) == year }
         File(File(ctx.cacheDir, "business").also { it.mkdirs() }, Mileage.fileName(year)).also { it.writeText(Mileage.csv(trips)) }

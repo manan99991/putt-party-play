@@ -135,8 +135,44 @@ jobs:
           gradle --no-daemon testDebugUnitTest --warning-mode none 2>&1 | tee ../unit.log | grep -E "^e: |FAILED|AssertionError|ComparisonFailure|tests completed|BUILD|^w: .*tools/(cutout|Reading|Emails)" || true
           grep -q "BUILD SUCCESSFUL" ../unit.log
 
+  # A phone with the Play Store on it, to see whether Google's own downloads (the cut-out) really arrive. Dispatch with classes = playphone.
+  playphone:
+    if: ${{ github.event.inputs.classes == 'playphone' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      - working-directory: android
+        run: gradle --no-daemon assembleDebug assembleDebugAndroidTest -PinternalUnlock=true --warning-mode none
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Ask for the cut-out and wait for it
+        run: |
+          export ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          I="system-images;android-34;google_apis_playstore;x86_64"
+          yes | sdkmanager "$I" >/dev/null 2>&1 && echo "image ok"
+          echo no | avdmanager create avd --force --name dev --package "$I" --device pixel_6 2>&1 | tail -2
+          nohup emulator -avd dev -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > emulator.log 2>&1 &
+          timeout 180 adb wait-for-device
+          for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && { echo booted; break; }; sleep 5; done
+          sleep 60
+          O=android/app/build/outputs/apk
+          adb install -r -g $O/debug/app-debug.apk; adb install -r -g $O/androidTest/debug/app-debug-androidTest.apk
+          adb shell dumpsys package com.google.android.gms | grep -m1 versionName
+          adb shell am instrument -w -e class com.handytools.app.CutoutGoogleTest com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner | tee g.log
+          adb logcat -d -v time | grep -E "NEWWORK|ModuleInstall|OptionalModule" | tail -40
+          grep -q "^OK (" g.log
+
   device:
-    if: ${{ github.event.inputs.classes != 'upgrade' && github.event.inputs.classes != 'unit' }}
+    if: ${{ github.event.inputs.classes != 'upgrade' && github.event.inputs.classes != 'unit' && github.event.inputs.classes != 'playphone' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:

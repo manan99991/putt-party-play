@@ -596,7 +596,7 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
                     Text(I18n.t(shelf.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
                         color = Color(HomeShelves.colors[shelf.id] ?: 0xFF7B5CFF))
                 }
-                items(shelf.tools.mapNotNull { id -> ALL_TOOLS.firstOrNull { it.route == id } }, key = { shelf.id + "-" + it.route }) { t -> ResultRow(t) { onOpen(t.route) } }
+                items(shelf.tools.mapNotNull { id -> ALL_TOOLS.firstOrNull { it.route == id } }, key = { shelf.id + "-" + it.route }) { t -> ResultRow(t, HomeShelves.titleOn(shelf.id, t.route)) { onOpen(t.route) } }
             } else {
                 items(tabs.chunked(2), key = { row -> row.joinToString { it.id } }) { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -752,7 +752,7 @@ private fun HitRow(h: HomeSearch.Hit, onOpen: (String) -> Unit) = when (h) {
 }
 
 @Composable
-private fun ResultRow(t: HTool, onClick: () -> Unit) {
+private fun ResultRow(t: HTool, title: String? = null, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick).padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -765,7 +765,7 @@ private fun ResultRow(t: HTool, onClick: () -> Unit) {
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(I18n.t(HomeShelves.jobName(t.route) ?: t.name), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+            Text(I18n.t(title ?: HomeShelves.jobName(t.route) ?: t.name), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
             Text(I18n.t(t.blurb), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)

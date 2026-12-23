@@ -512,7 +512,7 @@ fun PermissionCard(title: String, why: String, granted: Boolean, intent: Intent,
                         Text(privacy, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                     }
                     Spacer(Modifier.height(HandyTokens.Space12))
-                    HCompactButton(buttonText) { ctx.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                    HCompactButton(buttonText) { com.handytools.app.ui.Outside.open(ctx, intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                 }
             }
         }

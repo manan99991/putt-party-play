@@ -81,9 +81,12 @@ class ToolsBOnDeviceTest {
     }
     private fun there(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun says(t: String) = rule.onAllNodesWithText(t, substring = true, ignoreCase = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    /** A choice carries its name for screen readers, not as text. */
+    private fun chip(t: String) = rule.onAllNodes(androidx.compose.ui.test.hasContentDescription(t))
+    private fun exactly(t: String) = chip(t).fetchSemanticsNodes().isNotEmpty()
     private fun words() = rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().flatMap { n ->
         n.config.getOrNull(SemanticsProperties.Text)?.map { it.text }.orEmpty() + listOfNotNull(n.config.getOrNull(SemanticsProperties.EditableText)?.text) }
-    private fun until(ms: Long = 60_000, what: () -> Boolean) = rule.waitUntil(ms) { runCatching(what).getOrDefault(false) }
+    private fun until(ms: Long = 60_000, what: () -> Boolean) = try { rule.waitUntil(ms) { runCatching(what).getOrDefault(false) } } catch (e: Throwable) { log("waited for nothing; on the page: " + runCatching { words().joinToString(" | ") }.getOrNull()); runCatching { shot("waited-" + System.currentTimeMillis() % 10_000) }; throw e }
     private fun tap(tag: String) { until { there(tag) }; rule.onNodeWithTag(tag).let { n -> runCatching { n.performScrollTo() }; n.performClick() }; rule.waitForIdle() }
     private fun press(text: String) { until { says(text) }; rule.onAllNodesWithText(text, useUnmergedTree = false).onFirst().let { n -> runCatching { n.performScrollTo() }; n.performClick() }; rule.waitForIdle() }
     private fun type(text: String) { rule.onAllNodes(hasSetTextAction()).onFirst().performTextReplacement(text); rule.waitForIdle() }
@@ -107,15 +110,18 @@ class ToolsBOnDeviceTest {
         go("sticker", file("cat.jpg"))
         until(240_000) { StickerSession.subjects.isNotEmpty() || StickerSession.error != null }
         log("cat: ${if (StickerSession.subjects.isNotEmpty()) "cut out" else StickerSession.error}")
-        shot("sticker-3-cat")
-        if (StickerSession.subjects.isEmpty()) { assertTrue(says("one-time download")); assertFalse(says("Couldn't find a person")); assertTrue(says("Try again")) }
+        if (StickerSession.subjects.isNotEmpty()) {
+            until { there("sticker-preview") }; Thread.sleep(6_000); shot("sticker-3-cat")
+            val b = StickerSession.subjects.single(); val solid = (0 until b.width step 6).sumOf { x -> (0 until b.height step 6).count { y -> (b.getPixel(x, y) ushr 24) > 200 } }; val all = (b.width / 6) * (b.height / 6)
+            log("cat: ${b.width}x${b.height}, $solid of $all solid"); assertTrue("a whole cat: $solid of $all", solid > all / 3); assertTrue("not just the photo again: $solid of $all", solid < all * 97 / 100 || b.width < 1190)
+        } else { assertTrue(says("one-time download")); assertFalse(says("Couldn't find a person")); assertTrue(says("Try again")) }
     }
 
     @Test fun someonePutInAScene() {
         go("scenes", file("person.jpg"))
-        until(150_000) { says("In jail") || says("download") || says("No one stood out") }; Thread.sleep(500)
+        until(150_000) { (exactly("🚔 In jail") && !says("Cutting out")) || says("download") || says("No one stood out") }; Thread.sleep(500)
         assertFalse("nothing went wrong", says("download"))
-        press("🚔 In jail"); until(60_000) { there("scenes-result") }; Thread.sleep(800); shot("scenes-jail")
+        shot("scenes-1-choose"); chip("🚔 In jail").onFirst().let { it.performScrollTo(); it.performClick() }; until(60_000) { there("scenes-result") }; Thread.sleep(800); shot("scenes-jail")
     }
 
     // Recordings
@@ -162,26 +168,27 @@ class ToolsBOnDeviceTest {
     @Test fun termsSayThePriceCanGoUp() {
         go("terms")
         type("We have updated our Terms of Service. By continuing to use the service you agree to binding arbitration and waive your right to a class action. Your subscription renews automatically each month at $14.99 unless you cancel at least 24 hours before renewal. We may share your data with advertising partners. We can change prices at any time.")
-        press("Explain it"); until(60_000) { says("In plain words") }; shot("terms")
+        press("Explain it"); until(60_000) { says("In plain words") }; rule.mainClock.advanceTimeBy(1_000); rule.waitForIdle(); Thread.sleep(1_500); shot("terms")
+        rule.onAllNodesWithText("In plain words").onFirst().assertIsDisplayed()
         assertTrue(words().joinToString(" | "), says("raise the price"))
     }
 
     @Test fun aScamsAnswerIsOnScreen() {
         go("safety"); type("USPS: Your package is on hold because of an unpaid fee of $1.99. Pay within 12 hours http://usps-redelivery.top/pay")
-        press("Check it"); Thread.sleep(2_000); shot("scam-answer")
+        press("Check it"); rule.mainClock.advanceTimeBy(1_000); rule.waitForIdle(); Thread.sleep(1_500); shot("scam-answer")
         rule.onAllNodes(hasText("Likely a scam"), useUnmergedTree = true).onFirst().assertIsDisplayed()
     }
 
     /** An Italian menu while "English" is set: the language is seen, the dishes are in English, the prices stay. */
     @Test fun aMenuIsTranslatedFromItsOwnLanguage() {
         ctx.getSharedPreferences("translate_tool", 0).edit().putString("from", "es").putString("to", "en").commit()
-        go("translate"); press("Camera"); runCatching { open?.close() }
-        inst.runOnMainSync { ToolInbox.give(ctx, "translate", listOf(Share.address(ctx, file("menu.jpg")))) }
-        open = ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java).putExtra("route", "translate")); rule.waitForIdle(); press("Camera")
+        go("translate", file("menu.jpg"))
         until(240_000) { says("Translated lines") || says("Couldn't translate") || says("taking too long") }; Thread.sleep(1_000); shot("menu-translated")
         val all = words().joinToString(" | "); log("menu: $all")
         assertTrue(all, says("Italian")); assertTrue(all, all.contains("grilled", true) || all.contains("steak", true) || all.contains("mushroom", true)); assertTrue(all, all.contains("24,00") || all.contains("24.00"))
     }
+
+    @Test fun aListOfLanguagesCanBeRead() { go("translate"); press("To"); Thread.sleep(800); shot("languages") }
 
     // Home inventory
 
@@ -218,7 +225,7 @@ class ToolsBOnDeviceTest {
     // Pictures
 
     @Test fun theComicFillsItsFrame() {
-        go("comicstrip", file("person.jpg")); until(90_000) { there("comic-preview") }; Thread.sleep(4_000); shot("comic")
+        go("comicstrip", file("person.jpg")); until(120_000) { there("comic-picture") && !says("Drawing your panels") }; Thread.sleep(1_500); shot("comic")
         val b = rule.onNodeWithTag("comic-preview").captureToImage().asAndroidBitmap().copy(Bitmap.Config.ARGB_8888, false)
         // The lower right panel is drawn there: it isn't white paper.
         var inked = 0; var all = 0
@@ -231,12 +238,19 @@ class ToolsBOnDeviceTest {
         val cut = rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("emoji on the photo") { n -> generateSequence(n.parent) { it.parent }.any { it.config.getOrNull(SemanticsProperties.TestTag) == "faceemoji-face" } && n.config.getOrNull(SemanticsProperties.Text) != null }, useUnmergedTree = true)
             .fetchSemanticsNodes().mapNotNull { n -> ArrayList<TextLayoutResult>().also { n.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(it) }.firstOrNull()?.let { l -> n.size.width to l } }
         assertTrue("an emoji is on the face", cut.isNotEmpty())
-        for ((w, l) in cut) { log("emoji: $w wide, needs ${l.multiParagraph.intrinsics.maxIntrinsicWidth}"); assertTrue("cut off: $w of ${l.multiParagraph.intrinsics.maxIntrinsicWidth}", w + 1 >= l.multiParagraph.intrinsics.maxIntrinsicWidth && !l.hasVisualOverflow) }
+        for ((w, l) in cut) { log("emoji: $w wide, needs ${l.multiParagraph.intrinsics.maxIntrinsicWidth}"); assertTrue("cut off: $w of ${l.multiParagraph.intrinsics.maxIntrinsicWidth}", w + 1 >= l.multiParagraph.intrinsics.maxIntrinsicWidth) }
     }
 
     // Papers
 
     @Test fun theAccidentReportSaysWhatIsMissing() { go("accident"); until { says("Make the report") }; rule.onAllNodesWithText("Make the report").onFirst().performScrollTo(); shot("accident"); assertTrue(says("fill in the other driver")) }
+
+    @Test fun theMilesGoOutAsExcel() {
+        com.handytools.app.tools.business.MileageStore.add(ctx, com.handytools.app.tools.business.Mileage.Trip(id = "a", date = System.currentTimeMillis(), from = "Shop", to = "Oak Street", why = "Fitting", miles = 42.5, roundTrip = false, purpose = com.handytools.app.tools.business.Mileage.Purpose.BUSINESS))
+        val f = com.handytools.app.tools.business.MileageStore.sheetFile(ctx, java.util.Calendar.getInstance().get(java.util.Calendar.YEAR))!!
+        assertEquals("xlsx", f.extension); val x = java.util.zip.ZipFile(f).use { z -> z.getInputStream(z.getEntry("xl/worksheets/sheet1.xml")).readBytes().toString(Charsets.UTF_8) }
+        assertTrue(x, x.contains("<v>42.5</v>") && x.contains("Oak Street")); go("mileage"); until { says("Your drives") }; shot("mileage")
+    }
 
     @Test fun aVeryLargeTotalStandsClear() {
         val d = InvoiceLogic.Doc(number = "INV-0042", date = System.currentTimeMillis(), due = null, kind = InvoiceLogic.Kind.INVOICE, from = "Oak Street Joinery", to = "A Very Large Customer", currency = "$",

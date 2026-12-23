@@ -44,6 +44,7 @@ import com.handytools.app.I18n
 import com.handytools.app.I18n.t
 import com.handytools.app.tools.builder.ExtraSteps
 import com.handytools.app.tools.builder.TextTidy
+import com.handytools.app.tools.comeIntoView
 import com.handytools.app.ui.HCard
 import com.handytools.app.ui.HCompactButton
 import com.handytools.app.ui.HPrimaryButton
@@ -140,7 +141,7 @@ fun TermsScreen() {
             Text(t(stage), fontSize = 13.sp, color = Handy.palette.textSecondary)
         }
         note?.let { Text(t(it), color = HandyColors.Danger, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp)) }
-        result?.takeIf { !busy }?.let { r -> Cards(r) }
+        result?.takeIf { !busy }?.let { r -> androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().comeIntoView(r, 380)); Cards(r) }
         NoteText(t("This explains the text in everyday words. It isn't legal advice. For questions about your rights, ask a lawyer or the company."))
     }
 }

@@ -267,7 +267,7 @@ fun BillSplitScreen() {
                         IconButton(onClick = {
                             val mine = items.indices.filter { i in who[it] }.map { items[it].first }
                             val msg = BillSplit.message(p, owes, mine, place, t("Hi %1\$s, your share%2\$s is %3\$s."), t("at"))
-                            ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, msg), null))
+                            com.handytools.app.ui.Outside.open(ctx, Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, msg), null))
                         }) { Icon(Icons.AutoMirrored.Outlined.Send, t("Send") + " " + p) }
                     }
                 }

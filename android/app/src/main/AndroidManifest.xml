@@ -102,14 +102,21 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Universal File Viewer: Tenzy appears in "Open with" for ANY file another app hands off,
-                 and in the share sheet. This is the Android-native capability iOS can't offer. -->
+            <!-- Universal File Viewer: Tenzy appears in "Open with" for any FILE another app hands off, and in the share sheet.
+                 Real file types, never "*/*": that also took a tapped date, contact or folder (vnd.android.*). -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="content" />
                 <data android:scheme="file" />
-                <data android:mimeType="*/*" />
+                <data android:mimeType="application/*" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="font/*" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="message/*" />
+                <data android:mimeType="model/*" />
+                <data android:mimeType="text/*" />
+                <data android:mimeType="video/*" />
             </intent-filter>
             <!-- A shared tool link: the link page hands the tool to the app as tenzy://import?d=... -->
             <intent-filter>
@@ -136,11 +143,11 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="*/*" />
             </intent-filter>
-            <!-- A file opened with no type at all (some file managers send only the content:// or file:// address). -->
+            <!-- A file opened with no type at all (some file managers send only the file:// address). A content:// address with no
+                 type can be anything on the phone, so it isn't taken. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="content" />
                 <data android:scheme="file" />
             </intent-filter>
         </activity>

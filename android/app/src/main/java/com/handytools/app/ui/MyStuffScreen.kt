@@ -190,7 +190,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
                     Text(I18n.t("Nothing below can reach you until they're on."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                     HSecondaryButton("Turn on notifications", Modifier.fillMaxWidth()) {
                         if (Build.VERSION.SDK_INT >= 33) askNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
-                        else ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, ctx.packageName).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                        else com.handytools.app.ui.Outside.open(ctx, android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, ctx.packageName).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
                     }
                 }
             }

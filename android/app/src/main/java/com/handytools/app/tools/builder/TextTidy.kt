@@ -155,7 +155,7 @@ object TextTidy {
     /** "{date}" becomes today's date and "{tool}" the tool's name; characters a file name can't hold are dropped; several results get -1, -2... */
     fun fileName(pattern: String?, tool: String, day: java.util.Date = java.util.Date(), index: Int? = null, ext: String): String {
         val ymd = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(day)
-        var base = (pattern ?: "").replace("{date}", ymd).replace("{tool}", tool).replace("{month}", ymd.take(7))
+        var base = (pattern ?: "").replace("{date}", ymd).replace("{day}", java.text.SimpleDateFormat("d MMM yyyy", java.util.Locale.getDefault()).format(day)).replace("{tool}", tool).replace("{month}", ymd.take(7))
             .filter { it !in "/\\:*?\"<>|" && !it.isISOControl() }
             .trim { it.isWhitespace() || it == '.' }
         if (base.length > 80) base = base.take(80).trim()

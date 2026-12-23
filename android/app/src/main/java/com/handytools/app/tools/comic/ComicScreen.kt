@@ -137,9 +137,11 @@ fun ComicScreen() {
         Box(Modifier.fillMaxWidth().heightIn(max = 420.dp), contentAlignment = Alignment.Center) {
             Box(Modifier.aspectRatio(format.w.toFloat() / format.h).clip(RoundedCornerShape(12.dp)).background(Color.White).testTag("comic-preview")) {
                 (result?.first ?: preview)?.let { Image(it.asImageBitmap(), t("Your comic"), Modifier.fillMaxSize().testTag("comic-picture"), contentScale = ContentScale.Fit) }
+                // Not a white sheet while the first drawing is on its way.
+                if (preview == null || inking) Box(Modifier.fillMaxSize().background(Color.White.copy(alpha = 0.7f)), contentAlignment = Alignment.Center) { androidx.compose.material3.CircularProgressIndicator(color = Color(0xFF4C1D95)) }
             }
         }
-        if (inking) NoteText(t("Drawing your panels…"))
+        if (inking || preview == null) NoteText(t("Drawing your panels…"))
         if (photos.size == 1) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HChip(t("Funny story · 4 panels"), storyMode) { storyMode = !storyMode; ink(photos.toList()) }

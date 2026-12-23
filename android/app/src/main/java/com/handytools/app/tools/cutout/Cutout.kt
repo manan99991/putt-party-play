@@ -33,7 +33,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 object Cutout {
     sealed class Result {
         /** [shipped] when Tenzy's own person finder made it, not Google's cut-out. */
-        data class Cut(val bitmap: Bitmap, val shipped: Boolean = false) : Result()
+        data class Cut(val bitmap: Bitmap, val shipped: Boolean = false, /** Not a person and no download: the best the phone could do. */ val rough: Boolean = false) : Result()
         object Nothing : Result()
         object NotDownloaded : Result()
         object Failed : Result()
@@ -41,6 +41,7 @@ object Cutout {
 
     const val NOTHING = "Couldn't find a person, pet or thing to cut out. Try a photo where it stands clear of the background."
     const val NOT_DOWNLOADED = "Cutting out pets and things needs a one-time download from Google that hasn't finished. People work without it. Connect to the internet and try again."
+    const val ROUGH = "Cut out without Google's download, so the edge may be a little rough."
     const val FAILED = "Cutting out stopped halfway. Try again."
     fun message(r: Result): String? = when (r) { is Result.Cut -> null; Result.Nothing -> NOTHING; Result.NotDownloaded -> NOT_DOWNLOADED; Result.Failed -> FAILED }
 
@@ -51,9 +52,12 @@ object Cutout {
         suspend fun fetch(progress: (Float) -> Unit): Boolean
         suspend fun subject(photo: Bitmap): Bitmap?
         suspend fun person(photo: Bitmap): Bitmap?
+        /** Whatever stands out, when it's nobody and there is no download. */
+        suspend fun rough(photo: Bitmap): Bitmap? = null
     }
 
-    suspend fun of(ctx: Context, photo: Bitmap, progress: (Float) -> Unit = {}): Result = run(Google(ctx.applicationContext), photo, progress)
+    suspend fun of(ctx: Context, photo: Bitmap, progress: (Float) -> Unit = {}): Result = run(google(ctx), photo, progress).also { android.util.Log.i("NEWWORK", "NEWWORK|cutout|" + if (it is Result.Cut) "cut out by ${if (it.shipped) "Tenzy's person finder" else "Google"}" else it.javaClass.simpleName) }
+    internal fun google(ctx: Context): Parts = Google(ctx.applicationContext)
     /** The same, left where it stood in a picture as big as [photo]: for putting something else behind it. */
     suspend fun inPlace(ctx: Context, photo: Bitmap, progress: (Float) -> Unit = {}): Result = run(Google(ctx.applicationContext, whole = true), photo, progress)
 
@@ -63,7 +67,7 @@ object Cutout {
         suspend fun person() = quiet { parts.person(photo) }
         if (quiet { parts.here() } != true) {
             person()?.let { later.launch { quiet { parts.fetch {} } }; return Result.Cut(it, shipped = true) }
-            if (quiet { parts.fetch(progress) } != true) return Result.NotDownloaded
+            if (quiet { parts.fetch(progress) } != true) return quiet { parts.rough(photo) }?.let { Result.Cut(it, shipped = true, rough = true) } ?: Result.NotDownloaded
         }
         var went = false
         repeat(2) {
@@ -121,14 +125,22 @@ object Cutout {
             try { seg.process(InputImage.fromBitmap(photo, 0)).await().foregroundBitmap?.let { b -> withContext(Dispatchers.Default) { cut(b) } } } finally { runCatching { seg.close() } }
         }
 
-        /** The person finder inside the app: only when it is sure there's somebody, and not all over the picture. */
-        override suspend fun person(photo: Bitmap): Bitmap? = Segmentation.getClient(SelfieSegmenterOptions.Builder().setDetectorMode(SelfieSegmenterOptions.SINGLE_IMAGE_MODE).build()).let { seg ->
+        /**
+         * The person finder inside the app. It takes a cat's face for a person and then keeps the whole picture, so it is only
+         * believed where a real face is found on what it kept.
+         */
+        override suspend fun person(photo: Bitmap): Bitmap? = find(photo, onlyPeople = true)
+        override suspend fun rough(photo: Bitmap): Bitmap? = find(photo, onlyPeople = false)
+        private suspend fun find(photo: Bitmap, onlyPeople: Boolean): Bitmap? = Segmentation.getClient(SelfieSegmenterOptions.Builder().setDetectorMode(SelfieSegmenterOptions.SINGLE_IMAGE_MODE).build()).let { seg ->
             try {
                 val m = seg.process(InputImage.fromBitmap(photo, 0)).await()
                 withContext(Dispatchers.Default) {
                     val conf = m.buffer.also { it.rewind() }.asFloatBuffer(); val mw = m.width; val mh = m.height
                     val sure = FloatArray(mw * mh).also { conf.get(it) }
-                    if (!somebody(sure)) return@withContext null
+                    if (!onlyPeople) { biggest(sure, mw); if (sure.count { it > 0.5f }.let { it < sure.size * 0.05 || it > sure.size * 0.85 }) return@withContext null }
+                    else if (!somebody(sure)) return@withContext null
+                    if (onlyPeople) { val faces = com.handytools.app.tools.power.ScrubberEngine.detectFaces(photo)
+                    if (faces.none { f -> f.width() > photo.width * 0.03 && sure[(f.centerY() * mh / photo.height).coerceIn(0, mh - 1) * mw + (f.centerX() * mw / photo.width).coerceIn(0, mw - 1)] > 0.6f }) return@withContext null }
                     val w = photo.width; val h = photo.height; val px = IntArray(w * h); photo.getPixels(px, 0, w, 0, 0, w, h)
                     for (y in 0 until h) { val my = y * mh / h * mw; for (x in 0 until w) { val i = y * w + x; px[i] = (edge(sure[my + x * mw / w]) shl 24) or (px[i] and 0xFFFFFF) } }
                     cut(Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888))
@@ -142,6 +154,21 @@ object Cutout {
         if (sure.isEmpty()) return false
         val yes = sure.count { it > 0.9f }; val maybe = sure.count { it > 0.3f }
         return yes >= sure.size * 0.03 && yes >= maybe * 0.6 && yes < sure.size * 0.97
+    }
+
+    /** Keeps the largest piece that hangs together; crumbs of background go. */
+    internal fun biggest(sure: FloatArray, w: Int) {
+        val h = sure.size / w; val of = IntArray(sure.size); var id = 0; var best = 0; var most = 0; val todo = IntArray(sure.size)
+        for (s in sure.indices) if (of[s] == 0 && sure[s] > 0.5f) {
+            id++; var n = 0; var top = 0; todo[top++] = s; of[s] = id
+            while (top > 0) { val i = todo[--top]; n++; val x = i % w; val y = i / w
+                if (x > 0 && of[i - 1] == 0 && sure[i - 1] > 0.5f) { of[i - 1] = id; todo[top++] = i - 1 }
+                if (x < w - 1 && of[i + 1] == 0 && sure[i + 1] > 0.5f) { of[i + 1] = id; todo[top++] = i + 1 }
+                if (y > 0 && of[i - w] == 0 && sure[i - w] > 0.5f) { of[i - w] = id; todo[top++] = i - w }
+                if (y < h - 1 && of[i + w] == 0 && sure[i + w] > 0.5f) { of[i + w] = id; todo[top++] = i + w } }
+            if (n > most) { most = n; best = id }
+        }
+        for (i in sure.indices) if (of[i] != best) sure[i] = 0f
     }
 
     /** How solid a spot is for how sure the finder is: clear of the background, with a soft edge. */

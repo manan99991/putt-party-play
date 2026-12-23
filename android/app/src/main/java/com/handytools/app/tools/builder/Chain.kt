@@ -295,6 +295,17 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
     /** What step [i] is given when every step before it runs. */
     fun given(i: Int): Kind = steps.take(i).fold(start) { k, s -> s.gives(k) ?: s.block.gives }
 
+    /** Under its name: what is done. A collage or a joined PDF is one result, not the small step it's made of. */
+    val line: String get() {
+        val t = com.handytools.app.I18n::t
+        return when {
+            collage -> t("All of them in one picture"); gif -> t("One moving picture"); versus -> t("One picture that wipes from before to after"); onePage -> t("Both on one page")
+            steps.isEmpty() -> t("One after another, with their own sound")
+            combine && steps.first().block == Block.PDF_PAGES -> t("All in one PDF, in this order"); combine && steps.last().block == Block.PHOTO_PDF -> t("Each photo a page, in this order")
+            else -> steps.joinToString("  ›  ") { t(it.title) }
+        }
+    }
+
     /** What the result file is called: the person's own pattern, else what it is ("Receipts 2026-12-23.xlsx"), else the tool's name. */
     fun outName(ext: String, day: java.util.Date = java.util.Date()): String {
         val receipts = steps.any { it.block == Block.EXPENSE_ROW || it.block == Block.PULL_RECEIPT } && ext in listOf("xlsx", "csv")
@@ -444,7 +455,8 @@ object ChainOffers {
 
     /** A link/phone/page tool fits a piece of text only when that text really has a link, number or URL —
      * so plain prose never offers a tool that would immediately dead-end with "didn't find one". */
-    fun fitsText(chain: Chain, text: String): Boolean = when (chain.steps.firstOrNull()?.block) {
+    fun fitsText(chain: Chain, text: String): Boolean = if (chain.id == "where-i-am") false else when (chain.steps.firstOrNull()?.block) {
+        Block.CONTACT_QR -> false
         Block.CLEAN_LINKS -> TextTidy.cleanLinks(text) != null
         Block.CHAT_LINK -> TextTidy.chatLink(text, TextTidy.callingCode(java.util.Locale.getDefault().country)) != null
         Block.PAGE_TEXT -> TextTidy.pageLink(text) != null
@@ -595,13 +607,70 @@ object ChainPlanner {
         return plainGuess(ask)
     }
 
+    /** What "Describe it" answers: a tool to build ([chain]), what it can't do of what was asked ([cannot]), or the tool of Tenzy's own that does this ([tool]). */
+    class Answer(val chain: Chain?, val sure: Boolean, val cannot: List<String> = emptyList(), val tool: PlanCheck.BuiltIn? = null)
+
+    /** Every job the sentence names is in the tool, or said to be missing. A tool is only called what was asked when it does it. */
+    fun answer(ask: String): Answer {
+        val text = ask.trim(); if (text.isEmpty()) return Answer(null, false)
+        PlanCheck.builtIn(text)?.let { return Answer(null, true, tool = it) }
+        val s = " " + PlannerWords.tidy(PlanReader.english(text)) + " "
+        val (c, sure) = guess(text) ?: return Answer(null, false, PlanComplete.beyond(s))
+        if (c.steps.any { it.only != null || it.each }) return Answer(c, sure)
+        val done = PlanComplete.finish(c, text)
+        // Only a kind of thing was recognised ("a photo"), and the rest is beyond any step: nothing is built, and why is said.
+        if (PlanComplete.hopeless(s) || !sure && PlanComplete.beyond(s).isNotEmpty()) return Answer(null, false, done.cannot)
+        val cannot = done.cannot + if (!sure) listOf("exactly what you described (this is the closest)") else emptyList()
+        return Answer(done.chain.copy(name = if (cannot.isEmpty()) toolName(text, done.chain) else autoName(done.chain)), sure, cannot)
+    }
+
     /** The tool for a sentence with no conditions in it. */
     private fun plainGuess(ask: String): Pair<Chain, Boolean>? {
-        val clean = PlannerWords.tidy(ask)
+        val clean = PlannerWords.tidy(PlanReader.english(ask))
+        val first = firstGuess(ask, clean)
+        // Every job the words name, not only the first one a rule knows. The first plan stays when it does them all.
+        val read = PlanReader.read(clean); val outside = PlanReader.outside(clean)
+        val steps = PlanReader.steps(read) ?: return if (outside) null else first
+        if (outside && !read.said) return null
+        if (first != null && (first.first.start == steps[0].block.takes || !read.said) && first.first.steps.map { it.block }.containsAll(steps.map { it.block })) return first
+        var c = Chain(UUID.randomUUID().toString(), "", steps.take(8)); if (c.problem() != null) return first
+        val many = Regex("""\b(?:photos|pictures|images|receipts|pages|screenshots|scans|these|all|one pdf|single pdf|several)\b""").containsMatchIn(clean)
+        c = c.copy(finish = PlanReader.ending(clean), schedule = timing(clean),
+            combine = steps.any { it.block == Block.PDF_PAGES && it.settings["pages"] == "" } || first?.first?.combine == true || (many && steps.any { it.block == Block.PHOTO_PDF }))
+        return c.copy(name = toolName(ask, c)) to true
+    }
+
+    /** "Every evening" (7 PM), "every morning" (8), "daily at 6 pm", "on weekdays": the reminder to run it, set to what was said. */
+    fun timing(clean: String): Schedule? {
+        val s = " " + clean.lowercase() + " "; fun has(vararg w: String) = w.any { it in s }
+        var hour: Int? = when {
+            has("every evening", "each evening", "evenings", "end of the day", "end of day", "end of each day") -> 19
+            has("every night", "each night", "nightly", "before bed") -> 21
+            has("every morning", "each morning", "mornings") -> 8
+            has("every afternoon", "each afternoon", "afternoons") -> 14
+            has("every day", "each day", " daily ", "everyday", "once a day") -> 9
+            else -> null
+        }
+        val names = listOf("sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday")
+        val days = when { has("weekday", "workday", "work day") -> listOf(2, 3, 4, 5, 6); has("weekend") -> listOf(1, 7)
+            else -> names.indices.filter { has("every ${names[it]}", "on ${names[it]}s", "${names[it]}s ") }.map { it + 1 } }
+        var minute = 0
+        if (hour != null || days.isNotEmpty()) Regex("""\bat (\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?""").find(s)?.let { m ->
+            var h = m.groupValues[1].toInt(); val half = m.groupValues[3]
+            if (half.startsWith("p") && h < 12) h += 12 else if (half.startsWith("a") && h == 12) h = 0 else if (half.isEmpty() && h < 7 && (hour ?: 0) >= 12) h += 12
+            if (h in 0..23) { hour = h; minute = (m.groupValues[2].toIntOrNull() ?: 0).coerceIn(0, 59) }
+        }
+        val at = hour ?: if (days.isEmpty()) return null else 9
+        return Schedule(at, minute, days)
+    }
+
+    /** The rules' own answer: the first job they recognise. */
+    private fun firstGuess(ask: String, clean: String): Pair<Chain, Boolean>? {
         val ruled = rules(clean)
         var c = ruled ?: fallback(clean) ?: return null
         val sure = ruled != null
         if (c.finish == null) c = c.copy(finish = ending(clean))
+        if (c.schedule == null) c = c.copy(schedule = timing(clean))
         // A short request is its own best name; a long one gets a name from what the tool does. A starter keeps its name.
         if (sure || c.name.isEmpty()) c = c.copy(name = toolName(ask, c))
         return c to sure
@@ -609,9 +678,9 @@ object ChainPlanner {
 
     /** "…and email it" / "…then text it": how the tool should end, when the sentence says. Null leaves it at Save or share. */
     fun ending(clean: String): Finish? {
+        PlanReader.ending(clean)?.let { return it }
         val s = " $clean "
         fun has(vararg w: String) = w.any { s.contains(it) }
-        if (has("email") && !has("email address", "emails", "email and phone", "find the email")) return Finish("mail", "")
         if (has("text it", "message it", "imessage", " sms", "by text", "as a message", "send a message")) return Finish("message", "")
         return null
     }
@@ -644,7 +713,7 @@ object ChainPlanner {
         // A step with "only if" or on every page isn't what the ready-made tool of the same steps does, so it's named for itself.
         if (chain.steps.any { it.only != null || it.each }) return chain.steps[0].title + (if (blocks.size > 1) " + ${blocks.size - 1} more" else "")
         // A ready-made tool's name only when the settings say the same too: "…into English" must never sit on a tool set to Spanish.
-        val alike = ChainTemplates.all.filter { t -> t.steps.map { it.block } == blocks }
+        val alike = ChainTemplates.all.filter { t -> t.steps.map { it.block } == blocks && t.collage == chain.collage && t.gif == chain.gif && t.versus == chain.versus && t.flipbook == chain.flipbook && t.onePage == chain.onePage }
         fun differ(t: Chain) = t.steps.zip(chain.steps).flatMap { (a, b) -> a.settings.keys.filter { k -> b.settings[k] != null && b.settings[k] != a.settings[k] } }
         alike.firstOrNull { differ(it).isEmpty() }?.let { return it.name }
         fun language(c: Chain) = c.steps.firstNotNullOfOrNull { it.settings["to"] }?.let { java.util.Locale.forLanguageTag(it).getDisplayLanguage(java.util.Locale.ENGLISH) }.orEmpty()
@@ -655,7 +724,7 @@ object ChainPlanner {
     /** The name "Describe it" gives a tool: the request itself when it is short enough to read as a name, otherwise [autoName]. */
     fun toolName(ask: String, chain: Chain): String {
         val t = ask.trim().replace("\n", " ")
-        return if (t.isEmpty() || t.length > 28) autoName(chain) else t.take(1).uppercase() + t.drop(1)
+        return if (t.isEmpty() || t.length > 28 || ' ' !in t) autoName(chain) else t.take(1).uppercase() + t.drop(1)
     }
     /** What a tool is saved as: the name typed, or [autoName] when it was left empty or as "My tool". */
     fun savedName(chain: Chain): String = chain.name.trim().let { if (it.isEmpty() || it == "My tool") autoName(chain) else it }
@@ -686,6 +755,7 @@ object ChainPlanner {
         if (has("speed up", "speed it up", "sped up", "timelapse", "time lapse", "time-lapse", "fast forward", "double speed", " 2x", " 4x") || (film && has("faster"))) {
             return made(listOf(Step(Block.VIDEO_SPEED, mapOf("speed" to if (has(" 4x", "four times", "timelapse", "time lapse", "time-lapse")) "faster" else "fast"))))
         }
+        if (has("collage")) return made(listOf(Step(Block.STRIP_LOCATION)))?.copy(collage = true)
         if (has("meme")) return made(listOf(Step(Block.MEME, mapOf("top" to "", "bottom" to ""))))
         if (has("sticker")) return made(listOf(Step(Block.STICKER)))
         if (has("mosaic") || (has("emoji") && has("made of", "out of", "made from", "rebuild", " art "))) return made(listOf(Step(Block.EMOJI_MOSAIC)))

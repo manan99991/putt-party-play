@@ -84,6 +84,36 @@ class PickersTest {
         assertEquals("one above the other", 2, ReceiptRows.apart(under + below).size)
         assertEquals("a card slip under its own receipt is the same one", 1, ReceiptRows.apart(under + slip(0, 700, "VISA", "2026-12-01", "4.20").map { it.copy(text = it.text.replace("TOTAL", "TOTAL 4.20")) }).size)
     }
+    /** The iPhone's list for each kind (ToolHandoff.tools), under Android's names. */
+    @Test fun oneFileGetsEveryToolForItsKind() {
+        fun routes(k: Kind) = com.handytools.app.tools.power.ManyPlan.forOne(k).map { it.route }
+        assertEquals(emptyList<String>(), listOf("pdfsign", "pdfform", "pdfannotate", "pdfredact", "pdfpages", "pdfconvert", "pdfsearchable", "pdfprotect", "fitit", "zipmaker") - routes(Kind.PDF).toSet())
+        assertEquals(emptyList<String>(), listOf("scrubber", "fitit", "converter", "media", "sticker", "animate", "collage", "faceemoji", "comicstrip", "scenes", "meme", "menu", "cards", "identify", "vault", "docs") - routes(Kind.IMAGE).toSet())
+        assertEquals(emptyList<String>(), listOf("meetingnotes", "audioclean", "audioedit", "audiocompress", "audiomix", "audiotags", "audioconvert", "zipmaker") - routes(Kind.AUDIO).toSet())
+        assertEquals(emptyList<String>(), listOf("video", "post", "beatreel", "trailer", "funny", "fitit", "converter", "audiomix", "audioconvert", "ringtone", "audioclean", "audioedit", "audiocompress", "meetingnotes", "videofx", "gifmaker") - routes(Kind.VIDEO).toSet())
+        assertEquals("pdfsign", routes(Kind.PDF).first()); assertEquals("video", routes(Kind.VIDEO).first())
+        assertFalse("nothing private about a PDF called a photo", com.handytools.app.tools.power.ManyPlan.forOne(Kind.PDF).any { "photo" in it.title && it.route == "vault" })
+    }
+    @Test fun aTableFitsOrBecomesCards() {
+        val narrow = listOf(listOf("Date", "Merchant", "Total"), listOf("2026-12-14", "HARBOUR CAFE", "8.93"))
+        assertTrue(com.handytools.app.tools.power.tableFit(narrow, 320f)!!.sum() < 321f)
+        val words = listOf(listOf("Name", "What it is"), listOf("Lamp", "A very long description of a lamp that goes on and on for quite a while"))
+        assertTrue(com.handytools.app.tools.power.tableFit(words, 320f)!!.sum() < 321f)
+        assertEquals("nine columns are cards", null, com.handytools.app.tools.power.tableFit(listOf(List(9) { "Heading $it" }, List(9) { "2026-12-1$it" }), 320f))
+    }
+    @Test fun resultsAreNamedForWhatTheyAre() {
+        val m = com.handytools.app.tools.power.ManyPlan; val pdf = m.jobs(Kind.PDF).first { it.id == "joinpdfs" }.chain!!
+        assertEquals("first and second", m.resultName(pdf, null, listOf("first.pdf", "second.pdf"), Kind.PDF)); assertEquals("Lease + 2", m.resultName(pdf, null, listOf("Lease.pdf", "b.pdf", "c.pdf"), Kind.PDF))
+        assertEquals("Receipts {day}", m.resultName(m.ONE_PDF, com.handytools.app.tools.power.PileKind.RECEIPT, listOf("IMG_1.jpg", "IMG_2.jpg"), Kind.IMAGE))
+        assertEquals("All in one PDF, in this order", pdf.line)
+    }
+    @Test fun openWithTakesFilesOnly() {
+        val s = java.io.File("src/main/AndroidManifest.xml").readText(); val views = Regex("<intent-filter>.*?</intent-filter>", RegexOption.DOT_MATCHES_ALL).findAll(s).map { it.value }.filter { "action.VIEW" in it && "\"content\"" in it }.toList()
+        assertTrue(views.isNotEmpty()); views.forEach { assertTrue("a tapped date or contact must not open Tenzy", "mimeType" in it && "\"*/*\"" !in it) }
+    }
+    @Test fun businessHasItsTools() { assertEquals(8, com.handytools.app.ui.HomeShelves.business.tools.size); assertEquals("Log an expense", com.handytools.app.ui.HomeShelves.titleOn("business", "receipts")) }
+
+    @Test fun aNoughtInsideAWordIsAnO() { val f = com.handytools.app.tools.autoruns.PaperFinds; assertEquals("LAKESIDE BOOKS", f.letters("LAKESIDE B0OKS")); assertEquals("Store 1905", f.letters("Store 1905")); assertEquals("7-Eleven 20", f.letters("7-Eleven 20")) }
     @Test fun theShopIsTheTopOfThePaper() {
         fun shop(t: String) = com.handytools.app.tools.power.CaptureClassifier.classify(t).merchant
         // As the reader gave it: names as one column first, the heading after them.

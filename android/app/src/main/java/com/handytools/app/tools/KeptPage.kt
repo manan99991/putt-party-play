@@ -57,6 +57,7 @@ class KeptPage internal constructor(private val app: Context, val route: String)
     private val open get() = screens > 0
     private var running = 0
     private var unseen = false
+    private var began = 0L
     private val key = "page-$route"
 
     /** One thing the page remembers, by [name]. Made by [init] the first time only. */
@@ -67,7 +68,7 @@ class KeptPage internal constructor(private val app: Context, val route: String)
 
     /** A job that finishes even if the page is closed. Cancelling the returned job (Stop) ends it quietly. */
     fun long(work: suspend CoroutineScope.() -> Unit): Job {
-        if (running++ == 0) KeepGoing.begin(app, key)
+        if (running++ == 0) { KeepGoing.begin(app, key); began = System.currentTimeMillis() }
         val job = scope.launch { work() }
         job.invokeOnCompletion { why -> scope.launch { finished(stopped = why != null) } }
         return job
@@ -80,7 +81,7 @@ class KeptPage internal constructor(private val app: Context, val route: String)
         if (stopped) { KeptPages.drop(this); return }
         unseen = true
         // Still in Tenzy on another page: a line at the bottom says so. Away from Tenzy: a notification does.
-        if (KeepGoing.onScreen()) KeptPages.ready = route else note()
+        if (KeepGoing.onScreen()) { if (System.currentTimeMillis() - began > 5_000) { KeptPages.readyAt = System.currentTimeMillis(); KeptPages.ready = route } } else note()
     }
 
     internal fun opened() { screens++; unseen = false; if (KeptPages.ready == route) KeptPages.ready = null }
@@ -103,6 +104,7 @@ object KeptPages {
     private val all = HashMap<String, KeptPage>()
     /** A tool whose job finished while the person was on another page of the app. */
     var ready by mutableStateOf<String?>(null)
+    internal var readyAt = 0L
 
     fun of(ctx: Context, route: String): KeptPage = synchronized(all) { all.getOrPut(route) { KeptPage(ctx.applicationContext, route) } }
     fun going(route: String): Boolean = synchronized(all) { all[route]?.busy == true }
@@ -126,6 +128,8 @@ fun rememberKeptPage(route: String): KeptPage {
 @Composable
 fun ReadyLine(modifier: Modifier = Modifier, onOpen: (String) -> Unit) {
     val r = KeptPages.ready ?: return
+    // Old news isn't news: half an hour later it's gone.
+    if (System.currentTimeMillis() - KeptPages.readyAt > 30 * 60_000L) { androidx.compose.runtime.SideEffect { KeptPages.ready = null }; return }
     Row(modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(HandyColors.Accent)
         .clickable { KeptPages.ready = null; onOpen(r) }.padding(horizontal = 16.dp, vertical = 14.dp).testTag("ready-line"), verticalAlignment = Alignment.CenterVertically) {
         Text(I18n.fmt("%@ is finished", KeptPages.name(r)), Modifier.weight(1f), color = HandyColors.OnAccent, fontSize = 15.sp, maxLines = 2)

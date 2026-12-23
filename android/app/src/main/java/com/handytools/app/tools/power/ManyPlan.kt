@@ -65,14 +65,49 @@ object ManyPlan {
         else -> emptyList()
     }
 
-    private fun job(t: HTool, inTurn: Boolean) = Job(t.route, HomeShelves.jobName(t.route) ?: t.name, t.blurb, route = t.route, inTurn = inTurn)
+    /** What a combined result is called, from what went in ({day} is today). */
+    fun resultName(c: Chain, what: PileKind?, names: List<String>, kind: Kind?): String {
+        if (!c.combine) return ""
+        val clean = names.map { it.substringBeforeLast('.').trim().take(40) }.filter { it.isNotBlank() }
+        val told = clean.filter { n -> n.count { it.isLetter() } >= 3 && !Regex("(?i)^(img|image|photo|pxl|dsc|vid|video|screenshot|signal|whatsapp|document|scan)[ _-]?.*\\d{3,}.*").matches(n) }
+        return when (kind) {
+            Kind.IMAGE -> I18n.t(when (what) { PileKind.RECEIPT -> "Receipts"; PileKind.PAGE -> "Pages"; PileKind.CARD -> "Cards"; else -> "Photos" }) + " {day}"
+            else -> when { clean.size == 2 && told.size == 2 -> told[0] + " " + I18n.t("and") + " " + told[1]
+                told.isNotEmpty() && clean.size > 2 -> told[0] + " + " + (clean.size - 1)
+                else -> I18n.t(if (kind == Kind.PDF) "Joined PDF" else "Joined video") + " {day}" }
+        }
+    }
+
+    private fun job(t: HTool, inTurn: Boolean, kind: Kind) = worded(t.route, kind).let { w -> Job(t.route, w?.first ?: HomeShelves.jobName(t.route) ?: t.name, w?.second ?: t.blurb, route = t.route, inTurn = inTurn) }
     /** The tools that take several of [kind]: first the ones that use them all together, then the ones that take them in turn. */
     fun tools(kind: Kind, catalogue: List<HTool> = ALL_TOOLS): List<Job> {
         val all = catalogue.distinctBy { it.route }
         val together = all.filter { it.several?.together?.contains(kind) == true }
-        return together.map { job(it, false) } + all.filter { it !in together && it.several?.inTurn?.contains(kind) == true }.map { job(it, true) }
+        return together.map { job(it, false, kind) } + all.filter { it !in together && it.several?.inTurn?.contains(kind) == true }.map { job(it, true, kind) }
     }
+    /** The order the iPhone's page for one file uses (its ToolHandoff.tools); every other tool that takes the kind follows. */
+    private val FIRST = mapOf(
+        Kind.PDF to listOf("pdfsign", "pdfform", "pdfannotate", "pdfredact", "pdfpages", "pdfconvert", "pdfsearchable", "pdfprotect", "fitit", "lens", "zipmaker"),
+        Kind.IMAGE to listOf("scrubber", "fitit", "converter", "media", "sticker", "animate", "collage", "faceemoji", "comicstrip", "scenes", "meme", "docs", "scancsv", "receipts", "billsplit", "menu", "cards", "translate", "identify", "planner", "sorted"),
+        Kind.AUDIO to listOf("meetingnotes", "audioclean", "audioedit", "audiocompress", "audiomix", "audiotags", "audioconvert", "soundboard", "ringtone", "voice", "zipmaker"),
+        Kind.VIDEO to listOf("video", "videofx", "post", "beatreel", "trailer", "funny", "fitit", "gifmaker", "converter", "audiomix", "audioconvert", "ringtone", "audioclean", "audioedit", "audiocompress", "meetingnotes"))
+    /** Every tool that can use one file of [kind], handed over with the file already in it. */
+    fun forOne(kind: Kind, catalogue: List<HTool> = ALL_TOOLS): List<Job> {
+        val order = FIRST[kind].orEmpty(); val all = tools(kind, catalogue).map { Job(it.id, it.title, it.line, route = it.route) }
+        return all.sortedBy { j -> order.indexOf(j.route).let { if (it < 0) order.size else it } }
+    }
+
+    /** Words that fit what was brought: "Hide private photos" isn't said of a PDF. */
+    private fun worded(route: String, kind: Kind): Pair<String, String>? = when {
+        route == "vault" && kind == Kind.PDF -> "Lock it away" to "In the Vault, opened only with your screen lock"
+        route == "vault" && kind == Kind.VIDEO -> "Hide private videos" to "In the Vault, opened only with your screen lock"
+        route == "media" && kind == Kind.VIDEO -> "Shrink a video" to "Smaller, ready to send"
+        route == "lens" && kind == Kind.PDF -> "Read it aloud" to "Listen to it, or get the gist"
+        route == "docs" -> "Scan it as a document" to "Straight, clean and searchable"
+        else -> null
+    }
+
     /** The person's own saved tools that start with this kind. */
     fun own(kind: Kind, mine: List<Chain>): List<Job> = mine.filter { it.steps.isNotEmpty() && it.start == kind && it.problem(kind) == null }
-        .map { Job("own-" + it.id, it.name, it.steps.joinToString("  ›  ") { s -> s.title }, it) }
+        .map { Job("own-" + it.id, it.name, it.line, it) }
 }

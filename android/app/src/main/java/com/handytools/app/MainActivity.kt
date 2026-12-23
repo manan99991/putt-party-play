@@ -131,8 +131,11 @@ class MainActivity : ComponentActivity() {
         sharedText = extractSharedText(intent)
         sharedMime = sharedType(intent)
         // 14 Dec: every file that comes in (Open with, Share, Share of several, any type) lands on the file page.
+        // Coming back after the phone closed Tenzy to save memory: what was there before, kept on disk, not what first opened it.
         val arrived = com.handytools.app.tools.power.FileArrivals.from(intent)
-        if (arrived.isNotEmpty()) com.handytools.app.tools.power.FileArrivals.give(arrived, intent?.type)
+        if (savedInstanceState == null) { if (com.handytools.app.tools.power.FileArrivals.uris.isEmpty()) com.handytools.app.tools.power.ArrivalsKept.clear(this) }
+        else if (com.handytools.app.tools.power.FileArrivals.uris.isEmpty()) com.handytools.app.tools.power.FileArrivals.restore(this)
+        if (arrived.isNotEmpty() && (savedInstanceState == null || com.handytools.app.tools.power.FileArrivals.uris.isEmpty())) com.handytools.app.tools.power.FileArrivals.give(arrived, intent?.type)
         intent.getStringExtra("tool")?.let { id ->                                   // a tapped tool reminder or "run on this new photo"
             com.handytools.app.tools.builder.ToolReminders.pendingPhoto = intent.getStringExtra("photo")?.let { android.net.Uri.parse(it) }?.takeIf { it.scheme == "content" }
             com.handytools.app.tools.builder.ToolReminders.pending = id
@@ -156,25 +159,27 @@ class MainActivity : ComponentActivity() {
             // rebuilds its content under key(theme) to re-skin every surface, and if the controller lived
             // inside that block a theme change would recreate it and bounce you back to home (which made
             // theme switches look like they did nothing). Hoisted here, the back stack is preserved.
-            val nav = rememberNavController()
+            val nav = rememberNavController(); val full = remember { com.handytools.app.ui.FullPages() }
+            // An old shortcut or alert can name a page this version doesn't have: Home opens instead of the app closing.
+            fun go(r: String) { runCatching { nav.navigate(r) { launchSingleTop = true } }.onFailure { runCatching { nav.navigate("home") { launchSingleTop = true } } } }
             // iPhone-style payment wall: a Pro tool opened by a free user goes to its unlock screen
             // instead of the tool. One choke point so every path — grid, search, the Settings map,
             // group tiles and warm deep links — is covered.
             val openTool: (String) -> Unit = { r ->
                 com.handytools.app.tools.autoruns.ToolDays.note(this@MainActivity, r)   // which days each tool is used: the habit an autorun offer is built on
-                if (com.handytools.app.ui.ToolGate.locked(r)) nav.navigate("lock/$r") else nav.navigate(r)
+                go(if (com.handytools.app.ui.ToolGate.locked(r)) "lock/$r" else r)
             }
             HandyTheme {
                 androidx.compose.runtime.CompositionLocalProvider(
                     com.handytools.app.ui.LocalOpenPaywall provides { nav.navigate("paywall") },
-                    LocalOpenTool provides { r: String -> openTool(r) }
-                ) {
+                    LocalOpenTool provides { r: String -> openTool(r) },
+                    com.handytools.app.ui.LocalFullPages provides full
+                ) { com.handytools.app.ui.FullPageHost(full) {
                 // A warm deep link (route delivered via onNewIntent) navigates here. launchSingleTop
                 // avoids stacking duplicates when the same route is re-opened.
                 LaunchedEffect(pendingRoute) {
                     pendingRoute?.let { r ->
-                        if (com.handytools.app.ui.ToolGate.locked(r)) nav.navigate("lock/$r")
-                        else if (r !in GONE) nav.navigate(r) { launchSingleTop = true }
+                        if (com.handytools.app.ui.ToolGate.locked(r)) go("lock/$r") else if (r !in GONE) go(r)
                         pendingRoute = null
                     }
                 }
@@ -397,7 +402,9 @@ class MainActivity : ComponentActivity() {
                 com.handytools.app.tools.bin.DeletedNoticeHost()
                 // Offer to send a crash report saved from a previous run (overlays the start screen).
                 com.handytools.app.ui.CrashReportPrompt()
-                }
+                com.handytools.app.ui.OutsideHost()
+                com.handytools.app.tools.builder.ToolOffer { nav.navigate("builder") { launchSingleTop = true } }
+                } }
             }
         }
     }
@@ -412,8 +419,7 @@ class MainActivity : ComponentActivity() {
         }
         val link = i?.data?.takeIf { i.action == Intent.ACTION_VIEW && it.scheme == "tenzy" && it.host == "import" } ?: return
         val tool = runCatching { com.handytools.app.tools.builder.ToolLink.chain(link.toString()) }.getOrNull() ?: return
-        com.handytools.app.tools.builder.ChainStore.save(this, com.handytools.app.tools.builder.ChainStore.load(this) + tool)
-        i.putExtra("route", "builder")
+        com.handytools.app.tools.builder.ToolOffer.arrived = tool        // shown first, with Add and Not now
         i.data = null                 // so the same link is never read twice if the screen is rebuilt
     }
 

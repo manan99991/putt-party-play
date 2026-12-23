@@ -127,8 +127,6 @@ object HomeShelves {
         return if (fresh.isEmpty()) null else fresh[Math.floorMod(day, fresh.size)]
     }
 
-    val business = Shelf("business", "Business", "Invoices, expenses, customers and QR codes", emptyList())
-
     /** One Business tile: a job that opens a tool. Every one says a job no other tile says. */
     data class BusinessJob(val id: String, val title: String, val route: String)
     val businessJobs: List<BusinessJob> = listOf(
@@ -141,6 +139,10 @@ object HomeShelves {
         BusinessJob("reviewqr", "Make a QR code", "codes"),
         BusinessJob("product", "Product photo to sell", "media"),
     )
+    /** The Business tab: its jobs' tools, the same ones and in the same order as the iPhone's. */
+    val business = Shelf("business", "Business", "Invoices, expenses, customers and QR codes", businessJobs.map { it.route })
+    /** What a tool is called on a shelf: on Business, the business job ("Log an expense", not "Keep receipts"). */
+    fun titleOn(shelf: String, route: String): String? = if (shelf == "business") businessJobs.firstOrNull { it.route == route }?.title else jobName(route)
     /** Tools whose only tile is on the Business tab. */
     val businessTools: Set<String> get() = businessJobs.map { it.route }.toSet() - all.flatMap { it.tools }.toSet()
 

@@ -84,15 +84,17 @@ object ComicStrip {
         val bmpPaint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
         frames.forEachIndexed { i, f ->
             val img = panels.getOrNull(i) ?: return@forEachIndexed
+            var face: RectF? = null
             c.save(); c.clipRect(f.x, f.y, f.right, f.bottom)
             val k = max(f.w / img.width, f.h / img.height); val w = img.width * k; val h = img.height * k
             c.drawBitmap(img, Rect(0, 0, img.width, img.height), focus.getOrNull(i).let { s ->
                 val x = f.x - start(w, f.w, w / 2 - f.w / 2, (s?.left ?: 0.5f) * w, (s?.right ?: 0.5f) * w); val y = f.y - start(h, f.h, h / 2 - f.h / 2, (s?.top ?: 0.5f) * h, (s?.bottom ?: 0.5f) * h)
+                if (s != null) face = RectF(x + s.left * w, y + s.top * h, x + s.right * w, y + s.bottom * h)
                 RectF(x, y, x + w, y + h) }, bmpPaint)
             c.restore()
             stroke.strokeWidth = border * 1.6f; c.drawRect(f.x, f.y, f.right, f.bottom, stroke)
             val t = words.getOrNull(i)?.trim().orEmpty()
-            if (t.isNotEmpty()) bubble(c, t, f, border)
+            if (t.isNotEmpty()) bubble(c, t, f, border, face)
         }
         return out
     }
@@ -100,7 +102,7 @@ object ComicStrip {
     private fun bubbleFace() = Typeface.create("casual", Typeface.BOLD)
 
     /** A white rounded speech bubble near the top of [panel], with a tail pointing down toward the speaker. */
-    private fun bubble(c: Canvas, text: String, panel: Box, border: Float) {
+    private fun bubble(c: Canvas, text: String, panel: Box, border: Float, face: RectF? = null) {
         val maxW = (panel.w * 0.72f).toInt()
         var size = panel.h * 0.075f
         var lay: StaticLayout
@@ -113,16 +115,20 @@ object ComicStrip {
         val pad = size * 0.6f
         val b = RectF(panel.x + panel.w * 0.06f, panel.y + panel.h * 0.05f, 0f, 0f)
         b.right = b.left + min(maxW.toFloat(), widest) + pad * 2; b.bottom = b.top + lay.height + pad * 2
+        // Over the speaker's face when it's at the top: then the words go to the bottom of the panel, and the tail points up.
+        val low = face != null && face.top < b.bottom && panel.bottom - face.bottom > face.top - panel.y
+        if (low) b.offset(0f, panel.bottom - panel.h * 0.05f - b.bottom)
+        val edge = if (low) b.top else b.bottom; val way = if (low) -1f else 1f
         val tailX = b.left + b.width() * 0.35f
         val tail = Path().apply {
-            moveTo(tailX - size * 0.5f, b.bottom - 2); lineTo(tailX + size * 1.4f, min(panel.bottom - 6, b.bottom + size * 1.5f)); lineTo(tailX + size * 0.6f, b.bottom - 2); close()
+            moveTo(tailX - size * 0.5f, edge - 2 * way); lineTo(tailX + size * 1.4f, if (low) edge - size * 1.5f else min(panel.bottom - 6, edge + size * 1.5f)); lineTo(tailX + size * 0.6f, edge - 2 * way); close()
         }
         val r = min(b.height(), b.width()) * 0.45f
         val white = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
         val ink = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK; style = Paint.Style.STROKE; strokeWidth = border; strokeJoin = Paint.Join.ROUND }
         c.drawPath(tail, white); c.drawPath(tail, ink)
         c.drawRoundRect(b, r, r, white); c.drawRoundRect(b, r, r, ink)
-        c.drawRect(tailX - size * 0.5f + border, b.bottom - border * 1.5f, tailX + size * 0.6f - border, b.bottom + border, white)
+        c.drawRect(tailX - size * 0.5f + border, edge - border * 1.2f, tailX + size * 0.6f - border, edge + border * 1.2f, white)
         c.save(); c.translate(b.left + pad + (min(maxW.toFloat(), widest) - lay.width) / 2, b.top + pad); lay.draw(c); c.restore()
     }
 

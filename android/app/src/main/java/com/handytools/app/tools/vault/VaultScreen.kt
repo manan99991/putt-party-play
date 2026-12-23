@@ -375,7 +375,7 @@ fun VaultScreen() {
             Text(I18n.f("%d items", items.size), fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
             HTextButton(I18n.t("Lock now")) { lock() }
         }
-        Text(I18n.t("Camera photos never touch the gallery. Copied secrets leave the clipboard after 30 s. Deleted items wait 30 days in Settings › Recently deleted. Forget your screen lock and the Vault can't be opened — by design."),
+        Text(com.handytools.app.tools.bin.DeletedNotice.place(I18n.t("Camera photos never touch the gallery. Copied secrets leave the clipboard after 30 s. Deleted items wait 30 days in Settings › Recently deleted. Forget your screen lock and the Vault can't be opened — by design.")),
             fontSize = 12.sp, color = Handy.palette.textSecondary)
     }
 
@@ -442,7 +442,7 @@ private fun VaultRow(item: VaultStore.Item, thumb: Bitmap?, revealed: Boolean, n
             }
             Box {
                 IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, I18n.t("More")) }
-                DropdownMenu(menu, { menu = false }) {
+                DropdownMenu(menu, { menu = false }, containerColor = com.handytools.app.tools.menuGround()) {
                     if (item.kind == VaultStore.Kind.PHOTO || item.kind == VaultStore.Kind.VIDEO || item.kind == VaultStore.Kind.DOCUMENT) {
                         DropdownMenuItem(text = { Text(I18n.t("Export")) }, onClick = { menu = false; onExport() })
                         if (item.expires != null) DropdownMenuItem(text = { Text(I18n.t("No expiry reminders")) }, onClick = { menu = false; onExpiry() })
