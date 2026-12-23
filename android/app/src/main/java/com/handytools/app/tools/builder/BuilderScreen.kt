@@ -1470,7 +1470,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             batch.forEach { b ->
                 HCard(Modifier.fillMaxWidth()) {
                     Row(Modifier.padding(HandyTokens.Space12), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                        Text(b.name.ifBlank { "$noun ${b.n}" }, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.MiddleEllipsis, modifier = Modifier.weight(1f))
+                        Text(b.name.ifBlank { "$noun ${b.n}" }, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                         Text(b.note?.let { com.handytools.app.I18n.t(it) } ?: b.summary, Modifier.weight(1f, fill = false).padding(start = HandyTokens.Space8), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                     }
                 }
