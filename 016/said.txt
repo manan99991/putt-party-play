@@ -1,0 +1,40 @@
+
+===== pdf40
+application/pdf shared: 0
+{Back} | What to do with this PDF | Pick a job. Your file is already in it. | {File 1} | Lease agreement.pdf | PDF document · 37.1 KB | Open | Read it here | Tools for a PDF | Sign a PDF | Write your name with your finger | Fill in a form | No printer needed | Mark up a PDF | Highlight and draw on a PDF | Black out text | Really gone, not just covered | Reorder PDF pages | Turn pages, or take some out | PDF to photos or text | Send one page, or copy its words
+
+===== locked
+application/pdf shared: 0
+{Back} | What to do with this PDF | Pick a job. Your file is already in it. | {File 1} | Bank letter (locked).pdf | PDF document · 4.4 KB | This PDF is locked with a password. | {Take the password off} | Take the password off | Open | Read it here | Tools for a PDF | Sign a PDF | Write your name with your finger | Fill in a form | No printer needed | Mark up a PDF | Highlight and draw on a PDF | Black out text | Really gone, not just covered
+
+===== heic
+image/heic shared: 0
+{Back} | What to do with this photo | Pick a job. Your file is already in it. | {File 1} | IMG_7001.HEIC | HEIC image · 3.6 MB | Open | See it full size | Tools for a photo | Hide faces and location | A copy that's safe to post | Fit under a size limit | Small enough for any upload | Change its format | JPG, PNG, WebP or PDF | Cut out or retouch it | New background, passport photo, better light | Make a sticker | Photos into stickers for WhatsApp and more | Photos to 3D video | Your pictures start to move
+
+===== table
+image/png shared: 0
+{Back} | What to do with this photo | Pick a job. Your file is already in it. | {File 1} | Screenshot_20261201-094100.png | PNG image · 70.8 KB | Open | See it full size | Tools for a photo | Hide faces and location | A copy that's safe to post | Fit under a size limit | Small enough for any upload | Change its format | JPG, PNG, WebP or PDF | Cut out or retouch it | New background, passport photo, better light | Make a sticker | Photos into stickers for WhatsApp and more | Photos to 3D video | Your pictures start to move
+
+===== noend-pdf
+application/octet-stream shared: 0
+{Back} | What to do with this PDF | Pick a job. Your file is already in it. | {File 1} | statement | PDF document · 127.1 KB | Open | Read it here | Tools for a PDF | Sign a PDF | Write your name with your finger | Fill in a form | No printer needed | Mark up a PDF | Highlight and draw on a PDF | Black out text | Really gone, not just covered | Reorder PDF pages | Turn pages, or take some out | PDF to photos or text | Send one page, or copy its words
+
+===== noend-jpg
+application/octet-stream shared: 0
+{Back} | What to do with this photo | Pick a job. Your file is already in it. | {File 1} | photo_from_mum | JPEG image · 255.9 KB | Open | See it full size | Tools for a photo | Hide faces and location | A copy that's safe to post | Fit under a size limit | Small enough for any upload | Change its format | JPG, PNG, WebP or PDF | Cut out or retouch it | New background, passport photo, better light | Make a sticker | Photos into stickers for WhatsApp and more | Photos to 3D video | Your pictures start to move
+
+===== empty
+application/pdf shared: 0
+{Back} | What to do with this PDF | Pick a job. Your file is already in it. | {File 1} | empty.pdf | PDF file · 0 B | Open | Read it here | Tools for a PDF | Sign a PDF | Write your name with your finger | Fill in a form | No printer needed | Mark up a PDF | Highlight and draw on a PDF | Black out text | Really gone, not just covered | Reorder PDF pages | Turn pages, or take some out | PDF to photos or text | Send one page, or copy its words
+
+===== broken
+image/jpeg shared: 0
+{Back} | What to do with this photo | Pick a job. Your file is already in it. | {File 1} | broken.jpg | JPEG image · 9.2 KB | Open | See it full size | Tools for a photo | Hide faces and location | A copy that's safe to post | Fit under a size limit | Small enough for any upload | Change its format | JPG, PNG, WebP or PDF | Cut out or retouch it | New background, passport photo, better light | Make a sticker | Photos into stickers for WhatsApp and more | Photos to 3D video | Your pictures start to move
+
+===== mix
+*/* shared: 0
+{Back} | 3 files | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | Lease agreement.pdf | {In use. Tap to leave it out.} | {File 3} | VID_beach.mp4 | {In use. Tap to leave it out.} | Looking for receipts… | 0.5 | About 0:14 left | 1 photo | Receipts to Excel | One row for each receipt, all in one sheet | Make one PDF | Every photo a page, in this order | Make them smaller | Each one under 1 MB, easy to send | Remove the location | Copies that don't say where or when | Read the text | The words in all of them, together | Words into another language | Read, then translated for you
+CRASH LOG: none
+None True
+
+[175 s]
