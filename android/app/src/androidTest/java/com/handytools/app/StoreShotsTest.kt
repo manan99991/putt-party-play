@@ -74,7 +74,20 @@ class StoreShotsTest {
     private fun live(ms: Long) { val t = System.currentTimeMillis() + ms; while (System.currentTimeMillis() < t) { runCatching { rule.waitForIdle() }; Thread.sleep(150) } }
     /** Full size: Google wants at least 1080 across. */
     private fun shoot(name: String) { runCatching { ui.pressBackIfKeyboard() }; live(1_500); val b = inst.uiAutomation.takeScreenshot()
-        File(File(ctx.filesDir, "shots").also { it.mkdirs() }, "store-$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+        File(File(ctx.filesDir, "shots").also { it.mkdirs() }, "store-$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        wholeRows()?.let { File(File(ctx.filesDir, "shots"), "store-$name.txt").writeText(it) } }
+    /** Where the last whole row ends and the phone's bar begins, so the finished picture never stops in the middle of one: "2010 2274". */
+    private fun wholeRows(): String? = runCatching {
+        val root = rule.onAllNodes(androidx.compose.ui.test.isRoot(), useUnmergedTree = true).fetchSemanticsNodes().first(); val h = root.size.height
+        val bar = androidx.core.view.ViewCompat.getRootWindowInsets((root.root as androidx.compose.ui.platform.ViewRootForTest).view)!!.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars()).bottom; val end = h - bar
+        val rows = ArrayList<Pair<Int, Int>>()
+        fun walk(n: androidx.compose.ui.semantics.SemanticsNode) { val y = n.positionInRoot.y.toInt(); val mine = n.config.contains(androidx.compose.ui.semantics.SemanticsProperties.Text) || n.config.contains(androidx.compose.ui.semantics.SemanticsActions.OnClick) || n.children.isEmpty()
+            if (mine && n.size.height in 1 until h / 2) rows += y to y + n.size.height; n.children.forEach { walk(it) } }
+        walk(root)
+        // Up from the bar until no row is crossed; a tappable row is kept or left out whole.
+        var cut = end; while (true) { val crossed = rows.filter { it.first < cut - 2 && it.second > cut + 2 }; if (crossed.isEmpty()) break; cut = crossed.minOf { it.first } - 8 }
+        if (cut < h * 0.6) null else "$cut $end"
+    }.getOrNull()
     private fun UiDevice.pressBackIfKeyboard() { if (executeShellCommand("dumpsys input_method").contains("mInputShown=true")) pressBack() }
 
     /** A drawn landscape with fine grain, as heavy as a phone's own photo. */
@@ -112,7 +125,17 @@ class StoreShotsTest {
         shoot("4-typed"); rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Check it")).onFirst().performScrollTo().performClick(); live(4_000); shoot("4-scam")
     }
     @Test fun s5CleanScan() { inst.runOnMainSync { com.handytools.app.tools.power.DocsOpenTab.tab = 1 }; page("docs", asset("tools-a/bill.jpg")); until { says("Save PDF") || says("Save as PDF") || says("Add page") }; live(8_000); shoot("5-scan") }
-    @Test fun s6FindMyPhone() { page("findphone"); until { says("Turn on") }; rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Turn on")).onFirst().performClick(); live(4_000); shoot("6-find") }
+/** A lease that's ours, signed where it asks, shown as the finished page. (Find my phone isn't advertised: the owner's decision of 14 December.) */
+    @Test fun s6SignedPdf() {
+        val f = File(File(ctx.cacheDir, "several").also { it.mkdirs() }, "Room rental agreement.pdf"); val doc = android.graphics.pdf.PdfDocument(); val pg = doc.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(595, 760, 1).create())
+        val big = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 25f; isFakeBoldText = true; color = Color.BLACK }; val t = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 14.5f; color = Color.rgb(40, 40, 48) }; var y = 78f
+        pg.canvas.drawColor(Color.WHITE); pg.canvas.drawText("Room rental agreement", 52f, y, big); y += 40
+        for (l in listOf("Between Lakeside Rooms and Sam Taylor", "", "The room: 12 Harbour Street, second floor, front", "From 1 February 2027 for twelve months", "Rent: 640.00 a month, on the first of each month", "Deposit: 640.00, given back within 14 days of leaving", "", "Heating, water and internet are included.", "Either side can end this with one month's notice, in writing.", "The room is handed back clean and with both keys.", "", "Both sides have read this and agree to it.")) { pg.canvas.drawText(l, 52f, y, t); y += 27 }
+        pg.canvas.drawText("Signature: ______________________     Date: ______________", 52f, y + 70, t); doc.finishPage(pg); f.outputStream().use { doc.writeTo(it) }; doc.close()
+        val ink = Bitmap.createBitmap(900, 300, Bitmap.Config.ARGB_8888); Canvas(ink).drawText("Sam Taylor", 40f, 200f, Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 170f; color = Color.rgb(24, 40, 130); typeface = android.graphics.Typeface.create("cursive", android.graphics.Typeface.NORMAL) })
+        com.handytools.app.tools.pdf.SavedSignature.save(ctx, ink)
+        try { page("pdfsign", f); tap("sign-auto"); until { says("Signed 1") }; tap("sign-go"); until { says("placed") && !there("sign-go") }; live(2_500); shoot("6-sign") } finally { File(ctx.filesDir, "signature.png").delete() }
+    }
     @Test fun s7BuiltTool() {
         val s = ActivityScenario.launch(androidx.activity.ComponentActivity::class.java); open = s
         val c = Chain("store-tool", "Hide, shrink, PDF", listOf(Step(Block.HIDE_SENSITIVE), Step(Block.SHRINK, mapOf("mb" to "2")), Step(Block.PHOTO_PDF)))

@@ -88,9 +88,16 @@ class SpaceOnDeviceTest {
             say("$what small: ${runCatching { m.getScaledFrameAtTime(1_000_000L, 3, 640, 360)?.width }}"); m.release() }
         look("film") { m -> m.setDataSource(h.ctx, u) }; f?.let { o -> look("copy") { m -> m.setDataSource(o.path) }; say("match ${ShrinkEngine.worstVideoMatch(h.ctx, u, o, it.durationMs)}"); o.delete() }
     }
-    @Test fun whyAFilm() { val u = film("film1080.mp4"); settle(); why(u, "film1080.mp4") }
+    /** Prints what the reader does; run by name when a film is refused. */
+    @org.junit.Ignore("a diagnosis, not a check") @Test fun whyAFilm() { val u = film("film1080.mp4"); settle(); why(u, "film1080.mp4") }
     @Test fun aFilmIn1080() = big("film1080.mp4")
-    @Test fun aFilmIn4k() = big("film4k.mp4")
+    /** The phone here can't make films taller than 1080: then a 4K film stays as it is, and is never swapped for a smaller picture. One that can makes it smaller. */
+    @Test fun aFilmIn4k() {
+        val u = film("film4k.mp4"); settle(); val was = size(u); find("shrinkvideos", "Find big videos"); assertTrue(h.until(30, "film4k")); shrink("Shrink 1"); assertTrue(h.until(2000, "You'll get back||None of these||Nothing was made")); h.shot("film4k-made")
+        val made = h.says("You'll get back"); android.util.Log.i("NEWWORK", "NEWWORK| 4K: ${if (made) "made smaller" else "left as it is, said so: ${h.says("this phone couldn't make or check")}"}")
+        if (made) { keep(); h.ui.wait(Until.findObject(By.text("Allow")), 30_000)!!.click(); assertTrue(h.until(20, "reclaimed")); Thread.sleep(1500); android.media.MediaMetadataRetriever().run { setDataSource(h.ctx, ids(videos).single()); assertEquals("3840", extractMetadata(18)); release() } }
+        else { assertTrue(h.says("this phone couldn't make or check")); assertEquals("untouched", listOf(was), ids(videos).map(::size)) }
+    }
     /** Twelve videos over 1 GB can't be put on an emulator: the count is a stand-in here, and the counting itself is tried on one file of that size that takes no room. */
     @Test fun theReminderForVideosOverOneGigabyte() {
         assertEquals(0, ShrinkEngine.gigVideos(h.ctx))
