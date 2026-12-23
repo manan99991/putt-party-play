@@ -8,54 +8,9 @@ INSTRUMENTATION_STATUS: test=hardPhotosAreReadWhole
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=leavingOneOutLeavesItOut
 INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.IndexOutOfBoundsException: Empty list doesn't contain element at index 0.
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@692f424, Dispatchers.Main.immediate]
+java.lang.IndexOutOfBoundsException: Empty list doesn't contain element at index 0.
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@692f424, Dispatchers.Main.immediate]
 INSTRUMENTATION_STATUS: test=leavingOneOutLeavesItOut
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=theBuilderReadsFourReceiptsIntoOneSheet
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=theBuilderReadsFourReceiptsIntoOneSheet
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=oneReceiptLeadsWithItsOwnJob
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=oneReceiptLeadsWithItsOwnJob
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=aHolidayPhotoAndTheSameReceiptTwiceAreSaid
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=aHolidayPhotoAndTheSameReceiptTwiceAreSaid
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeACollage
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeACollage
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=twoPdfsBecomeOne
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=twoPdfsBecomeOne
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=fourReceiptsBecomeAnExcelFileAndAnExpenseSheet
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=fourReceiptsBecomeAnExcelFileAndAnExpenseSheet
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=onePdfOffersEveryTool
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=onePdfOffersEveryTool
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=readingIsQuick
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=readingIsQuick
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=oneFileOffersEveryTool
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=oneFileOffersEveryTool
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeOnePdf
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeOnePdf
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=documentsAreShownBeforeTheyAreSaved
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=documentsAreShownBeforeTheyAreSaved
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=pickedFilesComeBackAfterThePhoneClosesTenzy
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=pickedFilesComeBackAfterThePhoneClosesTenzy
-INSTRUMENTATION_STATUS_CODE: 0
-OK (15 tests)
+INSTRUMENTATION_STATUS_CODE: -2
