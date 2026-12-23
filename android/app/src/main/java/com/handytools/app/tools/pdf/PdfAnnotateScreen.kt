@@ -84,6 +84,7 @@ fun PdfAnnotateScreen() {
     val total = marks.values.sumOf { it.size }
 
     PowerToolPage("pdfannotate", compactHeader = src != null) {
+        com.handytools.app.tools.AskBeforeLeaving(result == null && marks.values.any { it.isNotEmpty() })
         val r = result; val s = src; val pg = shown
         when {
             r != null -> {

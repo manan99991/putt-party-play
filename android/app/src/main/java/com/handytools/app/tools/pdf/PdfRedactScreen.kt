@@ -78,6 +78,7 @@ fun PdfRedactScreen() {
     val total = boxes.values.sumOf { it.size }
 
     PowerToolPage("pdfredact", compactHeader = src != null) {
+        com.handytools.app.tools.AskBeforeLeaving(result == null && boxes.values.any { it.isNotEmpty() })
         val r = result; val s = src; val pg = shown
         when {
             r != null -> {
@@ -138,10 +139,12 @@ fun PdfRedactScreen() {
                     finding = true; findDone = 0; note = null
                     scope.launch {
                         var added = 0
+                        val people = HashSet<String>()      // named on one page, hidden on every page after it (and on its own)
                         for (i in 0 until count) {
                             val b = withContext(Dispatchers.IO) { PdfCore.render(s, i, 1400) }
                             if (b != null) {
-                                val found = RedactFinder.find(PdfMarkup.ocr(b)); b.recycle()
+                                val lines = PdfMarkup.ocr(b); people += RedactFinder.names(lines)
+                                val found = RedactFinder.find(lines, people); b.recycle()
                                 val cur = boxes[i].orEmpty().toMutableList()
                                 for (f in found) if (cur.none { RedactFinder.covered(f, it) > 0.6f }) { cur += f; added++ }
                                 boxes[i] = cur

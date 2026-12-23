@@ -102,6 +102,7 @@ fun PdfSignScreen() {
     fun update(id: Long, f: (Mark.Picture) -> Mark.Picture) { if (id == waiting) waiting = null; stamps[page] = here.map { if (it.id == id) f(it) else it } }
 
     PowerToolPage("pdfsign", compactHeader = src != null) {
+        com.handytools.app.tools.AskBeforeLeaving(result == null && stamps.values.any { it.isNotEmpty() })
         val r = result; val s = src; val pg = shown
         when {
             r != null -> {

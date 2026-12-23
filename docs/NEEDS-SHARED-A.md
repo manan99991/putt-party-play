@@ -25,7 +25,7 @@ For the shared-parts fixer. Nothing here is done by me: these files aren't mine.
 
 ## New texts, in all nine languages
 
-Ready to paste into translations.json (55 of them):
+Ready to paste into translations.json (61 of them):
 
 ```json
  "Reading the small print for more dishes…": {"de": "Das Kleingedruckte wird nach weiteren Gerichten gelesen…", "es": "Leyendo la letra pequeña por si hay más platos…", "fr": "Lecture des petits caractères pour trouver d'autres plats…", "hi": "और व्यंजनों के लिए छोटे अक्षर पढ़े जा रहे हैं…", "it": "Lettura dei caratteri piccoli per trovare altri piatti…", "ja": "小さな文字も読んで料理を探しています…", "pt": "Lendo as letras pequenas para achar mais pratos…", "zh": "正在读取小字，查找更多菜品…"},
@@ -82,7 +82,13 @@ Ready to paste into translations.json (55 of them):
  "Kept what you ask for, every date, and the most informative sentences.": {"de": "Deine Bitte, alle Termine und die wichtigsten Sätze sind geblieben.", "es": "Se quedaron lo que pides, todas las fechas y las frases más útiles.", "fr": "Votre demande, toutes les dates et les phrases les plus utiles sont restées.", "hi": "आपकी माँग, हर तारीख और सबसे काम के वाक्य रखे गए।", "it": "Restano la tua richiesta, tutte le date e le frasi più utili.", "ja": "お願いの内容、日付、大事な文を残しました。", "pt": "Ficaram o seu pedido, todas as datas e as frases mais úteis.", "zh": "保留了你的请求、所有日期和最重要的句子。"},
  "It already reads that way, so nothing was changed.": {"de": "Er klingt schon so, deshalb wurde nichts geändert.", "es": "Ya suena así, por eso no se cambió nada.", "fr": "Le texte est déjà ainsi, rien n'a été changé.", "hi": "यह पहले से ऐसा ही है, इसलिए कुछ नहीं बदला।", "it": "Suona già così, quindi non è cambiato nulla.", "ja": "すでにその調子なので、変更していません。", "pt": "Já está assim, então nada mudou.", "zh": "本来就是这种语气，所以没有改动。"},
  "Keep in mind": {"de": "Behalte im Blick", "es": "Ten en cuenta", "fr": "À garder en tête", "hi": "ध्यान रखें", "it": "Da tenere presente", "ja": "考えに入れておくこと", "pt": "Tenha em mente", "zh": "请记住"},
- "Search the web": {"de": "Im Web suchen", "es": "Buscar en la web", "fr": "Chercher sur le web", "hi": "वेब पर खोजें", "it": "Cerca sul web", "ja": "ウェブで検索", "pt": "Pesquisar na web", "zh": "在网上搜索"}
+ "Search the web": {"de": "Im Web suchen", "es": "Buscar en la web", "fr": "Chercher sur le web", "hi": "वेब पर खोजें", "it": "Cerca sul web", "ja": "ウェブで検索", "pt": "Pesquisar na web", "zh": "在网上搜索"},
+ "Leave without saving?": {"de": "Ohne Speichern verlassen?", "es": "¿Salir sin guardar?", "fr": "Quitter sans enregistrer ?", "hi": "बिना सेव किए जाएँ?", "it": "Uscire senza salvare?", "ja": "保存せずに終了しますか？", "pt": "Sair sem salvar?", "zh": "不保存就离开？"},
+ "What you did on this page will be lost.": {"de": "Was du auf dieser Seite gemacht hast, geht verloren.", "es": "Se perderá lo que hiciste en esta página.", "fr": "Ce que vous avez fait sur cette page sera perdu.", "hi": "इस पेज पर किया काम चला जाएगा।", "it": "Quello che hai fatto in questa pagina andrà perso.", "ja": "このページでの作業は失われます。", "pt": "O que você fez nesta página será perdido.", "zh": "你在此页面上所做的内容将会丢失。"},
+ "Leave": {"de": "Verlassen", "es": "Salir", "fr": "Quitter", "hi": "बाहर जाएँ", "it": "Esci", "ja": "終了", "pt": "Sair", "zh": "离开"},
+ "Move page %@ to…": {"de": "Seite %@ verschieben nach…", "es": "Mover la página %@ a…", "fr": "Déplacer la page %@ vers…", "hi": "पेज %@ को यहाँ ले जाएँ…", "it": "Sposta la pagina %@ in…", "ja": "%@ページ目の移動先…", "pt": "Mover a página %@ para…", "zh": "将第 %@ 页移到…"},
+ "A place from 1 to %@": {"de": "Ein Platz von 1 bis %@", "es": "Un lugar del 1 al %@", "fr": "Une place de 1 à %@", "hi": "1 से %@ तक की जगह", "it": "Una posizione da 1 a %@", "ja": "1から%@までの位置", "pt": "Uma posição de 1 a %@", "zh": "位置 1 到 %@"},
+ "Move to…": {"de": "Verschieben nach…", "es": "Mover a…", "fr": "Déplacer vers…", "hi": "यहाँ ले जाएँ…", "it": "Sposta in…", "ja": "移動先…", "pt": "Mover para…", "zh": "移到…"}
 ```
 
 Written by me, not checked by a native speaker.

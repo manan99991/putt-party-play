@@ -152,7 +152,8 @@ object PdfMarkup {
             val w = bmp.width.toFloat(); val h = bmp.height.toFloat()
             t.textBlocks.flatMap { it.lines }.mapNotNull { l ->
                 val b = l.boundingBox ?: return@mapNotNull null
-                OcrLine(l.text, NRect(b.left / w, b.top / h, b.right / w, b.bottom / h).clamp())
+                OcrLine(l.text, NRect(b.left / w, b.top / h, b.right / w, b.bottom / h).clamp(),
+                    l.elements.mapNotNull { e -> e.boundingBox?.let { r -> e.text to NRect(r.left / w, r.top / h, r.right / w, r.bottom / h).clamp() } })
             }
         } catch (_: Throwable) { emptyList() } finally { runCatching { rec.close() } }
     }

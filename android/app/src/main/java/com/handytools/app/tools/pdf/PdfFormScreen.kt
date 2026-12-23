@@ -106,6 +106,7 @@ fun PdfFormScreen() {
     }
 
     PowerToolPage("pdfform", compactHeader = src != null) {
+        com.handytools.app.tools.AskBeforeLeaving(result == null && src != null && values.values.any { it.isNotBlank() })
         val r = result; val s = src
         when {
             r != null -> {

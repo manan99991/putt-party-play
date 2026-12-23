@@ -10,7 +10,7 @@ class PdfToolsTest {
     @Test fun movingAndTurningPages() {
         val start = PdfPages.start(3)
         assertEquals(listOf(1, 0, 2), PdfPages.move(start, 1, -1).map { it.page })
-        assertEquals(start, PdfPages.move(start, 0, -1))
+        assertEquals(start, PdfPages.move(start, 0, -1)); assertEquals(listOf(2, 0, 1), PdfPages.place(start, 2, 0).map { it.page })
         assertEquals(listOf(0, 2, 1), PdfPages.move(start, 1, 1).map { it.page })
         assertEquals(90, PdfPages.turn(start, 2)[2].turn)
         assertEquals(0, (1..4).fold(start) { s, _ -> PdfPages.turn(s, 0) }[0].turn)
