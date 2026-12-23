@@ -1,103 +1,164 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PagesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=withThingsInThem
+com.handytools.app.StoreShotsTest:
+INSTRUMENTATION_STATUS: test=s7BuiltTool
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: tools whose page doesn't show the file they were handed expected:<[]> but was:<[fileviewer]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.PagesOnDeviceTest.filled(PagesOnDeviceTest.kt:143)
-	at com.handytools.app.PagesOnDeviceTest.withThingsInThem(PagesOnDeviceTest.kt:145)
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=s7BuiltTool
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=s5CleanScan
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.StoreShotsTest.until(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.until$default(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.s5CleanScan(StoreShotsTest.kt:113)
 
 INSTRUMENTATION_STATUS: stream=
-Error in withThingsInThem(com.handytools.app.PagesOnDeviceTest):
-java.lang.AssertionError: tools whose page doesn't show the file they were handed expected:<[]> but was:<[fileviewer]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.PagesOnDeviceTest.filled(PagesOnDeviceTest.kt:143)
-	at com.handytools.app.PagesOnDeviceTest.withThingsInThem(PagesOnDeviceTest.kt:145)
+Error in s5CleanScan(com.handytools.app.StoreShotsTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.StoreShotsTest.until(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.until$default(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.s5CleanScan(StoreShotsTest.kt:113)
 
-INSTRUMENTATION_STATUS: test=withThingsInThem
+INSTRUMENTATION_STATUS: test=s5CleanScan
 INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=lightTheme
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=lightTheme
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=bigText
+INSTRUMENTATION_STATUS: test=s3SpaceFreed
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=bigText
+INSTRUMENTATION_STATUS: test=s3SpaceFreed
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=a3Buttons
+INSTRUMENTATION_STATUS: test=s6FindMyPhone
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=a3Buttons
+INSTRUMENTATION_STATUS: test=s6FindMyPhone
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=gestures
+INSTRUMENTATION_STATUS: test=s4Scam
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=gestures
+INSTRUMENTATION_STATUS: test=s4Scam
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=s1FourReceiptsToExcel
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=s1FourReceiptsToExcel
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=s2FaceEffect
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 180000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.StoreShotsTest.until(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.s2FaceEffect(StoreShotsTest.kt:101)
+
+INSTRUMENTATION_STATUS: stream=
+Error in s2FaceEffect(com.handytools.app.StoreShotsTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 180000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.StoreShotsTest.until(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.s2FaceEffect(StoreShotsTest.kt:101)
+
+INSTRUMENTATION_STATUS: test=s2FaceEffect
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=s8HidePrivate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=s8HidePrivate
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,656.17
-There was 1 failure:
-1) withThingsInThem(com.handytools.app.PagesOnDeviceTest)
-java.lang.AssertionError: tools whose page doesn't show the file they were handed expected:<[]> but was:<[fileviewer]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.PagesOnDeviceTest.filled(PagesOnDeviceTest.kt:143)
-	at com.handytools.app.PagesOnDeviceTest.withThingsInThem(PagesOnDeviceTest.kt:145)
+Time: 339.338
+There were 2 failures:
+1) s5CleanScan(com.handytools.app.StoreShotsTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.StoreShotsTest.until(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.until$default(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.s5CleanScan(StoreShotsTest.kt:113)
+2) s2FaceEffect(com.handytools.app.StoreShotsTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 180000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.StoreShotsTest.until(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.s2FaceEffect(StoreShotsTest.kt:101)
 
 FAILURES!!!
-Tests run: 5,  Failures: 1
+Tests run: 8,  Failures: 2
 
 
 INSTRUMENTATION_CODE: -1
