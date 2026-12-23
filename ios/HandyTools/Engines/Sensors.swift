@@ -6,6 +6,8 @@ import UIKit
 
 /// Pure conversions behind Instruments — kept free of hardware so they're unit-testable.
 enum SensorMath {
+    /// Every bank card's short side, in mm (ISO/IEC 7810 ID-1).
+    static let cardShortSide = 53.98
     /// Approximate scene illuminance from camera exposure (reflected-light meter, ISO 2720 style).
     /// EV100 = log2(N²/t) − log2(ISO/100); lux ≈ 2.5 · 2^EV100 (calibration constant for a camera meter).
     static func lux(iso: Double, shutter: Double, aperture: Double) -> Double {

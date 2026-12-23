@@ -26,8 +26,27 @@ enum Mileage {
         var miles: Double
         var roundTrip: Bool = false
         var purpose: Purpose = .business
+        var km: Double?                  // typed in kilometres: kept as typed, so 12 km never comes back as 12.1
         /// The distance that counts: there and back when it's a round trip.
         var counted: Double { Mileage.round1(roundTrip ? miles * 2 : miles) }
+        func distance(km inKm: Bool) -> Double { inKm ? Mileage.round1((km ?? miles * Mileage.perMile) * (roundTrip ? 2 : 1)) : counted }
+    }
+
+    static let perMile = 1.609344
+
+    /// Kilometres or miles, and a rate of the person's own where the IRS one means nothing (23 Dec: only US miles and US
+    /// rates before). Without a rate of their own, kilometres show no estimate rather than a wrong one.
+    struct Rule: Equatable {
+        var km = false; var own: Double?; var currency = "USD"
+        func rate(_ t: Trip) -> Double { own ?? (km ? 0 : Mileage.rate(t.purpose, on: t.date)) }
+        var unit: String { km ? "km" : "mi" }
+        var money: String { own == nil ? "USD" : currency }
+        static func usual(_ region: String? = Locale.current.region?.identifier) -> Bool { !["US", "GB", "LR", "MM"].contains(region ?? "US") }
+    }
+
+    /// The years with drives in them, newest first; this year always.
+    static func years(_ trips: [Trip], now: Date = Date(), cal: Calendar = .current) -> [Int] {
+        Array(Set(trips.map { cal.component(.year, from: $0.date) } + [cal.component(.year, from: now)])).sorted(by: >)
     }
 
     /// IRS standard mileage rates in dollars a mile, from the day each applies (irs.gov): 2025 business 70¢, medical 21¢;
@@ -65,12 +84,12 @@ enum Mileage {
     }
 
     /// Miles by purpose and the rough deduction for the trips in a period (a month or a year).
-    static func totals(_ trips: [Trip], in period: Calendar.Component, of day: Date, cal: Calendar = .current) -> Totals {
+    static func totals(_ trips: [Trip], in period: Calendar.Component, of day: Date, cal: Calendar = .current, rule: Rule = Rule()) -> Totals {
         var t = Totals()
         for trip in trips where cal.isDate(trip.date, equalTo: day, toGranularity: period) {
             t.trips += 1
-            t.miles[trip.purpose, default: 0] = round1(t.miles[trip.purpose, default: 0] + trip.counted)
-            t.estimate += trip.counted * rate(trip.purpose, on: trip.date, cal: cal)
+            t.miles[trip.purpose, default: 0] = round1(t.miles[trip.purpose, default: 0] + trip.distance(km: rule.km))
+            t.estimate += trip.distance(km: rule.km) * (rule == Rule() ? rate(trip.purpose, on: trip.date, cal: cal) : rule.rate(trip))
         }
         t.estimate = round2(t.estimate)
         return t
@@ -87,17 +106,18 @@ enum Mileage {
     }
 
     /// A spreadsheet the accountant can open in Numbers or Excel: one row a trip, then the totals.
-    static func csv(_ trips: [Trip], locale: Locale = Locale(identifier: "en_US_POSIX")) -> String {
+    static func csv(_ trips: [Trip], locale: Locale = Locale(identifier: "en_US_POSIX"), rule: Rule = Rule()) -> String {
         func cell(_ s: String) -> String { s.contains(where: { ",\"\n".contains($0) }) ? "\"" + s.replacingOccurrences(of: "\"", with: "\"\"") + "\"" : s }
         let df = DateFormatter(); df.locale = locale; df.dateFormat = "yyyy-MM-dd"
-        var rows = ["Date,From,To,Purpose,Why,Round trip,Miles,Rate ($/mile),Estimate ($)"]
+        let sign = rule.money == "USD" ? "$" : rule.money
+        var rows = ["Date,From,To,Purpose,Why,Round trip,\(rule.km ? "Kilometres" : "Miles"),Rate (\(sign)/\(rule.km ? "km" : "mile")),Estimate (\(sign))"]
         var miles = 0.0, est = 0.0
         for t in trips.sorted(by: { $0.date < $1.date }) {
-            let r = rate(t.purpose, on: t.date)
-            let e = round2(t.counted * r)
-            miles += t.counted; est += e
+            let r = rule.rate(t), far = t.distance(km: rule.km)
+            let e = round2(far * r)
+            miles += far; est += e
             rows.append([df.string(from: t.date), cell(t.from), cell(t.to), t.purpose.title, cell(t.why), t.roundTrip ? "Yes" : "No",
-                         String(format: "%.1f", t.counted), String(format: "%.3f", r), String(format: "%.2f", e)].joined(separator: ","))
+                         String(format: "%.1f", far), String(format: "%.3f", r), String(format: "%.2f", e)].joined(separator: ","))
         }
         rows.append(["Total", "", "", "", "", "", String(format: "%.1f", round1(miles)), "", String(format: "%.2f", round2(est))].joined(separator: ","))
         return rows.joined(separator: "\n") + "\n"
@@ -133,18 +153,19 @@ final class MileageStore: ObservableObject {
         if let t = trips.first(where: { $0.id == id }) { AppBin.keep(.trip, title: t.binTitle, item: t) }
         trips.removeAll { $0.id == id }; save()
     }
+    func update(_ t: Mileage.Trip) { if let i = trips.firstIndex(where: { $0.id == t.id }) { trips[i] = t; trips.sort { $0.date > $1.date }; save() } }
     func restore(_ t: Mileage.Trip) { if !trips.contains(where: { $0.id == t.id }) { add(t) } }
     private func save() {
         if file.locked { read() }
         file.write(try? JSONEncoder().encode(trips))
     }
     /// The year's log as a spreadsheet file, named for sending.
-    func file(year: Int) -> URL? {
+    func file(year: Int, rule: Mileage.Rule = .init()) -> URL? {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Business", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let u = dir.appendingPathComponent(Mileage.fileName(year: year))
         let rows = trips.filter { Calendar.current.component(.year, from: $0.date) == year }
-        do { try Mileage.csv(rows).write(to: u, atomically: true, encoding: .utf8); return u } catch { return nil }
+        do { try Mileage.csv(rows, rule: rule).write(to: u, atomically: true, encoding: .utf8); return u } catch { return nil }
     }
 }
 

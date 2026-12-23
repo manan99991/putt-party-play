@@ -11,6 +11,7 @@ struct MemeMakerView: View {
     @State private var previews: [String: UIImage] = [:]
     @State private var chosen = "classic"
     @State private var renderTask: Task<Void, Never>?
+    @State private var files: [String: Data] = [:]          // each look as a file, made once off the main thread
 
     var body: some View {
         ToolPage(title: "Meme Maker", subtitle: "Funny captions written for your photo, in six meme looks.", working: writing) {
@@ -73,7 +74,7 @@ struct MemeMakerView: View {
             }
             TextField(L("Top line"), text: $top).textFieldStyle(.handy).accessibilityIdentifier("meme-top")
             TextField(L("Bottom line"), text: $bottom).textFieldStyle(.handy).accessibilityIdentifier("meme-bottom")
-            if let big = previews[chosen], let d = big.jpegData(compressionQuality: 0.92) {
+            if let d = files[chosen] {
                 KeepShare([.data(d, name: "Tenzy meme", ext: "jpg")], tool: "Meme Maker")
             }
             SmartPhotoButton(kind: .photo, max: 1, picked: { if let i = $0.first { take(i) } }) { Label(L("Choose a different photo"), systemImage: "photo") }
@@ -86,7 +87,7 @@ struct MemeMakerView: View {
     private func take(_ img: UIImage) {
         photo = img.resized(maxDimension: 1400).normalizedUp(); ideas = []
         writing = false   // jokes still being written are for the last photo
-        if top.isEmpty && bottom.isEmpty { top = "WHEN SOMEONE SAYS"; bottom = "\u{201C}QUICK QUESTION\u{201D}" }
+        if top.isEmpty && bottom.isEmpty { top = L("WHEN SOMEONE SAYS"); bottom = L("“QUICK QUESTION”") }
         rerender()
         write()   // jokes written straight away, so the first look is already funny
     }
@@ -114,13 +115,13 @@ struct MemeMakerView: View {
         renderTask = Task {
             try? await Task.sleep(nanoseconds: 250_000_000)
             if Task.isCancelled { return }
-            let made: [String: UIImage] = await Task.detached(priority: .userInitiated) {
+            let made: ([String: UIImage], [String: Data]) = await Task.detached(priority: .userInitiated) {
                 var out: [String: UIImage] = [:]
                 for l in MemeLayouts.looks { out[l.id] = MemeLayouts.render(p, top: t, bottom: b, look: l.id, width: 1080) }
-                return out
+                return (out, out.compactMapValues { $0.jpegData(compressionQuality: 0.92) })
             }.value
             if Task.isCancelled { return }
-            await MainActor.run { previews = made }
+            await MainActor.run { previews = made.0; files = made.1 }
         }
     }
 }

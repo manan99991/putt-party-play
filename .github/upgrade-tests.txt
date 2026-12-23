@@ -59,3 +59,4 @@ HandyToolsTests/StrengthFormTests
 HandyToolsTests/StrengthListsTests
 HandyToolsTests/StrengthFilesTests
 HandyToolsTests/StrengthPaperTests
+HandyToolsTests/StrengthBusinessTests

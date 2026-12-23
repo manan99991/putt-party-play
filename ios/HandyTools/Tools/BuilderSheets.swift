@@ -124,13 +124,17 @@ struct SheetsView: View {
         return VStack(alignment: .leading, spacing: 4) {
             if let total { Text("\(L("Total")): \(total)").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary) }
             if lines.count > 31 { Text("Showing the last 30 of \(lines.count - 1) entries.").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
-            ScrollView(.horizontal, showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 4) {
-                    ForEach(Array(shown.enumerated()), id: \.offset) { i, line in
-                        Text(line.replacingOccurrences(of: ",", with: "   ")).font(.system(.caption, design: .monospaced))
-                            .fontWeight(i == 0 ? .semibold : .regular).foregroundStyle(i == 0 ? HandyColor.textPrimary : HandyColor.textSecondary)
+            // Each entry as its own block, the column's name beside each value: a wide sheet no longer slides off the side.
+            let heads = RunningList.fields(shown.first ?? "")
+            ForEach(Array(shown.dropFirst().enumerated()), id: \.offset) { _, line in
+                let cells = RunningList.fields(line)
+                VStack(alignment: .leading, spacing: 1) {
+                    ForEach(Array(cells.enumerated()).filter { !$0.element.trimmingCharacters(in: .whitespaces).isEmpty }, id: \.offset) { k, v in
+                        (Text(k < heads.count && !heads[k].isEmpty ? "\(heads[k]): " : "").foregroundStyle(HandyColor.textSecondary) + Text(v).foregroundStyle(HandyColor.textPrimary))
+                            .font(HandyFont.caption).fixedSize(horizontal: false, vertical: true)
                     }
-                }
+                }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 4)
+                Divider()
             }
         }.padding(HandySpacing.s8).frame(maxWidth: .infinity, alignment: .leading).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
     }
