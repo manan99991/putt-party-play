@@ -11,6 +11,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -105,6 +107,7 @@ object PdfCore {
 }
 
 /** Asks for the password of [f], a copy of the PDF called [called], and hands over one that opens. Every page that meets a locked PDF asks the same way. */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun PdfPassword(f: File, called: String, why: String, onOpen: (Uri) -> Unit) {
     val ctx = LocalContext.current
@@ -112,15 +115,12 @@ fun PdfPassword(f: File, called: String, why: String, onOpen: (Uri) -> Unit) {
     var password by remember(f) { mutableStateOf("") }
     var note by remember(f) { mutableStateOf<String?>(null) }
     var busy by remember(f) { mutableStateOf(false) }
-    Text("$called.pdf", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, maxLines = 2)
-    Text(I18n.t(why), fontSize = 13.sp, color = Handy.palette.textSecondary)
-    Spacer(Modifier.size(8.dp))
-    androidx.compose.material3.OutlinedTextField(password, { password = it; note = null }, singleLine = true, label = { Text(I18n.t("Its password")) },
-        visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
-        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Password), modifier = Modifier.fillMaxWidth().testTag("pdf-password"))
-    note?.let { Text(I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 6.dp).testTag("pdf-pick-note")) }
-    Spacer(Modifier.size(10.dp))
-    HPrimaryButton(if (busy) "Opening…" else "Open it", enabled = password.isNotEmpty() && !busy, modifier = Modifier.testTag("pdf-unlock")) {
+    // The keyboard opened over the box and its button: both are kept above it, and the keyboard's own tick opens the PDF.
+    val view = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    val keys = androidx.compose.foundation.layout.WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current)
+    androidx.compose.runtime.LaunchedEffect(keys, note) { if (keys > 0) { kotlinx.coroutines.delay(120); view.bringIntoView() } }
+    fun go() {
+        if (password.isEmpty() || busy) return
         busy = true
         scope.launch {
             val out = File(File(ctx.cacheDir, "unlocked").also { it.mkdirs() }, called.replace("/", "-") + ".pdf")
@@ -132,6 +132,18 @@ fun PdfPassword(f: File, called: String, why: String, onOpen: (Uri) -> Unit) {
                 false -> note = "That password is right, but the file couldn't be read. It may be damaged."
             }
         }
+    }
+    Text("$called.pdf", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, maxLines = 2)
+    Text(I18n.t(why), fontSize = 13.sp, color = Handy.palette.textSecondary)
+    Spacer(Modifier.size(8.dp))
+    androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().bringIntoViewRequester(view)) {
+    androidx.compose.material3.OutlinedTextField(password, { password = it; note = null }, singleLine = true, label = { Text(I18n.t("Its password")) },
+        visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
+        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Password, imeAction = androidx.compose.ui.text.input.ImeAction.Done),
+        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { go() }), modifier = Modifier.fillMaxWidth().testTag("pdf-password"))
+    note?.let { Text(I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 6.dp).testTag("pdf-pick-note")) }
+    Spacer(Modifier.size(10.dp))
+    HPrimaryButton(if (busy) "Opening…" else "Open it", enabled = password.isNotEmpty() && !busy, modifier = Modifier.testTag("pdf-unlock")) { go() }
     }
 }
 

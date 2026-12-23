@@ -147,6 +147,7 @@ fun BuilderScreen() {
     var plan by remember { mutableStateOf<Describe.Said.Plan?>(null) }   // what a described tool will do, to agree to before it's built
     var planHint by remember { mutableStateOf<String?>(null) }
     var question by remember { mutableStateOf<Describe.Said.Ask?>(null) }   // which way round, when the words don't say
+    var orSteps by remember { mutableStateOf<Describe.Said.Plan?>(null) }
     var alsoNear by remember { mutableStateOf<List<String>>(emptyList()) }
     var editHint by remember { mutableStateOf<String?>(null) }   // shown above the steps after Describe it, when the request was only half said
     var reminderSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }   // "remind me…" set in one tap
@@ -203,6 +204,7 @@ fun BuilderScreen() {
                 Text(com.handytools.app.I18n.t(com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == o.route }?.blurb ?: if (o.route == "ask") "Answers from what you keep in Tenzy. The Vault stays closed." else ""), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                 offerNot?.let { Text(it, Modifier.testTag("built-in-not"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary) }
                 HPrimaryButton("Open it", Modifier.fillMaxWidth().testTag("built-in-open")) { offer = null; openWith(o.route) }
+                orSteps?.let { p -> HSecondaryButton("See the steps instead", Modifier.testTag("built-in-steps")) { offer = null; plan = p } }
                 NearestTools(alsoNear, "Not what you meant? Open one of these:") { offer = null; openWith(it) }
                 com.handytools.app.ui.HTextButton("Not now", Modifier.fillMaxWidth()) { offer = null }
             }
@@ -213,7 +215,7 @@ fun BuilderScreen() {
     fun show(said: Describe.Said) {
         when (said) {
             is Describe.Said.Ask -> { note = null; question = said }
-            is Describe.Said.Own -> { note = null; offer = PlanCheck.BuiltIn(said.route); alsoNear = here(said.near); offerNot = if (said.not.isEmpty()) null else com.handytools.app.I18n.fmt("Not included: %@.", said.not.joinToString(", ") { com.handytools.app.I18n.t(it) }) }
+            is Describe.Said.Own -> { note = null; offer = PlanCheck.BuiltIn(said.route); orSteps = said.steps; alsoNear = here(said.near); offerNot = if (said.not.isEmpty()) null else com.handytools.app.I18n.fmt("Not included: %@.", said.not.joinToString(", ") { com.handytools.app.I18n.t(it) }) }
             is Describe.Said.Plan -> {
                 note = null
                 planHint = when {
