@@ -67,7 +67,7 @@ Tested commit: f051058d8 (both repair branches joined). Runs: [51396676113](http
 - German: share pages, receipts and jobs are fully translated (F022).
 - No crash in the app's crash log.
 
-## Describe it, 120 fresh sentences
+## Describe it, 160 fresh sentences
 
 Run through the planner alone, not on a phone. Each set was new when it was run; the owner then fixed what was wrong in it.
 
@@ -76,8 +76,9 @@ Run through the planner alone, not on a phone. Each set was new when it was run;
 | 1 | 26 of 40 | 14 | 10 |
 | 2 | 28 of 40 | 12 | 9 |
 | 3 | 28 of 40 | 12 | 8 |
+| 4 | 29 of 40 | 11 (5 are refusals of things Tenzy can do) | 2 |
 
-A new sentence still goes wrong about 3 times in 10, so the fixes so far help the sentences that were tested, not new ones. Examples from the last set: "turn this english pdf into a spanish audio" makes a photo into a PDF; "make the voices clearer in my recording" writes it out as text.
+Before set 4 the owner changed the rule itself: a tool is built only when it starts from the thing that was named and every step was asked for. That took the silent mistakes from 8 to 2. What's left is mostly caution: "put these four photos in a grid" and "hide my kid's face in this video" are refused, though Tenzy has both. The mark set for this (at most 1 wrong, none silently) isn't reached yet.
 
 ## The cases
 
