@@ -26,9 +26,9 @@ Daemon will be stopped at the end of the build
 
 > Task :app:processDebugManifest
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebug
 > Task :app:javaPreCompileDebugUnitTest
 > Task :app:processDebugManifestForPackage
-> Task :app:javaPreCompileDebug
 > Task :app:processDebugResources
 > Task :app:kspDebugKotlin
 > Task :app:compileDebugKotlin
@@ -376,10 +376,10 @@ ToolsBTest > kilometresAreKeptAsTyped FAILED
 BusinessBooksTest > priceListLabelsAndInvoiceLines FAILED
     org.junit.ComparisonFailure at BusinessBooksTest.kt:55
 
-939 tests completed, 2 failed
+940 tests completed, 2 failed
 
 > Task :app:testDebugUnitTest FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798042797336.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798043212304.json
 
 FAILURE: Build failed with an exception.
 
@@ -390,7 +390,7 @@ Execution failed for task ':app:testDebugUnitTest'.
 * Try:
 > Run with --scan to get full insights.
 
-BUILD FAILED in 5m 56s
+BUILD FAILED in 5m 7s
 26 actionable tasks: 26 executed
 == failing tests ==
 com.handytools.app.tools.ToolsBTest kilometresAreKeptAsTyped :: java.lang.AssertionError
