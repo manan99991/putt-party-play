@@ -1,0 +1,36 @@
+
+===== vid
+video/mp4 shared: 0
+{Back} | Edit a video | Edit a video | Trim, shrink, mute, convert, GIF — one clip, one place | {Your video} | Your video | 0:14 · 15.2 MB · 1920×1080 | Do one thing to it | {Shrink, selected} | {Trim} | {To MP4} | {Mute} | {Audio only} | {GIF} | {For social} | {Speed} | Must be under | {100 MB} | {25 MB, selected} | {16 MB} | {10 MB} | {8 MB} | {5 MB} | {2 MB} | Your own limit, in MB | {Shrink under 25 MB} | Shrink under 25 MB | {Choose a different video} | Choose a different video | Made on your phone — nothing is uploaded.
+0 [' Working… ', ' About 0:54 left ']
+19 [' Working… ', ' About 1:14 left ']
+36 [' Working… ', ' About 1:01 left ']
+54 [' Working… ', ' About 0:41 left ']
+73 [' Working… ', ' About 0:05 left ']
+90 []
+108 []
+126 []
+143 []
+161 []
+{Back} | Edit a video | {Audio only} | {GIF} | {For social} | {Speed} | Must be under | {100 MB} | {25 MB, selected} | {16 MB} | {10 MB} | {8 MB} | {5 MB} | {2 MB} | Your own limit, in MB | {Shrink under 25 MB} | Shrink under 25 MB | {Choose a different video} | Choose a different video
+['./cache/video-made/tenzy-6844940728343.mp4']
+pulled small.mp4 21272015
+
+===== fit
+image/jpeg shared: 0
+{Back} | Fit under a size limit | Fit under a size limit | Shrink any file under an upload limit | holiday 05.jpg | Now 266 KB | Where is it going? | {Email (Gmail, Outlook, Yahoo) · 25 MB} | {WhatsApp video · 16 MB} | {Discord · 10 MB} | {Job application · 5 MB} | {Most website forms · 2 MB, selected} | {US visa photo (DS-160) · 240 KB} | {Small photo upload · 100 KB} | {Signature upload · 50 KB} | Or the exact limit: | {10 MB} | {5 MB} | {2 MB, selected} | {1 MB} | {500 KB} | {200 KB} | {50 KB}
+{Back} | Fit under a size limit | Now 266 KB | Where is it going? | {Email (Gmail, Outlook, Yahoo) · 25 MB} | {WhatsApp video · 16 MB} | {Discord · 10 MB} | {Job application · 5 MB} | {Most website forms · 2 MB} | {US visa photo (DS-160) · 240 KB} | {Small photo upload · 100 KB} | {Signature upload · 50 KB} | Or the exact limit: | {10 MB} | {5 MB} | {2 MB} | {1 MB} | {500 KB} | {200 KB, selected} | {50 KB} | Custom | {MB, selected} | {KB} | {Fit under 200 KB} | Fit under 200 KB | {Another photo} | Another photo | {Another PDF} | Another PDF
+[]
+
+===== face
+image/jpeg shared: 0
+{Back} | Hide faces and location | {Pick photos} | Pick photos | {Camera} | Camera | {Video} | Video | Faces, number plates, names, addresses and account numbers are painted out. The copy also forgets where it was taken. | No location data in this photo | {Scrubbed preview} | Hiding 1 area. Tap it to show it. | {Hide more with your finger} | {Save} | Save | {Share} | Share | WHAT TO HIDE | Hide faces | {Hide faces} [x] | {Hide text (plates, names, numbers)} [x]
+{Back} | Hide faces and location | {Pick photos} | Pick photos | {Camera} | Camera | {Video} | Video | Faces, number plates, names, addresses and account numbers are painted out. The copy also forgets where it was taken. | No location data in this photo | {Scrubbed preview} | Hiding 1 area. Tap it to show it. | {Hide more with your finger} | {Save} | Save | {Share} | Share | Saved to Photos, with no location or hidden details. | WHAT TO HIDE | Hide faces | {Hide faces} [x]
+['./cache/Scrubbed-1798056234645.jpg']
+pulled face.jpg 167772
+
+===== blur
+image/jpeg shared: 0
+{Back} | Keep receipts | Save receipt | GREENFIELD HARDHARE | Store | 3.25 | Total | {Date: Dec 23, 2026} | Date: Dec 23, 2026 | Warranty | {No warranty, selected} | {1 year} | {2 years} | {3 years} | Return window | {Not tracking, selected} | {14 days} | {30 days} | {60 days} | {90 days}
+
+[367 s]
