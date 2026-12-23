@@ -1,0 +1,20 @@
+            * {Back} @43,69,169,195
+            Converter @435,101,646,162
+            Converter @365,281,715,382
+            Convert images, PDFs, audio and video between formats. Pick one file or several at once, choose the output format, and it all runs on-device. @95,393,985,567
+             {Free up space in bulk (photos + videos)} @53,636,1027,773
+            Free up space in bulk (photos + videos) @161,674,920,735
+             {Choose a file} @53,773,1027,910
+            Choose a file @451,811,703,872
+             {Choose several photos or videos} @53,931,1027,1068
+            Choose several photos or videos @225,969,856,1030
+            One file — image, PDF, audio or video — for the full conversion options, or several photos and videos at once. Everything runs on your phone and costs nothing. @53,1100,1027,1244
+            notes.txt @201,1318,383,1379
+            TXT text · 135 B @201,1379,468,1427
+            WHAT'S IT FOR? @58,1501,323,1544
+             {A website, Windows or Android won't open it, selected} @53,1545,935,1671
+             {Keep the see-through background} @53,1661,730,1787
+             {Smallest file} @53,1777,358,1893
+             {Print or a document} @379,1777,809,1903
+             {Just the sound} @53,1893,389,2019
+            I can't convert a "TXT text" yet — the converter handles images, PDFs, audio and video. Open it in the File Viewer to read it, or pick a different file. @53,2077,1027,2221

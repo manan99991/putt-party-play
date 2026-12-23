@@ -1,0 +1,25 @@
+            * {Back} @43,69,169,195
+            Fit Under a Limit @361,101,720,162
+            Fit Under a Limit @242,495,838,596
+            Shrink a photo, video, or PDF to land just under the size limit you need. @95,607,985,723
+             {Free up space in bulk (photos + videos)} @53,792,1027,929
+            Free up space in bulk (photos + videos) @161,830,920,891
+            big.jpg @85,961,226,1022
+            Now 6.0 MB @85,1022,290,1083
+            Where is it going? @53,1141,354,1202
+             {Email (Gmail, Outlook, Yahoo) · 25 MB} @53,1203,804,1329
+             {WhatsApp video · 16 MB} @53,1319,577,1445
+             {Discord · 10 MB} @598,1319,960,1445
+             {Job application · 5 MB} @53,1435,521,1551
+             {Most website forms · 2 MB, selected} @53,1551,601,1667
+             {US visa photo (DS-160) · 240 KB} @53,1667,714,1793
+             {Small photo upload · 100 KB} @53,1783,640,1909
+             {Signature upload · 50 KB} @53,1899,573,2025
+            Or the exact limit: @53,2030,350,2091
+             {10 MB} @53,2092,253,2208
+             {5 MB} @274,2092,451,2218
+             {2 MB, selected} @472,2092,649,2218
+             {1 MB} @670,2092,847,2218
+             {500 KB} @53,2208,268,2274
+             {200 KB} @289,2208,504,2274
+             {50 KB} @525,2208,717,2274

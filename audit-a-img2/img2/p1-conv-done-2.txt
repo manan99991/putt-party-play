@@ -1,0 +1,26 @@
+            * {Back} @43,69,169,195
+            Converter @435,101,646,162
+             {Free up space in bulk (photos + videos)} @53,239,1027,376
+            Free up space in bulk (photos + videos) @161,277,920,338
+             {Choose a file} @53,376,1027,513
+            Choose a file @451,414,703,475
+             {Choose several photos or videos} @53,534,1027,671
+            Choose several photos or videos @225,572,856,633
+            One file — image, PDF, audio or video — for the full conversion options, or several photos and videos at once. Everything runs on your phone and costs nothing. @53,703,1027,847
+            4 images selected @201,921,574,982
+            Convert each, or combine into one PDF @201,982,834,1030
+            WHAT'S IT FOR? @58,1104,323,1147
+             {A website, Windows or Android won't open it, selected} @53,1148,935,1274
+             {Keep the see-through background} @53,1264,730,1390
+             {Smallest file} @53,1380,358,1496
+             {Print or a document} @379,1380,809,1506
+             {Just the sound} @53,1496,389,1622
+            CONVERT TO @58,1659,271,1702
+             {PNG} @53,1703,218,1829
+             {JPEG, selected} @239,1703,412,1829
+             {WEBP} @433,1703,632,1829
+             {Combine → PDF} @653,1703,1023,1829
+            Quality @53,1834,201,1895
+            90 @973,1834,1027,1895
+             {Convert} @53,2084,1027,2221
+            Convert @463,2122,617,2183

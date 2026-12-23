@@ -1,0 +1,29 @@
+            * {Back} @43,69,169,195
+            Fit Under a Limit @361,101,720,162
+            Fit Under a Limit @242,361,838,462
+            Shrink a photo, video, or PDF to land just under the size limit you need. @95,473,985,589
+             {Free up space in bulk (photos + videos)} @53,658,1027,795
+            Free up space in bulk (photos + videos) @161,696,920,757
+            party.mp4 @85,827,295,888
+            Now 7.5 MB @85,888,290,949
+            Where is it going? @53,1007,354,1068
+             {Email (Gmail, Outlook, Yahoo) · 25 MB} @53,1069,804,1195
+             {WhatsApp video · 16 MB} @53,1185,577,1311
+             {Discord · 10 MB} @598,1185,960,1311
+             {Job application · 5 MB} @53,1301,521,1417
+             {Most website forms · 2 MB} @53,1417,601,1543
+            Or the exact limit: @53,1548,350,1609
+             {10 MB} @53,1610,253,1736
+             {5 MB} @274,1610,451,1736
+             {2 MB} @472,1610,649,1736
+             {1 MB} @670,1610,847,1736
+            *[field] 3 @53,1736,665,1904
+            Custom @95,1733,220,1781
+             {MB, selected} @686,1742,829,1868
+             {KB} @845,1742,980,1868
+             {Fit under 3 MB} @53,1936,1027,2073
+            Fit under 3 MB @396,1974,685,2035
+             {Different photo/video} @53,2084,529,2221
+            Different photo/video @116,2105,466,2200
+             {Different PDF} @550,2084,1027,2221
+            Different PDF @654,2122,923,2183

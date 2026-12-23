@@ -1,0 +1,159 @@
+===== img2 part 1
+> pick cat.jpg|coffee.jpg|bike.jpg|person.jpg
+> tool converter
+> tap Choose several photos
+  PICKER OPEN_DOCUMENT type=*/* image/*, video/* several=true offered=4
+> sleep 4
+> whole conv-several
+  shot conv-several-1
+  shot conv-several-2
+> tapn Convert|0
+> sleep 1
+> tap Convert
+> wait Save all||Couldn't|60
+  MISS wait 'Save all||Couldn't' after 60.082s
+> whole conv-done
+  shot conv-done-1
+  shot conv-done-2
+> tap Share all
+  MISS nothing says 'Share all'
+> sleep 3
+> tap Combine
+> sleep 1
+> tap Convert
+> wait Share||Couldn't|60
+  MISS wait 'Share||Couldn't' after 60.063s
+> whole conv-pdf
+  shot conv-pdf-1
+  shot conv-pdf-2
+> tap Share
+  MISS nothing says 'Share'
+> sleep 2
+> pick contract.pdf
+> tap Choose a file
+  PICKER OPEN_DOCUMENT type=*/* */* several=false offered=1
+> sleep 4
+> whole conv-from-pdf
+  shot conv-from-pdf-1
+  shot conv-from-pdf-2
+> tap Convert
+> wait Save all||Share all||Couldn't|60
+  MISS wait 'Save all||Share all||Couldn't' after 60.262s
+> whole conv-pdf-photos
+  shot conv-pdf-photos-1
+  shot conv-pdf-photos-2
+> pick party.mp4
+> tap Choose a file
+  PICKER OPEN_DOCUMENT type=*/* */* several=false offered=1
+> sleep 4
+> whole conv-video
+  shot conv-video-1
+  shot conv-video-2
+> tap Convert
+> sleep 2
+> shot conv-video-working
+  shot conv-video-working
+> wait Share||Couldn't|200
+  MISS wait 'Share||Couldn't' after 200.362s
+> whole conv-video-done
+  shot conv-video-done-1
+  shot conv-video-done-2
+> pick notes.txt
+> tap Choose a file
+  PICKER OPEN_DOCUMENT type=*/* */* several=false offered=1
+> sleep 3
+> whole conv-text
+  shot conv-text-1
+  shot conv-text-2
+> pick broken.mp4
+> tap Choose a file
+  PICKER OPEN_DOCUMENT type=*/* */* several=false offered=1
+> sleep 3
+> try Convert
+  tapped
+> sleep 6
+> shot conv-broken
+  shot conv-broken
+===== end img2 part 1
+===== img2 part 2
+> pick big.jpg|cat.jpg
+> tool fitit
+> tap From Photos
+  PICKER OPEN_DOCUMENT type=*/* image/*, video/* several=false offered=2  <<< ONLY ONE CAN BE CHOSEN
+> sleep 4
+> whole fit-photo
+  shot fit-photo-1
+  shot fit-photo-2
+  shot fit-photo-3
+> tap Fit under
+> sleep 2
+> shot fit-working
+  shot fit-working
+> wait Fits||Smallest||Couldn't|90
+  MISS wait 'Fits||Smallest||Couldn't' after 90.113s
+> whole fit-done
+  shot fit-done-1
+  shot fit-done-2
+> tap Share
+  MISS nothing says 'Share'
+> sleep 2
+> tap Save
+  MISS nothing says 'Save'
+> sleep 3
+> shot fit-saved
+  shot fit-saved
+> newest images|1
+  5 in images
+  big.jpg in DCIM/Camera/ 6028289 bytes
+    FILE p2-kept1-big.jpg 6028289 bytes, type said image/jpeg
+> tool fitit
+> pick contract.pdf
+> sleep 1
+> shot fit-return
+  shot fit-return
+> try Different PDF||A PDF||Choose a PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+  tapped
+> sleep 4
+> shot fit-pdf
+  shot fit-pdf
+> tap Fit under
+> wait Fits||Smallest||Couldn't|90
+  MISS wait 'Fits||Smallest||Couldn't' after 90.153s
+> whole fit-pdf-done
+  shot fit-pdf-done-1
+> tap Share
+  MISS nothing says 'Share'
+> sleep 2
+> pick locked.pdf
+> try Different PDF||A PDF||Choose a PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+  tapped
+> sleep 4
+> try Fit under
+  tapped
+> sleep 8
+> shot fit-locked
+  shot fit-locked
+> pick party.mp4
+> try Different photo/video
+  PICKER OPEN_DOCUMENT type=*/* image/*, video/* several=false offered=1
+  tapped
+> sleep 4
+> shot fit-video
+  shot fit-video
+> type 0|3
+> sleep 1
+> back
+> tap Fit under
+> sleep 5
+> shot fit-video-working
+  shot fit-video-working
+> wait Fits||Smallest||Couldn't|240
+  MISS wait 'Fits||Smallest||Couldn't' after 240.334s
+> whole fit-video-done
+  shot fit-video-done-1
+> tap Share
+  MISS nothing says 'Share'
+> sleep 3
+===== end img2 part 2

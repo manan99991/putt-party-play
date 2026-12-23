@@ -1,0 +1,20 @@
+            * {Back} @43,69,169,195
+            Converter @435,101,646,162
+            Converter @365,495,715,596
+            Convert images, PDFs, audio and video between formats. Pick one file or several at once, choose the output format, and it all runs on-device. @95,607,985,781
+             {Free up space in bulk (photos + videos)} @53,850,1027,987
+            Free up space in bulk (photos + videos) @161,888,920,949
+             {Choose a file} @53,987,1027,1124
+            Choose a file @451,1025,703,1086
+             {Choose several photos or videos} @53,1145,1027,1282
+            Choose several photos or videos @225,1183,856,1244
+            One file — image, PDF, audio or video — for the full conversion options, or several photos and videos at once. Everything runs on your phone and costs nothing. @53,1314,1027,1458
+            party.mp4 @201,1532,411,1593
+            MP4 video · 7.1 MB @201,1593,519,1641
+            WHAT'S IT FOR? @58,1715,323,1758
+             {A website, Windows or Android won't open it, selected} @53,1759,935,1885
+             {Keep the see-through background} @53,1875,730,2001
+             {Smallest file} @53,1991,358,2107
+             {Print or a document} @379,1991,809,2117
+             {Just the sound} @53,2107,389,2233
+            CONVERT TO @58,2270,271,2274
