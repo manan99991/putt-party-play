@@ -16,11 +16,21 @@ import UIKit
                 return FileLanding.stage(given) ?? given        // read under the picker's permission first
             }
             guard await OffPool.run({ isLocked(u) }) else { out.append(u); continue }
-            out.append(await ask(u) ?? u)
+            out.append(await askOnce(u, for: given.standardizedFileURL.path) ?? u)
         }
         return out
     }
 
+    /// One question at a time, and one for one file: the same file handed over twice at once (two doors opening together) shares the answer.
+    private static var asking: [String: Task<URL?, Never>] = [:]
+    private static var last: Task<URL?, Never>?
+    private static func askOnce(_ u: URL, for path: String) async -> URL? {
+        if let same = asking[path] { return await same.value }
+        let before = last
+        let t = Task { @MainActor () -> URL? in _ = await before?.value; return await ask(u) }
+        asking[path] = t; last = t
+        let got = await t.value; asking[path] = nil; return got
+    }
     private static func ask(_ u: URL) async -> URL? {
         var wrong = false
         while let typed = await question(u.lastPathComponent, wrong: wrong) {
@@ -43,8 +53,8 @@ import UIKit
         for attempt in 0..<8 {
             guard let (top, _) = await SharePresenter.settled() else { try? await Task.sleep(for: .milliseconds(400)); continue }
             let a = UIAlertController(title: L(wrong ? "That password didn't open it" : "This PDF is locked"),
-                                      message: String(format: L("Type the password for “%@”. It's used once and not kept."), name), preferredStyle: .alert)
-            let answer = Answer()
+                                      message: String(format: L("Type the password for “%@”. It's used once and not kept."), name) + (Launch.uitest ? "\n[\(steps)]" : ""), preferredStyle: .alert)
+            let answer = Answer(); crumb("asking, wrong \(wrong), try \(attempt + 1), over \(type(of: top))")
             a.addTextField { f in f.isSecureTextEntry = true; f.textContentType = .oneTimeCode; f.accessibilityIdentifier = "pdf-password"; f.placeholder = L("Password") }
             a.addAction(UIAlertAction(title: L("Not now"), style: .cancel) { _ in answer.given = .some(nil) })
             let open = UIAlertAction(title: L("Open"), style: .default) { [weak a] _ in answer.given = .some(a?.textFields?.first?.text ?? "") }
@@ -54,10 +64,13 @@ import UIKit
             guard answer.given != nil || a.viewIfLoaded?.window != nil else { print("DIAG| locked PDF: the question didn't come up, try \(attempt + 1), over \(type(of: top))"); continue }
             while answer.given == nil, a.viewIfLoaded?.window != nil || a.isBeingPresented { try? await Task.sleep(for: .milliseconds(120)) }      // waits: a person
             if answer.given == nil { try? await Task.sleep(for: .milliseconds(300)) }      // the button's own answer comes just after the alert has gone
+            crumb("answered \(answer.given != nil)")
             if let g = answer.given { return g }
             // Taken away by something else (another file opened over it): asked again.
         }
         return nil
     }
+    private static func crumb(_ s: String) { print("DIAG| locked PDF: \(s)"); if Launch.uitest { steps += "\(s); " } }
+    static var steps = ""
     private final class Answer { var given: String?? = nil }
 }

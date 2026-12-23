@@ -175,8 +175,8 @@ let words = "rent boiler Tuesday invoice key garden paid lunch train of the seve
             let a = alike(500), b = alike(500 + CGFloat(step)), clean = try XCTUnwrap(Stitcher.stitchWithSeams([a, b]))
             XCTAssertEqual(clean.doubt, [], "\(step)"); XCTAssertEqual(clean.image.size.height, CGFloat(2532 + step), accuracy: 3, "\(step)")
             let small = try XCTUnwrap(Stitcher.stitchWithSeams([squeezed(a), squeezed(b)])), want = 1519 + CGFloat(step) * 0.6, right = abs(small.image.size.height - want) <= 4
-            print("AUDIT| alike \(step): squeezed \(small.image.size.height) of \(want), doubt \(small.doubt), others \(small.others)")
-            XCTAssertTrue(right || !small.doubt.isEmpty, "\(step): joined in the wrong place without a word")
+            print("AUDIT| alike \(step): squeezed \(small.image.size.height) of \(want), doubt \(small.doubt), nothing shared \(small.loose), others \(small.others)")
+            XCTAssertTrue(right || !small.doubt.isEmpty || !small.loose.isEmpty, "\(step): joined in the wrong place without a word")
             let hand = try XCTUnwrap(Stitcher.stitchWithSeams([squeezed(a), squeezed(b)], keepOrder: true, placed: [1: Int(Double(step) * 0.6)])); XCTAssertEqual(hand.image.size.height, want, accuracy: 3); XCTAssertEqual(hand.loose, [])
         }
         // Two shots with nothing in common can be slid together too, a step at a time.
