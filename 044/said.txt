@@ -1,0 +1,24 @@
+
+===== split
+image/jpeg shared: 0
+COULD NOT TAP Split a bill
+Put me in a scene | A funny picture of you or anyone | Make a meme | Funny captions for your photo | Scan it as a document | Straight, clean and searchable | Copy a table | A printed table as Excel | Keep it as a receipt | With its warranty and return date | Split a bill | Snap the receipt, send each share | Read a menu | Dishes, prices in your money, what fits your diet | Save a business card | Scan cards into real contacts | Translate the words | Read a sign or menu in your language | What is this? | Names a plant, an animal or a thing | Photo to checklist | Whiteboard, calendar or list into a planner
+
+===== keep
+image/jpeg shared: 0
+{Back} | Keep receipts | Save receipt | Bäckerei Löwenherz GmbH | Store | 16.55 | Total | {Date: Dec 3, 2026} | Date: Dec 3, 2026 | Warranty | {No warranty, selected} | {1 year} | {2 years} | {3 years} | Return window | {Not tracking, selected} | {14 days} | {30 days} | {60 days} | {90 days}
+
+===== blur
+image/jpeg shared: 0
+{Back} | Keep receipts | Save receipt | GREENFIELD HARDHARE | Store | 86.38 | Total | ⚠ Check this total | It's right | {Date: Dec 23, 2026} | Date: Dec 23, 2026 | Warranty | {No warranty, selected} | {1 year} | {2 years} | {3 years} | Return window | {Not tracking, selected} | {14 days} | {30 days}
+
+===== keepinr
+image/jpeg shared: 0
+{Back} | Keep receipts | Save receipt | ANNAPURNA SWEETS & SAVOURIES | Store | 1065.76 | Total | {Date: Dec 5, 2026} | Date: Dec 5, 2026 | Warranty | {No warranty, selected} | {1 year} | {2 years} | {3 years} | Return window | {Not tracking, selected} | {14 days} | {30 days} | {60 days} | {90 days}
+
+## duplicates
+{Back} | Free up space | Free up space | Delete copies, old screenshots and big files | {Space, selected} | {Contacts} | {Trash} | Tap Scan to find what you can free up. | {Scan photos & videos} | Scan photos & videos | Quick Sort: swipe to tidy | Keep or delete one photo at a time | Notify me when it's time to clean | A daily check — a nudge when your screenshots pile up. | {Off} | Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act. | {Free up space in bulk (photos + videos)} | Free up space in bulk (photos + videos)
+{Back} | Free up space | Free up space | Delete copies, old screenshots and big files | {Space, selected} | {Contacts} | {Trash} | Up to 513 KB | Checked all 45 photos and 3 videos for copies. | {Rescan} | Rescan | Duplicate copies | 2 extra copies, one of each kept · 513 KB | {Review} | Quick Sort: swipe to tidy | Keep or delete one photo at a time | Notify me when it's time to clean | A daily check — a nudge when your screenshots pile up. | {Off} | Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act.
+NOT OFFERED autorun Smart autorun {Back} | {Switch input method} | Tenzy | The Everything App | autorun | {Clear} | {Speak} | {Camera} | Build it for me | No tool does that yet.
+
+[401 s]
