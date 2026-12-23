@@ -11,6 +11,12 @@ object PlannerLogic {
                      val due: LocalDateTime? = null, val hasTime: Boolean = false, val person: String? = null, val place: String = "",
                      val isEvent: Boolean = false, val source: String = "")
 
+    /** What can still be reminded of, and when: at its time, or at nine that morning when only the day is known. Today with no time and nine gone by: an hour from now. */
+    fun toRemind(items: List<Entry>, now: LocalDateTime): List<Pair<Entry, LocalDateTime>> = items.filter { !it.done && it.due != null }.mapNotNull { e ->
+        val d = e.due!!; val at = if (e.hasTime) d else d.toLocalDate().atTime(9, 0).let { if (it <= now && d.toLocalDate() == now.toLocalDate()) now.plusHours(1).withMinute(0).withSecond(0).withNano(0) else it }
+        if (at > now) e to at else null
+    }
+
     /** Everything included on a board, as planner entries; each person's day is an entry named for them. Pure. */
     fun fromBoard(b: BoardReader.Board, source: String, today: LocalDate): List<Entry> {
         val out = ArrayList<Entry>()

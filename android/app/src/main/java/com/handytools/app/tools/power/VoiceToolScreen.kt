@@ -277,7 +277,7 @@ fun VoiceToolScreen() {
 
     fun beginTake() {
         if (!Usage.hasRoom(ctx, USAGE_KEY, Limits.FREE_AUDIO_PER_DAY)) {
-            status = "You've used today's ${Limits.FREE_AUDIO_PER_DAY} free recordings. Go Pro for unlimited."; return
+            status = com.handytools.app.I18n.f("You've used today's %@ free recordings. Go Pro for unlimited.", Limits.FREE_AUDIO_PER_DAY); return
         }
         stopPlayback()
         val f = File(ctx.cacheDir, "take_${System.currentTimeMillis()}.m4a")
@@ -429,7 +429,7 @@ fun VoiceToolScreen() {
                 if (recording) {
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        if (liveText.isEmpty()) (if (session.canTranscribe) "Listening…" else "Recording…") else liveText,
+                        if (liveText.isEmpty()) (if (session.canTranscribe) com.handytools.app.I18n.t("Listening…") else com.handytools.app.I18n.t("Recording…")) else liveText,
                         style = MaterialTheme.typography.bodyMedium,
                         color = if (liveText.isEmpty()) Handy.palette.textSecondary else MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp)
@@ -598,7 +598,7 @@ fun VoiceToolScreen() {
         AlertDialog(
             onDismissRequest = { confirmDelete = null },
             title = { Text(com.handytools.app.I18n.t("Delete this note?")) },
-            text = { Text("\"${n.title}\" and its audio will be removed from your phone.") },
+            text = { Text(com.handytools.app.I18n.f("\"%@\" and its audio will be removed from your phone.", n.title)) },
             confirmButton = {
                 TextButton(onClick = {
                     if (savedId == n.id) { stopPlayback(); current = null; savedId = null }

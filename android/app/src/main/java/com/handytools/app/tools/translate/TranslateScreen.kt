@@ -85,7 +85,7 @@ fun TranslateScreen() {
         }
         Spacer(Modifier.size(12.dp))
         OutlinedTextField(input, { input = it }, label = { Text(com.handytools.app.I18n.t("Text to translate")) }, modifier = Modifier.fillMaxWidth(), minLines = 3)
-        if (overQuota) Text("You've used today's ${Limits.FREE_TRANSLATE_PER_DAY} free translations. Go Pro for unlimited.",
+        if (overQuota) Text(com.handytools.app.I18n.f("You've used today's %@ free translations. Go Pro for unlimited.", Limits.FREE_TRANSLATE_PER_DAY),
             style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))
         Spacer(Modifier.size(12.dp))
         HPrimaryButton(if (working) "Translating…" else "Translate", enabled = !working && !overQuota && input.isNotBlank(), modifier = Modifier.fillMaxWidth()) { translate() }

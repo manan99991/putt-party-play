@@ -286,7 +286,6 @@ fun CleanupToolScreen() {
 
     PowerToolPage("cleanup", tabs = tabs, selected = tab, onTab = { tab = it }, compactHeader = reviewing != null) {
         val openReclaim = com.handytools.app.LocalOpenTool.current
-        if (reviewing == null) HSecondaryButton(com.handytools.app.I18n.t("Free up space in bulk (photos + videos)")) { openReclaim?.invoke("reclaim") }
         when (tab) {
             0 -> SpaceTab(
                 mediaGranted, mediaDenied, settingsIntent, { mediaLauncher.launch(mediaPerms) },
@@ -304,6 +303,10 @@ fun CleanupToolScreen() {
             )
             else -> TrashTab(trashAll, modern, status, onRestore = { restoreAll() }, onPurge = { confirmPurge = true })
         }
+        if (tab == 0 && reviewing == null) {
+            Spacer(Modifier.height(12.dp))
+            HSecondaryButton(com.handytools.app.I18n.t("Free up space in bulk (photos + videos)")) { openReclaim?.invoke("reclaim") }
+        }
     }
 
     if (wiping.isNotEmpty()) {
@@ -319,7 +322,7 @@ fun CleanupToolScreen() {
     if (confirmPurge) {
         AlertDialog(
             onDismissRequest = { confirmPurge = false },
-            title = { Text("Delete ${trashAll.size} items forever?") },
+            title = { Text(com.handytools.app.I18n.f("Delete %@ items forever?", trashAll.size)) },
             text = { Text("This can't be undone. ${CleanupEngine.human(trashAll.sumOf { it.size })} will be freed.") },
             confirmButton = { TextButton(onClick = { confirmPurge = false; purgeAll() }) { Text(com.handytools.app.I18n.t("Delete forever"), color = HandyColors.Danger) } },
             dismissButton = { TextButton(onClick = { confirmPurge = false }) { Text(com.handytools.app.I18n.t("Keep in Trash")) } }
@@ -329,7 +332,7 @@ fun CleanupToolScreen() {
         val empties = cReport?.incomplete?.filter { !it.hasName && !it.hasNumber } ?: emptyList()
         AlertDialog(
             onDismissRequest = { confirmEmpty = false },
-            title = { Text("Remove ${empties.size} empty contacts?") },
+            title = { Text(com.handytools.app.I18n.f("Remove %@ empty contacts?", empties.size)) },
             text = { Text(com.handytools.app.I18n.t("They have no name and no number, so there's nothing to recover — contacts don't have a Trash. Back up first if you'd like a copy.")) },
             confirmButton = {
                 TextButton(onClick = {
@@ -410,7 +413,7 @@ private fun SpaceTab(
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(c.title, style = MaterialTheme.typography.titleMedium)
-                            Text((if (c.grouped) com.handytools.app.I18n.f("%@ extra copies, one of each kept", c.spare.size) else "${c.items.size} items") + " · ${CleanupEngine.human(c.bytes)}", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                            Text((if (c.grouped) com.handytools.app.I18n.f("%@ extra copies, one of each kept", c.spare.size) else com.handytools.app.I18n.f("%@ items", c.items.size)) + " · ${CleanupEngine.human(c.bytes)}", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                         }
                         Box(Modifier.testTag("clean-review-${c.id}")) { HChip("Review", false) { onReview(c.id) } }
                     }
@@ -669,11 +672,11 @@ private fun ContactsTab(
         val key = g.map { it.contactId }.sorted().joinToString(",")
         HCard(Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
             Column(Modifier.padding(14.dp)) {
-                Text(g.map { it.name.ifBlank { "(no name)" } }.distinct().joinToString(" + "), style = MaterialTheme.typography.titleMedium)
+                Text(g.map { it.name.ifBlank { com.handytools.app.I18n.t("(no name)") } }.distinct().joinToString(" + "), style = MaterialTheme.typography.titleMedium)
                 val details = (g.flatMap { it.numbers } + g.flatMap { it.emails }).distinct()
-                Text(if (details.isEmpty()) "No number or email" else details.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                Text(if (details.isEmpty()) com.handytools.app.I18n.t("No number or email") else details.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 val src = sources[key] ?: emptyList()
-                Text("${g.size} entries" + (if (src.isNotEmpty()) " · from ${src.joinToString(", ")}" else ""), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                Text(com.handytools.app.I18n.f("%@ entries", g.size) + (if (src.isNotEmpty()) " · from ${src.joinToString(", ")}" else ""), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 Spacer(Modifier.height(8.dp))
                 com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HChip(if (busy) "Working…" else "Merge into one", false) { if (!busy) onMerge(g) }

@@ -59,6 +59,7 @@ fun PostItScreen() {
     var chosenIds by page.keep("chosenIds") { mutableStateOf(PostIt.chosen(prefs.getString("platforms", "tiktok") ?: "tiktok").map { it.id }) }
     var source by page.keep("source") { mutableStateOf<Uri?>(null) }
     var made by page.keep("made") { mutableStateOf<Map<String, List<File>>>(emptyMap()) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(made.values.flatten().distinct()) }
     var showing by page.keep("showing") { mutableStateOf<String?>(null) }
     var working by page.keep("working") { mutableStateOf(false) }
     var step by page.keep("step") { mutableStateOf("") }
@@ -146,6 +147,16 @@ fun PostItScreen() {
     }
 
     PowerToolPage("post", compactHeader = source != null) {
+        if (source == null) {
+            Text(I18n.t("Pick or record a video. Tenzy makes it the right shape, length and size for every app you picked, then opens the app with it ready to post."),
+                style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+            Spacer(Modifier.height(HandyTokens.Space12))
+            HPrimaryButton(I18n.t("Choose a video"), Modifier.testTag("post-pick")) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
+            Spacer(Modifier.height(8.dp))
+            HSecondaryButton(I18n.t("Record one now"), Modifier.testTag("post-record")) { camera() }
+            problem?.let { Spacer(Modifier.height(8.dp)); Text(I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+            Spacer(Modifier.height(HandyTokens.Space16))
+        }
         Text(I18n.t("Where do you post? Pick every app — it's remembered."), style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(HandyTokens.Space8))
         PostIt.platforms.chunked(3).forEach { row ->
@@ -189,16 +200,7 @@ fun PostItScreen() {
             Spacer(Modifier.height(HandyTokens.Space8))
         }
 
-        if (source == null) {
-            Text(I18n.t("Pick or record a video. Tenzy makes it the right shape, length and size for every app you picked, then opens the app with it ready to post."),
-                style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
-            Spacer(Modifier.height(HandyTokens.Space12))
-            HPrimaryButton(I18n.t("Choose a video"), Modifier.testTag("post-pick")) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
-            Spacer(Modifier.height(8.dp))
-            HSecondaryButton(I18n.t("Record one now"), Modifier.testTag("post-record")) { camera() }
-            problem?.let { Spacer(Modifier.height(8.dp)); Text(I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
-            return@PowerToolPage
-        }
+        if (source == null) return@PowerToolPage
 
         if (working) {
             Text(I18n.t("Getting it ready for every app you picked"), Modifier.comeIntoView(started, 160), style = MaterialTheme.typography.titleSmall)

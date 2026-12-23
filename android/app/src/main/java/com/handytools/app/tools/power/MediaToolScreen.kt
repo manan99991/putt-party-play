@@ -94,6 +94,18 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 private val TABS = listOf("Shrink", "Remove bg", "Redact", "Passport", "Strip location", "Convert", "Product photo", "Profile picture", "Fix a photo")
+/** "What's it for?", asked of a photo first, in the iPhone's words: the job, what comes of it, and the tab that does it. */
+private val PHOTO_JOBS = listOf(
+    Triple("Product photo for a listing", "On pure white, centred, square — sized for Amazon, eBay, Etsy or Marketplace", 6),
+    Triple("Profile picture", "Your face centred for the round crop every app uses", 7),
+    Triple("Fix a dark or dull photo", "Brighter, clearer, sharper — see exactly what changed", 8),
+    Triple("Passport or ID photo", "Measured to your country's rules, ready to print", 3),
+    Triple("Cut out the subject", "The background removed, or a new one behind", 1),
+    Triple("Make it smaller", "Under the size you choose, still sharp", 0),
+    Triple("Black out text", "Black out text so it's truly gone", 2),
+    Triple("Remove the location", "A copy that's safe to post", 4),
+    Triple("Change its format", "A JPG that opens anywhere", 5),
+)
 private val SHRINK_TARGETS = listOf("Under 500 KB", "Under 1 MB", "Under 2 MB", "Under 5 MB", "1080p", "720p")
 private val SHRINK_KB = listOf(500L, 1024L, 2048L, 5120L, 0L, 0L)
 private val SHRINK_PX = listOf(0, 0, 0, 0, 1080, 720)
@@ -135,6 +147,8 @@ fun MediaToolScreen() {
     val scope = page.scope
 
     var tab by page.keep("tab") { mutableIntStateOf(0) }
+    var job by page.keep("job") { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var asked by page.keep("asked") { mutableStateOf(false) }      // the job for this photo is chosen
     var photo by page.keep("photo") { mutableStateOf<MediaEngine.LoadedImage?>(null) }
     var photoUri by page.keep("photoUri") { mutableStateOf<Uri?>(null) }
     var video by page.keep("video") { mutableStateOf<Uri?>(null) }
@@ -177,6 +191,8 @@ fun MediaToolScreen() {
     val vidRoom = Usage.hasRoom(ctx, "media_vid", Limits.FREE_VIDEO_PER_DAY)
     val bgRoom = Usage.hasRoom(ctx, "bgremove", Limits.FREE_BG_REMOVE_PER_DAY)
 
+    page.hold { if (kept?.startsWith("Saved") != true && ready.isNotEmpty()) com.handytools.app.tools.KeptPage.Made(ready.map { it.file }) else null }
+
     fun clearResult() { result = null; resultBytes = 0L; resultDims = null; resultTransparent = false; ready.clear(); kept = null; status = null; statusIsError = false; passportResult = null }
 
     fun info(msg: String) { status = msg; statusIsError = false }
@@ -204,6 +220,7 @@ fun MediaToolScreen() {
         scope.launch { videoDims = withContext(Dispatchers.IO) { MediaEngine.videoDims(ctx, uri) } }
     }
 
+    val camera = com.handytools.app.ui.rememberCamera { loadPhoto(it) }
     val photoPicker = com.handytools.app.tools.rememberLinePhotos(busy = { working }) { u -> if (u != null) loadPhoto(u) }
     val openRoute = com.handytools.app.LocalOpenTool.current
     val videoPicker = com.handytools.app.tools.rememberManyPhotos(10, setOf(com.handytools.app.tools.builder.Kind.VIDEO)) { list ->
@@ -246,7 +263,7 @@ fun MediaToolScreen() {
     }
     fun runVideo(edited: EditedMediaItem, configure: (Transformer.Builder) -> Transformer.Builder, outName: String, mime: String, kind: MediaEngine.Kind, onFail: (String) -> Unit) {
         ready.clear()
-        page.long { export(edited, configure, outName, mime, kind, onFail) }
+        job = page.long { export(edited, configure, outName, mime, kind, onFail) }
     }
 
     suspend fun shrinkOne(v: Uri): Boolean {
@@ -287,7 +304,7 @@ fun MediaToolScreen() {
         val p = photo
         if (p != null) {
             working = true; status = null; ready.clear(); kept = null
-            scope.launch {
+            job = page.long {
                 val enc = withContext(Dispatchers.IO) {
                     if (SHRINK_PX[shrinkSel] > 0) MediaEngine.shrinkToPx(p.bitmap, SHRINK_PX[shrinkSel]) else MediaEngine.shrinkToBytes(p.bitmap, SHRINK_KB[shrinkSel] * 1024)
                 }
@@ -300,7 +317,7 @@ fun MediaToolScreen() {
         }
         val first = video ?: return
         ready.clear(); kept = null
-        page.long {
+        job = page.long {
             var v = first; var made = 0
             while (true) {
                 val ok = shrinkOne(v)
@@ -321,12 +338,12 @@ fun MediaToolScreen() {
     fun removeBackground() {
         val p = photo ?: return
         working = true; status = null; ready.clear(); kept = null; modelMissing = false
-        scope.launch {
+        job = page.long {
             // People at once; pets and things need Google's one-time download, which is waited for and shown.
             val got = com.handytools.app.tools.cutout.Cutout.inPlace(ctx, p.bitmap) { f -> scope.launch { info("Getting the cut-out ready (once)…"); fetching = f } }
             fetching = null; status = null; statusIsError = false
             val fg = (got as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.bitmap
-            if (fg == null) { working = false; modelMissing = got == com.handytools.app.tools.cutout.Cutout.Result.NotDownloaded; fail(com.handytools.app.tools.cutout.Cutout.message(got) ?: com.handytools.app.tools.cutout.Cutout.FAILED); return@launch }
+            if (fg == null) { working = false; modelMissing = got == com.handytools.app.tools.cutout.Cutout.Result.NotDownloaded; fail(com.handytools.app.tools.cutout.Cutout.message(got) ?: com.handytools.app.tools.cutout.Cutout.FAILED); return@long }
             val composed = withContext(Dispatchers.IO) {
                 when (bgSel) {
                     0 -> fg
@@ -346,13 +363,16 @@ fun MediaToolScreen() {
     fun findSensitiveText() {
         val p = photo ?: return
         working = true; status = null
-        scope.launch {
+        job = page.long {
             val found = withContext(Dispatchers.IO) {
                 try {
                     val rec = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
                     val vt = try { rec.process(InputImage.fromBitmap(p.bitmap, 0)).await() } finally { rec.close() }
                     val list = ArrayList<Rect>()
-                    for (b in vt.textBlocks) for (l in b.lines) for (i in PersonalText.hits(l.elements.map { it.text })) l.elements[i].boundingBox?.let { list.add(it) }
+                    for (b in vt.textBlocks) for (l in b.lines) for (i in PersonalText.hits(l.elements.map { it.text })) l.elements[i].boundingBox?.let { r ->
+                        // A little wider than the reader's own box: it ran through the first digit and left half of it showing.
+                        val m = maxOf(4, r.height() * 3 / 10); list.add(Rect(maxOf(0, r.left - m), maxOf(0, r.top - m / 2), minOf(p.bitmap.width, r.right + m), minOf(p.bitmap.height, r.bottom + m / 2)))
+                    }
                     list
                 } catch (e: Exception) { null }
             }
@@ -365,7 +385,7 @@ fun MediaToolScreen() {
     fun saveRedacted() {
         val p = photo ?: return
         working = true; status = null
-        scope.launch {
+        job = page.long {
             val flat = withContext(Dispatchers.IO) { MediaEngine.redacted(p.bitmap, boxes.toList()) }
             val bytes = withContext(Dispatchers.IO) { MediaEngine.jpeg(flat, 92) }
             finishImage(bytes, "${MediaEngine.baseName(p.name)}-redacted.jpg", "image/jpeg", flat, "${flat.width}×${flat.height}", false, "media_img", Limits.FREE_CONVERT_PER_DAY)
@@ -376,7 +396,7 @@ fun MediaToolScreen() {
         val p = photo ?: return
         val spec = PASSPORT[passportSel]
         working = true; status = null; ready.clear(); kept = null
-        scope.launch {
+        job = page.long {
             val fg = (com.handytools.app.tools.cutout.Cutout.inPlace(ctx, p.bitmap) as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.bitmap
             val out = withContext(Dispatchers.IO) { if (fg != null) MediaEngine.composeIdPhoto(fg, spec.w, spec.h) else MediaEngine.centreCrop(p.bitmap, spec.w, spec.h) }
             passportResult = out
@@ -390,7 +410,7 @@ fun MediaToolScreen() {
     fun printSheet() {
         val pp = passportResult ?: return
         working = true; status = null
-        scope.launch {
+        job = page.long {
             val sheet = withContext(Dispatchers.IO) { MediaEngine.printSheet(pp, copiesSel) }
             val bytes = withContext(Dispatchers.IO) { MediaEngine.jpeg(sheet, 95) }
             finishImage(bytes, "Tenzy-passport-sheet-${copiesSel}.jpg", "image/jpeg", sheet, "4×6 in · $copiesSel copies", false, "media_img", Limits.FREE_CONVERT_PER_DAY)
@@ -400,7 +420,7 @@ fun MediaToolScreen() {
     fun stripMetadata() {
         val p = photo ?: return
         working = true; status = null
-        scope.launch {
+        job = page.long {
             val bytes = withContext(Dispatchers.IO) { MediaEngine.jpeg(p.bitmap, 95) }
             finishImage(bytes, "${MediaEngine.baseName(p.name)}-clean.jpg", "image/jpeg", p.bitmap, "${p.bitmap.width}×${p.bitmap.height}", false, "media_img", Limits.FREE_CONVERT_PER_DAY)
             stripped = true
@@ -414,7 +434,7 @@ fun MediaToolScreen() {
             0, 1 -> {
                 if (p == null) { fail("Pick a photo for this one."); return }
                 working = true; status = null
-                scope.launch {
+                job = page.long {
                     val bytes = withContext(Dispatchers.IO) { MediaEngine.jpeg(p.bitmap, 92) }
                     finishImage(bytes, "${MediaEngine.baseName(p.name)}.jpg", "image/jpeg", p.bitmap, "${p.bitmap.width}×${p.bitmap.height}", false, "media_img", Limits.FREE_CONVERT_PER_DAY)
                 }
@@ -427,7 +447,7 @@ fun MediaToolScreen() {
             3 -> {
                 if (v == null) { fail("Pick a video for this one."); return }
                 working = true; status = null; ready.clear(); kept = null
-                page.long {
+                job = page.long {
                     val out = withContext(Dispatchers.IO) { MediaEngine.videoToGif(ctx, v, 320) }
                     if (out == null) { working = false; fail("Couldn't read frames from that video. Try a short MP4."); return@long }
                     working = false
@@ -440,7 +460,7 @@ fun MediaToolScreen() {
             else -> {
                 if (v == null) { fail("Pick a video for this one."); return }
                 working = true; status = null; ready.clear(); kept = null
-                page.long {
+                job = page.long {
                     val out = File(ctx.cacheDir, "Tenzy-audio-${System.currentTimeMillis()}.m4a")
                     val ok = withContext(Dispatchers.IO) { runCatching { MediaEngine.extractAudio(ctx, v, out) }.isSuccess && out.length() > 0 }
                     if (ok) {
@@ -471,11 +491,13 @@ fun MediaToolScreen() {
         Color(0xFF14B8A6), // Profile picture
         Color(0xFFEAB308), // Fix a photo
     )
-    PowerToolPage("media", tabs = TABS, selected = tab, onTab = { if (it != tab && !working) { clearResult(); stripped = false }; tab = it }, accent = tabTints.getOrNull(tab)) {
+    // The question comes first, as on the iPhone; the row of jobs only once there is an answer (or a video, which has jobs of its own).
+    val choosing = photo != null && !asked
+    PowerToolPage("media", tabs = if (asked && photo != null || video != null) TABS else emptyList(), selected = tab, compactHeader = photo != null || video != null, onTab = { if (it != tab && !working) { clearResult(); stripped = false }; tab = it }, accent = tabTints.getOrNull(tab)) {
         val shown = result ?: photo?.bitmap
         val vid = video
         if (shown != null) {
-            PhotoCanvas(shown, transparent = resultTransparent, redact = tab == 2 && result == null, guide = tab == 3 && passportResult == null, boxes = boxes)
+            PhotoCanvas(shown, transparent = resultTransparent, redact = !choosing && tab == 2 && result == null, guide = !choosing && tab == 3 && passportResult == null, boxes = boxes)
         } else if (vid != null) {
             key(vid) {
                 AndroidView(
@@ -508,7 +530,14 @@ fun MediaToolScreen() {
                 HSecondaryButton("Video", Modifier.weight(0.8f), enabled = !working) { videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
             }
         }
-        if (photo != null || vid != null) {
+        if (video == null) HSecondaryButton("Take a photo", Modifier.fillMaxWidth().padding(top = 8.dp).testTag("tool-camera"), enabled = !working) { camera() }
+        if (choosing) {
+            SectionLabel("What's it for?")
+            PHOTO_JOBS.forEach { (name, line, to) ->
+                OptionRow(null, name, line, Modifier.padding(bottom = 8.dp).testTag("media-job-$to")) { if (to != tab) { clearResult(); stripped = false }; tab = to; asked = true }
+            }
+        }
+        if (photo != null && !choosing || vid != null) {
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Stat(MediaEngine.human(photo?.bytes ?: videoBytes), "original", Modifier.weight(1f))
@@ -519,7 +548,7 @@ fun MediaToolScreen() {
 
         val hasPhoto = photo != null
         val hasVideo = vid != null
-        when (tab) {
+        if (hasPhoto && !choosing || hasVideo) when (tab) {
             0 -> {
                 SectionLabel("Target")
                 if (hasVideo) ChipRowScroll { VIDEO_TARGETS.forEachIndexed { i, t -> HChip(t.first, vidSel == i) { vidSel = i } } }
@@ -527,12 +556,9 @@ fun MediaToolScreen() {
                 val room = if (hasVideo) vidRoom else imgRoom
                 QuotaNote(room, if (hasVideo) "videos" else "photos")
                 Spacer(Modifier.height(12.dp))
-                if (working && hasVideo) {
-                    com.handytools.app.ui.ThinBar(progress = { progress ?: 0f }, modifier = Modifier.fillMaxWidth())
-                    Text("Transcoding on the phone… ${((progress ?: 0f) * 100).toInt()}%", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp, bottom = 10.dp))
-                }
+                if (working && hasVideo) Going("Shrinking…", progress) { job?.cancel(); working = false; batchRun = false; progress = null }
                 if (hasVideo && (queue.isNotEmpty() || batchRun)) {
-                    Text(if (working) "Video $batchIdx of $batchTotal" else "${queue.size + 1} videos queued — they'll be shrunk one after another with the target above.",
+                    Text(if (working) com.handytools.app.I18n.f("Video %@ of %@", batchIdx, batchTotal) else com.handytools.app.I18n.f("%@ videos queued — they'll be shrunk one after another with the target above.", queue.size + 1),
                         style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(bottom = 8.dp))
                 }
                 HPrimaryButton(if (working) "Shrinking…" else if (queue.isNotEmpty()) "Shrink ${queue.size + 1} videos" else "Shrink", enabled = (hasPhoto || hasVideo) && !working && room) { batchRun = queue.isNotEmpty(); batchIdx = 1; shrink() }
@@ -643,10 +669,7 @@ fun MediaToolScreen() {
                 val room = if (needsVideo) vidRoom else imgRoom
                 QuotaNote(room, if (needsVideo) "videos" else "photos")
                 Spacer(Modifier.height(12.dp))
-                if (working && needsVideo && progress != null) {
-                    com.handytools.app.ui.ThinBar(progress = { progress ?: 0f }, modifier = Modifier.fillMaxWidth())
-                    Spacer(Modifier.height(10.dp))
-                }
+                if (working && needsVideo) Going("Converting…", progress) { job?.cancel(); working = false; progress = null }
                 HPrimaryButton(if (working) "Converting…" else "Convert", enabled = !working && room && (if (needsVideo) hasVideo else hasPhoto)) { convert() }
                 if (needsVideo && !hasVideo && hasPhoto) NoteText(com.handytools.app.I18n.t("That one needs a video — tap Video above."))
                 if (!needsVideo && !hasPhoto && hasVideo) NoteText(com.handytools.app.I18n.t("That one needs a photo — tap Choose photo above."))
@@ -689,6 +712,14 @@ fun MediaToolScreen() {
 
 // ---------------------------------------------------------------------------------------- pieces
 
+/** How far a video job is, how long still, and a way to stop it. */
+@Composable
+private fun Going(words: String, part: Float?, onStop: () -> Unit) {
+    val began = remember { System.currentTimeMillis() }
+    com.handytools.app.ui.WorkProgress(words, ((part ?: 0f) * 100).toInt(), if ((part ?: 0f) > 0f) 100 else 0, began)
+    com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Stop"), Modifier.fillMaxWidth().testTag("media-stop")) { onStop() }
+}
+
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun ChipRowScroll(content: @Composable () -> Unit) {
@@ -703,7 +734,7 @@ private fun ChipRowScroll(content: @Composable () -> Unit) {
 
 @Composable
 private fun QuotaNote(room: Boolean, what: String) {
-    if (!room) Text("You've used today's free $what. Go Pro for unlimited.", style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))
+    if (!room) Text(com.handytools.app.I18n.t("You've used today's free goes. Go Pro for unlimited."), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))
 }
 
 @Composable

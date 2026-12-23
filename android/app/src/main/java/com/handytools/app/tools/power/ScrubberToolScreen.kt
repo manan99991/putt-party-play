@@ -112,6 +112,7 @@ fun ScrubberToolScreen() {
     var videoProgress by page.keep("videoProgress") { mutableStateOf<Float?>(null) }
     var videoStatus by page.keep("videoStatus") { mutableStateOf<String?>(null) }
     var videoOut by page.keep("videoOut") { mutableStateOf<File?>(null) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(videoOut)) }
     // Found things the person tapped to show again, by photo and place in the list ("f0" a face, "t3" some words).
     val shownAgain = page.keep("shownAgain") { mutableStateListOf<Pair<Uri, String>>() }
 
@@ -305,7 +306,7 @@ fun ScrubberToolScreen() {
             }
             Spacer(Modifier.height(HandyTokens.Space8))
             Text(
-                "Hiding ${rectsFor(shot).size} area${if (rectsFor(shot).size == 1) "" else "s"} · tap one to show it.",
+                if (rectsFor(shot).size == 1) com.handytools.app.I18n.t("Hiding 1 area. Tap it to show it.") else com.handytools.app.I18n.f("Hiding %@ areas. Tap one to show it.", rectsFor(shot).size),
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary,
             )
             Spacer(Modifier.height(HandyTokens.Space8))
@@ -375,7 +376,7 @@ fun ScrubberToolScreen() {
                     HPrimaryButton("Save", Modifier.weight(1f), icon = Icons.Outlined.Save) {
                         scope.launch {
                             val ok = withContext(Dispatchers.IO) { MediaEngine.saveToGallery(ctx, f.name, "video/mp4", MediaEngine.Kind.VIDEO, file = f) != null }
-                            videoStatus = if (ok) "Saved to your videos (Movies/Tenzy)." else "Couldn't save it. Try Share instead."
+                            if (ok) page.saved(); videoStatus = if (ok) "Saved to your videos (Movies/Tenzy)." else "Couldn't save it. Try Share instead."
                         }
                     }
                     HSecondaryButton("Share", Modifier.weight(1f)) { Share.file(ctx, f, "video/mp4") }

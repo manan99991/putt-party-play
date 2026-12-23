@@ -118,7 +118,7 @@ data class Step(val block: Block, val settings: Map<String, String> = emptyMap()
     /** What comes out when it's given [k]; null when it can't work with that. */
     fun gives(k: Kind): Kind? = if (onPages && k == Kind.PDF) Kind.PDF else if (k.feeds(block.takes)) block.gives else null
     /** What it does, with when and how often: "Shrink to size (only if it's over 2 MB)". */
-    val title: String get() = block.title + (if (each) " " + com.handytools.app.I18n.t(if (takes == Kind.PDF) "on every page" else "line by line") else "") + (only?.takeIf { !it.isBlank }?.let { " (" + it.label + ")" } ?: "")
+    val title: String get() = com.handytools.app.I18n.t(block.title) + (if (each) " " + com.handytools.app.I18n.t(if (takes == Kind.PDF) "on every page" else "line by line") else "") + (only?.takeIf { !it.isBlank }?.let { " (" + it.label + ")" } ?: "")
 }
 
 /** The short "how this works" at the top of Build your own. Same three ideas and wording as iOS. */
@@ -300,6 +300,7 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
         val t = com.handytools.app.I18n::t
         return when {
             collage -> t("All of them in one picture"); gif -> t("One moving picture"); versus -> t("One picture that wipes from before to after"); onePage -> t("Both on one page")
+            id == "where-i-am" -> t("Your place as a map link, in a message")
             steps.isEmpty() -> t("One after another, with their own sound")
             combine && steps.first().block == Block.PDF_PAGES -> t("All in one PDF, in this order"); combine && steps.last().block == Block.PHOTO_PDF -> t("Each photo a page, in this order")
             else -> steps.joinToString("  ›  ") { t(it.title) }

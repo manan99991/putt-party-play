@@ -447,7 +447,7 @@ private fun VaultRow(item: VaultStore.Item, thumb: Bitmap?, revealed: Boolean, n
                         DropdownMenuItem(text = { Text(I18n.t("Export")) }, onClick = { menu = false; onExport() })
                         if (item.expires != null) DropdownMenuItem(text = { Text(I18n.t("No expiry reminders")) }, onClick = { menu = false; onExpiry() })
                         else if (item.kind == VaultStore.Kind.PHOTO) DropdownMenuItem(text = { Text(I18n.t("Read the expiry date")) }, onClick = { menu = false; onExpiry() })
-                        DropdownMenuItem(text = { Text(I18n.t(if (VaultLogic.travel(item.title, item.travel)) "Take out of the travel pack" else "Add to the travel pack")) }, onClick = { menu = false; onTravel() })
+                        DropdownMenuItem(text = { Text(I18n.t(if (VaultLogic.travel(item.title, item.travel)) com.handytools.app.I18n.t("Take out of the travel pack") else com.handytools.app.I18n.t("Add to the travel pack"))) }, onClick = { menu = false; onTravel() })
                     }
                     if (item.kind == VaultStore.Kind.NOTE || item.kind == VaultStore.Kind.SECRET) DropdownMenuItem(text = { Text(I18n.t("Change")) }, onClick = { menu = false; onEdit() })
                     DropdownMenuItem(text = { Text(I18n.t("Delete")) }, onClick = { menu = false; onDelete() })

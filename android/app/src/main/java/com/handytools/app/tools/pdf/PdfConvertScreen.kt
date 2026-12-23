@@ -37,6 +37,7 @@ import com.handytools.app.ui.PowerToolPage
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.text.PDFTextStripper
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
@@ -101,22 +102,33 @@ object PdfConvert {
 @Composable
 fun PdfConvertScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var src by remember { mutableStateOf<File?>(null) }
-    var name by remember { mutableStateOf("Document") }
-    var progress by remember { mutableStateOf<String?>(null) }
-    var text by remember { mutableStateOf<String?>(null) }
-    var images by remember { mutableStateOf<List<File>>(emptyList()) }
-    var all by remember { mutableStateOf(true) }
-    var from by remember { mutableStateOf(1) }
-    var to by remember { mutableStateOf(1) }
-    var width by remember { mutableStateOf(1600) }
-    var png by remember { mutableStateOf(false) }
-    var tableNote by remember { mutableStateOf<String?>(null) }
-    var tableRows by remember { mutableStateOf<List<List<String>>>(emptyList()) }
+    // The work and what comes of it belong to the page, not the screen: closed or not, it goes on and its result waits here.
+    val page = com.handytools.app.tools.rememberKeptPage("pdfconvert")
+    val scope = page.scope
+    var src by page.keep("src") { mutableStateOf<File?>(null) }
+    var name by page.keep("name") { mutableStateOf("Document") }
+    var progress by page.keep("progress") { mutableStateOf<String?>(null) }
+    var text by page.keep("text") { mutableStateOf<String?>(null) }
+    var images by page.keep("images") { mutableStateOf<List<File>>(emptyList()) }
+    var all by page.keep("all") { mutableStateOf(true) }
+    var from by page.keep("from") { mutableStateOf(1) }
+    var to by page.keep("to") { mutableStateOf(1) }
+    var width by page.keep("width") { mutableStateOf(1600) }
+    var png by page.keep("png") { mutableStateOf(false) }
+    var tableNote by page.keep("tableNote") { mutableStateOf<String?>(null) }
+    var tableRows by page.keep("tableRows") { mutableStateOf<List<List<String>>>(emptyList()) }
 
-    var count by remember { mutableStateOf(0) }
+    var count by page.keep("count") { mutableStateOf(0) }
     androidx.compose.runtime.LaunchedEffect(src) { count = src?.let { withContext(Dispatchers.IO) { PdfCore.pageCount(it) } } ?: 0 }
+    var job by page.keep("job") { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var done by page.keep("done") { mutableStateOf(0) }
+    var outOf by page.keep("outOf") { mutableStateOf(0) }
+    var started by page.keep("started") { mutableStateOf(0L) }
+    page.hold {
+        if (images.isNotEmpty()) com.handytools.app.tools.KeptPage.Made(images) else text?.takeIf { it.isNotBlank() }?.let { com.handytools.app.tools.KeptPage.Made(emptyList(), it) }
+    }
+    fun begin(words: String) { progress = words; done = 0; outOf = 0; started = System.currentTimeMillis() }
+    fun stop() { job?.cancel(); job = null; progress = null; tableNote = null }
     fun fresh() { images = emptyList(); text = null; src = null; tableRows = emptyList(); tableNote = null; all = true; from = 1; to = 1 }
 
     PowerToolPage("pdfconvert", compactHeader = src != null) {
@@ -141,7 +153,7 @@ fun PdfConvertScreen() {
                 Spacer(Modifier.size(8.dp))
                 HSecondaryButton("Tables as a spreadsheet (Excel)", modifier = Modifier.testTag("convert-tables")) {
                     tableNote = I18n.t("Reading the tables…")
-                    scope.launch {
+                    job = page.long {
                         val only = PdfConvert.pages(count, all, from, to)
                         val rows = withContext(Dispatchers.IO) { PdfConvert.tables(s, only) { i, n -> tableNote = I18n.t("Reading the tables…") + " $i / $n" } }
                         tableRows = rows
@@ -193,22 +205,26 @@ fun PdfConvertScreen() {
                     Text(I18n.t("PNG (lossless, larger)"), Modifier.weight(1f), color = MaterialTheme.colorScheme.onBackground)
                     androidx.compose.material3.Switch(png, { png = it })
                 }
-                progress?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Handy.palette.textSecondary) }
+                progress?.let {
+                    com.handytools.app.ui.WorkProgress(it, done, outOf, started)
+                    com.handytools.app.ui.HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("convert-stop")) { stop() }
+                }
                 HPrimaryButton("Turn into photos", enabled = progress == null, modifier = Modifier.testTag("pdf-to-images")) {
-                    scope.launch {
+                    begin("Making the photos…")
+                    job = page.long {
                         val only = PdfConvert.pages(count, all, from, to)
-                        images = withContext(Dispatchers.IO) { PdfConvert.images(ctx, s, name, only, width, png) { i, n -> progress = I18n.t("Page") + " $i / $n" } }
+                        images = withContext(Dispatchers.IO) { PdfConvert.images(ctx, s, name, only, width, png) { i, n -> ensureActive(); done = i - 1; outOf = n } }
                         progress = null
                     }
                 }
                 HSecondaryButton("Turn into text", enabled = progress == null, modifier = Modifier.testTag("pdf-to-text")) {
-                    progress = I18n.t("Reading…")
-                    scope.launch {
-                        text = withContext(Dispatchers.IO) { PdfConvert.text(ctx, s, PdfConvert.pages(count, all, from, to)) { i, n -> progress = I18n.t("Reading page") + " $i / $n" } }
+                    begin("Reading…")
+                    job = page.long {
+                        text = withContext(Dispatchers.IO) { PdfConvert.text(ctx, s, PdfConvert.pages(count, all, from, to)) { i, n -> ensureActive(); done = i - 1; outOf = n } }
                         progress = null
                     }
                 }
-                com.handytools.app.ui.HTextButton(I18n.t("Choose a different PDF"), Modifier.fillMaxWidth()) { fresh() }
+                com.handytools.app.ui.HTextButton(I18n.t("Choose a different PDF"), Modifier.fillMaxWidth()) { stop(); fresh() }
             }
         }
     }

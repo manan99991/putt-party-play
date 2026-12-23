@@ -182,13 +182,16 @@ fun MorningSummaryScreen(onOpen: (String) -> Unit = {}) {
                 if (v && !Permissions.canPostNotifications(ctx) && Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS)
             })
         }
-        if (on) {
+        // The time and the test are there before it's switched on: see what you get first.
+        run {
             Text(I18n.t("Every morning at") + " " + TimeOfDay(hour, minute).label(is24), color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.clickable {
                     TimePickerDialog(ctx, { _, h, m -> hour = h; minute = m; prefs.edit().putInt("hour", h).putInt("minute", m).apply(); MorningSummary.arm(ctx) }, hour, minute, is24).show()
                 }.padding(vertical = 10.dp))
             HSecondaryButton("Test run", modifier = Modifier.testTag("brief-test")) {
-                MorningSummary.post(ctx, test = true); note = I18n.t("Test sent — check your notifications. That's what each morning looks like.")
+                if (!Permissions.canPostNotifications(ctx)) { if (Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS) else note = I18n.t("Notifications are off for Tenzy, so the summary can't arrive. Turn them on in Settings › Apps › Tenzy.") }
+                else { MorningSummary.post(ctx, test = true) }
+                if (Permissions.canPostNotifications(ctx)) note = I18n.t("Test sent — check your notifications. That's what each morning looks like.")
             }
         }
         note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary) }

@@ -50,7 +50,7 @@ fun TextToolsScreen() {
             modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp)
         )
         Spacer(Modifier.size(8.dp))
-        Text("$words words · $chars characters · $lines lines", color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+        Text(com.handytools.app.I18n.f("%@ words · %@ characters · %@ lines", words, chars, lines), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.size(12.dp))
 
         com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

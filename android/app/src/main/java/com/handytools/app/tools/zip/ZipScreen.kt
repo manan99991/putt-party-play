@@ -172,7 +172,7 @@ fun ZipScreen() {
             items.forEachIndexed { i, it ->
                 HCard(Modifier.fillMaxWidth().testTag("zip-item")) {
                     Row(Modifier.padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(if (Zipper.isPhoto(it.name)) "🖼" else "📄", fontSize = 18.sp)
+                        Text(if (Zipper.isPhoto(it.name)) "🖼" else if (it.name.substringAfterLast('.', "").lowercase() in setOf("mp4", "mov", "m4v", "mkv", "webm", "3gp", "avi")) "🎬" else "📄", fontSize = 18.sp)
                         Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
                             OutlinedTextField(it.name, { v -> items[i] = it.copy(name = v) }, Modifier.fillMaxWidth(), singleLine = true, textStyle = MaterialTheme.typography.bodyMedium)
                             Text(Zipper.size(it.bytes), fontSize = 11.sp, color = Handy.palette.textSecondary)

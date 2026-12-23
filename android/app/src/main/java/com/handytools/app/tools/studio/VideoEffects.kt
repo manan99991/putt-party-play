@@ -106,7 +106,7 @@ object VideoEffects {
     val vibes = listOf(
         Vibe("cinematic", "Cinematic", "🎬", Recipe(look = "cinema", light = "vignette", motion = "zoom", texture = "bars")),
         Vibe("golden", "Golden hour", "🌅", Recipe(look = "golden", light = "leak", motion = "drift", texture = "grain")),
-        Vibe("party", "Party", "🪩", Recipe(look = "neon", light = "flare", motion = "pulse", sparkle = "confetti")),
+        Vibe("party", "Party", "🎉", Recipe(look = "neon", light = "flare", motion = "pulse", sparkle = "confetti")),
         Vibe("dreamy", "Dreamy", "☁️", Recipe(look = "dream", light = "glow", motion = "zoom", sparkle = "sparkles")),
         Vibe("love", "Love", "💖", Recipe(look = "dream", light = "leak", motion = "drift", sparkle = "hearts")),
         Vibe("retro", "Retro VHS", "📼", Recipe(look = "retro", motion = "shake", texture = "vhs")),

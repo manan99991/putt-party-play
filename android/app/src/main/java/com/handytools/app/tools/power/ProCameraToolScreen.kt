@@ -348,6 +348,23 @@ fun ProCameraToolScreen() {
         }
     }
 
+    // Red on what is sharp, stripes on what is too bright, drawn over the picture a few times a second (the iPhone's Peaking and Zebras).
+    var peaking by remember { mutableStateOf(false) }
+    var zebras by remember { mutableStateOf(false) }
+    var marks by remember { mutableStateOf<Bitmap?>(null) }
+    LaunchedEffect(peaking, zebras, tab, panel, wantsCamera) {
+        marks = null
+        while (wantsCamera && tab == 0 && panel == 1 && (peaking || zebras)) {
+            val b = runCatching { previewView.bitmap }.getOrNull()
+            if (b != null) marks = withContext(Dispatchers.Default) {
+                val w = 270; val h = maxOf(2, w * b.height / b.width); val small = Bitmap.createScaledBitmap(b, w, h, true)
+                val px = IntArray(w * h).also { small.getPixels(it, 0, w, 0, 0, w, h) }
+                Bitmap.createBitmap(ProMarks.of(px, w, h, peaking, zebras), w, h, Bitmap.Config.ARGB_8888)
+            }
+            delay(150)
+        }
+    }
+
     fun takePhoto(onSaved: (File) -> Unit) {
         busy = true
         val f = File(File(ctx.cacheDir, "procam").apply { mkdirs() }, "Tenzy-${System.currentTimeMillis()}.jpg")
@@ -447,6 +464,7 @@ fun ProCameraToolScreen() {
         // ---------------- The viewfinder
         Box(Modifier.fillMaxWidth().aspectRatio(3f / 4f).clip(RoundedCornerShape(16.dp)).background(Color.Black)) {
             AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())
+            marks?.let { androidx.compose.foundation.Image(it.asImageBitmap(), null, Modifier.fillMaxSize().testTag("procam-marks"), contentScale = androidx.compose.ui.layout.ContentScale.FillBounds) }
             if (tab == 0 && scene.showsLevel && panel != 2) {
                 val level = abs(tiltShown) < 1.5f
                 Box(Modifier.align(Alignment.Center).width(180.dp).height(2.dp).rotate(-tiltShown).background(if (level) Color.Green else Color.Yellow))
@@ -481,6 +499,12 @@ fun ProCameraToolScreen() {
                 }
                 if (panel == 1) {
                     val c = caps
+                    ChipRow {
+                        HChip("Show what's sharp", peaking) { peaking = !peaking }
+                        HChip("Show what's too bright", zebras) { zebras = !zebras }
+                    }
+                    if (peaking || zebras) Text(listOfNotNull(if (peaking) t("Red edges are sharp.") else null, if (zebras) t("Pink stripes are too bright: they'll come out plain white.") else null).joinToString(" "),
+                        fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(vertical = 4.dp))
                     if (c.iso != null && c.exposure != null) {
                         Text("ISO ${ProCam.iso(c.iso, isoFrac)}", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = HandyColors.Accent)
                         com.handytools.app.ui.HSlider(isoFrac, { isoFrac = it }, Modifier.fillMaxWidth())

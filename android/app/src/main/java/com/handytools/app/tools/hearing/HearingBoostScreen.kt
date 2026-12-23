@@ -96,7 +96,7 @@ fun HearingBoostScreen() {
                 contentAlignment = Alignment.BottomCenter
             ) {
                 Box(Modifier.fillMaxWidth().fillMaxHeight(fill).clip(RoundedCornerShape(18.dp)).background(HandyColors.Accent.copy(alpha = 0.6f)))
-                Text(if (running) "Listening" else "Paused", color = Handy.palette.textSecondary, modifier = Modifier.padding(12.dp))
+                Text(if (running) com.handytools.app.I18n.t("Listening") else com.handytools.app.I18n.t("Paused"), color = Handy.palette.textSecondary, modifier = Modifier.padding(12.dp))
             }
 
             Spacer(Modifier.size(20.dp))

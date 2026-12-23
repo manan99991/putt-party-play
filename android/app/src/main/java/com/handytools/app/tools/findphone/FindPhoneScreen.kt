@@ -133,7 +133,7 @@ fun FindPhoneScreen() {
                 if (mode == FindPhoneService.Mode.RINGING) {
                     val thief = FindPhoneService.isThief(reason)
                     Text(if (thief) "🚨" else "📣", fontSize = 52.sp)
-                    Text(t(if (thief) (if (reason == "moved") "Someone picked up your phone." else "Someone unplugged your phone.") else "Here I am!"),
+                    Text(t(if (thief) (if (reason == "moved") com.handytools.app.I18n.t("Someone picked up your phone.") else com.handytools.app.I18n.t("Someone unplugged your phone.")) else com.handytools.app.I18n.t("Here I am!")),
                         style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                     HPrimaryButton(if (thief) "Stop alarm" else "Found it") { found() }
                 } else {

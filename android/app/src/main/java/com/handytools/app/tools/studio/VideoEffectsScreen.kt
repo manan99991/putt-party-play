@@ -65,6 +65,7 @@ fun VideoEffectsScreen() {
     var saved by page.keep("saved") { mutableStateOf<File?>(null) }
     var tall by page.keep("tall") { mutableStateOf<File?>(null) }
     var keptAt by page.keep("keptAt") { mutableStateOf<Uri?>(null) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(saved.takeIf { keptAt == null }, tall)) }
     var working by page.keep("working") { mutableStateOf<Job?>(null) }
     var progress by page.keep("progress") { mutableStateOf(0.0) }
     var error by page.keep("error") { mutableStateOf<String?>(null) }

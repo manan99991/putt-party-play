@@ -204,7 +204,7 @@ private fun tabIcon(id: String): ImageVector = when (id) {
 
 /** Icons for routes that aren't in the tool catalog (they open their own screens). */
 /** The 3D art for a tool, shared with the iPhone (ToolArt), when it has one. */
-private val ART = HealthTools.art + mapOf(
+internal val ART = HealthTools.art + mapOf(
     "videofx" to "celebrate", "funny" to "funny", "beatreel" to "beatreel", "trailer" to "trailer", "animate" to "animate", "gifmaker" to "video",
     "post" to "post", "findphone" to "findphone", "cleanup" to "cleaner", "safety" to "shield", "fixit" to "fixit", "collage" to "collage",
     "meme" to "meme", "comicstrip" to "comicstrip", "faceemoji" to "faceemoji", "media" to "studio", "scrubber" to "scrub", "stitch" to "stitch",
@@ -221,7 +221,7 @@ private val ART = HealthTools.art + mapOf(
 )
 
 @Composable
-private fun artRes(key: String?): Int {
+internal fun artRes(key: String?): Int {
     val ctx = LocalContext.current
     return remember(key) { if (key == null) 0 else ctx.resources.getIdentifier("art_" + key.replace('-', '_'), "drawable", ctx.packageName) }
 }

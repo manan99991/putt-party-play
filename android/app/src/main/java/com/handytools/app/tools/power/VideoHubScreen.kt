@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
@@ -52,7 +51,6 @@ import com.handytools.app.ui.Handy
 import com.handytools.app.ui.HandyHaptics
 import com.handytools.app.ui.PowerToolPage
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -64,7 +62,7 @@ import java.io.File
  * never costs a free run and never dead-ends — it says what it could do and keeps the clip.
  */
 private enum class VMode(val title: String) {
-    SHRINK("Shrink"), TRIM("Trim"), CONVERT("To MP4"), MUTE("Mute"), AUDIO("Audio only"), GIF("GIF"), SOCIAL("For social")
+    SHRINK("Shrink"), TRIM("Trim"), CONVERT("To MP4"), MUTE("Mute"), AUDIO("Audio only"), GIF("GIF"), SOCIAL("For social"), SPEED("Speed")
 }
 
 private data class VResult(val file: File, val mime: String, val kind: MediaEngine.Kind, val gif: Bitmap? = null, val note: String? = null)
@@ -81,6 +79,7 @@ private val SOCIAL_FORMATS = listOf(
 @Composable
 fun VideoHubScreen(initialUri: Uri? = null) {
     val ctx = LocalContext.current
+    val openTool = com.handytools.app.LocalOpenTool.current
     // Kept by the app, so a job carries on when this page is closed.
     val page = com.handytools.app.tools.rememberKeptPage("video")
     val scope = page.scope
@@ -92,13 +91,20 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     var dims by page.keep("dims") { mutableStateOf<String?>(null) }
     var mode by page.keep("mode") { mutableStateOf(VMode.SHRINK) }
     var working by page.keep("working") { mutableStateOf(false) }
-    var elapsed by remember { mutableStateOf(0) }
+    var part by page.keep("part") { mutableStateOf(0f) }
+    var job by page.keep("job") { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var own by page.keep("own") { mutableStateOf("") }                    // a limit typed by hand, in MB
+    var gifFrom by page.keep("gifFrom") { mutableStateOf(0f) }
+    var gifSpeed by page.keep("gifSpeed") { mutableStateOf(1f) }
+    var rate by page.keep("rate") { mutableStateOf(2.0) }
+    val limit = com.handytools.app.tools.Amount.parse(own)?.takeIf { it > 0.0 }?.let { (it * 1_048_576).toLong() } ?: (SIZE_PRESETS[page.keep("sizeIdx") { mutableStateOf(1) }.value].first * 1_048_576L)
     var began by page.keep("began") { mutableStateOf(0L) }
     var strip by page.keep("strip") { mutableStateOf<List<Bitmap>>(emptyList()) }
     var finding by page.keep("finding") { mutableStateOf(false) }
     var kept by page.keep("kept") { mutableStateOf<String?>(null) }
     var status by page.keep("status") { mutableStateOf<String?>(null) }
     var result by page.keep("result") { mutableStateOf<VResult?>(null) }
+    page.hold { result?.takeIf { kept?.startsWith("Saved") != true }?.let { com.handytools.app.tools.KeptPage.Made(listOf(it.file)) } }
 
     // mode options
     var sizeIdx by page.keep("sizeIdx") { mutableStateOf(1) }                 // 25 MB
@@ -117,7 +123,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             val t = withContext(Dispatchers.IO) { MediaEngine.videoFrame(ctx, uri) }
             durationMs = d; sourceBytes = MediaEngine.sizeOf(ctx, uri); dims = withContext(Dispatchers.IO) { MediaEngine.videoDims(ctx, uri) }
             thumb = t; trimStart = 0f; trimEnd = (d / 1000f)
-            gifSecs = minOf(3f, maxOf(0.5f, d / 1000f))
+            gifSecs = minOf(3f, maxOf(0.5f, d / 1000f)); gifFrom = 0f
             strip = BestPart.strip(ctx, uri)
         }
     }
@@ -128,32 +134,33 @@ fun VideoHubScreen(initialUri: Uri? = null) {
         if (uri != null) load(uri)
     }
 
-    // A running elapsed timer so the user always sees it working (export has no measurable % here).
-    LaunchedEffect(working) { while (working) { elapsed = ((System.currentTimeMillis() - began) / 1000).toInt(); delay(1000) } }
 
     val hasRoom = Usage.hasRoom(ctx, "video", Limits.FREE_VIDEO_PER_DAY)
+
+    val record = com.handytools.app.ui.rememberCamera(video = true) { load(it) }
 
     fun run() {
         val v = source ?: return
         if (!hasRoom) return
-        working = true; status = null; result = null; kept = null; began = System.currentTimeMillis()
-        page.long {
-            val m = mode
+        working = true; part = 0f; status = null; result = null; kept = null; began = System.currentTimeMillis()
+        val under = limit
+        job = page.long {
+            val m = mode; val tell: (Float) -> Unit = { part = it }
             val r: VResult? = withContext(Dispatchers.IO) {
                 when (m) {
-                    VMode.SHRINK -> VideoSteps.shrink(ctx, v, SIZE_PRESETS[sizeIdx].first)?.let {
-                        val fits = it.length() <= SIZE_PRESETS[sizeIdx].first.toLong() * 1_048_576L
-                        VResult(it, "video/mp4", MediaEngine.Kind.VIDEO, note = if (fits) null else "Smallest we could make it on this phone.")
+                    VMode.SHRINK -> VideoMake.shrink(ctx, v, under, tell)?.let {
+                        VResult(it, "video/mp4", MediaEngine.Kind.VIDEO, note = if (it.length() <= under) null else "Smallest we could make it on this phone.")
                     }
-                    VMode.TRIM -> VideoSteps.trim(ctx, v, (trimStart * 1000).toLong(), (trimEnd * 1000).toLong())?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
-                    VMode.CONVERT -> VideoSteps.toMp4(ctx, v)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
-                    VMode.MUTE -> VideoSteps.mute(ctx, v)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
+                    VMode.TRIM -> VideoMake.trim(ctx, v, (trimStart * 1000).toLong(), (trimEnd * 1000).toLong(), tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
+                    VMode.CONVERT -> VideoMake.mp4(ctx, v, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
+                    VMode.MUTE -> VideoMake.mute(ctx, v, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
+                    VMode.SPEED -> VideoMake.speed(ctx, v, rate, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
                     VMode.AUDIO -> VideoSteps.audio(ctx, v)?.let {
                         val out = File(ctx.cacheDir, "Tenzy-audio-${System.currentTimeMillis()}.m4a"); out.writeBytes(it)
                         VResult(out, "audio/mp4", MediaEngine.Kind.AUDIO)
                     }
-                    VMode.GIF -> MediaEngine.videoToGif(ctx, v, gifWidths[gifWidthIdx].first, maxSpanMs = (gifSecs * 1000).toLong())?.let { (f, b) -> VResult(f, "image/gif", MediaEngine.Kind.IMAGE, gif = b) }
-                    VMode.SOCIAL -> { val fmt = SOCIAL_FORMATS[socialIdx].first; VideoSteps.reframe(ctx, v, fmt.first, fmt.second, !socialFill)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) } }
+                    VMode.GIF -> MediaEngine.videoToGif(ctx, v, gifWidths[gifWidthIdx].first, maxSpanMs = (gifSecs * 1000).toLong(), speed = gifSpeed.toDouble(), fromMs = (gifFrom * 1000).toLong())?.let { (f, b) -> VResult(f, "image/gif", MediaEngine.Kind.IMAGE, gif = b) }
+                    VMode.SOCIAL -> { val fmt = SOCIAL_FORMATS[socialIdx].first; VideoMake.reframe(ctx, v, fmt.first, fmt.second, !socialFill, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) } }
                 }
             }
             working = false
@@ -194,6 +201,10 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             HPrimaryButton(I18n.t("Choose a video"), Modifier.fillMaxWidth().testTag("video-pick")) {
                 picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
             }
+            Spacer(Modifier.size(8.dp))
+            HSecondaryButton(I18n.t("Record"), Modifier.fillMaxWidth().testTag("tool-record")) { record() }
+            // Photos played as a GIF have a page of their own, with speed and order.
+            openTool?.let { go -> HSecondaryButton(I18n.t("Make a GIF from photos"), Modifier.fillMaxWidth().padding(top = 8.dp).testTag("video-photo-gif")) { com.handytools.app.tools.builder.ToolReminders.pending = "photos-gif"; go("builder") } }
             (kept ?: status)?.let { Spacer(Modifier.size(10.dp)); Text(I18n.t(it), color = Handy.palette.textSecondary, fontSize = 13.sp) }
             return@PowerToolPage
         }
@@ -221,8 +232,10 @@ fun VideoHubScreen(initialUri: Uri? = null) {
                 Text(I18n.t("Must be under"), color = Handy.palette.textSecondary, fontSize = 13.sp)
                 Spacer(Modifier.size(6.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SIZE_PRESETS.forEachIndexed { i, (_, lbl) -> HChip(lbl, i == sizeIdx) { sizeIdx = i } }
+                    SIZE_PRESETS.forEachIndexed { i, (_, lbl) -> HChip(lbl, i == sizeIdx && own.isBlank()) { sizeIdx = i; own = "" } }
                 }
+                androidx.compose.material3.OutlinedTextField(own, { own = it.take(8) }, Modifier.fillMaxWidth().padding(top = 6.dp).testTag("video-own-limit"), singleLine = true,
+                    label = { Text(I18n.t("Your own limit, in MB")) }, keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal))
             }
             VMode.TRIM -> {
                 Text("${I18n.t("Keep")} ${clock(((trimEnd - trimStart) * 1000).toLong())}  (${timed(trimStart)} – ${timed(trimEnd)})", fontSize = 13.sp)
@@ -257,11 +270,22 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             VMode.MUTE -> note(I18n.t("Keeps the picture, removes every sound track. Handy before posting something recorded in a loud room."))
             VMode.AUDIO -> note(I18n.t("Saves just the sound as an M4A you can send, transcribe or set as a ringtone source."))
             VMode.GIF -> {
-                Text("${I18n.t("First")} ${"%.0f".format(gifSecs)} s · ${gifWidths[gifWidthIdx].second}", fontSize = 13.sp)
+                Text("${I18n.t("Length")} ${"%.1f".format(gifSecs)} s · ${gifWidths[gifWidthIdx].second}", fontSize = 13.sp)
+                if (durationMs > 1500) {
+                    Text("${I18n.t("From")} ${timed(gifFrom)}", fontSize = 13.sp)
+                    com.handytools.app.ui.HSlider(value = gifFrom, onValueChange = { gifFrom = it }, valueRange = 0f..maxOf(0.5f, durationMs / 1000f - 0.5f), modifier = Modifier.testTag("video-gif-from"))
+                }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0.5f, 1f, 2f, 3f).forEach { x -> HChip(times(x.toDouble()), gifSpeed == x) { gifSpeed = x } } }
                 com.handytools.app.ui.HSlider(value = gifSecs, onValueChange = { gifSecs = it }, valueRange = 0.5f..minOf(8f, maxOf(1f, durationMs / 1000f)), modifier = Modifier.testTag("video-gif-secs"))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     gifWidths.forEachIndexed { i, (_, lbl) -> HChip(lbl, i == gifWidthIdx) { gifWidthIdx = i } }
                 }
+            }
+            VMode.SPEED -> {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(0.25, 0.5, 0.75, 1.5, 2.0, 4.0).forEach { x -> HChip(times(x), rate == x) { rate = x } }
+                }
+                note("It plays without sound at another speed.")
             }
             VMode.SOCIAL -> {
                 Text(I18n.t("Where will you post it?"), color = Handy.palette.textSecondary, fontSize = 13.sp)
@@ -279,11 +303,13 @@ fun VideoHubScreen(initialUri: Uri? = null) {
 
         Spacer(Modifier.size(16.dp))
         if (working) {
-            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-            Spacer(Modifier.size(6.dp))
-            Text("${I18n.t("Working…")} ${elapsed}s · ${I18n.t("you can leave, it keeps going")}", color = Handy.palette.textSecondary, fontSize = 12.sp, modifier = Modifier.testTag("video-progress"))
+            Column(Modifier.testTag("video-progress").comeIntoView(began, 120)) {
+                com.handytools.app.ui.WorkProgress("Working…", (part * 100).toInt(), if (part > 0f) 100 else 0, began)
+                Text(I18n.t("you can leave, it keeps going").replaceFirstChar { it.uppercase() }, color = Handy.palette.textSecondary, fontSize = 12.sp)
+                com.handytools.app.ui.HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("video-stop")) { job?.cancel(); job = null; working = false }
+            }
         } else {
-            HPrimaryButton(I18n.t(actionLabel(mode, SIZE_PRESETS[sizeIdx].second)), Modifier.fillMaxWidth().testTag("video-run"), enabled = hasRoom && canRun(mode, trimStart, trimEnd, durationMs)) { run() }
+            HPrimaryButton(I18n.t(actionLabel(mode, if (own.isBlank()) SIZE_PRESETS[sizeIdx].second else "${limit / 1_048_576.0}".take(5).trimEnd('0', '.') + " MB")), Modifier.fillMaxWidth().testTag("video-run"), enabled = hasRoom && canRun(mode, trimStart, trimEnd, durationMs)) { run() }
             Spacer(Modifier.size(8.dp))
             HSecondaryButton(I18n.t("Choose a different video")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
         }
@@ -310,6 +336,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
                     askLibrary.launch(if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_VIDEO else android.Manifest.permission.READ_EXTERNAL_STORAGE)
                 }
             }
+            if (r.kind == MediaEngine.Kind.VIDEO) com.handytools.app.ui.HTextButton(I18n.t("Use this as the source (e.g. trim, then shrink)"), Modifier.fillMaxWidth().testTag("video-again")) { load(Uri.fromFile(r.file)) }
             kept?.let { Spacer(Modifier.size(8.dp)); Text(I18n.t(it), color = Handy.palette.textSecondary, fontSize = 13.sp) }
         }
         Spacer(Modifier.size(14.dp))
@@ -318,6 +345,9 @@ fun VideoHubScreen(initialUri: Uri? = null) {
 }
 
 @Composable private fun note(s: String) = Text(com.handytools.app.I18n.t(s), color = Handy.palette.textSecondary, fontSize = 12.sp)
+
+/** "2×", "0.5×". */
+private fun times(x: Double) = (if (x % 1.0 == 0.0) "${x.toInt()}" else "$x") + "×"
 
 private fun canRun(mode: VMode, start: Float, end: Float, durMs: Long): Boolean = when (mode) {
     VMode.TRIM -> end - start >= 0.5f && (start > 0.05f || end < durMs / 1000f - 0.05f)
@@ -332,6 +362,7 @@ private fun actionLabel(mode: VMode, sizeLbl: String): String = when (mode) {
     VMode.AUDIO -> "Save the audio"
     VMode.GIF -> "Make a GIF"
     VMode.SOCIAL -> "Reshape it"
+    VMode.SPEED -> "Change the speed"
 }
 
 private fun failText(mode: VMode): String = when (mode) {
@@ -342,6 +373,7 @@ private fun failText(mode: VMode): String = when (mode) {
     VMode.AUDIO -> "This clip has no sound to save."
     VMode.GIF -> "Couldn't read frames from this video. Try a shorter part."
     VMode.SOCIAL -> "Couldn't reshape this clip. It may be protected or damaged."
+    VMode.SPEED -> "Couldn't change the speed of this clip."
 }
 
 private fun clock(ms: Long): String { val t = (ms / 1000).toInt(); return if (t >= 3600) "%d:%02d:%02d".format(t / 3600, t / 60 % 60, t % 60) else "%d:%02d".format(t / 60, t % 60) }

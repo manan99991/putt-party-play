@@ -348,20 +348,20 @@ internal object MediaEngine {
     }
 
     /** First ~4 s of the clip sampled into a looping GIF (same recipe as GIF Maker). Returns file + first frame. */
-    fun videoToGif(ctx: Context, uri: Uri, targetW: Int, maxSpanMs: Long = 4000L, frames: Int = 20, speed: Double = 1.0): Pair<File, Bitmap>? {
+    fun videoToGif(ctx: Context, uri: Uri, targetW: Int, maxSpanMs: Long = 4000L, frames: Int = 20, speed: Double = 1.0, fromMs: Long = 0L): Pair<File, Bitmap>? {
         val mmr = MediaMetadataRetriever()
         try {
             mmr.setDataSource(ctx, uri)
             val durMs = mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
             if (durMs <= 0L) return null
-            val spanMs = minOf(durMs, maxSpanMs)
+            val from = fromMs.coerceIn(0L, maxOf(0L, durMs - 300L)); val spanMs = minOf(durMs - from, maxSpanMs)
             val count = frames
             val stepMs = (spanMs / count).coerceAtLeast(60L)
             val frames = ArrayList<Bitmap>()
             var t = 0L
             var tw = 0; var th = 0
             while (t < spanMs && frames.size < count) {
-                val raw = mmr.getFrameAtTime(t * 1000, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
+                val raw = mmr.getFrameAtTime((from + t) * 1000, MediaMetadataRetriever.OPTION_CLOSEST)
                 if (raw != null) {
                     if (tw == 0) {
                         tw = (targetW / 2) * 2

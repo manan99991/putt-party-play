@@ -83,9 +83,12 @@ import java.util.concurrent.Executors
  * records off an NFC tag when the phone has NFC. CREATE builds a QR for text, a link, Wi-Fi, a phone
  * number, an email or a contact, then saves or shares it. All on-device.
  */
+/** A network handed over from Share & Connect: its code is ready to make. Read once. */
+internal object CodesStart { var ssid: String? = null }
+
 @Composable
 fun CodesToolScreen() {
-    var tab by remember { mutableIntStateOf(0) }
+    var tab by remember { mutableIntStateOf(if (CodesStart.ssid != null) 1 else 0) }
     PowerToolPage("codes", tabs = listOf("Scan", "Create"), selected = tab, onTab = { tab = it }) {
         if (tab == 0) ScanTab() else CreateTab()
     }
@@ -307,10 +310,11 @@ private enum class MakeType(val label: String) { TEXT("Text"), URL("Link"), WIFI
 @Composable
 private fun CreateTab() {
     val ctx = LocalContext.current
-    var type by remember { mutableStateOf(MakeType.TEXT) }
+    val given = remember { CodesStart.ssid.also { CodesStart.ssid = null } }
+    var type by remember { mutableStateOf(if (given != null) MakeType.WIFI else MakeType.TEXT) }
 
     // One field set, reused across types.
-    var a by remember { mutableStateOf("") } // text / url / ssid / phone / email / name
+    var a by remember { mutableStateOf(given.orEmpty()) } // text / url / ssid / phone / email / name
     var b by remember { mutableStateOf("") } // wifi password / email subject / contact phone
     var c by remember { mutableStateOf("") } // email body / contact email
     var secWpa by remember { mutableStateOf(true) }

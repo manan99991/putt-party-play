@@ -1,0 +1,10 @@
+<resources>
+    <!-- Android 12 and later draw their own first picture: Tenzy's ground and mark, never plain black. -->
+    <style name="Theme.HandyTools" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@drawable/launch_brand</item>
+        <item name="android:windowSplashScreenBackground">#070620</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/tenzy_mark</item>
+    </style>
+</resources>
