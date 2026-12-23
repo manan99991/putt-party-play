@@ -12,28 +12,15 @@ import kotlin.math.sin
  * when the photo is a little crooked.
  */
 object ReceiptRows {
-    data class Bit(val text: String, val x: Float, val y: Float, val height: Float, val width: Float = 0f)
+    data class Bit(val text: String, val x: Float, val y: Float, val height: Float)
 
-    fun rows(bits: List<Bit>, between: String = "  "): String {
+    fun rows(bits: List<Bit>): String {
         val out = ArrayList<ArrayList<Bit>>()
         for (b in bits.sortedBy { it.y }) {
             val r = out.lastOrNull()?.takeIf { row -> abs(row.map { it.y }.average() - b.y) < 0.5 * minOf(b.height, row.minOf { it.height }) }
             if (r != null) r += b else out += arrayListOf(b)
         }
-        return out.joinToString("\n") { row -> row.sortedBy { it.x }.joinToString(between) { it.text.trim() } }
-    }
-
-    /**
-     * Any page in the order a person reads it. The phone's reader gives a line that has a gap in it as two pieces, far apart ("Your water bill of"
-     * … "$84.20 is due on January 12"), so words that stand on one row are put back together. A page printed in two columns of text is read
-     * down the first and then down the second.
-     */
-    fun page(bits: List<Bit>, between: String): String {
-        fun long(l: List<Bit>) = l.size >= 4 && l.map { b -> b.text.count { it.isLetter() } }.average() >= 16
-        val s = bits.sortedBy { it.x - it.width / 2 }; var end = Float.NEGATIVE_INFINITY; val at = ArrayList<Pair<Float, Int>>()
-        s.forEachIndexed { i, b -> val left = b.x - b.width / 2; if (i > 0 && left > end) at += (left - end) to i; end = maxOf(end, b.x + b.width / 2) }
-        val cut = at.sortedByDescending { it.first }.firstOrNull { long(s.take(it.second)) && long(s.drop(it.second)) } ?: return rows(bits, between)
-        return page(s.take(cut.second), between) + "\n" + page(s.drop(cut.second), between)
+        return out.joinToString("\n") { row -> row.sortedBy { it.x }.joinToString("  ") { it.text.trim() } }
     }
 
     /** A small picture (a receipt forwarded in a chat is often 15 to 30 KB) blown up, so its print is big enough to read. */
@@ -88,11 +75,6 @@ object ReceiptRows {
 
     /** What was read, in whichever order adds up better. */
     fun text(t: Text): String = inRows(t.textBlocks.flatMap { it.lines }.filter { it.boundingBox != null && it.text.isNotBlank() }, t.text)
-    /** Any page, in reading order: for reading aloud, lists and statements. [between]: what stands between two pieces of one row. */
-    fun reading(t: Text, between: String = " "): String {
-        val lines = t.textBlocks.flatMap { it.lines }.filter { it.boundingBox != null && it.text.isNotBlank() }
-        return if (lines.size < 2) t.text else page(bits(lines), between)
-    }
     private fun inRows(lines: List<Text.Line>, plain: String): String = if (lines.size < 2) plain else ReceiptRules.best(plain, rows(bits(lines)))
     private fun bits(lines: List<Text.Line>): List<Bit> {
         // How crooked the photo is: the middle one of the longer lines' own slopes.
@@ -102,7 +84,7 @@ object ReceiptRows {
             val p = l.cornerPoints?.takeIf { it.size == 4 }; val b = l.boundingBox!!
             val x = p?.let { q -> q.sumOf { it.x } / 4f } ?: b.exactCenterX(); val y = p?.let { q -> q.sumOf { it.y } / 4f } ?: b.exactCenterY()
             val h = p?.let { q -> kotlin.math.hypot((q[3].x - q[0].x).toDouble(), (q[3].y - q[0].y).toDouble()).toFloat() } ?: b.height().toFloat()
-            Bit(l.text, x * c - y * s, x * s + y * c, h.coerceAtLeast(1f), b.width().toFloat())
+            Bit(l.text, x * c - y * s, x * s + y * c, h.coerceAtLeast(1f))
         }
     }
 }

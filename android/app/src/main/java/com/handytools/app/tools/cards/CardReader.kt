@@ -75,7 +75,8 @@ object CardReader {
         return if (t.startsWith("\"") || t.startsWith("“") || (t.startsWith("'") && t.endsWith("'"))) Noise.SLOGAN else null
     }
 
-    fun card(text: String): Card {
+    fun card(read: String): Card {
+        val text = com.handytools.app.tools.Emails.mended(read)
         val cs = cells(text)
         val emails = emailRE.findAll(text).map { it.value }.toList().distinct()
         val phones = phoneNumbers(text)

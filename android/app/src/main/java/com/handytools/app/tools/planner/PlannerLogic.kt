@@ -14,7 +14,7 @@ object PlannerLogic {
     /** Everything included on a board, as planner entries; each person's day is an entry named for them. Pure. */
     fun fromBoard(b: BoardReader.Board, source: String, today: LocalDate): List<Entry> {
         val out = ArrayList<Entry>()
-        b.tasks.filter { it.include && it.text.isNotEmpty() }.forEach { out.add(Entry(text = it.text, list = it.section.ifEmpty { source }, done = it.done, due = it.due, person = it.person, source = source)) }
+        b.tasks.filter { it.include && it.text.isNotEmpty() }.forEach { out.add(Entry(text = it.text, list = it.section.ifEmpty { source }, done = it.done, due = it.due, hasTime = it.hasTime, person = it.person, source = source)) }
         b.events.filter { it.include }.forEach { out.add(Entry(text = it.title, list = "Events", due = it.date, hasTime = it.hasTime, place = it.place, isEvent = true, source = source)) }
         b.people.forEach { p -> out.add(Entry(text = "${p.person}: ${p.what}", list = p.person, due = BoardReader.nextDay(p.day, today)?.atStartOfDay(), person = p.person, source = source)) }
         return out

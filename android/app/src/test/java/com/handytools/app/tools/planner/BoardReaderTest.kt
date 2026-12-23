@@ -73,4 +73,23 @@ class BoardReaderTest {
         assertEquals("(optional) milk", BoardReader.item("(optional) milk").first)
         assertEquals("eggs", BoardReader.item("[x] eggs").first)
     }
+
+    // 23 Dec: ten things were added from a clear list and Today and This week stayed empty.
+    private val wed = LocalDateTime.of(2026, 12, 23, 9, 0)
+    private fun list(vararg t: String) = t.mapIndexed { i, x -> BoardReader.Line(x, 0.1, 0.1 + 0.08 * i, 0.02 * x.length, 0.04) }
+    @Test fun daysAndTimesInAListAreRead() {
+        val b = BoardReader.parse(list("Saturday", "J Buy paint - 2 cans", "J Call the plumber", "[x] Book dentist", "[J Pick up Leo at 4pm", "J Return library books by Dec 30", "[ ] Pay rent by 1/2"), wed)
+        assertEquals(listOf("Buy paint - 2 cans", "Call the plumber", "Book dentist", "Pick up Leo at 4pm", "Return library books by Dec 30", "Pay rent by 1/2"), b.tasks.map { it.text })
+        assertEquals("under Saturday", LocalDateTime.of(2026, 12, 26, 0, 0), b.tasks[0].due)
+        assertEquals(LocalDateTime.of(2026, 12, 26, 16, 0), b.tasks[3].due); assertTrue(b.tasks[3].hasTime)
+        assertEquals(LocalDateTime.of(2026, 12, 30, 0, 0), b.tasks[4].due); assertEquals(LocalDateTime.of(2027, 1, 2, 0, 0), b.tasks[5].due); assertTrue(b.tasks[2].done)
+    }
+    @Test fun aWeekPlanBecomesEventsAlsoWhenReadInTwoPieces() {
+        val whole = BoardReader.parse(list("Week plan", "Mon Dec 28   Dentist 9:30", "Tue Dec 29   Team lunch 12:00", "Wed Dec 30   Library books due", "Thu Dec 31   Party at Ann’s 8 pm", "Fri Jan 1   Family brunch 11:00"), wed)
+        assertEquals(listOf("Dentist", "Team lunch", "Library books due", "Party at Ann’s", "Family brunch"), whole.events.map { it.title })
+        assertEquals(LocalDateTime.of(2026, 12, 28, 9, 30), whole.events[0].date); assertEquals(LocalDateTime.of(2027, 1, 1, 11, 0), whole.events[4].date); assertEquals(LocalDateTime.of(2026, 12, 31, 20, 0), whole.events[3].date)
+        val two = BoardReader.parse(listOf("Mon Dec 28" to "Dentist 9:30", "Tue Dec 29" to "Team lunch 12:00").flatMapIndexed { i, (a, c) -> listOf(BoardReader.Line(a, 0.1, 0.2 + 0.1 * i, 0.2, 0.04), BoardReader.Line(c, 0.5, 0.205 + 0.1 * i, 0.3, 0.04)) }, wed)
+        assertEquals(listOf("Dentist", "Team lunch"), two.events.map { it.title })
+    }
+    @Test fun oneJIsAName() = assertEquals("J Smith to call", BoardReader.parse(list("J Smith to call", "Buy milk"), wed).tasks[0].text)
 }
