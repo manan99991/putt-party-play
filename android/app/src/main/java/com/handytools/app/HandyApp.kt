@@ -69,10 +69,12 @@ class HandyApp : Application() {
                     }
                 }
             }
-            override fun onActivityStarted(activity: Activity) {}
+            override fun onActivityStarted(activity: Activity) { runCatching { com.handytools.app.tools.KeptPages.back() } }
             override fun onActivityResumed(activity: Activity) {}
             override fun onActivityPaused(activity: Activity) {}
             override fun onActivityStopped(activity: Activity) {
+                // A job still going gets its line in the notifications, once Tenzy is really away.
+                android.os.Handler(mainLooper).postDelayed({ runCatching { com.handytools.app.tools.KeptPages.left() } }, 1_500)
                 // What the widgets show may have changed while Tenzy was open.
                 CoroutineScope(Dispatchers.IO).launch { runCatching { Widgets.refresh(this@HandyApp) } }
             }
