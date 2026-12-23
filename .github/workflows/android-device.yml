@@ -138,7 +138,7 @@ jobs:
 
   # A phone with the Play Store on it, to see whether Google's own downloads (the cut-out) really arrive. Dispatch with classes = playphone.
   playphone:
-    if: ${{ github.event.inputs.classes == 'playphone' }}
+    if: ${{ startsWith(github.event.inputs.classes, 'playphone') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -168,12 +168,12 @@ jobs:
           O=android/app/build/outputs/apk
           adb install -r -g $O/debug/app-debug.apk; adb install -r -g $O/androidTest/debug/app-debug-androidTest.apk
           adb shell dumpsys package com.google.android.gms | grep -m1 versionName
-          adb shell am instrument -w -e class com.handytools.app.CutoutGoogleTest com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner | tee g.log
-          adb logcat -d -v time | grep -E "NEWWORK|ModuleInstall|OptionalModule" | tail -140
+          adb shell am instrument -w -e away ${{ github.event.inputs.classes == 'playphone-away' && 'yes' || 'no' }} -e class com.handytools.app.CutoutGoogleTest com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner | tee g.log
+          adb logcat -d -v time | grep -E "NEWWORK|ModuleInstall|OptionalModule" | head -160
           grep -q "^OK (" g.log
 
   device:
-    if: ${{ github.event.inputs.classes != 'upgrade' && github.event.inputs.classes != 'unit' && github.event.inputs.classes != 'playphone' }}
+    if: ${{ github.event.inputs.classes != 'upgrade' && github.event.inputs.classes != 'unit' && !startsWith(github.event.inputs.classes, 'playphone') }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
