@@ -74,7 +74,7 @@ private val DUE_DAYS = listOf(0 to "On receipt", 7 to "7 days", 14 to "14 days",
 @Composable
 fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
     val ctx = LocalContext.current
-    val premium = HandyApp.instance.billing.isPremium.value || com.handytools.app.BuildConfig.INTERNAL_UNLOCK
+    val premium = com.handytools.app.ToolsOpen.now()
     var docs by remember { mutableStateOf(InvoiceStore.load(ctx)) }
     var made by remember { mutableStateOf(InvoiceStore.madeThisMonth(ctx)) }
 

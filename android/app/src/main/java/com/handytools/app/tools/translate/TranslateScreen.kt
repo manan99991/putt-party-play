@@ -45,7 +45,7 @@ private val LANGS = listOf(
 @Composable
 fun TranslateScreen() {
     val ctx = LocalContext.current
-    val premium by HandyApp.instance.billing.isPremium.collectAsState()
+    val premium = com.handytools.app.ToolsOpen.watch()
     var input by remember { mutableStateOf("") }
     var other by remember { mutableStateOf("es") }
     var enToX by remember { mutableStateOf(true) }

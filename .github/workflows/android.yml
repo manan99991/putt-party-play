@@ -123,6 +123,8 @@ jobs:
             grep -qE 'INTERNAL_UNLOCK = false' "$f" || { echo "Pro is switched on for everyone in a public build"; exit 1; }
             echo "public build: Pro is locked" | tee -a build.log
           fi
+          # The reviewers' code is the one other way in: only a slow hash of it may be here, and its tests must really have run.
+          python3 qa/pro_lock_check.py 2>&1 | tee -a build.log; exit ${PIPESTATUS[0]}
 
       - name: Publish build log
         if: always()
@@ -143,7 +145,7 @@ jobs:
           mkdir -p out && cp android/app/build/outputs/apk/debug/app-debug.apk out/HandyTools-debug.apk
           # A clearly-named sideload copy for the owner: this debug APK is INTERNAL_UNLOCK on a dispatch (every Pro
           # tool unlocked), installs by direct download with no Play/track/declaration (applicationId com.tenzy.toolkit).
-          cp android/app/build/outputs/apk/debug/app-debug.apk out/tenzy-1.0.21-unlocked.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/tenzy-1.0.22-unlocked.apk
           cp android/app/build/outputs/bundle/release/app-release.aab out/HandyTools-release-unsigned.aab
           # This repo is public, so only the main line hands its builds out. Branch and test builds stay with their own run.
           if [ "${{ github.ref_name }}" = handytools ]; then
@@ -173,7 +175,7 @@ jobs:
           prerelease: true
           files: |
             out/HandyTools-debug.apk
-            out/tenzy-1.0.21-unlocked.apk
+            out/tenzy-1.0.22-unlocked.apk
             out/HandyTools-release-unsigned.aab
 
       # Upload the signed AAB via fastlane supply (same tool that successfully pushed the listing).

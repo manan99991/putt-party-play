@@ -1,6 +1,7 @@
 package com.handytools.app
 
 import android.content.Context
+import androidx.compose.runtime.collectAsState
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -23,13 +24,24 @@ object Limits {
     const val FREE_SIGN_PER_DAY = 3
 }
 
+/** Whether every tool is open on this phone: someone who has Pro, or a store reviewer who typed the code. Limits and locks ask this;
+ *  whatever is about the subscription itself (the buying page, restoring, managing) asks [HandyApp.billing]. */
+object ToolsOpen {
+    fun now(): Boolean = HandyApp.instance.billing.isPremium.value || HandyApp.instance.reviewer.isOpen
+    @androidx.compose.runtime.Composable fun watch(): Boolean {
+        val pro = HandyApp.instance.billing.isPremium.collectAsState().value
+        val until = HandyApp.instance.reviewer.until.collectAsState().value
+        return pro || (until > 0 && HandyApp.instance.reviewer.isOpen)
+    }
+}
+
 /** Per-day usage counters that reset at midnight, stored in SharedPreferences. Pro is unlimited. */
 object Usage {
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("usage", 0)
     private fun today() = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
     private fun key(name: String) = "$name.${today()}"
 
-    private fun premium() = HandyApp.instance.billing.isPremium.value
+    private fun premium() = ToolsOpen.now()
 
     fun count(ctx: Context, name: String): Int = prefs(ctx).getInt(key(name), 0)
 

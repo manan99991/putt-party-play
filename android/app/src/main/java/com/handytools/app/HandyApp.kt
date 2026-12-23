@@ -16,6 +16,8 @@ class HandyApp : Application() {
 
     lateinit var db: AppDb; private set
     lateinit var billing: BillingManager; private set
+    /** The store reviewers' way in: opens the tools for a while, never the subscription. */
+    lateinit var reviewer: com.handytools.app.billing.ReviewerAccess; internal set
     private var deferredInitDone = false
 
     override fun onCreate() {
@@ -30,6 +32,7 @@ class HandyApp : Application() {
         // Pre-warm Room off the main thread so the first DB read never blocks UI.
         CoroutineScope(Dispatchers.IO).launch { db.openHelper.writableDatabase.close() }
         billing = BillingManager(this)
+        reviewer = com.handytools.app.billing.ReviewerAccess(java.io.File(noBackupFilesDir, "reviewer"))
         createChannels()
         // Tool reminders are lost when the app is updated or force-stopped; put them back (cheap: reads one small file).
         CoroutineScope(Dispatchers.IO).launch { runCatching { com.handytools.app.tools.builder.ToolReminders.resync(this@HandyApp); com.handytools.app.tools.builder.PhotoWatch.arm(this@HandyApp) } }

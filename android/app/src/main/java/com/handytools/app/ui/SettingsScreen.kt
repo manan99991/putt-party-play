@@ -63,6 +63,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.handytools.app.BuildConfig
@@ -125,7 +126,7 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
             Group {
                 Row2(Icons.Outlined.DarkMode, 0xFF7B5CFF, t.t("Theme"), value = (ThemeStore.selected.value ?: ThemeStore.load(ctx)).title,
                     chevron = if (themesOpen) Icons.Outlined.ExpandLess else Icons.Outlined.ChevronRight) { themesOpen = !themesOpen }
-                if (themesOpen) Box(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) { ThemePicker(premium) { onOpen("paywall") } }
+                if (themesOpen) Box(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) { ThemePicker(com.handytools.app.ToolsOpen.watch()) { onOpen("paywall") } }
                 Divider2()
                 Row2(Icons.Outlined.Tune, 0xFF22C55E, t.t("Permissions"), t.t("Camera, mic, location, photos")) {
                     ctx.startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -185,6 +186,7 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
             // A quiet version footer so the page reads as finished on a tall screen — no dead space below the last card.
             Text("Tenzy ${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})", fontSize = 12.sp,
                 color = Handy.palette.textSecondary, modifier = Modifier.fillMaxWidth().padding(vertical = HandyTokens.Space8), textAlign = TextAlign.Center)
+            ReviewerEntry()
             Spacer(Modifier.height(HandyTokens.Space8))
         }
         NavBarSpace()
@@ -223,7 +225,7 @@ private fun Row2(icon: ImageVector, hex: Long, title: String, sub: String? = nul
 /** The full tool catalogue on its own page, so Settings stays short. Reached from the "All N tools" row. */
 @Composable
 fun AllToolsScreen(onOpen: (String) -> Unit) {
-    val premium by HandyApp.instance.billing.isPremium.collectAsState()
+    val premium = com.handytools.app.ToolsOpen.watch()
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter)) {
         Spacer(Modifier.height(HandyTokens.Space8))
         Text(com.handytools.app.I18n.t("What Tenzy does"), style = MaterialTheme.typography.headlineMedium)
@@ -257,6 +259,63 @@ private fun MapRow(name: String, blurb: String, pro: Boolean = false, onClick: (
         }
         Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
     }
+}
+
+/** Store reviewers can't buy or start a trial: they type the code we gave the store. Quiet, at the very bottom, and it says plainly
+ *  what it is, what it isn't, and when it ends. */
+@Composable
+internal fun ReviewerEntry() {
+    val t = com.handytools.app.I18n
+    val access = HandyApp.instance.reviewer
+    val until by access.until.collectAsState()
+    val open = until > 0 && access.isOpen
+    var show by remember { mutableStateOf(false) }
+    val end = remember(until) { java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG).format(java.util.Date(until)) }
+    Text(if (open) t.f("Reviewer access until %@", end) else t.t("Reviewer access"), fontSize = 12.sp, color = Handy.palette.textSecondary, textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { show = true }.padding(vertical = 14.dp).testTag("reviewer-entry"))
+    if (!show) return
+    var typed by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var said by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    AlertDialog(
+        onDismissRequest = { if (!busy) show = false },
+        title = { Text(t.t("Reviewer access")) },
+        text = {
+            Column {
+                if (open) Text(t.f("Every tool is open on this phone until %@. This isn't a subscription, and nothing is charged.", end), modifier = Modifier.testTag("reviewer-open"))
+                else {
+                    Text(t.t("For app store reviewers. The code opens every tool on this phone for 14 days. It isn't a subscription, and nothing is charged."),
+                        style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+                    Spacer(Modifier.height(HandyTokens.Space12))
+                    androidx.compose.material3.OutlinedTextField(typed, { typed = it.take(80); said = null }, label = { Text(t.t("Reviewer code")) }, singleLine = true, enabled = !busy,
+                        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Characters,
+                            autoCorrectEnabled = false, keyboardType = androidx.compose.ui.text.input.KeyboardType.Password),
+                        modifier = Modifier.fillMaxWidth().testTag("reviewer-code"))
+                }
+                (if (busy) t.t("Checking…") else said)?.let { Spacer(Modifier.height(HandyTokens.Space8)); Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+            }
+        },
+        confirmButton = {
+            if (open) TextButton(onClick = { show = false }) { Text(t.t("Close")) }
+            else TextButton(enabled = !busy && typed.isNotBlank(), onClick = {
+                busy = true
+                scope.launch {
+                    val a = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { access.enter(typed) }
+                    busy = false
+                    said = when (a) {
+                        is com.handytools.app.billing.ReviewerAccess.Answer.Opened -> { typed = ""; null }
+                        com.handytools.app.billing.ReviewerAccess.Answer.Wrong -> t.t("That code isn't right.")
+                        is com.handytools.app.billing.ReviewerAccess.Answer.Wait -> t.f("Too many wrong tries. Try again in %d minutes.", a.minutes)
+                    }
+                }
+            }) { Text(t.t("Open the tools")) }
+        },
+        dismissButton = {
+            if (open) TextButton(onClick = { access.turnOff(); show = false }) { Text(t.t("Turn off")) }
+            else TextButton(enabled = !busy, onClick = { show = false }) { Text(t.t("Close")) }
+        },
+    )
 }
 
 @Composable

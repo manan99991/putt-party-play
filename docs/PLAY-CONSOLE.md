@@ -18,13 +18,20 @@ full-screen alerts or an undeclared background service appears. Nothing here has
 | News app | No |
 | Government app | No |
 | Financial features | My app doesn't provide any financial features |
-| Health apps | Medication and treatment management; Mental and behavioral health |
+| Health apps | Medication and treatment management; Mental and behavioral health; Sleep management |
 | Content rating | Category: Utility, productivity, communication or other. No to every question about violence, fear, sex, gambling, language, drugs, user chat, sharing location with other users, and buying digital goods from other users. Yes to in-app purchases |
 
 App access, instructions for the reviewer:
 
-> No account or sign-in is needed. Everyday tools are free. The others need Tenzy Pro: open any tool with a lock and tap the
-> free trial button (7 days, monthly or yearly plan). A licence tester account can start it without being charged.
+> No account or sign-in is needed. Everyday tools are free. The others need Tenzy Pro. To open all of them without buying or
+> starting a trial: open Tenzy, tap Settings, scroll to the very bottom and tap "Reviewer access". Type the code given here and
+> tap "Open the tools". Every tool is then open on that phone for 14 days. It isn't a subscription and nothing is charged. To
+> see the app as a customer does, tap "Reviewer access" again and "Turn off".
+
+Google's form says its reviewers can't buy anything or use a free trial, so the code is needed. **OWNER: paste the code into the
+form.** It is kept outside this public repo, which only holds a slow salted hash of it (`ReviewerAccess.kt`). Never write the code
+in a file here, a commit message or a log. Five wrong tries mean an hour's wait. To change it, make a new code with a new salt and
+hash, and update the form in the same release: older versions keep their old code.
 
 **OWNER:** the content rating certificate and the target audience form need the account owner to submit them.
 
@@ -84,9 +91,9 @@ This is the declaration most likely to be questioned. If Google refuses it, thos
 
 | Data type | Collected | Shared | Processed ephemerally | Required or optional | Purposes |
 |---|---|---|---|---|---|
-| Location: Approximate location | Yes | No | Yes | Optional | App functionality |
-| Location: Precise location | Yes | No | Yes | Optional | App functionality |
-| Personal info: Address | Yes | No | Yes | Optional | App functionality |
+| Location: Approximate location | Yes | No | No | Optional | App functionality |
+| Location: Precise location | Yes | No | No | Optional | App functionality |
+| Personal info: Address | Yes | No | No | Optional | App functionality |
 | Personal info: User IDs | Yes | No | No | Optional | App functionality, Analytics |
 | App activity: App interactions | Yes | No | No | Required | Analytics |
 | App info and performance: Diagnostics | Yes | No | No | Required | App functionality, Analytics |
@@ -100,7 +107,7 @@ Why:
   User IDs come from ARCore, only in Measure and only when signed in to Google.
 - Location and address are there because Android's address lookup goes to Google: the Location step in Build your own, the
   place on Pro Camera photos, and the drive time to a contact. Google counts anything sent off the phone, so this is the
-  careful answer. That Google keeps it only for the lookup is our reading, not something it states for this app.
+  careful answer. "Processed ephemerally" is No (entered 22 December): Google doesn't say how long it keeps a lookup.
 - Photos, videos, files, audio, contacts lists, health, messages and money are worked on inside the phone.
 - The IP address a website or Cloudflare sees isn't kept by us.
 
@@ -121,7 +128,7 @@ could still mention clapping.
 
 ## Version and update
 
-- Version name 1.0.21. The version code is the CI run number, so it always goes up. On 22 December it was past 520.
+- Version name 1.0.22. The version code is the CI run number, so it always goes up. On 22 December it was past 520.
 - Seen in Play Console on 12 December: internal 398 (1.0.19), closed testing 82 (1.0.2), production 280 (1.0.14) as a
   **draft only**. On 5 December production was described as public. **OWNER: look at Production to settle which.**
 - Updating over 82, 280 and 398 is tested in CI ("Android on a device", classes = `upgrade`): each old version saves things
@@ -137,7 +144,8 @@ could still mention clapping.
 1. **OWNER:** publish the corrected privacy page.
 2. **OWNER:** fill in the forms above and attach the three videos.
 3. Build with **track = production**. A manual build on any other track has Pro switched on for everyone, so an internal
-   build must never be promoted to production. CI now fails a production or pushed build if Pro isn't locked.
+   build must never be promoted to production. CI fails a production or pushed build if Pro isn't locked, and any build if
+   something other than a subscription or the reviewers' code opens it (`android/qa/pro_lock_check.py`).
 4. **OWNER:** install it on a real phone and run through `docs/ANDROID-PARITY.md`, "Not checked on a real phone".
 5. **OWNER:** press release.
 
