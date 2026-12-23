@@ -1,0 +1,148 @@
+
+JOB: put my receipts into one PDF
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Put my receipts into one PDF | Name your tool | You give it a photo | 1. Read text | Reads the words in a photo. | CORNER CAFE
+Latte
+Croissant
+Sandwich
+Subtotal
+Tax | Down | Remove | 2. Pull receipt fields | Finds store, date, items and total. | Item,Price
+"CORNER CAFE",
+"Latte",
+"Croissant",
+"Sandwich",
+"Subtotal", | Up | Add a step | You get text. Then: | Share | Email | Message | WhatsApp | Open | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: make a spreadsheet from these receipts
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Read a receipt into your expenses | Name your tool | You give it a photo | 1. Read text | Reads the words in a photo. | CORNER CAFE
+Latte
+Croissant
+Sandwich
+Subtotal
+Tax | Down | Remove | 2. Pull receipt fields | Finds store, date, items and total. | Item,Price
+"CORNER CAFE",
+"Latte",
+"Croissant",
+"Sandwich",
+"Subtotal", | Up | Add a step | You get text. Then: | Share | Email | Message | WhatsApp | Open | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: combine two PDFs into one
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Combine two PDFs into one | Name your tool | You give it a PDF | 1. Keep some pages | Keeps only the pages you list. Leave it empty to keep them all. | Pages, e.g. 1-3, 5 (empty keeps all) | Remove | Add a step | You get a PDF. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Join several PDFs into one | Remind me to run this | Save | Cancel
+
+JOB: sign a pdf and email it
+   -> Back | Build a tool | Each step is tried on a sample so you can see it work. | Sign a pdf and email it | Name your tool | You give it a PDF | 1. Shrink the PDF | Makes a PDF smaller, so it fits in an email or an upload form. | 1 MB | 2 MB | ● 5 MB | 10 MB | 20 MB | Remove | Add a step | You get a PDF. Then: | Share | Email | Message | WhatsApp | Home | Recents | Email address (optional) | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Join several PDFs into one | When the tool finishes, an email opens with the result attached. You tap Send. | Remind me to run this | Save | Cancel
+
+JOB: translate this PDF to Spanish
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Translate | Name your tool | You give it text | 1. Translate | Puts the text into the language you pick. Works out the original language itself. | Into Spanish | The first time you use a language, the phone downloads it and needs a connection. | Remove | Add a step | You get text. Then: | Share | Email | Message | WhatsApp | Open | Remind me to run this | Save | Cancel
+
+JOB: summarize a long PDF in 5 lines
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Summarize | Name your tool | You give it text | 1. Summarize | Boils long text down to the key sentences. | − | 5 sentences | + | ● Paragraph | Bullets | Team sync Friday at 3pm in Room 4. Please send the budget to Ana by Thursday. Call the vendor about the invoice. Review the launch checklist before noon. Priya Rao, Design Lead, priya@studio.example, 555 010 2030. | Remove | Add a step | You get text. Then: | Share | Email | Message | WhatsApp | Open | Remind me to run this | Save | Cancel
+
+JOB: shrink my recording so I can email it
+   -> Back | Build a tool | Each step is tried on a sample so you can see it work. | Write out what is said | Name your tool | You give it a recording | 1. Write out what is said | Turns a voice memo or any recording into text. The recording stays on this phone. | Spoken: Auto (phone language) | Set this to the language spoken in the recording. | Remove | Add a step | You get text. Then: | Share | Email | Message | WhatsApp | Open | Home | Recents | Email address (optional) | When the tool finishes, an email opens with the result attached. You tap Send. | Remind me to run this | Save | Cancel
+
+JOB: trim the silence out of a recording
+   -> Back | Build a tool | Each step is tried on a sample so you can see it work. | Write out what is said | Name your tool | You give it a recording | 1. Write out what is said | Turns a voice memo or any recording into text. The recording stays on this phone. | Spoken: Auto (phone language) | Set this to the language spoken in the recording. | Remove | Add a step | You get text. Then: | Share | Email | Message | WhatsApp | Open | Home | Recents | Remind me to run this | Save | Cancel
+
+JOB: turn a song into a ringtone
+   -> Back | Home | Recents | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | turn a song into a ringtone | Build it for me | Paste | …or start with what you have | Photo | Video | Audio | PDF | File | I couldn't tell what you'd like done. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it. | My tools | Templates | Guide
+
+JOB: write down what was said in a voice memo and give me the to-dos
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Turn a meeting recording into tasks | Name your tool | You give it a recording | 1. Write out what is said | Turns a voice memo or any recording into text. The recording stays on this phone. | Spoken: Auto (phone language) | Set this to the language spoken in the recording. | Down | Remove | 2. Find tasks | Pulls out the things someone has to do. | Up | Add a step | You get text. Then: | Share | Email | Message | WhatsApp | Open | Remind me to run this | Save | Cancel
+
+JOB: trim my video to 10 seconds and add captions
+   -> Back | Build a tool | Each step is tried on a sample so you can see it work. | Add captions | Name your tool | You give it a video | 1. Add captions | Listens to the video and writes what is said along the bottom. | Remove | Add a step | You get a video. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. | Home | Recents | Remind me to run this | Save | Cancel
+
+JOB: turn a video into an mp3
+   -> Back | Build a tool | Each step is tried on a sample so you can see it work. | Turn a video into an mp3 | Name your tool | You give it a video | 1. Keep only the sound | Just the sound, as an audio file. | Remove | Add a step | You get a recording. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. | Remind me to run this | Home | Recents | Save | Cancel
+
+JOB: make a video under 16 mb for whatsapp
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Shrink a video for chat (under 16 MB) | Name your tool | You give it a video | 1. Shrink video to size | Makes a video fit under a size you pick, and leaves its location behind. | 10 MB | ● 16 MB | 25 MB | 50 MB | 100 MB | Remove | Add a step | You get a video. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. | Remind me to run this | Save | Cancel
+
+JOB: make my photo black and white and shrink it
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Sketch, comic or pop art | Name your tool | You give it a photo | 1. Sketch, comic or pop art | Redraws the photo as a pencil sketch, a comic, black and white or pop art. | Pencil sketch | Comic | Black and white, selected | Pop art | Watercolour | Oil paint | Neon glow | Retro film | Halftone print | Remove | Add a step | You get a photo. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Put all pages or photos into one PDF |   Put all photos into one picture (a collage) |   Play all photos as one GIF |   Before and after: two photos side by side | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: crop my photo square for instagram
+   -> Back | Build a tool | Each step is tried on a sample so you can see it work. | Strip location + Shrink to size | Name your tool | You give it a photo | 1. Strip location | Removes where and when a photo was taken. | Down | Remove | 2. Shrink to size | Makes a photo fit under a size you pick. | − | Under 2 MB | + | Home | Recents | Up | Add a step | You get a photo. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Put all pages or photos into one PDF |   Put all photos into one picture (a collage) |   Play all photos as one GIF |   Before and after: two photos side by side | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: remove the background and make it a png
+   -> Back | Build a tool | Each step is tried on a sample so you can see it work. | Cut out subject + Convert format | Name your tool | You give it a photo | 1. Cut out subject | Lifts the main subject off its background. | Cut out subject needs a one-time download that isn't on this phone yet. Open Media Studio, remove a background once while online, then run this again. | Down | Remove | 2. Convert format | Saves the photo as JPG or PNG. | JPG | ● PNG | Trying it on a sample… | Up | Add a step | You get a photo. Then: | Home | Recents | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Put all pages or photos into one PDF |   Put all photos into one picture (a collage) |   Play all photos as one GIF |   Before and after: two photos side by side | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: put a watermark on my photos saying Sold
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Put both sides of an ID on one page | Name your tool | You give it a photo | 1. Add a watermark | Writes your words and today's date across it, so a copy can't be misused. | For verification only | Words to write across it | Today's date is added each time it runs. | Remove | Add a step | You get a photo. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Put all pages or photos into one PDF |   Put all photos into one picture (a collage) |   Play all photos as one GIF |   Before and after: two photos side by side | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: hide faces and location before I post a photo
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Hide, strip and shrink a photo to share | Name your tool | You give it a photo | 1. Hide faces and numbers | Covers faces and personal numbers. | Down | Remove | 2. Strip location | Removes where and when a photo was taken. | Up | 3. Shrink to size | Makes a photo fit under a size you pick. | − | Under 2 MB | + | Add a step | You get a photo. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Put all pages or photos into one PDF |   Put all photos into one picture (a collage) |   Play all photos as one GIF |   Before and after: two photos side by side | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: resize a photo to 600x600 pixels under 50 kb
+   -> Back | Build a tool | Each step is tried on a sample so you can see it work. | Exact pixel size + Shrink to size | Name your tool | You give it a photo | 1. Exact pixel size | Fits an exact size in pixels, for ID photos and upload forms. | 35x45 mm photo (413x531) | ● 2x2 inch photo (600x600) | Square 1080 | Portrait 4:5 (1080x1350) | Wide 16:9 (1920x1080) | Down | Remove | Home | Recents | 2. Shrink to size | Makes a photo fit under a size you pick. | − | Under 50 KB | + | Up | Add a step | You get a photo. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Put all pages or photos into one PDF |   Put all photos into one picture (a collage) |   Play all photos as one GIF |   Before and after: two photos side by side | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: turn photos into a slideshow video with music
+   -> Back | Build a tool | Each step is tried on a sample so you can see it work. | Shrink a video under 25 MB and email it | Name your tool | You give it a video | 1. Shrink video to size | Makes a video fit under a size you pick, and leaves its location behind. | 10 MB | 16 MB | ● 25 MB | 50 MB | 100 MB | Remove | Add a step | You get a video. Then: | Share | Email | Message | WhatsApp | Home | Recents | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. | Remind me to run this | Save | Cancel
+
+JOB: make a collage from my holiday photos
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Photos into one collage | Name your tool | That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save. | You give it a photo | 1. Strip location | Removes where and when a photo was taken. | Remove | Add a step | You get a photo. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Put all pages or photos into one PDF |   Put all photos into one picture (a collage) |   Play all photos as one GIF |   Before and after: two photos side by side | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: scan a business card and save the contact
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Turn a business card into a contact | Name your tool | You give it a photo | 1. Read text | Reads the words in a photo. | CORNER CAFE
+Latte
+Croissant
+Sandwich
+Subtotal
+Tax | Down | Remove | 2. Make a contact | Turns card text into a contact file. | Make a contact needs a phone number or an email, and didn't find one. Try a business card or a signature. | Up | Add a step | You get a file. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Put all pages or photos into one PDF | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: read a menu and translate it to English
+   -> Back | Build a tool | Each step is tried on a sample so you can see it work. | Translate a sign or menu into English | Name your tool | You give it a photo | 1. Read text | Reads the words in a photo. | CORNER CAFE
+Latte
+Croissant
+Sandwich
+Subtotal
+Tax | Down | Remove | 2. Translate | Puts the text into the language you pick. Works out the original language itself. | Into English | The first time you use a language, the phone downloads it and needs a connection. | Home | Recents | Up | Add a step | You get text. Then: | Share | Email | Message | WhatsApp | Open | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: turn a poster into a calendar event
+   -> Back | Build a tool | Each step is tried on a sample so you can see it work. | Turn a poster into a calendar event | Name your tool | You give it a photo | 1. Read text | Reads the words in a photo. | CORNER CAFE
+Latte
+Croissant
+Sandwich
+Subtotal
+Tax | Down | Remove | 2. Make a calendar event | Turns event text into a calendar file. | Make a calendar event didn't find anything in that text. | Up | Add a step | You get a file. Then: | Home | Recents | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Put all pages or photos into one PDF | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: make a qr code for my wifi
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Make a qr code for my wifi | Name your tool | You give it text | 1. Wi-Fi join code | Finds the network name and password and makes a code guests scan to join. No typing. | Wi-Fi join code didn't find anything in that text. | Remove | Add a step | You get a photo. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. | Remind me to run this | Save | Cancel
+
+JOB: check if this text is a scam
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Check if this text is a scam | Name your tool | You give it text | 1. Check for scams | Says if a message looks like a scam, and why. | Looks low-risk.
+
+Nothing obviously wrong, but if it asks for money or details later, run it through here again. | Remove | Add a step | You get text. Then: | Share | Email | Message | WhatsApp | Open | Remind me to run this | Save | Cancel
+
+JOB: rewrite my email to sound more formal
+   -> Back | Build a tool | Each step is tried on a sample so you can see it work. | Rewrite it | Name your tool | You give it text | 1. Rewrite it | Rewrites the text clearer, shorter, friendlier or more formal. | Clearer | Shorter | Friendlier | ● More formal | Remove | Add a step | You get text. Then: | Share | Email | Message | WhatsApp | Home | Recents | Open | Email address (optional) | When the tool finishes, an email opens with the result attached. You tap Send. | Remind me to run this | Save | Cancel
+
+JOB: read this article aloud
+   -> Back | Build a tool | Each step is tried on a sample so you can see it work. | Read this article aloud | Name your tool | You give it text | 1. Read the page at a link | Opens the link and keeps only the words: no menus, ads or pop-ups. | Example article
+The words of the page appear here, without its menus, ads or buttons. | Remove | Add a step | You get text. Then: | Share | Email | Message | WhatsApp | Open | Home | Recents | Remind me to run this | Save | Cancel
+
+JOB: rename my photos by date
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Rename my photos by date | Name your tool | That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save. | You give it a photo | 1. Strip location | Removes where and when a photo was taken. | Down | Remove | 2. Shrink to size | Makes a photo fit under a size you pick. | − | Under 2 MB | + | Up | Add a step | You get a photo. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Put all pages or photos into one PDF |   Put all photos into one picture (a collage) |   Play all photos as one GIF |   Before and after: two photos side by side | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: split a bill between 4 friends
+   -> Back | Home | Recents | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | split a bill between 4 friends | Build it for me | Paste | …or start with what you have | Photo | Video | Audio | PDF | File | I couldn't tell what you'd like done. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it. | My tools | Templates | Guide
+
+JOB: zip my photos and email them
+   -> Back | Build a tool | Each step is tried on a sample so you can see it work. | Zip my photos and email them | Name your tool | You give it a photo | 1. Shrink to size | Makes a photo fit under a size you pick. | − | Under 2 MB | + | Remove | Add a step | You get a photo. Then: | Share | Email | Message | WhatsApp | Home | Recents | Email address (optional) | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Put all pages or photos into one PDF |   Put all photos into one picture (a collage) |   Play all photos as one GIF |   Before and after: two photos side by side | When the tool finishes, an email opens with the result attached. You tap Send. | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: find the total on each receipt and add it to my expense sheet
+   -> Back | Build a tool | Each step is tried on a sample so you can see it work. | Receipt into this month's expense sheet | Name your tool | You give it a photo | 1. Read text | Reads the words in a photo. | CORNER CAFE
+Latte
+Croissant
+Sandwich
+Subtotal
+Tax | Down | Remove | 2. Receipt to one expense row | Date, store and total as one row. | Date,Merchant,Total,Tax,Currency
+,CORNER CAFE,1.10,, | Up | 3. Add to a running list | Adds the rows to the same sheet every time, one sheet a month. | Home | Recents | Expenses {month} | Sheet name | Write {month} to start a fresh sheet each month. The sample shown here is not saved. | Date,Merchant,Total,Tax,Currency
+2026-12-23,CORNER CAFE,1.10,, | Add a step | You get a file. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Put all pages or photos into one PDF | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: rotate a pdf
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Rotate a pdf | Name your tool | You give it a photo | 1. Make a PDF | Turns the photo into a PDF. | ● Fit photo | A4 | US Letter | PDF file · 17 KB | Remove | Add a step | You get a PDF. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Put all pages or photos into one PDF | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Cancel
+
+JOB: add page numbers to a pdf
+   -> Back | Home | Recents | Build a tool | Each step is tried on a sample so you can see it work. | Add page numbers to a pdf | Name your tool | You give it a PDF | 1. Keep some pages | Keeps only the pages you list. Leave it empty to keep them all. | Pages, e.g. 1-3, 5 (empty keeps all) | Remove | Add a step | You get a PDF. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Join several PDFs into one | Remind me to run this | Save | Cancel
+exit 124
