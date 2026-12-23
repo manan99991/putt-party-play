@@ -1,0 +1,17 @@
+            * {Back} @43,69,169,195
+            Menu Assistant @375,101,705,162
+            Menu Assistant @267,495,814,596
+            Snap a menu — dishes, prices in your money, what's in each, what fits your diet. @95,607,985,723
+            Your diet @53,792,187,853
+             {Vegetarian} @53,854,327,980
+             {Vegan} @348,854,543,965
+             {No pork} @564,854,786,980
+             {No beef} @53,965,274,1076
+             {No shellfish} @295,965,590,1091
+             {No nuts} @611,965,832,1091
+             {Gluten-free} @53,1076,340,1202
+             {Dairy-free} @361,1076,624,1202
+            🍽️ @467,1260,613,1419
+            Take or choose a photo of the menu. Hold it flat and fill the frame. @95,1451,985,1567
+            Reading every line of the menu — small print takes a few seconds… @95,1647,889,1769
+            0:43 @910,1647,985,1708

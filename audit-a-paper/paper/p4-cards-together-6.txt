@@ -1,0 +1,32 @@
+            * {Back} @43,69,169,195
+            Business Cards @377,101,703,137
+            *[field] Photographer @85,200,995,228
+!! SMALL TARGET 910x28 Photographer
+            *[field] Studio Nair @85,244,995,412
+            Company @127,241,279,289
+            *[field] (630) 555-0172 @85,428,995,596
+            Phone @127,425,231,473
+            *[field] hello@studionair.example @85,612,995,780
+            Email @127,609,219,657
+            *[field]  @85,796,995,964
+            Website @127,860,294,921
+            *[field]  @85,980,995,1148
+            Address @127,1044,293,1105
+            + Phone @117,1197,278,1258
+            + Email @363,1197,509,1258
+             {Save to Contacts} @85,1306,995,1443
+            Save to Contacts @377,1344,704,1405
+             {Find on LinkedIn} @85,1444,460,1570
+             {Call} @476,1444,631,1555
+             {Email} @647,1444,830,1570
+             {Share contact} @85,1555,410,1681
+             {QR code} @426,1555,658,1681
+             {The card} @85,1761,306,1903
+            Brightwave Solar @338,1761,696,1822
+            Head of Sales · Studio Nair @338,1822,743,1883
+            ✕ @900,1794,938,1855
+            *[field] Brightwave Solar @85,1919,995,2087
+            Name @127,1916,223,1964
+            *[field] Head of Sales @85,2103,995,2271
+            Job title @127,2100,257,2148
+!! TWICE  x2

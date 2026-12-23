@@ -1,0 +1,31 @@
+            * {Back} @43,69,169,195
+            Business Cards @377,101,703,137
+!! SMALL TARGET 910x24 Scan cards with the camera
+             {Scan cards with the camera} @85,200,995,224
+             {Choose card photos} @85,245,995,382
+            Choose card photos @347,283,733,344
+            My cards have a back side — pair them front, back @85,416,932,538
+            * {My cards have a back side — pair them front, back} @932,414,1058,540
+            Scan a whole stack in one go — each card becomes its own contact. @85,574,995,696
+            Where did you meet? @85,792,524,853
+            *[field]  @85,874,995,1080
+            e.g. HIMSS conference, Chicago (optional) @127,916,953,1038
+            Follow-up reminder @85,1101,383,1162
+             {None} @85,1168,263,1279
+             {Tomorrow} @284,1168,545,1294
+             {In 3 days} @566,1168,809,1294
+             {In a week, selected} @85,1279,335,1405
+             {In 2 weeks} @356,1279,627,1405
+             {Save all 4 to Contacts} @85,1410,995,1547
+            Save all 4 to Contacts @328,1448,753,1509
+            Tap ✕ on any card you don't want — it won't be saved. @53,1611,881,1672
+             {The card} @85,1736,306,1878
+            Brightwave Solar @338,1736,696,1797
+            Head of Sales @338,1797,548,1858
+            ✕ @900,1769,938,1830
+            *[field] Brightwave Solar @85,1894,995,2062
+            Name @127,1891,223,1939
+            *[field] Head of Sales @85,2078,995,2246
+            Job title @127,2075,257,2123
+            *[field]  @85,2262,995,2274
+!! TWICE  x2

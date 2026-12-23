@@ -1,0 +1,33 @@
+            * {Back} @43,69,169,195
+            Business Cards @377,101,703,162
+             {In a week, selected} @85,200,335,216
+             {In 2 weeks} @356,200,627,216
+             {Save all 3 to Contacts} @85,221,995,358
+            Save all 3 to Contacts @328,259,753,320
+            Tap ✕ on any card you don't want — it won't be saved. @53,422,881,483
+             {The card} @85,547,306,689
+            Brightwave Solar @338,547,696,608
+            Head of Sales @338,608,548,669
+            ✕ @900,580,938,641
+            *[field] Brightwave Solar @85,705,995,873
+            Name @127,702,223,750
+            *[field] Head of Sales @85,889,995,1057
+            Job title @127,886,257,934
+            *[field]  @85,1073,995,1241
+            Company @127,1137,315,1198
+            *[field] +1 (312) 555-0147 @85,1257,995,1425
+            Phone @127,1254,231,1302
+            *[field] maria.lopez@brightwave.example @85,1441,995,1609
+            Email @127,1438,219,1486
+            *[field]  @85,1625,995,1793
+            Website @127,1689,294,1750
+            *[field]  @85,1809,995,1977
+            Address @127,1873,293,1934
+            + Phone @117,2026,278,2087
+            + Email @363,2026,509,2087
+             {Save to Contacts} @85,2135,995,2272
+            Save to Contacts @377,2173,704,2234
+             {Find on LinkedIn} @85,2273,460,2274
+             {Call} @476,2273,631,2274
+             {Email} @647,2273,830,2274
+!! TWICE  x3

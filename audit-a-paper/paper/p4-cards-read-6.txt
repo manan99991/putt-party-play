@@ -1,0 +1,30 @@
+            * {Back} @43,69,169,195
+            Business Cards @377,101,703,162
+             {The card} @85,242,306,384
+            Priya Nair @338,242,541,303
+            Photographer · Studio Nair @338,303,741,364
+            ✕ @900,275,938,336
+            *[field] Priya Nair @85,400,995,568
+            Name @127,397,223,445
+            *[field] Photographer @85,584,995,752
+            Job title @127,581,257,629
+            *[field] Studio Nair @85,768,995,936
+            Company @127,765,279,813
+            *[field] (630) 555-0172 @85,952,995,1120
+            Phone @127,949,231,997
+            *[field] hello@studionair.example @85,1136,995,1304
+            Email @127,1133,219,1181
+            *[field]  @85,1320,995,1488
+            Website @127,1384,294,1445
+            *[field]  @85,1504,995,1672
+            Address @127,1568,293,1629
+            + Phone @117,1721,278,1782
+            + Email @363,1721,509,1782
+             {Save to Contacts} @85,1830,995,1967
+            Save to Contacts @377,1868,704,1929
+             {Find on LinkedIn} @85,1968,460,2094
+             {Call} @476,1968,631,2079
+             {Email} @647,1968,830,2094
+             {Share contact} @85,2079,410,2205
+             {QR code} @426,2079,658,2205
+!! TWICE  x2

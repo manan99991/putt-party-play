@@ -1,0 +1,25 @@
+            * {Back} @43,69,169,195
+            Business Cards @377,101,703,137
+            *[field] Head of Sales @85,137,995,191
+            *[field]  @85,207,995,375
+            Company @127,271,315,332
+            *[field] +1 (312) 555-0147 @85,391,995,559
+            Phone @127,388,231,436
+            *[field] maria.lopez@brightwave.example @85,575,995,743
+            Email @127,572,219,620
+            *[field]  @85,759,995,927
+            Website @127,823,294,884
+            *[field]  @85,943,995,1111
+            Address @127,1007,293,1068
+            + Phone @117,1160,278,1221
+            + Email @363,1160,509,1221
+             {Save to Contacts} @85,1269,995,1406
+            Save to Contacts @377,1307,704,1368
+             {Find on LinkedIn} @85,1407,460,1533
+             {Call} @476,1407,631,1518
+             {Email} @647,1407,830,1533
+             {Share contact} @85,1518,410,1644
+             {QR code, selected} @426,1518,658,1644
+             {QR code} @85,1644,995,2222
+            Anyone can scan this with their camera to add the contact. @85,2238,894,2274
+!! TWICE  x3

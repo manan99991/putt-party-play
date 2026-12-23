@@ -1,0 +1,29 @@
+            * {Back} @43,69,169,195
+            Business Cards @377,101,703,137
+            *[field]  @85,200,995,272
+!! SMALL TARGET 910x72 
+            Website @127,200,294,229
+            *[field]  @85,288,995,456
+            Address @127,352,293,413
+            + Phone @117,505,278,566
+            + Email @363,505,509,566
+             {Save to Contacts} @85,614,995,751
+            Save to Contacts @377,652,704,713
+             {Find on LinkedIn} @85,752,460,878
+             {Call} @476,752,631,863
+             {Email} @647,752,830,878
+             {Share contact} @85,863,410,989
+             {QR code, selected} @426,863,658,989
+             {QR code} @85,989,995,1567
+            Anyone can scan this with their camera to add the contact. @85,1583,894,1644
+             {The card} @85,1740,306,1882
+            James Okafor @338,1740,614,1801
+            Architect · Okafor & Lind @338,1801,710,1862
+            ✕ @900,1773,938,1834
+            *[field] James Okafor @85,1898,995,2066
+            Name @127,1895,223,1943
+            *[field] Architect @85,2082,995,2250
+            Job title @127,2079,257,2127
+            *[field] Okafor & Lind @85,2266,995,2274
+            Company @127,2263,279,2274
+!! TWICE  x2

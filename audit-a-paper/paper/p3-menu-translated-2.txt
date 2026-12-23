@@ -1,0 +1,21 @@
+            * {Back} @43,69,169,195
+            Menu Assistant @375,101,705,162
+            Menu Assistant @267,483,814,584
+            Snap a menu — dishes, prices in your money, what's in each, what fits your diet. @95,595,985,711
+            Your diet @53,780,187,841
+             {Vegetarian} @53,842,327,968
+             {Vegan} @348,842,543,953
+             {No pork} @564,842,786,968
+             {No beef} @53,953,274,1064
+             {No shellfish} @295,953,590,1079
+             {No nuts} @611,953,832,1079
+             {Gluten-free} @53,1064,340,1190
+             {Dairy-free} @361,1064,624,1190
+            🍽️ @467,1248,613,1407
+            Take or choose a photo of the menu. Hold it flat and fill the frame. @95,1439,985,1555
+             {Take a photo} @95,1587,985,1724
+            Take a photo @414,1625,666,1686
+             {Choose menu photos} @95,1756,985,1893
+            Choose menu photos @335,1794,745,1855
+            Open a PDF menu @363,1958,718,2019
+            Reading this menu is taking too long. Try one page or column at a time, in good light. @95,2083,985,2179

@@ -1,0 +1,30 @@
+            * {Back} @43,69,169,195
+            Business Cards @377,101,703,162
+            *[field]  @85,200,995,380
+            e.g. HIMSS conference, Chicago (optional) @127,216,953,338
+            Follow-up reminder @85,401,383,462
+             {None} @85,468,263,579
+             {Tomorrow} @284,468,545,594
+             {In 3 days} @566,468,809,594
+             {In a week, selected} @85,579,335,705
+             {In 2 weeks} @356,579,627,705
+             {Save all 3 to Contacts} @85,710,995,847
+            Save all 3 to Contacts @328,748,753,809
+            Tap ✕ on any card you don't want — it won't be saved. @53,911,881,972
+             {The card} @85,1036,306,1178
+            Brightwave Solar @338,1036,696,1097
+            Head of Sales @338,1097,548,1158
+            ✕ @900,1069,938,1130
+            *[field] Brightwave Solar @85,1194,995,1362
+            Name @127,1191,223,1239
+            *[field] Head of Sales @85,1378,995,1546
+            Job title @127,1375,257,1423
+            *[field]  @85,1562,995,1730
+            Company @127,1626,315,1687
+            *[field] +1 (312) 555-0147 @85,1746,995,1914
+            Phone @127,1743,231,1791
+            *[field] maria.lopez@brightwave.example @85,1930,995,2098
+            Email @127,1927,219,1975
+            *[field]  @85,2114,995,2274
+            Website @127,2178,294,2239
+!! TWICE  x3

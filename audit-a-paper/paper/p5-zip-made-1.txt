@@ -1,0 +1,14 @@
+            * {Back} @43,69,169,195
+            Make a Zip @423,101,657,162
+            ✓ Files.zip — 6 files, 8.5 MB @53,221,623,282
+            Packed 8.5 MB → 8.5 MB @53,303,439,364
+            Small enough to email. @53,385,401,446
+            Ready @53,467,196,532
+            One file, ready to send. @53,532,436,593
+             {Share} @53,651,1027,788
+            Share @483,689,598,750
+             {Save to my files} @53,809,1027,946
+            Save to my files @386,847,694,908
+             {Start again} @53,967,1027,1104
+            Start again @432,1005,648,1066
+            Back to the files @85,1158,399,1219

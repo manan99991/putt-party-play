@@ -1,0 +1,32 @@
+            * {Back} @43,69,169,195
+            Business Cards @377,101,703,137
+            *[field] maria.lopez@brightwave.example @85,200,995,254
+!! SMALL TARGET 910x54 maria.lopez@brightwave.example
+            *[field]  @85,270,995,438
+            Website @127,334,294,395
+            *[field]  @85,454,995,622
+            Address @127,518,293,579
+            + Phone @117,671,278,732
+            + Email @363,671,509,732
+             {Save to Contacts} @85,780,995,917
+            Save to Contacts @377,818,704,879
+             {Find on LinkedIn} @85,918,460,1044
+             {Call} @476,918,631,1029
+             {Email} @647,918,830,1044
+             {Share contact} @85,1029,410,1155
+             {QR code} @426,1029,658,1155
+             {The card} @85,1235,306,1377
+            James Okafor @338,1235,614,1296
+            Architect · Okafor & Lind @338,1296,710,1357
+            ✕ @900,1268,938,1329
+            *[field] James Okafor @85,1393,995,1561
+            Name @127,1390,223,1438
+            *[field] Architect @85,1577,995,1745
+            Job title @127,1574,257,1622
+            *[field] Okafor & Lind @85,1761,995,1929
+            Company @127,1758,279,1806
+            *[field] +1 (773) 555-0110 @85,1945,995,2113
+            Phone @127,1942,231,1990
+            *[field] james@okaforlind.example @85,2129,995,2274
+            Email @127,2126,219,2174
+!! TWICE  x2

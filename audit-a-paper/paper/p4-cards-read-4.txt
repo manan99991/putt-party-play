@@ -1,0 +1,34 @@
+            * {Back} @43,69,169,195
+            Business Cards @377,101,703,137
+            *[field] James Okafor @85,200,995,206
+!! SMALL TARGET 910x6 James Okafor
+            *[field] Architect @85,222,995,390
+            Job title @127,219,257,267
+            *[field] Okafor & Lind @85,406,995,574
+            Company @127,403,279,451
+            *[field] +1 (773) 555-0110 @85,590,995,758
+            Phone @127,587,231,635
+            *[field] james@okaforlind.example @85,774,995,942
+            Email @127,771,219,819
+            *[field]  @85,958,995,1126
+            Website @127,1022,294,1083
+            *[field]  @85,1142,995,1310
+            Address @127,1206,293,1267
+            + Phone @117,1359,278,1420
+            + Email @363,1359,509,1420
+             {Save to Contacts} @85,1468,995,1605
+            Save to Contacts @377,1506,704,1567
+             {Find on LinkedIn} @85,1606,460,1732
+             {Call} @476,1606,631,1717
+             {Email} @647,1606,830,1732
+             {Share contact} @85,1717,410,1843
+             {QR code} @426,1717,658,1843
+             {The card} @85,1923,306,2065
+            Priya Nair @338,1923,541,1984
+            Photographer · Studio Nair @338,1984,741,2045
+            ✕ @900,1956,938,2017
+            *[field] Priya Nair @85,2081,995,2249
+            Name @127,2078,223,2126
+            *[field] Photographer @85,2265,995,2274
+            Job title @127,2262,257,2274
+!! TWICE  x2

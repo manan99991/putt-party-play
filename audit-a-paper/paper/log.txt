@@ -1,0 +1,146 @@
+===== paper part 1
+> pick board.jpg|week.jpg
+> tool planner
+> tap Read a photo
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=2  <<< ONLY ONE CAN BE CHOSEN
+> sleep 8
+> whole plan-read
+  shot plan-read-1
+> try Add||Add them||Save||Add to my planner
+  tapped
+> sleep 2
+> whole plan-added
+  shot plan-added-1
+> tap Lists
+> sleep 1
+> whole plan-lists
+  shot plan-lists-1
+> pick week.jpg
+> tap Read a photo
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=1
+> sleep 8
+> whole plan-week
+  shot plan-week-1
+> try Add||Add them||Save
+  tapped
+> sleep 2
+> tap This week
+> sleep 1
+> whole plan-thisweek
+  shot plan-thisweek-1
+> back
+===== end paper part 1
+===== paper part 2
+> tool planner
+> sleep 1
+> whole plan-restart
+  shot plan-restart-1
+===== end paper part 2
+===== paper part 3
+> pick menu.jpg
+> tool menu
+> tap Choose menu photos
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=1
+> wait dishes||couldn't||too long|60
+  ok after 4.252s
+> whole menu-read
+  shot menu-read-1
+  shot menu-read-2
+> tap What should I order
+  MISS nothing says 'What should I order'
+> sleep 4
+> shot menu-picks
+  shot menu-picks
+> tap Translate dishes
+  MISS nothing says 'Translate dishes'
+> sleep 40
+> whole menu-translated
+  shot menu-translated-1
+  shot menu-translated-2
+> tap Another menu
+  MISS nothing says 'Another menu'
+> pick menu.jpg|bill.jpg
+> tap Choose menu photos
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=2
+> sleep 15
+> whole menu-two
+  shot menu-two-1
+  shot menu-two-2
+  shot menu-two-3
+  shot menu-two-4
+===== end paper part 3
+===== paper part 4
+> pick card1.jpg|card2.jpg|card3.jpg
+> tool cards
+> tap Choose card photos
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=3
+> wait Save all||Couldn't|60
+  ok after 12.659s
+> whole cards-read
+  shot cards-read-1
+  shot cards-read-2
+  shot cards-read-3
+  shot cards-read-4
+  shot cards-read-5
+  shot cards-read-6
+> tap QR code
+> sleep 2
+> shot cards-qr
+  shot cards-qr
+> tap Share contact
+  OUT android.intent.action.SEND type=text/x-vcard data=null pkg=null files=1 text=null extras=
+    FILE p4-out1-Brightwave Solar.vcf 237 bytes, type said text/x-vcard
+> sleep 2
+> tap Save all
+> sleep 3
+> whole cards-saved
+  shot cards-saved-1
+  shot cards-saved-2
+  shot cards-saved-3
+  shot cards-saved-4
+  shot cards-saved-5
+  shot cards-saved-6
+> pick cards-together.jpg
+> tap Choose card photos||more
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=1
+> sleep 12
+> whole cards-together
+  shot cards-together-1
+  shot cards-together-2
+  shot cards-together-3
+  shot cards-together-4
+  shot cards-together-5
+  shot cards-together-6
+> sh content query --uri content://com.android.contacts/contacts --projection display_name
+  Row: 0 display_name=Brightwave Solar
+Row: 1 display_name=James Okafor
+Row: 2 display_name=Priya Nair
+===== end paper part 4
+===== paper part 5
+> pick cat.jpg|contract.pdf|notes.txt|party.mp4
+> tool zipmaker
+> tap Add files
+  PICKER OPEN_DOCUMENT type=*/* */* several=true offered=4
+> sleep 3
+> pick coffee.jpg|person.jpg
+> tap Add photos
+  PICKER OPEN_DOCUMENT type=*/* image/*, video/* several=true offered=2
+> sleep 2
+> whole zip-items
+  shot zip-items-1
+  shot zip-items-2
+> tap Make zip
+> sleep 5
+> whole zip-made
+  shot zip-made-1
+> tap Share
+  OUT android.intent.action.SEND type=application/zip data=null pkg=null files=1 text=null extras=
+    FILE p5-out1-Files.zip 8454775 bytes, type said application/zip
+> sleep 3
+> try Save
+  SAVE AS p5-saved-Files.zip type=application/zip
+  tapped
+> sleep 2
+> shot zip-saved
+  shot zip-saved
+===== end paper part 5

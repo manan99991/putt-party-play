@@ -1,0 +1,33 @@
+            * {Back} @43,69,169,195
+            Business Cards @377,101,703,137
+            *[field] Architect @85,137,995,195
+            *[field] Okafor & Lind @85,211,995,379
+            Company @127,208,279,256
+            *[field] +1 (773) 555-0110 @85,395,995,563
+            Phone @127,392,231,440
+            *[field] james@okaforlind.example @85,579,995,747
+            Email @127,576,219,624
+            *[field]  @85,763,995,931
+            Website @127,827,294,888
+            *[field]  @85,947,995,1115
+            Address @127,1011,293,1072
+            + Phone @117,1164,278,1225
+            + Email @363,1164,509,1225
+             {Save to Contacts} @85,1273,995,1410
+            Save to Contacts @377,1311,704,1372
+             {Find on LinkedIn} @85,1411,460,1537
+             {Call} @476,1411,631,1522
+             {Email} @647,1411,830,1537
+             {Share contact} @85,1522,410,1648
+             {QR code} @426,1522,658,1648
+             {The card} @85,1728,306,1870
+            Priya Nair @338,1728,541,1789
+            Photographer · Studio Nair @338,1789,741,1850
+            ✕ @900,1761,938,1822
+            *[field] Priya Nair @85,1886,995,2054
+            Name @127,1883,223,1931
+            *[field] Photographer @85,2070,995,2238
+            Job title @127,2067,257,2115
+            *[field] Studio Nair @85,2254,995,2274
+            Company @127,2251,279,2274
+!! TWICE  x2

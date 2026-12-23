@@ -1,0 +1,32 @@
+            * {Back} @43,69,169,195
+            Make a Zip @423,101,657,152
+            📄 @79,224,140,289
+            *[field] notes.txt @161,200,875,299
+!! SMALL TARGET 714x99 notes.txt
+            135 B @161,299,246,360
+             {Remove} @896,204,1001,309
+            ✕ @929,226,968,287
+            📄 @79,480,140,545
+            *[field] party.mp4 @161,408,875,555
+            7.5 MB @161,555,260,616
+             {Remove} @896,460,1001,565
+            ✕ @929,482,968,543
+            🖼 @79,736,140,801
+            *[field] coffee.jpg @161,664,875,811
+            383 KB @161,811,265,872
+             {Remove} @896,716,1001,821
+            ✕ @929,738,968,799
+            🖼 @79,992,140,1057
+            *[field] person.jpg @161,920,875,1067
+            355 KB @161,1067,265,1128
+             {Remove} @896,972,1001,1077
+            ✕ @929,994,968,1055
+            6 files · 8.5 MB @53,1165,283,1226
+            Make photos smaller (good for email) @85,1317,858,1378
+            Remove where photos were taken @85,1454,858,1515
+            Applies to the photos in this zip only. Your originals don't change. Photos are saved as JPEG so they open everywhere. @85,1558,995,1680
+            *[field] Files @53,1738,1027,1906
+            Zip name @95,1735,246,1783
+             {Make zip} @53,1932,1027,2069
+            Make zip @454,1970,627,2031
+            Clear all @457,2128,624,2189

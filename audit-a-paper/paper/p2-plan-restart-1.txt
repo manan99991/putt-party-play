@@ -1,0 +1,12 @@
+            * {Back} @43,69,169,195
+            Photo to Checklist @344,101,736,162
+             {Read a photo} @53,221,529,358
+            Read a photo @161,259,421,320
+             {Take one} @550,221,1027,358
+            Take one @701,259,877,320
+             {Today, selected} @53,375,243,501
+             {This week} @264,375,526,501
+             {Lists} @547,375,715,501
+            Nothing dated for today. Your lists are under Lists. @85,549,841,610
+            A note at 8:00 with what's due that day @85,749,879,810
+            * {A note at 8:00 with what's due that day} @879,717,1005,843
