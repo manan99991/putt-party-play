@@ -1,0 +1,70 @@
+
+#### links
+[001] settings Permissions: Tenzy | Archive | Uninstall | Force stop | Notifications | Off | Permissions | Photos and videos | Storage & cache | 418 MB used in internal storage | Wi‑Fi data usage | 8.67 kB used since Dec 23 | Screen time | 10 minutes today | App battery usage | Navigate up | Open | App info | Back | Home | Recents
+  front app: com.android.settings
+[002] settings Send feedback: Welcome to Gmail | One app for all of your email | SKIP | Next | Back | Home | Recents
+  front app: com.google.android.gm
+[003] settings Share Tenzy with a friend: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Back | Home | Recents
+  front app: com.android.intentresolver
+  ?? no 'Settings' on screen
+  ?? no 'Privacy' on screen
+[004] settings Privacy: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  front app: com.android.intentresolver
+  ?? no 'Settings' on screen
+  ?? no 'About' on screen
+[005] settings About: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  front app: com.android.intentresolver
+
+#### rate
+  ?? no 'Settings' on screen
+  ?? no 'Rate Tenzy' on screen
+[006] rate: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+CRASH LOG 
+
+#### runs
+  ?? no 'New paper into searchable PDFs' on screen
+[007] autorun New paper into searchable PDFs: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  ?? no 'Test run' on screen
+[008] autorun result New paper into searchable PDFs: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  ?? no 'My newest photos as one collage' on screen
+[009] autorun My newest photos as one collage: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  ?? no 'Test run' on screen
+[010] autorun result My newest photos as one collage: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  ?? no 'Business cards into my contacts' on screen
+[011] autorun Business cards into my contacts: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  ?? no 'Test run' on screen
+[012] autorun result Business cards into my contacts: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  ?? no 'My week, as one short film' on screen
+[013] autorun My week, as one short film: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  ?? no 'Test run' on screen
+[014] autorun result My week, as one short film: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  ?? no 'Nudge me about overdue invoices' on screen
+[015] autorun Nudge me about overdue invoices: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  ?? no 'Test run' on screen
+[016] autorun result Nudge me about overdue invoices: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  ?? no 'Back up my contacts every week' on screen
+[017] autorun Back up my contacts every week: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  ?? no 'Test run' on screen
+[018] autorun result Back up my contacts every week: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+
+#### bin_
+  ?? no 'My tools' on screen
+  ?? no 'More' on screen
+[019] tool menu: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  ?? no 'Delete' on screen
+[020] tool deleted: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+[021] bin: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  ?? no 'Put back' on screen
+[022] put back: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+
+#### paywallfree
+  ?? no 'All helpers' on screen
+  ?? no 'Photos' on screen
+[023] locks in lists: Sharing link | https://play.google.com/store/apps/details?id=com.tenzy.toolkit | Copy | No recommended people to share with | Quick Share | Tenzy | Gmail | Chrome | Drive | Android Accessibility Suite | Read aloud | Bluetooth | Chrome | Drive | Gmail | Messages | Quick Share | Tenzy | Back | Home | Recents
+  ?? no box to type in
+  set_text: {'code': -32002, 'data': 'Selector [focused=True]', 'method': 'wait'}
+  typed by keys: False
+  ?? no 'Build it for me' on screen
+  ?? no 'Save' on screen
+[024] free build saved: Welcome to Gmail | One app for all of your email | SKIP | Next | Back | Home | Recents
+exit 0
