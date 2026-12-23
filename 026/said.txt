@@ -1,0 +1,18 @@
+image/jpeg shared: 0
+more ['20 at a time. 10 more to go.']
+{Save or share} | Save or share | 20 of 20 done | holiday 01.jpg | 285 KB · JPG | holiday 02.jpg | 279 KB · JPG | holiday 03.jpg | 285 KB · JPG | holiday 04.jpg | 285 KB · JPG | holiday 05.jpg | 291 KB · JPG | holiday 06.jpg | 286 KB · JPG | holiday 07.jpg | 287 KB · JPG | holiday 08.jpg | 286 KB · JPG | holiday 09.jpg | 280 KB · JPG | holiday 10.jpg | 287 KB · JPG
+      android.permission.POST_NOTIFICATIONS
+      android.permission.CAMERA
+      android.permission.RECORD_AUDIO
+      android.permission.READ_MEDIA_IMAGES
+      android.permission.READ_MEDIA_VIDEO
+      android.permission.READ_MEDIA_VISUAL_USER_SELECTED
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_MEDIA_IMAGES: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_MEDIA_VIDEO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+
+[97 s]
