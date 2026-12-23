@@ -87,13 +87,18 @@ enum DocEngine {
         // 22 Dec: on the build Mac a page of clear type came back empty, with no error, right after another job had used
         // Vision. Asked again without guessing the language first, which is the one part of the read that can be skipped.
         if found.isEmpty { found = pass(cg, guessLanguage: false); if !found.isEmpty { print("UPG| text found only on the second way: \(found.count) lines") } }
-        // 23 Dec: once in some hundreds of runs both ways still came back empty on clear words, and the same picture read fine a moment
-        // later. When the quicker finder does see writing, nothing isn't the answer: given half a second and asked once more.
-        if found.isEmpty, !Task.isCancelled {
+        // 23 Dec: now and then, right after much other use of Vision, clear words come back empty or a receipt as a single line, and
+        // the same picture reads fine a moment later. The quicker finder says how many pieces of writing there are: far fewer lines
+        // than that isn't an answer yet. Given half a second and asked again, twice at most; the fuller reading is kept.
+        if found.count < 8, !Task.isCancelled {
             let marks = VNDetectTextRectanglesRequest()
-            if (try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([marks])) != nil, !(marks.results ?? []).isEmpty {
-                Thread.sleep(forTimeInterval: 0.5); found = pass(cg, guessLanguage: false)
-                print("UPG| writing was there but not read; asked again: \(found.count) lines")
+            try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([marks])
+            let rows = Self.rows(of: (marks.results ?? []).map(\.boundingBox))
+            for go in 1...(rows < 3 ? 1 : 2) where found.count * 2 < rows {
+                Thread.sleep(forTimeInterval: 0.5)
+                let more = pass(cg, guessLanguage: go == 1)
+                print("UPG| \(rows) rows of writing, \(found.count) read; asked again: \(more.count)")
+                if more.count > found.count { found = more }
             }
         }
         let sure = found.isEmpty ? 0 : found.map(\.1).reduce(0, +) / Float(found.count)
@@ -106,6 +111,13 @@ enum DocEngine {
             for (l, c) in extra where !found.contains(where: { overlap($0.0.box, l.box) > 0.3 }) { found.append((l, c)) }
         }
         return found.map(\.0)
+    }
+
+    /// How many rows the pieces of writing stand in: pieces beside each other are one line of text.
+    static func rows(of boxes: [CGRect]) -> Int {
+        var mids: [CGFloat] = []
+        for b in boxes.sorted(by: { $0.midY < $1.midY }) where mids.last.map({ b.midY - $0 > max(0.008, b.height * 0.6) }) ?? true { mids.append(b.midY) }
+        return mids.count
     }
 
     private static func pass(_ cg: CGImage, again: Bool = true, guessLanguage: Bool = true) -> [(OCRLine, Float)] {
