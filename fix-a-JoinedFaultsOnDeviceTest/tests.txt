@@ -234,39 +234,56 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
 INSTRUMENTATION_STATUS: current=17
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=20
-INSTRUMENTATION_STATUS: stack=java.lang.IndexOutOfBoundsException: Empty list doesn't contain element at index 0.
-	at kotlin.collections.EmptyList.get(Collections.kt:37)
-	at kotlin.collections.EmptyList.get(Collections.kt:25)
-	at com.handytools.app.tools.builder.BuilderScreenKt$ChainRunScreen$runBatch$2.invokeSuspend(BuilderScreen.kt:1141)
-	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
-	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
-	at android.os.Handler.handleCallback(Handler.java:938)
-	at android.os.Handler.dispatchMessage(Handler.java:99)
-	at android.os.Looper.loop(Looper.java:223)
-	at android.app.ActivityThread.main(ActivityThread.java:7656)
-	at java.lang.reflect.Method.invoke(Native Method)
-	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@2068c63, Dispatchers.Main.immediate]
-
-INSTRUMENTATION_STATUS: stream=
-Process crashed while executing thirtyPhotosBecomeOnePdfSmallEnoughToSend(com.handytools.app.JoinedFaultsOnDeviceTest):
-java.lang.IndexOutOfBoundsException: Empty list doesn't contain element at index 0.
-	at kotlin.collections.EmptyList.get(Collections.kt:37)
-	at kotlin.collections.EmptyList.get(Collections.kt:25)
-	at com.handytools.app.tools.builder.BuilderScreenKt$ChainRunScreen$runBatch$2.invokeSuspend(BuilderScreen.kt:1141)
-	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
-	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
-	at android.os.Handler.handleCallback(Handler.java:938)
-	at android.os.Handler.dispatchMessage(Handler.java:99)
-	at android.os.Looper.loop(Looper.java:223)
-	at android.app.ActivityThread.main(ActivityThread.java:7656)
-	at java.lang.reflect.Method.invoke(Native Method)
-	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@2068c63, Dispatchers.Main.immediate]
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=thirtyPhotosBecomeOnePdfSmallEnoughToSend
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_RESULT: shortMsg=Process crashed.
-INSTRUMENTATION_CODE: 0
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPageFromANotificationIsOnTopAndThePreviewComesBack
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPageFromANotificationIsOnTopAndThePreviewComesBack
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aShrinkNeverGrowsAFile
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aShrinkNeverGrowsAFile
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=whatComesAfterTheJoinIsDoneToTheOnePdf
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=whatComesAfterTheJoinIsDoneToTheOnePdf
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 502.268
+
+OK (20 tests)
+
+
+INSTRUMENTATION_CODE: -1

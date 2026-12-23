@@ -64,9 +64,18 @@ INSTRUMENTATION_STATUS: test=aReaderThatNeverAnswersSaysWhichAndCanBeTriedAgain
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=thirtyPhotosBecomeOnePdfSmallEnoughToSend
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.IndexOutOfBoundsException: Empty list doesn't contain element at index 0.
-	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@2068c63, Dispatchers.Main.immediate]
-java.lang.IndexOutOfBoundsException: Empty list doesn't contain element at index 0.
-	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@2068c63, Dispatchers.Main.immediate]
 INSTRUMENTATION_STATUS: test=thirtyPhotosBecomeOnePdfSmallEnoughToSend
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=aPageFromANotificationIsOnTopAndThePreviewComesBack
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=aPageFromANotificationIsOnTopAndThePreviewComesBack
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=aShrinkNeverGrowsAFile
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=aShrinkNeverGrowsAFile
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=whatComesAfterTheJoinIsDoneToTheOnePdf
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=whatComesAfterTheJoinIsDoneToTheOnePdf
+INSTRUMENTATION_STATUS_CODE: 0
+OK (20 tests)
