@@ -3,7 +3,7 @@ from aud import *
 def receipts_pdf():
     open_("builder"); field(); type_("put my receipts into one PDF"); d.press("back"); tap("Build it for me"); time.sleep(2); shot("receipts pdf built"); up(4); shot("receipts pdf foot"); tap("Save", True); time.sleep(2); shot("saved to"); tap("My tools") ; shot("my tools"); tap("Run", True); shot("run page"); tap("Choose"); allow(); pick(["receipt1.jpg","receipt2.jpg","receipt3.jpg"]); time.sleep(12); shot("run result"); up(); shot("run result 2"); back(); shot("back from run")
 def template_receipt():
-    open_("builder"); tap("Start from a template"); shot("templates"); tap("Photo", True); shot("templates photo"); tap("Run", True); shot("template run"); back(); shot("back from template run")
+    open_("builder"); tap("Templates"); shot("templates"); tap("Photo", True); shot("templates photo"); tap("Run", True); shot("template run"); back(); shot("back from template run")
 def have():
     for k, n in (("Photo","receipt1.jpg"),("Video","clip1.mp4"),("Audio","meeting.mp3"),("PDF","lease.pdf")):
         open_("builder"); tap(k, True); allow(); pick([n]); time.sleep(3); shot("builder have " + k)
