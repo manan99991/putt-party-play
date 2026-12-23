@@ -1,4 +1,4 @@
-commit a1a4dc86ce2a39a6451bfa1177cb8857a821e714 run 51449038459 (still running, 22:11:58)
+commit a1a4dc86ce2a39a6451bfa1177cb8857a821e714 run 51449038459 (still running, 22:15:00)
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' started.
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' passed (0.732 seconds).
 Test Case '-[HandyToolsTests.AlertWordsTests testEveryBlankIsKept]' started.
@@ -331,3 +331,109 @@ ENTRY|shield|image|good|PASS|0.236|
 ENTRY|shield|image|damaged|PASS|0.196|
 ENTRY|scan|image|good|PASS|0.259|
 ENTRY|scan|image|damaged|PASS|0.143|
+ENTRY|meetingnotes|audio|good|PASS|0.239|
+ENTRY|meetingnotes|audio|damaged|PASS|0.139|
+ENTRY|audioclean|audio|good|PASS|0.183|
+ENTRY|audioclean|audio|damaged|PASS|0.134|
+ENTRY|audioedit|audio|good|PASS|0.303|
+ENTRY|audioedit|audio|damaged|PASS|0.133|
+ENTRY|audiocompress|audio|good|PASS|0.179|
+ENTRY|audiocompress|audio|damaged|PASS|0.181|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|audiomix|audio|good|PASS|0.075|
+ENTRY|audiomix|audio|damaged|PASS|0.079|
+ENTRY|audiotags|audio|good|PASS|0.190|
+ENTRY|audiotags|audio|damaged|PASS|0.189|
+ENTRY|audioconvert|audio|good|PASS|0.191|
+ENTRY|audioconvert|audio|damaged|PASS|0.191|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|zipmaker|audio|good|PASS|0.082|
+ENTRY|zipmaker|audio|damaged|PASS|0.082|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|video|video|good|PASS|0.182|
+ENTRY|video|video|damaged|PASS|0.168|
+ENTRY|post|video|good|PASS|0.207|
+ENTRY|post|video|damaged|PASS|0.198|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|beatreel|video|good|PASS|0.166|
+ENTRY|beatreel|video|damaged|PASS|0.166|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|trailer|video|good|PASS|0.153|
+ENTRY|trailer|video|damaged|PASS|0.153|
+ENTRY|celebrate|video|good|PASS|0.300|
+ENTRY|celebrate|video|damaged|PASS|0.154|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|funny|video|good|PASS|0.323|
+ENTRY|funny|video|damaged|PASS|0.182|
+ENTRY|fitit|video|good|PASS|0.184|
+ENTRY|fitit|video|damaged|PASS|0.184|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|formatfix|video|good|PASS|0.079|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|formatfix|video|damaged|PASS|0.003|• How to use / That file couldn't be opened. It may be damaged.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|audiomix|video|good|PASS|0.025|
+ENTRY|audiomix|video|damaged|PASS|0.042|
+ENTRY|audioconvert|video|good|PASS|0.224|
+ENTRY|audioconvert|video|damaged|PASS|0.253|
+ENTRY|ringtone|video|good|PASS|0.203|
+ENTRY|ringtone|video|damaged|PASS|0.115|
+ENTRY|audioclean|video|good|PASS|0.172|
+ENTRY|audioclean|video|damaged|PASS|0.117|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|audioedit|video|good|PASS|0.285|
+ENTRY|audioedit|video|damaged|PASS|0.108|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|audiocompress|video|good|PASS|0.182|
+ENTRY|audiocompress|video|damaged|PASS|0.186|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|meetingnotes|video|good|PASS|0.203|
+ENTRY|meetingnotes|video|damaged|PASS|0.102|
+ENTRY|fileviewer|file|good|PASS|0.323|
+ENTRY|fileviewer|file|damaged|PASS|0.296|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|zipmaker|file|good|PASS|0.082|
+ENTRY|zipmaker|file|damaged|PASS|0.082|
+ENTRY|terms|text|good|PASS|0.207|
+ENTRY|terms|text|damaged|PASS|0.106|
+Test Case '-[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor]' passed (280.239 seconds).
+Test Case '-[HandyToolsTests.EntryPointTests testLeavingMidJobAndComingBack]' started.
