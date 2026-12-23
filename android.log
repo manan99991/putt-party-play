@@ -25,10 +25,10 @@ Daemon will be stopped at the end of the build
 	uses-permission#android.permission.ACCESS_ADSERVICES_TOPICS was tagged at AndroidManifest.xml:27 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
-> Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:javaPreCompileDebugUnitTest
 > Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebug
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
 > Task :app:processDebugResources
 > Task :app:kspDebugKotlin
 > Task :app:compileDebugKotlin
@@ -340,16 +340,16 @@ exception:                                 ^^^^^^^^^
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:processDebugJavaRes
-> Task :app:bundleDebugClassesToCompileJar
 > Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
 > Task :app:kspDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797996393432.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797998127111.json
 
-BUILD SUCCESSFUL in 5m 16s
+BUILD SUCCESSFUL in 5m 8s
 26 actionable tasks: 26 executed
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -377,8 +377,8 @@ Daemon will be stopped at the end of the build
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets
 > Task :app:desugarDebugFileDependencies
-> Task :app:mergeDebugJniLibFolders
 > Task :app:compressDebugAssets
+> Task :app:mergeDebugJniLibFolders
 > Task :app:checkDebugDuplicateClasses
 > Task :app:mergeDebugNativeLibs
 > Task :app:kspDebugKotlin
@@ -707,9 +707,9 @@ exception:                                 ^^^^^^^^^
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797996709499.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797998434308.json
 
-BUILD SUCCESSFUL in 5m 10s
+BUILD SUCCESSFUL in 5m 6s
 38 actionable tasks: 23 executed, 15 up-to-date
 === keystore sanity ===
 upload.jks bytes: 2694 (expect ~2694)
@@ -748,30 +748,26 @@ Daemon will be stopped at the end of the build
 	uses-permission#android.permission.ACCESS_ADSERVICES_TOPICS was tagged at AndroidManifest.xml:27 to remove other declarations but no other declaration present
 
 > Task :app:processReleaseManifest
-> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseResources
 > Task :app:javaPreCompileRelease
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseJniLibFolders
-> Task :app:mergeReleaseResources
+> Task :app:processReleaseManifestForPackage
 > Task :app:writeReleaseAppMetadata
 > Task :app:collectReleaseDependencies
 > Task :app:configureReleaseDependencies
 > Task :app:parseReleaseIntegrityConfig
 > Task :app:validateSigningRelease
-> Task :app:mergeReleaseNativeLibs
 > Task :app:processReleaseResources
+> Task :app:mergeReleaseNativeLibs
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
 
 > Task :app:extractReleaseNativeSymbolTables
-
 > Task :app:kspReleaseKotlin
-e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
-    1. Kotlin compile daemon is ready
-
 > Task :app:compileReleaseKotlin
 e: Daemon compilation failed: null
 java.lang.Exception
@@ -1107,9 +1103,9 @@ WARNING: R8: An error occurred when parsing kotlin metadata. This normally happe
 > Task :app:produceReleaseBundleIdeListingFile
 > Task :app:createReleaseBundleListingFileRedirect
 > Task :app:bundleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797997020291.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797998741267.json
 
-BUILD SUCCESSFUL in 8m 56s
+BUILD SUCCESSFUL in 8m 28s
 50 actionable tasks: 50 executed
 == release permissions
    android.permission.ACCESS_COARSE_LOCATION
@@ -1142,6 +1138,6 @@ BUILD SUCCESSFUL in 8m 56s
 OK: no ads, no advertising ID, nothing undeclared
 OK: no health tool in the bundle (2 code files), the manifest or the listing
   public static final boolean DEBUG = false;
-  public static final int VERSION_CODE = 537;
+  public static final int VERSION_CODE = 538;
   public static final boolean INTERNAL_UNLOCK = true;
 OK: Pro opens with a subscription, or on one phone for 14 days with the reviewers' code
