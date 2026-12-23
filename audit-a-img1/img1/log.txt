@@ -1,0 +1,61 @@
+===== img1 part 1
+> pick big.jpg|cat.jpg|person.jpg
+> tool media
+> tap Choose photo
+  PICKER PICK_IMAGES type=image/* null several=false offered=3  <<< ONLY ONE CAN BE CHOSEN
+> wait original|15
+  ok after 2.366s
+> shot media-loaded
+  shot media-loaded
+> tap Under 1 MB
+> tap Shrink
+> tapn Shrink|1
+> wait Done ·|40
+  ok after 1.579s
+> whole media-shrunk
+  shot media-shrunk-1
+  shot media-shrunk-2
+  shot media-shrunk-3
+> tap Save
+> sleep 3
+> shot media-saved
+  shot media-saved
+> newest images|1
+  4 in images
+  big-small.jpg in Pictures/Tenzy/ 911378 bytes
+    FILE p1-kept1-big-small.jpg 911378 bytes, type said image/jpeg
+> tap Share
+  OUT android.intent.action.SEND type=image/jpeg data=null pkg=null files=1 text=null extras=
+    FILE p1-out2-big-small.jpg 911378 bytes, type said image/jpeg
+> sleep 2
+> back
+> sleep 1
+> tool media
+> shot media-after-back
+  shot media-after-back
+> pick person.jpg
+> tap Choose photo||Choose another
+  PICKER PICK_IMAGES type=image/* null several=false offered=1
+> sleep 4
+> tap Remove bg
+> tap White
+> tapn Remove background|0
+> wait Done ·||Couldn't||model|90
+  MISS wait 'Done ·||Couldn't||model' after 90.161s
+> whole media-bg
+  shot media-bg-1
+  shot media-bg-2
+  shot media-bg-3
+> tap Passport
+> tap Crop to passport size
+> wait Done ·||centred crop||Couldn't|60
+  MISS wait 'Done ·||centred crop||Couldn't' after 60.278s
+> whole media-passport
+  shot media-passport-1
+  shot media-passport-2
+> tap Make print sheet
+> sleep 5
+> shot media-sheet
+  shot media-sheet
+> tap Product photo
+> sleep 25

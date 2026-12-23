@@ -1,0 +1,41 @@
+            * {Back} @43,134,169,260
+            Media Studio @399,166,681,227
+            347 KB @131,265,285,296
+            original @149,296,267,339
+            585 KB @463,265,617,296
+            result @494,296,585,339
+            4×6 in · 6 copies @716,265,1027,296
+            size @842,296,902,339
+             {US 2×2 in, selected} @53,376,312,492
+             {EU 35×45 mm} @333,376,670,502
+             {India 2×2} @691,376,942,502
+             {UK 35×45} @53,492,317,618
+             {Crop to passport size} @53,634,1027,771
+            Crop to passport size @334,672,747,733
+            QUICK CHECK @58,803,284,846
+            ✗ @53,870,116,931
+            Neutral face @116,870,339,928
+            That's a big smile. Most countries want a neutral face. @116,928,993,976
+            ✗ @53,992,116,1053
+            Light, plain background @116,992,542,1050
+            The background is dark or busy. Stand in front of a plain light wall. @116,1050,1027,1146
+            ✓ @53,1162,116,1223
+            One face, clearly visible @116,1162,545,1220
+            ✓ @53,1239,116,1300
+            Looking straight at the camera @116,1239,667,1297
+            ✓ @53,1316,116,1377
+            Eyes open @116,1316,303,1374
+            ✓ @53,1393,116,1454
+            Sharp and in focus @116,1393,451,1451
+            ✓ @53,1470,116,1531
+            Enough detail to print @116,1470,511,1528
+            ✓ @53,1547,116,1608
+            Even light, no harsh shadows @116,1547,647,1605
+            A helper, not an official check. @53,1648,544,1696
+            PRINT SHEET · 4×6 IN @58,1728,406,1771
+             {4 copies} @53,1772,282,1898
+             {6 copies, selected} @303,1772,532,1898
+             {Make print sheet} @53,1908,1027,2045
+            Make print sheet @377,1946,703,2007
+            Centres the face and crops to the exact ratio at 300 dpi; prints 4 or 6 on a 4×6 sheet. Always check your authority's exact rules before printing. @53,2077,1027,2221
+            Done · 585 KB @53,2253,313,2274

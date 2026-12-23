@@ -1,0 +1,24 @@
+            * {Back} @43,134,169,260
+            Media Studio @399,166,681,227
+             {Preview} @68,265,1013,1126
+             {Choose photo} @53,1152,625,1289
+            Choose photo @204,1190,474,1251
+             {Video} @646,1152,1027,1289
+            Video @779,1190,894,1251
+            347 KB @131,1341,285,1402
+            original @149,1402,267,1445
+            — @517,1341,563,1402
+            result @494,1402,585,1445
+            1536×1536 @752,1341,992,1402
+            size @842,1402,902,1445
+            Works on your phone @77,1505,408,1548
+             {Transparent} @53,1562,347,1688
+             {White, selected} @368,1562,563,1688
+             {Blur} @584,1562,743,1688
+             {Colour} @764,1562,964,1688
+             {Your photo} @53,1678,327,1804
+             {Remove background} @53,1820,1027,1957
+            Remove background @341,1858,740,1919
+             {Go to Shrink} @53,1963,355,2089
+             {Go to Redact} @376,1963,686,2089
+            The cut-out model is still downloading — give it a moment and try again, or use Shrink / Redact. @53,2105,1027,2221
