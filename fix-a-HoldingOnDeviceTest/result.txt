@@ -7,11 +7,8 @@ INSTRUMENTATION_STATUS: test=socialVideo
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=fitUnderALimit
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: fitit: a copy in My stuff
-Error in fitUnderALimit(com.handytools.app.HoldingOnDeviceTest):
-java.lang.AssertionError: fitit: a copy in My stuff
 INSTRUMENTATION_STATUS: test=fitUnderALimit
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=animate
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=animate
@@ -29,6 +26,5 @@ INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=scrubberVideo
 INSTRUMENTATION_STATUS_CODE: 0
 java.lang.AssertionError: post was still at work when it was closed
-java.lang.AssertionError: fitit: a copy in My stuff
 FAILURES!!!
-Tests run: 6,  Failures: 2
+Tests run: 6,  Failures: 1
