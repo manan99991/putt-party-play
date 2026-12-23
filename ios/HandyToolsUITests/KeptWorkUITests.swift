@@ -48,7 +48,10 @@ final class KeptWorkUITests: XCTestCase {
         XCTAssertTrue(app.buttons["scrub-look-again"].exists)
         let run = app.buttons["scrub-run"].firstMatch; XCTAssertTrue(run.exists); XCTAssertFalse(run.isEnabled, "a copy can be made without a look or a mark")
         let page = app.descendants(matching: .any)["scrub-page"].firstMatch
-        for _ in 0..<4 where !page.isHittable { app.swipeUp() }
+        // Scrolled by the cards above it: a finger on the photo draws.
+        for _ in 0..<5 where page.frame.maxY > app.frame.maxY - 150 {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.32)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12))); usleep(500_000)
+        }
         page.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.3)).press(forDuration: 0.15, thenDragTo: page.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.5)))
         XCTAssertTrue(run.waitForExistence(timeout: 3) && run.isEnabled); XCTAssertEqual(run.label, "Cover what I marked"); run.tap()
         XCTAssertTrue(app.descendants(matching: .any)["scrub-by-hand"].firstMatch.waitForExistence(timeout: 20), "the copy doesn't say what wasn't checked")

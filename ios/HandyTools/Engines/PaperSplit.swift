@@ -36,9 +36,12 @@ enum PaperSplit {
     /// photo. (23 Dec: the cut kept the upper of two receipts, and the lower one was gone before anything was read.)
     static func several(in img: UIImage, page: UIImage, ocr: [DocEngine.OCRLine], of kind: Of) -> [UIImage] {
         let here = pieces(page, ocr: ocr, of: kind)
-        guard page !== img, !ChainText.looksLikeScreenshot(img), rows(img) - rows(page) >= 3 else { return here }
+        guard page !== img, rows(img) - rows(page) >= 3 else { return here }
         let all = pieces(img, ocr: DocEngine.recognize(img), of: kind)
-        return all.count > here.count ? all : here
+        guard all.count > here.count else { return here }
+        // On a screenshot the smaller pictures round the receipt are other people's: only papers about as wide as each other count there.
+        if ChainText.looksLikeScreenshot(img), let wide = all.map(\.size.width).max(), all.contains(where: { $0.size.width < wide * 0.7 }) { return here }
+        return all
     }
     private static func rows(_ i: UIImage) -> Int {
         guard let cg = i.normalizedUp().cgImage else { return 0 }

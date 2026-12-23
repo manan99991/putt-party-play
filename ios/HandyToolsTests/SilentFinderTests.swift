@@ -7,7 +7,8 @@ import PDFKit
 /// clean, hidden or proved, and nothing is saved as such, whichever tool asked. A stand-in finder that never answers takes its place here.
 @MainActor final class SilentFinderTests: XCTestCase {
     override func tearDown() { Scrubber.silent = nil }
-    private let faces: (VNRequest) -> Bool = { $0 is VNDetectFaceRectanglesRequest }, words: (VNRequest) -> Bool = { $0 is VNRecognizeTextRequest }
+    private func faces(_ r: VNRequest) -> Bool { NSStringFromClass(type(of: r)).contains("Face") }
+    private func words(_ r: VNRequest) -> Bool { NSStringFromClass(type(of: r)).contains("RecognizeText") }
     private func person() throws -> UIImage { try XCTUnwrap(UIImage(named: "sample-person") ?? UIImage(named: "demo_person")).normalizedUp() }
 
     func testAPhotoNobodyLookedAtIsNotAPhotoWithoutFaces() async throws {
@@ -32,14 +33,14 @@ import PDFKit
         let made = await SampleAssets.movie(), film = try XCTUnwrap(made)
         let folder = FileManager.default.temporaryDirectory
         func mp4s() -> Int { ((try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []).filter { $0.hasSuffix(".mp4") }.count }
-        for silent in [faces, words] {
+        for silent in [self.faces, self.words] as [(VNRequest) -> Bool] {
             Scrubber.silent = silent; let before = mp4s()
             guard case .unchecked = await Scrubber.clean(film) else { return XCTFail("a video came out as clean") }
             let none = await Scrubber.scrubVideo(film); XCTAssertNil(none); XCTAssertEqual(mp4s(), before, "a copy was left behind")
         }
         // One silent moment in the middle is enough.
         nonisolated(unsafe) var n = 0
-        Scrubber.silent = { r in guard r is VNDetectFaceRectanglesRequest else { return false }; n += 1; return n == 4 }
+        Scrubber.silent = { r in guard NSStringFromClass(type(of: r)).contains("Face") else { return false }; n += 1; return n == 4 }
         guard case .unchecked = await Scrubber.clean(film) else { return XCTFail("one moment nobody looked at, and the video was called clean") }
         Scrubber.silent = nil
         guard case .clean = await Scrubber.clean(film) else { return XCTFail("no clean copy with the finder back") }
