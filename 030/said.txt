@@ -1,0 +1,18 @@
+/dev/block/dm-40   8107484 1659284   6300744  21% /data/user/0
+
+/dev/block/dm-40   8107484 7898524     61504 100% /data/user/0
+
+image/jpeg shared: 0
+{Back} | 30 photos | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | {File 3} | {In use. Tap to leave it out.} | {File 4} | {In use. Tap to leave it out.} | {File 5} | {In use. Tap to leave it out.} | {File 6} | {In use. Tap to leave it out.} | {File 7} | {In use. Tap to leave it out.} | {File 8} | {In use. Tap to leave it out.} | {Show all · 30} | Show all · 30 | Looking for receipts… | 0.0 | You can pick a job now | Receipts to Excel | One row for each receipt, all in one sheet | Make one PDF | Every photo a page, in this order | Make them smaller | Each one under 1 MB, easy to send | Remove the location | Copies that don't say where or when
+{Back} | Make one PDF | Each photo a page, in this order | {File 1} | {File 2} | {File 3} | {File 4} | {File 5} | {File 6} | {File 7} | {File 8} | {Show all · 30} | Show all · 30 | 20 at a time. 10 more to go. | Photos 23 Dec 2026.pdf | PDF document · 55.0 MB · 20 pages | {↗  Open with} | {⇪  Share} | {PDF page 1}
+/dev/block/dm-40   8107484 7858908    101120  99% /data/user/0
+
+video/mp4 shared: 0
+{Back} | What to do with this video | Pick a job. Your file is already in it. | {File 1} | VID_beach.mp4 | MP4 video · 15.2 MB | Open | Play it here | Tools for a video | Trim or shrink it | Cut it, mute it, or make it small enough to send | Add effects to a video | Funny faces, backgrounds, music, looks | Post to social apps | One video, ready for every app you post on | Make a reel to the beat | Your clips and photos, in time with a song | Make a movie trailer | Your clips as an epic trailer | Add a funny moment
+{Back} | Edit a video | Edit a video | Trim, shrink, mute, convert, GIF — one clip, one place | Your video | Reading it… | Do one thing to it | {Shrink, selected} | {Trim} | {To MP4} | {Mute} | {Audio only} | {GIF} | {For social} | {Speed} | Must be under | {100 MB} | {25 MB, selected} | {16 MB} | {10 MB} | {8 MB} | {5 MB} | {2 MB} | Your own limit, in MB | {Shrink under 25 MB} | Shrink under 25 MB | {Choose a different video} | Choose a different video | Made on your phone — nothing is uploaded.
+/dev/block/dm-40   8107484 1619292   6340736  21% /data/user/0
+
+CRASH LOG: none
+None
+
+[123 s]
