@@ -1,248 +1,122 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SeveralFilesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=everyToolGetsTheFiles
+com.handytools.app.SocialVideoOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aWideClipTakesEveryShape
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyToolGetsTheFiles
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[9:16 whole=true gave null, 4:5 whole=true gave (640, 1778), 1:1 whole=true gave (1056, 1878)]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SocialVideoOnDeviceTest$aWideClipTakesEveryShape$1.invokeSuspend(SocialVideoOnDeviceTest.kt:65)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.handytools.app.SocialVideoOnDeviceTest.aWideClipTakesEveryShape(SocialVideoOnDeviceTest.kt:54)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aWideClipTakesEveryShape(com.handytools.app.SocialVideoOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[9:16 whole=true gave null, 4:5 whole=true gave (640, 1778), 1:1 whole=true gave (1056, 1878)]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SocialVideoOnDeviceTest$aWideClipTakesEveryShape$1.invokeSuspend(SocialVideoOnDeviceTest.kt:65)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.handytools.app.SocialVideoOnDeviceTest.aWideClipTakesEveryShape(SocialVideoOnDeviceTest.kt:54)
+
+INSTRUMENTATION_STATUS: test=aWideClipTakesEveryShape
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=hardPhotosAreReadWhole
+INSTRUMENTATION_STATUS: test=theWholeWayByHand
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=hardPhotosAreReadWhole
+INSTRUMENTATION_STATUS: test=theWholeWayByHand
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=leavingOneOutLeavesItOut
+INSTRUMENTATION_STATUS: test=aWideClipBecomesFullSizeAndTall
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=leavingOneOutLeavesItOut
+INSTRUMENTATION_STATUS: test=aWideClipBecomesFullSizeAndTall
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theBuilderReadsFourReceiptsIntoOneSheet
+INSTRUMENTATION_STATUS: test=aTallClipThatNeedsNothingIsARealFile
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SocialVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theBuilderReadsFourReceiptsIntoOneSheet
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=oneReceiptLeadsWithItsOwnJob
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=oneReceiptLeadsWithItsOwnJob
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aHolidayPhotoAndTheSameReceiptTwiceAreSaid
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aHolidayPhotoAndTheSameReceiptTwiceAreSaid
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeACollage
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeACollage
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=twoPdfsBecomeOne
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=twoPdfsBecomeOne
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=fourReceiptsBecomeAnExcelFileAndAnExpenseSheet
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=fourReceiptsBecomeAnExcelFileAndAnExpenseSheet
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=onePdfOffersEveryTool
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=onePdfOffersEveryTool
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=11
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=readingIsQuick
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=11
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=readingIsQuick
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=12
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=oneFileOffersEveryTool
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=12
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=oneFileOffersEveryTool
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=13
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeOnePdf
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=13
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeOnePdf
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=14
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=documentsAreShownBeforeTheyAreSaved
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=14
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=documentsAreShownBeforeTheyAreSaved
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=15
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=pickedFilesComeBackAfterThePhoneClosesTenzy
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=15
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=pickedFilesComeBackAfterThePhoneClosesTenzy
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ShellOnDeviceTest
-INSTRUMENTATION_STATUS: current=16
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.ShellOnDeviceTest:
-INSTRUMENTATION_STATUS: test=threeButtons
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ShellOnDeviceTest
-INSTRUMENTATION_STATUS: current=16
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=threeButtons
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ShellOnDeviceTest
-INSTRUMENTATION_STATUS: current=17
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=gestures
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ShellOnDeviceTest
-INSTRUMENTATION_STATUS: current=17
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=gestures
+INSTRUMENTATION_STATUS: test=aTallClipThatNeedsNothingIsARealFile
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 430.425
+Time: 1,093.74
+There was 1 failure:
+1) aWideClipTakesEveryShape(com.handytools.app.SocialVideoOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[9:16 whole=true gave null, 4:5 whole=true gave (640, 1778), 1:1 whole=true gave (1056, 1878)]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SocialVideoOnDeviceTest$aWideClipTakesEveryShape$1.invokeSuspend(SocialVideoOnDeviceTest.kt:65)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.handytools.app.SocialVideoOnDeviceTest.aWideClipTakesEveryShape(SocialVideoOnDeviceTest.kt:54)
 
-OK (17 tests)
+FAILURES!!!
+Tests run: 4,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
