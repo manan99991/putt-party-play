@@ -295,7 +295,7 @@ fun VideoEffectsScreen() {
                     }
                 }
                 Spacer(Modifier.height(HandyTokens.Space8))
-                Text(I18n.t(if (recipe.music == "file") "Your own song, from Files. Post it only where you have the right to use that music — apps can mute videos with music they recognise."
+                Text(I18n.t(if (recipe.music == "file") "Your own song, from Files. Post it only where you have the right to use that music — apps can mute videos with music they recognize."
                             else "Tenzy makes this music on your phone. It's yours to post anywhere."),
                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             }

@@ -311,7 +311,7 @@ fun VoiceToolScreen() {
         // It didn't (e.g. the recorder held the mic on Samsung). Transcribe the saved file off the mic.
         if (!FileTranscriber.isSupported(ctx)) {
             val note = if (!session.canTranscribe) "Live transcription isn't available on this device — the recording still saves."
-                       else "No speech recognised — try speaking a little closer to the phone."
+                       else "No speech recognized — try speaking a little closer to the phone."
             openKept("", note)
             HandyHaptics.success(ctx); return
         }
@@ -323,7 +323,7 @@ fun VoiceToolScreen() {
             if (kept != null && !txt.isNullOrBlank()) { VoiceNotes.words(ctx, kept.id, txt.trim()); notes = VoiceNotes.load(ctx) }
             if (current == take) {  // still the open take (user hasn't moved on)
                 transcript = txt?.trim().orEmpty()
-                transcriptNote = if (transcript.isNotEmpty()) null else FileTranscriber.whyNot("No speech recognised in this recording.")
+                transcriptNote = if (transcript.isNotEmpty()) null else FileTranscriber.whyNot("No speech recognized in this recording.")
             }
         }
     }
@@ -358,7 +358,7 @@ fun VoiceToolScreen() {
                 val txt = FileTranscriber.transcribe(ctx, f, d, com.handytools.app.tools.SpokenLanguage.of(ctx, "voice"))
                 if (current == f) {
                     transcript = txt?.trim().orEmpty()
-                    transcriptNote = if (transcript.isNotEmpty()) null else FileTranscriber.whyNot("No speech recognised in this file.")
+                    transcriptNote = if (transcript.isNotEmpty()) null else FileTranscriber.whyNot("No speech recognized in this file.")
                 }
             }
         }
@@ -490,7 +490,7 @@ fun VoiceToolScreen() {
             when (tab) {
                 0 -> HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp)) {
-                        if (transcript.isEmpty()) Text(com.handytools.app.I18n.t(transcriptNote ?: "(no speech recognised)"), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
+                        if (transcript.isEmpty()) Text(com.handytools.app.I18n.t(transcriptNote ?: "(no speech recognized)"), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
                         else {
                             Text(transcript, style = MaterialTheme.typography.bodyMedium)
                             transcriptNote?.let { Spacer(Modifier.height(6.dp)); Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall) }
@@ -499,7 +499,7 @@ fun VoiceToolScreen() {
                 }
                 1 -> HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp)) {
-                        if (summary.isEmpty()) Text(com.handytools.app.I18n.t(transcriptNote ?: "Nothing to summarise yet."), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
+                        if (summary.isEmpty()) Text(com.handytools.app.I18n.t(transcriptNote ?: "Nothing to summarize yet."), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
                         else Text(summary, style = MaterialTheme.typography.bodyMedium)
                         if (details.isNotEmpty()) {
                             Spacer(Modifier.height(10.dp))

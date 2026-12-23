@@ -115,7 +115,7 @@ private fun OpenSourceCredits() {
         com.handytools.app.I18n.t("Old videos (DVD, WMV, Flash and more) are played with FFmpeg 7.1 (ffmpeg.org), licensed under the LGPL 2.1 and used unchanged as separate libraries. Its source: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Ask us for the exact build settings."),
         version,
     ), null)
-    Text(com.handytools.app.I18n.t(if (open) "Hide the licence" else "Read the licence"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
+    Text(com.handytools.app.I18n.t(if (open) "Hide the license" else "Read the license"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
         modifier = Modifier.padding(bottom = HandyTokens.Space16).clickable { open = !open })
     if (open) {
         val text = androidx.compose.runtime.remember { runCatching { ctx.assets.open("licenses/FFmpeg-LGPL-2.1.txt").bufferedReader().readText() }.getOrDefault("") }

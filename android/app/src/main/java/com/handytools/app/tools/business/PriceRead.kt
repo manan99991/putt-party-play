@@ -93,7 +93,7 @@ object PriceRead {
     private fun clean(s: String) = s.replace(Regex("[.…·_]{2,}|…"), " ").replace(Regex("\\s+"), " ").trim { it in " -–—:•*·|=>~,.@" }
     private fun isName(s: String) = s.count { it.isLetter() } >= 2
     private fun isTotal(s: String) = Regex("^(sub ?-?total|grand total|total|tax|vat|tip|change|balance|amount due)\\b", RegexOption.IGNORE_CASE).containsMatchIn(s)
-    /** "Labour (per hour)" keeps its unit in the unit, not in the name. */
+    /** "Labor (per hour)" keeps its unit in the unit, not in the name. */
     private fun unitIn(s: String): Pair<String, String> {
         for ((w, u) in unitWords) {
             val m = Regex("[\\s,(-]+" + (if (u == "each") "(?:per )?" else "per ") + "(?:$w)\\)?$", RegexOption.IGNORE_CASE).find(s) ?: continue

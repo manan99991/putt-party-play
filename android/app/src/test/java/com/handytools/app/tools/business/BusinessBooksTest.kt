@@ -52,10 +52,10 @@ class BusinessBooksTest {
 
     @Test fun priceListLabelsAndInvoiceLines() {
         val i = PriceList.Item("1", "Labour", 85.0, "per hour")
-        assertEquals("Labour (per hour)", i.label)
+        assertEquals("Labor (per hour)", i.label)
         assertEquals("Faucet repair", PriceList.Item("2", "Faucet repair", 120.0).label)
         assertEquals("$1,250.00", PriceList.money(1250.0, "$"))
-        assertEquals(Triple("Labour (per hour)", "1", "85.00"), PriceList.invoiceLine(i))
+        assertEquals(Triple("Labor (per hour)", "1", "85.00"), PriceList.invoiceLine(i))
         assertEquals(PriceList.units.size, PriceList.units.toSet().size)
     }
 }

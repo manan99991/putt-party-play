@@ -380,7 +380,7 @@ private fun BuyCard(p: List<V3>, metric: Boolean) {
                 }
             }
             Row2(t("Tiles (10% spare)"), "${n.tiles}", true)
-            Text(t("Usual numbers: a litre of paint covers about 10 m² per coat; check the can. Doors and windows are taken off the walls."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+            Text(t("Usual numbers: a liter of paint covers about 10 m² per coat; check the can. Doors and windows are taken off the walls."), fontSize = 12.sp, color = Handy.palette.textSecondary)
             HSecondaryButton("Share the shopping list") {
                 Share.text(ctx, listOf("${t("Room")}: ${MeasureFlow.summary(MeasureFlow.Job.FLOOR, p, metric) { t(it) }}", "${t("Paint")} ($coats ${t("coats")}): ${RoomMath.paintText(n, metric)}",
                     "${t("Flooring")}: ${area(n.flooring)}", "${t("Tiles")}: ${n.tiles}").joinToString("\n"))

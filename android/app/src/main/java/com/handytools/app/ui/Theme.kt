@@ -524,26 +524,17 @@ fun PermissionCard(title: String, why: String, granted: Boolean, intent: Intent,
 
 @Composable
 fun ToolHeader(title: String, subtitle: String) {
-    if (isAurora()) {
-        Column(Modifier.padding(bottom = HandyTokens.Space16)) {
-            BackArrow()
-            Spacer(Modifier.height(HandyTokens.Space8))
-            Column(Modifier.fillMaxWidth().glass(26.dp, hero = true).padding(horizontal = 16.dp, vertical = 18.dp),
-                horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(com.handytools.app.I18n.t(title), fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                Spacer(Modifier.height(HandyTokens.Space4))
-                Text(com.handytools.app.I18n.t(subtitle), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            }
-        }
-        return
-    }
     Column(Modifier.padding(bottom = HandyTokens.Space16)) {
-        BackArrow(Modifier.offset(x = (-12).dp))
-        Text(com.handytools.app.I18n.t(title), style = MaterialTheme.typography.headlineMedium)
-        Spacer(Modifier.height(HandyTokens.Space4))
-        Text(com.handytools.app.I18n.t(subtitle), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+        BackArrow()
+        Spacer(Modifier.height(HandyTokens.Space8))
+        Column(Modifier.fillMaxWidth().glass(26.dp, hero = true).padding(horizontal = 16.dp, vertical = 18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(com.handytools.app.I18n.t(title), fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            Spacer(Modifier.height(HandyTokens.Space4))
+            Text(com.handytools.app.I18n.t(subtitle), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        }
     }
 }
 
@@ -552,18 +543,11 @@ fun ToolHeader(title: String, subtitle: String) {
 @Composable
 fun BackArrow(modifier: Modifier = Modifier) {
     val back = LocalOnBackPressedDispatcherOwner.current
-    if (isAurora()) {
-        // The concepts' round glass X at the top-left of every page — spec §4: 44×44, glass r=22.
-        Box(modifier.padding(2.dp).size(44.dp).glass(22.dp).clickable { back?.onBackPressedDispatcher?.onBackPressed() }
-            .semantics { contentDescription = "Back" }, contentAlignment = Alignment.Center) {
-            Icon(Icons.Outlined.Close, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onBackground)
-        }
-        return
+    // The round X at the top left of every page, in every look.
+    Box(modifier.padding(2.dp).size(44.dp).glass(22.dp).clickable { back?.onBackPressedDispatcher?.onBackPressed() }
+        .semantics { contentDescription = com.handytools.app.I18n.t("Back") }, contentAlignment = Alignment.Center) {
+        Icon(Icons.Outlined.Close, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onBackground)
     }
-    IconButton(
-        onClick = { back?.onBackPressedDispatcher?.onBackPressed() },
-        modifier = modifier.size(44.dp).semantics { contentDescription = "Back" }
-    ) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Back", tint = MaterialTheme.colorScheme.onBackground) }
 }
 
 /** 56dp toggle row with a hairline below. Light haptic on toggle. */

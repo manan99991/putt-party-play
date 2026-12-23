@@ -40,7 +40,7 @@ object SmartRuns {
             "Re-saves your new big videos in a smaller format that looks the same, checks every one frame by frame, and shows how much space you'd get back.",
             Section.MEDIA, Media.VIDEOS, 0xFF8B5CF6, setOf("media", "converter"), 4),
         TIDY_PHOTOS("tidyPhotos", "Tidy up screenshots, duplicates and bursts",
-            "Finds old screenshots you won't need, copies of the same photo and the hidden extra frames of bursts — keeping receipts, tickets, codes, favourites and the best copy — and shows how much space they'd free.",
+            "Finds old screenshots you won't need, copies of the same photo and the hidden extra frames of bursts — keeping receipts, tickets, codes, favorites and the best copy — and shows how much space they'd free.",
             Section.CARE, Media.PHOTOS, 0xFF14B8A6, setOf("cleanup", "storage"), 200),
         READY_TO_POST("readyToPost", "Get my best new videos ready to post",
             "Picks the best of your new clips, gives them your look and the tall size Reels, TikTok and Shorts want, ready for you to watch and post.",

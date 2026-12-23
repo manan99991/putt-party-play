@@ -10,7 +10,7 @@ import java.util.GregorianCalendar
  */
 object VaultLogic {
     private val kinds = listOf(
-        "passport" to "Passport", "driver" to "Driving licence", "driving licen" to "Driving licence", "visa" to "Visa",
+        "passport" to "Passport", "driver" to "Driving license", "driving licen" to "Driving license", "visa" to "Visa",
         "residence permit" to "Residence permit", "identity card" to "ID card", "national id" to "ID card",
         "insurance" to "Insurance card", "membership" to "Membership card", "permit" to "Permit",
     )

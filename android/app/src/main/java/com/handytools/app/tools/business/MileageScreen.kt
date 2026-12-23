@@ -156,7 +156,7 @@ fun MileageScreen() {
                 }
                 OutlinedTextField(why, { why = it }, singleLine = true, label = { Text(I18n.t("Why — e.g. client visit, supplies run")) }, modifier = Modifier.fillMaxWidth().testTag("mileage-why"))
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(miles, { miles = it }, singleLine = true, label = { Text(I18n.t(if (km) "Kilometres" else "Miles"), maxLines = 1) }, modifier = Modifier.width(128.dp).testTag("mileage-miles"),
+                    OutlinedTextField(miles, { miles = it }, singleLine = true, label = { Text(I18n.t(if (km) "Kilometers" else "Miles"), maxLines = 1) }, modifier = Modifier.width(128.dp).testTag("mileage-miles"),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
                     Text(I18n.t("Round trip"), fontSize = 14.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
                     Switch(round, { round = it }, modifier = Modifier.testTag("mileage-round"))

@@ -79,7 +79,6 @@ fun PowerToolPage(
     val tool = ALL_TOOLS.firstOrNull { it.route == route }
         ?: HTool(route, route.replaceFirstChar { it.uppercase() }, "", 0, 0)
     val back = LocalOnBackPressedDispatcherOwner.current
-    val aurora = isAurora()
     val ctx = androidx.compose.ui.platform.LocalContext.current
     // The tool's 3D art (the iPhone's art-<id>), else its icon.
     val headerArt = artRes(ART[route] ?: route)
@@ -87,117 +86,40 @@ fun PowerToolPage(
     val name = com.handytools.app.I18n.t(HomeShelves.jobName(route) ?: tool.name)
     // With large text the card gives its room to the work below it.
     val largeText = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
-    if (aurora) {
-        // 13 Dec, the Figma tool page (as the iPhone): a round glass X, the name small in the middle of the bar, then a
-        // glass header card with the tool's art large, its name big and one line on what it does.
-        Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-            Box(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = HandyTokens.Gutter, vertical = 6.dp)) {
-                Box(Modifier.align(Alignment.CenterStart).size(40.dp).glass(20.dp)
-                    .clickable { back?.onBackPressedDispatcher?.onBackPressed() }
-                    .semantics { contentDescription = "Back" }, contentAlignment = Alignment.Center) {
-                    Icon(androidx.compose.material.icons.Icons.Outlined.Close, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onBackground)
-                }
-                Text(name, Modifier.align(Alignment.Center).padding(horizontal = 52.dp),
-                    color = MaterialTheme.colorScheme.onBackground, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-            }
-            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).consumeWindowInsets(WindowInsets.navigationBars).imePadding()) {
-                if (compactHeader || largeText) Spacer(Modifier.height(8.dp))
-                else Column(Modifier.padding(horizontal = HandyTokens.Gutter).padding(top = 6.dp, bottom = 12.dp).fillMaxWidth()
-                    .glass(26.dp, tint = accent ?: toolTint(route), hero = true).padding(horizontal = 16.dp, vertical = 14.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally) {
-                    if (headerArt != 0) Image(painterResource(headerArt), null, Modifier.size(86.dp))
-                    else (routeIcon(route) ?: tool.vicon)?.let { v ->
-                        Box(Modifier.size(64.dp).clip(androidx.compose.foundation.shape.CircleShape).background(accent ?: toolTint(route)), contentAlignment = Alignment.Center) {
-                            Icon(v, null, Modifier.size(34.dp), tint = Color.White)
-                        }
-                    }
-                    Spacer(Modifier.height(6.dp))
-                    Text(name, color = MaterialTheme.colorScheme.onBackground, fontSize = 28.sp, lineHeight = 34.sp,
-                        fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2)
-                    // One line on what it does, and never the name said again.
-                    if (tool.blurb.isNotEmpty() && !tool.blurb.equals(HomeShelves.jobName(route) ?: tool.name, ignoreCase = true)) {
-                        Spacer(Modifier.height(4.dp))
-                        Text(com.handytools.app.I18n.t(tool.blurb), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                    }
-                }
-                PowerToolBody(tabs, selected, onTab, tabIcons, content)
-            }
-            NavBarSpace()
-        }
-        return
-    }
+    // 13 Dec, the Figma tool page (as the iPhone): a round glass X, the name small in the middle of the bar, then a
+    // glass header card with the tool's art large, its name big and one line on what it does.
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        // Top bar: a clear, always-tappable back arrow, then the tool's icon and name on one line.
-        // Kept on its own row so the back control and the title can never overlap or merge.
-        Row(
-            Modifier.fillMaxWidth().statusBarsPadding()
-                .padding(start = 4.dp, end = HandyTokens.Gutter, top = 4.dp, bottom = 2.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            IconButton(
-                onClick = { back?.onBackPressedDispatcher?.onBackPressed() },
-                modifier = Modifier.size(44.dp).semantics { contentDescription = "Back" }
-            ) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Back", tint = MaterialTheme.colorScheme.onBackground) }
-            val headerIcon = themedIconRes(route).let { if (it != 0) it else tool.iconRes }
-            if (headerIcon != 0) {
-                Image(painterResource(headerIcon), null, Modifier.size(30.dp))
-                Spacer(Modifier.width(10.dp))
+        Box(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = HandyTokens.Gutter, vertical = 6.dp)) {
+            Box(Modifier.align(Alignment.CenterStart).size(40.dp).glass(20.dp)
+                .clickable { back?.onBackPressedDispatcher?.onBackPressed() }
+                .semantics { contentDescription = com.handytools.app.I18n.t("Back") }, contentAlignment = Alignment.Center) {
+                Icon(androidx.compose.material.icons.Icons.Outlined.Close, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onBackground)
             }
-            Text(
-                name, color = MaterialTheme.colorScheme.onBackground,
-                style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, maxLines = 1
-            )
+            Text(name, Modifier.align(Alignment.Center).padding(horizontal = 52.dp),
+                color = MaterialTheme.colorScheme.onBackground, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         }
-        Box(Modifier.weight(1f)) {
-            // Soft half-gradient in the tool's own signature colour — a professional wash over the top of
-            // the page that melts into the background by mid-screen, so every tool's page clearly belongs
-            // to THAT tool without a busy photo. Two soft glows (one top-centre, one offset) give it depth.
-            // A per-mode accent eases in over 450ms so the backdrop tracks the active sub-tool.
-            val tint by animateColorAsState(accent ?: toolTint(route), animationSpec = tween(450), label = "toolTint")
-            Box(
-                Modifier.fillMaxWidth().fillMaxHeight(0.52f).align(Alignment.TopCenter)
-                    .background(
-                        Brush.verticalGradient(
-                            0f to tint.copy(alpha = 0.20f),
-                            0.45f to tint.copy(alpha = 0.07f),
-                            1f to Color.Transparent
-                        )
-                    )
-            )
-            Box(
-                Modifier.fillMaxWidth().fillMaxHeight(0.4f).align(Alignment.TopCenter)
-                    .background(
-                        Brush.radialGradient(
-                            colors = listOf(tint.copy(alpha = 0.14f), Color.Transparent),
-                            center = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f),
-                            radius = 700f
-                        )
-                    )
-            )
-            // imePadding keeps the focused field above the keyboard; verticalScroll brings any lower
-            // control into view so the keyboard never covers where you're typing.
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).consumeWindowInsets(WindowInsets.navigationBars).imePadding()) {
-                // What the tool does — full text, never chopped.
-                if (tool.about.isNotEmpty()) {
-                    Text(
-                        com.handytools.app.I18n.t(tool.about), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,
-                        modifier = Modifier.padding(horizontal = HandyTokens.Gutter).padding(top = 2.dp, bottom = 12.dp)
-                    )
-                }
-                if (tabs.isNotEmpty()) {
-                    // FlowRow wraps the option chips onto as many lines as needed — every option is on
-                    // the page at once, no horizontal scrolling to discover hidden tabs.
-                    FlowRow(
-                        Modifier.fillMaxWidth().padding(horizontal = HandyTokens.Gutter).padding(bottom = 10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        tabs.forEachIndexed { i, t -> HChip(t, selected = i == selected, leading = tabIcons?.getOrNull(i)) { onTab(i) } }
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).consumeWindowInsets(WindowInsets.navigationBars).imePadding()) {
+            if (compactHeader || largeText) Spacer(Modifier.height(8.dp))
+            else Column(Modifier.padding(horizontal = HandyTokens.Gutter).padding(top = 6.dp, bottom = 12.dp).fillMaxWidth()
+                .glass(26.dp, tint = accent ?: toolTint(route), hero = true).padding(horizontal = 16.dp, vertical = 14.dp),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                if (headerArt != 0) Image(painterResource(headerArt), null, Modifier.size(86.dp))
+                else (routeIcon(route) ?: tool.vicon)?.let { v ->
+                    Box(Modifier.size(64.dp).clip(androidx.compose.foundation.shape.CircleShape).background(accent ?: toolTint(route)), contentAlignment = Alignment.Center) {
+                        Icon(v, null, Modifier.size(34.dp), tint = Color.White)
                     }
                 }
-                Column(Modifier.fillMaxWidth().padding(horizontal = HandyTokens.Gutter).padding(bottom = 20.dp), content = content)
+                Spacer(Modifier.height(6.dp))
+                Text(name, color = MaterialTheme.colorScheme.onBackground, fontSize = 28.sp, lineHeight = 34.sp,
+                    fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2)
+                // One line on what it does, and never the name said again.
+                if (tool.blurb.isNotEmpty() && !tool.blurb.equals(HomeShelves.jobName(route) ?: tool.name, ignoreCase = true)) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(com.handytools.app.I18n.t(tool.blurb), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                }
             }
+            PowerToolBody(tabs, selected, onTab, tabIcons, content)
         }
         NavBarSpace()
     }

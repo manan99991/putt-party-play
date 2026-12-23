@@ -23,7 +23,7 @@ class HandyApp : Application() {
     /** The phone's language changed while Tenzy was open: its words change too. */
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
         super.onConfigurationChanged(newConfig)
-        if (I18n.lang != newConfig.locales[0].language.lowercase()) I18n.load(this)
+        I18n.load(this)
     }
 
     override fun onCreate() {
@@ -40,6 +40,8 @@ class HandyApp : Application() {
         billing = BillingManager(this)
         reviewer = com.handytools.app.billing.ReviewerAccess(java.io.File(noBackupFilesDir, "reviewer"))
         createChannels()
+        // A long press on Tenzy's icon: the four jobs people open it for.
+        CoroutineScope(Dispatchers.IO).launch { runCatching { IconShortcuts.set(this@HandyApp) } }
         // Tool reminders are lost when the app is updated or force-stopped; put them back (cheap: reads one small file).
         CoroutineScope(Dispatchers.IO).launch { runCatching { com.handytools.app.tools.builder.ToolReminders.resync(this@HandyApp); com.handytools.app.tools.builder.PhotoWatch.arm(this@HandyApp) } }
         // What a removed tool left behind (its alarms and alerts) is cleared, and nothing it saved is touched.

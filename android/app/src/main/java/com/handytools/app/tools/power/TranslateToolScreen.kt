@@ -444,7 +444,7 @@ fun TranslateToolScreen() {
                 }
                 Spacer(Modifier.height(8.dp))
                 Pill("Works on your phone")
-                Text(com.handytools.app.I18n.t("Text is recognised and the translation is drawn over it in place, on the phone. Reads Latin-alphabet text (Spanish, French, German, Italian, Portuguese…)."),
+                Text(com.handytools.app.I18n.t("Text is recognized and the translation is drawn over it in place, on the phone. Reads Latin-alphabet text (Spanish, French, German, Italian, Portuguese…)."),
                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             }
             else -> {

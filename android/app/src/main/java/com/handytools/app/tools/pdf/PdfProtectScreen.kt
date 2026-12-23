@@ -201,7 +201,7 @@ fun PdfProtectScreen() {
                                     PdfSecureRules.markColors.forEach { c ->
                                         Box(Modifier.size(30.dp).clip(CircleShape).background(Color(0xFF000000 or c.toLong()))
                                             .border(if (prot.color == c) 3.dp else 1.dp, if (prot.color == c) HandyColors.Accent else Handy.palette.border, CircleShape)
-                                            .clickable { prot = prot.copy(color = c) }.semantics { contentDescription = t("Colour") })
+                                            .clickable { prot = prot.copy(color = c) }.semantics { contentDescription = t("Color") })
                                     }
                                 }
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {

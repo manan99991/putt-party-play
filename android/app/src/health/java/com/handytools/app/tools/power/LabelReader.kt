@@ -88,7 +88,7 @@ object LabelReader {
     private val additives: List<Pair<String, String>> = listOf(
         """high fructose corn syrup|hfcs|glucose-fructose syrup|glucose-fructose""" to "A liquid sweetener — a form of added sugar.",
         """aspartame?|e ?951""" to "Artificial sweetener. It contains phenylalanine.",
-        """monosodium glutamate|msg|e ?621""" to "Flavour enhancer (umami).",
+        """monosodium glutamate|msg|e ?621""" to "Flavor enhancer (umami).",
         """sodium nitrite|e ?250""" to "Preserves cured meats and keeps them pink.",
         """red 40|allura red|e ?129""" to "Synthetic food dye.",
         """partially hydrogenated""" to "A source of trans fat.",

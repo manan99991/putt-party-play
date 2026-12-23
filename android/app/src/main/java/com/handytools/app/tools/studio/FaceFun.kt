@@ -17,7 +17,7 @@ import kotlin.math.sin
  * "AI", a deepfake or a face swap. Nothing leaves the phone.
  */
 object FaceFun {
-    enum class Group(val title: String) { HEADS("Heads"), WARPS("Warps"), STICKERS("Stickers"), SKIN("Skin & colour"), MOODS("Moods"), BODY("Body") }
+    enum class Group(val title: String) { HEADS("Heads"), WARPS("Warps"), STICKERS("Stickers"), SKIN("Skin & color"), MOODS("Moods"), BODY("Body") }
     data class Effect(val id: String, val name: String, val emoji: String, val group: Group)
 
     val effects = listOf(

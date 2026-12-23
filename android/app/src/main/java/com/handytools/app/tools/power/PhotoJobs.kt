@@ -173,10 +173,10 @@ fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, onShow: (Bitmap?) -> U
         }
         // What changed is worked out before the result shows, off the main thread, so its card is never empty.
         val said = withContext(Dispatchers.Default) { when (job) {
-            0 -> listOf(I18n.fmt("On pure white, %1\$d × %2\$d px for %3\$@", r.width, r.height, PhotoJobsMath.markets[market].name), t("Product centred and filling the frame")) + if (shadow) listOf(t("Soft shadow under it")) else emptyList()
-            1 -> listOf(t("Face centred for the round crop"), "1080 × 1080 px")
+            0 -> listOf(I18n.fmt("On pure white, %1\$d × %2\$d px for %3\$@", r.width, r.height, PhotoJobsMath.markets[market].name), t("Product centered and filling the frame")) + if (shadow) listOf(t("Soft shadow under it")) else emptyList()
+            1 -> listOf(t("Face centered for the round crop"), "1080 × 1080 px")
             else -> PhotoJobsMath.changes(PhotoJobs.pixels(p), p.width, PhotoJobs.pixels(r), r.width).map { s -> s.replace(Regex("^(\\d+)% (brighter|darker|more contrast)$")) { I18n.fmt("%d%% " + it.groupValues[2], it.groupValues[1].toInt()) } }
-                .ifEmpty { listOf(t("Already well exposed — colour and sharpness tidied")) }
+                .ifEmpty { listOf(t("Already well exposed — color and sharpness tidied")) }
         } }
         working = false
         changed = said; out = r; onShow(r)
@@ -186,7 +186,7 @@ fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, onShow: (Bitmap?) -> U
     LaunchedEffect(photo, job, market, shadow, bg, look, upscale) { if (photo != null) run() }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 10.dp)) {
-        Text(t(listOf("On pure white, centred, square — sized for Amazon, eBay, Etsy or Marketplace", "Your face centred for the round crop every app uses", "Brighter, clearer, sharper — see exactly what changed")[job]),
+        Text(t(listOf("On pure white, centered, square — sized for Amazon, eBay, Etsy or Marketplace", "Your face centered for the round crop every app uses", "Brighter, clearer, sharper — see exactly what changed")[job]),
             fontSize = 13.sp, color = Handy.palette.textSecondary)
         when (job) {
             0 -> {

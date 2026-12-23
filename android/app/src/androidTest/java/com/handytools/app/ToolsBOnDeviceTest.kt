@@ -293,7 +293,7 @@ class ToolsBOnDeviceTest {
             // A tap changes it, in place of deleting and typing it all again.
             tap("mileage-drive"); until { says("Change this drive") }; rule.onNodeWithTag("mileage-miles").performScrollTo(); rule.onNodeWithTag("mileage-miles").performTextReplacement("15.5"); shot("km-3-change"); tap("mileage-add"); until { says("15.5 km") }
             assertEquals(1, s.load(ctx).size); assertTrue("the estimate follows: ${words()}", says("€6.20"))
-            val f = s.csvFile(ctx, java.util.Calendar.getInstance().get(java.util.Calendar.YEAR))!!.readText(); log("km sheet: $f"); assertTrue(f, f.contains("Kilometres") && f.contains("15.5,0.400,6.20"))
+            val f = s.csvFile(ctx, java.util.Calendar.getInstance().get(java.util.Calendar.YEAR))!!.readText(); log("km sheet: $f"); assertTrue(f, f.contains("Kilometers") && f.contains("15.5,0.400,6.20"))
             tap("mileage-export"); until { there("mileage-preview") }; rule.onNodeWithTag("mileage-preview").performScrollTo(); shot("km-4-sheet")
         } finally { s.file(ctx).delete(); ctx.getSharedPreferences("mileage", 0).edit().clear().commit(); ctx.getSharedPreferences("pricelist", 0).edit().clear().commit() }
     }

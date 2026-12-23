@@ -112,7 +112,7 @@ fun PriceListScreen() {
                 fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 12.dp))
             com.handytools.app.ui.ExampleCard("A clean one-page price list with your business name — and each item a tap away on an invoice.") {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    listOf("Faucet repair (each)" to 120.0, "Call-out (per visit)" to 65.0, "Labour (per hour)" to 85.0).forEach { (n, p) ->
+                    listOf("Faucet repair (each)" to 120.0, "Call-out (per visit)" to 65.0, "Labor (per hour)" to 85.0).forEach { (n, p) ->
                         Row { Text(I18n.t(n), fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f)); Text(PriceList.money(p, symbol), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground) }
                     }
                 }

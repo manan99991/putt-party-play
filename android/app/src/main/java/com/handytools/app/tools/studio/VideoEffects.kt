@@ -71,7 +71,7 @@ object VideoEffects {
     val wordStyles = listOf(Choice("pop", "Pop", "💥"), Choice("slide", "Slide up", "⬆️"), Choice("fade", "Fade", "🌫️"), Choice("bounce", "Bounce", "🏀"))
     /** What goes behind the person (the iPhone's list): the person stays, the rest is swapped. */
     val backgrounds = listOf(
-        Choice("none", "As filmed", "⚪️"), Choice("blur", "Portrait blur", "🌫️"), Choice("colorpop", "Colour pop", "🎨"), Choice("studio", "Studio", "🤍"),
+        Choice("none", "As filmed", "⚪️"), Choice("blur", "Portrait blur", "🌫️"), Choice("colorpop", "Color pop", "🎨"), Choice("studio", "Studio", "🤍"),
         Choice("sunset", "Sunset", "🌇"), Choice("night", "Night city", "🌃"), Choice("ai_tokyo", "Tokyo nights", "🏙️"), Choice("ai_beach", "Beach day", "🏖️"), Choice("pastel", "Pastel", "🩵"), Choice("photo", "Your photo", "🖼️"),
     )
     /** Every face and body effect (FaceFun), with "Off" first. */

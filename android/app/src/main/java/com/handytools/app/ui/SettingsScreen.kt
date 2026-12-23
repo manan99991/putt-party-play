@@ -39,6 +39,9 @@ import androidx.compose.material.icons.outlined.Policy
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.CreditCard
 import androidx.compose.material.icons.outlined.Mail
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.WorkspacePremium
@@ -91,6 +94,9 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
     if (showAbout) AboutDialog(onDismiss = { showAbout = false })
 
     var themesOpen by remember { mutableStateOf(false) }
+    var languagesOpen by remember { mutableStateOf(false) }
+    var helpOpen by remember { mutableStateOf(false) }
+    if (helpOpen) HelpDialog { helpOpen = false }
     val t = com.handytools.app.I18n
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
@@ -129,6 +135,20 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                     chevron = if (themesOpen) Icons.Outlined.ExpandLess else Icons.Outlined.ChevronRight) { themesOpen = !themesOpen }
                 if (themesOpen) Box(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) { ThemePicker(com.handytools.app.ToolsOpen.watch()) { onOpen("paywall") } }
                 Divider2()
+                Row2(Icons.Outlined.Language, 0xFF3B82F6, t.t("Language"), value = t.choices.first { it.first == t.chosen(ctx) }.let { if (it.first.isEmpty()) t.t(it.second) else it.second },
+                    chevron = if (languagesOpen) Icons.Outlined.ExpandLess else Icons.Outlined.ChevronRight, modifier = Modifier.testTag("set-language")) { languagesOpen = !languagesOpen }
+                if (languagesOpen) com.handytools.app.ui.ChipFlow(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
+                    t.choices.forEach { (code, name) ->
+                        HChip(if (code.isEmpty()) t.t(name) else name, t.chosen(ctx) == code) {
+                            t.choose(ctx, code); com.handytools.app.IconShortcuts.set(ctx); com.handytools.app.tools.hostActivity(ctx)?.recreate()
+                        }
+                    }
+                }
+                Divider2()
+                Row2(Icons.Outlined.Notifications, 0xFFEC4899, t.t("Alerts"), t.t("Choose which ones you hear")) {
+                    com.handytools.app.ui.Outside.open(ctx, Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, ctx.packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+                Divider2()
                 Row2(Icons.Outlined.Tune, 0xFF22C55E, t.t("Permissions"), t.t("Camera, mic, location, photos")) {
                     com.handytools.app.ui.Outside.open(ctx, Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
@@ -140,6 +160,8 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
 
             // 2 — help.
             Group {
+                Row2(Icons.Outlined.HelpOutline, 0xFFA855F7, t.t("Help and how-tos"), t.t("How Tenzy works, and all it does")) { helpOpen = true }
+                Divider2()
                 Row2(Icons.Outlined.Star, 0xFFF59E0B, t.t("Rate Tenzy"), t.t("30 seconds, means a lot")) {
                     com.handytools.app.ui.Outside.open(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${ctx.packageName}")))
                 }
@@ -322,6 +344,26 @@ internal fun ReviewerEntry() {
             if (open) TextButton(onClick = { access.turnOff(); show = false }) { Text(t.t("Turn off")) }
             else TextButton(enabled = !busy, onClick = { show = false }) { Text(t.t("Close")) }
         },
+    )
+}
+
+/** The three things to know, and the way to write to us. */
+@Composable
+private fun HelpDialog(onDismiss: () -> Unit) {
+    val t = com.handytools.app.I18n
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(t.t("Help and how-tos")) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                listOf("Say what you need" to "Type it on Home, like \u201Cshrink a video\u201D or \u201Csign a PDF\u201D. Tenzy opens the tool for it.",
+                    "Or bring the file" to "Tap Photo, Video, PDF, Audio or File on Home, or share it to Tenzy from another app. You see what can be done with it.",
+                    "Do the same job often?" to "Build your own puts the steps into one tap, and can remind you.").forEach { (head, body) ->
+                    Column { Text(t.t(head), style = MaterialTheme.typography.titleMedium); Text(t.t(body), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary) }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(t.t("Close")) } }
     )
 }
 

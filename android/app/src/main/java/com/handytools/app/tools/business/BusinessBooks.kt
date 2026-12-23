@@ -97,7 +97,7 @@ object Mileage {
 
     /** The spreadsheet an accountant opens in Excel, Sheets or Numbers: one row a trip, then the totals. */
     fun csv(trips: List<Trip>, rule: Rule = Rule()): String {
-        val rows = mutableListOf(listOf("Date", "From", "To", "Purpose", "Why", "Round trip", if (rule.km) "Kilometres" else "Miles", cell("Rate (${rule.money}/${if (rule.km) "km" else "mile"})"), cell("Estimate (${rule.money})")).joinToString(","))
+        val rows = mutableListOf(listOf("Date", "From", "To", "Purpose", "Why", "Round trip", if (rule.km) "Kilometers" else "Miles", cell("Rate (${rule.money}/${if (rule.km) "km" else "mile"})"), cell("Estimate (${rule.money})")).joinToString(","))
         var miles = 0.0; var est = 0.0
         trips.sortedBy { it.date }.forEach { t ->
             val r = rule.rate(t); val far = t.distance(rule.km); val e = round2(far * r)
