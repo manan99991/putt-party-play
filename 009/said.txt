@@ -1,0 +1,77 @@
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7ff0b4401000 as it is in the protected range from 0x7fefd9800000 to 0x7ff0b4600000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/31080/jwks/34f80e22-f3a5-4dc5-b6bd-bcc88e4be1cb/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/31080/jwks/34f80e22-f3a5-4dc5-b6bd-bcc88e4be1cb for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_31080.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+ERROR        | Failed to find ColorBuffer: 48
+ERROR        | Failed to bind to texture: invalid color buffer.
+INFO         | Boot completed in 28327 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+0
+/tmp/android-runner/emu-crash-37.3.10.db:
+total 28
+drwx------ 6 runner runner 4096 Dec 23 17:48 .
+drwxr--r-- 4 runner runner 4096 Dec 23 17:59 ..
+drwx------ 2 runner runner 4096 Dec 23 17:48 attachments
+drwx------ 2 runner runner 4096 Dec 23 17:48 completed
+drwx------ 2 runner runner 4096 Dec 23 17:48 new
+drwx------ 2 runner runner 4096 Dec 23 17:48 pending
+-rw------- 1 runner runner   40 Dec 23 17:59 settings.dat
+
+/tmp/android-runner/emu-crash-37.3.10.db/attachments:
+total 8
+drwx------ 2 runner runner 4096 Dec 23 17:48 .
+drwx------ 6 runner runner 4096 Dec 23 17:48 ..
+
+/tmp/android-runner/emu-crash-37.3.10.db/completed:
+total 8
+drwx------ 2 runner runner 4096 Dec 23 17:48 .
+drwx------ 6 runner runner 4096 Dec 23 17:48 ..
+
+/tmp/android-runner/emu-crash-37.3.10.db/new:
+total 8
+drwx------ 2 runner runner 4096 Dec 23 17:48 .
+drwx------ 6 runner runner 4096 Dec 23 17:48 ..
+
+/tmp/android-runner/emu-crash-37.3.10.db/pending:
+total 8
+drwx------ 2 runner runner 4096 Dec 23 17:48 .
+drwx------ 6 runner runner 4096 Dec 23 17:48 ..
+
+  Use -gpu <mode> to override the mode of GPU emulation indicated by the
+  AVD's hardware-qemu.inifile.
+
+     auto (default)       -> Auto-select the renderer, recommended.
+     host                 -> Use the host system's GPU drivers.
+     software             -> Use default software renderer.
+     lavapipe             -> Use Lavapipe software renderer for Vulkan and
+                             auto-select software backend for GLES.
+     swiftshader          -> Use SwiftShader software renderer for GLES
+                             and Vulkan.
+     swangle              -> Use ANGLE with Swiftshader backend for GLES and
+                             Swiftshader for Vulkan.
+
+
+
+[0 s]
