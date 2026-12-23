@@ -25,6 +25,7 @@ class LabelReaderTest {
     @Test fun mayContainIsNotSaidToBeInIt() {
         LabelReader.decodeLabel("Contains soy, milk. May contain peanuts and tree nuts.").let { assertEquals(listOf("Milk", "Soy"), it.allergens); assertEquals(listOf("Peanuts", "Tree nuts"), it.traces) }
         LabelReader.decodeLabel("MAY CONTAIN TRACES OF\nNUTS CONTAINS MILK").let { assertEquals("what it does contain was called a maybe", listOf("Milk"), it.allergens); assertEquals(listOf("Tree nuts"), it.traces) }
+        assertEquals("the old spelling", listOf("Tree nuts"), LabelReader.decodeLabel("Zucker, Haselnuß").allergens)
         assertEquals(listOf("Tree nuts", "Sesame"), LabelReader.decodeLabel("Zucker. Kann Spuren von Haselnüssen und Sesam enthalten.").traces)
     }
 }

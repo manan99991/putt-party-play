@@ -131,7 +131,7 @@ object LabelReader {
     private val without = Regex("""\b(\w+)[- ]free\b|\b(?:free from|free of|without|no|sans|ohne|sin|senza|sem) (?:added |lactose et )?(\w+)\b|\b(\w+)frei\b|(?:不含|无)[^,，。;；\s]{1,3}|[^,、。\s]{1,3}(?:不使用|フリー)""", RegexOption.IGNORE_CASE)
     private val mayContain = Regex("""(?:may (?:also )?contain|traces? of|(?:made|produced|packed) (?:in|on) (?:a|an|the same)|peut contenir|traces? (?:de|d'|d’|eventuelles)|kann (?:spuren|auch)|spuren von|puede contener|trazas|puo contenere|tracce|pode conter|vestigios|可能含有|可能含|本品製造工場|同じ工場|含まれる可能性)(?:(?!\b(?:contains|contient|enthalt|contiene|contem|ingredients)\b)[^.。;‖]){0,160}""", RegexOption.IGNORE_CASE)
 
-    private fun fold(s: String) = java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFKD).replace(Regex("\\p{Mn}+"), "").lowercase()
+    private fun fold(s: String) = java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFKD).replace(Regex("\\p{Mn}+"), "").lowercase().replace("ß", "ss").replace("œ", "oe")
 
     /** The text split into what's in it and what it only may contain. */
     private fun split(text: String): Pair<String, String> {
