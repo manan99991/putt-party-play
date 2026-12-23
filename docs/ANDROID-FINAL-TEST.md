@@ -30,6 +30,12 @@ Tested commit: f051058d8 (both repair branches joined). Runs: [51396676113](http
 | 15 | An empty PDF is offered every PDF tool; Open shows Hex and "Ask us to support this file type" | "This file is empty" | P016-017 | File Viewer (af3446) |
 | 16 | Largest text: Home's tiles are cut to "Phot", "Vide", "Audi" | Whole words | F002 | HomeTabsScreen (af3446) |
 | 17 | A shared screenshot of a table has "Copy a table" as job 14, two screens down | Among the first jobs | P016-017 | share page (af3446) |
+| 18 | Edit a video, Shrink: a 15.2 MB clip opens with 25 MB picked and comes out at **20.3 MB**, bigger than it went in | Never bigger; a limit below its size | P032 | video tool (fix-a) |
+| 19 | Keep it as a receipt, blurred photo of 186.38: fills in **3.25**, an item's price, and today's date. No warning | 186.38, or empty with "check this" | P032 | receipts (fix-a) |
+| 20 | Free up space: "0 videos ... your photos are tidy" on a phone with 3 videos. Only pictures were allowed, and it doesn't say so | Ask for videos too | P035-036 | CleanupEngine (fix-a) |
+| 21 | Free up space misses two pairs of the same picture, saved again as a messenger does. The iPhone finds them | The iPhone's rule (sameContent) | P035-036 | CleanupEngine (fix-a) |
+| 22 | A full phone: "Couldn't convert this video. It may be protected or damaged" | Say the phone is full | P031 | video tool (fix-a) |
+| 23 | Home's box: "autorun" finds "No tool does that yet", though Smart autoruns exists | Offer Smart autoruns | F020 | Home (af3446) |
 
 ![Receipts: list, Excel, Keep receipts, Split a bill](final-test/receipts.jpg)
 ![Copy a table, its Excel file, Join screenshots](final-test/table.jpg)
@@ -53,7 +59,17 @@ Tested commit: f051058d8 (both repair branches joined). Runs: [51396676113](http
 - Refused camera, photos or microphone: says what's missing and has Open settings (P028).
 - Without internet: receipts, scan and downloaded languages work (F015-018).
 - Phone with 60 MB left: the PDF is still made (P030).
-- No crash in the app's crash log so far.
+- Turning the phone while typing, and the phone closing the app in the background: the words are still there (P031).
+- Hide faces: the face is covered in the saved file, and nothing hidden is left in it (P032).
+- GIF: 3 seconds, 20 frames, 480 x 270, plays (P037).
+- Own tool: described, saved, counted in My stuff, and offered first when a photo is shared (P037-038).
+- Smart autoruns: all 12 explain themselves, with a time and a Test run. The receipts one asks for photos, counts as it goes and finds the blurred receipt with "No day could be read" (P034-035).
+- German: share pages, receipts and jobs are fully translated (F022).
+- No crash in the app's crash log.
+
+## Describe it, 80 fresh sentences
+
+Run through the planner alone, not on a phone. First 40, on the source before 8d401fb43: 26 right, 14 wrong; the owner then fixed those 14. Second 40, on 8d401fb43 or just after: 28 right, 12 wrong, 9 of them without a word on the page. The worst: "supprime le lieu de ma photo et mets-la en noir et blanc" leaves the location in and doesn't say so.
 
 ## The cases
 
