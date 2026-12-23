@@ -13,16 +13,18 @@ struct HeardWords: Equatable {
         live = ""
     }
     mutating func stop() { let n = committed.count; commit(); held = committed.count > n ? n : nil }
-    /// A finished stretch. After Stop it stands in for what was held; a reader that says less at the end than it showed doesn't take words away.
+    private var late: [String] = []
+    /// A finished stretch. After Stop they are gathered, and take the place of what was held once all are in.
     mutating func finished(_ text: String) {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines); live = ""
         guard !t.isEmpty else { return }
-        if let h = held, committed.indices.contains(h) {
-            held = nil
-            if t.count * 2 >= committed[h].count { committed[h] = t } else { committed.append(t) }
-        } else if committed.last != t { committed.append(t) }
+        if held != nil { late.append(t) } else if committed.last != t { committed.append(t) }
     }
-    mutating func closed() { held = nil }
+    /// Nothing more is coming. A reader that says less at the end than it had shown doesn't take words away.
+    mutating func closed() {
+        if let h = held, committed.indices.contains(h), !late.isEmpty, late.map(\.count).reduce(0, +) * 2 >= committed[h].count { committed.replaceSubrange(h...h, with: late) }
+        held = nil; late = []
+    }
 }
 
 /// Continuous on-device speech-to-text that runs for as long as you like. Every mic in Tenzy uses it (the Home ask box,

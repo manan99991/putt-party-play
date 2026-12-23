@@ -41,7 +41,9 @@ final class AndroidFindsTests: XCTestCase {
         var a = HeardWords(); a.stop(); XCTAssertEqual(a.committed, []); a.finished("buy milk and call the bank"); a.closed(); XCTAssertEqual(a.committed, ["buy milk and call the bank"])
         var b = HeardWords(); b.finished("First part."); b.live = "second part is al"; b.stop(); XCTAssertEqual(b.committed, ["First part.", "second part is al"], "kept at once")
         b.finished("Second part is almost done."); b.finished("And a third."); b.closed(); XCTAssertEqual(b.committed, ["First part.", "Second part is almost done.", "And a third."]); XCTAssertEqual(b.live, "")
-        var c = HeardWords(); c.live = "the whole long sentence I said"; c.stop(); c.finished("said"); XCTAssertEqual(c.committed.first, "the whole long sentence I said", "a shorter ending takes nothing away")
+        var c = HeardWords(); c.live = "the whole long sentence I said"; c.stop(); c.finished("said"); c.closed(); XCTAssertEqual(c.committed, ["the whole long sentence I said"], "a shorter ending takes nothing away")
+        // What was still changing at Stop held three sentences; they come back one by one and aren't said twice.
+        var e = HeardWords(); e.live = "one thing two things three things"; e.stop(); for s in ["One thing.", "Two things.", "Three things."] { e.finished(s) }; e.closed(); XCTAssertEqual(e.committed, ["One thing.", "Two things.", "Three things."])
         var d = HeardWords(); d.live = "hello there"; d.stop(); d.closed(); d.live = "again"; d.commit(); XCTAssertEqual(d.committed, ["hello there", "again"])
     }
 }

@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       # 23 Dec: a build stopped with "No space left on device". Only looks: what is on the disk isn't this job's to delete.
+      - name: Room for it on this Mac?
+        run: bash ../.github/tools/room.sh 15
       - name: Room on the disk
         run: |
           df -h /System/Volumes/Data | tail -1 | awk '{print "PROOF disk: " $4 " free of " $2}'
@@ -40,11 +42,11 @@ jobs:
           [ "$RUNNER_ENVIRONMENT" = github-hosted ] || [ "$free" -ge 30 ] || { echo "PROOF mac: not enough memory free, nothing was run"; exit 1; }
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - run: xcodebuild -downloadComponent MetalToolchain || true
-      - run: bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools
+      - run: bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools -derivedDataPath DD
       - name: Build
         run: |
           xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation -IDEBuildingContinueBuildingAfterErrors=YES > build.log 2>&1 || true
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CLANG_ENABLE_CODE_COVERAGE=NO GCC_GENERATE_DEBUGGING_SYMBOLS=NO -enableCodeCoverage NO -skipPackagePluginValidation -skipMacroValidation -IDEBuildingContinueBuildingAfterErrors=YES > build.log 2>&1 || true
           python3 ../.github/tools/compile-errors.py build.log || true
           grep -q "TEST BUILD SUCCEEDED" build.log
       - name: Simulator
@@ -104,7 +106,7 @@ jobs:
         run: |
           ONLY=$(grep -v '^\s*$' ../.github/proof/five.txt | sed 's/^/-only-testing:/' | tr '\n' ' '); bad=0
           for round in 1 2 3 4 5; do
-            xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" $ONLY -parallel-testing-enabled NO > five.log 2>&1 || bad=1
+            xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" $ONLY -parallel-testing-enabled NO > five.log 2>&1 || bad=1
             grep -aE "error: |Test Case .*failed|Executed .* test" five.log | cut -c1-600 | sed "s/^/PROOF FIVE $round /"
           done
           exit $bad
@@ -115,7 +117,7 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           D="$PWD/journey"; rm -rf "$D"; mkdir -p "$D"; xcrun simctl status_bar "$SIM_UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
-          TEST_RUNNER_LOOKS_DIR="$D" xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" \
+          TEST_RUNNER_LOOKS_DIR="$D" xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" \
             $(grep -v '^\s*$' ../.github/proof/pictures.txt | sed 's/^/-only-testing:/' | tr '\n' ' ') 2>&1 | grep -aE "error: |Test Case .*(passed|failed)" | sed 's/^/PROOF PICTURES /' || true
           ls "$D"; (cd .. && bash .github/publish-log.sh ios-journey "$D") || true
       # The launch the full check times, five times over: each on a just-erased simulator that was left to settle, as there. Then twice
@@ -130,7 +132,7 @@ jobs:
             for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$SIM_UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
             case $round in settled*) bash ../.github/tools/settle.sh 300 | sed "s/^/PROOF LAUNCH $round /";; esac
             echo "PROOF LAUNCH $round load $(sysctl -n vm.loadavg)"
-            xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" \
+            xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" \
               -only-testing:HandyToolsUITests/FreezeGateTests/testColdLaunchToFirstPaintNeverHangs 2>&1 | grep -aE "FREEZE\||Test Case .*(passed|failed)" | sed "s/^/PROOF LAUNCH $round /" || true
           done
       # Where the first seconds go: the app opened by itself (no test driving it), its main thread looked at from the first moment.

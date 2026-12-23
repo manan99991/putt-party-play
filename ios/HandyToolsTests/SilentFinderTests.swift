@@ -7,8 +7,8 @@ import PDFKit
 /// clean, hidden or proved, and nothing is saved as such, whichever tool asked. A stand-in finder that never answers takes its place here.
 @MainActor final class SilentFinderTests: XCTestCase {
     override func tearDown() { Scrubber.silent = nil }
-    private func faces(_ r: VNRequest) -> Bool { NSStringFromClass(type(of: r)).contains("Face") }
-    private func words(_ r: VNRequest) -> Bool { NSStringFromClass(type(of: r)).contains("RecognizeText") }
+    nonisolated private func faces(_ r: VNRequest) -> Bool { NSStringFromClass(type(of: r)).contains("Face") }
+    nonisolated private func words(_ r: VNRequest) -> Bool { NSStringFromClass(type(of: r)).contains("RecognizeText") }
     private func person() throws -> UIImage { try XCTUnwrap(UIImage(named: "sample-person") ?? UIImage(named: "demo_person")).normalizedUp() }
 
     func testAPhotoNobodyLookedAtIsNotAPhotoWithoutFaces() async throws {
