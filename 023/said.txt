@@ -1,0 +1,19 @@
+
+===== sign
+application/pdf shared: 0
+{Back} | Sign a PDF | {Previous page} | Page 1 / 40 | {Next page} | {Page} | Drag to move. Tap one to pick it, then resize or remove it. | {Draw your signature} | Draw your signature | {Add date} | Add date | {Sign where it asks} | Sign where it asks | Name, initials or any text | {Add} | Add | {Initials on every page} | Initials on every page | {Sign & preview} | Sign & preview | {Choose a different PDF}
+{Back} | Sign a PDF | {Page} | Drag to move. Tap one to pick it, then resize or remove it. | {Draw your signature} | Draw your signature | {Add date} | Add date | {Sign where it asks} | Sign where it asks | Name, initials or any text | {Add} | Add | {Initials on every page} | Initials on every page | {Sign & preview} | Sign & preview | {Choose a different PDF} | Choose a different PDF
+
+===== lock
+application/pdf shared: 0
+{Back} | Lock a PDF | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+
+===== coll
+image/jpeg shared: 0
+{Back} | Make a collage | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+COULD NOT TAP What do you need
+NOT OFFERED scan a qr Scan a QR code This app can only access the photos you select | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo take
+COULD NOT TAP Scan from image
+[('Photo taken on Dec 23, 2026, 5:47:39\u202fPM', [0, 329, 236, 348]), ('Photo taken on Dec 23, 2026, 5:47:39\u202fPM', [241, 329, 478, 348]), ('Photo taken on Dec 23, 2026, 5:47:39\u202fPM', [483, 329, 720, 348])]
+
+[160 s]
