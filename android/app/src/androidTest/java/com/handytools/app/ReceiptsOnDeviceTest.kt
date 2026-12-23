@@ -67,4 +67,10 @@ class ReceiptsOnDeviceTest {
         inst.runOnMainSync { com.handytools.app.tools.scancsv.DataGrabSession.text = "Harbour Cafe\nFlat white  4.50\nAlmond bun  3.75\nTax  0.60\nTotal  89.30\nVISA" }
         h.open("scancsv"); assertTrue(h.find("Check this total") != null); h.shot("check-total")
     }
+    /** Three shots of a scrolled chat, each sharing 350 rows with the next, a changing clock in the bar: joined with nothing twice. */
+    @Test fun chatShotsJoin() {
+        fun shot(k: Int) = inst.context.assets.open("tools-a/chat$k.png").use { BitmapFactory.decodeStream(it)!! }
+        for (o in listOf(listOf(1, 2, 3), listOf(3, 1, 2))) { val j = com.handytools.app.tools.power.StitchEngine.join(o.map(::shot))!!; assertEquals("$o has a gap", emptyList<Int>(), j.gaps); assertEquals(5840, j.image.height)
+            java.io.File(File(h.ctx.filesDir, "shots").also { it.mkdirs() }, "joined-${o.first()}.jpg").outputStream().use { x -> android.graphics.Bitmap.createScaledBitmap(j.image, 540, 2920, true).compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, x) } }
+    }
 }
