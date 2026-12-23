@@ -420,13 +420,15 @@ fun MediaToolScreen() {
                 val bytes = withContext(Dispatchers.IO) { MediaEngine.jpeg(out, 95) }
                 finishImage(bytes, "${MediaEngine.baseName(p.name)}-passport.jpg", "image/jpeg", out, spec.dims, false, "media_img".takeIf { count }, Limits.FREE_CONVERT_PER_DAY)
                 if (fg == null) info("Couldn't cut the person out cleanly, so this is a centered crop at the right ratio.")
+                else if ((got as? Cutout.Result.Cut)?.rough == true) info(Cutout.ROUGH)
             }
             val got = Cutout.first(ctx, p.bitmap, whole = true); show(got, count = true)
             if (got != null && (got as? Cutout.Result.Cut)?.rough != true) return@long
             val shown = passportResult
             fun same() = !working && photo === p && passportResult === shown && passportSel == PASSPORT.indexOf(spec)
-            page.calm = true
-            if (!Cutout.wait(ctx) || !same()) return@long
+            coming = true; page.calm = true
+            val came = try { Cutout.wait(ctx) } finally { coming = false }
+            if (!came || !same()) return@long
             val better = Cutout.of(ctx, p.bitmap, whole = true)
             if (better is Cutout.Result.Cut && !better.rough && same()) show(better, count = false)
         }
@@ -644,6 +646,7 @@ fun MediaToolScreen() {
                 QuotaNote(imgRoom, "photos")
                 Spacer(Modifier.height(12.dp))
                 HPrimaryButton(if (working) "Cropping…" else "Crop to passport size", enabled = hasPhoto && !working && imgRoom) { cropPassport() }
+                if (coming) com.handytools.app.tools.cutout.CutoutComingCard(rough = result != null, modifier = Modifier.padding(top = 8.dp))
                 if (passportResult != null) {
                     if (passportChecks.isNotEmpty()) {
                         SectionLabel(com.handytools.app.I18n.t("Quick check"))

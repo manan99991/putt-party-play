@@ -72,8 +72,10 @@ fun GifMakerScreen() {
     page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(gif)) }
     var preview by page.keep("preview") { mutableStateOf<Bitmap?>(null) }
 
+    var last by page.keep("last") { mutableStateOf<Uri?>(null) }
+
     fun build(uri: Uri) {
-        busy = true; status = null; gif = null; preview = null
+        last = uri; busy = true; status = null; gif = null; preview = null
         page.long {
             val out = withContext(Dispatchers.IO) {
                 val mmr = MediaMetadataRetriever()
@@ -124,6 +126,8 @@ fun GifMakerScreen() {
         }
     }
 
+    /** Another size or length: the same clip is made again, so nobody picks it twice. */
+    fun again() { val u = last; if (u != null && !busy) build(u) }
     val openRoute = com.handytools.app.LocalOpenTool.current
     val picker = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.VIDEO), busy = { busy }) { u: Uri? ->
         if (u != null && !com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) build(u)
@@ -131,32 +135,6 @@ fun GifMakerScreen() {
     val camera = com.handytools.app.ui.rememberCamera(video = true) { build(it) }
 
     PowerToolPage("gifmaker") {
-        Text(com.handytools.app.I18n.t("Size"), color = Handy.palette.textSecondary, fontSize = 13.sp)
-        Spacer(Modifier.size(8.dp))
-        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SIZES.forEach { s -> HChip(s.label, s == sizeSel) { sizeSel = s; gif = null; preview = null } }
-        }
-
-        Spacer(Modifier.size(14.dp))
-        Text(com.handytools.app.I18n.t("Length"), color = Handy.palette.textSecondary, fontSize = 13.sp)
-        Spacer(Modifier.size(8.dp))
-        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            LENGTHS.forEach { l -> HChip(l.label, l == lenSel) { lenSel = l; gif = null; preview = null } }
-        }
-        Spacer(Modifier.size(14.dp))
-        Text(com.handytools.app.I18n.t("Smoothness"), color = Handy.palette.textSecondary, fontSize = 13.sp)
-        Spacer(Modifier.size(8.dp))
-        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SMOOTHS.forEach { m -> HChip(m.label, m == smoothSel) { smoothSel = m; gif = null; preview = null } }
-        }
-        Spacer(Modifier.size(14.dp))
-        Text(com.handytools.app.I18n.t("Which part"), color = Handy.palette.textSecondary, fontSize = 13.sp)
-        Spacer(Modifier.size(8.dp))
-        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FROMS.forEach { f -> HChip(f.label, f == fromSel) { fromSel = f; gif = null; preview = null } }
-        }
-
-        Spacer(Modifier.size(16.dp))
         HPrimaryButton(if (busy) "Building GIF…" else "Choose a video", modifier = Modifier.fillMaxWidth(), enabled = !busy) {
             picker.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
         }
@@ -173,6 +151,32 @@ fun GifMakerScreen() {
                 Spacer(Modifier.size(10.dp))
                 HSecondaryButton("Share GIF", modifier = Modifier.fillMaxWidth()) { Share.file(ctx, f, "image/gif"); HandyHaptics.light(ctx) }
             }
+        }
+
+        Spacer(Modifier.size(20.dp))
+        Text(com.handytools.app.I18n.t("Size"), color = Handy.palette.textSecondary, fontSize = 13.sp)
+        Spacer(Modifier.size(8.dp))
+        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SIZES.forEach { s -> HChip(s.label, s == sizeSel) { if (!busy && sizeSel != s) { sizeSel = s; again() } } }
+        }
+
+        Spacer(Modifier.size(14.dp))
+        Text(com.handytools.app.I18n.t("Length"), color = Handy.palette.textSecondary, fontSize = 13.sp)
+        Spacer(Modifier.size(8.dp))
+        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            LENGTHS.forEach { l -> HChip(l.label, l == lenSel) { if (!busy && lenSel != l) { lenSel = l; again() } } }
+        }
+        Spacer(Modifier.size(14.dp))
+        Text(com.handytools.app.I18n.t("Smoothness"), color = Handy.palette.textSecondary, fontSize = 13.sp)
+        Spacer(Modifier.size(8.dp))
+        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SMOOTHS.forEach { m -> HChip(m.label, m == smoothSel) { if (!busy && smoothSel != m) { smoothSel = m; again() } } }
+        }
+        Spacer(Modifier.size(14.dp))
+        Text(com.handytools.app.I18n.t("Which part"), color = Handy.palette.textSecondary, fontSize = 13.sp)
+        Spacer(Modifier.size(8.dp))
+        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FROMS.forEach { f -> HChip(f.label, f == fromSel) { if (!busy && fromSel != f) { fromSel = f; again() } } }
         }
 
         Spacer(Modifier.size(16.dp))

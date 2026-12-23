@@ -291,6 +291,8 @@ fun ScrubberToolScreen() {
                         // Green round what's hidden, grey round what they chose to show.
                         for ((id, r) in found(shot)) {
                             val off = shot.uri to id in shownAgain
+                            // Until the painted-out copy is drawn, what will be hidden is covered here: it is never readable under "Hiding".
+                            if (!off && preview == null) drawRect(androidx.compose.ui.graphics.Color.Black, topLeft = Offset(r.left / scale, r.top / scale), size = Size(r.width() / scale, r.height() / scale))
                             drawRect(if (off) androidx.compose.ui.graphics.Color.Gray else HandyColors.Accent, topLeft = Offset(r.left / scale, r.top / scale),
                                 size = Size(r.width() / scale, r.height() / scale), style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()))
                         }

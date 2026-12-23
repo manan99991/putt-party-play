@@ -93,5 +93,9 @@ class BoardReaderTest {
         val two = BoardReader.parse(listOf("Mon Dec 28" to "Dentist 9:30", "Tue Dec 29" to "Team lunch 12:00").flatMapIndexed { i, (a, c) -> listOf(BoardReader.Line(a, 0.1, 0.2 + 0.1 * i, 0.2, 0.04), BoardReader.Line(c, 0.5, 0.205 + 0.1 * i, 0.3, 0.04)) }, wed)
         assertEquals(listOf("Dentist", "Team lunch"), two.events.map { it.title })
     }
+    @Test fun aTickedItemIsDoneAndADashStandsOnItsOwn() {
+        val t = BoardReader.parse(list("✓ Book dentist", "Buy paint -2 cans", "Fix the T-shirt"), wed).tasks
+        assertEquals("Book dentist", t[0].text); assertEquals(true, t[0].done); assertEquals("Buy paint - 2 cans", t[1].text); assertEquals(false, t[1].done); assertEquals("Fix the T-shirt", t[2].text)
+    }
     @Test fun oneJIsAName() = assertEquals("J Smith to call", BoardReader.parse(list("J Smith to call", "Buy milk"), wed).tasks[0].text)
 }

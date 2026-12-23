@@ -81,7 +81,7 @@ fun QuickButtonsScreen() {
                 QuickActions.setFlashlightLevel(ctx, level.toInt()); torch = true
             }
         }
-        LimitNote("Hotspot: Android doesn't let apps flip it directly anymore, so this jumps straight to the toggle.")
+        LimitNote("Hotspot opens the phone's own switch.")
     }
 }
 

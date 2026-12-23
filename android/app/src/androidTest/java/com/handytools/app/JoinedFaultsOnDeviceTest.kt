@@ -85,7 +85,7 @@ class JoinedFaultsOnDeviceTest {
         rule.onNode(hasTestTag("home-search")).performTextInput("remind me to call Mum at 6"); until { says("Set this reminder") }
         assertTrue("no tools under it", com.handytools.app.ui.HomeSearch.find("remind me to call Mum at 6").isEmpty()); assertFalse(says("No tool does that yet.")); Shots.save("joined-remind")
         rule.onNode(hasTestTag("home-build")).performClick(); until { tag("reminder-set-text") }
-        val r = OwnReminders.load(ctx).single(); assertEquals("Call Mum", r.text); assertEquals(18, java.time.Instant.ofEpochMilli(r.onceAtMs!!).atZone(java.time.ZoneId.systemDefault()).hour); Shots.save("joined-remind-set")
+        val r = OwnReminders.load(ctx).single(); assertEquals("Call Mum", r.text); assertEquals(18, java.time.Instant.ofEpochMilli(r.onceAtMs!!).atZone(java.time.ZoneId.systemDefault()).hour); rule.waitForIdle(); Thread.sleep(800); Shots.save("joined-remind-set")
         open?.close(); OwnReminders.remove(ctx, r.id); page("alltools"); until { tag("allhelpers-search") }
         rule.onNode(hasTestTag("allhelpers-search")).performTextInput("remind me to call Mum at 6"); until { tag("allhelpers-remind") }
         rule.onNode(hasTestTag("allhelpers-remind")).performClick(); until { tag("reminder-set-text") }; assertEquals("Call Mum", OwnReminders.load(ctx).single().text)
@@ -138,5 +138,25 @@ class JoinedFaultsOnDeviceTest {
     @Test fun theProductPhotoShowsTheRoughCutOutAndSwapsIt() {
         val g = slow(); inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "media", listOf(Share.address(ctx, file("tools-b/cat.jpg")))) }; page("media")
         until { tag("media-job-6") }; rule.onNode(hasTestTag("media-job-6")).performScrollTo().performClick(); swaps("product", g)
+    }
+
+    @Test fun thePassportPhotoShowsTheRoughCutOutAndSwapsIt() {
+        val g = slow(); inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "media", listOf(Share.address(ctx, file("tools-b/cat.jpg")))) }; page("media")
+        until { tag("media-job-3") }; rule.onNode(hasTestTag("media-job-3")).performScrollTo().performClick()
+        until { says("Crop to passport size") }; rule.onNode(androidx.compose.ui.test.hasContentDescription("Crop to passport size")).performScrollTo().performClick(); swaps("passport", g)
+    }
+
+    // The Pro page with a free trial on offer, and without one
+
+    @Test fun theProPageSaysTheTrialItsLengthAndTheFirstCharge() {
+        val b = HandyApp.instance.billing; val was = b.isPremium.value; b.setPreviewPremium(false); b.setPreviewTrial(7)
+        try {
+            page("paywall"); until { says("7 days free, then \$29.99 a year") }
+            assertTrue(says("7 days free, then \$2.99 a month")); assertTrue(says("Try Pro free for 7 days"))
+            val day = java.time.LocalDate.now().plusDays(7).format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.LONG))
+            assertTrue(day, says("Your first payment is on $day")); assertTrue(says("Cancel before the trial ends")); Thread.sleep(800); Shots.save("joined-pro-trial")
+            b.setPreviewTrial(null); until { says("Go Pro") }
+            assertFalse("no trial is promised", says("days free") || says("trial")); assertFalse(says("first payment")); assertTrue(says("Renews yearly")); Thread.sleep(800); Shots.save("joined-pro-no-trial")
+        } finally { b.setPreviewTrial(null); b.setPreviewPremium(was) }
     }
 }
