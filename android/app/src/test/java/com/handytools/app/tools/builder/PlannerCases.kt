@@ -423,7 +423,7 @@ object PlannerCases {
         Triple("shrink my pdf but don't lock it", "PDF_SHRINK", "PDF_LOCK"),
         Triple("summarize this article and translate it to spanish", "SUMMARIZE,TRANSLATE", "!"),
         Triple("make this text longer and translate it to spanish", "TRANSLATE!", "SUMMARIZE"),
-        Triple("cut me out and put me on a beach", "@videofx", ""),
+        Triple("cut me out and put me on a beach", "@scenes", ""),
         Triple("cut me out of this photo and put me on a beach and shrink it", "CUTOUT,SHRINK!", ""),
         Triple("shrink my photo and put me on the moon", "SHRINK!", ""),
         Triple("join 3 pdfs, number the pages and lock with a password", "PDF_LOCK!", ""),

@@ -50,6 +50,11 @@ class DescribeTest {
         assertEquals("every tool named is a tool", NearTools.said.keys.toList(), here(NearTools.said.keys.toList()))
     }
 
+    @Test fun nothingCloseOffersNothing() {
+        for (q in listOf("order me a pizza", "what is the capital of france", "tell me a joke", "book a flight to london", "is it going to rain tomorrow", "who won the game last night")) (Describe.read(q) as? Describe.Said.None ?: throw AssertionError("not for Tenzy: $q")).let { assertEquals(q, emptyList<String>(), it.near) }
+        assertEquals("a photo goes to the tool for photos", "scenes", (Describe.read("remove the background and put me on a beach") as Describe.Said.Own).route)
+    }
+
     /** Words that say the reverse, in ways no rule knew (my own sentences, 23 Dec). */
     @Test fun aStepThatLosesSomethingIsNeverTheReverseOfWhatWasSaid() {
         assertTrue(Describe.read("make the pdf openable without the password") is Describe.Said.Ask); assertTrue(Describe.read("show me where this photo was taken") is Describe.Said.Ask)

@@ -102,7 +102,7 @@ object PlanSaid {
             s = rx.replace(s, w.instead)
             if (w.what.isNotEmpty()) { if (missing.isEmpty()) { route = w.route.takeUnless { it == "media" && named(s0)?.let { t -> Regex("pdf|video|clip|recording|audio|voice|text|message|article").containsMatchIn(t) } == true }; thing = named(s0) ?: w.thing }; missing += w.what }
         }
-        place.find(s)?.let { m -> s = s.replaceRange(m.range, " "); if (missing.isEmpty()) { thing = "photo"; route = if (scenes.containsMatchIn(m.value)) (if (Regex("""\bbeach|stage|snow|castle|jungle|city|mountain""").containsMatchIn(m.value)) "videofx" else "scenes") else null }; missing += quoted((place.find(" " + raw.lowercase() + " ") ?: m).value) }
+        place.find(s)?.let { m -> s = s.replaceRange(m.range, " "); if (missing.isEmpty()) { thing = "photo"; route = if (scenes.containsMatchIn(m.value)) (if (Regex("""\bbeach|stage|snow|castle|jungle|city|mountain""").containsMatchIn(m.value) && Regex("""\b(?:videos?|clips?|movies?|film|footage)\b""").containsMatchIn(s0)) "videofx" else "scenes") else null }; missing += quoted((place.find(" " + raw.lowercase() + " ") ?: m).value) }
         // "A sticker of my dog on a beach": where it should be, unless that's where the photo was taken.
         if (missing.none { it.startsWith("“") }) Regex("""\b(?:on|in|at) (?:a |the |an )?(?:\w+ )?$SCENES""").find(s)?.takeIf { m -> !Regex("""\b(?:photos?|pictures?|selfies?|videos?|clips?|taken|me|us)(?: \w+){0,2} $""").containsMatchIn(s.substring(0, m.range.first)) }?.let { m -> s = s.replaceRange(m.range, " "); missing += quoted(m.value.replace("spaces", "space")) }
         // "Turn off the sound and turn on captions": only a video has both.

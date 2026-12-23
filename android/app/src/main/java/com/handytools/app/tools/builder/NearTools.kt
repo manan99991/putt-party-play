@@ -18,7 +18,7 @@ object NearTools {
         "wallet" to listOf("keep my loyalty cards", "store card barcode", "membership card on my phone"),
         "textstudio" to listOf("fix my spelling and grammar", "correct the mistakes in this text", "reply to this email", "answer this message", "make my message more polite", "rewrite this text", "shorten this text", "make this text longer", "turn my notes into a letter", "write an email", "write a thank you note", "subject line for my email", "explain this in plain english"),
         "texttools" to listOf("count the words", "how many words is this essay", "make text all capitals", "lower case", "remove extra spaces", "remove line breaks", "put this list in alphabetical order", "sort a list", "remove duplicate lines"),
-        "planner" to listOf("whiteboard photo to a to do list", "photo of a handwritten list into a checklist", "shopping list from a photo", "make a list of what to buy from this photo", "wall calendar into events"),
+        "planner" to listOf("whiteboard photo to a to do list", "photo of a handwritten list into a checklist", "shopping list from a photo", "make a list of what to buy from this photo", "a list of what has to be bought", "wall calendar into events"),
         "untangle" to listOf("plan my day", "organize my to-dos", "I have too much to do today", "put my tasks in order"),
         "thinking" to listOf("help me decide", "pros and cons", "I'm worried about something", "weigh two options"),
         "audiolab" to listOf("tune my guitar", "test my speakers", "get water out of my speaker"),
@@ -41,7 +41,7 @@ object NearTools {
         "faceemoji" to listOf("cover faces with an emoji", "put a smiley on her face", "emoji over my kid's face", "put an emoji on a photo"),
         "comicstrip" to listOf("make a comic", "speech bubbles on my photos", "comic strip from photos"),
         "meme" to listOf("make a meme", "write on my photo", "add words to a photo", "put text on a picture", "funny caption", "put my face on a meme", "write happy birthday on my photo", "birthday card from my photo", "poster from my photo"),
-        "scenes" to listOf("put me in space", "put me on the moon", "me in jail", "wanted poster with my face", "funny picture of me", "swap the place I'm in"),
+        "scenes" to listOf("put me on a beach", "put me on an island", "photo of me in Paris", "put me in space", "put me on the moon", "me in jail", "wanted poster with my face", "funny picture of me", "swap the place I'm in"),
         "collage" to listOf("make a collage", "put four photos in a grid", "two photos side by side", "front and back in one picture", "join two photos", "several photos in one picture", "photos on one page"),
         "stitch" to listOf("join screenshots", "one long screenshot", "stitch my chat screenshots", "one long picture out of screenshots"),
         "memory" to listOf("find a photo of my dog", "search my photos", "where is the picture of my passport", "find photos with a receipt"),
@@ -52,7 +52,7 @@ object NearTools {
         "converter" to listOf("convert heic to jpg", "png to jpg", "change a file's format", "photo my computer can open", "convert mov to mp4", "webp to png"),
         "fitit" to listOf("make a file smaller than 5 mb", "fit under an upload limit", "pdf under 1 mb", "photo under 200 kb", "file too big to email", "shrink a file for a website"),
         "vault" to listOf("hide private photos", "lock my photos", "photos my kids can't see", "secret album", "lock away a file", "password on my photos"),
-        "zipmaker" to listOf("zip files together", "send many files as one", "make a zip", "put a password on a zip"),
+        "zipmaker" to listOf("zip files together", "send many files as one", "send lots of photos in one go", "make a zip", "put a password on a zip"),
         "pdfsign" to listOf("sign a pdf", "add my signature to a contract", "sign the last page", "put my name on a pdf", "initial every page", "date and sign"),
         "pdfform" to listOf("fill in a form", "fill out a pdf form", "write my name on a form", "make a form fillable", "type into a pdf"),
         "pdfpages" to listOf("delete a page from a pdf", "remove blank pages", "reorder pdf pages", "rotate pdf pages", "keep only some pages", "take pages out", "reverse the order of pages", "swap two pages", "crop a pdf"),
@@ -91,7 +91,7 @@ object NearTools {
         "pricewatch" to listOf("tell me when the price drops", "watch a price"),
         "billsplit" to listOf("split the bill", "who owes what", "share the dinner cost", "split a receipt between friends"),
         "receipts" to listOf("read my receipts into excel", "keep my receipts", "warranty", "when can I return this", "save a receipt", "add receipts to my expenses", "add up my receipts", "expense sheet"),
-        "sorted" to listOf("when is this bill due", "track a bill", "remind me to pay a bill", "put this letter in my calendar", "when does this expire"),
+        "sorted" to listOf("when is this bill due", "track a bill", "remind me to pay a bill", "put this letter in my calendar", "when does this expire", "when does this milk expire"),
         "subfinder" to listOf("find my subscriptions", "what do I pay every month", "cancel a subscription"),
         "terms" to listOf("explain the fine print", "is there anything bad in this contract", "what am I agreeing to", "summarize a contract", "tell me what matters in this contract", "what does this lease say", "privacy policy"),
         "invoice" to listOf("make an invoice", "write a quote for a customer", "bill a client"), "pricelist" to listOf("make a price list", "list my prices"), "mileage" to listOf("log my miles", "business drives"),
@@ -100,7 +100,7 @@ object NearTools {
         
     )
 
-    private val plain = setOf("a", "an", "the", "to", "of", "and", "or", "for", "with", "into", "in", "on", "my", "me", "i", "it", "this", "that", "is", "be", "can", "do", "please", "want", "need", "some", "make", "get", "so", "just", "am", "are", "you", "your", "we", "our", "his", "her", "their", "its", "have", "has", "at", "by", "as", "from", "but", "then", "one", "these", "those", "them")
+    private val plain = setOf("a", "an", "the", "to", "of", "and", "or", "for", "with", "into", "in", "on", "my", "me", "i", "it", "this", "that", "is", "be", "can", "do", "please", "want", "need", "some", "make", "get", "so", "just", "am", "are", "you", "your", "we", "our", "his", "her", "their", "its", "have", "has", "at", "by", "as", "from", "but", "then", "one", "these", "those", "them", "how", "what", "why", "who", "which", "when", "will", "should", "going", "tell", "s", "there", "up", "all", "out", "off")
     /** Words that mean the same here. */
     private val same: Map<String, String> = listOf("photo picture pic image selfie snap", "video clip movie film footage", "recording audio sound memo podcast voicemail", "shrink smaller compress reduce lighten", "join merge combine together", "remove delete erase take", "bigger enlarge larger upscale magnify", "text word writing wording",
         "message email mail letter", "contract agreement lease", "cut trim chop", "slow slower", "fast faster speed", "hide cover blur censor", "aloud loud", "resume cv", "essay article", "song music tune", "kid child", "sort order arrange", "capital uppercase cap", "pay spend spent owe", "phone mobile", "car vehicle", "put place", "transparent see-through", "write type")
@@ -117,7 +117,23 @@ object NearTools {
     }
 
     /** The routes nearest to [ask], best first; nothing when no word of it is known. */
-    fun nearest(ask: String, count: Int = 3): List<String> = ranked(ask).take(count).map { it.first }
+    fun nearest(ask: String, count: Int = 3): List<String> {
+        val said = PlanReader.english(ask).lowercase(); val thing = things.find(said)?.value
+        if (thing == null && PlanReader.outside(PlannerWords.tidy(said))) return emptyList()
+        val all = ranked(ask)
+        // One stray word in a sentence about something else isn't close ("what is the capital of france" isn't about capital letters).
+        val core = words(PlannerWords.tidy(said)).toSet(); val best = all.firstOrNull()
+        val met = best?.let { b -> lines.filter { it.route == b.first }.maxOf { l -> l.words.count { it in core } } } ?: 0
+        val close = best != null && best.second >= CLOSE && (thing != null || met >= 2 || core.size == 1)
+        // What it's about is named, so the page that does most with it is still worth a tap.
+        if (!close) return listOfNotNull(when { thing == null -> null; thing.startsWith("photo") || thing.startsWith("pic") || thing.startsWith("image") || thing.startsWith("selfie") -> "media"; thing.startsWith("video") || thing.startsWith("clip") -> "video"
+            thing.startsWith("pdf") -> "pdfpages"; thing.startsWith("record") || thing.startsWith("audio") || thing.startsWith("song") -> "audioedit"; else -> null })
+        return all.take(count).filter { it.second >= ALSO }.map { it.first }
+    }
+    /** Under this nothing is close, and saying so is better than three guesses ("order me a pizza" was offered Free up space). */
+    private const val CLOSE = 0.52
+    private const val ALSO = 0.45
+    private val things = Regex("""\b(?:photos?|pictures?|images?|selfies?|screenshots?|pdfs?|videos?|clips?|recordings?|audio|songs?|text|files?|receipts?|contacts?|gifs?|zips?|documents?|links?)\b""")
 
     /** The tools that do what a step does. A plan none of whose steps is near what was said was built on a stray word. */
     fun homes(b: Block): Set<String> = when (b.takes) {
@@ -152,7 +168,7 @@ object NearTools {
     fun ranked(ask: String): List<Pair<String, Double>> {
         val q = words(PlannerWords.tidy(PlanReader.english(ask))); if (q.isEmpty()) return emptyList()
         val set = q.toSet(); val pairs = q.zipWithNext { a, b -> "$a $b" }.toSet()
-        fun w(x: String) = weight[x] ?: 1.2
+        fun w(x: String) = weight[x] ?: 1.8
         val own = sqrt(set.sumOf { w(it) * w(it) })
         val best = HashMap<String, Double>()
         for (l in lines) {
