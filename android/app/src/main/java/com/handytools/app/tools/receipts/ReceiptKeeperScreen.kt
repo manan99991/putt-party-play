@@ -158,7 +158,7 @@ fun ReceiptKeeperScreen() {
                     HCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(t("Nothing filed yet"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-                            Text(t("Add the receipt for anything with a warranty — a TV, a drill, an appliance. When it breaks in month 11, you'll have the proof in two taps instead of tearing the house apart."),
+                            Text(t("Add the receipt for anything with a warranty: a TV, a drill, an appliance. If it breaks, the proof is here."),
                                 fontSize = 12.sp, color = Handy.palette.textSecondary)
                         }
                     }

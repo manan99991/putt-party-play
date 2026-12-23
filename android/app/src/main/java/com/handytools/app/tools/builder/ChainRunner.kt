@@ -273,7 +273,7 @@ object ChainRunner {
                 b == Block.PASSPORT_PHOTO && input is Payload.Pic -> {
                     // Cut the person out and centre them on white at the official size. Without the cut-out model, crop instead: still a usable photo.
                     val (w, h) = PriceDeal.passportSize(step.settings["country"])
-                    val fg = (com.handytools.app.tools.cutout.Cutout.of(com.handytools.app.HandyApp.instance, input.bmp) as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.bitmap
+                    val fg = (com.handytools.app.tools.cutout.Cutout.now(com.handytools.app.HandyApp.instance, input.bmp) as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.bitmap
                     val photo = if (fg != null) MediaEngine.composeIdPhoto(fg, w, h) else MediaEngine.centreCrop(input.bmp, w, h)
                     Outcome.Done(Payload.Doc(MediaEngine.jpeg(photo, 95), "jpg"))
                 }
@@ -289,7 +289,7 @@ object ChainRunner {
                 }
                 b == Block.CUTOUT && input is Payload.Pic -> {
                     // Waits for the cut-out's one download, and cuts people out without it.
-                    when (val r = com.handytools.app.tools.cutout.Cutout.of(com.handytools.app.HandyApp.instance, input.bmp)) {
+                    when (val r = com.handytools.app.tools.cutout.Cutout.now(com.handytools.app.HandyApp.instance, input.bmp)) {
                         is com.handytools.app.tools.cutout.Cutout.Result.Cut -> Outcome.Done(Payload.Pic(r.bitmap))
                         else -> Outcome.Stopped(com.handytools.app.tools.cutout.Cutout.message(r) ?: "The photo couldn't be cut out. Try again.")
                     }

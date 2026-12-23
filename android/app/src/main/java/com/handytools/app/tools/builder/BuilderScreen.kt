@@ -1,5 +1,6 @@
 package com.handytools.app.tools.builder
 
+import com.handytools.app.tools.cutout.Cutout
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -1017,13 +1018,24 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         look = live().steps.lastOrNull()?.let { if (it.block == Block.ART_FILTER) PixelArt.style(it.settings["style"]) else it.settings["style"] ?: it.settings["emoji"] } ?: "classic"
         val tool = live()
         run.work {
-            val r = ChainRunner.report(tool, input, from) { run.point = it }
+            val rough = Cutout.Roughly()
+            val r = withContext(rough) { ChainRunner.report(tool, input, from) { run.point = it } }
             // The step-by-step story, when there's more than one step to tell of or something was left out.
             run.lines = if (tool.steps.size > 1 || r.lines.any { it.mark is ChainRunner.Mark.NotNeeded }) r.lines else emptyList()
             run.point = r.checkpoint
             val made = r.result?.takeIf { r.completed }
             if (made != null) { result = made; keep(made); message = r.caution } else message = r.why ?: "Stopped."
             busy = false
+            if (!rough.yes) return@work
+            // Shown at once, made without Google's cut-out: when that is here, the same steps again and the better one in its place.
+            if (made != null) message = listOfNotNull(r.caution, com.handytools.app.I18n.t(Cutout.ROUGH)).joinToString(" ")
+            val shown = result; run.coming = true
+            val came = try { Cutout.wait(ctx) } finally { run.coming = false }
+            fun same() = !busy && runInput === input && result === shown && picks.isEmpty()
+            if (!came || !same()) return@work
+            val b = withContext(Cutout.Roughly()) { ChainRunner.report(tool, input, null) }
+            val better = b.result?.takeIf { b.completed } ?: return@work
+            if (same()) { result = better; keep(better); message = b.caution; if (run.lines.isNotEmpty() || made == null) run.lines = if (tool.steps.size > 1) b.lines else emptyList() }
         }
     }
     // Opened from "Share to Tenzy": the shared photo runs straight away, no picking needed.
@@ -1062,11 +1074,21 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         return true
     }
     var waiting by remember { mutableStateOf<List<Uri>>(emptyList()) }; var waitingKind by remember { mutableStateOf(Kind.IMAGE) }
-    fun runBatch(uris: List<Uri>, kind: Kind = Kind.IMAGE) {
+    /** [quietly]: the same again with the finer cut-out, with the first results staying on the page until the new ones are there. */
+    fun runBatch(uris: List<Uri>, kind: Kind = Kind.IMAGE, quietly: Boolean = false) {
         waiting = uris.drop(MAX_BATCH); waitingKind = kind
         val picked = uris.take(MAX_BATCH); run.lines = emptyList(); run.point = null; val leftOut = uris.size - picked.size
-        busy = true; result = null; message = null; batch = emptyList(); joined = emptyList(); runInput = null; runTool = null; picks = emptyMap()
-        run.work {
+        if (!quietly) { busy = true; result = null; batch = emptyList(); joined = emptyList() }
+        message = null; runInput = null; runTool = null; picks = emptyMap()
+        val rough = Cutout.Roughly()
+        run.work(after = {
+            if (rough.yes && !quietly) {
+                message = listOfNotNull(message, com.handytools.app.I18n.t(Cutout.ROUGH)).joinToString(" ")
+                val one = result; val many = batch; run.coming = true
+                val came = try { Cutout.wait(ctx) } finally { run.coming = false }
+                if (came && !busy && result === one && batch === many && picks.isEmpty()) runBatch(uris, kind, quietly = true)
+            }
+        }) {
             val dir = File(ctx.cacheDir, "batch-${System.currentTimeMillis()}").also { it.mkdirs() }
             val out = ArrayList<BatchItem>()
             // For "one PDF for everything" each page keeps its picture and the pictures are joined at the end.
@@ -1079,8 +1101,8 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 progress = com.handytools.app.I18n.t("Working…") + " ${i + 1} " + com.handytools.app.I18n.t("of") + " ${picked.size}"
                 val name = withContext(Dispatchers.IO) { ManyRun.name(ctx, uri) }
                 val given = ManyRun.open(ctx, uri, kind)
-                if (given == null) { out.add(BatchItem(i + 1, note = "Couldn't open this one.", name = name)); batch = out.toList(); return@forEachIndexed }
-                when (val r = if (perPage.steps.isEmpty()) Outcome.Done(ManyRun.asFile(ctx, given)) else ChainRunner.run(perPage, given)) {
+                if (given == null) { out.add(BatchItem(i + 1, note = "Couldn't open this one.", name = name)); if (!quietly) batch = out.toList(); return@forEachIndexed }
+                when (val r = if (perPage.steps.isEmpty()) Outcome.Done(ManyRun.asFile(ctx, given)) else withContext(rough) { ChainRunner.run(perPage, given) }) {
                     is Outcome.Done -> {
                         ManyRun.small(r.value)?.let { keptSmall.add(it) }
                         if (kind != Kind.IMAGE) { joinable = false; (r.value as? Payload.Doc)?.takeIf { chain.combine && it.kind == Kind.PDF }?.let { pdfs.add(it.bytes) } }
@@ -1093,7 +1115,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                     }
                     is Outcome.Stopped -> out.add(BatchItem(i + 1, note = r.why, name = name))
                 }
-                batch = out.toList()                     // what's done shows while the rest go on, and stays if it's stopped
+                if (!quietly) batch = out.toList()       // what's done shows while the rest go on, and stays if it's stopped
             }
             if (leftOut > 0) message = com.handytools.app.I18n.fmt("%d at a time. %d more to go.", MAX_BATCH, leftOut)
             if (chain.versus) {
@@ -1315,6 +1337,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             if (run.stoppable) HSecondaryButton("Stop", Modifier.testTag("run-stop")) { run.stop() }
         }
         message?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+        if (run.coming) com.handytools.app.tools.cutout.CutoutComingCard(rough = result != null || batch.isNotEmpty())
         if (!busy && run.lines.isNotEmpty()) {
             val at = run.point; val given = runInput
             RunStepLog(run.lines, if (at != null && given != null && result == null && runTool?.steps == live().steps) ({ go(given, at) }) else null)

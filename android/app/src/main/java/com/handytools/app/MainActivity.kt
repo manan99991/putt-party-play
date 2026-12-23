@@ -179,6 +179,7 @@ class MainActivity : ComponentActivity() {
                 // avoids stacking duplicates when the same route is re-opened.
                 LaunchedEffect(pendingRoute) {
                     pendingRoute?.let { r ->
+                        com.handytools.app.tools.LookFirst.outside(this@MainActivity, samePage = nav.currentDestination?.route == r)
                         if (com.handytools.app.ui.ToolGate.locked(r)) go("lock/$r") else if (r !in GONE) go(r)
                         pendingRoute = null
                     }
@@ -191,7 +192,7 @@ class MainActivity : ComponentActivity() {
                 // "2 of 5 · Next one" shows only on the page the five were picked on.
                 androidx.compose.runtime.DisposableEffect(nav) {
                     val l = androidx.navigation.NavController.OnDestinationChangedListener { c, d, _ ->
-                        com.handytools.app.tools.PickLine.page = c.currentBackStackEntry?.id; com.handytools.app.tools.ToolInbox.at(d.route)
+                        com.handytools.app.tools.PickLine.page = c.currentBackStackEntry?.id; com.handytools.app.tools.LookFirst.here = c.currentBackStackEntry?.id; com.handytools.app.tools.ToolInbox.at(d.route)
                     }
                     nav.addOnDestinationChangedListener(l); onDispose { nav.removeOnDestinationChangedListener(l) }
                 }

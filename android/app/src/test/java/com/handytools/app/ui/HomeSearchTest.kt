@@ -15,6 +15,12 @@ class HomeSearchTest {
         assertTrue("it leads: $top", top.first() in setOf("f-receipt-run", "f-receipt-to-row", "f-table-to-sheet", "t-scancsv", "t-receipts"))
         assertTrue("no signing or watermark: $top", top.none { it == "t-pdfsign" || it == "f-form-portal" || it == "f-id-portal" })
     }
+    /** A reminder is set, not searched for: seven tools that have nothing to do with it used to be listed. */
+    @Test fun aReminderBringsUpNoTools() {
+        assertTrue(HomeSearch.find("remind me to call Mum at 6").isEmpty()); assertTrue(HomeSearch.find("set a reminder to pay rent on Friday").isEmpty())
+        assertTrue(HomeSearch.find("paper bills").isNotEmpty())
+    }
+    @Test fun theParkingMeterIsFoundByItsName() = assertEquals("parked", searchTools("parking meter").first().route)
     @Test fun toolsStillLeadForOnePlainWord() {
         assertEquals("t-" + searchTools("translate").first().route, keys("translate", 1).single())
         assertTrue(keys("free up space", 3).any { it == "t-cleanup" || it == "t-reclaim" })

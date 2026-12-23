@@ -6,7 +6,7 @@ import com.handytools.app.tools.builder.ChainTemplates
 
 /**
  * One ranked list for every search box: the tools AND the ready-made jobs (as on the iPhone), so "organize my expenses from
- * photos into Excel" finds "Receipt into this month's expense sheet", not only whole tools. Pure, so it's unit-tested.
+ * photos into Excel" finds "Read a receipt into your expenses", not only whole tools. Pure, so it's unit-tested.
  */
 object HomeSearch {
     sealed class Hit {
@@ -35,6 +35,7 @@ object HomeSearch {
     }
 
     fun find(raw: String, mine: List<Chain> = emptyList(), limit: Int = 40): List<Hit> {
+        if (com.handytools.app.tools.builder.ReminderWords.isReminder(raw)) return emptyList()          // "remind me to call Mum at 6" is a reminder to set, not a search
         val tools = searchTools(raw)
         val byRoute = SEARCHABLE.associateBy { it.route }
         val flows = (mine + ChainTemplates.listed.filter { it.id !in coveredBy }).filter { it.steps.isNotEmpty() }

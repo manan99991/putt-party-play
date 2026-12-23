@@ -58,8 +58,11 @@ object ShrinkEngine {
         return out
     }
 
+    /** A stand-in count, for the tests. */
+    internal var countStand: Int? = null
+
     /** Videos over 1 GB, for the reminder. */
-    fun gigVideos(ctx: Context): Int = runCatching {
+    fun gigVideos(ctx: Context): Int = countStand ?: runCatching {
         ctx.contentResolver.query(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, arrayOf(MediaStore.MediaColumns._ID), "${MediaStore.MediaColumns.SIZE} >= ?", arrayOf("1000000000"), null)?.use { it.count } ?: 0
     }.getOrDefault(0)
 

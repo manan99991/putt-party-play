@@ -52,7 +52,9 @@ internal class RunSession(private val app: Context, private val toolId: String, 
     var point by mutableStateOf<ChainRunner.Checkpoint?>(null)
     private var work: kotlinx.coroutines.Job? = null
     /** Starts a single run that [stop] can end. */
-    fun work(what: suspend CoroutineScope.() -> Unit) { work = scope.launch(block = what) }
+    fun work(after: suspend () -> Unit = {}, what: suspend CoroutineScope.() -> Unit) { work = scope.launch { what(); after() } }
+    /** A finer cut-out is on its way; what is shown was made without it. */
+    var coming by mutableStateOf(false)
     val stoppable: Boolean get() = working && work?.isActive == true
     fun stop() {
         val w = work ?: return

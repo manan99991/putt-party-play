@@ -38,7 +38,7 @@ object FunSteps {
         fun fail(): Outcome = Outcome.Stopped("${b.title} couldn't finish. Try again.")
         return when {
             b == Block.STICKER && input is Payload.Pic -> {
-                when (val r = com.handytools.app.tools.cutout.Cutout.of(ctx, input.bmp)) {
+                when (val r = com.handytools.app.tools.cutout.Cutout.now(ctx, input.bmp)) {
                     // Saved as a PNG so the see-through background survives being shared.
                     is com.handytools.app.tools.cutout.Cutout.Result.Cut -> sticker(r.bitmap)?.let { Outcome.Done(Payload.Doc(MediaEngine.png(it), "png")) } ?: fail()
                     else -> stop(com.handytools.app.tools.cutout.Cutout.message(r) ?: "The photo couldn't be cut out. Try again.")

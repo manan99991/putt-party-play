@@ -1,5 +1,6 @@
 package com.handytools.app.tools.power
 
+import com.handytools.app.tools.cutout.Cutout
 import android.graphics.Bitmap
 import android.graphics.Rect
 import android.net.Uri
@@ -176,7 +177,7 @@ fun MediaToolScreen() {
     var backdrop by page.keep("backdrop") { mutableStateOf<Bitmap?>(null) }
     var bgColour by page.keep("bgColour") { mutableIntStateOf(0) }
     var modelMissing by page.keep("modelMissing") { mutableStateOf(false) }
-    var fetching by page.keep("fetching") { mutableStateOf<Float?>(null) }
+    var coming by page.keep("coming") { mutableStateOf(false) }
 
     val boxes = page.keep("boxes") { mutableStateListOf<Rect>() }
     var passportSel by page.keep("passportSel") { mutableIntStateOf(0) }
@@ -237,12 +238,12 @@ fun MediaToolScreen() {
     }
 
     /** Common tail for every photo made: shown on the page with Save and Share, counted only now it worked. */
-    suspend fun finishImage(bytes: ByteArray, name: String, mime: String, preview: Bitmap, dims: String, transparent: Boolean, usage: String, limit: Int) {
+    suspend fun finishImage(bytes: ByteArray, name: String, mime: String, preview: Bitmap, dims: String, transparent: Boolean, /** Null when it was counted already. */ usage: String?, limit: Int) {
         val f = withContext(Dispatchers.IO) { MediaEngine.cacheFile(ctx, name, bytes) }
         working = false
         result = preview; resultTransparent = transparent; resultBytes = bytes.size.toLong(); resultDims = dims
         ready.clear(); ready += Ready(f, mime, MediaEngine.Kind.IMAGE); kept = null
-        Usage.use(ctx, usage, limit)
+        if (usage != null) Usage.use(ctx, usage, limit)
         info("Done · ${MediaEngine.human(bytes.size.toLong())}")
         HandyHaptics.success(ctx)
     }
@@ -338,12 +339,8 @@ fun MediaToolScreen() {
     fun removeBackground() {
         val p = photo ?: return
         working = true; status = null; ready.clear(); kept = null; modelMissing = false
-        job = page.long {
-            // People at once; pets and things need Google's one-time download, which is waited for and shown.
-            val got = com.handytools.app.tools.cutout.Cutout.of(ctx, p.bitmap, whole = true) { f -> scope.launch { info("Getting the cut-out ready (once)…"); fetching = f } }
-            fetching = null; status = null; statusIsError = false
-            val fg = (got as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.bitmap
-            if (fg == null) { working = false; modelMissing = got == com.handytools.app.tools.cutout.Cutout.Result.NotDownloaded; fail(com.handytools.app.tools.cutout.Cutout.message(got) ?: com.handytools.app.tools.cutout.Cutout.FAILED); return@long }
+        suspend fun show(got: Cutout.Result.Cut, count: Boolean) {
+            val fg = got.bitmap
             val composed = withContext(Dispatchers.IO) {
                 when (bgSel) {
                     0 -> fg
@@ -356,8 +353,24 @@ fun MediaToolScreen() {
             val transparent = bgSel == 0 || (bgSel == 4 && backdrop == null)
             val bytes = withContext(Dispatchers.IO) { if (transparent) MediaEngine.png(composed) else MediaEngine.jpeg(composed, 92) }
             finishImage(bytes, "${MediaEngine.baseName(p.name)}-cutout.${if (transparent) "png" else "jpg"}", if (transparent) "image/png" else "image/jpeg",
-                composed, "${composed.width}×${composed.height}", transparent, "bgremove", Limits.FREE_BG_REMOVE_PER_DAY)
-            if ((got as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.rough == true) info(com.handytools.app.tools.cutout.Cutout.ROUGH)
+                composed, "${composed.width}×${composed.height}", transparent, "bgremove".takeIf { count }, Limits.FREE_BG_REMOVE_PER_DAY)
+            if (got.rough) info(Cutout.ROUGH)
+        }
+        job = page.long {
+            // Nobody waits for Google's one-time download: what the phone can do is shown at once, and the finer one takes its place.
+            val got = Cutout.first(ctx, p.bitmap, whole = true)
+            if (got is Cutout.Result.Cut) { show(got, count = true); if (!got.rough) return@long }
+            else if (got != null) { working = false; fail(Cutout.message(got) ?: Cutout.FAILED); return@long }
+            else working = false
+            val shown = result; val look = Triple(bgSel, bgColour, backdrop)
+            fun same() = !working && photo === p && result === shown && look == Triple(bgSel, bgColour, backdrop)
+            coming = true; page.calm = true
+            val came = try { Cutout.wait(ctx) } finally { coming = false }
+            if (!same()) return@long
+            val better = if (came) Cutout.of(ctx, p.bitmap, whole = true) else Cutout.Result.NotDownloaded
+            if (!same()) return@long
+            if (better is Cutout.Result.Cut && !better.rough) show(better, count = got == null)
+            else if (got == null) { modelMissing = better == Cutout.Result.NotDownloaded; fail(Cutout.message(better) ?: Cutout.FAILED) }
         }
     }
 
@@ -398,13 +411,24 @@ fun MediaToolScreen() {
         val spec = PASSPORT[passportSel]
         working = true; status = null; ready.clear(); kept = null
         job = page.long {
-            val fg = (com.handytools.app.tools.cutout.Cutout.of(ctx, p.bitmap, whole = true) as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.bitmap
-            val out = withContext(Dispatchers.IO) { if (fg != null) MediaEngine.composeIdPhoto(fg, spec.w, spec.h) else MediaEngine.centreCrop(p.bitmap, spec.w, spec.h) }
-            passportResult = out
-            passportChecks = runCatching { PassportCheck.run(p.bitmap, out) }.getOrDefault(emptyList())
-            val bytes = withContext(Dispatchers.IO) { MediaEngine.jpeg(out, 95) }
-            finishImage(bytes, "${MediaEngine.baseName(p.name)}-passport.jpg", "image/jpeg", out, spec.dims, false, "media_img", Limits.FREE_CONVERT_PER_DAY)
-            if (fg == null) info("Couldn't cut the person out cleanly, so this is a centered crop at the right ratio.")
+            // At once, with what is here (people are cut out by Tenzy itself). Google's finer one takes its place if it comes.
+            suspend fun show(got: Cutout.Result?, count: Boolean) {
+                val fg = (got as? Cutout.Result.Cut)?.bitmap
+                val out = withContext(Dispatchers.IO) { if (fg != null) MediaEngine.composeIdPhoto(fg, spec.w, spec.h) else MediaEngine.centreCrop(p.bitmap, spec.w, spec.h) }
+                passportResult = out
+                passportChecks = runCatching { PassportCheck.run(p.bitmap, out) }.getOrDefault(emptyList())
+                val bytes = withContext(Dispatchers.IO) { MediaEngine.jpeg(out, 95) }
+                finishImage(bytes, "${MediaEngine.baseName(p.name)}-passport.jpg", "image/jpeg", out, spec.dims, false, "media_img".takeIf { count }, Limits.FREE_CONVERT_PER_DAY)
+                if (fg == null) info("Couldn't cut the person out cleanly, so this is a centered crop at the right ratio.")
+            }
+            val got = Cutout.first(ctx, p.bitmap, whole = true); show(got, count = true)
+            if (got != null && (got as? Cutout.Result.Cut)?.rough != true) return@long
+            val shown = passportResult
+            fun same() = !working && photo === p && passportResult === shown && passportSel == PASSPORT.indexOf(spec)
+            page.calm = true
+            if (!Cutout.wait(ctx) || !same()) return@long
+            val better = Cutout.of(ctx, p.bitmap, whole = true)
+            if (better is Cutout.Result.Cut && !better.rough && same()) show(better, count = false)
         }
     }
 
@@ -593,7 +617,7 @@ fun MediaToolScreen() {
                 Spacer(Modifier.height(12.dp))
                 HPrimaryButton(if (working) "Cutting out…" else "Remove background", enabled = hasPhoto && !working && bgRoom) { removeBackground() }
                 if (hasVideo) NoteText(com.handytools.app.I18n.t("Background removal works on photos — choose a photo above."))
-                fetching?.let { com.handytools.app.ui.ThinBar(progress = { it }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) }
+                if (coming) com.handytools.app.tools.cutout.CutoutComingCard(rough = result != null, modifier = Modifier.padding(top = 8.dp))
                 if (modelMissing) {
                     Spacer(Modifier.height(8.dp))
                     com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { HChip("Go to Shrink", false) { tab = 0 }; HChip("Go to Redact", false) { tab = 2 } }
