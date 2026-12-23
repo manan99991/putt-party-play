@@ -83,10 +83,12 @@ enum DocEngine {
         guard var cg = image.normalizedUp().cgImage else { return [] }
         let long = max(cg.width, cg.height)
         if long < 1600, let up = scaled(cg, by: min(3, 1600 / CGFloat(long))) { cg = up }
-        var found = pass(cg)
+        // nil: no answer at all, which is not the same as no words.
+        let first = pass(cg), silent = first == nil
+        var found = first ?? []
         // 22 Dec: on the build Mac a page of clear type came back empty, with no error, right after another job had used
         // Vision. Asked again without guessing the language first, which is the one part of the read that can be skipped.
-        if found.isEmpty { found = pass(cg, guessLanguage: false); if !found.isEmpty { print("UPG| text found only on the second way: \(found.count) lines") } }
+        if found.isEmpty, !silent { found = pass(cg, guessLanguage: false) ?? []; if !found.isEmpty { print("UPG| text found only on the second way: \(found.count) lines") } }
         // 23 Dec: after a great deal of reading the careful reader wears down and gives back nothing, or one line of a whole receipt, and
         // asking it the same way again doesn't help. The quicker finder says how many rows of writing there are; with fewer lines
         // than that, the page is read another way: the older model on the plain processor, then the quick reader. The fullest is kept.
@@ -97,7 +99,8 @@ enum DocEngine {
             // The finder silent too: nothing says the page is empty, so the other ways are tried all the same.
             let enough = !looked ? 1 : rows < 4 ? rows : (rows + 1) / 2
             for way in [Way.plain, .quick] where found.count < enough {
-                let more = pass(cg, way: way)
+                // With everything silent so far, the other ways get a few seconds each: a page never waits a minute to hear nothing.
+                let more = pass(cg, way: way, seconds: silent && !looked ? 4 : nil) ?? []
                 print("UPG| DIAG| \(rows) rows of writing, \(found.count) read; \(way): \(more.count)")
                 // The quick reader's guesses aren't handed over as the page's words.
                 if way == .quick, more.isEmpty || more.map(\.1).reduce(0, +) / Float(more.count) < 0.4 { continue }
@@ -105,10 +108,10 @@ enum DocEngine {
             }
         }
         let sure = found.isEmpty ? 0 : found.map(\.1).reduce(0, +) / Float(found.count)
-        if found.count < 12 || sure < 0.75 {
+        if found.count < 12 || sure < 0.75, !(silent && found.isEmpty) {
             var extra: [(OCRLine, Float)] = []
             if let clean = enhanced(cg) {
-                extra += pass(clean)
+                extra += pass(clean) ?? []
                 if max(clean.width, clean.height) >= 1800 { extra += tiles(clean) }
             }
             for (l, c) in extra where !found.contains(where: { overlap($0.0.box, l.box) > 0.3 }) { found.append((l, c)) }
@@ -128,7 +131,7 @@ enum DocEngine {
     /// Tests only: these ways find nothing, as when the reader has worn down.
     nonisolated(unsafe) static var worn: Set<Way> = []
 
-    private static func pass(_ cg: CGImage, again: Bool = true, guessLanguage: Bool = true, way: Way = .careful) -> [(OCRLine, Float)] {
+    private static func pass(_ cg: CGImage, again: Bool = true, guessLanguage: Bool = true, way: Way = .careful, seconds: Double? = nil) -> [(OCRLine, Float)]? {
         if worn.contains(way) { return [] }
         let req = VNRecognizeTextRequest()
         req.recognitionLevel = way == .quick ? .fast : .accurate
@@ -139,12 +142,14 @@ enum DocEngine {
         req.usesLanguageCorrection = true
         req.minimumTextHeight = 0.008
         if #available(iOS 16.0, *) { req.automaticallyDetectsLanguage = guessLanguage && way == .careful }
-        do { try VNImageRequestHandler(cgImage: cg, orientation: .up).look([req]) } catch {
+        do { try VNImageRequestHandler(cgImage: cg, orientation: .up).look([req], seconds: seconds) } catch is VNImageRequestHandler.NoAnswer {
+            print("UPG| text reading (\(way)): no answer"); return nil      // asking again the same way would only wait again
+        } catch {
             // The phone's text reader can fail for a moment when much else is using it; that isn't a page with no words.
             print("UPG| text reading failed\(again ? ", trying once more" : " twice"): \(error)")
             guard again else { return [] }
             Thread.sleep(forTimeInterval: 0.3)
-            return pass(cg, again: false, guessLanguage: guessLanguage, way: way)
+            return pass(cg, again: false, guessLanguage: guessLanguage, way: way, seconds: seconds)
         }
         return (req.results ?? []).compactMap { obs in
             guard let top = obs.topCandidates(1).first, !top.string.trimmingCharacters(in: .whitespaces).isEmpty else { return nil }
@@ -160,7 +165,7 @@ enum DocEngine {
         for (tx, ty) in [(0.0, 0.0), (0.45, 0.0), (0.0, 0.45), (0.45, 0.45)] as [(CGFloat, CGFloat)] {
             let r = CGRect(x: tx * w, y: ty * h, width: 0.55 * w, height: 0.55 * h).integral
             guard let piece = cg.cropping(to: r) else { continue }
-            for (l, c) in pass(piece) {
+            for (l, c) in pass(piece) ?? [] {
                 let b = l.box
                 // Drop pieces cut by the tile edge; the neighbouring tile or the full read has them whole.
                 if (b.minX < 0.01 && tx > 0) || (b.maxX > 0.99 && tx == 0) || (b.minY < 0.01 && ty > 0) || (b.maxY > 0.99 && ty == 0) { continue }

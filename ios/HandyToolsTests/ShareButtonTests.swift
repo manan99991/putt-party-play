@@ -47,7 +47,8 @@ import SwiftUI
         let file = "Share \(UUID().uuidString.prefix(6)).csv"; defer { RunningList.delete(file) }
         RunningList.write(file, "Date,Merchant,Total,Tax,Currency\n2026-12-20,Hotel,100.45,8.50,$")
         for thing in [SheetFile(file: file).shareThing, RunningList.url(file).shareThing] {
-            SharePresenter.send([thing]); try await Task.sleep(for: .seconds(2)); let sheet = try XCTUnwrap(open.first)
+            SharePresenter.send([thing]); let from = Date(); while open.isEmpty, Date().timeIntervalSince(from) < 6 { try await Task.sleep(for: .milliseconds(50)) }   // the first sheet of a busy process can take longer than two seconds
+            print("DIAG| share sheet up after \(String(format: "%.1f", Date().timeIntervalSince(from))) s"); try await Task.sleep(for: .milliseconds(600)); let sheet = try XCTUnwrap(open.first)
             let given = try XCTUnwrap(SharePresenter.handed.first as? SharedFile), url = try XCTUnwrap(given.activityViewController(sheet, itemForActivityType: .init("net.whatsapp.WhatsApp.ShareExtension")) as? URL)
             RunningList.write(file, "Date,Merchant,Total,Tax,Currency"); XCTAssertTrue(url.isFileURL); XCTAssertTrue(url.lastPathComponent.hasPrefix("Share "), url.lastPathComponent)
             // The way a share extension reads it: through the item provider, as a file.
