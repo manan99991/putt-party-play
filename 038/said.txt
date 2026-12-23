@@ -1,0 +1,4 @@
+image/jpeg shared: 0
+MINE FIRST PAGE ['My tools', 'Strip location + Shrink to size', 'Strip location  ›  Shrink to size', 'Hide faces and location']
+
+[147 s]
