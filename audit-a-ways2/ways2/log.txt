@@ -1,0 +1,135 @@
+===== ways2 part 1
+> start
+> sleep 5
+> tap Skip
+> sleep 3
+> shot home2
+  shot home2
+> type 0|sign a pdf
+> sleep 2
+> shot q-signapdf
+  shot q-signapdf
+> type 0|make video smaller
+> sleep 2
+> shot q-makevideosmaller
+  shot q-makevideosmaller
+> type 0|warranty
+> sleep 2
+> shot q-warranty
+  shot q-warranty
+> type 0|wifi
+> sleep 2
+> shot q-wifi
+  shot q-wifi
+> type 0|track a bill
+> sleep 2
+> shot q-trackabill
+  shot q-trackabill
+> type 0|stitch screenshots
+> sleep 2
+> shot q-stitchscreenshots
+  shot q-stitchscreenshots
+> type 0|plan my day
+> sleep 2
+> shot q-planmyday
+  shot q-planmyday
+> type 0|medicine
+> sleep 2
+> shot q-medicine
+  shot q-medicine
+> type 0|privacy scrubber
+> sleep 2
+> shot q-privacyscrubber
+  shot q-privacyscrubber
+> type 0|photo studio
+> sleep 2
+> shot q-photostudio
+  shot q-photostudio
+> type 0|format fixer
+> sleep 2
+> shot q-formatfixer
+  shot q-formatfixer
+> type 0|business card
+> sleep 2
+> shot q-businesscard
+  shot q-businesscard
+> type 0|search my photos
+> sleep 2
+> shot q-searchmyphotos
+  shot q-searchmyphotos
+> type 0|zip
+> sleep 2
+> shot q-zip
+  shot q-zip
+> type 0|menu
+> sleep 2
+> shot q-menu
+  shot q-menu
+> type 0|duplicate photos
+> sleep 2
+> shot q-duplicatephotos
+  shot q-duplicatephotos
+===== end ways2 part 1
+===== ways2 part 2
+> tool brief
+> at 957|975
+> sleep 2
+> try Allow
+  (not there)
+> sleep 2
+> whole b2-on
+  shot b2-on-1
+> try Test run
+  tapped
+> sleep 6
+> shade
+> shot b2-shade
+  shot b2-shade
+> at 540|700
+> sleep 3
+> shot b2-opened
+  shot b2-opened
+===== end ways2 part 2
+===== ways2 part 3
+> pick form.pdf
+> tool pdfform
+> tap Choose a PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 5
+> scroll down|2
+> type 0|Sam Taylor
+> back
+> type 1|sam@example.com
+> back
+> sleep 1
+> tap Fill & preview
+> sleep 6
+> shot f3-done
+  shot f3-done
+> tap Share
+  OUT android.intent.action.SEND type=application/pdf data=null pkg=null files=1 text=null extras=
+    FILE p3-out1-form _filled_.pdf 9636 bytes, type said application/pdf
+> sleep 3
+===== end ways2 part 3
+===== ways2 part 4
+> pick card1.jpg
+> sharein image/jpeg|card1.jpg
+> sleep 5
+> tap Turn a business card into a contact
+> sleep 12
+> whole rt-card
+  shot rt-card-1
+  shot rt-card-2
+  shot rt-card-3
+  shot rt-card-4
+  shot rt-card-5
+  shot rt-card-6
+===== end ways2 part 4
+===== ways2 part 5
+> sharein application/pdf|contract.pdf
+> sleep 5
+> tap Shrink a PDF under 5 MB
+> sleep 12
+> whole rt-shrink
+  shot rt-shrink-1
+===== end ways2 part 5

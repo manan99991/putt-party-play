@@ -1,0 +1,10 @@
+            Tenzy @153,84,278,146
+            The Everything App @153,146,427,186
+            *[field] medicine @64,218,874,365
+             {Clear} @780,261,843,324
+             {Camera} @917,261,980,324
+            Build it for me @180,440,932,501
+            Medicine reminders @201,585,601,646
+            Dose alerts with a Taken button and refills @201,646,892,694
+            Morning summary @201,749,570,810
+            One note each morning: doses, birthdays, what's due @201,810,964,906

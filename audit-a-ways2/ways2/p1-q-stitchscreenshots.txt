@@ -1,0 +1,10 @@
+            Tenzy @153,84,278,146
+            The Everything App @153,146,427,186
+            *[field] stitch screenshots @64,218,874,365
+             {Clear} @780,261,843,324
+             {Camera} @917,261,980,324
+            Build it for me @180,440,932,501
+            Join screenshots @201,585,535,646
+            Stitch shots into one @201,646,535,694
+            Free up space @201,753,485,814
+            Free space & tidy @201,814,483,862

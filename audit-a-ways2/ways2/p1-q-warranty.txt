@@ -1,0 +1,12 @@
+            Tenzy @153,84,278,146
+            The Everything App @153,146,427,186
+            *[field] warranty @64,218,874,365
+             {Clear} @780,261,843,324
+             {Camera} @917,261,980,324
+            Build it for me @180,440,932,501
+            Scan & Sort @185,581,428,642
+            Paper → table, bills & more @185,642,634,690
+            Keep receipts @201,746,479,807
+            Warranties & receipts @201,807,554,855
+            Measure a room @185,910,514,971
+            Measure a room with your camera @185,971,736,1019

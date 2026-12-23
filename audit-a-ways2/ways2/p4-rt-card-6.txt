@@ -1,0 +1,29 @@
+            Turn photos into a flipbook @85,63,528,115
+            Strip location @85,115,304,163
+            Run @880,82,958,143
+            Get a product photo ready to sell online @85,271,739,324
+            Cut out subject  ›  Enhance  ›  Exact pixel size  ›  Strip location @85,324,843,420
+            Run @880,316,958,377
+            Read a foreign letter out loud in English @85,529,739,582
+            Read text  ›  Translate  ›  Read it aloud @85,582,709,630
+            Run @880,549,958,610
+            Sign a form and make it a PDF under 1 MB @85,738,784,791
+            Sign and stamp  ›  Make a PDF  ›  Shrink the PDF @85,791,843,887
+            Run @880,783,958,844
+            Scan a document to a PDF under 1 MB @85,996,720,1049
+            Make a PDF  ›  Shrink the PDF @85,1049,575,1097
+            Run @880,1016,958,1077
+            Watermark my ID and shrink it for upload @85,1205,767,1258
+            Add a watermark  ›  Strip location  ›  Shrink to size @85,1258,843,1354
+            Run @880,1250,958,1311
+            Email the tasks on a whiteboard @85,1463,613,1516
+            Read text  ›  Find tasks @85,1516,458,1564
+            Run @880,1483,958,1544
+            Copy the words from a photo @85,1685,564,1738
+            Read text @85,1738,243,1786
+            Run @880,1705,958,1766
+            Hear the words in a photo @85,1907,514,1960
+            Read text  ›  Read it aloud @85,1960,510,2008
+            Run @880,1927,958,1988
+             {Open with another app} @53,2084,1027,2221
+            Open with another app @314,2122,767,2183
