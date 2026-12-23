@@ -64,7 +64,12 @@ def until(w, t=60, gone=False):
         time.sleep(1.5)
     log(f"  ?? '{ws}' never {'went' if gone else 'came'} in {t}s"); return None
 def type_(text, enter=False):
-    d.send_keys(text, clear=True); time.sleep(.8)
+    ok = False
+    try: d(focused=True).set_text(text, timeout=3); time.sleep(.5); ok = text[:12] in " ".join(n.t for n in nodes() if n.c == "EditText")
+    except Exception as x: log("  set_text:", str(x)[:80])
+    if not ok:
+        sh("input text '" + text.replace("'", "").replace(" ", "%s").replace("$", "").replace("&", "and").replace("(", "").replace(")", "") + "'"); time.sleep(.8)
+        log("  typed by keys:", text[:12].split(" ")[0] in " ".join(n.t for n in nodes() if n.c == "EditText"))
     if enter: d.press("enter"); time.sleep(1)
 def field(i=0):
     f = [n for n in nodes() if n.c == "EditText"]
