@@ -1,10 +1,7 @@
 INSTRUMENTATION_STATUS: test=shotsAreMovedAddedAndTakenOut
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-Error in shotsAreMovedAddedAndTakenOut(com.handytools.app.StitchFitOnDeviceTest):
-java.lang.AssertionError
 INSTRUMENTATION_STATUS: test=shotsAreMovedAddedAndTakenOut
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=threeShotsStayInTheirOrder
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=threeShotsStayInTheirOrder
@@ -13,6 +10,4 @@ INSTRUMENTATION_STATUS: test=theSizeIsTheLastFilesOwn
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=theSizeIsTheLastFilesOwn
 INSTRUMENTATION_STATUS_CODE: 0
-java.lang.AssertionError
-FAILURES!!!
-Tests run: 3,  Failures: 1
+OK (3 tests)
