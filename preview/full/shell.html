@@ -49,6 +49,12 @@ var b = pre, a = act; pre = null; act = b; b.pre = false; b.el.className = 'on';
 try { var bw = winOf(b); if (bw.__ppActivate) bw.__ppActivate(); if (bw.__ppRunEngine) bw.__ppRunEngine(); } catch (e) {}
 setHash(b); music(); setTimeout(function () { dispose(a, 'replaced'); }, 1500);   // after the new hole has faded in from its card
 return true; };
+S.line = function (w, url) { var r = recOf(w); if (!r || r !== act || C.preload === false) return false; var u = new URL(url, w.location.href).href;
+if (!isHole(u)) return false; if (pre && pre.url === bare(u)) return true; if (pre) dispose(pre, 'not the first one');
+var b = pre = frame(u, true), n = 0, t = setInterval(function () { if (pre !== b || b.gone || b.engine || ++n > 100) return clearInterval(t);
+var bw = winOf(b); try { if (bw && bw.__ppRunEngine && bw.document.readyState !== 'loading') { clearInterval(t); b.engine = true; note('pre-engine', 'first'); setTimeout(function () { if (!b.gone) try { bw.__ppRunEngine(); } catch (e) {} }, 0); } } catch (e) {} }, 150);
+return true; };
+S.lined = function (w) { return !!(pre && pre.engine); };   // its page is parsed: safe to bring in (its own card covers the rest)
 S.menu = function () { go(S.menuUrl); };
 function go(url) { if (pre) { dispose(pre, 'menu'); pre = null; } try { winOf(act).location.href = url; } catch (e) { act.el.src = url; } }
 var SETTLE = C.preSettle != null ? +C.preSettle : 2600, finAt = 0;
