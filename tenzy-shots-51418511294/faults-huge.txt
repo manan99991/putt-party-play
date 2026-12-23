@@ -1,0 +1,21 @@
+alltools|split word: Documents
+recentlydeleted|dead strip of 409 dp
+onboarding|loses words: Start
+rest|split word: Volume
+rest|split word: Summer night
+contacts|cut: Has a phone number
+sticker|loses words: Holographic
+audiotags|split word: AUD-WA0004.m4a
+post|loses words: T
+post|loses words: I
+post|split word: Instagram Reels
+post|loses words: Instagram Reels
+post|split word: Instagram Stories
+post|loses words: Instagram Stories
+post|split word: Instagram post
+post|loses words: Instagram post
+post|loses words: Y
+post|loses words: YouTube Shorts
+post|loses words: F
+post|loses words: S
+mileage|loses words: miles this month
