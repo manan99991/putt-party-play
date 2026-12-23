@@ -1,449 +1,131 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.FileOpenOnDeviceTest:
-INSTRUMENTATION_STATUS: test=openWithAFileAddressAndNoTypeLandsOnTheFilePage
+com.handytools.app.PagesOnDeviceTest:
+INSTRUMENTATION_STATUS: test=withThingsInThem
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=openWithAFileAddressAndNoTypeLandsOnTheFilePage
+INSTRUMENTATION_STATUS: test=withThingsInThem
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=shareOfTwoFilesSharesOnePage
+INSTRUMENTATION_STATUS: test=lightTheme
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=shareOfTwoFilesSharesOnePage
+INSTRUMENTATION_STATUS: test=lightTheme
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=everyFileTypeLandsOnFileOptionsOpenFirst
+INSTRUMENTATION_STATUS: test=bigText
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyFileTypeLandsOnFileOptionsOpenFirst
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=fileViewerDecodesCommonImageFormatsToARealBitmap
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=fileViewerDecodesCommonImageFormatsToARealBitmap
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=openWithAnOctetStreamVOBLandsOnTheFilePage
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=openWithAnOctetStreamVOBLandsOnTheFilePage
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=everyEntryPointLandsOnFileOptions
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyEntryPointLandsOnFileOptions
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=shareOfAnUnknownFileGetsThePageWithTheWaysOn
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=shareOfAnUnknownFileGetsThePageWithTheWaysOn
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=openWithAPdfLandsOnTheFilePage
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=openWithAPdfLandsOnTheFilePage
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SeveralFilesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=everyToolGetsTheFiles
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyToolGetsTheFiles
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=hardPhotosAreReadWhole
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=hardPhotosAreReadWhole
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=11
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=leavingOneOutLeavesItOut
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=11
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=leavingOneOutLeavesItOut
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=12
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theBuilderReadsFourReceiptsIntoOneSheet
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=12
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theBuilderReadsFourReceiptsIntoOneSheet
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=13
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=oneReceiptLeadsWithItsOwnJob
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=13
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=oneReceiptLeadsWithItsOwnJob
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=14
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aHolidayPhotoAndTheSameReceiptTwiceAreSaid
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=14
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aHolidayPhotoAndTheSameReceiptTwiceAreSaid
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=15
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeACollage
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=15
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeACollage
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=16
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=twoPdfsBecomeOne
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=16
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=twoPdfsBecomeOne
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=17
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=fourReceiptsBecomeAnExcelFileAndAnExpenseSheet
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=17
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=fourReceiptsBecomeAnExcelFileAndAnExpenseSheet
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=18
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=onePdfOffersEveryTool
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=18
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=onePdfOffersEveryTool
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=19
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=readingIsQuick
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=19
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=readingIsQuick
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=20
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=oneFileOffersEveryTool
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=20
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=oneFileOffersEveryTool
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=21
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeOnePdf
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=21
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeOnePdf
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=22
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=documentsAreShownBeforeTheyAreSaved
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=22
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=documentsAreShownBeforeTheyAreSaved
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=23
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=pickedFilesComeBackAfterThePhoneClosesTenzy
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=23
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=pickedFilesComeBackAfterThePhoneClosesTenzy
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=24
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.HomeExtrasOnDeviceTest:
-INSTRUMENTATION_STATUS: test=aPickedLanguageIsUsedAtOnceAndTheAppFollowsThePhoneAgain
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=24
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aPickedLanguageIsUsedAtOnceAndTheAppFollowsThePhoneAgain
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=25
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aJobStillGoingSaysSoOnlyWhileTheyAreAway
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=25
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stack=org.junit.ComparisonFailure: expected:<[Make a GIF]> but was:<[Put me in a scene]>
-	at org.junit.Assert.assertEquals(Assert.java:117)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.HomeExtrasOnDeviceTest.aJobStillGoingSaysSoOnlyWhileTheyAreAway(HomeExtrasOnDeviceTest.kt:144)
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[settings|split word: Language, rest|loses words: Crickets · Stream · Wind, audioedit|loses words: →  3:05 · 9 pauses cut, audiomix|loses words: →  One file · 2:23, audiotags|loses words: →  Plumber quote for kitchen sink, meetingnotes|loses words: →  5 points · 4 to-dos · email, invoice|split word: Symbol, mileage|loses words: Your own rate (optional), scancsv|split word: Notebook A5, scancsv|split word: Whiteboard, pricecheck|loses words: Size, like 500g]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:96)
+	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:76)
+	at com.handytools.app.PagesOnDeviceTest.bigText(PagesOnDeviceTest.kt:126)
 
 INSTRUMENTATION_STATUS: stream=
-Error in aJobStillGoingSaysSoOnlyWhileTheyAreAway(com.handytools.app.HomeExtrasOnDeviceTest):
-org.junit.ComparisonFailure: expected:<[Make a GIF]> but was:<[Put me in a scene]>
-	at org.junit.Assert.assertEquals(Assert.java:117)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.HomeExtrasOnDeviceTest.aJobStillGoingSaysSoOnlyWhileTheyAreAway(HomeExtrasOnDeviceTest.kt:144)
+Error in bigText(com.handytools.app.PagesOnDeviceTest):
+java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[settings|split word: Language, rest|loses words: Crickets · Stream · Wind, audioedit|loses words: →  3:05 · 9 pauses cut, audiomix|loses words: →  One file · 2:23, audiotags|loses words: →  Plumber quote for kitchen sink, meetingnotes|loses words: →  5 points · 4 to-dos · email, invoice|split word: Symbol, mileage|loses words: Your own rate (optional), scancsv|split word: Notebook A5, scancsv|split word: Whiteboard, pricecheck|loses words: Size, like 500g]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:96)
+	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:76)
+	at com.handytools.app.PagesOnDeviceTest.bigText(PagesOnDeviceTest.kt:126)
 
-INSTRUMENTATION_STATUS: test=aJobStillGoingSaysSoOnlyWhileTheyAreAway
+INSTRUMENTATION_STATUS: test=bigText
 INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=helpSaysTheThreeThingsAndCloses
+INSTRUMENTATION_STATUS: test=a3Buttons
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=helpSaysTheThreeThingsAndCloses
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=27
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[rest|loses words: Singing bowl · Stream · Wind chimes, mileage|loses words: Your own rate (optional)]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:96)
+	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:76)
+	at com.handytools.app.PagesOnDeviceTest.a3Buttons(PagesOnDeviceTest.kt:124)
+
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theWidgetsShowWhatsNextAndTheJobs
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=27
+Error in a3Buttons(com.handytools.app.PagesOnDeviceTest):
+java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[rest|loses words: Singing bowl · Stream · Wind chimes, mileage|loses words: Your own rate (optional)]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:96)
+	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:76)
+	at com.handytools.app.PagesOnDeviceTest.a3Buttons(PagesOnDeviceTest.kt:124)
+
+INSTRUMENTATION_STATUS: test=a3Buttons
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theWidgetsShowWhatsNextAndTheJobs
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=28
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aLongPressOffersFourJobs
+INSTRUMENTATION_STATUS: test=gestures
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aLongPressOffersFourJobs
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=29
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aQuestionIsAnsweredFromWhatsKept
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=29
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aQuestionIsAnsweredFromWhatsKept
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=30
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=alertsOpensThePhonesOwnPageForTenzy
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=30
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=30
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=alertsOpensThePhonesOwnPageForTenzy
+INSTRUMENTATION_STATUS: test=gestures
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 575.82
-There was 1 failure:
-1) aJobStillGoingSaysSoOnlyWhileTheyAreAway(com.handytools.app.HomeExtrasOnDeviceTest)
-org.junit.ComparisonFailure: expected:<[Make a GIF]> but was:<[Put me in a scene]>
-	at org.junit.Assert.assertEquals(Assert.java:117)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.HomeExtrasOnDeviceTest.aJobStillGoingSaysSoOnlyWhileTheyAreAway(HomeExtrasOnDeviceTest.kt:144)
+Time: 1,113.558
+There were 2 failures:
+1) bigText(com.handytools.app.PagesOnDeviceTest)
+java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[settings|split word: Language, rest|loses words: Crickets · Stream · Wind, audioedit|loses words: →  3:05 · 9 pauses cut, audiomix|loses words: →  One file · 2:23, audiotags|loses words: →  Plumber quote for kitchen sink, meetingnotes|loses words: →  5 points · 4 to-dos · email, invoice|split word: Symbol, mileage|loses words: Your own rate (optional), scancsv|split word: Notebook A5, scancsv|split word: Whiteboard, pricecheck|loses words: Size, like 500g]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:96)
+	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:76)
+	at com.handytools.app.PagesOnDeviceTest.bigText(PagesOnDeviceTest.kt:126)
+2) a3Buttons(com.handytools.app.PagesOnDeviceTest)
+java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[rest|loses words: Singing bowl · Stream · Wind chimes, mileage|loses words: Your own rate (optional)]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:96)
+	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:76)
+	at com.handytools.app.PagesOnDeviceTest.a3Buttons(PagesOnDeviceTest.kt:124)
 
 FAILURES!!!
-Tests run: 30,  Failures: 1
+Tests run: 5,  Failures: 2
 
 
 INSTRUMENTATION_CODE: -1
