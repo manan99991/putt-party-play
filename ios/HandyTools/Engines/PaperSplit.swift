@@ -29,7 +29,7 @@ enum PaperSplit {
         let (page, ocr) = ChainText.readPage(img)
         let all = several(in: img, page: page, ocr: ocr, of: kind)
         print("DIAG| papers: photo \(Int(img.size.width))x\(Int(img.size.height)), read \(Int(page.size.width))x\(Int(page.size.height)), \(ocr.count) lines, \(all.count) \(kind)")
-        guard all.count > 1 else { return [(img, ChainText.documentText(ocr))] }
+        guard all.count > 1 else { return [(img, ChainText.documentText(ocr, on: page))] }
         return all.map { ($0, ChainText.documentText(DocEngine.recognize($0))) }.filter { !$0.text.isEmpty }
     }
     /// The papers on the page that was read; or, when the photo was cut to one paper and there is writing left outside it, on the whole

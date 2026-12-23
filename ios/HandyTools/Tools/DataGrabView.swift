@@ -80,8 +80,8 @@ struct DataGrabView: View {
                 // Row by row, so prices stay with their items and a card's two columns stay apart.
                 let box = UncheckedImage(img)
                 let s = await Task.detached(priority: .userInitiated) { () -> String in
-                    let ocr = ChainText.readDocument(box.image.normalizedUp())       // a screenshot's clock and battery are left out
-                    let t = ChainRunner.rows(ocr).trimmingCharacters(in: .whitespacesAndNewlines)
+                    let (page, ocr) = ChainText.readPage(box.image.normalizedUp())       // a screenshot's clock and battery are left out
+                    let t = ChainText.documentText(ocr, on: page)
                     DataGrab.rememberHeights(t, Dictionary(ocr.map { ($0.text, $0.box.height) }, uniquingKeysWith: max))
                     return t
                 }.value
@@ -150,7 +150,11 @@ struct DataGrabView: View {
             } else {
                 Text("\(rows.count) \(L("rows")) × \(rows.first?.count ?? 0) \(L("columns"))" + (parsed.ragged > 0 ? " · \(parsed.ragged) \(L("short rows filled with blanks"))" : ""))
                     .font(HandyFont.caption).foregroundStyle(parsed.ragged > 0 ? HandyColor.amber : HandyColor.textSecondary)
-                let check = DataGrab.tableCheck(rows, header: tableHeader)
+                let check = DataGrab.tableCheck(rows, header: tableHeader), missed = TableGrid.missed(rows)
+                if !missed.isEmpty {
+                    Label(missed.count == 1 ? L("1 cell couldn't be read: it's empty and marked in orange, also in the Excel file.") : String(format: L("%d cells couldn't be read: they're empty and marked in orange, also in the Excel file."), missed.count), systemImage: "questionmark.square.dashed")
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("table-missed")
+                }
                 if !check.totals.isEmpty {
                     ForEach(check.totals, id: \.column) { t in
                         let ok = abs(t.printed - t.added) < 0.011
@@ -172,12 +176,12 @@ struct DataGrabView: View {
                         ForEach(rows.indices, id: \.self) { r in
                             GridRow {
                                 ForEach(rows[r].indices, id: \.self) { c in
-                                    Text(rows[r][c].isEmpty ? " " : rows[r][c])
+                                    Text(missed.contains([r, c]) ? "?" : rows[r][c].isEmpty ? " " : rows[r][c])
                                         .font(.nunito(size: 13, weight: tableHeader && r == 0 ? .semibold : .regular))
                                         .lineLimit(1)
                                         .frame(minWidth: 60, alignment: XLSXWriter.number(rows[r][c]) != nil ? .trailing : .leading)
                                         .padding(.horizontal, 8).padding(.vertical, 6)
-                                        .background(check.suspect.contains([r, c]) ? HandyColor.amber.opacity(0.35)
+                                        .background(check.suspect.contains([r, c]) || missed.contains([r, c]) ? HandyColor.amber.opacity(0.35)
                                                     : (tableHeader && r == 0 ? HandyColor.accent.opacity(0.12) : (r % 2 == 0 ? HandyColor.surface : Color.clear)))
                                         .overlay(Rectangle().stroke(HandyColor.border.opacity(0.6), lineWidth: 0.5))
                                 }
@@ -187,7 +191,7 @@ struct DataGrabView: View {
                 }
                 .frame(maxHeight: 260)
                 Toggle(L("First row is the header"), isOn: $tableHeader).font(HandyFont.caption).tint(HandyColor.accent)
-                ShareButton(item: XLSXFile(rows: rows, sheetName: "Table", header: tableHeader, fileName: "Table")) {
+                ShareButton(item: XLSXFile(rows: rows, sheetName: "Table", header: tableHeader, fileName: "Table", marked: missed)) {
                     Label(L("Save as Excel (.xlsx)"), systemImage: "tablecells.badge.ellipsis").frame(maxWidth: .infinity)
                 }.primaryButton()
                 HandyFlow(spacing: HandySpacing.s8) {

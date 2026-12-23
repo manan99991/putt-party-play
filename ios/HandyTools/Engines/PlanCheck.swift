@@ -226,7 +226,7 @@ enum PlanCheck {
         ("pdfredact", "Redact", "Black out text so it's truly gone", [#"\b(?:black|blank|block) ?out\b.{0,40}\bpdf\b"#, #"\b(?:redact|hide|cover|remove)\b.{0,40}\b(?:names?|numbers?|details?|address\w*|words?)\b.{0,20}\bpdf\b"#, #"\bredact (?:a |the |my |this )?(?:pdf|document|contract)\b"#]),
         ("pdfform", "Fill a Form", "Fill in a PDF form on your phone", [#"\bfill (?:in |out )?(?:a |the |my |this )?(?:\w+ )?(?:form|application)\b"#]),
         ("pdfannotate", "Annotate", "Highlight and draw on a PDF", [#"\b(?:highlight|underline|mark up|annotate|draw on)\b.{0,30}\bpdf\b"#]),
-        ("pdfpages", "Organize Pages", "Reorder, rotate or remove pages", [#"\b(?:rotate|reorder|re-order|rearrange)\b.{0,24}\b(?:pages?|pdf)\b"#, #"\b(?:delete|remove|drop|move|turn) (?:a |the |some |blank |two |one |these )*pages?\b"#]),
+        ("pdfpages", "Organize Pages", "Reorder, rotate or remove pages", [#"\b(?:rotate|reorder|re-order|rearrange)\b.{0,24}\b(?:pages?|pdf)\b"#, #"\b(?:delete|remove|drop|move|turn|take out|cut out|get rid of) (?:a |the |some |blank |two |one |these |first |last |second |third |\d+ |\d+(?:st|nd|rd|th) )*pages?\b"#]),
         ("pdfconvert", "Convert", "Turn a PDF into photos or text", [#"\bpdf (?:in)?to (?:a |an )?(?:photos?|images?|pictures?|jpe?gs?|pngs?|word|docx?)\b"#]),
         ("ringtone", "", "", [#"\bringtones?\b"#, #"\b(?:notification|alarm) sound\b"#]),
         ("audioedit", "Trim & Fade", "Trim a recording, cut the silences", [#"\b(?:trim|cut|remove|take out|get rid of)\b.{0,30}\b(?:silen\w+|pauses?|gaps?)\b"#, #"\b(?:trim|cut|shorten)\b.{0,16}\b(?:recording|voice memo|audio|song|podcast)\b"#]),
@@ -267,6 +267,11 @@ enum PlanCheck {
     ]
     private static func idea(_ ask: String) -> BuiltIn? {
         let s = " " + PlannerWords.tidy(PlanReader.english(ask)).replacingOccurrences(of: "’", with: "'") + " "
+        if s.range(of: PlanOpposites.unzip, options: .regularExpression) != nil { return BuiltIn(id: "fileviewer", name: "File Opener", why: "Shows what's in a zip and takes the files out", offerBuild: false) }
+        // Only the password is to go: Protect takes it off. With another job in the sentence a tool is built, and it asks for the password itself.
+        if PlanOpposites.meant(s).contains(where: { $0.wrong == [.pdfLock] }), s.range(of: #"\b(?:shrink|smaller|compress|summar\w*|translat\w*|merge|join|combine|split|pages?|text|words|read|email|send|under \d+)\b"#, options: .regularExpression) == nil, s.contains("pdf") || s.contains("document") {
+            return BuiltIn(id: "pdfprotect", name: "Protect", why: "Takes the password off a PDF, or puts one on", offerBuild: false)
+        }
         if let hit = ideas.first(where: { i in i.patterns.contains { s.range(of: $0, options: .regularExpression) != nil } }) {
             if hit.name.isEmpty, let f = fullTools.first(where: { $0.id == hit.id }) { return BuiltIn(id: f.id, name: f.name, why: f.why, offerBuild: false) }
             return BuiltIn(id: hit.id, name: hit.name, why: hit.why, offerBuild: false)

@@ -344,6 +344,7 @@ targets:
       - HandyTools/Engines/SceneDescriber.swift
       - HandyTools/Engines/PageFlatten.swift
       - HandyTools/Engines/PaperSplit.swift
+      - HandyTools/Engines/TableGrid.swift
       - HandyTools/Engines/ReceiptWords.swift
       # The email / message composer, so a tool that ends with "Email it" can do that from the share sheet too.
       - HandyTools/Tools/BuilderSend.swift

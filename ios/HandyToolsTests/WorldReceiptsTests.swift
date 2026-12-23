@@ -98,10 +98,29 @@ import PDFKit
     }
     func testATableInAScreenshotKeepsItsRowsAndLosesTheClock() throws {
         let img = try XCTUnwrap(UIImage(contentsOfFile: XCTUnwrap(Bundle(for: Self.self).url(forResource: "orders-table", withExtension: "png")).path))
-        let text = DocEngine.layoutText(ChainText.readDocument(img)), rows = DataGrab.tableRows(text).rows
+        let text = ChainText.documentText(img), rows = DataGrab.tableRows(text).rows
         print("AUDIT| table: \(rows)")
         XCTAssertEqual(rows.count, 7); XCTAssertEqual(rows.first, ["Order", "Customer", "City", "Qty", "Amount"])
         XCTAssertEqual(rows.dropFirst().first, ["1041", "Maria Gonzalez-Hernandez", "Aurora", "3", "$1,204.50"]); XCTAssertEqual(rows.last?.first, "1046")
         XCTAssertFalse(rows.joined().contains { $0.contains("9:41") || $0.contains("November") })
+    }
+    /// A cell nobody could read stays empty in its own column, is marked, and nothing after it moves.
+    func testAMissedCellStaysInItsPlace() throws {
+        let xs: [CGFloat] = [0.02, 0.2, 0.55, 0.75, 0.86], w: [CGFloat] = [0.08, 0.3, 0.12, 0.05, 0.12]
+        let rows = [["Order", "Customer", "City", "Qty", "Amount"], ["1041", "Maria Gonzalez", "Aurora", "3", "$1,204.50"], ["1042", "Lee & Sons", "Joliet", "12", "$88.00"], ["1043", "A. Okonkwo", "Naperville", "1", "$15.99"], ["1044", "Bright Kids", "Lisle", "7", "$245.75"]]
+        func lines(without gone: Set<[Int]>) -> [DocEngine.OCRLine] { rows.enumerated().flatMap { r, cells in cells.enumerated().compactMap { c, t in gone.contains([r, c]) ? nil : DocEngine.OCRLine(text: t, box: CGRect(x: xs[c], y: 0.1 + CGFloat(r) * 0.06, width: min(w[c], CGFloat(t.count) * 0.012), height: 0.02)) } } }
+        for gone in [[1, 3], [2, 2], [3, 0], [4, 4]] {
+            var want = rows; want[gone[0]][gone[1]] = ""
+            let text = ChainText.documentText(lines(without: [gone])), got = DataGrab.tableRows(text).rows
+            XCTAssertEqual(got, want, "\(gone)"); XCTAssertEqual(TableGrid.missed(got), [gone])
+            let file = FileManager.default.temporaryDirectory.appendingPathComponent("missed-\(gone[0]).xlsx"); try XLSXFile(rows: got, marked: TableGrid.missed(got)).data.write(to: file)
+            guard case .text(let t)? = Given.from(file: file)?.payload else { return XCTFail("the Excel file didn't open again") }
+            let back = t.components(separatedBy: "\n").map { $0.components(separatedBy: "\t") }
+            for r in rows.indices where r != gone[0] { XCTAssertEqual(back[r].first, rows[r][0]) }
+            if gone[1] != 4 { XCTAssertEqual(back[gone[0]].last?.filter(\.isNumber).isEmpty, false); XCTAssertEqual(back[gone[0]].count, 5, "\(back[gone[0]])") }
+        }
+        // Two cells read in one piece go back to their own columns.
+        var one = lines(without: [[2, 3], [2, 4]]); one.append(.init(text: "12 $88.00", box: CGRect(x: 0.75, y: 0.22, width: 0.23, height: 0.02)))
+        XCTAssertEqual(DataGrab.tableRows(ChainText.documentText(one)).rows, rows)
     }
 }

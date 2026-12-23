@@ -885,7 +885,7 @@ enum ChainRunner {
             // Read the document, not the screen around it: a receipt in a screenshot is cut out of the browser or
             // app first, and the phone's status bar ("9:32", battery) is never read as part of it.
             let (page, ocr) = ChainText.readPage(img)
-            var text = ChainText.documentText(ocr)
+            var text = ChainText.documentText(ocr, on: page)
             // Two receipts, or several business cards, in one photo: each read on its own, so nobody's number lands on somebody else.
             for kind in [PaperSplit.Of.receipt, .card] {
                 let each = PaperSplit.several(in: img, page: page, ocr: ocr, of: kind)
@@ -1541,10 +1541,13 @@ enum ChainText {
     /// The document's words as lines a parser can use: every reader of receipts, cards and forms goes through this
     /// one function, so "TOTAL" and its "12.37" across a wide gap are always one line (25 Nov: the receipts autorun
     /// joined lines differently from the receipt tool and read the subtotal as the total).
-    static func documentText(_ ocr: [DocEngine.OCRLine]) -> String {
-        ChainRunner.rows(ocr).trimmingCharacters(in: .whitespacesAndNewlines)
+    /// `page`: the picture the lines were read from, so a table's cell that was missed can be looked at again.
+    static func documentText(_ ocr: [DocEngine.OCRLine], on page: UIImage? = nil) -> String {
+        let t = ChainRunner.rows(ocr).trimmingCharacters(in: .whitespacesAndNewlines)
+        // A table keeps every value under its own column, also when one before it wasn't read.
+        return DataGrab.detect(t) == .table ? TableGrid.text(ocr, on: page)?.trimmingCharacters(in: .newlines) ?? t : t
     }
-    static func documentText(_ img: UIImage) -> String { documentText(readDocument(img)) }
+    static func documentText(_ img: UIImage) -> String { let (page, ocr) = readPage(img); return documentText(ocr, on: page) }
 
     static func isStatusBar(_ l: DocEngine.OCRLine) -> Bool {
         guard l.box.minY < 0.045 else { return false }

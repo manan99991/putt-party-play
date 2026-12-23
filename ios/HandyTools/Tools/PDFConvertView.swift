@@ -195,7 +195,7 @@ struct PDFConvertView: View {
                 .accessibilityIdentifier("convert-tables")
             if let tableNote { Text(L(tableNote)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             if tableRows.count >= 2 {
-                ShareButton(item: XLSXFile(rows: tableRows, sheetName: "Tables", fileName: fileName)) {
+                ShareButton(item: XLSXFile(rows: tableRows, sheetName: "Tables", fileName: fileName, marked: TableGrid.missed(tableRows))) {
                     Label(L("Open in Numbers or Excel"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                 }.primaryButton()
             }
@@ -290,7 +290,7 @@ enum PDFTables {
     static func rows<P: RandomAccessCollection>(_ pages: P, pages picked: [Int]) -> [[String]] where P.Element == UIImage, P.Index == Int {
         var all: [[String]] = []
         for i in picked where pages.indices.contains(i) {
-            all += DataGrab.tableRows(ChainRunner.rows(DocEngine.recognize(pages[i]))).rows.filter { $0.filter { !$0.isEmpty }.count >= 2 }
+            all += DataGrab.tableRows(ChainText.documentText(DocEngine.recognize(pages[i]), on: pages[i])).rows.filter { $0.filter { !$0.isEmpty }.count >= 2 }
         }
         return all
     }

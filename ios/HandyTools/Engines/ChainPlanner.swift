@@ -32,14 +32,16 @@ enum ChainPlanner {
         // Every job the sentence names, not just the first one a rule recognised; what can't be done is said.
         var cannot: [String] = []
         if let c = g?.chain, c.steps.contains(where: { $0.only != nil || $0.each == true }) {
-            return Plan(chain: c, usedModel: false, guessed: g?.sure != true)
+            let right = PlanOpposites.put(right: c, PlanOpposites.words(text))
+            return right.steps.isEmpty ? nil : Plan(chain: right, usedModel: false, guessed: g?.sure != true, cannotDo: PlanComplete.beyond(PlanOpposites.words(text)))
         }
         // A condition that fits none of the steps is said, never dropped in silence.
         if RuleReader.condition(PlannerWords.tidy(PlanReader.english(text))) != nil { cannot.append("only doing it when that's true (this tool always does it)") }
         if let raw = g {
             let done = PlanComplete.finish(raw.chain, ask: text)
+            guard !done.chain.steps.isEmpty else { return nil }        // all it would have done is the opposite
             g = (done.chain, raw.sure); cannot += done.cannot
-            if !done.added.isEmpty { g?.chain.name = ChainText.toolName(ask: text, chain: done.chain) }
+            if !done.added.isEmpty || done.chain.steps.count < raw.chain.steps.count { g?.chain.name = ChainText.toolName(ask: text, chain: done.chain) }
         }
         // 28 Nov (Manan): a rule matching one word ("contact") used to be trusted outright, and the rest of the request
         // ("backed up", "every 120 days", "via email") was dropped without a word. A rule's tool is only taken as sure when
@@ -53,6 +55,7 @@ enum ChainPlanner {
         if #available(iOS 26.0, *), var c = await modelPlan(PlannerWords.tidy(text)),
            !PlanCheck.startConflict(text, c), PlanCheck.score(text, c) >= (g.map { PlanCheck.score(text, $0.chain) } ?? Int.min) {
             let done = PlanComplete.finish(c, ask: text)
+            guard !done.chain.steps.isEmpty else { return nil }
             c = done.chain
             c.name = ChainText.toolName(ask: text, chain: c)
             let gaps = await MainActor.run { modelGaps }

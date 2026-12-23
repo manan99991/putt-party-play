@@ -3503,29 +3503,34 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             }.ignoresSafeArea()
         }
         .fileImporter(isPresented: $pickingPDF, allowedContentTypes: start == .audio ? audioImportTypes : [.pdf], allowsMultipleSelection: start == .pdf || start == .audio) { r in
-            guard case .success(let urls) = r, let url = urls.first else { return }
-            if start == .audio, urls.count > 1 {
-                runMany(count: urls.count, noun: "Recording") { i in Self.read(urls[i]).map { ChainPayload.file($0, ext: urls[i].pathExtension.isEmpty ? "m4a" : urls[i].pathExtension.lowercased()) } }
-            } else if start == .audio {
-                if let d = Self.read(url) { go(.file(d, ext: url.pathExtension.isEmpty ? "m4a" : url.pathExtension.lowercased())) }
-                else { message = "That recording couldn't be opened. Try another." }
-            } else if start == .pdf {
-                // One PDF runs straight away; several each get the tool's steps (and are joined if the tool says so).
-                if urls.count == 1 {
-                    if let d = Self.read(url) { go(.file(d, ext: "pdf")) } else { message = "That PDF couldn't be opened. Try another." }
+            guard case .success(let picked) = r, !picked.isEmpty else { return }
+            // A PDF with a password asks for it here, and the tool gets a copy that opens.
+            Task { @MainActor in
+                let urls = start == .audio ? picked : await LockedPDF.opened(picked)
+                guard let url = urls.first else { return }
+                if start == .audio, urls.count > 1 {
+                    runMany(count: urls.count, noun: "Recording") { i in Self.read(urls[i]).map { ChainPayload.file($0, ext: urls[i].pathExtension.isEmpty ? "m4a" : urls[i].pathExtension.lowercased()) } }
+                } else if start == .audio {
+                    if let d = Self.read(url) { go(.file(d, ext: url.pathExtension.isEmpty ? "m4a" : url.pathExtension.lowercased())) }
+                    else { message = "That recording couldn't be opened. Try another." }
+                } else if start == .pdf {
+                    // One PDF runs straight away; several each get the tool's steps (and are joined if the tool says so).
+                    if urls.count == 1 {
+                        if let d = Self.read(url) { go(.file(d, ext: "pdf")) } else { message = "That PDF couldn't be opened. Try another." }
+                    } else {
+                        runMany(count: urls.count, noun: "File") { i in Self.read(urls[i]).map { ChainPayload.file($0, ext: "pdf") } }
+                    }
+                } else if start == .text {
+                    // The words in the PDF become the text the tool works on.
+                    if let words = PDFInput.text(from: url), !words.isEmpty { text = InputText.joined(text, words); message = nil }
+                    else { message = "That PDF has no words Tenzy can read (it may be a scan). Use a photo tool with Read text, and choose the PDF there." }
                 } else {
-                    runMany(count: urls.count, noun: "File") { i in Self.read(urls[i]).map { ChainPayload.file($0, ext: "pdf") } }
+                    // Each page becomes a picture and gets the tool's steps, like scanned pages.
+                    let pages = PDFInput.pages(from: url)
+                    if pages.isEmpty { message = "That PDF couldn't be opened. Try another." }
+                    else if pages.count == 1 { go(.image(pages[0])) }
+                    else { runBatch(count: pages.count) { i in pages[i] } }
                 }
-            } else if start == .text {
-                // The words in the PDF become the text the tool works on.
-                if let words = PDFInput.text(from: url), !words.isEmpty { text = InputText.joined(text, words); message = nil }
-                else { message = "That PDF has no words Tenzy can read (it may be a scan). Use a photo tool with Read text, and choose the PDF there." }
-            } else {
-                // Each page becomes a picture and gets the tool's steps, like scanned pages.
-                let pages = PDFInput.pages(from: url)
-                if pages.isEmpty { message = "That PDF couldn't be opened. Try another." }
-                else if pages.count == 1 { go(.image(pages[0])) }
-                else { runBatch(count: pages.count) { i in pages[i] } }
             }
         }
         .pickLine(busy: busy)

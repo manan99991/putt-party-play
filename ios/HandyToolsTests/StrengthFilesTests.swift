@@ -118,6 +118,47 @@ let words = "rent boiler Tuesday invoice key garden paid lunch train of the seve
         let mine = try XCTUnwrap(Stitcher.stitchWithSeams([shot(p, 400), shot(p, 0)], keepOrder: true)); XCTAssertEqual(mine.loose, [1], "their order was changed back")
         XCTAssertEqual(try XCTUnwrap(Stitcher.stitchWithSeams([shot(p, 400), shot(p, 0)])).loose, [], "picked in any order, it still finds the right one")
     }
+    /// A phone's chat: a bar with the clock and the name, bubbles that scroll, and at the bottom the box one types in. `typed`, `day`, `arrow`:
+    /// what differs from one shot to the next. (23 Dec, from the Android check: such shots "shared nothing" and the messages came twice.)
+    private func chat(_ y: CGFloat, dark: Bool, clock: String, typed: String = "", day: String? = nil, arrow: Bool = false) -> UIImage {
+        let W: CGFloat = 1170, H: CGFloat = 2532, top: CGFloat = 330, foot: CGFloat = 230, f = UIGraphicsImageRendererFormat.default(); f.scale = 1; f.opaque = true
+        let ink: UIColor = dark ? .white : .black, bar = UIColor(white: dark ? 0.11 : 0.965, alpha: 1)
+        func words(_ s: String, _ x: CGFloat, _ y: CGFloat, _ c: UIColor) { (s as NSString).draw(at: CGPoint(x: x, y: y), withAttributes: [.font: UIFont.systemFont(ofSize: 38), .foregroundColor: c]) }
+        return UIGraphicsImageRenderer(size: CGSize(width: W, height: H), format: f).image { c in
+            (dark ? UIColor.black : .white).setFill(); c.fill(CGRect(x: 0, y: 0, width: W, height: H))
+            let said = "hey are you coming later we moved it to seven bring the blue folder and some chairs if you can thanks see you there no problem on my way".components(separatedBy: " ")
+            var at = top - y, seed: UInt64 = 5
+            func pick(_ n: Int) -> Int { seed = seed &* 6364136223846793005 &+ 1442695040888963407; return Int(seed >> 33) % n }
+            for i in 0..<60 {
+                let mine = pick(2) == 0, lines = (0..<(1 + pick(3))).map { _ in (0..<(2 + pick(5))).map { _ in said[pick(said.count)] }.joined(separator: " ") }, h = CGFloat(lines.count) * 48 + 44, w: CGFloat = 720
+                let x: CGFloat = mine ? W - 40 - w : 40
+                if at + h > top - 60, at < H { (mine ? UIColor.systemBlue : UIColor(white: dark ? 0.16 : 0.91, alpha: 1)).setFill(); UIBezierPath(roundedRect: CGRect(x: x, y: at, width: w, height: h), cornerRadius: 36).fill(); for (n, l) in lines.enumerated() { words(n == 0 ? "\(i + 1). \(l)" : l, x + 30, at + 22 + CGFloat(n) * 48, mine ? .white : ink) } }
+                at += h + 18
+            }
+            bar.setFill(); c.fill(CGRect(x: 0, y: 0, width: W, height: top)); c.fill(CGRect(x: 0, y: H - foot, width: W, height: foot))
+            words(clock, 90, 60, ink); words("Sam Rivera", 480, 200, ink); words(typed.isEmpty ? "Message" : typed, 160, H - foot + 48, typed.isEmpty ? .gray : ink)
+            if !typed.isEmpty { UIColor.systemBlue.setFill(); c.cgContext.fillEllipse(in: CGRect(x: W - 110, y: H - foot + 35, width: 80, height: 80)) }
+            if let day { UIColor(white: 0.8, alpha: 1).setFill(); UIBezierPath(roundedRect: CGRect(x: 450, y: top + 20, width: 270, height: 64), cornerRadius: 30).fill(); words(day, 500, top + 28, .darkGray) }
+            if arrow { UIColor(white: 0.92, alpha: 1).setFill(); c.cgContext.fillEllipse(in: CGRect(x: W - 140, y: H - foot - 150, width: 100, height: 100)) }
+        }
+    }
+    func testChatScreenshotsJoinWithoutRepeatingAMessage() throws {
+        for dark in [false, true] {
+            for (name, step, a, b) in [("same bars", 1100, chat(700, dark: dark, clock: "9:41"), chat(1800, dark: dark, clock: "9:41")),
+                                       ("something typed", 1600, chat(700, dark: dark, clock: "9:41", arrow: true), chat(2300, dark: dark, clock: "9:43", typed: "ok see you")),
+                                       ("the day over the chat", 1500, chat(700, dark: dark, clock: "9:41", day: "Today", arrow: true), chat(2200, dark: dark, clock: "9:42", typed: "on my", day: "Today")),
+                                       ("two lines shared", 1800, chat(700, dark: dark, clock: "9:41"), chat(2500, dark: dark, clock: "9:41", typed: "ok"))] {
+                let r = try XCTUnwrap(Stitcher.stitchWithSeams([b, a]))
+                print("AUDIT| chat \(dark ? "dark" : "light"), \(name): loose \(r.loose), \(r.image.size.height) of \(2532 + step)")
+                XCTAssertEqual(r.loose, [], "\(name): said to share nothing"); XCTAssertEqual(r.image.size.height, CGFloat(2532 + step), accuracy: 3, "\(name): a part comes twice or is missing")
+                let read = StitchExtras.cuts(try XCTUnwrap(r.image.cgImage), pageHeight: 1600).flatMap { c in DocEngine.recognize(UIImage(cgImage: r.image.cgImage!.cropping(to: CGRect(x: 0, y: c.minY, width: 1170, height: c.height))!)) }
+                let numbers = read.compactMap { l in l.text.range(of: #"^\d{1,2}(?=\.)"#, options: .regularExpression).flatMap { Int(l.text[$0]) } }
+                XCTAssertGreaterThan(numbers.count, 12, name); XCTAssertEqual(Set(numbers).count, numbers.count, "\(name): a message twice: \(numbers)")
+                if let lo = numbers.min(), let hi = numbers.max() { XCTAssertLessThanOrEqual(hi - lo + 1 - numbers.count, 1, "\(name): messages missing: \(numbers)") }
+            }
+        }
+        let far = try XCTUnwrap(Stitcher.stitchWithSeams([chat(0, dark: false, clock: "9:41"), chat(3400, dark: false, clock: "9:41")], keepOrder: true)); XCTAssertEqual(far.loose, [1], "nothing shared, and that's said")
+    }
     func testNoLineOfTextIsCutBetweenPages() throws {
         let cg = try XCTUnwrap(page(60).cgImage), cuts = StitchExtras.cuts(cg, pageHeight: 551); XCTAssertGreaterThan(cuts.count, 4)
         XCTAssertEqual(cuts.reduce(0) { $0 + $1.height }, CGFloat(cg.height), accuracy: 0.5); XCTAssertTrue(cuts.allSatisfy { $0.height <= 551.5 })

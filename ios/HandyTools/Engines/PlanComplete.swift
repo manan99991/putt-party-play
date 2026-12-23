@@ -18,12 +18,17 @@ enum PlanComplete {
     static func finish(_ chain: Chain, ask: String) -> Done {
         let clean = " " + PlannerWords.tidy(ask).replacingOccurrences(of: "’", with: "'") + " "
         var d = Done(chain: chain)
-        for want in wanted(clean, for: chain) where !d.chain.steps.contains(where: { $0.block == want.block }) {
+        let meant = PlanOpposites.words(ask), wrong = PlanOpposites.meant(meant).reduce(into: Set<Block>()) { $0.formUnion($1.wrong) }
+        d.chain = PlanOpposites.put(right: d.chain, meant)
+        for want in wanted(clean, for: chain) where !wrong.contains(want.block) && !d.chain.steps.isEmpty && !d.chain.steps.contains(where: { $0.block == want.block }) {
             if let better = insert(want, into: d.chain) { d.chain = better; d.added.append(want.block) }
             else { d.cannot.append(want.block.title.prefix(1).lowercased() + want.block.title.dropFirst()) }
         }
         d.chain.steps = d.chain.steps.map { settle($0, ask: ask, clean: clean) }
+        d.chain = PlanOpposites.put(right: d.chain, meant)
         d.cannot += beyond(clean)
+        // What the picture was to show and no step makes: said in the person's own words, never left out in silence.
+        if let from = chain.steps.first?.takes, [.image, .photoFile, .video].contains(from), chain.steps.allSatisfy({ ![.readText, .identify, .describe, .videoCelebrate].contains($0.block) }) { d.cannot += PlanOpposites.leftOver(meant) }
         return d
     }
 
@@ -168,5 +173,8 @@ enum PlanComplete {
     static let pageNumbers = #"\bpage numbers?\b.{0,16}\b(?:to|on|in|onto)\b|\b(?:add|put|insert) page numbers?\b|\bnumber (?:the |my |all )*pages\b"#
     /// Jobs that are the whole request: without them nothing useful is left to build.
     static func hopeless(_ s: String) -> Bool { !Set(beyond(s)).isDisjoint(with: ["renaming files", "adding page numbers", "making a phone call"]) }
-    static func beyond(_ s: String) -> [String] { notYet.filter { s.range(of: $0.pattern, options: .regularExpression) != nil }.map(\.label) }
+    static func beyond(_ s: String) -> [String] {
+        let more = PlanOpposites.said(s.replacingOccurrences(of: "’", with: "'"))
+        return notYet.filter { s.range(of: $0.pattern, options: .regularExpression) != nil }.map(\.label) + more
+    }
 }
