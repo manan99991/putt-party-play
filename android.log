@@ -26,9 +26,9 @@ Daemon will be stopped at the end of the build
 
 > Task :app:processDebugManifest
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :app:javaPreCompileDebugUnitTest
 > Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:javaPreCompileDebug
 > Task :app:processDebugResources
 > Task :app:kspDebugKotlin
 > Task :app:compileDebugKotlin
@@ -184,7 +184,7 @@ exception:                                             ^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:90:76: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:         val whole = Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(items))).experimentalSetForceAudioTrack(true).build()
 exception:                                                                            ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:224:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:219:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
 exception:                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:37: warning: 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -196,7 +196,7 @@ exception:                                        ^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/measure/MeasureScreen.kt:207:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/postit/PostIt.kt:203:151: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception: app/src/main/java/com/handytools/app/tools/postit/PostIt.kt:219:151: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:         val ok = com.handytools.app.tools.studio.Reels.export(ctx, androidx.media3.transformer.Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out, progress)
 exception:                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/CodesToolScreen.kt:100:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -217,19 +217,19 @@ exception:                                  ^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:312:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
 exception:                                  ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:208:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:211:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
 exception:     FileViewer.Kind.TEXT, FileViewer.Kind.JSON, FileViewer.Kind.XML, FileViewer.Kind.CSV -> Icons.Outlined.Article
 exception:                                                                                                            ^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:209:45: warning: 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:212:45: warning: 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
 exception:     FileViewer.Kind.EBOOK -> Icons.Outlined.MenuBook
 exception:                                             ^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:211:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:214:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:     else -> Icons.Outlined.InsertDriveFile
 exception:                            ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:533:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:550:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                             else Icon(if (isVid(e.name)) Icons.Outlined.PlayArrow else Icons.Outlined.InsertDriveFile, null, tint = HandyColors.Accent, modifier = Modifier.size(28.dp))
 exception:                                                                                                       ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:763:79: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:780:79: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:                 HPrimaryButton("Open with another app", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
 exception:                                                                               ^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/FlashlightToolScreen.kt:318:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -259,13 +259,13 @@ exception:                     ^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:622:1: warning: annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
 exception: @OptIn(ExperimentalCamera2Interop::class)
 exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/QuickSortScreen.kt:263:33: warning: 'val Icons.Outlined.Undo: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Undo.
+exception: app/src/main/java/com/handytools/app/tools/power/QuickSortScreen.kt:276:33: warning: 'val Icons.Outlined.Undo: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Undo.
 exception:         RoundBtn(Icons.Outlined.Undo, I18n.t("Undo"), HandyColors.Accent, Modifier.testTag("quicksort-undo")) { onUndo() }
 exception:                                 ^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/SafetyToolScreen.kt:439:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+exception: app/src/main/java/com/handytools/app/tools/power/SafetyToolScreen.kt:442:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ScrubberToolScreen.kt:85:1: warning: annotation 'androidx.media3.common.util.UnstableApi' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
+exception: app/src/main/java/com/handytools/app/tools/power/ScrubberToolScreen.kt:82:1: warning: annotation 'androidx.media3.common.util.UnstableApi' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
 exception: @OptIn(UnstableApi::class)
 exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/ShareToolScreen.kt:501:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -319,16 +319,16 @@ exception:                                               ^^^^^
 exception: app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:422:85: warning: 'val Icons.Outlined.Notes: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Notes.
 exception:                 else Icon(when (item.kind) { VaultStore.Kind.NOTE -> Icons.Outlined.Notes; VaultStore.Kind.SECRET -> Icons.Outlined.Key
 exception:                                                                                     ^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:202:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:203:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:         tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.ReceiptLong),
 exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:234:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:235:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:         tint = Color(0xFFEA580C), vicon = Icons.Outlined.ReceiptLong),
 exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:323:58: warning: 'val Icons.Outlined.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.FactCheck.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:324:58: warning: 'val Icons.Outlined.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.FactCheck.
 exception:         tint = Color(0xFFEF4444), vicon = Icons.Outlined.FactCheck),
 exception:                                                          ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:359:58: warning: 'val Icons.Outlined.ListAlt: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ListAlt.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:360:58: warning: 'val Icons.Outlined.ListAlt: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ListAlt.
 exception:         tint = Color(0xFF0D9488), vicon = Icons.Outlined.ListAlt),
 exception:                                                          ^^^^^^^
 exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:273:35: warning: 'val Icons.Outlined.CallSplit: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.CallSplit.
@@ -340,7 +340,7 @@ exception:                                ^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:316:17: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val owner = LocalLifecycleOwner.current
 exception:                 ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:711:62: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:712:62: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:             "invoice" -> Color(0xFF0D9488) to Icons.Outlined.ReceiptLong
 exception:                                                              ^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/ui/ParityTools.kt:56:58: warning: 'val Icons.Outlined.EventNote: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.EventNote.
@@ -352,8 +352,8 @@ exception:                                 ^^^^^^^^^
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:processDebugJavaRes
-> Task :app:bundleDebugClassesToCompileJar
 > Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
 > Task :app:kspDebugUnitTestKotlin
 
 > Task :app:compileDebugUnitTestKotlin
@@ -365,9 +365,9 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/test
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798036998454.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798038347146.json
 
-BUILD SUCCESSFUL in 5m 5s
+BUILD SUCCESSFUL in 4m 54s
 26 actionable tasks: 26 executed
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -395,20 +395,20 @@ Daemon will be stopped at the end of the build
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets
 > Task :app:desugarDebugFileDependencies
-> Task :app:compressDebugAssets
 > Task :app:mergeDebugJniLibFolders
+> Task :app:compressDebugAssets
 > Task :app:checkDebugDuplicateClasses
 > Task :app:mergeDebugNativeLibs
 > Task :app:kspDebugKotlin
 > Task :app:mergeExtDexDebug
 > Task :app:mergeLibDexDebug
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
 
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
 > Task :app:compileDebugKotlin
 e: Daemon compilation failed: null
 java.lang.Exception
@@ -562,7 +562,7 @@ exception:                                             ^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:90:76: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:         val whole = Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(items))).experimentalSetForceAudioTrack(true).build()
 exception:                                                                            ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:224:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:219:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
 exception:                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:37: warning: 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -574,7 +574,7 @@ exception:                                        ^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/measure/MeasureScreen.kt:207:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/postit/PostIt.kt:203:151: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception: app/src/main/java/com/handytools/app/tools/postit/PostIt.kt:219:151: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:         val ok = com.handytools.app.tools.studio.Reels.export(ctx, androidx.media3.transformer.Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out, progress)
 exception:                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/CodesToolScreen.kt:100:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -595,19 +595,19 @@ exception:                                  ^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:312:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
 exception:                                  ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:208:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:211:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
 exception:     FileViewer.Kind.TEXT, FileViewer.Kind.JSON, FileViewer.Kind.XML, FileViewer.Kind.CSV -> Icons.Outlined.Article
 exception:                                                                                                            ^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:209:45: warning: 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:212:45: warning: 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
 exception:     FileViewer.Kind.EBOOK -> Icons.Outlined.MenuBook
 exception:                                             ^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:211:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:214:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:     else -> Icons.Outlined.InsertDriveFile
 exception:                            ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:533:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:550:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                             else Icon(if (isVid(e.name)) Icons.Outlined.PlayArrow else Icons.Outlined.InsertDriveFile, null, tint = HandyColors.Accent, modifier = Modifier.size(28.dp))
 exception:                                                                                                       ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:763:79: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:780:79: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:                 HPrimaryButton("Open with another app", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
 exception:                                                                               ^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/FlashlightToolScreen.kt:318:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -637,13 +637,13 @@ exception:                     ^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:622:1: warning: annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
 exception: @OptIn(ExperimentalCamera2Interop::class)
 exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/QuickSortScreen.kt:263:33: warning: 'val Icons.Outlined.Undo: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Undo.
+exception: app/src/main/java/com/handytools/app/tools/power/QuickSortScreen.kt:276:33: warning: 'val Icons.Outlined.Undo: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Undo.
 exception:         RoundBtn(Icons.Outlined.Undo, I18n.t("Undo"), HandyColors.Accent, Modifier.testTag("quicksort-undo")) { onUndo() }
 exception:                                 ^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/SafetyToolScreen.kt:439:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+exception: app/src/main/java/com/handytools/app/tools/power/SafetyToolScreen.kt:442:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ScrubberToolScreen.kt:85:1: warning: annotation 'androidx.media3.common.util.UnstableApi' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
+exception: app/src/main/java/com/handytools/app/tools/power/ScrubberToolScreen.kt:82:1: warning: annotation 'androidx.media3.common.util.UnstableApi' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
 exception: @OptIn(UnstableApi::class)
 exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/ShareToolScreen.kt:501:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -697,16 +697,16 @@ exception:                                               ^^^^^
 exception: app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:422:85: warning: 'val Icons.Outlined.Notes: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Notes.
 exception:                 else Icon(when (item.kind) { VaultStore.Kind.NOTE -> Icons.Outlined.Notes; VaultStore.Kind.SECRET -> Icons.Outlined.Key
 exception:                                                                                     ^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:202:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:203:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:         tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.ReceiptLong),
 exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:234:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:235:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:         tint = Color(0xFFEA580C), vicon = Icons.Outlined.ReceiptLong),
 exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:323:58: warning: 'val Icons.Outlined.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.FactCheck.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:324:58: warning: 'val Icons.Outlined.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.FactCheck.
 exception:         tint = Color(0xFFEF4444), vicon = Icons.Outlined.FactCheck),
 exception:                                                          ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:359:58: warning: 'val Icons.Outlined.ListAlt: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ListAlt.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:360:58: warning: 'val Icons.Outlined.ListAlt: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ListAlt.
 exception:         tint = Color(0xFF0D9488), vicon = Icons.Outlined.ListAlt),
 exception:                                                          ^^^^^^^
 exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:273:35: warning: 'val Icons.Outlined.CallSplit: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.CallSplit.
@@ -718,7 +718,7 @@ exception:                                ^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:316:17: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val owner = LocalLifecycleOwner.current
 exception:                 ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:711:62: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:712:62: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:             "invoice" -> Color(0xFF0D9488) to Icons.Outlined.ReceiptLong
 exception:                                                              ^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/ui/ParityTools.kt:56:58: warning: 'val Icons.Outlined.EventNote: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.EventNote.
@@ -737,9 +737,9 @@ exception:                                 ^^^^^^^^^
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798037304310.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798038640546.json
 
-BUILD SUCCESSFUL in 5m 4s
+BUILD SUCCESSFUL in 4m 35s
 38 actionable tasks: 23 executed, 15 up-to-date
 === keystore sanity ===
 upload.jks bytes: 2694 (expect ~2694)
@@ -778,8 +778,8 @@ Daemon will be stopped at the end of the build
 	uses-permission#android.permission.ACCESS_ADSERVICES_TOPICS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processReleaseManifest
-> Task :app:processReleaseManifestForPackage
 > Task :app:javaPreCompileRelease
+> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseStartupProfile
@@ -795,8 +795,8 @@ Daemon will be stopped at the end of the build
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
 
-> Task :app:extractReleaseNativeSymbolTables
 > Task :app:processReleaseResources
+> Task :app:extractReleaseNativeSymbolTables
 > Task :app:kspReleaseKotlin
 > Task :app:compileReleaseKotlin
 e: Daemon compilation failed: null
@@ -951,7 +951,7 @@ exception:                                             ^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:90:76: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:         val whole = Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(items))).experimentalSetForceAudioTrack(true).build()
 exception:                                                                            ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:224:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:219:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
 exception:                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:37: warning: 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -963,7 +963,7 @@ exception:                                        ^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/measure/MeasureScreen.kt:207:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/postit/PostIt.kt:203:151: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception: app/src/main/java/com/handytools/app/tools/postit/PostIt.kt:219:151: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:         val ok = com.handytools.app.tools.studio.Reels.export(ctx, androidx.media3.transformer.Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out, progress)
 exception:                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/CodesToolScreen.kt:100:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -984,19 +984,19 @@ exception:                                  ^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:312:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
 exception:                                  ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:208:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:211:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
 exception:     FileViewer.Kind.TEXT, FileViewer.Kind.JSON, FileViewer.Kind.XML, FileViewer.Kind.CSV -> Icons.Outlined.Article
 exception:                                                                                                            ^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:209:45: warning: 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:212:45: warning: 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
 exception:     FileViewer.Kind.EBOOK -> Icons.Outlined.MenuBook
 exception:                                             ^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:211:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:214:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:     else -> Icons.Outlined.InsertDriveFile
 exception:                            ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:533:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:550:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                             else Icon(if (isVid(e.name)) Icons.Outlined.PlayArrow else Icons.Outlined.InsertDriveFile, null, tint = HandyColors.Accent, modifier = Modifier.size(28.dp))
 exception:                                                                                                       ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:763:79: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:780:79: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:                 HPrimaryButton("Open with another app", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
 exception:                                                                               ^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/FlashlightToolScreen.kt:318:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -1026,13 +1026,13 @@ exception:                     ^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:622:1: warning: annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
 exception: @OptIn(ExperimentalCamera2Interop::class)
 exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/QuickSortScreen.kt:263:33: warning: 'val Icons.Outlined.Undo: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Undo.
+exception: app/src/main/java/com/handytools/app/tools/power/QuickSortScreen.kt:276:33: warning: 'val Icons.Outlined.Undo: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Undo.
 exception:         RoundBtn(Icons.Outlined.Undo, I18n.t("Undo"), HandyColors.Accent, Modifier.testTag("quicksort-undo")) { onUndo() }
 exception:                                 ^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/SafetyToolScreen.kt:439:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+exception: app/src/main/java/com/handytools/app/tools/power/SafetyToolScreen.kt:442:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ScrubberToolScreen.kt:85:1: warning: annotation 'androidx.media3.common.util.UnstableApi' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
+exception: app/src/main/java/com/handytools/app/tools/power/ScrubberToolScreen.kt:82:1: warning: annotation 'androidx.media3.common.util.UnstableApi' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
 exception: @OptIn(UnstableApi::class)
 exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/ShareToolScreen.kt:501:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -1086,16 +1086,16 @@ exception:                                               ^^^^^
 exception: app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:422:85: warning: 'val Icons.Outlined.Notes: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Notes.
 exception:                 else Icon(when (item.kind) { VaultStore.Kind.NOTE -> Icons.Outlined.Notes; VaultStore.Kind.SECRET -> Icons.Outlined.Key
 exception:                                                                                     ^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:202:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:203:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:         tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.ReceiptLong),
 exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:234:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:235:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:         tint = Color(0xFFEA580C), vicon = Icons.Outlined.ReceiptLong),
 exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:323:58: warning: 'val Icons.Outlined.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.FactCheck.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:324:58: warning: 'val Icons.Outlined.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.FactCheck.
 exception:         tint = Color(0xFFEF4444), vicon = Icons.Outlined.FactCheck),
 exception:                                                          ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:359:58: warning: 'val Icons.Outlined.ListAlt: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ListAlt.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:360:58: warning: 'val Icons.Outlined.ListAlt: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ListAlt.
 exception:         tint = Color(0xFF0D9488), vicon = Icons.Outlined.ListAlt),
 exception:                                                          ^^^^^^^
 exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:273:35: warning: 'val Icons.Outlined.CallSplit: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.CallSplit.
@@ -1107,7 +1107,7 @@ exception:                                ^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:316:17: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val owner = LocalLifecycleOwner.current
 exception:                 ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:711:62: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:712:62: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:             "invoice" -> Color(0xFF0D9488) to Icons.Outlined.ReceiptLong
 exception:                                                              ^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/ui/ParityTools.kt:56:58: warning: 'val Icons.Outlined.EventNote: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.EventNote.
@@ -1147,9 +1147,9 @@ WARNING: R8: An error occurred when parsing kotlin metadata. This normally happe
 > Task :app:produceReleaseBundleIdeListingFile
 > Task :app:createReleaseBundleListingFileRedirect
 > Task :app:bundleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798037609440.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798038916407.json
 
-BUILD SUCCESSFUL in 8m 42s
+BUILD SUCCESSFUL in 7m 56s
 50 actionable tasks: 50 executed
 == release permissions
    android.permission.ACCESS_COARSE_LOCATION
@@ -1184,6 +1184,6 @@ BUILD SUCCESSFUL in 8m 42s
 OK: no ads, no advertising ID, nothing undeclared
 OK: Medicine Reminders, Mood Diary and Sleep Sounds are in the bundle (2 code files) and its manifest, and the store text, privacy page and console guide say the same
   public static final boolean DEBUG = false;
-  public static final int VERSION_CODE = 566;
+  public static final int VERSION_CODE = 567;
   public static final boolean INTERNAL_UNLOCK = true;
 OK: Pro opens with a subscription, or on one phone for 14 days with the reviewers' code
