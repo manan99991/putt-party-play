@@ -1,7 +1,10 @@
 INSTRUMENTATION_STATUS: test=oneOfEachIsLeft
 INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<{a=1, b=1, c=1}> but was:<{c=1}>
 Error in oneOfEachIsLeft(com.handytools.app.OldCleanerOnDeviceTest):
+java.lang.AssertionError: expected:<{a=1, b=1, c=1}> but was:<{c=1}>
 INSTRUMENTATION_STATUS: test=oneOfEachIsLeft
 INSTRUMENTATION_STATUS_CODE: -2
+java.lang.AssertionError: expected:<{a=1, b=1, c=1}> but was:<{c=1}>
 FAILURES!!!
 Tests run: 1,  Failures: 1
