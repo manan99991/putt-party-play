@@ -26,8 +26,8 @@ Daemon will be stopped at the end of the build
 
 > Task :app:processDebugManifest
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebugUnitTest
+> Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebug
 > Task :app:processDebugResources
 > Task :app:kspDebugKotlin
@@ -169,6 +169,9 @@ Caused by: java.lang.AssertionError: Couldn't load KotlinClass from /home/runner
 Using fallback strategy: Compile without Kotlin daemon
 Try ./gradlew --stop if this issue persists
 If it does not look related to your configuration, please file an issue with logs to https://kotl.in/issue
+exception: app/src/main/java/com/handytools/app/I18n.kt:31:84: warning: 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+exception:         val use = if (pick.isEmpty() || pick == own.language.lowercase()) own else Locale(pick, own.country)
+exception:                                                                                    ^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/OverlayBubble.kt:139:84: warning: 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
 exception:     ).apply { gravity = Gravity.BOTTOM; softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE }
 exception:                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
@@ -346,11 +349,14 @@ exception:                                                          ^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/ui/ProLockScreen.kt:37:33: warning: 'val Icons.Outlined.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ArrowBack.
 exception:             Icon(Icons.Outlined.ArrowBack, "Back", tint = MaterialTheme.colorScheme.onBackground)
 exception:                                 ^^^^^^^^^
+exception: app/src/main/java/com/handytools/app/ui/SettingsScreen.kt:163:37: warning: 'val Icons.Outlined.HelpOutline: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.HelpOutline.
+exception:                 Row2(Icons.Outlined.HelpOutline, 0xFFA855F7, t.t("Help and how-tos"), t.t("How Tenzy works, and all it does")) { helpOpen = true }
+exception:                                     ^^^^^^^^^^^
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:processDebugJavaRes
-> Task :app:bundleDebugClassesToCompileJar
 > Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
 > Task :app:kspDebugUnitTestKotlin
 
 > Task :app:compileDebugUnitTestKotlin
@@ -364,16 +370,16 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/test
 
 > Task :app:testDebugUnitTest
 
-PickersTest > aPickerForOneThingSaysWhy FAILED
-    java.lang.AssertionError at PickersTest.kt:30
+ToolsBTest > kilometresAreKeptAsTyped FAILED
+    java.lang.AssertionError at ToolsBTest.kt:94
 
-EveryWordTranslatedTest > everySentenceIsTranslated FAILED
-    java.lang.AssertionError at EveryWordTranslatedTest.kt:31
+BusinessBooksTest > priceListLabelsAndInvoiceLines FAILED
+    org.junit.ComparisonFailure at BusinessBooksTest.kt:55
 
-932 tests completed, 2 failed
+939 tests completed, 2 failed
 
 > Task :app:testDebugUnitTest FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798042341266.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798042797336.json
 
 FAILURE: Build failed with an exception.
 
@@ -384,8 +390,8 @@ Execution failed for task ':app:testDebugUnitTest'.
 * Try:
 > Run with --scan to get full insights.
 
-BUILD FAILED in 5m 5s
+BUILD FAILED in 5m 56s
 26 actionable tasks: 26 executed
 == failing tests ==
-com.handytools.app.tools.PickersTest aPickerForOneThingSaysWhy :: java.lang.AssertionError: a picker that takes one thing: use rememberLinePhotos / rememberLineFiles (or the Many ones), or write "// One only: <why>" above it expected:<[]> but was:<[WalletScreen.kt:114]>
-com.handytools.app.ui.EveryWordTranslatedTest everySentenceIsTranslated :: java.lang.AssertionError: expected:<[]> but was:<[MileageScreen.kt: miles]>
+com.handytools.app.tools.ToolsBTest kilometresAreKeptAsTyped :: java.lang.AssertionError
+com.handytools.app.tools.business.BusinessBooksTest priceListLabelsAndInvoiceLines :: org.junit.ComparisonFailure: expected:<Labo[]r (per hour)> but was:<Labo[u]r (per hour)>
