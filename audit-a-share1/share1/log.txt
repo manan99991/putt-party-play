@@ -1,0 +1,176 @@
+===== share1 part 1
+> sh cmd overlay list
+  com.google.android.networkstack.tethering
+[x] com.google.android.networkstack.tethering.emulator
+
+com.android.providers.telephony
+[x] com.android.providers.telephony.auto_generated_rro_product__
+
+com.android.simappdialog
+[x] com.android.simappdialog.auto_generated_rro_product__
+
+com.android.carrierconfig
+[x] com.android.carrierconfig.auto_generated_rro_vendor__
+[x] com.android.carrierconfig.auto_generated_rro_product__
+
+com.google.android.marvin.talkback
+[x] com.google.android.marvin.talkbackoverlay
+
+android
+[x] android.auto_generated_rro_vendor__
+[x] com.google.android.overlay.googleconfig
+[x] com.google.android.overlay.googlewebview
+[x] com.google.android.overlay.largescreenconfig
+[x] com.google.android.overlay.pixelconfigcommon
+[x] android.auto_generated_rro_product__
+[ ] com.android.internal.display.cutout.emulation.corner
+[ ] com.android.internal.display.cutout.emulation.double
+[ ] com.android.internal.systemui.navbar.gestural_wide_back
+[ ] com.android.internal.emulation.pixel_3a_xl
+[ ] com.android.internal.emulation.pixel_6_pro
+[ ] com.android.internal.emulation.pixel_7_pro
+[ ] com.android.internal.emulation.pixel_8_pro
+[ ] com.android.internal.emulation.pixel_3a
+[ ] com.android.internal.emulation.pixel_4a
+[ ] com.android.internal.emulation.pixel_6a
+[ ] com.android.internal.emulation.pixel_7a
+[ ] com.android.internal.display.cutout.emulation.hole
+[ ] com.android.internal.display.cutout.emulation.tall
+[x] com.android.internal.systemui.navbar.threebutton
+[ ] com.android.internal.systemui.navbar.twobutton
+[ ] com.android.internal.systemui.navbar.gestural_extra_wide_back
+[ ] com.android.internal.emulation.pixel_3
+[ ] com.android.internal.emulation.pixel_4
+[ ] com.android.internal.emulation.pixel_5
+[x] com.android.internal.emulation.pixel_6
+[ ] com.android.internal.emulation.pixel_7
+[ ] com.android.internal.emulation.pixel_8
+[ ] com.android.internal.display.cutout.emulation.emu01
+[ ] com.android.theme.font.notoserifsource
+[ ] com.android.internal.display.cutout.emulation.waterfall
+[ ] com.android.internal.systemui.navbar.transparent
+[ ] com.android.role.notes.enabled
+[ ] com.android.internal.emulation.pixel_2_xl
+[ ] com.android.internal.emulation.pixel_3_xl
+[ ] com.android.internal.emulation.pixel_4_xl
+[ ] com.android.internal.emulation.pixel_fold
+[ ] com.android.internal.systemui.navbar.gestural
+[ ] com.android.internal.systemui.navbar.gestural_narrow_back
+[ ] com.android.systemui:neutral
+[ ] com.android.systemui:accent
+[ ] com.android.systemui:dynamic
+
+com.android.nfc
+[x] com.android.nfc.auto_generated_rro_product__
+
+com.android.systemui.accessibility.accessibilitymenu
+[x] com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__
+
+com.google.android.permissioncontroller
+[x] com.google.android.overlay.permissioncontroller
+
+com.android.providers.settings
+[x] com.android.providers.settings.auto_generated_rro_vendor__
+[x] com.google.android.overlay.largescreensettingsprovider
+[x] com.android.providers.settings.auto_generate
+> start
+> whole onboarding
+  shot onboarding-1
+> sharein image/*|receipt1.jpg|receipt2.jpg|receipt3.jpg|receipt4.jpg
+  OUT android.intent.action.SEND_MULTIPLE type=image/* data=null pkg=com.tenzy.toolkit files=4 text=null extras=
+    FILE p1-out1-receipt1.jpg 541298 bytes, type said image/jpeg
+    FILE p1-out2-receipt2.jpg 557222 bytes, type said image/jpeg
+    FILE p1-out3-receipt3.jpg 549248 bytes, type said image/jpeg
+    FILE p1-out4-receipt4.jpg 564056 bytes, type said image/jpeg
+> wait KB||MB|20
+  FAILED java.lang.NumberFormatException: For input string: ""
+> whole four-receipts
+  shot four-receipts-1
+> sharein image/*|cat.jpg|coffee.jpg|bike.jpg
+  OUT android.intent.action.SEND_MULTIPLE type=image/* data=null pkg=com.tenzy.toolkit files=3 text=null extras=
+    FILE p1-out5-cat.jpg 267770 bytes, type said image/jpeg
+    FILE p1-out6-coffee.jpg 383095 bytes, type said image/jpeg
+    FILE p1-out7-bike.jpg 576994 bytes, type said image/jpeg
+> sleep 2
+> whole three-photos
+  shot three-photos-1
+> sharein image/jpeg|receipt1.jpg
+  OUT android.intent.action.SEND type=image/jpeg data=null pkg=com.tenzy.toolkit files=1 text=null extras=
+    FILE p1-out8-receipt1.jpg 541298 bytes, type said image/jpeg
+> sleep 4
+> whole one-receipt
+  shot one-receipt-1
+> sharein image/jpeg|bill.jpg
+  OUT android.intent.action.SEND type=image/jpeg data=null pkg=com.tenzy.toolkit files=1 text=null extras=
+    FILE p1-out9-bill.jpg 513985 bytes, type said image/jpeg
+> sleep 4
+> whole one-bill
+  shot one-bill-1
+> sharein image/jpeg|person.jpg
+  OUT android.intent.action.SEND type=image/jpeg data=null pkg=com.tenzy.toolkit files=1 text=null extras=
+    FILE p1-out10-person.jpg 354900 bytes, type said image/jpeg
+> sleep 4
+> whole one-person
+  shot one-person-1
+> sharein application/pdf|contract.pdf
+  OUT android.intent.action.SEND type=application/pdf data=null pkg=com.tenzy.toolkit files=1 text=null extras=
+    FILE p1-out11-contract.pdf 3891 bytes, type said application/pdf
+> sleep 4
+> whole one-pdf
+  shot one-pdf-1
+> sharein application/pdf|contract.pdf|scan.pdf
+  OUT android.intent.action.SEND_MULTIPLE type=application/pdf data=null pkg=com.tenzy.toolkit files=2 text=null extras=
+    FILE p1-out12-contract.pdf 3891 bytes, type said application/pdf
+    FILE p1-out13-scan.pdf 464917 bytes, type said application/pdf
+> sleep 2
+> whole two-pdfs
+  shot two-pdfs-1
+> sharein video/mp4|party.mp4
+  OUT android.intent.action.SEND type=video/mp4 data=null pkg=com.tenzy.toolkit files=1 text=null extras=
+    FILE p1-out14-party.mp4 7463773 bytes, type said video/mp4
+> sleep 4
+> whole one-video
+  shot one-video-1
+> sharein video/*|cat.mp4|coffee.mp4|launch.mp4
+  OUT android.intent.action.SEND_MULTIPLE type=video/* data=null pkg=com.tenzy.toolkit files=3 text=null extras=
+    FILE p1-out15-cat.mp4 2316040 bytes, type said video/mp4
+    FILE p1-out16-coffee.mp4 1155402 bytes, type said video/mp4
+    FILE p1-out17-launch.mp4 1454903 bytes, type said video/mp4
+> sleep 2
+> whole three-videos
+  shot three-videos-1
+> sharein */*|cat.jpg|cat.mp4|contract.pdf
+  OUT android.intent.action.SEND_MULTIPLE type=*/* data=null pkg=com.tenzy.toolkit files=3 text=null extras=
+    FILE p1-out18-cat.jpg 267770 bytes, type said image/jpeg
+    FILE p1-out19-cat.mp4 2316040 bytes, type said video/mp4
+    FILE p1-out20-contract.pdf 3891 bytes, type said application/pdf
+> sleep 2
+> whole mixed
+  shot mixed-1
+> openwith contract.pdf
+  OUT android.intent.action.VIEW type=application/pdf data=content://com.tenzy.toolkit.fileprovider/files/auditin/contract.pdf pkg=com.tenzy.toolkit files=0 text=null
+> sleep 4
+> whole openwith-pdf
+  shot openwith-pdf-1
+> sharein application/pdf|locked.pdf
+  OUT android.intent.action.SEND type=application/pdf data=null pkg=com.tenzy.toolkit files=1 text=null extras=
+    FILE p1-out21-locked.pdf 4582 bytes, type said application/pdf
+> sleep 4
+> whole locked-pdf
+  shot locked-pdf-1
+> sharein image/jpeg|broken.jpg
+  OUT android.intent.action.SEND type=image/jpeg data=null pkg=com.tenzy.toolkit files=1 text=null extras=
+    FILE p1-out22-broken.jpg 900 bytes, type said image/jpeg
+> sleep 4
+> whole broken-photo
+  shot broken-photo-1
+> sharetext Hi team, can we move the meeting to Thursday at 3pm? Call me on (630) 555-0188.
+  OUT android.intent.action.SEND type=text/plain data=null pkg=com.tenzy.toolkit files=0 text=Hi team, can we move the meeting to Thursday at 3pm? Call me on (630) 555-0188. extras=
+> sleep 3
+> whole text
+  shot text-1
+> tool home
+> sleep 2
+> whole home
+  shot home-1
+===== end share1 part 1
