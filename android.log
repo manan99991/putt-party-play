@@ -25,10 +25,10 @@ Daemon will be stopped at the end of the build
 	uses-permission#android.permission.ACCESS_ADSERVICES_TOPICS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
-> Task :app:javaPreCompileDebug
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebugUnitTest
+> Task :app:javaPreCompileDebug
 > Task :app:processDebugResources
 > Task :app:kspDebugKotlin
 > Task :app:compileDebugKotlin
@@ -91,8 +91,8 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:processDebugJavaRes
-> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:kspDebugUnitTestKotlin
 
 > Task :app:compileDebugUnitTestKotlin
@@ -104,9 +104,9 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/test
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798011123566.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798015674819.json
 
-BUILD SUCCESSFUL in 4m 48s
+BUILD SUCCESSFUL in 2m 57s
 26 actionable tasks: 26 executed
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -114,7 +114,7 @@ Daemon will be stopped at the end of the build
 > Task :app:preDebugBuild UP-TO-DATE
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugBuildConfig UP-TO-DATE
 > Task :app:checkDebugAarMetadata UP-TO-DATE
 > Task :app:generateDebugResValues UP-TO-DATE
 > Task :app:mapDebugSourceSetPaths UP-TO-DATE
@@ -128,44 +128,44 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugManifest UP-TO-DATE
 > Task :app:processDebugManifestForPackage UP-TO-DATE
 > Task :app:processDebugResources UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
 > Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
 > Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets
 > Task :app:desugarDebugFileDependencies
 > Task :app:compressDebugAssets
-> Task :app:checkDebugDuplicateClasses
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:mergeDebugJniLibFolders
-> Task :app:kspDebugKotlin
-> Task :app:mergeExtDexDebug
+> Task :app:checkDebugDuplicateClasses
 > Task :app:mergeLibDexDebug
 > Task :app:mergeDebugNativeLibs
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeDebugJavaResource
+> Task :app:mergeProjectDexDebug
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
 
-> Task :app:compileDebugKotlin
-> Task :app:compileDebugJavaWithJavac
-> Task :app:dexBuilderDebug
-> Task :app:mergeDebugGlobalSynthetics
-> Task :app:processDebugJavaRes UP-TO-DATE
-> Task :app:mergeProjectDexDebug
-> Task :app:mergeDebugJavaResource
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeExtDexDebug
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798011411064.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798015851189.json
 
-BUILD SUCCESSFUL in 2m 53s
-38 actionable tasks: 23 executed, 15 up-to-date
+BUILD SUCCESSFUL in 1m 22s
+38 actionable tasks: 19 executed, 19 up-to-date
 === keystore sanity ===
 upload.jks bytes: 2694 (expect ~2694)
 keytool error: java.io.IOException: keystore password was incorrect
-=== bundleRelease (INTERNAL_UNLOCK=true) ===
+=== bundleRelease (INTERNAL_UNLOCK=false) ===
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 > Task :app:preBuild UP-TO-DATE
@@ -186,6 +186,7 @@ Daemon will be stopped at the end of the build
 > Task :app:packageReleaseResources
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
+> Task :app:parseReleaseLocalResources
 
 > Task :app:processReleaseMainManifest
 /home/runner/work/putt-party-play/putt-party-play/android/app/src/health/AndroidManifest.xml Warning:
@@ -197,11 +198,9 @@ Daemon will be stopped at the end of the build
 /home/runner/work/putt-party-play/putt-party-play/android/app/src/health/AndroidManifest.xml Warning:
 	uses-permission#android.permission.ACCESS_ADSERVICES_TOPICS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
-> Task :app:parseReleaseLocalResources
 > Task :app:processReleaseManifest
 > Task :app:processReleaseManifestForPackage
 > Task :app:javaPreCompileRelease
-> Task :app:mergeReleaseResources
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseStartupProfile
@@ -209,10 +208,11 @@ Daemon will be stopped at the end of the build
 > Task :app:writeReleaseAppMetadata
 > Task :app:collectReleaseDependencies
 > Task :app:configureReleaseDependencies
-> Task :app:parseReleaseIntegrityConfig
 > Task :app:validateSigningRelease
-> Task :app:processReleaseResources
+> Task :app:parseReleaseIntegrityConfig
+> Task :app:mergeReleaseResources
 > Task :app:mergeReleaseNativeLibs
+> Task :app:processReleaseResources
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
@@ -307,9 +307,9 @@ WARNING: R8: An error occurred when parsing kotlin metadata. This normally happe
 > Task :app:produceReleaseBundleIdeListingFile
 > Task :app:createReleaseBundleListingFileRedirect
 > Task :app:bundleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798011585219.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798015934384.json
 
-BUILD SUCCESSFUL in 9m 23s
+BUILD SUCCESSFUL in 5m 32s
 50 actionable tasks: 50 executed
 == release permissions
    android.permission.ACCESS_COARSE_LOCATION
@@ -344,6 +344,7 @@ BUILD SUCCESSFUL in 9m 23s
 OK: no ads, no advertising ID, nothing undeclared
 OK: Medicine Reminders, Mood Diary and Sleep Sounds are in the bundle (2 code files) and its manifest, and the store text, privacy page and console guide say the same
   public static final boolean DEBUG = false;
-  public static final int VERSION_CODE = 549;
-  public static final boolean INTERNAL_UNLOCK = true;
+  public static final int VERSION_CODE = 550;
+  public static final boolean INTERNAL_UNLOCK = false;
+public build: Pro is locked
 OK: Pro opens with a subscription, or on one phone for 14 days with the reviewers' code
