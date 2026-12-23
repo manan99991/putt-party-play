@@ -50,6 +50,13 @@ class DescribeTest {
         assertEquals("every tool named is a tool", NearTools.said.keys.toList(), here(NearTools.said.keys.toList()))
     }
 
+    /** Words that say the reverse, in ways no rule knew (my own sentences, 23 Dec). */
+    @Test fun aStepThatLosesSomethingIsNeverTheReverseOfWhatWasSaid() {
+        assertTrue(Describe.read("make the pdf openable without the password") is Describe.Said.Ask); assertTrue(Describe.read("show me where this photo was taken") is Describe.Said.Ask)
+        assertEquals("audioedit", (Describe.read("clip 30 seconds out of the middle of my song") as Describe.Said.Own).route); assertEquals("pdfconvert", (Describe.read("i only want page 1 of this pdf as an image") as Describe.Said.Own).route)
+        assertTrue("never written on", Describe.read("take the text off this meme") is Describe.Said.None); assertTrue("still removed when that's said", plan("hide where this photo was taken").chain.steps.any { it.block == Block.STRIP_LOCATION })
+    }
+
     @Test fun aLineCanBeTakenOutOrSwapped() {
         val c = plan("join my pdfs and lock it").chain; val l = Describe.lines(c)
         assertFalse(Describe.without(c, l[0]).combine); assertEquals(listOf("Join them into one PDF, in this order"), Describe.lines(Describe.without(c, l[1])).map { it.text })

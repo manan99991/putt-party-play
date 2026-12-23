@@ -14,7 +14,7 @@ object Describe {
         /** Steps to look over. [near]: other tools it may have been. */
         class Plan(val chain: Chain, val sure: Boolean, val not: List<String>, val elsewhere: String?, val unlocks: Boolean, val near: List<String>) : Said()
         /** A tool of Tenzy's own does it. */
-        class Own(val route: String, val not: List<String>, val near: List<String>) : Said()
+        class Own(val route: String, val not: List<String>, val near: List<String>, /** The same from steps, when that may have been meant. */ val steps: Plan? = null) : Said()
         /** Nothing does it: what can't be done, and the nearest there is. */
         class None(val cannot: List<String>, val near: List<String>) : Said()
     }
@@ -26,7 +26,13 @@ object Describe {
         question(ask)?.let { return it }
         val a = ChainPlanner.answer(ask).let { r -> if (r.cannot.none { ORIGINALS in it }) r else ChainPlanner.Answer(r.chain, r.sure, r.cannot.filter { ORIGINALS !in it }, r.tool, r.elsewhere, r.unlocks) }; val near = NearTools.nearest(ask, 4)
         a.tool?.let { t -> return Said.Own(t.route, a.cannot, near.filter { it != t.route }.take(2)) }
-        a.chain?.let { yours(it, ask) }?.let { c -> return Said.Plan(c, a.sure, a.cannot, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2)) }
+        a.chain?.let { yours(it, ask) }?.let { c ->
+            doubt(ask, c)?.let { return it }
+            val plan = Said.Plan(c, a.sure, a.cannot, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2))
+            // The meaning search is a second opinion: when it's clear about another tool, that comes first and the steps are one tap away.
+            NearTools.rather(ask, c)?.let { r -> return Said.Own(r, emptyList(), near.filter { it != r }.take(2), plan) }
+            return plan
+        }
         return Said.None(a.cannot, near.take(3))
     }
 
@@ -45,6 +51,22 @@ object Describe {
 
     private const val SECS = """(\d+|one|two|three|five|ten|twenty|thirty|few) ?-?(seconds?|secs?|s|minutes?|mins?|min)\b"""
     private const val PAGES = """pages? (\d+(?: ?(?:-|–|to|,|and|&) ?\d+)*)"""
+
+    /** A plan with a step that locks, cuts or takes something away, beside words that say the reverse or something the step can't do. */
+    private fun doubt(ask: String, c: Chain): Said? {
+        val s = PlannerWords.tidy(PlanReader.english(ask)); val b = c.steps.map { it.block }
+        fun has(p: String) = Regex("""\b(?:$p)\b""").containsMatchIn(s)
+        if (Block.PDF_LOCK in b && has("without|no|not|open\\w*|never|stop\\w*|nobody|anyone|everyone") && !has("lock\\w*|protect\\w*|encrypt\\w*|add|put|set"))
+            return Said.Ask("Should the PDF ask for a password?", "Put a password on it" to "put a password on my pdf", "Take the password off" to "take the password off my pdf")
+        if (Block.STRIP_LOCATION in b && has("show|see|tell|find|what|which|map|know|look up") && has("where|place|location") && !has("hid\\w*|remov\\w*|tak(?:e|ing) (?:out|off)|delet\\w*|strip\\w*|without|off|private|safe\\w*|clean\\w*|share|post"))
+            return Said.Ask("What should happen to the place it was taken?", "Take it out of the photo" to "remove the location from my photo", "Look for photos by place" to "find photos by where they were taken")
+        if (Block.VIDEO_TRIM in b && has("middle|between"))
+            return Said.Own(if (has("songs?|recordings?|podcasts?|audio|memos?")) "audioedit" else "video", emptyList(), listOf(if (has("songs?|recordings?|podcasts?|audio|memos?")) "video" else "audioedit"))
+        if (Block.PDF_PAGES in b && c.end == Kind.PDF && has("as (?:an? )?(?:images?|photos?|pictures?|jpe?gs?|pngs?)|(?:in)?to (?:an? )?(?:images?|photos?|pictures?|jpe?gs?|pngs?)")) return Said.Own("pdfconvert", emptyList(), listOf("pdfpages"))
+        // "Take the text off this meme" must never write on it.
+        if (b.any { it == Block.MEME || it == Block.WATERMARK } && has("(?:take|get|remove|erase|delete|wipe|clean) .{0,24}(?:text|words?|writing|caption|watermark)")) return Said.None(listOf("taking the writing off a photo"), listOf("media", "meme"))
+        return null
+    }
 
     /** What has to be asked first: words that name something to take away or lock without saying which way. */
     fun question(ask: String): Said.Ask? {
