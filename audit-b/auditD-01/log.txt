@@ -1,0 +1,174 @@
+
+#### business
+[001] business on: Back | Home | Recents | Settings | Make Tenzy yours | Tenzy Pro | Every helper, no limits | Manage subscription | Theme | Aurora | Permissions | Camera, mic, location, photos | Smart autoruns | Jobs Tenzy does for you at the end of the day | I run a small business | Adds a Business tab to Home: invoices, expenses, customers and QR codes. | Rate Tenzy | 30 seconds, means a lot | Share Tenzy with a friend | Send feedback | tenzy.app@gmail.com | Home | Home | My stuff | My stuff | Settings | Settings
+    ~ small 974x36 '' @(53, 1824, 1027, 1860)
+[002] home business: At a glance | Wed, Dec 23 | Gmail | Photos | YouTube | Home | Phone | Messages | Chrome | Tenzy | Google search | Google app | Voice search | Google Lens | Back | Home | Recents
+  ?? no 'All helpers' on screen
+[003] helpers with business: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Maps | Messages | Phone | Photos | Safety | Settings | Tenzy | TMoble | YouTube | YT Music | YouTube | Settings | Photos | Gmail | All apps | Search | Google app | Search web and more | Voice search | Google Lens | Home | Back | Home | Recents
+  ?? no 'Business' on screen
+[004] business shelf: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Maps | Messages | Phone | Photos | Safety | Settings | Tenzy | TMoble | YouTube | YT Music | YouTube | Settings | Photos | Gmail | All apps | Search | Google app | Search web and more | Voice search | Google Lens | Home | Back | Home | Recents
+
+#### flows
+shared receipt1.jpg content://media/external/images/media/1000000039 ['Complete']
+[005] receipt into expenses: Back | Home | Recents | Back | Read a receipt into your expenses | Read text  ›  Pull receipt fields | Choose photos | Choose photos | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick one, or up to 20 at once. Each one gets the same steps. | Item,Price
+"2855 W 95th St Naperville IL",
+"BANANAS",
+"MILK 2% GAL",
+"JEWEL-0SCO",
+"12/18/2026 5:42 PM",
+"CHKN BREAST",
+"SOURDOUGH",
+"SUBTOTAL",
+"TAX",
+"TOTAL",
+"VISA **** 4821",
+"THANK YOU",
+"3.99",
+"1.47",
+"11.26",
+"4.49",
+"21.21",
+"0.48",
+"$21.69",
+"21.69",
+Total,21.69
+
+[006] receipt into expenses 2: Back | Home | Recents | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick one, or up to 20 at once. Each one gets the same steps. | Item,Price
+"2855 W 95th St Naperville IL",
+"BANANAS",
+"MILK 2% GAL",
+"JEWEL-0SCO",
+"12/18/2026 5:42 PM",
+"CHKN BREAST",
+"SOURDOUGH",
+"SUBTOTAL",
+"TAX",
+"TOTAL",
+"VISA **** 4821",
+"THANK YOU",
+"3.99",
+"1.47",
+"11.26",
+"4.49",
+"21.21",
+"0.48",
+"$21.69",
+"21.69",
+Total,21.69
+ | Copy | Copy | Done | Done
+shared receipt1.jpg content://media/external/images/media/1000000039 ['Complete']
+[007] one photo collage: Back | Home | Recents | Back | Photos into one collage | Strip location | Choose photos | Choose photos | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick up to 20 photos. They are laid out as one picture. | Tenzy-result.jpg | JPEG image · 1.1 MB · 3000 × 4000px | ↗  Open with | ⇪  Share | Image preview
+[008] one photo collage 2: Back | Home | Recents | Back | Photos into one collage | Strip location | Choose photos | Choose photos | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick up to 20 photos. They are laid out as one picture. | Tenzy-result.jpg | JPEG image · 1.1 MB · 3000 × 4000px | ↗  Open with | ⇪  Share | Image preview
+shared receipt1.jpg content://media/external/images/media/1000000039 ['Complete']
+[009] receipt to pdf: Back | Home | Recents | Back | Scan a document to a PDF under 1 MB | Make a PDF  ›  Shrink the PDF | Choose photos | Choose photos | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick or scan as many pages as you need. They all go into one PDF. | Tenzy-result.pdf | PDF document · 338.3 KB · 1 page | ↗  Open with | ⇪  Share | PDF page 1
+[010] receipt to pdf 2: Back | Home | Recents | Choose a PDF | Pick or scan as many pages as you need. They all go into one PDF. | Tenzy-result.pdf | PDF document · 338.3 KB · 1 page | ↗  Open with | ⇪  Share | PDF page 1 | ‹ Prev | ‹ Prev | Page 1 / 1 | Next › | Next › | 338 KB · PDF | Save or share | Save or share
+    ~ small 974x80 '' @(53, 65, 1027, 145)
+  share sheet: Back | Home | Recents | Sharing 1 file | Tenzy-result.pdf | No recommended people to share with | Quick Share | Tenzy | Print | Drive | Messages
+shared businesscard.jpg content://media/external/images/media/1000000020 ['Complete']
+[012] card to contact: Back | Turn a business card into a contact | Read text  ›  Make a contact | Choose photos | Choose photos | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick one, or up to 20 at once. Each one gets the same steps. | Tenzy-result.vcf | VCF text · 134 B | ↗  Open with | ⇪  Share | 1
+2
+3
+4
+5
+6
+7
+8
+9 | BEGIN:VCARD
+VERSION:3.0
+N:Raman;Priya;;;
+FN:Priya Raman
+ORG:Northwind Labs
+TITLE:Senior Product Designer
+TEL:(630) 555-0173
+END:VCARD
+ | 0 KB · VCF | Save or share | Back | Home | Recents
+    ~ sideways @(53, 1650, 763, 2134)
+    ~ small 974x91 '' @(53, 2246, 1027, 2337)
+[013] card to contact 2: Turn a business card into a contact | Read text  ›  Make a contact | Choose photos | Choose photos | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick one, or up to 20 at once. Each one gets the same steps. | Tenzy-result.vcf | VCF text · 134 B | ↗  Open with | ⇪  Share | 1
+2
+3
+4
+5
+6
+7
+8
+9 | BEGIN:VCARD
+VERSION:3.0
+N:Raman;Priya;;;
+FN:Priya Raman
+ORG:Northwind Labs
+TITLE:Senior Product Designer
+TEL:(630) 555-0173
+END:VCARD
+ | 0 KB · VCF | Save or share | Save or share | Done | Done | Back | Home | Recents
+    ~ sideways @(53, 1319, 763, 1803)
+[014] pdf summed: Back | Home | Recents | Back | Sum up a PDF in 5 sentences | Read the PDF's words  ›  Summarize | Choose a PDF | Choose a PDF | Pick one, or several at once. Each one gets the same steps. | RESIDENTIAL LEASE
+Landlord: Oak Street Properties LLC
+Tenant: Jordan Avery
+Rent: $1,850 per month, due on the 1st. Late fee: $75 after 5 days. This lease renews automatically for 12 months
+unless either party gives 60 days written notice. Any dispute goes to binding arbitration. Account number 4417 2210 9987 1123
+Email jordan.avery@example.com
+PETS AND PARKING
+One cat allowed. | Copy | Copy | How long | 1 sentence | 3 sentences | 5 sentences, selected | Layout | Paragraph, selected | Bullet points
+[015] pdf summed 2: Back | Home | Recents | Sum up a PDF in 5 sentences | Read the PDF's words  ›  Summarize | Choose a PDF | Choose a PDF | Pick one, or several at once. Each one gets the same steps. | RESIDENTIAL LEASE
+Landlord: Oak Street Properties LLC
+Tenant: Jordan Avery
+Rent: $1,850 per month, due on the 1st. Late fee: $75 after 5 days. This lease renews automatically for 12 months
+unless either party gives 60 days written notice. Any dispute goes to binding arbitration. Account number 4417 2210 9987 1123
+Email jordan.avery@example.com
+PETS AND PARKING
+One cat allowed. | Copy | Copy | How long | 1 sentence | 3 sentences | 5 sentences, selected | Layout | Paragraph, selected | Bullet points | Done | Done
+shared clip1.mp4 content://media/external/video/media/1000000023 ['Complete']
+[016] still: Back | Home | Recents | Back | Grab a still from a video | Grab a still | Choose a video | Choose a video | Long videos take a little while. You can use other apps meanwhile. | Save or share | Save or share | Done | Done
+[017] still 2: Back | Home | Recents | Back | Grab a still from a video | Grab a still | Choose a video | Choose a video | Long videos take a little while. You can use other apps meanwhile. | Save or share | Save or share | Done | Done
+shared clip2.mp4 content://media/external/video/media/1000000024 ['Complete']
+[018] shrink working: Back | Home | Recents | Back | Shrink a video for chat (under 16 MB) | Shrink video to size | Choose a video | Choose a video | Long videos take a little while. You can use other apps meanwhile. | Working… | Working · 0:04 | Done | Done
+[019] shrink done: Back | Home | Recents | Back | Shrink a video for chat (under 16 MB) | Shrink video to size | Choose a video | Choose a video | Long videos take a little while. You can use other apps meanwhile. | Your video is ready · 10.6 MB | Save or share | Save or share | Done | Done
+[020] shrink done 2: Back | Home | Recents | Back | Shrink a video for chat (under 16 MB) | Shrink video to size | Choose a video | Choose a video | Long videos take a little while. You can use other apps meanwhile. | Your video is ready · 10.6 MB | Save or share | Save or share | Done | Done
+
+#### many
+?? not listed ['receipt1.jpg', 'receipt2.jpg', 'receipt3.jpg', 'receipt4.jpg'] ['Files in Downloads', 'List view', 'Show roots', 'Downloads', 'Search', 'More options', 'budget.xlsx', '4.93 kB', '12:14\u202fPM', 'expenses.csv', '65 B', '12:14\u202fPM', 'form.pdf', '8.54 kB', '12:14\u202fPM', 'lease.pdf', '2.90 kB', '12:14\u202fPM', 'notes.txt', '104 B', '12:14\u202fPM', 'pictures.zip', '651 kB', '12:14\u202fPM', 'scanned.pdf', '82.82 kB', '12:14\u202fPM', 'Back', 'Home', 'Recents']
+[021] files missing: Files in Downloads | List view | Show roots | Downloads | Search | More options | budget.xlsx | 4.93 kB | 12:14 PM | expenses.csv | 65 B | 12:14 PM | form.pdf | 8.54 kB | 12:14 PM | lease.pdf | 2.90 kB | 12:14 PM | notes.txt | 104 B | 12:14 PM | pictures.zip | 651 kB | 12:14 PM | scanned.pdf | 82.82 kB | 12:14 PM | Back | Home | Recents
+[022] three pdfs shared: Back | Home | Recents | Back | File options | 2 files | Open | See each one here | Share or save them all | Send them on together | Each file | form.pdf | PDF document · 8.3 KB | lease.pdf | PDF document · 2.8 KB
+
+#### templates
+[023] templates: Back | Home | Recents | ‹ Back | Blank | Paste a tool | Start from a template | All | Photo | Text | Video | Sound | PDF | Read a receipt into your expenses | Read text  ›  Pull receipt fields | Run | More | Shrink a photo to under 2 MB | Shrink to size | Run | More | Make a photo safe to share | Strip location | Run | More | Turn a business card into a contact | Read text  ›  Make a contact | Run | More | Turn a poster into a calendar event | Read text  ›  Make a calendar event | Run | More | Turn a whiteboard into a task list | Read text  ›  Find tasks | Run | More | Hide faces and numbers in a photo | Hide faces and numbers | Run | More
+[024] expense run page: Back | Home | Recents | Back | Receipt into this month's expense sheet | Read text  ›  Receipt to one expense row  ›  Add to a running list | Choose photos | Choose photos | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick one, or up to 20 at once. Each one gets the same steps. | Done | Done
+  picker: photos | This app can only access the photos you select / Recent / Photo taken on Dec 23, 2026, 12:22:03 PM / Photo taken on Dec 23, 2026, 12:22:00 PM / Photo taken on Dec 23, 2026, 12:21:57 PM / Photo taken on Dec 23, 2026, 12:14:23 PM / Photo taken on Dec 23, 2026, 1
+  pressed Add (3)
+[025] three receipts run: Back | Home | Recents | Back | Receipt into this month's expense sheet | Read text  ›  Receipt to one expense row  ›  Add to a running list | Choose photos | Choose photos | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick one, or up to 20 at once. Each one gets the same steps. | 3 of 3 done | Photo 1 | 0 KB · CSV | Photo 2 | 0 KB · CSV | Photo 3 | 0 KB · CSV | Save or share all (3) | Save or share all (3) | Done | Done
+[026] three receipts run 2: Back | Home | Recents | Back | Receipt into this month's expense sheet | Read text  ›  Receipt to one expense row  ›  Add to a running list | Choose photos | Choose photos | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick one, or up to 20 at once. Each one gets the same steps. | 3 of 3 done | Photo 1 | 0 KB · CSV | Photo 2 | 0 KB · CSV | Photo 3 | 0 KB · CSV | Save or share all (3) | Save or share all (3) | Done | Done
+[027] counts now: Back | Home | Recents | My stuff | Your helpers, autoruns, results and sheets, all in one place. | 0 | helpers | 0 | autoruns on | 8 | results kept | 1 | sheet | Build a helper | Start from one of ours or say what you need | Set an autorun | Jobs Tenzy does for you each day, or a nudge at a time | Recently deleted | Build your own reminder | Say what and when — it reminds you, and can open the tool you need. | e.g. remind me to call Mum every Sunday at 6pm | Set reminder | Set reminder | Home | Home | My stuff | My stuff | Settings | Settings
+[028] my sheets: Back | Home | Recents | Back | My sheets | Each sheet opens in Excel or Google Sheets. They stay on this phone until you send one. | Expenses 2026-12 | 3 entries · changed today | Send | CSV | Rename | Undo last | Delete | Back | Back | Home | Home | My stuff | My stuff | Settings | Settings
+[029] my sheets 2: Back | Home | Recents | Back | My sheets | Each sheet opens in Excel or Google Sheets. They stay on this phone until you send one. | Expenses 2026-12 | 3 entries · changed today | Send | CSV | Rename | Undo last | Delete | Back | Back | Home | Home | My stuff | My stuff | Settings | Settings
+  share sheet: Back | Home | Recents | Sharing 1 file | Expenses 2026-12.xlsx | No recommended people to share with | Quick Share | Tenzy | Drive | Messages | Bluetooth
+[031] results kept: Back | Home | Recents | Back | Recent results | The last 20 things your tools made. They stay on this phone until you clear them. | Receipt into this month's expense sheet | 0 minutes ago · 3 files · 0 KB | Save or share | Remove | Shrink a video for chat (under 16 MB) | 2 minutes ago · MP4 · 10.6 MB | Save or share | Remove | Grab a still from a video | 3 minutes ago · JPG · 161 KB | Save or share | Remove | Home | Home | My stuff | My stuff | Settings | Settings
+
+#### types
+[032] from Files budget.xlsx: Back | File options | budget.xlsx · Excel spreadsheet · 4.8 KB | Open | Read it here | Open with another app | Send it to an app made for it | Share or save | Send it on, or keep a copy | Back | Home | Recents
+[033] from Files lower budget.xlsx: Back | File options | budget.xlsx · Excel spreadsheet · 4.8 KB | Open | Read it here | Open with another app | Send it to an app made for it | Share or save | Send it on, or keep a copy | Back | Home | Recents
+[034] opened budget.xlsx: Back | File Viewer | File Viewer | Open almost any file right on your phone — PDFs, Office and iWork docs, images, archives, databases, APKs, code, even files with no extension. Nothing is uploaded, and Tenzy shows up in other apps' “Open with” list. | Open a file | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | budget.xlsx | Excel spreadsheet · 4.8 KB | ↗  Open with | ⇪  Share | (no readable text found in this document — try “Open with” an office app) | Reading the document's text on-device. Tap “Open with” to open it in an office app with full formatting. | Back | Home | Recents
+[035] from Files expenses.csv: Back | Home | Recents | Back | What to do with this | Pick one. It runs right away, and the result is ready to share on. | Date,Shop,Amount
+2026-12-01,Shell,42.10
+2026-12-03,Costco,188.44
+ | Open | Read it here | Sum up long text in 3 sentences | Summarize | Run | Pull out links, emails and phone numbers | Find links, emails, phones | Run | Tidy up pasted text | Tidy text | Run | Turn text or a link into a QR code | Make a QR code | Run | Share my contact as a QR code | Contact as a QR code | Run | Read it aloud, listen later | Run
+    ~ small 152x97 '' @(843, 2240, 995, 2337)
+[036] from Files lower expenses.csv: Back | Home | Recents | Sum up long text in 3 sentences | Summarize | Run | Pull out links, emails and phone numbers | Find links, emails, phones | Run | Tidy up pasted text | Tidy text | Run | Turn text or a link into a QR code | Make a QR code | Run | Share my contact as a QR code | Contact as a QR code | Run | Read it aloud, listen later | Read it aloud | Run | Send where I am | Tidy text | Run | Tidy and rewrite a message more clearly | Tidy text  ›  Rewrite it | Run | Turn an email signature into a contact | Tidy text  ›  Make a contact | Run | Open with another app | Open with another app
+[037] opened expenses.csv: Back | Home | Recents | Back | File Viewer | File Viewer | Open almost any file right on your phone — PDFs, Office and iWork docs, images, archives, databases, APKs, code, even files with no extension. Nothing is uploaded, and Tenzy shows up in other apps' “Open with” list. | Open a file | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | expenses.csv | CSV table · 65 B | ↗  Open with | ⇪  Share | Date | Shop | Amount | 2026-12-01 | Shell | 42.10 | 2026-12-03 | Costco | 188.44 | 3 rows · scroll sideways for more columns.
+    ~ sideways @(53, 1712, 1027, 1964)
+[038] from Files notes.txt: Back | What to do with this | Pick one. It runs right away, and the result is ready to share on. | Team meeting Monday. Priya will send the slides by Friday. We decided to move the launch to January 15.
+ | Open | Read it here | Sum up long text in 3 sentences | Summarize | Run | Pull out links, emails and phone numbers | Find links, emails, phones | Run | Tidy up pasted text | Tidy text | Run | Turn text or a link into a QR code | Make a QR code | Run | Share my contact as a QR code | Contact as a QR code | Run | Read it aloud, listen later | Run | Back | Home | Recents
+    ~ small 152x97 '' @(843, 2240, 995, 2337)
+[039] from Files lower notes.txt: Sum up long text in 3 sentences | Summarize | Run | Pull out links, emails and phone numbers | Find links, emails, phones | Run | Tidy up pasted text | Tidy text | Run | Turn text or a link into a QR code | Make a QR code | Run | Share my contact as a QR code | Contact as a QR code | Run | Read it aloud, listen later | Read it aloud | Run | Send where I am | Tidy text | Run | Tidy and rewrite a message more clearly | Tidy text  ›  Rewrite it | Run | Turn an email signature into a contact | Tidy text  ›  Make a contact | Run | Open with another app | Open with another app | Back | Home | Recents
+[040] opened notes.txt: Back | File Viewer | File Viewer | Open almost any file right on your phone — PDFs, Office and iWork docs, images, archives, databases, APKs, code, even files with no extension. Nothing is uploaded, and Tenzy shows up in other apps' “Open with” list. | Open a file | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | notes.txt | TXT text · 104 B | ↗  Open with | ⇪  Share | 1
+2 | Team meeting Monday. Priya will send the slides by Friday. We decided to move the launch to January 15.
+ | Back | Home | Recents
+    ~ sideways @(53, 1712, 1027, 1860)
+[041] from Files pictures.zip: Back | Home | Recents | Back | File options | pictures.zip · ZIP archive · 635.5 KB | Open | See what's inside | Open with another app | Send it to an app made for it | Share or save | Send it on, or keep a copy
+[042] from Files lower pictures.zip: Back | Home | Recents | Back | File options | pictures.zip · ZIP archive · 635.5 KB | Open | See what's inside | Open with another app | Send it to an app made for it | Share or save | Send it on, or keep a copy
+[043] opened pictures.zip: Back | Home | Recents | Back | File Viewer | File Viewer | Open almost any file right on your phone — PDFs, Office and iWork docs, images, archives, databases, APKs, code, even files with no extension. Nothing is uploaded, and Tenzy shows up in other apps' “Open with” list. | Open a file | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | pictures.zip | ZIP archive · 635.5 KB · 3 items | ↗  Open with | ⇪  Share | 3 files | Select | Tap a file to open it and see everything for it. Tap Select to save or share several at once. | cat.jpg | cat.jpg | 261.5 KB | coffee.jpg | coffee.jpg | 374.1 KB | notes.txt | 104 B
+[044] from Files form.pdf: Back | What to do with this PDF | Pick one. It runs right away, and the result is ready to share on. | Open | Read it here | Shrink a PDF under 5 MB and email it | Shrink the PDF | Run | Join PDFs into one | Keep some pages | Run | Sum up a PDF in 5 sentences | Read the PDF's words  ›  Summarize | Run | Translate a PDF into English | Read the PDF's words  ›  Translate | Run | Listen to a PDF read aloud | Read the PDF's words  ›  Read it aloud | Run | Open with another app | Open with another app | Back | Home | Recents
+[045] from Files lower form.pdf: Back | What to do with this PDF | Pick one. It runs right away, and the result is ready to share on. | Open | Read it here | Shrink a PDF under 5 MB and email it | Shrink the PDF | Run | Join PDFs into one | Keep some pages | Run | Sum up a PDF in 5 sentences | Read the PDF's words  ›  Summarize | Run | Translate a PDF into English | Read the PDF's words  ›  Translate | Run | Listen to a PDF read aloud | Read the PDF's words  ›  Read it aloud | Run | Open with another app | Open with another app | Back | Home | Recents
+[046] opened form.pdf: Back | File Viewer | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | form.pdf | PDF document · 8.3 KB · 1 page | ↗  Open with | ⇪  Share | PDF page 1 | ‹ Prev | ‹ Prev | Page 1 / 1 | Next › | Next › | Back | Home | Recents
+    ~ small 974x57 '' @(53, 202, 1027, 259)
+exit 0
