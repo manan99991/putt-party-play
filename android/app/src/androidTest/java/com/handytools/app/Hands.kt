@@ -23,6 +23,7 @@ class Hands : AutoCloseable {
     val ctx get() = inst.targetContext
     val ui: UiDevice = UiDevice.getInstance(inst)
     @Volatile var offer: List<File> = emptyList()
+    /** Lets Android's own page for Tenzy really open. */ @Volatile var realSettings = false
     val got = java.util.Collections.synchronizedList(ArrayList<File>())
     val words = java.util.Collections.synchronizedList(ArrayList<String>())
     val room = File(inst.targetContext.filesDir, "hands").also { it.deleteRecursively(); it.mkdirs() }
@@ -31,7 +32,7 @@ class Hands : AutoCloseable {
     private val watch = object : Instrumentation.ActivityMonitor() {
         override fun onStartActivity(i: Intent): Instrumentation.ActivityResult? {
             val a = i.action.orEmpty()
-            if (i.component?.packageName == ctx.packageName || a.contains("REQUEST_PERMISSIONS") || a.contains("INTENT_SENDER")) return null
+            if (i.component?.packageName == ctx.packageName || a.contains("REQUEST_PERMISSIONS") || a.contains("INTENT_SENDER") || (realSettings && a == android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)) return null
             val none = Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null)
             if (a.contains("PICK_IMAGES") || a == Intent.ACTION_OPEN_DOCUMENT || a == Intent.ACTION_GET_CONTENT || a == Intent.ACTION_PICK) {
                 val u = offer.map(::uri); if (u.isEmpty()) return none
