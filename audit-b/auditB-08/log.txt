@@ -1,0 +1,40 @@
+
+#### conv
+  picker: Files | Audio / Videos / Large files / This week / Recent files / List view / Show roots / Recent / Search / More options / Preview the file clip2.mp4 / clip2.mp4 / 6.19 MB / 10:55 AM / Preview the file clip1.mp4 / clip1.mp4 / 1.29 MB / 10:54 AM
+  ?? no 'Search' on screen
+  ?? not in Files: noisy.wav | Back / Home / Recents / Audio / Videos / Large files / This week / Files / List view / Back / meeting / Clear query / Preview the file meeting (joined).m4a / meeting (joined).m4a / 648 kB / 12:12 PM /
+  after picking: Back / Home / Recents / Audio / Videos / Large files / This week / Files / List view / Back / meeting / Clear query / Preview the file meeting (joined).m4a / meeting (joined).m4a / 648 kB / 12:12 PM /
+[001] convert in: Back | Home | Recents | Audio | Videos | Large files | This week | Files | List view | Back | meeting | Clear query | Preview the file meeting (joined).m4a | meeting (joined).m4a | 648 kB | 12:12 PM | Preview the file meeting.mp3 | meeting.mp3 | 422 kB | 10:54 AM
+  ?? no 'Convert all to M4A' on screen
+[002] convert done: Back | Home | Recents | Files | List view | Back | meeting | Clear query | Preview the file meeting (joined).m4a | meeting (joined).m4a | 648 kB | 12:12 PM | Preview the file meeting.mp3 | meeting.mp3 | 422 kB | 10:54 AM
+[003] convert done lower: Back | Home | Recents | Files | List view | Back | meeting | Clear query | Preview the file meeting (joined).m4a | meeting (joined).m4a | 648 kB | 12:12 PM | Preview the file meeting.mp3 | meeting.mp3 | 422 kB | 10:54 AM
+  ?? no 'Save' on screen
+[004] convert saved: Back | Home | Recents | Files | List view | Back | meeting | Clear query | Preview the file meeting (joined).m4a | meeting (joined).m4a | 648 kB | 12:12 PM | Preview the file meeting.mp3 | meeting.mp3 | 422 kB | 10:54 AM
+[005] convert after back: Back | Home | Recents | Audio | Videos | Large files | This week | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+
+#### photo
+[006] language list: Back | Home | Recents | Afrikaans | Albanian | Arabic | Bangla | Belarusian | Bulgarian | Catalan | Chinese
+    ~ small 344x95 '' @(53, 1440, 397, 1535)
+  ?? no 'Italian' on screen
+[007] from italian: Afrikaans | Albanian | Arabic | Bangla | Belarusian | Bulgarian | Catalan | Chinese | Back | Home | Recents
+    ~ small 344x95 '' @(53, 1440, 397, 1535)
+  picker: photos | This app can only access the photos you select / Recent / Photo taken on Dec 23, 2026, 12:22:53 PM / Photo taken on Dec 23, 2026, 12:05:26 PM / Photo taken on Dec 23, 2026, 11:52:50 AM / Photo taken on Dec 23, 2026, 11:51:58 AM / Photo taken on Dec 23, 2026, 1
+[008] photo translated: Back | Translate | Translate | Translate typed text, text in a photo, or a live back-and-forth conversation between two languages — on your phone. | Text | Camera, selected | Conversation | From | English | Swap languages | To | Spanish | Photo with translation | Back | Home | Recents
+[009] photo translated lower: Back | Translate | Photo with translation | Take photo | Take photo | Library | Library | TRANSLATED LINES | Trattoria Da Marco | Trattoria da Marco | ANTIPASTI | Antipasti | Bruschetta al pomodoro €7,50 Prosciutto e melone € 11,00 PRIMI | Bruschetta al Pomodoro € 7,50 Prosciutto e Melone € 11,00 Primi | Spaghetti alle vongole € 15,50 Lasagne alla bolognese € 13,00 Risotto ai funghi € 14,00 | Back | Home | Recents
+
+#### park
+[010] spot saved: Back | Home | Recents | Back | Where I Parked | Where I Parked | Drop a pin where you parked, then get the distance and a compass arrow back to your car later. Saved on your phone. | Park, then tap below to save this spot. Add a note if the lot has levels or rows. | Note (optional) — e.g. Level 3, Blue | Save this spot | Save this spot
+[011] home with spot: Back | Home | Recents | Tenzy | The Everything App | What do you need? | Speak | Camera | Fix a problem, find a photo, explain a bill, remind me… | Start with what you have | Photo | Photo | Video | Video | PDF | PDF | Audio | Audio | File | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | Most loved | All helpers | Add effects to a video | Add effects to a video | Funny faces, music | Whistle to find your phone | Whistle to find your phone | Even on silent | Free up space | Free up space | Duplicates, big videos | Try something new | Sleep sounds | Rain, waves or fan noise to fall asleep to | Try it | Home | Home | My stuff | My stuff | Settings | Settings
+[012] gps with spot: Back | GPS Dashboard | GPS Dashboard | A live read-out of your speed, heading, altitude and GPS fix quality for a drive, ride or hike — straight from the phone's GNSS, nothing uploaded. | Find my car | Drop a pin where you parked, then get walking directions back to it. | Leaving the car? Save the spot and Tenzy walks you back to it later. | Park here — remember this spot | Park here — remember this spot | ⏱ Parking meter | Paid parking? Tell Tenzy when it runs out and get a heads-up in time to walk back. | 30 min | 1 hour | 2 hours | 4 hours | Or runs out at… | Remind me | 5 min before | 10 min before, selected | 15 min before | Back | Home | Recents
+
+#### merge
+[013] merged: Merge these contacts? | Every number and email is kept on one contact, joined together on your phone. Nothing is deleted. | Cancel | Merge | Back | Home | Recents
+[014] merged 2: Back | Contacts | Kind of contact | Work | 0 | Home | 0 | Social media | 0 | Remind me the day before birthdays | Remind me the day before birthdays | Uses the birthdays saved in your contacts. You get a nudge the day before, with their number so you can call or text. | None of your contacts has a birthday saved yet. Add one in a contact and it's picked up here. | Clean up | 3 contacts · 0 duplicates | No duplicates found. | Empty — nothing saved | 1 › | ⇄ | Move contacts between accounts | Google, your phone, work: copy or move in three taps. | › | Back up | Back up every week | Back up every week | Keeps a dated copy on your phone each week and tells you if anyone has disappeared since the last copy — one tap brings them back. | Last copy: never | Back | Home | Recents
+    ~ small 310x63 '' @(53, 202, 363, 265)
+    ~ small 311x63 '' @(384, 202, 695, 265)
+    ~ small 311x63 '' @(716, 202, 1027, 265)
+
+#### unsaved
+[015] back while recording: Tenzy | The Everything App | What do you need? | Speak | Camera | Fix a problem, find a photo, explain a bill, remind me… | Start with what you have | Photo | Photo | Video | Video | PDF | PDF | Audio | Audio | File | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | Most loved | All helpers | Add effects to a video | Add effects to a video | Funny faces, music | Whistle to find your phone | Whistle to find your phone | Even on silent | Free up space | Free up space | Duplicates, big videos | Try something new | Sleep sounds | Rain, waves or fan noise to fall asleep to | Try it | Home | Home | My stuff | My stuff | Settings | Settings | Back | Home | Recents
+[016] recording after back: Back | Home | Recents | Back | Voice | Voice | Record speech and get an instant transcript you can tidy and share, or trim an audio clip down — all on your phone, no account. | 0:00 | Tap Record and start talking — the transcript appears as you speak. | Record | Record | Import | Import | SAVED NOTES | No notes yet. | Transcription runs on the phone. Nothing is uploaded.
+exit 0
