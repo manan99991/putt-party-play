@@ -15,6 +15,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
+      # 23 Dec: a build stopped with "No space left on device". Only looks: what is on the disk isn't this job's to delete.
+      - name: Room on the disk
+        run: |
+          df -h /System/Volumes/Data | tail -1 | awk '{print "PROOF disk: " $4 " free of " $2}'
+          for d in ~/Library/Developer/CoreSimulator/Devices ~/Library/Developer/CoreSimulator/Caches ~/Library/Developer/Xcode/DerivedData "$RUNNER_WORKSPACE" "$RUNNER_TEMP" ~/Library/Caches /private/tmp "$TMPDIR"; do
+            perl -e 'alarm 60; exec @ARGV' du -sh "$d" 2>/dev/null | tail -1 | awk -v n="$(basename "$d")" '{print "PROOF disk: " $1 " " n}'
+          done || true
       - name: Room to work?
         run: |
           free=$(memory_pressure | tail -1 | grep -oE '[0-9]+' | tail -1); echo "PROOF mac: $free% memory free, up $(uptime)"; sysctl vm.swapusage
