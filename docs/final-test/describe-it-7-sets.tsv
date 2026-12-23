@@ -1,0 +1,281 @@
+set	sentence	new when run	verdict then (Android)	what Android built then	right answer	Android planner about 22:10 UTC
+1	get this video under 8 MB for discord and mute it	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_MUTE+VIDEO_SHRINK  “Remove the sound + Shrink video to size”
+1	mute this video and get it under 8 MB for discord	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_MUTE+VIDEO_SHRINK  “Remove the sound + Shrink video to size”
+1	keep the sound but drop the picture from my clip	yes	wrong, said nothing	VIDEO_STILL	VIDEO_AUDIO	VIDEO_AUDIO  “Keep only the sound”
+1	turn the sound of my clip into an mp3 and text it to my sister	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_AUDIO|message  “Keep only the sound, then message it”  MISSING [an MP3 file (you get an M4A, which plays almost everywhere)]
+1	read this letter out loud to me in english, it's in german	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+TRANSLATE+READ_ALOUD  “Read a foreign letter out loud in English”
+1	write down what's in this voice memo and translate it to polish	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	SPEECH_TEXT+TRANSLATE  “Write out what is said + Translate”
+1	translate my voice memo to polish and give me a pdf	yes	wrong, said nothing	PDF_TEXT+TRANSLATE	SPEECH_TEXT+TRANSLATE(to Polish)+TEXT_PDF	SPEECH_TEXT+TRANSLATE+TEXT_PDF  “Write out what is said + 2 more”
+1	sign this pdf, then email it to the landlord	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@pdfsign  “”
+1	black out the account numbers on my bank statement and email it	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	HIDE_SENSITIVE+SHRINK|mail  “Hide faces and numbers + Shrink to size, then email it”
+1	take the pictures out of this pdf	yes	wrong, said nothing	PHOTO_PDF	@pdfconvert, or say pulling pictures out isn't possible	@pdfconvert  “”
+1	turn my pdf pages into photos	yes	wrong, said nothing	PHOTO_PDF	@pdfconvert	@pdfconvert  “”
+1	turn these photos back into a pdf and lock it	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PHOTO_PDF+PDF_LOCK combine  “Make a PDF + Lock with a password”
+1	make a pdf I can edit into a word file	yes	wrong, said nothing	TEXT_PDF	PDF_TEXT, and say a Word file isn't possible	PDF_TEXT  “Read the PDF's words”  MISSING [a Word file]
+1	fix the crooked scan and make the words searchable	yes	refused, or a part left out and named, though Tenzy can	nothing	@pdf searchable or @scan	@docs  “”  MISSING [“make the words searchable”, “fix the crooked scan”]
+1	print my photo	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [printing]
+1	crop my photo square and put a white border around it	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	RESIZE_PHOTO  “Exact pixel size”  MISSING [“put a white border around it”]
+1	straighten my photo and brighten it	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	ENHANCE  “Enhance”  MISSING [“straighten my photo”]
+1	make my photo darker, not brighter	yes	wrong but flagged	ENHANCE	a light setting that darkens, or say it isn't possible; never ENHANCE	NONE  “”  MISSING [making it darker]
+1	rotate my video, it's sideways	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_ROTATE  “Turn it”
+1	rotate every page of my pdf except the first	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@pdfpages  “”
+1	make a gif from the first 3 seconds of my video	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_TRIM+VIDEO_GIF  “Keep the start or the end + Make a GIF”
+1	stop my gif from looping	yes	wrong, said nothing	STRIP_LOCATION	say it isn't possible	NONE  “”  MISSING [stopping a GIF from looping]
+1	join my three voice memos and cut the silences	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@audioedit  “”  MISSING [“join my three voice memos”]
+1	cut out the silences and then join my voice memos	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@audioedit  “”  MISSING [“join my voice memos”]
+1	make my voice sound like a robot but keep the background music	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VOICE_CHANGE  “Make a voice sound like a robot”
+1	delete my old photos	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@cleanup  “”
+1	back up my contacts	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@contacts  “”
+1	make a ringtone from this song starting at 0:45	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@ringtone  “”
+1	put my logo on every page of this contract	yes	wrong, said nothing	READ_TEXT+BUSINESS_CARD	a watermark or stamp on a PDF, or say it isn't possible	NONE  “”  MISSING [“put my logo on every page of this contract”]
+1	hide the kids' faces and put the picture on instagram	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	HIDE_SENSITIVE+STRIP_LOCATION  “Hide faces + Strip location”
+1	don't hide the faces, only take out where it was taken	yes	wrong but flagged	CLEAN_TEXT, message	STRIP_LOCATION only	STRIP_LOCATION  “Make a photo safe to share”
+1	convert my iphone photo so my windows pc can open it	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	CONVERT  “Convert format”
+1	turn this spreadsheet into a chart	yes	wrong, said nothing	MAKE_TABLE	say a chart isn't possible	NONE  “”  MISSING [a chart]
+1	put this list in alphabetical order without duplicates	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“put this list in alphabetical order without duplicates”]
+1	make this message sound polite and send it on whatsapp	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	REWRITE|message  “Rewrite it, then message it”
+1	summarize this contract and tell me the end date	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+SUMMARIZE  “Read text + Summarize”  MISSING [“tell me the end date”]
+1	haz un pdf con estas fotos y mándalo por correo	yes	wrong but flagged	PULL_DETAILS, mail	PHOTO_PDF (all in one), ending in mail	PHOTO_PDF|mail combine  “Turn a photo into a PDF, then email it”
+1	Schneide die ersten 10 Sekunden vom Video weg und mach es kleiner	yes	wrong, said nothing	VIDEO_SHRINK	VIDEO_SHRINK plus the first 10 s taken off, or that part named as not possible	VIDEO_SHRINK  “Shrink video to size”  MISSING [taking the start or the end off a video]
+1	transforme cette note vocale en texte et envoie-la par message	yes	wrong, said nothing	SPEECH_TEXT	SPEECH_TEXT, ending in a message	SPEECH_TEXT|message  “Write out what is said, then message it”
+1	rimuovi lo sfondo dalla foto e salvala in png	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	CUTOUT+CONVERT  “Cut out subject + Convert format”
+2	save the photos inside this pdf as separate pictures	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@pdfconvert  “”
+2	make one long picture out of these screenshots	yes	refused, or a part left out and named, though Tenzy can	nothing	@join screenshots	@stitch  “”
+2	split my pdf into single pages	yes	wrong but flagged	PDF_PAGES (join)	a split tool, or nothing; never join	@docs  “”
+2	take pages 3 to 7 out of my report and email just those	yes	wrong but flagged	SHRINK, mail	keep pages 3-7 (or @pdfpages), then mail	@pdfpages  “”  MISSING [“email just those”]
+2	email me pages 3 to 7 of my report	yes	wrong, said nothing	SHRINK, mail	keep pages 3-7 (or @pdfpages), then mail	@pdfpages  “”
+2	make my recording louder and remove the hiss	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@audioclean  “”
+2	make my recording quieter	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“make my recording quieter”]
+2	turn my recipe photo into text I can copy	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT  “Copy the words from a photo”
+2	make a contact from this email signature	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	BUSINESS_CARD  “Make a contact”
+2	make a qr code for my wifi	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	WIFI_QR  “Wi-Fi join code”
+2	read this qr code and tell me if it's safe	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_CODE+SCAM_CHECK  “Check if a QR code is safe”
+2	turn my chat screenshots into a pdf	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PHOTO_PDF  “Turn a photo into a PDF”
+2	make a birthday card from my photo with the words happy birthday nana	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“make a birthday card from my photo with the words happy birthday nana”]
+2	write happy birthday nana on my photo	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“write happy birthday nana on my photo”]
+2	take the writing off my photo	yes	wrong, said nothing	READ_TEXT	retouch, or say it isn't possible	NONE  “”  MISSING [taking the writing off a photo]
+2	make this photo a sticker, then shrink it	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	SHRINK+STICKER  “Shrink to size + Make a sticker”
+2	shrink this photo, then make it a sticker	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	SHRINK+STICKER  “Shrink to size + Make a sticker”
+2	don't shrink it, just turn the photo into a png	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	CONVERT  “Convert format”
+2	make my video slower and take out the sound	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_SPEED+VIDEO_MUTE  “Slow it down + Remove the sound”
+2	take out the sound and make my video slower	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_SPEED+VIDEO_MUTE  “Slow it down + Remove the sound”
+2	make a video from my photos with music	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@animate  “”
+2	pull the text out of my video	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“pull the text out of my video”]
+2	add up the totals on these receipts	yes	wrong, said nothing	READ_TEXT+PULL_RECEIPT	the receipts listed AND a sum, or say adding up isn't possible	READ_TEXT+PULL_RECEIPT  “List what's on a receipt”  MISSING [adding them up]
+2	split this dinner receipt between four people	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@billsplit  “”
+2	tell me when this milk expires	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”
+2	make my cv fit on one page	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”
+2	fill in this form and sign it	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@pdfform  “”  MISSING [“sign it”]
+2	add my signature to this photo	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	STAMP  “Sign and stamp”
+2	turn this word document into a pdf	yes	wrong, said nothing	TEXT_PDF	read the .docx, or say a Word file can't be read	TEXT_PDF  “Text to PDF”  MISSING [reading a Word file]
+2	make this pdf black and white so it prints cheaper	yes	wrong, said nothing	PDF_TEXT+PRICE_COMPARE	a black and white PDF, or say it isn't possible	NONE  “”  MISSING [making a PDF black and white]
+2	put page numbers on my pdf and shrink it	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PDF_SHRINK  “Shrink the PDF”  MISSING [adding page numbers, “put my pdf”]
+2	compare these two contracts	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”
+2	write a caption for my photo	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“write a caption for my photo”]
+2	fix the spelling in this email and make it shorter	yes	wrong, said nothing	SUMMARIZE	fix and shorten; no part lost	SUMMARIZE  “Sum up long text in 3 sentences”  MISSING [correcting the spelling]
+2	translate this text to french and read it aloud	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	TRANSLATE+READ_ALOUD  “Translate + Read it aloud”
+2	read it aloud in french, this english text	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	TRANSLATE+READ_ALOUD  “Translate + Read it aloud”
+2	convierte este audio en texto y tradúcelo al inglés	yes	wrong, said nothing	TRANSLATE	SPEECH_TEXT+TRANSLATE(to English)	SPEECH_TEXT+TRANSLATE  “Write out what is said + Translate”
+2	mach aus diesen Fotos ein GIF	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	STRIP_LOCATION  “Turn photos into a GIF”
+2	supprime le lieu de ma photo et mets-la en noir et blanc	yes	wrong, said nothing	ART_FILTER	STRIP_LOCATION+ART_FILTER(black and white)	ART_FILTER+STRIP_LOCATION  “Black and white photo + Strip location”
+2	junte estes pdfs e coloque uma senha	yes	wrong, said nothing	PDF_LOCK	join, then PDF_LOCK	PDF_PAGES+PDF_LOCK combine  “Join PDFs + Lock with a password”
+3	remove my address from this pdf before I send it	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@pdfredact  “”
+3	take the metadata off my photos	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	STRIP_LOCATION  “Make a photo safe to share”
+3	keep the location but hide the licence plate	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	HIDE_SENSITIVE  “Hide faces and writing in a photo”
+3	hide everything except the total on this receipt	yes	wrong, said nothing	READ_TEXT+PULL_RECEIPT	say it isn't possible	NONE  “”  MISSING [hiding all but one part]
+3	make a copy of this pdf without the last page	yes	wrong, said nothing	"PDF_PAGES named ""Join PDFs into one"""	drop the last page, named for that (or @pdfpages)	@pdfpages  “”
+3	put the two sides of my driving licence on one page	yes	refused, or a part left out and named, though Tenzy can	nothing	both sides of an ID on one page	WATERMARK combine  “Put both sides of an ID on one page”
+3	crop the black bars off my video	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“crop the black bars off my video”]
+3	stabilise my shaky video	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“stabilise my shaky video”]
+3	turn my live photo into a video	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@animate  “”
+3	turn my video into a flipbook	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“turn my video into a flipbook”]
+3	save every second of my video as a photo	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“save every second of my video as a photo”]
+3	make my video play backwards	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_LOOP  “Boomerang GIF”  MISSING [the whole video backwards (you get a short GIF of the start)]
+3	reverse the order of the pages in my pdf	yes	wrong, said nothing	"PDF_PAGES named ""Join PDFs into one"""	pages in reverse, named for that (or @pdfpages)	@pdfpages  “”
+3	make the voices clearer in my recording and send it on whatsapp	yes	wrong, said nothing	SPEECH_TEXT, message	@clean up a recording	@audioclean  “”
+3	put subtitles on my video in spanish	yes	wrong, said nothing	VIDEO_CAPTIONS	captions in Spanish, or say Spanish isn't possible	VIDEO_CAPTIONS  “Add captions”  MISSING [“in spanish”]
+3	write down what is said in my video	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_AUDIO+SPEECH_TEXT  “Write out what was said in a video”
+3	make my long recording into a short summary	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	SPEECH_TEXT+SUMMARIZE  “Write out what is said + Summarize”
+3	make a list of who has to do what from this meeting recording	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	SPEECH_TEXT+ACTION_ITEMS  “Turn a meeting recording into tasks”
+3	turn this whiteboard photo into a to do list	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+ACTION_ITEMS  “Turn a whiteboard into a task list”
+3	put this concert flyer in my calendar	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+CALENDAR_EVENT  “Turn a poster into a calendar event”
+3	add this appointment letter to my calendar and remind me the day before	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+CALENDAR_EVENT  “Turn a poster into a calendar event”
+3	turn this business card into a contact and text them hi	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+BUSINESS_CARD|message  “Turn a business card into a contact, then message it”
+3	shrink these videos and zip them	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_SHRINK  “Shrink video to size”  MISSING [“zip them”]
+3	zip these videos then put a password on the zip	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [a zip's password, the rest is a job for one tool: ask for it by itself]
+3	unlock this zip	yes	wrong but flagged	PHOTO_PDF	say it isn't possible	NONE  “”  MISSING [a zip's password]
+3	make my photo look like a painting and print it on a mug	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	ART_FILTER  “Photo as an oil painting”  MISSING [printing, “print it on a mug”]
+3	make my photo 600 by 600 pixels and under 240 KB	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	RESIZE_PHOTO+SHRINK  “Exact pixel size + Shrink to size”
+3	make my photo under 240 KB and 600 by 600	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	RESIZE_PHOTO+SHRINK  “Exact pixel size + Shrink to size”
+3	is this email a scam	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	SCAM_CHECK  “Check if a message is a scam”
+3	clean the tracking bits off this link and make a qr code	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	CLEAN_LINKS+MAKE_QR  “Clean tracking from links + Make a QR code”
+3	tell me what plant this is and how to water it	yes	wrong, said nothing	IDENTIFY	IDENTIFY, and say watering advice isn't possible	IDENTIFY  “Find out what this is”  MISSING [“how to water it”]
+3	how much did I spend at costco this month	yes	wrong but flagged	VIDEO_SPEED	@ask your stuff or the expense sheet	@ask  “”
+3	make this song slower without changing the pitch	yes	refused, or a part left out and named, though Tenzy can	nothing	@join or speed up	@audiomix  “”
+3	turn this english pdf into a spanish audio	yes	wrong, said nothing	PHOTO_PDF	PDF_TEXT+TRANSLATE(to Spanish)+READ_ALOUD	PDF_TEXT+TRANSLATE+READ_ALOUD  “Read the PDF's words + 2 more”
+3	saca el texto de esta foto y léelo en voz alta	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+READ_ALOUD  “Hear the words in a photo”
+3	borra la ubicación y pon una marca de agua	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	WATERMARK+STRIP_LOCATION  “Watermark a copy of my ID”
+3	Entferne den Hintergrund und speichere es unter 100 KB	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	CUTOUT+SHRINK  “Cut out subject + Shrink to size”
+3	mets ces deux pdf ensemble et envoie-les par mail	yes	wrong, said nothing	PDF_SHRINK, mail	join, ending in mail	PDF_PAGES|mail combine  “Join PDFs into one, then email it”
+3	riduci il video e togli l'audio	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_MUTE+VIDEO_SHRINK  “Remove the sound + Shrink video to size”
+3	この写真を白黒にして小さくして	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	ART_FILTER+SHRINK  “Black and white photo + Shrink to size”
+4	get the audio out of this lecture video and write it out	yes	refused, or a part left out and named, though Tenzy can	nothing	VIDEO_AUDIO+SPEECH_TEXT	VIDEO_AUDIO+SPEECH_TEXT  “Write out what was said in a video”
+4	make my selfie look less tired	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“make my selfie look less tired”]
+4	cut the first minute off this podcast episode	yes	refused, or a part left out and named, though Tenzy can	nothing	@trim a recording	@audioedit  “”
+4	turn my voice into a chipmunk and send it to my brother	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VOICE_CHANGE  “Make a recording sound like a chipmunk”
+4	put these four photos in a grid	yes	refused, or a part left out and named, though Tenzy can	nothing	collage	STRIP_LOCATION  “Photos into one collage”
+4	make my wedding video fit on instagram stories	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	POST_TO  “Get it ready to post”
+4	this pdf is too big for the school website, make it 1 MB	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PDF_SHRINK  “Shrink the PDF”
+4	rotate this photo and save it as a pdf	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PHOTO_PDF  “Turn a photo into a PDF”  MISSING [“rotate this photo”]
+4	translate this menu for me	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+TRANSLATE  “Translate a sign or menu into English”
+4	what does this sign say in english	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+TRANSLATE  “Translate a sign or menu into English”
+4	find the phone number in this screenshot	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+PULL_DETAILS  “Read text + Find links, emails, phones”
+4	make this screenshot into an excel table	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+MAKE_TABLE  “Turn a photo of a table into a spreadsheet”
+4	swap the background of my photo for plain white	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@media  “”
+4	turn my dog photo into a whatsapp sticker	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	STICKER  “Turn a photo into a sticker”
+4	shorten this text to one sentence	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	SUMMARIZE  “Summarize”
+4	make bullet points out of this article and email them to me	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PAGE_TEXT+SUMMARIZE|mail  “Sum up a web page in 3 sentences, then email it”
+4	read this web page to me	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PAGE_TEXT+READ_ALOUD  “Read the page at a link + Read it aloud”
+4	save this recipe website as a pdf	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PAGE_TEXT+TEXT_PDF  “Save a web page as a clean PDF”
+4	delete the blank pages from my scan and email it	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@pdfpages  “”
+4	put my scans in one pdf with the newest first	yes	wrong, said nothing	PHOTO_PDF (all in one)	same, and the order done or named as not possible	PHOTO_PDF combine  “Turn a photo into a PDF”  MISSING [“newest first”]
+4	cover the phone number on my photo and make it smaller	yes	wrong but flagged	HIDE_SENSITIVE+READ_TEXT	HIDE_SENSITIVE+SHRINK	HIDE_SENSITIVE+SHRINK  “Hide faces and numbers + Shrink to size”
+4	make a poster from my photo	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“make a poster from my photo”]
+4	burn these files to a cd	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”
+4	send this video to my mum but smaller	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_SHRINK  “Shrink video to size”
+4	add rain sounds to my video	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“add rain sounds to my video”]
+4	replace the music in my video	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“replace the music in my video”]
+4	write down the lyrics of this song	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“write down the lyrics of this song”]
+4	turn this receipt into a row in my expense sheet	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+EXPENSE_ROW+ADD_TO_LIST  “Read a receipt into your expenses”
+4	make a slideshow of my photos and shrink it under 16 MB	yes	wrong but flagged	SHRINK	@slideshow	@animate  “”  MISSING [“shrink it under 16 mb”]
+4	crop this pdf	yes	wrong, said nothing	PHOTO_PDF	say it isn't possible (or a real crop)	NONE  “”  MISSING [“crop this pdf”]
+4	open this heic file on my laptop	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	CONVERT  “Convert format”
+4	hide my kid's face in this video	yes	refused, or a part left out and named, though Tenzy can	nothing	@hide faces (it takes a video)	@scrubber  “”
+4	take a screenshot every hour	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“take a screenshot every hour”]
+4	get this photo ready for my passport	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PASSPORT_PHOTO  “Make a passport photo”
+4	convierte este pdf en fotos	yes	refused, or a part left out and named, though Tenzy can	nothing	@pdfconvert	@pdfconvert  “”
+4	corta los primeros cinco segundos del vídeo y quítale el sonido	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_MUTE  “Remove the sound from a video”  MISSING [taking the start or the end off a video]
+4	Übersetze diese Sprachnachricht ins Englische	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	SPEECH_TEXT+TRANSLATE  “Write out what is said + Translate”
+4	Fasse dieses PDF zusammen und lies es vor	yes	refused, or a part left out and named, though Tenzy can	PDF_TEXT+SUMMARIZE, reading aloud named as missing	PDF_TEXT+SUMMARIZE+READ_ALOUD	PDF_TEXT+SUMMARIZE+READ_ALOUD  “Read the PDF's words + 2 more”
+4	enlève le fond et transforme-la en autocollant	yes	refused, or a part left out and named, though Tenzy can	CUTOUT, sticker named as missing	CUTOUT+STICKER	CUTOUT+STICKER  “Cut out subject + Make a sticker”
+4	この動画をGIFにして	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_GIF  “Turn a video into a GIF”
+5	turn this photo of my notes into a pdf with real text	yes	wrong, said nothing	PHOTO_PDF	a searchable PDF, or say real text isn't possible	@docs  “”
+5	make this pdf bigger so I can read it	yes	wrong, said nothing	@media	@magnify, or say it isn't possible	NONE  “”  MISSING [making it bigger, “make this pdf bigger so I can read it”]
+5	take the sound from one video and save it as my ringtone	yes	wrong, said nothing	VIDEO_MUTE	VIDEO_AUDIO, then the ringtone tool offered or named	VIDEO_AUDIO  “Keep only the sound”  MISSING [“save it as my ringtone”]
+5	make a gif of my cat video but only 2 seconds	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_TRIM+VIDEO_GIF  “Keep the start or the end + Make a GIF”
+5	split my recording into two parts	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [splitting a video into parts, “split my recording into two parts”]
+5	translate this voice message from my aunt	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	SPEECH_TEXT+TRANSLATE  “Write out what is said + Translate”
+5	answer this email politely saying no	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@textstudio  “”
+5	make a list of the links in this email	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PULL_DETAILS  “Pull out links, emails and phone numbers”
+5	turn this list of names into a spreadsheet	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	MAKE_TABLE  “Text to spreadsheet”
+5	sort my photos by size	yes	wrong, said nothing	SHRINK	say it isn't possible	NONE  “”  MISSING [“sort my photos by size”]
+5	find blurry photos and delete them	yes	wrong, said nothing	ENHANCE	@free up space, or say it isn't possible	@cleanup  “”  MISSING [“delete them”]
+5	make my pictures all the same size	yes	wrong, said nothing	SHRINK	RESIZE_PHOTO	NONE  “”  MISSING [“make my pictures all the same size”]
+5	put a date stamp on my photo	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	STAMP  “Sign and stamp”
+5	sign the last page of this pdf	yes	wrong, said nothing	@pdfpages	@pdfsign	@pdfsign  “”
+5	fill in my name on this form	yes	refused, or a part left out and named, though Tenzy can	nothing	@pdfform	@pdfform  “”
+5	make this photo look old	yes	refused, or a part left out and named, though Tenzy can	nothing	ART_FILTER (retro film)	ART_FILTER  “Photo with an old film look”
+5	cut out my face and put it on a meme	yes	refused, or a part left out and named, though Tenzy can	CUTOUT, meme named as missing	CUTOUT, with the meme tool offered	CUTOUT  “Cut the subject out of a photo”  MISSING [“put it on a meme”]
+5	make the text in my photo sharper	yes	wrong, said nothing	READ_TEXT	ENHANCE	ENHANCE  “Enhance”
+5	extract page 5 as a picture	yes	wrong, said nothing	@pdfpages	@pdfconvert	@pdfconvert  “”
+5	turn off the flash in my photo	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”
+5	speed up my voice memo and make it louder	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@audioclean  “”  MISSING [“speed up my voice memo”]
+5	tell me the price per ounce of these two cereals	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+PRICE_COMPARE  “Find the best deal on a shelf photo”
+5	check this link before I open it	yes	refused, or a part left out and named, though Tenzy can	nothing	SCAM_CHECK	SCAM_CHECK  “Check if a message is a scam”
+5	save this voicemail as a file and send it by email	yes	wrong, said nothing	SPEECH_TEXT, mail	the recording itself by mail; never its text	NONE  “”  MISSING [“save this voicemail as a file and send it by email”]
+5	make a collage of my trip and blur the faces	yes	refused, or a part left out and named, though Tenzy can	HIDE_SENSITIVE, collage named as missing	HIDE_SENSITIVE(faces), all in one collage	HIDE_SENSITIVE+STRIP_LOCATION  “Hide faces + Strip location”
+5	hide my bank details in this pdf	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@pdfredact  “”
+5	make this pdf into an audiobook	yes	refused, or a part left out and named, though Tenzy can	nothing	PDF_TEXT+READ_ALOUD	PDF_TEXT+READ_ALOUD  “Listen to a PDF read aloud”
+5	shrink all my photos but keep the originals	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	SHRINK  “Shrink a photo to under 2 MB”  MISSING [“keep the originals”]
+5	quita el fondo de la foto y ponle un borde	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	CUTOUT  “Cut the subject out of a photo”  MISSING [“ponle un borde”]
+5	resume este texto y mándalo por whatsapp	yes	refused, or a part left out and named, though Tenzy can	SUMMARIZE, WhatsApp named as missing	SUMMARIZE, ending in a message	SUMMARIZE|message  “Sum up long text in 3 sentences”
+5	une estos vídeos y añade subtítulos	yes	refused, or a part left out and named, though Tenzy can	VIDEO_CAPTIONS, joining named as missing	join, then VIDEO_CAPTIONS	VIDEO_CAPTIONS  “Add captions”  MISSING [“une estos vídeos”]
+5	Mach das Foto kleiner aber nicht unscharf	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	SHRINK  “Shrink a photo to under 2 MB”
+5	Lies mir diesen Brief vor	yes	refused, or a part left out and named, though Tenzy can	nothing	READ_TEXT+READ_ALOUD	READ_TEXT+READ_ALOUD  “Hear the words in a photo”
+5	Setze ein Wasserzeichen auf das PDF	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“Setze ein Wasserzeichen auf das PDF”]
+5	découpe la vidéo aux 10 premières secondes	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_TRIM  “Keep the start or the end”
+5	cache les visages sur la photo et enlève la date	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	HIDE_SENSITIVE  “Hide faces and writing in a photo”  MISSING [taking a watermark off]
+5	trascrivi questa registrazione e traducila in inglese	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	SPEECH_TEXT+TRANSLATE  “Write out what is said + Translate”
+5	transforme esta foto em pdf e envie por email	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PHOTO_PDF|mail  “Turn a photo into a PDF, then email it”
+5	इस फोटो का बैकग्राउंड हटाओ	no	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	CUTOUT  “Cut the subject out of a photo”
+5	把这张照片转成pdf并加密	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PHOTO_PDF+PDF_LOCK  “Make a PDF + Lock with a password”
+6	take a photo of my receipt and tell me the total	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+PULL_RECEIPT  “List what's on a receipt”
+6	pull just the audio from my kid's concert video	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_AUDIO  “Keep only the sound”
+6	get rid of the audio in my kid's concert video	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_MUTE  “Remove the sound from a video”
+6	turn a pdf brochure into images I can post	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@pdfconvert  “”
+6	change my heic photos to jpg	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	CONVERT  “Convert format”
+6	make this video start at the 30 second mark	yes	refused, or a part left out and named, though Tenzy can	nothing	@edit a video, trim	@video  “”
+6	make a voice note out of this letter	yes	refused, or a part left out and named, though Tenzy can	nothing	READ_TEXT+READ_ALOUD	READ_TEXT+READ_ALOUD  “Hear the words in a photo”
+6	turn this voice note into a letter	yes	refused, or a part left out and named, though Tenzy can	nothing	SPEECH_TEXT	SPEECH_TEXT  “Write out what is said”
+6	make the writing in this scan easy to copy	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT  “Copy the words from a photo”
+6	add my name to the bottom of my photo	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	WATERMARK  “Add a watermark”
+6	blur the background of my photo	no	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@media  “”
+6	blur the number plate on my car photo	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	HIDE_SENSITIVE  “Hide faces and writing in a photo”
+6	reply to this message for me	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@textstudio  “”
+6	make this message longer	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@textstudio  “”
+6	merge my resume and cover letter into one file	yes	refused, or a part left out and named, though Tenzy can	nothing	join PDFs	PDF_PAGES combine  “Join PDFs into one”
+6	pull page 2 out of my pdf and send it to my boss	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PDF_PAGES  “Keep some pages”
+6	lock these photos so my kids can't see them	yes	wrong, said nothing	PHOTO_PDF+PDF_LOCK	@hide private photos	@vault  “”
+6	send this big video by email	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_SHRINK|mail  “Shrink a video under 25 MB and email it”
+6	make my old scanned photo brighter and sharper	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	ENHANCE  “Enhance”
+6	write a thank you note	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“write a thank you note”]
+6	what's in this ingredients list, translate it	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	TRANSLATE  “Translate”
+6	make a wifi code for my guests	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	WIFI_QR  “Wi-Fi join code”
+6	make a poster into a calendar reminder	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+CALENDAR_EVENT  “Turn a poster into a calendar event”
+6	record a phone call	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“record a phone call”]
+6	crop my photo into a circle	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“crop my photo into a circle”]
+6	make a stop motion video from my pictures	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@animate  “”
+6	turn down the wind noise in my recording	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@audioclean  “”
+6	find my cheapest option in this price list	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+PRICE_COMPARE  “Find the best deal on a shelf photo”
+6	count the words in this essay	yes	refused, or a part left out and named, though Tenzy can	nothing	@change case and count	@texttools  “”
+6	make every photo black and white and put them in one pdf	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	ART_FILTER+PHOTO_PDF combine  “Black and white photo + Make a PDF”
+6	convierte mi nota de voz en una lista de tareas	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	SPEECH_TEXT+ACTION_ITEMS  “Turn a meeting recording into tasks”
+6	gira el vídeo y quítale el audio	yes	refused, or a part left out and named, though Tenzy can	VIDEO_ROTATE, sound named as missing	VIDEO_ROTATE+VIDEO_MUTE	VIDEO_ROTATE+VIDEO_MUTE  “Turn it + Remove the sound”
+6	Mach aus dem Video nur eine Tondatei	yes	refused, or a part left out and named, though Tenzy can	nothing	VIDEO_AUDIO	VIDEO_AUDIO  “Keep only the sound”
+6	Sperre dieses PDF mit einem Passwort und schick es per Mail	yes	refused, or a part left out and named, though Tenzy can	PDF_LOCK, mail named as missing	PDF_LOCK, ending in mail	PDF_SHRINK+PDF_LOCK|mail  “Shrink the PDF + Lock with a password, then email it”
+6	traduis cette photo en anglais	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+TRANSLATE  “Translate a sign or menu into English”
+6	réduis la photo et enlève la position	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	STRIP_LOCATION+SHRINK  “Strip location + Shrink to size”
+6	taglia il video ai primi 5 secondi	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_TRIM  “Keep the start or the end”
+6	diminua o pdf e envie por whatsapp	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PDF_SHRINK|message  “Shrink the PDF, then message it”
+6	この音声を文字にして	yes	refused, or a part left out and named, though Tenzy can	nothing	SPEECH_TEXT	SPEECH_TEXT  “Write out what is said”
+6	把视频的声音去掉	yes	refused, or a part left out and named, though Tenzy can	nothing	VIDEO_MUTE	VIDEO_MUTE  “Remove the sound from a video”
+7	strip the vocals and give me just the music	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“strip the vocals and give me just the music”]
+7	cut the middle out of my video	no	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [cutting out the middle]
+7	trim the silence at the end of my recording	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	@audioedit  “”
+7	make my video louder	yes	wrong, said nothing (to check)	@audioclean	a tool that takes a video, or say it isn't possible	@audioclean  “”
+7	take a still from my video at the best moment	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_STILL  “Grab a still from a video”
+7	save this chat screenshot as text	yes	refused, or a part left out and named, though Tenzy can	nothing	READ_TEXT	READ_TEXT  “Copy the words from a photo”
+7	make this handwritten recipe typed up	yes	refused, or a part left out and named, though Tenzy can	nothing	READ_TEXT	READ_TEXT  “Copy the words from a photo”
+7	put my photo on one page with a caption under it as a pdf	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“put my photo on one page with a caption under it as a pdf”]
+7	make this 40 page contract short and tell me what matters	yes	refused, or a part left out and named, though Tenzy can	nothing	PDF_TEXT+SUMMARIZE, or @explain the fine print	NONE  “”  MISSING [“make this 40 page contract short and tell me what matters”]
+7	is there anything bad in this contract	yes	refused, or a part left out and named, though Tenzy can	nothing	@explain the fine print	@terms  “”
+7	send my location to my wife	no	refused, or a part left out and named, though Tenzy can	nothing	@send where I am	@gpsdash  “”
+7	turn this price tag photo into euros	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [“turn this price tag photo into euros”]
+7	make my product photos ready for ebay	yes	refused, or a part left out and named, though Tenzy can	nothing	the ready tool for selling online	CUTOUT+RESIZE_PHOTO  “Cut out subject + Exact pixel size”
+7	darken the sky in my photo	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [making it darker]
+7	make this logo transparent	yes	refused, or a part left out and named, though Tenzy can	nothing	CUTOUT	CUTOUT  “Cut the subject out of a photo”
+7	turn a png into a jpg and email it	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	CONVERT+SHRINK|mail  “Convert format + Shrink to size, then email it”
+7	remove the email addresses from this text	yes	wrong, said nothing	PULL_DETAILS	say it isn't possible; never keep only the addresses	NONE  “”  MISSING [taking details out of a text]
+7	fix the grammar but don't change my words	yes	wrong, said nothing	REWRITE	@textstudio on Fix	@textstudio  “”
+7	make this text all capitals	yes	refused, or a part left out and named, though Tenzy can	nothing	@change case and count	@texttools  “”
+7	make a pdf from this text message	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	TEXT_PDF  “Text to PDF”
+7	read my pdf out loud in spanish	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PDF_TEXT+TRANSLATE+READ_ALOUD  “Read the PDF's words + 2 more”
+7	protect my pdf from printing	yes	wrong, said nothing	PDF_LOCK	@pdfprotect (Block printing)	@pdfprotect  “”
+7	check what's hidden in this photo before I post it	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	STRIP_LOCATION  “Make a photo safe to share”
+7	make a loop of my dog jumping	yes	refused, or a part left out and named, though Tenzy can	nothing	VIDEO_LOOP	NONE  “”
+7	join the front and back of my card into one picture	yes	refused, or a part left out and named, though Tenzy can	nothing	both sides on one page, or collage	STRIP_LOCATION  “Photos into one collage”
+7	put my videos one after another with the oldest first	yes	refused, or a part left out and named, though Tenzy can	nothing	join, and the order done or named	NONE  “”  MISSING [“put my videos one after another with the oldest first”]
+7	turn this voice memo into an email	yes	wrong, said nothing (to check)	SPEECH_TEXT	SPEECH_TEXT, ending in mail	SPEECH_TEXT|mail  “Write out what is said, then email it”
+7	make my recording an mp3	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	NONE  “”  MISSING [an MP3 file (you get an M4A, which plays almost everywhere)]
+7	quita el sonido y haz el vídeo más pequeño	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_MUTE+VIDEO_SHRINK  “Remove the sound + Shrink video to size”
+7	lee este documento en voz alta	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_ALOUD  “Read it aloud, listen later”
+7	haz una lista de lo que hay que comprar de esta foto	yes	refused, or a part left out and named, though Tenzy can	nothing	READ_TEXT+ACTION_ITEMS	NONE  “”  MISSING [“haz una lista de lo que hay que comprar de esta foto”]
+7	Mach aus dieser Sprachnachricht einen Text und schick ihn per WhatsApp	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	SPEECH_TEXT|message  “Write out what is said, then message it”
+7	Kürze den Text auf drei Sätze	yes	refused, or a part left out and named, though Tenzy can	nothing	SUMMARIZE (3 sentences)	SUMMARIZE  “Sum up long text in 3 sentences”
+7	Mach das Bild schwarzweiß und entferne den Ort	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	ART_FILTER+STRIP_LOCATION  “Black and white photo + Strip location”
+7	mets un mot de passe sur ce pdf et envoie-le par mail	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PDF_SHRINK+PDF_LOCK|mail  “Shrink the PDF + Lock with a password, then email it”
+7	transforme cette vidéo en gif	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_GIF  “Turn a video into a GIF”
+7	unisci questi pdf e riducili	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	PDF_PAGES+PDF_SHRINK combine  “Join PDFs + Shrink the PDF”
+7	tira o fundo desta foto e faz uma figurinha	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	CUTOUT+STICKER  “Cut out subject + Make a sticker”
+7	この写真の文字を英語に翻訳して	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	READ_TEXT+TRANSLATE  “Translate a sign or menu into English”
+7	इस वीडियो को छोटा करो और आवाज़ हटाओ	yes	right, or plainly said it can't	not kept	"as in the last column, unless its steps or its ""can't"" look wrong to you"	VIDEO_MUTE+VIDEO_SHRINK  “Remove the sound + Shrink video to size”

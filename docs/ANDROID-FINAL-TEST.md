@@ -84,7 +84,7 @@ Run through the planner alone, not on a phone. Each set was new when it was run;
 | 2 | 28 of 40 | 12 | 9 |
 | 3 | 28 of 40 | 12 | 8 |
 | 4 | 29 of 40 | 11 (5 are refusals of things Tenzy can do) | 2 |
-| 5 | 21 of 40 (one wasn't new) | 19 (9 are refusals or halves of things Tenzy can do) | 9 |
+| 5 | 21 of 40 (one wasn't new) | 19 (9 are refusals or halves of things Tenzy can do) | 10 |
 | 6 | 29 of 40 (one wasn't new) | 11 (10 are refusals or halves of things Tenzy can do) | 1 |
 | 7 | 22 of 40 (two weren't new) | 18 (13 are refusals of things Tenzy can do) | 3 to 5 |
 
