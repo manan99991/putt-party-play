@@ -7,16 +7,6 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.net.Uri
 import android.provider.MediaStore
-import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.hasAnyAncestor
-import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createEmptyComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -36,15 +26,12 @@ import java.io.ByteArrayOutputStream
  * Cleaner never takes the last copy: real copies in the gallery, the page a person taps, Android's own question answered,
  * and the gallery counted afterwards (23 Dec: one tap had binned every copy). Drawn pictures only.
  */
-@OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
 class OldCleanerOnDeviceTest {
-    @get:Rule val rule = createEmptyComposeRule()
     @get:Rule val watch = object : org.junit.rules.TestWatcher() { override fun failed(e: Throwable?, d: org.junit.runner.Description) { runCatching { Shots.save("failed-" + d.methodName) } } }
     private val inst = InstrumentationRegistry.getInstrumentation()
     private val ctx get() = inst.targetContext
     private val device = UiDevice.getInstance(inst)
-    private var open: ActivityScenario<*>? = null
     private val added = ArrayList<Uri>()
 
     private fun picture(n: Int): ByteArray {
@@ -77,19 +64,9 @@ class OldCleanerOnDeviceTest {
         assertEquals("sizes " + sizes(), 3, sizes().toSet().size)
     }
     private fun sizes(): List<Long> = added.mapNotNull { u -> ctx.contentResolver.query(u, arrayOf(MediaStore.MediaColumns.SIZE), null, null, null)?.use { if (it.moveToFirst()) it.getLong(0) else null } }
-    @After fun clear() { runCatching { open?.close() }; added.forEach { runCatching { ctx.contentResolver.delete(it, null, null) } } }
+    @After fun clear() { added.forEach { runCatching { ctx.contentResolver.delete(it, null, null) } } }
 
-    private fun says(t: String) = rule.onAllNodesWithText(t, substring = true, ignoreCase = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
-    private fun until(ms: Long = 60_000, what: () -> Boolean) = rule.waitUntil(ms) { runCatching(what).getOrDefault(false) }
-    private fun tap(t: String) { until { says(t) }; rule.onAllNodesWithText(t, substring = true, ignoreCase = true, useUnmergedTree = true).onFirst().let { n -> runCatching { n.performScrollTo() }; n.performClick() }; rule.waitForIdle() }
     private fun allow() { val b = device.wait(Until.findObject(By.text("Allow")), 15_000); assertTrue("Android asks", b != null); Shots.save("cleaner-android-asks"); b.click(); device.waitForIdle() }
-    private fun review() {
-        open = ActivityScenario.launch<MainActivity>(android.content.Intent(ctx, MainActivity::class.java).putExtra("route", "cleanup"))
-        tap("Scan photos"); until { says("extra copies") }
-        rule.onNode(hasText("Review") and hasAnyAncestor(hasTestTag("clean-review-dupes")), useUnmergedTree = true).let { n -> runCatching { n.performScrollTo() }; n.performClick() }
-        Thread.sleep(3000); Shots.save("old-review")
-    }
-    private fun trash() { rule.onNodeWithTag("clean-trash").let { n -> runCatching { n.performScrollTo() }; n.performClick() }; rule.waitForIdle() }
 
     /** 1.0.24, as it was: Review, then Move to Trash, then Android's Allow, nothing else touched. The same rule as now: one of each is left. */
     @Test fun oneOfEachIsLeft() {
