@@ -54,8 +54,8 @@ final class EffectFidelityTests: XCTestCase {
     }
 
     private var keep: URL? {
-        guard let home = ProcessInfo.processInfo.environment["SIMULATOR_HOST_HOME"] else { return nil }
-        let u = URL(fileURLWithPath: home).appendingPathComponent("tenzy-upgrade-renders")
+        guard let home = ProcessInfo.processInfo.environment["RENDERS_DIR"] else { return nil }
+        let u = URL(fileURLWithPath: home)
         try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
         return u
     }

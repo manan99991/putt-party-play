@@ -10,9 +10,9 @@ while read -r names <&3; do
   echo "SPLIT $(date -u +%T) run $n of $all, $((left / 60)) min left, load $(sysctl -n vm.loadavg)" | tee -a "$LOG"
   rm -rf split.xcresult
   # The alarm ends this run's own xcodebuild when the clock is up; what had finished is in the log already.
-  perl -e 'alarm shift; exec @ARGV' "$left" xcodebuild test-without-building -derivedDataPath DD -resultBundlePath split.xcresult -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" \
+  perl -e 'alarm shift; exec @ARGV' "$left" bash ../.github/tools/roomy.sh xcodebuild test-without-building -derivedDataPath DD -resultBundlePath split.xcresult -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" \
     $(for t in $names; do echo "-only-testing:$t"; done) -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 2400 < /dev/null 2>&1 \
-    | grep --line-buffered -aE "error: |Test Case .*(started|passed|failed|skipped)|Test Suite '.*Tests' (passed|failed)|Executed .* test|TEST EXECUTE|PROOF\||FREEZE\||DIAG\||AUDIT\||Restarting after" | cut -c1-900 | tee -a "$LOG" | grep --line-buffered -aE "error: |failed|SPLIT|AUDIT"
+    | grep --line-buffered -aE "error: |Test Case .*(started|passed|failed|skipped)|Test Suite '.*Tests' (passed|failed)|Executed .* test|TEST EXECUTE|PROOF\||FREEZE\||DIAG\||AUDIT\||Restarting after|ROOM" | cut -c1-900 | tee -a "$LOG" | grep --line-buffered -aE "error: |failed|SPLIT|AUDIT|ROOM"
   rm -rf split.xcresult DD/Logs/Test
 done 3< "runs-$G.txt"
 python3 ../.github/split/report.py "$G" "$LOG" "runs-$G.txt"

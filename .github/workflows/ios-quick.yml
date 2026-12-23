@@ -1,5 +1,5 @@
 name: iOS quick look
-# Compiles the branch and runs the few tests named in .github/quick/tests.txt, on GitHub's Mac, beside whatever proof is running. Starts only when
+# Compiles the branch and runs the few tests named in .github/quick/tests.txt, on the Mac mini (GitHub's Macs: change runs-on). Starts only when
 # something in .github/quick changes. The full check stays the judge.
 on:
   push:
@@ -9,12 +9,14 @@ permissions: { contents: write }
 concurrency: { group: ios-quick, cancel-in-progress: true }
 jobs:
   quick:
-    runs-on: xcode-27
+    runs-on: [self-hosted, tenzy-mac]
     timeout-minutes: 230
     defaults: { run: { working-directory: ios } }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
+      - name: Room for it on this Mac?
+        run: bash ../.github/tools/room.sh 15
       - name: Select newest Xcode
         # DEVELOPER_DIR (not `sudo xcode-select`): the self-hosted Mac mini has no passwordless sudo, so xcode-select
         # died with "a password is required" before any build. xcodebuild/xcrun/simctl all honour DEVELOPER_DIR, and
@@ -44,10 +46,10 @@ jobs:
         timeout-minutes: 150  # the serial mini's full compile; isolated here so it can finish and the test runs reuse it
         run: |
           set -o pipefail
-          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools \
+          bash ../.github/tools/roomy.sh xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CLANG_ENABLE_CODE_COVERAGE=NO GCC_GENERATE_DEBUGGING_SYMBOLS=NO -enableCodeCoverage NO -skipPackagePluginValidation -skipMacroValidation \
-            2>&1 | tee build.log | grep -E "\.swift:[0-9]+:[0-9]*:? error:|error:|\*\* .*(SUCCEEDED|FAILED)" || true
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CLANG_ENABLE_CODE_COVERAGE=NO GCC_GENERATE_DEBUGGING_SYMBOLS=NO -enableCodeCoverage NO -skipPackagePluginValidation -skipMacroValidation -IDEBuildingContinueBuildingAfterErrors=YES \
+            2>&1 | tee build.log | grep -E "\.swift:[0-9]+:[0-9]*:? error:|error:|ROOM|\*\* .*(SUCCEEDED|FAILED)" || true
           grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: " build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
           grep -q "TEST BUILD SUCCEEDED" build.log
           ls DD/Build/Products/*.xctestrun
@@ -58,7 +60,8 @@ jobs:
           # unable to resolve any -destination id=… (only placeholder destinations remain), even though simctl can boot
           # a sim. The cached CoreSimulatorService is from an older Xcode; kill it so it relaunches under the active
           # DEVELOPER_DIR (no admin needed), then let simctl bring it back matching this Xcode's build version.
-          killall -9 com.apple.CoreSimulator.CoreSimulatorService 2>/dev/null || true
+          # Only when it really is broken: another project's tests may be using the same service on this Mac.
+          xcrun simctl list devices available 2>/dev/null | grep -q iPhone || killall -9 com.apple.CoreSimulator.CoreSimulatorService 2>/dev/null || true
           sleep 2; xcrun simctl list devices >/dev/null 2>&1 || true
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json,sys
@@ -75,6 +78,7 @@ jobs:
       - name: Let the simulator settle
         run: |
           bash ../.github/tools/settle.sh 420 | sed 's/^/SPLIT mac: /'
+      - run: df -h . | tail -1 | awk '{print "ROOM " $4 " free after the build and the simulator"}'
       - name: The named tests
         timeout-minutes: 130
         run: SPLIT_LIST=../.github/quick/tests.txt bash ../.github/split/run.sh quick 115
@@ -88,3 +92,11 @@ jobs:
           TEST_RUNNER_LOOKS_DIR="$D" TEST_RUNNER_LOOKS_ROUTES="$(tr '\n' ' ' < ../.github/quick/looks.txt)" xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" \
             -only-testing:HandyToolsUITests/LooksTests 2>&1 | grep -aE "error: |LOOKS|Test Case .*(passed|failed)" || true
           ls "$D"; (cd .. && bash .github/publish-log.sh ios-quick-looks "$D") || true
+      - name: Leave nothing behind
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE/ios" || exit 0
+          df -h . | tail -1 | awk '{print "ROOM " $4 " free before clearing up"}'
+          [ -n "$SIM_UDID" ] && { xcrun simctl shutdown "$SIM_UDID" 2>/dev/null; xcrun simctl erase "$SIM_UDID"; } || true      # the one test iPhone, emptied
+          for x in DD *.xcresult looks; do [ -e "$x" ] && du -sh "$x" | sed 's/^/ROOM removed /' && rm -rf "$x"; done
+          df -h . | tail -1 | awk '{print "ROOM " $4 " free at the end"}'

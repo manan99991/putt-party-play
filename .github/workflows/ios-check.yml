@@ -68,10 +68,10 @@ jobs:
         timeout-minutes: 150  # the serial mini's full compile; isolated here so it can finish and the test runs reuse it
         run: |
           set -o pipefail
-          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools \
+          bash ../.github/tools/roomy.sh xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CLANG_ENABLE_CODE_COVERAGE=NO GCC_GENERATE_DEBUGGING_SYMBOLS=NO -enableCodeCoverage NO -skipPackagePluginValidation -skipMacroValidation \
-            2>&1 | tee build.log | grep -E "\.swift:[0-9]+:[0-9]*:? error:|error:|\*\* .*(SUCCEEDED|FAILED)" || true
+            2>&1 | tee build.log | grep -E "\.swift:[0-9]+:[0-9]*:? error:|error:|ROOM|\*\* .*(SUCCEEDED|FAILED)" || true
           grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: " build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
           grep -q "TEST BUILD SUCCEEDED" build.log
           ls DD/Build/Products/*.xctestrun
@@ -89,7 +89,7 @@ jobs:
         if: always()
         run: |
           cd "$GITHUB_WORKSPACE/ios" || exit 0
-          for x in DD testbuild.tgz *.xcresult journey ipad; do [ -e "$x" ] && du -sh "$x" | sed 's/^/ROOM removed /' && rm -rf "$x"; done
+          for x in DD testbuild.tgz *.xcresult journey ipad renders; do [ -e "$x" ] && du -sh "$x" | sed 's/^/ROOM removed /' && rm -rf "$x"; done
           df -h . | tail -1 | awk '{print "ROOM " $4 " free at the end"}'
 
   # 22 Dec: GitHub's Macs compile this in 12 minutes but starve once a simulator runs on them (listing a few files took over two
@@ -117,7 +117,8 @@ jobs:
           # unable to resolve any -destination id=… (only placeholder destinations remain), even though simctl can boot
           # a sim. The cached CoreSimulatorService is from an older Xcode; kill it so it relaunches under the active
           # DEVELOPER_DIR (no admin needed), then let simctl bring it back matching this Xcode's build version.
-          killall -9 com.apple.CoreSimulator.CoreSimulatorService 2>/dev/null || true
+          # Only when it really is broken: another project's tests may be using the same service on this Mac.
+          xcrun simctl list devices available 2>/dev/null | grep -q iPhone || killall -9 com.apple.CoreSimulator.CoreSimulatorService 2>/dev/null || true
           sleep 2; xcrun simctl list devices >/dev/null 2>&1 || true
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json,sys
@@ -140,7 +141,7 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           set -o pipefail
-          rm -rf ~/tenzy-upgrade-renders
+          rm -rf "$PWD/renders"
           ONLY=$(grep -v '^\s*#' ../.github/upgrade-tests.txt | grep -v '^\s*$' | sed 's/^/-only-testing:/' | tr '\n' ' ')
           # 21 Dec: a cancelled run once lost every result, so what has finished so far is published every few minutes.
           rm -f upgrade.log upgrade.done upgrade-stuck.txt; touch upgrade.log
@@ -162,7 +163,7 @@ jobs:
               bash ../.github/publish-small.sh upgrade-live upgrade-live.log > publish-small.txt 2>&1 || echo "live publish failed at $(date -u +%T)" >> upgrade-stuck.txt
             done ) &
           trap 'touch upgrade.done' EXIT
-          xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" $ONLY \
+          TEST_RUNNER_RENDERS_DIR="$PWD/renders" xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" $ONLY \
             2>&1 | tee upgrade.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test" || true
           grep -q "TEST EXECUTE SUCCEEDED" upgrade.log
       - name: Their verdict and pictures (published even when the step above ran out of time)
@@ -175,7 +176,7 @@ jobs:
           { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID"; cat upgrade-stuck.txt 2>/dev/null || true; grep -aE "error: -|Test Case .*(passed|failed)|Executed .* test|TEST EXECUTE|UPG\||PLANNER-|MATRIX\||ENTRY\|" upgrade.log | sort -u | tail -1500; } > upgrade-short.log
           bash ../.github/publish-small.sh upgrade-check upgrade-short.log || true
           cat upgrade-short.log | cut -c1-600   # and in the job's own log
-          if [ -d ~/tenzy-upgrade-renders ]; then perl -e 'alarm 300; exec @ARGV' bash ../.github/publish-log.sh upgrade-renders ~/tenzy-upgrade-renders || true; rm -rf ~/tenzy-upgrade-renders; fi
+          if [ -d "$PWD/renders" ]; then perl -e 'alarm 300; exec @ARGV' bash ../.github/publish-log.sh upgrade-renders "$PWD/renders" || true; rm -rf "$PWD/renders"; fi
       - name: Unit tests (engine) — reuse DD, no rebuild
         if: ${{ !cancelled() }}   # after a failing changed-tools step too: one run should show everything
         timeout-minutes: 90
@@ -261,5 +262,6 @@ jobs:
         if: always()
         run: |
           cd "$GITHUB_WORKSPACE/ios" || exit 0
-          for x in DD testbuild.tgz *.xcresult journey ipad; do [ -e "$x" ] && du -sh "$x" | sed 's/^/ROOM removed /' && rm -rf "$x"; done
+          [ -n "$SIM_UDID" ] && { xcrun simctl shutdown "$SIM_UDID" 2>/dev/null; xcrun simctl erase "$SIM_UDID"; } || true      # the one test iPhone, emptied
+          for x in DD testbuild.tgz *.xcresult journey ipad renders; do [ -e "$x" ] && du -sh "$x" | sed 's/^/ROOM removed /' && rm -rf "$x"; done
           df -h . | tail -1 | awk '{print "ROOM " $4 " free at the end"}'
