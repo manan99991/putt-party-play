@@ -85,6 +85,7 @@ fun MileageScreen() {
     val (rate, rateYear) = Mileage.rate(Mileage.Purpose.BUSINESS, year)
     fun usd(v: Double) = rule.money + String.format(Locale.US, "%,.2f", v)
     val keys = androidx.compose.ui.platform.LocalFocusManager.current
+    val board = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     val form = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     fun clear() { editing = null; from = ""; to = ""; why = ""; miles = ""; round = false; date = System.currentTimeMillis() }
     fun change(t: Mileage.Trip) { editing = t; from = t.from; to = t.to; why = t.why; miles = t.typed(km); round = t.roundTrip; purpose = t.purpose; date = t.date }
@@ -113,7 +114,7 @@ fun MileageScreen() {
                     OutlinedTextField(own, { own = it; MileageStore.setOwn(ctx, it) }, singleLine = true, label = { Text(I18n.t(if (km) "Your rate per km" else "Your own rate (optional)"), maxLines = 1) },
                         modifier = Modifier.weight(1f).testTag("mileage-rate"), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
                 }
-                if (rule.own != null) Text(I18n.fmt("At your own rate: %1\$@ for each %2\$@. An estimate, not tax advice.", rule.money + com.handytools.app.tools.Amount.typed(rule.own), rule.unit), fontSize = 11.sp, color = Handy.palette.textSecondary)
+                if (rule.own != null) Text(I18n.fmt("At your own rate: %1\$@ for each %2\$@. An estimate, not tax advice.", rule.money + own.trim(), rule.unit), fontSize = 11.sp, color = Handy.palette.textSecondary)
                 else if (km) Text(I18n.t("Type the rate your tax office or employer allows for a kilometre to see an estimate."), fontSize = 11.sp, color = Handy.palette.textSecondary)
                 else Text(I18n.f("At the IRS standard rate for %d: %@ a business mile. An estimate, not tax advice — your accountant decides what you can claim.", rateYear, String.format(Locale.US, "$%.3f", rate)),
                     fontSize = 11.sp, color = Handy.palette.textSecondary)
@@ -125,7 +126,7 @@ fun MileageScreen() {
             val rows = trips.filter { Calendar.getInstance().apply { timeInMillis = it.date }.get(Calendar.YEAR) == year }.sortedBy { it.date }
             HCard(Modifier.fillMaxWidth().padding(top = 10.dp)) {
                 Column(Modifier.padding(12.dp)) {
-                    Text(I18n.f(if (km) "%d drives · %@ km · about %@" else "%d drives · %@ miles · about %@", yr.trips, String.format(Locale.US, "%.1f", yr.total), usd(yr.estimate)), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+                    Text(if (yr.trips == 1) I18n.f(if (km) "1 drive · %@ km · about %@" else "1 drive · %@ miles · about %@", String.format(Locale.US, "%.1f", yr.total), usd(yr.estimate)) else I18n.f(if (km) "%d drives · %@ km · about %@" else "%d drives · %@ miles · about %@", yr.trips, String.format(Locale.US, "%.1f", yr.total), usd(yr.estimate)), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
                     Spacer(Modifier.height(8.dp))
                     // The spreadsheet as it will open: the first rows, before it's sent.
                     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).border(1.dp, Handy.palette.border, RoundedCornerShape(8.dp)).testTag("mileage-preview")) {
@@ -173,7 +174,7 @@ fun MileageScreen() {
                     val far = Mileage.number(miles)
                     val t = Mileage.Trip(editing?.id ?: MileageStore.newId(), date, from.trim(), to.trim(), why.trim(), if (km) far / Mileage.PER_MILE else far, round, purpose, if (km) far else null)
                     if (editing == null) MileageStore.add(ctx, t) else MileageStore.update(ctx, t)
-                    trips = MileageStore.load(ctx); justAdded = t.id; clear(); keys.clearFocus()
+                    trips = MileageStore.load(ctx); justAdded = t.id; clear(); keys.clearFocus(); board?.hide()
                 }
                 if (editing != null) HTextButton(I18n.t("Cancel")) { clear(); keys.clearFocus() }
                 if (Mileage.number(miles) <= 0 && !km) Text(I18n.t("Type how many miles the drive was."), fontSize = 11.sp, color = Handy.palette.textSecondary)

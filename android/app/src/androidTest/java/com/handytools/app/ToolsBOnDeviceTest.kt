@@ -70,7 +70,7 @@ class ToolsBOnDeviceTest {
     @Before fun clean() {
         com.handytools.app.ui.Onboarding.markSeen(ctx)
         File(ctx.filesDir, "voice_notes").deleteRecursively(); File(ctx.filesDir, "RecentlyDeleted").deleteRecursively(); File(ctx.filesDir, "inventory").deleteRecursively()
-        inst.runOnMainSync { StickerSession.reset(); PickLine.clear() }
+        inst.runOnMainSync { StickerSession.reset(); PickLine.clear(); com.handytools.app.tools.LookFirst.show(emptyList<File>(), "*/*") }
     }
     @After fun shut() { runCatching { open?.close() } }
 
@@ -328,7 +328,7 @@ class ToolsBOnDeviceTest {
         val dir = File(ctx.filesDir, "accident"); val before = File(ctx.filesDir, "accident-before"); dir.deleteRecursively(); before.deleteRecursively()
         fun name(v: String) { val n = rule.onAllNodes(hasSetTextAction().and(hasText("Name"))).onFirst(); n.performScrollTo(); n.performTextReplacement(v); rule.waitForIdle() }
         try {
-            go("accident", file("cat.jpg")); until { there("accident-text") }; name("John Sample"); Thread.sleep(1_500)
+            go("accident", file("cat.jpg")); until { there("accident-text") }; name("John Sample"); until { File(dir, "report.json").readText().contains("John Sample") }
             go("accident"); until { says("Everything from before is still here") }; assertTrue(says("John Sample")); assertEquals("its photo too", 1, dir.listFiles()!!.count { it.name.endsWith(".jpg") }); rule.onNodeWithTag("accident-text").performScrollTo(); shot("accident-2-kept")
             press("Make the report"); until { says("Send the report") }; rule.onAllNodesWithText("Send the report").onFirst().performScrollTo(); shot("accident-3-made")
             tap("accident-new"); until { says("Start a new report?") }; shot("accident-4-new"); tap("accident-new-yes"); until { there("accident-back") }; assertFalse(says("John Sample"))
@@ -409,7 +409,7 @@ class ToolsBOnDeviceTest {
         val v = com.handytools.app.tools.vault.VaultStore; device.executeShellCommand("locksettings set-pin 2468")
         try {
             v.add(ctx, com.handytools.app.tools.vault.VaultStore.Kind.NOTE, "Boiler", "Serial 7741, serviced in May"); v.add(ctx, com.handytools.app.tools.vault.VaultStore.Kind.NOTE, "Locker", "Row 12 by the window")
-            go("vault"); until { there("vault-unlock") }; tap("vault-unlock"); until { says("Serial 7741") }; rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("More"), useUnmergedTree = true).onFirst().let { n -> runCatching { n.performScrollTo() } }
+            go("vault"); until { there("vault-unlock") }; tap("vault-unlock"); Thread.sleep(2_500); if (!runCatching { there("vault-search") }.getOrDefault(false)) { device.executeShellCommand("input text 2468"); device.executeShellCommand("input keyevent 66") }; until { says("Serial 7741") }; rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("More"), useUnmergedTree = true).onFirst().let { n -> runCatching { n.performScrollTo() } }
             rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("More")).onFirst().performClick(); until { says("Change") }; solid("Change", "list-4-vault")
         } finally { v.all(ctx).forEach { v.delete(ctx, it) }; device.executeShellCommand("locksettings clear --old 2468") }
     }
