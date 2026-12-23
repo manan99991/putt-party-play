@@ -259,6 +259,7 @@ private fun LostScreenEditor(onClose: () -> Unit) {
     var photo by remember { mutableStateOf<Bitmap?>(null) }
     var done by remember { mutableStateOf<String?>(null) }
     val dm = ctx.resources.displayMetrics
+    // One only: it is the one picture behind the words on the lost-phone screen.
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) photo = com.handytools.app.SafeBitmap.decode(ctx, uri, 2560)
         done = null

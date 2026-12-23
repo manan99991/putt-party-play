@@ -217,7 +217,7 @@ fun UntangleScreen() {
             else s.input = if (s.input.isEmpty()) text else s.input + "\n" + text
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) readShot(u) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { reading }) { u -> if (u != null) readShot(u) }
 
     PowerToolPage("untangle", compactHeader = s.plan != null) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

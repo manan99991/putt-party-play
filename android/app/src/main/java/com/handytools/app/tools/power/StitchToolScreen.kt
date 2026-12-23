@@ -75,7 +75,7 @@ fun StitchToolScreen() {
     var working by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(12)) { uris ->
+    val picker = com.handytools.app.tools.rememberManyPhotos(12) { uris ->
         if (uris.isNotEmpty()) { sources = uris; result = null; seams = emptyList(); error = null }
     }
 

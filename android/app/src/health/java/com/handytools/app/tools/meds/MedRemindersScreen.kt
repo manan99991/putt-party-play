@@ -266,13 +266,13 @@ private fun MedEditor(start: Med, is24: Boolean, onSave: (Med) -> Unit, onDelete
             HandyHaptics.success(ctx)
         }
     }
-    val labelPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { readLabel(it) }
+    val labelPicker = com.handytools.app.tools.rememberLinePhotos(busy = { labelBusy }) { readLabel(it) }
     val labelCamera = com.handytools.app.ui.rememberCamera { readLabel(it) }
 
     PowerToolPage("medreminder") {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HPrimaryButton(if (labelBusy) I18n.t("Reading the label…") else I18n.t("Scan the label"), Modifier.weight(1f).testTag("med-scan-label"), enabled = !labelBusy) { labelCamera() }
-            HSecondaryButton(I18n.t("From Photos"), Modifier.weight(1f), enabled = !labelBusy) { labelPicker.launch("image/*") }
+            HSecondaryButton(I18n.t("From Photos"), Modifier.weight(1f), enabled = !labelBusy) { labelPicker.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
         }
         labelNote?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Handy.palette.textSecondary) }
         OutlinedTextField(m.name, { m = m.copy(name = it) }, modifier = Modifier.fillMaxWidth().testTag("med-name"), singleLine = true,

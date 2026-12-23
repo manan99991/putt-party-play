@@ -295,6 +295,13 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
     /** What step [i] is given when every step before it runs. */
     fun given(i: Int): Kind = steps.take(i).fold(start) { k, s -> s.gives(k) ?: s.block.gives }
 
+    /** The same tool for something of [kind]: one that starts with text first reads the words in the photo, PDF or recording. */
+    fun fitted(kind: Kind): Chain {
+        if (steps.isEmpty() || start != Kind.TEXT) return this
+        val read = when (kind) { Kind.IMAGE -> Block.READ_TEXT; Kind.PDF -> Block.PDF_TEXT; Kind.AUDIO -> Block.SPEECH_TEXT; else -> return this }
+        return copy(steps = listOf(Step(read)) + steps)
+    }
+
     /** null when the steps fit together, otherwise a plain-words reason. */
     fun problem(starting: Kind = start): String? {
         if (steps.isEmpty()) return "Add at least one step."
@@ -799,7 +806,9 @@ object ChainPlanner {
         }
         val steps = ArrayList<Step>()
         // A running sheet: each receipt becomes one row added to the same list.
-        if (has("expense sheet", "expense log", "ledger", "running list", "running sheet", "monthly sheet")) {
+        if (has("expense sheet", "expense log", "ledger", "running list", "running sheet", "monthly sheet") ||
+            // Receipts into Excel: a row for each receipt, all in one sheet.
+            (has("receipts", "bills", "invoices") && has("excel", "xlsx", "spreadsheet", "sheet"))) {
             if (wantsPhoto || has("receipt")) steps.add(Step(Block.READ_TEXT))
             steps.add(Step(Block.EXPENSE_ROW)); steps.add(Step(Block.ADD_TO_LIST, mapOf("list" to TextTidy.DEFAULT_LIST)))
             return finish(ask, steps)

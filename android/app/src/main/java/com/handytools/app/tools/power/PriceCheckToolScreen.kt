@@ -130,7 +130,7 @@ private fun ComparePanel() {
             }
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { scan(it) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { busy }) { scan(it) }
     val camera = rememberCamera { scan(it) }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

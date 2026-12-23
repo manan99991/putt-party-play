@@ -97,7 +97,7 @@ fun FixItScreen() {
         }
     }
     val camera = rememberCamera { run(it) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { run(it) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { busy }) { run(it) }
     fun search(q: String) { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(FixIt.searchUrl(q)))) } }
 
     BackHandler(enabled = open != null || kind != null) { if (open != null) open = null else kind = null }

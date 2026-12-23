@@ -322,8 +322,8 @@ fun VoiceToolScreen() {
         if (granted) beginTake()
     }
 
-    val importer = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    val importer = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.AUDIO), busy = { busy }) { uri: Uri? ->
+        if (uri == null) return@rememberLineFiles
         busy = true; status = null
         scope.launch {
             val result = withContext(Dispatchers.IO) {
@@ -456,7 +456,7 @@ fun VoiceToolScreen() {
                 else if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) beginTake()
                 else permLauncher.launch(Manifest.permission.RECORD_AUDIO)
             }
-            HSecondaryButton(if (busy) "Working…" else "Import", modifier = Modifier.weight(1f), enabled = !recording && !busy) { importer.launch("audio/*") }
+            HSecondaryButton(if (busy) "Working…" else "Import", modifier = Modifier.weight(1f), enabled = !recording && !busy) { importer.launch(arrayOf("audio/*")) }
         }
         status?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
 

@@ -102,7 +102,9 @@ private fun ExampleSlot(id: String, title: String, hint: String, given: Payload?
         loading = true; problem = null
         scope.launch { val p = runCatching { ShowOnceWork.open(ctx, u) }.getOrNull(); loading = false; if (p == null) problem = "Tenzy can't read that kind of file." else put(p) }
     }
+    // One only: an example is one thing before and the same thing after.
     val photos = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { load(it) }
+    // One only: an example is one thing before and the same thing after.
     val files = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { load(it) }
     HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

@@ -125,7 +125,7 @@ fun ScanCsvScreen() {
             if (s.isNullOrBlank()) error = t("No text found in that image.") else { DataGrabSession.photo = uri; DataGrabSession.text = s; HandyHaptics.light(ctx) }
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { usePhoto(it) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { busy }) { usePhoto(it) }
     val camera = rememberCamera { usePhoto(it) }
 
     PowerToolPage("scancsv", compactHeader = text.isNotBlank()) {

@@ -106,6 +106,18 @@ object PaperFinds {
         receipts += receiptPdfs(ctx, window)
         receipts to dedupedCards(cards).map { it.copy(already = existing(ctx, it)) }
     }
+    /** Reads [uris] (true: a PDF, its first page) and says of each, the moment it's read, its words and the receipt or card it is. */
+    suspend fun readThese(ctx: Context, uris: Map<Uri, Boolean>, progress: (Int, Int) -> Unit, seen: (Uri, String, Receipt?, Card?) -> Unit) = withContext(Dispatchers.Default) {
+        val now = System.currentTimeMillis(); val order = uris.keys.toList(); val told = java.util.Collections.synchronizedSet(HashSet<Uri>())
+        val shots = order.mapIndexed { i, u -> Shot(u.toString(), now, now - i) {
+            (if (uris[u] == true) com.handytools.app.tools.power.DocEngine.loadPage(ctx, u, true, 0) else PhotoDays.small(ctx, u, 1600))?.let { com.handytools.app.tools.receipts.ReceiptRows.readable(it) } } }
+        reader { words -> sweep(shots, words = words, progress = progress) { s, text, b ->
+            val u = Uri.parse(s.id); told += u
+            val r = receipt(s.id, s.created, 0L, text, look(b))
+            seen(u, text, r, if (r == null) card(s, text) else null)
+        } }
+        order.filter { it !in told }.forEach { seen(it, "", null, null) }
+    }
     private fun card(s: Shot, text: String): Card? {
         if (text.isBlank()) return null
         val r = CaptureClassifier.classify(text)

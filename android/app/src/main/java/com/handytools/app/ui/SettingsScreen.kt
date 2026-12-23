@@ -112,12 +112,12 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(t.t("Tenzy Pro"), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
-                    Text(if (BuildConfig.INTERNAL_UNLOCK) "Internal testing build — everything unlocked" else if (premium) t.t("Every helper, no limits")
-                        else t.f("%@ a month or %@ a year", HandyApp.instance.billing.monthlyPriceShown, HandyApp.instance.billing.yearlyPriceShown),
-                        fontSize = 13.sp, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(if (BuildConfig.INTERNAL_UNLOCK) "Testing build" else if (premium) t.t("Every helper, no limits")
+                        else t.f("%@ a month", HandyApp.instance.billing.monthlyPriceShown),
+                        fontSize = 13.sp, color = Handy.palette.textSecondary)
                 }
                 Spacer(Modifier.width(4.dp))
-                Text(t.t(if (premium && !BuildConfig.INTERNAL_UNLOCK) "Manage subscription" else "See Pro"), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                Text(t.t(if (premium && !BuildConfig.INTERNAL_UNLOCK) "Manage" else "See Pro"), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
                     color = HandyColors.OnAccent, maxLines = 1,
                     modifier = Modifier.clip(CircleShape).background(HandyColors.Accent).padding(horizontal = 16.dp, vertical = 8.dp))
             }
@@ -132,9 +132,9 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                     ctx.startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
                 Divider2()
-                Row2(Icons.Outlined.Autorenew, 0xFFEC4899, t.t("Smart autoruns"), t.t("Jobs Tenzy does for you at the end of the day")) { onOpen("autoruns") }
+                Row2(Icons.Outlined.Autorenew, 0xFFEC4899, t.t("Smart autoruns"), t.t("Small jobs done for you each day")) { onOpen("autoruns") }
                 Divider2()
-                Box(Modifier.padding(horizontal = 6.dp)) { BusinessSwitchRow() }
+                BusinessSwitchRow()
             }
 
             // 2 — help.
@@ -185,7 +185,7 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                     ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://manan99991.github.io/tenzy/terms.html")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
                 Divider2()
-                Row2(Icons.Outlined.Info, 0xFF64748B, t.t("About"), "Version ${BuildConfig.VERSION_NAME} · Made by one person in Illinois") { showAbout = true }
+                Row2(Icons.Outlined.Info, 0xFF64748B, t.t("About Tenzy"), t.t("Version") + " " + BuildConfig.VERSION_NAME) { showAbout = true }
             }
             Spacer(Modifier.height(HandyTokens.Space8))
             // A quiet version footer so the page reads as finished on a tall screen — no dead space below the last card.
@@ -210,20 +210,21 @@ private fun Divider2() {
 
 /** One row of the concepts' grouped list: a coloured icon square, the name, a line or the value, a chevron. */
 @Composable
-private fun Row2(icon: ImageVector, hex: Long, title: String, sub: String? = null, value: String? = null,
-                 chevron: ImageVector = Icons.Outlined.ChevronRight, onClick: () -> Unit) {
+internal fun Row2(icon: ImageVector, hex: Long, title: String, sub: String? = null, value: String? = null,
+                 chevron: ImageVector = Icons.Outlined.ChevronRight, modifier: Modifier = Modifier, trailing: (@Composable () -> Unit)? = null, onClick: () -> Unit) {
     val tint = Color(hex)
-    Row(Modifier.fillMaxWidth().heightIn(min = 54.dp).clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp),
+    Row(modifier.fillMaxWidth().heightIn(min = 54.dp).clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(Brush.linearGradient(listOf(tint, tint.copy(alpha = 0.7f)))),
+        Box(Modifier.testTag("set-tile").size(34.dp).clip(RoundedCornerShape(10.dp)).background(Brush.linearGradient(listOf(tint, tint.copy(alpha = 0.7f)))),
             contentAlignment = Alignment.Center) { Icon(icon, null, Modifier.size(19.dp), tint = Color.White) }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (sub != null) Text(sub, fontSize = 12.sp, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onBackground)
+            // Wraps rather than being cut: a line that ends in "…" says nothing.
+            if (sub != null) Text(sub, fontSize = 12.sp, lineHeight = 15.sp, color = Handy.palette.textSecondary)
         }
         if (value != null) Text(value, fontSize = 15.sp, color = Handy.palette.textSecondary, maxLines = 1)
-        Icon(chevron, null, Modifier.size(20.dp), tint = Handy.palette.textSecondary)
+        if (trailing != null) trailing() else Icon(chevron, null, Modifier.size(20.dp), tint = Handy.palette.textSecondary)
     }
 }
 
@@ -240,6 +241,7 @@ fun AllToolsScreen(onOpen: (String) -> Unit) {
         Spacer(Modifier.height(HandyTokens.Space16))
         TOOLS.forEach { t -> MapRow(t.name, t.blurb, pro = ToolGate.isPro(t.route) && !premium) { onOpen(t.route) } }
         Spacer(Modifier.height(HandyTokens.Space24))
+        NavBarSpace()
     }
 }
 
@@ -331,7 +333,7 @@ private fun AboutDialog(onDismiss: () -> Unit) {
     val details = "Tenzy $version\n${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE}"
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Outlined.Info, null, tint = HandyColors.Accent) },
+        icon = { androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(com.handytools.app.R.drawable.tenzy_mark), null, Modifier.size(56.dp)) },
         title = { Text(com.handytools.app.I18n.t("Tenzy")) },
         text = {
             Column {

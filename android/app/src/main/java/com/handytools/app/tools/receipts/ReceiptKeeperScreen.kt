@@ -130,7 +130,7 @@ fun ReceiptKeeperScreen() {
             if (d == null) error = t("Couldn't read that photo. Try again, or pick another.") else { draft = d; HandyHaptics.light(ctx) }
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { usePhoto(it) }
+    val picker = com.handytools.app.tools.rememberLinePhotos() { usePhoto(it) }
     val camera = rememberCamera { usePhoto(it) }
 
     PowerToolPage("receipts", compactHeader = draft != null || open != null) {
@@ -313,6 +313,7 @@ private fun Detail(r: Receipt, onClose: () -> Unit, onDelete: () -> Unit) {
     var packPreview by remember { mutableStateOf<Bitmap?>(null) }
     var making by remember { mutableStateOf(false) }
     fun useProblem(u: Uri?) { if (u != null) scope.launch { problem = withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, u, 1600) }; pack = null } }
+    // One only: the warranty letter shows one photo of the fault.
     val pickProblem = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { useProblem(it) }
     val shootProblem = rememberCamera { useProblem(it) }
     val today = LocalDate.now()

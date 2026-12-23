@@ -1,5 +1,8 @@
 package com.handytools.app.ui
 
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -94,7 +97,7 @@ fun PowerToolPage(
                 Text(com.handytools.app.I18n.t(tool.name), Modifier.align(Alignment.Center).padding(horizontal = 52.dp),
                     color = MaterialTheme.colorScheme.onBackground, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
             }
-            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).imePadding()) {
+            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).consumeWindowInsets(WindowInsets.navigationBars).imePadding()) {
                 if (compactHeader) Spacer(Modifier.height(8.dp))
                 else Column(Modifier.padding(horizontal = HandyTokens.Gutter).padding(top = 6.dp, bottom = 12.dp).fillMaxWidth()
                     .glass(26.dp, tint = accent ?: toolTint(route), hero = true).padding(horizontal = 16.dp, vertical = 14.dp),
@@ -165,7 +168,7 @@ fun PowerToolPage(
             )
             // imePadding keeps the focused field above the keyboard; verticalScroll brings any lower
             // control into view so the keyboard never covers where you're typing.
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).imePadding()) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).consumeWindowInsets(WindowInsets.navigationBars).imePadding()) {
                 // What the tool does — full text, never chopped.
                 if (tool.about.isNotEmpty()) {
                     Text(

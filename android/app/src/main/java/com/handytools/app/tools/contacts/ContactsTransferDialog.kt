@@ -64,7 +64,7 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
     var confirm by remember { mutableStateOf(false) }
 
     // A .vcf file (for example Google's "Export as vCard") is handed to the system importer, which asks which account to save into.
-    val vcfPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+    val vcfPicker = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.FILE)) { uri ->
         if (uri != null) runCatching {
             ctx.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "text/x-vcard")
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK))

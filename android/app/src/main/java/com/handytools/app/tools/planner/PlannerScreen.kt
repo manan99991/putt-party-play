@@ -205,7 +205,7 @@ fun PlannerScreen() {
             else board = b.copy(notes = b.notes + "Read by text recognition. Handwriting can be misread — tap any item to fix it.")
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) read(u) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { reading }) { u -> if (u != null) read(u) }
     val camera = rememberCamera { read(it) }
 
     PowerToolPage("planner", compactHeader = s.entries.isNotEmpty()) {

@@ -205,6 +205,9 @@ jobs:
           adb exec-out run-as com.tenzy.toolkit tar -c -C files facefun > "$RUNNER_TEMP/facefun.tar" 2>/dev/null \
             && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/facefun.tar" && rm -f "$RUNNER_TEMP/facefun.tar" || echo "the pictures couldn't be pulled"
           echo "pictures pulled: $(ls "$RUNNER_TEMP/facefun" 2>/dev/null | wc -l)"
+          # Pages photographed by the page tests (made-up things only), to look at.
+          adb exec-out run-as com.tenzy.toolkit tar -c -C files shots > "$RUNNER_TEMP/shots.tar" 2>/dev/null \
+            && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/shots.tar" && rm -f "$RUNNER_TEMP/shots.tar" || echo "no page pictures"
           # Animate's renders (drawn, numbered pictures only), to look at.
           adb exec-out run-as com.tenzy.toolkit tar -c -C files animate > "$RUNNER_TEMP/animate.tar" 2>/dev/null \
             && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/animate.tar" && rm -f "$RUNNER_TEMP/animate.tar" || echo "the renders couldn't be pulled"
@@ -216,6 +219,11 @@ jobs:
           echo "---- Media3 / app errors from the device log"
           adb logcat -d -v brief '*:E' 2>/dev/null | grep -E "Transformer|ExportException|media3|AndroidRuntime|com.tenzy" | head -60 || true
           grep -q "^OK (" device-tests.log || exit 1
+
+      - name: Keep the page pictures (made-up things only)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: shots, path: "${{ runner.temp }}/shots", if-no-files-found: ignore, retention-days: 14 }
 
       - name: Publish Animate's renders (drawn pictures only)
         if: always()

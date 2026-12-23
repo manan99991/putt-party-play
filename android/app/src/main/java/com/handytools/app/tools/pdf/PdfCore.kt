@@ -97,7 +97,7 @@ object PdfCore {
 /** "Choose a PDF" — the first screen of every PDF tool. */
 @Composable
 fun PdfPicker(line: String, mime: String = "application/pdf", onPicked: (Uri) -> Unit) {
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(onPicked) }
+    val pick = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { it?.let(onPicked) }
     Text(I18n.t(line), color = Handy.palette.textSecondary)
     Spacer(Modifier.size(12.dp))
     HPrimaryButton("Choose a PDF", modifier = Modifier.testTag("pdf-pick")) { pick.launch(arrayOf(mime)) }

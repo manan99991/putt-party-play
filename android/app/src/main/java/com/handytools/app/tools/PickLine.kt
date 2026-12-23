@@ -1,0 +1,150 @@
+package com.handytools.app.tools
+
+import android.content.Context
+import android.net.Uri
+import androidx.activity.compose.ManagedActivityResultLauncher
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.weight
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import com.handytools.app.I18n
+import com.handytools.app.tools.builder.Kind
+import com.handytools.app.tools.builder.kindOf
+import com.handytools.app.ui.HPrimaryButton
+import com.handytools.app.ui.HTextButton
+
+/**
+ * Several things picked for a tool that works on one at a time (the iPhone's PickLine): the first opens at once and the
+ * rest wait in line, with "2 of 5 · Next one" under the tool's page. Nothing picked is ever dropped. Tools that take
+ * several together (a collage, a Zip) use [rememberManyPhotos] and [rememberManyFiles] and get them all.
+ *
+ * Every picker in the app is one of these four. A picker for one single thing needs its reason written beside it
+ * ("One only: ..."); PickersTest fails without it.
+ */
+object PickLine {
+    class Line(val owner: String, val rest: List<Uri>, val total: Int) { val at: Int get() = total - rest.size }
+    var line by mutableStateOf<Line?>(null); private set
+    private class Hand(val use: (Uri) -> Unit, val busy: () -> Boolean)
+    private val hands = mutableStateMapOf<String, Hand>()
+
+    /** The pages the pickers belong to, while they are open. */
+    internal fun here(owner: String, use: (Uri) -> Unit, busy: () -> Boolean) { hands[owner] = Hand(use, busy) }
+    internal fun gone(owner: String) { if (line?.owner != owner) hands.remove(owner) }
+    /** The page on screen (its place in Back). The line shows only on the page it was picked on. */
+    var page by mutableStateOf<String?>(null)
+    private var on: String? = null
+
+    fun start(owner: String, picked: List<Uri>) {
+        val all = picked.distinct()
+        val first = all.firstOrNull() ?: return
+        line?.owner?.takeIf { it != owner }?.let { hands.remove(it) }
+        on = page
+        line = if (all.size > 1) Line(owner, all.drop(1), all.size) else null
+        hands[owner]?.use?.invoke(first)
+    }
+    fun next() {
+        val l = line ?: return
+        val hand = hands[l.owner] ?: return
+        val u = l.rest.first()
+        line = if (l.rest.size > 1) Line(l.owner, l.rest.drop(1), l.total) else Line(l.owner, emptyList(), l.total)
+        hand.use(u)
+    }
+    fun clear() { line = null }
+    /** Shown only on the page the things were picked on. (A tool's "Choose a file" card goes away once a file is in, so
+     *  it's the page that counts, not the card.) */
+    val showing: Line? get() = line?.takeIf { it.owner in hands && on == page }
+    val busy: Boolean get() = line?.let { hands[it.owner]?.busy?.invoke() } == true
+}
+
+/** Files on their way to a tool's page (from the page for several files). The tool's own picker takes them when the page opens. */
+object ToolInbox {
+    private var route: String? = null
+    private var waiting: List<Pair<Uri, Kind?>> = emptyList()
+    fun give(ctx: Context, to: String, uris: List<Uri>) {
+        route = to
+        waiting = uris.map { it to kindOf(com.handytools.app.tools.power.FileArrivals.mimeOf(ctx, it), false) }
+    }
+    /** The ones a picker for [takes] can use, once. An empty [takes] is any file at all. */
+    fun take(takes: Set<Kind>): List<Uri> {
+        val mine = waiting.filter { takes.isEmpty() || it.second in takes }.map { it.first }
+        if (mine.isNotEmpty()) { waiting = emptyList(); route = null }
+        return mine
+    }
+    /** Another page was opened instead: nothing waits for a tool nobody went to. */
+    fun at(page: String?) { if (page != null && route != null && page != route) { route = null; waiting = emptyList() } }
+    val empty: Boolean get() = waiting.isEmpty()
+}
+
+@Composable
+private fun owned(takes: Set<Kind>, busy: () -> Boolean, use: (Uri) -> Unit): String {
+    val id = rememberSaveable { java.util.UUID.randomUUID().toString() }
+    val now by rememberUpdatedState(use); val nowBusy by rememberUpdatedState(busy)
+    DisposableEffect(id) { PickLine.here(id, { now(it) }, { nowBusy() }); onDispose { PickLine.gone(id) } }
+    LaunchedEffect(id) { ToolInbox.take(takes).let { if (it.isNotEmpty()) PickLine.start(id, it) } }
+    return id
+}
+
+/** Photos (or videos) for a tool that works on one at a time. */
+@Composable
+fun rememberLinePhotos(takes: Set<Kind> = setOf(Kind.IMAGE), busy: () -> Boolean = { false }, use: (Uri?) -> Unit): ManagedActivityResultLauncher<PickVisualMediaRequest, List<@JvmSuppressWildcards Uri>> {
+    val id = owned(takes, busy) { use(it) }
+    return rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(20)) { PickLine.start(id, it) }
+}
+
+/** Files for a tool that works on one at a time. */
+@Composable
+fun rememberLineFiles(takes: Set<Kind> = emptySet(), busy: () -> Boolean = { false }, use: (Uri?) -> Unit): ManagedActivityResultLauncher<Array<String>, List<@JvmSuppressWildcards Uri>> {
+    val id = owned(takes, busy) { use(it) }
+    return rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { PickLine.start(id, it) }
+}
+
+/** Photos (or videos) for a tool that takes several together. */
+@Composable
+fun rememberManyPhotos(max: Int, takes: Set<Kind> = setOf(Kind.IMAGE), use: (List<Uri>) -> Unit): ManagedActivityResultLauncher<PickVisualMediaRequest, List<@JvmSuppressWildcards Uri>> {
+    val now by rememberUpdatedState(use)
+    LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.isNotEmpty()) now(it.take(max)) } }
+    return rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(max)) { if (it.isNotEmpty()) now(it) }
+}
+
+/** Files for a tool that takes several together. */
+@Composable
+fun rememberManyFiles(takes: Set<Kind> = emptySet(), use: (List<Uri>) -> Unit): ManagedActivityResultLauncher<Array<String>, List<@JvmSuppressWildcards Uri>> {
+    val now by rememberUpdatedState(use)
+    LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.isNotEmpty()) now(it) } }
+    return rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { if (it.isNotEmpty()) now(it) }
+}
+
+/** "2 of 5 · Next one", under the page the things were picked on. */
+@Composable
+fun PickLineBar() {
+    val l = PickLine.showing ?: return
+    Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp).testTag("pick-line"),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("${l.at} ${I18n.t("of")} ${l.total}", Modifier.testTag("pick-line-count"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+        Spacer(Modifier.weight(1f))
+        HTextButton(I18n.t(if (l.rest.isEmpty()) "Done" else "Skip the rest"), Modifier.testTag("pick-line-skip")) { PickLine.clear() }
+        if (l.rest.isNotEmpty()) HPrimaryButton("Next one", Modifier.testTag("pick-line-next"), enabled = !PickLine.busy) { PickLine.next() }
+    }
+}

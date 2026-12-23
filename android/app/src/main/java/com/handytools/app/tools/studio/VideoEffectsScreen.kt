@@ -73,11 +73,13 @@ fun VideoEffectsScreen() {
     var arrived by remember { mutableStateOf<Uri?>(null) }
     fun picked(u: Uri) { arrived = u }
     val openRoute = com.handytools.app.LocalOpenTool.current
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let { u -> if (!com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) picked(u) } }
+    val pick = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO), busy = { working != null }) { it?.let { u -> if (!com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) picked(u) } }
     val record = rememberCamera(video = true) { source = it; preview = null; saved = null }
+    // One only: the video gets one backdrop.
     val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) {
         it?.let { u -> recipe = recipe.copy(background = "photo", backdrop = u.toString()) }
     }
+    // One only: one song plays under the video.
     val pickSong = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
         if (u != null) {
             runCatching { ctx.contentResolver.takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION) }

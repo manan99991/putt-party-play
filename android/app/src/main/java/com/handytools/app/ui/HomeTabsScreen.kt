@@ -354,8 +354,8 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
         Spacer(Modifier.height(HandyTokens.Space8))
         // Tenzy's mark and name (the Figma design, 12 Dec; no greeting — Manan, 12 Dec).
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(30.dp).clip(RoundedCornerShape(9.dp)).background(Brush.linearGradient(listOf(Color(0xFFD2FF3A), Color(0xFF7B5CFF)))),
-                contentAlignment = Alignment.Center) { Icon(Icons.Outlined.AutoAwesome, null, tint = Color(0xFF14112B), modifier = Modifier.size(18.dp)) }
+            Box(Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).background(Color(0xFF12180F)), contentAlignment = Alignment.Center) {
+                androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(com.handytools.app.R.drawable.tenzy_mark), null, Modifier.size(32.dp)) }
             Spacer(Modifier.width(8.dp))
             Column {
                 Text("Tenzy", fontWeight = FontWeight.Bold, fontSize = 17.sp, color = MaterialTheme.colorScheme.onBackground, lineHeight = 18.sp)
@@ -776,23 +776,11 @@ private fun ResultRow(t: HTool, onClick: () -> Unit) {
 fun BusinessSwitchRow() {
     val ctx = LocalContext.current
     var on by remember { mutableStateOf(HomeShelves.businessOn(ctx)) }
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable {
-            on = !on; HomeShelves.setBusiness(ctx, on)
-        }.testTag("settings-business").padding(vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(Icons.Outlined.Work, null, tint = MaterialTheme.colorScheme.primary)
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(I18n.t("I run a small business"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground)
-            Text(I18n.t("Adds a Business tab to Home: invoices, expenses, customers and QR codes."),
-                style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-        }
-        androidx.compose.material3.Switch(checked = on, onCheckedChange = { on = it; HomeShelves.setBusiness(ctx, it) })
-    }
+    fun set(v: Boolean) { on = v; HomeShelves.setBusiness(ctx, v) }
+    // The same tile, indent and size as the rows above it.
+    Row2(Icons.Outlined.Work, 0xFFF97316, I18n.t("I run a small business"), I18n.t("Invoices, expenses and customers on Home"), modifier = Modifier.testTag("settings-business"),
+        trailing = { androidx.compose.material3.Switch(checked = on, onCheckedChange = { set(it) }) }) { set(!on) }
 }
-
 
 /** A picked file waiting for "What would you like to do?" (Home › Start with what you have). */
 object HomeHandoff {

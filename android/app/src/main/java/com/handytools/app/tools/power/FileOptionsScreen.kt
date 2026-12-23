@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.InsertDriveFile
 import androidx.compose.material.icons.outlined.OpenInNew
@@ -102,8 +103,16 @@ object FileArrivals {
         return out
     }
 
-    /** The type of a file: what the sender said, else what the phone knows, else from its name. */
-    fun mimeOf(ctx: Context, u: Uri): String {
+    private val seen = java.util.concurrent.ConcurrentHashMap<Uri, String>()
+    /** The type of a file: from what's in it, else what the sender said, else what the phone knows, else from its name. */
+    fun mimeOf(ctx: Context, u: Uri): String = seen.getOrPut(u) { look(ctx, u) }
+    private fun look(ctx: Context, u: Uri): String {
+        val head = runCatching { ctx.contentResolver.openInputStream(u)?.use { s -> val b = ByteArray(48); var n = 0; while (n < b.size) { val r = s.read(b, n, b.size - n); if (r < 0) break; n += r }; b.copyOf(n) } }.getOrNull()
+        head?.let { FileSniff.mime(it) }?.let { return it }
+        val said = said(ctx, u)
+        return if (head != null && FileSniff.isMp4(head) && !said.startsWith("video/") && !said.startsWith("audio/")) "video/mp4" else said
+    }
+    private fun said(ctx: Context, u: Uri): String {
         mimes[u]?.let { return it }
         val known = runCatching { ctx.contentResolver.getType(u) }.getOrNull()
         if (!known.isNullOrBlank() && known != "application/octet-stream") return known
@@ -127,14 +136,14 @@ fun OpenFirstRow(line: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun OptionRow(icon: ImageVector, title: String, line: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun OptionRow(icon: ImageVector?, title: String, line: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     HCard(modifier.fillMaxWidth(), onClick = onClick) {
         Row(Modifier.padding(HandyTokens.Space12), verticalAlignment = Alignment.CenterVertically) {
-            Icon(icon, null, Modifier.size(26.dp), tint = HandyColors.Accent)
+            Icon(icon ?: Icons.Outlined.AutoAwesome, null, Modifier.size(26.dp), tint = HandyColors.Accent)
             Spacer(Modifier.width(HandyTokens.Space12))
             Column(Modifier.weight(1f)) {
-                Text(I18n.t(title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(I18n.t(line), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(I18n.t(title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(I18n.t(line), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
         }
@@ -196,7 +205,13 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
         com.handytools.app.tools.builder.ShareToToolScreen(
             uri = if (kind == Kind.TEXT) null else u, mime = toolMime, text = if (kind == Kind.TEXT) text else null,
             otherWay = "Open with another app", onOpenInstead = { openExternally(ctx, u, m.mime) },
-            openFirst = { onOpen(u) }, openLine = line)
+            openFirst = { onOpen(u) }, openLine = line,
+            // A receipt leads with its own job, before the long list.
+            lead = if (kind != Kind.IMAGE) null else ({
+                val one = remember(u) { listOf(u) }
+                val look = rememberPileLook(one, remember(u) { mapOf(u to Kind.IMAGE) })
+                if (look.receipts.isNotEmpty()) ReceiptsCard(one, look)
+            }))
         return
     }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
@@ -237,29 +252,6 @@ private fun OldVideoPage(u: Uri, m: FileViewer.Meta, line: String, onOpen: (Uri)
     }
 }
 
-/** Several files: Open shows each one, then what fits them all, then each file with its own page. */
-@Composable
-private fun ManyFiles(uris: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Unit) {
-    val ctx = LocalContext.current
-    var names by remember(uris) { mutableStateOf<List<Pair<String, String>>?>(null) }
-    LaunchedEffect(uris) {
-        names = withContext(Dispatchers.IO) {
-            uris.map { u -> runCatching { FileViewer.probe(ctx, u) }.getOrNull().let { m -> (m?.name ?: (u.lastPathSegment ?: "File")) to (m?.let { it.typeLabel + " · " + FileViewer.humanSize(it.size) } ?: "") } }
-        }
-    }
-    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader(I18n.t("File options"), uris.size.toString() + " " + I18n.t("files"))
-        OpenFirstRow("See each one here") { onOpenAll() }
-        OptionRow(Icons.Outlined.Share, "Share or save them all", "Send them on together", Modifier.testTag("file-share-all")) { shareAll(ctx, uris) }
-        Text(I18n.t("Each file"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = HandyTokens.Space4))
-        val list = names
-        uris.forEachIndexed { i, u ->
-            val (n, meta) = list?.getOrNull(i) ?: ((u.lastPathSegment ?: "File") to "")
-            OptionRow(Icons.Outlined.InsertDriveFile, n, if (meta.isEmpty()) "Open it and everything for it" else meta, Modifier.testTag("file-each-$i")) { onOne(u) }
-        }
-    }
-}
-
 /** Open, for several files: each one shown, one after another, the way File Opener shows it. */
 @Composable
 fun OpenAllScreen(uris: List<Uri>) {
@@ -269,7 +261,7 @@ fun OpenAllScreen(uris: List<Uri>) {
     }
 }
 
-private fun shareAll(ctx: Context, uris: List<Uri>) {
+internal fun shareAll(ctx: Context, uris: List<Uri>) {
     runCatching {
         val i = if (uris.size == 1) Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, uris[0])
                 else Intent(Intent.ACTION_SEND_MULTIPLE).putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(uris))

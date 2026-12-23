@@ -1,5 +1,10 @@
 package com.handytools.app.ui
 
+import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -508,7 +513,10 @@ fun HomeScreen(onOpen: (String) -> Unit) {
         Column(Modifier.fillMaxSize()) {
           // Build-first shell: Build (the maker) is home, Search finds standalone tools, Settings holds
           // the map + themes + plan. One screen each, no horizontal rails — the whole app from one bar.
-          Box(Modifier.weight(1f).fillMaxWidth()) {
+          // The bar below stands on the phone's own bar, so that space is spoken for: a page above it that kept its own
+          // left a dead strip (three times the phone's bar on Settings, 1.0.24). While typing, the keyboard takes the bar's place.
+          val typing = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+          Box(Modifier.weight(1f).fillMaxWidth().testTag("tab-page").then(if (typing) Modifier else Modifier.consumeWindowInsets(WindowInsets.navigationBars))) {
             when (tab) {
                 // Home (23 Nov, same design as the iPhone): For you, every tab on screen, tiles named for the job.
                 0 -> HomeTabsScreen(onOpen = { r -> if (r == "mystuff") tab = 1 else onOpen(r) }, onBuild = { said -> com.handytools.app.tools.builder.BuilderHandoff.ask = said; onOpen("builder") }, onSeeAll = { tab = 3 })
@@ -584,8 +592,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                 }
             }
           }
-          NavBarSpace()
-          TenzyTabBar(tab) { tab = it }
+          if (!typing) TenzyTabBar(tab) { tab = it }
         }
     }
 }
@@ -603,7 +610,7 @@ private fun TenzyTabBar(selected: Int, onSelect: (Int) -> Unit) {
     // with dark-ink icon + label, the rest transparent with lavender icon + label. As the iPhone.
     val aurora = isAurora()
     Row(
-        Modifier.fillMaxWidth().navigationBarsPadding()
+        Modifier.fillMaxWidth().testTag("tab-bar").navigationBarsPadding()
             .padding(horizontal = HandyTokens.Space16, vertical = HandyTokens.Space8)
             .then(if (aurora) Modifier.glass(32.dp) else Modifier.background(MaterialTheme.colorScheme.surface, CircleShape))
             .padding(6.dp),

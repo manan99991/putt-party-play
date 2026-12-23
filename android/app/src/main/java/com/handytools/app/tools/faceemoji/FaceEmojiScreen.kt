@@ -89,8 +89,8 @@ fun FaceEmojiScreen() {
     var result by remember { mutableStateOf<Pair<Bitmap, File>?>(null) }
     var note by remember { mutableStateOf<String?>(null) }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { finding || working }) { uri: Uri? ->
+        if (uri == null) return@rememberLinePhotos
         note = null; result = null; covers = emptyList(); finding = true
         scope.launch {
             val b = withContext(Dispatchers.IO) { ScrubberEngine.loadBitmap(ctx, uri, 3000) }

@@ -218,18 +218,18 @@ fun VaultScreen() {
             }
         }
     }
-    val pickMedia = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(100)) { importMedia(it) }
-    val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
-        if (u != null) scope.launch {
+    val pickMedia = com.handytools.app.tools.rememberManyPhotos(100, setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO)) { importMedia(it) }
+    val pickFile = com.handytools.app.tools.rememberManyFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { picked ->
+        scope.launch { for (u in picked) {
             val name = runCatching { ctx.contentResolver.query(u, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null } }.getOrNull() ?: "File"
             val ext = name.substringAfterLast('.', "")
             val data = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openInputStream(u)?.use { it.readBytes() } }.getOrNull() }
-            if (data == null || data.size > VaultStore.MAX_BYTES) { toast = I18n.t("Couldn't read that file (the Vault takes files up to 150 MB)."); return@launch }
+            if (data == null || data.size > VaultStore.MAX_BYTES) { toast = I18n.t("Couldn't read that file (the Vault takes files up to 150 MB)."); continue }
             val now = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date())
             withContext(Dispatchers.IO) { VaultStore.add(ctx, if (VaultLogic.isVideo(ext)) VaultStore.Kind.VIDEO else VaultStore.Kind.DOCUMENT,
                 VaultLogic.niceTitle(name.substringBeforeLast('.'), ext, now), data = data, ext = ext) }
             toast = I18n.t("Locked in the Vault."); reload()
-        }
+        } }
     }
     // A photo taken here goes straight into the Vault: the camera writes to Tenzy's private cache (never the gallery),
     // and that copy is deleted as soon as it's sealed.

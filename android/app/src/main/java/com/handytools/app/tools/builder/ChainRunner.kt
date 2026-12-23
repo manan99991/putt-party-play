@@ -217,7 +217,9 @@ object ChainRunner {
             when {
                 b == Block.READ_TEXT && input is Payload.Pic -> {
                     val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-                    val text = try { r.process(InputImage.fromBitmap(input.bmp, 0)).await().text.trim() } finally { r.close() }
+                    val seen = try { r.process(InputImage.fromBitmap(com.handytools.app.tools.receipts.ReceiptRows.readable(input.bmp), 0)).await() } finally { r.close() }
+                    // A receipt's prices belong to the line they stand on, not to a column of their own.
+                    val text = (if (CaptureClassifier.classify(seen.text).kind == com.handytools.app.tools.power.CaptureKind.RECEIPT) com.handytools.app.tools.receipts.ReceiptRows.text(seen) else seen.text).trim()
                     if (text.isEmpty()) none() else Outcome.Done(Payload.Words(text))
                 }
                 b == Block.PULL_RECEIPT && input is Payload.Words -> {

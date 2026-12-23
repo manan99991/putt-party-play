@@ -60,6 +60,7 @@ fun AnimateScreen() {
     var analyzingMusic by page.keep("analyzingMusic") { mutableStateOf(false) }
     var syncBeat by page.keep("syncBeat") { mutableStateOf(true) }
 
+    // One only: one song plays under the whole video.
     val musicPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
         analyzingMusic = true; status = null; video = null
@@ -72,7 +73,7 @@ fun AnimateScreen() {
         }
     }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(80)) { uris: List<Uri> ->
+    val picker = com.handytools.app.tools.rememberManyPhotos(80) { uris: List<Uri> ->
         if (uris.isNotEmpty()) scope.launch {
             status = null; video = null
             val loaded = withContext(Dispatchers.IO) { AnimateRender.load(ctx, uris) }

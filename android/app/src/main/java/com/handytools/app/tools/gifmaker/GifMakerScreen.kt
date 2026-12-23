@@ -124,7 +124,7 @@ fun GifMakerScreen() {
     }
 
     val openRoute = com.handytools.app.LocalOpenTool.current
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { u: Uri? ->
+    val picker = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.VIDEO), busy = { busy }) { u: Uri? ->
         if (u != null && !com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) build(u)
     }
     val camera = com.handytools.app.ui.rememberCamera(video = true) { build(it) }
@@ -157,7 +157,7 @@ fun GifMakerScreen() {
 
         Spacer(Modifier.size(16.dp))
         HPrimaryButton(if (busy) "Building GIF…" else "Choose a video", modifier = Modifier.fillMaxWidth(), enabled = !busy) {
-            picker.launch("video/*")
+            picker.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
         }
         Spacer(Modifier.size(8.dp))
         HSecondaryButton(com.handytools.app.I18n.t("Record one now"), Modifier.testTag("tool-record"), enabled = !busy) { camera() }

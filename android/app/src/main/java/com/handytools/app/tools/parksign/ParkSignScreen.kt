@@ -97,7 +97,7 @@ fun ParkSignScreen() {
         }
     }
     val camera = rememberCamera { run(it) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { run(it) }
+    val picker = com.handytools.app.tools.rememberLinePhotos() { run(it) }
     val askNotes = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
     fun time(d: LocalDateTime): String =

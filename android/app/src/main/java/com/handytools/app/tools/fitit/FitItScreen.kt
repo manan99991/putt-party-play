@@ -98,10 +98,10 @@ fun FitItScreen() {
         if (k == FitKind.VIDEO && target < 1_000_000L) target = 16_000_000L
     }
     val camera = rememberCamera { take(it, FitKind.PHOTO) }
-    val media = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u ->
+    val media = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO)) { u ->
         if (u != null) take(u, if ((ctx.contentResolver.getType(u) ?: "").startsWith("video")) FitKind.VIDEO else FitKind.PHOTO)
     }
-    val pickPdf = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
+    val pickPdf = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { u ->
         if (u != null) {
             reset(); kind = FitKind.PDF; uri = u; srcName = PdfCore.name(ctx, u) + ".pdf"
             scope.launch { pdf = withContext(Dispatchers.IO) { PdfCore.copy(ctx, u) }; srcBytes = pdf?.length() ?: 0L

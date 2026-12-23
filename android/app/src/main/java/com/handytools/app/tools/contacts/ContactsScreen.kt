@@ -527,6 +527,7 @@ private fun PersonDialog(p: Person, groups: Map<String, String>, onClose: () -> 
             else photoNote = t("This contact's account doesn't allow photo changes.")
         }
     }
+    // One only: a contact has one photo.
     val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u ->
         if (u != null) scope.launch { kotlinx.coroutines.withContext(Dispatchers.IO) { com.handytools.app.SafeBitmap.decode(ctx, u, 1600) }?.let { setPhoto(it) } }
     }

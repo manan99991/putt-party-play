@@ -254,7 +254,7 @@ fun TranslateToolScreen() {
         camDenied = !granted
         if (granted) launchCamera()
     }
-    val library = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
+    val library = com.handytools.app.tools.rememberLinePhotos() { uri: Uri? ->
         if (uri != null) runCamera(uri)
     }
 

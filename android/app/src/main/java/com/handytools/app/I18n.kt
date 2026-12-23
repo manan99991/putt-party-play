@@ -12,7 +12,7 @@ import java.util.Locale
  * Loaded once in HandyApp.onCreate(); usage: `Text(I18n.t("Add to Reminders"))`, `Text(I18n.t(tool.name))`.
  */
 object I18n {
-    private var lang: String = "en"
+    var lang: String = "en"; private set
     private var table: Map<String, Map<String, String>> = emptyMap()
 
     /** Load the table and resolve the device language. Safe to call before any UI; failures leave English. */

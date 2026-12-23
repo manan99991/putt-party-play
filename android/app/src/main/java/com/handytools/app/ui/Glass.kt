@@ -10,11 +10,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ClipOp
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.asAndroidPath
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -53,12 +61,24 @@ fun AuroraGround(modifier: Modifier = Modifier) {
     }
 }
 
+/**
+ * A soft glow around [shape] and nothing inside it. The phone's own shadow is drawn under the whole panel, and through
+ * see-through glass it showed as a second, darker rectangle inside every card (Samsung, 1.0.24).
+ */
+fun Modifier.glowOutside(shape: Shape, color: Color, blur: Dp): Modifier = drawWithCache {
+    val path = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
+    val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        this.color = color.toArgb(); maskFilter = android.graphics.BlurMaskFilter(blur.toPx(), android.graphics.BlurMaskFilter.Blur.NORMAL)
+    }
+    onDrawBehind { clipPath(path, ClipOp.Difference) { drawIntoCanvas { it.nativeCanvas.drawPath(path.asAndroidPath(), paint) } } }
+}
+
 /** Glass panel: see-through violet, a lit edge, and a soft glow in the edge colour. */
 fun Modifier.glass(radius: Dp = 22.dp, tint: Color? = null, hero: Boolean = false): Modifier {
     val shape: Shape = RoundedCornerShape(radius)
     val edge = tint ?: Look.Violet
     return this
-        .shadow(if (hero) 14.dp else 6.dp, shape, ambientColor = edge.copy(alpha = 0.5f), spotColor = edge.copy(alpha = 0.5f))
+        .glowOutside(shape, edge.copy(alpha = if (hero) 0.42f else 0.26f), if (hero) 14.dp else 7.dp)
         .clip(shape)
         .background(Look.GlassFill.copy(alpha = 0.62f))
         .background(Brush.linearGradient(listOf((tint ?: Color(0xFF5A4BFF)).copy(alpha = if (tint == null) 0.22f else 0.34f), (tint ?: Color(0xFF2A2380)).copy(alpha = 0.06f))))

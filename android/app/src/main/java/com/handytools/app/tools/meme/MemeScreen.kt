@@ -84,8 +84,8 @@ fun MemeScreen() {
             got.firstOrNull()?.let { top = it.top; bottom = it.bottom }
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    val picker = com.handytools.app.tools.rememberLinePhotos() { uri: Uri? ->
+        if (uri == null) return@rememberLinePhotos
         scope.launch {
             val b = withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, uri, 1400) }
             if (b == null) { note = t("Couldn't open that photo — try another."); return@launch }

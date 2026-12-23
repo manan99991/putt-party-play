@@ -77,6 +77,21 @@ object VideoSteps {
         return best
     }
 
+    /** The videos one after another in one file, each whole and upright in the first one's shape, with their own sound. */
+    suspend fun join(ctx: Context, clips: List<Uri>, progress: (Double) -> Unit = {}): File? {
+        if (clips.size < 2) return null
+        val dims = MediaEngine.videoFrame(ctx, clips[0]) ?: return null
+        val k = minOf(1.0, 1920.0 / maxOf(dims.width, dims.height))
+        val w = (dims.width * k).toInt() / 2 * 2; val h = (dims.height * k).toInt() / 2 * 2
+        val items = clips.map { EditedMediaItem.Builder(MediaItem.fromUri(it)).setEffects(Effects(emptyList(),
+            listOf(Presentation.createForWidthAndHeight(w, h, Presentation.LAYOUT_SCALE_TO_FIT)))).build() }
+        val out = outFile(ctx, "mp4")
+        // A clip without sound gets silence, so the ones after it keep theirs.
+        val whole = Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(items))).experimentalSetForceAudioTrack(true).build()
+        val ok = com.handytools.app.tools.studio.Reels.export(ctx, whole, out, progress)
+        return if (ok && out.length() > 0L) out else { out.delete(); null }
+    }
+
     /** Re-encode to a plain H.264 MP4 — the one format Windows, Android, WhatsApp and the web all play. Drops metadata. */
     suspend fun toMp4(ctx: Context, uri: Uri): File? {
         val out = outFile(ctx, "mp4")

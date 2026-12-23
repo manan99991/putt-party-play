@@ -68,12 +68,12 @@ fun AiScreen(route: String) {
     var working by remember { mutableStateOf(false) }
     val overQuota = !Usage.hasRoom(ctx, "ai", Limits.FREE_AI_PER_DAY)
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { working }) { uri: Uri? ->
+        if (uri == null) return@rememberLinePhotos
         // Gate here, but only spend a unit once ML Kit actually returns a result (below) — a failed
         // read or an unreadable image must not burn the user's daily allowance.
-        if (!Usage.hasRoom(ctx, "ai", Limits.FREE_AI_PER_DAY)) return@rememberLauncherForActivityResult
-        val bmp = com.handytools.app.SafeBitmap.decode(ctx, uri) ?: run { output = "Couldn't read that image."; return@rememberLauncherForActivityResult }
+        if (!Usage.hasRoom(ctx, "ai", Limits.FREE_AI_PER_DAY)) return@rememberLinePhotos
+        val bmp = com.handytools.app.SafeBitmap.decode(ctx, uri) ?: run { output = "Couldn't read that image."; return@rememberLinePhotos }
         working = true; output = ""
         val image = InputImage.fromBitmap(bmp, 0)
         if (s.kind == Kind.OCR) {

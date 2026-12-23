@@ -207,16 +207,17 @@ fun MediaToolScreen() {
         scope.launch { videoDims = withContext(Dispatchers.IO) { MediaEngine.videoDims(ctx, uri) } }
     }
 
-    val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) loadPhoto(u) }
+    val photoPicker = com.handytools.app.tools.rememberLinePhotos(busy = { working }) { u -> if (u != null) loadPhoto(u) }
     val openRoute = com.handytools.app.LocalOpenTool.current
-    val videoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { list ->
-        if (list.size == 1 && LegacyVideo.sendIfOld(ctx, list[0], openRoute)) return@rememberLauncherForActivityResult
+    val videoPicker = com.handytools.app.tools.rememberManyPhotos(10, setOf(com.handytools.app.tools.builder.Kind.VIDEO)) { list ->
+        if (list.size == 1 && LegacyVideo.sendIfOld(ctx, list[0], openRoute)) return@rememberManyPhotos
         if (list.isNotEmpty()) {
             loadVideo(list.first())
             queue.clear(); queue.addAll(list.drop(1)); batchRun = false; batchIdx = 1; batchTotal = list.size
         }
     }
 
+    // One only: a cut-out goes on one backdrop.
     val backdropPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u ->
         if (u != null) scope.launch { backdrop = withContext(Dispatchers.IO) { com.handytools.app.SafeBitmap.decode(ctx, u, 3000) }; bgSel = 4; result = null }
     }

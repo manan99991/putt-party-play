@@ -106,7 +106,7 @@ fun ScenesScreen() {
         }
     }
     val camera = rememberCamera { take(it) }
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let(::take) }
+    val pick = com.handytools.app.tools.rememberLinePhotos(busy = { working }) { it?.let(::take) }
 
     PowerToolPage("scenes") {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {

@@ -182,7 +182,7 @@ internal fun DocScanPanel(st: DocScanState) {
         val result = GmsDocumentScanningResult.fromActivityResultIntent(res.data)
         addPages(result?.pages?.map { it.imageUri } ?: emptyList())
     }
-    val libraryPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { addPages(it) }
+    val libraryPicker = com.handytools.app.tools.rememberManyPhotos(10) { addPages(it) }
     val askNotif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         if (ok) st.billFound?.let { f -> BillReminder.schedule(ctx, f.date, f.amount); st.billSet = true; st.billStatus = "Reminder set — we'll nudge you the day before." }
         else st.billStatus = "Turn on notifications for Tenzy in Settings to get the reminder."
@@ -466,8 +466,8 @@ internal fun DocSignPanel(st: DocSignState) {
         }
     }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    val picker = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF, com.handytools.app.tools.builder.Kind.IMAGE), busy = { st.loading }) { uri ->
+        if (uri == null) return@rememberLineFiles
         st.loading = true; st.status = null; st.items.clear(); st.pending = null; st.page = null
         scope.launch {
             val info = withContext(Dispatchers.IO) {

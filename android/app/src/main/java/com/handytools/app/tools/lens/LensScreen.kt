@@ -80,7 +80,7 @@ fun LensContent() {
             .addOnSuccessListener { working = false; text = TextFieldValue(it.text); if (it.text.isBlank()) error = "No readable text found in that image." }
             .addOnFailureListener { working = false; error = "Couldn't read text from that image. Try another photo." }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> usePhoto(uri) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { working }) { uri -> usePhoto(uri) }
     val camera = com.handytools.app.ui.rememberCamera { usePhoto(it) }
 
     // Read a sentence at a time, so it can skip on, go back and say how long is left.
@@ -116,7 +116,7 @@ fun LensContent() {
             }
         }
     }
-    val pdf = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { u ->
+    val pdf = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF), busy = { working }) { u ->
         if (u != null) { working = true; error = null; scope.launch {
             val w = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 com.handytools.app.tools.builder.BuilderInputs.pdfText(ctx, u)?.takeIf { it.isNotBlank() }
@@ -171,7 +171,7 @@ fun LensContent() {
         Spacer(Modifier.size(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HSecondaryButton(com.handytools.app.I18n.t("Paste or link"), Modifier.weight(1f).testTag("lens-paste")) { usePasted() }
-            HSecondaryButton("PDF", Modifier.weight(1f).testTag("lens-pdf")) { pdf.launch("application/pdf") }
+            HSecondaryButton("PDF", Modifier.weight(1f).testTag("lens-pdf")) { pdf.launch(arrayOf("application/pdf")) }
         }
         if (working) { Spacer(Modifier.size(12.dp)); Text(com.handytools.app.I18n.t("Reading the text…"), color = Handy.palette.textSecondary) }
         error?.let { Spacer(Modifier.size(12.dp)); Text(com.handytools.app.I18n.t(it), color = com.handytools.app.ui.HandyColors.Danger, style = MaterialTheme.typography.bodySmall) }

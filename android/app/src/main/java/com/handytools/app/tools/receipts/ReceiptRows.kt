@@ -23,6 +23,13 @@ object ReceiptRows {
         return out.joinToString("\n") { row -> row.sortedBy { it.x }.joinToString("  ") { it.text.trim() } }
     }
 
+    /** A small picture (a receipt forwarded in a chat is often 15 to 30 KB) blown up, so its print is big enough to read. */
+    fun readable(b: android.graphics.Bitmap): android.graphics.Bitmap {
+        val most = maxOf(b.width, b.height); if (most >= 1300) return b
+        val k = 1600f / most
+        return android.graphics.Bitmap.createScaledBitmap(b, (b.width * k).toInt().coerceAtLeast(1), (b.height * k).toInt().coerceAtLeast(1), true)
+    }
+
     /** What was read, in whichever order adds up better. */
     fun text(t: Text): String {
         val lines = t.textBlocks.flatMap { it.lines }.filter { it.boundingBox != null && it.text.isNotBlank() }

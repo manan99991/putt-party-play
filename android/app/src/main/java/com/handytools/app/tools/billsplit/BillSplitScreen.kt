@@ -160,7 +160,7 @@ fun BillSplitScreen() {
         }
     }
     val camera = rememberCamera { read(it) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { read(it) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { busy }) { read(it) }
     fun addPerson() {
         val n = newName.trim()
         if (n.isEmpty()) return

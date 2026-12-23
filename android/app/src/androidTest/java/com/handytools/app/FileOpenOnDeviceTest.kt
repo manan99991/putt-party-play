@@ -117,7 +117,9 @@ class FileOpenOnDeviceTest {
         val a = fixture("letter.pdf"); val b = fixture("bundle.zip")
         launch(Intent(Intent.ACTION_SEND_MULTIPLE).setType("*/*")
             .putParcelableArrayListExtra(Intent.EXTRA_STREAM, arrayListOf(content(a), content(b))))
-        assertFilePage("Share, PDF + ZIP", listOf("Share or save them all", "letter.pdf", "bundle.zip"))
+        assertFilePage("Share, PDF + ZIP", listOf("Share or save them all", "Each file"))
+        find("Each file")!!.click()                       // folded, and last
+        find("bundle.zip")
         assertNotNull("the two files aren't listed one by one", device.findObject(By.text("bundle.zip")))
         val open = find("Open")
         assertNotNull("two files: no Open row", open)
@@ -126,6 +128,7 @@ class FileOpenOnDeviceTest {
         assertNoCouldntOpen("after opening two files")
         device.pressBack()
         // One of the two on its own page, Open first again.
+        find("Each file")?.click()
         val zip = find("bundle.zip")
         if (zip == null) android.util.Log.i("FILEOPEN", "FILEOPEN| after Back: " + device.findObjects(By.textContains("")).take(30).joinToString(" / ") { it.text ?: "" })
         assertNotNull("after Back from Open, the ZIP's row isn't there", zip)

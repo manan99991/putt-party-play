@@ -210,6 +210,7 @@ fun AudioTagsScreen() {
     var filled by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     DisposableEffect(Unit) { onDispose { job.clear(); guessJob.clear() } }
+    // One only: a song has one cover.
     val photo = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u ->
         if (u != null) scope.launch { withContext(Dispatchers.IO) { AudioNamer.coverFromPhoto(ctx, u) }?.let { cover = it; job.clear() } }
     }

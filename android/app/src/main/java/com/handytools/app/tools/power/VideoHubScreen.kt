@@ -123,7 +123,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
 
     LaunchedEffect(initialUri) { if (initialUri != null && !page.busy && source != initialUri) load(initialUri) }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
+    val picker = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.VIDEO), busy = { working }) { uri: Uri? ->
         if (uri != null) load(uri)
     }
 

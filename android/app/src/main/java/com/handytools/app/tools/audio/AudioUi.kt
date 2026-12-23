@@ -108,13 +108,14 @@ suspend fun takeLocal(ctx: Context, uri: Uri): Pair<Uri, String>? = withContext(
 @Composable
 fun rememberSoundPicker(multiple: Boolean = false, onPicked: (List<Uri>) -> Unit): () -> Unit {
     val types = arrayOf("audio/*", "video/*")
+    val sounds = setOf(com.handytools.app.tools.builder.Kind.AUDIO, com.handytools.app.tools.builder.Kind.VIDEO)
     if (multiple) {
-        val l = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { if (it.isNotEmpty()) onPicked(it) }
+        val l = com.handytools.app.tools.rememberManyFiles(sounds) { onPicked(it) }
         return { l.launch(types) }
     }
     val openRoute = com.handytools.app.LocalOpenTool.current
     val ctx = androidx.compose.ui.platform.LocalContext.current
-    val l = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null && !com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) onPicked(listOf(u)) }
+    val l = com.handytools.app.tools.rememberLineFiles(sounds) { u -> if (u != null && !com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) onPicked(listOf(u)) }
     return { l.launch(types) }
 }
 
@@ -162,7 +163,8 @@ fun SoundPickCard(line: String, note: String? = null, multiple: Boolean = false,
     LaunchedEffect(recorder.recording) { while (recorder.recording) { recorder.poll(); delay(80) } }
     val pick = rememberSoundPicker(multiple) { uris ->
         busy = true; error = null
-        scope.launch {
+        // Not this card's own scope: with several picked, the card is gone by the time the next one is opened.
+        kotlinx.coroutines.MainScope().launch {
             val got = uris.take(50).mapNotNull { takeLocal(ctx, it) }
             busy = false
             if (got.isEmpty()) error = t("Couldn't open that file. Try another one.") else onFiles(got)

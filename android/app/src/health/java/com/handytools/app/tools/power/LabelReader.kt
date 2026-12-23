@@ -176,7 +176,7 @@ internal fun LabelPanel() {
         busy = true; result = null
         scope.launch { result = LabelReader.decodeLabel(readPhoto(ctx, uri) ?: ""); busy = false }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { decode(it) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { busy }) { decode(it) }
     val camera = rememberCamera { decode(it) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

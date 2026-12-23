@@ -109,7 +109,7 @@ private fun ScanTab() {
     androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) { granted = true; camDenied = false }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
+    val picker = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.IMAGE)) { u ->
         if (u != null) { pickedUri = u; imageError = false; decoded = null }
     }
 

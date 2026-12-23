@@ -230,7 +230,7 @@ private fun DescribePanel() {
         description = text; busy = false
         if (speak) speaker.say(text)
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u: Uri? ->
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { busy }) { u: Uri? ->
         if (u != null) scope.launch { withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, u, 1280) }?.let { describe(it, true) } }
     }
 

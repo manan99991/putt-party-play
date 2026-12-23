@@ -84,8 +84,8 @@ internal fun DocMergePanel(st: DocMergeState) {
     val scope = rememberCoroutineScope()
     val hasRoom = Usage.hasRoom(ctx, "pdftools", Limits.FREE_PDF_OPS_PER_DAY)
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
-        if (uris.isEmpty()) return@rememberLauncherForActivityResult
+    val picker = com.handytools.app.tools.rememberManyFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { uris ->
+        if (uris.isEmpty()) return@rememberManyFiles
         st.working = true; st.status = null
         scope.launch {
             val infos = withContext(Dispatchers.IO) { uris.map { DocEngine.pdfInfo(ctx, it) } }

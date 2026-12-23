@@ -155,8 +155,8 @@ fun SafetyToolScreen() {
         show(SafetyEngine.checkQr(v), "QR: " + v.take(40))
     }
 
-    val library = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    val library = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.FILE), busy = { qrBusy }) { uri: Uri? ->
+        if (uri == null) return@rememberLinePhotos
         qrBusy = true; qrStatus = null; scanning = false
         scope.launch {
             val pair = withContext(Dispatchers.IO) {
@@ -176,8 +176,8 @@ fun SafetyToolScreen() {
     }
     // Read a suspicious message straight out of a screenshot (OCR on-device), so you don't have to
     // retype it — then check it automatically.
-    val msgPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    val msgPicker = com.handytools.app.tools.rememberLinePhotos(busy = { msgBusy }) { uri: Uri? ->
+        if (uri == null) return@rememberLinePhotos
         msgBusy = true; msgNote = null
         scope.launch {
             val text = withContext(Dispatchers.IO) {

@@ -201,8 +201,8 @@ private fun ShareSendPanel(st: ShareSendState) {
         }
     }
 
-    val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) start(uri) }
-    val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) start(uri) }
+    val filePicker = com.handytools.app.tools.rememberLineFiles() { uri -> if (uri != null) start(uri) }
+    val photoPicker = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO)) { uri -> if (uri != null) start(uri) }
 
     // Preview-first: the file being sent.
     val uri = st.uri
@@ -371,8 +371,8 @@ private fun ShareScanPanel(st: ShareScanState) {
         camGranted = ok
         if (ok) st.scanning = true else st.status = "Camera is off for Tenzy — use From image, or allow the camera in Settings."
     }
-    val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    val imagePicker = com.handytools.app.tools.rememberLinePhotos(busy = { st.busy }) { uri ->
+        if (uri == null) return@rememberLinePhotos
         st.busy = true; st.status = null; st.scanning = false
         scope.launch {
             val d = withContext(Dispatchers.IO) { ShareEngine.decodeImage(ctx, uri) }

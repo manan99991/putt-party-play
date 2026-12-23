@@ -410,6 +410,7 @@ internal fun FromPhoto(metric: Boolean, start: Bitmap? = null, onSaved: () -> Un
     var taps by remember { mutableStateOf(listOf<Pair<Float, Float>>()) }
     var box by remember { mutableStateOf(IntSize(1, 1)) }
     var note by remember { mutableStateOf<String?>(null) }
+    // One only: the taps are measured on one picture.
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u: Uri? -> if (u != null) { bmp = SafeBitmap.decode(ctx, u, 2000); taps = emptyList() } }
     val camera = com.handytools.app.ui.rememberCamera { u -> bmp = SafeBitmap.decode(ctx, u, 2000); taps = emptyList() }
     Text(t("Lay a bank card, a sheet of paper or a coin flat next to what you're measuring, and take the photo straight down."), fontSize = 13.sp, color = Handy.palette.textSecondary)

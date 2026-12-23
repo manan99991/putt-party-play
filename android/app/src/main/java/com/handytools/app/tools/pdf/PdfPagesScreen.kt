@@ -43,6 +43,7 @@ import com.handytools.app.ui.PowerToolPage
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -101,20 +102,21 @@ fun PdfPagesScreen() {
     var working by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf<String?>(null) }
 
+    val inTurn = remember { kotlinx.coroutines.sync.Mutex() }      // several PDFs go in one after another, in order
     fun add(uri: android.net.Uri, first: Boolean) {
         working = true
-        scope.launch {
+        scope.launch { inTurn.withLock {
             val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
             val n = f?.let { PdfCore.pageCount(it) } ?: 0
-            if (f == null || n == 0) { note = I18n.t("That PDF couldn't be opened. It may be damaged or locked with a password."); working = false; return@launch }
+            if (f == null || n == 0) { note = I18n.t("That PDF couldn't be opened. It may be damaged or locked with a password."); working = false; return@withLock }
             val src = if (first) 0 else sources.size
             val t = withContext(Dispatchers.IO) { (0 until n).associate { (src to it) to PdfCore.render(f, it, 240) } }
             if (first) { sources = listOf(f); thumbs = t; items = PdfPages.start(n); name = PdfCore.name(ctx, uri) }
             else { sources = sources + f; thumbs = thumbs + t; items = items + PdfPages.start(n, src); note = I18n.t("Added") + ": $n " + I18n.t("pages") }
             working = false
-        }
+        } }
     }
-    val more = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let { u -> add(u, false) } }
+    val more = com.handytools.app.tools.rememberManyFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { it.forEach { u -> add(u, false) } }
 
     PowerToolPage("pdfpages") {
         val r = result

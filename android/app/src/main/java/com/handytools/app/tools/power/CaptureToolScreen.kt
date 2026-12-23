@@ -180,7 +180,7 @@ fun ColumnScope.CapturePanel() {
         }
     }
 
-    val library = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? -> onPicked(uri) }
+    val library = com.handytools.app.tools.rememberLinePhotos(busy = { busy }) { uri: Uri? -> onPicked(uri) }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok: Boolean ->
         val uri = pendingCamera
         if (ok && uri != null) onPicked(uri)

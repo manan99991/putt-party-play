@@ -4,7 +4,9 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -180,6 +182,18 @@ class MainActivity : ComponentActivity() {
                 // nothing else took (buttons, fields, lists keep theirs), so it never gets in the way.
                 val focus = androidx.compose.ui.platform.LocalFocusManager.current
                 val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+                // Where the person is, told the moment it changes: files handed to a tool wait only for that tool, and
+                // "2 of 5 · Next one" shows only on the page the five were picked on.
+                androidx.compose.runtime.DisposableEffect(nav) {
+                    val l = androidx.navigation.NavController.OnDestinationChangedListener { c, d, _ ->
+                        com.handytools.app.tools.PickLine.page = c.currentBackStackEntry?.id; com.handytools.app.tools.ToolInbox.at(d.route)
+                    }
+                    nav.addOnDestinationChangedListener(l); onDispose { nav.removeOnDestinationChangedListener(l) }
+                }
+                androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
+                val line = com.handytools.app.tools.PickLine.showing != null
+                // With the strip up, it stands on the phone's bar, so the page above leaves no second gap for it.
+                androidx.compose.foundation.layout.Box(Modifier.weight(1f).then(if (line) Modifier.consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets.navigationBars) else Modifier)) {
                 NavHost(
                     nav, startDestination = startRoute,
                     modifier = Modifier.pointerInput(Unit) {
@@ -364,6 +378,9 @@ class MainActivity : ComponentActivity() {
                         else com.handytools.app.tools.builder.ShareToToolScreen(uri = null, text = sharedText, otherWay = if (sharedUrl != null) "Make a home-screen shortcut for this link" else "Go to Tenzy",
                             onOpenInstead = { nav.navigate(if (sharedUrl != null) "shortcut" else "home") })
                     } }
+                }
+                }
+                com.handytools.app.tools.PickLineBar()
                 }
                 // Someone who had medicines saved is told once, before anything else, that the reminders have stopped.
                 com.handytools.app.tools.notice.OldMedicinesNotice { nav.navigate("oldmedicines") { launchSingleTop = true } }

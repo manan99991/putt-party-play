@@ -159,7 +159,7 @@ fun BusinessCardsScreen() {
             if (found.isEmpty() && other.isEmpty()) error = t("Couldn't read any words in that — try a sharper photo with the card filling the frame.")
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(30)) { read(it) }
+    val picker = com.handytools.app.tools.rememberManyPhotos(30) { read(it) }
     val scanner = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
         val uris = com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult.fromActivityResultIntent(res.data)?.pages?.map { it.imageUri } ?: emptyList()
         read(uris)

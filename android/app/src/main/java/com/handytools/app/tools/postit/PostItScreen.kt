@@ -130,7 +130,7 @@ fun PostItScreen() {
     fun use(u: Uri) { source = u; captioned = null; made = emptyMap(); plain = emptyMap(); cover = null; frames = emptyList(); showing = null; makeAll() }
 
     val openRoute = com.handytools.app.LocalOpenTool.current
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null && !com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) use(u) }
+    val pick = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.VIDEO), busy = { working }) { u -> if (u != null && !com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) use(u) }
     val camera = rememberCamera(video = true) { use(it) }
 
     fun toggle(id: String) {

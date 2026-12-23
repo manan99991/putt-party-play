@@ -102,8 +102,8 @@ fun ColorVisionToolScreen() {
         scope.launch { val out = withContext(Dispatchers.IO) { ColorVisionEngine.simulate(s, type) }; simulated = out; working = false }
     }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { working }) { uri: Uri? ->
+        if (uri == null) return@rememberLinePhotos
         working = true; corrected = null; simulated = null; samples = emptyList(); showOriginal = false
         scope.launch {
             val bmp = withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, uri, 1200) }

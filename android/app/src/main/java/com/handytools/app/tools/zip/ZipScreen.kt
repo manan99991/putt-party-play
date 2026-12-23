@@ -142,8 +142,8 @@ fun ZipScreen() {
     var progress by remember { mutableFloatStateOf(0f) }
     var error by remember { mutableStateOf<String?>(null) }
     fun add(list: List<Uri>) { list.forEach { u -> if (items.none { it.uri == u }) items += Zipper.Item(u, Zipper.name(ctx, u), Zipper.bytes(ctx, u)) } }
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { add(it) }
-    val photos = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(100)) { add(it) }
+    val pick = com.handytools.app.tools.rememberManyFiles() { add(it) }
+    val photos = com.handytools.app.tools.rememberManyPhotos(100, setOf(com.handytools.app.tools.builder.Kind.FILE)) { add(it) }
     val total = items.sumOf { it.bytes }
     val photoCount = items.count { Zipper.isPhoto(it.name) }
 

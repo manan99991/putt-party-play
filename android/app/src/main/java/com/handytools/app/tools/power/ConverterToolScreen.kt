@@ -117,14 +117,12 @@ fun ConverterToolScreen() {
     fun reset() { results = null; resultSummary = null; error = null; savedNote = null }
 
     // One file of ANY type (image / PDF / audio / video) — full per-type conversion options.
-    val pickOne = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { picked ->
+    val pickOne = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF, com.handytools.app.tools.builder.Kind.AUDIO), busy = { working }) { picked ->
         if (picked != null) { reset(); batch = null; skipped = 0; single = ConverterEngine.Src(picked, "", ConverterEngine.Category.OTHER, "") }
     }
     // Several photos at once via the Android photo picker — reliable multi-select (checkboxes), unlike
     // the document picker which needed a long-press selection mode and often picked just one.
-    val pickPhotos = rememberLauncherForActivityResult(
-        ActivityResultContracts.PickMultipleVisualMedia(30)
-    ) { picked ->
+    val pickPhotos = com.handytools.app.tools.rememberManyPhotos(30, setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO)) { picked ->
         if (!picked.isNullOrEmpty()) {
             reset(); single = null; skipped = 0
             if (picked.size == 1) single = ConverterEngine.Src(picked[0], "", ConverterEngine.Category.OTHER, "")
