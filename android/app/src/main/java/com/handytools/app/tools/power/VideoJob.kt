@@ -21,14 +21,24 @@ object VideoJob {
     /** How long an export may go without finishing a frame before it counts as stuck. The library's own limit is 10 seconds,
      *  which a slow or busy phone can pass on a heavy effect while still working. */
     const val PATIENCE_MS = 60_000L
+    /** No step forward at all for this long: a damaged clip the library waits on for ever (it only watches once the first frame is written). */
+    const val STUCK_MS = 180_000L
 
     /** [start] builds and starts the export with the listener it's given. Null when it worked, otherwise why it didn't. */
     suspend fun run(progress: (Float) -> Unit, start: (Transformer.Listener) -> Transformer): String? = withContext(Dispatchers.Main) {
         coroutineScope {
-            var t: Transformer? = null
+            var t: Transformer? = null; var giveUp: (() -> Unit)? = null
             val ticker = launch {
                 val h = ProgressHolder()
-                while (true) { delay(300); t?.let { if (it.getProgress(h) == Transformer.PROGRESS_STATE_AVAILABLE) progress(h.progress / 100f) } }
+                var last = -1; var moved = android.os.SystemClock.elapsedRealtime()
+                while (true) { delay(300); t?.let {
+                    val now = android.os.SystemClock.elapsedRealtime()
+                    when (it.getProgress(h)) {
+                        Transformer.PROGRESS_STATE_AVAILABLE -> { progress(h.progress / 100f); if (h.progress != last) { last = h.progress; moved = now } }
+                        Transformer.PROGRESS_STATE_UNAVAILABLE -> moved = now      // it can't say how far it is: no telling whether it stands still
+                    }
+                    if (now - moved > STUCK_MS) { runCatching { it.cancel() }; giveUp?.invoke() }
+                } }
             }
             val why = suspendCancellableCoroutine<String?> { cont ->
                 val listener = object : Transformer.Listener {
@@ -37,6 +47,7 @@ object VideoJob {
                         if (cont.isActive) cont.resume(exportException.message?.take(90) ?: "the phone's video codec refused it")
                     }
                 }
+                giveUp = { if (cont.isActive) cont.resume("it stopped part of the way") }
                 try { t = start(listener) } catch (e: Exception) { if (cont.isActive) cont.resume(e.message?.take(90) ?: "couldn't start") }
                 cont.invokeOnCancellation { runCatching { t?.cancel() } }
             }

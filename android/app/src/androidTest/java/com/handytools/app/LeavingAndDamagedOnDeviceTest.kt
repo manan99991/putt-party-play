@@ -134,4 +134,9 @@ class LeavingAndDamagedOnDeviceTest {
         again("zip", "Add files") { open("zipmaker", "Add files", asset("letter.jpg"), asset("receipt1.jpg")); assertTrue(h.until(15, "2 files")); h.tap("Make zip"); assertTrue(h.until(40, "Save to my files")) }
         assertEquals(emptyList<String>(), out)
     }
+    /** Most of its middle is gone, so an export waits for a frame that never comes: it is given up and said, and another can be chosen. */
+    @Test fun aVideoThatNeverFinishesIsGivenUp() {
+        fresh("post"); h.ctx.getSharedPreferences("post", 0).edit().clear().commit(); val bad = File(h.room, "holes.mp4").also { f -> val b = asset("located.mp4").readBytes(); for (i in b.size / 6 until b.size * 5 / 6) b[i] = 0; f.writeBytes(b) }
+        h.offer = listOf(bad); h.open("post"); h.tap("Choose a video"); val said = h.until(900, "couldn't be made"); h.shot("holes"); assertTrue("it says it couldn't", said); assertTrue("another can be chosen", h.find("Choose a different video") != null)
+    }
 }
