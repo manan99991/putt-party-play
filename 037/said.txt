@@ -1,0 +1,37 @@
+
+## picked {Back} | What to do with this photo | Pick a job. Your file is already in it. | {File 1} | 1000000065.jpg | JPEG image · 1.1 MB | Open | See it full size | Tools for a photo | Hide faces and location | A copy that's safe to post | PRO | Fit under a size limit | Small enough for any upload | PRO | Change its format | JPG, PNG, WebP or PDF | PRO | Cut out or retouch it | New background, passport photo, better light | PRO | Make a sticker | Photos into stickers for WhatsApp and more | Photos to 3D video | PRO
+
+## locask Allow Tenzy to access this device’s location? | Precise [x] | Approximate | While using the app | Only this time | Don’t allow
+
+## spot2 {Back} | Find my car | Find my car | Save the spot when you park | Note (optional) — e.g. Level 3, Blue | {Save this spot} | Save this spot | ⏱ Parking meter | Paid parking? Tell Tenzy when it runs out and get a heads-up in time to walk back. | {30 min} | {1 hour} | {2 hours} | {4 hours} | Or runs out at… | Remind me | {5 min before} | {10 min before, selected} | {15 min before} | {Test run} | Test run
+COULD NOT TAP Drop
+
+## spot3 {Back} | Find my car | Find my car | Save the spot when you park | {Direction to car} | 0 ft | to your parking pin | {Clear pin} | Clear pin | ⏱ Parking meter | Paid parking? Tell Tenzy when it runs out and get a heads-up in time to walk back. | {30 min} | {1 hour} | {2 hours} | {4 hours} | Or runs out at… | Remind me | {5 min before} | {10 min before, selected} | {15 min before}
+
+## qr code
+{Back} | Turn text or a link into a QR code | Make a QR code | Paste | Speak | Contact | PDF | Location | Your text | {Run} | Run | {Done} | Done
+
+## timer
+{Back} | Sleep sounds | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+
+## split a bill
+{Back} | Split a bill | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+NOT OFFERED unit Convert Tenzy | The Everything App | unit | {Clear} | {Speak} | {Camera} | Build it for me | Compare prices | Best value per unit | PRO | {Back} | {Switch input method}
+
+## invoice
+{Back} | Invoices & Quotes | Invoices & Quotes | Make a PDF invoice or quote, track unpaid | Invoice | Quote | INV-0001 | From — your name or business, phone, email | {Add your logo} | Add your logo | Bill to — customer name and address | What for | Work done or item sold | 1 | Qty | Price each | {Add a line} | Add a line | $ | Symbol | Tax % | % off
+
+## notes
+{Back} | Notes from a meeting | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+
+## typed {Back} | {Switch input method} | Tenzy | The Everything App | make my photo smaller | {Clear} | {Speak} | {Camera} | Build it for me | Shrink big photos | Only photos: make the biggest ones smaller | PRO | Fit under a size limit | Shrink any file under an upload limit | PRO | Shrink or cut out | Shrink it, cut it out or fix the light | PRO | Free up gigabytes | Shrink the biggest photos and videos together | PRO | Hide, strip and shrink a photo to share | Hide faces and writing  ›  Strip location  ›  Shrink to size | Scan a document | Paper into a clean PDF, or join and split PDFs | Make a passport photo | Passport photo | Get a product photo ready to sell online | Cut out subject  ›  Enhanc
+
+## plan {Back} | Here's the plan | You asked: make my photo smaller | This will: | 1. Make the photo smaller than 2 MB | PRO | {Change: Make the photo smaller than 2 MB} | Change | {Remove: Make the photo smaller than 2 MB} | Remove | {Build it} | Build it | {No, something else} | No, something else
+
+## built {Close sheet} | {Drag handle} | Tenzy Pro | Every helper and every builder step, no limits. | Unlock every tool | Every Build-your-own step, unlimited saved tools | Every theme | No daily limits — build and run freely | Yearly | Renews yearly · cancel anytime | $29.99 | Monthly | Renews monthly · cancel anytime | $2.99 | {Go Pro · $29.99 a year} | Go Pro · $29.99 a year | Renews automatically until you cancel in Google Play › Subscriptions. | {Not now} | Not now
+
+## nothing {Back} | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | fly me to the moon | {Build it for me} | Build it for me | Paste | Show it once | Give Tenzy one thing before and after. It works out the steps, so the next one takes a tap. | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | No steps do that yet. This is what Tenzy can do with what you have: | What do you have? | {A photo} | {A video} | {A PDF} | {A recording} | {Some text} | {Say it another way} | Say it another way
+CRASH LOG: none
+None
+
+[278 s]
