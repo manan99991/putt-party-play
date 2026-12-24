@@ -1,12 +1,23 @@
 Model name:                              Intel(R) Xeon(R) 6975P-C
 4
-pieces kept 55559 of 250001
-zero 17.757087 M numbers 55559 pieces
+pieces kept 55575 of 250001
+zero 17.761183 M numbers 55575 pieces
 WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
 it can be written out
 half numbers True
-2 min, step 500, sentences 31920, loss 8.881
-3 min, step 1000, sentences 63824, loss 3.460
-5 min, step 1500, sentences 95744, loss 2.379
-6 min, step 2000, sentences 127648, loss 1.807
-8 min, step 2500, sentences 159568, loss 1.652
+2 min, step 500, sentences 31904, loss 9.082
+3 min, step 1000, sentences 63824, loss 3.357
+5 min, step 1500, sentences 95760, loss 2.353
+6 min, step 2000, sentences 127664, loss 1.932
+8 min, step 2500, sentences 159568, loss nan
+9 min, step 3000, sentences 191488, loss nan
+11 min, step 3500, sentences 223392, loss nan
+12 min, step 4000, sentences 255328, loss nan
+14 min, step 4500, sentences 287232, loss nan
+16 min, step 5000, sentences 319152, loss nan
+17 min, step 5500, sentences 351072, loss nan
+19 min, step 6000, sentences 382976, loss nan
+20 min, step 6500, sentences 414896, loss nan
+22 min, step 7000, sentences 446800, loss nan
+23 min, step 7500, sentences 478720, loss nan
+25 min, step 8000, sentences 510624, loss nan
