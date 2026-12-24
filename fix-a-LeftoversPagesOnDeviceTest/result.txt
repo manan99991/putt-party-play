@@ -1,10 +1,7 @@
 INSTRUMENTATION_STATUS: test=backFromAReceiptStaysInTheTool
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: an unsaved receipt is gone without a word
-Error in backFromAReceiptStaysInTheTool(com.handytools.app.LeftoversPagesOnDeviceTest):
-java.lang.AssertionError: an unsaved receipt is gone without a word
 INSTRUMENTATION_STATUS: test=backFromAReceiptStaysInTheTool
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aTableIsShownBeforeItIsSaved
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=aTableIsShownBeforeItIsSaved
@@ -19,11 +16,8 @@ INSTRUMENTATION_STATUS: test=todaysPlanIsThereAfterTenzyWasClosed
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=theKeyboardsTickSearches
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the tick searched
-Error in theKeyboardsTickSearches(com.handytools.app.LeftoversPagesOnDeviceTest):
-java.lang.AssertionError: the tick searched
 INSTRUMENTATION_STATUS: test=theKeyboardsTickSearches
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aZipSaysItIsSaved
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=aZipSaysItIsSaved
@@ -34,11 +28,8 @@ INSTRUMENTATION_STATUS: test=leavingANewPageOrderAsksFirst
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aFinishedPdfSaysSavedAndStartAgainStartsAgain
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Organize too
-Error in aFinishedPdfSaysSavedAndStartAgainStartsAgain(com.handytools.app.LeftoversPagesOnDeviceTest):
-java.lang.AssertionError: Organize too
 INSTRUMENTATION_STATUS: test=aFinishedPdfSaysSavedAndStartAgainStartsAgain
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=seeThemAllIsSolid
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
@@ -48,15 +39,8 @@ INSTRUMENTATION_STATUS: test=seeThemAllIsSolid
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=protectStartsWithNothingOnAndSaysWhatIsMissing
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: switched on: [Password to open]
-Error in protectStartsWithNothingOnAndSaysWhatIsMissing(com.handytools.app.LeftoversPagesOnDeviceTest):
-java.lang.AssertionError: switched on: [Password to open]
 INSTRUMENTATION_STATUS: test=protectStartsWithNothingOnAndSaysWhatIsMissing
-INSTRUMENTATION_STATUS_CODE: -2
-java.lang.AssertionError: an unsaved receipt is gone without a word
-java.lang.AssertionError: the tick searched
-java.lang.AssertionError: Organize too
+INSTRUMENTATION_STATUS_CODE: 0
 java.lang.AssertionError
-java.lang.AssertionError: switched on: [Password to open]
 FAILURES!!!
-Tests run: 10,  Failures: 5
+Tests run: 10,  Failures: 1
