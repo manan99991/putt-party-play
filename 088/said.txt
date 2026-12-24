@@ -1,0 +1,47 @@
+        android.permission.READ_MEDIA_IMAGES: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_MEDIA_VIDEO: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.ACCESS_MEDIA_LOCATION: granted=false, flags=[ USER_SET|USER_FIXED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Row: 54 _display_name=place.jpg, _size=14629122
+Row: 55 _display_name=plain.jpg, _size=14625916
+
+-rw-rw---- 1 u0_a185 media_rw 14629122 2026-12-24 13:58 .trashed-1800715381-place.jpg
+-rw-rw---- 1 u0_a185 media_rw 14625916 2026-12-24 13:58 .trashed-1800715381-plain.jpg
+-rw-rw---- 1 u0_a185 media_rw 14629122 2026-12-24 13:58 .trashed-1800716112-place.jpg
+-rw-rw---- 1 u0_a185 media_rw 14625916 2026-12-24 13:58 .trashed-1800716112-plain.jpg
+-rw-rw---- 1 u0_a185 media_rw 22627886 2026-12-24 13:58 film place.mov
+-rw-rw---- 2 u0_a185 media_rw 22627805 2026-12-24 13:58 film plain.mp4
+-rw-rw---- 1 u0_a185 media_rw 14629122 2026-12-24 13:58 place.jpg
+-rw-rw---- 1 u0_a185 media_rw 14625916 2026-12-24 13:58 plain.jpg
+-rw-rw---- 1 u0_a185 media_rw 31917694 2026-12-24 14:49 shore place.mov
+
+LIST {Back} | Shrink big photos | Shrink big photos | Only photos: make the biggest ones smaller | 9 photos and videos · 51.2 MB in all | Pick none | 14.9 MB | Photo · motion.jpg | 14.7 MB | Photo · place.jpg | 14.7 MB | Photo · plain.jpg | 1.5 MB | Photo · IMG_2041.jpg | 1.4 MB | Photo · IMG_2042.jpg | 1.4 MB | Photo · IMG_2043.jpg | 1.1 MB | Photo · qr on the wall.jpg | 1.1 MB | Photo · scan bill.jpg
+PRESS Shrink 9
+RESULT 4 {Back} | Shrink big photos | You'll get back 24.9 MB. | 6 left as they are — smaller copies would have looked different or saved too little. | It's a motion photo. A smaller copy would lose the moving part. Left as it is: motion.jpg | 14.7 MB → 2.2 MB | 12.5 MB smaller · looks the same | Preview the new copy | Keep original | Keep new | 14.7 MB → 2.2 MB | 12.5 MB smaller · looks the same | Preview the new copy | Keep original | Keep new | {Keep 2 smaller copies} | Keep 2 smaller copies | The new copies go next to the originals with the same date. Android then asks to move the originals to the trash — they stay there 30 days. | {Start over} | Start over
+Keep 2 smaller copies
+SYSTEM Allow Tenzy to move 2 photos to trash? | {place.jpg} | {plain.jpg} | Deny | Allow
+got place (1).jpg
+got plain (1).jpg
+        android.permission.READ_MEDIA_IMAGES: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_MEDIA_VIDEO: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.ACCESS_MEDIA_LOCATION: granted=false, flags=[ USER_SET|USER_FIXED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Row: 54 _display_name=place (1).jpg, _size=2196764
+Row: 55 _display_name=plain (1).jpg, _size=2197429
+
+-rw-rw---- 1 u0_a185 media_rw 14629122 2026-12-24 13:58 .trashed-1800715381-place.jpg
+-rw-rw---- 1 u0_a185 media_rw 14625916 2026-12-24 13:58 .trashed-1800715381-plain.jpg
+-rw-rw---- 1 u0_a185 media_rw 14629122 2026-12-24 13:58 .trashed-1800716112-place.jpg
+-rw-rw---- 1 u0_a185 media_rw 14625916 2026-12-24 13:58 .trashed-1800716112-plain.jpg
+-rw-rw---- 1 u0_a185 media_rw 14629122 2026-12-24 13:58 .trashed-1800716473-place.jpg
+-rw-rw---- 1 u0_a185 media_rw 14625916 2026-12-24 13:58 .trashed-1800716473-plain.jpg
+-rw-rw---- 1 u0_a185 media_rw 22627886 2026-12-24 13:58 film place.mov
+-rw-rw---- 2 u0_a185 media_rw 22627805 2026-12-24 13:58 film plain.mp4
+-rwxrwx--- 1 u0_a185 media_rw  2196764 2026-12-24 15:01 place (1).jpg
+-rwxrwx--- 1 u0_a185 media_rw  2197429 2026-12-24 15:01 plain (1).jpg
+-rw-rw---- 1 u0_a185 media_rw 31917694 2026-12-24 14:49 shore place.mov
+
+image/jpeg shared: 0
+{Back} | What to do with this photo | Pick a job. Your file is already in it. | {File 1} | motion.jpg | JPEG image · 14.9 MB | Open | See it full size | My tools | Black and white photo + Shrink to 20
+
+[91 s]
