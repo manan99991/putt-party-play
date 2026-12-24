@@ -1,58 +1,42 @@
 INSTRUMENTATION_STATUS: test=picturesAndVideosAskFirst
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[procam: a photo was taken]>
-Error in picturesAndVideosAskFirst(com.handytools.app.TapsOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[procam: a photo was taken]>
 INSTRUMENTATION_STATUS: test=picturesAndVideosAskFirst
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=stopInTheReadyToPostCard
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the saved tool is there
-Error in stopInTheReadyToPostCard(com.handytools.app.TapsOnDeviceTest):
-java.lang.AssertionError: the saved tool is there
 INSTRUMENTATION_STATUS: test=stopInTheReadyToPostCard
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=startAgainOnSignFormAndMarkUp
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=startAgainOnSignFormAndMarkUp
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=stopInMakeItTall
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: and it can be made after all
-Error in stopInMakeItTall(com.handytools.app.TapsOnDeviceTest):
-java.lang.AssertionError: and it can be made after all
 INSTRUMENTATION_STATUS: test=stopInMakeItTall
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=theVaultAsksFirst
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=theVaultAsksFirst
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=recordingsAskFirst
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[audioedit: null]>
-Error in recordingsAskFirst(com.handytools.app.TapsOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[audioedit: null]>
 INSTRUMENTATION_STATUS: test=recordingsAskFirst
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=listsAndPapersAskFirst
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[shared receipts: Back didn't ask]>
-Error in listsAndPapersAskFirst(com.handytools.app.TapsOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[shared receipts: Back didn't ask]>
 INSTRUMENTATION_STATUS: test=listsAndPapersAskFirst
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=stopInTheGifMaker
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=stopInTheGifMaker
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=stopWhilePuttingOnACover
 INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Stop never came
+Error in stopWhilePuttingOnACover(com.handytools.app.TapsOnDeviceTest):
+java.lang.AssertionError: Stop never came
 INSTRUMENTATION_STATUS: test=stopWhilePuttingOnACover
-INSTRUMENTATION_STATUS_CODE: 0
-java.lang.AssertionError: expected:<[]> but was:<[procam: a photo was taken]>
-java.lang.AssertionError: the saved tool is there
-java.lang.AssertionError: and it can be made after all
-java.lang.AssertionError: expected:<[]> but was:<[audioedit: null]>
-java.lang.AssertionError: expected:<[]> but was:<[shared receipts: Back didn't ask]>
+INSTRUMENTATION_STATUS_CODE: -2
+java.lang.AssertionError: Stop never came
 FAILURES!!!
-Tests run: 9,  Failures: 5
+Tests run: 9,  Failures: 1

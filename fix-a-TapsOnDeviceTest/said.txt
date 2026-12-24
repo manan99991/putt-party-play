@@ -1,4 +1,5 @@
-NEWWORK| asks before leaving: [measure, videofx]
+NEWWORK| asks before leaving: [procam, measure, videofx]
 NEWWORK| asks before leaving: [vault]
-NEWWORK| asks before leaving: [voice, audiomix, audiotags, meetingnotes]
-NEWWORK| asks before leaving: [pricecheck, pricewatch, wallet, claimpack]
+NEWWORK| asks before leaving: [voice, audiomix, audioedit, audiotags, meetingnotes]
+NEWWORK|reading 2 files took 15.5 s, 7.7 s each
+NEWWORK| asks before leaving: [pricecheck, pricewatch, wallet, claimpack, shared receipts]
