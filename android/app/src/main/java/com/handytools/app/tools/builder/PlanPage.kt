@@ -92,12 +92,15 @@ internal fun PlanPage(plan: Describe.Said.Plan, said: String, files: String?, hi
                 }
             }
         }
-        if (plan.not.isNotEmpty()) {
-            Text(I18n.fmt("Not included: %@.", plan.not.joinToString(", ") { I18n.t(it) }), Modifier.testTag("plan-not"), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+        // A part whose step was added here is in it now.
+        val left = plan.not.filter { n -> plan.more.none { m -> m.part == n && c.steps.any { it.block == m.step.block } } }
+        if (left.isNotEmpty()) {
+            Text(I18n.fmt("Not included: %@.", left.joinToString(", ") { I18n.t(it) }), Modifier.testTag("plan-not"), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
         }
         // What was left out and a step does: one tap puts it in.
         plan.more.filter { m -> c.steps.none { it.block == m.step.block } }.forEachIndexed { k, m -> PlanFill.put(c, m.chain.steps.firstOrNull { it.block == m.step.block } ?: m.step)?.let { with ->
             HSecondaryButton(I18n.f("Add: %@", Describe.say(m.step)), Modifier.testTag("plan-add-$k")) { c = with; open = with.steps.indexOfFirst { Describe.waits(it) } } } }
+        if (c.steps.any { it.block == Block.VIDEO_SPEED }) Text(I18n.t("It plays without sound at another speed."), Modifier.testTag("plan-no-sound"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground)
         hint?.let { Text(I18n.t(it), Modifier.testTag("plan-hint"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground) }
         problem?.let { Text(it, Modifier.testTag("plan-problem"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error) }
         HPrimaryButton("Build it", Modifier.testTag("plan-build"), enabled = !nothing && problem == null && !waits) { onBuild(if (c == plan.chain) c else c.copy(name = ChainPlanner.named(c))) }

@@ -118,20 +118,21 @@ object PlanFill {
     // ------------------------------------------------------------------ a part that isn't in the plan
 
     /** A step the plan could have as well: what it says on its button and the plan with it in. */
-    class More(val step: Step, val chain: Chain)
+    /** [part]: what it was left out as, no longer missing once the step is in. */
+    class More(val step: Step, val chain: Chain, val part: String? = null)
 
     /** For the parts left out ([not]) and the language it should be in: the step that does it, in the first place where it fits. At most two. */
     fun more(ask: String, c: Chain, not: List<String>): List<More> {
-        val s = PlannerWords.tidy(PlanReader.english(ask)); val have = c.steps.map { it.block }.toSet(); val out = ArrayList<Step>()
-        tongue(ask)?.let { code -> if (Block.TRANSLATE !in have) out += Step(Block.TRANSLATE, mapOf("to" to code)) }
+        val s = PlannerWords.tidy(PlanReader.english(ask)); val have = c.steps.map { it.block }.toSet(); val out = ArrayList<Step>(); val of = HashMap<Block, String>()
+        tongue(ask)?.let { code -> if (Block.TRANSLATE !in have) { out += Step(Block.TRANSLATE, mapOf("to" to code)); val l = TextTidy.languageName(code).lowercase(); not.firstOrNull { l in PlannerWords.tidy(PlanReader.english(it)).lowercase() }?.let { of[Block.TRANSLATE] = it } } }
         // Only for the person's own words quoted back: what is named instead ("an MP3 file") is something no step does.
         for (p in not.filter { it.startsWith("“") }.map { it.trim('“', '”') }) {
             val part = PlannerWords.tidy(PlanReader.english(p)); val near = ranked(part).filter { it.second >= 0.5 }.ifEmpty {
                 // A part cut short ("take where") says too little, so the whole request is asked for the steps it doesn't have yet.
                 if (part.trim().split(" ").size <= 3) ranked(s).filter { (b, x) -> x >= 0.35 && b !in have }.take(1) else emptyList() }
-            near.firstOrNull { (b, _) -> b !in have && out.none { it.block == b } && !(b in SHRINKS && have.any { it in SHRINKS }) && !(b in SOUND && have.any { it in SOUND }) && PlanProof.supports(b, s) }?.let { (b, _) -> out += PlanComplete.filled(s, ask, Step(b)) }
+            near.firstOrNull { (b, _) -> b !in have && out.none { it.block == b } && !(b in SHRINKS && have.any { it in SHRINKS }) && !(b in SOUND && have.any { it in SOUND }) && PlanProof.supports(b, s) }?.let { (b, _) -> out += PlanComplete.filled(s, ask, Step(b)); of[b] = "“$p”" }
         }
-        return out.mapNotNull { st -> put(c, st)?.let { More(st, settings(ask, it)) } }.take(2)
+        return out.mapNotNull { st -> put(c, st)?.let { More(st, settings(ask, it), of[st.block]) } }.take(2)
     }
     /** [st] in the last place where everything still fits and it starts and ends with something of the same worth. */
     fun put(c: Chain, st: Step): Chain? {
