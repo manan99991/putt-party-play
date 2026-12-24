@@ -27,6 +27,7 @@ jobs:
       # This Mac has the Xcode before 27: the two readers that need 27 are left out of this build, and only this lab's own tests are built.
       - run: |
           sed -i '' 's/canImport(FoundationModels)/false/' ios/HandyTools/Engines/Understand.swift ios/HandyTools/Engines/FixIt.swift
+          sed -i '' 's/ TENZY_PCC"/"/' ios/project.yml
           find ios/HandyToolsTests -name '*.swift' ! -name 'WhatIsIt*' -delete; xcodebuild -version
       - name: Build
         working-directory: ios
