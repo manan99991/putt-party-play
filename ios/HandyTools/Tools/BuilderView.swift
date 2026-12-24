@@ -1048,7 +1048,7 @@ struct BuilderView: View {
     @MainActor private func takePhotos(_ picked: [(Data, String)], asked: Int) async {
         let made: [(UIImage, ChainPayload)] = await Task.detached(priority: .userInitiated) {
             picked.compactMap { d, ext -> (UIImage, ChainPayload)? in
-                guard let small = UIImage.downsampled(d, maxDimension: 2048) else { return nil }
+                guard let small = autoreleasepool(invoking: { UIImage.downsampled(d, maxDimension: FileLanding.shown(of: picked.count)) }) else { return nil }
                 return (small, ChainPayload.isPhoto(ext) ? .file(d, ext: ext) : .image(BigPhoto.open(d) ?? small))
             }
         }.value

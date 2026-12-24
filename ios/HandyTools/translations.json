@@ -82378,5 +82378,6 @@
 "Reminder set for %@": {"es": "Aviso puesto: %@", "fr": "Rappel réglé : %@", "de": "Erinnerung gesetzt: %@", "it": "Promemoria: %@", "pt": "Lembrete: %@", "hi": "याद दिलाएँगे: %@", "ja": "お知らせを設定: %@", "zh": "已设提醒: %@"},
 "Remind me %@": {"es": "Avísame: %@", "fr": "Me rappeler : %@", "de": "Erinnere mich: %@", "it": "Ricordamelo: %@", "pt": "Me lembre: %@", "hi": "याद दिलाएँ: %@", "ja": "お知らせ: %@", "zh": "提醒我: %@"},
 "Directions to %@": {"es": "Cómo llegar a %@", "fr": "Itinéraire vers %@", "de": "Weg nach %@", "it": "Indicazioni per %@", "pt": "Como chegar a %@", "hi": "%@ का रास्ता", "ja": "%@への道順", "zh": "前往 %@"},
-"Call %@": {"es": "Llamar a %@", "fr": "Appeler %@", "de": "%@ anrufen", "it": "Chiama %@", "pt": "Ligar para %@", "hi": "%@ पर कॉल करें", "ja": "%@に電話", "zh": "致电 %@"}
+"Call %@": {"es": "Llamar a %@", "fr": "Appeler %@", "de": "%@ anrufen", "it": "Chiama %@", "pt": "Ligar para %@", "hi": "%@ पर कॉल करें", "ja": "%@に電話", "zh": "致电 %@"},
+"Tell me": {"es": "Dímelo", "fr": "Dites-le", "de": "Sag es", "it": "Dimmelo", "pt": "Me diga", "hi": "बताइए", "ja": "教えて", "zh": "告诉我"}
 }

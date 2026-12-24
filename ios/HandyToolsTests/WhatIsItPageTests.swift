@@ -93,6 +93,11 @@ import AVFoundation
             for i in 0..<60 { ("Item \(i)     \(i * 3).50" as NSString).draw(at: CGPoint(x: 200, y: 100 + i * 62), withAttributes: [.font: UIFont.systemFont(ofSize: 44)]) }
         } }
         let photos = (0..<50).map { dir.appendingPathComponent("photo\($0).jpg") }; for u in photos { try big.write(to: u) }
+        func lookOnce(_ name: String, _ work: () async -> Void) async {
+            let a = memory(); var most = a.now, done = false
+            let watch = Task { @MainActor in while !done { most = max(most, memory().now); try? await Task.sleep(for: .milliseconds(20)) } }
+            await work(); done = true; await watch.value; print("SHOW|memory \(name)|before \(a.now) MB, most \(most) MB, so \(most - a.now) MB")
+        }
         func look(_ name: String, _ urls: [URL]) async {
             let a = memory(); var most = a.now, done = false
             let watch = Task { @MainActor in while !done { most = max(most, memory().now); try? await Task.sleep(for: .milliseconds(20)) } }
@@ -100,7 +105,8 @@ import AVFoundation
             print("SHOW|memory \(name)|before \(a.now) MB, most \(most) MB, so \(most - a.now) MB for the look|\(Int(Date().timeIntervalSince(t) * 1000)) ms|\(s.answer.subject?.rawValue ?? "-")")
         }
         await look("one photo", [photos[0]]); await look("one photo again", [photos[1]])
-        let ext = memory().now, l = await WhatIsItEyes.photo(Carried(v: { UIImage.downsampled(big, maxDimension: 2000) }), png: nil); print("SHOW|memory share sheet's look|\(memory().now - ext) MB kept, \(l?.pieces.count ?? 0) lines")
+        await lookOnce("the Share sheet's look") { _ = await WhatIsItEyes.photo(Carried(v: { UIImage.downsampled(big, maxDimension: 2000) }), png: nil) }
+        await lookOnce("opening fifty photos") { let g = await Task.detached { FileLanding.given(for: photos) }.value; print("SHOW|fifty|\(g.count) photos") }
         await look("fifty photos", photos)
         if let short = await SampleAssets.movie(seconds: 60, size: CGSize(width: 1280, height: 720), withSound: true) {
             // Thirty minutes: the same minute thirty times, copied without drawing it again.

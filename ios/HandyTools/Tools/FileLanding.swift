@@ -30,10 +30,13 @@ enum FileLanding {
     }
     /// A picture as every photo tool takes it: the file itself when it's a JPEG, PNG or HEIC (hidden details kept), anything else opened.
     /// What it is comes from the file, not its name.
-    nonisolated static func photo(_ u: URL) -> (small: UIImage, item: ChainPayload)? {
-        guard let real = FileSniff.pictureExt(u), let d = try? Data(contentsOf: u), let small = UIImage.downsampled(d, maxDimension: 2048) else { return nil }
+    nonisolated static func photo(_ u: URL, of count: Int = 1) -> (small: UIImage, item: ChainPayload)? {
+        guard let real = FileSniff.pictureExt(u), let d = try? Data(contentsOf: u, options: .mappedIfSafe), let small = UIImage.downsampled(d, maxDimension: shown(of: count)) else { return nil }
         return (small, ChainPayload.isPhoto(real) ? .file(d, ext: real) : .image(BigPhoto.open(d) ?? small))
     }
+    /// How large each opened picture is when so many are held at once: fifty at full size were 630 MB, and the phone closes an app for less. The files themselves
+    /// are kept beside them, whole, for every tool that saves one.
+    nonisolated static func shown(of count: Int) -> CGFloat { count <= 8 ? 2048 : count <= 20 ? 1400 : 900 }
     nonisolated private static func brought(_ url: URL) -> URL? {
         let fm = FileManager.default
         let home = URL(fileURLWithPath: NSHomeDirectory()).standardizedFileURL.path
@@ -61,7 +64,7 @@ enum FileLanding {
             // Several photos and nothing else: the photo page that already handles many (collage, one PDF, GIF…).
             // 23 Dec: any kind of picture counts (WebP, GIF, TIFF, BMP, AVIF…). One WebP among four receipts used to turn the whole page
             // into a bare list of files.
-            if staged.allSatisfy({ FileSniff.pictureExt($0) != nil }), case let photos = staged.compactMap({ u in autoreleasepool { photo(u) } }), photos.count == staged.count {
+            if staged.allSatisfy({ FileSniff.pictureExt($0) != nil }), case let photos = staged.compactMap({ u in autoreleasepool { photo(u, of: staged.count) } }), photos.count == staged.count {
                 let rest = photos.dropFirst()
                 var g = Given(payload: photos[0].item, label: "\(staged.count) photos", more: rest.map { $0.small }, moreFiles: rest.map { $0.item })
                 g.files = staged

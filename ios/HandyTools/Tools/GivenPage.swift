@@ -104,9 +104,12 @@ struct WhatItIsCard: View {
                 HStack(spacing: 8) { ProgressView().controlSize(.small); Text(L("Looking at it…")).font(PageFont.small).foregroundStyle(HandyColor.textSecondary) }
                     .frame(minHeight: 34).accessibilityElement(children: .combine).accessibilityIdentifier("what-looking")
             } else if correctable {
+                // The question has its own line when the letters are large: beside the answers it ran out of the card.
+                if big, !guesses.isEmpty { question }
                 HandyFlow(spacing: 8) {
-                    if guesses.count == 2 { ask(L("Is it one of these?")); ForEach(guesses, id: \.self) { s in chip(L(WhatIsItJobs.short(s)), "what-guess-\(s.rawValue)") { pick(s) } } }
-                    else if let one = guesses.first { ask(LF("Is it %@?", L(WhatIsItJobs.called(one)))); chip(L("Yes"), "what-guess-\(one.rawValue)") { pick(one) } }
+                    if !big, !guesses.isEmpty { question }
+                    if guesses.count == 2 { ForEach(guesses, id: \.self) { s in chip(L(WhatIsItJobs.short(s)), "what-guess-\(s.rawValue)") { pick(s) } } }
+                    else if let one = guesses.first { chip(L("Yes"), "what-guess-\(one.rawValue)") { pick(one) } }
                     chip(L(guesses.isEmpty ? answer.sure ? "Not right?" : "Say what it is" : "Other"), "what-other", quiet: true, other)
                 }
             }
@@ -128,7 +131,7 @@ struct WhatItIsCard: View {
         }
         .frame(width: 76, height: 76).clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
-    private func ask(_ t: String) -> some View { Text(t).font(PageFont.small).foregroundStyle(HandyColor.textSecondary).frame(minHeight: 34) }
+    private var question: some View { Text(guesses.count == 1 ? LF("Is it %@?", L(WhatIsItJobs.called(guesses[0]))) : L("Is it one of these?")).fixedSize(horizontal: false, vertical: true).font(PageFont.small).foregroundStyle(HandyColor.textSecondary).frame(minHeight: 34) }
     private func chip(_ t: String, _ id: String, quiet: Bool = false, _ act: @escaping () -> Void) -> some View {
         Button(action: act) {
             Text(t).font(PageFont.smallStrong).foregroundStyle(quiet ? HandyColor.textSecondary : HandyColor.accent).padding(.horizontal, 12).frame(minHeight: 34)
@@ -228,6 +231,7 @@ struct TellMeBox: View {
     let busy: Bool
     let go: () -> Void
     @FocusState private var typing: Bool
+    @Environment(\.dynamicTypeSize) private var type
     @StateObject private var voice = SpeechStream()
     @State private var canTalk = false
 
@@ -235,7 +239,7 @@ struct TellMeBox: View {
         let empty = words.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         HStack(spacing: 8) {
             Image(systemName: "sparkles").font(.nunito(size: 15, weight: .semibold)).foregroundStyle(HandyColor.accent).accessibilityHidden(true)
-            TextField(L("Something else? Tell me"), text: $words, axis: .vertical).lineLimit(1...3).font(PageFont.body).focused($typing).submitLabel(.go)
+            TextField(L(type.isAccessibilitySize ? "Tell me" : "Something else? Tell me"), text: $words, axis: .vertical).lineLimit(1...3).font(PageFont.body).focused($typing).submitLabel(.go)
                 .onChange(of: words) { _, t in if t.contains("\n") { words = t.replacingOccurrences(of: "\n", with: ""); typing = false; go() } }
                 .accessibilityIdentifier("tell-me")
             if !empty, !voice.running {

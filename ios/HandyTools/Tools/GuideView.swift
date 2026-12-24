@@ -196,7 +196,7 @@ struct GuideView: View {
     }
     /// "Make it smaller: 15 MB": the size it has now, where that's what the job is about.
     private func jobTitle(_ j: (id: String, title: String)) -> String {
-        if j.id == "tool-fitit", let b = facts?.bytes, b > 5_000_000 { return LF("Make it smaller: %@", SizeTarget.format(b)) }
+        if j.id == "tool-fitit", let b = facts?.bytes, b > 5_000_000 { return LF("Make it smaller: %@", SizeTarget.format(b).replacingOccurrences(of: " ", with: "\u{00A0}")) }
         return L(j.title)
     }
     /// A day, a place or a number in a message, to act on at once. Nothing from a message with scam signs.
@@ -213,6 +213,7 @@ struct GuideView: View {
         let n = given.files.count > 1 ? given.files.count : given.count; guard n > 1 else { return nil }
         guard isPhotos else { return LF(kind == .video ? "%d videos" : kind == .pdf ? "%d PDFs" : kind == .audio ? "%d recordings" : "%d files", n) }
         if receipts.count == n { return LF("%d receipts", n) }
+        if receipts.reading, let a = eyes.seen?.answer, a.sure, [.receipt, .restaurantBill].contains(a.subject) { return L("These look like receipts") }
         if let a = eyes.seen?.answer, a.sure, !receipts.reading { if a.marks.contains(.samePaper) { return L("These look like pages of one paper") }; if a.subject == .menu { return L("These look like pages of a menu") }; if a.subject == .businessCard { return L("These look like business cards") } }
         return LF("%d photos", n)
     }
