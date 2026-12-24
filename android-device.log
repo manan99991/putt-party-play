@@ -1,98 +1,23 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlainWordsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LongVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PlainWordsOnDeviceTest:
-INSTRUMENTATION_STATUS: test=everyPageComesThroughTheTranslator
+com.handytools.app.LongVideoOnDeviceTest:
+INSTRUMENTATION_STATUS: test=ninetySecondsKeepMovingAndFinish
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlainWordsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LongVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: accident: [Dec 24, 2026 2:45 AM]
-builder: [Audio, File, Paste, Photo, Video]
-cleanup: [Tap Scan to find what you can free up.]
-daydiary: [Wednesday, December 23, 2026]
-flashlight: [Brightness, Emergency light, HELP, Off, Sound a siren with it]
-gpsdash: [0 mph, mph]
-hearing: [Boost  4×]
-measure: [This phone can't measure with the camera (it has no AR). Use the ruler on the screen, or measure from a photo with a car]
-myphone: [11 (API 30), 420 dpi, Android, Available, Battery, Charge, Charging, Connection, Density, Device, Free, Good, Google sdk_gphone_x86_64, Health, Local IP, Memory (RAM), Model, Network, Resolution, Scale, Screen, Status, Storage, Temperature, Total, Uptime, Used]
-paywall: [Close sheet, Drag handle]
-pdfsearchable: [Invoice 2041 · Total due $412.50]
-pdfsign: [Dec 24, 2026]
-post: [Facebook Reels, Facebook post, Instagram Reels, Instagram Stories, Instagram post, YouTube Shorts]
-quick: [Camera, Flashlight, Hotspot, Hotspot opens the phone's own switch., Selfie, Video]
-rest: [15 min, 30 min, 45 min, 60 min, 90 min]
-settings: [Tenzy 1.0.25 (build 3)]
-shortcut: [Tip: share any link to Tenzy from your browser and it lands here.]
-translate: [From, Swap languages, Where is the nearest pharmacy?]
-vault: [Garage 4471, side gate 2…] expected:<0> but was:<19>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.PlainWordsOnDeviceTest.everyPageComesThroughTheTranslator(PlainWordsOnDeviceTest.kt:41)
-
-INSTRUMENTATION_STATUS: stream=
-Error in everyPageComesThroughTheTranslator(com.handytools.app.PlainWordsOnDeviceTest):
-java.lang.AssertionError: accident: [Dec 24, 2026 2:45 AM]
-builder: [Audio, File, Paste, Photo, Video]
-cleanup: [Tap Scan to find what you can free up.]
-daydiary: [Wednesday, December 23, 2026]
-flashlight: [Brightness, Emergency light, HELP, Off, Sound a siren with it]
-gpsdash: [0 mph, mph]
-hearing: [Boost  4×]
-measure: [This phone can't measure with the camera (it has no AR). Use the ruler on the screen, or measure from a photo with a car]
-myphone: [11 (API 30), 420 dpi, Android, Available, Battery, Charge, Charging, Connection, Density, Device, Free, Good, Google sdk_gphone_x86_64, Health, Local IP, Memory (RAM), Model, Network, Resolution, Scale, Screen, Status, Storage, Temperature, Total, Uptime, Used]
-paywall: [Close sheet, Drag handle]
-pdfsearchable: [Invoice 2041 · Total due $412.50]
-pdfsign: [Dec 24, 2026]
-post: [Facebook Reels, Facebook post, Instagram Reels, Instagram Stories, Instagram post, YouTube Shorts]
-quick: [Camera, Flashlight, Hotspot, Hotspot opens the phone's own switch., Selfie, Video]
-rest: [15 min, 30 min, 45 min, 60 min, 90 min]
-settings: [Tenzy 1.0.25 (build 3)]
-shortcut: [Tip: share any link to Tenzy from your browser and it lands here.]
-translate: [From, Swap languages, Where is the nearest pharmacy?]
-vault: [Garage 4471, side gate 2…] expected:<0> but was:<19>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.PlainWordsOnDeviceTest.everyPageComesThroughTheTranslator(PlainWordsOnDeviceTest.kt:41)
-
-INSTRUMENTATION_STATUS: test=everyPageComesThroughTheTranslator
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=ninetySecondsKeepMovingAndFinish
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 715.467
-There was 1 failure:
-1) everyPageComesThroughTheTranslator(com.handytools.app.PlainWordsOnDeviceTest)
-java.lang.AssertionError: accident: [Dec 24, 2026 2:45 AM]
-builder: [Audio, File, Paste, Photo, Video]
-cleanup: [Tap Scan to find what you can free up.]
-daydiary: [Wednesday, December 23, 2026]
-flashlight: [Brightness, Emergency light, HELP, Off, Sound a siren with it]
-gpsdash: [0 mph, mph]
-hearing: [Boost  4×]
-measure: [This phone can't measure with the camera (it has no AR). Use the ruler on the screen, or measure from a photo with a car]
-myphone: [11 (API 30), 420 dpi, Android, Available, Battery, Charge, Charging, Connection, Density, Device, Free, Good, Google sdk_gphone_x86_64, Health, Local IP, Memory (RAM), Model, Network, Resolution, Scale, Screen, Status, Storage, Temperature, Total, Uptime, Used]
-paywall: [Close sheet, Drag handle]
-pdfsearchable: [Invoice 2041 · Total due $412.50]
-pdfsign: [Dec 24, 2026]
-post: [Facebook Reels, Facebook post, Instagram Reels, Instagram Stories, Instagram post, YouTube Shorts]
-quick: [Camera, Flashlight, Hotspot, Hotspot opens the phone's own switch., Selfie, Video]
-rest: [15 min, 30 min, 45 min, 60 min, 90 min]
-settings: [Tenzy 1.0.25 (build 3)]
-shortcut: [Tip: share any link to Tenzy from your browser and it lands here.]
-translate: [From, Swap languages, Where is the nearest pharmacy?]
-vault: [Garage 4471, side gate 2…] expected:<0> but was:<19>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.PlainWordsOnDeviceTest.everyPageComesThroughTheTranslator(PlainWordsOnDeviceTest.kt:41)
+Time: 935.175
 
-FAILURES!!!
-Tests run: 1,  Failures: 1
+OK (1 test)
 
 
 INSTRUMENTATION_CODE: -1
