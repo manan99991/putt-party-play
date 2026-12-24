@@ -67,8 +67,10 @@ def plans(on,off,order,n=3,routes=None):
         if len(res)==n: break
     return res
 _hint=dict(es='foto esta este pdf con por quita convierte haz saca borra resume une corta gira traduce hazme pasa nimm lee'.split())
-def lang(s):
+def lang(s,i=''):
     import re
+    if '/' in i: return i.split('/')[-1]            # said with the id: 10-1/de
+    if ':' in i: return i.split(':')[0]
     if re.search('[\u0900-\u097f]',s): return 'hi'
     if re.search('[\u3040-\u30ff]',s): return 'ja'
     if re.search('[\u4e00-\u9fff]',s): return 'zh'
@@ -83,7 +85,7 @@ def report(name,rows):
     """rows: id, sentence, key, forbidden, [plans best first]"""
     tot={}; bad=[]
     for i,s,key,no,pl in rows:
-        g=lang(s) if '-' in i and i[0].isdigit() else i.split(':')[0]
+        g=lang(s,i)
         a=bool(pl) and right(pl[0],key); b=not a and any(right(p,key) for p in pl[1:3]); o=bool(pl) and opposite(pl[0],key,no); od=a and right(pl[0],key,True)
         for k in('all',g): t=tot.setdefault(k,[0]*6); t[0]+=1; t[1]+=a; t[2]+=b; t[3]+=not(a or b); t[4]+=o; t[5]+=od
         if not a: bad.append((i,s,'+'.join(pl[0]) if pl else '-',key,'tap' if b else 'WRONG','OPPOSITE' if o else ''))
