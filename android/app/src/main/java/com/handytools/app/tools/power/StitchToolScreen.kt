@@ -169,7 +169,7 @@ fun StitchToolScreen() {
     }
 
     PowerToolPage("stitch", compactHeader = sources.isNotEmpty()) {
-        com.handytools.app.tools.AskForWork(result)
+        com.handytools.app.tools.AskForWork(if (sources.size < 2) null else sources to result)
         val r = result
         PreviewBox(minHeight = 220.dp) {
             if (r != null) {
