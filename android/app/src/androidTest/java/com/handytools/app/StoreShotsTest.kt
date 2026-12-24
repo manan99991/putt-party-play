@@ -34,6 +34,7 @@ import com.handytools.app.tools.builder.Block
 import com.handytools.app.tools.builder.Chain
 import com.handytools.app.tools.builder.ChainRunScreen
 import com.handytools.app.tools.builder.Step
+import kotlinx.coroutines.launch
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -71,13 +72,14 @@ class StoreShotsTest {
             android.util.Log.i("NEWWORK", "NEWWORK|who|crash on ${t.name}; the other is id $id, ${o?.key?.name}"); o?.value?.forEach { android.util.Log.i("NEWWORK", "NEWWORK|who|  $it") }; Thread.sleep(500); was?.uncaughtException(t, e) } }
     private fun rootOf(x: android.view.View): androidx.compose.ui.platform.ViewRootForTest? = x as? androidx.compose.ui.platform.ViewRootForTest ?: (x as? android.view.ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { rootOf(g.getChildAt(it)) } }
     /** A page whose words change all the time, read the way the pictures' test read its rows. */
-    private fun busy(read: (androidx.compose.ui.semantics.SemanticsNode) -> Unit) { val s = ActivityScenario.launch(androidx.activity.ComponentActivity::class.java); open = s; s.onActivity { a -> a.setContentView(androidx.compose.ui.platform.ComposeView(a).apply { setContent { val n = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+    private fun busy(read: (androidx.compose.ui.semantics.SemanticsNode) -> Unit) { val s = ActivityScenario.launch(androidx.activity.ComponentActivity::class.java); open = s; s.onActivity { a -> a.setContentView(androidx.compose.ui.platform.ComposeView(a).apply { val own = androidx.compose.runtime.Recomposer(androidx.compose.ui.platform.AndroidUiDispatcher.Main); kotlinx.coroutines.CoroutineScope(androidx.compose.ui.platform.AndroidUiDispatcher.Main).launch { own.runRecomposeAndApplyChanges() }; setParentCompositionContext(own); setContent { val n = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
             androidx.compose.runtime.LaunchedEffect(Unit) { while (true) { androidx.compose.runtime.withFrameNanos { }; n.value = n.value + 1 } }
             androidx.compose.foundation.layout.Column { for (i in 0 until 40) androidx.compose.material3.Text("row $i ${n.value}") } } }) }
         Thread.sleep(1500); var owner: androidx.compose.ui.semantics.SemanticsOwner? = null; inst.runOnMainSync { val v = androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED).first().findViewById<android.view.ViewGroup>(android.R.id.content); owner = rootOf(v)!!.semanticsOwner }
-        val end = System.currentTimeMillis() + 60_000; var k = 0; while (System.currentTimeMillis() < end) { read(owner!!.unmergedRootSemanticsNode); k++ }; android.util.Log.i("NEWWORK", "NEWWORK|who|read $k times, no crash") }
-    private fun rows(n: androidx.compose.ui.semantics.SemanticsNode) { n.config.contains(androidx.compose.ui.semantics.SemanticsProperties.Text); n.children.forEach { rows(it) } }
-    @Test fun yReadBeside() = busy { runCatching { rows(it) } }
+        val end = System.currentTimeMillis() + 60_000; var k = 0; while (System.currentTimeMillis() < end) { read(owner!!.unmergedRootSemanticsNode); k++ }; android.util.Log.i("NEWWORK", "NEWWORK|who|read $k times, $seen rows, $odd odd ends on this thread (${last}), no crash") }
+    private var seen = 0L; private var odd = 0; private var last = ""
+    private fun rows(n: androidx.compose.ui.semantics.SemanticsNode) { if (n.config.contains(androidx.compose.ui.semantics.SemanticsProperties.Text)) seen++; n.children.forEach { rows(it) } }
+    @Test fun yReadBeside() = busy { try { rows(it) } catch (e: Throwable) { odd++; last = e.toString().take(120) } }
     @Test fun yReadOnThePagesThread() = busy { inst.runOnMainSync { rows(it) } }
     @Before fun names() { who(); android.util.Log.i("NEWWORK", "NEWWORK|who|threads now: " + Thread.getAllStackTraces().keys.sortedBy { it.id }.joinToString { "${it.id} ${it.name}" }.take(3000)) }
     /** As in the run that crashed: the pages before it first. */
