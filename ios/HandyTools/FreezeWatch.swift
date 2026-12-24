@@ -48,7 +48,7 @@ final class FreezeWatch: @unchecked Sendable {
                 DispatchQueue.main.async {
                     let ms = Int((CFAbsoluteTimeGetCurrent() - dispatchedAt) * 1000)
                     self.record(ms)
-                    if ms >= 150 { print("FREEZE| main thread busy \(ms) ms, \(Int(ProcessInfo.processInfo.systemUptime * 1000) - self.startedAt) ms after the start") }   // for the launch profile
+                    if ms >= 150 { print("FREEZE| main thread busy \(ms) ms, \(Int(ProcessInfo.processInfo.systemUptime * 1000) - self.startedAt) ms after the start"); fflush(stdout) }   // for the launch profile
                     sem.signal()
                 }
                 sem.wait()                              // wait until the main thread serviced it (waits: the freeze watcher itself)
