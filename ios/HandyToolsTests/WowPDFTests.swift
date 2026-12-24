@@ -96,7 +96,7 @@ final class WowPDFTests: XCTestCase {
         XCTAssertTrue(try words(out, 2).contains("Third page mentions nothing"))
         XCTAssertEqual(doc.page(at: 2)?.annotations.compactMap { $0.url?.absoluteString }, ["https://example.com/fine"])
         // What can still be seen on page 1 can still be found. (The drawing next to the box is visible, so its words are too.)
-        XCTAssertTrue(try words(out, 0).lowercased().contains("visible words"), try words(out, 0))
+        let seen = try words(out, 0); XCTAssertTrue(seen.lowercased().contains("visible words"), seen)
         let v = PDFRedactor.verify(out, source: try XCTUnwrap(PageImages(Self.trap())), boxes: [[box], [], []])
         XCTAssertTrue(v.clean, "\(v)"); XCTAssertGreaterThan(v.checked, 1)
     }
@@ -120,7 +120,7 @@ final class WowPDFTests: XCTestCase {
         let out = try XCTUnwrap(DocEngine.redact(src, boxes: at.map { $0 ?? [] }, hidden: ["Smith"]))
         XCTAssertTrue(PDFRedactor.places(of: "Smith", in: out).allSatisfy { $0?.isEmpty == true }, "the name can still be found")
         XCTAssertTrue(try words(out, 1).contains("Smithson and Sons agree"), "an untouched page changed")
-        XCTAssertTrue(try words(out, 0).contains("Contract"), "what can be seen can be searched: \(try words(out, 0))")
+        let seen = try words(out, 0); XCTAssertTrue(seen.contains("Contract"), "what can be seen can be searched: \(seen)")
     }
 
     func testANameLeftOnAnotherPageIsPointedOut() throws {
@@ -184,7 +184,7 @@ final class WowPDFTests: XCTestCase {
         let made = try await XCTUnwrapAsync(await PDFSearchable.make(src))
         XCTAssertEqual(try XCTUnwrap(PDFInside.read(made.data)).pictures, before, "a page was made into another picture")
         XCTAssertEqual(try words(made.data, 0), try words(src, 0)); XCTAssertEqual(made.left, 1)
-        XCTAssertTrue(try words(made.data, 1).contains("4471"), try words(made.data, 1))
+        let second = try words(made.data, 1); XCTAssertTrue(second.contains("4471"), second)
         // Once more, reading every page: nothing is in twice.
         let again = try await XCTUnwrapAsync(await PDFSearchable.make(made.data, every: true))
         XCTAssertEqual(try words(again.data, 1).components(separatedBy: "4471").count, 2, "the words are in the file twice")
