@@ -118,7 +118,7 @@ object DataGrab {
             nums.firstOrNull { isTotal(it.value) }?.let { t -> cellNumber(t.value[col])?.let { totals += Total(col, it, sum) } }
         }
         // Two figures in one cell ("18.50 18.50", "18.5018.50"): one of them belongs elsewhere.
-        for (x in body) for (col in numCols) x.value.getOrNull(col)?.trim()?.let { v -> if (Regex("""\d[.,]\d{2} ?\D? ?\d+[.,]\d{2}$""").containsMatchIn(v) || Regex("""^(\S*\d\S*) \1$""").matches(v)) suspect += x.index to col }
+        for (x in body) for (col in numCols) x.value.getOrNull(col)?.trim()?.let { v -> if (Regex("""\d([.,])\d{2} ?\D? ?\d+\1\d{2}$""").containsMatchIn(v) || Regex("""^(\S*\d\S*) \1$""").matches(v)) suspect += x.index to col }
         // Units times price is the total in nearly every row: the row where it isn't was misread.
         val whole = body.filter { !isTotal(it.value) }
         for (a in numCols) for (b in numCols) if (a < b) for (c in numCols) if (c != a && c != b) {
