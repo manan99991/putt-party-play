@@ -33,7 +33,7 @@ jobs:
         working-directory: ios
         run: |
           bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools > /dev/null
-          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD ARCHS=x86_64 'OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -solver-expression-time-threshold=900 -Xfrontend -solver-scope-threshold=50000000 -Xfrontend -solver-memory-threshold=6000000000' \
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD ARCHS=x86_64 'OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -solver-expression-time-threshold=900 -Xfrontend -solver-scope-threshold=50000000 -Xfrontend -solver-memory-threshold=2000000000' \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation -IDEBuildingContinueBuildingAfterErrors=YES > build.log 2>&1 || true
           python3 ../.github/tools/compile-errors.py build.log | tee ../errors.txt || true
           grep -q "TEST BUILD SUCCEEDED" build.log
