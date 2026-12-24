@@ -162,7 +162,7 @@ struct TranslateView: View {
 
     private var textPanel: some View {
         VStack(spacing: HandySpacing.s8) {
-            TextEditor(text: $input).frame(minHeight: 110).padding(HandySpacing.s8).scrollContentBackground(.hidden)
+            TextEditor(text: $input).frame(minHeight: 110, maxHeight: 260).padding(HandySpacing.s8).scrollContentBackground(.hidden)
                 .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                 .overlay(alignment: .topLeading) { if input.isEmpty { Text(L("Type or paste…")).foregroundStyle(HandyColor.textSecondary).padding(HandySpacing.s12).allowsHitTesting(false) } }

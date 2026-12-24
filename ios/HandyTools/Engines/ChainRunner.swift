@@ -1549,7 +1549,12 @@ enum ChainText {
         // A table keeps every value under its own column, also when one before it wasn't read.
         return DataGrab.detect(t) == .table ? TableGrid.text(ocr, on: page)?.trimmingCharacters(in: .newlines) ?? t : t
     }
-    static func documentText(_ img: UIImage) -> String { let (page, ocr) = readPage(img); return documentText(ocr, on: page) }
+    static func documentText(_ img: UIImage) -> String {
+        let (page, ocr) = readPage(img)
+        // A table photographed at an angle is turned straight and read again: its columns run into each other otherwise, a few degrees are enough.
+        if DataGrab.detect(ChainRunner.rows(ocr)) == .table, let level = DocEngine.levelled(page, ocr) { let again = DocEngine.recognize(level); if again.count * 10 >= ocr.count * 9 { return documentText(again, on: level) } }
+        return documentText(ocr, on: page)
+    }
 
     static func isStatusBar(_ l: DocEngine.OCRLine) -> Bool {
         guard l.box.minY < 0.045 else { return false }
@@ -1926,6 +1931,9 @@ enum ChainText {
         default: return (6, 10, 1, 480)
         }
     }
+
+    /// How much of the video becomes the GIF: what was asked for in words, up to 20 seconds, or what goes with the look.
+    static func videoGifSecs(_ v: [String: String]) -> Double { v["secs"].flatMap(Double.init).map { min(20, max(1, $0)) } ?? videoGifLook(v["look"]).secs }
 
     /// The looks a GIF of your photos can be switched between on its result. The first is the default.
     static let gifLooks: [(id: String, name: String)] = [("normal", "Normal"), ("slow", "Slow"), ("fast", "Fast"),

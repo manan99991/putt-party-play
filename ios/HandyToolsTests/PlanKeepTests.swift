@@ -5,7 +5,7 @@ import XCTest
 /// which is missing, sends nothing unasked, and what it shows is what runs. Then a stand-in for Apple's model: right, wrong, slow, silent and against a
 /// "don't". And what may go to Apple's cloud. (24 Dec)
 @MainActor final class PlanKeepTests: XCTestCase {
-    override func tearDown() async throws { PlanModel.standIn = nil; PlanModel.seconds = (6, 8) }
+    override func tearDown() async throws { PlanModel.standIn = nil; PlanModel.seconds = (6, 6) }
     private struct No: Error {}
     private func plan(_ s: String, line: UInt = #line) throws -> Describe.Plan {
         if case .plan(let p) = Describe.read(s) { return p }
@@ -112,8 +112,14 @@ import XCTest
     func testAModelThatAgreesIsThePlan() async {
         with(form(["videoMute", "videoShrink=8 MB"], start: "video")); let r = await PlanModel.said("mute my video and get it under 8 MB"); XCTAssertEqual(built(r), [.videoMute, .videoShrink])
     }
-    func testAModelReadsWhatTheRulesCouldnt() async {
-        let s = "the thing my nephew filmed is a whopper, get it down to 12 MB (it's a video)"; with(form(["videoShrink=12 MB"], start: "video")); let r = await PlanModel.said(s); XCTAssertEqual(built(r), [.videoShrink])
+    /// Only what the rules find nothing for goes to the model, and its steps are offered under the closest tools, not taken as the answer.
+    private let lost = "write the date on my photo"
+    private func offered(_ s: Describe.Said) -> [Block] { if case .none(_, _, let m) = s { return m?.chain.steps.map(\.block) ?? [] }; return [] }
+    func testAModelSuggestsWhatTheRulesCouldntPlace() async {
+        guard case .none(_, _, nil) = Describe.read(lost) else { return XCTFail("the rules have an answer now, take another sentence: \(Describe.read(lost))") }
+        with(form(["watermark"])); let r = await PlanModel.said(lost); XCTAssertEqual(offered(r), [.watermark]); XCTAssertEqual(built(r), [])
+        with(form(["videoMute"], start: "video")); let w = await PlanModel.said(lost); XCTAssertEqual(offered(w), [], "a wrong one isn't even offered")
+        with(form(["cutout"])); let known = await PlanModel.said("mute my video"); XCTAssertEqual(built(known), [.videoMute], "the rules' answer stands")
     }
     func testAWrongAnswerIsNeverBuilt() async {
         let ask = "shrink my photo under 1 MB but don't take out the location"
@@ -139,14 +145,14 @@ import XCTest
         XCTAssertFalse(PlanModel.same(a, b)); print("AUDIT| two answers: \(c); \(PlanKeep.faults(ask, a)); \(PlanKeep.faults(ask, b))")
         if PlanKeep.faults(ask, a).isEmpty, PlanKeep.faults(ask, b).isEmpty, a.not.count == b.not.count { guard case .between = c else { return XCTFail("\(c)") } }
     }
-    /// Apple's bigger model is asked only when nothing else is sure, and is judged the same.
-    func testTheCloudIsOnlyForTheHardest() async {
+    /// Apple's bigger model is asked only when the rules find nothing, and never for a sentence with a password in it.
+    func testTheCloudIsOnlyForWhatNobodyPlaced() async {
         final class Count: @unchecked Sendable { var n = 0 }
         let asked = Count()
-        PlanModel.standIn = ({ _ in PlanModel.Form(steps: [.init(step: "videoMute"), .init(step: "videoShrink", value: "8 MB")]) }, { _ in asked.n += 1; return nil })
+        PlanModel.standIn = ({ _ in nil }, { _ in asked.n += 1; return PlanModel.Form(start: "video", steps: [.init(step: "videoMute")]) })
         _ = await PlanModel.said("mute my video and get it under 8 MB"); XCTAssertEqual(asked.n, 0)
-        PlanModel.standIn = ({ _ in nil }, { _ in asked.n += 1; return PlanModel.Form(start: "pdf", steps: [.init(step: "pdfLock")]) })
-        let w = await PlanModel.said("sort out my pdf"); XCTAssertEqual(asked.n, 1); XCTAssertFalse(built(w).contains(.pdfLock), "the cloud's answer is judged too")
+        let w = await PlanModel.said(lost); XCTAssertEqual(asked.n, 1); XCTAssertEqual(offered(w), [], "the cloud's answer is judged too")
+        _ = await PlanModel.said(lost + " with the password “blue moon”"); XCTAssertEqual(asked.n, 1)
     }
 
     // MARK: a step does what its own tool does

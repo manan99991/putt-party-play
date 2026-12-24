@@ -427,7 +427,7 @@ struct EmptyState: View {
                 }
             }
             Text(line).font(HandyFont.body)
-            if let sub { Text(sub).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let sub { Text(sub).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center) }
         }
         .frame(maxWidth: .infinity)
         .padding(.top, HandySpacing.s48)

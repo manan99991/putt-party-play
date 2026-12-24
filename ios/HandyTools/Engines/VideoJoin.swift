@@ -22,12 +22,24 @@ enum VideoJoin {
             .concatenating(CGAffineTransform(translationX: (render.width - upright.width * s) / 2, y: (render.height - upright.height * s) / 2))
     }
 
+    /// Pictures a second for clips of up to `fps` played at `rate`: as smooth as they were filmed, 60 at most; slowed, each picture is held evenly.
+    static func pictures(_ fps: Double, _ rate: Double) -> Double {
+        let had = max(1, fps.rounded()) * min(1, rate)
+        return had >= 24 ? min(60, had) : had * (24 / had).rounded(.up)
+    }
+
     /// One MP4 from `sources` in order, at `rate` (1 = as recorded). nil if a clip has no picture or the phone can't export.
     static func join(_ sources: [URL], rate: Double = 1, progress: ((Double) -> Void)? = nil) async -> URL? {
         guard !sources.isEmpty else { return nil }
-        // 5 Dec (Manan): any speed on one bar, 10× slower to 100× faster. Sound stays natural from ¼× to 4×; beyond
-        // that it's only noise, so the clip plays silent.
-        let r = min(100, max(0.1, rate))
+        let r = Respeed.limited(rate)
+        // One clip needs no joining: its own pictures at new times, nothing lost.
+        if sources.count == 1, r != 1 { if let one = await Respeed.make(sources[0], rate: r, progress: progress) { return one }; if Task.isCancelled { return nil } }
+        // Much faster: joined first as they are, then sped up, so the sound stays in step (see Respeed.squeezed) and the last picture is kept.
+        if r > 2.05, sources.count > 1 {
+            guard let whole = await join(sources, rate: 1, progress: { p in progress?(p * 0.6) }) else { return nil }
+            defer { try? FileManager.default.removeItem(at: whole) }
+            return await Respeed.make(whole, rate: r) { p in progress?(0.6 + p * 0.4) }
+        }
         let comp = AVMutableComposition()
         guard let vt = comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid),
               let at = comp.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) else { return nil }
@@ -35,13 +47,14 @@ enum VideoJoin {
         var parts: [Part] = []
         var cursor = CMTime.zero
         var render = CGSize.zero
-        var anySound = false
+        var anySound = false, fps = 0.0, curves: [String?] = []
         for url in sources {
             let asset = AVURLAsset(url: url)
             guard let v = try? await asset.loadTracks(withMediaType: .video).first,
                   let dur = try? await asset.load(.duration), dur.seconds > 0,
                   let natural = try? await v.load(.naturalSize),
                   let t = try? await v.load(.preferredTransform) else { return nil }
+            fps = max(fps, Double((try? await v.load(.nominalFrameRate)) ?? 30)); curves.append(Respeed.transfer(of: (try? await v.load(.formatDescriptions))?.first))
             let range = CMTimeRange(start: .zero, duration: dur)
             guard (try? vt.insertTimeRange(range, of: v, at: cursor)) != nil else { return nil }
             if let a = try? await asset.loadTracks(withMediaType: .audio).first, (try? at.insertTimeRange(range, of: a, at: cursor)) != nil { anySound = true }
@@ -52,7 +65,7 @@ enum VideoJoin {
             parts.append(Part(start: cursor, duration: dur, natural: natural, transform: t))
             cursor = cursor + dur
         }
-        if anySound, r < 0.25 || r > 4 { anySound = false }
+        if anySound, r > Respeed.soundMost { anySound = false }
         if !anySound { comp.removeTrack(at) }
         let total = cursor
         if r != 1 {
@@ -62,8 +75,11 @@ enum VideoJoin {
             if anySound { at.scaleTimeRange(whole, toDuration: scaled) }
         }
         let vc = AVMutableVideoComposition()
-        vc.renderSize = render; vc.inStandardColor()
-        vc.frameDuration = CMTime(value: 1, timescale: 30)
+        vc.renderSize = render
+        // HDR clips joined stay HDR; with an ordinary one among them all are brought to ordinary colour.
+        let hdr = curves.first.flatMap { $0 }.flatMap { c in curves.allSatisfy { $0 == c } ? c : nil }
+        if let hdr { vc.colorPrimaries = AVVideoColorPrimaries_ITU_R_2020; vc.colorTransferFunction = hdr; vc.colorYCbCrMatrix = AVVideoYCbCrMatrix_ITU_R_2020 } else { vc.inStandardColor() }
+        vc.frameDuration = CMTime(seconds: 1 / pictures(fps, r), preferredTimescale: 60_000)
         vc.instructions = parts.map { p in
             let ins = AVMutableVideoCompositionInstruction()
             ins.timeRange = CMTimeRange(start: CMTimeMultiplyByFloat64(p.start, multiplier: 1 / r),
@@ -73,10 +89,11 @@ enum VideoJoin {
             ins.layerInstructions = [layer]
             return ins
         }
-        guard let session = AVAssetExportSession(asset: comp, presetName: AVAssetExportPresetHighestQuality) else { return nil }
+        guard let session = AVAssetExportSession(asset: comp, presetName: hdr == nil ? AVAssetExportPresetHighestQuality : AVAssetExportPresetHEVCHighestQuality) else { return nil }
         let out = VideoEngine.tempURL("mp4")
         session.outputURL = out; session.outputFileType = .mp4; session.videoComposition = vc; session.metadata = []
         session.audioTimePitchAlgorithm = .spectral
+        session.timeRange = CMTimeRange(start: .zero, duration: CMTimeMultiplyByFloat64(total, multiplier: 1 / r))      // stretched sound may run a little over
         let ok = await ExportGuard.run(session, progress: progress)
         return ok ? out : nil
     }

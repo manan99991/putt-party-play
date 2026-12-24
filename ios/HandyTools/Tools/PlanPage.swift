@@ -96,7 +96,7 @@ struct PlanPage: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s16)
         if !not.isEmpty { PlanLines.left(not) }
-        Button { onOpen(b) } label: { Label(b.action.map { L($0) } ?? L("Open it"), systemImage: "arrow.right.circle.fill").frame(maxWidth: .infinity) }
+        Button { if b.id == "audiomix" { AudioMixView.wanted = AudioMixView.speed(in: words) }; onOpen(b) } label: { Label(b.action.map { L($0) } ?? L("Open it"), systemImage: "arrow.right.circle.fill").frame(maxWidth: .infinity) }
             .primaryButton().accessibilityIdentifier("builtin-open")
         if let steps {
             Button { said = .plan(steps) } label: { Text(L("See the steps instead")).frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("builtin-steps")

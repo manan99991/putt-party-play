@@ -2122,7 +2122,6 @@ struct BuilderView: View {
                     .padding(.leading, 14).accessibilityElement(children: .combine).accessibilityIdentifier("describe-reading")
             }
         }
-        .onChange(of: askFocused) { _, on in if on { PlanModel.warm() } }
         .onChange(of: askVoice.live) { _, _ in
             if askVoice.running { ask = (askVoice.committed + [askVoice.live]).filter { !$0.isEmpty }.joined(separator: " ") }
         }
@@ -2936,9 +2935,7 @@ struct StepSettings: View {
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8)).accessibilityIdentifier("meme-bottom")
             Text(L("Leave them empty to type new words every time you run the tool.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .videoSpeed:
-            Segments(L("Speed"), selection: Binding(get: { ChainText.speeds.first { $0.id == step.settings["speed"] }?.id ?? (Double(step.settings["speed"] ?? "") == nil ? "slow" : "") }, set: { step.settings["speed"] = $0 })) {
-                ForEach(ChainText.speeds, id: \.id) { Text($0.name).tag($0.id) }
-            }
+            SpeedRows(rate: Binding(get: { ChainText.speedRate(step.settings["speed"]) }, set: { step.settings["speed"] = ChainPlanner.text($0) }))
         case .artFilter:
             Picker(L("Style"), selection: Binding(get: { PixelArt.style(step.settings["style"]) }, set: { step.settings["style"] = $0 })) {
                 ForEach(PixelArt.styles, id: \.id) { Text($0.name).tag($0.id) }
@@ -3069,6 +3066,9 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     /// A video waiting for you to pick its part (tools that keep a stretch: stories, reels, first minute).
     @State private var choosing: URL?
     @State private var partRange: ClosedRange<Double>?
+    /// The speed picked for the video on this screen, before the run.
+    @State private var speedPicked: Double?
+    @State private var speedRest: [ChainPayload] = []
     @State private var partStart: Double = 0
     @State private var partEnd: Double = 0
     @State private var partLength: Double = 0
@@ -3141,8 +3141,9 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
 
     /// The tool as it runs this time: a meme step takes the words typed on this screen.
     private var runChain: Chain {
-        guard hasMeme || hasWatermark || partRange != nil else { return chain }
+        guard hasMeme || hasWatermark || partRange != nil || speedPicked != nil else { return chain }
         var c = chain
+        if let r = speedPicked, c.steps.first?.block == .videoSpeed { c.steps[0].settings["speed"] = ChainPlanner.text(r) }
         // The part of the video picked on this screen.
         if let r = partRange, let i = c.steps.firstIndex(where: { $0.block == .videoTrim }) {
             c.steps[i].settings["start"] = String(r.lowerBound); c.steps[i].settings["end"] = String(r.upperBound)
@@ -3368,7 +3369,9 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 .cardStyle()
                 .transition(.opacity)
                 }
-                if let v = choosing, !busy {
+                if let v = choosing, !busy, chain.steps.first?.block == .videoSpeed {
+                    SpeedStart(url: v, rate: ChainText.speedRate(chain.steps.first?.settings["speed"])) { r in speedPicked = r; choosing = nil; if !speedRest.isEmpty { PickLine.shared.start(speedRest.map { p in { go(p) } }, arriving: true); speedRest = [] }; go(.video(v)) }.id(v)
+                } else if let v = choosing, !busy {
                     PartPicker(url: v, frames: partFrames, length: partLength, maxSeconds: Double(chain.steps.first?.settings["secs"] ?? "") ?? partLength,
                                start: $partStart, end: $partEnd) {
                         partRange = partStart...partEnd; choosing = nil; go(.video(v))
@@ -3573,7 +3576,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             }
             if Launch.uitest, Launch.sample, initial == nil, !started, ResultScreens.screen(for: chain) == "Video finish", start == .video {
                 started = true
-                Task { if let u = await SampleAssets.movie(withSound: true) { await MainActor.run { go(.video(u)) } } }
+                Task { if let u = await SampleAssets.movie(withSound: true) { if Launch.args.contains("-picked") { await takeVideo(u) } else { await MainActor.run { go(.video(u)) } } } }
             }
             if Launch.uitest, Launch.sample, initial == nil, !started, chain.id == "table-to-sheet" {
                 started = true
@@ -3622,6 +3625,8 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 runMany(count: all.count, noun: initial.kind == .audio ? "Recording" : "File") { i in all[i] }
                 return
             }
+            // "Change video speed" with nothing said about how much: the speeds and the new length first.
+            if chain.id == "video-fast", case .video(let u) = initial { speedRest = initialRest; choosing = u; return }
             PickLine.shared.start(initialRest.map { p in { go(p) } }, arriving: true)
             go(initial)
         }
@@ -3991,6 +3996,8 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             }
             return
         }
+        // A speed tool shows the speeds and the new length first.
+        if let url, chain.steps.first?.block == .videoSpeed { await MainActor.run { busy = false; progress = ""; result = nil; choosing = url }; return }
         await MainActor.run {
             if let url { go(.video(url)) }
             else { busy = false; progress = ""; message = "That video didn't load. If it's a large iCloud video, open it once in Photos to download it to this phone, then pick it again." }
@@ -4316,7 +4323,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 PostReadyCard(source: u, platform: SocialPost.platform(chain.steps.last?.settings["platform"] ?? "") ?? SocialPost.platforms[0]).id(u)
             } else if chain.steps.last?.block == .videoSpeed {
                 // Speed: sound kept at natural pitch, and every other speed one tap away on the same clip.
-                SpeedFinishCard(source: inputVideo, url: u, rate: ChainText.speedRate(chain.steps.last?.settings["speed"])).id(u)
+                SpeedFinishCard(source: inputVideo, url: u, rate: ChainText.speedRate((runTool ?? chain).steps.last?.settings["speed"])).id(u)
             } else {
                 VideoFinishCard(url: u, source: inputVideo, promise: VideoPromise(chain), lead: chain.keepLead, tool: chain.name, record: false).id(u)   // a new result never shows the old player
             }

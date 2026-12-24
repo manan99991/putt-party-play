@@ -50,9 +50,8 @@ enum CardKit {
 
     static func contact(_ e: Entry) -> CNMutableContact {
         let c = CNMutableContact()
-        let parts = e.card.name.split(separator: " ").map(String.init)
-        c.givenName = parts.first ?? ""
-        c.familyName = parts.count > 1 ? parts.dropFirst().joined(separator: " ") : ""
+        let p = DataGrab.person(e.card.name)
+        c.namePrefix = p.before; c.givenName = p.given; c.familyName = p.family; c.nameSuffix = p.after
         c.jobTitle = e.card.title
         c.organizationName = e.card.company
         c.phoneNumbers = e.card.phones.map { CNLabeledValue(label: CNLabelWork, value: CNPhoneNumber(stringValue: $0)) }

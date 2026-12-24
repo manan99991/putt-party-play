@@ -3,10 +3,8 @@ import Foundation
 import FoundationModels
 #endif
 
-/// "Describe it" read by Apple's own model, on a phone that has one (24 Dec: every sentence, not only the ones the rules gave up on). It fills in a fixed
-/// form: what it starts with, steps from our own list, each step's value, what is missing. Its answer is never taken as it is: `PlanKeep` puts right what
-/// can be put right and judges it like any other plan. When it says the same as the rules, that's the plan; when not, the one that passes is, and when
-/// both pass the person is asked. The rules stand alone when there is no model or it takes too long.
+/// "Describe it" read by Apple's own model, on a phone that has one, for the sentences the rules can't place. It fills in a fixed form: what it starts with,
+/// steps from our own list, each step's value, what is missing. `PlanKeep` puts right what can be put right and judges it like any other plan.
 enum PlanModel {
     struct Step: Equatable { var step: String; var value = "" }
     struct Form: Equatable { var start = ""; var steps: [Step]; var missing: [String] = []; var ending = "none" }
@@ -15,7 +13,7 @@ enum PlanModel {
     /// Test runs put a model of their own here; `cloud` is Apple's Private Cloud Compute.
     nonisolated(unsafe) static var standIn: (phone: Reader?, cloud: Reader?)?
     /// How long each may take. The rules' answer is ready all along.
-    nonisolated(unsafe) static var seconds: (phone: Double, cloud: Double) = (6, 8)
+    nonisolated(unsafe) static var seconds: (phone: Double, cloud: Double) = (6, 6)
     /// Why the model last gave nothing, for the measuring run and the diagnostics.
     nonisolated(unsafe) static var lastProblem: String?
     static var isThere: Bool { standIn.map { $0.phone != nil } ?? AIEngine.isAvailable }
@@ -46,25 +44,19 @@ enum PlanModel {
         }
     }
 
-    /// What is shown for a sentence.
+    /// What is shown for a sentence. The rules decide. Measured on 360 known sentences (24 Dec): the rules alone 328 right, together with the phone's model
+    /// 279 and 47 questions, at 4.6 seconds a time. So the model is asked only when the rules find nothing at all, never for longer than six seconds, and
+    /// what it says is a suggestion under the closest tools ("Or steps that may help"), after the same checks as every plan, never the answer itself.
     static func said(_ ask: String) async -> Describe.Said {
-        let rules = Describe.read(ask), s = PlanKeep.clean(ask)
-        guard isThere, !ask.trimmingCharacters(in: .whitespaces).isEmpty, !PlanReader.outside(s) else { return rules }
-        if case .ask = rules { return rules }
-        let phone = await plan(ask, by: .phone), first = choose(ask, rules, phone)
-        if case .settled(let x) = first { return x }
-        // The hardest ones only: Apple's bigger model, when this build has it and the person allows it.
-        // A password in the words never leaves the phone.
-        if PlanKeep.secret(ask) == nil, let cloud = await plan(ask, by: .cloud), PlanKeep.faults(ask, cloud).isEmpty {
-            if case .between(let r, let m) = first { if same(cloud, r) { return .plan(r) }; if same(cloud, m) { return .plan(m) } }
-            else if case .settled(let x) = choose(ask, rules, cloud) { return x }
-        }
-        switch first {
-        case .settled(let x), .open(let x): return x
-        case .between(let r, let m): return .ask(Describe.Ask(question: "Which of these do you mean?", first: (short(r), ask), second: (short(m), ask), plans: (r, m)))
-        }
+        let rules = Describe.read(ask)
+        guard case .none(let cannot, let near, nil) = rules, isThere, !ask.trimmingCharacters(in: .whitespaces).isEmpty, !PlanReader.outside(PlanKeep.clean(ask)) else { return rules }
+        // Apple's bigger model at the same time, when this build has it and the person allows it. A password in the words never leaves the phone.
+        async let phone = plan(ask, by: .phone)
+        async let cloud = PlanKeep.secret(ask) == nil ? await plan(ask, by: .cloud) : nil
+        let both = await [cloud, phone]
+        guard var m = both.compactMap({ $0 }).first(where: { PlanKeep.faults(ask, $0).isEmpty }) else { return rules }
+        m.sure = false; return .none(cannot: cannot, near: near, maybe: m)
     }
-    private static func short(_ p: Describe.Plan) -> String { Describe.lines(p.chain).map(\.text).joined(separator: ", ") }
 
     // MARK: from the form to a plan
 
@@ -87,6 +79,10 @@ enum PlanModel {
             steps.append(PlanComplete.filled(s, ask, ChainStep(block: b, settings: set.merging(values(b, x.value, ask)) { $1 })))
         }
         guard !steps.isEmpty else { return nil }
+        // The small model fills the form up: a still from the video, a PNG, the PDF's words, though nobody asked (24 Dec, 61 of 211 sentences). What no word
+        // of the sentence asks for goes, the same step twice too; a reading step comes back by itself below where the next step needs it.
+        let spare = Set(PlanProof.unasked(" " + heard.rest + " ", Chain(id: "", name: "", steps: steps))), asked = steps.filter { !spare.contains($0.block) }
+        if !asked.isEmpty { steps = asked.enumerated().filter { i, x in !asked[..<i].contains { $0.block == x.block } }.map(\.element) }
         var c = Chain(id: UUID().uuidString, name: "", steps: steps)
         // "Read this and sum it up", from a photo by its own account: the words are fetched first.
         if c.startsWith == .text, PlanKeep.named(s) == nil { c = c.fitted(f.start == "photo" ? .image : f.start == "pdf" ? .pdf : f.start == "recording" ? .audio : .text) }
@@ -141,13 +137,6 @@ enum PlanModel {
     A video's words need videoAudio and then speechText. value is what the person said about that step: a size like 5 MB, a language, first 10 seconds, \
     page numbers, png; empty when nothing was said. ending is email or message only when they ask to send it that way. missing lists the parts no step does.
     """
-    /// Loads it while the person is still typing, so the answer comes sooner.
-    static func warm() {
-        #if canImport(FoundationModels)
-        if #available(iOS 26.0, *), standIn == nil, AIEngine.isAvailable { LanguageModelSession(instructions: instructions).prewarm() }
-        #endif
-    }
-
     private static func real(_ ask: String, _ who: Who, _ limit: Double) async -> Form? {
         #if canImport(FoundationModels)
         guard #available(iOS 26.0, *), AIEngine.isAvailable else { return nil }

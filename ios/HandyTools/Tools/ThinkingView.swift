@@ -132,7 +132,7 @@ struct ThinkingToolView: View {
             ToolPage(title: tool.title, subtitle: tool.blurb, working: working) {
                 VStack(spacing: HandySpacing.s8) {
                     TextEditor(text: $input).focused($focused)
-                        .frame(minHeight: 120).padding(HandySpacing.s8).scrollContentBackground(.hidden)
+                        .frame(minHeight: 120, maxHeight: 260).padding(HandySpacing.s8).scrollContentBackground(.hidden)
                         .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                         .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(focused ? HandyColor.accent : HandyColor.border, lineWidth: 1))
                         .overlay(alignment: .topLeading) { if input.isEmpty { Text(tool.placeholder).foregroundStyle(HandyColor.textSecondary).padding(HandySpacing.s12).allowsHitTesting(false) } }

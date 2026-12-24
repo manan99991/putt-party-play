@@ -137,16 +137,23 @@ enum PlanKeep {
     /// The speed that was said, as how many times faster; "2x slower" is half.
     static func rate(_ s: String) -> Double? {
         guard Rx.of(#"\b(?:speed\w*|sped|fast\w*|slow\w*|quick\w*|play\w*|videos?|clips?|recordings?|songs?)\b"#).hit(s) else { return nil }
-        if let m = Rx.of(#"(?<![\d.x×])(\d+(?:\.\d+)?) ?(?:x|×|times)(?! ?\d)(?: (?:as )?(?:the )?(?:speed|fast\w*|quick\w*|slow\w*))?"#).find(s), let v = Double(m[1]), v > 0, m.value.contains("times") == false || Rx.of("speed|fast|quick|slow").hit(m.value) {
-            return m.value.contains("slow") && v > 1 ? 1 / v : v
+        // Which way, when the number itself doesn't say: "slow my video down 3x" is three times slower, "speed up my slow motion video 3x" isn't.
+        let slows = Rx.of(#"\bslow"#).hit(s) && !Rx.of(#"\bspeed\w* (?:\w+ ){0,3}up\b|\bfaster\b|\bsped\b"#).hit(s)
+        if let m = Rx.of(#"(?<![\d.x×])(\d+(?:\.\d+)?) ?(?:x|×|times)(?! ?\d)(?: (?:as |the |more )?(?:speed|fast\w*|quick\w*|slow\w*))?"#).find(s), let v = Double(m[1]), v > 0,
+           !m.value.contains("times") || Rx.of("speed|fast|quick|slow").hit(m.value) || Rx.of(#"\bslow (?:\w+ ){0,3}down\b|\bspeed (?:\w+ ){0,3}up\b"#).hit(s) {
+            let own = Rx.of("speed|fast|quick").hit(m.value)
+            return v > 1 && (m.value.contains("slow") || slows && !own) ? 1 / v : v
         }
-        if Rx.of(#"\bhalf (?:the |its |of the )?(?:normal )?speed\b|\btwice as slow\b|\bhalf as fast\b"#).hit(s) { return 0.5 }
+        if Rx.of(#"\b(?:half|1/2) (?:the |its |of the |of its )?(?:normal |original )?speed\b|\btwice as slow\b|\bhalf as fast\b"#).hit(s) { return 0.5 }
+        if Rx.of(#"\b(?:a |one )?third (?:of )?(?:the |its )?(?:normal |original )?speed\b"#).hit(s) { return 1.0 / 3 }
+        if Rx.of(#"\b(?:a |one )?fifth (?:of )?(?:the |its )?(?:normal |original )?speed\b"#).hit(s) { return 0.2 }
+        if Rx.of(#"\b(?:a |one )?tenth (?:of )?(?:the |its )?(?:normal |original )?speed\b"#).hit(s) { return 0.1 }
         if Rx.of(#"\bquarter (?:of the |the )?speed\b"#).hit(s) { return 0.25 }
         if Rx.of(#"\b(?:double|twice) (?:the |its )?(?:normal )?(?:speed|as fast)\b|\btwice as fast\b"#).hit(s) { return 2 }
         if Rx.of(#"\btriple (?:the |its )?speed\b"#).hit(s) { return 3 }
         return nil
     }
-    private static func speed(_ r: Double) -> String { ChainText.speeds.first { abs($0.rate - r) < 0.001 }?.id ?? ChainPlanner.text((r * 100).rounded() / 100) }
+    private static func speed(_ r: Double) -> String { ChainText.speeds.first { abs($0.rate - r) < 0.001 }?.id ?? ChainPlanner.text(Respeed.limited(r)) }
     private static func turn(_ s: String) -> String? {
         let back = Rx.of(#"\b(?:anti|counter)-? ?clockwise\b"#).hit(s)
         if let m = Rx.of(#"\b(\d{2,3}) ?(?:degrees?|°)"#).find(s) { switch Int(m[1]) { case 90: return back || Rx.of(#"\bleft\b"#).hit(s) ? "left" : "right"; case 180: return "flip"; case 270: return back ? "right" : "left"; default: return nil } }
@@ -195,7 +202,7 @@ enum PlanKeep {
         return out
     }
 
-    private static let UNITS = #"(seconds?|secs?|minutes?|mins?|hours?|%|percent|px|pixels?|cm|mm|centimet(?:er|re)s?|inch(?:es)?|dpi|fps|degrees?|°|sentences?|bullet ?points?|bullets?|points|words|lines|paragraphs?|copies|columns?)"#
+    private static let UNITS = #"(seconds?|secs?|minutes?|mins?|hours?|%|percent|px|pixels?|cm|mm|centimet(?:er|re)s?|inch(?:es)?|dpi|fps|degrees?|°|sentences?|bullet ?points?|bullets?|points|words|lines|paragraphs?|copies|columns?|stickers|versions|parts|pieces|gifs|memes)"#
     /// Numbers that say what they have, not what they want: "my 40 minute recording".
     private static let having = Rx.of(#"\b(?:my|this|the|these|our) $"#)
 
@@ -207,7 +214,7 @@ enum PlanKeep {
         let sizes = ChainText.sizes(in: digits(ask)).filter { $0.limit }
         if let want = sizes.last?.mb, !c.steps.contains(where: { $0.only != nil }), !c.steps.contains(where: { abs((Double($0.settings["mb"] ?? "") ?? -1) - want) < 0.0005 }) { say("under " + ChainImage.limitLabel(want)) }
         // A speed.
-        if let r = rate(s), step(.videoSpeed).map({ abs(ChainText.speedRate($0.settings["speed"]) - r) < 0.02 }) != true { say(ChainPlanner.text((r * 100).rounded() / 100) + "x speed") }
+        if let r = rate(s), step(.videoSpeed).map({ abs(ChainText.speedRate($0.settings["speed"]) - r) < 0.02 }) != true { say(SpeedRows.words(r)) }
         // The languages.
         let to = into(s), has = step(.translate).map { ChainText.languageCode($0.settings["to"]) }
         for l in to where l != has {
@@ -250,6 +257,8 @@ enum PlanKeep {
             if c.steps.contains(where: { $0.block == .videoSpeed }) { c = c.with(.videoSpeed, ["speed": speed(r)]) }
             else if c.startsWith == .video, let n = PlanFill.put(c, ChainStep(block: .videoSpeed, settings: ["speed": speed(r)])) { c = n }
         }
+        // "A GIF of the first 8 seconds" is 8 seconds long, not 6.
+        if let n = c.steps.first(where: { $0.block == .videoTrim })?.settings["secs"].flatMap(Double.init), n > 6, c.steps.contains(where: { $0.block == .videoGif }) { c = c.with(.videoGif, ["secs": ChainPlanner.text(min(20, n))]) }
         if c.steps.contains(where: { $0.block == .pdfLock }) { c = c.with(.pdfLock, guards(s, ask)) }
         if let t = turn(no.rest) { c = c.with(.videoRotate, ["turn": t]) }
         let was = from(s); if let was, c.steps.contains(where: { $0.block == .speechText }) { c = c.with(.speechText, ["lang": was]) }

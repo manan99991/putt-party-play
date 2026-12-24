@@ -142,7 +142,7 @@ struct ShrinkView: View {
                               : String(format: L("You'll get back %@."), Shrinker.size(saving)))
                 .font(HandyFont.title).fixedSize(horizontal: false, vertical: true)
             if skipped > 0 {
-                Text("\(skipped) \(L(skipped == 1 ? noun : nouns)) \(L("left as they are — smaller copies would have looked different or saved too little."))")
+                Text("\(skipped) \(L(skipped == 1 ? noun : nouns)) \(L("left as they are — smaller copies would have looked different, lost something or saved too little."))")
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
             ForEach($made) { $m in
@@ -234,6 +234,7 @@ struct ShrinkView: View {
                     await MainActor.run {
                         // Videos take minutes each: the five biggest are picked, the rest are a tap away. Photos are quick: all.
                         found = list; picked = Set((m == .videos ? Array(list.prefix(5)) : list).map(\.id)); stage = .picking
+                        note = Shrinker.leftNote([m])
                         if list.count == Shrinker.most { note = "These are the 200 biggest. When they're done, look again for the next ones." }
                         if s == .limited { note = "Tenzy can only see the photos you chose. Allow full access in Settings to find everything." }
                     }
@@ -268,7 +269,7 @@ struct ShrinkView: View {
     }
 
     @MainActor private func keep() async {
-        let r = await Shrinker.keep(made, media: media)
+        let r = await Shrinker.keep(made)
         freed = r.freed; keptBoth = r.deleted ? 0 : r.kept
         if r.kept == 0 && !r.deleted { note = "Photos didn't take the new copies, so nothing changed. Try again." ; return }
         HandyHaptics.success()

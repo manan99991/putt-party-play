@@ -2,7 +2,7 @@ import Foundation
 import AVFoundation
 
 /// Join several clips into one, and change speed without the chipmunk effect — on device. Joining reads the clips as they
-/// come and writes one M4A; speed goes through AVFoundation's own pitch-keeping export. Sources may be audio files or
+/// come and writes one M4A; speed goes through `Respeed`, which keeps the pitch. Sources may be audio files or
 /// videos (their sound is used).
 enum AudioMix {
     enum Failure: Error, Equatable {
@@ -16,8 +16,6 @@ enum AudioMix {
             }
         }
     }
-
-    static let speeds: [Double] = [0.5, 0.75, 1.25, 1.5, 2.0]
 
     /// Join `sources` one after another, with `gap` seconds of silence between them or, with `blend`, each fading into the next.
     /// `even`: every clip is brought to the same loudness first, so a whispered memo after a loud song doesn't need the volume knob.
@@ -76,37 +74,11 @@ enum AudioMix {
         return .success(out)
     }
 
-    /// Play `src` at `rate` (0.5 = half speed, 2 = double) while keeping the voice's pitch natural.
+    /// Play `src` at `rate` (0.5 = half speed, 2 = double; 0.1 to 32) while keeping the voice's pitch natural.
     static func speed(_ src: URL, rate: Double,
                       progress: ((Double) -> Void)? = nil) async -> Result<URL, Failure> {
-        let r = min(4, max(0.25, rate))
-        let asset = AVURLAsset(url: src)
-        guard let track = try? await asset.loadTracks(withMediaType: .audio).first,
-              let range = try? await track.load(.timeRange), range.duration.seconds > 0 else {
-            return .failure(.noAudio)
-        }
-        let comp = AVMutableComposition()
-        guard let dst = comp.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) else {
-            return .failure(.cannotWrite)
-        }
-        do { try dst.insertTimeRange(range, of: track, at: .zero) } catch { return .failure(.cannotWrite) }
-        let newDuration = CMTime(seconds: range.duration.seconds / r, preferredTimescale: 600)
-        dst.scaleTimeRange(CMTimeRange(start: .zero, duration: range.duration), toDuration: newDuration)
-        return await export(comp, progress: progress)
-    }
-
-    /// Export a composition as M4A with pitch-preserving time stretching, reporting progress and never
-    /// hanging (a hard timeout cancels it).
-    private static func export(_ asset: AVAsset, timeout: Double = 60,
-                               progress: ((Double) -> Void)?) async -> Result<URL, Failure> {
-        guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetAppleM4A) else {
-            return .failure(.cannotWrite)
-        }
-        let out = VideoEngine.tempURL("m4a")
-        session.outputURL = out
-        session.outputFileType = .m4a
-        session.audioTimePitchAlgorithm = .spectral
-        if await ExportGuard.run(session, still: timeout, progress: progress) { progress?(1); return .success(out) }
-        return .failure(session.status == .failed ? .cannotWrite : .timedOut)
+        guard await AudioStream.info(src) != nil else { return .failure(.noAudio) }
+        guard let out = await Respeed.sound(src, rate: rate, progress: progress) else { return .failure(.cannotWrite) }
+        return .success(out)
     }
 }

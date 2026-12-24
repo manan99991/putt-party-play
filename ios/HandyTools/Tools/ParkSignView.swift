@@ -34,7 +34,7 @@ struct ParkSignView: View {
             if answer != nil || !text.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(L("What the sign says (fix it if a word was misread)")).font(HandyFont.caption.weight(.semibold))
-                    TextEditor(text: $text).focused($editing).frame(minHeight: 80)
+                    TextEditor(text: $text).scrollContentBackground(.hidden).focused($editing).frame(minHeight: 80, maxHeight: 260)
                         .padding(6).background(RoundedRectangle(cornerRadius: HandyRadius.input).fill(HandyColor.accent.opacity(0.08)))
                         .onChange(of: text) { _, t in answer = ParkSign.answer(t); timerSet = false }
                 }

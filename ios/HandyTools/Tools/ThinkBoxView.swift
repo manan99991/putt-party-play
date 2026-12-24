@@ -76,7 +76,7 @@ struct ThinkBoxView: View {
     private var inputCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             TextEditor(text: $input).focused($focused)
-                .frame(minHeight: 140).padding(HandySpacing.s8).scrollContentBackground(.hidden)
+                .frame(minHeight: 140, maxHeight: 260).padding(HandySpacing.s8).scrollContentBackground(.hidden)
                 .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(focused || speech.running ? HandyColor.accent : HandyColor.border, lineWidth: 1))
                 .overlay(alignment: .topLeading) {

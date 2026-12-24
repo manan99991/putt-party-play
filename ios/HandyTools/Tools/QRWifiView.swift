@@ -118,7 +118,7 @@ struct QRWifiView: View {
             case 3:
                 field("Phone number", $phone); field("Pre‑filled message (optional)", $sms)
             default:
-                TextEditor(text: $batch).frame(minHeight: 120).padding(HandySpacing.s8).scrollContentBackground(.hidden)
+                TextEditor(text: $batch).frame(minHeight: 120, maxHeight: 260).padding(HandySpacing.s8).scrollContentBackground(.hidden)
                     .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                     .overlay(alignment: .topLeading) { if batch.isEmpty { Text(L("One link or text per line — one QR each")).foregroundStyle(HandyColor.textSecondary).padding(HandySpacing.s12).allowsHitTesting(false) } }

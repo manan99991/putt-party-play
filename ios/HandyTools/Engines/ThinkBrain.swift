@@ -818,7 +818,7 @@ enum ThinkBrain {
             if d.contains("devicenoteligible") { return "this iPhone can't run Apple's AI" }
             if d.contains("ratelimit") || d.contains("concurrent") { return "it was busy — try again in a moment" }
             if d.contains("unsupportedlanguage") || d.contains("locale") { return "it doesn't support this language yet" }
-            return "it gave an error (\(String(d.prefix(60))))"
+            return "something went wrong on its side"
         }
 
         #if canImport(FoundationModels)
