@@ -1,4 +1,3 @@
-::error::WowPDFTests.swift:99: error: call can throw, but it is executed in a non-throwing autoclosure
+::error::WowPDFTests.swift:160: error: call can throw, but it is executed in a non-throwing autoclosure
 ::error::? call can throw, but it is executed in a non-throwing autoclosure
-::error::WowPDFTests.swift:123: error: call can throw, but it is executed in a non-throwing autoclosure
-::error::WowPDFTests.swift:187: error: call can throw, but it is executed in a non-throwing autoclosure
+::error::WowPDFTests.swift:173: error: call can throw, but it is executed in a non-throwing autoclosure
