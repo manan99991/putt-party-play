@@ -42,4 +42,10 @@ class PlanPagesOnDeviceTest {
         ask("make my video 50% smaller"); press("plan-no"); h.tap("Edit a video"); Thread.sleep(1500); assertTrue("a tool opened", h.until(10, "Choose a video")); h.shot("plan-no-tool")
         ask("make my video 50% smaller"); press("plan-no"); press("plan-else-say"); assertTrue("the words are still there to change", h.ui.findObjects(By.clazz("android.widget.EditText")).any { "50% smaller" in it.text }); h.shot("plan-no-say")
     }
+    /** What was left out and has a step goes in with one tap: it's a step of the plan then, and isn't called missing any more. */
+    @Test fun addPutsTheMissingPartIn() {
+        ask("make a gif from my video that is 3 seconds long"); assertTrue(h.until(10, "Not included")); assertTrue(h.says("3 seconds")); h.shot("plan-add-before")
+        h.tap("Add: Keep only the first 3 seconds"); Thread.sleep(800); assertTrue("it's the plan's own step now", h.until(5, "1. Keep only the first 3 seconds") && h.says("2. Make a GIF")); assertTrue("and not missing", !h.says("Not included") && !h.says("Add:")); h.shot("plan-add-after")
+        ask("speed my video up 1.5 times"); assertTrue(h.until(10, "1.5x faster")); assertTrue("it says the sound goes", h.says("without sound")); h.shot("plan-speed")
+    }
 }

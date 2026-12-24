@@ -62,7 +62,7 @@ class CardReaderTest {
         assertTrue(CardReader.metNote("HIMSS, Chicago").startsWith("Met at HIMSS, Chicago"))
         assertTrue(CardReader.metNote("").startsWith("Met "))
         assertEquals("ACME ROBOTICS INC", m.company)
-        assertEquals("JANE R. DOE", m.name); assertEquals("JANE", CardReader.nameParts(m.name).first)
+        assertEquals("JANE R. DOE", m.name); assertEquals("JANE R." to "DOE", CardReader.nameParts(m.name))
         assertNull(CardReader.linkedIn(CardReader.Card()))
         val v = CardReader.vcard(m, "Met at HIMSS")
         assertTrue(v.startsWith("BEGIN:VCARD") && v.contains("ORG:ACME ROBOTICS INC") && v.contains("NOTE:Met at HIMSS") && v.endsWith("END:VCARD"))

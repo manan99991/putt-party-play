@@ -180,4 +180,6 @@ class DescribeTest {
         // Going on without it never hides it: the plan still names what it doesn't do.
         asked("summarise my pdf but leave out the prices").let { q -> val p = Describe.read(q.first.second, answered = true, without = q.without) as Describe.Said.Plan; assertTrue("${p.not}", p.not.any { "leave out the prices" in it }) }
     }
+    /** The Add button knows which missing part it puts in. */
+    @Test fun whatIsAddedIsNoLongerMissing() { val p = plan("make a gif from my video that is 3 seconds long"); val m = p.more.single(); assertEquals(Block.VIDEO_TRIM, m.step.block); assertTrue("${m.part} of ${p.not}", m.part in p.not); assertEquals("3", m.step.settings["secs"]) }
 }
