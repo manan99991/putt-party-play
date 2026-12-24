@@ -205,6 +205,8 @@ enum PhotoCleaner {
             videoMatches.append(p)
         }
         groups += seededGroups(count: videos.count, matches: videoMatches).map { $0.map { Item(asset: videos[$0], bytes: estimatedBytes(of: videos[$0])) } }
+        // The first of a group is kept. One that has more than it (a Live Photo beside its own still, an edited one) isn't a copy to throw away.
+        groups = groups.compactMap { g in g.first.map { k in g.filter { $0.id == k.id || !Shrinker.isMore($0.asset, than: k.asset) } } }.filter { $0.count > 1 }
         progress(1)
         if scanLimit == nil { copies = groups.map { $0.map(\.id) } }
         return DupScan(groups: groups, skipped: skipped, photos: photos.count, videos: videos.count)

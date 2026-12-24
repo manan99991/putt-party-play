@@ -387,7 +387,10 @@ struct VaultView: View {
             guard status == .authorized || status == .limited else {
                 await MainActor.run { toast = L("Saved in the Vault, but it's still in Photos: Tenzy needs Photos access to take it out. Settings › Tenzy › Photos.") }; return
             }
-            let assets = PHAsset.fetchAssets(withLocalIdentifiers: saved, options: nil)
+            // A Live Photo, a slow-motion clip or an edited one is in the Vault as a plain file: its original stays in Photos.
+            var fine: [String] = []
+            PHAsset.fetchAssets(withLocalIdentifiers: saved, options: nil).enumerateObjects { a, _, _ in if !Shrinker.losesAsAFile(a) { fine.append(a.localIdentifier) } }
+            let whole = fine, left = saved.count - fine.count, assets = PHAsset.fetchAssets(withLocalIdentifiers: whole, options: nil)
             // Say what really happened: iPhone asks the person, and they can say no.
             var gone = false
             if assets.count > 0 {
@@ -397,6 +400,7 @@ struct VaultView: View {
             await MainActor.run {
                 if gone { toast = String(format: L("Locked %@ in the Vault and took them out of Photos."), what); DeletedNote.show(.photos) }
                 else { toast = String(format: L("Locked %@ in the Vault. Still in Photos — the delete wasn't confirmed."), what) }
+                if left > 0 { toast = (whole.isEmpty ? String(format: L("Locked %@."), what) : toast ?? "") + " " + String(format: L("%d also stay in Photos: Live Photos, slow motion and edited ones would lose something."), left) }
                 if failed > 0 { toast = (toast ?? "") + " " + String(format: L("%d couldn't be read — try those again."), failed) }
             }
         }

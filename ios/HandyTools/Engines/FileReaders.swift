@@ -170,7 +170,7 @@ enum FileReaders {
         var rows: [[String]] = [], row: [String] = [], cell = "", quoted = false
         let chars = Array(text)
         var i = 0
-        while i < chars.count, rows.count < 2000 {
+        while i < chars.count {
             let c = chars[i]
             if quoted {
                 if c == "\"" { if i + 1 < chars.count, chars[i + 1] == "\"" { cell.append("\""); i += 1 } else { quoted = false } } else { cell.append(c) }
