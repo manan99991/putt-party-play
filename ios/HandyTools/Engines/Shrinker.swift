@@ -205,7 +205,7 @@ enum Shrinker {
     /// copies are removed again, so nothing is doubled).
     @MainActor static func keep(_ made: [Made]) async -> (freed: Int, kept: Int, deleted: Bool) {
         let chosen = made.filter(\.keepNew)
-        guard !chosen.isEmpty, await copyIn(chosen.map { ($0.id, $0.file) }) != nil else { return (0, 0, false) }
+        guard !chosen.isEmpty, let new = await copyIn(chosen.map { ($0.id, $0.file) }), new.count == chosen.count else { return (0, 0, false) }
         let deleted = await SmartVideos.deleteOriginals(chosen.map(\.id))
         // Said no at iPhone's prompt: both copies stay in Photos (a second delete prompt for the new ones would be one
         // too many); the screen says so, and either can be deleted in Photos.

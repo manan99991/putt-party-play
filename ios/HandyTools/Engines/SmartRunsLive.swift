@@ -332,12 +332,21 @@ import Photos
         return n
     }
 
+    /// The ones whose smaller copy is in Photos at this moment: only their originals may go. A copy that never got there, or was deleted since, keeps its original.
+    func replaceable() -> [SmartVideos.Result] {
+        let done = videos.filter { $0.saved && $0.savedID != nil }; var there = Set<String>()
+        PHAsset.fetchAssets(withLocalIdentifiers: done.compactMap(\.savedID), options: nil).enumerateObjects { a, _, _ in there.insert(a.localIdentifier) }
+        return done.filter { there.contains($0.savedID ?? "") }
+    }
+    /// Tests only.
+    func seed(_ v: [SmartVideos.Result]) { videos = v }
+
     /// iPhone's own prompt to delete the originals of the saved copies; the list then clears.
     func deleteOriginals() async -> Bool {
-        let done = videos.filter(\.saved)
+        let done = replaceable()
         guard !done.isEmpty, await SmartVideos.deleteOriginals(done.map(\.id)) else { return false }
         for r in done { try? FileManager.default.removeItem(at: SmartVideos.folder.appendingPathComponent(r.file)) }
-        videos.removeAll(where: \.saved); saveVideos()
+        videos.removeAll { v in done.contains { $0.id == v.id } }; saveVideos()
         Task { await SmartRunAlerts.ready(.heavyVideos, count: videos.count) }
         return true
     }

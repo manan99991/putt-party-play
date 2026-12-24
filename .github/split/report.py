@@ -29,6 +29,8 @@ def say(kind, title, lines):
     for l in lines[:60]: print(f'SPLIT   {l}')
     if lines: print(f"::{kind} title=Group {group} {title} ({len(lines)})::" + '%0A'.join(x[:300] for x in lines[:40]))
 print(f"SPLIT group {group}: {sum(v == 'passed' for v in state.values())} passed, {sum(v == 'skipped' for v in state.values())} skipped")
+skipped = [name(k) for k in order if state[k] == 'skipped']
+if skipped: print('SPLIT skipped, not proven here: ' + ', '.join(skipped))
 say('error', 'TEST FAILED', [name(k) + ': ' + ' | '.join(why.get(k, ['no reason given'])) for k in failed])
 say('warning', 'SPEED LIMIT MISSED, repeat on the mini', [name(k) + ': ' + ' | '.join(why[k]) for k in speed])
 say('warning', 'RAN OUT OF TIME, not a failure', [name(k) + ' (was running)' for k in cut] + [name(k) + ' (its own limit)' for k in late] + [n + ' (never began)' for n in never])

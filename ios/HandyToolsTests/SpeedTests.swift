@@ -267,6 +267,21 @@ final class SpeedTests: XCTestCase {
         do { try await lib.performChanges { let q = PHAssetCreationRequest.forAsset(); q.addResource(with: .photo, fileURL: still, options: nil); q.addResource(with: .pairedVideo, fileURL: mov, options: nil); live = q.placeholderForCreatedAsset?.localIdentifier ?? "" } } catch { print("AUDIT| SHRINK Photos here wouldn't take a made Live Photo: \(error)"); return }
         let l = try XCTUnwrap(PHAsset.fetchAssets(withLocalIdentifiers: [live], options: nil).firstObject); print("AUDIT| SHRINK a Live Photo in Photos: \(l.mediaSubtypes.contains(.photoLive))"); XCTAssertTrue(Shrinker.losesSomething(l)); XCTAssertTrue(Shrinker.losesAsAFile(l)); let ok = await Shrinker.canReplace(live); XCTAssertFalse(ok); XCTAssertFalse(Shrinker.candidates(.photos).contains { $0.id == live })
     }
+    /// Smaller videos: one of four can't be saved. Its original isn't among those that may be deleted, and neither is one whose copy has gone since.
+    @MainActor func testOnlyOriginalsWithACopyInPhotosMayBeDeleted() async throws {
+        guard PHPhotoLibrary.authorizationStatus(for: .readWrite) == .authorized else { return XCTFail("grant photo access first") }
+        try FileManager.default.createDirectory(at: SmartVideos.folder, withIntermediateDirectories: true); let store = SmartRunStore(); let was = store.videos; defer { store.seed(was) }
+        var list: [SmartVideos.Result] = []
+        for k in 0..<4 {
+            let film = try await clip(fps: 30, seconds: 1), name = "test-\(UUID().uuidString).mp4"; nonisolated(unsafe) var id = ""
+            try await PHPhotoLibrary.shared().performChanges { let q = PHAssetCreationRequest.forAsset(); q.addResource(with: .video, fileURL: film, options: nil); id = q.placeholderForCreatedAsset?.localIdentifier ?? "" }
+            if k != 2 { try FileManager.default.copyItem(at: film, to: SmartVideos.folder.appendingPathComponent(name)) }      // the third one's copy isn't there
+            list.append(SmartVideos.Result(id: id, file: name, before: 100, after: 50, seconds: 1, worstDB: 40))
+        }
+        store.seed(list); let n = await store.saveVideos(Set(list.map(\.id))); XCTAssertEqual(n, 3); XCTAssertEqual(store.replaceable().map(\.id), [list[0].id, list[1].id, list[3].id])
+        var gone = store.videos; gone[0].savedID = "not-there/L0/001"; store.seed(gone); XCTAssertEqual(store.replaceable().map(\.id), [list[1].id, list[3].id])
+        print("AUDIT| ORIGINALS 4 videos, \(n) saved, may go: \(store.replaceable().count)")
+    }
     private func liveFilm(_ from: URL, _ name: String, _ to: URL) async throws {
         let a = AVURLAsset(url: from), v = try await a.loadTracks(withMediaType: .video)[0], r = try AVAssetReader(asset: a), o = AVAssetReaderTrackOutput(track: v, outputSettings: nil); r.add(o)
         let w = try AVAssetWriter(outputURL: to, fileType: .mov), i = AVAssetWriterInput(mediaType: .video, outputSettings: nil, sourceFormatHint: try await v.load(.formatDescriptions)[0]); w.add(i)

@@ -56,12 +56,25 @@ enum Respeed {
         let all = plain ? count(asset, v) : nil
         if plain, fps * r <= shown, let k = kinds.first, codecs.contains(CMFormatDescriptionGetMediaSubType(k)) {
             guard await opens(asset, v, all, progress: { p in progress?(p * 0.8) }) else { if !Task.isCancelled { StuckFile.say(url) }; return nil }
-            if let out = await write(asset, v, whole: whole, rate: r, fps: fps, copy: k, progress: { p in progress?(0.8 + p * 0.2) }) { return out }
+            if let out = await write(asset, v, whole: whole, rate: r, fps: fps, copy: k, progress: { p in progress?(0.8 + p * 0.2) }) {
+                if await lasts(out, whole.seconds / r) { return out }
+                try? FileManager.default.removeItem(at: out)
+            }
             if Task.isCancelled { return nil }
+            // Copied pictures can end up closer together than a film may hold (a screen recording that jumps, at 10x: the file came out empty). Sixty even ones a second then.
+            if let out = await write(asset, v, whole: whole, rate: r, fps: fps, copy: nil, all: all, even: true, progress: progress), await lasts(out, whole.seconds / r) { StuckFile.clear(); return out }
+            if !Task.isCancelled { StuckFile.say(url) }
+            return nil
         }
         if let out = await write(asset, v, whole: whole, rate: r, fps: fps, copy: nil, all: all, progress: progress) { StuckFile.clear(); return out }
         if !Task.isCancelled { StuckFile.say(url) }
         return nil
+    }
+
+    /// The finished file, opened again: is it as long as it should be, with a picture in it?
+    private static func lasts(_ u: URL, _ seconds: Double) async -> Bool {
+        let a = AVURLAsset(url: u); guard let d = try? await a.load(.duration), let v = try? await a.loadTracks(withMediaType: .video).first else { return false }
+        return abs(d.seconds - seconds) < max(0.25, seconds * 0.05) && count(a, v) > 0 && count(a, v) != .max
     }
 
     /// The same video at about `bytes`: HEVC at its own size, its own pictures a second and its own colours (HDR stays HDR), with what the camera wrote in it.
@@ -184,7 +197,7 @@ enum Respeed {
         return cut ?? s
     }
 
-    private static func write(_ asset: AVURLAsset, _ v: AVAssetTrack, whole: CMTime, rate r: Double, fps: Double, copy: CMFormatDescription?, bits fixed: Double? = nil, all: Int? = nil, progress: ((Double) -> Void)?) async -> URL? {
+    private static func write(_ asset: AVURLAsset, _ v: AVAssetTrack, whole: CMTime, rate r: Double, fps: Double, copy: CMFormatDescription?, bits fixed: Double? = nil, all: Int? = nil, even: Bool = false, progress: ((Double) -> Void)?) async -> URL? {
         let out = VideoEngine.tempURL("mp4")
         guard let size = try? await v.load(.naturalSize), size.width > 1, size.height > 1, let reader = try? AVAssetReader(asset: asset), let writer = try? AVAssetWriter(outputURL: out, fileType: .mp4) else { return nil }
         let kind = (try? await v.load(.formatDescriptions))?.first, turn = (try? await v.load(.preferredTransform)) ?? .identity
@@ -216,7 +229,7 @@ enum Respeed {
             guard reader.canAdd(o) else { return nil }
             reader.add(o)
             // As many pictures a second as the original had, 60 at most.
-            let steady = min(60, max(1, fps.rounded())), thin = fixed == nil && fps * r > shown
+            let steady = even ? 60 : min(60, max(1, fps.rounded())), thin = fixed == nil && (even || fps * r > shown)
             let newer = fixed != nil || hdr != nil || kind.map { CMFormatDescriptionGetMediaSubType($0) != kCMVideoCodecType_H264 } ?? false
             // At least the original's own data for each picture, and never less than looks clean at this size.
             let was = Double((try? await v.load(.estimatedDataRate)) ?? 0) / max(1, fps), pictures = thin ? steady : fps * r
