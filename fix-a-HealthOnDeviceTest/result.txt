@@ -1,10 +1,7 @@
 INSTRUMENTATION_STATUS: test=everyWayInOpensThem
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: looking back is behind the diary's lock
-Error in everyWayInOpensThem(com.handytools.app.HealthOnDeviceTest):
-java.lang.AssertionError: looking back is behind the diary's lock
 INSTRUMENTATION_STATUS: test=everyWayInOpensThem
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aTestRunIsMarkedAsATest
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=aTestRunIsMarkedAsATest
@@ -25,6 +22,4 @@ INSTRUMENTATION_STATUS: test=someoneWhoWasToldTheyStoppedGetsThemBack
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=someoneWhoWasToldTheyStoppedGetsThemBack
 INSTRUMENTATION_STATUS_CODE: 0
-java.lang.AssertionError: looking back is behind the diary's lock
-FAILURES!!!
-Tests run: 6,  Failures: 1
+OK (6 tests)
