@@ -52,6 +52,7 @@ struct AnswerCheckView: View {
                     Button { Task { await run() } } label: { Label(L(results.isEmpty ? "Run the answer check" : "Run it again"), systemImage: "checkmark.seal").frame(maxWidth: .infinity) }
                         .primaryButton().accessibilityIdentifier("answercheck-run")
                 }
+                if DescribeCheck.shown() { NavigationLink(value: "describecheck") { Text(verbatim: "Describe it check").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("describecheck") }
                 if !results.isEmpty {
                     let good = results.filter(\.problems.isEmpty).count
                     Text("\(good) / \(results.count) \(L("answers meet the bar"))").font(HandyFont.title)

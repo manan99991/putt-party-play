@@ -56,6 +56,18 @@ enum DocEngine {
         let m = long[long.count / 2]; return abs(m) > 0.004 && abs(m) < 0.4 ? m : 0
     }
 
+    /// The picture turned so its lines run level; nil when they do already (under a third of a degree).
+    static func levelled(_ image: UIImage, _ lines: [OCRLine]) -> UIImage? {
+        let m = lean(lines); guard m != 0, let cg = image.normalizedUp().cgImage else { return nil }
+        let w = CGFloat(cg.width), h = CGFloat(cg.height), angle = atan(m * h / w); guard abs(angle) > 0.006 else { return nil }
+        let size = CGSize(width: w * cos(angle) + h * abs(sin(angle)), height: h * cos(angle) + w * abs(sin(angle))), f = UIGraphicsImageRendererFormat.default(); f.scale = 1; f.opaque = true
+        return UIGraphicsImageRenderer(size: size, format: f).image { c in
+            UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: size)); c.cgContext.interpolationQuality = .high
+            c.cgContext.translateBy(x: size.width / 2, y: size.height / 2); c.cgContext.rotate(by: -angle)
+            UIImage(cgImage: cg).draw(in: CGRect(x: -w / 2, y: -h / 2, width: w, height: h))
+        }
+    }
+
     // MARK: cleanup
 
     nonisolated(unsafe) private static let ctx = CIContext(options: [.useSoftwareRenderer: false])

@@ -43,7 +43,7 @@ struct TextStudioView: View {
             ])
             VStack(spacing: HandySpacing.s8) {
                 TextEditor(text: $text).focused($focused)
-                    .frame(minHeight: 150).padding(HandySpacing.s8).scrollContentBackground(.hidden)
+                    .frame(minHeight: 150, maxHeight: 260).padding(HandySpacing.s8).scrollContentBackground(.hidden)
                     .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(focused ? HandyColor.accent : HandyColor.border, lineWidth: 1))
                     .overlay(alignment: .topLeading) { if text.isEmpty { Text(L("Type or paste your text, email, or the message you're replying to…")).foregroundStyle(HandyColor.textSecondary).padding(HandySpacing.s12).allowsHitTesting(false) } }

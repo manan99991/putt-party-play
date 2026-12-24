@@ -110,10 +110,15 @@ enum ChainMedia {
             guard let src = await voiceSource(url) else {
                 return .failure(.invalid("That file has no sound Tenzy can read. Try another recording, or a video with sound."))
             }
-            // Only what the voice can take whole: past half an hour it fell back to the first ten minutes without saying so.
-            if let f = try? AVAudioFile(forReading: src), Double(f.length) / max(1, f.processingFormat.sampleRate) >= 1_800 { return .failure(.invalid("That recording is over 30 minutes. Cut it shorter in Trim & Fade, then change the voice.")) }
             let wav = (voiceID.flatMap { id in characters[id].flatMap { revoiceDSP(src, $0, voice: id) } })
                 ?? revoice(src, rate: ChainText.voiceRate(voiceID))
+            // Too long to hold at once: made in parts, joined where it's quiet, and kept as an M4A (a WAV of two hours is over 600 MB).
+            if wav == nil, seconds(src) >= 1_800 {
+                await MainActor.run { RunProgress.shared.begin() }
+                let out = await longVoice(src, voice: voiceID) { f in Task { @MainActor in RunProgress.shared.set(f) } }
+                await MainActor.run { RunProgress.shared.end() }
+                if let out, let d = try? Data(contentsOf: out) { try? FileManager.default.removeItem(at: out); return .success(.file(d, ext: "m4a")) }
+            }
             guard let wav else {
                 return .failure(.invalid("Change the voice couldn't read that recording. Try another one."))
             }
@@ -285,11 +290,11 @@ enum ChainMedia {
         return (await Deadline.run(limit) { @MainActor in await reader.exportAudio() }) ?? nil
     }
 
-    /// The recording played faster (higher, like a chipmunk) or slower (deeper), as a .wav file. Half an hour at most, which the step says before it starts.
+    /// The recording played faster (higher, like a chipmunk) or slower (deeper), as a .wav file. Longer than half an hour goes through `longVoice`.
     static func revoice(_ url: URL, rate: Double) -> Data? {
-        guard rate > 0, let file = try? AVAudioFile(forReading: url) else { return nil }
+        guard rate > 0, seconds(url) < 1_800, let file = try? AVAudioFile(forReading: url) else { return nil }
         let format = file.processingFormat
-        let limit = Int(min(file.length, Int64(format.sampleRate * 1_800)))
+        let limit = Int(file.length)
         let lanes = max(1, Int(format.channelCount))
         guard limit > 0, let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 65_536) else { return nil }
         var pcm: [UInt8] = []
@@ -346,9 +351,10 @@ enum ChainMedia {
     /// Auto-tune's correction, in cents, for each `step` frames of the recording: the distance from the voice's pitch
     /// there to the nearest note of the major scale (C), so speech steps from note to note like a sung line. Silent or
     /// breathy stretches keep the last correction, so nothing jumps between words.
-    static func autotuneCurve(file url: URL, frames: Int64, step: Int) -> [Float] {
-        guard let f = try? AVAudioFile(forReading: url),
-              let buf = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(frames)),
+    static func autotuneCurve(file url: URL, from: AVAudioFramePosition = 0, frames: Int64, step: Int) -> [Float] {
+        guard let f = try? AVAudioFile(forReading: url) else { return [] }
+        f.framePosition = from
+        guard let buf = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(frames)),
               (try? f.read(into: buf, frameCount: AVAudioFrameCount(frames))) != nil, let ch = buf.floatChannelData else { return [] }
         let n = Int(buf.frameLength), lanes = Int(buf.format.channelCount), rate = buf.format.sampleRate
         var mono = [Float](repeating: 0, count: n)
@@ -360,11 +366,66 @@ enum ChainMedia {
     /// on the phone (no playback, nothing uploaded). Returns 16-bit mono WAV, or nil so the caller falls back to
     /// the simple varispeed path — any failure is graceful, never a crash.
     static func revoiceDSP(_ url: URL, _ c: VoiceCharacter, voice: String = "", maxSeconds: Double? = nil) -> Data? {
+        guard maxSeconds != nil || seconds(url) < 1_800, let (samples, rate) = shaped(url, c, voice: voice, count: maxSeconds) else { return nil }
+        var pcm = [UInt8](); pcm.reserveCapacity(samples.count * 2)
+        for v in samples {
+            let s16 = Int16(max(-1, min(1, v)) * 32767)
+            pcm.append(UInt8(truncatingIfNeeded: s16)); pcm.append(UInt8(truncatingIfNeeded: s16 >> 8))
+        }
+        return Data(ChainText.wavHeader(sampleRate: Int(rate.rounded()), channels: 1, dataBytes: pcm.count)) + Data(pcm)
+    }
+
+    static func seconds(_ url: URL) -> Double { (try? AVAudioFile(forReading: url)).map { Double($0.length) / max(1, $0.processingFormat.sampleRate) } ?? 0 }
+
+    /// A recording of any length in a voice, as an M4A: about ten minutes at a time, cut where nobody speaks, so a two-hour one costs no more memory than a short
+    /// one. (24 Dec: over half an hour was refused.)
+    static func longVoice(_ url: URL, voice: String?, part: Double = 600, progress: ((Double) -> Void)? = nil) async -> URL? {
+        let r = Float(ChainText.voiceRate(voice)), c = voice.flatMap { characters[$0] } ?? VoiceCharacter(pitchCents: 1_200 * log2(r), distortion: nil, wet: 0, rate: r)
+        let whole = seconds(url); guard whole > 0 else { return nil }
+        let out = VideoEngine.tempURL("m4a"); var file: AVAudioFile?, at = 0.0, tail: [Float] = []
+        while at < whole - 0.02 {
+            if Task.isCancelled { file = nil; try? FileManager.default.removeItem(at: out); return nil }
+            let end = at + part >= whole - part / 20 ? whole : quiet(url, near: at + part)
+            let ok: Bool = autoreleasepool {
+                guard let made = shaped(url, c, voice: voice ?? "", from: at, count: end - at) else { return false }
+                var x = made.0; let rate = made.1
+                if file == nil { file = try? AVAudioFile(forWriting: out, settings: AudioStream.settings(.m4a, rate: rate, channels: 1)) }
+                guard let f = file else { return false }
+                for i in 0..<min(tail.count, x.count) { x[i] = max(-1, min(1, x[i] + tail[i])) }        // the room's echo runs on under the next part
+                let own = end >= whole ? x.count : min(x.count, Int((end - at) / Double(max(0.5, min(2, c.rate))) * rate))
+                tail = Array(x[own...])
+                var k = 0
+                while k < own {
+                    let n = min(65_536, own - k); guard let b = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(n)), let ch = b.floatChannelData else { return false }
+                    for i in 0..<n { ch[0][i] = x[k + i] }; b.frameLength = AVAudioFrameCount(n); k += n
+                    do { try f.write(from: b) } catch { return false }
+                }
+                return true
+            }
+            guard ok else { file = nil; try? FileManager.default.removeItem(at: out); return nil }
+            at = end; progress?(min(0.99, at / whole))
+        }
+        file = nil; return out
+    }
+    /// The quietest moment near `t`.
+    private static func quiet(_ url: URL, near t: Double) -> Double {
+        guard let f = try? AVAudioFile(forReading: url) else { return t }
+        let rate = f.processingFormat.sampleRate, reach = min(10, t / 4), from = max(0, t - reach), step = Int(rate / 10)
+        f.framePosition = AVAudioFramePosition(from * rate)
+        guard let b = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(2 * reach * rate)), (try? f.read(into: b, frameCount: b.frameCapacity)) != nil, let ch = b.floatChannelData, Int(b.frameLength) > step * 4 else { return t }
+        var best = (Float.greatestFiniteMagnitude, t)
+        for k in 0..<(Int(b.frameLength) / step) { var e: Float = 0; for i in (k * step)..<((k + 1) * step) { e += abs(ch[0][i]) }; if e < best.0 { best = (e, from + (Double(k) + 0.5) / 10) } }
+        return best.1
+    }
+
+    /// One stretch of the recording in the voice, as plain samples.
+    private static func shaped(_ url: URL, _ c: VoiceCharacter, voice: String, from: Double = 0, count: Double?) -> ([Float], Double)? {
         guard let file = try? AVAudioFile(forReading: url) else { return nil }
         let format = file.processingFormat
-        guard format.sampleRate > 0, file.length > 0, file.length < Int64(format.sampleRate * 1800) else { return nil }
+        let start = AVAudioFramePosition(from * format.sampleRate)
+        guard format.sampleRate > 0, file.length > start else { return nil }
         // A preview renders just the opening seconds; the result renders it all.
-        let inFrames = maxSeconds.map { min(file.length, Int64(format.sampleRate * $0)) } ?? file.length
+        let inFrames = count.map { min(file.length - start, Int64(format.sampleRate * $0)) } ?? file.length - start
         let rate = max(0.5, min(2, c.rate))
         let outFrames = Int64(Double(inFrames) / Double(rate)) + (c.reverb != nil ? Int64(format.sampleRate * 1.2) : 0)
         let engine = AVAudioEngine()
@@ -388,8 +449,8 @@ enum ChainMedia {
         } catch { return nil }
         defer { engine.stop() }
         // Auto-tune: how far each stretch must move to land on a note, set on the pitch unit as it renders.
-        let curve: [Float] = voice == "autotune" ? autotuneCurve(file: url, frames: inFrames, step: 1024) : []
-        player.scheduleSegment(file, startingFrame: 0, frameCount: AVAudioFrameCount(inFrames), at: nil)
+        let curve: [Float] = voice == "autotune" ? autotuneCurve(file: url, from: start, frames: inFrames, step: 1024) : []
+        player.scheduleSegment(file, startingFrame: start, frameCount: AVAudioFrameCount(inFrames), at: nil)
         player.play()
         guard let render = AVAudioPCMBuffer(pcmFormat: engine.manualRenderingFormat, frameCapacity: 1024) else { return nil }
         let lanes = max(1, Int(engine.manualRenderingFormat.channelCount))
@@ -412,13 +473,7 @@ enum ChainMedia {
         guard !mono.isEmpty else { return nil }
         // The character itself — ring-modulated robot, radio with static, echoing cave… — then levelled.
         let sampleRate = engine.manualRenderingFormat.sampleRate
-        let shaped = VoiceFX.apply(voice, mono, rate: sampleRate)
-        var pcm = [UInt8](); pcm.reserveCapacity(shaped.count * 2)
-        for v in shaped {
-            let s16 = Int16(max(-1, min(1, v)) * 32767)
-            pcm.append(UInt8(truncatingIfNeeded: s16)); pcm.append(UInt8(truncatingIfNeeded: s16 >> 8))
-        }
-        return Data(ChainText.wavHeader(sampleRate: Int(sampleRate.rounded()), channels: 1, dataBytes: pcm.count)) + Data(pcm)
+        return (VoiceFX.apply(voice, mono, rate: sampleRate), sampleRate)
     }
 
     /// Soundboard: apply one named character voice to an already-readable audio file, returning 16-bit mono WAV.
@@ -440,6 +495,13 @@ enum ChainMedia {
         return revoiceDSP(url, c, voice: voice, maxSeconds: seconds)
     }
 
+    /// The file with its ending: a WAV, or an M4A when it's over half an hour.
+    static func voiced(_ url: URL, voice: String, progress: ((Double) -> Void)? = nil) async -> (Data, String)? {
+        if let d = soundboardVoice(url, voice: voice) { return (d, "wav") }
+        guard seconds(url) >= 1_800, let out = await longVoice(url, voice: voice, progress: progress) else { return nil }
+        defer { try? FileManager.default.removeItem(at: out) }
+        return (try? Data(contentsOf: out)).map { ($0, "m4a") }
+    }
     static func soundboardVoice(_ url: URL, voice: String) -> Data? {
         if let c = characters[voice], let dsp = revoiceDSP(url, c, voice: voice) { return dsp }
         return revoice(url, rate: ChainText.voiceRate(voice))

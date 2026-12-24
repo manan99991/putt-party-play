@@ -152,7 +152,7 @@ struct AccidentKitView: View {
             field("Police report number", $report.police)
             field("Witness name and phone", $report.witness)
             Text(L("What happened")).font(HandyFont.caption.weight(.semibold))
-            TextEditor(text: $report.notes).scrollContentBackground(.hidden).frame(minHeight: 70).padding(6)
+            TextEditor(text: $report.notes).scrollContentBackground(.hidden).frame(minHeight: 70, maxHeight: 260).padding(6)
                 .background(RoundedRectangle(cornerRadius: HandyRadius.input).fill(HandyColor.accent.opacity(0.08)))
         }.cardStyle()
     }

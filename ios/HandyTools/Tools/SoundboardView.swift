@@ -190,19 +190,19 @@ struct SoundboardView: View {
         errorText = nil
         working = true
         runTask = Task {
-            let data = await offMain { () -> Data? in
+            let made = await offMain { () -> (Data, String)? in
                 guard let ready = await ChainMedia.voiceSource(src) else { return nil }
-                return Task.isCancelled ? nil : ChainMedia.soundboardVoice(ready, voice: id)
+                return Task.isCancelled ? nil : await ChainMedia.voiced(ready, voice: id)
             }
             await MainActor.run {
                 if Task.isCancelled { return }
                 working = false
-                guard let data, data.count > 44 else {
+                guard let (data, ext) = made, data.count > 44 else {
                     errorText = "Couldn't change that recording. Try another clip."
                     return
                 }
                 let out = FileManager.default.temporaryDirectory
-                    .appendingPathComponent("\(safeName(fileName))-\(id).wav")
+                    .appendingPathComponent("\(safeName(fileName))-\(id).\(ext)")
                 try? FileManager.default.removeItem(at: out)
                 guard (try? data.write(to: out)) != nil else {
                     errorText = "Couldn't save the result."

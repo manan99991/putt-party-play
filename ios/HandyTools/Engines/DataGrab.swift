@@ -558,10 +558,23 @@ enum DataGrab {
         return c
     }
 
+    /// A name in its parts: "Dr. Mia Lopez, DDS" is Mia Lopez, a doctor. The letters after a name were filed as the family name (24 Dec).
+    static func person(_ name: String) -> (before: String, given: String, family: String, after: String) {
+        let letters = #"(?i)^(?:jr|sr|ii|iii|iv|esq|dds|dmd|dvm|ph\.?d|cpa|cfa|pmp|rn|psy\.?d|pharm\.?d|mba|b\.?sc|m\.?sc|ll\.?[bm])\.?$|^(?-i:M\.?D|J\.?D|P\.?E|MA|BA|FRCS|OBE)\.?$"#
+        var w = name.replacingOccurrences(of: ",", with: " ").split(separator: " ").map(String.init), after: [String] = [], before: [String] = []
+        while w.count > 1, let l = w.last, l.range(of: letters, options: .regularExpression) != nil { after.insert(w.removeLast(), at: 0) }
+        while w.count > 1, let f = w.first, f.range(of: #"(?i)^(?:dr|mr|mrs|ms|miss|prof|rev)\.?$"#, options: .regularExpression) != nil { before.append(w.removeFirst()) }
+        var family = w.count > 1 ? w.removeLast() : ""
+        // "Maria de la Cruz", "Jan van den Berg": the small words belong to the family name.
+        let small: Set<String> = ["de", "la", "las", "los", "del", "da", "do", "dos", "das", "di", "van", "von", "den", "der", "ter", "bin", "ibn", "al", "el", "le", "du", "st", "st."]
+        while !family.isEmpty, w.count > 1, let l = w.last, small.contains(l.lowercased()) { family = w.removeLast() + " " + family }
+        return (before.joined(separator: " "), w.joined(separator: " "), family, after.joined(separator: " "))
+    }
+
     static func vcard(_ c: Card) -> String {
         var v = ["BEGIN:VCARD", "VERSION:3.0"]
-        let parts = c.name.split(separator: " ").map(String.init)
-        v.append("N:\(VCardText.safe(parts.last ?? ""));\(VCardText.safe(parts.dropLast().joined(separator: " ")));;;")
+        let p = person(c.name)
+        v.append("N:\(VCardText.safe(p.family));\(VCardText.safe(p.given));;\(VCardText.safe(p.before));\(VCardText.safe(p.after))")
         v.append("FN:\(VCardText.safe(c.name))")
         if !c.company.isEmpty { v.append("ORG:\(VCardText.safe(c.company))") }
         if !c.title.isEmpty { v.append("TITLE:\(VCardText.safe(c.title))") }
@@ -676,14 +689,19 @@ enum DataGrab {
             }
         }
 
+        // How to reach them is never where it is: "Call 555-0142 to book a place", "RSVP at 415 555 0199".
+        func reach(_ l: String) -> Bool {
+            l.range(of: #"^\W*(?:call|phone|tel|text|ring|whatsapp|rsvp|fax|mobile|cell|contact|e-?mail)\b"#, options: [.regularExpression, .caseInsensitive]) != nil
+                || l.range(of: #"(?:\+?\d[\s().-]?){9,}|@"#, options: .regularExpression) != nil && l.range(of: #"\b(?:street|st|avenue|ave|road|rd|lane|ln|hall|park|square|drive|way|plaza)\b"#, options: [.regularExpression, .caseInsensitive]) == nil
+        }
         // Where: a labelled place, else a line with a street address, else one that names a venue.
-        let labelled = flat.first { $0.range(of: #"^(where|location|venue|place|at)\b[:\s]"#, options: [.regularExpression, .caseInsensitive]) != nil }
+        let labelled = flat.first { $0.range(of: #"^(where|location|venue|place|at)\b[:\s]"#, options: [.regularExpression, .caseInsensitive]) != nil && !reach($0) }
         if let l = labelled {
             e.location = l.replacingOccurrences(of: #"^(where|location|venue|place|at)\b[:\s-]*"#, with: "", options: [.regularExpression, .caseInsensitive]).trimmingCharacters(in: .whitespaces)
         } else if let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.address.rawValue),
-                  let l = flat.first(where: { det.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }) {
+                  let l = flat.first(where: { !reach($0) && det.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }) {
             e.location = l
-        } else if let l = flat.first(where: { $0.range(of: venueWords, options: [.regularExpression, .caseInsensitive]) != nil && dateMatches(in: $0).isEmpty }) {
+        } else if let l = flat.first(where: { !reach($0) && $0.range(of: venueWords, options: [.regularExpression, .caseInsensitive]) != nil && dateMatches(in: $0).isEmpty }) {
             e.location = l
         }
         if e.location == e.location.uppercased() { e.location = e.location.capitalized }
