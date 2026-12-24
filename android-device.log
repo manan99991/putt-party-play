@@ -4,20 +4,44 @@ INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
 com.handytools.app.SpeedDamageOnDeviceTest:
-INSTRUMENTATION_STATUS: test=noLongGoodFilmIsRefused
+INSTRUMENTATION_STATUS: test=whatATrimHidStaysHidden
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=noLongGoodFilmIsRefused
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[10x faster: 0.6 s, [green, green, green, green, green, green], 2x faster: 3.0 s, [green, green, green, green, green, green], 2x slower: 12.0 s, [green, green, green, green, green, green], 10x slower: 60.0 s, [green, green, green, green, green, green]]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SpeedDamageOnDeviceTest.whatATrimHidStaysHidden(SpeedDamageOnDeviceTest.kt:88)
+
+INSTRUMENTATION_STATUS: stream=
+Error in whatATrimHidStaysHidden(com.handytools.app.SpeedDamageOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[10x faster: 0.6 s, [green, green, green, green, green, green], 2x faster: 3.0 s, [green, green, green, green, green, green], 2x slower: 12.0 s, [green, green, green, green, green, green], 10x slower: 60.0 s, [green, green, green, green, green, green]]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SpeedDamageOnDeviceTest.whatATrimHidStaysHidden(SpeedDamageOnDeviceTest.kt:88)
+
+INSTRUMENTATION_STATUS: test=whatATrimHidStaysHidden
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,783.406
+Time: 24.267
+There was 1 failure:
+1) whatATrimHidStaysHidden(com.handytools.app.SpeedDamageOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[10x faster: 0.6 s, [green, green, green, green, green, green], 2x faster: 3.0 s, [green, green, green, green, green, green], 2x slower: 12.0 s, [green, green, green, green, green, green], 10x slower: 60.0 s, [green, green, green, green, green, green]]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SpeedDamageOnDeviceTest.whatATrimHidStaysHidden(SpeedDamageOnDeviceTest.kt:88)
 
-OK (1 test)
+FAILURES!!!
+Tests run: 1,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
