@@ -286,6 +286,8 @@ object CaptureClassifier {
             ?: counted?.day?.atTime(9, 0)?.atZone(java.time.ZoneId.systemDefault())?.toInstant()?.toEpochMilli()
         val range = timeRangeRe.find(text)
         val single = timeRe.find(text)
+        // "At noon", "9:30", "19:00": a time without am or pm is a time too.
+        val plain = if (range != null || single != null) null else { val left = if (counted == null) text else text.replaceRange(counted.range, " "); if (Regex("(?i)\\b(?:noon|midday|12 o'?clock)\\b").containsMatchIn(left)) java.time.LocalTime.NOON else com.handytools.app.tools.receipts.PaperDates.timeIn(left) }
         var startMs: Long? = null
         var endMs: Long? = null
         if (dayMs != null) {
@@ -298,6 +300,8 @@ object CaptureClassifier {
             } else if (single != null) {
                 startMs = at(cal, single.groupValues[1].toInt(), single.groupValues[2].toIntOrNull() ?: 0, single.groupValues[3])
                 endMs = startMs + 2 * 3_600_000L
+            } else if (plain != null) {
+                startMs = at(cal, plain.hour, plain.minute, if (plain.hour >= 12) "p" else "a"); endMs = startMs + 2 * 3_600_000L
             } else {
                 startMs = dayMs; endMs = dayMs + 24 * 3_600_000L
             }
@@ -306,7 +310,7 @@ object CaptureClassifier {
             ?: lines.firstOrNull { l -> l != event && Regex("""^\d{1,5}\s+[^\d\s]\w+""").containsMatchIn(l) && !NOT_PLACE.containsMatchIn(l) && !dateRe.containsMatchIn(l) }).orEmpty()
         val whenText = when {
             startMs != null && range != null -> dayFmt.format(Date(startMs)) + " · " + range.value.trim()
-            startMs != null && single != null -> whenFmt.format(Date(startMs))
+            startMs != null && (single != null || plain != null) -> whenFmt.format(Date(startMs))
             dayMs != null -> dayFmt.format(Date(dayMs))
             single != null -> single.value.trim()
             else -> "—"

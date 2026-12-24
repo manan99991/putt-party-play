@@ -32,8 +32,14 @@ internal object PlanNumbers {
         val from = t
         // "On one page" is how it's laid out, not a count.
         t = written.replace(t) { m -> val n = figures[m.groupValues[1].lowercase()]; if (n == null || n == "1" && Regex("""^ ?-?(?:${Of.PAGE.said})""").containsMatchIn(from.substring(m.range.last + 1).lowercase())) m.value else n }
-        return if (t.any { it in '\u4E00'..'\u9FFF' }) han.replace(t) { m -> hanNumber(m.groupValues[1]) ?: m.value } else t
+        t = if (t.any { it in '\u4E00'..'\u9FFF' }) han.replace(t) { m -> hanNumber(m.groupValues[1]) ?: m.value } else t
+        return if (ABOUT_FILM.containsMatchIn(t)) sided(t) else t
     }
+    private const val LAST = """[uú]ltim[oa]s?|derni[eè]re?s?|letzte[nrsm]?|ultim[ioae]|आख़िरी|आखिरी|आख़री|अंतिम"""
+    private const val FIRST = """primer[oa]?s?|premi[eè]re?s?|erste[nrsm]?|prim[ioae]|primeir[oa]s?|पहले|पहला|पहली|शुरुआती"""
+    private val SIDED by lazy { Regex("""(?i)(?<![\p{L}\p{M}])(?:($LAST)|($FIRST)) (\d+) ?(?:(${Of.SECOND.said})|(${Of.MINUTE.said}))(?![\p{L}\p{M}])|(?<![\p{L}\p{M}\d])(\d+) (?:($LAST)|($FIRST)) (?:(${Of.SECOND.said})|(${Of.MINUTE.said}))(?![\p{L}\p{M}])|(?:(最後|最后|末尾)|(最初|前|第|开头|開頭|開始))(?:の|的)? ?(\d+) ?(?:(秒間|秒钟|秒)|(分钟|分鐘|分間|分))""") }
+    /** Which end is meant, said the same way whatever the language: "la dernière 1 minute" is "last 1 minutes". The wrong end must never be kept. */
+    private fun sided(t: String) = SIDED.replace(t) { m -> val g = m.groupValues; val last = g[1] + g[7] + g[11] != ""; val n = g[3] + g[6] + g[13]; val seconds = g[4] + g[9] + g[14] != ""; " ${if (last) "last" else "first"} $n ${if (seconds) "seconds" else "minutes"} " }.replace(Regex(" {2,}"), " ").trim()
     private val MINUTE_ONE = Regex("""(?i)(?<![\p{L}\p{M}\d])(?:(first|last|opening|final|primer|[uú]ltimo|premi[eè]re|derni[eè]re|erste[nr]?|letzte[nr]?|primo|ultimo|primeiro) (?:full )?(minute|minuto)|(पहले|पहला|पहली|आख़िरी|आखिरी|अंतिम) मिनट)(?![\p{L}\p{M}])(?! (?:changes?|deals?|gifts?|plans?|tickets?|offers?|trip|holiday))""")
     private val AND_A_HALF = Regex("""(?i)\b(?:(\d{1,3}|an?|one|two|three|four|five) )?minutes? and a half\b|\b(\d{1,3}|an?|one|two|three|four|five) and a half minutes?\b""")
     private val BOTH by lazy { Regex("""(?i)(?<![\p{L}\d.:])(\d{1,3}) ?-?(?:${Of.MINUTE.said}) ?(?:(?:and|y|et|und|e|और) )?(\d{1,2}) ?-?(?:${Of.SECOND.said})?(?![\p{L}\p{M}\d])""") }
