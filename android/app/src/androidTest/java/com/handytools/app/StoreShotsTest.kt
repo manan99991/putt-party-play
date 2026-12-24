@@ -57,6 +57,10 @@ class StoreShotsTest {
     @Before fun tidy() {
         com.handytools.app.ui.Onboarding.markSeen(ctx); LookFirst.files = emptyList(); File(ctx.filesDir, "lists").deleteRecursively()
         for (p in listOf("READ_MEDIA_IMAGES", "READ_MEDIA_VIDEO", "POST_NOTIFICATIONS", "CAMERA", "RECORD_AUDIO", "READ_EXTERNAL_STORAGE")) runCatching { inst.uiAutomation.grantRuntimePermission(ctx.packageName, "android.permission.$p") }
+        cleanBar()
+    }
+    /** Again after the screen's density changes: the phone then starts its status bar anew, with the real clock. */
+    private fun cleanBar() {
         ui.executeShellCommand("settings put global sysui_demo_allowed 1")
         for (c in listOf("enter", "clock -e hhmm 0941", "battery -e level 100 -e plugged false", "network -e wifi show -e level 4 -e fully true -e mobile hide", "notifications -e visible false"))
             ui.executeShellCommand("am broadcast -a com.android.systemui.demo -e command $c")
@@ -124,7 +128,7 @@ class StoreShotsTest {
         page("shrinkphotos"); tap("shrink-find"); until(60_000) { there("shrink-run") }; tap("shrink-run"); until(240_000) { says("You'll get back") }; shoot("3-space")
     }
     /** Everything a little smaller, so the whole answer is on the picture. */
-    @Test fun s4Scam() = try { ui.executeShellCommand("wm density 340"); Thread.sleep(2_000); scam() } finally { ui.executeShellCommand("wm density reset"); Thread.sleep(1_000) }
+    @Test fun s4Scam() = try { ui.executeShellCommand("wm density 340"); Thread.sleep(6_000); cleanBar(); Thread.sleep(2_000); scam() } finally { ui.executeShellCommand("wm density reset"); Thread.sleep(1_000) }
     private fun scam() {
         page("safety"); until { says("Check it") }
         rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Mom, I dropped my phone and this is my new number. I need to pay a bill today, can you send \$850 in gift cards? Please don't call, my speaker is broken.")
