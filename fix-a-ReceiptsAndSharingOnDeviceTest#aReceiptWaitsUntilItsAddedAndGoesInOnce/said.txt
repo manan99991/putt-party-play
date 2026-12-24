@@ -1,2 +1,2 @@
-NEWWORK|waiting: [[CORNER CAFE, 14.82, 1.10, false, true], [, 100.45, , true, true]]
+NEWWORK|waiting: [[, 100.45, , true, true], [CORNER CAFE, 14.82, 1.10, false, true]]
 NEWWORK|sheet: Date,Merchant,Total,Tax,Currency / 2026-12-02,CORNER CAFE,14.82,1.10,
