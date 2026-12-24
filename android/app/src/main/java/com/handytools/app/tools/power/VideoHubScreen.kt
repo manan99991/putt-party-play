@@ -189,8 +189,11 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     fun saveAndBin() {
         val r = result ?: return; val v = source ?: return
         scope.launch {
-            if (!save(r)) { kept = "Couldn't save it. Use Share instead."; return@launch }
             val lib = withContext(Dispatchers.IO) { OriginalVideo.find(ctx, v) }
+            // The original only goes when nothing goes with it.
+            val lost = lib?.let { u -> withContext(Dispatchers.IO) { com.handytools.app.tools.shrink.Keepsake.run { videoLoss(ctx, u) ?: if (r.kind == MediaEngine.Kind.VIDEO && !carry(ctx, u, r.file, 0L)) DATE else null } } }
+            if (!save(r)) { kept = "Couldn't save it. Use Share instead."; return@launch }
+            if (lost != null) { kept = com.handytools.app.I18n.t("Saved. The original stays too.") + " " + com.handytools.app.I18n.t(lost); return@launch }
             val ask = lib?.let { OriginalVideo.binRequest(ctx, it) }
             if (ask == null) kept = com.handytools.app.I18n.t("Saved. The original couldn't be found here, so delete it in your gallery.")
             else bin.launch(androidx.activity.result.IntentSenderRequest.Builder(ask).build())

@@ -156,10 +156,11 @@ object HeavyVideos {
 
     /** A smaller copy of [item] that saves real space, made and checked exactly as Shrink Videos does; null with the reason in [why]. */
     suspend fun prepare(ctx: Context, item: Item, progress: (Double) -> Unit, why: (String) -> Unit = {}): Smaller? {
+        var lost: String? = null
         val made = com.handytools.app.tools.shrink.ShrinkEngine.video(ctx, com.handytools.app.tools.shrink.ShrinkEngine.Item(item.uri, item.bytes, item.name, item.created,
-            (item.seconds * 1000).toLong(), item.width, item.height, null, "video/mp4")) { p -> progress(p.toDouble()) }
+            (item.seconds * 1000).toLong(), item.width, item.height, null, "video/mp4"), left = { lost = it }) { p -> progress(p.toDouble()) }
         progress(1.0)
-        if (made == null) { why(com.handytools.app.I18n.t("It couldn't get smaller without looking worse.")); return null }
+        if (made == null) { why(com.handytools.app.I18n.t(lost ?: "It couldn't get smaller without looking worse.")); return null }
         return Smaller(item, made.file, made.after, made.worstDb)
     }
 

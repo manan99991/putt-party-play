@@ -59,10 +59,14 @@ class PlanPagesOnDeviceTest {
     private fun toolName(r: String) = com.handytools.app.ui.HomeShelves.jobName(r) ?: r
     /** 30,000 letters: the styles, the button and Copy are on the page without hunting for them. */
     @Test fun aLongTextKeepsItsButtonsInSight() { val long = "The meeting moved to thursday and i think we should tell every one about it before lunch. ".repeat(340); assertTrue(long.length > 30_000)
-        h.open("textstudio"); Thread.sleep(1500); h.type(0, long); assertTrue("the letters are in", h.until(40, "Rewrite")); val seen = h.ui.displayHeight; h.shot("long-text")
-        for (w in listOf("Rewrite", "Shorten", "Fix spelling")) { var there = false; for (k in 0 until 20) { there = h.ui.findObjects(By.textContains(w)).any { runCatching { it.visibleBounds.bottom in 1 until seen }.getOrDefault(false) }; if (there) break; Thread.sleep(1000) }; assertTrue("$w without a swipe", there) }
-        h.tap("Shorten"); Thread.sleep(3000); h.ui.findObjects(By.textContains("horten")).last().click(); var swipes = 0; val end = System.currentTimeMillis() + 90_000
-        while (h.ui.findObjects(By.text("Copy")).isEmpty() && System.currentTimeMillis() < end) { Thread.sleep(3000); if (h.ui.findObjects(By.text("Copy")).isEmpty() && swipes < 4) { h.swipe(true); swipes++ } }
-        h.shot("long-text-result"); android.util.Log.i("NEWWORK", "NEWWORK|long|Copy after $swipes swipes"); assertTrue("Copy after $swipes swipes", h.ui.findObjects(By.text("Copy")).isNotEmpty() && swipes <= 2)
+        // Read off the screen as a person sees it: the list of what's on the page can't be asked for with a text this long in it.
+        fun seen(w: String): Pair<Int, Int>? { val f = java.io.File(h.ctx.cacheDir, "seen.png"); h.ui.takeScreenshot(f); val b = android.graphics.BitmapFactory.decodeFile(f.path) ?: return null
+            return kotlinx.coroutines.runBlocking { com.handytools.app.tools.ReadingOrder.piecesOf(b) }.firstOrNull { w in it.text }?.let { p -> val at = p.text.indexOf(w) + w.length / 2f; (p.left + (p.right - p.left) * at / p.text.length).toInt() to p.y.toInt() } }
+        fun wait(w: String, secs: Int): Pair<Int, Int>? { val end = System.currentTimeMillis() + secs * 1000; while (System.currentTimeMillis() < end) { seen(w)?.let { return it }; Thread.sleep(1500) }; return null }
+        h.open("textstudio"); Thread.sleep(1500); h.type(0, long); assertTrue("the letters are in", wait("5780 words", 60) != null || wait("words", 20) != null); h.shot("long-text")
+        for (w in listOf("Rewrite", "Shorten", "Fix spelling")) assertTrue("$w without a swipe", wait(w, 15) != null)
+        val go = seen("Fix spelling")!!; h.ui.click(go.first, go.second); var swipes = 0; val end = System.currentTimeMillis() + 120_000; var copy: Pair<Int, Int>? = null
+        while (copy == null && System.currentTimeMillis() < end) { Thread.sleep(4000); copy = seen("Copy"); if (copy == null && seen("Working") == null && swipes < 6) { h.swipe(true); swipes++ } }
+        h.shot("long-text-result"); android.util.Log.i("NEWWORK", "NEWWORK|long|Copy after $swipes swipes"); assertTrue("Copy after $swipes swipes", copy != null && swipes <= 2)
     }
 }

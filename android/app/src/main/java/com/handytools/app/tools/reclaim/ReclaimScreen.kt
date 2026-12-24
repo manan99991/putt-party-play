@@ -146,8 +146,8 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
     }
     val perm = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { scan() }
     fun askAndScan() {
-        val p = if (Build.VERSION.SDK_INT >= 33) listOfNotNull(Manifest.permission.READ_MEDIA_IMAGES.takeIf { kind.photos }, Manifest.permission.READ_MEDIA_VIDEO.takeIf { kind.videos }).toTypedArray()
-                else arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
+        val p = if (Build.VERSION.SDK_INT >= 33) listOfNotNull(Manifest.permission.READ_MEDIA_IMAGES.takeIf { kind.photos }, Manifest.permission.READ_MEDIA_VIDEO.takeIf { kind.videos }, Manifest.permission.ACCESS_MEDIA_LOCATION).toTypedArray()
+                else listOfNotNull(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.ACCESS_MEDIA_LOCATION.takeIf { Build.VERSION.SDK_INT >= 29 }).toTypedArray()
         perm.launch(p)
     }
 
@@ -236,12 +236,16 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                 val total2 = Reclaim.summary(s.made.filter { it.first.keepNew }.map {
                     Reclaim.Outcome(it.first.item.uri.toString(), it.first.item.bytes, it.first.after, it.first.worstDb, it.second)
                 })
-                Text(if (s.made.isEmpty() && s.couldnt > 0) I18n.t("Nothing was made smaller.") else if (s.made.isEmpty()) I18n.t("None of these could get smaller without a visible change, so they're left as they are.")
+                Text(if (s.made.isEmpty() && (s.couldnt > 0 || s.left.isNotEmpty())) I18n.t("Nothing was made smaller.") else if (s.made.isEmpty()) I18n.t("None of these could get smaller without a visible change, so they're left as they are.")
                      else I18n.t("You'll get back %@.").replace("%@", Reclaim.human(total2.reclaimed)), style = MaterialTheme.typography.titleMedium)
                 if (s.couldnt > 0) Text("${s.couldnt} ${I18n.t("left as they are — this phone couldn't make or check a smaller copy.")}",
                                       style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                if (s.skipped > s.couldnt) Text("${s.skipped - s.couldnt} ${I18n.t("left as they are — smaller copies would have looked different or saved too little.")}",
+                if (s.skipped > s.couldnt + s.left.size) Text("${s.skipped - s.couldnt - s.left.size} ${I18n.t("left as they are — smaller copies would have looked different or saved too little.")}",
                                       style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                // Each reason once, with the ones it's about.
+                s.left.groupBy({ it.second }, { it.first }).forEach { (why, names) ->
+                    Text(I18n.t(why) + " " + I18n.t("Left as it is:") + " " + names.take(4).joinToString(", ") + if (names.size > 4) " +${names.size - 4}" else "", Modifier.padding(top = 6.dp).testTag("${kind.tag}-left"), style = MaterialTheme.typography.bodyMedium)
+                }
                 s.made.forEachIndexed { i, m ->
                     Spacer(Modifier.height(10.dp))
                     HCard(Modifier.fillMaxWidth()) {
