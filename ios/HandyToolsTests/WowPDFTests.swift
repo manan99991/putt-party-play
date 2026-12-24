@@ -157,7 +157,7 @@ final class WowPDFTests: XCTestCase {
             let all = try everything(made.data)
             XCTAssertFalse(all.contains("Margaret"), "\(name): the name is still in the file"); XCTAssertFalse(all.contains("Holloway"), "\(name): half the name is still in the file")
             XCTAssertFalse(made.bare, "\(name): had to be made without words"); XCTAssertTrue(made.verdict.clean, "\(name): \(made.verdict)")
-            XCTAssertTrue(try words(made.data, 1).lowercased().contains(name == "written over" || name == "under an old black box" ? "page two" : "page two is here"), "\(name): \(try words(made.data, 1))")
+            let second = try words(made.data, 1); XCTAssertTrue(second.lowercased().contains("page two is here"), "\(name): \(second)")
             // The third page is plainly typed, so it goes over as it is, unless the file has layers.
             XCTAssertEqual(try XCTUnwrap(PDFInside.read(made.data)).pictures.count, name.contains("layer") ? 3 : 2, name)
         }
@@ -170,7 +170,7 @@ final class WowPDFTests: XCTestCase {
         let src = try XCTUnwrap(doc.dataRepresentation()), at = try ["Ann", "Li", "950"].flatMap { try XCTUnwrap(PDFRedactor.places(of: $0, in: src)[0]) }; XCTAssertGreaterThanOrEqual(at.count, 3)
         let out = try XCTUnwrap(PDFRedactor.proven(src, source: try XCTUnwrap(PageImages(src, maxWidth: 2000)), boxes: [at, []], typed: ["Ann", "Li", "950"]))
         XCTAssertEqual(PDFDocument(data: out.data)?.page(at: 1)?.annotations.compactMap { $0.url?.absoluteString }, ["https://example.com/Annual"]); XCTAssertTrue(out.verdict.clean, "\(out.verdict)")
-        for w in ["Ann", "950"] { XCTAssertFalse(try words(out.data, 0).components(separatedBy: CharacterSet.alphanumerics.inverted).contains(w), "\(w): \(try words(out.data, 0))") }
+        let left = try words(out.data, 0); for w in ["Ann", "950"] { XCTAssertFalse(left.components(separatedBy: CharacterSet.alphanumerics.inverted).contains(w), "\(w): \(left)") }
     }
 
     func testAWordHalfUnderABoxIsGoneWhole() throws {
