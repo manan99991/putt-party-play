@@ -211,7 +211,7 @@ INSTRUMENTATION_STATUS: test=pickedFilesComeBackAfterThePhoneClosesTenzy
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 389.309
+Time: 388.773
 
 OK (15 tests)
 
