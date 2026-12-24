@@ -54,7 +54,7 @@ object VideoMake {
         return export(ctx, EditedMediaItem.Builder(clip).build(), progress)
     }
     /** [rate] times as fast (0.5 is slow motion): see [Pace]. */
-    suspend fun speed(ctx: Context, uri: Uri, rate: Double, quiet: Boolean, progress: (Float) -> Unit) = Pace.make(ctx, uri, rate, quiet, progress)
+    suspend fun speed(ctx: Context, uri: Uri, rate: Double, progress: (Float) -> Unit) = Pace.make(ctx, uri, rate, progress)
     /** Cut to [w]:[h], or the whole picture over a blurred copy of itself. */
     suspend fun reframe(ctx: Context, uri: Uri, w: Int, h: Int, whole: Boolean, progress: (Float) -> Unit) =
         export(ctx, item(uri, listOf(if (whole) { val (a, b) = size(w, h); WholeFrame(a, b) } else Presentation.createForAspectRatio(w.toFloat() / h, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))).build(), progress)

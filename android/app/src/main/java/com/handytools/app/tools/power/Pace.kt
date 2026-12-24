@@ -72,14 +72,14 @@ object Pace {
     private fun MediaFormat.whole(k: String) = if (containsKey(k)) runCatching { getInteger(k) }.getOrDefault(0) else 0
     private fun folder(ctx: Context) = File(ctx.cacheDir, "video-made").also { it.mkdirs() }
 
-    /** [rate] times as fast (0.5 takes twice as long). [quiet]: without its sound. Null only when it can't be read or this phone can't write it at all. */
-    suspend fun make(ctx: Context, uri: Uri, rate: Double, quiet: Boolean = false, progress: (Float) -> Unit = {}): File? {
+    /** [rate] times as fast (0.5 takes twice as long). Null only when it can't be read or this phone can't write it at all. */
+    suspend fun make(ctx: Context, uri: Uri, rate: Double, progress: (Float) -> Unit = {}): File? {
         if (!Speeds.ok(rate)) return null
         val v = withContext(Dispatchers.IO) { look(ctx, uri) }; if (v.width == 0) return null
         val copies = v.plain && v.fps * rate <= Speeds.SHOWN; val part = if (copies) 0.85f else 0.25f
         var sound: File? = null
         try {
-            if (v.sound && !quiet && rate <= Speeds.SOUND) sound = try { sound(ctx, uri, rate) { progress(it * part) } } catch (e: AudioCore.Failure) { currentCoroutineContext().ensureActive()
+            if (v.sound && rate <= Speeds.SOUND) sound = try { sound(ctx, uri, rate) { progress(it * part) } } catch (e: AudioCore.Failure) { currentCoroutineContext().ensureActive()
                 // An empty sound track is no sound. One that can't be read isn't left out in silence: nothing is made, and that's said.
                 if (e.message == AudioCore.NO_AUDIO) null else return null.also { android.util.Log.w("Pace", "sound: ${e.message}") } }
             val end = (v.seconds * 1e6 / rate).toLong()
