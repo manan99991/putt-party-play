@@ -1,5 +1,6 @@
 import XCTest
 import SwiftUI
+import AVFoundation
 @testable import HandyTools
 
 /// The map from kind to jobs, held both ways round, and pictures of the page for different things.
@@ -71,7 +72,44 @@ import SwiftUI
             w.layoutIfNeeded(); try await Task.sleep(for: .milliseconds(700)); opened += 1
             w.isHidden = true; w.rootViewController = nil
         }
-        XCTAssertGreaterThan(opened, 50); print("SHOW|opened|\(opened) of \(all.count)")
+        XCTAssertGreaterThan(opened, 50); print("SHOW|opened|\(opened) of \(all.count), most memory \(memory().most) MB")
+    }
+
+    /// Most memory the app has held so far, in MB, as iPhone counts it.
+    private func memory() -> (now: Int, most: Int) {
+        var i = task_vm_info_data_t(), n = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<integer_t>.size)
+        _ = withUnsafeMutablePointer(to: &i) { p in p.withMemoryRebound(to: integer_t.self, capacity: Int(n)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &n) } }
+        return (Int(i.phys_footprint / 1_048_576), Int(i.ledger_phys_footprint_peak / 1_048_576))
+    }
+
+    /// A half-hour film and fifty photos at once: how much memory the looking takes, on top of what the app holds. The Share sheet has about 120 MB in all,
+    /// and looks at one photo with the same code, so that is measured too.
+    func testHowMuchMemoryLookingTakes() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("many-\(UUID().uuidString)"); try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true); defer { try? FileManager.default.removeItem(at: dir) }
+        // Twelve million dots, as a phone takes them.
+        let f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = true
+        let big = autoreleasepool { UIGraphicsImageRenderer(size: CGSize(width: 3024, height: 4032), format: f).jpegData(withCompressionQuality: 0.8) { c in
+            UIColor.white.setFill(); c.fill(CGRect(x: 0, y: 0, width: 3024, height: 4032))
+            for i in 0..<60 { ("Item \(i)     \(i * 3).50" as NSString).draw(at: CGPoint(x: 200, y: 100 + i * 62), withAttributes: [.font: UIFont.systemFont(ofSize: 44)]) }
+        } }
+        let photos = (0..<50).map { dir.appendingPathComponent("photo\($0).jpg") }; for u in photos { try big.write(to: u) }
+        func look(_ name: String, _ urls: [URL]) async {
+            let a = memory(); var most = a.now, done = false
+            let watch = Task { @MainActor in while !done { most = max(most, memory().now); try? await Task.sleep(for: .milliseconds(20)) } }
+            let t = Date(), g = await Task.detached { FileLanding.given(for: urls) }.value, s = await WhatIsItEyes.see(g); done = true; await watch.value
+            print("SHOW|memory \(name)|before \(a.now) MB, most \(most) MB, so \(most - a.now) MB for the look|\(Int(Date().timeIntervalSince(t) * 1000)) ms|\(s.answer.subject?.rawValue ?? "-")")
+        }
+        await look("one photo", [photos[0]]); await look("one photo again", [photos[1]])
+        let ext = memory().now, l = await WhatIsItEyes.photo(Carried(v: { UIImage.downsampled(big, maxDimension: 2000) }), png: nil); print("SHOW|memory share sheet's look|\(memory().now - ext) MB kept, \(l?.pieces.count ?? 0) lines")
+        await look("fifty photos", photos)
+        if let short = await SampleAssets.movie(seconds: 60, size: CGSize(width: 1280, height: 720), withSound: true) {
+            // Thirty minutes: the same minute thirty times, copied without drawing it again.
+            let mix = AVMutableComposition(), a = AVURLAsset(url: short), d = try await a.load(.duration)
+            for _ in 0..<30 { try await mix.insertTimeRange(CMTimeRange(start: .zero, duration: d), of: a, at: mix.duration) }
+            let out = dir.appendingPathComponent("long.mov"), s = try XCTUnwrap(AVAssetExportSession(asset: mix, presetName: AVAssetExportPresetPassthrough)); s.outputURL = out; s.outputFileType = .mov
+            if await ExportGuard.run(s) { print("SHOW|film|\(Int(try await AVURLAsset(url: out).load(.duration).seconds / 60)) minutes"); await look("30-minute film", [out]) } else { print("SHOW|film|couldn't be made") }
+        }
+        print("SHOW|memory|most ever \(memory().most) MB")
     }
 
     func testPagePictures() async throws {
