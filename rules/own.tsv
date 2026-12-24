@@ -1,0 +1,1724 @@
+1-1	plan	videoShrink+videoMute	built videoShrink+videoMute {mb=8}	-	-
+1-2	plan	videoMute+videoShrink	built videoMute+videoShrink {mb=8}	-	-
+1-3	plan	videoAudio	built videoAudio {}	-	-
+1-4	plan	videoAudio+>message	built videoAudio+>message {}	-	-
+1-5	plan	translate+readAloud	built translate+readAloud {to=en}	-	-
+1-6	plan	speechText+translate	built speechText+translate {to=pl}	-	-
+1-7	plan	speechText+translate+textPdf	built speechText+translate+textPdf {to=pl}	-	-
+1-8	plan	@pdfsign+>email	tool	-	-
+1-9	plan	@pdfredact+>email	tool	-	-
+1-10	plan	@pdfconvert	tool	-	-
+1-11	plan	@pdfconvert	tool	-	-
+1-12	plan	photoPdf+pdfLock	built photoPdf+pdfLock {password=}	-	-
+1-13	plan	none	tool	-	-
+1-14	ask	@docs+@pdfsearchable	tool	@pdfsearchable	tool
+1-15	plan	none	tool	-	-
+1-16	plan	@media	tool	-	-
+1-17	plan	@media+enhance	tool	-	-
+1-18	plan	@media	tool	-	-
+1-19	plan	videoRotate	built videoRotate {turn=right}	-	-
+1-20	plan	@pdfpages	tool	-	-
+1-21	plan	videoTrim+videoGif	built videoTrim+videoGif {side=first,secs=30}	-	-
+1-22	ask	@gifmaker	tool	@gifmaker+videoGif	tool
+1-23	plan	@audiomix+@audioedit	tool	-	-
+1-24	plan	@audioedit+@audiomix	tool	-	-
+1-25	plan	voiceChange	built voiceChange {voice=chipmunk}	-	-
+1-26	plan	@cleanup	tool	-	-
+1-27	plan	@contacts	tool	-	-
+1-28	ask	@video+@ringtone	tool	@ringtone	tool
+1-29	plan	none	tool	-	-
+1-30	plan	hideSensitive	built hideSensitive {what=faces}	-	-
+1-31	plan	stripLocation	built stripLocation {}	-	-
+1-32	plan	convertImage	built convertImage {format=JPG}	-	-
+1-33	plan	none	tool	-	-
+1-34	plan	@texttools	tool	-	-
+1-35	plan	rewrite+>whatsapp	built rewrite+>whatsapp {style=formal}	-	-
+1-36	ask	@terms	tool	readText+summarize	built readText+summarize {sentences=3}
+1-37	plan	photoPdf+>email	built photoPdf+>email {}	-	-
+1-38	plan	@video+videoShrink	tool	-	-
+1-39	plan	speechText+>message	built speechText+>message {}	-	-
+1-40	plan	cutout+convertImage	built cutout+convertImage {format=PNG}	-	-
+2-1	ask	photoPdf	built photoPdf {}	@pdfconvert	tool
+2-2	plan	@stitch	tool	-	-
+2-3	plan	@docs	tool	-	-
+2-4	plan	pdfPages+>email	built pdfPages+>email {pages=3-7}	-	-
+2-5	plan	pdfPages+>email	built pdfPages+>email {pages=3-7}	-	-
+2-6	plan	@audioclean	tool	-	-
+2-7	plan	@audioclean	tool	-	-
+2-8	plan	readText	built readText {}	-	-
+2-9	plan	businessCard	built readText+businessCard {}	-	-
+2-10	plan	wifiQr	built readText+wifiQr {}	-	-
+2-11	plan	readCode+scamCheck	built readCode+scamCheck {}	-	-
+2-12	plan	photoPdf	built photoPdf {}	-	-
+2-13	plan	readText	built readText {}	-	-
+2-14	plan	meme	built meme {top=,bottom=}	-	-
+2-15	plan	none	tool	-	-
+2-16	plan	sticker+shrinkImage	built sticker+shrinkImage {mb=2}	-	-
+2-17	plan	shrinkImage+sticker	built shrinkImage+sticker {mb=2}	-	-
+2-18	plan	convertImage	built convertImage {format=PNG}	-	-
+2-19	plan	videoSpeed+videoMute	built videoSpeed+videoMute {speed=slow}	-	-
+2-20	plan	videoMute+videoSpeed	built videoMute+videoSpeed {speed=slow}	-	-
+2-21	plan	@animate	tool	-	-
+2-22	ask	speechText	built videoAudio+speechText {}	pdfText	built pdfText {}
+2-23	plan	@receipts	tool	-	-
+2-24	plan	@billsplit	tool	-	-
+2-25	plan	@sorted	tool	-	-
+2-26	plan	photoPdf	built photoPdf {}	-	-
+2-27	plan	@pdfform+@pdfsign	tool	-	-
+2-28	plan	stamp	built stamp {marks=sig@0.720,0.880,0.300;date@0.250,0.880,0.220}	-	-
+2-29	ask	photoPdf	built photoPdf {}	@pdfconvert+photoPdf	tool
+2-30	plan	photoPdf+artFilter+none+priceCompare	NOT BUILT	-	-
+2-31	plan	@pdfpages+pdfShrink	tool	-	-
+2-32	plan	none	tool	-	-
+2-33	plan	meme	built meme {top=,bottom=}	-	-
+2-34	plan	@textstudio+summarize	tool	-	-
+2-35	plan	translate+readAloud	built translate+readAloud {to=fr}	-	-
+2-36	plan	translate+readAloud	built translate+readAloud {to=fr}	-	-
+2-37	plan	speechText+translate	built speechText+translate {to=en}	-	-
+2-38	plan	@gifmaker	tool	-	-
+2-39	plan	stripLocation+artFilter	built stripLocation+artFilter {style=sketch}	-	-
+2-40	plan	@docs+pdfLock	tool	-	-
+3-1	plan	@pdfredact	tool	-	-
+3-2	plan	stripLocation	built stripLocation {}	-	-
+3-3	plan	hideSensitive	built hideSensitive {what=faces}	-	-
+3-4	plan	hideSensitive+pullReceipt	built hideSensitive+readText+pullReceipt {what=faces}	-	-
+3-5	ask	textPdf+@pdfpages+@pdfprotect	tool	@pdfpages	tool
+3-6	plan	watermark+photoPdf	built watermark+photoPdf {text=,date=no}	-	-
+3-7	plan	none	tool	-	-
+3-8	plan	none	tool	-	-
+3-9	plan	@animate	tool	-	-
+3-10	plan	@animate	tool	-	-
+3-11	plan	videoStill	built videoStill {}	-	-
+3-12	plan	videoLoop	built videoLoop {style=boomerang}	-	-
+3-13	plan	@pdfpages	tool	-	-
+3-14	plan	@audioclean+>whatsapp	tool	-	-
+3-15	plan	videoCaptions+translate	built videoCaptions+videoAudio+speechText+translate {to=es}	-	-
+3-16	plan	videoAudio+speechText	built videoAudio+speechText {}	-	-
+3-17	plan	summarize	built speechText+summarize {sentences=3}	-	-
+3-18	plan	actionItems	built speechText+actionItems {}	-	-
+3-19	plan	readText+actionItems	built readText+actionItems {}	-	-
+3-20	plan	calendarEvent	built calendarEvent {}	-	-
+3-21	plan	calendarEvent	built calendarEvent {}	-	-
+3-22	ask	readText+businessCard	built readText+businessCard {}	readText+hideSensitive+businessCard	NOT BUILT
+3-23	plan	@zipmaker	tool	-	-
+3-24	plan	@zipmaker	tool	-	-
+3-25	plan	@pdfprotect+@zipmaker	tool	-	-
+3-26	plan	artFilter+none	NOT BUILT	-	-
+3-27	plan	resizePhoto+shrinkImage	built resizePhoto+shrinkImage {size=600x600,mb=0.24}	-	-
+3-28	plan	shrinkImage+resizePhoto	built shrinkImage+resizePhoto {mb=0.24,size=600x600}	-	-
+3-29	plan	scamCheck	built scamCheck {}	-	-
+3-30	plan	cleanLinks+makeQr	built pageText+cleanLinks+makeQr {}	-	-
+3-31	plan	identify+watermark	NOT BUILT	-	-
+3-32	plan	@ask	tool	-	-
+3-33	plan	@audiomix	tool	-	-
+3-34	plan	pdfText+translate+readAloud	built pdfText+translate+readAloud {to=en}	-	-
+3-35	plan	readText+readAloud	built readText+readAloud {}	-	-
+3-36	plan	stripLocation+watermark	built stripLocation+watermark {text=,date=no}	-	-
+3-37	plan	cutout+shrinkImage	built cutout+shrinkImage {mb=0.1}	-	-
+3-38	plan	@docs+>email	tool	-	-
+3-39	plan	videoShrink+videoMute	built videoShrink+videoMute {mb=25}	-	-
+3-40	plan	artFilter+shrinkImage	built artFilter+shrinkImage {style=sketch,mb=2}	-	-
+4-1	plan	videoAudio+speechText	built videoAudio+speechText {}	-	-
+4-2	plan	none	tool	-	-
+4-3	plan	@audioedit	tool	-	-
+4-4	plan	voiceChange+>message	built voiceChange+>message {voice=chipmunk}	-	-
+4-5	plan	@collage	tool	-	-
+4-6	plan	postTo	built postTo {platform=reels}	-	-
+4-7	plan	pdfShrink	built pdfShrink {mb=1}	-	-
+4-8	plan	@media+photoPdf	tool	-	-
+4-9	plan	@menu	tool	-	-
+4-10	plan	readText+translate	built readText+translate {to=en}	-	-
+4-11	plan	pullDetails	built readText+pullDetails {}	-	-
+4-12	plan	@scancsv	tool	-	-
+4-13	ask	cutout	built cutout {}	@media	tool
+4-14	plan	sticker	built sticker {}	-	-
+4-15	plan	summarize	built summarize {sentences=1}	-	-
+4-16	plan	summarize+>email	built summarize+>email {sentences=3}	-	-
+4-17	plan	pageText+readAloud	built pageText+pageText+readAloud {}	-	-
+4-18	plan	pageText+textPdf	built pageText+pageText+textPdf {}	-	-
+4-19	ask	@pdfpages+>email	tool	@pdfpages	tool
+4-20	plan	photoPdf	built photoPdf {}	-	-
+4-21	plan	hideSensitive+shrinkImage	built hideSensitive+shrinkImage {what=faces,mb=2}	-	-
+4-22	plan	none	tool	-	-
+4-23	ask	@animate	tool	@animate+@zipmaker	tool
+4-24	plan	videoShrink+>email	built videoShrink+>email {mb=25}	-	-
+4-25	plan	@videofx	tool	-	-
+4-26	plan	@videofx	tool	-	-
+4-27	plan	speechText	built speechText {}	-	-
+4-28	plan	expenseRow	built readText+expenseRow {}	-	-
+4-29	plan	@animate+videoShrink	tool	-	-
+4-30	plan	@pdfpages	tool	-	-
+4-31	plan	@fileviewer+convertImage	tool	-	-
+4-32	plan	hideSensitive	built hideSensitive {what=faces}	-	-
+4-33	plan	none	tool	-	-
+4-34	plan	passportPhoto	built passportPhoto {country=us}	-	-
+4-35	plan	@pdfconvert	tool	-	-
+4-36	plan	@video+videoMute	tool	-	-
+4-37	plan	speechText+translate	built speechText+translate {to=en}	-	-
+4-38	plan	summarize+readAloud	built pdfText+summarize+readAloud {sentences=3}	-	-
+4-39	plan	cutout+sticker	built cutout+sticker {}	-	-
+4-40	plan	videoGif	built videoGif {}	-	-
+5-1	plan	readText+textPdf	built readText+textPdf {}	-	-
+5-2	ask	@media	tool	@media+readAloud	tool
+5-3	plan	videoAudio+@ringtone	tool	-	-
+5-4	plan	videoTrim+videoGif	built videoTrim+videoGif {side=first,secs=2}	-	-
+5-5	plan	@audioedit	tool	-	-
+5-6	plan	speechText+translate	built speechText+translate {to=en}	-	-
+5-7	plan	@textstudio	tool	-	-
+5-8	plan	pullDetails	built pullDetails {}	-	-
+5-9	plan	@texttools+makeTable	tool	-	-
+5-10	plan	@cleanup	tool	-	-
+5-11	plan	@cleanup	tool	-	-
+5-12	plan	shrinkImage	built shrinkImage {mb=2}	-	-
+5-13	plan	stamp	built stamp {marks=sig@0.720,0.880,0.300;date@0.250,0.880,0.220}	-	-
+5-14	plan	@pdfsign	tool	-	-
+5-15	plan	@pdfform	tool	-	-
+5-16	plan	artFilter	built artFilter {style=sketch}	-	-
+5-17	plan	cutout+meme	built cutout+meme {top=,bottom=}	-	-
+5-18	plan	enhance	built enhance {}	-	-
+5-19	plan	@pdfconvert	tool	-	-
+5-20	plan	none	tool	-	-
+5-21	plan	@audiomix+@audioclean	tool	-	-
+5-22	plan	priceCompare+none	NOT BUILT	-	-
+5-23	plan	scamCheck	built scamCheck {}	-	-
+5-24	plan	@audioconvert+>email	tool	-	-
+5-25	plan	@collage+hideSensitive	tool	-	-
+5-26	plan	@pdfredact	tool	-	-
+5-27	plan	pdfText+readAloud	built pdfText+readAloud {}	-	-
+5-28	plan	shrinkImage	built shrinkImage {mb=2}	-	-
+5-29	plan	cutout+@media	tool	-	-
+5-30	plan	summarize+>whatsapp	built summarize+>whatsapp {sentences=3}	-	-
+5-31	plan	@trailer+videoCaptions	tool	-	-
+5-32	plan	shrinkImage	built shrinkImage {mb=2}	-	-
+5-33	plan	readAloud	built readAloud {}	-	-
+5-34	plan	@pdfprotect	tool	-	-
+5-35	plan	videoTrim	built videoTrim {side=first,secs=10}	-	-
+5-36	ask	hideSensitive+stripLocation	built hideSensitive+stripLocation {what=faces}	hideSensitive+none+stripLocation	NOT BUILT
+5-37	plan	speechText+translate	built speechText+translate {to=en}	-	-
+5-38	plan	photoPdf+>email	built photoPdf+>email {}	-	-
+5-39	plan	cutout	built cutout {}	-	-
+5-40	plan	photoPdf+pdfLock	built photoPdf+pdfLock {password=}	-	-
+6-1	plan	pullReceipt	built readText+pullReceipt {}	-	-
+6-2	plan	videoAudio	built videoAudio {}	-	-
+6-3	plan	videoMute	built videoMute {}	-	-
+6-4	plan	@pdfconvert	tool	-	-
+6-5	plan	convertImage	built convertImage {format=JPG}	-	-
+6-6	plan	@video	tool	-	-
+6-7	plan	readAloud	built readAloud {}	-	-
+6-8	plan	speechText+rewrite	built speechText+rewrite {style=formal}	-	-
+6-9	plan	readText	built readText {}	-	-
+6-10	plan	stamp	built stamp {marks=sig@0.720,0.880,0.300;date@0.250,0.880,0.220}	-	-
+6-11	plan	@media	tool	-	-
+6-12	plan	hideSensitive	built hideSensitive {what=faces}	-	-
+6-13	plan	@textstudio	tool	-	-
+6-14	plan	@textstudio	tool	-	-
+6-15	plan	@docs	tool	-	-
+6-16	plan	pdfPages+>message	built pdfPages+>message {pages=2}	-	-
+6-17	plan	@vault	tool	-	-
+6-18	plan	videoShrink+>email	built videoShrink+>email {mb=25}	-	-
+6-19	plan	enhance	built enhance {}	-	-
+6-20	plan	none	tool	-	-
+6-21	ask	summarize	built summarize {sentences=3}	actionItems	built actionItems {}
+6-22	plan	wifiQr	built readText+wifiQr {}	-	-
+6-23	plan	readText+calendarEvent	built readText+calendarEvent {}	-	-
+6-24	plan	none	tool	-	-
+6-25	plan	@media	tool	-	-
+6-26	plan	@animate	tool	-	-
+6-27	plan	@audioclean	tool	-	-
+6-28	plan	priceCompare	built readText+priceCompare {}	-	-
+6-29	plan	@texttools	tool	-	-
+6-30	plan	artFilter+photoPdf	built artFilter+photoPdf {style=sketch}	-	-
+6-31	plan	speechText+actionItems	built speechText+actionItems {}	-	-
+6-32	plan	videoRotate+videoMute	built videoRotate+videoMute {turn=right}	-	-
+6-33	plan	videoAudio	built videoAudio {}	-	-
+6-34	plan	@docs+pdfLock+>email	tool	-	-
+6-35	plan	translate	built readText+translate {to=en}	-	-
+6-36	plan	shrinkImage+stripLocation	built shrinkImage+stripLocation {mb=2}	-	-
+6-37	plan	videoTrim	built videoTrim {side=first,secs=5}	-	-
+6-38	plan	pdfShrink+>whatsapp	built pdfShrink+>whatsapp {mb=5}	-	-
+6-39	plan	speechText	built speechText {}	-	-
+6-40	plan	videoMute	built videoMute {}	-	-
+7-1	ask	videoAudio	built videoAudio {}	videoMute+videoAudio	built videoMute+videoAudio {}
+7-2	plan	@video	tool	-	-
+7-3	plan	@audioedit	tool	-	-
+7-4	plan	@audioclean	tool	-	-
+7-5	plan	videoStill	built videoStill {}	-	-
+7-6	plan	readText	built readText {}	-	-
+7-7	plan	readText	built readText {}	-	-
+7-8	plan	meme+photoPdf	built meme+photoPdf {top=,bottom=}	-	-
+7-9	plan	pdfPages+summarize+@terms	tool	-	-
+7-10	plan	@terms	tool	-	-
+7-11	ask	none	tool	@gpsdash	tool
+7-12	plan	readText+priceCompare	built readText+priceCompare {}	-	-
+7-13	plan	cutout	built cutout {}	-	-
+7-14	plan	@media	tool	-	-
+7-15	plan	cutout	built cutout {}	-	-
+7-16	ask	convertImage+>email	built convertImage+>email {format=PNG}	convertImage+shrinkImage+>email	built convertImage+shrinkImage+>email {format=PNG,mb=2}
+7-17	plan	pullDetails	built pullDetails {}	-	-
+7-18	plan	@textstudio	tool	-	-
+7-19	plan	@texttools	tool	-	-
+7-20	plan	textPdf	built textPdf {}	-	-
+7-21	plan	pdfText+translate+readAloud	built pdfText+translate+readAloud {to=es}	-	-
+7-22	plan	pdfLock	built pdfLock {password=}	-	-
+7-23	plan	stripLocation	built stripLocation {}	-	-
+7-24	ask	videoGif	built videoGif {}	@gifmaker	tool
+7-25	plan	@collage	tool	-	-
+7-26	ask	@trailer	tool		NOT BUILT
+7-27	plan	speechText+rewrite	built speechText+rewrite {style=formal}	-	-
+7-28	plan	@audioconvert	tool	-	-
+7-29	plan	videoMute+videoShrink	built videoMute+videoShrink {mb=25}	-	-
+7-30	plan	readAloud	built pdfText+readAloud {}	-	-
+7-31	plan	actionItems	built readText+actionItems {}	-	-
+7-32	plan	speechText+>whatsapp	built speechText+>whatsapp {}	-	-
+7-33	plan	summarize	built summarize {sentences=3}	-	-
+7-34	plan	artFilter+stripLocation	built artFilter+stripLocation {style=sketch}	-	-
+7-35	plan	pdfLock+>email	built pdfLock+>email {password=}	-	-
+7-36	plan	videoGif	built videoGif {}	-	-
+7-37	plan	@docs+pdfShrink	tool	-	-
+7-38	plan	cutout+sticker	built cutout+sticker {}	-	-
+7-39	plan	readText+translate	built readText+translate {to=en}	-	-
+7-40	plan	videoShrink+videoMute	built videoShrink+videoMute {mb=25}	-	-
+8-1	plan	shrinkImage	built shrinkImage {mb=0.3}	-	-
+8-2	plan	videoRotate+videoMute	built videoRotate+videoMute {turn=right}	-	-
+8-3	plan	readText+translate	built readText+translate {to=fr}	-	-
+8-4	plan	@receipts	tool	-	-
+8-5	plan	hideSensitive+>whatsapp	built hideSensitive+>whatsapp {what=faces}	-	-
+8-6	plan	pdfPages+pdfLock	built pdfPages+pdfLock {pages=2, 3,password=}	-	-
+8-7	plan	speechText+summarize	built speechText+summarize {sentences=3}	-	-
+8-8	plan	artFilter	built artFilter {style=sketch}	-	-
+8-9	plan	watermark+shrinkImage	built watermark+shrinkImage {text=Shop,date=no,mb=2}	-	-
+8-10	plan	pdfText+translate	built pdfText+translate {to=de}	-	-
+8-11	plan	sticker	built sticker {}	-	-
+8-12	plan	videoTrim+videoGif	built videoTrim+videoGif {side=first,secs=20}	-	-
+8-13	plan	videoSpeed	built videoSpeed {speed=slow}	-	-
+8-14	plan	stripLocation+photoPdf	built stripLocation+photoPdf {}	-	-
+8-15	plan	videoAudio+speechText	built videoAudio+speechText {}	-	-
+8-16	plan	scamCheck	built scamCheck {}	-	-
+8-17	plan	contactQr	built contactQr {}	-	-
+8-18	ask	pageText+summarize+readAloud+>email	built pageText+pageText+summarize+readAloud+>email {sentences=3}	pageText+summarize+>email	built pageText+pageText+summarize+>email {sentences=3}
+8-19	plan	pdfShrink	built pdfShrink {mb=5}	-	-
+8-20	plan	readAloud	built pdfText+readAloud {}	-	-
+8-21	plan	stamp	built stamp {marks=sig@0.720,0.880,0.300;date@0.250,0.880,0.220}	-	-
+8-22	plan	enhance+artFilter+shrinkImage	built enhance+artFilter+shrinkImage {style=sketch,mb=2}	-	-
+8-23	plan	passportPhoto+shrinkImage	built passportPhoto+shrinkImage {country=us,mb=0.24}	-	-
+8-24	plan	readText+priceCompare	built readText+priceCompare {}	-	-
+8-25	plan	speechText+actionItems+>message	built speechText+actionItems+>message {}	-	-
+8-26	plan	none	tool	-	-
+8-27	plan	none	tool	-	-
+8-28	plan	none	tool	-	-
+8-29	plan	summarize	built speechText+summarize {sentences=3}	-	-
+8-30	plan	pdfText+translate	built pdfText+translate {to=fr}	-	-
+8-31	plan	convertImage+stripLocation	built convertImage+stripLocation {format=PNG}	-	-
+8-32	plan	videoRotate+videoShrink	built videoRotate+videoShrink {turn=right,mb=25}	-	-
+8-33	plan	readText+readAloud	built readText+readAloud {}	-	-
+8-34	plan	readText+actionItems	built readText+actionItems {}	-	-
+8-35	plan	videoSpeed	built videoSpeed {speed=slow}	-	-
+8-36	plan	textPdf+pdfLock	built textPdf+pdfLock {password=}	-	-
+8-37	plan	makeQr	built pageText+makeQr {}	-	-
+8-38	plan	videoTrim+videoMute	built videoTrim+videoMute {side=first,secs=30}	-	-
+8-39	plan	pdfText+summarize	built pdfText+summarize {sentences=3}	-	-
+8-40	plan	readText	built readText {}	-	-
+9-1	plan	shrinkImage+stripLocation	built shrinkImage+stripLocation {mb=1}	-	-
+9-2	ask	enhance+photoPdf	built enhance+photoPdf {}	photoPdf	built photoPdf {}
+9-3	ask	@audioclean+photoPdf	tool	speechText+textPdf	built speechText+textPdf {}
+9-4	plan	readText+>email	built readText+>email {}	-	-
+9-5	plan	cutout+convertImage	built cutout+convertImage {format=PNG}	-	-
+9-6	plan	watermark+photoPdf	built watermark+photoPdf {text=,date=no}	-	-
+9-7	ask	pdfPages+photoPdf	NOT BUILT	pdfPages	built pdfPages {pages=}
+9-8	plan	videoMute+videoSpeed	built videoMute+videoSpeed {speed=slow}	-	-
+9-9	plan	videoLoop	built videoLoop {style=boomerang}	-	-
+9-10	plan	translate+textPdf	built translate+textPdf {to=ja}	-	-
+9-11	plan	hideSensitive	built hideSensitive {what=faces}	-	-
+9-12	plan	hideSensitive	built hideSensitive {what=faces}	-	-
+9-13	plan	readText	built readText {}	-	-
+9-14	plan	@pdfprotect	tool	-	-
+9-15	plan	pdfLock	built pdfLock {password=}	-	-
+9-16	plan	@trailer+videoCaptions	tool	-	-
+9-17	plan	makeTable+addToList	NOT BUILT	-	-
+9-18	plan	rewrite+>message	built rewrite+>message {style=formal}	-	-
+9-19	plan	businessCard	built readText+businessCard {}	-	-
+9-20	plan	pullDetails	built pdfText+pullDetails {}	-	-
+9-21	plan	resizePhoto	built resizePhoto {size=1080x1080}	-	-
+9-22	plan	calendarEvent	built calendarEvent {}	-	-
+9-23	plan	artFilter+>email	built artFilter+>email {style=sketch}	-	-
+9-24	plan	readCode+scamCheck	built readCode+scamCheck {}	-	-
+9-25	plan	@gifmaker	tool	-	-
+9-26	plan	none	tool	-	-
+9-27	plan	none	tool	-	-
+9-28	plan	voiceChange	built voiceChange {voice=chipmunk}	-	-
+9-29	plan	videoMute+videoGif	built videoMute+videoGif {}	-	-
+9-30	ask	pdfText+textPdf	built pdfText+textPdf {}	pdfText	built pdfText {}
+9-31	plan	artFilter+>email	built artFilter+>email {style=sketch}	-	-
+9-32	plan	pdfPages	built pdfPages {pages=4}	-	-
+9-33	plan	readText+translate+readAloud	built readText+translate+readAloud {to=es}	-	-
+9-34	plan	hideSensitive	built hideSensitive {what=faces}	-	-
+9-35	plan	pdfText+summarize	built pdfText+summarize {sentences=3}	-	-
+9-36	plan	photoPdf+pdfShrink	built photoPdf+pdfShrink {mb=5}	-	-
+9-37	plan	translate+readAloud	built translate+readAloud {to=en}	-	-
+9-38	plan	speechText+textPdf	built speechText+textPdf {}	-	-
+9-39	plan	speechText+translate	built speechText+translate {to=en}	-	-
+9-40	plan	videoTrim	built videoTrim {side=first,secs=30}	-	-
+hi:1	plan	@memory	tool	-	-
+zh:1	plan	watermark+>message	built watermark+>message {text=,date=no}	-	-
+en:1	plan	stamp+pullReceipt+chatLink	built stamp+readText+pullReceipt+chatLink {marks=sig@0.720,0.880,0.300;date@0.250,0.880,0.220}	-	-
+es:1	plan	@untangle	tool	-	-
+en:2	plan	rewrite+chatLink+summarize	built rewrite+chatLink+summarize {style=formal,sentences=3}	-	-
+en:3	plan	@audiomix+@audioedit+@audioclean+>email	tool	-	-
+pt:1	plan	priceCompare+readAloud	built priceCompare+readAloud {}	-	-
+es:2	plan	@untangle	tool	-	-
+ja:1	plan	artFilter+shrinkImage	built artFilter+shrinkImage {style=sketch,mb=2}	-	-
+fr:1	plan	videoVertical+videoLoop+>message	built videoVertical+videoLoop+>message {style=boomerang}	-	-
+zh:2	plan	meme	built meme {top=,bottom=}	-	-
+ja:2	plan	videoStill+>whatsapp	built videoStill+>whatsapp {}	-	-
+en:4	plan	@audioclean	tool	-	-
+es:3	plan	scamCheck+chatLink+rewrite	built scamCheck+chatLink+rewrite {style=formal}	-	-
+pt:2	plan	videoShrink+videoStill+enhance+translate+>whatsapp	built videoShrink+videoStill+enhance+readText+translate+>whatsapp {mb=25,to=it}	-	-
+zh:3	plan	pageText	built pageText+pageText {}	-	-
+en:5	plan	hideSensitive	built hideSensitive {what=faces}	-	-
+de:1	plan	summarize	built summarize {sentences=3}	-	-
+de:2	ask	chatLink	built readText+chatLink {}	chatLink+contactQr	built readText+chatLink+contactQr {}
+en:6	plan	makeTable	built makeTable {}	-	-
+hi:2	plan	@untangle	tool	-	-
+en:7	plan	translate	built translate {to=ja}	-	-
+en:8	plan	translate	built readText+translate {to=ja}	-	-
+fr:2	plan	actionItems+translate	built actionItems+translate {to=es}	-	-
+en:9	plan	pdfShrink+@pdfsign+>whatsapp	tool	-	-
+en:10	plan	wifiQr	built readText+wifiQr {}	-	-
+pt:3	plan	@sorted+>whatsapp	tool	-	-
+en:11	plan	identify	built identify {}	-	-
+de:3	ask	makeQr+rewrite+>whatsapp	built makeQr+readText+rewrite+>whatsapp {style=formal}	makeQr+>whatsapp	built makeQr+>whatsapp {}
+en:12	plan	@instruments	tool	-	-
+de:4	ask	pdfPages	built pdfPages {pages=2, 5}	pdfPages+chatLink	built pdfPages+pdfText+chatLink {pages=2, 5}
+hi:3	plan	describe	built describe {}	-	-
+es:4	plan	pageText+readAloud	built pageText+pageText+readAloud {}	-	-
+es:5	plan	cutout+hideSensitive+chatLink	built cutout+hideSensitive+readText+chatLink {what=faces}	-	-
+de:5	plan	translate	built translate {to=hi}	-	-
+de:6	ask	@menu	tool	@wallet	tool
+pt:4	plan	none	tool	-	-
+es:6	plan	chatLink	built chatLink {}	-	-
+zh:4	plan	actionItems	built actionItems {}	-	-
+hi:4	ask	artFilter+translate	built artFilter+readText+translate {style=sketch,to=en}	artFilter+enhance+translate	built artFilter+enhance+readText+translate {style=sketch,to=en}
+en:13	ask	videoSpeed+videoStill+actionItems	built videoSpeed+videoStill+readText+actionItems {speed=1.5}	videoSpeed+videoStill+sticker+actionItems	built videoSpeed+videoStill+sticker+readText+actionItems {speed=1.5}
+it:1	plan	pageText+scamCheck	built pageText+pageText+scamCheck {}	-	-
+ja:3	plan	@pdfconvert+calendarEvent	tool	-	-
+en:14	plan	readText+translate+readAloud	built readText+translate+readAloud {to=en}	-	-
+de:7	ask	pdfLock	built pdfLock {password=}	@pdfprotect+pdfLock	tool
+fr:3	plan	videoLoop	built videoLoop {style=boomerang}	-	-
+de:8	plan	describe	built describe {}	-	-
+es:7	plan	@pdfprotect+none	tool	-	-
+hi:5	plan	@memory	tool	-	-
+hi:6	plan	@reclaim	tool	-	-
+pt:5	plan	translate	built readText+translate {to=pt}	-	-
+ja:4	ask	@procam	tool	@measure	tool
+en:15	ask	@animate	tool	@animate+none	tool
+en:16	plan	resizePhoto+identify+chatLink	built resizePhoto+identify+chatLink {size=413x531}	-	-
+en:17	plan	@videofx	tool	-	-
+hi:7	plan	artFilter	built artFilter {style=sketch}	-	-
+ja:5	plan	calendarEvent	built readText+calendarEvent {}	-	-
+ja:6	plan	@thinking	tool	-	-
+zh:5	plan	videoSpeed+speechText	built videoSpeed+videoAudio+speechText {speed=slow}	-	-
+zh:6	plan	readAloud+actionItems	built pdfText+readAloud+speechText+actionItems {}	-	-
+en:18	plan	videoAudio	built videoAudio {}	-	-
+zh:7	plan	summarize	built summarize {sentences=3}	-	-
+en:19	plan	describe+identify+makeTable	NOT BUILT	-	-
+ja:7	plan	videoLoop	built videoLoop {style=boomerang}	-	-
+en:20	ask	@audioclean	tool	@audioclean+@audioedit	tool
+zh:8	plan	cutout+sticker	built cutout+sticker {}	-	-
+de:9	plan	summarize	built summarize {sentences=3}	-	-
+zh:9	plan	translate+summarize	built translate+summarize {to=en,sentences=3}	-	-
+de:10	ask	readAloud+@audioconvert	tool	@audioconvert	tool
+hi:8	plan	@untangle	tool	-	-
+pt:6	plan	hideSensitive+passportPhoto	built hideSensitive+passportPhoto {what=faces,country=us}	-	-
+zh:10	plan	photoPdf+@pdfsign	tool	-	-
+hi:9	plan	videoShrink+@trailer	tool	-	-
+hi:10	plan	stripLocation	built stripLocation {}	-	-
+zh:11	plan	readAloud	built readAloud {}	-	-
+en:21	plan	readText+translate+readAloud	built readText+translate+readAloud {to=vi}	-	-
+en:22	plan	pdfPages+>email	built pdfPages+>email {pages=}	-	-
+en:23	plan	readText+wifiQr	built readText+wifiQr {}	-	-
+de:11	ask	speechText+@audioconvert	tool	readAloud	built speechText+readAloud {}
+hi:11	plan	returnBy+speechText+readAloud	NOT BUILT	-	-
+en:24	plan	videoStill	built videoStill {}	-	-
+zh:12	plan	readAloud	built readAloud {}	-	-
+hi:12	plan	@untangle	tool	-	-
+it:2	plan	shrinkImage	built shrinkImage {mb=2}	-	-
+ja:8	plan	videoStill	built videoStill {}	-	-
+en:25	plan	@colorvision	tool	-	-
+en:26	plan	rewrite	built pdfText+rewrite {style=formal}	-	-
+es:8	ask	pageText+summarize	built pageText+pageText+summarize {sentences=3}	pageText	built pageText+pageText {}
+es:9	plan	none	tool	-	-
+en:27	plan	videoLoop	built videoLoop {style=boomerang}	-	-
+pt:7	plan	resizePhoto+calendarEvent	built resizePhoto+readText+calendarEvent {size=413x531}	-	-
+ja:9	plan	artFilter+makeTable	built artFilter+readText+makeTable {style=sketch}	-	-
+en:28	plan	passportPhoto+shrinkImage+>message	built passportPhoto+shrinkImage+>message {country=us,mb=15}	-	-
+fr:4	plan	pullReceipt	built readText+pullReceipt {}	-	-
+en:29	plan	pdfPages+>email	built pdfPages+>email {pages=}	-	-
+hi:13	plan	videoShrink+@trailer	tool	-	-
+hi:14	plan	returnBy+speechText+translate+readAloud	NOT BUILT	-	-
+de:12	plan	@pdfprotect	tool	-	-
+ja:10	ask	cutout+makeTable	built cutout+readText+makeTable {}	makeTable	built readText+makeTable {}
+en:30	plan	cutout+>whatsapp	built cutout+>whatsapp {}	-	-
+it:3	ask	videoAudio	built videoAudio {}	videoAudio+@audioedit	tool
+fr:5	ask	@sorted+pullReceipt	tool	pullReceipt	built readText+pullReceipt {}
+hi:15	plan	translate	built readText+translate {to=en}	-	-
+de:13	plan	artFilter+stripLocation	built artFilter+stripLocation {style=sketch}	-	-
+ja:11	ask	describe+convertImage	NOT BUILT	convertImage	built convertImage {format=PNG}
+en:31	plan	pdfPages+>email	built pdfPages+>email {pages=3}	-	-
+es:10	plan	rewrite	built rewrite {style=formal}	-	-
+ja:12	plan	cleanLinks+>whatsapp	built pageText+cleanLinks+>whatsapp {}	-	-
+en:32	plan	emojiMosaic	built emojiMosaic {}	-	-
+pt:8	ask	videoVertical+videoShrink+enhance+videoStill+>whatsapp	NOT BUILT	chatLink	built videoAudio+speechText+chatLink {}
+en:33	ask	@pdfredact	tool	@docs+@pdfredact	tool
+ja:13	plan	emojiMosaic+cutout+>whatsapp	built emojiMosaic+cutout+>whatsapp {}	-	-
+zh:13	plan	@animate+videoShrink+>message	tool	-	-
+en:34	plan	pdfPages+>email	built pdfPages+>email {pages=3, 12, 14}	-	-
+zh:14	plan	readAloud	built readAloud {}	-	-
+zh:15	plan	meme+identify	built meme+identify {top=,bottom=}	-	-
+it:4	plan	videoStill	built videoStill {}	-	-
+pt:9	plan	videoStill	built videoStill {}	-	-
+en:35	plan	pdfShrink+@docs	tool	-	-
+en:36	ask	stripLocation+chatLink	built stripLocation+readText+chatLink {}	chatLink	built readText+chatLink {}
+en:37	plan	@audioclean+rewrite	tool	-	-
+fr:6	plan	shrinkImage+hideSensitive+cutout+convertImage	built shrinkImage+hideSensitive+cutout+convertImage {mb=2,what=faces,format=JPG}	-	-
+hi:16	plan	returnBy+speechText+calendarEvent	NOT BUILT	-	-
+hi:17	plan	translate+calendarEvent	built translate+calendarEvent {to=en}	-	-
+ja:14	ask	@procam	tool	@measure	tool
+en:38	plan	photoPdf	built photoPdf {}	-	-
+en:39	ask	@docs+pdfShrink	tool	@docs+photoPdf+pdfShrink	tool
+hi:18	plan	@untangle	tool	-	-
+en:40	plan	stamp	built stamp {marks=sig@0.720,0.880,0.300;date@0.250,0.880,0.220}	-	-
+pt:10	ask	@cleanup+>whatsapp	tool	>whatsapp	NOT BUILT
+en:41	plan	stripLocation	built stripLocation {}	-	-
+de:14	ask	pdfShrink	built pdfShrink {mb=5}	shrinkImage	built shrinkImage {mb=2}
+it:5	plan	convertImage	built convertImage {format=PNG}	-	-
+en:42	ask	chatLink+summarize+makeTable	built chatLink+summarize+makeTable {sentences=3}	chatLink+makeTable	built chatLink+makeTable {}
+ja:15	plan	@scenes	tool	-	-
+de:15	plan	readCode+makeTable	built readCode+makeTable {}	-	-
+es:11	plan	stripLocation+hideSensitive	built stripLocation+hideSensitive {what=faces}	-	-
+ja:16	plan	cutout	built cutout {}	-	-
+en:43	plan	none	tool	-	-
+ja:17	plan	videoMute+none	NOT BUILT	-	-
+zh:16	plan	watermark	built watermark {text=,date=no}	-	-
+hi:19	plan	@untangle	tool	-	-
+pt:11	plan	@cleanup+>whatsapp	tool	-	-
+hi:20	plan	describe+readAloud	built describe+readAloud {}	-	-
+es:12	ask	none+@scancsv	tool	@scancsv	tool
+en:44	ask	@audioclean+@audiomix+voiceChange+>whatsapp	tool	@audioclean+@audiomix+>whatsapp	tool
+en:45	ask	hideSensitive	built hideSensitive {what=faces}	hideSensitive+none	NOT BUILT
+hi:21	plan	artFilter	built artFilter {style=sketch}	-	-
+ja:18	plan	@media	tool	-	-
+es:13	plan	@pdfprotect+rewrite+chatLink	tool	-	-
+ja:19	plan	readAloud	built readAloud {}	-	-
+en:46	ask	@pdfsign+pdfShrink+@docs	tool	@pdfsign+photoPdf+pdfShrink+@docs	tool
+en:47	plan	speechText+summarize	built speechText+summarize {sentences=3}	-	-
+fr:7	ask	hideSensitive+actionItems+pullReceipt	built hideSensitive+readText+actionItems+pullReceipt {what=faces}	hideSensitive+pullReceipt	built hideSensitive+readText+pullReceipt {what=faces}
+it:6	plan	@pdfpages+pdfLock	tool	-	-
+en:48	plan	convertImage+stamp+chatLink	built convertImage+stamp+readText+chatLink {format=JPG,marks=sig@0.720,0.880,0.300;date@0.250,0.880,0.220}	-	-
+fr:8	plan	speechText+>message	built speechText+>message {}	-	-
+zh:17	ask	@video	tool	videoMute+@video	tool
+en:49	plan	passportPhoto+shrinkImage+>whatsapp	built passportPhoto+shrinkImage+>whatsapp {country=us,mb=0.5}	-	-
+it:7	plan	@collage	tool	-	-
+en:50	plan	identify	built identify {}	-	-
+it:8	plan	videoRotate	built videoRotate {turn=right}	-	-
+pt:12	plan	cleanText+>whatsapp	built readText+cleanText+>whatsapp {}	-	-
+ja:20	plan	@audiomix	tool	-	-
+en:51	plan	@instruments	tool	-	-
+de:16	plan	@pdfsign+@pdfprotect+summarize	tool	-	-
+de:17	ask	@pdfsign+rewrite	tool	@pdfsign+enhance+rewrite	tool
+ja:21	plan	@media+describe+convertImage+emojiMosaic+>whatsapp	tool	-	-
+it:9	plan	pullDetails+scamCheck	built pullDetails+scamCheck {}	-	-
+es:14	plan	none+businessCard	NOT BUILT	-	-
+de:18	plan	@stitch+enhance+rewrite	tool	-	-
+de:19	plan	@video+videoShrink	tool	-	-
+de:20	plan	pdfLock+@pdfpages	tool	-	-
+zh:18	ask	videoShrink+pdfShrink	NOT BUILT	pdfShrink	built pdfShrink {mb=1}
+en:52	plan	@contacts+@findphone	tool	-	-
+en:53	plan	photoPdf	built photoPdf {}	-	-
+fr:9	plan	photoPdf	built photoPdf {}	-	-
+ja:22	plan	@ringtone	tool	-	-
+fr:10	ask	emojiFaces+pullReceipt+actionItems	built emojiFaces+readText+pullReceipt+actionItems {emoji=😀}	emojiFaces	built emojiFaces {emoji=😀}
+en:54	ask	hideSensitive	built hideSensitive {what=faces}	hideSensitive+stripLocation	built hideSensitive+stripLocation {what=faces}
+fr:11	ask	videoAudio+@videofx+speechText	tool	videoAudio+speechText	built videoAudio+speechText {}
+it:10	plan	@collage+emojiMosaic	tool	-	-
+it:11	plan	@docs+pdfShrink	tool	-	-
+it:12	plan	videoRotate+videoSpeed+videoStill	built videoRotate+videoSpeed+videoStill {turn=right,speed=slow}	-	-
+it:13	plan	@ringtone	tool	-	-
+en:55	plan	chatLink	built pdfText+chatLink {}	-	-
+zh:19	plan	identify+actionItems	built identify+actionItems {}	-	-
+en:56	plan	photoPdf	built photoPdf {}	-	-
+de:21	plan	@audioconvert+>whatsapp	tool	-	-
+ja:23	plan	@gifmaker	tool	-	-
+hi:22	plan	videoShrink+@trailer	tool	-	-
+hi:23	ask	@planner+calendarEvent	tool	@planner	tool
+hi:24	plan	videoShrink+@trailer	tool	-	-
+hi:25	plan	describe+calendarEvent	built describe+calendarEvent {}	-	-
+en:57	plan	videoAudio	built videoAudio {}	-	-
+en:58	plan	videoShrink+>email	built videoShrink+>email {mb=25}	-	-
+it:14	ask	@collage+enhance+@media	tool	@collage+@media	tool
+pt:13	ask	@reclaim	tool	@animate+@reclaim	tool
+pt:14	plan	@instruments	tool	-	-
+pt:15	plan	videoMute	built videoMute {}	-	-
+fr:12	plan	speechText	built speechText {}	-	-
+en:59	plan	speechText+textPdf	built speechText+textPdf {}	-	-
+zh:20	plan	pageText+readAloud	built pageText+pageText+readAloud {}	-	-
+pt:16	plan	returnBy	built readText+returnBy {days=30}	-	-
+ja:24	plan	cleanLinks+makeTable	built pageText+cleanLinks+makeTable {}	-	-
+fr:13	plan	@measure	tool	-	-
+es:15	plan	stripLocation	built stripLocation {}	-	-
+en:60	plan	artFilter	built artFilter {style=sketch}	-	-
+en:61	plan	@invoice	tool	-	-
+en:62	plan	videoMute+translate	built videoMute+videoAudio+speechText+translate {to=ru}	-	-
+es:16	plan	hideSensitive+shrinkImage	built hideSensitive+shrinkImage {what=faces,mb=25}	-	-
+ja:25	ask	convertImage+none+makeTable	NOT BUILT	convertImage+none	NOT BUILT
+ja:26	ask	summarize+makeQr	built pdfText+summarize+makeQr {sentences=3}	shrinkImage+summarize+makeQr	built shrinkImage+readText+summarize+makeQr {mb=2,sentences=3}
+hi:26	plan	businessCard	built readText+businessCard {}	-	-
+es:17	plan	@subfinder	tool	-	-
+hi:27	plan	@memory	tool	-	-
+pt:17	plan	translate+calendarEvent	built readText+translate+calendarEvent {to=hi}	-	-
+en:63	plan	videoStill+calendarEvent	built videoStill+readText+calendarEvent {}	-	-
+pt:18	plan	returnBy	built readText+returnBy {days=30}	-	-
+en:64	plan	@colorvision	tool	-	-
+en:65	plan	translate+readAloud	built translate+readAloud {to=uk}	-	-
+zh:21	ask	watermark+meme+none+>message	NOT BUILT	watermark+meme+none+describe+>message	NOT BUILT
+it:15	plan	@zipmaker	tool	-	-
+en:66	plan	convertImage	built convertImage {format=JPG}	-	-
+en:67	plan	convertImage	built convertImage {format=JPG}	-	-
+en:68	plan	@audioclean	tool	-	-
+hi:28	plan	returnBy+speechText+translate	NOT BUILT	-	-
+en:69	plan	postTo+videoMute+videoGif	built postTo+videoMute+videoGif {platform=reels}	-	-
+en:70	ask	@planner	tool	contactQr	built readText+contactQr {}
+hi:29	plan	returnBy+speechText+readAloud	NOT BUILT	-	-
+hi:30	plan	@trailer	tool	-	-
+pt:19	plan	calendarEvent	built calendarEvent {}	-	-
+it:16	plan	videoRotate	built videoRotate {turn=right}	-	-
+ja:27	plan	@audiomix	tool	-	-
+hi:31	plan	describe	built describe {}	-	-
+zh:22	plan	readAloud	built readAloud {}	-	-
+en:71	plan	convertImage+shrinkImage	built convertImage+shrinkImage {format=JPG,mb=2}	-	-
+hi:32	plan	@reclaim	tool	-	-
+en:72	plan	pdfPages+>email	built pdfPages+>email {pages=}	-	-
+ja:28	plan	videoMute	built videoMute {}	-	-
+en:73	plan	convertImage	built convertImage {format=JPG}	-	-
+de:22	plan	videoRotate	built videoRotate {turn=right}	-	-
+en:74	plan	@media+shrinkImage	tool	-	-
+hi:33	plan	describe	built describe {}	-	-
+en:75	plan	none+makeTable	NOT BUILT	-	-
+es:18	plan	stripLocation	built stripLocation {}	-	-
+en:76	plan	artFilter+makeTable	built artFilter+readText+makeTable {style=sketch}	-	-
+pt:20	plan	priceCompare	built readText+priceCompare {}	-	-
+fr:14	plan	videoVertical	built videoVertical {}	-	-
+en:77	plan	videoAudio	built videoAudio {}	-	-
+de:23	ask	@collage	tool	artFilter	built artFilter {style=sketch}
+en:78	plan	@audiomix+speechText	tool	-	-
+fr:15	plan	@fixit	tool	-	-
+de:24	ask	@planner	tool	@planner+actionItems	tool
+ja:29	plan	cutout+makeQr+>whatsapp	built cutout+readText+makeQr+>whatsapp {}	-	-
+en:79	plan	translate	built translate {to=en}	-	-
+en:80	plan	translate	built readText+translate {to=ru}	-	-
+it:17	plan	@docs+pdfShrink	tool	-	-
+en:81	ask	@animate+none	tool	@animate	tool
+ja:30	plan	cleanLinks	built pageText+cleanLinks {}	-	-
+es:19	plan	@subfinder	tool	-	-
+hi:34	plan	@trailer	tool	-	-
+es:20	plan	videoGif	built videoGif {}	-	-
+en:82	plan	chatLink+makeTable	built chatLink+makeTable {}	-	-
+en:83	plan	@animate	tool	-	-
+it:18	plan	@zipmaker	tool	-	-
+de:25	plan	readAloud	built readAloud {}	-	-
+en:84	plan	pullReceipt	built readText+pullReceipt {}	-	-
+it:19	ask	scamCheck+videoSpeed+actionItems	NOT BUILT	scamCheck+actionItems	built scamCheck+actionItems {}
+en:85	plan	pdfPages+rewrite	built pdfPages+pdfText+rewrite {pages=,style=formal}	-	-
+fr:16	plan	videoVertical+>message	built videoVertical+>message {}	-	-
+fr:17	plan	actionItems+none	NOT BUILT	-	-
+de:26	plan	scamCheck+calendarEvent	built readText+scamCheck+calendarEvent {}	-	-
+hi:35	plan	returnBy+speechText+readAloud+calendarEvent	NOT BUILT	-	-
+en:86	plan	emojiMosaic	built emojiMosaic {}	-	-
+en:87	plan	chatLink+makeTable	built chatLink+makeTable {}	-	-
+en:88	plan	videoStill+summarize	built videoStill+readText+summarize {sentences=10}	-	-
+ja:31	ask	videoRotate+videoLoop	built videoRotate+videoLoop {turn=right,style=boomerang}	videoRotate+videoLoop+none	NOT BUILT
+es:21	plan	@stitch	tool	-	-
+en:89	ask	identify	built identify {}	describe+identify	NOT BUILT
+en:90	ask	@wallet	tool	@wallet+businessCard	tool
+en:91	plan	summarize	built summarize {sentences=3}	-	-
+ja:32	plan	@cleanup	tool	-	-
+pt:21	plan	videoSpeed	built videoSpeed {speed=slow}	-	-
+hi:36	plan	videoShrink	built videoShrink {mb=16}	-	-
+pt:22	ask	@funny	tool	@scenes	tool
+pt:23	ask	@cleanup	tool	@medicine	tool
+es:22	plan	speechText+readAloud	built speechText+readAloud {}	-	-
+pt:24	plan	shrinkImage+businessCard	built shrinkImage+readText+businessCard {mb=2}	-	-
+en:92	plan	rewrite	built pdfText+rewrite {style=formal}	-	-
+en:93	plan	@instruments	tool	-	-
+en:94	plan	photoPdf+>message	built photoPdf+>message {}	-	-
+en:95	plan	pullReceipt	built readText+pullReceipt {}	-	-
+es:23	plan	pdfShrink+scamCheck	built pdfShrink+pdfText+scamCheck {mb=1.5}	-	-
+ja:33	plan	artFilter+makeTable	built artFilter+readText+makeTable {style=sketch}	-	-
+en:96	plan	postTo+@funny	tool	-	-
+en:97	ask	hideSensitive+voiceChange+rewrite+makeTable	NOT BUILT	hideSensitive+rewrite+makeTable	built hideSensitive+readText+rewrite+makeTable {what=faces,style=formal}
+pt:25	plan	resizePhoto+businessCard	built resizePhoto+readText+businessCard {size=413x531}	-	-
+ja:34	ask	pdfLock+none+@pdfconvert	tool	@pdfprotect+pdfLock+none+@pdfconvert	tool
+en:98	plan	videoStill+calendarEvent	built videoStill+readText+calendarEvent {}	-	-
+zh:23	plan	videoMute+@video	tool	-	-
+pt:26	plan	resizePhoto+rewrite	built resizePhoto+readText+rewrite {size=1200x600,style=formal}	-	-
+en:99	plan	pdfPages+>email	built pdfPages+>email {pages=6, 15}	-	-
+en:100	plan	priceCompare+none+summarize	NOT BUILT	-	-
+de:27	plan	@contacts	tool	-	-
+pt:27	plan	pdfPages+pdfShrink+pdfText	built pdfPages+pdfShrink+pdfText {pages=9,mb=20}	-	-
+ja:35	ask	pdfLock+@pdfconvert+businessCard	tool	readText+businessCard	built readText+businessCard {}
+de:28	plan	videoShrink	built videoShrink {mb=25}	-	-
+zh:24	plan	@media+readAloud+>message	tool	-	-
+en:101	plan	watermark+stamp	built watermark+stamp {text=,date=no,marks=sig@0.720,0.880,0.300;date@0.250,0.880,0.220}	-	-
+pt:28	plan	videoTrim+videoMute	built videoTrim+videoMute {side=first,secs=30}	-	-
+fr:18	plan	@pdfpages	tool	-	-
+en:102	ask	summarize+makeTable	built summarize+makeTable {sentences=3}	makeTable	built makeTable {}
+fr:19	plan	convertImage+actionItems	built convertImage+readText+actionItems {format=JPG}	-	-
+it:20	plan	@trailer	tool	-	-
+hi:37	plan	@memory	tool	-	-
+it:21	plan	pullDetails	built pullDetails {}	-	-
+ja:36	plan	makeQr+readAloud	built pageText+makeQr+readText+readAloud {}	-	-
+it:22	ask	emojiMosaic+@media	tool	shrinkImage+emojiMosaic+@media	tool
+en:103	plan	videoMute	built videoMute {}	-	-
+pt:29	plan	shrinkImage+passportPhoto	built shrinkImage+passportPhoto {mb=2,country=us}	-	-
+en:104	ask	@audioclean+@audiotags+>whatsapp	tool	@audioclean	tool
+en:105	plan	speechText	built speechText {}	-	-
+en:106	plan	@accident	tool	-	-
+ja:37	ask	@measure	tool	@procam	tool
+en:107	ask	videoMute+calendarEvent	built videoMute+videoAudio+speechText+calendarEvent {}	videoMute+videoStill+calendarEvent	built videoMute+videoStill+readText+calendarEvent {}
+en:108	plan	@invoice	tool	-	-
+zh:25	plan	videoRotate+>message	built videoRotate+>message {turn=right}	-	-
+ja:38	plan	none+@scenes	tool	-	-
+de:29	plan	scamCheck+textPdf+@pdfsign	tool	-	-
+hi:38	plan	videoShrink+@trailer	tool	-	-
+en:109	plan	hideSensitive+rewrite	built hideSensitive+readText+rewrite {what=faces,style=formal}	-	-
+ja:39	plan	videoLoop+videoRotate	NOT BUILT	-	-
+it:23	plan	cleanText+scamCheck	built cleanText+scamCheck {}	-	-
+pt:30	ask	videoRotate	built videoRotate {turn=right}	videoShrink+videoRotate	built videoShrink+videoRotate {mb=25,turn=right}
+hi:39	plan	businessCard	built readText+businessCard {}	-	-
+hi:40	plan	describe+translate	built describe+translate {to=en}	-	-
+en:110	ask	identify	built identify {}	describe+identify	NOT BUILT
+hi:41	ask	readAloud+returnBy+speechText+calendarEvent	NOT BUILT	readAloud+speechText+calendarEvent	built readAloud+speechText+calendarEvent {}
+hi:42	plan	stripLocation	built stripLocation {}	-	-
+zh:26	plan	videoTrim	built videoTrim {side=first,secs=30}	-	-
+ja:40	plan	makeQr+describe+convertImage+>whatsapp	NOT BUILT	-	-
+es:24	ask	@pdfredact	tool	hideSensitive	built hideSensitive {what=faces}
+es:25	plan	@audioedit	tool	-	-
+es:26	plan	chatLink+readAloud+@audioedit	tool	-	-
+de:30	plan	cutout+shrinkImage	built cutout+shrinkImage {mb=3}	-	-
+ja:41	ask	videoRotate+>whatsapp	built videoRotate+>whatsapp {turn=right}	videoRotate+videoLoop+>whatsapp	built videoRotate+videoLoop+>whatsapp {turn=right,style=boomerang}
+zh:27	plan	none+watermark+meme	NOT BUILT	-	-
+pt:31	plan	videoStill	built videoStill {}	-	-
+de:31	ask	watermark	built watermark {text=,date=no}	@animate	tool
+hi:43	ask	hideSensitive	built hideSensitive {what=faces}	readText	built readText {}
+hi:44	plan	returnBy+speechText	NOT BUILT	-	-
+fr:20	ask	cutout	built cutout {}	@media	tool
+fr:21	plan	stripLocation+artFilter+>whatsapp	built stripLocation+artFilter+>whatsapp {style=sketch}	-	-
+ja:42	plan	none+@scenes	tool	-	-
+es:27	plan	@pdfprotect+@pdfpages	tool	-	-
+ja:43	plan	businessCard	built readText+businessCard {}	-	-
+ja:44	ask	shrinkImage	built shrinkImage {mb=2}	@cleanup	tool
+it:24	plan	convertImage	built convertImage {format=JPG}	-	-
+fr:22	plan	videoShrink+videoLoop+none	NOT BUILT	-	-
+hi:45	plan	describe+readAloud+speechText+returnBy	built describe+readAloud+speechText+returnBy {days=30}	-	-
+hi:46	plan	videoShrink+@trailer	tool	-	-
+pt:32	plan	businessCard	built readText+businessCard {}	-	-
+zh:28	plan	@pdfsign+readAloud+>message	tool	-	-
+it:25	plan	@audioedit	tool	-	-
+fr:23	plan	convertImage+emojiFaces+actionItems	built convertImage+emojiFaces+readText+actionItems {format=JPG,emoji=😀}	-	-
+it:26	plan	emojiMosaic	built emojiMosaic {}	-	-
+it:27	plan	@media	tool	-	-
+hi:47	plan	describe	built describe {}	-	-
+hi:48	plan	translate	built translate {to=en}	-	-
+hi:49	plan	stripLocation+artFilter	built stripLocation+artFilter {style=sketch}	-	-
+ja:45	plan	cutout+businessCard	built cutout+readText+businessCard {}	-	-
+zh:29	plan	readAloud+@audioedit	tool	-	-
+fr:24	plan	@measure+>message	tool	-	-
+ja:46	plan	@audiomix+makeTable	tool	-	-
+pt:33	plan	@instruments+>whatsapp	tool	-	-
+hi:50	plan	describe	built describe {}	-	-
+ja:47	ask	artFilter+rewrite	built artFilter+readText+rewrite {style=sketch,style=formal}	artFilter+summarize+rewrite	built artFilter+readText+summarize+rewrite {style=sketch,sentences=3,style=formal}
+de:32	plan	readCode+scamCheck	built readCode+scamCheck {}	-	-
+it:28	plan	@ringtone	tool	-	-
+ja:48	plan	@cleanup+>whatsapp	tool	-	-
+zh:30	plan	readAloud+>message	built readText+readAloud+>message {}	-	-
+hi:51	plan	@untangle	tool	-	-
+es:28	plan	cutout	built cutout {}	-	-
+es:29	ask	shrinkImage	built shrinkImage {mb=0.1}	pdfShrink	built pdfShrink {mb=0.1}
+es:30	plan	@videofx+videoAudio	tool	-	-
+de:33	plan	pdfPages	built pdfPages {pages=}	-	-
+ja:49	plan	emojiMosaic	built emojiMosaic {}	-	-
+zh:31	plan	videoRotate	built videoRotate {turn=right}	-	-
+hi:52	plan	describe	built describe {}	-	-
+pt:34	ask	@sorted+pullReceipt	tool	@sorted	tool
+ja:50	ask	videoRotate+videoLoop	built videoRotate+videoLoop {turn=right,style=boomerang}	videoShrink+videoRotate+videoLoop	built videoShrink+videoRotate+videoLoop {mb=25,turn=right,style=boomerang}
+ja:51	plan	>whatsapp	NOT BUILT	-	-
+ja:52	ask	videoRotate+>whatsapp	built videoRotate+>whatsapp {turn=right}	videoRotate+videoLoop+>whatsapp	built videoRotate+videoLoop+>whatsapp {turn=right,style=boomerang}
+pt:35	plan	hideSensitive+businessCard	built hideSensitive+readText+businessCard {what=faces}	-	-
+hi:53	plan	pdfText+readAloud	built pdfText+readAloud {}	-	-
+hi:54	ask	hideSensitive+calendarEvent	built hideSensitive+readText+calendarEvent {what=faces}	calendarEvent	built readText+calendarEvent {}
+hi:55	plan	@untangle	tool	-	-
+es:31	plan	pdfShrink+readAloud	built pdfShrink+pdfText+readAloud {mb=1.5}	-	-
+pt:36	ask	@animate+@reclaim+>whatsapp	tool	@animate+>whatsapp	tool
+ja:53	plan	none	tool	-	-
+fr:25	plan	videoTrim	built videoTrim {side=first,secs=120}	-	-
+es:32	plan	stripLocation+none	NOT BUILT	-	-
+de:34	plan	@pdfpages+translate	tool	-	-
+es:33	plan	videoAudio+chatLink+scamCheck	built videoAudio+speechText+chatLink+scamCheck {}	-	-
+pt:37	plan	videoShrink+videoSpeed+none	NOT BUILT	-	-
+ja:54	plan	summarize+rewrite+calendarEvent	built summarize+rewrite+calendarEvent {sentences=3,style=formal}	-	-
+de:35	plan	@stitch+describe	tool	-	-
+ja:55	plan	makeQr	built pageText+makeQr {}	-	-
+hi:56	plan	returnBy+speechText+translate	NOT BUILT	-	-
+it:29	ask	@myphone	tool	@myphone+@thinking	tool
+de:36	plan	@pdfpages+none	tool	-	-
+zh:32	plan	meme+artFilter	built meme+artFilter {top=,bottom=,style=sketch}	-	-
+pt:38	plan	hideSensitive	built hideSensitive {what=faces}	-	-
+fr:26	plan	@untangle+actionItems+none	tool	-	-
+ja:56	plan	@cleanup	tool	-	-
+ja:57	plan	videoStill	built videoStill {}	-	-
+pt:39	ask	calendarEvent	built speechText+calendarEvent {}	@ringtone+calendarEvent	tool
+hi:57	ask	readText+pdfText	NOT BUILT	readText	built readText {}
+ja:58	plan	convertImage+businessCard	built convertImage+readText+businessCard {format=JPG}	-	-
+fr:27	plan	@pdfpages+scamCheck	tool	-	-
+it:30	plan	videoAudio	built videoAudio {}	-	-
+fr:28	plan	videoLoop	built videoLoop {style=boomerang}	-	-
+zh:33	plan	readAloud	built pdfText+readAloud {}	-	-
+es:34	ask	shrinkImage	built shrinkImage {mb=1}	pdfShrink	built pdfShrink {mb=1}
+de:37	ask	pdfLock+@docs+@pdfsign	tool	pdfLock+@pdfsign	tool
+ja:59	ask	pdfLock+@pdfconvert	tool	@pdfprotect	tool
+es:35	plan	@pdfprotect+readAloud	tool	-	-
+it:31	plan	@ringtone	tool	-	-
+zh:34	plan	videoSpeed+translate	built videoSpeed+videoAudio+speechText+translate {speed=slow,to=en}	-	-
+ja:60	plan	convertImage	built convertImage {format=JPG}	-	-
+ja:61	ask	pdfLock+>whatsapp	built pdfLock+>whatsapp {password=}	pdfLock+@pdfprotect+>whatsapp	tool
+fr:29	plan	emojiFaces	built emojiFaces {emoji=😀}	-	-
+zh:35	ask	readAloud	built readText+readAloud {}	readAloud+@meetingnotes	tool
+pt:40	plan	pdfText	built pdfText {}	-	-
+ja:62	plan	videoRotate	built videoRotate {turn=right}	-	-
+zh:36	plan	videoShrink	built videoShrink {mb=0.2}	-	-
+de:38	ask	@wallet	tool	@invoice	tool
+zh:37	plan	shrinkImage	built shrinkImage {mb=10}	-	-
+hi:58	plan	describe+translate	built describe+translate {to=en}	-	-
+fr:30	plan	speechText	built speechText {}	-	-
+ja:63	ask	makeQr+summarize	built pageText+makeQr+readText+summarize {sentences=3}	makeQr+describe+summarize	built pageText+makeQr+describe+summarize {sentences=3}
+zh:38	ask	videoTrim+pdfPages+>message	NOT BUILT	videoTrim+>message	built videoTrim+>message {side=first,secs=30}
+hi:59	plan	artFilter	built artFilter {style=sketch}	-	-
+hi:60	plan	videoShrink	built videoShrink {mb=1}	-	-
+de:39	ask	rewrite+readAloud+makeTable	built rewrite+readAloud+speechText+makeTable {style=formal}	pageText+makeTable	built pageText+makeTable {}
+de:40	plan	videoSpeed+videoRotate+postTo	built videoSpeed+videoRotate+postTo {speed=slow,turn=right,platform=whatsapp}	-	-
+pt:41	plan	hideSensitive+none	NOT BUILT	-	-
+zh:39	plan	translate+summarize	built translate+summarize {to=en,sentences=3}	-	-
+hi:61	ask	@planner+calendarEvent	tool	calendarEvent	built readText+calendarEvent {}
+zh:40	plan	videoRotate	built videoRotate {turn=right}	-	-
+pt:42	ask	videoVertical+@videofx+none	tool	videoVertical+none	NOT BUILT
+de:41	ask	contactQr+none	NOT BUILT	readText+makeQr	built readText+makeQr {}
+hi:62	ask	pdfText+translate	built pdfText+translate {to=en}	pdfText+pullDetails+translate	built pdfText+pullDetails+translate {to=en}
+fr:31	plan	@pdfannotate	tool	-	-
+it:32	plan	videoMute+videoStill	built videoMute+videoStill {}	-	-
+pt:43	plan	none	tool	-	-
+ja:64	ask	@procam	tool	@measure	tool
+es:36	plan	@videofx	tool	-	-
+hi:63	ask	readAloud+returnBy+speechText	NOT BUILT	readAloud+speechText	built readAloud+speechText {}
+fr:32	plan	videoShrink	built videoShrink {mb=25}	-	-
+hi:64	plan	artFilter+businessCard	built artFilter+readText+businessCard {style=sketch}	-	-
+ja:65	plan	convertImage+emojiMosaic	built convertImage+emojiMosaic {format=JPG}	-	-
+fr:33	ask	videoLoop	built videoLoop {style=boomerang}	@videofx+videoLoop	tool
+de:42	plan	@pdfprotect	tool	-	-
+zh:41	plan	shrinkImage	built shrinkImage {mb=2}	-	-
+de:43	plan	summarize	built summarize {sentences=3}	-	-
+zh:42	plan	videoShrink+videoRotate	built videoShrink+videoRotate {mb=1,turn=right}	-	-
+es:37	plan	rewrite+chatLink	built rewrite+chatLink {style=formal}	-	-
+hi:65	plan	@trailer+videoShrink	tool	-	-
+de:44	plan	postTo	built postTo {platform=facebook}	-	-
+ja:66	plan	videoSpeed+videoStill+makeQr	built videoSpeed+videoStill+readText+makeQr {speed=slow}	-	-
+zh:43	plan	identify	built identify {}	-	-
+hi:66	plan	videoShrink+@trailer	tool	-	-
+de:45	plan	scamCheck+makeTable+>whatsapp	built scamCheck+makeTable+>whatsapp {}	-	-
+pt:44	plan	pdfPages+pdfText+>whatsapp	built pdfPages+pdfText+>whatsapp {pages=}	-	-
+ja:67	plan	convertImage	built convertImage {format=JPG}	-	-
+it:33	plan	convertImage+emojiMosaic	built convertImage+emojiMosaic {format=JPG}	-	-
+hi:67	plan	artFilter	built artFilter {style=sketch}	-	-
+ja:68	plan	@fixit	tool	-	-
+ja:69	plan	artFilter	built artFilter {style=sketch}	-	-
+it:34	plan	pdfLock+@pdfpages+scamCheck	tool	-	-
+zh:44	ask	summarize+@textstudio+translate	tool	summarize+translate	built summarize+translate {sentences=3,to=en}
+fr:34	plan	emojiFaces	built emojiFaces {emoji=😀}	-	-
+ja:70	plan	@animate+videoGif	tool	-	-
+pt:45	plan	pdfPages	built pdfPages {pages=5, 6}	-	-
+pt:46	ask	>whatsapp	NOT BUILT	@cleanup+>whatsapp	tool
+de:46	ask	readCode	built readCode {}	enhance+readCode	built enhance+readCode {}
+hi:68	plan	speechText+returnBy+translate+readAloud	NOT BUILT	-	-
+hi:69	plan	describe	built describe {}	-	-
+it:35	plan	@animate+videoRotate	tool	-	-
+it:36	plan	emojiMosaic	built emojiMosaic {}	-	-
+es:38	plan	convertImage+stripLocation	built convertImage+stripLocation {format=JPG}	-	-
+pt:47	plan	videoSpeed+@trailer+none	tool	-	-
+es:39	plan	pdfShrink	built pdfShrink {mb=0.05}	-	-
+it:37	plan	pageText+pullDetails+cleanText	built pageText+pageText+pullDetails+cleanText {}	-	-
+hi:70	plan	cutout+sticker	built cutout+sticker {}	-	-
+zh:45	plan	@meetingnotes	tool	-	-
+ja:71	plan	makeQr	built pageText+makeQr {}	-	-
+es:40	ask	@sorted	tool	pullReceipt	built pullReceipt {}
+it:38	ask	actionItems	built actionItems {}	actionItems+@texttools	tool
+de:47	plan	@collage	tool	-	-
+hi:71	plan	artFilter+calendarEvent	built artFilter+readText+calendarEvent {style=sketch}	-	-
+hi:72	plan	@trailer+videoShrink	tool	-	-
+ja:72	plan	cutout+none+businessCard	NOT BUILT	-	-
+hi:73	plan	businessCard	built readText+businessCard {}	-	-
+it:39	plan	shrinkImage	built shrinkImage {mb=2}	-	-
+ja:73	plan	emojiMosaic+artFilter+convertImage+describe	built emojiMosaic+artFilter+convertImage+describe {style=sketch,format=JPG}	-	-
+hi:74	plan	artFilter	built artFilter {style=sketch}	-	-
+pt:48	plan	translate+textPdf+pdfShrink	built readText+translate+textPdf+pdfShrink {to=en,mb=8}	-	-
+ja:74	ask	videoStill+cutout	built videoStill+cutout {}	videoStill	built videoStill {}
+de:48	plan	scamCheck+none	NOT BUILT	-	-
+pt:49	ask	readText	built readText {}	pdfText	built pdfText {}
+ja:75	plan	convertImage	built convertImage {format=JPG}	-	-
+it:40	plan	actionItems+scamCheck	built actionItems+scamCheck {}	-	-
+pt:50	plan	@reclaim	tool	-	-
+de:49	plan	@pdfpages+@pdfprotect+@pdfsign+>whatsapp	tool	-	-
+hi:75	plan	@trailer+videoShrink	tool	-	-
+zh:46	plan	translate	built translate {to=en}	-	-
+fr:35	plan	@menu	tool	-	-
+pt:51	plan	passportPhoto+readText	built passportPhoto+readText {country=us}	-	-
+hi:76	plan	@trailer+videoShrink	tool	-	-
+fr:36	plan	hideSensitive+>message	built hideSensitive+>message {what=faces}	-	-
+fr:37	plan	convertImage+shrinkImage	built convertImage+shrinkImage {format=PNG,mb=2}	-	-
+it:41	plan	emojiMosaic+pullDetails+cleanText	built emojiMosaic+readText+pullDetails+cleanText {}	-	-
+de:50	ask	readCode	built readCode {}	describe+readCode	NOT BUILT
+zh:47	plan	pdfLock	built pdfLock {password=}	-	-
+pt:52	plan	readText+translate	built readText+translate {to=ar}	-	-
+fr:38	plan	speechText+translate+none	NOT BUILT	-	-
+hi:77	plan	hideSensitive	built hideSensitive {what=faces}	-	-
+es:41	plan	@videofx+videoCelebrate	tool	-	-
+ja:76	plan	businessCard	built readText+businessCard {}	-	-
+ja:77	plan	videoStill+>whatsapp	built videoStill+>whatsapp {}	-	-
+ja:78	plan	@audiomix+@ringtone	tool	-	-
+fr:39	plan	@videofx+>message	tool	-	-
+pt:53	plan	translate	built readText+translate {to=en}	-	-
+ja:79	plan	videoSpeed	built videoSpeed {speed=slow}	-	-
+ja:80	plan	artFilter+describe+convertImage+none+readAloud	NOT BUILT	-	-
+zh:48	plan	@animate+videoShrink	tool	-	-
+hi:78	ask	pdfText+readAloud	built pdfText+readAloud {}	pdfText+pullDetails+readAloud	built pdfText+pullDetails+readAloud {}
+hi:79	plan	artFilter	built artFilter {style=sketch}	-	-
+ja:81	ask	@procam	tool	@measure	tool
+ja:82	plan	makeQr+rewrite	built pageText+makeQr+readText+rewrite {style=formal}	-	-
+ja:83	plan	videoStill	built videoStill {}	-	-
+ja:84	plan	@scenes	tool	-	-
+de:51	ask	readText	built readText {}	cleanText	built cleanText {}
+fr:40	plan	videoShrink+videoLoop	built videoShrink+videoLoop {mb=0.1,style=boomerang}	-	-
+hi:80	plan	videoShrink+@trailer	tool	-	-
+hi:81	plan	pdfText+translate	built pdfText+translate {to=en}	-	-
+pt:54	ask	@cleanup	tool	cleanLinks	built cleanLinks {}
+de:52	ask	@untangle+actionItems+>whatsapp	tool	actionItems+>whatsapp	built readText+actionItems+>whatsapp {}
+ja:85	ask	artFilter+voiceChange	NOT BUILT	artFilter	built artFilter {style=sketch}
+ja:86	ask	@trailer	tool	videoRotate	built videoRotate {turn=right}
+es:42	plan	@zipmaker	tool	-	-
+de:53	ask	@pdfprotect+pdfPages	tool	@pdfprotect+@pdfpages+pdfPages	tool
+hi:82	plan	hideSensitive	built hideSensitive {what=faces}	-	-
+es:43	ask	pullReceipt	built pullReceipt {}	@sorted+pullReceipt	tool
+fr:41	plan	watermark+photoPdf+actionItems	built watermark+photoPdf+pdfText+actionItems {text=,date=no}	-	-
+zh:49	ask	videoSpeed+videoAudio+@video+voiceChange	tool	videoSpeed	built videoSpeed {speed=slow}
+ja:87	ask	videoMute+>whatsapp	built videoMute+>whatsapp {}	videoMute+@terms+>whatsapp	tool
+pt:55	plan	@instruments	tool	-	-
+hi:83	plan	returnBy+speechText	NOT BUILT	-	-
+fr:42	ask	>message	NOT BUILT	@thinking+>message	tool
+it:42	plan	convertImage	built convertImage {format=PNG}	-	-
+it:43	plan	@ringtone	tool	-	-
+ja:88	plan	calendarEvent	built readText+calendarEvent {}	-	-
+ja:89	ask	@cleanup	tool	shrinkImage	built shrinkImage {mb=2}
+hi:84	plan	@untangle	tool	-	-
+hi:85	plan	@untangle	tool	-	-
+it:44	plan	@audioedit+@ringtone	tool	-	-
+it:45	plan	@collage+convertImage	tool	-	-
+it:46	plan	videoRotate+videoMute	built videoRotate+videoMute {turn=right}	-	-
+it:47	plan	@animate+videoCaptions	tool	-	-
+pt:56	plan	videoRotate+videoMute	built videoRotate+videoMute {turn=right}	-	-
+ja:90	plan	emojiMosaic+>whatsapp	built emojiMosaic+>whatsapp {}	-	-
+es:44	plan	@pdfprotect+pdfText	tool	-	-
+ja:91	plan	none	tool	-	-
+hi:86	plan	videoShrink+@trailer	tool	-	-
+de:54	plan	@gifmaker	tool	-	-
+ja:92	plan	@ringtone	tool	-	-
+es:45	ask	@instruments	tool	@fixit	tool
+ja:93	plan	artFilter+none	NOT BUILT	-	-
+zh:50	ask	readAloud+>message+summarize	built readAloud+speechText+summarize+>message {sentences=3}	readAloud+summarize	built readAloud+speechText+summarize {sentences=3}
+pt:57	plan	translate	built translate {to=pl}	-	-
+pt:58	ask	@reclaim	tool	videoShrink	built videoShrink {mb=25}
+ja:94	plan	businessCard	built readText+businessCard {}	-	-
+ja:95	ask	pdfLock+summarize+rewrite	built pdfLock+pdfText+summarize+rewrite {password=,sentences=3,style=formal}	pdfLock+rewrite	built pdfLock+pdfText+rewrite {password=,style=formal}
+ja:96	plan	convertImage	built convertImage {format=JPG}	-	-
+pt:59	plan	rewrite+translate+>whatsapp	built rewrite+translate+>whatsapp {style=formal,to=es}	-	-
+zh:51	plan	@video	tool	-	-
+zh:52	plan	photoPdf	built photoPdf {}	-	-
+ja:97	ask	wifiQr	built videoAudio+speechText+wifiQr {}	sticker	built sticker {}
+hi:87	ask	pdfText+readAloud+returnBy	built pdfText+readAloud+speechText+returnBy {days=30}	pdfText	built pdfText {}
+hi:88	plan	pdfText+calendarEvent	built pdfText+calendarEvent {}	-	-
+ja:98	ask	cutout+calendarEvent	built cutout+readText+calendarEvent {}	cutout+enhance+calendarEvent	built cutout+enhance+readText+calendarEvent {}
+ja:99	plan	readAloud+@audiomix	tool	-	-
+pt:60	ask	textPdf+pdfShrink+watermark	NOT BUILT	textPdf+pdfShrink	built pdfText+textPdf+pdfShrink {mb=0.1}
+hi:89	ask	hideSensitive	built hideSensitive {what=faces}	@scancsv	tool
+pt:61	plan	videoRotate	built videoRotate {turn=right}	-	-
+pt:62	plan	@planner	tool	-	-
+ja:100	plan	calendarEvent	built readText+calendarEvent {}	-	-
+ja:101	ask	@procam	tool	@measure	tool
+ja:102	ask	@measure	tool	@procam	tool
+de:55	ask	pdfPages	built pdfPages {pages=}	@pdfpages+pdfPages	tool
+es:46	plan	videoAudio	built videoAudio {}	-	-
+es:47	plan	rewrite	built rewrite {style=formal}	-	-
+it:48	plan	videoAudio	built videoAudio {}	-	-
+ja:103	ask	videoMute+videoStill	built videoMute+videoStill {}	videoMute+videoStill+cutout	built videoMute+videoStill+cutout {}
+hi:90	plan	translate	built readText+translate {to=en}	-	-
+hi:91	plan	businessCard	built readText+businessCard {}	-	-
+hi:92	plan	returnBy+speechText+calendarEvent	NOT BUILT	-	-
+de:56	plan	@pdfpages+readAloud	tool	-	-
+hi:93	plan	artFilter	built artFilter {style=sketch}	-	-
+de:57	plan	@audioconvert	tool	-	-
+fr:43	plan	@measure	tool	-	-
+pt:63	plan	readText+calendarEvent+>whatsapp	built readText+calendarEvent+>whatsapp {}	-	-
+pt:64	plan	hideSensitive+rewrite+calendarEvent	built hideSensitive+readText+rewrite+calendarEvent {what=faces,style=formal}	-	-
+zh:53	plan	videoShrink+>message	built videoShrink+>message {mb=5}	-	-
+hi:94	plan	artFilter+calendarEvent	built artFilter+readText+calendarEvent {style=sketch}	-	-
+hi:95	plan	@memory	tool	-	-
+es:48	plan	videoShrink	built videoShrink {mb=1}	-	-
+de:58	plan	pdfPages+pdfLock+>whatsapp	built pdfPages+pdfLock+>whatsapp {pages=,password=}	-	-
+ja:104	plan	makeTable	built makeTable {}	-	-
+zh:54	plan	artFilter+>message	built artFilter+>message {style=sketch}	-	-
+fr:44	ask	videoAudio+@videofx+speechText	tool	videoAudio+speechText	built videoAudio+speechText {}
+hi:96	plan	hideSensitive	built hideSensitive {what=faces}	-	-
+it:49	plan	@untangle	tool	-	-
+pt:65	ask	cleanLinks	built cleanLinks {}	@cleanup	tool
+hi:97	ask	artFilter+stripLocation	built artFilter+stripLocation {style=sketch}	artFilter+hideSensitive+stripLocation	built artFilter+hideSensitive+stripLocation {style=sketch,what=faces}
+es:49	plan	@pdfprotect	tool	-	-
+hi:98	ask	hideSensitive	built hideSensitive {what=faces}	readText	built readText {}
+ja:105	ask	videoRotate	built videoRotate {turn=right}	videoRotate+videoLoop	built videoRotate+videoLoop {turn=right,style=boomerang}
+de:59	plan	@stitch	tool	-	-
+zh:55	plan	none	tool	-	-
+hi:99	plan	@memory	tool	-	-
+es:50	plan	convertImage+shrinkImage	built convertImage+shrinkImage {format=JPG,mb=5}	-	-
+es:51	plan	shrinkImage	built shrinkImage {mb=15}	-	-
+de:60	ask	@stitch+makeQr	tool	@stitch+describe+makeQr	tool
+es:52	plan	speechText+scamCheck	built speechText+scamCheck {}	-	-
+zh:56	plan	@pdfsign	tool	-	-
+hi:100	plan	@sorted	tool	-	-
+hi:101	plan	stripLocation+businessCard	built stripLocation+readText+businessCard {}	-	-
+ja:106	plan	@media	tool	-	-
+de:61	plan	videoLoop	built videoLoop {style=boomerang}	-	-
+it:50	plan	@docs+pdfShrink	tool	-	-
+pt:66	ask	readText	built readText {}	readText+@texttools	tool
+zh:57	plan	translate+summarize	built translate+summarize {to=en,sentences=3}	-	-
+fr:45	plan	cutout+>message	built cutout+>message {}	-	-
+hi:102	ask	artFilter	built artFilter {style=sketch}	artFilter+hideSensitive	built artFilter+hideSensitive {style=sketch,what=faces}
+zh:58	ask	videoShrink	built videoShrink {mb=0.3}	none	tool
+ja:107	ask	pdfLock+@pdfconvert+emojiMosaic+>whatsapp	tool	@pdfprotect+pdfLock+@pdfconvert+emojiMosaic+>whatsapp	tool
+ja:108	plan	photoPdf+readAloud	built photoPdf+pdfText+readAloud {}	-	-
+it:51	plan	@animate+videoMute	tool	-	-
+ja:109	plan	translate	built speechText+translate {to=en}	-	-
+de:62	plan	expenseRow	built readText+expenseRow {}	-	-
+ja:110	ask	@cleanup	tool	@storage	tool
+de:63	ask	videoSpeed+>whatsapp	built videoSpeed+>whatsapp {speed=slow}	>whatsapp	NOT BUILT
+fr:46	plan	videoTrim+>message	built videoTrim+>message {side=first,secs=3}	-	-
+de:64	plan	postTo	built postTo {platform=facebook}	-	-
+hi:103	plan	@memory	tool	-	-
+es:53	plan	@subfinder	tool	-	-
+pt:67	plan	passportPhoto	built passportPhoto {country=us}	-	-
+pt:68	plan	textPdf+>whatsapp	built textPdf+>whatsapp {}	-	-
+es:54	plan	videoAudio+@audioedit	tool	-	-
+de:65	plan	makeTable	built makeTable {}	-	-
+hi:104	plan	returnBy+speechText	NOT BUILT	-	-
+pt:69	plan	passportPhoto+translate	built passportPhoto+readText+translate {country=us,to=it}	-	-
+zh:59	plan	videoShrink	built videoShrink {mb=0.05}	-	-
+zh:60	plan	videoTrim	built videoTrim {side=first,secs=30}	-	-
+zh:61	plan	shrinkImage+artFilter	built shrinkImage+artFilter {mb=1.5,style=sketch}	-	-
+de:66	plan	textPdf+summarize	built textPdf+pdfText+summarize {sentences=3}	-	-
+it:52	plan	voiceChange	built voiceChange {voice=chipmunk}	-	-
+fr:47	ask	convertImage+actionItems	built convertImage+readText+actionItems {format=JPG}	convertImage+pullReceipt+actionItems	built convertImage+readText+pullReceipt+actionItems {format=JPG}
+pt:70	plan	pdfShrink	built pdfShrink {mb=0.1}	-	-
+pt:71	plan	passportPhoto+shrinkImage+calendarEvent	built passportPhoto+shrinkImage+readText+calendarEvent {country=us,mb=2}	-	-
+it:53	plan	pdfLock+pullDetails	built pdfLock+pdfText+pullDetails {password=}	-	-
+es:55	plan	pullReceipt+rewrite	built readText+pullReceipt+rewrite {style=formal}	-	-
+es:56	plan	pdfShrink+@pdfprotect	tool	-	-
+es:57	plan	chatLink+rewrite	built chatLink+rewrite {style=formal}	-	-
+fr:48	plan	artFilter+translate	built artFilter+readText+translate {style=sketch,to=hi}	-	-
+it:54	plan	emojiMosaic+convertImage	built emojiMosaic+convertImage {format=JPG}	-	-
+hi:105	plan	hideSensitive+businessCard	built hideSensitive+readText+businessCard {what=faces}	-	-
+zh:62	ask	actionItems+readAloud+>message	built speechText+actionItems+readAloud+>message {}	speechText	built speechText {}
+es:58	plan	rewrite+chatLink	built rewrite+chatLink {style=formal}	-	-
+hi:106	plan	readAloud	built readAloud {}	-	-
+de:67	ask	@pdfprotect+rewrite	tool	@pdfprotect+enhance+rewrite	tool
+de:68	plan	>whatsapp	NOT BUILT	-	-
+fr:49	ask	speechText+videoLoop	NOT BUILT	@pdfannotate+pdfText+videoLoop	tool
+fr:50	plan	photoPdf	built photoPdf {}	-	-
+de:69	plan	convertImage+makeTable	built convertImage+readText+makeTable {format=JPG}	-	-
+es:59	plan	@stitch	tool	-	-
+it:55	plan	@animate	tool	-	-
+it:56	plan	@zipmaker	tool	-	-
+fr:51	plan	shrinkImage+hideSensitive+scamCheck	built shrinkImage+hideSensitive+readText+scamCheck {mb=2,what=faces}	-	-
+pt:72	plan	videoRotate+videoSpeed	built videoRotate+videoSpeed {turn=right,speed=slow}	-	-
+es:60	plan	@untangle	tool	-	-
+fr:52	plan	@untangle+actionItems+none	tool	-	-
+fr:53	plan	scamCheck+actionItems+@untangle	tool	-	-
+fr:54	plan	watermark+actionItems	built watermark+readText+actionItems {text=,date=no}	-	-
+hi:107	plan	videoShrink	built videoShrink {mb=2}	-	-
+it:57	plan	videoRotate	built videoRotate {turn=right}	-	-
+hi:108	ask	hideSensitive	built hideSensitive {what=faces}	describe	built describe {}
+es:61	plan	@instruments	tool	-	-
+hi:109	plan	pdfText+calendarEvent	built pdfText+calendarEvent {}	-	-
+es:62	ask	cutout+readAloud	built cutout+readText+readAloud {}	cutout+readAloud+scamCheck	built cutout+readText+readAloud+speechText+scamCheck {}
+de:70	plan	@gifmaker	tool	-	-
+fr:55	plan	@menu	tool	-	-
+it:58	plan	enhance+hideSensitive+pullDetails	built enhance+hideSensitive+readText+pullDetails {what=faces}	-	-
+it:59	plan	convertImage+shrinkImage	built convertImage+shrinkImage {format=JPG,mb=2}	-	-
+fr:56	plan	scamCheck+none+actionItems	NOT BUILT	-	-
+zh:63	ask	@video+videoMute	tool	@video+videoMute+videoSpeed	tool
+pt:73	ask	@funny	tool	videoShrink	built videoShrink {mb=25}
+zh:64	plan	videoSpeed+>message	built videoSpeed+>message {speed=slow}	-	-
+pt:74	plan	passportPhoto+readText	built passportPhoto+readText {country=us}	-	-
+zh:65	plan	@media	tool	-	-
+zh:66	plan	translate	built translate {to=en}	-	-
+fr:57	plan	speechText+>message	built speechText+>message {}	-	-
+hi:110	plan	returnBy+speechText+calendarEvent	NOT BUILT	-	-
+it:60	ask	videoAudio	built videoAudio {}	videoAudio+@audioedit	tool
+es:63	plan	@subfinder	tool	-	-
+it:61	plan	videoStill+convertImage+shrinkImage	built videoStill+convertImage+shrinkImage {format=JPG,mb=2}	-	-
+es:64	plan	pullReceipt	built pullReceipt {}	-	-
+pt:75	ask	videoCelebrate+none	NOT BUILT	videoCelebrate+videoVertical+none	NOT BUILT
+it:62	plan	@ringtone	tool	-	-
+zh:67	plan	videoRotate+@video	tool	-	-
+fr:58	plan	@measure	tool	-	-
+fr:59	plan	emojiFaces+photoPdf	built emojiFaces+photoPdf {emoji=😀}	-	-
+de:71	ask	textPdf+@pdfprotect+none	tool	photoPdf+textPdf+@pdfprotect+none	tool
+zh:68	plan	videoShrink	built videoShrink {mb=0.3}	-	-
+it:63	plan	videoMute+@trailer	tool	-	-
+zh:69	ask	videoLoop	built videoLoop {style=boomerang}	videoLoop+videoVertical	NOT BUILT
+pt:76	plan	@instruments	tool	-	-
+es:65	ask	pdfShrink	built pdfShrink {mb=0.5}	shrinkImage	built shrinkImage {mb=0.5}
+zh:70	ask	videoSpeed+@meetingnotes+speechText+translate	tool	videoSpeed+@meetingnotes+speechText+@media+translate	tool
+pt:77	ask	@cleanup	tool	@findphone	tool
+pt:78	plan	videoVertical	built videoVertical {}	-	-
+fr:60	plan	shrinkImage+stripLocation	built shrinkImage+stripLocation {mb=2}	-	-
+fr:61	plan	convertImage+photoPdf+actionItems+>message	built convertImage+photoPdf+pdfText+actionItems+>message {format=JPG}	-	-
+it:64	plan	videoCaptions	built videoCaptions {}	-	-
+fr:62	ask	pullReceipt+translate+scamCheck+>message	built pullReceipt+translate+scamCheck+>message {to=pt}	readText+pullReceipt+>message	built readText+pullReceipt+>message {}
+es:66	ask	pullReceipt	built pullReceipt {}	@sorted+pullReceipt	tool
+zh:71	plan	videoSpeed	built videoSpeed {speed=slow}	-	-
+fr:63	ask	photoPdf+pdfShrink+translate	built photoPdf+pdfShrink+pdfText+translate {mb=5,to=nl}	pdfPages	built pdfPages {pages=1}
+es:67	plan	chatLink	built chatLink {}	-	-
+de:72	plan	convertImage+summarize	built convertImage+readText+summarize {format=PNG,sentences=3}	-	-
+es:68	plan	@instruments	tool	-	-
+pt:79	plan	speechText+textPdf+>whatsapp	built speechText+textPdf+>whatsapp {}	-	-
+de:73	plan	@audioconvert+>whatsapp	tool	-	-
+zh:72	plan	identify+>message	built identify+>message {}	-	-
+fr:64	plan	pullReceipt+actionItems	built pullReceipt+actionItems {}	-	-
+it:65	plan	videoAudio	built videoAudio {}	-	-
+fr:65	plan	videoTrim+videoVertical	built videoTrim+videoVertical {side=first,secs=30}	-	-
+es:69	plan	@subfinder	tool	-	-
+pt:80	plan	resizePhoto	built resizePhoto {size=413x1000}	-	-
+pt:81	plan	@parksign	tool	-	-
+de:74	ask	pdfPages+pdfLock+none	NOT BUILT	pdfLock+none	NOT BUILT
+fr:66	plan	translate	built translate {to=en}	-	-
+zh:73	plan	meme+artFilter	built meme+artFilter {top=,bottom=,style=sketch}	-	-
+it:66	plan	pageText	built pageText+pageText {}	-	-
+de:75	plan	videoSpeed	built videoSpeed {speed=slow}	-	-
+es:70	plan	@videofx	tool	-	-
+zh:74	plan	readAloud	built readAloud {}	-	-
+pt:82	plan	pdfText+calendarEvent	built pdfText+calendarEvent {}	-	-
+pt:83	plan	videoShrink	built videoShrink {mb=25}	-	-
+fr:67	plan	hideSensitive+watermark	built hideSensitive+watermark {what=faces,text=,date=no}	-	-
+pt:84	plan	speechText+textPdf+>whatsapp	built speechText+textPdf+>whatsapp {}	-	-
+fr:68	plan	@pdfpages	tool	-	-
+es:71	plan	videoAudio	built videoAudio {}	-	-
+fr:69	plan	videoShrink	built videoShrink {mb=25}	-	-
+pt:85	plan	translate+readAloud+rewrite+>whatsapp	built translate+readAloud+speechText+rewrite+>whatsapp {to=de,style=formal}	-	-
+it:67	ask	returnBy	built readText+returnBy {days=30}	@parksign+returnBy	tool
+de:76	plan	summarize	built summarize {sentences=3}	-	-
+de:77	plan	@pdfprotect	tool	-	-
+it:68	plan	videoMute	built videoMute {}	-	-
+de:78	ask	describe+summarize+translate	built describe+summarize+translate {sentences=3,to=hi}	summarize+translate	built readText+summarize+translate {sentences=3,to=hi}
+es:72	ask	@subfinder	tool	@sorted	tool
+fr:70	plan	scamCheck+>message	built scamCheck+>message {}	-	-
+it:69	plan	emojiMosaic+makeQr+shrinkImage	built emojiMosaic+readText+makeQr+shrinkImage {mb=2}	-	-
+fr:71	plan	hideSensitive+translate+scamCheck	built hideSensitive+readText+translate+scamCheck {what=faces,to=en}	-	-
+it:70	plan	pdfLock+@pdfpages	tool	-	-
+fr:72	plan	photoPdf	built photoPdf {}	-	-
+it:71	plan	scamCheck	built scamCheck {}	-	-
+pt:86	plan	@planner	tool	-	-
+pt:87	plan	readAloud	built readAloud {}	-	-
+zh:75	plan	translate	built translate {to=en}	-	-
+de:79	plan	@pdfsign+@pdfpages+>whatsapp	tool	-	-
+es:73	plan	@instruments	tool	-	-
+fr:73	ask	none+@meetingnotes	tool	@meetingnotes	tool
+it:72	plan	pdfLock+scamCheck+pullDetails	built pdfLock+pdfText+scamCheck+pullDetails {password=}	-	-
+de:80	plan	contactQr	built contactQr {}	-	-
+it:73	plan	pageText	built pageText+pageText {}	-	-
+zh:76	plan	identify	built identify {}	-	-
+fr:74	plan	photoPdf	built photoPdf {}	-	-
+fr:75	plan	watermark	built watermark {text=,date=no}	-	-
+de:81	plan	videoSpeed+videoRotate+voiceChange	built videoSpeed+videoRotate+videoAudio+voiceChange {speed=slow,turn=right,voice=chipmunk}	-	-
+zh:77	plan	summarize	built summarize {sentences=3}	-	-
+fr:76	plan	watermark+shrinkImage+>message	built watermark+shrinkImage+>message {text=,date=no,mb=2}	-	-
+it:74	plan	voiceChange+@ringtone	tool	-	-
+fr:77	plan	actionItems+@untangle	tool	-	-
+fr:78	plan	stripLocation+artFilter	built stripLocation+artFilter {style=sketch}	-	-
+fr:79	plan	artFilter	built artFilter {style=sketch}	-	-
+de:82	ask	readAloud+makeQr	built readAloud+speechText+makeQr {}	readAloud	built readAloud {}
+fr:80	plan	cutout+actionItems	built cutout+readText+actionItems {}	-	-
+it:75	plan	videoStill+@media	tool	-	-
+es:74	plan	speechText	built speechText {}	-	-
+it:76	plan	@untangle	tool	-	-
+de:83	plan	postTo+none	NOT BUILT	-	-
+de:84	plan	videoRotate	built videoRotate {turn=right}	-	-
+pt:88	ask	shrinkImage+videoSpeed	NOT BUILT	videoSpeed	built videoSpeed {speed=slow}
+fr:81	ask	@videofx+videoVertical+videoShrink	tool	videoVertical+videoShrink	built videoVertical+videoShrink {mb=8}
+zh:78	ask	photoPdf+translate	built photoPdf+pdfText+translate {to=en}	photoPdf+@docs+translate	tool
+de:85	ask	@stitch+readCode	tool	readText+summarize	built readText+summarize {sentences=3}
+de:86	plan	@pdfpages+@pdfsign	tool	-	-
+it:77	plan	@untangle	tool	-	-
+fr:82	plan	translate	built translate {to=ru}	-	-
+zh:79	plan	shrinkImage	built shrinkImage {mb=5}	-	-
+it:78	ask	@parked	tool	@parksign	tool
+pt:89	ask	videoTrim	built videoTrim {side=first,secs=30}	videoTrim+videoMute	built videoTrim+videoMute {side=first,secs=30}
+pt:90	plan	@parksign	tool	-	-
+es:75	plan	@subfinder	tool	-	-
+de:87	ask	summarize+translate+chatLink	built readText+summarize+translate+chatLink {sentences=3,to=ru}	summarize+translate	built readText+summarize+translate {sentences=3,to=ru}
+zh:80	plan	actionItems	built actionItems {}	-	-
+it:79	plan	actionItems+pullDetails	built actionItems+pullDetails {}	-	-
+zh:81	plan	none+artFilter+>message	NOT BUILT	-	-
+it:80	plan	@receipts	tool	-	-
+pt:91	ask	videoMute+videoTrim+videoStill	built videoMute+videoTrim+videoStill {side=first,secs=30}	videoMute+videoTrim+@videofx+videoStill	tool
+pt:92	ask	@cleanup	tool	@medicine	tool
+es:76	ask	@fixit	tool	@instruments	tool
+zh:82	plan	watermark+shrinkImage	built watermark+shrinkImage {text=,date=no,mb=1}	-	-
+es:77	ask	hideSensitive+shrinkImage	built hideSensitive+shrinkImage {what=faces,mb=0.1}	hideSensitive	built hideSensitive {what=faces}
+es:78	ask	@zipmaker	tool	@collage+@zipmaker	tool
+es:79	plan	@sorted	tool	-	-
+pt:93	ask	@funny	tool	@videofx	tool
+pt:94	plan	priceCompare+rewrite	built priceCompare+rewrite {style=formal}	-	-
+pt:95	plan	videoRotate	built videoRotate {turn=right}	-	-
+de:88	plan	convertImage	built convertImage {format=JPG}	-	-
+es:80	plan	videoGif	built videoGif {}	-	-
+pt:96	plan	businessCard	built readText+businessCard {}	-	-
+it:81	plan	voiceChange	built voiceChange {voice=chipmunk}	-	-
+de:89	ask	videoSpeed+videoShrink+watermark+@gpsdash+voiceChange	tool	videoSpeed	built videoSpeed {speed=slow}
+es:81	plan	cutout+hideSensitive	built cutout+hideSensitive {what=faces}	-	-
+es:82	plan	hideSensitive+rewrite+readAloud	built hideSensitive+readText+rewrite+readAloud {what=faces,style=formal}	-	-
+de:90	ask	voiceChange+postTo	NOT BUILT	postTo	built postTo {platform=snapchat}
+de:91	ask	meme	built meme {top=,bottom=}	artFilter	built artFilter {style=sketch}
+zh:83	plan	none	tool	-	-
+de:92	plan	readAloud+@audioconvert	tool	-	-
+es:83	plan	hideSensitive+stripLocation	built hideSensitive+stripLocation {what=faces}	-	-
+de:93	plan	@contacts	tool	-	-
+de:94	ask	@menu	tool	@findphone	tool
+fr:83	plan	pullReceipt	built readText+pullReceipt {}	-	-
+it:82	plan	@trailer	tool	-	-
+zh:84	plan	readAloud	built readText+readAloud {}	-	-
+fr:84	ask	videoVertical+videoShrink	built videoVertical+videoShrink {mb=25}	convertImage	built convertImage {format=JPG}
+it:83	plan	voiceChange+@audioedit	tool	-	-
+fr:85	plan	videoVertical	built videoVertical {}	-	-
+pt:97	plan	speechText+textPdf+>email	built speechText+textPdf+>email {}	-	-
+es:84	plan	pullReceipt+scamCheck	built pullReceipt+scamCheck {}	-	-
+fr:86	plan	watermark	built watermark {text=,date=no}	-	-
+fr:87	plan	emojiFaces	built emojiFaces {emoji=😀}	-	-
+fr:88	plan	hideSensitive+>message	built hideSensitive+>message {what=faces}	-	-
+de:95	ask	artFilter	built artFilter {style=sketch}	describe	built describe {}
+fr:89	plan	emojiFaces+>message	built emojiFaces+>message {emoji=😀}	-	-
+es:85	plan	convertImage	built convertImage {format=JPG}	-	-
+de:96	ask	readText	built readText {}	readAloud	built readAloud {}
+fr:90	plan	translate	built translate {to=de}	-	-
+de:97	ask	@pdfsign	tool	stamp	built stamp {marks=sig@0.720,0.880,0.300;date@0.250,0.880,0.220}
+zh:85	ask	readAloud+>message	built readText+readAloud+>message {}	readAloud	built readText+readAloud {}
+pt:98	ask	@reclaim	tool	@animate+@reclaim	tool
+fr:91	plan	pullReceipt+actionItems+scamCheck	built readText+pullReceipt+actionItems+scamCheck {}	-	-
+pt:99	ask	videoTrim+none	NOT BUILT	videoTrim	built videoTrim {side=first,secs=30}
+pt:100	ask	videoTrim+pdfPages	NOT BUILT	videoTrim	built videoTrim {side=first,secs=5}
+es:86	plan	readAloud	built readAloud {}	-	-
+pt:101	plan	pdfText+calendarEvent+>whatsapp	built pdfText+calendarEvent+>whatsapp {}	-	-
+it:84	plan	voiceChange+scamCheck	built voiceChange+speechText+scamCheck {voice=chipmunk}	-	-
+it:85	plan	videoAudio	built videoAudio {}	-	-
+de:98	plan	shrinkImage	built shrinkImage {mb=2}	-	-
+it:86	plan	@media+none	tool	-	-
+es:87	plan	convertImage+pullReceipt	built convertImage+readText+pullReceipt {format=JPG}	-	-
+it:87	plan	@zipmaker	tool	-	-
+fr:92	plan	artFilter	built artFilter {style=sketch}	-	-
+es:88	plan	readAloud+rewrite	built readAloud+speechText+rewrite {style=formal}	-	-
+fr:93	ask	artFilter+@pdfannotate+>message	tool	@pdfannotate+>message	tool
+de:99	plan	@pdfpages+@pdfsign+>whatsapp	tool	-	-
+de:100	ask	describe+contactQr+rewrite+enhance+>whatsapp	NOT BUILT	describe+rewrite+enhance+>whatsapp	NOT BUILT
+es:89	ask	@zipmaker	tool	@collage	tool
+de:101	plan	@pdfprotect+readAloud+>whatsapp	tool	-	-
+zh:86	ask	speechText+@meetingnotes	tool	speechText	built speechText {}
+de:102	plan	postTo	built postTo {platform=snapchat}	-	-
+zh:87	plan	@animate+videoShrink	tool	-	-
+fr:94	plan	pullReceipt+none	NOT BUILT	-	-
+zh:88	plan	@comicstrip	tool	-	-
+pt:102	plan	videoSpeed	built videoSpeed {speed=slow}	-	-
+pt:103	plan	videoCaptions+>whatsapp	built videoCaptions+>whatsapp {}	-	-
+es:90	plan	speechText+summarize	built speechText+summarize {sentences=3}	-	-
+fr:95	plan	watermark+convertImage	built watermark+convertImage {text=,date=no,format=JPG}	-	-
+de:103	ask	@menu	tool	@ask	tool
+pt:104	plan	pdfPages	built pdfPages {pages=}	-	-
+fr:96	plan	@fixit	tool	-	-
+zh:89	ask	pullReceipt+>message+readAloud	built pullReceipt+readAloud+>message {}	pullReceipt+readAloud	built pullReceipt+readAloud {}
+es:91	plan	readAloud+@audioedit	tool	-	-
+es:92	plan	stripLocation	built stripLocation {}	-	-
+fr:97	ask	videoAudio+@videofx+speechText	tool	videoAudio+speechText	built videoAudio+speechText {}
+de:104	plan	@pdfpages+@pdfprotect+>whatsapp	tool	-	-
+pt:105	plan	resizePhoto	built resizePhoto {size=413x531}	-	-
+es:93	plan	none+businessCard	NOT BUILT	-	-
+pt:106	ask	calendarEvent	built speechText+calendarEvent {}	voiceChange+calendarEvent	built voiceChange+speechText+calendarEvent {voice=chipmunk}
+de:105	plan	contactQr+readAloud	built contactQr+readText+readAloud {}	-	-
+zh:90	plan	watermark	built watermark {text=,date=no}	-	-
+de:106	ask	describe+>whatsapp	built describe+>whatsapp {}	describe+readAloud+>whatsapp	built describe+readAloud+>whatsapp {}
+it:88	plan	pdfLock	built pdfLock {password=}	-	-
+de:107	ask	readCode	built readCode {}	enhance+readCode	built enhance+readCode {}
+pt:107	plan	shrinkImage	built shrinkImage {mb=2}	-	-
+de:108	plan	readText+translate	built readText+translate {to=en}	-	-
+pt:108	plan	shrinkImage	built shrinkImage {mb=2}	-	-
+de:109	plan	translate+textPdf	built translate+textPdf {to=en}	-	-
+zh:91	ask	@video+videoMute+videoSpeed+>message	tool	@video+videoMute+>message	tool
+zh:92	plan	meme	built meme {top=,bottom=}	-	-
+pt:109	plan	translate	built readText+translate {to=hi}	-	-
+zh:93	plan	videoShrink+videoTrim	built videoShrink+videoTrim {mb=0.1,side=first,secs=30}	-	-
+pt:110	plan	cleanText+>whatsapp	built cleanText+>whatsapp {}	-	-
+it:89	plan	@collage	tool	-	-
+zh:94	plan	@pdfsign	tool	-	-
+es:94	plan	chatLink+rewrite+readAloud	built chatLink+rewrite+readAloud {style=formal}	-	-
+zh:95	ask	watermark+photoPdf+>message	built watermark+photoPdf+>message {text=,date=no}	watermark+>message	built watermark+>message {text=,date=no}
+de:110	ask	videoRotate+voiceChange+postTo	NOT BUILT	videoRotate+postTo	built videoRotate+postTo {turn=right,platform=facebook}
+zh:96	plan	pageText	built pageText+pageText {}	-	-
+it:90	plan	videoSpeed+videoCaptions+@trailer	tool	-	-
+it:91	plan	@receipts	tool	-	-
+zh:97	ask	videoShrink+videoRotate+videoLoop	built videoShrink+videoRotate+videoLoop {mb=25,turn=right,style=boomerang}	videoShrink+videoRotate+videoLoop+none	NOT BUILT
+zh:98	plan	none+@media	tool	-	-
+fr:98	ask	@measure+watermark	tool	@measure	tool
+zh:99	plan	none+summarize	NOT BUILT	-	-
+fr:99	plan	scamCheck+translate	built scamCheck+translate {to=en}	-	-
+fr:100	plan	stripLocation+artFilter	built stripLocation+artFilter {style=sketch}	-	-
+fr:101	plan	@measure	tool	-	-
+fr:102	plan	emojiFaces+scamCheck+none	NOT BUILT	-	-
+es:95	plan	@pdfpages	tool	-	-
+fr:103	plan	videoVertical	built videoVertical {}	-	-
+zh:100	plan	none	tool	-	-
+it:92	plan	pdfLock+@pdfpages	tool	-	-
+zh:101	ask	videoRotate	built videoRotate {turn=right}	@media	tool
+it:93	plan	shrinkImage	built shrinkImage {mb=2}	-	-
+zh:102	plan	videoSpeed	built videoSpeed {speed=slow}	-	-
+it:94	plan	videoSpeed+videoStill	built videoSpeed+videoStill {speed=slow}	-	-
+it:95	plan	videoCaptions+videoSpeed	built videoCaptions+videoSpeed {speed=slow}	-	-
+zh:103	plan	actionItems+>message	built actionItems+>message {}	-	-
+zh:104	ask	readAloud	built readText+readAloud {}	readAloud+>message	built readText+readAloud+>message {}
+fr:104	plan	hideSensitive+>message	built hideSensitive+>message {what=faces}	-	-
+fr:105	plan	speechText	built speechText {}	-	-
+it:96	plan	@media	tool	-	-
+it:97	plan	videoMute+videoStill	built videoMute+videoStill {}	-	-
+es:96	plan	videoCelebrate	built videoCelebrate {theme=holidays,text=}	-	-
+it:98	plan	@parksign	tool	-	-
+es:97	plan	@instruments	tool	-	-
+es:98	plan	@sorted	tool	-	-
+zh:105	plan	@meetingnotes+readAloud	tool	-	-
+it:99	plan	@receipts	tool	-	-
+it:100	plan	@collage	tool	-	-
+fr:106	plan	videoLoop	built videoLoop {style=boomerang}	-	-
+it:101	plan	@trailer+videoCaptions	tool	-	-
+fr:107	plan	photoPdf	built photoPdf {}	-	-
+es:99	ask	@stitch+returnBy	tool	@stitch	tool
+it:102	plan	pdfLock+pullDetails	built pdfLock+pdfText+pullDetails {password=}	-	-
+fr:108	ask	pullReceipt+actionItems+translate+>message	built pullReceipt+actionItems+translate+>message {to=de}	@sorted+pullReceipt+actionItems+translate+>message	tool
+zh:106	plan	readAloud+summarize+actionItems+>message	built readAloud+speechText+summarize+actionItems+>message {sentences=3}	-	-
+zh:107	plan	identify+readAloud+>message	built identify+readAloud+>message {}	-	-
+es:100	ask	@stitch+enhance+pullReceipt	tool	@stitch+pullReceipt	tool
+zh:108	plan	pageText	built pageText+pageText {}	-	-
+zh:109	plan	summarize	built summarize {sentences=3}	-	-
+fr:109	plan	watermark+hideSensitive+>message	built watermark+hideSensitive+>message {text=,date=no,what=faces}	-	-
+it:103	ask	@collage+makeQr+shrinkImage	tool	@collage+shrinkImage	tool
+fr:110	plan	videoTrim	built videoTrim {side=first,secs=30}	-	-
+zh:110	plan	readAloud	built readAloud {}	-	-
+es:101	plan	@untangle	tool	-	-
+it:104	plan	pageText	built pageText+pageText {}	-	-
+es:102	plan	cleanLinks+rewrite+readAloud+none	NOT BUILT	-	-
+es:103	ask	@instruments	tool	@fixit	tool
+es:104	ask	@stitch+returnBy+pullReceipt	tool	@stitch+returnBy	tool
+it:105	plan	pullDetails	built pullDetails {}	-	-
+it:106	ask	@myphone	tool	@findphone+@myphone	tool
+it:107	plan	@receipts	tool	-	-
+it:108	plan	@animate+videoMute	tool	-	-
+es:105	plan	videoAudio	built videoAudio {}	-	-
+it:109	plan	scamCheck	built scamCheck {}	-	-
+es:106	plan	videoShrink+videoGif	built videoShrink+videoGif {mb=25}	-	-
+es:107	plan	videoCelebrate+@videofx+videoGif	tool	-	-
+es:108	ask	pageText+summarize	built pageText+pageText+summarize {sentences=3}	pageText	built pageText+pageText {}
+es:109	ask	@billsplit	tool	pullReceipt	built readText+pullReceipt {}
+it:110	plan	videoStill+convertImage	built videoStill+convertImage {format=JPG}	-	-
+es:110	plan	@videofx+videoGif	tool	-	-
+one-readText	plan	readText	built readText {}	-	-
+bare-readText	plan	readText	built readText {}	-	-
+one-pullReceipt	plan	pullReceipt	built readText+pullReceipt {}	-	-
+bare-pullReceipt	plan	pullReceipt	built readText+pullReceipt {}	-	-
+one-summarize	plan	summarize	built summarize {sentences=3}	-	-
+bare-summarize	plan	summarize	built summarize {sentences=3}	-	-
+one-shrinkImage	plan	shrinkImage	built shrinkImage {mb=8}	-	-
+bare-shrinkImage	plan	shrinkImage	built shrinkImage {mb=2}	-	-
+one-stripLocation	plan	stripLocation	built stripLocation {}	-	-
+bare-stripLocation	plan	stripLocation	built stripLocation {}	-	-
+one-convertImage	plan	convertImage	built convertImage {format=PNG}	-	-
+bare-convertImage	plan	convertImage	built convertImage {format=JPG}	-	-
+one-businessCard	plan	businessCard	built readText+businessCard {}	-	-
+bare-businessCard	plan	businessCard	built readText+businessCard {}	-	-
+one-calendarEvent	plan	calendarEvent	built calendarEvent {}	-	-
+bare-calendarEvent	plan	calendarEvent	built calendarEvent {}	-	-
+one-actionItems	plan	actionItems	built actionItems {}	-	-
+bare-actionItems	plan	actionItems	built actionItems {}	-	-
+one-hideSensitive	plan	hideSensitive	built hideSensitive {what=faces}	-	-
+bare-hideSensitive	plan	hideSensitive	built hideSensitive {what=faces}	-	-
+one-cleanText	plan	cleanText	built cleanText {}	-	-
+bare-cleanText	plan	cleanText	built cleanText {}	-	-
+one-pullDetails	plan	pullDetails	built pullDetails {}	-	-
+bare-pullDetails	plan	pullDetails	built pullDetails {}	-	-
+one-makeTable	plan	makeTable	built makeTable {}	-	-
+bare-makeTable	plan	makeTable	built makeTable {}	-	-
+one-scamCheck	plan	scamCheck	built scamCheck {}	-	-
+bare-scamCheck	plan	scamCheck	built scamCheck {}	-	-
+one-cleanLinks	plan	cleanLinks	built pageText+cleanLinks {}	-	-
+bare-cleanLinks	plan	cleanLinks	built pageText+cleanLinks {}	-	-
+one-makeQr	plan	makeQr	built pageText+makeQr {}	-	-
+bare-makeQr	plan	makeQr	built pageText+makeQr {}	-	-
+one-photoPdf	plan	photoPdf	built photoPdf {}	-	-
+bare-photoPdf	plan	photoPdf	built photoPdf {}	-	-
+one-watermark	plan	watermark	built watermark {text=SAMPLE,date=no}	-	-
+bare-watermark	plan	watermark	built watermark {text=,date=no}	-	-
+one-resizePhoto	plan	resizePhoto	built resizePhoto {size=600x600}	-	-
+bare-resizePhoto	plan	resizePhoto	built resizePhoto {size=1080x1080}	-	-
+one-expenseRow	plan	@receipts	tool	-	-
+bare-expenseRow	plan	@receipts	tool	-	-
+one-addToList	plan	addToList	built readText+addToList {list=My list}	-	-
+bare-addToList	plan	addToList	built readText+addToList {list=My list}	-	-
+one-chatLink	plan	chatLink	built chatLink {}	-	-
+bare-chatLink	plan	chatLink	built chatLink {}	-	-
+one-contactQr	plan	contactQr	built contactQr {}	-	-
+bare-contactQr	plan	contactQr	built contactQr {}	-	-
+one-priceCompare	plan	priceCompare	built readText+priceCompare {}	-	-
+bare-priceCompare	plan	priceCompare	built readText+priceCompare {}	-	-
+one-describe	plan	describe	built describe {}	-	-
+bare-describe	plan	describe	built describe {}	-	-
+one-enhance	plan	enhance	built enhance {}	-	-
+bare-enhance	plan	enhance	built enhance {}	-	-
+one-passportPhoto	plan	passportPhoto	built passportPhoto {country=us}	-	-
+bare-passportPhoto	plan	passportPhoto	built passportPhoto {country=us}	-	-
+one-identify	plan	identify	built identify {}	-	-
+bare-identify	plan	identify	built identify {}	-	-
+one-cutout	plan	cutout	built cutout {}	-	-
+bare-cutout	plan	cutout	built cutout {}	-	-
+one-returnBy	plan	returnBy	built readText+returnBy {days=30}	-	-
+bare-returnBy	plan	returnBy	built readText+returnBy {days=30}	-	-
+one-wifiQr	plan	wifiQr	built readText+wifiQr {}	-	-
+bare-wifiQr	plan	wifiQr	built readText+wifiQr {}	-	-
+one-videoShrink	plan	videoShrink	built videoShrink {mb=8}	-	-
+bare-videoShrink	plan	videoShrink	built videoShrink {mb=25}	-	-
+one-videoStill	plan	videoStill	built videoStill {}	-	-
+bare-videoStill	plan	videoStill	built videoStill {}	-	-
+one-videoMute	plan	videoMute	built videoMute {}	-	-
+bare-videoMute	plan	videoMute	built videoMute {}	-	-
+one-videoAudio	plan	videoAudio	built videoAudio {}	-	-
+bare-videoAudio	plan	videoAudio	built videoAudio {}	-	-
+one-stamp	plan	stamp	built stamp {marks=sig@0.720,0.880,0.300;date@0.250,0.880,0.220}	-	-
+bare-stamp	plan	stamp	built stamp {marks=sig@0.720,0.880,0.300;date@0.250,0.880,0.220}	-	-
+one-videoTrim	plan	videoTrim	built videoTrim {side=first,secs=20}	-	-
+bare-videoTrim	plan	videoTrim	built videoTrim {side=first,secs=15}	-	-
+one-videoGif	plan	videoGif	built videoGif {}	-	-
+bare-videoGif	plan	videoGif	built videoGif {}	-	-
+one-videoRotate	plan	videoRotate	built videoRotate {turn=right}	-	-
+bare-videoRotate	plan	videoRotate	built videoRotate {turn=right}	-	-
+one-videoVertical	plan	videoVertical	built videoVertical {}	-	-
+bare-videoVertical	plan	videoVertical	built videoVertical {}	-	-
+one-videoCaptions	plan	videoCaptions	built videoCaptions {}	-	-
+bare-videoCaptions	plan	videoCaptions	built videoCaptions {}	-	-
+one-speechText	plan	speechText	built speechText {}	-	-
+bare-speechText	plan	speechText	built speechText {}	-	-
+one-readAloud	plan	readAloud	built readAloud {}	-	-
+bare-readAloud	plan	readAloud	built readAloud {}	-	-
+one-translate	plan	translate	built translate {to=fr}	-	-
+bare-translate	plan	translate	built translate {to=en}	-	-
+one-rewrite	plan	rewrite	built rewrite {style=formal}	-	-
+bare-rewrite	plan	rewrite	built rewrite {style=formal}	-	-
+one-readCode	plan	readCode	built readCode {}	-	-
+bare-readCode	plan	readCode	built readCode {}	-	-
+one-pageText	plan	pageText	built pageText+pageText {}	-	-
+bare-pageText	plan	pageText	built pageText+pageText {}	-	-
+one-textPdf	plan	pdfText+textPdf	built pdfText+textPdf {}	-	-
+bare-textPdf	plan	pdfText+textPdf	built pdfText+textPdf {}	-	-
+one-pdfShrink	plan	pdfShrink	built pdfShrink {mb=8}	-	-
+bare-pdfShrink	plan	pdfShrink	built pdfShrink {mb=5}	-	-
+one-pdfLock	plan	pdfLock	built pdfLock {password=}	-	-
+bare-pdfLock	plan	pdfLock	built pdfLock {password=}	-	-
+one-pdfPages	plan	pdfPages	built pdfPages {pages=2-3}	-	-
+bare-pdfPages	plan	pdfPages	built pdfPages {pages=1}	-	-
+one-pdfText	plan	pdfText	built pdfText {}	-	-
+bare-pdfText	plan	pdfText	built pdfText {}	-	-
+one-sticker	plan	sticker	built sticker {}	-	-
+bare-sticker	plan	sticker	built sticker {}	-	-
+one-emojiFaces	plan	emojiFaces	built emojiFaces {emoji=😀}	-	-
+bare-emojiFaces	plan	emojiFaces	built emojiFaces {emoji=😀}	-	-
+one-meme	plan	readText+meme	NOT BUILT	-	-
+bare-meme	plan	meme	built meme {top=,bottom=}	-	-
+one-emojiMosaic	plan	emojiMosaic	built emojiMosaic {}	-	-
+bare-emojiMosaic	plan	emojiMosaic	built emojiMosaic {}	-	-
+one-videoSpeed	plan	videoSpeed	built videoSpeed {speed=fast}	-	-
+bare-videoSpeed	plan	videoSpeed	built videoSpeed {speed=slow}	-	-
+one-videoLoop	plan	videoLoop	built videoLoop {style=boomerang}	-	-
+bare-videoLoop	plan	videoLoop	built videoLoop {style=boomerang}	-	-
+one-artFilter	plan	artFilter	built artFilter {style=sketch}	-	-
+bare-artFilter	plan	artFilter	built artFilter {style=sketch}	-	-
+one-voiceChange	plan	voiceChange	built voiceChange {voice=chipmunk}	-	-
+bare-voiceChange	plan	voiceChange	built voiceChange {voice=chipmunk}	-	-
+one-videoCelebrate	plan	videoCelebrate	built videoCelebrate {theme=holidays,text=}	-	-
+bare-videoCelebrate	plan	videoCelebrate	built videoCelebrate {theme=holidays,text=}	-	-
+one-postTo	plan	postTo	built postTo {platform=tiktok}	-	-
+bare-postTo	plan	postTo	built postTo {platform=reels}	-	-
+two-1	plan	pageText+readAloud+>whatsapp	built pageText+pageText+readAloud+>whatsapp {}	-	-
+two-2	plan	resizePhoto+translate+>whatsapp	built resizePhoto+readText+translate+>whatsapp {size=600x600,to=fr}	-	-
+two-3	plan	rewrite+pullDetails	built rewrite+pullDetails {style=formal}	-	-
+two-4	plan	videoTrim+videoMute+>message	built videoTrim+videoMute+>message {side=first,secs=20}	-	-
+two-5	plan	makeQr+returnBy	built pageText+makeQr+readText+returnBy {days=30}	-	-
+two-6	plan	pullDetails+scamCheck	built pullDetails+scamCheck {}	-	-
+two-7	plan	videoShrink+>email	built videoShrink+>email {mb=8}	-	-
+two-8	plan	cleanLinks+translate+chatLink	built pageText+cleanLinks+translate+chatLink {to=fr}	-	-
+two-9	plan	speechText+calendarEvent	built speechText+calendarEvent {}	-	-
+two-10	plan	cleanLinks+translate+makeQr	built pageText+cleanLinks+translate+makeQr {to=fr}	-	-
+two-11	plan	cleanText+makeTable	built cleanText+makeTable {}	-	-
+two-12	plan	passportPhoto+returnBy	built passportPhoto+readText+returnBy {country=us,days=30}	-	-
+two-13	plan	speechText+translate	built speechText+translate {to=fr}	-	-
+two-14	plan	speechText+rewrite	built speechText+rewrite {style=formal}	-	-
+two-15	plan	watermark+contactQr+summarize	built watermark+readText+contactQr+readText+summarize {text=SAMPLE,date=no,sentences=3}	-	-
+two-16	plan	watermark+meme	built watermark+meme {text=SAMPLE,date=no,top=,bottom=}	-	-
+two-17	plan	voiceChange+>whatsapp	built voiceChange+>whatsapp {voice=chipmunk}	-	-
+two-18	plan	pdfText+makeTable	built pdfText+makeTable {}	-	-
+two-19	plan	pullDetails+chatLink	built pullDetails+chatLink {}	-	-
+two-20	plan	watermark+stripLocation+shrinkImage	built watermark+stripLocation+shrinkImage {text=SAMPLE,date=no,mb=8}	-	-
+two-21	plan	speechText+summarize+>email	built speechText+summarize+>email {sentences=3}	-	-
+two-22	plan	speechText+summarize	built speechText+summarize {sentences=3}	-	-
+two-23	plan	emojiFaces+meme+>email	built emojiFaces+meme+>email {emoji=😀,top=,bottom=}	-	-
+two-24	plan	videoMute+videoSpeed	built videoMute+videoSpeed {speed=fast}	-	-
+two-25	plan	pdfText+readAloud	built pdfText+readAloud {}	-	-
+two-26	plan	pullReceipt+cleanText+>email	built readText+pullReceipt+cleanText+>email {}	-	-
+two-27	plan	videoRotate+videoTrim	built videoRotate+videoTrim {turn=right,side=first,secs=20}	-	-
+two-28	plan	videoCaptions+videoGif+>message	built videoCaptions+videoGif+>message {}	-	-
+two-29	plan	stripLocation+artFilter	built stripLocation+artFilter {style=sketch}	-	-
+two-30	plan	pdfLock+contactQr+>message	built pdfLock+pdfText+contactQr+>message {password=}	-	-
+two-31	plan	emojiMosaic+enhance	built emojiMosaic+enhance {}	-	-
+two-32	ask	cleanText+pdfText+textPdf+pdfShrink	NOT BUILT	pdfText+cleanText+textPdf	built pdfText+cleanText+textPdf {}
+two-33	plan	resizePhoto+shrinkImage	built resizePhoto+shrinkImage {size=600x600,mb=8}	-	-
+two-34	plan	readCode+textPdf	built readCode+textPdf {}	-	-
+two-35	plan	videoVertical+videoCelebrate	built videoVertical+videoCelebrate {theme=holidays,text=}	-	-
+two-36	plan	speechText+rewrite+>whatsapp	built speechText+rewrite+>whatsapp {style=formal}	-	-
+two-37	plan	cutout+describe	built cutout+describe {}	-	-
+two-38	plan	speechText+translate+>message	built speechText+translate+>message {to=fr}	-	-
+two-39	plan	artFilter+sticker+shrinkImage	built artFilter+sticker+shrinkImage {style=sketch,mb=8}	-	-
+two-40	plan	pdfText+cleanText+readAloud	built pdfText+cleanText+readAloud {}	-	-
+two-41	plan	videoShrink+videoMute	built videoShrink+videoMute {mb=8}	-	-
+two-42	plan	resizePhoto+readAloud	built resizePhoto+readText+readAloud {size=600x600}	-	-
+two-43	plan	hideSensitive+pullReceipt	built hideSensitive+readText+pullReceipt {what=faces}	-	-
+two-44	plan	wifiQr+pullReceipt	built readText+wifiQr+readText+pullReceipt {}	-	-
+two-45	plan	artFilter+shrinkImage+>email	built artFilter+shrinkImage+>email {style=sketch,mb=8}	-	-
+two-46	plan	enhance+passportPhoto+scamCheck	built enhance+passportPhoto+readText+scamCheck {country=us}	-	-
+two-47	plan	videoVertical+videoGif	built videoVertical+videoGif {}	-	-
+two-48	plan	summarize+contactQr	built summarize+contactQr {sentences=3}	-	-
+two-49	plan	identify+chatLink+translate	built identify+chatLink+translate {to=fr}	-	-
+two-50	plan	actionItems+chatLink	built actionItems+chatLink {}	-	-
+two-51	plan	pageText+scamCheck	built pageText+pageText+scamCheck {}	-	-
+two-52	plan	readText+priceCompare	built readText+priceCompare {}	-	-
+two-53	plan	convertImage+describe	built convertImage+describe {format=PNG}	-	-
+two-54	plan	videoShrink+videoRotate+>whatsapp	built videoShrink+videoRotate+>whatsapp {mb=8,turn=right}	-	-
+two-55	plan	videoStill+readAloud	built videoStill+readText+readAloud {}	-	-
+two-56	plan	pageText+textPdf	built pageText+pageText+textPdf {}	-	-
+two-57	plan	speechText+>email	built speechText+>email {}	-	-
+two-58	plan	voiceChange+translate	built voiceChange+speechText+translate {voice=chipmunk,to=fr}	-	-
+two-59	plan	addToList+>email	built readText+addToList+>email {list=My list}	-	-
+two-60	plan	priceCompare+translate+calendarEvent	built priceCompare+translate+calendarEvent {to=fr}	-	-
+two-61	plan	photoPdf+>message	built photoPdf+>message {}	-	-
+two-62	plan	wifiQr+stamp	built readText+wifiQr+stamp {marks=sig@0.720,0.880,0.300;date@0.250,0.880,0.220}	-	-
+two-63	plan	videoShrink+videoAudio	built videoShrink+videoAudio {mb=8}	-	-
+two-64	ask	enhance+none+cutout	NOT BUILT	cutout+enhance	built cutout+enhance {}
+two-65	plan	summarize+translate	built summarize+translate {sentences=3,to=fr}	-	-
+two-66	plan	actionItems+makeTable	built actionItems+makeTable {}	-	-
+two-67	plan	pdfText+pullDetails	built pdfText+pullDetails {}	-	-
+two-68	plan	priceCompare+translate+>whatsapp	built priceCompare+translate+>whatsapp {to=fr}	-	-
+two-69	plan	readText+actionItems	built readText+actionItems {}	-	-
+two-70	plan	postTo+videoMute+>whatsapp	built postTo+videoMute+>whatsapp {platform=tiktok}	-	-
+two-71	plan	videoShrink+videoStill+watermark	built videoShrink+videoStill+watermark {mb=8,text=SAMPLE,date=no}	-	-
+two-72	plan	pageText+summarize+translate	built pageText+pageText+summarize+translate {sentences=3,to=fr}	-	-
+two-73	plan	pdfText+textPdf+pullDetails+>whatsapp	built pdfText+textPdf+pdfText+pullDetails+>whatsapp {}	-	-
+two-74	plan	cleanLinks+rewrite+>message	built pageText+cleanLinks+rewrite+>message {style=formal}	-	-
+two-75	plan	enhance+photoPdf	built enhance+photoPdf {}	-	-
+two-76	plan	shrinkImage+>email	built shrinkImage+>email {mb=8}	-	-
+two-77	plan	pageText+calendarEvent	built pageText+pageText+calendarEvent {}	-	-
+two-78	plan	readText+scamCheck	built readText+scamCheck {}	-	-
+two-79	plan	resizePhoto+>whatsapp	built resizePhoto+>whatsapp {size=600x600}	-	-
+two-80	plan	contactQr+stripLocation	built readText+contactQr+stripLocation {}	-	-
+two-81	plan	actionItems+pullDetails	built actionItems+pullDetails {}	-	-
+two-82	plan	cutout+summarize	built cutout+readText+summarize {sentences=3}	-	-
+two-83	plan	videoSpeed+videoMute	built videoSpeed+videoMute {speed=fast}	-	-
+two-84	plan	shrinkImage+>message	built shrinkImage+>message {mb=8}	-	-
+two-85	plan	describe+>message	built describe+>message {}	-	-
+two-86	plan	cleanText+>email	built cleanText+>email {}	-	-
+two-87	plan	meme+describe	built meme+describe {top=,bottom=}	-	-
+two-88	ask	enhance+stripLocation+emojiFaces+none	NOT BUILT	enhance+stripLocation+emojiFaces	built enhance+stripLocation+emojiFaces {emoji=😀}
+two-89	plan	wifiQr+convertImage	built readText+wifiQr+convertImage {format=PNG}	-	-
+two-90	plan	contactQr+chatLink	built contactQr+readText+chatLink {}	-	-
+two-91	ask	pdfText	built pdfText {}	pdfText+textPdf	built pdfText+textPdf {}
+two-92	plan	watermark+>message	built watermark+>message {text=SAMPLE,date=no}	-	-
+two-93	plan	makeQr+>message	built pageText+makeQr+>message {}	-	-
+two-94	plan	hideSensitive+scamCheck+>message	built hideSensitive+readText+scamCheck+>message {what=faces}	-	-
+two-95	plan	speechText+actionItems	built speechText+actionItems {}	-	-
+two-96	plan	hideSensitive+>email	built hideSensitive+>email {what=faces}	-	-
+two-97	plan	wifiQr+artFilter+>whatsapp	built readText+wifiQr+artFilter+>whatsapp {style=sketch}	-	-
+two-98	plan	photoPdf+pdfShrink	built photoPdf+pdfShrink {mb=8}	-	-
+two-99	plan	meme+readText+readAloud+>whatsapp	built meme+readText+readAloud+>whatsapp {top=,bottom=}	-	-
+two-100	plan	artFilter+sticker	built artFilter+sticker {style=sketch}	-	-
+two-101	plan	emojiMosaic+convertImage+translate	built emojiMosaic+convertImage+readText+translate {format=PNG,to=fr}	-	-
+two-102	plan	emojiFaces+translate+makeQr	built emojiFaces+readText+translate+makeQr {emoji=😀,to=fr}	-	-
+two-103	plan	artFilter+emojiFaces	built artFilter+emojiFaces {style=sketch,emoji=😀}	-	-
+two-104	plan	videoAudio+calendarEvent	built videoAudio+speechText+calendarEvent {}	-	-
+two-105	plan	stripLocation+pullDetails	built stripLocation+readText+pullDetails {}	-	-
+two-106	plan	passportPhoto+rewrite+cleanText	built passportPhoto+readText+rewrite+cleanText {country=us,style=formal}	-	-
+two-107	plan	emojiMosaic+makeQr	built emojiMosaic+readText+makeQr {}	-	-
+two-108	ask	identify+readAloud+actionItems	built identify+readAloud+speechText+actionItems {}	actionItems+readAloud	built actionItems+readAloud {}
+two-109	plan	videoCaptions+>whatsapp	built videoCaptions+>whatsapp {}	-	-
+two-110	plan	watermark+photoPdf	built watermark+photoPdf {text=SAMPLE,date=no}	-	-
+two-111	plan	identify+actionItems+>whatsapp	built identify+actionItems+>whatsapp {}	-	-
+two-112	plan	pullReceipt+textPdf	built readText+pullReceipt+textPdf {}	-	-
+two-113	plan	speechText+contactQr	built speechText+contactQr {}	-	-
+two-114	plan	videoRotate+postTo	built videoRotate+postTo {turn=right,platform=tiktok}	-	-
+two-115	plan	summarize+>email	built summarize+>email {sentences=3}	-	-
+two-116	plan	cleanText+rewrite	built cleanText+rewrite {style=formal}	-	-
+two-117	plan	pdfPages+>email	built pdfPages+>email {pages=2-3}	-	-
+two-118	ask	priceCompare+pdfText+textPdf	NOT BUILT	textPdf	built textPdf {}
+two-119	ask	contactQr+readAloud	built contactQr+readText+readAloud {}	contactQr	built contactQr {}
+two-120	plan	resizePhoto+businessCard	built resizePhoto+readText+businessCard {size=600x600}	-	-
+two-121	plan	resizePhoto+>message	built resizePhoto+>message {size=600x600}	-	-
+two-122	plan	emojiMosaic+readAloud	built emojiMosaic+readText+readAloud {}	-	-
+two-123	plan	videoMute+postTo+>whatsapp	built videoMute+postTo+>whatsapp {platform=tiktok}	-	-
+two-124	plan	cutout+convertImage	built cutout+convertImage {format=PNG}	-	-
+two-125	plan	sticker+chatLink	built sticker+readText+chatLink {}	-	-
+two-126	plan	readCode+chatLink+pullDetails	built readCode+chatLink+pullDetails {}	-	-
+two-127	plan	pdfPages+pdfLock+pdfText+actionItems	built pdfPages+pdfLock+pdfText+actionItems {pages=2-3,password=}	-	-
+two-128	plan	meme+hideSensitive+>whatsapp	built meme+hideSensitive+>whatsapp {top=,bottom=,what=faces}	-	-
+two-129	plan	videoTrim+videoAudio	built videoTrim+videoAudio {side=first,secs=20}	-	-
+two-130	plan	passportPhoto+scamCheck	built passportPhoto+readText+scamCheck {country=us}	-	-
+two-131	ask	stripLocation+readAloud	built stripLocation+readText+readAloud {}	stripLocation+>message+readAloud	built stripLocation+readText+readAloud+>message {}
+two-132	plan	cutout+sticker+>message	built cutout+sticker+>message {}	-	-
+two-133	plan	artFilter+>whatsapp	built artFilter+>whatsapp {style=sketch}	-	-
+two-134	plan	scamCheck+makeQr+>message	built scamCheck+makeQr+>message {}	-	-
+two-135	plan	videoTrim+videoGif	built videoTrim+videoGif {side=first,secs=20}	-	-
+two-136	plan	translate+readAloud	built translate+readAloud {to=fr}	-	-
+two-137	plan	sticker+addToList	built sticker+readText+addToList {list=My list}	-	-
+two-138	plan	passportPhoto+wifiQr+returnBy	built passportPhoto+readText+wifiQr+readText+returnBy {country=us,days=30}	-	-
+two-139	plan	sticker+wifiQr+>whatsapp	built sticker+readText+wifiQr+>whatsapp {}	-	-
+two-140	plan	pdfPages+chatLink	built pdfPages+pdfText+chatLink {pages=2-3}	-	-
+two-141	plan	stripLocation+resizePhoto	built stripLocation+resizePhoto {size=600x600}	-	-
+two-142	plan	speechText+readAloud	built speechText+readAloud {}	-	-
+two-143	plan	actionItems+makeQr	built pageText+actionItems+makeQr {}	-	-
+two-144	plan	cleanLinks+cleanText	built pageText+cleanLinks+cleanText {}	-	-
+two-145	plan	cleanLinks+makeQr	built pageText+cleanLinks+makeQr {}	-	-
+two-146	plan	readText+calendarEvent	built readText+calendarEvent {}	-	-
+two-147	plan	wifiQr+shrinkImage	built readText+wifiQr+shrinkImage {mb=8}	-	-
+two-148	plan	videoCaptions+videoTrim	built videoCaptions+videoTrim {side=first,secs=20}	-	-
+two-149	plan	expenseRow+makeQr+returnBy	built pageText+expenseRow+makeQr+readText+returnBy {days=30}	-	-
+two-150	plan	stripLocation+artFilter+enhance	built stripLocation+artFilter+enhance {style=sketch}	-	-
+two-151	plan	artFilter+summarize	built artFilter+readText+summarize {style=sketch,sentences=3}	-	-
+two-152	plan	videoTrim+>message	built videoTrim+>message {side=first,secs=20}	-	-
+two-153	plan	pageText+translate	built pageText+pageText+translate {to=fr}	-	-
+two-154	plan	videoCelebrate+videoAudio	built videoCelebrate+videoAudio {theme=holidays,text=}	-	-
+two-155	plan	cleanLinks+contactQr	built pageText+cleanLinks+contactQr {}	-	-
+two-156	plan	watermark+readText+makeTable	built watermark+readText+makeTable {text=SAMPLE,date=no}	-	-
+two-157	plan	pdfText+calendarEvent	built pdfText+calendarEvent {}	-	-
+two-158	plan	rewrite+contactQr	built rewrite+contactQr {style=formal}	-	-
+two-159	plan	stripLocation+addToList	built stripLocation+readText+addToList {list=My list}	-	-
+two-160	plan	emojiFaces+none+cutout	NOT BUILT	-	-
+two-161	plan	videoSpeed+videoShrink	built videoSpeed+videoShrink {speed=fast,mb=8}	-	-
+two-162	plan	cleanLinks+makeTable	built pageText+cleanLinks+makeTable {}	-	-
+two-163	plan	pullReceipt+pullDetails+>whatsapp	built readText+pullReceipt+pullDetails+>whatsapp {}	-	-
+two-164	plan	speechText+pullDetails	built speechText+pullDetails {}	-	-
+two-165	plan	hideSensitive+stripLocation+photoPdf	built hideSensitive+stripLocation+photoPdf {what=faces}	-	-
+two-166	plan	videoMute+videoCelebrate+>message	built videoMute+videoCelebrate+>message {theme=holidays,text=}	-	-
+two-167	plan	makeQr+resizePhoto	built pageText+makeQr+resizePhoto {size=600x600}	-	-
+two-168	plan	identify+translate+scamCheck	built identify+translate+scamCheck {to=fr}	-	-
+two-169	plan	videoShrink+videoGif	built videoShrink+videoGif {mb=8}	-	-
+two-170	plan	sticker+scamCheck+rewrite	built sticker+readText+scamCheck+rewrite {style=formal}	-	-
+two-171	plan	emojiFaces+priceCompare	built emojiFaces+readText+priceCompare {emoji=😀}	-	-
+two-172	plan	speechText+translate+>email	built speechText+translate+>email {to=fr}	-	-
+two-173	plan	passportPhoto+>whatsapp	built passportPhoto+>whatsapp {country=us}	-	-
+two-174	ask	pageText+pdfText+textPdf+>email	NOT BUILT	pageText+pdfText+>email	NOT BUILT
+two-175	plan	cleanText+makeQr	built pageText+cleanText+makeQr {}	-	-
+two-176	plan	wifiQr+resizePhoto	built readText+wifiQr+resizePhoto {size=600x600}	-	-
+two-177	plan	identify+chatLink	built identify+chatLink {}	-	-
+two-178	plan	pdfText+rewrite+>message	built pdfText+rewrite+>message {style=formal}	-	-
+two-179	plan	scamCheck+calendarEvent+>message	built scamCheck+calendarEvent+>message {}	-	-
+two-180	plan	shrinkImage+stripLocation+>whatsapp	built shrinkImage+stripLocation+>whatsapp {mb=8}	-	-
+two-181	plan	videoTrim+videoMute	built videoTrim+videoMute {side=first,secs=20}	-	-
+two-182	plan	shrinkImage+meme	built shrinkImage+meme {mb=8,top=,bottom=}	-	-
+two-183	plan	emojiFaces+calendarEvent	built emojiFaces+readText+calendarEvent {emoji=😀}	-	-
+two-184	plan	hideSensitive+shrinkImage	built hideSensitive+shrinkImage {what=faces,mb=8}	-	-
+two-185	plan	emojiMosaic+calendarEvent+>message	built emojiMosaic+readText+calendarEvent+>message {}	-	-
+two-186	plan	rewrite+makeTable	built rewrite+makeTable {style=formal}	-	-
+two-187	plan	pdfText+textPdf+pdfLock	built pdfText+textPdf+pdfLock {password=}	-	-
+two-188	plan	voiceChange+rewrite	built voiceChange+speechText+rewrite {voice=chipmunk,style=formal}	-	-
+two-189	plan	pullDetails+rewrite	built pullDetails+rewrite {style=formal}	-	-
+two-190	plan	summarize+chatLink+contactQr	built summarize+chatLink+contactQr {sentences=3}	-	-
+two-191	plan	cleanText+pullDetails	built cleanText+pullDetails {}	-	-
+two-192	plan	photoPdf+>email	built photoPdf+>email {}	-	-
+two-193	plan	videoVertical+videoCaptions	built videoVertical+videoCaptions {}	-	-
+two-194	plan	speechText+actionItems+>message	built speechText+actionItems+>message {}	-	-
+two-195	plan	videoMute+videoCaptions	built videoMute+videoCaptions {}	-	-
+two-196	ask	meme+businessCard	built meme+readText+businessCard {top=,bottom=}	businessCard	built readText+businessCard {}
+two-197	plan	wifiQr+addToList	built readText+wifiQr+readText+addToList {list=My list}	-	-
+two-198	plan	emojiMosaic+emojiFaces	built emojiMosaic+emojiFaces {emoji=😀}	-	-
+two-199	plan	cutout+emojiMosaic+meme	built cutout+emojiMosaic+meme {top=,bottom=}	-	-
+two-200	plan	translate+calendarEvent+>whatsapp	built translate+calendarEvent+>whatsapp {to=fr}	-	-
+two-201	plan	readCode+pullDetails	built readCode+pullDetails {}	-	-
+two-202	ask	pullReceipt+readAloud+>message	built readText+pullReceipt+readAloud+>message {}	readText+readAloud+>message	built readText+readAloud+>message {}
+two-203	plan	chatLink+contactQr	built chatLink+contactQr {}	-	-
+two-204	plan	summarize+makeQr+>message	built summarize+makeQr+>message {sentences=3}	-	-
+two-205	plan	scamCheck+pullDetails+actionItems	built scamCheck+pullDetails+actionItems {}	-	-
+two-206	plan	translate+makeTable	built translate+makeTable {to=fr}	-	-
+two-207	plan	emojiFaces+returnBy	built emojiFaces+readText+returnBy {emoji=😀,days=30}	-	-
+two-208	ask	makeTable+addToList	NOT BUILT	textPdf+makeTable+addToList	NOT BUILT
+two-209	plan	videoTrim+videoGif+>whatsapp	built videoTrim+videoGif+>whatsapp {side=first,secs=20}	-	-
+two-210	plan	pdfText+textPdf+pdfPages+actionItems	built pdfText+textPdf+pdfPages+pdfText+actionItems {pages=2-3}	-	-
+two-211	ask	sticker	built sticker {}	sticker+expenseRow	built sticker+readText+expenseRow {}
+two-212	plan	summarize+calendarEvent	built summarize+calendarEvent {sentences=3}	-	-
+two-213	ask	videoStill+cutout+priceCompare	built videoStill+cutout+readText+priceCompare {}	videoStill+cutout+none+priceCompare	NOT BUILT
+two-214	plan	pageText+readAloud	built pageText+pageText+readAloud {}	-	-
+two-215	plan	wifiQr+shrinkImage+>whatsapp	built readText+wifiQr+shrinkImage+>whatsapp {mb=8}	-	-
+two-216	plan	videoTrim+videoShrink	built videoTrim+videoShrink {side=first,secs=20,mb=8}	-	-
+two-217	plan	convertImage+readText+makeTable	built convertImage+readText+makeTable {format=PNG}	-	-
+two-218	plan	videoMute+postTo+videoStill	built videoMute+postTo+videoStill {platform=tiktok}	-	-
+two-219	plan	enhance+meme	built enhance+meme {top=,bottom=}	-	-
+two-220	plan	stripLocation+passportPhoto+>whatsapp	built stripLocation+passportPhoto+>whatsapp {country=us}	-	-
+two-221	plan	convertImage+chatLink	built convertImage+readText+chatLink {format=PNG}	-	-
+two-222	plan	hideSensitive+describe+>whatsapp	built hideSensitive+describe+>whatsapp {what=faces}	-	-
+two-223	plan	sticker+cutout+>message	built sticker+cutout+>message {}	-	-
+two-224	plan	cutout+>message	built cutout+>message {}	-	-
+two-225	plan	contactQr+wifiQr	built contactQr+readText+wifiQr {}	-	-
+two-226	plan	enhance+emojiFaces+resizePhoto	built enhance+emojiFaces+resizePhoto {emoji=😀,size=600x600}	-	-
+two-227	plan	rewrite+actionItems+makeQr	built rewrite+actionItems+makeQr {style=formal}	-	-
+two-228	plan	videoSpeed+postTo+videoGif	built videoSpeed+postTo+videoGif {speed=fast,platform=tiktok}	-	-
+two-229	plan	identify+summarize+>email	built identify+summarize+>email {sentences=3}	-	-
+two-230	plan	meme+expenseRow+scamCheck	built meme+readText+expenseRow+scamCheck {top=,bottom=}	-	-
+two-231	plan	videoStill+wifiQr	built videoStill+readText+wifiQr {}	-	-
+two-232	plan	emojiFaces+addToList	built emojiFaces+readText+addToList {emoji=😀,list=My list}	-	-
+two-233	plan	pdfPages+pdfText+makeTable	built pdfPages+pdfText+makeTable {pages=2-3}	-	-
+two-234	plan	meme+passportPhoto	built meme+passportPhoto {top=,bottom=,country=us}	-	-
+two-235	plan	readText+translate	built readText+translate {to=fr}	-	-
+two-236	plan	cleanText+chatLink+>message	built cleanText+chatLink+>message {}	-	-
+two-237	plan	sticker+wifiQr	built sticker+readText+wifiQr {}	-	-
+two-238	plan	actionItems+>whatsapp	built actionItems+>whatsapp {}	-	-
+two-239	plan	priceCompare+makeQr+cutout	built pageText+priceCompare+makeQr+cutout {}	-	-
+two-240	ask	@receipts+>email	tool	readText+expenseRow+addToList+>email	built readText+expenseRow+addToList+>email {list=My list}
+two-241	plan	chatLink+cleanText	built chatLink+cleanText {}	-	-
+two-242	plan	emojiFaces+>whatsapp	built emojiFaces+>whatsapp {emoji=😀}	-	-
+two-243	plan	videoRotate+>whatsapp	built videoRotate+>whatsapp {turn=right}	-	-
+two-244	plan	pullDetails+cleanText+>email	built pullDetails+cleanText+>email {}	-	-
+two-245	plan	videoAudio+speechText	built videoAudio+speechText {}	-	-
+two-246	plan	describe+makeQr+>whatsapp	built describe+makeQr+>whatsapp {}	-	-
+two-247	plan	stripLocation+>message	built stripLocation+>message {}	-	-
+two-248	plan	videoSpeed+videoMute+videoStill	built videoSpeed+videoMute+videoStill {speed=fast}	-	-
+two-249	ask	sticker+readText+pullReceipt+textPdf	built sticker+readText+pullReceipt+textPdf {}	sticker+readText+pullReceipt+photoPdf+textPdf	NOT BUILT
+two-250	plan	contactQr+businessCard	built contactQr+readText+businessCard {}	-	-
