@@ -41,7 +41,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
  */
 object DeletedNotice {
     const val APP = "Moved to Recently deleted. Settings › Recently deleted puts it back for 30 days."
-    const val PHOTOS = "They're in the phone's bin for 30 days — you can get them back from the Gallery or Files app."
+    const val PHOTOS = "They're in the phone's trash for 30 days — you can get them back from the Gallery or Files app."
     /** Recently deleted is in My stuff now; the sentence, in every language, still named Settings. */
     fun place(said: String): String = said.replace(I18n.t("Settings") + " ›", I18n.t("My stuff") + " ›")
     val message = MutableStateFlow<String?>(null)

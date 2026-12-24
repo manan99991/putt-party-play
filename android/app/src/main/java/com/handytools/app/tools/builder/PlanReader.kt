@@ -189,7 +189,9 @@ object PlanReader {
 
     // By email or as a message, when the words say so. "This email", "my email" is what they start from, not an ending.
     fun ending(clean: String): Finish? {
-        val s = " " + clean.lowercase() + " "
+        // "So it fits in an email" says how small, and "not by email" the reverse: neither asks for it to be sent.
+        val s = (" " + clean.lowercase() + " ").replace(Regex("""\b(?:fits?|fitting|small|light|short|enough|right|ready|suitable|okay|ok|good|too (?:big|large|heavy|long)|limit|size)\b(?: \w+){0,2}? (?:(?:in|into|for|on|over|by|via|through) (?:an? |my |the )?|to (?:an? |my |the ))e-?mails?\b(?! it\b)"""), " ")
+            .replace(Regex("""\b(?:don'?t|do not|never|not|without|no need to) (?:\w+ )?(?:(?:by|via|in|an?|to) )*e-?mail\w*(?: (?:it|them|this))?\b"""), " ")
         fun like(p: String): Boolean = Regex(p).containsMatchIn(s)
         if (like("""\b(?:and|then|or|to|can|i|just|will|please|to be|and then) e?-?mails? (?:it|them|me|this|that|to|my|the|a|him|her|everyone|when)?\b|\be-?mail (?:it|them|me|to|a copy|everyone|him|her|my|this|these|those)\b|\b(?:by|via|on|over|through|in an?|as an?|to my|enough to|i can) e-?mail\b|\binto an? .{0,16}e-?mail\b|\band e-?mail\b|\b(?:send|sends|sent) .{0,40}\be-?mail\b""") &&
            (!like("""\bemail address(?:es)?\b""") || like("""\bsend\b|\bemail it\b"""))) { return Finish("mail", "") }

@@ -287,13 +287,13 @@ object MeetingDigest {
         val topic = if (r.headline.startsWith("About: ")) r.headline.removePrefix("About: ") else r.headline
         val subject = "Recap: " + if (topic.isEmpty() || topic == "Meeting notes") meeting else topic
         val b = StringBuilder()
-        b.append(if (people.isEmpty()) "Hi all," else "Hi " + people.take(3).joinToString(", ") + ",").append("\n\n")
-        b.append("Thanks for today. A quick recap:\n")
+        b.append(if (people.isEmpty()) com.handytools.app.I18n.t("Hi all,") else "Hi " + people.take(3).joinToString(", ") + ",").append("\n\n")
+        b.append(com.handytools.app.I18n.t("Thanks for today. A quick recap:\n"))
         for (p in r.points.take(3)) b.append("\n• ").append(p)
-        if (r.decisions.isNotEmpty()) { b.append("\n\nWe agreed:\n"); for (d in r.decisions.take(3)) b.append("\n• ").append(d) }
-        if (r.actions.isEmpty()) b.append("\n\nNo action items came up — reply if I missed one.")
+        if (r.decisions.isNotEmpty()) { b.append(com.handytools.app.I18n.t("\n\nWe agreed:\n")); for (d in r.decisions.take(3)) b.append("\n• ").append(d) }
+        if (r.actions.isEmpty()) b.append(com.handytools.app.I18n.t("\n\nNo action items came up — reply if I missed one."))
         else {
-            b.append("\n\nNext steps:\n")
+            b.append(com.handytools.app.I18n.t("\n\nNext steps:\n"))
             for (a in r.actions.take(6)) {
                 var l = "\n• "
                 val o = a.owner
@@ -301,7 +301,7 @@ object MeetingDigest {
                 a.due?.let { l += " — by $it" }
                 b.append(l)
             }
-            b.append("\n\nLet me know if I missed anything.")
+            b.append(com.handytools.app.I18n.t("\n\nLet me know if I missed anything."))
         }
         b.append("\n\nBest,")
         return subject to b.toString()

@@ -104,6 +104,7 @@ fun MemeScreen() {
     }
 
     PowerToolPage("meme", compactHeader = photo != null) {
+        com.handytools.app.tools.AskForWork(if (photo == null || top.isBlank() && bottom.isBlank()) null else listOf(photo, top, bottom, chosen))
         val p = photo
         if (p == null) {
             HCard(Modifier.fillMaxWidth()) {

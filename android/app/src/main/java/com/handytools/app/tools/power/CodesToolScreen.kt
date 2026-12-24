@@ -112,7 +112,7 @@ private fun ScanTab() {
     androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) { granted = true; camDenied = false }
     }
-    val picker = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.IMAGE)) { u ->
+    val picker = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.IMAGE), busy = { pickedUri != null && decoded == null && !imageError }) { u ->
         if (u != null) { pickedUri = u; imageError = false; decoded = null }
     }
 
@@ -158,9 +158,9 @@ private fun ScanTab() {
     } else {
         Spacer(Modifier.height(HandyTokens.Space12))
         if (camDenied) {
-            com.handytools.app.ui.PermissionCard("Camera", "Tenzy needs the camera to scan codes live. You can still scan a code from a picture below.", false,
+            com.handytools.app.ui.PermissionCard("Camera", com.handytools.app.I18n.t("Tenzy needs the camera to scan codes live. You can still scan a code from a picture below."), false,
                 android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:${ctx.packageName}")),
-                "Open settings", "The camera is only used while you scan — nothing is recorded or uploaded.")
+                "Open settings", com.handytools.app.I18n.t("The camera is only used while you scan — nothing is recorded or uploaded."))
         } else {
             HPrimaryButton("Allow camera") { permLauncher.launch(Manifest.permission.CAMERA) }
             NoteText(com.handytools.app.I18n.t("Camera access lets you scan live. You can also scan a picture from your gallery without it."))
@@ -305,7 +305,7 @@ private fun NfcSection() {
 
 /* ------------------------------------------------------------------ CREATE ------------------------------------------------------------------ */
 
-private enum class MakeType(val label: String) { TEXT("Text"), URL("Link"), WIFI("Wi-Fi"), PHONE("Phone"), SMS("SMS"), EMAIL("Email"), CONTACT("Contact"), GEO("Location"), MANY("Many at once") }
+private enum class MakeType(val label: String) { TEXT("Text"), URL("Link"), WIFI("Wi-Fi"), PHONE("Phone"), SMS("SMS"), EMAIL("Email"), CONTACT("Contact"), GEO("Location"), MANY(com.handytools.app.I18n.t("Many at once")) }
 
 @Composable
 private fun CreateTab() {
@@ -333,7 +333,7 @@ private fun CreateTab() {
         MakeType.WIFI -> {
             OutField(a, { a = it }, "Network name (SSID)")
             Spacer(Modifier.height(HandyTokens.Space8))
-            OutField(b, { b = it }, "Password (leave blank for open)")
+            OutField(b, { b = it }, com.handytools.app.I18n.t("Password (leave blank for open)"))
             Spacer(Modifier.height(HandyTokens.Space8))
             com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HChip("WPA/WPA2", secWpa) { secWpa = true }
@@ -348,7 +348,7 @@ private fun CreateTab() {
         MakeType.SMS -> {
             OutField(a, { a = it }, "Phone number")
             Spacer(Modifier.height(HandyTokens.Space8))
-            OutField(b, { b = it }, "Message (optional)")
+            OutField(b, { b = it }, com.handytools.app.I18n.t("Message (optional)"))
         }
         MakeType.GEO -> {
             OutField(a, { a = it }, "Latitude (e.g. 41.8781)")
@@ -358,16 +358,16 @@ private fun CreateTab() {
         MakeType.EMAIL -> {
             OutField(a, { a = it }, "Email address")
             Spacer(Modifier.height(HandyTokens.Space8))
-            OutField(b, { b = it }, "Subject (optional)")
+            OutField(b, { b = it }, com.handytools.app.I18n.t("Subject (optional)"))
             Spacer(Modifier.height(HandyTokens.Space8))
-            OutField(c, { c = it }, "Message (optional)")
+            OutField(c, { c = it }, com.handytools.app.I18n.t("Message (optional)"))
         }
         MakeType.CONTACT -> {
             OutField(a, { a = it }, "Full name")
             Spacer(Modifier.height(HandyTokens.Space8))
-            OutField(b, { b = it }, "Phone (optional)")
+            OutField(b, { b = it }, com.handytools.app.I18n.t("Phone (optional)"))
             Spacer(Modifier.height(HandyTokens.Space8))
-            OutField(c, { c = it }, "Email (optional)")
+            OutField(c, { c = it }, com.handytools.app.I18n.t("Email (optional)"))
         }
     }
 
@@ -417,7 +417,7 @@ private fun CreateTab() {
     HSecondaryButton("Share") {
         val b2 = bmp ?: return@HSecondaryButton
         val f = CodesEngine.cachePng(ctx, b2, "tenzy-qr")
-        if (f != null) Share.file(ctx, f, "image/png") else toast(ctx, "Couldn't prepare the image")
+        if (f != null) Share.file(ctx, f, "image/png") else toast(ctx, com.handytools.app.I18n.t("Couldn't prepare the image"))
     }
     if (type == MakeType.WIFI && payload.isNotBlank()) WifiCard(a.trim(), b, payload)
     NoteText(com.handytools.app.I18n.t("The code is generated on your phone. Wi-Fi codes carry the password in plain text — share them only with people you'd give the password to."))
@@ -467,13 +467,13 @@ private fun ManyCodes(raw: String, style: String) {
 
 @Composable
 private fun OutField(value: String, onChange: (String) -> Unit, label: String) {
-    OutlinedTextField(value, onChange, label = { Text(label) }, modifier = Modifier.fillMaxWidth(), singleLine = label != "Text" && label != "Message (optional)")
+    OutlinedTextField(value, onChange, label = { Text(com.handytools.app.I18n.t(label)) }, modifier = Modifier.fillMaxWidth(), singleLine = label != "Text" && label != "Message (optional)")
 }
 
 @Composable
 private fun Field(label: String, value: String) {
     Column(Modifier.padding(vertical = 4.dp)) {
-        Text(label, style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
     }
 }

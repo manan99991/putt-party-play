@@ -96,4 +96,13 @@ class ReceiptWordsTest {
         assertTrue(ReceiptMoney.tooBlurred(listOf(0.8f, 0.48f, 0.41f, 0.48f, 0.42f, 0.55f))); assertFalse(ReceiptMoney.tooBlurred(listOf(0.9f, 0.63f, 0.71f, 0.76f)))
         val t = "GREENFIELD MARDWARE\nTOTAL  86.38\nVISA  86.38"; assertFalse(ReceiptRules.read(t).check); assertTrue(ReceiptRules.read(t + "\n" + ReceiptMoney.BLURRED).check); assertTrue(CaptureClassifier.classify("Receipt\n" + t + "\n" + ReceiptMoney.BLURRED).check)
     }
+    /** No day on the paper: never today's in its place, and nothing is counted from today. */
+    @Test fun aDayThatCouldntBeReadStaysEmpty() {
+        val t = "Harbour Cafe\nFlat white  4.50\nAlmond bun  3.75\nTotal  8.25\nVISA  8.25"; assertEquals(null, CaptureClassifier.classify(t).purchaseMs); assertEquals(null, ReceiptVault.guessDate(t, today))
+        assertEquals("a day still to come was read wrong", null, ReceiptVault.guessDate("$t\n03/22/2027", today))
+        val r = Receipt(1, "Harbour Cafe", "8.25", 0L, 12, "", returnDays = 30); assertFalse(r.dated); assertEquals(null, r.warrantyEnds()); assertEquals(null, r.returnBy()); assertEquals(emptyList<ReceiptVault.Alert>(), ReceiptVault.alertsFor(r, today, 7, true, true))
+        assertEquals("Check the date", ExpenseCheck.dateCell("")); assertEquals("2026-12-03", ExpenseCheck.dateCell("2026-12-03"))
+        val head = "Date,Merchant,Total,Tax,Currency"; val names = head.split(','); assertEquals("the words are no date", "", ExpenseCheck.row(listOf("Check the date", "Cafe", "Check this total", "", ""), names).date); assertEquals(null, ExpenseCheck.row(listOf("Check the date", "Cafe", "Check this total", "", ""), names).total)
+        assertEquals("$head\nCheck the date,Cafe,45.00,,", ExpenseCheck.merged("", "$head\n,Cafe,45.00,,")); assertEquals("the same receipt again isn't added", "$head\nCheck the date,Cafe,45.00,,", ExpenseCheck.merged("$head\nCheck the date,Cafe,45.00,,", "$head\n,Cafe,45.00,,"))
+    }
 }

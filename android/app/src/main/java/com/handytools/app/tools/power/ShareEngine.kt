@@ -190,12 +190,12 @@ internal object ShareEngine {
                 suggested = wifi.addNetworkSuggestions(listOf(b.build())) == WifiManager.STATUS_NETWORK_SUGGESTIONS_SUCCESS
             } catch (_: Exception) {}
             try { ctx.startActivity(Intent(Settings.Panel.ACTION_WIFI).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
-            return if (suggested) "Handed “${c.ssid}” to Android — pick it in the Wi-Fi panel if it doesn't connect by itself. Password copied."
-            else "Pick “${c.ssid}” in the Wi-Fi panel and paste the password (it's copied)."
+            return if (suggested) com.handytools.app.I18n.f("Handed “%@” to Android — pick it in the Wi-Fi panel if it doesn't connect by itself. Password copied.", c.ssid)
+            else com.handytools.app.I18n.f("Pick “%@” in the Wi-Fi panel and paste the password (it's copied).", c.ssid)
         }
         if (legacyJoin(wifi, c)) return "Joining “${c.ssid}”…"
         try { ctx.startActivity(Intent(Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
-        return "Couldn't add it automatically — pick “${c.ssid}” in Wi-Fi settings and paste the password (it's copied)."
+        return com.handytools.app.I18n.f("Couldn't add it automatically — pick “%@” in Wi-Fi settings and paste the password (it's copied).", c.ssid)
     }
 
     /** Android 8–9: the old WifiConfiguration route. */

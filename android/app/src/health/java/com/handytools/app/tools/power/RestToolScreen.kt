@@ -255,7 +255,7 @@ private fun TimerRow() {
             listOf(0, 15, 30, 45, 60, 90).forEach { m ->
                 val on = minutes == m
                 Box(Modifier.weight(1f).heightIn(min = 36.dp).clip(CircleShape).background(if (on) Color.White else Color.White.copy(alpha = 0.14f))
-                    .clickable { RestAudio.setTimer(ctx, m) }.semantics { contentDescription = (if (m == 0) t("Off") else "$m min") + if (on) ", " + t("selected") else "" }
+                    .clickable { RestAudio.setTimer(ctx, m) }.semantics { contentDescription = (if (m == 0) t("Off") else com.handytools.app.I18n.f("%@ min", m)) + if (on) ", " + t("selected") else "" }
                     .testTag("rest-timer-$m"), contentAlignment = Alignment.Center) {
                     Text(if (m == 0) t("Off") else "$m", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = if (on) Color(0xFF2A1F5C) else Color.White, maxLines = 1)
                 }

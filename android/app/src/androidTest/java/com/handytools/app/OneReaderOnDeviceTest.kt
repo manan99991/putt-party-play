@@ -54,7 +54,7 @@ class OneReaderOnDeviceTest {
         added += g; h.ctx.contentResolver.openOutputStream(g)!!.use { o -> f.inputStream().use { it.copyTo(o) } }; File(h.ctx.filesDir, "receipts-waiting.json").delete()
         PaperFinds.gatherReceipts(h.ctx); out["autoruns"] = said(ReceiptsWaiting.load(h.ctx).waiting.firstOrNull { it.photo.substringAfterLast('/') == g.lastPathSegment })
         val row = ChainRunner.run(Chain("row", "Row", listOf(Step(Block.READ_TEXT), Step(Block.EXPENSE_ROW))), Payload.Pic(BitmapFactory.decodeFile(f.path)))
-        out["a built tool"] = ((row as? Outcome.Done)?.value as? Payload.Words)?.text?.lines()?.last()?.let { l -> com.handytools.app.tools.receipts.ExpenseCheck.fields(l).let { "${it[0].ifEmpty { null }} ${it[2]}${if (it[2].isEmpty()) " ?" else ""}" } } ?: "nothing: ${(row as? Outcome.Stopped)?.why}"
+        out["a built tool"] = ((row as? Outcome.Done)?.value as? Payload.Words)?.text?.lines()?.last()?.let { l -> com.handytools.app.tools.receipts.ExpenseCheck.fields(l).let { "${it[0].takeIf { d -> d != "Check the date" }} ${it[2].takeIf { x -> x != "Check this total" } ?: " ?"}" } } ?: "nothing: ${(row as? Outcome.Stopped)?.why}"
         val c = com.handytools.app.tools.receipts.ReceiptRows.papers(com.handytools.app.tools.receipts.ReceiptEyes.read(com.handytools.app.tools.receipts.ReceiptRows.readable(com.handytools.app.tools.power.CaptureImages.load(h.ctx, u)!!))).first().let { com.handytools.app.tools.power.CaptureClassifier.classify(it) }
         out["scan a document"] = "${day(c.purchaseMs)} ${c.total}${if (c.check) " ?" else ""}"
         android.util.Log.i("NEWWORK", "NEWWORK| $n $out"); out
@@ -80,7 +80,29 @@ class OneReaderOnDeviceTest {
     @Test fun aClipIsNeverMadeBigger() {
         val f = File(h.room, "located.mp4").also { o -> inst.context.assets.open("tools-a/located.mp4").use { i -> o.outputStream().use { i.copyTo(it) } } }
         val same = runBlocking { com.handytools.app.tools.power.VideoMake.shrink(h.ctx, uri(f), 25L * 1_048_576) {} }!!.file; assertEquals("already under it: as it was", f.length(), same.length())
-        inst.runOnMainSync { KeptPages.drop(KeptPages.of(h.ctx, "video")) }; h.offer = listOf(f); h.open("video"); h.tap("Choose a video"); assertTrue(h.until(30, "Do one thing to it")); h.tap("Shrink"); Thread.sleep(1500); h.shot("shrink-limit"); assertTrue("the limit starts below its size", h.find("Shrink under 25 MB") == null && h.find("Shrink under 0.1 MB") != null && h.find("Your own limit") != null)
+        inst.runOnMainSync { KeptPages.drop(KeptPages.of(h.ctx, "video")) }; h.offer = listOf(f); h.open("video"); h.tap("Choose a video"); assertTrue(h.until(30, "Do one thing to it")); h.tap("Shrink"); Thread.sleep(1500); h.shot("shrink-limit"); assertTrue("the limit starts below its size", h.find("Shrink under 25 MB") == null && (Regex("Shrink under ([0-9.]+) MB").find(h.ui.findObject(androidx.test.uiautomator.By.textStartsWith("Shrink under"))?.text ?: "")?.groupValues?.get(1)?.toDoubleOrNull() ?: 0.0).let { it > 0 && it * 1_000_000 < f.length() } && h.find("Your own limit") != null)
         assertTrue(com.handytools.app.tools.PhoneRoom.full(3L * 1_048_576)); assertTrue(!com.handytools.app.tools.PhoneRoom.full(500L * 1_048_576))
+    }
+    /** A receipt with no day on it: every way says so, none puts today's. */
+    @Test fun noDayIsNeverToday() {
+        val w = ways("nodate.jpg"); assertEquals("$w", setOf("null 16.55"), w.values.toSet())
+        h.offer = listOf(asset("nodate.jpg")); h.open("receipts"); h.tap("From Photos"); assertTrue(h.until(90, "Save receipt")); assertTrue(h.find("Date: —") != null); assertTrue(h.find("Check the date") != null); h.shot("nodate-keep")
+        h.tap("1 year"); assertTrue("a warranty needs the day", h.find("Choose the date first") != null); h.shot("nodate-warranty"); h.tap("Save"); assertTrue("not saved without it", h.says("Save receipt") || h.find("Save receipt") != null)
+        h.tap("No warranty"); h.tap("Save"); Thread.sleep(1500); val kept = com.handytools.app.tools.receipts.ReceiptStore.load(h.ctx).maxBy { it.addedMs }; assertEquals(0L, kept.purchaseMs); assertEquals("16.55", kept.total); assertTrue(h.find("Check the date") != null); h.shot("nodate-list")
+        inst.runOnMainSync { KeptPages.drop(KeptPages.of(h.ctx, "docs")) }; h.offer = listOf(asset("nodate.jpg")); h.open("docs"); h.tap("Capture"); h.tap("Library"); assertTrue(h.until(90, "Detected")); assertTrue(h.find("Check the date") != null); h.shot("nodate-scan")
+        // Waiting from an autorun: held back until the day is put in.
+        assertTrue(ReceiptsWaiting.load(h.ctx).waiting.none { it.dateMs != null })
+    }
+    /** The Excel file, opened and read cell by cell: rupees are INR, and a day that's missing says so. */
+    @Test fun theExcelFileSaysRupeesAndWhatIsMissing() = runBlocking {
+        val slips = ArrayList<com.handytools.app.tools.power.Slip>()
+        for (n in listOf("ft_2043.jpg", "nodate.jpg", "ft_2041.jpg")) { val u = uri(asset(n)); PaperFinds.readThese(h.ctx, mapOf(u to false), { _, _ -> }) { x, s -> slips += com.handytools.app.tools.power.Slip(x, s.receipts.single(), s.texts.single()) } }
+        val f = com.handytools.app.tools.power.ReceiptSheet.excel(h.ctx, slips)!!
+        val xml = java.util.zip.ZipFile(f).use { z -> z.getInputStream(z.getEntry("xl/worksheets/sheet1.xml")).bufferedReader().readText() }
+        fun cell(at: String) = Regex("<c r=\"$at\"[^>]*>(.*?)</c>").find(xml)?.groupValues?.get(1)?.replace(Regex("<[^>]+>"), "").orEmpty()
+        android.util.Log.i("NEWWORK", "NEWWORK| excel " + (1..4).map { r -> ('A'..'E').map { cell("$it$r") } })
+        assertEquals(listOf("Date", "Merchant", "Total", "Tax", "Currency"), ('A'..'E').map { cell("${it}1") })
+        assertEquals(listOf("2026-12-05", "1065.76", "INR"), listOf("A2", "C2", "E2").map(::cell)); assertTrue("the total is a number", Regex("<c r=\"C2\"><v>1065.76</v>").containsMatchIn(xml))
+        assertEquals(listOf("Check the date", "16.55", "EUR"), listOf("A3", "C3", "E3").map(::cell)); assertEquals(listOf("2026-11-28", "186.38", "USD"), listOf("A4", "C4", "E4").map(::cell))
     }
 }

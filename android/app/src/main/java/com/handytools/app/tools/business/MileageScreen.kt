@@ -92,6 +92,7 @@ fun MileageScreen() {
     androidx.compose.runtime.LaunchedEffect(editing) { if (editing != null) form.bringIntoView() }
 
     PowerToolPage("mileage") {
+        com.handytools.app.tools.AskForWork(listOf(from, to, why, miles).takeIf { l -> l.any { it.isNotBlank() } })
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp)) {
                 if (years.size > 1) { ChipRow { years.take(6).forEach { y -> HChip("$y", year == y) { year = y; exporting = false } } }; Spacer(Modifier.height(6.dp)) }

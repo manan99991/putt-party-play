@@ -64,7 +64,7 @@ class JobsKeepOnDeviceTest {
     @Test fun aFinishedVideoWaitsToo() {
         h.offer = listOf(clip()); h.open("video"); h.tap("Choose a video"); Thread.sleep(3000); h.tap("Mute"); h.tap("Remove the sound")
         leave(); assertTrue("made with the page closed", results(120) { f, _ -> f.size == 1 && f[0].extension == "mp4" && f[0].length() > 1000 })
-        h.open("video"); assertTrue("still there", h.find("Save and bin the original") != null); h.shot("video-back")
+        h.open("video"); assertTrue("still there", h.find("Save and trash the original") != null); h.shot("video-back")
     }
     private fun clip(): File = kotlinx.coroutines.runBlocking {
         val item = androidx.media3.common.MediaItem.Builder().setUri(android.net.Uri.fromFile(photo())).setImageDurationMs(6000).build()

@@ -23,6 +23,7 @@ object RatingAsk {
 
     /** A result was saved or shared. Counts it, and asks at a milestone. */
     fun keptSomething(ctx: Context) {
+        com.handytools.app.tools.Handed.over()
         val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val made = p.getInt("made", 0) + 1
         p.edit().putInt("made", made).apply()

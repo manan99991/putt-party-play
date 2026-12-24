@@ -98,6 +98,7 @@ object MeasureStore {
         SavedList.write(file(ctx), JSONArray().apply { l.forEach { put(JSONObject().put("id", it.id).put("name", it.name).put("value", it.value).put("date", it.date)) } }, this::one)
     }
     fun add(ctx: Context, name: String, value: String) {
+        com.handytools.app.tools.Handed.over()
         store(ctx, listOf(Saved(UUID.randomUUID().toString(), name.trim().ifEmpty { "Measurement" }, value, System.currentTimeMillis())) + load(ctx))
     }
     fun remove(ctx: Context, s: Saved) {
@@ -225,6 +226,7 @@ private fun Measuring(ar: ArMeasure, job: MeasureFlow.Job, metric: Boolean, onBa
         onDispose { lifecycle.lifecycle.removeObserver(obs); view.onPause(); ar.pause() }
     }
     val p = ar.points
+    com.handytools.app.tools.AskForWork(if (p.isEmpty()) null else p.size to closed)
     // A floor closes itself when the next corner lands back on the first one.
     LaunchedEffect(p.size) {
         if (job == MeasureFlow.Job.FLOOR && !closed && p.size >= 4 && MeasureMath.distance(p[0], p.last()) < 0.15f) { ar.undo(); closed = true }
@@ -392,7 +394,7 @@ private fun BuyCard(p: List<V3>, metric: Boolean) {
 @Composable
 private fun Stepper(label: String, minus: () -> Unit, plus: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.weight(1f), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
+        Text(com.handytools.app.I18n.t(label), Modifier.weight(1f), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
         TextButton(minus) { Text("−", fontSize = 20.sp, color = HandyColors.Accent) }
         TextButton(plus) { Text("+", fontSize = 20.sp, color = HandyColors.Accent) }
     }
@@ -410,6 +412,7 @@ internal fun FromPhoto(metric: Boolean, start: Bitmap? = null, onSaved: () -> Un
     var taps by remember { mutableStateOf(listOf<Pair<Float, Float>>()) }
     var box by remember { mutableStateOf(IntSize(1, 1)) }
     var note by remember { mutableStateOf<String?>(null) }
+    com.handytools.app.tools.AskForWork(taps.ifEmpty { null })
     // One only: the taps are measured on one picture.
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u: Uri? -> if (u != null) { bmp = SafeBitmap.decode(ctx, u, 2000); taps = emptyList() } }
     val camera = com.handytools.app.ui.rememberCamera { u -> bmp = SafeBitmap.decode(ctx, u, 2000); taps = emptyList() }

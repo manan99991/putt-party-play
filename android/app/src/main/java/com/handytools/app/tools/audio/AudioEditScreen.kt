@@ -140,6 +140,7 @@ fun AudioEditScreen() {
     }
 
     PowerToolPage("audioedit", compactHeader = file != null || job.result != null) {
+        com.handytools.app.tools.AskForWork(if (file == null || job.result != null || job.running || total <= 0 || start <= 0.0 && end >= total) null else listOf(start, end, cutOut))
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val res = job.result
             val cur = file

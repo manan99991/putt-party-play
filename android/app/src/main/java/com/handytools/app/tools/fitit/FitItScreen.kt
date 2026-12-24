@@ -100,10 +100,10 @@ fun FitItScreen() {
         if (k == FitKind.VIDEO && target < 1_000_000L) target = 16_000_000L
     }
     val camera = rememberCamera { take(it, FitKind.PHOTO) }
-    val media = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO)) { u ->
+    val media = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO), busy = { working }) { u ->
         if (u != null) take(u, if ((ctx.contentResolver.getType(u) ?: "").startsWith("video")) FitKind.VIDEO else FitKind.PHOTO)
     }
-    val pickPdf = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { u ->
+    val pickPdf = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF), busy = { working }) { u ->
         if (u != null) {
             reset(); kind = FitKind.PDF; uri = u; srcName = PdfCore.name(ctx, u) + ".pdf"; srcBytes = 0L   // not the last file's size while this one is read
             scope.launch { pdf = withContext(Dispatchers.IO) { PdfCore.copy(ctx, u) }; srcBytes = pdf?.length() ?: 0L
@@ -164,7 +164,7 @@ fun FitItScreen() {
         note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.padding(top = 6.dp)) }
         Spacer(Modifier.height(12.dp))
         if (working) {
-            WorkProgress(if (k == FitKind.VIDEO) "Fitting your video…" else "Fitting…", (progress * 100).toInt(), if (progress > 0f) 100 else 0, started)
+            WorkProgress(if (k == FitKind.VIDEO) "Fitting your video…" else "Fitting…", (progress * 10_000).toInt(), if (progress > 0f) 10_000 else 0, started)
             HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("fitit-stop")) { job?.cancel(); job = null; working = false }
         }
         val out = outFile

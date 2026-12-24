@@ -108,17 +108,17 @@ private val PHOTO_JOBS = listOf(
     Triple("Change its format", "A JPG that opens anywhere", 5),
 )
 private val SHRINK_TARGETS = listOf("Under 500 KB", "Under 1 MB", "Under 2 MB", "Under 5 MB", "1080p", "720p")
-private val SHRINK_KB = listOf(500L, 1024L, 2048L, 5120L, 0L, 0L)
+private val SHRINK_KB = listOf(500L, 1000L, 2000L, 5000L, 0L, 0L)
 private val SHRINK_PX = listOf(0, 0, 0, 0, 1080, 720)
 // Video shrink targets. Like iOS: offer true file-size budgets (we hit them by computing a
 // bitrate from the clip's duration) as well as plain resolution caps. Triple = (label, max height
 // in px, byte budget — 0 means "resolution only, keep quality"). The 480p entry stays LAST so the
 // "Try 480p" fallback can point at it by index.
 private val VIDEO_TARGETS = listOf(
-    Triple("Keep 4K / original", 0, 0L),   // height 0 = no downscale, keep full resolution
-    Triple("Under 10 MB", 1080, 10L * 1024 * 1024),
-    Triple("Under 25 MB", 1080, 25L * 1024 * 1024),
-    Triple("Under 50 MB", 1080, 50L * 1024 * 1024),
+    Triple(com.handytools.app.I18n.t("Keep 4K / original"), 0, 0L),   // height 0 = no downscale, keep full resolution
+    Triple("Under 10 MB", 1080, 10_000_000L),
+    Triple("Under 25 MB", 1080, 25_000_000L),
+    Triple("Under 50 MB", 1080, 50_000_000L),
     Triple("1080p", 1080, 0L),
     Triple("720p", 720, 0L),
     Triple("480p", 480, 0L),
@@ -288,11 +288,11 @@ fun MediaToolScreen() {
             b.setVideoMimeType(MimeTypes.VIDEO_H264).setEncoderFactory(DefaultEncoderFactory.Builder(ctx)
                 .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(Smaller.rate(budget, had, durMs, attempt)).build()).build())
         }
-        val tag = if (budget > 0L) "${budget / (1024 * 1024)}MB" else if (targetH > 0) "${targetH}p" else "4K"
+        val tag = if (budget > 0L) "${budget / 1_000_000}MB" else if (targetH > 0) "${targetH}p" else "4K"
         for (attempt in 0 until 3) {
             var bigger = false
-            val ok = export(edited, configure(attempt), "Tenzy-$tag-${System.currentTimeMillis()}.mp4", "video/mp4", MediaEngine.Kind.VIDEO, keep = { f -> (had <= 0L || f.length() < had).also { bigger = !it } }) { why -> fail(com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't shrink this video ($why).")) }
-            if (ok) return true
+            val ok = export(edited, configure(attempt), "Tenzy-$tag-${System.currentTimeMillis()}.mp4", "video/mp4", MediaEngine.Kind.VIDEO, keep = { f -> ((had <= 0L || f.length() < had) && (budget <= 0L || f.length() <= budget || attempt == 2)).also { bigger = !it } }) { why -> fail(com.handytools.app.tools.PhoneRoom.why(ctx, com.handytools.app.I18n.f("Couldn't shrink this video (%@).", why))) }
+            if (ok) { if (budget in 1 until resultBytes) info(com.handytools.app.I18n.f("%@ is as small as it gets. That's over the %@ you asked for.", MediaEngine.human(resultBytes), MediaEngine.human(budget))); return true }
             if (!bigger) return false
         }
         info("This video is already as small as it gets without spoiling it. Your original is unchanged.")
@@ -306,13 +306,13 @@ fun MediaToolScreen() {
             job = page.long {
                 val enc = withContext(Dispatchers.IO) {
                     if (SHRINK_PX[shrinkSel] > 0) MediaEngine.shrinkToPx(p.bitmap, SHRINK_PX[shrinkSel]).let { e -> if (p.bytes > 0 && e.bytes.size >= p.bytes) Smaller.photo(p.bitmap, p.bytes, p.bytes) else e }
-                    else Smaller.photo(p.bitmap, SHRINK_KB[shrinkSel] * 1024, p.bytes)
+                    else Smaller.photo(p.bitmap, SHRINK_KB[shrinkSel] * 1000, p.bytes)
                 }
                 val preview = withContext(Dispatchers.IO) { android.graphics.BitmapFactory.decodeByteArray(enc.bytes, 0, enc.bytes.size) } ?: p.bitmap
-                val hit = SHRINK_KB[shrinkSel] == 0L || enc.bytes.size <= SHRINK_KB[shrinkSel] * 1024
+                val hit = SHRINK_KB[shrinkSel] == 0L || enc.bytes.size <= SHRINK_KB[shrinkSel] * 1000
                 finishImage(enc.bytes, "${MediaEngine.baseName(p.name)}-small.jpg", "image/jpeg", preview, "${enc.width}×${enc.height}", false, "media_img", Limits.FREE_CONVERT_PER_DAY)
-                if (!hit) info("Got it to ${MediaEngine.human(enc.bytes.size.toLong())} — as small as it goes without wrecking it.")
-                else if (SHRINK_KB[shrinkSel] > 0 && p.bytes in 1..SHRINK_KB[shrinkSel] * 1024) info(com.handytools.app.I18n.f("Already small enough: %@", MediaEngine.human(p.bytes)))
+                if (!hit) info(com.handytools.app.I18n.f("%@ is as small as it gets. That's over the %@ you asked for.", MediaEngine.human(enc.bytes.size.toLong()), MediaEngine.human(SHRINK_KB[shrinkSel] * 1000)))
+                else if (SHRINK_KB[shrinkSel] > 0 && p.bytes in 1..SHRINK_KB[shrinkSel] * 1000) info(com.handytools.app.I18n.f("Already small enough: %@", MediaEngine.human(p.bytes)))
             }
             return
         }
@@ -327,8 +327,8 @@ fun MediaToolScreen() {
                 val next = queue.firstOrNull()
                 if (next == null || !Usage.hasRoom(ctx, "media_vid", Limits.FREE_VIDEO_PER_DAY)) {
                     batchRun = false
-                    if (next != null) info("Shrunk $made of $batchTotal — today's free video limit is used up. Pro has no limit.")
-                    else if (made == batchTotal) info("All $batchTotal videos shrunk") else info("Shrunk $made of $batchTotal. The others couldn't be made smaller.")
+                    if (next != null) info(com.handytools.app.I18n.f("Shrunk %@ of %@ — today's free video limit is used up. Pro has no limit.", made, batchTotal))
+                    else if (made == batchTotal) info(com.handytools.app.I18n.f("All %@ videos shrunk", batchTotal)) else info(com.handytools.app.I18n.f("Shrunk %@ of %@. The others couldn't be made smaller.", made, batchTotal))
                     break
                 }
                 queue.removeAt(0); batchIdx += 1; v = next; video = next; videoBytes = MediaEngine.sizeOf(ctx, next)
@@ -392,7 +392,7 @@ fun MediaToolScreen() {
             }
             working = false
             if (found == null) fail("Couldn't read text in this photo — drag boxes by hand instead.")
-            else { boxes.addAll(found); info(if (found.isEmpty()) "No numbers or emails spotted — drag to black out anything else." else "Boxed ${found.size} number${if (found.size == 1) "" else "s"}/emails · drag more, or tap Black it out") }
+            else { boxes.addAll(found); info(if (found.isEmpty()) com.handytools.app.I18n.t("No numbers or emails spotted — drag to black out anything else.") else com.handytools.app.I18n.f("Boxed numbers/emails: %@ · drag more, or tap Black it out", found.size)) }
         }
     }
 
@@ -469,7 +469,7 @@ fun MediaToolScreen() {
             2 -> {
                 if (v == null) { fail("Pick a video for this one."); return }
                 val edited = EditedMediaItem.Builder(MediaItem.fromUri(v)).build()
-                runVideo(edited, { it }, "Tenzy-${System.currentTimeMillis()}.mp4", "video/mp4", MediaEngine.Kind.VIDEO) { why -> fail(com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't convert this clip ($why). Try Shrink at 720p instead — that always re-encodes.")) }
+                runVideo(edited, { it }, "Tenzy-${System.currentTimeMillis()}.mp4", "video/mp4", MediaEngine.Kind.VIDEO) { why -> fail(com.handytools.app.tools.PhoneRoom.why(ctx, com.handytools.app.I18n.f("Couldn't convert this clip (%@). Try Shrink at 720p instead — that always re-encodes.", why))) }
             }
             3 -> {
                 if (v == null) { fail("Pick a video for this one."); return }
@@ -499,7 +499,7 @@ fun MediaToolScreen() {
                     } else {
                         // Not AAC (e.g. WebM/Opus) — re-encode the sound to AAC with the transcoder instead.
                         val edited = EditedMediaItem.Builder(MediaItem.fromUri(v)).setRemoveVideo(true).build()
-                        export(edited, { it.setAudioMimeType(MimeTypes.AUDIO_AAC) }, "Tenzy-audio-${System.currentTimeMillis()}.m4a", "audio/mp4", MediaEngine.Kind.AUDIO) { why -> fail("Couldn't pull the audio out ($why).") }
+                        export(edited, { it.setAudioMimeType(MimeTypes.AUDIO_AAC) }, "Tenzy-audio-${System.currentTimeMillis()}.m4a", "audio/mp4", MediaEngine.Kind.AUDIO) { why -> fail(com.handytools.app.I18n.f("Couldn't pull the audio out (%@).", why)) }
                     }
                 }
             }
@@ -521,6 +521,7 @@ fun MediaToolScreen() {
     // The question comes first, as on the iPhone; the row of jobs only once there is an answer (or a video, which has jobs of its own).
     val choosing = photo != null && !asked
     PowerToolPage("media", tabs = if (asked && photo != null || video != null) TABS else emptyList(), selected = tab, compactHeader = photo != null || video != null, onTab = { if (it != tab && !working) { clearResult(); stripped = false }; tab = it }, accent = tabTints.getOrNull(tab)) {
+        com.handytools.app.tools.AskForWork(if (boxes.isEmpty() || ready.isNotEmpty()) null else boxes.toList())
         val shown = result ?: photo?.bitmap
         val vid = video
         if (shown != null) {
@@ -588,7 +589,7 @@ fun MediaToolScreen() {
                     Text(if (working) com.handytools.app.I18n.f("Video %@ of %@", batchIdx, batchTotal) else com.handytools.app.I18n.f("%@ videos queued — they'll be shrunk one after another with the target above.", queue.size + 1),
                         style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(bottom = 8.dp))
                 }
-                HPrimaryButton(if (working) "Shrinking…" else if (queue.isNotEmpty()) "Shrink ${queue.size + 1} videos" else "Shrink", enabled = (hasPhoto || hasVideo) && !working && room) { batchRun = queue.isNotEmpty(); batchIdx = 1; shrink() }
+                HPrimaryButton(if (working) "Shrinking…" else if (queue.isNotEmpty()) com.handytools.app.I18n.f("Shrink %@ videos", queue.size + 1) else "Shrink", enabled = (hasPhoto || hasVideo) && !working && room) { batchRun = queue.isNotEmpty(); batchIdx = 1; shrink() }
                 if (statusIsError && hasVideo && vidSel != VID_480P_INDEX) {
                     Spacer(Modifier.height(8.dp))
                     HSecondaryButton("Try 480p", enabled = !working) { vidSel = VID_480P_INDEX; shrink() }
@@ -611,7 +612,7 @@ fun MediaToolScreen() {
                                 .border(if (bgColour == i) 3.dp else 1.dp, if (bgColour == i) HandyColors.Accent else Handy.palette.border, CircleShape)
                                 .clickable { bgColour = i }
                                 // Colour swatches are icon-less interactive nodes — name each one and its state.
-                                .semantics { contentDescription = "Background color ${i + 1}" + if (bgColour == i) ", selected" else "" })
+                                .semantics { contentDescription = com.handytools.app.I18n.f("Background color %@", i + 1) + if (bgColour == i) ", selected" else "" })
                         }
                     }
                 }
@@ -666,7 +667,7 @@ fun MediaToolScreen() {
                     Spacer(Modifier.height(10.dp))
                     HSecondaryButton(if (working) "Building…" else "Make print sheet", enabled = !working && imgRoom) { printSheet() }
                 }
-                NoteText(com.handytools.app.I18n.t("Centres the face and crops to the exact ratio at 300 dpi; prints 4 or 6 on a 4×6 sheet. Always check your authority's exact rules before printing."))
+                NoteText(com.handytools.app.I18n.t("Centers the face and crops to the exact ratio at 300 dpi; prints 4 or 6 on a 4×6 sheet. Always check your authority's exact rules before printing."))
                 if (hasVideo) NoteText(com.handytools.app.I18n.t("Passport photos come from photos — choose a photo above."))
             }
             4 -> {
@@ -675,8 +676,8 @@ fun MediaToolScreen() {
                 HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp)) {
                         ExifRow("GPS location", if (stripped) null else rows?.gps, rows, stripped, hasPhoto)
-                        ExifRow("Camera / device", if (stripped) null else rows?.device, rows, stripped, hasPhoto)
-                        ExifRow("Date taken", if (stripped) null else rows?.date, rows, stripped, hasPhoto)
+                        ExifRow(com.handytools.app.I18n.t("Camera / device"), if (stripped) null else rows?.device, rows, stripped, hasPhoto)
+                        ExifRow(com.handytools.app.I18n.t("Date taken"), if (stripped) null else rows?.date, rows, stripped, hasPhoto)
                     }
                 }
                 QuotaNote(imgRoom, "photos")
@@ -744,7 +745,7 @@ fun MediaToolScreen() {
 @Composable
 private fun Going(words: String, part: Float?, onStop: () -> Unit) {
     val began = remember { System.currentTimeMillis() }
-    com.handytools.app.ui.WorkProgress(words, ((part ?: 0f) * 100).toInt(), if ((part ?: 0f) > 0f) 100 else 0, began)
+    com.handytools.app.ui.WorkProgress(words, ((part ?: 0f) * 10_000).toInt(), if ((part ?: 0f) > 0f) 10_000 else 0, began)
     com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Stop"), Modifier.fillMaxWidth().testTag("media-stop")) { onStop() }
 }
 
@@ -769,19 +770,19 @@ private fun QuotaNote(room: Boolean, what: String) {
 private fun Stat(value: String, label: String, modifier: Modifier) {
     Column(modifier.clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).padding(vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-        Text(label, style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
     }
 }
 
 @Composable
 private fun ExifRow(label: String, value: String?, rows: MediaEngine.ExifRows?, stripped: Boolean, hasPhoto: Boolean) {
     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(label, color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
+        Text(com.handytools.app.I18n.t(label), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
         val (text, tint) = when {
             stripped -> "Removed" to HandyColors.Success
             !hasPhoto -> "—" to Handy.palette.textSecondary
             rows == null -> "…" to Handy.palette.textSecondary
-            !rows.readOk -> "Couldn't read" to HandyColors.Amber
+            !rows.readOk -> com.handytools.app.I18n.t("Couldn't read") to HandyColors.Amber
             value == null -> "None" to Handy.palette.textSecondary
             else -> value to HandyColors.Amber
         }

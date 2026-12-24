@@ -64,7 +64,7 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
     var confirm by remember { mutableStateOf(false) }
 
     // A .vcf file (for example Google's "Export as vCard") is handed to the system importer, which asks which account to save into.
-    val vcfPicker = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.FILE)) { uri ->
+    val vcfPicker = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.FILE), busy = { busy }) { uri ->
         if (uri != null) runCatching {
             ctx.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "text/x-vcard")
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -120,7 +120,7 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
                 val n = fromAcc?.count ?: 0
                 HPrimaryButton(
                     if (fromAcc == null || toAcc == null) "Pick two accounts"
-                    else "${if (move) "Move" else "Copy"} $n contact${if (n == 1) "" else "s"} to ${toAcc.name ?: toAcc.kind}",
+                    else com.handytools.app.I18n.f(if (move) "Move contacts (%@) to %@" else "Copy contacts (%@) to %@", n, toAcc.name ?: toAcc.kind),
                     enabled = ready
                 ) { if (move) confirm = true else run() }
                 if (busy) { Spacer(Modifier.height(8.dp)); com.handytools.app.ui.ThinBar(progress = { progress }, modifier = Modifier.fillMaxWidth()) }
@@ -133,10 +133,10 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
                     HCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(14.dp)) {
                             Text(com.handytools.app.I18n.f("%@ added", o.copied), style = MaterialTheme.typography.titleMedium)
-                            if (o.alreadyThere > 0) NoteText("${o.alreadyThere} already there, so skipped")
-                            if (o.failed > 0) NoteText("${o.failed} couldn't be added. They were left where they are.")
+                            if (o.alreadyThere > 0) NoteText(com.handytools.app.I18n.f("%@ already there, so skipped", o.alreadyThere))
+                            if (o.failed > 0) NoteText(com.handytools.app.I18n.f("%@ couldn't be added. They were left where they are.", o.failed))
                             if (o.kept > 0) NoteText(com.handytools.app.I18n.fmt("%d stayed where they were: they hold something the other account doesn't.", o.kept))
-                            if (o.removed > 0) NoteText("${o.removed} removed from the old account")
+                            if (o.removed > 0) NoteText(com.handytools.app.I18n.f("%@ removed from the old account", o.removed))
                             backup?.let { f -> TextButton(onClick = { Share.file(ctx, f, "text/x-vcard") }) { Text(com.handytools.app.I18n.t("Save the backup file")) } }
                         }
                     }

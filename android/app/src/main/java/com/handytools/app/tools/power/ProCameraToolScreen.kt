@@ -414,6 +414,7 @@ fun ProCameraToolScreen() {
 
     val tabs = listOf("Photo", "Video", "Guided shots")
     PowerToolPage("procam", tabs = tabs, selected = tab, onTab = { if (recording == null) { tab = it; message = null } }, compactHeader = shot != null || clip != null || report != null) {
+        com.handytools.app.tools.AskForWork(if (recording != null) "recording" else shot ?: clip ?: if (report == null) taken.toList().ifEmpty { null } else null)
         if (!granted) {
             Text(t("Pro Camera needs camera access. Nothing is uploaded — photos save to your gallery only."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
             Spacer(Modifier.height(12.dp))
@@ -633,7 +634,7 @@ private fun ClipReview(file: File, onDone: () -> Unit, onKeep: () -> Unit) {
     info?.first?.let { Image(it.asImageBitmap(), I18n.t("Preview"), contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().height(300.dp).clip(RoundedCornerShape(12.dp))) }
     val line = (info?.let { FilmingCoach.timeText(it.second / 1000.0) } ?: "") + " · " + android.text.format.Formatter.formatShortFileSize(ctx, file.length()) +
         (if (info?.third == false) " · " + I18n.t("no sound") else "")
-    Text(line, fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.testTag("procam-clip-info"))
+    Text(com.handytools.app.I18n.t(line), fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.testTag("procam-clip-info"))
     Spacer(Modifier.height(10.dp))
     HPrimaryButton("Save to Photos", Modifier.testTag("procam-clip-save")) { onKeep() }
     Spacer(Modifier.height(6.dp))

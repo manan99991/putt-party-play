@@ -203,11 +203,12 @@ fun ScrubberToolScreen() {
             val why = r.why
             videoWorking = false; videoProgress = null
             if (why == null) { videoOut = out; videoStatus = if (r.found || (!hideFaces && !hideText)) "Watch it through before you share it." else "No faces or words were found to hide. The location and other hidden details are gone. Watch it before you share it." }
-            else videoStatus = com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't process this clip ($why). Try a shorter video.")
+            else videoStatus = com.handytools.app.tools.PhoneRoom.why(ctx, com.handytools.app.I18n.f("Couldn't process this clip (%@). Try a shorter video.", why))
         }
     }
 
     PowerToolPage("scrubber", compactHeader = shots.isNotEmpty() || videoUri != null) {
+        com.handytools.app.tools.AskForWork(if (shots.isEmpty()) null else listOf(shots.map { it.uri }, manual.values.map { it.size }, shownAgain.toList(), hideFaces, hideText, style))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
             HPrimaryButton("Pick photos", Modifier.weight(1.3f)) {
                 imagePicker.launch(arrayOf("image/*"))
@@ -283,7 +284,7 @@ fun ScrubberToolScreen() {
                             }
                         }
                 ) {
-                    Image(shown.asImageBitmap(), "Scrubbed preview", Modifier.matchParentSize())
+                    Image(shown.asImageBitmap(), com.handytools.app.I18n.t("Scrubbed preview"), Modifier.matchParentSize())
                     // Live feedback while dragging: translucent accent boxes the brush is laying down
                     // (the real pixelation is baked into the preview on drag end).
                     Canvas(Modifier.matchParentSize()) {
@@ -365,7 +366,7 @@ fun ScrubberToolScreen() {
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary,
             )
             if (videoWorking) {
-                com.handytools.app.ui.WorkProgress("Scrubbing video…", ((videoProgress ?: 0f) * 100).toInt(), if ((videoProgress ?: 0f) > 0f) 100 else 0, started)
+                com.handytools.app.ui.WorkProgress("Scrubbing video…", ((videoProgress ?: 0f) * 10_000).toInt(), if ((videoProgress ?: 0f) > 0f) 10_000 else 0, started)
                 com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Stop"), Modifier.fillMaxWidth().testTag("scrub-stop")) { job?.cancel(); job = null; videoWorking = false; videoProgress = null }
             }
             Spacer(Modifier.height(HandyTokens.Space12))

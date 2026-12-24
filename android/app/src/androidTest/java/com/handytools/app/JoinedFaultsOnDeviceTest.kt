@@ -10,7 +10,6 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
@@ -56,9 +55,13 @@ class JoinedFaultsOnDeviceTest {
     @After fun shut() { runCatching { open?.close() }; Cutout.stand = null; PaperFinds.standIn = null; PaperFinds.patience = 180_000L; LookFirst.files = emptyList(); File(ctx.filesDir, "lists").deleteRecursively(); OwnReminders.load(ctx).forEach { OwnReminders.remove(ctx, it.id) } }
 
     private fun file(path: String): File = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, path.substringAfterLast('/')).also { f -> inst.context.assets.open(path).use { i -> f.outputStream().use { i.copyTo(it) } } }
+    private fun sh(c: String): String = android.os.ParcelFileDescriptor.AutoCloseInputStream(inst.uiAutomation.executeShellCommand(c)).bufferedReader().use { it.readText() }
     private fun tag(t: String) = rule.onAllNodes(hasTestTag(t), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun says(t: String) = rule.onAllNodes(hasText(t, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
-    private fun until(ms: Long = 40_000, what: () -> Boolean) = try { rule.waitUntil(ms) { runCatching(what).getOrDefault(false) } } catch (e: Throwable) { Shots.save("joined-waited"); throw e }
+    private fun until(ms: Long = 40_000, what: () -> Boolean) = try { rule.waitUntil(ms) { runCatching(what).getOrDefault(false) } } catch (e: Throwable) { Shots.save("joined-waited")
+        // What was on the page, and whether it could be read at all.
+        throw AssertionError("still waiting; " + runCatching { what() }.fold({ "the last look said $it" }, { "the page couldn't be read: ${it.javaClass.simpleName} ${it.message?.take(200)}" }) + "; on the page: " +
+            runCatching { rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Text), true).fetchSemanticsNodes().joinToString(" | ") { n -> n.config[androidx.compose.ui.semantics.SemanticsProperties.Text].joinToString { it.text } } }.getOrDefault("?"), e) }
     private fun page(route: String) { open = ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java).putExtra("route", route)); rule.waitForIdle() }
     private fun runs(c: Chain, photo: File) {
         val s = ActivityScenario.launch(androidx.activity.ComponentActivity::class.java); open = s
@@ -192,14 +195,35 @@ class JoinedFaultsOnDeviceTest {
         rule.onNode(hasTestTag("pile-try")).performScrollTo().performClick(); until(150_000) { (0..3).all { tag("receipt-row-$it") } }
     }
 
+    /** The crash of 24 Dec ("performMeasureAndLayout called during measure layout"): one thread draws the page while another measures it. Which one that is, is said here. */
+    @org.junit.Before fun whoElseWasMeasuring() {
+        val before = Thread.getDefaultUncaughtExceptionHandler(); if (before is Tell) return
+        Thread.setDefaultUncaughtExceptionHandler(Tell(before))
+    }
+    private class Tell(val then: Thread.UncaughtExceptionHandler?) : Thread.UncaughtExceptionHandler {
+        override fun uncaughtException(t: Thread, e: Throwable) {
+            Thread.getAllStackTraces().filter { (_, s) -> s.any { "easureAndLayout" in it.methodName || "androidx.compose.ui.test" in it.className } }
+                .forEach { (at, s) -> android.util.Log.i("NEWWORK", "NEWWORK|crash on ${t.name}|also busy: ${at.name}: " + s.filter { "compose" in it.className }.take(14).joinToString(" < ") { it.className.substringAfterLast('.') + "." + it.methodName }) }
+            then?.uncaughtException(t, e)
+        }
+    }
     @Test fun aLockedPdfAsksForItsPasswordAndOpens() {
-        val shut = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, "locked.pdf")
+        // Five times over: it came and went, as the keyboard was up in time or not.
+        for (go in 1..5) {
+        open?.close(); File(ctx.cacheDir, "unlocked").deleteRecursively()
+        val shut = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, "locked$go.pdf")
         assertTrue(com.handytools.app.tools.pdf.PdfSecure.apply(ctx, file("files/letter.pdf"), shut, com.handytools.app.tools.pdf.PdfSecureRules.Protection(watermark = "", openPassword = "maple7")))
         send(shut, type = "application/pdf"); until { says("locked with a password") && tag("file-open") }
         rule.onNode(hasTestTag("file-open")).performScrollTo().performClick(); until { tag("pdf-password") }; Shots.save("joined-locked")
-        rule.onNode(hasTestTag("pdf-password")).performTextInput("wrong"); rule.onNode(hasTestTag("pdf-unlock")).performScrollTo().performClick(); until { tag("pdf-pick-note") }
-        rule.onNode(hasTestTag("pdf-password")).performTextReplacement("maple7"); Thread.sleep(800); rule.waitForIdle(); Shots.save("joined-keyboard"); rule.onNode(hasTestTag("pdf-unlock")).assertIsDisplayed()
-        rule.onNode(hasTestTag("pdf-password")).performImeAction(); until { tag("pdf-page") }; Shots.save("joined-unlocked")
+        // Typed with keys, once the keyboard is up, as a person would.
+        rule.onNode(hasTestTag("pdf-password")).performScrollTo().performClick(); until { sh("dumpsys input_method").contains("mInputShown=true") }; rule.waitForIdle()
+        fun typed(n: Int) = until { rule.onNode(hasTestTag("pdf-password")).fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.EditableText].text.length == n }
+        sh("input text wrong"); typed(5); rule.onNode(hasTestTag("pdf-unlock")).assertIsDisplayed().performClick(); until { tag("pdf-pick-note") }
+        sh("input keyevent 67 67 67 67 67"); typed(0); sh("input text maple7"); typed(6); rule.waitForIdle(); Shots.save("joined-keyboard"); rule.onNode(hasTestTag("pdf-unlock")).assertIsDisplayed()
+        // The button and the keyboard's tick, turn about.
+        if (go % 2 == 0) rule.onNode(hasTestTag("pdf-unlock")).performClick() else sh("input keyevent 66")
+        until { tag("pdf-page") }; Shots.save("joined-unlocked")
+        }
     }
 
     // One file out of many, and what's done to it afterwards
@@ -241,13 +265,53 @@ class JoinedFaultsOnDeviceTest {
     /** A shrink never hands back a bigger file, however often it is asked and however loose the limit. */
     @Test fun aShrinkNeverGrowsAFile() = kotlinx.coroutines.runBlocking<Unit> {
         var v = file("files/clip.mov"); val said = StringBuilder()
-        for (i in 1..3) { val out = com.handytools.app.tools.builder.VideoSteps.shrink(ctx, android.net.Uri.fromFile(v), 50)!!; said.append("${v.length()} > ${out.length()}; "); assertTrue(said.toString(), out.length() <= v.length()); v = out }
+        for (i in 1..3) { val out = com.handytools.app.tools.builder.VideoSteps.shrink(ctx, android.net.Uri.fromFile(v), 50_000_000L)!!; said.append("${v.length()} > ${out.length()}; "); assertTrue(said.toString(), out.length() <= v.length()); v = out }
         val made = com.handytools.app.tools.power.VideoMake.shrink(ctx, android.net.Uri.fromFile(v), 50_000_000L) { }!!; said.append("video page ${v.length()} > ${made.file.length()}; "); assertTrue(said.toString(), made.file.length() <= v.length())
         var p = file("receipts/harbour-cafe.jpg")
         for (i in 1..3) { val b = com.handytools.app.tools.power.MediaEngine.loadImage(ctx, android.net.Uri.fromFile(p))!!; val e = com.handytools.app.tools.power.Smaller.photo(b.bitmap, 2L * 1_048_576, p.length()).bytes
             said.append("photo ${p.length()} > ${e.size}; "); assertTrue(said.toString(), e.size <= p.length()); p = File(p.parentFile, "again-$i.jpg").also { it.writeBytes(e) } }
         val pdf = file("files/letter.pdf"); val small = com.handytools.app.tools.power.DocEngine.compress(ctx, android.net.Uri.fromFile(pdf)); said.append("pdf ${pdf.length()} > ${small?.length()}"); assertTrue(said.toString(), small == null || small.length() < pdf.length())
         android.util.Log.i("NEWWORK", "NEWWORK|shrinks|$said")
+    }
+
+    /** "Under 200 KB" is 200,000 bytes and never one more, wherever a size is promised; what can't get there says so. */
+    @Test fun aPromisedSizeIsKeptToTheByte() = kotlinx.coroutines.runBlocking<Unit> {
+        val r = java.util.Random(7); val said = StringBuilder(); fun ok(what: String, bytes: Long, limit: Long) { said.append("$what $bytes/$limit; "); assertTrue(said.toString(), bytes in 1..limit) }
+        // As grainy as a photo in poor light: hard to make small.
+        val noisy = Bitmap.createBitmap(2400, 1800, Bitmap.Config.ARGB_8888).also { b -> val row = IntArray(2400); for (y in 0 until 1800) { for (x in row.indices) row[x] = android.graphics.Color.rgb(90 + x / 24 + r.nextInt(50), 80 + y / 18 + r.nextInt(50), 120 + r.nextInt(50)); b.setPixels(row, 0, 2400, 0, y, 2400, 1) } }
+        val B = com.handytools.app.tools.builder.ChainRunner
+        fun bytes(o: com.handytools.app.tools.builder.Outcome) = ((o as com.handytools.app.tools.builder.Outcome.Done).value as com.handytools.app.tools.builder.Payload.Doc).bytes.size.toLong()
+        for (mb in listOf("0.05", "0.1", "0.2", "0.24", "0.5", "1")) ok("photo $mb", bytes(B.run(Chain("s", "s", listOf(Step(Block.ART_FILTER, mapOf("style" to "noir")), Step(Block.SHRINK, mapOf("mb" to mb)))), com.handytools.app.tools.builder.Payload.Pic(noisy))), com.handytools.app.tools.Bytes.of(mb.toDouble()))
+        ok("photo page", com.handytools.app.tools.power.Smaller.photo(noisy, 500_000L, 0L).bytes.size.toLong(), 500_000L)
+        val pdf = com.handytools.app.tools.builder.JpegPdf.make((1..4).map { com.handytools.app.tools.builder.JpegPdf.page(noisy) }); assertTrue("something to shrink: ${pdf.size}", pdf.size > 2_000_000)
+        for (mb in listOf("0.5", "1", "2")) ok("pdf $mb", bytes(B.run(Chain("p", "p", listOf(Step(Block.PDF_SHRINK, mapOf("mb" to mb)))), com.handytools.app.tools.builder.Payload.Doc(pdf, "pdf"))), com.handytools.app.tools.Bytes.of(mb.toDouble()))
+        val clip = com.handytools.app.tools.builder.VideoSteps.trim(ctx, android.net.Uri.fromFile(file("tools-a/long.mp4")), 0, 20_000L)!!
+        for (mb in listOf("0.5", "0.3")) { val o = B.run(Chain("v", "v", listOf(Step(Block.VIDEO_SHRINK, mapOf("mb" to mb)))), com.handytools.app.tools.builder.Payload.Clip(android.net.Uri.fromFile(clip))) as com.handytools.app.tools.builder.Outcome.Done
+            ok("video $mb of ${clip.length()}", com.handytools.app.tools.power.MediaEngine.sizeOf(ctx, (o.value as com.handytools.app.tools.builder.Payload.Clip).uri), com.handytools.app.tools.Bytes.of(mb.toDouble())) }
+        ok("video page", com.handytools.app.tools.power.VideoMake.shrink(ctx, android.net.Uri.fromFile(clip), 400_000L) { }!!.file.length(), 400_000L)
+        // Fit, for each limit it offers a photo, and a PDF and a video at theirs.
+        for (t in listOf(2_000_000L, 1_000_000L, 500_000L, 240_000L, 200_000L, 100_000L, 50_000L)) ok("fit photo", com.handytools.app.tools.fitit.FitEngine.photo(noisy, t)!!.bytes.size.toLong(), t)
+        val heavy = File(File(ctx.cacheDir, "joined"), "heavy.pdf").also { it.writeBytes(pdf) }; for (t in listOf(2_000_000L, 1_000_000L, 500_000L)) { val o = File(heavy.parentFile, "fit-$t.pdf"); assertTrue("$said pdf $t", com.handytools.app.tools.fitit.PdfShrink.fit(ctx, heavy, t, o) != null); ok("fit pdf", o.length(), t) }
+        ok("fit video", com.handytools.app.tools.fitit.FitEngine.video(ctx, android.net.Uri.fromFile(clip), 1_000_000L) { }!!.file.length(), 1_000_000L)
+        // The apps with a stated size: the clip is made to weigh more than each takes, by padding that a player skips.
+        for (p in com.handytools.app.tools.postit.PostIt.platforms.filter { it.maxBytes != null }) {
+            val over = File(heavy.parentFile, "over-${p.id}.mp4"); clip.copyTo(over, true)
+            java.io.RandomAccessFile(over, "rw").use { f -> val pad = p.maxBytes!! + 5_000_000L - f.length(); f.seek(f.length()); f.writeInt(pad.toInt()); f.write("free".toByteArray()); f.setLength(f.length() + pad - 8) }
+            val made = com.handytools.app.tools.postit.PostIt.prepare(ctx, android.net.Uri.fromFile(over), p); assertTrue("${p.id}: something came out", made.isNotEmpty()); made.forEach { ok(p.id + " from ${over.length()}", it.length(), p.maxBytes!!) }; over.delete()
+        }
+        android.util.Log.i("NEWWORK", "NEWWORK|sizes kept|$said")
+    }
+
+    /** A photo of a table leads with the table; a photo of a cat doesn't. */
+    @Test fun aSharedTableLeadsWithCopyingIt() {
+        send(file("receipts/table.png"), type = "image/png"); until(90_000) { tag("lead-table") }; Shots.save("joined-lead-table"); rule.onNode(hasTestTag("lead-table-go")).performScrollTo().performClick(); until(90_000) { says("Save as Excel") }
+        open?.close(); send(file("tools-b/cat.jpg"), type = "image/jpeg"); until { says("Tools for a photo") }; until(60_000) { !tag("pile-reading") }; Thread.sleep(6_000); rule.waitForIdle(); assertFalse(tag("lead-table"))
+    }
+
+    /** What was left out and a step does is one tap away, before anything is built. */
+    @Test fun aPartLeftOutIsAddedWithOneTap() {
+        inst.runOnMainSync { BuilderHandoff.ask = "take where and when out of my photo and turn it into a pdf" }; page("builder"); until { tag("plan-page") && tag("plan-add-0") }; Shots.save("joined-plan-add")
+        rule.onNode(hasTestTag("plan-add-0")).performScrollTo().performClick(); until { !tag("plan-add-0") && says("1. Take out where and when it was taken") && says("2. Make a PDF") }
     }
 
     /** A tool is named for its steps and says in one line what it will do; when nothing can be built, the nearest tools are there to tap. */
@@ -331,6 +395,7 @@ class JoinedFaultsOnDeviceTest {
         try {
             send(file("tools-b/cat.jpg"), type = "image/jpeg"); until { says("Tools for a photo") }; until { marks() > 3 }; Shots.save("joined-pro-marks")
             open?.close(); page("alltools"); until { tag("allhelpers-search") }; rule.onNode(hasTestTag("allhelpers-search")).performTextInput("collage"); until { marks() >= 1 }
+            open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "make my photo black and white and shrink it" }; page("builder"); until { tag("plan-page") && marks() == 2 }; Shots.save("joined-plan-pro")
             b.setPreviewPremium(true); until { marks() == 0 }
         } finally { b.setPreviewPremium(was) }
     }

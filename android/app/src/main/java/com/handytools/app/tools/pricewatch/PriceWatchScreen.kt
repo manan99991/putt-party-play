@@ -109,6 +109,7 @@ fun PriceWatchScreen() {
     }
 
     PowerToolPage("pricewatch") {
+        com.handytools.app.tools.AskForWork(if (!adding || url.isBlank()) null else listOf(url, name, valueText))
         if (notifOff) HCard(Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
             Column(Modifier.padding(12.dp)) {
                 Text(I18n.t("Notifications are off for Tenzy, so a price drop can't reach you."), fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)

@@ -165,6 +165,7 @@ fun BillSplitScreen() {
     }
 
     PowerToolPage("billsplit", compactHeader = items.isNotEmpty()) {
+        com.handytools.app.tools.AskForWork(if (items.isEmpty()) null else listOf(items.toList(), who.toList(), people.toList(), tax, tipPercent, place))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HPrimaryButton("Take a photo", modifier = Modifier.weight(1f)) { camera() }
             HSecondaryButton("From Photos", modifier = Modifier.weight(1f)) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }

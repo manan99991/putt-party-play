@@ -107,7 +107,7 @@ class Upgrades25OnDeviceTest {
                 when {
                     kind.contains("StartActivityForResult") -> dispatchResult(requestCode, ActivityResult(android.app.Activity.RESULT_OK, null))
                     kind.contains("RequestPermission") -> dispatchResult(requestCode, true)
-                    kind.contains("Multiple") -> dispatchResult(requestCode, all)
+                    kind.contains("Multiple") || kind == "UpTo" -> dispatchResult(requestCode, all)          // PickLine's own picker of several
                     else -> dispatchResult(requestCode, all.first())
                 }
             }

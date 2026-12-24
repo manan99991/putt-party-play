@@ -99,7 +99,8 @@ fun PowerToolPage(
             WholeWords(name, Modifier.align(Alignment.Center).padding(horizontal = 52.dp), MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp, fontWeight = FontWeight.SemiBold),
                 MaterialTheme.colorScheme.onBackground, maxLines = if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) 2 else 1, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).consumeWindowInsets(WindowInsets.navigationBars).imePadding()) {
+        // The keyboard takes its room from the page, not from inside its scroll: then a box that's being typed in, and what's under it, is brought above the keys.
+        Column(Modifier.weight(1f).fillMaxWidth().consumeWindowInsets(WindowInsets.navigationBars).imePadding().verticalScroll(rememberScrollState())) {
             if (compactHeader) Spacer(Modifier.height(8.dp))
             // With large text the picture gives its room to the work, but the one line stays.
             else if (largeText) Text(com.handytools.app.I18n.t(tool.blurb), Modifier.fillMaxWidth().padding(horizontal = HandyTokens.Gutter).padding(top = 4.dp, bottom = 10.dp),

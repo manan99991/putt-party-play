@@ -192,7 +192,7 @@ fun ThumbRow(uris: List<Uri>, out: MutableList<Uri>? = null, named: Boolean = tr
 /** One receipt on the check list. [text] is all its words, for the Excel file's other columns. */
 class Slip(val from: Uri, val receipt: PaperFinds.Receipt, val text: String, val right: Boolean = false, val out: Boolean = false) {
     /** Held back until the person has looked: no shop, no total, or a tax that can't be. */
-    val needsLook: Boolean get() = !right && (receipt.merchant.isBlank() || receipt.total.toDoubleOrNull() == null || receipt.taxOdd || receipt.check)
+    val needsLook: Boolean get() = !right && (receipt.merchant.isBlank() || receipt.total.toDoubleOrNull() == null || receipt.taxOdd || receipt.check || receipt.dateMs == null)
     fun with(r: PaperFinds.Receipt = receipt, right: Boolean = this.right, out: Boolean = this.out) = Slip(from, r, text, right, out)
 }
 
@@ -217,7 +217,7 @@ class PileLook {
 
     internal fun take(u: Uri, s: PaperFinds.Seen) {
         s.card?.let { cards[u] = it }
-        kinds[u] = if (s.words == null) PileKind.UNREAD else ManyPlan.kindOf(s.words, s.receipts.isNotEmpty(), s.card != null)
+        kinds[u] = if (s.words == null) PileKind.UNREAD else ManyPlan.kindOf(s.words, s.receipts.isNotEmpty(), s.card != null, s.table)
         s.receipts.forEachIndexed { i, r ->
             fun row(x: PaperFinds.Receipt) = ExpenseCheck.Row(if (x.dated) x.dateMs?.let { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it)) }.orEmpty() else "", x.merchant, x.total.toDoubleOrNull(), x.tax.toDoubleOrNull())
             if (slips.any { o -> o.from != u && (ExpenseCheck.alike(o.receipt.looks, r.looks) && o.receipt.total == r.total || ExpenseCheck.same(row(o.receipt), row(r))) }) twice += u
@@ -261,6 +261,7 @@ fun ReceiptsCard(uris: List<Uri>, look: PileLook) {
     val list = look.slips.withIndex().filter { it.value.from in uris }.sortedBy { uris.indexOf(it.value.from) }
     val shown = list.filter { !it.value.out }; val ready = shown.filter { !it.value.needsLook }; val toAdd = ready.filter { it.value.receipt !in added }
     val held = shown.size - ready.size
+    com.handytools.app.tools.AskForWork(if (!look.done || shown.isEmpty()) null else shown.map { it.value.receipt })
     fun count(n: Int, one: String, many: String) = if (n == 1) I18n.t(one) else I18n.fmt(many, n)
     HCard(Modifier.fillMaxWidth().testTag("receipts-card")) {
         Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
@@ -280,13 +281,13 @@ fun ReceiptsCard(uris: List<Uri>, look: PileLook) {
                         Box(Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)).background(Handy.palette.accentSoft)) { pic?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } }
                         Column(Modifier.weight(1f)) {
                             com.handytools.app.ui.WholeWords(r.merchant.ifBlank { I18n.t("Which shop?") }, style = MaterialTheme.typography.titleSmall, color = if (r.merchant.isBlank()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
-                            Text(listOfNotNull(r.dateMs?.let { day.format(Date(it)) + if (r.dated) "" else " ?" }, r.tax.takeIf { it.isNotBlank() }?.let { I18n.t("Tax") + " " + it }).joinToString(" · "),
+                            Text(listOfNotNull(r.dateMs?.let { day.format(Date(it))  }, r.tax.takeIf { it.isNotBlank() }?.let { I18n.t("Tax") + " " + it }).joinToString(" · "),
                                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                         }
                         Text(r.total.ifBlank { "?" }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                         androidx.compose.material3.IconButton({ look.change(at, s.with(out = true)); gone = at; if (on) fixing = null }, Modifier.size(44.dp).testTag("receipt-out-$i")) { Icon(Icons.Outlined.Close, I18n.t("Leave this one out"), Modifier.size(18.dp), tint = Handy.palette.textSecondary) }
                     }
-                    if (!r.dated) Note(I18n.t("No day could be read, so it's the photo's."))
+                    com.handytools.app.tools.receipts.CheckDate(r.dateMs == null && !s.right) { d -> look.change(at, s.with(r.copy(dateMs = com.handytools.app.tools.receipts.ReceiptVault.ms(d), dated = true))) }
                     com.handytools.app.tools.receipts.CheckTotal(r.check && !s.right)
                     if (r.taxOdd) Text(I18n.t("The tax is too big for this total. One of the two was read wrong: check them against the receipt."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                     if (s.needsLook) Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(false, { look.change(at, s.with(right = true)) }, Modifier.testTag("receipt-right-$i")); Text(I18n.t("It's right"), style = MaterialTheme.typography.bodyMedium) }
@@ -334,7 +335,7 @@ fun ReceiptsCard(uris: List<Uri>, look: PileLook) {
 object ReceiptSheet {
     /** These receipts, a row each, with the same columns as the iPhone's. */
     fun table(slips: List<Slip>): List<List<String>> = listOf(ReceiptExtras.HEADER.split(',')) + slips.map { s -> val r = s.receipt
-        listOf(r.dateMs?.let { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it)) }.orEmpty(), r.merchant.trim(), r.total, r.tax, ReceiptExtras.currency(s.text), ReceiptExtras.payment(s.text), ReceiptExtras.category(r.merchant + " " + s.text), ReceiptExtras.number(s.text), "Photo") }
+        listOf(ExpenseCheck.dateCell(r.dateMs?.let { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it)) }.orEmpty()), r.merchant.trim(), ExpenseCheck.totalCell(r.total), r.tax, ReceiptExtras.currency(s.text), ReceiptExtras.payment(s.text), ReceiptExtras.category(r.merchant + " " + s.text), ReceiptExtras.number(s.text), "Photo") }
     fun excel(ctx: Context, slips: List<Slip>): File? {
         val bytes = DataGrab.workbook(table(slips), I18n.t("Receipts"), true) ?: return null
         val name = "Receipts " + SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) + ".xlsx"
@@ -390,17 +391,22 @@ internal fun ManyFiles(all: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Un
     val ctx = LocalContext.current
     val openTool = com.handytools.app.LocalOpenTool.current
     val out = remember(all) { mutableStateListOf<Uri>() }
-    val uris = all.filter { it !in out }
+    var bad by remember(all) { mutableStateOf<Set<Uri>>(emptySet()) }
+    val uris = all.filter { it !in out && it !in bad }
     // From what's in each file, away from the screen (one of them can still be in the cloud).
     var known by remember(all) { mutableStateOf<Map<Uri, Kind?>?>(null) }
-    LaunchedEffect(all) { known = withContext(Dispatchers.IO) { all.associateWith { kindOf(FileArrivals.mimeOf(ctx, it), false) } } }
+    LaunchedEffect(all) {
+        // A damaged or empty one is left out of every job, and said.
+        val (k, b) = withContext(Dispatchers.IO) { all.associateWith { kindOf(FileArrivals.mimeOf(ctx, it), false) } to all.filter { u -> fault(ctx, u).let { it != null && it != com.handytools.app.tools.DamagedFile.LOCKED } }.toSet() }
+        bad = b; known = k
+    }
     val kinds = known
     if (kinds == null) {
         Column(Modifier.fillMaxWidth().padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
             ToolHeader(countLabel(all.size, null), I18n.t("Looking at your files…")); LinearProgressIndicator(Modifier.fillMaxWidth()) }
         return
     }
-    val look = rememberPileLook(all, kinds)
+    val look = rememberPileLook(remember(all, bad) { all.filter { it !in bad } }, kinds)
     var running by remember { mutableStateOf<Pair<Chain, List<Uri>>?>(null) }
     var askedReceipts by remember { mutableStateOf(false) }
     running?.let { (c, list) ->
@@ -425,7 +431,11 @@ internal fun ManyFiles(all: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Un
     Column(Modifier.fillMaxWidth().testTag("many-files").verticalScroll(scroll).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         ToolHeader(if (look.done && lead == PileKind.RECEIPT && papers.size == uris.size && uris.all { look.kinds[it] == PileKind.RECEIPT }) I18n.fmt("%d receipts", uris.size)
             else groups.singleOrNull()?.let { countLabel(uris.size, it.first) } ?: countLabel(uris.size, null), I18n.t("Pick a job. It's done on all of them."))
-        ThumbRow(all, out)
+        ThumbRow(all.filter { it !in bad }, out)
+        if (bad.isNotEmpty()) HCard(Modifier.fillMaxWidth().testTag("files-bad")) { Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+            Text(if (bad.size == 1) I18n.t("1 file is damaged or empty, so it's left out.") else I18n.fmt("%d files are damaged or empty, so they're left out.", bad.size), style = MaterialTheme.typography.titleSmall)
+            bad.forEach { Text(MediaEngine.displayName(ctx, it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) } } }
+        if (uris.isEmpty()) return@Column
         // The job for what they are.
         val receipts = lead == PileKind.RECEIPT || askedReceipts
         val led = HashSet<String>()
@@ -443,6 +453,10 @@ internal fun ManyFiles(all: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Un
             lead == PileKind.PRIVATE && photos.isNotEmpty() -> {
                 led += "scrubber"
                 LeadCard(I18n.t("Hide private details"), I18n.t("These look like IDs or cards. Names, numbers and faces are covered before you send them."), "Hide them", "lead-private") { go(ManyPlan.Job("scrubber", "", "", route = "scrubber"), photos) }
+            }
+            lead == PileKind.TABLE && photos.isNotEmpty() -> {
+                led += "scancsv"
+                LeadCard(I18n.t("Copy the table"), I18n.t("Into a spreadsheet, each value under its own heading."), "Copy it", "lead-table") { go(ManyPlan.Job("scancsv", "", "", route = "scancsv"), photos) }
             }
             lead == PileKind.PAGE && photos.size > 1 -> {
                 led += "onepdf"
@@ -479,11 +493,11 @@ internal fun ManyFiles(all: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Un
 }
 
 @Composable
-private fun LeadCard(title: String, line: String, button: String, tag: String, onClick: () -> Unit) {
+internal fun LeadCard(title: String, line: String, button: String, tag: String, onClick: () -> Unit) {
     HCard(Modifier.fillMaxWidth().testTag(tag)) {
         Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
             Text(title, style = MaterialTheme.typography.titleLarge)
-            if (line.isNotBlank()) Text(line, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+            if (line.isNotBlank()) Text(com.handytools.app.I18n.t(line), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
             HPrimaryButton(button, Modifier.testTag("$tag-go")) { onClick() }
         }
     }

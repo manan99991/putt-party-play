@@ -197,7 +197,7 @@ fun AutoRunCard(auto: String, onChange: (String) -> Unit) {
                 }
             }
             if (auto.isNotEmpty()) Text(
-                if (photosOk && notifOk) com.handytools.app.I18n.t(if (auto == AutoRun.SCREENSHOT) "When you take a screenshot, Tenzy shows a notification. Tap it and this tool runs on that picture. Nothing runs until you tap." else "When you take a photo, Tenzy shows a notification. Tap it and this tool runs on that picture. Nothing runs until you tap.")
+                if (photosOk && notifOk) com.handytools.app.I18n.t(if (auto == AutoRun.SCREENSHOT) com.handytools.app.I18n.t("When you take a screenshot, Tenzy shows a notification. Tap it and this tool runs on that picture. Nothing runs until you tap.") else com.handytools.app.I18n.t("When you take a photo, Tenzy shows a notification. Tap it and this tool runs on that picture. Nothing runs until you tap."))
                 else com.handytools.app.I18n.t("Tenzy needs to see all your photos and to send notifications for this. Allow both in Settings, then save this tool again."),
                 style = MaterialTheme.typography.bodySmall, color = if (photosOk && notifOk) Handy.palette.textSecondary else MaterialTheme.colorScheme.error)
         }

@@ -85,20 +85,20 @@ object PostIt {
             if (p.splits) {
                 val n = Math.ceil(seconds / m).toInt(); val each = seconds / n
                 parts = (0 until n).map { i -> (i * each) to minOf(seconds, (i + 1) * each) }
-                steps += "Split into $n parts of ${clock(each)}, in order — post them one after another (${p.name} takes up to ${clock(m)})"
+                steps += com.handytools.app.I18n.f("Split into %@ parts of %@, in order — post them one after another (%@ takes up to %@)", n, clock(each), p.name, clock(m))
             } else {
                 keep = m
-                steps += "Keeps the first ${clock(m)} · it's ${clock(seconds)}, ${p.name} takes up to ${clock(m)}"
+                steps += com.handytools.app.I18n.f("Keeps the first %@ · it's %@, %@ takes up to %@", clock(m), clock(seconds), p.name, clock(m))
             }
         }
         p.maxBytes?.let { b ->
             // Shortening shrinks it about in proportion; only shrink when a piece would still be over.
             val longest = parts?.maxOfOrNull { it.second - it.first } ?: keep ?: seconds
             val after = bytes.toDouble() * longest / maxOf(1.0, seconds)
-            if (after > b * 0.97) { under = (b * 0.95).toLong(); steps += "Made small enough for ${p.name}" }
+            if (after > b * 0.97) { under = (b * 0.95).toLong(); steps += com.handytools.app.I18n.f("Made small enough for %@", p.name) }
         }
         val plan = Plan(makeTall, keep, parts, under, steps)
-        return if (plan.nothingToChange) plan.copy(steps = listOf("Already the right shape, length and size for ${p.name}")) else plan
+        return if (plan.nothingToChange) plan.copy(steps = listOf(com.handytools.app.I18n.f("Already the right shape, length and size for %@", p.name))) else plan
     }
 
     /** Apps that need exactly the same work share one made version (TikTok and Shorts, say), in the order picked. */
@@ -153,13 +153,13 @@ object PostIt {
         if (plan.parts != null) {
             val made = mutableListOf<Uri>()
             plan.parts.forEachIndexed { i, r ->
-                progress("Making part ${i + 1} / ${plan.parts.size}…")
+                progress(com.handytools.app.I18n.f("Making part %@ / %@…", i + 1, plan.parts.size))
                 val t = VideoSteps.trim(ctx, uri, (r.first * 1000).toLong(), (r.second * 1000).toLong()) ?: return emptyList()
                 made += Uri.fromFile(t)
             }
             pieces = made
         } else if (plan.keepSeconds != null) {
-            progress("Cutting it to the right length…")
+            progress(com.handytools.app.I18n.t("Cutting it to the right length…"))
             val t = VideoSteps.trim(ctx, uri, 0L, (minOf(f.seconds, plan.keepSeconds) * 1000).toLong()) ?: return emptyList()
             pieces = listOf(Uri.fromFile(t))
         }
@@ -173,7 +173,7 @@ object PostIt {
             val limit = plan.underBytes
             if (limit != null && (cur.path?.let { File(it).length() } ?: 0L) > limit) {
                 progress("Making it small enough…")
-                cur = Uri.fromFile(VideoSteps.shrink(ctx, cur, (limit / 1_000_000L).toInt().coerceAtLeast(1)) ?: return emptyList())
+                cur = Uri.fromFile(VideoSteps.shrink(ctx, cur, limit) ?: return emptyList())
             }
             out += File(cur.path ?: return emptyList())
         }

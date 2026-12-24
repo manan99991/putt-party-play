@@ -109,6 +109,9 @@ object PlanProof {
     /** Steps in [c] that no word of the sentence asks for. */
     fun unasked(s: String, c: Chain): List<Block> { val t = " ${s.lowercase()} ".replace(Regex("""\bvoice (?:notes?|messages?|memos?)\b"""), " recording "); return c.steps.map { it.block }.filter { b -> asks[b]?.let { !Regex(it).containsMatchIn(t) } ?: false } }
     /** Is this one part of a sentence asking for a step of [c]? */
+    /** The words that ask for [b], as a pattern; and whether [s] has any. */
+    fun evidence(b: Block): String? = asks[b]
+    fun supports(b: Block, s: String): Boolean = asks[b]?.let { Regex(it).containsMatchIn(" ${s.lowercase()} ") } ?: true
     fun covers(part: String, c: Chain): Boolean = c.steps.any { st -> asks[st.block]?.let { Regex(it).containsMatchIn(" ${part.lowercase()} ") } ?: false }
 
     /** It starts from something else than what was named. */

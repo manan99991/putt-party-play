@@ -90,6 +90,7 @@ fun SortedScreen() {
     // Once it's read, the answer comes first and the words it came from fold away under one line.
     var showWords by remember { mutableStateOf(false) }
     PowerToolPage("sorted", compactHeader = parsed != null) {
+        com.handytools.app.tools.AskForWork(draft)
         if (parsed != null) com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Text that was read") + if (showWords) " ▲" else " ▼", Modifier.testTag("sorted-words")) { showWords = !showWords }
         if (parsed == null || showWords) HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
@@ -234,6 +235,6 @@ data class Parsed(val kind: String, val title: String, val amount: String?, val 
         val sb = StringBuilder("$kind: $title\n$summary")
         if (amount != null) sb.append("\nAmount: $amount")
         if (due != null) sb.append("\nDate: ${DateFormat.getDateInstance(DateFormat.FULL).format(due)}")
-        return sb.append("\n\n(Reading aid, not advice — Tenzy)").toString()
+        return sb.append(com.handytools.app.I18n.t("\n\n(Reading aid, not advice — Tenzy)")).toString()
     }
 }

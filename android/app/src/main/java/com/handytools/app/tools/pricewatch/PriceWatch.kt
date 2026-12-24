@@ -95,9 +95,9 @@ object NumberReader {
     fun message(w: Watch, value: Double, previous: Double?, what: String): String {
         val v = plain(value)
         return when (w.condition) {
-            Condition.ABOVE -> "$what is $v — above your ${plain(w.value)}."
-            Condition.BELOW -> "$what is $v — below your ${plain(w.value)}."
-            Condition.CHANGES -> previous?.let { "$what changed from ${plain(it)} to $v." } ?: "$what is $v."
+            Condition.ABOVE -> com.handytools.app.I18n.f("%@ is %@ — above your %@.", what, v, plain(w.value))
+            Condition.BELOW -> com.handytools.app.I18n.f("%@ is %@ — below your %@.", what, v, plain(w.value))
+            Condition.CHANGES -> previous?.let { com.handytools.app.I18n.f("%@ changed from %@ to %@.", what, plain(it), v) } ?: "$what is $v."
         }
     }
 }

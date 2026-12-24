@@ -16,8 +16,10 @@ class DescribeTest {
         assertEquals(listOf("Join them into one PDF, in this order", "Lock it: the PDF asks for a password"), said("join my pdfs and lock it"))
     }
 
+    @Test fun oneSizeIsOneShrink() = assertEquals(listOf("Cover the faces and leave the writing", "Make a PDF", "Make the PDF smaller than 2 MB"), said("hide the faces in my photo, make it smaller than 2 MB and turn it into a pdf"))
+
     @Test fun wordsNobodySaidAreAskedFor() {
-        val c = plan("add a watermark to my photo").chain; assertTrue(c.steps.any { Describe.waits(it) }); assertEquals("Write your words and today's date across it", Describe.say(c.steps[0]))
+        val c = plan("add a watermark to my photo").chain; assertTrue(c.steps.any { Describe.waits(it) }); assertEquals("no date unless it was asked for", "Write your words across it", Describe.say(c.steps[0]))
         assertFalse("said, so not asked", plan("add a watermark saying SOLD to my photo").chain.steps.any { Describe.waits(it) })
         assertTrue("a password is asked for", plan("lock my pdf with a password").chain.steps.any { Describe.waits(it) })
         assertTrue("no watermark on a card nobody asked one for", plan("put the two sides of my driving licence on one page").chain.steps.none { it.block == Block.WATERMARK })
@@ -55,6 +57,29 @@ class DescribeTest {
         assertEquals("a photo goes to the tool for photos", "scenes", (Describe.read("remove the background and put me on a beach") as Describe.Said.Own).route)
     }
 
+    /** The settings that were said are the step's, in any language and for any rule that made the step. */
+    @Test fun whatWasSaidAboutAStepIsOnTheStep() {
+        assertEquals("Make the PDF smaller than 500 KB", said("shrink this pdf to 500 kb").last()); assertEquals("Make the photo smaller than 200 KB", said("make my photo black and white and shrink it to 200 KB").last())
+        val cut = Chain("x", "", listOf(Step(Block.VIDEO_TRIM, mapOf("side" to "first", "secs" to "30"))))
+        for (q in listOf("最初の5秒だけ残して", "die ersten 5 Sekunden behalten", "solo los primeros 5 segundos", "पहले 5 सेकंड")) assertEquals(q, "5", PlanFill.settings(q, cut).steps[0].settings["secs"])
+        assertEquals(listOf("Cover all writing and leave the faces"), said("hide the text but leave the faces alone")); assertEquals(listOf("Cover the faces and leave the writing"), said("blur the faces but keep the names readable"))
+        assertEquals("Write “DRAFT” across it", said("write DRAFT across my photo")[0]); assertEquals("it", PlanFill.tongue("traduci in italiano")); assertEquals("en", PlanFill.tongue("la foto in inglese")); assertEquals("ja", PlanFill.tongue("turn it into Japanese")); assertNull(PlanFill.tongue("a menu in italian"))
+        assertEquals("Add it to your list in My sheets", said("add what this photo says to my running list").last())
+    }
+
+    /** A part that was left out and a step does is one tap away, and lands where it fits. */
+    @Test fun aPartLeftOutCanBeAdded() {
+        val p = plan("take where and when out of my photo and turn it into a pdf"); assertEquals(listOf(Block.STRIP_LOCATION), p.more.map { it.step.block }); assertEquals(listOf(Block.STRIP_LOCATION, Block.PHOTO_PDF), p.more[0].chain.steps.map { it.block })
+        val q = plan("transforme ce texte en pdf et protège-le avec un mot de passe"); assertTrue(q.chain.steps.any { it.block == Block.PDF_LOCK } || q.more.any { it.step.block == Block.PDF_LOCK && it.chain.steps.last().block == Block.PDF_LOCK })
+        assertTrue("nothing no step does is offered as one", plan("put page numbers on my pdf and shrink it").more.none { it.step.block == Block.PDF_PAGES })
+        assertEquals("what comes closest is there to look at", "Put today's date on it", (Describe.read("put the date on my photo") as Describe.Said.None).maybe!!.let { Describe.say(it.chain.steps.single()) })
+    }
+
+    @Test fun toolsAreToldApartByName() {
+        fun name(b: Block, vararg s: Pair<String, String>) = ChainPlanner.named(Chain("x", "", listOf(Step(b, s.toMap()))))
+        assertEquals("Shrink to 200 KB", name(Block.SHRINK, "mb" to "0.2")); assertEquals("Shrink to 300 KB", name(Block.SHRINK, "mb" to "0.3")); assertTrue(name(Block.HIDE_SENSITIVE, "what" to "faces").let { "writing" !in it }); assertEquals("Translate into Japanese", name(Block.TRANSLATE, "to" to "ja"))
+    }
+
     /** Words that say the reverse, in ways no rule knew (my own sentences, 23 Dec). */
     @Test fun aStepThatLosesSomethingIsNeverTheReverseOfWhatWasSaid() {
         assertTrue(Describe.read("make the pdf openable without the password") is Describe.Said.Ask); assertTrue(Describe.read("show me where this photo was taken") is Describe.Said.Ask)
@@ -72,5 +97,55 @@ class DescribeTest {
         assertEquals(listOf(Block.READ_TEXT, Block.TRANSLATE), PlanModel.parse("1. readText\n2. translate", "what does this label say in french, photo")!!.steps.map { it.block })
         assertNull("unknown step", PlanModel.parse("readText\nprintIt", "read this photo")); assertNull("they don't fit", PlanModel.parse("videoMute\nreadText", "read this photo"))
         assertNull("a lock nobody asked for", PlanModel.parse("pdfShrink\npdfLock", "make my pdf smaller")); assertNull("the other way round", PlanModel.parse("pdfLock", "take the password off my pdf")); assertNull(PlanModel.parse("NONE", "order a pizza"))
+    }
+
+    /** "With the location" means it stays; "rename my recordings" is a tool of its own (the same rules as the iPhone's). */
+    @Test fun theLocationStaysWhenItIsAskedFor() {
+        fun strips(q: String) = (Describe.read(q) as? Describe.Said.Plan)?.chain?.steps?.any { it.block == Block.STRIP_LOCATION } == true
+        for (q in listOf("send my photo with the location", "email this picture with its location", "shrink my photo with the location")) assertFalse(q, strips(q))
+        for (q in listOf("send my photo with the location taken out", "remove the location from my photo", "send my photo without the location")) assertTrue(q, strips(q))
+        for (q in listOf("rename my recordings", "rename my voice memos")) assertEquals(q, "audiotags", (Describe.read(q) as Describe.Said.Own).route)
+    }
+
+    // ------------------------------------------------------------------ six general faults looked for on 24 Dec
+
+    private fun steps(ask: String) = plan(ask).chain.steps.map { it.block }
+
+    @Test fun itStartsFromWhatWasNamed() {
+        for ((ask, k) in listOf("take this pdf and turn it into a spoken recording" to Kind.PDF, "a photo of a letter, translate it to English and read it aloud" to Kind.IMAGE, "don't lock my pdf, just shrink it" to Kind.PDF, "take a voice memo, write it out and save it as a pdf" to Kind.AUDIO,
+            "make a pdf from my photos, not a video" to Kind.IMAGE, "my recording should become a pdf" to Kind.AUDIO, "write out what is said in my Italian video and translate it to English" to Kind.VIDEO)) assertEquals(ask, k, plan(ask).chain.start)
+    }
+    @Test fun nothingIsMissingThatAStepDoes() {
+        for (ask in listOf("take the sound out of my video and write it out", "a screenshot, blur the faces and send it", "transcribe my video then translate the words to Hindi and save a pdf", "my recording should become a pdf")) assertEquals(ask, emptyList<String>(), plan(ask).not)
+        assertEquals(Block.TEXT_PDF, steps("transcribe my video then translate the words to Hindi and save a pdf").last())
+    }
+    @Test fun whatToLeaveAloneIsLeftAlone() {
+        for ((ask, never) in listOf("shrink my photos, keep the GPS data" to Block.STRIP_LOCATION, "compress my photo but keep the location" to Block.STRIP_LOCATION, "shrink my video, do not remove the sound" to Block.VIDEO_MUTE, "translate my pdf to French but not aloud" to Block.READ_ALOUD,
+            "write out my recording, don't translate it" to Block.TRANSLATE, "don't lock my pdf, just shrink it" to Block.PDF_LOCK, "make a pdf from my photos without a watermark" to Block.WATERMARK)) assertFalse(ask, never in steps(ask))
+        // A step that can't help losing it says so, and no step that takes it away is offered.
+        for (ask in listOf("compress my photo but keep the location", "speed up my video but keep the sound")) { assertTrue(ask, plan(ask).not.any { "keep the" in it }); assertEquals(ask, 0, plan(ask).more.size) }
+        assertEquals(emptyList<String>(), plan("shrink my video but keep the sound").not)
+    }
+    @Test fun whatWasNamedExactlyIsInItOrSaid() {
+        fun set(ask: String, b: Block, k: String) = plan(ask).chain.steps.first { it.block == b }.settings[k]
+        assertEquals("faster", set("make my video 4 times faster", Block.VIDEO_SPEED, "speed")); assertEquals("fast", set("make my video twice as fast", Block.VIDEO_SPEED, "speed")); assertEquals("slow", set("play my video at half speed", Block.VIDEO_SPEED, "speed"))
+        assertEquals("10", set("shrink my 40 MB video to 10 MB", Block.VIDEO_SHRINK, "mb")); assertEquals("slow", set("read this text aloud slowly", Block.READ_ALOUD, "speed"))
+        for ((ask, what) in listOf("speed my video up 1.5 times" to "1.5 times", "make my video 50% smaller" to "50%", "make a gif from my video that is 3 seconds long" to "3 seconds", "from my recording make a word document" to "word document", "write my video's words and turn them into Italian subtitles" to "italian"))
+            assertTrue("$ask: ${plan(ask).not}", plan(ask).not.any { what in it.lowercase() })
+        for (ask in listOf("make my video twice as fast", "shrink my 40 MB video to 10 MB", "my 10 minute recording, write it out", "resize my photo to 800 by 600", "trim my video to the first 20 seconds")) assertEquals(ask, emptyList<String>(), plan(ask).not)
+        assertEquals("flip", set("rotate my video 180 degrees", Block.VIDEO_ROTATE, "turn")); assertEquals("hi", set("write out this Hindi lecture and summarise it", Block.SPEECH_TEXT, "lang"))
+        assertTrue(plan("translate my letter to Japanese and French").not.any { "french" in it.lowercase() }); assertTrue(plan("make this photo smaller without losing quality").not.any { "quality" in it })
+        // A language there is no translation for is never English instead.
+        assertTrue((Describe.read("translate this text into Swahili") as Describe.Said.None).cannot.any { "swahili" in it })
+    }
+    @Test fun itIsOnlySentWhenAsked() {
+        for (ask in listOf("shrink my pdf so it fits in an email", "make my photo small enough for an email", "turn this email into a pdf", "compress my pdf but don't email it")) assertTrue(ask, plan(ask).chain.finish.let { it == null || it.kind != "mail" })
+        assertEquals("mail", plan("turn my photos into a pdf and email it").chain.finish?.kind)
+    }
+    @Test fun theSpokenLanguageIsNeverTheOneItBecomes() {
+        for ((ask, langs) in listOf("write out my recording and translate it into Spanish" to (null to "es"), "write out my German recording and translate it into English" to ("de" to "en"), "translate the voice memo from German into English" to ("de" to "en"), "write out my recording in French" to (null to "fr"),
+            "transcribe mi grabación en alemán y tradúcela al inglés" to ("de" to "en"), "trascrivi la mia registrazione e traducila in tedesco" to (null to "de"), "transcreva minha gravação e traduza para o francês" to (null to "fr"), "transcris mon enregistrement et traduis-le en anglais" to (null to "en"))) {
+            val c = plan(ask).chain; assertEquals(ask, langs.first, c.steps.first { it.block == Block.SPEECH_TEXT }.settings["lang"]); assertEquals(ask, langs.second, c.steps.first { it.block == Block.TRANSLATE }.settings["to"]) }
+        assertEquals("es", plan("write out my spanish voice memo").chain.steps[0].settings["lang"])
     }
 }

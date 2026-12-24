@@ -30,7 +30,7 @@ object CleanReminder {
     /** Fire now? On, at or past the limit, and not in the last 20 hours. Pure. */
     fun shouldFire(on: Boolean, count: Int, limit: Int, lastFired: Long, now: Long) = on && count >= limit && now - lastFired >= 20 * 3_600_000L
 
-    fun message(count: Int, limit: Int) = "You have $count screenshots" to "That's past your $limit. Tap to tidy them up — keep the ones you want."
+    fun message(count: Int, limit: Int) = com.handytools.app.I18n.f("You have %@ screenshots", count) to com.handytools.app.I18n.f("That's past your %@. Tap to tidy them up — keep the ones you want.", limit)
 
     fun check(ctx: Context, now: Long = System.currentTimeMillis()) {
         if (!on(ctx)) return

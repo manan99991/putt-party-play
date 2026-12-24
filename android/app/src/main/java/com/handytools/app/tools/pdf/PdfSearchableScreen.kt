@@ -85,7 +85,7 @@ fun PdfSearchableScreen() {
                     }
                 }
                 Spacer(Modifier.height(10.dp))
-                ResultCard(r, "application/pdf", null, "$count " + I18n.t(if (count == 1) "page" else "pages") + " · " + r.name) { result = null; src = null }
+                ResultCard(r, "application/pdf", null, "$count " + I18n.t(if (count == 1) "page" else "pages") + " · " + r.name, stays = true) { result = null; src = null }
             }
             s == null -> {
                 PdfPicker("Choose a scanned PDF and Tenzy will read every page so you can search and copy its text.") { uri ->

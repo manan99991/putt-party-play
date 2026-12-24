@@ -359,7 +359,9 @@ private fun BoardReview(start: BoardReader.Board, onClose: () -> Unit, onAdd: (B
     var b by remember { mutableStateOf(start) }
     var editing by remember { mutableStateOf<Pair<String, Int>?>(null) }
     var value by remember { mutableStateOf("") }
-    AlertDialog(onDismissRequest = onClose, title = { Text(t("From your photo")) },
+    var asking by remember { mutableStateOf(false) }
+    if (asking) com.handytools.app.tools.LeaveQuestion({ asking = false }, onClose)
+    else AlertDialog(onDismissRequest = { asking = true }, title = { Text(t("From your photo")) },
         text = {
             // Hold a line and slide over the others to tick or untick them together.
             val drag = com.handytools.app.ui.rememberDragSelect(

@@ -80,6 +80,7 @@ fun PriceListScreen() {
     fun changed(list: List<PriceList.Item>) { PriceListStore.save(ctx, list); items = list; pdf = null; page = null }
 
     PowerToolPage("pricelist") {
+        com.handytools.app.tools.AskForWork(listOf(name, price).takeIf { l -> l.any { it.isNotBlank() } })
         PriceReadCard(items, symbol) { changed(it) }
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {

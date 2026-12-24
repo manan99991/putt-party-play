@@ -224,7 +224,7 @@ fun ContactsScreen() {
                             g.forEach { rec ->
                                 Text(if (rec.hasName) rec.name else t("(no name)"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                                 val sub = (rec.numbers + rec.emails).take(2).joinToString(" · ")
-                                if (sub.isNotEmpty()) Text(sub, fontSize = 12.sp, color = Handy.palette.textSecondary)
+                                if (sub.isNotEmpty()) Text(com.handytools.app.I18n.t(sub), fontSize = 12.sp, color = Handy.palette.textSecondary)
                             }
                             HSecondaryButton(t("Merge") + " ${g.size} " + t("into one"), Modifier.fillMaxWidth(), enabled = !busy) { pendingMerge = listOf(g) }
                         }
@@ -317,7 +317,7 @@ private fun PersonRow(p: Person, marks: Set<Tag>, picked: Boolean?, modifier: Mo
             Text(p.name + (if (marks.contains(Tag.FAVORITE)) " ★" else "") + (if (marks.contains(Tag.EMERGENCY)) " ✚" else "") + (if (marks.contains(Tag.IMPORTANT)) " !" else ""),
                 fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
             val sub = listOfNotNull(p.company.takeIf { it.isNotEmpty() }, p.phones.firstOrNull()?.value, p.emails.firstOrNull()?.value).take(2).joinToString(" · ")
-            if (sub.isNotEmpty()) Text(sub, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Handy.palette.textSecondary)
+            if (sub.isNotEmpty()) Text(com.handytools.app.I18n.t(sub), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Handy.palette.textSecondary)
         }
         IconButton(onInfo, Modifier.size(40.dp)) { Icon(Icons.Outlined.Info, t("Open") + " " + p.name, tint = HandyColors.Accent) }
     }

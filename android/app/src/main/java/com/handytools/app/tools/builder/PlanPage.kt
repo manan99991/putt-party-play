@@ -61,7 +61,9 @@ internal fun PlanPage(plan: Describe.Said.Plan, said: String, files: String?, hi
                     if (n > 0) HorizontalDivider(color = Handy.palette.border)
                     Text("${n + 1}. ${l.text}", Modifier.fillMaxWidth().testTag("plan-line-$n"), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
                     val i = l.step
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8), verticalArrangement = Arrangement.Center) {
+                        // Said here, not after "Build it".
+                        if (i != null && c.steps[i].block.isProStep) Box(Modifier.heightIn(min = HandyTokens.PrimaryButtonHeight), contentAlignment = androidx.compose.ui.Alignment.Center) { ProMark() }
                         if (i != null) TextButton({ open = if (open == i) -1 else i }, Modifier.testTag("plan-change-$n").semantics { contentDescription = I18n.t("Change") + ": " + l.text }) { Text(I18n.t("Change")) }
                         TextButton({ open = -1; c = Describe.without(c, l) }, Modifier.testTag("plan-remove-$n").semantics { contentDescription = I18n.t("Remove") + ": " + l.text }) { Text(I18n.t("Remove")) }
                     }
@@ -80,9 +82,12 @@ internal fun PlanPage(plan: Describe.Said.Plan, said: String, files: String?, hi
             Text(I18n.fmt("Not included: %@.", plan.not.joinToString(", ") { I18n.t(it) }), Modifier.testTag("plan-not"), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
             plan.elsewhere?.let { r -> HTextButton(I18n.f("For that part, open “%@”.", toolLabel(r)), Modifier.testTag("plan-elsewhere")) { onOpen(r) } }
         }
+        // What was left out and a step does: one tap puts it in.
+        plan.more.filter { m -> c.steps.none { it.block == m.step.block } }.forEachIndexed { k, m -> PlanFill.put(c, m.chain.steps.firstOrNull { it.block == m.step.block } ?: m.step)?.let { with ->
+            HSecondaryButton(I18n.f("Add: %@", Describe.say(m.step)), Modifier.testTag("plan-add-$k")) { c = with; open = with.steps.indexOfFirst { Describe.waits(it) } } } }
         hint?.let { Text(I18n.t(it), Modifier.testTag("plan-hint"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground) }
         problem?.let { Text(it, Modifier.testTag("plan-problem"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error) }
-        HPrimaryButton("Build it", Modifier.testTag("plan-build"), enabled = !nothing && problem == null && !waits) { onBuild(c) }
+        HPrimaryButton("Build it", Modifier.testTag("plan-build"), enabled = !nothing && problem == null && !waits) { onBuild(if (c == plan.chain) c else c.copy(name = ChainPlanner.named(c))) }
         HSecondaryButton("Change it", Modifier.testTag("plan-edit")) { onChange(c) }
         Text(I18n.t("Nothing is saved or run until you tap Build it."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         NearestTools(here(plan.near), "Not what you meant? Open one of these:") { onOpen(it) }

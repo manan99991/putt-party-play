@@ -325,9 +325,9 @@ object CodesEngine {
             }.getOrNull()
             runCatching { if (ndef.isConnected) ndef.close() }
             msg?.records?.forEach { records.add(decodeRecord(it)) }
-            if (records.isEmpty() && msg == null) records.add(NfcRecord("NDEF", "Empty or unreadable tag"))
+            if (records.isEmpty() && msg == null) records.add(NfcRecord("NDEF", com.handytools.app.I18n.t("Empty or unreadable tag")))
         } else if (records.isEmpty()) {
-            records.add(NfcRecord("Tag", "No NDEF data — this tag isn't text/URI formatted"))
+            records.add(NfcRecord("Tag", com.handytools.app.I18n.t("No NDEF data — this tag isn't text/URI formatted")))
         }
         return NfcTagInfo(id, tech, records)
     }

@@ -314,6 +314,8 @@ jobs:
             && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/celebrate.tar" && rm -f "$RUNNER_TEMP/celebrate.tar" || echo "no celebrate frames"
           echo "---- Media3 / app errors from the device log"
           adb logcat -d -v brief '*:E' 2>/dev/null | grep -E "Transformer|ExportException|media3|AndroidRuntime|com.tenzy" | head -60 || true
+          # Where a crash without a word came from: the phone's own note of it.
+          adb logcat -d -b crash -v brief 2>/dev/null | grep -E "signal|Abort message|Cause|backtrace|  #[01][0-9] |FATAL|at com.handytools" | head -40 || true
           grep -q "^OK (" device-tests.log || exit 1
 
       - name: Publish the page pictures (made-up things only)

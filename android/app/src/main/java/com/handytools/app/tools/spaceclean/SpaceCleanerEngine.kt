@@ -37,7 +37,7 @@ object SpaceCleanerEngine {
         return try { pool.invokeAll(items.map { x -> Callable { f(x) } }).map { it.get() } } finally { pool.shutdown() }
     }
 
-    private const val LARGE = 20L * 1024 * 1024 // 20 MB
+    private const val LARGE = 20_000_000L // 20 MB
 
     fun scan(ctx: Context): CleanReport {
         val cr = ctx.contentResolver
@@ -69,7 +69,7 @@ object SpaceCleanerEngine {
             val byHash = hashMapOf<String, MutableList<MediaItem>>()
             sameSize.forEach { m -> hashedBySize[m]?.let { h -> byHash.getOrPut(h) { mutableListOf() }.add(m) } }
             byHash.values.filter { it.size > 1 }.forEach { g ->
-                exact.add(CleanGroup("${g.size} identical copies", g, g.drop(1).sumOf { it.size }))
+                exact.add(CleanGroup(com.handytools.app.I18n.f("%@ identical copies", g.size), g, g.drop(1).sumOf { it.size }))
             }
         }
         // Copies of the same video, across the whole library (26 Nov, the iPhone's bug report: two 31.1 MB copies of
@@ -80,7 +80,7 @@ object SpaceCleanerEngine {
         // The same picture saved again (a messenger does): other bytes, the same shape and every small patch the same (the iPhone's rule).
         // Never look-alikes: two shots of one scene, or two screenshots with another number in them, are different pictures.
         val copies = pictureCopies(ctx, images, exact.map { g -> g.items })
-        exact.clear(); exact += copies.map { g -> CleanGroup("${g.size} identical copies", g, g.drop(1).sumOf { it.size }) }
+        exact.clear(); exact += copies.map { g -> CleanGroup(com.handytools.app.I18n.f("%@ identical copies", g.size), g, g.drop(1).sumOf { it.size }) }
         lastCopies = copies.map { g -> g.map { it.uri } }
         val similar = emptyList<CleanGroup>()
 
@@ -88,7 +88,7 @@ object SpaceCleanerEngine {
         val screenshots = if (shots.isNotEmpty()) CleanGroup("${shots.size} screenshots", shots, shots.sumOf { it.size }) else null
 
         val large = images.filter { it.size >= LARGE }.sortedByDescending { it.size }
-        val largeFiles = if (large.isNotEmpty()) CleanGroup("${large.size} large images", large, large.sumOf { it.size }) else null
+        val largeFiles = if (large.isNotEmpty()) CleanGroup(com.handytools.app.I18n.f("%@ large images", large.size), large, large.sumOf { it.size }) else null
 
         return CleanReport(total, exact, similar, screenshots, largeFiles)
     }
@@ -141,7 +141,7 @@ object SpaceCleanerEngine {
         val hashed = parallelMap(sameSize.flatten()) { m -> m to contentHash(ctx, m.uri) }.toMap()
         return sameSize.flatMap { set ->
             set.groupBy { hashed[it] }.filterKeys { it != null }.values.filter { it.size > 1 }
-                .map { g -> CleanGroup("${g.size} copies of the same video", g, g.drop(1).sumOf { it.size }) }
+                .map { g -> CleanGroup(com.handytools.app.I18n.f("%@ copies of the same video", g.size), g, g.drop(1).sumOf { it.size }) }
         }
     }
 
@@ -202,10 +202,5 @@ object SpaceCleanerEngine {
         return n
     }
 
-    fun humanSize(bytes: Long): String {
-        if (bytes < 1024) return "$bytes B"
-        val kb = bytes / 1024.0; if (kb < 1024) return "%.0f KB".format(kb)
-        val mb = kb / 1024.0; if (mb < 1024) return "%.1f MB".format(mb)
-        return "%.2f GB".format(mb / 1024.0)
-    }
+    fun humanSize(bytes: Long): String = com.handytools.app.tools.Bytes.said(bytes)
 }

@@ -147,7 +147,7 @@ object TextTidy {
     }
 
     /** The watermark line: the tool's words (or a safe default) plus the day it was made. */
-    fun watermarkLine(words: String, day: java.util.Date): String =
+    fun watermarkLine(words: String, day: java.util.Date, dated: Boolean = true): String = if (!dated && words.isNotBlank()) words.trim() else
         (words.trim().ifEmpty { "For verification only" }) + " · " + java.text.SimpleDateFormat("d MMM yyyy", java.util.Locale.US).format(day)
 
     // MARK: file names for results (same rules as iOS ChainName)
@@ -209,7 +209,8 @@ object TextTidy {
     /** One row for an expense sheet from what the receipt reader found. */
     fun expenseRow(dateMs: Long?, merchant: String, total: String, tax: String = ""): String {
         val date = dateMs?.let { java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date(it)) } ?: ""
-        return "Date,Merchant,Total,Tax,Currency\n$date,${csv(merchant.trim())},${total.filter { it.isDigit() || it == '.' }},${tax.filter { it.isDigit() || it == '.' }},"
+        val x = com.handytools.app.tools.receipts.ExpenseCheck
+        return "Date,Merchant,Total,Tax,Currency\n${csv(x.dateCell(date))},${csv(merchant.trim())},${csv(x.totalCell(total.filter { it.isDigit() || it == '.' }))},${tax.filter { it.isDigit() || it == '.' }},"
     }
 
     // MARK: WhatsApp without saving a number (same rules as iOS ChainText.chatLink)
@@ -243,7 +244,7 @@ object TextTidy {
 
     /** Size limits a video tool can pick, in megabytes: chat apps, email, and upload forms. */
     val VIDEO_LIMITS = listOf(10, 16, 25, 50, 100)
-    fun videoLimit(setting: String?): Int = (setting?.toDoubleOrNull()?.toInt() ?: 25).coerceIn(1, 2000)
+    fun videoLimit(setting: String?): Double = (setting?.toDoubleOrNull() ?: 25.0).let { if (it <= 0) 1.0 else it }.coerceIn(0.1, 2000.0)
 
     /** The video bitrate that lands a clip of this length under the limit, leaving room for sound and the file's own overhead. */
     fun videoBitrate(targetBytes: Long, durationMs: Long): Int =
@@ -265,7 +266,7 @@ object TextTidy {
             set(java.util.Calendar.HOUR_OF_DAY, 9); set(java.util.Calendar.MINUTE, 0); set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
         }.timeInMillis
 
-    fun returnTitle(merchant: String): String = merchant.trim().let { if (it.isEmpty()) "Last day to return" else "Last day to return: $it" }
+    fun returnTitle(merchant: String): String = merchant.trim().let { if (it.isEmpty()) "Last day to return" else com.handytools.app.I18n.f("Last day to return: %@", it) }
 
     // MARK: Wi-Fi details in text (same rules as iOS ChainText.wifi)
 
@@ -344,7 +345,7 @@ object TextTidy {
 
     /** Size limits a PDF tool can pick, in megabytes. */
     val PDF_LIMITS = listOf(1, 2, 5, 10, 20)
-    fun pdfLimit(setting: String?): Int = (setting?.toDoubleOrNull()?.toInt() ?: 5).coerceIn(1, 200)
+    fun pdfLimit(setting: String?): Double = (setting?.toDoubleOrNull() ?: 5.0).let { if (it <= 0) 1.0 else it }.coerceIn(0.05, 200.0)
 
     /**
      * "1-3, 5" as page positions counted from zero, in the order written, without repeats, only pages that exist.
@@ -373,6 +374,8 @@ object TextTidy {
         "ar" to "Arabic", "zh" to "Chinese", "ja" to "Japanese", "ko" to "Korean", "ru" to "Russian", "tr" to "Turkish", "nl" to "Dutch",
         "pl" to "Polish", "id" to "Indonesian", "vi" to "Vietnamese", "th" to "Thai", "uk" to "Ukrainian")
     fun languageName(code: String?): String = LANGUAGES.firstOrNull { it.first == code }?.second ?: "English"
+    /** The same name in the app's language, for showing: a Hindi page said "German". */
+    fun languageShown(code: String?, inLang: String = com.handytools.app.I18n.lang): String = if (inLang == "en") languageName(code) else java.util.Locale.forLanguageTag(languageCode(code)).getDisplayLanguage(java.util.Locale.forLanguageTag(inLang)).ifEmpty { languageName(code) }
     fun languageCode(setting: String?): String = LANGUAGES.firstOrNull { it.first == setting }?.first ?: "en"
 
     val REWRITE_STYLES = listOf("clear" to "Clearer", "short" to "Shorter", "friendly" to "Friendlier", "formal" to "More formal")
@@ -435,7 +438,7 @@ object TextTidy {
         "sharp" -> VideoGifLook(6000, 60, 1.0, 720)
         else -> VideoGifLook(6000, 48, 1.0, 480)
     }
-    val HIDE_WHAT = listOf("all" to "Faces and all writing", "numbers" to "Faces and numbers", "faces" to "Only faces")
+    val HIDE_WHAT = listOf("all" to "Faces and all writing", "numbers" to "Faces and numbers", "faces" to "Only faces", "words" to "Only the writing")
     val HIDE_STYLES = listOf("block" to "Black bars", "pixelate" to "Pixelate", "emoji" to "Emoji")
     val BACKDROPS = listOf("white" to "White", "grey" to "Soft gray", "studio" to "Studio fade", "shadow" to "White with shadow")
     val TALL_FITS = listOf("crop" to "Fill the screen", "blur" to "Whole video, blurred edges")
@@ -543,7 +546,7 @@ object TextTidy {
     fun locationText(latitude: Double, longitude: Double, address: String): String {
         val link = "https://maps.google.com/?q=" + String.format(java.util.Locale.US, "%.5f,%.5f", latitude, longitude)
         val a = address.trim()
-        return (if (a.isEmpty()) "I'm here:" else "I'm here: $a") + "\n" + link
+        return (if (a.isEmpty()) "I'm here:" else com.handytools.app.I18n.f("I'm here: %@", a)) + "\n" + link
     }
 
     // ------------------------------------------------------------------ just for fun
@@ -639,8 +642,8 @@ object TextTidy {
      * has a speech recogniser. The builder greys the step out and says this; every other step stays usable.
      */
     fun unavailable(block: Block, sdk: Int, speech: Boolean): String? = when (block) {
-        Block.SPEECH_TEXT -> if (sdk >= 33 && speech) null else "It can't turn a recording into text by itself (that needs Android 13 or newer with speech recognition), and Tenzy never sends a recording away to do it."
-        Block.VIDEO_CAPTIONS -> if (sdk >= 33 && speech) null else "It can't write captions by itself (that needs Android 13 or newer with speech recognition), and Tenzy never sends a video away to do it."
+        Block.SPEECH_TEXT -> if (sdk >= 33 && speech) null else com.handytools.app.I18n.t("It can't turn a recording into text by itself (that needs Android 13 or newer with speech recognition), and Tenzy never sends a recording away to do it.")
+        Block.VIDEO_CAPTIONS -> if (sdk >= 33 && speech) null else com.handytools.app.I18n.t("It can't write captions by itself (that needs Android 13 or newer with speech recognition), and Tenzy never sends a video away to do it.")
         else -> null
     }
 }

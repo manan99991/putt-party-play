@@ -119,7 +119,7 @@ data class Step(val block: Block, val settings: Map<String, String> = emptyMap()
     fun gives(k: Kind): Kind? = if (onPages && k == Kind.PDF) Kind.PDF else if (k.feeds(block.takes)) block.gives else null
     /** What it does, with when and how often: "Shrink to size (only if it's over 2 MB)". */
     /** What the step is called, in English: what is covered says how much of the photo is. */
-    val plain: String get() = if (block != Block.HIDE_SENSITIVE) block.title else when (covers) { "faces" -> "Hide faces"; "numbers" -> "Hide faces and numbers"; else -> block.title }
+    val plain: String get() = if (block != Block.HIDE_SENSITIVE) block.title else when (covers) { "faces" -> "Hide faces"; "numbers" -> "Hide faces and numbers"; "words" -> "Hide the writing"; else -> block.title }
     /** What hiding covers: "all" is what the Hide faces and location page covers; page by page in a PDF only the personal numbers, or nothing would be left to read. */
     val covers: String get() = settings["what"]?.takeIf { w -> TextTidy.HIDE_WHAT.any { it.first == w } } ?: if (each) "numbers" else "all"
     val title: String get() = com.handytools.app.I18n.t(plain) + (if (each) " " + com.handytools.app.I18n.t(if (takes == Kind.PDF) "on every page" else "line by line") else "") + (only?.takeIf { !it.isBlank }?.let { " (" + it.label + ")" } ?: "")
@@ -130,7 +130,7 @@ object BuilderIntro {
     val PAGES = listOf(
         "1. Start with what you have" to "A photo, a scan, a PDF, a video, a recording, a link, some text, something you say, or a contact.",
         "2. Stack small steps" to "Hide private details, shrink it, read it, translate it, sign it. The basic steps are free; the rest unlock with Tenzy Pro. You only see steps that fit, and that your phone can run.",
-        "3. Choose how it ends" to "Share it, open an email or WhatsApp ready to send, add a row to a sheet. Add a reminder and it comes back on schedule.",
+        "3. Choose how it ends" to com.handytools.app.I18n.t("Share it, open an email or WhatsApp ready to send, add a row to a sheet. Add a reminder and it comes back on schedule."),
     )
     const val DEMO_ID = "share-shield"
 
@@ -150,7 +150,7 @@ object StampPlan {
     val MARKS = listOf(SIG, NAME, DATE)
     const val STANDARD = "sig@0.720,0.880,0.300;date@0.250,0.880,0.220"
 
-    fun title(mark: String) = when (mark) { SIG -> "My signature"; NAME -> "My name"; else -> "Today's date" }
+    fun title(mark: String) = when (mark) { SIG -> "My signature"; NAME -> com.handytools.app.I18n.t("My name"); else -> "Today's date" }
     fun short(mark: String) = when (mark) { SIG -> "Signature"; NAME -> "Name"; else -> "Date" }
 
     /** Where a mark starts before it is moved: signature bottom right, date bottom left, name above the date. */
@@ -198,7 +198,7 @@ data class Finish(val kind: String = "share", val to: String = "") {
     val recipients: List<String> get() = to.split(',', ';', '\n').map { it.trim() }.filter { it.isNotEmpty() }
     val label: String get() {
         val who = when (recipients.size) { 0 -> ""; 1 -> " to ${recipients[0]}"; else -> " to ${recipients.size} people" }
-        return when (kind) { "mail" -> "Email it$who"; "message" -> "Message it$who"; "whatsapp" -> "Send on WhatsApp"; "open" -> "Open it"; else -> "Save or share" }
+        return when (kind) { "mail" -> com.handytools.app.I18n.f("Email it%@", who); "message" -> com.handytools.app.I18n.f("Message it%@", who); "whatsapp" -> "Send on WhatsApp"; "open" -> "Open it"; else -> "Save or share" }
     }
     companion object {
         val KINDS = listOf("share", "mail", "message", "whatsapp", "open")
@@ -262,7 +262,7 @@ object AutoRun {
     const val SCREENSHOT = "screenshot"
     val ALL = listOf(OFF, PHOTO, SCREENSHOT)
 
-    fun title(auto: String) = when (auto) { PHOTO -> "New photo"; SCREENSHOT -> "New screenshot"; else -> "Off" }
+    fun title(auto: String) = when (auto) { PHOTO -> com.handytools.app.I18n.t("New photo"); SCREENSHOT -> "New screenshot"; else -> "Off" }
     fun label(auto: String) = when (auto) { PHOTO -> "Offers itself when you take a photo"; SCREENSHOT -> "Offers itself when you take a screenshot"; else -> "" }
 
     /** Phones keep screenshots in a Screenshots folder and name them Screenshot_...; either is enough. */
@@ -326,7 +326,7 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
 
     /** null when the steps fit together, otherwise a plain-words reason. */
     fun problem(starting: Kind = start): String? {
-        if (steps.isEmpty()) return "Add at least one step."
+        if (steps.isEmpty()) return com.handytools.app.I18n.t("Add at least one step.")
         // Everything the step above might hand over: a step with "only if" may be left out, and then what it was given goes on.
         var kinds = listOf(starting); var maybe: Int? = null
         steps.forEachIndexed { i, s ->
@@ -335,8 +335,8 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
                 val next = s.gives(k)
                 if (next == null) {
                     val m = maybe
-                    return if (m != null && k != kinds.last()) "Step ${m + 1} only runs sometimes. When it doesn't, step ${i + 1}, ${s.block.title}, gets ${k.label} but needs ${s.takes.label}."
-                    else "Step ${i + 1}, ${s.block.title}, needs ${s.block.takes.label} but gets ${k.label}."
+                    return if (m != null && k != kinds.last()) com.handytools.app.I18n.f("Step %@ only runs sometimes. When it doesn't, step %@, %@, gets %@ but needs %@.", m + 1, i + 1, s.block.title, k.label, s.takes.label)
+                    else com.handytools.app.I18n.f("Step %@, %@, needs %@ but gets %@.", i + 1, s.block.title, s.block.takes.label, k.label)
                 }
                 out += next
             }
@@ -446,7 +446,7 @@ fun unsupportedNote(mime: String?, name: String?): String {
     val isArchive = mime in ARCHIVE_MIMES || ext in ARCHIVE_EXTS
     return if (isArchive) {
         val label = if (ext.isNotEmpty()) ext.uppercase() else "ZIP"
-        "That's a $label archive — a bundle of other files. Tenzy works on the files inside it, not the box. Open it in the Files app to unzip, then share one of the files from it back here."
+        com.handytools.app.I18n.f("That's a %@ archive — a bundle of other files. Tenzy works on the files inside it, not the box. Open it in the Files app to unzip, then share one of the files from it back here.", label)
     } else "Tenzy has no tool for that kind of file yet."
 }
 
@@ -673,8 +673,8 @@ object ChainPlanner {
 
     /** A name that leaves out the sending isn't what was asked: "Write out what is said, then email it". */
     private fun withEnding(name: String, f: Finish?): String = when {
-        f?.kind == "mail" && !Regex("(?i)mail").containsMatchIn(name) -> "$name, then email it"
-        f?.kind == "message" && !Regex("(?i)message|text|whatsapp|send").containsMatchIn(name) -> "$name, then message it"
+        f?.kind == "mail" && !Regex("(?i)mail").containsMatchIn(name) -> com.handytools.app.I18n.f("%@, then email it", name)
+        f?.kind == "message" && !Regex("(?i)message|text|whatsapp|send").containsMatchIn(name) -> com.handytools.app.I18n.f("%@, then message it", name)
         else -> name
     }
 
@@ -780,18 +780,28 @@ object ChainPlanner {
             // "Shrink a PDF and email it" isn't the name of one that is only shrunk.
             (t.finish?.kind == chain.finish?.kind || t.finish == null || !Regex("(?i)mail|send|text|message").containsMatchIn(t.name)) }
         fun differ(t: Chain) = t.steps.zip(chain.steps).flatMap { (a, b) -> a.settings.keys.filter { k -> b.settings[k] != null && b.settings[k] != a.settings[k] } }
-        alike.firstOrNull { differ(it).isEmpty() }?.let { return it.name }
+        alike.firstOrNull { t -> differ(t).isEmpty() && t.steps.zip(chain.steps).all { (a, b) -> a.block != Block.HIDE_SENSITIVE || a.covers == b.covers } }?.let { return it.name }
         fun language(c: Chain) = c.steps.firstNotNullOfOrNull { it.settings["to"] }?.let { java.util.Locale.forLanguageTag(it).getDisplayLanguage(java.util.Locale.ENGLISH) }.orEmpty()
         alike.firstOrNull { t -> differ(t) == listOf("to") && language(t).isNotEmpty() && t.name.contains(language(t)) && language(chain).isNotEmpty() }
             ?.let { return it.name.replace(language(it), language(chain)) }
         fun title(i: Int): String = when {
-            blocks[i] == Block.ART_FILTER -> when (chain.steps[i].settings["style"]) { "noir" -> "Black and white photo"; "comic" -> "Photo as a comic"; "pop" -> "Pop art photo"; "sketch" -> "Pencil sketch of a photo"; "film" -> "Photo with an old film look"; "oil" -> "Photo as an oil painting"; "watercolor" -> "Photo as a watercolor"; else -> blocks[i].title }
+            blocks[i] == Block.ART_FILTER -> when (chain.steps[i].settings["style"]) { "noir" -> com.handytools.app.I18n.t("Black and white photo"); "comic" -> com.handytools.app.I18n.t("Photo as a comic"); "pop" -> com.handytools.app.I18n.t("Pop art photo"); "sketch" -> com.handytools.app.I18n.t("Pencil sketch of a photo"); "film" -> com.handytools.app.I18n.t("Photo with an old film look"); "oil" -> com.handytools.app.I18n.t("Photo as an oil painting"); "watercolor" -> com.handytools.app.I18n.t("Photo as a watercolor"); else -> blocks[i].title }
             blocks[i] == Block.PDF_PAGES && chain.combine && chain.steps[i].settings["pages"].isNullOrEmpty() -> "Join PDFs"
-            blocks[i] == Block.VIDEO_SPEED -> if (chain.steps[i].settings["speed"] == "slow") "Slow it down" else "Speed it up"
+            blocks[i] == Block.VIDEO_SPEED -> if (chain.steps[i].settings["speed"] == "slow") com.handytools.app.I18n.t("Slow it down") else com.handytools.app.I18n.t("Speed it up")
+            // Two tools for two sizes, languages or lengths are told apart by name.
+            blocks[i] == Block.SHRINK -> com.handytools.app.I18n.f("Shrink to %@", TextTidy.limitLabel(chain.steps[i].settings["mb"]?.toDoubleOrNull() ?: 2.0))
+            blocks[i] == Block.VIDEO_SHRINK -> com.handytools.app.I18n.f("Shrink a video to %@", TextTidy.limitLabel(TextTidy.videoLimit(chain.steps[i].settings["mb"])))
+            blocks[i] == Block.PDF_SHRINK -> com.handytools.app.I18n.f("Shrink a PDF to %@", TextTidy.limitLabel(TextTidy.pdfLimit(chain.steps[i].settings["mb"])))
+            blocks[i] == Block.TRANSLATE -> com.handytools.app.I18n.f("Translate into %@", TextTidy.languageShown(chain.steps[i].settings["to"]))
+            blocks[i] == Block.PDF_PAGES && !chain.steps[i].settings["pages"].isNullOrBlank() -> com.handytools.app.I18n.f("Keep pages %@", chain.steps[i].settings["pages"])
+            blocks[i] == Block.VIDEO_TRIM -> com.handytools.app.I18n.f(if (chain.steps[i].settings["side"] == "last") "Keep the last %@ seconds" else "Keep the first %@ seconds", chain.steps[i].settings["secs"] ?: "30")
+            blocks[i] == Block.WATERMARK && !chain.steps[i].settings["text"].isNullOrBlank() -> "Write “" + chain.steps[i].settings["text"]!!.take(20) + "” on it"
             else -> chain.steps[i].plain
         }
-        return when (blocks.size) { 1 -> title(0); 2 -> title(0) + " + " + title(1); else -> title(0) + " + ${blocks.size - 1} more" }
+        return when (blocks.size) { 1 -> title(0); 2 -> title(0) + " + " + title(1); else -> blocks.indices.joinToString(" + ") { title(it) }.takeIf { it.length <= 48 } ?: (title(0) + " + ${blocks.size - 1} more") }
     }
+    /** [autoName] with how it ends. */
+    fun named(c: Chain): String = withEnding(autoName(c), c.finish)
     /** Everything a tool does, in order, from its steps: "Hide faces, then Shrink to size, then Open email". */
     fun does(c: Chain): String { val t = com.handytools.app.I18n.t("then"); return (c.steps.map { it.title } + listOfNotNull(c.finish?.takeIf { it.kind != "share" }?.let { com.handytools.app.I18n.t(it.label) })).joinToString(", $t ") }
     /** The name "Describe it" gives a tool: the request itself when it is short enough to read as a name, otherwise [autoName]. */

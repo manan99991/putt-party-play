@@ -61,7 +61,7 @@ object VideoEffects {
     )
     val lights = listOf(
         Choice("none", "None", "⚪️"), Choice("glow", "Glow", "✨"), Choice("leak", "Light leaks", "🔥"), Choice("sun", "Golden sun", "☀️"),
-        Choice("flare", "Flare sweep", "💫"), Choice("edges", "Neon edges", "⚡️"), Choice("vignette", "Vignette", "🔦"),
+        Choice("flare", "Flare sweep", "💫"), Choice("edges", com.handytools.app.I18n.t("Neon edges"), "⚡️"), Choice("vignette", "Vignette", "🔦"),
     )
     val motions = listOf(
         Choice("none", "Still", "⚪️"), Choice("zoom", "Slow zoom", "🔍"), Choice("pulse", "Beat punch", "🥁"),

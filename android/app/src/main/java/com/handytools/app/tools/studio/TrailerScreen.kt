@@ -63,6 +63,7 @@ fun TrailerScreen() {
     }
 
     PowerToolPage("trailer") {
+        com.handytools.app.tools.AskForWork(if (result != null || working != null || title.isBlank() && lines.toList() == defaults) null else listOf(title, lines.toList()))
         val done = result
         if (done != null) {
             ResultPlayer(done, "trailer-result")

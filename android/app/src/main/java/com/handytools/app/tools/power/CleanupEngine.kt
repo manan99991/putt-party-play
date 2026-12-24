@@ -62,7 +62,7 @@ internal object CleanupEngine {
     fun scan(ctx: Context, onPhase: (String, Float) -> Unit): CleanScan {
         onPhase("Counting your photos and videos…", 0.08f)
         val photos = count(ctx, MediaStore.Images.Media.EXTERNAL_CONTENT_URI); val clips = count(ctx, MediaStore.Video.Media.EXTERNAL_CONTENT_URI)
-        onPhase("Finding duplicate copies…", 0.2f)
+        onPhase(com.handytools.app.I18n.t("Finding duplicate copies…"), 0.2f)
         val report = SpaceCleanerEngine.scan(ctx)
         val dupes = ArrayList<CleanItem>()
         var g = 0
@@ -72,9 +72,9 @@ internal object CleanupEngine {
             grp.items.sortedByDescending { it.size }.forEach { dupes.add(CleanItem(it.uri, it.name, it.size, it.uri.toString().contains("/video/"), g)) }
             g++
         }
-        onPhase("Checking videos…", 0.6f)
+        onPhase(com.handytools.app.I18n.t("Checking videos…"), 0.6f)
         val videos = largeVideos(ctx)
-        onPhase("Looking for blurry & dark shots…", 0.75f)
+        onPhase(com.handytools.app.I18n.t("Looking for blurry & dark shots…"), 0.75f)
         val skip = dupes.map { it.uri }.toHashSet()
         val blurry = blurryOrDark(ctx, skip)
         onPhase("Done", 1f)
@@ -82,7 +82,7 @@ internal object CleanupEngine {
             CleanCategory("dupes", "Duplicate copies", true, dupes),
             CleanCategory("videos", "Large videos", false, videos),
             CleanCategory("shots", "Screenshots", false, report.screenshots?.items?.map { CleanItem(it.uri, it.name, it.size, false) } ?: emptyList()),
-            CleanCategory("blurry", "Blurry & dark shots", false, blurry),
+            CleanCategory("blurry", com.handytools.app.I18n.t("Blurry & dark shots"), false, blurry),
         )
         return CleanScan(photos, clips, cats)
     }
@@ -132,7 +132,7 @@ internal object CleanupEngine {
             val (lapVar, mean) = sharpnessAndLight(bmp)
             bmp.recycle()
             val why = when {
-                mean < 35 -> "Very dark"
+                mean < 35 -> com.handytools.app.I18n.t("Very dark")
                 lapVar < 45.0 -> "Looks blurry"
                 else -> null
             }

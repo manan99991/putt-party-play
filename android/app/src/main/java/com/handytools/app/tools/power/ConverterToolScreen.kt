@@ -151,7 +151,7 @@ fun ConverterToolScreen() {
                 val ok = withContext(Dispatchers.IO) {
                     runCatching { ctx.contentResolver.openOutputStream(dest)?.use { out -> file.inputStream().use { it.copyTo(out) } } }.isSuccess
                 }
-                if (ok) page.saved(); savedNote = if (ok) "Saved to the location you chose." else "Couldn't write there — try Share instead."
+                if (ok) page.saved(); savedNote = if (ok) com.handytools.app.I18n.t("Saved to the location you chose.") else "Couldn't write there — try Share instead."
             }
         }
     }
@@ -172,8 +172,8 @@ fun ConverterToolScreen() {
                         }
                     }.getOrDefault(0)
                 }
-                if (n == files.size) page.saved(); savedNote = if (n == files.size) "Saved all $n files to the folder you chose."
-                    else if (n > 0) "Saved $n of ${files.size} — try Share for the rest."
+                if (n == files.size) page.saved(); savedNote = if (n == files.size) com.handytools.app.I18n.f("Saved all %@ files to the folder you chose.", n)
+                    else if (n > 0) com.handytools.app.I18n.f("Saved %@ of %@ — try Share for the rest.", n, files.size)
                     else "Couldn't write there — try Share instead."
             }
         }
@@ -187,7 +187,7 @@ fun ConverterToolScreen() {
         resultSummary = when {
             files.isEmpty() -> null
             files.size == 1 -> "Done · ${ConverterEngine.humanSize(files[0].length())}"
-            else -> "Done · ${files.size} files"
+            else -> com.handytools.app.I18n.f("Done · %@ files", files.size)
         }
         error = if (files.isEmpty()) "Couldn't convert this one. The format may not be readable on this phone." else null
         working = false; progress = null
@@ -222,7 +222,7 @@ fun ConverterToolScreen() {
             val why = VideoJob.run({ progress = it }, start)
             working = false; progress = null
             if (why == null) { results = listOf(out); resultMime = mime; resultSummary = "Done · ${ConverterEngine.humanSize(out.length())}" }
-            else error = "Couldn't convert this ($why)."
+            else error = com.handytools.app.I18n.f("Couldn't convert this (%@).", why)
         }
     }
 
@@ -259,7 +259,7 @@ fun ConverterToolScreen() {
             showImages(out, if (out.map { mimeOf(it, "*/*") }.distinct().size == 1) mimeOf(out[0], "*/*") else "*/*")
             val wanted = vids.size + if (imgTarget == PDF_TARGET) minOf(1, pics.size) else pics.size
             val failed = wanted - out.size
-            if (out.isNotEmpty() && failed > 0) error = "$failed of $wanted couldn't be converted and were left out."
+            if (out.isNotEmpty() && failed > 0) error = com.handytools.app.I18n.f("%@ of %@ couldn't be converted and were left out.", failed, wanted)
         }
     }
 
@@ -300,10 +300,10 @@ fun ConverterToolScreen() {
         // ---- picked summary ----
         if (b != null) {
             Spacer(Modifier.height(HandyTokens.Space12))
-            val sub = "Convert each, or combine into one PDF" +
-                if (skipped > 0) " · $skipped non-image file${if (skipped == 1) "" else "s"} skipped — convert those one at a time" else ""
+            val sub = com.handytools.app.I18n.t("Convert each, or combine into one PDF") +
+                if (skipped > 0) com.handytools.app.I18n.f(" · Skipped, not pictures: %@. Convert those one at a time", skipped) else ""
             val vids = b.count { isVideo(ctx, it) }
-            PickedCard(if (vids == 0) "${b.size} image${if (b.size == 1) "" else "s"} selected" else if (vids == b.size) "$vids videos selected" else "${b.size - vids} photos and $vids videos selected",
+            PickedCard(if (vids == 0) com.handytools.app.I18n.f("Pictures selected: %@", b.size) else if (vids == b.size) com.handytools.app.I18n.f("%@ videos selected", vids) else com.handytools.app.I18n.f("%@ photos and %@ videos selected", b.size - vids, vids),
                 if (vids == 0) sub else "Each one is converted on its own")
         } else if (s != null && s.typeLabel.isNotEmpty()) {
             Spacer(Modifier.height(HandyTokens.Space12))
@@ -384,7 +384,7 @@ fun ConverterToolScreen() {
             }
             ConverterEngine.Category.OTHER -> {
                 Spacer(Modifier.height(HandyTokens.Space8))
-                NoteText("I can't convert a \"${s?.typeLabel ?: "file"}\" yet — the converter handles images, PDFs, audio and video. Open it in the File Viewer to read it, or pick a different file.")
+                NoteText(com.handytools.app.I18n.f("I can't convert a \"%@\" yet — the converter handles images, PDFs, audio and video. Open it in the File Viewer to read it, or pick a different file.", s?.typeLabel ?: "file"))
             }
             null -> {}
         }
@@ -400,7 +400,7 @@ fun ConverterToolScreen() {
         if (working) {
             Spacer(Modifier.height(HandyTokens.Space12))
             val began = remember { System.currentTimeMillis() }
-            com.handytools.app.ui.WorkProgress("Converting…", ((progress ?: 0f) * 100).toInt(), if ((progress ?: 0f) > 0f) 100 else 0, began)
+            com.handytools.app.ui.WorkProgress("Converting…", ((progress ?: 0f) * 10_000).toInt(), if ((progress ?: 0f) > 0f) 10_000 else 0, began)
             com.handytools.app.ui.HTextButton("Stop", Modifier.fillMaxWidth().testTag("convert-stop")) { job?.cancel(); job = null; working = false; progress = null }
         }
 
@@ -433,7 +433,7 @@ fun ConverterToolScreen() {
                     if (out.size == 1) {
                         HPrimaryButton("Save", icon = Icons.Outlined.Download) { saver.launch(out.first().name) }
                     } else {
-                        HPrimaryButton("Save all ${out.size}", icon = Icons.Outlined.Download) { saveTree.launch(null) }
+                        HPrimaryButton(com.handytools.app.I18n.f("Save all %@", out.size), icon = Icons.Outlined.Download) { saveTree.launch(null) }
                     }
                     Spacer(Modifier.height(HandyTokens.Space8))
                     HSecondaryButton(if (out.size == 1) "Share" else "Share all ${out.size}") {
@@ -467,7 +467,7 @@ private fun ConvertedPreview(file: File, mime: String, extra: Int) {
         val b = bmp
         when {
             loading -> CircularProgressIndicator(color = HandyColors.Accent)
-            b != null -> Image(b.asImageBitmap(), "Converted preview", Modifier.fillMaxWidth().height(200.dp), contentScale = ContentScale.Fit)
+            b != null -> Image(b.asImageBitmap(), com.handytools.app.I18n.t("Converted preview"), Modifier.fillMaxWidth().height(200.dp), contentScale = ContentScale.Fit)
             mime.startsWith("audio/") -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(Icons.Outlined.GraphicEq, null, Modifier.size(40.dp), tint = HandyColors.Accent)
                 Spacer(Modifier.height(HandyTokens.Space8))

@@ -98,9 +98,9 @@ import java.util.concurrent.Executors
 private val SAFETY_TABS = listOf("Message", "Link", "Phone", "QR code", "History")
 
 private val MESSAGE_SAMPLES = listOf(
-    "Family emergency" to "Hi grandma it's me, I lost my phone this is my new number. I'm in trouble and need \$800 for bail, please don't tell mom.",
+    com.handytools.app.I18n.t("Family emergency") to "Hi grandma it's me, I lost my phone this is my new number. I'm in trouble and need \$800 for bail, please don't tell mom.",
     "Package" to "USPS: your package is held. Confirm your details to reschedule delivery: usps-redelivery.info/track",
-    "Normal text" to "Hey, running 10 min late, order me a flat white? Thanks!",
+    com.handytools.app.I18n.t("Normal text") to "Hey, running 10 min late, order me a flat white? Thanks!",
 )
 
 private fun verdictColor(v: ScamAnalyzer.Verdict): Color = when (v) {
@@ -172,7 +172,7 @@ fun SafetyToolScreen() {
             if (pair == null) { qrStatus = "Couldn't open that image. Try another one."; return@launch }
             qrImage = pair.first
             val code = pair.second
-            if (code.isNullOrBlank()) qrStatus = "No QR code found in that image — try a clearer, closer shot."
+            if (code.isNullOrBlank()) qrStatus = com.handytools.app.I18n.t("No QR code found in that image — try a clearer, closer shot.")
             else onQrPayload(code)
         }
     }
@@ -299,7 +299,7 @@ fun SafetyToolScreen() {
                 qrStatus?.let { Spacer(Modifier.height(HandyTokens.Space12)); Pill(it, HandyColors.Amber) }
             }
             else -> {
-                if (history.isEmpty()) EmptyState(Icons.Outlined.Shield, "Checks you run appear here.", "Message, link, phone and QR checks — last 20 are kept on this phone.")
+                if (history.isEmpty()) EmptyState(Icons.Outlined.Shield, com.handytools.app.I18n.t("Checks you run appear here."), com.handytools.app.I18n.t("Message, link, phone and QR checks — last 20 are kept on this phone."))
                 else {
                     history.forEach { h ->
                         HistoryRow(h) { show(SafetyEngine.rerun(h), h.kind.label.lowercase()) }
@@ -393,8 +393,8 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
                 Row {
                     Text(if (f.weight >= 3) "⚠️" else "•", fontSize = 15.sp, modifier = Modifier.padding(end = 10.dp), color = if (f.weight >= 3) HandyColors.Danger else Handy.palette.textSecondary)
                     Column {
-                        Text(f.title, fontWeight = FontWeight.SemiBold)
-                        Text(f.why, color = Handy.palette.textSecondary, fontSize = 13.sp)
+                        Text(com.handytools.app.I18n.t(f.title), fontWeight = FontWeight.SemiBold)
+                        Text(com.handytools.app.I18n.t(f.why), color = Handy.palette.textSecondary, fontSize = 13.sp)
                     }
                 }
             }
@@ -422,7 +422,7 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
                 Spacer(Modifier.height(HandyTokens.Space8))
                 val ctx2 = androidx.compose.ui.platform.LocalContext.current
                 HSecondaryButton("Warn my family — they may get the same one", Modifier.fillMaxWidth().testTag("safety-warn")) {
-                    Share.text(ctx2, SafetyEngine.familyWarning(c.input, c.findings.map { it.title }))
+                    Share.text(ctx2, SafetyEngine.familyWarning(c.input, c.findings.map { com.handytools.app.I18n.t(it.title) }))
                 }
             }
         }

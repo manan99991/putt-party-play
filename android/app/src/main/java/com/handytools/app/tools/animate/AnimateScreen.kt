@@ -23,6 +23,7 @@ import com.handytools.app.I18n
 import com.handytools.app.tools.Share
 import com.handytools.app.tools.animate.AnimatePlan.Settings
 import com.handytools.app.tools.autoruns.ReadyToPost
+import com.handytools.app.tools.comeIntoView
 import com.handytools.app.tools.studio.ResultPlayer
 import com.handytools.app.ui.*
 import kotlinx.coroutines.Dispatchers
@@ -196,7 +197,7 @@ fun AnimateScreen() {
         status?.let { Spacer(Modifier.size(10.dp)); Text(I18n.t(it), color = Handy.palette.textSecondary, fontSize = 13.sp) }
 
         video?.let { f ->
-            Spacer(Modifier.size(16.dp))
+            Spacer(Modifier.fillMaxWidth().comeIntoView(f.path, 420).size(16.dp))
             ResultPlayer(f, "animate-result")
             Spacer(Modifier.size(10.dp))
             HPrimaryButton(I18n.t("Save to Photos"), Modifier.fillMaxWidth().testTag("animate-save")) {

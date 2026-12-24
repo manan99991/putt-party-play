@@ -110,7 +110,7 @@ fun LensContent() {
             if (w.isNullOrBlank()) { working = false; error = if (w == null) com.handytools.app.tools.Pasted.EMPTY else com.handytools.app.tools.Pasted.NO_WORDS; return@launch }
             if (com.handytools.app.tools.builder.TextTidy.pageLink(w) == null || w.trim().contains(Regex("\\s"))) { take(w, ""); return@launch }
             when (val o = com.handytools.app.tools.builder.ExtraSteps.apply(com.handytools.app.tools.builder.Step(com.handytools.app.tools.builder.Block.PAGE_TEXT), com.handytools.app.tools.builder.Payload.Words(w), false)) {
-                is com.handytools.app.tools.builder.Outcome.Done -> take((o.value as? com.handytools.app.tools.builder.Payload.Words)?.text, "No words found on that page.")
+                is com.handytools.app.tools.builder.Outcome.Done -> take((o.value as? com.handytools.app.tools.builder.Payload.Words)?.text, com.handytools.app.I18n.t("No words found on that page."))
                 is com.handytools.app.tools.builder.Outcome.Stopped -> { working = false; error = o.why }
                 null -> { working = false; error = "That page couldn't be opened." }
             }
@@ -123,7 +123,7 @@ fun LensContent() {
                     // A scan has pictures instead of words, so its pages are read.
                     ?: com.handytools.app.tools.builder.BuilderInputs.pdfPages(ctx, u, 20).map { com.handytools.app.tools.Pasted.wordsIn(ctx, it) }.filter { it.isNotBlank() }.joinToString("\n\n")
             }
-            take(w, "No words found in that PDF.")
+            take(w, com.handytools.app.I18n.t("No words found in that PDF."))
         } }
     }
 

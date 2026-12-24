@@ -37,6 +37,7 @@ object PaperFinds {
      *  the photo. [taxOdd]: the tax read can't be right, so it's left out. [saved]: when the photo reached the phone. [looks]: see [look]. */
     data class Receipt(val photo: String, val merchant: String, val total: String, val dateMs: Long?, val tax: String = "", val taxOdd: Boolean = false,
                        val dated: Boolean = false, val saved: Long = 0L, val looks: Long = 0L,
+                       /** The day the photo was taken: tells two like receipts apart, and is never given out as the day on the paper. */ val taken: Long = 0L,
                        /** Nothing on the paper bears the total out, or none could be read: to be looked at first. */ val check: Boolean = false)
     data class Card(val photo: String, val name: String, val title: String, val company: String, val phone: String, val email: String,
                     val taken: Long, val already: String? = null)
@@ -92,10 +93,10 @@ object PaperFinds {
         val read = com.handytools.app.tools.receipts.ReceiptRules.read(text)
         // A receipt whose total can't be read is still one: it's kept, with the total to be filled in.
         val total = read.total?.let { String.format(Locale.US, "%.2f", it) }.orEmpty()
-        // A date still to come was read wrong: the photo's own day stands in, as when none is printed.
+        // A date still to come was read wrong: then none was read, and the person is asked.
         val printed = r.purchaseMs?.takeIf { it <= System.currentTimeMillis() + 86_400_000L }
-        return Receipt(id, letters(r.merchant.takeUnless { ExpenseCheck.isPlaceholder(it) }.orEmpty()), total, printed ?: created,
-            read.tax?.let { String.format(Locale.US, "%.2f", it) }.orEmpty(), read.taxOdd, printed != null, saved, looks, read.check || total.isEmpty())
+        return Receipt(id, letters(r.merchant.takeUnless { ExpenseCheck.isPlaceholder(it) }.orEmpty()), total, printed,
+            read.tax?.let { String.format(Locale.US, "%.2f", it) }.orEmpty(), read.taxOdd, printed != null, saved, looks, created, read.check || total.isEmpty())
     }
 
     /** "B0OKS" is BOOKS, "WA1MART" is WALMART: a digit inside a word of a shop's name was a letter that looks like it. Only for names; never an amount or a number. */
@@ -113,24 +114,25 @@ object PaperFinds {
         receipts to dedupedCards(cards).map { it.copy(already = existing(ctx, it)) }
     }
     /** What one photo turned out to be: its words, the receipts in it (two can lie side by side), or a card. [words] null: the reader didn't answer. */
-    class Seen(val words: String?, val receipts: List<Receipt> = emptyList(), val texts: List<String> = emptyList(), val card: Card? = null)
+    class Seen(val words: String?, val receipts: List<Receipt> = emptyList(), val texts: List<String> = emptyList(), val card: Card? = null, /** Its words stand in columns. */ val table: Boolean = false)
     /** Reads [uris] (true: a PDF, its first page) and says what each is the moment it's read. The whole picture is read, never a part cut out of it. */
     /** With someone watching, a slow phone's reader is given all the time it needs: they see how far it is and can stop it. Only one that has
      *  said nothing at all for this long is taken for stuck, and then it's said, with a way to try again. */
     internal var patience = 180_000L
     /** A stand-in for the phone's reader, for the tests. */
     internal var standIn: ((Bitmap) -> String?)? = null
+    private const val TABLE = "\u000B"          // before the words when they stand in columns
     suspend fun readThese(ctx: Context, uris: Map<Uri, Boolean>, progress: (Int, Int) -> Unit, seen: (Uri, Seen) -> Unit) = withContext(Dispatchers.Default) {
         val now = System.currentTimeMillis(); val told = java.util.Collections.synchronizedSet(HashSet<Uri>())
         val shots = uris.keys.mapIndexed { i, u -> Shot(u.toString(), taken(ctx, u) ?: now, now - i) {
             (if (uris[u] == true) com.handytools.app.tools.power.DocEngine.loadPage(ctx, u, true, 0) else PhotoDays.small(ctx, u, 2400))?.let(::sized) } }
-        fun read(b: Bitmap): String? = standIn?.let { return it(b) } ?: com.handytools.app.tools.receipts.ReceiptRows.parts(com.handytools.app.tools.receipts.ReceiptEyes.read(b)).joinToString("\u000C")
+        fun read(b: Bitmap): String? = standIn?.let { return it(b) } ?: com.handytools.app.tools.receipts.ReceiptEyes.read(b).let { v -> (if (com.handytools.app.tools.scancsv.sheetOf(v) != null) TABLE else "") + com.handytools.app.tools.receipts.ReceiptRows.parts(v).joinToString("\u000C") }
         run {
             if (standIn == null) wake(patience)
-            sweep(shots, Limits(open = 30_000, read = patience), words = ::read, progress = progress) { s, text, b ->
-                val u = Uri.parse(s.id); told += u; val parts = text.split("\u000C"); val looks = if (parts.size == 1) look(b) else 0L
+            sweep(shots, Limits(open = 30_000, read = patience), words = ::read, progress = progress) { s, all, b ->
+                val u = Uri.parse(s.id); told += u; val table = all.startsWith(TABLE); val text = all.removePrefix(TABLE); val parts = text.split("\u000C"); val looks = if (parts.size == 1) look(b) else 0L
                 val found = parts.mapIndexedNotNull { i, t -> receipt(if (i == 0) s.id else "${s.id}#$i", s.created, 0L, t, looks)?.let { it to t } }
-                seen(u, Seen(text, found.map { it.first }, found.map { it.second }, if (found.isEmpty()) card(s, text) else null))
+                seen(u, Seen(text, found.map { it.first }, found.map { it.second }, if (found.isEmpty()) card(s, text) else null, table))
             }
         }
         uris.keys.filter { it !in told }.forEach { seen(it, Seen(null)) }
@@ -257,9 +259,10 @@ object PaperFinds {
 
     /** Adds [receipts] to the expense sheet, each once. */
     fun addToSheet(ctx: Context, receipts: List<Receipt>): Added {
+        com.handytools.app.tools.Handed.over()
         val f = expenseSheet(ctx)
         var sheet = if (f.exists()) f.readText() else ""
-        receipts.forEach { r -> sheet = TextTidy.mergedList(sheet, TextTidy.expenseRow(r.dateMs ?: r.saved.takeIf { it > 0 }, r.merchant, r.total, r.tax)) }
+        receipts.forEach { r -> sheet = TextTidy.mergedList(sheet, TextTidy.expenseRow(r.dateMs, r.merchant, r.total, r.tax)) }
         val was = if (f.exists()) TextTidy.sheetRows(f.readText()) else 0
         f.writeText(sheet)
         val n = TextTidy.sheetRows(sheet) - was

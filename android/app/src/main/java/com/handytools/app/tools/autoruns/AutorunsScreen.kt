@@ -188,7 +188,7 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
     var done by remember { mutableStateOf<String?>(null) }
     var job by remember { mutableStateOf<Job?>(null) }
     val delete = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
-        done = if (res.resultCode == android.app.Activity.RESULT_OK) I18n.t("The originals are in the phone's bin for 30 days.") else I18n.t("The originals were kept.")
+        done = if (res.resultCode == android.app.Activity.RESULT_OK) I18n.t("The originals are in the phone's trash for 30 days.") else I18n.t("The originals were kept.")
     }
 
     LaunchedEffect(allowed) {
@@ -256,7 +256,7 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
                     delete.launch(IntentSenderRequest.Builder(pi.intentSender).build())
                 }
             }
-            Text(I18n.t("Your phone asks first. Originals stay in its bin for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+            Text(I18n.t("Your phone asks first. Originals stay in its trash for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         }
         Spacer(Modifier.height(HandyTokens.Space24))
     }
@@ -510,7 +510,7 @@ internal fun ReceiptsRun(onClose: () -> Unit, gather: suspend (Context, (Int, In
                     }
                     // Why an older one is here.
                     if (r.saved > 0) Text(I18n.fmt("Saved to your phone %@", day.format(java.util.Date(r.saved))), Modifier.testTag("receipt-saved"), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary, maxLines = 2)
-                    if (!r.dated) Text(I18n.t("No day could be read, so it's the photo's."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+                    com.handytools.app.tools.receipts.CheckDate(r.dateMs == null) { d -> state = ReceiptsWaiting.update(ctx) { it.changed(r.copy(dateMs = com.handytools.app.tools.receipts.ReceiptVault.ms(d), dated = true)) } }
                     if (r.taxOdd) Text(I18n.t("The tax is too big for this total. One of the two was read wrong: check them against the receipt."), Modifier.testTag("receipt-tax-odd"),
                         style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
                     // Held back until the total is put in, or said to be right.
@@ -537,7 +537,7 @@ internal fun ReceiptsRun(onClose: () -> Unit, gather: suspend (Context, (Int, In
                 }
             }
         }
-        val chosen = list.filter { it.photo !in left && !it.check && it.total.isNotBlank() }
+        val chosen = list.filter { it.photo !in left && !it.check && it.total.isNotBlank() && it.dateMs != null }
         if (chosen.isNotEmpty()) HPrimaryButton(I18n.fmt("Add %d to my expense sheet", chosen.size), Modifier.fillMaxWidth().testTag("receipts-add")) {
             val r = PaperFinds.addToSheet(ctx, chosen)
             settle(ReceiptsWaiting.update(ctx) { it.dealt(chosen) }); skipped = null
@@ -667,7 +667,7 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
     var job by remember { mutableStateOf<Job?>(null) }
     val bin = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
         if (res.resultCode == android.app.Activity.RESULT_OK) {
-            done = I18n.t("Moved to the bin — you can bring them back from there for 30 days.")
+            done = I18n.t("Moved to the trash — you can bring them back from there for 30 days.")
             groups = groups?.filterNot { it.id in picked }; picked.clear()
         }
     }
@@ -709,15 +709,15 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
         val chosen = g.filter { it.id in picked }
         if (chosen.isNotEmpty()) {
             val uris = chosen.flatMap { it.remove }
-            val label = I18n.fmt("Move %d to the bin · frees %@", uris.size, HeavyVideos.human(chosen.sumOf { it.bytes }))
+            val label = I18n.fmt("Move %d to the trash · frees %@", uris.size, HeavyVideos.human(chosen.sumOf { it.bytes }))
             HPrimaryButton(label, Modifier.fillMaxWidth().testTag("tidy-delete")) {
                 val sender = com.handytools.app.tools.spaceclean.SpaceCleanerEngine.trashRequest(ctx, uris)
                 if (sender != null) bin.launch(IntentSenderRequest.Builder(sender).build())
                 else if (!sure) sure = true
                 else { com.handytools.app.tools.spaceclean.SpaceCleanerEngine.deleteLegacy(ctx, uris); done = I18n.t("Deleted."); groups = g.filterNot { it.id in picked }; picked.clear(); sure = false }
             }
-            if (sure) Text(I18n.t("This phone has no bin: tap again to delete them for good."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-            Text(I18n.t("Your phone asks first. Originals stay in its bin for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+            if (sure) Text(I18n.t("This phone has no trash: tap again to delete them for good."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            Text(I18n.t("Your phone asks first. Originals stay in its trash for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         }
         Spacer(Modifier.height(HandyTokens.Space24))
     }

@@ -12,11 +12,11 @@ object Describe {
         /** One short question; each answer is what its button says and the request it makes. */
         class Ask(val question: String, val first: Pair<String, String>, val second: Pair<String, String>) : Said()
         /** Steps to look over. [near]: other tools it may have been. */
-        class Plan(val chain: Chain, val sure: Boolean, val not: List<String>, val elsewhere: String?, val unlocks: Boolean, val near: List<String>) : Said()
+        class Plan(val chain: Chain, val sure: Boolean, val not: List<String>, val elsewhere: String?, val unlocks: Boolean, val near: List<String>, /** Steps it could have as well, for what was left out. */ val more: List<PlanFill.More> = emptyList()) : Said()
         /** A tool of Tenzy's own does it. */
         class Own(val route: String, val not: List<String>, val near: List<String>, /** The same from steps, when that may have been meant. */ val steps: Plan? = null) : Said()
         /** Nothing does it: what can't be done, and the nearest there is. */
-        class None(val cannot: List<String>, val near: List<String>) : Said()
+        class None(val cannot: List<String>, val near: List<String>, /** The step that comes closest, as a plan to look at. */ val maybe: Plan? = null) : Said()
     }
 
     /** "Keep the originals" is always done: a tool makes a copy. */
@@ -24,24 +24,38 @@ object Describe {
 
     fun read(ask: String): Said {
         question(ask)?.let { return it }
-        val a = ChainPlanner.answer(ask).let { r -> if (r.cannot.none { ORIGINALS in it }) r else ChainPlanner.Answer(r.chain, r.sure, r.cannot.filter { ORIGINALS !in it }, r.tool, r.elsewhere, r.unlocks) }; val near = NearTools.nearest(ask, 4)
+        val a = ChainPlanner.answer(ask).let { r -> if (r.cannot.none { ORIGINALS in it }) r else ChainPlanner.Answer(r.chain, r.sure, r.cannot.filter { ORIGINALS !in it }, r.tool, r.elsewhere, r.unlocks) }; val plain = PlannerWords.tidy(PlanReader.english(ask)); val near = NearTools.nearest(ask, 4)
         // "The closest there is" was a plan nobody asked for ("what is the capital of france" read a photo): the nearest tools are named, or nothing.
-        if (a.cannot.any { "this is the closest" in it }) return Said.None(emptyList(), near.take(3))
+        if (a.cannot.any { "this is the closest" in it }) return none(ask, emptyList(), near)
         a.tool?.let { t -> return Said.Own(t.route, a.cannot, near.filter { it != t.route }.take(2)) }
-        a.chain?.let { yours(it, ask) }?.let { c ->
+        a.chain?.let { PlanFill.settings(ask, yours(it, ask)) }?.let { made ->
+            // Never English in place of a language there is no translation for.
+            val strange = PlanNamed.unknown(plain).takeIf { PlanFill.tongues(ask).into == null }; val fit = if (strange == null) made else made.copy(steps = made.steps.filter { it.block != Block.TRANSLATE })
+            if (strange != null && (fit.steps.isEmpty() || fit.problem() != null)) return none(ask, listOf("“$strange”"), near)
+            val c = PlanNamed.with(plain, ask, fit).let { it.copy(name = ChainPlanner.named(it)) }
+            // Named exactly and not in it: said, unless a part of the sentence that holds it is said already.
+            val named = (listOfNotNull(strange) + PlanNamed.missing(plain, c)).filter { w -> a.cannot.none { w in it.lowercase() } }; val cannot = a.cannot + named.map { "“$it”" }
             doubt(ask, c)?.let { return it }
-            val plan = Said.Plan(c, a.sure, a.cannot, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2))
+            val plan = Said.Plan(c, a.sure, cannot, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2), PlanFill.more(ask, c, a.cannot + named.filter(PlanNamed::offers).map { "“$it”" }))
             // The meaning search is a second opinion: when it's clear about another tool, that comes first and the steps are one tap away.
-            NearTools.rather(ask, c)?.let { r -> return Said.Own(r, emptyList(), near.filter { it != r }.take(2), plan) }
+            // Steps that do every part of it are what was asked for.
+            if (!a.sure || a.cannot.isNotEmpty()) NearTools.rather(ask, c)?.let { r -> return Said.Own(r, emptyList(), near.filter { it != r }.take(2), plan) }
             return plan
         }
-        return Said.None(a.cannot, near.take(3))
+        return none(ask, a.cannot, near)
+    }
+    /** Nothing was read from the words: the nearest tools, and the step whose own examples come closest. Never steps for something else altogether. */
+    private fun none(ask: String, cannot: List<String>, near: List<String>): Said.None {
+        val steps = if (PlanReader.outside(PlannerWords.tidy(PlanReader.english(ask))) || PlanSaid.hear(PlannerWords.tidy(PlanReader.english(ask)), ask).missing.isNotEmpty()) null else PlanFill.closest(ask)
+        return Said.None(cannot, near.take(3), steps?.let { c -> Said.Plan(c, false, cannot, null, false, emptyList(), PlanFill.more(ask, c, cannot)) })
     }
 
     /** Words nobody said aren't written on their picture: the plan asks for them. Both sides of a card go on one page as they are. */
     private fun yours(c: Chain, ask: String): Chain {
         val s = PlannerWords.tidy(PlanReader.english(ask))
-        return c.copy(steps = c.steps.map { st -> when {
+        // The size asked for is the PDF's: the photo in it isn't squeezed first and the PDF again.
+        val twice = c.steps.any { it.block == Block.PDF_SHRINK } && c.steps.any { it.block == Block.PHOTO_PDF }
+        return c.copy(steps = c.steps.filterNot { twice && it.block == Block.SHRINK }.map { st -> when {
             st.block != Block.WATERMARK || (st.settings["text"] ?: "").let { it.isNotBlank() && it !in GUESSED || it.lowercase() in s && it.isNotBlank() } -> st
             c.onePage && !Regex("""\b(?:watermark\w*|write|stamp\w*|across|words?|name|verification|copy)\b""").containsMatchIn(s) -> Step(Block.STRIP_LOCATION)
             else -> st.copy(settings = st.settings + ("text" to ""))
@@ -125,19 +139,21 @@ object Describe {
         val v = st.settings
         val base = when (st.block) {
             Block.SHRINK -> f("Make the photo smaller than %@", TextTidy.limitLabel(v["mb"]?.toDoubleOrNull() ?: 2.0))
-            Block.VIDEO_SHRINK -> f("Make the video smaller than %@", TextTidy.videoLimit(v["mb"]).toString() + " MB")
-            Block.PDF_SHRINK -> f("Make the PDF smaller than %@", TextTidy.pdfLimit(v["mb"]).toString() + " MB")
+            Block.VIDEO_SHRINK -> f("Make the video smaller than %@", TextTidy.limitLabel(TextTidy.videoLimit(v["mb"])))
+            Block.PDF_SHRINK -> f("Make the PDF smaller than %@", TextTidy.limitLabel(TextTidy.pdfLimit(v["mb"])))
             Block.READ_TEXT -> t("Read the words in the photo")
+            Block.SPEECH_TEXT -> TextTidy.LANGUAGES.firstOrNull { it.first == v["lang"] }?.let { f("Write out what is said in %@", TextTidy.languageShown(it.first)) } ?: t(st.plain)
+            Block.READ_ALOUD -> t(st.plain).let { if (v["speed"] == "slow" || v["speed"] == "fast") it + " (" + t(if (v["speed"] == "slow") "Slow" else "Fast") + ")" else it }
             Block.PULL_RECEIPT -> t("Find the shop, the day, the items and the total")
             Block.EXPENSE_ROW -> t("Make one row for each receipt: day, shop, total, tax")
-            Block.ADD_TO_LIST -> t("Add the rows to your expense sheet")
-            Block.STAMP -> t("Put your signature and today's date on it")
+            Block.ADD_TO_LIST -> if (v["list"] == "My list") t("Add it to your list in My sheets") else t("Add the rows to your expense sheet")
+            Block.STAMP -> StampPlan.parse(v["marks"] ?: StampPlan.STANDARD).map { it.mark }.let { m -> t(if (m == listOf(StampPlan.DATE)) "Put today's date on it" else if (StampPlan.DATE in m) "Put your signature and today's date on it" else "Put your signature on it") }
             Block.CUTOUT -> t("Cut it out and take the background away")
             Block.STRIP_LOCATION -> t("Take out where and when it was taken")
             Block.CONVERT -> f("Save it as %@", v["format"] ?: "JPG")
             Block.RESIZE_PHOTO -> f("Make it exactly %@ pixels", (v["size"] ?: "413x531").replace("x", " × "))
-            Block.WATERMARK -> if (v["text"].isNullOrBlank()) t("Write your words and today's date across it") else f("Write “%@” and today's date across it", v["text"]!!)
-            Block.TRANSLATE -> f("Translate it into %@", t(TextTidy.languageName(TextTidy.languageCode(v["to"]))))
+            Block.WATERMARK -> if (v["date"] == "no") (if (v["text"].isNullOrBlank()) t("Write your words across it") else f("Write “%@” across it", v["text"]!!)) else if (v["text"].isNullOrBlank()) t("Write your words and today's date across it") else f("Write “%@” and today's date across it", v["text"]!!)
+            Block.TRANSLATE -> f("Translate it into %@", TextTidy.languageShown(v["to"]))
             Block.SUMMARIZE -> (v["sentences"]?.toIntOrNull() ?: 3).let { n -> if (n == 1) t("Sum it up in one sentence") else f("Sum it up in %@ sentences", n) }
             Block.PDF_LOCK -> t("Lock it: the PDF asks for a password")
             Block.PDF_PAGES -> v["pages"].orEmpty().let { if (it.isBlank()) t("Keep all the pages") else f("Keep only these pages: %@", it) }
@@ -150,7 +166,7 @@ object Describe {
             Block.ART_FILTER -> f("Change the look: %@", t(PixelArt.STYLES.firstOrNull { it.first == PixelArt.style(v["style"]) }?.second ?: ""))
             Block.VOICE_CHANGE -> f("Change the voice: %@", t(TextTidy.VOICES.firstOrNull { it.first == v["voice"] }?.second ?: TextTidy.VOICES[0].second))
             Block.REWRITE -> f("Rewrite it: %@", t(TextTidy.REWRITE_STYLES.first { it.first == TextTidy.rewriteStyle(v["style"]) }.second))
-            Block.HIDE_SENSITIVE -> t(when (st.covers) { "faces" -> "Cover the faces and leave the writing"; "numbers" -> "Cover faces and numbers, and leave other writing"; else -> "Cover faces and all writing" })
+            Block.HIDE_SENSITIVE -> t(when (st.covers) { "faces" -> "Cover the faces and leave the writing"; "numbers" -> "Cover faces and numbers, and leave other writing"; "words" -> "Cover all writing and leave the faces"; else -> "Cover faces and all writing" })
             Block.EMOJI_FACES -> f("Put %@ over every face", TextTidy.faceEmoji(v["emoji"]))
             Block.MEME -> listOf(v["top"], v["bottom"]).mapNotNull { it?.takeIf { w -> w.isNotBlank() } }.let { w -> if (w.isEmpty()) t("Write words on it, asked for each time") else f("Write “%@” on it", w.joinToString(" / ")) }
             else -> t(st.plain)

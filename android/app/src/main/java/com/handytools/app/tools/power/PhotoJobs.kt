@@ -225,7 +225,7 @@ fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, onShow: (Bitmap?) -> U
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         val img = remember(b) { b.asImageBitmap() }
                         Image(img, label, Modifier.fillMaxWidth().height(150.dp).clip(if (job == 1) CircleShape else RoundedCornerShape(10.dp)), contentScale = ContentScale.Crop)
-                        Text(label, fontSize = 12.sp, color = Handy.palette.textSecondary)
+                        Text(com.handytools.app.I18n.t(label), fontSize = 12.sp, color = Handy.palette.textSecondary)
                     }
                 }
             }

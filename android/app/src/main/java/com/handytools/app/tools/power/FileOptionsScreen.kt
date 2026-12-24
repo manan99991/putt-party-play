@@ -232,6 +232,17 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
         }
         return
     }
+    // Damaged: said plainly, and no tool is offered that would only fail on it.
+    wrong?.takeIf { it != com.handytools.app.tools.DamagedFile.LOCKED }?.let { why ->
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
+            FileHead(u, m); WrongNote(why, u)
+            if (why == com.handytools.app.tools.DamagedFile.CUT) OpenFirstRow(line) { onOpen(u) }
+            Text(I18n.t("It may not have downloaded all the way: get it or have it sent again."), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground)
+            OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
+            OptionRow(Icons.Outlined.Share, "Share or save", "Send it on, or keep a copy", Modifier.testTag("file-share")) { shareAll(ctx, listOf(u)) }
+        }
+        return
+    }
     if (kind == Kind.VIDEO && old) { OldVideoPage(u, m, line, onOpen); return }
     if (kind != null) {
         // The share-to-tool page, with Open put first.
@@ -245,7 +256,10 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
             lead = if (kind != Kind.IMAGE) null else ({
                 val one = remember(u) { listOf(u) }
                 val look = rememberPileLook(one, remember(u) { mapOf(u to Kind.IMAGE) })
-                if (look.slips.isNotEmpty()) ReceiptsCard(one, look) else if (look.unread(one).isNotEmpty() && !look.stopped) UnreadCard(one, 1, look)
+                val openTool = com.handytools.app.LocalOpenTool.current
+                if (look.slips.isNotEmpty()) ReceiptsCard(one, look)
+                else if (look.kinds[u] == PileKind.TABLE) LeadCard(I18n.t("Copy the table"), I18n.t("Into a spreadsheet, each value under its own heading."), "Copy it", "lead-table") { com.handytools.app.tools.ToolInbox.give(ctx, "scancsv", one); openTool?.invoke("scancsv") }
+                else if (look.unread(one).isNotEmpty() && !look.stopped) UnreadCard(one, 1, look)
             }))
         return
     }
@@ -265,12 +279,8 @@ internal fun fault(ctx: Context, u: Uri): String? {
     val mime = runCatching { FileArrivals.mimeOf(ctx, u) }.getOrDefault("")
     val first = runCatching { ctx.contentResolver.openInputStream(u)!!.use { it.read() } }.getOrNull() ?: return GONE
     if (first < 0) return EMPTY
-    return when {
-        mime.startsWith("image/") && mime != "image/svg+xml" && com.handytools.app.SafeBitmap.decode(ctx, u, 64) == null -> "This photo is damaged and can't be opened."
-        mime == "application/pdf" -> try { ctx.contentResolver.openFileDescriptor(u, "r")!!.use { android.graphics.pdf.PdfRenderer(it).close() }; null }
-            catch (_: SecurityException) { "This PDF is locked with a password." } catch (_: Throwable) { null }
-        else -> null
-    }
+    val name = runCatching { FileViewer.displayName(ctx, u) }.getOrDefault("")
+    return com.handytools.app.tools.DamagedFile.why(ctx, u, mime, name)
 }
 
 /** What was brought: a small picture of it (tap it to see it whole), its name and size. */

@@ -249,5 +249,5 @@ object PdfSecure {
         PdfCore.init(ctx)
         PDDocument.load(src, password).use { d -> d.isAllSecurityToBeRemoved = true; d.save(out) }
         true
-    } catch (_: InvalidPasswordException) { null } catch (_: Throwable) { false }
+    } catch (_: InvalidPasswordException) { null } catch (e: Throwable) { android.util.Log.w("NEWWORK", "NEWWORK|unlock|${e.javaClass.simpleName}: ${e.message?.take(120)}"); false }
 }

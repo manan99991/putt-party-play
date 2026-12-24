@@ -70,7 +70,7 @@ fun WalletScreen() {
     val atLimit = !premium && cards.size >= Limits.FREE_WALLET_CARDS
 
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(20.dp)) {
-        ToolHeader("Card Wallet", "Every loyalty barcode, ready to scan.", art = "cards")
+        ToolHeader("Keep my cards", "Every loyalty barcode, ready to scan.", art = "cards")
         Spacer(Modifier.size(12.dp))
         if (cards.isNotEmpty()) LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(cards) { c ->
@@ -91,7 +91,7 @@ fun WalletScreen() {
         if (atLimit) Text(com.handytools.app.I18n.f("Free keeps %@ cards. Go Pro for unlimited.", Limits.FREE_WALLET_CARDS),
             style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(vertical = 8.dp))
         HPrimaryButton("Add a card", enabled = !atLimit, modifier = Modifier.fillMaxWidth()) { adding = true }
-        if (cards.isEmpty()) com.handytools.app.ui.ExampleCard("Photograph the barcode once, or type its number. At the till, tap the card and its barcode fills the screen.") {
+        if (cards.isEmpty()) com.handytools.app.ui.ExampleCard("Photograph the barcode once, or type its number. At the checkout, tap the card and its barcode fills the screen.") {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.CreditCard, null, tint = HandyColors.Accent)
                 Spacer(Modifier.size(12.dp))
@@ -127,8 +127,10 @@ private fun AddCardDialog(found: com.handytools.app.tools.power.CodesEngine.Deco
     var code by remember { mutableStateOf("") }
     var qr by remember { mutableStateOf(false) }
     androidx.compose.runtime.LaunchedEffect(found) { found?.let { code = it.raw; qr = it.isQr } }
-    AlertDialog(
-        onDismissRequest = onDismiss,
+    var asking by remember { mutableStateOf(false) }
+    if (asking) com.handytools.app.tools.LeaveQuestion({ asking = false }, onDismiss)
+    else AlertDialog(
+        onDismissRequest = { if (name.isBlank() && code.isBlank()) onDismiss() else asking = true },
         title = { Text(com.handytools.app.I18n.t("Add card")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {

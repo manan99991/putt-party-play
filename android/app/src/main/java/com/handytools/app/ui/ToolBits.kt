@@ -86,7 +86,9 @@ fun WorkProgress(label: String, done: Int = 0, total: Int = 0, startedAt: Long =
         Row {
             Text(I18n.t(label), fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
             Spacer(Modifier.width(8.dp))
-            val left = if (total > 0) WorkClock.secondsLeft(done, total, elapsed) else null
+            // Worked out when a step is done, then counted down: between two steps it used to climb, to three times the real wait for a long video.
+            val told = remember(done, total, startedAt) { System.currentTimeMillis().let { at -> WorkClock.soonLeft(done, total, (at - startedAt).coerceAtLeast(0))?.let { it to at } } }
+            val left = told?.let { (s, at) -> (s - (now - at).coerceAtLeast(0) / 1000).coerceAtLeast(1) }
             Text(if (left != null) I18n.f("About %@ left", WorkClock.clock(left)) else WorkClock.clock(elapsed / 1000),
                 fontSize = 13.sp, color = Handy.palette.textSecondary)
         }

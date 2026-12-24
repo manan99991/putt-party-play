@@ -123,7 +123,7 @@ object MonthReview {
             logged >= Math.round(daysInMonth * 0.5).toInt() -> "You checked in on about half the days."
             else -> null
         }
-        val streak: String? = if (lgr >= 3) "Your best stretch was $lgr good days in a row." else null
+        val streak: String? = if (lgr >= 3) com.handytools.app.I18n.f("Your best stretch was %@ good days in a row.", lgr) else null
         val shift: String? = when (trend) {
             Trend.BRIGHTENING -> "Things lifted as the month went on."
             Trend.DIMMING -> "The back half felt heavier than the start."
@@ -158,7 +158,7 @@ object MonthReview {
         }
         if (bestW < 0) return null
         val name = weekdayNames[bestW] ?: "Some days"
-        return if (bestGood) "$name were mostly good." else "$name were often hard."
+        return if (bestGood) com.handytools.app.I18n.f("%@ were mostly good.", name) else com.handytools.app.I18n.f("%@ were often hard.", name)
     }
 
     // ---- Words (deterministic fallback + AI seed) ----
@@ -191,14 +191,14 @@ object MonthReview {
 
     /** The full review in plain, warm words — built with no model, so it always works. */
     fun plainText(r: Result): String {
-        if (!r.hasAny) return "No days logged this month yet. Tap a day Good or Bad and your review builds itself."
+        if (!r.hasAny) return com.handytools.app.I18n.t("No days logged this month yet. Tap a day Good or Bad and your review builds itself.")
         val parts = ArrayList<String>()
         parts.add(headline(r))
-        if (r.hasEnough) parts.add("You logged ${r.logged} of ${r.daysInMonth} days — ${r.good} good, ${r.bad} hard.")
-        else parts.add("You logged ${r.logged} ${if (r.logged == 1) "day" else "days"} this month — enough to start a habit.")
+        if (r.hasEnough) parts.add(com.handytools.app.I18n.f("You logged %@ of %@ days — %@ good, %@ hard.", r.logged, r.daysInMonth, r.good, r.bad))
+        else parts.add(com.handytools.app.I18n.f("Days logged this month: %@. Enough to start a habit.", r.logged))
         r.highlights.firstOrNull()?.let { h ->
-            val more = if (r.highlights.size > 1) " You also wrote about ${dayName(r.highlights[1].dayKey)}." else ""
-            parts.add("What stood out: \u201C${h.text}\u201D.$more")
+            val more = if (r.highlights.size > 1) com.handytools.app.I18n.f(" You also wrote about %@.", dayName(r.highlights[1].dayKey)) else ""
+            parts.add(com.handytools.app.I18n.f("What stood out: “%@”.%@", h.text, more))
         }
         parts.addAll(r.observations)
         return parts.joinToString(" ")

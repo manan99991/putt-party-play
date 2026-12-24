@@ -45,7 +45,7 @@ object PriceMath {
     }
 
     fun splitText(s: Split, people: Int, tip: Double, money: (Double) -> String = { PriceDeal.money(it) }): String =
-        "Bill ${money(s.total)} with ${tip.toInt()}% tip, split $people ways: ${money(s.each)} each."
+        com.handytools.app.I18n.f("Bill %@ with %@%% tip, split %@ ways: %@ each.", money(s.total), tip.toInt(), people, money(s.each))
 
     // Best deal
 

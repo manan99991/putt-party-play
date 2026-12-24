@@ -129,7 +129,7 @@ fun ClipPicker(pieces: SnapshotStateList<ClipPiece>, prefix: String, enabled: Bo
 
 /** A finished video playing in place, looping, tall. */
 @Composable
-fun ResultPlayer(file: File, tag: String) {
+fun ResultPlayer(file: File, tag: String, tallest: androidx.compose.ui.unit.Dp = 520.dp) {
     // In the video's own shape; a tap pauses it and plays it again.
     val shape = remember(file.path) {
         runCatching {
@@ -147,7 +147,7 @@ fun ResultPlayer(file: File, tag: String) {
                 setVideoPath(file.absolutePath); setOnPreparedListener { it.isLooping = true; start() }
                 setOnClickListener { if (isPlaying) pause() else start() }
             } },
-            modifier = Modifier.heightIn(max = 520.dp).aspectRatio(shape, matchHeightConstraintsFirst = shape < 0.8f).clip(RoundedCornerShape(14.dp)).testTag(tag),
+            modifier = Modifier.heightIn(max = tallest).aspectRatio(shape, matchHeightConstraintsFirst = shape < 0.8f).clip(RoundedCornerShape(14.dp)).testTag(tag),
         ) }
     }
 }
@@ -157,7 +157,7 @@ fun ResultPlayer(file: File, tag: String) {
 fun MakingVideo(label: String, progress: Double, onStop: () -> Unit) {
     val began = remember { System.currentTimeMillis() }
     Column(Modifier.fillMaxWidth().comeIntoView(began, 120).testTag("making-video")) {
-        com.handytools.app.ui.WorkProgress(label, done = (progress.coerceIn(0.0, 1.0) * 100).toInt(), total = 100, startedAt = began)
+        com.handytools.app.ui.WorkProgress(label, done = (progress.coerceIn(0.0, 1.0) * 10_000).toInt(), total = 10_000, startedAt = began)
         com.handytools.app.ui.HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth()) { onStop() }
     }
 }

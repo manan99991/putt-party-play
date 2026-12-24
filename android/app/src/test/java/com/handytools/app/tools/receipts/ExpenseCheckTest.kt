@@ -21,8 +21,8 @@ class ExpenseCheckTest {
         assertEquals("$head\n2026-12-20,Hotel,100.45,,", s)
     }
     @Test fun neverABlankDayAFormsWordsOrAnImpossibleTax() {
-        assertEquals("$head\n2026-12-23,,12.00,,", add("", ",Your Company Name,12.00,11.00,"))
-        assertEquals("$head\n2026-12-23,Cafe Uno,12.00,0.96,", add("", ",Cafe Uno,12.00,0.96,"))
+        assertEquals("$head\nCheck the date,,12.00,,", add("", ",Your Company Name,12.00,11.00,"))
+        assertEquals("$head\nCheck the date,Cafe Uno,12.00,0.96,", add("", ",Cafe Uno,12.00,0.96,"))
         for (n in listOf("Shop Name", "STORE NAME", "Receipt", "Company name:", "Reçu", "領収書", "Nombre de la tienda")) assertTrue(n, ExpenseCheck.isPlaceholder(n))
         for (n in listOf("The Name Shop", "Receipt Bank Ltd", "Hotel", "Target", "")) assertFalse(n, ExpenseCheck.isPlaceholder(n))
         assertTrue(ExpenseCheck.taxImpossible(58.50, 100.45)); assertTrue(ExpenseCheck.taxImpossible(12.0, 12.0))

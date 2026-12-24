@@ -243,7 +243,7 @@ val TOOLS = listOf(
         tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.PhotoLibrary),
     HTool("reclaim", "Free up space", "Shrink the biggest photos and videos together", 0, 0,
         listOf("free up space","free space","gigabytes","storage full","shrink","compress","bulk","batch","biggest","photos","videos","smaller"),
-        about = "Scan your phone for the biggest photos and videos, shrink a whole batch at once without losing the picture, see every before and after, then get the space back — the originals go to the bin for 30 days, never deleted for good.",
+        about = "Scan your phone for the biggest photos and videos, shrink a whole batch at once without losing the picture, see every before and after, then get the space back — the originals go to the trash for 30 days, never deleted for good.",
         tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.CleaningServices),
     HTool("storage", "Storage", "Only looks: what fills your phone, and how much", 0, 0,
         listOf("storage","space","full","breakdown","disk","gb","files","photos","videos","folders","largest","clean"),

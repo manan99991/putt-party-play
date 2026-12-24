@@ -97,7 +97,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     var gifFrom by page.keep("gifFrom") { mutableStateOf(0f) }
     var gifSpeed by page.keep("gifSpeed") { mutableStateOf(1f) }
     var rate by page.keep("rate") { mutableStateOf(2.0) }
-    val limit = com.handytools.app.tools.Amount.parse(own)?.takeIf { it > 0.0 }?.let { (it * 1_048_576).toLong() } ?: (SIZE_PRESETS[page.keep("sizeIdx") { mutableStateOf(1) }.value].first * 1_048_576L)
+    val limit = com.handytools.app.tools.Amount.parse(own)?.takeIf { it > 0.0 }?.let { com.handytools.app.tools.Bytes.of(it) } ?: (SIZE_PRESETS[page.keep("sizeIdx") { mutableStateOf(1) }.value].first * 1_000_000L)
     var began by page.keep("began") { mutableStateOf(0L) }
     var strip by page.keep("strip") { mutableStateOf<List<Bitmap>>(emptyList()) }
     var finding by page.keep("finding") { mutableStateOf(false) }
@@ -127,7 +127,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             strip = BestPart.strip(ctx, uri)
         }
         // The limit starts below the size it has now: 25 MB for a 15 MB clip made it bigger.
-        MediaEngine.sizeOf(ctx, uri).let { now -> if (now > 0 && limit >= now) SIZE_PRESETS.indices.firstOrNull { SIZE_PRESETS[it].first * 1_048_576L < now * 0.9 }.let { i -> if (i != null) { sizeIdx = i; own = "" } else own = String.format(java.util.Locale.US, "%.1f", now * 0.6 / 1_048_576) } }
+        MediaEngine.sizeOf(ctx, uri).let { now -> if (now > 0 && limit >= now) SIZE_PRESETS.indices.firstOrNull { SIZE_PRESETS[it].first * 1_000_000L < now * 0.9 }.let { i -> if (i != null) { sizeIdx = i; own = "" } else own = (now * 0.6 / 1_000_000).let { mb -> String.format(java.util.Locale.US, if (mb < 1) "%.2f" else "%.1f", maxOf(0.01, mb)) } } }
     }
 
     LaunchedEffect(initialUri) { if (initialUri != null && !page.busy && source != initialUri) load(initialUri) }
@@ -181,8 +181,8 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     }
     // Save, then bin the original: only after the new one is safely kept, and Android asks before it moves anything.
     val bin = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
-        if (res.resultCode == android.app.Activity.RESULT_OK) { kept = "Saved. The original is in your phone's bin for 30 days."; source = null; com.handytools.app.tools.bin.DeletedNotice.show(ctx, com.handytools.app.tools.bin.DeletedNotice.PHOTOS) }
-        else kept = "Saved. The original wasn't touched."
+        if (res.resultCode == android.app.Activity.RESULT_OK) { kept = "Saved. The original is in your phone's trash for 30 days."; source = null; com.handytools.app.tools.bin.DeletedNotice.show(ctx, com.handytools.app.tools.bin.DeletedNotice.PHOTOS) }
+        else kept = com.handytools.app.I18n.t("Saved. The original wasn't touched.")
     }
     fun saveAndBin() {
         val r = result ?: return; val v = source ?: return
@@ -190,7 +190,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             if (!save(r)) { kept = "Couldn't save it. Use Share instead."; return@launch }
             val lib = withContext(Dispatchers.IO) { OriginalVideo.find(ctx, v) }
             val ask = lib?.let { OriginalVideo.binRequest(ctx, it) }
-            if (ask == null) kept = "Saved. The original couldn't be found here, so delete it in your gallery."
+            if (ask == null) kept = com.handytools.app.I18n.t("Saved. The original couldn't be found here, so delete it in your gallery.")
             else bin.launch(androidx.activity.result.IntentSenderRequest.Builder(ask).build())
         }
     }
@@ -305,12 +305,12 @@ fun VideoHubScreen(initialUri: Uri? = null) {
         Spacer(Modifier.size(16.dp))
         if (working) {
             Column(Modifier.testTag("video-progress").comeIntoView(began, 120)) {
-                com.handytools.app.ui.WorkProgress("Working…", (part * 100).toInt(), if (part > 0f) 100 else 0, began)
+                com.handytools.app.ui.WorkProgress("Working…", (part * 10_000).toInt(), if (part > 0f) 10_000 else 0, began)
                 Text(I18n.t("you can leave, it keeps going").replaceFirstChar { it.uppercase() }, color = Handy.palette.textSecondary, fontSize = 12.sp)
                 com.handytools.app.ui.HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("video-stop")) { job?.cancel(); job = null; working = false }
             }
         } else {
-            HPrimaryButton(I18n.t(actionLabel(mode, if (own.isBlank()) SIZE_PRESETS[sizeIdx].second else com.handytools.app.tools.Amount.typed(com.handytools.app.tools.Amount.parse(own) ?: (limit / 1_048_576.0)) + " MB")), Modifier.fillMaxWidth().testTag("video-run"), enabled = hasRoom && canRun(mode, trimStart, trimEnd, durationMs)) { run() }
+            HPrimaryButton(I18n.t(actionLabel(mode, if (own.isBlank()) SIZE_PRESETS[sizeIdx].second else com.handytools.app.tools.Amount.typed(com.handytools.app.tools.Amount.parse(own) ?: (limit / 1_000_000.0)) + " MB")), Modifier.fillMaxWidth().testTag("video-run"), enabled = hasRoom && canRun(mode, trimStart, trimEnd, durationMs)) { run() }
             Spacer(Modifier.size(8.dp))
             HSecondaryButton(I18n.t("Choose a different video")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
         }
@@ -333,7 +333,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             }
             if (kept == null && android.os.Build.VERSION.SDK_INT >= 30 && mode in listOf(VMode.SHRINK, VMode.TRIM, VMode.CONVERT, VMode.MUTE)) {
                 Spacer(Modifier.size(8.dp))
-                HSecondaryButton(I18n.t("Save and bin the original"), Modifier.fillMaxWidth().testTag("video-save-bin")) {
+                HSecondaryButton(I18n.t("Save and trash the original"), Modifier.fillMaxWidth().testTag("video-save-bin")) {
                     askLibrary.launch(if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_VIDEO else android.Manifest.permission.READ_EXTERNAL_STORAGE)
                 }
             }
@@ -356,7 +356,7 @@ private fun canRun(mode: VMode, start: Float, end: Float, durMs: Long): Boolean 
 }
 
 private fun actionLabel(mode: VMode, sizeLbl: String): String = when (mode) {
-    VMode.SHRINK -> "Shrink under $sizeLbl"
+    VMode.SHRINK -> com.handytools.app.I18n.f("Shrink under %@", sizeLbl)
     VMode.TRIM -> "Trim it"
     VMode.CONVERT -> "Convert to MP4"
     VMode.MUTE -> "Remove the sound"

@@ -41,7 +41,7 @@ class HoldingOnDeviceTest {
         val going = !h.says(done); h.ui.pressBack(); Thread.sleep(1500); android.util.Log.i("NEWWORK", "NEWWORK| $route closed while ${if (going) "at work" else "ALREADY DONE"}"); assertTrue("$route was still at work when it was closed", going)
         val end = System.currentTimeMillis() + secs * 1000L; var got = false
         while (!got && System.currentTimeMillis() < end) { got = RunHistory.all(h.ctx).any { ok(RunHistory.files(h.ctx, it)) }; Thread.sleep(700) }
-        assertTrue("$route: a copy in My stuff", got); h.open(route); assertTrue("$route: still on its page", h.find(back) != null); h.shot("held-$route"); assertEquals("once", 1, RunHistory.all(h.ctx).size)
+        android.util.Log.i("NEWWORK", "NEWWORK| $route took ${secs - (end - System.currentTimeMillis()) / 1000} s after it was closed"); assertTrue("$route: a copy in My stuff", got); h.open(route); assertTrue("$route: still on its page", h.find(back) != null); h.shot("held-$route"); assertEquals("once", 1, RunHistory.all(h.ctx).size)
     }
     @Test fun makeSearchable() {
         val f = File(h.room, "scan.pdf"); val d = PdfDocument()
@@ -63,8 +63,9 @@ class HoldingOnDeviceTest {
         h.offer = listOf(cut(12)); h.open("gifmaker"); h.tap("8 s"); h.tap("Choose a video")
         leaves("gifmaker", "GIF ready", 240, "GIF ready") { it.size == 1 && it[0].extension == "gif" && BitmapFactory.decodeFile(it[0].path) != null }
     }
+    /** 20 seconds: the 90 of the film took this emulator, which draws without video hardware, over ten minutes. */
     @Test fun socialVideo() {
-        h.offer = listOf(film()); h.open("post"); h.tap("Choose a video")
+        h.offer = listOf(cut(20)); h.open("post"); h.tap("Choose a video")
         leaves("post", "Caption (copied", 600, "Caption (copied") { it.isNotEmpty() && it.all { f -> f.extension == "mp4" && f.length() > 1000 } }
     }
     @Test fun animate() {

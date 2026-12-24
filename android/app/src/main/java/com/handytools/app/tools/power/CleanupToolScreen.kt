@@ -188,7 +188,7 @@ fun CleanupToolScreen() {
         sessionTrash.addAll(items)
         PeopleScan.forget(uris)
         selected = selected - uris
-        status = "${items.size} moved to Trash · ${CleanupEngine.human(items.sumOf { it.size })} freed"
+        status = com.handytools.app.I18n.f("%@ moved to Trash · %@ freed", items.size, CleanupEngine.human(items.sumOf { it.size }))
         // Screenshots stay open after a delete so every tab (All / No people / People) shows what's left.
         if (reviewing != "shots") reviewing = null
         tick++
@@ -248,7 +248,7 @@ fun CleanupToolScreen() {
             purgeLauncher.launch(IntentSenderRequest.Builder(sender).build())
         } else scope.launch {
             val n = withContext(Dispatchers.IO) { CleanupEngine.legacyDeleteAll(ctx) }
-            status = "$n deleted · ${CleanupEngine.human(trashAll.sumOf { it.size })} freed"; sessionTrash.clear(); refreshTrash()
+            status = com.handytools.app.I18n.f("%@ deleted · %@ freed", n, CleanupEngine.human(trashAll.sumOf { it.size })); sessionTrash.clear(); refreshTrash()
         }
     }
 
@@ -276,7 +276,7 @@ fun CleanupToolScreen() {
             val r = runCatching { withContext(Dispatchers.IO) { ContactsEngine.scan(ctx) } }.getOrNull()
             cSources = if (r == null) emptyMap() else withContext(Dispatchers.IO) { r.duplicateGroups.associate { g -> groupKey(g) to CleanupEngine.sources(ctx, g) } }
             cReport = r; cBusy = false
-            if (r == null) cNote = "Couldn't read contacts."
+            if (r == null) cNote = com.handytools.app.I18n.t("Couldn't read contacts.")
         }
     }
     LaunchedEffect(contactsGranted, tab) { if (tab == 1 && contactsGranted && cReport == null && !cBusy) scanContacts() }
@@ -327,7 +327,7 @@ fun CleanupToolScreen() {
         AlertDialog(
             onDismissRequest = { confirmPurge = false },
             title = { Text(com.handytools.app.I18n.f("Delete %@ items forever?", trashAll.size)) },
-            text = { Text("This can't be undone. ${CleanupEngine.human(trashAll.sumOf { it.size })} will be freed.") },
+            text = { Text(com.handytools.app.I18n.f("This can't be undone. %@ will be freed.", CleanupEngine.human(trashAll.sumOf { it.size }))) },
             confirmButton = { TextButton(onClick = { confirmPurge = false; purgeAll() }) { Text(com.handytools.app.I18n.t("Delete forever"), color = HandyColors.Danger) } },
             dismissButton = { TextButton(onClick = { confirmPurge = false }) { Text(com.handytools.app.I18n.t("Keep in Trash")) } }
         )
@@ -341,7 +341,7 @@ fun CleanupToolScreen() {
             confirmButton = {
                 TextButton(onClick = {
                     confirmEmpty = false; cBusy = true
-                    scope.launch { val n = withContext(Dispatchers.IO) { CleanupEngine.deleteEmpty(ctx, empties) }; cNote = "Removed $n empty contact${if (n == 1) "" else "s"}"; scanContacts() }
+                    scope.launch { val n = withContext(Dispatchers.IO) { CleanupEngine.deleteEmpty(ctx, empties) }; cNote = com.handytools.app.I18n.f("Empty contacts removed: %@", n); scanContacts() }
                 }) { Text(com.handytools.app.I18n.t("Remove"), color = HandyColors.Danger) }
             },
             dismissButton = {
@@ -365,8 +365,8 @@ private fun SpaceTab(
     onFreeBiggest: () -> Unit = {}, onQuickSort: () -> Unit = {}, videosSeen: Boolean = true, onVideos: () -> Unit = {},
 ) {
     if (!granted) {
-        if (denied) PermissionCard("Photos & videos", "Tenzy needs to see your photos and videos to find what you can free up.", false, settingsIntent, "Open settings", "Scanned on this phone only — nothing is uploaded.")
-        else AskCard("Photos & videos", "Tenzy needs to see your photos and videos to find what you can free up.", "Scanned on this phone only — nothing is uploaded.", onAsk)
+        if (denied) PermissionCard("Photos & videos", com.handytools.app.I18n.t("Tenzy needs to see your photos and videos to find what you can free up."), false, settingsIntent, "Open settings", com.handytools.app.I18n.t("Scanned on this phone only — nothing is uploaded."))
+        else AskCard("Photos & videos", com.handytools.app.I18n.t("Tenzy needs to see your photos and videos to find what you can free up."), com.handytools.app.I18n.t("Scanned on this phone only — nothing is uploaded."), onAsk)
     }
     if (cat == null) {
         val reclaim = scan?.categories?.sumOf { it.bytes } ?: 0L
@@ -374,11 +374,11 @@ private fun SpaceTab(
         if (scan != null) Text(com.handytools.app.I18n.f("Up to %@", CleanupEngine.human(reclaim)), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         Text(
             when {
-                scanning -> phase
+                scanning -> com.handytools.app.I18n.t(phase)
                 scan != null && !videosSeen -> com.handytools.app.I18n.f("Checked all %@ photos for copies. Videos weren't checked: Tenzy isn't allowed to see them.", scan.photos)
                 scan != null -> com.handytools.app.I18n.f("Checked all %@ photos and %@ videos for copies.", scan.photos, scan.videos)
-                scanFailed -> "Couldn't scan. Check photo access and try again."
-                else -> "Tap Scan to find what you can free up."
+                scanFailed -> com.handytools.app.I18n.t("Couldn't scan. Check photo access and try again.")
+                else -> com.handytools.app.I18n.t("Tap Scan to find what you can free up.")
             },
             style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp)
         )
@@ -393,7 +393,7 @@ private fun SpaceTab(
                 Spacer(Modifier.height(8.dp))
             }
             val cats = scan.categories
-            if (tick >= 0 && cats.all { it.items.isEmpty() }) EmptyState(Icons.Outlined.Photo, "Nothing to clean — your photos are tidy.")
+            if (tick >= 0 && cats.all { it.items.isEmpty() }) EmptyState(Icons.Outlined.Photo, com.handytools.app.I18n.t("Nothing to clean — your photos are tidy."))
             cats.forEach { c ->
                 if (c.items.isEmpty()) return@forEach
                 HCard(Modifier.fillMaxWidth().padding(top = 10.dp)) {
@@ -426,9 +426,9 @@ private fun SpaceTab(
         }
         Spacer(Modifier.height(10.dp))
         ThumbGrid(items.take(GRID_CAP), selected, cat.grouped, onSet) { uri -> onSelect(if (uri in selected) selected - uri else selected + uri) }
-        if (items.size > GRID_CAP) NoteText("Showing the first $GRID_CAP of ${items.size}; Select all still covers every one.")
+        if (items.size > GRID_CAP) NoteText(com.handytools.app.I18n.f("Showing the first %@ of %@; Select all still covers every one.", GRID_CAP, items.size))
         Spacer(Modifier.height(12.dp))
-        HPrimaryButton(if (sel.isEmpty()) "Nothing selected" else "Move ${sel.size} to Trash · frees ${CleanupEngine.human(sel.sumOf { it.size })}", enabled = sel.isNotEmpty(), icon = Icons.Outlined.Delete, modifier = Modifier.testTag("clean-trash")) { onTrash() }
+        HPrimaryButton(if (sel.isEmpty()) "Nothing selected" else com.handytools.app.I18n.f("Move %@ to Trash · frees %@", sel.size, CleanupEngine.human(sel.sumOf { it.size })), enabled = sel.isNotEmpty(), icon = Icons.Outlined.Delete, modifier = Modifier.testTag("clean-trash")) { onTrash() }
         Spacer(Modifier.height(8.dp))
         HSecondaryButton("← Back to categories") { onBack() }
     }
@@ -533,13 +533,13 @@ private fun ShotsReview(all: List<CleanItem>, selected: Set<Uri>, onSelect: (Set
     if (unread > 0) NoteText(com.handytools.app.I18n.fmt("%d couldn't be opened, so they aren't selected.", unread))
     com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         HChip("All ${all.size}", view == ShotView.ALL) { view = ShotView.ALL }
-        HChip("No people $noPeople", view == ShotView.NO_PEOPLE) { view = ShotView.NO_PEOPLE }
+        HChip(com.handytools.app.I18n.f("No people %@", noPeople), view == ShotView.NO_PEOPLE) { view = ShotView.NO_PEOPLE }
         HChip("People $withPeople", view == ShotView.PEOPLE) { view = ShotView.PEOPLE }
     }
     if (checking) {
         Spacer(Modifier.height(6.dp))
         com.handytools.app.ui.ThinBar(progress = { if (all.isEmpty()) 1f else checked.toFloat() / all.size }, modifier = Modifier.fillMaxWidth())
-        NoteText("Checking for people on this phone · $checked of ${all.size}")
+        NoteText(com.handytools.app.I18n.f("Checking for people on this phone · %@ of %@", checked, all.size))
     }
     Spacer(Modifier.height(8.dp))
     SectionLabel("Keep the newest")
@@ -560,9 +560,9 @@ private fun ShotsReview(all: List<CleanItem>, selected: Set<Uri>, onSelect: (Set
     Spacer(Modifier.height(10.dp))
     if (shown.isEmpty()) NoteText(if (all.isEmpty()) "No screenshots left." else if (checking) "Still checking…" else "Nothing in this tab.")
     ThumbGrid(shown.take(GRID_CAP), selected, false, onSet) { uri -> onSelect(if (uri in selected) selected - uri else selected + uri) }
-    if (shown.size > GRID_CAP) NoteText("Showing the first $GRID_CAP of ${shown.size}; the selection still covers every one.")
+    if (shown.size > GRID_CAP) NoteText(com.handytools.app.I18n.f("Showing the first %@ of %@; the selection still covers every one.", GRID_CAP, shown.size))
     Spacer(Modifier.height(12.dp))
-    HPrimaryButton(if (sel.isEmpty()) "Nothing selected" else "Move ${sel.size} to Trash · frees ${CleanupEngine.human(sel.sumOf { it.size })}", enabled = sel.isNotEmpty(), icon = Icons.Outlined.Delete) { onTrash() }
+    HPrimaryButton(if (sel.isEmpty()) "Nothing selected" else com.handytools.app.I18n.f("Move %@ to Trash · frees %@", sel.size, CleanupEngine.human(sel.sumOf { it.size })), enabled = sel.isNotEmpty(), icon = Icons.Outlined.Delete) { onTrash() }
     Spacer(Modifier.height(8.dp))
     HSecondaryButton("← Back to categories") { onBack() }
 }
@@ -627,8 +627,8 @@ private fun ContactsTab(
     onMerge: (List<ContactRec>) -> Unit, onKeep: (List<ContactRec>) -> Unit, onRemoveEmpty: () -> Unit, onRescan: () -> Unit,
 ) {
     if (!granted) {
-        if (denied) PermissionCard("Contacts", "Tenzy needs your contacts to find duplicates and merge them.", false, settingsIntent, "Open settings", "Read and merged on this phone only.")
-        else AskCard("Contacts", "Tenzy needs your contacts to find duplicates and merge them.", "Read and merged on this phone only.", onAsk)
+        if (denied) PermissionCard("Contacts", com.handytools.app.I18n.t("Tenzy needs your contacts to find duplicates and merge them."), false, settingsIntent, "Open settings", com.handytools.app.I18n.t("Read and merged on this phone only."))
+        else AskCard("Contacts", com.handytools.app.I18n.t("Tenzy needs your contacts to find duplicates and merge them."), com.handytools.app.I18n.t("Read and merged on this phone only."), onAsk)
         return
     }
     Spacer(Modifier.height(8.dp))
@@ -657,9 +657,9 @@ private fun ContactsTab(
     val noName = report.incomplete.count { !it.hasName && it.hasNumber }
     val noNumber = report.incomplete.count { it.hasName && !it.hasNumber }
     val empties = report.incomplete.count { !it.hasName && !it.hasNumber }
-    SectionLabel("${groups.size} likely duplicate${if (groups.size == 1) "" else "s"} · $noName with no name · $noNumber with no number")
+    SectionLabel(com.handytools.app.I18n.f("Likely duplicates: %@ · no name: %@ · no number: %@", groups.size, noName, noNumber))
     note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, color = HandyColors.Success, modifier = Modifier.padding(bottom = 6.dp)) }
-    if (groups.isEmpty() && empties == 0) EmptyState(Icons.Outlined.Contacts, "Contacts are tidy. ✓", "${report.total} contacts, no duplicates found.")
+    if (groups.isEmpty() && empties == 0) EmptyState(Icons.Outlined.Contacts, com.handytools.app.I18n.t("Contacts are tidy. ✓"), com.handytools.app.I18n.f("%@ contacts, no duplicates found.", report.total))
     groups.forEach { g ->
         val key = g.map { it.contactId }.sorted().joinToString(",")
         HCard(Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
@@ -679,7 +679,7 @@ private fun ContactsTab(
     }
     if (empties > 0) {
         Spacer(Modifier.height(4.dp))
-        HSecondaryButton("Also: remove $empties empty contact${if (empties == 1) "" else "s"}", enabled = !busy) { onRemoveEmpty() }
+        HSecondaryButton(com.handytools.app.I18n.f("Also remove empty contacts: %@", empties), enabled = !busy) { onRemoveEmpty() }
     }
     Spacer(Modifier.height(8.dp))
     HSecondaryButton(if (busy) "Working…" else "Rescan", enabled = !busy) { onRescan() }
@@ -692,7 +692,7 @@ private fun ContactsTab(
 private fun TrashTab(items: List<CleanItem>, modern: Boolean, status: String?, onRestore: () -> Unit, onPurge: () -> Unit) {
     Spacer(Modifier.height(8.dp))
     if (items.isEmpty()) {
-        EmptyState(Icons.Outlined.Delete, "Trash is empty.", "Anything you move here can be restored.")
+        EmptyState(Icons.Outlined.Delete, com.handytools.app.I18n.t("Trash is empty."), com.handytools.app.I18n.t("Anything you move here can be restored."))
         status?.let { NoteText(it) }
         return
     }

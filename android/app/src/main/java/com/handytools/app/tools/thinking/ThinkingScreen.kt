@@ -93,13 +93,14 @@ fun ThinkingScreen() {
     }
 
     PowerToolPage("thinking", compactHeader = answer != null) {
+        com.handytools.app.tools.AskForWork(answer?.let { listOf(it, board, broken) } ?: input.trim().ifEmpty { null })
         val a = answer
         if (a == null) {
             OutlinedTextField(
                 value = input,
                 onValueChange = { input = it },
                 label = { Text(I18n.t("What's on your mind?")) },
-                placeholder = { Text(I18n.t("\"money, debts, overwhelmed\", \"should I take the new job?\", \"call mum, pay rent, book dentist\"")) },
+                placeholder = { Text(I18n.t("\"money, debts, overwhelmed\", \"should I take the new job?\", \"call mom, pay rent, book dentist\"")) },
                 minLines = 5,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 150.dp).testTag("think-input")
             )
@@ -282,7 +283,7 @@ private fun AnswerView(
                         for (b in smalls) {
                             Row(Modifier.padding(start = 24.dp, top = 4.dp)) {
                                 Text("◦  ", color = accent)
-                                Column(Modifier.weight(1f)) { Text(b.text, style = MaterialTheme.typography.bodySmall) }
+                                Column(Modifier.weight(1f)) { Text(I18n.t(b.text), style = MaterialTheme.typography.bodySmall) }
                                 b.minutes?.let { Text("$it ${I18n.t("min")}", style = MaterialTheme.typography.bodySmall, color = secondary) }
                             }
                         }
@@ -306,7 +307,7 @@ private fun AnswerView(
         Text(I18n.t("Ask next"), style = MaterialTheme.typography.labelMedium, color = secondary)
         for (q in a.followUps) {
             Spacer(Modifier.size(6.dp))
-            HSecondaryButton(q, Modifier.fillMaxWidth()) { onFollowUp(q) }
+            HSecondaryButton(I18n.t(q), Modifier.fillMaxWidth()) { onFollowUp(q) }
         }
         Spacer(Modifier.size(12.dp))
     }
@@ -342,7 +343,7 @@ private fun DecisionBoard(
     val lean = ThinkBrain.lean(board)
     val border = Handy.palette.border
     Text(
-        if (lean != null) "${I18n.t("Leaning")}: ${lean.first.name} (+${lean.second})"
+        if (lean != null) "${I18n.t("Leaning")}: ${I18n.t(lean.first.name)} (+${lean.second})"
         else I18n.t("Even so far — tap a reason to make it matter more, or add your own"),
         fontWeight = FontWeight.Bold, color = accent
     )
@@ -351,7 +352,7 @@ private fun DecisionBoard(
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(o.name, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    Text(I18n.t(o.name), fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                     Text(if (o.score >= 0) "+${o.score}" else "${o.score}", fontWeight = FontWeight.Bold, color = if (o.score >= 0) GREEN else RED)
                 }
                 o.pros.forEachIndexed { pi, p -> PointRow(p, true, accent, border) { onWeigh(oi, true, pi) } }

@@ -55,7 +55,7 @@ object PhotoWatch {
             val uri = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id)
             val shot = AutoRun.isScreenshot(folder, name)
             tools.filter { AutoRun.wants(it.auto, folder, name) }.take(3).forEach { t ->
-                ToolReminders.post(ctx, ("auto-" + t.id).hashCode(), t.name, if (shot) "New screenshot. Tap to run this tool on it." else "New photo. Tap to run this tool on it.", t.id, uri)
+                ToolReminders.post(ctx, ("auto-" + t.id).hashCode(), t.name, if (shot) com.handytools.app.I18n.t("New screenshot. Tap to run this tool on it.") else "New photo. Tap to run this tool on it.", t.id, uri)
             }
         }
     }

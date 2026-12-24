@@ -89,11 +89,14 @@ internal fun rowsText(vt: com.google.mlkit.vision.text.Text): String {
     return rows.joinToString("\n") { r -> r.sortedBy { it.left }.joinToString("\t") { it.text } }
 }
 
+/** The table in what was read, by where the words stand; null when they don't stand in columns. */
+internal fun sheetOf(seen: com.google.mlkit.vision.text.Text): TablePlaces.Sheet? = TablePlaces.sheet(seen.textBlocks.flatMap { it.lines }.mapNotNull { l -> l.boundingBox?.let { r -> TablePlaces.Cell(l.text, r.left, r.top, r.right, r.bottom, l.elements.mapNotNull { e -> e.boundingBox?.let { TablePlaces.Word(e.text, it.left, it.right) } }) } })
+
 /** A photo's words, in the order its kind needs: a table by its columns, a receipt by its rows, anything else line by line. Waits; not on the main thread. */
 internal fun photoText(bmp: android.graphics.Bitmap): String {
     val seen = com.handytools.app.tools.receipts.ReceiptEyes.read(bmp); val slip = com.handytools.app.tools.receipts.ReceiptRows.text(seen)
     if (DataGrab.detect(slip) == DataGrab.Kind.RECEIPT) return slip
-    val sheet = TablePlaces.sheet(seen.textBlocks.flatMap { it.lines }.mapNotNull { l -> l.boundingBox?.let { r -> TablePlaces.Cell(l.text, r.left, r.top, r.right, r.bottom, l.elements.mapNotNull { e -> e.boundingBox?.let { TablePlaces.Word(e.text, it.left, it.right) } }) } }) ?: return rowsText(seen)
+    val sheet = sheetOf(seen) ?: return rowsText(seen)
     val blanks = TablePlaces.blanks(sheet).take(24); if (blanks.isEmpty()) return sheet.text()
     val rows = sheet.rows.map { it.toMutableList() }; val eye = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
     try { for ((r, c) in blanks) runCatching { again(bmp, sheet.columns[c], sheet.lines[r], eye) }.getOrNull()?.let { rows[r][c] = it } } finally { eye.close() }
@@ -165,6 +168,7 @@ fun ScanCsvScreen() {
                 if (busy) WorkProgress("Reading…")
                 Text(t("Receipt → rows, business card → contact, flyer → calendar event, printed table → Excel or CSV."), fontSize = 12.sp, color = Handy.palette.textSecondary)
             } else {
+                if (busy) WorkProgress("Reading…")          // the next of several, while the one before is still on the page
                 ChipRow { listOf(DataGrab.Kind.RECEIPT, DataGrab.Kind.CARD, DataGrab.Kind.EVENT, DataGrab.Kind.TABLE).forEach { k -> HChip(k.title, kind == k) { picked = k } } }
                 if (kind != auto && auto != DataGrab.Kind.TEXT) Text(I18n.fmt("Detected as %1\$@ — you switched to %2\$@.", t(auto.title).lowercase(), t(kind.title).lowercase()), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 when (kind) {
@@ -183,7 +187,7 @@ fun ScanCsvScreen() {
                         scope.launch {
                             val said = com.handytools.app.tools.ai.OnDeviceAI.ask("This text was read from a photo of a table and may be jumbled. Return only the table, one row per line, cells separated by a tab. Keep every word and number exactly.", text.take(5000), 40_000)?.trim()
                             busy = false
-                            if (said != null && DataGrab.faithful(text, said)) { DataGrabSession.text = said } else tidy = "It couldn't be tidied without changing something, so it's left as it was read."
+                            if (said != null && DataGrab.faithful(text, said)) { DataGrabSession.text = said } else tidy = com.handytools.app.I18n.t("It couldn't be tidied without changing something, so it's left as it was read.")
                         }
                     }
                     tidy?.let { Text(t(it), fontSize = 12.sp, color = Handy.palette.textSecondary) }
@@ -217,6 +221,7 @@ private fun ReceiptPart(text: String) {
     val r = remember(text) { ReceiptRules.read(text) }
     var filed by remember(text) { mutableStateOf(false) }
     var right by remember(text) { mutableStateOf(false) }
+    var bought by remember(text) { mutableStateOf(ReceiptVault.guessDate(text)) }
     val money = { v: Double -> String.format(java.util.Locale.US, "%.2f", v) }
     HCard(Modifier.fillMaxWidth().testTag("datagrab-receipt")) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -227,6 +232,8 @@ private fun ReceiptPart(text: String) {
             if (r.taxOdd) Text("⚠ " + t("The tax is too big for this total. One of the two was read wrong: check them against the receipt."), Modifier.testTag("datagrab-tax-odd"), fontSize = 12.sp, color = Amber)
             r.tip?.let { Row { Text(t("Tip"), Modifier.weight(1f), color = Handy.palette.textSecondary); Text(money(it), color = Handy.palette.textSecondary) } }
             r.total?.let { Row { Text(t("Total"), Modifier.weight(1f), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface); Text(money(it), Modifier.testTag("datagrab-total"), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface) } }
+            Row { Text(t("Date"), Modifier.weight(1f), color = Handy.palette.textSecondary); Text(bought?.let { DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(ReceiptVault.ms(it))) } ?: "—", Modifier.testTag("datagrab-date"), color = Handy.palette.textSecondary) }
+            com.handytools.app.tools.receipts.CheckDate(bought == null) { bought = it }
             com.handytools.app.tools.receipts.CheckTotal(r.check, right, if (r.total == null) null else { v -> right = v })
         }
     }
@@ -236,11 +243,11 @@ private fun ReceiptPart(text: String) {
     }
     HSecondaryButton(if (filed) "Filed in Warranty & Receipts" else "Keep it in Warranty & Receipts", Modifier.fillMaxWidth().testTag("datagrab-file"), enabled = !filed && (!r.check || right || r.total == null)) {
         val id = System.currentTimeMillis()
-        val day = ReceiptVault.guessDate(text)
+        val day = bought
         var path = ""
         DataGrabSession.photo?.let { u -> runCatching { val f = File(ctx.filesDir, "receipt_$id.jpg"); SafeBitmap.decode(ctx, u, 2400)?.let { b -> f.outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, it) } }; path = f.absolutePath } }
         val list = ReceiptStore.load(ctx).toMutableList()
-        list += Receipt(id, r.merchant.ifBlank { "Receipt" }, r.total?.let(money) ?: "", day?.let { ReceiptVault.ms(it) } ?: id, ReceiptVault.guessWarrantyMonths(text) ?: 0, path, text,
+        list += Receipt(id, r.merchant.ifBlank { "Receipt" }, r.total?.let(money) ?: "", day?.let { ReceiptVault.ms(it) } ?: 0L, ReceiptVault.guessWarrantyMonths(text) ?: 0, path, text,
             ReceiptVault.items(text), ReceiptVault.guessReturnDays(text, day), id)
         ReceiptStore.save(ctx, list); filed = true; HandyHaptics.success(ctx)
     }

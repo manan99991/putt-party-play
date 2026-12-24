@@ -22,12 +22,14 @@ import java.io.File
 object TallVideo {
     const val W = 1080; const val H = 1920
 
+    /** The first way never got started: the second would only wait as long again. */ @Volatile private var stood = false
     /** Null only when the video can't be read at all. */
     suspend fun make(ctx: Context, uri: Uri, progress: (Float) -> Unit = {}): File? {
         // The same frame the ready-to-post autorun uses: always 1080 × 1920, whatever the clip's own size.
         val blurred = listOf<Effect>(com.handytools.app.tools.autoruns.ReadyToPost.TallFrame())
         val plain = listOf<Effect>(Presentation.createForWidthAndHeight(W, H, Presentation.LAYOUT_SCALE_TO_FIT))
-        return export(ctx, uri, blurred, progress) ?: export(ctx, uri, plain, progress)
+        stood = false
+        return export(ctx, uri, blurred, progress) ?: if (stood) null else export(ctx, uri, plain, progress)
     }
 
     private suspend fun export(ctx: Context, uri: Uri, effects: List<Effect>, progress: (Float) -> Unit): File? {
@@ -37,7 +39,7 @@ object TallVideo {
         try {
             val why = KeepGoing.during(ctx) { VideoJob.run(progress) { said ->
                 Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(VideoJob.PATIENCE_MS).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(said).build().also { it.start(item, out.absolutePath) } } }
-            if (why != null) android.util.Log.w("TallVideo", why)
+            if (why != null) android.util.Log.w("TallVideo", why); if (why == VideoJob.STUCK) stood = true
             done = why == null && out.length() > 0
             return if (done) out else null
         } finally { if (!done) out.delete() }
