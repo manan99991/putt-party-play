@@ -127,7 +127,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             strip = BestPart.strip(ctx, uri)
         }
         // The limit starts below the size it has now: 25 MB for a 15 MB clip made it bigger.
-        MediaEngine.sizeOf(ctx, uri).let { now -> if (now > 0 && limit >= now) SIZE_PRESETS.indices.firstOrNull { SIZE_PRESETS[it].first * 1_048_576L < now * 0.9 }.let { i -> if (i != null) { sizeIdx = i; own = "" } else own = String.format(java.util.Locale.US, "%.1f", now * 0.6 / 1_048_576) } }
+        MediaEngine.sizeOf(ctx, uri).let { now -> if (now > 0 && limit >= now) SIZE_PRESETS.indices.firstOrNull { SIZE_PRESETS[it].first * 1_048_576L < now * 0.9 }.let { i -> if (i != null) { sizeIdx = i; own = "" } else own = (now * 0.6 / 1_048_576).let { mb -> String.format(java.util.Locale.US, if (mb < 1) "%.2f" else "%.1f", maxOf(0.01, mb)) } }          // "under 0 MB" was offered for a tiny clip }
     }
 
     LaunchedEffect(initialUri) { if (initialUri != null && !page.busy && source != initialUri) load(initialUri) }

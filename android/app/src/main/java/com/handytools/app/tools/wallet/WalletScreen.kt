@@ -70,7 +70,7 @@ fun WalletScreen() {
     val atLimit = !premium && cards.size >= Limits.FREE_WALLET_CARDS
 
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(20.dp)) {
-        ToolHeader("Card Wallet", "Every loyalty barcode, ready to scan.", art = "cards")
+        ToolHeader("Keep my cards", "Every loyalty barcode, ready to scan.", art = "cards")
         Spacer(Modifier.size(12.dp))
         if (cards.isNotEmpty()) LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(cards) { c ->
