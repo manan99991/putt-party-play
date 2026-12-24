@@ -659,7 +659,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, described: Boolean =
                 for (j in i + 1 until chain.steps.size) previews[j] = Preview.Doc(com.handytools.app.I18n.t(chain.steps[j].block.blurb))
                 return@LaunchedEffect
             }
-            when (val r = ChainRunner.apply(s, v, dryRun = true)) {   // a preview never saves anything
+            when (val r = ChainRunner.apply(StepReading.ready(chain.steps, i), v, dryRun = true)) {   // a preview never saves anything
                 is Outcome.Done -> { v = r.value; previews[i] = Preview.of(r.value) }
                 is Outcome.Stopped -> { previews[i] = Preview.Bad(r.why); return@LaunchedEffect }
             }

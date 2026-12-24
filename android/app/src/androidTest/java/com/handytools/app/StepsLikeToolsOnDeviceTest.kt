@@ -1,0 +1,86 @@
+package com.handytools.app
+
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.handytools.app.tools.builder.Block
+import com.handytools.app.tools.builder.Chain
+import com.handytools.app.tools.builder.ChainRunner
+import com.handytools.app.tools.builder.Outcome
+import com.handytools.app.tools.builder.Payload
+import com.handytools.app.tools.builder.Step
+import com.handytools.app.tools.cards.CardReader
+import com.handytools.app.tools.cards.cardsIn
+import com.handytools.app.tools.pdf.PdfConvert
+import com.handytools.app.tools.pdf.PdfSecure
+import com.handytools.app.tools.scancsv.DataGrab
+import com.handytools.app.tools.scancsv.photoText
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+
+/** A tool built from steps gives the same file as Tenzy's own tool for that job: the finished files are compared, not the screens (24 Dec: a table's prices stood under Qty). */
+@RunWith(AndroidJUnit4::class)
+class StepsLikeToolsOnDeviceTest {
+    private val inst = InstrumentationRegistry.getInstrumentation(); private val ctx get() = inst.targetContext
+    private fun log(s: String) = android.util.Log.i("NEWWORK", "NEWWORK|same|$s")
+    private fun asset(n: String): Bitmap = inst.context.assets.open(n).use { BitmapFactory.decodeStream(it) }
+    private fun run(steps: List<Step>, given: Payload): Payload = runBlocking { ChainRunner.run(Chain("t", "t", steps), given) }.let { (it as? Outcome.Done)?.value ?: throw AssertionError("stopped: ${(it as Outcome.Stopped).why}") }
+    private fun file(p: Payload) = (p as Payload.Doc).bytes
+
+    private val head = listOf("Order", "Customer", "City", "Qty", "Amount")
+    private val orders = listOf(listOf("1041", "Maria Gonzalez-Hernandez", "Aurora", "3", "\$1,204.50"), listOf("1042", "Lee & Sons", "Joliet", "12", "\$88.00"), listOf("1043", "A. Okonkwo", "Naperville", "1", "\$15.99"),
+        listOf("1044", "Wrzesniewski Plumbing", "Chicago", "40", "\$3,310.00"), listOf("1045", "Bright Kids Daycare", "Lisle", "7", "\$245.75"), listOf("1046", "J. Smith", "Aurora", "2", "\$60.00"))
+    /** The screenshot that went wrong, drawn again: the phone's clock, the page's name, five columns, and two quantities of one figure. */
+    private fun screenshot(): Bitmap = Bitmap.createBitmap(1080, 1100, Bitmap.Config.ARGB_8888).also { b -> val c = Canvas(b); c.drawColor(Color.WHITE)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK; textSize = 28f }; c.drawText("9:41", 42f, 52f, p); p.textSize = 40f; p.isFakeBoldText = true; c.drawText("Orders - November", 42f, 120f, p)
+        val x = listOf(30f, 170f, 600f, 811f, 900f); p.textSize = 28f; head.forEachIndexed { i, s -> c.drawText(s, x[i], 247f, p) }; p.isFakeBoldText = false
+        orders.forEachIndexed { r, row -> row.forEachIndexed { i, s -> c.drawText(s, x[i], 357f + 110 * r, p) } } }
+
+    private fun cells(l: String): List<String> { val out = arrayListOf(""); var q = false; for (c in l) if (c == '"') q = !q else if (c == ',' && !q) out += "" else out[out.size - 1] += c.toString(); return out }
+
+    @Test fun aTableIsTheSameSheetEitherWay() {
+        val shot = screenshot(); val own = DataGrab.tableCSV(DataGrab.tableRows(photoText(shot)).first); log("table, own tool: " + own.replace("\n", " / "))
+        val ready = com.handytools.app.tools.builder.ChainTemplates.all.first { it.id == "table-to-sheet" }.steps; val built = String(file(run(ready, Payload.Pic(shot)))); log("table, steps: " + built.replace("\n", " / "))
+        assertEquals("the same file", own, built)
+        val rows = built.lines().map { l -> cells(l) }
+        assertEquals("the clock is no heading", head, rows.first()); assertEquals(6, rows.size - 1)
+        rows.drop(1).forEachIndexed { i, r -> assertEquals("price of ${orders[i][0]}", orders[i][4], r.last()); assertFalse("a price under Qty: $r", r[3].contains("$") || r[3].contains(".")); assertTrue("its own quantity or a blank: $r", r[3] == orders[i][3] || r[3].isEmpty()) }
+        // A photo of printed paper too.
+        val paper = asset("tools-a/table.jpg"); assertEquals(DataGrab.tableCSV(DataGrab.tableRows(photoText(paper)).first), String(file(run(ready, Payload.Pic(paper)))))
+    }
+    @Test fun aTableInAPdfIsTheSameSheetEitherWay() {
+        val f = File(ctx.cacheDir, "table.pdf"); val d = android.graphics.pdf.PdfDocument(); val g = d.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(1080, 1100, 1).create()); g.canvas.drawBitmap(screenshot(), 0f, 0f, null); d.finishPage(g); f.outputStream().use { d.writeTo(it) }; d.close()
+        val own = DataGrab.tableCSV(DataGrab.tableRows(DataGrab.tabs(runBlocking { PdfConvert.tables(f, listOf(0)) })).first); val built = String(file(run(listOf(Step(Block.PDF_TEXT), Step(Block.MAKE_TABLE)), Payload.Doc(f.readBytes(), "pdf")))); log("pdf table: " + built.replace("\n", " / "))
+        assertEquals(own, built); assertTrue(built, built.contains("\$3,310.00") && built.lines().size == 7)
+    }
+    @Test fun everyNumberOnACardComesAlong() {
+        for (n in listOf("tools-a/card1.jpg", "tools-b/businesscard.jpg")) { val b = asset(n); val own = CardReader.card(runBlocking { cardsIn(com.handytools.app.tools.receipts.ReceiptRows.readable(b)) }.first().second)
+            val made = String(file(run(listOf(Step(Block.READ_TEXT), Step(Block.BUSINESS_CARD)), Payload.Pic(b)))); log("$n: " + made.replace("\r\n", " / ")); assertEquals(CardReader.vcard(own).trim(), made.trim()) }
+        val two = "Maria Lopez\nSales Manager\nBrightwave Solar\n(630) 555-0188\n(312) 555-0142\nmaria@brightwave.example\noffice@brightwave.example"
+        val made = String(file(run(listOf(Step(Block.BUSINESS_CARD)), Payload.Words(two)))); for (s in listOf("555-0188", "555-0142", "maria@", "office@")) assertTrue("$s is missing: $made", s in made)
+    }
+    @Test fun whatALockShouldStopIsStopped() {
+        val f = File(ctx.cacheDir, "plain.pdf"); val d = android.graphics.pdf.PdfDocument(); val g = d.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(612, 792, 1).create()); g.canvas.drawText("Rental agreement", 72f, 100f, Paint().apply { textSize = 26f }); d.finishPage(g); f.outputStream().use { d.writeTo(it) }; d.close()
+        fun lock(vararg s: Pair<String, String>) = File(ctx.cacheDir, "locked.pdf").also { it.writeBytes(file(run(listOf(Step(Block.PDF_LOCK, mapOf(*s))), Payload.Doc(f.readBytes(), "pdf")))) }
+        PdfSecure.check(ctx, lock("password" to "sesame7"), "sesame7", "")!!.let { assertFalse(it.opensWithoutPassword); assertTrue(it.passwordOpens) }
+        PdfSecure.check(ctx, lock("open" to "0", "nocopy" to "1", "password" to ""), "", "")!!.let { assertTrue("it still opens", it.opensWithoutPassword); assertFalse("copying is blocked", it.copyingAllowed); assertTrue(it.printingAllowed) }
+        PdfSecure.check(ctx, lock("open" to "0", "noprint" to "1", "password" to "", "mark" to "DRAFT"), "", "DRAFT")!!.let { assertFalse("printing is blocked", it.printingAllowed); assertTrue("the mark is on it", it.watermarkFound) }
+    }
+    /** A page with typed words and a scanned one: both are read, as PDF to text does. */
+    @Test fun aScannedPageBetweenTypedOnesIsRead() {
+        val f = File(ctx.cacheDir, "mixed.pdf"); val d = android.graphics.pdf.PdfDocument(); val p = Paint().apply { textSize = 26f }
+        for (i in 1..2) { val g = d.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(612, 792, i).create()); if (i == 1) g.canvas.drawText("The first page has typed words on it", 72f, 100f, p)
+            else g.canvas.drawBitmap(Bitmap.createBitmap(1224, 600, Bitmap.Config.ARGB_8888).also { b -> Canvas(b).apply { drawColor(Color.WHITE); drawText("Garden shed delivery on Monday", 80f, 200f, Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 52f }) } }, null, android.graphics.Rect(0, 0, 612, 300), null); d.finishPage(g) }
+        f.outputStream().use { d.writeTo(it) }; d.close()
+        val said = (run(listOf(Step(Block.PDF_TEXT)), Payload.Doc(f.readBytes(), "pdf")) as Payload.Words).text; assertTrue(said, said.contains("typed words") && said.contains("Garden shed"))
+    }
+}
