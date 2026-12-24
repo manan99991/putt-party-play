@@ -230,7 +230,8 @@ enum VideoEngine {
     static func trim(_ src: URL, start: Double, end: Double, strict: Bool = false, progress: ((Double) -> Void)? = nil) async -> URL? {
         let range = CMTimeRange(start: CMTime(seconds: start, preferredTimescale: 600), end: CMTime(seconds: end, preferredTimescale: 600)), asset = AVURLAsset(url: src)
         let said = strict ? [] : (try? await asset.load(.metadata)) ?? []
-        if let fast = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", range: range, metadata: said) { return fast }
+        // (Only tried where a copy can come out clean: on a ten-minute film a copy that is thrown away again is half a minute lost.)
+        if await HiddenPart.canCopy(asset, from: start), let fast = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", range: range, metadata: said) { return fast }
         if Task.isCancelled { return nil }
         if let made = await afresh(asset, range: range, metadata: said, progress: progress) { return made }
         guard !strict, !Task.isCancelled, let copy = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", range: range, metadata: said, anyway: true) else { return nil }

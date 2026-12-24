@@ -13,6 +13,14 @@ enum HiddenPart {
     #endif
     /// Pictures or sound in the file that it never shows. A few hundredths are normal: encoders put a moment of silence in front of the sound.
     static func inFile(_ url: URL) async -> Bool { await inside(AVURLAsset(url: url)) }
+    /// Does a cut at `start` fall on a key picture, so that a copy has nothing to take along?
+    static func canCopy(_ asset: AVURLAsset, from start: Double) async -> Bool {
+        if await inside(asset) { return false }
+        guard let v = try? await asset.loadTracks(withMediaType: .video).first, (try? await v.load(.canProvideSampleCursors)) == true else { return true }     // looked at again when it's made
+        let from = ((try? await v.load(.segments)) ?? []).first { !$0.isEmpty }?.timeMapping.source.start ?? .zero
+        guard let c = v.makeSampleCursor(presentationTimeStamp: from + CMTime(seconds: start, preferredTimescale: 90_000)) else { return true }
+        return c.currentSampleSyncInfo.sampleIsFullSync.boolValue && abs(c.presentationTimeStamp.seconds - from.seconds - start) < 0.05
+    }
     static func inside(_ asset: AVAsset) async -> Bool {
         guard asset is AVURLAsset else { return false }
         for (kind, slack) in [(AVMediaType.video, 0.05), (.audio, 0.15)] {

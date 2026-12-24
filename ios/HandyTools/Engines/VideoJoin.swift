@@ -162,7 +162,7 @@ extension VideoJoin {
     /// Normal speed, then `moment` at `rate` (0.25 = 4× slower), then normal again — the slow-mo ramp phones do,
     /// with the sound kept (voices at natural pitch).
     static func ramp(_ url: URL, moment: ClosedRange<Double>, rate: Double, progress: ((Double) -> Void)? = nil) async -> URL? {
-        let asset = AVURLAsset(url: url)
+        let asset = AVURLAsset(url: await VideoEngine.withoutHidden(url) ?? url)
         guard let v = try? await asset.loadTracks(withMediaType: .video).first, let dur = try? await asset.load(.duration) else { return nil }
         let comp = AVMutableComposition()
         guard let cv = comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid) else { return nil }

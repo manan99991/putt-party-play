@@ -125,7 +125,9 @@ final class ToolOutputQualityTests: XCTestCase {
                     if !sizeOK { fails.append("file is \(cg.width)×\(cg.height), should be \(Int(spec.px.width))×\(Int(spec.px.height))") }
                     var headText = "—", eyeText = "—"
                     if let f = PassportPhoto.measure(cg) {
-                        let head = Double(f.chin.y - f.crown.y) / spec.pxPerMM
+                        // Where the finished picture has a strip or an edge above the head, its top is looked for by its colour from just above where the page has it: hair there, or wall below it, gives a wrong length.
+                        let top = f.crownMeasured ? f.crown.y : CGFloat(Self.crown(cg, from: max(3, Int(made.guides.crownY - 2.5 * spec.pxPerMM))))
+                        let head = Double(f.chin.y - top) / spec.pxPerMM
                         headText = String(format: "%.1f (%@–%@)", head, PassportPhoto.fmt(spec.head.lowerBound), PassportPhoto.fmt(spec.head.upperBound))
                         // Allow 1 mm for the measuring itself.
                         if head < spec.head.lowerBound - 1 || head > spec.head.upperBound + 1, made.checks.first(where: { $0.id == "head" })?.state == .pass || made.score >= 90 { fails.append("head \(String(format: "%.1f", head)) mm") }
@@ -195,10 +197,10 @@ final class ToolOutputQualityTests: XCTestCase {
     /// Kept with the run's pictures, so it can be looked at.
     static func shot(_ i: UIImage, _ name: String) { if let d = ProcessInfo.processInfo.environment["SHOTS_DIR"] { try? i.jpegData(compressionQuality: 0.7)?.write(to: URL(fileURLWithPath: d).appendingPathComponent(name.replacingOccurrences(of: " ", with: "-") + ".jpg")) } }
     /// The first row from the top, in the middle of the picture, that isn't background.
-    static func crown(_ cg: CGImage) -> Int {
+    static func crown(_ cg: CGImage, from top: Int = 3) -> Int {
         let w = cg.width, h = cg.height; var px = [UInt8](repeating: 0, count: w * h); guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0) else { return 0 }
-        c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h)); var ground = Int(px[3 * w + w / 2]); let dark = Int((0..<w).map { px[h / 3 * w + $0] }.min()!), need = max(12, (ground - dark) / 4)
-        for y in 4..<h {
+        c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h)); var ground = Int(px[top * w + w / 2]); let dark = Int((0..<w).map { px[h / 3 * w + $0] }.min()!), need = max(12, (ground - dark) / 4)
+        for y in (top + 1)..<h {
             let row = ((w * 4 / 10)..<(w * 6 / 10)).map { Int(px[y * w + $0]) }
             // A row that is one even tone right across is wall too: the photo starting under a filled strip.
             if row.max()! - row.min()! < 12, abs(row[0] - ground) > 4 { ground = row[0]; continue }

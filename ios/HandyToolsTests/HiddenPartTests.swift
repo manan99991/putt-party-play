@@ -53,6 +53,7 @@ final class HiddenPartTests: XCTestCase {
         XCTAssertEqual(s.status, .completed); return out
     }
 
+    func testTheSlowMomentOfAWholeFilm() async throws { let f = try film("smp-redfilm", "mp4"), out = await VideoJoin.ramp(f, moment: 2.5...3, rate: 0.5); let long = await VideoEngine.duration(try XCTUnwrap(out)); XCTAssertEqual(long, 6.5, accuracy: 0.2) }
     func testEveryCutLeavesNothingBehind() async throws {
         for (n, e) in [("smp-redfilm", "mp4"), ("smp-redfilm-hevc", "mov")] {
             let f = try film(n, e), whole = try await look(f); XCTAssertTrue(whole.red > 50 && whole.blue > 50 && whole.loud > 2, "the film itself is wrong: \(whole)")
@@ -158,15 +159,15 @@ final class HiddenPartTests: XCTestCase {
         var worst = 99.0, sum = 0.0, sharp: [Double] = []
         for (a, b) in zip(was, now) { var e = 0.0; for i in stride(from: 0, to: a.count, by: 2) { let d = Double(a[i]) - Double(b[i]); e += d * d }; let db = 10 * log10(255 * 255 / max(0.01, e / Double(a.count / 2))); worst = min(worst, db); sum += db; sharp.append(edges(b, 1280) / edges(a, 1280)) }
         let mean = sum / Double(min(was.count, now.count)), crisp = sharp.reduce(0, +) / Double(sharp.count), old = SizeTarget.fileSize(f) ?? 0, new = SizeTarget.fileSize(cut) ?? 0
-        print("AUDIT| CUT beside the original: likeness \(String(format: "%.1f", mean)) dB, worst picture \(String(format: "%.1f", worst)) dB, sharpness \(Int(crisp * 100))%, least \(Int((sharp.min() ?? 0) * 100))%, \(new / 1000) KB for 3 s (the original 5 s are \(old / 1000) KB)")
+        print("AUDIT| CUT beside the original: likeness \(String(format: "%.1f", mean)) dB, worst picture \(String(format: "%.1f", worst)) dB, sharpness \(Int(crisp * 100))%, least \(Int((sharp.min() ?? 0) * 100))% (picture \(sharp.firstIndex(of: sharp.min() ?? 0) ?? -1)), first ones \(sharp.prefix(6).map { Int($0 * 100) }), \(new / 1000) KB for 3 s (the original 5 s are \(old / 1000) KB)")
         XCTAssertGreaterThan(mean, 38); XCTAssertGreaterThan(worst, 34); XCTAssertGreaterThan(crisp, 0.9)
-        let off = await VideoEngine.mute(f), quiet = try XCTUnwrap(off)
-        for (name, u) in [("Trim", cut), ("sound off", quiet)] {
+        let p = try film("smp-place", "mov"), pc = await VideoEngine.trim(p, start: 2.3, end: 3.7), pm = await VideoEngine.mute(p), pk = await VideoEngine.trim(p, start: 0, end: 1.5)
+        for (name, u) in [("Trim", try XCTUnwrap(pc)), ("Trim from the start", try XCTUnwrap(pk)), ("sound off", try XCTUnwrap(pm))] {
             func said(_ u: URL) async throws -> (String?, String?) { let m = try await AVURLAsset(url: u).load(.metadata); var place: String?, day: String?; for i in m { let k = i.identifier?.rawValue.lowercased() ?? ""; if k.contains("location") || k.contains("xyz") { place = try await i.load(.stringValue) }; if k.contains("date") || k.contains("%a9day") { day = try await i.load(.stringValue) } }
                 if day == nil, let c = try await AVURLAsset(url: u).load(.creationDate) { day = try await c.load(.stringValue) }; return (place, day) }
-            let a = try await said(f), b = try await said(u); print("AUDIT| CUT \(name): place \(a.0 ?? "none") to \(b.0 ?? "none"), day \(a.1 ?? "none") to \(b.1 ?? "none")"); XCTAssertNotNil(a.0); XCTAssertEqual(a.0, b.0, "\(name): the place"); XCTAssertEqual(a.1?.prefix(10), b.1?.prefix(10), "\(name): the day")
+            let a = try await said(p), b = try await said(u); print("AUDIT| CUT \(name): place \(a.0 ?? "none") to \(b.0 ?? "none"), day \(a.1 ?? "none") to \(b.1 ?? "none")"); XCTAssertNotNil(a.0); XCTAssertEqual(a.0, b.0, "\(name): the place"); XCTAssertEqual(a.1?.prefix(10), b.1?.prefix(10), "\(name): the day")
         }
-        let s = try await look(cut); XCTAssertGreaterThan(s.loud, 1.0, "the sound is gone"); let strict = await VideoEngine.trim(f, start: 1.2, end: 4.2, strict: true), m = try await AVURLAsset(url: try XCTUnwrap(strict)).load(.metadata); XCTAssertFalse(m.contains { ($0.identifier?.rawValue ?? "").contains("xyz") || ($0.identifier?.rawValue ?? "").lowercased().contains("location") }, "a piece for others carries the place")
+        let s = try await look(cut); XCTAssertGreaterThan(s.loud, 1.0, "the sound is gone"); let strict = await VideoEngine.trim(p, start: 2.3, end: 3.7, strict: true), m = try await AVURLAsset(url: try XCTUnwrap(strict)).load(.metadata); XCTAssertFalse(m.contains { ($0.identifier?.rawValue ?? "").contains("xyz") || ($0.identifier?.rawValue ?? "").lowercased().contains("location") }, "a piece for others carries the place")
     }
 
     /// The phone can't make the pictures again: there's still a result, and it's said that the cut part may be in it. Never silently.
