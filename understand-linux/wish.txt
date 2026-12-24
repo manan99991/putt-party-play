@@ -1,0 +1,1 @@
+/__w/_temp/ec54de0c-bab9-4b72-968d-13d937bf3f3b.sh: 6: /tmp/wish/.build/debug/lab: not found
