@@ -46,7 +46,7 @@ final class MultiPhotoTests: XCTestCase {
     /// showed "Choose a photo or video" instead: the scrubber's face and text search held the screen before it could show).
     func testAPhotoHandedToTheScrubberShowsUp() {
         launch(photos: 1)
-        XCTAssertTrue(app.staticTexts["What would you like to do?"].waitForExistence(timeout: 90), "guide never opened")
+        XCTAssertTrue(app.staticTexts["What now?"].waitForExistence(timeout: 90), "guide never opened")
         everything()
         let send = app.descendants(matching: .any)["goal-share"].firstMatch
         XCTAssertTrue(send.waitForExistence(timeout: 10), "no Send it")
@@ -70,7 +70,7 @@ final class MultiPhotoTests: XCTestCase {
     func testPickingManyPhotosOpensTheGuide() {
         for n in [1, 2, 8, 20] {
             launch(photos: n)
-            XCTAssertTrue(app.staticTexts["What would you like to do?"].waitForExistence(timeout: 90), "guide never opened for \(n) photos")
+            XCTAssertTrue(app.staticTexts["What now?"].waitForExistence(timeout: 90), "guide never opened for \(n) photos")
             sleep(4)   // let the guess and the previews finish
             alive("\(n) photos, guide open")
             app.terminate()
@@ -79,7 +79,7 @@ final class MultiPhotoTests: XCTestCase {
 
     func testEveryChoiceForSixPhotosOpensWithoutClosingTheApp() {
         launch(photos: 6)
-        XCTAssertTrue(app.staticTexts["What would you like to do?"].waitForExistence(timeout: 90), "guide never opened")
+        XCTAssertTrue(app.staticTexts["What now?"].waitForExistence(timeout: 90), "guide never opened")
         sleep(3); everything()
         let ids = goals()
         XCTAssertFalse(ids.isEmpty, "no choices shown for 6 photos")

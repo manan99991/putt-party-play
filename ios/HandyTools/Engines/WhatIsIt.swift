@@ -31,6 +31,8 @@ enum WhatIsIt {
         var width = 3.0, height = 4.0, screenshot = false
         /// The careful scam check (ScamAnalyzer) called this a likely scam.
         var scam = false
+        /// Items, tax and tip that come to the total: proof of a receipt or a bill, whatever it looks like.
+        var adds = false
         // PDF
         var pages = 1, typed = false, fields = 0
         // Sound and video
@@ -58,7 +60,7 @@ enum WhatIsIt {
         /// The likeliest four, loose kinds too: when it isn't sure, the jobs come from all of them, so the right one is there whichever it is.
         var likely: [Subject] = []
         /// There are words to copy, or a code to read, whatever else it is.
-        var hasWords = false, hasCode = false
+        var hasWords = false, hasCode = false, hasMoney = false
         /// The second kind isn't far behind: its first job is offered too.
         var close = false
 
@@ -98,12 +100,15 @@ enum WhatIsIt {
     /// on the open pictures was one of these, so they're offered and never stated. "Writing" is only what's left when nothing closer is known.
     static let loose: Set<Subject> = [.writing, .bookPage, .poster, .slides, .object, .plainPhoto]
 
+    static let totalled: Set<Subject> = [.receipt, .restaurantBill, .invoice, .bill]
+
     private static func settle(_ ranked: [(Subject, Double)], _ a: inout Answer, cut given: Double? = nil) {
         guard let top = ranked.first else { return }
         let cut = given ?? cut(top.0)
         a.subject = top.0; a.chance = top.1
         a.sure = top.1 >= cut && !loose.contains(top.0)
-        let rest = ranked.filter { ![.writing, .plainPhoto, .object].contains($0.0) && (a.sure ? $0.0 != top.0 : true) && $0.1 > 0.05 }.map(\.0)
+        let real = max(0.12, top.1 * 0.35)       // a second name only when it's a real rival of the first
+        let rest = ranked.filter { ![.writing, .plainPhoto, .object].contains($0.0) && (a.sure ? $0.0 != top.0 : true) && $0.1 >= real }.map(\.0)
         a.maybe = Array(rest.prefix(2)); a.likely = ranked.prefix(4).map(\.0); a.close = ranked.count > 1 && ranked[1].1 >= 0.15
     }
 
@@ -124,6 +129,11 @@ enum WhatIsIt {
         if l.fields >= 3 { ranked = [(.form, 0.97)] + ranked.filter { $0.0 != .form } }
         // The careful scam check has the last word on a screenshot of a message; a parcel text can look like any other chat.
         if l.scam, l.screenshot || ranked.first.map({ [.chat, .email, .scamLike, .writing, .letter].contains($0.0) }) == true { ranked = [(.scamLike, 0.95)] + ranked.filter { $0.0 != .scamLike } }
+        // The numbers prove it's one of the papers with a total, so nothing else is in the running; which one of them is still for the words to say.
+        if l.adds {
+            let sum = ranked.filter { totalled.contains($0.0) }.reduce(0) { $0 + $1.1 }
+            if sum >= 0.3 { ranked = ranked.filter { totalled.contains($0.0) }.map { ($0.0, $0.1 / sum) } }
+        }
         settle(ranked, &a)
         a.hasWords = l.words >= 6; a.hasCode = qr
         if l.type == .slides { a.subject = .slides; a.sure = true; a.chance = 1 }
@@ -177,7 +187,9 @@ enum WhatIsIt {
             if when, !asks { sum[.event, default: 0] += tokens.contains("#time") && (tokens.contains("#date") || !dayWords.isDisjoint(with: tokens)) ? 2.2 : 0.9 }
             if greets(words) { sum[.message, default: 0] += 1.5 }
         }
-        if greets(words) { sum[.message, default: 0] += 0.8 }
+        // Someone is spoken to by name or with a hello, in a few lines: that is a message.
+        if greets(words) { sum[.message, default: 0] += lines.count <= 12 && words.count >= 4 && words.count <= 160 ? 6 : 0.8 }
+        a.hasMoney = tokens.contains("#money")
         if lines.count >= 3, lines.allSatisfy({ $0.count < 40 }), Double(tokens.filter { $0 == "#money" }.count) < Double(lines.count) / 2, (sum[.recipe] ?? 0) < 0.4, (sum[.address] ?? 0) < 0.4 { sum[.list, default: 0] += 0.9 }
         let all = max(1e-9, sum.values.reduce(0, +)); ranked = sum.map { ($0, $1 / all) }.sorted { $0.1 != $1.1 ? $0.1 > $1.1 : $0.0.rawValue < $1.0.rawValue }
         settle(ranked, &a, cut: sureFrom)

@@ -1,5 +1,23 @@
 import SwiftUI
 
+/// Tenzy's letters at a size that follows the phone's own text size, for this page. The rest of the app is still fixed.
+enum PageFont {
+    static let title = Font.nunitoRelative(size: 17, weight: .semibold, relativeTo: .body), strong = Font.nunitoRelative(size: 16, weight: .semibold, relativeTo: .body)
+    static let body = Font.nunitoRelative(size: 16, relativeTo: .body), small = Font.nunitoRelative(size: 13, relativeTo: .body), smallStrong = Font.nunitoRelative(size: 13, weight: .semibold, relativeTo: .body)
+    static let tile = Font.nunitoRelative(size: 15, weight: .bold, relativeTo: .body)
+
+    /// Do these names stand two by two at one letter size, on two lines at most, with no word broken and none cut? If one doesn't, the page has one column.
+    static func pairs(_ names: [(String, pro: Bool)], width: CGFloat, size: DynamicTypeSize) -> Bool {
+        guard width > 0, !size.isAccessibilitySize else { return !size.isAccessibilitySize }
+        let f = UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont.nunito(size: 15, weight: .bold), compatibleWith: UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size)))
+        return names.allSatisfy { n in
+            let w = (width - 8) / 2 - 20 - 46 - (n.pro ? 40 : 0) - 2, a: [NSAttributedString.Key: Any] = [.font: f]
+            guard n.0.split(separator: " ").allSatisfy({ (String($0) as NSString).size(withAttributes: a).width <= w || $0.unicodeScalars.contains { $0.value > 0x2E80 } }) else { return false }
+            return (n.0 as NSString).boundingRect(with: CGSize(width: w, height: 999), options: [.usesLineFragmentOrigin, .usesFontLeading], attributes: a, context: nil).height <= f.lineHeight * 2.3
+        }
+    }
+}
+
 /// The page after anything is given, the same everywhere: what it is, Open, the jobs that fit exactly this thing, a box to say anything else, and
 /// one row to every tool for that type (docs/UNDERSTAND.md). It is usable from the first moment: the type is known at once, the subject arrives
 /// about a second later and only re-orders the jobs until one is touched.
@@ -45,9 +63,13 @@ struct WhatItIsCard: View {
     let tint: Color
     let answer: WhatIsIt.Answer
     let looking: Bool
+    /// Several together: said by the page, which knows how many of them are receipts.
+    var together: String?
+    /// The file's own name, only when a person gave it one.
     let name: String?
-    let meta: String
-    let facts: [String]
+    /// "3 min · 15 MB", "2 pages", "Total $48.20 · 3 Dec".
+    let line: String
+    var strong = false
     var extra = 0
     var plays = false
     let onOpen: (() -> Void)?
@@ -56,80 +78,78 @@ struct WhatItIsCard: View {
     @Environment(\.dynamicTypeSize) private var type
 
     /// Sure: it's said. Not sure: the plain type, which is always true.
-    static func headline(_ a: WhatIsIt.Answer, extra: Int) -> String {
+    static func headline(_ a: WhatIsIt.Answer) -> String {
         if a.state == .locked, a.type != .pdf { return L("Locked with a password") }
-        if a.sure, let s = a.subject, ![.plainPhoto, .object, .writing].contains(s) {
-            if extra > 0 { return L(a.marks.contains(.samePaper) ? "These look like pages of one paper" : s == .receipt || s == .restaurantBill ? "These look like receipts" : s == .menu ? "These look like pages of a menu" : s == .businessCard ? "These look like business cards" : "They belong together") }
-            return LF("This looks like %@", L(WhatIsItJobs.called(s)))
-        }
-        return extra > 0 ? LF("%d together", extra + 1) : L(WhatIsItJobs.plain(a))
+        if a.sure, let s = a.subject, ![.plainPhoto, .object, .writing].contains(s) { return LF("This looks like %@", L(WhatIsItJobs.called(s))) }
+        return L(WhatIsItJobs.plain(a))
     }
-    /// The likeliest two, offered when it isn't sure.
     private var guesses: [WhatIsIt.Subject] { answer.sure || extra > 0 ? [] : Array(answer.maybe.prefix(2)) }
     private var correctable: Bool { [.photo, .pdf].contains(answer.type) && answer.state == .fine && extra == 0 }
 
     var body: some View {
+        let big = type.isAccessibilitySize
         VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: HandySpacing.s12) {
-                ZStack {
-                    if let thumb { Image(uiImage: thumb).resizable().scaledToFill().frame(width: 76, height: 76).clipped().accessibilityHidden(true) }
-                    else { tint.opacity(0.14); Image(systemName: symbol).font(.nunito(size: 32, weight: .semibold)).foregroundStyle(tint).accessibilityHidden(true) }
-                    if plays { Image(systemName: "play.fill").font(.nunito(size: 14, weight: .bold)).foregroundStyle(.white).frame(width: 30, height: 30).background(.black.opacity(0.45), in: Circle()).accessibilityHidden(true) }
-                    if extra > 0 {
-                        Text("+\(extra)").font(HandyFont.micro.weight(.bold)).foregroundStyle(.white).padding(.horizontal, 6).padding(.vertical, 3).background(.black.opacity(0.6), in: Capsule())
-                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing).padding(5)
-                    }
-                }
-                .frame(width: 76, height: 76).clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            (big ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout(spacing: HandySpacing.s12))) {
+                picture
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(Self.headline(answer, extra: extra)).font(HandyFont.cardTitle).foregroundStyle(HandyColor.textPrimary)
-                        .lineLimit(type.isAccessibilitySize ? 4 : 2).minimumScaleFactor(0.85).fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("what-it-is")
-                    if !facts.isEmpty { Text(facts.joined(separator: " · ")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent).lineLimit(1).minimumScaleFactor(0.75).accessibilityIdentifier("what-facts") }
-                    Text([name, meta].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(1).truncationMode(.middle)
+                    Text(together ?? Self.headline(answer)).font(PageFont.title).foregroundStyle(HandyColor.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("what-it-is")
+                    if !line.isEmpty { Text(line).font(strong ? PageFont.strong : PageFont.small).foregroundStyle(strong ? HandyColor.accent : HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("what-facts") }
+                    if let name { Text(name).font(PageFont.small).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 }
-                Spacer(minLength: 0)
+                if !big { Spacer(minLength: 0) }
             }
             .contentShape(Rectangle()).onTapGesture { onOpen?() }
             if looking {
-                HStack(spacing: 8) { ProgressView().controlSize(.small); Text(L("Looking at it…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
-                    .frame(minHeight: 32).accessibilityElement(children: .combine).accessibilityIdentifier("what-looking")
+                HStack(spacing: 8) { ProgressView().controlSize(.small); Text(L("Looking at it…")).font(PageFont.small).foregroundStyle(HandyColor.textSecondary) }
+                    .frame(minHeight: 34).accessibilityElement(children: .combine).accessibilityIdentifier("what-looking")
             } else if correctable {
                 HandyFlow(spacing: 8) {
-                    if !guesses.isEmpty { Text(L("Is it one of these?")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(minHeight: 32) }
-                    ForEach(guesses, id: \.self) { s in chip(L(WhatIsItJobs.short(s)), "what-guess-\(s.rawValue)") { pick(s) } }
-                    chip(L(guesses.isEmpty ? "Not right?" : "Other"), "what-other", quiet: true, other)
+                    if guesses.count == 2 { ask(L("Is it one of these?")); ForEach(guesses, id: \.self) { s in chip(L(WhatIsItJobs.short(s)), "what-guess-\(s.rawValue)") { pick(s) } } }
+                    else if let one = guesses.first { ask(LF("Is it %@?", L(WhatIsItJobs.called(one)))); chip(L("Yes"), "what-guess-\(one.rawValue)") { pick(one) } }
+                    chip(L(guesses.isEmpty ? answer.sure ? "Not right?" : "Say what it is" : "Other"), "what-other", quiet: true, other)
                 }
             }
         }
-        .padding(HandySpacing.s12)
+        .padding(HandySpacing.s12).frame(maxWidth: .infinity, alignment: .leading)
         .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
         .accessibilityElement(children: .contain)
     }
+    private var picture: some View {
+        ZStack {
+            if let thumb { Image(uiImage: thumb).resizable().scaledToFill().frame(width: 76, height: 76).clipped().accessibilityHidden(true) }
+            else { tint.opacity(0.14); Image(systemName: symbol).font(.nunito(size: 32, weight: .semibold)).foregroundStyle(tint).accessibilityHidden(true) }
+            if plays { Image(systemName: "play.fill").font(.nunito(size: 14, weight: .bold)).foregroundStyle(.white).frame(width: 30, height: 30).background(.black.opacity(0.45), in: Circle()).accessibilityHidden(true) }
+            if extra > 0 {
+                Text("+\(extra)").font(HandyFont.micro.weight(.bold)).foregroundStyle(.white).padding(.horizontal, 6).padding(.vertical, 3).background(.black.opacity(0.6), in: Capsule())
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing).padding(5).accessibilityHidden(true)
+            }
+        }
+        .frame(width: 76, height: 76).clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+    private func ask(_ t: String) -> some View { Text(t).font(PageFont.small).foregroundStyle(HandyColor.textSecondary).frame(minHeight: 34) }
     private func chip(_ t: String, _ id: String, quiet: Bool = false, _ act: @escaping () -> Void) -> some View {
         Button(action: act) {
-            Text(t).font(HandyFont.caption.weight(.semibold)).foregroundStyle(quiet ? HandyColor.textSecondary : HandyColor.accent).padding(.horizontal, 12).frame(minHeight: 32)
+            Text(t).font(PageFont.smallStrong).foregroundStyle(quiet ? HandyColor.textSecondary : HandyColor.accent).padding(.horizontal, 12).frame(minHeight: 34)
                 .background(quiet ? Color.clear : HandyColor.accentSoft, in: Capsule()).overlay(Capsule().stroke(quiet ? HandyColor.border : .clear, lineWidth: 1)).contentShape(Capsule())
         }.buttonStyle(.plain).accessibilityIdentifier(id)
     }
 }
 
-/// One job on the page: its picture and two or three words. Two side by side, so six fit without scrolling.
+/// One job on the page: its picture and two or three words, all at one letter size.
 struct JobTile: View {
     let title: String
     let icon: String
     let tint: Color
     var tool: String?
     var first = false
-    @Environment(\.dynamicTypeSize) private var type
 
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: icon).font(.nunito(size: 17, weight: .bold)).foregroundStyle(first ? HandyColor.onAccent : tint)
                 .frame(width: 36, height: 36).background(first ? Color.black.opacity(0.14) : tint.opacity(0.14), in: RoundedRectangle(cornerRadius: 11, style: .continuous)).accessibilityHidden(true)
-            Text(title).font(.nunito(size: 15, weight: .bold)).foregroundStyle(first ? HandyColor.onAccent : HandyColor.textPrimary)
-                .lineLimit(type.isAccessibilitySize ? 3 : 2).minimumScaleFactor(0.8).multilineTextAlignment(.leading)
+            Text(title).font(PageFont.tile).foregroundStyle(first ? HandyColor.onAccent : HandyColor.textPrimary).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             if let tool, ProMark.shows(tool) { ProMark() }
         }
@@ -138,6 +158,67 @@ struct JobTile: View {
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(first ? .clear : HandyColor.border, lineWidth: 1))
         .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// The first row for several photos. It is there from the first moment at its full height, and only its words change: looking, then what to do with them all.
+struct LeadRow: View {
+    let icon: String
+    let tint: Color
+    let title: String
+    let line: String
+    let lit: Bool
+    /// How far the looking is, 0...1; nil when it's done.
+    var progress: Double?
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon).font(.nunito(size: 20, weight: .bold)).foregroundStyle(lit ? HandyColor.onAccent : tint)
+                .frame(width: 44, height: 44).background(lit ? Color.black.opacity(0.14) : tint.opacity(0.14), in: RoundedRectangle(cornerRadius: 13, style: .continuous)).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(PageFont.title).foregroundStyle(lit ? HandyColor.onAccent : HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true)
+                Text(line).font(PageFont.small).foregroundStyle(lit ? HandyColor.onAccent.opacity(0.8) : HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            if let progress { ProgressView(value: max(0.02, progress)).progressViewStyle(.circular).tint(lit ? HandyColor.onAccent : HandyColor.accent) }
+        }
+        .padding(12).frame(maxWidth: .infinity, minHeight: 72, alignment: .leading)
+        .background(lit ? HandyColor.accent : HandyColor.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(lit ? .clear : HandyColor.border, lineWidth: 1))
+        .contentShape(Rectangle()).accessibilityElement(children: .combine)
+    }
+}
+
+/// What a message has in it that can be done at once: remind, go there, call.
+struct FoundRow: View {
+    let found: FoundInWords
+    let text: String
+    @State private var set: OwnReminder?
+    @State private var blocked = false
+    private static func said(_ d: Date) -> String { d.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute().locale(Localizer.shared.locale)) }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if let d = found.day {
+                if let set {
+                    HStack { JobTile(title: LF(blocked ? "Not set: Tenzy may not send notifications" : "Reminder set for %@", Self.said(d)), icon: blocked ? "bell.slash.fill" : "checkmark", tint: HandyColor.accent)
+                        Button(L("Undo")) { OwnReminders.save(OwnReminders.load().filter { $0.id != set.id }); self.set = nil; blocked = false }.font(PageFont.smallStrong).frame(minWidth: 44, minHeight: 44).accessibilityIdentifier("found-undo") }
+                } else {
+                    Button { remind(d) } label: { JobTile(title: LF("Remind me %@", Self.said(d)), icon: "bell.fill", tint: Color(hex: 0xF59E0B)) }.buttonStyle(.plain).accessibilityIdentifier("found-remind")
+                }
+            }
+            if let a = found.address, let u = URL(string: "http://maps.apple.com/?q=" + (a.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")) {
+                Link(destination: u) { JobTile(title: LF("Directions to %@", a), icon: "arrow.triangle.turn.up.right.diamond.fill", tint: Color(hex: 0x3B82F6)) }.accessibilityIdentifier("found-directions")
+            }
+            if let p = found.phone, let u = URL(string: "tel:" + p.filter { $0.isNumber || $0 == "+" }) {
+                Link(destination: u) { JobTile(title: LF("Call %@", p), icon: "phone.fill", tint: Color(hex: 0x10B981)) }.accessibilityIdentifier("found-call")
+            }
+        }
+    }
+    private func remind(_ d: Date) {
+        var r = OwnReminder(text: String(text.split(whereSeparator: \.isNewline).joined(separator: " ").prefix(120))); r.once = true; r.onceAt = d
+        var all = OwnReminders.load(); all.append(r)
+        if let data = try? JSONEncoder().encode(all) { UserDefaults.standard.set(data, forKey: OwnReminders.storeKey) }
+        OwnReminders.sync(all) { ok in DispatchQueue.main.async { blocked = !ok } }
+        withAnimation { set = r }; HandyHaptics.success()
     }
 }
 
@@ -154,7 +235,7 @@ struct TellMeBox: View {
         let empty = words.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         HStack(spacing: 8) {
             Image(systemName: "sparkles").font(.nunito(size: 15, weight: .semibold)).foregroundStyle(HandyColor.accent).accessibilityHidden(true)
-            TextField(L("Something else? Tell me"), text: $words, axis: .vertical).lineLimit(1...3).font(HandyFont.body).focused($typing).submitLabel(.go)
+            TextField(L("Something else? Tell me"), text: $words, axis: .vertical).lineLimit(1...3).font(PageFont.body).focused($typing).submitLabel(.go)
                 .onChange(of: words) { _, t in if t.contains("\n") { words = t.replacingOccurrences(of: "\n", with: ""); typing = false; go() } }
                 .accessibilityIdentifier("tell-me")
             if !empty, !voice.running {
@@ -193,7 +274,7 @@ struct KindPicker: View {
                 HandyFlow(spacing: 10) {
                     ForEach(WhatIsItJobs.choices, id: \.self) { s in
                         Button { pick(s); dismiss() } label: {
-                            Text(L(WhatIsItJobs.short(s))).font(HandyFont.bodyStrong).foregroundStyle(s == now ? HandyColor.onAccent : HandyColor.textPrimary).padding(.horizontal, 14).frame(minHeight: 44)
+                            Text(L(WhatIsItJobs.short(s))).font(PageFont.strong).foregroundStyle(s == now ? HandyColor.onAccent : HandyColor.textPrimary).padding(.horizontal, 14).frame(minHeight: 44)
                                 .background(s == now ? HandyColor.accent : HandyColor.surface, in: Capsule()).overlay(Capsule().stroke(HandyColor.border, lineWidth: s == now ? 0 : 1)).contentShape(Capsule())
                         }.buttonStyle(.plain).accessibilityIdentifier("kind-\(s.rawValue)")
                     }
@@ -219,7 +300,7 @@ struct MakeWordView: View {
             if let made { OpenedFileView(urls: [made]) }
             else {
                 VStack(spacing: HandySpacing.s16) {
-                    if failed { Text(L("There are no words in it to put in a Word file.")).font(HandyFont.body).multilineTextAlignment(.center).accessibilityIdentifier("word-none") }
+                    if failed { Text(L("There are no words in it to put in a Word file.")).font(PageFont.body).multilineTextAlignment(.center).accessibilityIdentifier("word-none") }
                     else { ToolProgressBar(value: payload.kind == .pdf ? done : nil, label: "Making your Word file…") }
                 }.padding(HandySpacing.gutter).frame(maxWidth: .infinity, maxHeight: .infinity).background(Ground())
             }

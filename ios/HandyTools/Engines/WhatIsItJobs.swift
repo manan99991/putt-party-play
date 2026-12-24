@@ -92,9 +92,8 @@ enum WhatIsItJobs {
         case .gif: return list("tool-formatfix tool-fitit tool-studio tool-sticker")
         case .pdf: return a.state == .locked ? list("tool-pdfprotect") : two(pdf, a.marks.contains(.scannedPDF) ? scanned : anyPDF)
         case .video:
-            var v = a.marks.contains(.vertical) ? "tool-post tool-celebrate tool-video tool-fitit tool-formatfix tool-audioconvert" : "tool-celebrate tool-fitit tool-video tool-formatfix tool-post tool-audioconvert"
-            if a.marks.contains(.long) || a.marks.contains(.screenRecording) { v = "tool-video tool-fitit " + v }
-            if a.marks.contains(.speech) { v = "tool-fitit chain-reel-captions tool-meetingnotes " + v }
+            var v = a.marks.contains(.vertical) ? "tool-fitit tool-video tool-post tool-celebrate tool-audioconvert tool-formatfix" : "tool-fitit tool-video tool-celebrate tool-audioconvert tool-post tool-formatfix"
+            if a.marks.contains(.speech) { v = "tool-fitit tool-video chain-reel-captions tool-celebrate tool-meetingnotes " + v }
             return once(list(v))
         case .audio:
             switch a.subject {
@@ -102,7 +101,11 @@ enum WhatIsItJobs {
             case .song where a.sure: return list("tool-ringtone tool-audiotags tool-audioconvert tool-audioedit tool-audiomix tool-audiocompress")
             default: return list("chain-memo-to-notes tool-audioconvert tool-audioclean tool-audioedit tool-ringtone tool-audiocompress")
             }
-        case .text, .word, .email, .web, .link, .contact, .event, .sheet: return two(text, text[.writing])
+        case .text, .word, .email, .web, .link, .contact, .event, .sheet:
+            var out = two(text, text[.writing])
+            // Money in a message: whether it's a trick comes right after the likeliest job.
+            if a.hasMoney, a.type != .sheet, ![.receipt, .table, .list, .code].contains(a.subject), out.first != "tool-shield" { out.removeAll { $0 == "tool-shield" }; out.insert("tool-shield", at: min(1, out.count)) }
+            return out
         case .slides, .book, .zip, .other: return list("tool-zipmaker")
         }
     }
@@ -147,7 +150,7 @@ enum WhatIsItJobs {
         case .photo: return a.marks.contains(.screenshot) ? "A screenshot" : a.hasWords ? (a.subject == .bookPage && a.chance >= 0.8 ? "A page of text" : "A photo with writing") : "A photo"
         case .gif: return "A moving picture"; case .video: return a.marks.contains(.screenRecording) ? "A screen recording" : "A video"; case .audio: return "A recording"
         case .pdf: return a.state == .locked ? "A locked PDF" : a.marks.contains(.scannedPDF) ? "A scanned PDF" : "A PDF"
-        case .word: return "A document"; case .sheet: return "A spreadsheet"; case .slides: return "Slides"; case .text: return "Some text"; case .web: return "A web page"; case .link: return "A link"; case .contact: return "A contact"
+        case .word: return "A document"; case .sheet: return "A spreadsheet"; case .slides: return "Slides"; case .text: return a.subject == .message ? "A message" : "Some text"; case .web: return "A web page"; case .link: return "A link"; case .contact: return "A contact"
         case .event: return "A calendar event"; case .email: return "An email"; case .book: return "An e-book"; case .zip: return "A ZIP of files"; case .other: return "A file"
         }
     }
@@ -167,7 +170,7 @@ extension WhatIsItJobs {
         case "tool-parksign": return "Can I park here?"; case "tool-planner": return "Make a checklist"; case "chain-whiteboard-email": return "Email the tasks"; case "tool-thinking": return "Help me with it"; case "tool-untangle": return "Plan it"
         case "tool-textstudio": return [.chat, .email, .message].contains(s) ? "Write a reply" : "Improve the words"; case "tool-fixit": return "How do I fix it?"; case "tool-sticker": return "Make a sticker"; case "tool-scenes": return "Put them in a scene"
         case "tool-collage": return "Make a collage"; case "tool-animate": return "Make a video of it"; case "tool-meme": return "Make a meme"; case "tool-comicstrip": return "Make a comic"; case "chain-photos-gif": return "Make a GIF"; case "chain-photo-sell": return "Ready to sell"
-        case "tool-inventory": return "Add to my things"; case "tool-fitit", "tool-audiocompress": return "Make it smaller"; case "tool-stitch": return "Join screenshots"; case "tool-pdfconvert": return "Turn into photos or text"
+        case "tool-inventory": return "Add to my things"; case "tool-fitit", "tool-audiocompress": return "Make it smaller"; case "tool-stitch": return "Join screenshots"; case "tool-pdfconvert": return "Photos or text"
         case "chain-pdf-email": return "Shrink and email it"; case "tool-pdfprotect": return a.state == .locked ? "Take the password off" : "Lock with a password"; case "tool-pdfredact": return "Black out words"; case "tool-pdfannotate": return "Draw and highlight"
         case "chain-pdf-summary", "chain-short-summary", "chain-lecture-summary": return "Sum it up"; case "tool-pdfpages": return "Keep or move pages"; case "tool-pdfsearchable": return "Make it searchable"
         case "tool-celebrate": return "Make it stunning"; case "tool-video", "tool-audioedit": return "Trim it"; case "tool-formatfix": return "Change its format"; case "tool-post": return "Ready to post"

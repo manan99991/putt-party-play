@@ -31,6 +31,7 @@ final class WhatIsItScoreTests: XCTestCase {
             k.faces = (j["faces"] as? [Any] ?? []).map(num); k.animals = (j["animals"] as? [[Any]] ?? []).map { num($0[1]) }
             k.codes = (j["codes"] as? [[String: Any]] ?? []).map { .init(kind: $0["kind"] as? String ?? "", says: $0["says"] as? String ?? "", area: num($0["area"])) }
             k.scam = ScamAnalyzer.analyze(k.pieces.map(\.text).joined(separator: "\n")).verdict == .likelyScam
+            k.text = ChainRunner.rows(k.pieces.map { DocEngine.OCRLine(text: $0.text, box: CGRect(x: $0.x, y: $0.y, width: $0.w, height: $0.h)) }); k.adds = WhatIsItEyes.adds(k.text)
             return (id, k)
         }
     }
@@ -106,7 +107,7 @@ final class WhatIsItScoreTests: XCTestCase {
         let photo = ChainPayload.image(UIGraphicsImageRenderer(size: CGSize(width: 20, height: 20)).image { _ in })
         for s in Self.looks("real.jsonl") + Self.looks("made.jsonl") {
             let a = WhatIsIt.decide(s.look), jobs = PageJobs.list(a, photo, word: false).map(\.id)
-            say("newpage", s.id, "\(a.subject?.rawValue ?? "-")|\(a.sure)|\(String(format: "%.3f", a.chance))|\(a.maybe.map(\.rawValue).joined(separator: ","))|\(jobs.joined(separator: ","))")
+            say("newpage", s.id, "\(a.subject?.rawValue ?? "-")|\(a.sure)|\(String(format: "%.3f", a.chance))|\(a.maybe.map(\.rawValue).joined(separator: ","))|\(jobs.joined(separator: ","))|\(s.look.adds)")
         }
         let dir = Self.folder!.appendingPathComponent("files")
         for u in ((try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? []).sorted(by: { $0.path < $1.path }) where u.lastPathComponent != "files.json" {

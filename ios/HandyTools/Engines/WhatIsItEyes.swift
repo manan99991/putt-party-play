@@ -28,8 +28,14 @@ enum WhatIsItEyes {
             l.pieces = ocr.map { WhatIsItModel.Piece(text: $0.text, x: $0.box.minX, y: $0.box.minY, w: $0.box.width, h: $0.box.height) }
             l.text = ChainRunner.rows(ocr)
             l.scam = ScamAnalyzer.analyze(l.text).verdict == .likelyScam
+            l.adds = adds(l.text)
             return l
         } } ?? nil
+    }
+
+    /// Two priced lines or more, or a subtotal, that come to the total printed on it.
+    static func adds(_ text: String) -> Bool {
+        let r = DataGrab.receipt(text); return !r.doubt && !r.added && (r.lines.count >= 2 || r.subtotal != nil && (r.tax ?? 0) + (r.tip ?? 0) > 0) && DataGrab.agrees(r)
     }
 
     /// One careful read in whatever language it's in, at the size the model was measured with.
@@ -74,6 +80,7 @@ enum WhatIsItEyes {
             // A page of print has no picture reader's names; it is what they'd say of any page.
             l.labels = ["document": 0.6, "printed_page": 0.6]
             l.scam = ScamAnalyzer.analyze(String(l.text.prefix(4000))).verdict == .likelyScam
+            l.adds = adds(l.text)
             return l
         } } ?? nil
     }

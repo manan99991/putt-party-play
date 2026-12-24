@@ -112,6 +112,15 @@ import AVFoundation
         print("SHOW|memory|most ever \(memory().most) MB")
     }
 
+    func testWhatAMessageHasInIt() {
+        let now = ISO8601DateFormatter().date(from: "2026-12-24T12:00:00Z")!
+        let a = FoundInWords.of("Hi Sam, are you coming on 16 January? Call me on +1 212 555 0123. It's at 350 Fifth Avenue, New York, NY 10118", now: now)
+        XCTAssertNotNil(a.day); XCTAssertFalse(a.hasTime); XCTAssertNotNil(a.phone); XCTAssertNotNil(a.address)
+        XCTAssertNil(FoundInWords.of("See you at 7:30", now: now).day, "a time alone names no day")
+        XCTAssertNil(FoundInWords.of("That was on 3 March 2020", now: now).day, "a day gone by")
+        XCTAssertEqual(FoundInWords.of("Nothing to do here", now: now), FoundInWords())
+    }
+
     func testPagePictures() async throws {
         guard let dir = WhatIsItScoreTests.folder else { throw XCTSkip("no test set here") }
         let out = dir.appendingPathComponent("shots"); try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
@@ -119,11 +128,15 @@ import AVFoundation
         func shoot(_ name: String, _ g: Given?, big: Bool = false, language: String? = nil) async throws {
             guard let g else { print("SHOW|\(name)|missing"); return }
             print("SHOW|\(name)|start"); let was = Localizer.chosen; if let language { Localizer.shared.use(language) }
-            // The largest text is taken on a taller window, so the whole page can be judged in one picture.
-            let w = UIWindow(windowScene: scene); w.frame = CGRect(x: 0, y: 0, width: 393, height: big ? 2000 : 852)
+            // A normal phone's width. The largest text is taken on a taller window, so the whole page can be judged in one picture.
+            let w = UIWindow(windowScene: scene); w.frame = CGRect(x: 0, y: 0, width: 393, height: big ? 2400 : 852)
+            if big { w.traitOverrides.preferredContentSizeCategory = .accessibilityExtraExtraExtraLarge }
             let page = GuideView(given: g, mine: []).environmentObject(StoreManager.shared).environmentObject(ThemeManager.shared).environment(\.dynamicTypeSize, big ? .accessibility5 : .large)
-            w.rootViewController = UIHostingController(rootView: page); w.isHidden = false
-            try await Task.sleep(for: .milliseconds(350)); if name == "bill" { try save(w, out.appendingPathComponent(name + "-first.jpg")) }
+            let host = UIHostingController(rootView: page); w.rootViewController = host; w.isHidden = false; w.layoutIfNeeded()
+            // The simulator's phone may be wider than this window; its own margins must not squeeze the page.
+            let m = w.safeAreaInsets; host.additionalSafeAreaInsets = UIEdgeInsets(top: 0, left: -m.left, bottom: 0, right: -m.right)
+            print("SHOW|\(name)|phone \(Int(scene.screen.bounds.width)) x \(Int(scene.screen.bounds.height)), margins \(m)")
+            try await Task.sleep(for: .milliseconds(350)); if name == "bill", !big { try save(w, out.appendingPathComponent(name + "-first.jpg")) }
             try await Task.sleep(for: .seconds(14)); try save(w, out.appendingPathComponent(name + (big ? "-large" : "") + ".jpg"))
             print("SHOW|\(name)|done"); w.isHidden = true; w.rootViewController = nil; Localizer.shared.use(was)
         }
@@ -137,12 +150,14 @@ import AVFoundation
         }
         let lease = dir.appendingPathComponent("Lease.pdf"); try contract.write(to: lease)
         let message = "Hi Sam, are you coming on Saturday? We're meeting at Luigi's at 7:30. Let me know so I can book the table. Maria"
+        let real = ((try? FileManager.default.contentsOfDirectory(at: dir.appendingPathComponent("receipts"), includingPropertiesForKeys: nil)) ?? []).filter { $0.pathExtension == "jpg" }.sorted { $0.path < $1.path }
+        let film = await SampleAssets.movie(seconds: 185, size: CGSize(width: 320, height: 180), withSound: true); print("SHOW|film|\(film != nil)")
         for big in [false, true] {
             try await shoot("bill", await files("bill1.jpg"), big: big); try await shoot("contract", await Task.detached { FileLanding.given(for: [lease]) }.value, big: big)
             try await shoot("receipts", await files("rec1.jpg", "rec2.jpg", "rec3.jpg", "bill1.jpg", "bill2.jpg"), big: big); try await shoot("message", Given.from(text: message), big: big)
+            try await shoot("video", await Task.detached { film.map { FileLanding.given(for: [$0]) } }.value, big: big)
         }
-        let film = await SampleAssets.movie(seconds: 185, size: CGSize(width: 320, height: 180), withSound: true); print("SHOW|film|\(film != nil)")
-        for big in [false, true] { try await shoot("video", await Task.detached { film.map { FileLanding.given(for: [$0]) } }.value, big: big) }
+        if real.count >= 5 { try await shoot("real-receipts", await Task.detached { FileLanding.given(for: Array(real.prefix(5))) }.value) }
         try await shoot("menu-de", await files("menu1.jpg"), language: "de"); try await shoot("form-ja", await files("form1.jpg"), language: "ja"); try await shoot("scam", await files("scam1.png"))
     }
     private func save(_ w: UIWindow, _ u: URL) throws {

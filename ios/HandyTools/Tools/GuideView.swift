@@ -142,18 +142,19 @@ struct GuideView: View {
     private var thePage: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
-                WhatItIsCard(thumb: kind == .video ? poster : previews.thumbs.first, symbol: HeldFacts.symbol(given.payload).0, tint: HeldFacts.symbol(given.payload).1, answer: what, looking: eyes.seen == nil && isPhoto,
-                             name: given.name, meta: kind == .video ? videoMeta : fileMeta, facts: eyes.seen?.facts ?? [], extra: given.files.count > 1 ? given.files.count - 1 : given.count - 1, plays: kind == .video,
+                WhatItIsCard(thumb: kind == .video ? poster : previews.thumbs.first, symbol: HeldFacts.symbol(given.payload).0, tint: HeldFacts.symbol(given.payload).1, answer: what, looking: eyes.seen == nil && isPhoto && !isPhotos,
+                             together: togetherLine, name: ownName, line: cardLine.text, strong: cardLine.strong, extra: given.files.count > 1 ? given.files.count - 1 : given.count - 1, plays: kind == .video,
                              onOpen: { path.append(.open) }, pick: { eyes.told = $0 }, other: { choosing = true })
                     .accessibilityIdentifier(kind == .video ? "video-header" : "guide-file")
                 leftOutLine
-                if isPhotos || receipts.count > 1 || receipts.entries.contains(where: { $0.block == DataGrab.typeIt }) { receiptsRow }     // the job that fits what was brought stands first, above Open
+                if isPhotos { if receipts.unread > 0, receipts.count == 0, !receipts.reading { receiptsRow } else { leadRow } } else if receipts.count > 1 || receipts.entries.contains(where: { $0.block == DataGrab.typeIt }) { receiptsRow }     // the job that fits what was brought stands first, above Open
                 compactOpen
+                if let f = found { FoundRow(found: f, text: eyes.seen?.text ?? "") }
                 jobGrid
                 TellMeBox(words: $wish, busy: wishing) { askForIt() }
                 if let w = answered { wishAnswer(w) }
                 Button { path.append(.everything) } label: {
-                    HStack { Image(systemName: "square.grid.2x2.fill").foregroundStyle(HandyColor.accent).accessibilityHidden(true); Text(L(allTitle)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary); Spacer(); Image(systemName: "chevron.right").font(.nunito(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true) }
+                    HStack { Image(systemName: "square.grid.2x2.fill").foregroundStyle(HandyColor.accent).accessibilityHidden(true); Text(L(allTitle)).font(PageFont.strong).foregroundStyle(HandyColor.textPrimary); Spacer(); Image(systemName: "chevron.right").font(.nunito(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true) }
                         .padding(.horizontal, 14).frame(minHeight: 50).background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous)).overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(HandyColor.border, lineWidth: 1)).contentShape(Rectangle())
                 }.buttonStyle(.plain).accessibilityIdentifier("all-tools")
             }
@@ -161,7 +162,7 @@ struct GuideView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .background(Ground())
-        .navigationTitle(L("What would you like to do?")).navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(L("What now?")).navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { leaving.leave { dismiss() } } } }
         .task { await videoLook() }
     }
@@ -169,8 +170,8 @@ struct GuideView: View {
         Button { Diagnostics.shared.crumb("Guide: Open"); path.append(.open) } label: {
             HStack(spacing: 10) {
                 Image(systemName: kind == .video || kind == .audio ? "play.fill" : "eye.fill").font(.nunito(size: 17, weight: .bold)).foregroundStyle(Color(hex: 0x2563EB)).frame(width: 36, height: 36).background(Color(hex: 0x2563EB).opacity(0.14), in: RoundedRectangle(cornerRadius: 11, style: .continuous)).accessibilityHidden(true)
-                Text(L("Open")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                Text(L(FileLanding.openLine(given))).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+                Text(L("Open")).font(PageFont.strong).foregroundStyle(HandyColor.textPrimary)
+                if !textSize.isAccessibilitySize { Text(L(FileLanding.openLine(given))).font(PageFont.small).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.nunito(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
             }
@@ -178,22 +179,81 @@ struct GuideView: View {
         }.buttonStyle(.plain).accessibilityIdentifier("file-open")
     }
     @Environment(\.dynamicTypeSize) private var textSize
+    @State private var gridWidth = 0.0
     private var jobGrid: some View {
-        let list = jobs, wide = textSize.isAccessibilitySize
-        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: wide ? 1 : 2), spacing: 8) {
+        let list = jobs.filter { !(isPhotos && !allReceipts && !receipts.reading && $0.id == "tool-collage") }, names = list.map { (jobTitle($0), pro: $0.id.hasPrefix("tool-") && ProMark.shows(String($0.id.dropFirst(5)))) }
+        let two = PageFont.pairs(names, width: gridWidth == 0 ? 360 : gridWidth, size: textSize)
+        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: two ? 2 : 1), spacing: 8) {
             ForEach(Array(list.enumerated()), id: \.element.id) { i, j in
                 let o = option(j.id), look = o.map { OptionLook.of($0, kind: kind) } ?? ("doc.richtext.fill", Color(hex: 0x2563EB))
-                Button { start(j.id) } label: { JobTile(title: L(j.title), icon: look.0, tint: look.1, tool: j.id.hasPrefix("tool-") ? String(j.id.dropFirst(5)) : nil, first: i == 0 && what.sure) }
+                // Exactly one job is lit, and only when it's sure what this is. With several photos that is the row above.
+                Button { start(j.id) } label: { JobTile(title: names[i].0, icon: look.0, tint: look.1, tool: j.id.hasPrefix("tool-") ? String(j.id.dropFirst(5)) : nil, first: i == 0 && what.sure && !isPhotos) }
                     .buttonStyle(.plain).accessibilityIdentifier("job-\(j.id)")
             }
         }
+        .background(GeometryReader { g in Color.clear.onAppear { gridWidth = g.size.width }.onChange(of: g.size.width) { _, w in gridWidth = w } })
         .animation(.easeOut(duration: 0.2), value: list.map(\.id))
     }
+    /// "Make it smaller: 15 MB": the size it has now, where that's what the job is about.
+    private func jobTitle(_ j: (id: String, title: String)) -> String {
+        if j.id == "tool-fitit", let b = facts?.bytes, b > 5_000_000 { return LF("Make it smaller: %@", SizeTarget.format(b)) }
+        return L(j.title)
+    }
+    /// A day, a place or a number in a message, to act on at once. Nothing from a message with scam signs.
+    private var found: FoundInWords? {
+        guard let s = eyes.seen, s.answer.subject != .scamLike, given.payload.kind == .text || what.sure && [.chat, .email].contains(what.subject) else { return nil }
+        if memo.found == nil { memo.found = FoundInWords.of(s.text) }
+        return memo.found == FoundInWords() ? nil : memo.found
+    }
+
+    // MARK: what the card says
+
+    private var allReceipts: Bool { receipts.count > 0 || eyes.seen.map { $0.answer.sure && [.receipt, .restaurantBill].contains($0.answer.subject) } == true }
+    private var togetherLine: String? {
+        let n = given.files.count > 1 ? given.files.count : given.count; guard n > 1 else { return nil }
+        guard isPhotos else { return LF(kind == .video ? "%d videos" : kind == .pdf ? "%d PDFs" : kind == .audio ? "%d recordings" : "%d files", n) }
+        if receipts.count == n { return LF("%d receipts", n) }
+        if let a = eyes.seen?.answer, a.sure, !receipts.reading { if a.marks.contains(.samePaper) { return L("These look like pages of one paper") }; if a.subject == .menu { return L("These look like pages of a menu") }; if a.subject == .businessCard { return L("These look like business cards") } }
+        return LF("%d photos", n)
+    }
+    /// Something a person uses: the total and the day, how long and how big, how many pages. Never dots per inch, never a camera's file number.
+    private var cardLine: (text: String, strong: Bool) {
+        if let f = eyes.seen?.facts, !f.isEmpty, !isPhotos { return (f.joined(separator: " · "), true) }
+        if kind == .video { return (videoMeta, false) }
+        let bytes = given.files.count > 1 ? given.files.reduce(0) { $0 + ((try? $1.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0) } : given.source.flatMap { try? $0.resourceValues(forKeys: [.fileSizeKey]).fileSize } ?? { if case .file(let d, _) = given.payload { return d.count }; return 0 }()
+        var out: [String] = []
+        if case .text(let t) = given.payload { let n = t.split(whereSeparator: { $0.isWhitespace }).count; return (LF(n == 1 ? "%d word" : "%d words", n), false) }
+        if let n = eyes.seen?.pages, n > 0 { out.append(LF(n == 1 ? "%d page" : "%d pages", n)) }
+        if kind == .audio, let s = eyes.seen?.seconds, s > 0 { out.append(LengthWords.of(s)) }
+        if bytes > 0 { out.append(SizeTarget.format(bytes)) }
+        return (out.joined(separator: " · "), false)
+    }
+    /// A name a person gave ("Lease.pdf"), short enough to stand whole. Not a photo's or a video's: those are the camera's.
+    private var ownName: String? {
+        guard ![.image, .photoFile, .video].contains(kind), given.count == 1, given.files.count < 2, let n = given.name, n.count <= 30, n.range(of: #"\d{5}|[0-9A-Fa-f]{8}|^(?:sample|IMG|DSC|temp)"#, options: .regularExpression) == nil else { return nil }
+        return n
+    }
+
+    /// Several photos: one row that never jumps. It looks, counting up; then it reads the receipts, or puts the photos together when there are none.
+    private var leadRow: some View {
+        let n = given.count, left = receipts.left, looked = max(0, n - left), any = allReceipts
+        let busy = receipts.reading || eyes.seen == nil && receipts.count == 0
+        return Button {
+            Diagnostics.shared.crumb(any ? "Guide: receipts" : "Guide: together")
+            if any { path.append(.receipts) } else if let o = option("tool-collage") { open(o) }
+        } label: {
+            LeadRow(icon: any ? "receipt" : busy ? "sparkle.magnifyingglass" : "square.grid.2x2.fill", tint: Color(hex: 0x10B981),
+                    title: any && busy && receipts.count < n && eyes.seen?.answer.sure != true ? L("Read the receipts") : any ? LF("Read %d receipts", busy ? n : max(1, receipts.count)) : busy ? LF("Looking at %d photos", n) : L("Make a collage"),
+                    line: busy ? LF("Looked at %1$d of %2$d", looked, n) : any ? L("Into your expenses or Excel") : LF("All %d in one picture", n),
+                    lit: any, progress: busy ? receipts.progress : nil)
+        }.buttonStyle(.plain).disabled(!any && busy).accessibilityIdentifier(any ? "receipts-read" : busy ? "receipts-looking" : "lead-together")
+    }
+
     private var allTitle: String {
         switch kind { case .image, .photoFile: return "All tools for photos"; case .video: return "All tools for videos"; case .audio: return "All tools for recordings"; case .pdf: return "All tools for PDFs"; case .text: return "All tools for words"; case .file: return "All tools for files" }
     }
     private var videoMeta: String {
-        facts.map { f in [VideoFacts.clock(f.seconds), SizeTarget.format(f.bytes)].joined(separator: " · ") } ?? (given.needsConvert ? FileReaders.legacyVideoName(videoURL?.pathExtension.lowercased() ?? "") : "")
+        facts.map { f in [LengthWords.of(f.seconds), SizeTarget.format(f.bytes)].joined(separator: " · ") } ?? (given.needsConvert ? FileReaders.legacyVideoName(videoURL?.pathExtension.lowercased() ?? "") : "")
     }
 
     // MARK: "Something else? Tell me"
@@ -218,7 +278,7 @@ struct GuideView: View {
     private func wishAnswer(_ w: Wish) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(w.answer ?? L(!w.cannot.isEmpty ? "Tenzy can't do that. The closest it can do:" : w.want == .build ? "To keep a helper for this, build it. Or do it now:" : w.jobs.isEmpty ? "Tenzy didn't follow that. Say it another way, or look at all the tools." : "Which one do you mean?"))
-                .font(w.answer == nil ? HandyFont.caption : HandyFont.cardTitle).foregroundStyle(w.answer == nil ? HandyColor.textSecondary : HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("tell-me-answer")
+                .font(w.answer == nil ? PageFont.small : PageFont.title).foregroundStyle(w.answer == nil ? HandyColor.textSecondary : HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("tell-me-answer")
             ForEach(w.jobs.prefix(3), id: \.self) { id in
                 let o = option(id), look = o.map { OptionLook.of($0, kind: kind) } ?? ("doc.richtext.fill", Color(hex: 0x2563EB)), t = id == "word" ? "Turn into Word" : WhatIsItJobs.title(id, what)
                 Button { start(id) } label: { JobTile(title: t.isEmpty ? (o.map { Guide.title($0, count: given.count, kind: kind) } ?? "") : L(t), icon: look.0, tint: look.1, tool: id.hasPrefix("tool-") ? String(id.dropFirst(5)) : nil) }
@@ -782,6 +842,7 @@ final class GuideMemo: ObservableObject {
     var videoJobs: [(goal: String, options: [Guide.Option])]?
     var whole: [(goal: String, options: [Guide.Option])]?
     var jobs: (WhatIsIt.Answer, [(id: String, title: String)])?
+    var found: FoundInWords?
     func keep(jobs j: [(id: String, title: String)], for a: WhatIsIt.Answer) -> [(id: String, title: String)] { jobs = (a, j); return j }
     func keep(whole w: [(goal: String, options: [Guide.Option])]) -> [(goal: String, options: [Guide.Option])] { whole = w; return w }
     func keep(chains c: [Chain]) -> [Chain] { chains = c; return c }

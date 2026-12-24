@@ -7,7 +7,7 @@ import Vision
 /// The app's half of WhatIsItEyes: anything given, from its bytes to the line of facts. The Share sheet has only the half that looks at pictures and PDFs.
 extension WhatIsItEyes {
     /// What the whole look found: the answer, the words that were read (so nothing is read twice), and the line of facts for the page.
-    struct Seen: Equatable, Sendable { var answer: WhatIsIt.Answer; var text = ""; var facts: [String] = [] }
+    struct Seen: Equatable, Sendable { var answer: WhatIsIt.Answer; var text = ""; var facts: [String] = []; var pages = 0, seconds = 0.0 }
 
     /// At once: the type and its state, from the bytes.
     static func type(of g: Given) -> RealType.Found {
@@ -28,10 +28,12 @@ extension WhatIsItEyes {
         return await see(g.payload, found)
     }
 
-    /// Several photos: each is looked at (the first eight), then what they are together.
+    /// Several photos: three of them are looked at (first, middle, last), which tells what they are together; the rest wait for the tool that's chosen,
+    /// so five photos are ready about as soon as one.
     static func several(_ all: [ChainPayload]) async -> Seen {
+        let some = all.count <= 3 ? all : [all[0], all[all.count / 2], all[all.count - 1]]
         var each: [Seen] = []
-        for p in all.prefix(8) { if Task.isCancelled { break }; each.append(await see(p, RealType.Found(type: .photo, ext: "jpg"))) }
+        for p in some { if Task.isCancelled { break }; each.append(await see(p, RealType.Found(type: .photo, ext: "jpg"))) }
         return Seen(answer: WhatIsIt.together(each.map(\.answer)), text: each.map(\.text).joined(separator: "\n\n"))
     }
 
@@ -54,7 +56,7 @@ extension WhatIsItEyes {
         if words.isEmpty { words = look.text }
         let done = look
         let answer = await OffPool.run { WhatIsIt.decide(done) }
-        return Seen(answer: answer, text: words, facts: await OffPool.run { facts(answer, words) })
+        return Seen(answer: answer, text: words, facts: await OffPool.run { facts(answer, words) }, pages: look.type == .pdf ? look.pages : 0, seconds: look.seconds)
     }
 
     // MARK: sound and video
@@ -112,7 +114,7 @@ extension WhatIsItEyes {
         switch s {
         case .receipt, .restaurantBill, .invoice:
             let r = DataGrab.receipt(text); guard DataGrab.check(r) == nil else { return [] }
-            return [r.merchant.isEmpty ? nil : r.merchant, r.total.map { PaperMoney.said($0, r.currency, text) }, r.date.map(day)].compactMap { $0 }
+            return [r.total.map { L("Total") + " " + PaperMoney.said($0, r.currency, text) }, r.date.map(day)].compactMap { $0 }
         case .bill:
             let r = ScanSmart.read(text)
             return [r.amount.map { PaperMoney.said($0, "", text) }, r.due.map { L("due") + " " + day($0) }].compactMap { $0 }
@@ -129,5 +131,14 @@ enum PaperMoney {
         let sign = currency.isEmpty ? ["$", "€", "£", "₹", "¥"].first { text.contains($0) } ?? "" : currency
         let n = v == v.rounded() && ["¥", "₹"].contains(sign) ? String(Int(v)) : String(format: "%.2f", v)
         return sign.count > 1 ? "\(n) \(sign)" : sign + n
+    }
+}
+
+/// "3 min", "45 s", "1 h 20 min", in the app's language.
+enum LengthWords {
+    static func of(_ s: Double) -> String {
+        guard s.isFinite, s > 0 else { return "" }
+        let whole = s < 90 ? s.rounded() : (s / 60).rounded() * 60
+        return Duration.seconds(whole).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .abbreviated, maximumUnitCount: 2).locale(Localizer.shared.locale))
     }
 }
