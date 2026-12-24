@@ -823,7 +823,7 @@ enum Transcriber {
     }
 
     static func listen(to url: URL, locale: Locale = .current, detect: Bool = false) async -> Result<Heard, Problem> {
-        guard await opens(url) else { return .failure(.damaged) }
+        guard await opens(url), await AudioStream.plays(url) else { return .failure(.damaged) }
         var cantDo: [String] = []
         var also: SFSpeechRecognizer? = nil
         let asked = Once<SFSpeechRecognizerAuthorizationStatus>()
