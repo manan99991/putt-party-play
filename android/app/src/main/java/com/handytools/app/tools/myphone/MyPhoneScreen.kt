@@ -52,13 +52,13 @@ fun MyPhoneScreen() {
             sections.forEach { s ->
                 HCard(Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
                     Column(Modifier.padding(16.dp)) {
-                        Text(s.title, style = MaterialTheme.typography.titleMedium)
+                        Text(com.handytools.app.I18n.t(s.title), style = MaterialTheme.typography.titleMedium)
                         Spacer(Modifier.size(8.dp))
                         s.rows.forEach { (label, value) ->
                             Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Text(label, color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
+                                Text(com.handytools.app.I18n.t(label), color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
                                 Spacer(Modifier.size(10.dp))
-                                Text(value, style = MaterialTheme.typography.bodyMedium)
+                                Text(com.handytools.app.I18n.t(value), style = MaterialTheme.typography.bodyMedium)
                             }
                         }
                     }
@@ -70,7 +70,7 @@ fun MyPhoneScreen() {
         HSecondaryButton("Refresh", modifier = Modifier.fillMaxWidth()) { sections = collect(ctx) }
         Spacer(Modifier.size(8.dp))
         HSecondaryButton("Copy summary", modifier = Modifier.fillMaxWidth()) {
-            Share.text(ctx, sections.joinToString("\n\n") { s -> s.title + "\n" + s.rows.joinToString("\n") { "${it.first}: ${it.second}" } })
+            Share.text(ctx, sections.joinToString("\n\n") { s -> com.handytools.app.I18n.t(s.title) + "\n" + s.rows.joinToString("\n") { "${com.handytools.app.I18n.t(it.first)}: ${com.handytools.app.I18n.t(it.second)}" } })
         }
     }
 }

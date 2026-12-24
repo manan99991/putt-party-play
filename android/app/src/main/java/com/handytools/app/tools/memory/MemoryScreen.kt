@@ -193,7 +193,7 @@ fun MemoryScreen() {
                 }
                 if (entries.isNotEmpty()) {
                     val line = "${entries.size} " + com.handytools.app.I18n.t("photos & videos read") + if (pending > 0) " · $pending ${com.handytools.app.I18n.t("to go")}" else ""
-                    Text(line, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.testTag("memory-count"))
+                    Text(com.handytools.app.I18n.t(line), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.testTag("memory-count"))
                     Spacer(Modifier.size(6.dp))
                     if (paused && pending > 0) HPrimaryButton("Keep reading", modifier = Modifier.fillMaxWidth()) { reindex() }
                     else HSecondaryButton(if (pending > 0) "Read the rest" else "Check for new photos") { reindex() }

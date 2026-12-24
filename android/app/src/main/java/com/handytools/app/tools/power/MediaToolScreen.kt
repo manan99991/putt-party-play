@@ -770,14 +770,14 @@ private fun QuotaNote(room: Boolean, what: String) {
 private fun Stat(value: String, label: String, modifier: Modifier) {
     Column(modifier.clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).padding(vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-        Text(label, style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
     }
 }
 
 @Composable
 private fun ExifRow(label: String, value: String?, rows: MediaEngine.ExifRows?, stripped: Boolean, hasPhoto: Boolean) {
     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(label, color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
+        Text(com.handytools.app.I18n.t(label), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
         val (text, tint) = when {
             stripped -> "Removed" to HandyColors.Success
             !hasPhoto -> "—" to Handy.palette.textSecondary

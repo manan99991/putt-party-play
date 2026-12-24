@@ -900,7 +900,7 @@ private fun BinaryRenderer(uri: Uri, name: String) {
 @Composable
 private fun kv(label: String, value: String) {
     Column(Modifier.padding(vertical = 4.dp)) {
-        Text(label, style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         Text(value, style = MaterialTheme.typography.bodySmall, fontFamily = if (label.contains("SHA") || label.contains("MD5")) FontFamily.Monospace else FontFamily.Default, color = MaterialTheme.colorScheme.onSurface)
     }
 }

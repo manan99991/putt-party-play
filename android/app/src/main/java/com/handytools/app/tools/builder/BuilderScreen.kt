@@ -536,7 +536,7 @@ private fun TheseScreen(uris: List<Uri>, kind: Kind, ask: String, onAsk: (String
 private fun BuildObjectTile(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     HCard(modifier, onClick = onClick) {
         Column(Modifier.fillMaxWidth().padding(vertical = HandyTokens.Space16), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
-            Text(label, style = MaterialTheme.typography.titleSmall)
+            Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.titleSmall)
         }
     }
 }

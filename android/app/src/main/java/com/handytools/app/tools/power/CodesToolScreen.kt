@@ -467,13 +467,13 @@ private fun ManyCodes(raw: String, style: String) {
 
 @Composable
 private fun OutField(value: String, onChange: (String) -> Unit, label: String) {
-    OutlinedTextField(value, onChange, label = { Text(label) }, modifier = Modifier.fillMaxWidth(), singleLine = label != "Text" && label != "Message (optional)")
+    OutlinedTextField(value, onChange, label = { Text(com.handytools.app.I18n.t(label)) }, modifier = Modifier.fillMaxWidth(), singleLine = label != "Text" && label != "Message (optional)")
 }
 
 @Composable
 private fun Field(label: String, value: String) {
     Column(Modifier.padding(vertical = 4.dp)) {
-        Text(label, style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
     }
 }

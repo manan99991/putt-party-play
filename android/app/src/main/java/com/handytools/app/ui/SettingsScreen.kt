@@ -244,7 +244,7 @@ internal fun Row2(icon: ImageVector, hex: Long, title: String, sub: String? = nu
         Column(Modifier.weight(1f)) {
             Text(title, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onBackground)
             // Wraps rather than being cut: a line that ends in "…" says nothing.
-            if (sub != null) Text(sub, fontSize = 12.sp, lineHeight = 15.sp, color = Handy.palette.textSecondary)
+            if (sub != null) Text(com.handytools.app.I18n.t(sub), fontSize = 12.sp, lineHeight = 15.sp, color = Handy.palette.textSecondary)
             if (value != null && large) Text(value, fontSize = 15.sp, color = Handy.palette.textSecondary)
         }
         if (value != null && !large) Text(value, fontSize = 15.sp, color = Handy.palette.textSecondary, maxLines = 1)
@@ -423,7 +423,7 @@ private fun SettingsRow(icon: ImageVector, title: String, sub: String, onClick: 
         Spacer(Modifier.width(HandyTokens.Space16))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
-            Text(sub, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Text(com.handytools.app.I18n.t(sub), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
     }

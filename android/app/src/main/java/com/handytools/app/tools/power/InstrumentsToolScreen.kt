@@ -481,6 +481,6 @@ internal fun InstrTile(modifier: Modifier, label: String, value: String, sub: St
     ) {
         Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(top = 4.dp))
-        Text(sub, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.t(sub), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
     }
 }

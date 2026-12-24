@@ -374,11 +374,11 @@ private fun SpaceTab(
         if (scan != null) Text(com.handytools.app.I18n.f("Up to %@", CleanupEngine.human(reclaim)), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         Text(
             when {
-                scanning -> phase
+                scanning -> com.handytools.app.I18n.t(phase)
                 scan != null && !videosSeen -> com.handytools.app.I18n.f("Checked all %@ photos for copies. Videos weren't checked: Tenzy isn't allowed to see them.", scan.photos)
                 scan != null -> com.handytools.app.I18n.f("Checked all %@ photos and %@ videos for copies.", scan.photos, scan.videos)
-                scanFailed -> "Couldn't scan. Check photo access and try again."
-                else -> "Tap Scan to find what you can free up."
+                scanFailed -> com.handytools.app.I18n.t("Couldn't scan. Check photo access and try again.")
+                else -> com.handytools.app.I18n.t("Tap Scan to find what you can free up.")
             },
             style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp)
         )

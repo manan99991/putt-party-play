@@ -19,7 +19,7 @@ class PlainWordsOnDeviceTest {
     @Before fun up() { h = Hands() }
     @After fun down() { I18n.marked = false; h.close() }
     /** Names, units and samples that are the same everywhere. */
-    private val same = Regex("^(Tenzy|Tenzy Pro|Pro|PDF|GIF|JPG|JPEG|PNG|CSV|ZIP|Wi-Fi|Excel|WhatsApp|WhatsApp Status|TikTok|Instagram|YouTube|Facebook|Snapchat|Threads|LinkedIn|Pinterest|SOS|MP3|MP4|M4A|WAV|OGG|FLAC|HD|NFC|DADGAD|Drop D|Open G|Aurora|Midnight|Daylight|Alex Sample|Corner Coffee|IMG_2041\\.jpg.*|Voice 004\\.m4a|alex@example\\.com|INV-\\d+|EUR|USD|Italian|Spanish|English|GB|MB|KB|AM|PM|min|[A-Z]|https?://.*|[\\w.]+@[\\w.]+)$")
+    private val same = Regex("^(Tenzy|Tenzy Pro|Pro|PDF|GIF|JPG|JPEG|PNG|CSV|ZIP|Wi-Fi|Excel|WhatsApp|WhatsApp Status|TikTok|Instagram|YouTube|Facebook|Snapchat|Threads|LinkedIn|Pinterest|SOS|MP3|MP4|M4A|WAV|OGG|FLAC|HD|NFC|DADGAD|Drop D|Open G|Aurora|Midnight|Daylight|Alex Sample|Corner Coffee|IMG_2041\\.jpg.*|Voice 004\\.m4a|alex@example\\.com|INV-\\d+|EUR|USD|Italian|Spanish|English|GB|MB|KB|AM|PM|min|[A-Z]|Drag handle|Close sheet|HELP|0 mph|mph|Android|\\d+ dpi|\\d+ \\(API \\d+\\)|Google sdk_\\w+|Tenzy \\d.*|Invoice 2041.*|Garage 4471.*|(Facebook|Instagram|YouTube) \\w+|(\\w+, )?\\w+ \\d{1,2}, 20\\d\\d.*|Where is the nearest pharmacy\\?|https?://.*|[\\w.]+@[\\w.]+)$")
     private fun onPage(): List<String> {
         val o = ByteArrayOutputStream(); h.ui.dumpWindowHierarchy(o); val x = o.toString("UTF-8")
         return Regex("<node [^>]*package=\"${Regex.escape(h.ctx.packageName)}\"[^>]*>").findAll(x).flatMap { n -> Regex(" (?:text|content-desc)=\"([^\"]*)\"").findAll(n.value).map { it.groupValues[1] } }

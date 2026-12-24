@@ -341,7 +341,7 @@ fun TranslateToolScreen() {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             LangPicker("From", from, Modifier.weight(1f)) { from = it }
             IconButton(onClick = { val t = from; from = to; to = t; if (output.isNotEmpty()) { input = output; output = "" } }) {
-                Icon(Icons.Outlined.SwapHoriz, "Swap languages", tint = HandyColors.Accent)
+                Icon(Icons.Outlined.SwapHoriz, com.handytools.app.I18n.t("Swap languages"), tint = HandyColors.Accent)
             }
             LangPicker("To", to, Modifier.weight(1f)) { to = it }
         }
@@ -497,7 +497,7 @@ private fun LangPicker(label: String, code: String, modifier: Modifier, onPick: 
     Box(modifier) {
         HCard(Modifier.fillMaxWidth(), onClick = { open = true }) {
             Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
-                Text(label, style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+                Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
                 Text(TranslateEngine.name(code), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
             }
         }

@@ -497,7 +497,7 @@ internal fun LeadCard(title: String, line: String, button: String, tag: String, 
     HCard(Modifier.fillMaxWidth().testTag(tag)) {
         Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
             Text(title, style = MaterialTheme.typography.titleLarge)
-            if (line.isNotBlank()) Text(line, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+            if (line.isNotBlank()) Text(com.handytools.app.I18n.t(line), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
             HPrimaryButton(button, Modifier.testTag("$tag-go")) { onClick() }
         }
     }

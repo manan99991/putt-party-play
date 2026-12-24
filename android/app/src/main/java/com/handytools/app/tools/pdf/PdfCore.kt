@@ -208,7 +208,7 @@ fun ResultCard(file: File, mime: String, preview: Bitmap?, line: String, all: Li
     val pictures = mime.startsWith("image/")
     Column {
         Text(I18n.t("Ready"), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = MaterialTheme.colorScheme.onBackground)
-        Text(line, fontSize = 13.sp, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.t(line), fontSize = 13.sp, color = Handy.palette.textSecondary)
         Spacer(Modifier.size(10.dp))
         val img = remember(preview) { preview?.asImageBitmap() }
         if (img != null) Image(img, I18n.t("Preview"), contentScale = ContentScale.FillWidth,
