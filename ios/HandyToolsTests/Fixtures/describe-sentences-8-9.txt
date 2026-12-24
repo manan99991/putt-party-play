@@ -1,0 +1,80 @@
+8	shrink this photo so it's under 300 KB
+8	my video is sideways, fix it and take the sound out
+8	give me the words from this photo in french
+8	turn these receipts into a spreadsheet
+8	black out my address on this photo and send it on whatsapp
+8	keep only pages 2 and 3 of this pdf and lock it
+8	make my voice memo into bullet points
+8	make this photo look like a pencil sketch
+8	put my shop name across this photo and shrink it
+8	turn this pdf into plain text and translate it to german
+8	make a sticker out of my cat photo
+8	cut my video down to the first 20 seconds and make it a gif
+8	slow this video to half speed
+8	take where and when out of my photo and turn it into a pdf
+8	save the sound of this video and write down what they say
+8	does this text from my bank look fake
+8	put my phone number into a qr code
+8	sum up this web page and email it to me
+8	make this invoice pdf small enough to email
+8	read this document to me
+8	write the date on my photo
+8	make it brighter and black and white (it's a photo)
+8	make a passport photo and put it under 240 KB
+8	find the cheapest per ounce on this shelf photo
+8	turn my meeting recording into a to do list and send it by message
+8	teach my dog to sit
+8	book me a table for two
+8	remove the person behind me in this photo
+8	hazme un resumen de este audio
+8	traduce este pdf al francés
+8	convierte esta foto a png y quítale la ubicación
+8	Drehe das Video und mach es kleiner
+8	Lies den Text aus diesem Foto vor
+8	Mach aus dem Rezept-Foto eine Einkaufsliste
+8	mets cette vidéo en vitesse deux fois plus rapide
+8	transforme ce texte en pdf et protège-le avec un mot de passe
+8	crea un codice qr da questo link
+8	corta o vídeo nos primeiros 15 segundos e tira o som
+8	PDFを要約して
+8	इस फोटो से टेक्स्ट निकालो
+9	make this picture small enough for a 1 MB upload and take out the location
+9	clean up my scan and make it a pdf
+9	take my voice note and make it a pdf
+9	email me the text in this photo
+9	take the background off and save as png
+9	watermark every photo with DRAFT and make one pdf
+9	get the first page of this pdf as its own pdf
+9	mute my clip and speed it up
+9	make my boomerang from this video
+9	translate this text into japanese and make a pdf of it
+9	hide the faces but leave the text alone
+9	hide the text but leave the faces alone
+9	don't translate it, just read the text from the photo
+9	open my pdf without the password from now on
+9	put a password on this pdf, don't shrink it
+9	join my clips into one video and add captions
+9	turn this list into a table and save it to my running list
+9	rewrite this text so it sounds friendlier and text it
+9	make a contact out of this email signature
+9	get the links out of this pdf
+9	make this photo exactly 1080 by 1080
+9	put this event in my calendar from the poster
+9	make my photo a cartoon and send it by email
+9	where does the qr code in this photo go, is it dodgy
+9	turn my photos into one moving gif
+9	do my taxes
+9	make my photo into a 3d print
+9	change the voice in my recording to a robot
+9	quítale el sonido a este vídeo y conviértelo en gif
+9	pasa este pdf a texto
+9	haz la foto en blanco y negro y mándala por correo
+9	Nimm nur Seite 4 aus dem PDF
+9	Übersetze den Text auf dem Foto ins Spanische
+9	Mach die Gesichter auf dem Foto unkenntlich
+9	fais un résumé de ce pdf en trois phrases
+9	mets la photo en pdf et réduis-la
+9	leggi ad alta voce questo testo in inglese
+9	converte este áudio em texto e faz um pdf
+9	把这段录音转成文字并翻译成英文
+9	この動画を短くして最初の5秒だけにして

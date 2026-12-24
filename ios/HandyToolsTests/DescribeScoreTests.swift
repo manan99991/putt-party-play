@@ -5,8 +5,12 @@ import XCTest
 /// the box on Home uses. This prints what a person would get; whether it's right is judged by reading it.
 @MainActor final class DescribeScoreTests: XCTestCase {
     func testWhatEachSentenceGets() async throws {
-        let u = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "describe-sentences", withExtension: "txt")), all = try String(contentsOf: u, encoding: .utf8).split(separator: "\n")
-        XCTAssertEqual(all.count, 280)
+        try await score("describe-sentences", 280)
+    }
+    func testWhatSetsEightAndNineGet() async throws { try await score("describe-sentences-8-9", 80) }
+    private func score(_ file: String, _ count: Int) async throws {
+        let u = try XCTUnwrap(Bundle(for: Self.self).url(forResource: file, withExtension: "txt")), all = try String(contentsOf: u, encoding: .utf8).split(separator: "\n")
+        XCTAssertEqual(all.count, count)
         for (n, l) in all.enumerated() {
             let p = l.split(separator: "\t", maxSplits: 1).map(String.init), ask = p[1]
             let tool = PlanCheck.builtIn(ask), plan = await ChainPlanner.plan(ask)
