@@ -88,7 +88,28 @@ Faults as found on f051058d8. 4, 10 and 14 are fixed as sentences (P042, P047). 
 - Make a PDF searchable: 34 words found, really in the saved file (P040). Sign a PDF: the name is on page 1 of the saved file, all 40 pages are there (P041).
 - No crash in the app's crash log in my steps. The owner found one after f051058d8 (joining photos into one PDF closes the app on 2f634092a and b5fb5921b) and says it's fixed; I haven't tried that yet.
 
-## Newest: 1e370ca88 (24 Dec, sentence sets 12 and 13, long inputs)
+## Newest: 34a053b55 (24 Dec, version 1.0.25)
+
+Phones: [51597326573](https://github.com/manan99991/putt-party-play/actions/runs/51597326573) (steps 075-097), [51597330557](https://github.com/manan99991/putt-party-play/actions/runs/51597330557) (010-013), [51597335847](https://github.com/manan99991/putt-party-play/actions/runs/51597335847) (free, 035-037). A newer release commit is on its way; nothing here speaks for that one.
+
+**Fit to try on a phone: yes, for this commit.** Nothing was lost, nothing crashed, and the old faults I repeated held.
+
+- **Old faults:** receipts, bill, table, 30 photos into one PDF, chat, video size, locked and empty PDF, copies, full phone, very slow phone, Pro marks, largest text, no internet: all held.
+- **Faults 32, 33, 34 and 36 are fixed.** The crooked table is right at 1 and 2.2 degrees, in Copy a table (2.2) and the built tool. The long text read aloud lasts 31:29. The 40-minute recording comes back as 40:00. The contact's family name is right.
+- **Fault 35 is fixed for Run, not for Copy:** in a built tool, Copy still stands below the whole result (step 080). The Fix or rewrite text page itself wasn't tried again.
+- **Fault 37 is still open:** "return the drill, 14 days from Nov 28" becomes an event on 28 November.
+- **Originals, Shrink big photos:** with the place allowed, refused, and with only some photos allowed, the smaller copy kept the place each time (steps 083, 087, 088, 090). The originals went to the phone's trash after Android asked. A motion photo was left alone with the reason. In the refused case the place was still in what Tenzy read, so I never saw it act on a hidden place.
+- **Originals, Shrink big videos:** the slow-motion film was left alone with the reason. The ordinary films were left too: "this phone couldn't make or check a smaller copy". So a smaller film taking an original's place was not seen here.
+- **New speeds:** 10x faster gives 1.4 s from 14 s, with sound. 3x slower finished on the page, but I couldn't open its file.
+
+| Set | App | Right | Right after one tap | Wrong, but shown in the plan | Plan and result differ | Refused though it can | First two | Asked one question that leads to the right plan |
+|---|---|---|---|---|---|---|---|---|
+| 12 | Android | 18 | 6 | 6 | 0 | 10 | **24 of 40** | 0 |
+| 13 | Android | 16 | 12 | 7 | 0 | 5 | **28 of 40** | 1 (also under one tap) |
+
+Same sentences as before, so this shows what changed and isn't a fresh test. "Plan and result differ" was not checked again with new runs of these sentences.
+
+## Before that: 1e370ca88 (24 Dec, sentence sets 12 and 13, long inputs)
 
 Phones: [51543492313](https://github.com/manan99991/putt-party-play/actions/runs/51543492313) (steps 064-074) and [51543496370](https://github.com/manan99991/putt-party-play/actions/runs/51543496370) (006-009). Answers were written and sealed before any run. The sentences stay out of this file until the iPhone is scored too.
 
@@ -105,7 +126,7 @@ The 29 misses by cause: 12 everyday words not understood, so nothing or a far-of
 
 | # | What happens | Step | Who has it |
 |---|---|---|---|
-| 32 | **A printed table photographed slightly crooked gives a wrong spreadsheet.** 1 degree: rows split in two, a 6 read as 9. 2.2 degrees: 17 rows by 3 columns, prices and totals twice. Only "3 cells may be misread" is said. The same photo straight is right in Copy a table; in the ready-made tool one price is left blank and "Oak" is "0ak" | P064, P067-068, P074 | tables (fix-a). Open |
+| 32 | **A printed table photographed slightly crooked gives a wrong spreadsheet.** 1 degree: rows split in two, a 6 read as 9. 2.2 degrees: 17 rows by 3 columns, prices and totals twice. Only "3 cells may be misread" is said. The same photo straight is right in Copy a table; in the ready-made tool only "Oak" is wrong ("0ak"; the empty price is empty on the paper too) | P064, P067-068, P074 | tables (fix-a). Open |
 | 33 | **Read it aloud, as a step, reads about 3,900 of 30,000 letters** and says nothing | Pro phone | ExtraSteps.kt (sent). Open |
 | 34 | **Change your voice: a 40-minute recording comes back as 10 minutes**, "Your new voice is ready". The limit is only on the empty page | Pro phone | SoundboardScreen.kt (sent). Open |
 | 35 | Fix or rewrite text with 30,000 letters: the style buttons weren't reached in 60 swipes, nor Copy in 90 more. In a built tool Run is 31 swipes down | P071, P074 | text page (af3446). Open |
