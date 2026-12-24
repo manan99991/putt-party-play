@@ -1,244 +1,97 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PaceOnDeviceTest:
-INSTRUMENTATION_STATUS: test=theSoundToolKeepsThePitch
+com.handytools.app.PlanPagesOnDeviceTest:
+INSTRUMENTATION_STATUS: test=addPutsTheMissingPartIn
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theSoundToolKeepsThePitch
+INSTRUMENTATION_STATUS: test=addPutsTheMissingPartIn
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=withoutSound
+INSTRUMENTATION_STATUS: test=nothingFitsShowsWhatCanBeDone
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[pace-30-quiet.mp4 3x faster: uneven: 0.022222 to 0.066666, not 0.022222222222222223, pace-30-quiet.mp4 4x faster: uneven: 0.016666 to 0.05, not 0.016666666666666666, pace-30-quiet.mp4 5x faster: uneven: 0.02 to 0.046666, not 0.02, pace-30-quiet.mp4 10x faster: uneven: 0.016666 to 0.03, not 0.016666666666666666]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.PaceOnDeviceTest.withoutSound(PaceOnDeviceTest.kt:83)
-
-INSTRUMENTATION_STATUS: stream=
-Error in withoutSound(com.handytools.app.PaceOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[pace-30-quiet.mp4 3x faster: uneven: 0.022222 to 0.066666, not 0.022222222222222223, pace-30-quiet.mp4 4x faster: uneven: 0.016666 to 0.05, not 0.016666666666666666, pace-30-quiet.mp4 5x faster: uneven: 0.02 to 0.046666, not 0.02, pace-30-quiet.mp4 10x faster: uneven: 0.016666 to 0.03, not 0.016666666666666666]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.PaceOnDeviceTest.withoutSound(PaceOnDeviceTest.kt:83)
-
-INSTRUMENTATION_STATUS: test=withoutSound
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=nothingFitsShowsWhatCanBeDone
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aRealSlowMotionClip
+INSTRUMENTATION_STATUS: test=noOpensTheStepsAndTheTools
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[pace-slow-240.mp4 1.5x faster: uneven: 0.016666 to 0.027777, not 0.016666666666666666, pace-slow-240.mp4 2x faster: uneven: 0.016666 to 0.025, not 0.016666666666666666, pace-slow-240.mp4 1.5x slower: uneven: 0.018656 to 0.043744, not 0.01875, pace-slow-240.mp4 2x slower: uneven: 0.016666 to 0.05, not 0.016666666666666666, pace-slow-240.mp4 3x slower: uneven: 0.025 to 0.05, not 0.025]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.PaceOnDeviceTest.aRealSlowMotionClip(PaceOnDeviceTest.kt:84)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aRealSlowMotionClip(com.handytools.app.PaceOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[pace-slow-240.mp4 1.5x faster: uneven: 0.016666 to 0.027777, not 0.016666666666666666, pace-slow-240.mp4 2x faster: uneven: 0.016666 to 0.025, not 0.016666666666666666, pace-slow-240.mp4 1.5x slower: uneven: 0.018656 to 0.043744, not 0.01875, pace-slow-240.mp4 2x slower: uneven: 0.016666 to 0.05, not 0.016666666666666666, pace-slow-240.mp4 3x slower: uneven: 0.025 to 0.05, not 0.025]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.PaceOnDeviceTest.aRealSlowMotionClip(PaceOnDeviceTest.kt:84)
-
-INSTRUMENTATION_STATUS: test=aRealSlowMotionClip
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=noOpensTheStepsAndTheTools
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theFarEnds
+INSTRUMENTATION_STATUS: test=aLongTextKeepsItsButtonsInSight
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theFarEnds
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Rewrite without a swipe
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.PlanPagesOnDeviceTest.aLongTextKeepsItsButtonsInSight(PlanPagesOnDeviceTest.kt:63)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aLongTextKeepsItsButtonsInSight(com.handytools.app.PlanPagesOnDeviceTest):
+java.lang.AssertionError: Rewrite without a swipe
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.PlanPagesOnDeviceTest.aLongTextKeepsItsButtonsInSight(PlanPagesOnDeviceTest.kt:63)
+
+INSTRUMENTATION_STATUS: test=aLongTextKeepsItsButtonsInSight
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=joinedVideosAtASpeed
+INSTRUMENTATION_STATUS: test=thePlanPages
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=joinedVideosAtASpeed
+INSTRUMENTATION_STATUS: test=thePlanPages
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=thePagesShowEverySpeed
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.PaceOnDeviceTest.thePagesShowEverySpeed(PaceOnDeviceTest.kt:104)
-
-INSTRUMENTATION_STATUS: stream=
-Error in thePagesShowEverySpeed(com.handytools.app.PaceOnDeviceTest):
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.PaceOnDeviceTest.thePagesShowEverySpeed(PaceOnDeviceTest.kt:104)
-
-INSTRUMENTATION_STATUS: test=thePagesShowEverySpeed
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=hdrStaysHdr
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=hdrStaysHdr
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=sixtyPicturesUpright
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[pace-60-up.mp4 1.5x faster: uneven: 0.022222 to 0.066666, not 0.022222222222222223, pace-60-up.mp4 2x faster: uneven: 0.016666 to 0.05, not 0.016666666666666666, pace-60-up.mp4 3x faster: uneven: 0.016666 to 0.038888, not 0.016666666666666666, pace-60-up.mp4 4x faster: uneven: 0.016666 to 0.033333, not 0.016666666666666666, pace-60-up.mp4 5x faster: uneven: 0.016666 to 0.03, not 0.016666666666666666, pace-60-up.mp4 10x faster: uneven: 0.016666 to 0.023333, not 0.016666666666666666]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.PaceOnDeviceTest.sixtyPicturesUpright(PaceOnDeviceTest.kt:82)
-
-INSTRUMENTATION_STATUS: stream=
-Error in sixtyPicturesUpright(com.handytools.app.PaceOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[pace-60-up.mp4 1.5x faster: uneven: 0.022222 to 0.066666, not 0.022222222222222223, pace-60-up.mp4 2x faster: uneven: 0.016666 to 0.05, not 0.016666666666666666, pace-60-up.mp4 3x faster: uneven: 0.016666 to 0.038888, not 0.016666666666666666, pace-60-up.mp4 4x faster: uneven: 0.016666 to 0.033333, not 0.016666666666666666, pace-60-up.mp4 5x faster: uneven: 0.016666 to 0.03, not 0.016666666666666666, pace-60-up.mp4 10x faster: uneven: 0.016666 to 0.023333, not 0.016666666666666666]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.PaceOnDeviceTest.sixtyPicturesUpright(PaceOnDeviceTest.kt:82)
-
-INSTRUMENTATION_STATUS: test=sixtyPicturesUpright
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=thirtyPicturesSideways
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[pace-30.mp4 3x faster: uneven: 0.022222 to 0.066666, not 0.022222222222222223, pace-30.mp4 4x faster: uneven: 0.016666 to 0.05, not 0.016666666666666666, pace-30.mp4 5x faster: uneven: 0.02 to 0.046666, not 0.02, pace-30.mp4 10x faster: uneven: 0.016666 to 0.03, not 0.016666666666666666]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.PaceOnDeviceTest.thirtyPicturesSideways(PaceOnDeviceTest.kt:81)
-
-INSTRUMENTATION_STATUS: stream=
-Error in thirtyPicturesSideways(com.handytools.app.PaceOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[pace-30.mp4 3x faster: uneven: 0.022222 to 0.066666, not 0.022222222222222223, pace-30.mp4 4x faster: uneven: 0.016666 to 0.05, not 0.016666666666666666, pace-30.mp4 5x faster: uneven: 0.02 to 0.046666, not 0.02, pace-30.mp4 10x faster: uneven: 0.016666 to 0.03, not 0.016666666666666666]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.PaceOnDeviceTest.thirtyPicturesSideways(PaceOnDeviceTest.kt:81)
-
-INSTRUMENTATION_STATUS: test=thirtyPicturesSideways
-INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,114.09
-There were 5 failures:
-1) withoutSound(com.handytools.app.PaceOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[pace-30-quiet.mp4 3x faster: uneven: 0.022222 to 0.066666, not 0.022222222222222223, pace-30-quiet.mp4 4x faster: uneven: 0.016666 to 0.05, not 0.016666666666666666, pace-30-quiet.mp4 5x faster: uneven: 0.02 to 0.046666, not 0.02, pace-30-quiet.mp4 10x faster: uneven: 0.016666 to 0.03, not 0.016666666666666666]>
+Time: 279.699
+There was 1 failure:
+1) aLongTextKeepsItsButtonsInSight(com.handytools.app.PlanPagesOnDeviceTest)
+java.lang.AssertionError: Rewrite without a swipe
 	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.PaceOnDeviceTest.withoutSound(PaceOnDeviceTest.kt:83)
-2) aRealSlowMotionClip(com.handytools.app.PaceOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[pace-slow-240.mp4 1.5x faster: uneven: 0.016666 to 0.027777, not 0.016666666666666666, pace-slow-240.mp4 2x faster: uneven: 0.016666 to 0.025, not 0.016666666666666666, pace-slow-240.mp4 1.5x slower: uneven: 0.018656 to 0.043744, not 0.01875, pace-slow-240.mp4 2x slower: uneven: 0.016666 to 0.05, not 0.016666666666666666, pace-slow-240.mp4 3x slower: uneven: 0.025 to 0.05, not 0.025]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.PaceOnDeviceTest.aRealSlowMotionClip(PaceOnDeviceTest.kt:84)
-3) thePagesShowEverySpeed(com.handytools.app.PaceOnDeviceTest)
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.PaceOnDeviceTest.thePagesShowEverySpeed(PaceOnDeviceTest.kt:104)
-4) sixtyPicturesUpright(com.handytools.app.PaceOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[pace-60-up.mp4 1.5x faster: uneven: 0.022222 to 0.066666, not 0.022222222222222223, pace-60-up.mp4 2x faster: uneven: 0.016666 to 0.05, not 0.016666666666666666, pace-60-up.mp4 3x faster: uneven: 0.016666 to 0.038888, not 0.016666666666666666, pace-60-up.mp4 4x faster: uneven: 0.016666 to 0.033333, not 0.016666666666666666, pace-60-up.mp4 5x faster: uneven: 0.016666 to 0.03, not 0.016666666666666666, pace-60-up.mp4 10x faster: uneven: 0.016666 to 0.023333, not 0.016666666666666666]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.PaceOnDeviceTest.sixtyPicturesUpright(PaceOnDeviceTest.kt:82)
-5) thirtyPicturesSideways(com.handytools.app.PaceOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[pace-30.mp4 3x faster: uneven: 0.022222 to 0.066666, not 0.022222222222222223, pace-30.mp4 4x faster: uneven: 0.016666 to 0.05, not 0.016666666666666666, pace-30.mp4 5x faster: uneven: 0.02 to 0.046666, not 0.02, pace-30.mp4 10x faster: uneven: 0.016666 to 0.03, not 0.016666666666666666]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.PaceOnDeviceTest.thirtyPicturesSideways(PaceOnDeviceTest.kt:81)
+	at com.handytools.app.PlanPagesOnDeviceTest.aLongTextKeepsItsButtonsInSight(PlanPagesOnDeviceTest.kt:63)
 
 FAILURES!!!
-Tests run: 9,  Failures: 5
+Tests run: 5,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
