@@ -103,7 +103,7 @@ class Upgrades25OnDeviceTest {
     private fun picks(vararg files: File) = object : ActivityResultRegistryOwner {
         override val activityResultRegistry = object : ActivityResultRegistry() {
             override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
-                val kind = contract.javaClass.simpleName; val all = files.map { Share.address(ctx, it) }
+                val kind = contract.javaClass.simpleName; log("the phone was asked for $kind"); val all = files.map { Share.address(ctx, it) }
                 when {
                     kind.contains("StartActivityForResult") -> dispatchResult(requestCode, ActivityResult(android.app.Activity.RESULT_OK, null))
                     kind.contains("RequestPermission") -> dispatchResult(requestCode, true)
@@ -310,7 +310,7 @@ class Upgrades25OnDeviceTest {
     private fun fills(scan: Boolean) {
         val form = flat(scan); assertTrue("the test's form must have no real fields", com.handytools.app.tools.pdf.PdfMarkup.fields(ctx, form).isEmpty())
         show(picks(form)) { com.handytools.app.tools.pdf.PdfFormScreen() }
-        tapText("Choose a PDF"); until(90_000) { there("form-go") }
+        tapText("Choose a PDF"); log("tapped"); try { until(90_000) { there("form-go") } } catch (e: Throwable) { Shots.save("form-stands"); Thread.getAllStackTraces().filter { "Dispatcher" in it.key.name }.forEach { (t, s) -> log("${t.name}: ${s.take(12).joinToString(" < ") { it.className.substringAfterLast('.') + "." + it.methodName + ":" + it.lineNumber }}") }; throw e }
         val blanks = runBlocking { com.handytools.app.tools.pdf.FormBlanks.read(form) }; val names = blanks.map { it.label.lowercase() }; log("blanks (scan $scan): $names")
         val me = mapOf("first name" to "Maria", "last name" to "Lindgren", "email" to "maria@example.com", "phone" to "312 555 0142", "address" to "48 Harbour Street")
         for (w in me.keys) assertTrue("$w wasn't found: $names", w in names)
@@ -325,6 +325,18 @@ class Upgrades25OnDeviceTest {
     }
     @Test fun aPrintedFormIsFilledOnItsOwnLines() = fills(false)
     @Test fun aScannedFormIsFilledOnItsOwnLines() = fills(true)
+    @Test fun scannedAgain01() = fills(true)
+    @Test fun scannedAgain02() = fills(true)
+    @Test fun scannedAgain03() = fills(true)
+    @Test fun scannedAgain04() = fills(true)
+    @Test fun scannedAgain05() = fills(true)
+    @Test fun scannedAgain06() = fills(true)
+    @Test fun scannedAgain07() = fills(true)
+    @Test fun scannedAgain08() = fills(true)
+    @Test fun scannedAgain09() = fills(true)
+    @Test fun scannedAgain10() = fills(true)
+    @Test fun scannedAgain11() = fills(true)
+    @Test fun scannedAgain12() = fills(true)
     @Test fun anAnswerInAnotherAlphabetIsWrittenToo() {
         val form = flat(false); val b = runBlocking { com.handytools.app.tools.pdf.FormBlanks.read(form) }; val out = File(ctx.cacheDir, "form-ja.pdf")
         assertTrue(com.handytools.app.tools.pdf.FormBlanks.type(ctx, form, out, b, b.map { if (it.label.startsWith("Address", true)) "東京都港区芝公園" else "" }))

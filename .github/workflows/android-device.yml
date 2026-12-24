@@ -113,7 +113,9 @@ jobs:
           adb install -r -g new/$O/debug/app-debug.apk; adb install -r -g new/$O/androidTest/debug/app-debug-androidTest.apk
           adb shell dumpsys package com.tenzy.toolkit | grep -m1 versionCode
           if [ "${{ matrix.code }}" -ge 280 ]; then
-            wait_for some_set; wait_for untold; echo "after it (as many as before):"; old | tee after.log; diff before.log after.log
+            for i in $(seq 1 60); do echo "$(date +%T.%N | cut -c1-12) alarms: $(old | tr -s ' ' | tr '\n' ';')"; sleep 1; done
+            # The old version's alarms can still be listed for a moment after the update, before Android clears them and Tenzy sets them anew: what counts is what stays.
+            wait_for some_set; wait_for untold; for k in 1 2 3; do echo "after it (as many as before):"; old | tee after.log; diff before.log after.log; sleep 10; done
           else sleep 20; none_left; untold; fi
           adb logcat -c
           adb shell am instrument -w -e from ${{ matrix.code }} -e class com.handytools.app.UpgradeOnDeviceTest com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner | tee up.log
