@@ -1,0 +1,20 @@
+name: iOS model probe
+# Asks the Mac mini whether Apple's own language model is ready there, and why not. Reads only; its one file goes in the job's own temporary folder.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/probe/**']
+permissions: { contents: read }
+jobs:
+  look:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, sparse-checkout: .github }
+      - run: |
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          echo "MODEL| $(sysctl -n machdep.cpu.brand_string), $(df -h . | tail -1 | awk '{print $4}') free"
+          T="$RUNNER_TEMP/model-probe"; mkdir -p "$T"
+          xcrun swiftc -parse-as-library -module-cache-path "$T/cache" -o "$T/look" .github/probe/model.swift
+          "$T/look"; rm -rf "$T"
