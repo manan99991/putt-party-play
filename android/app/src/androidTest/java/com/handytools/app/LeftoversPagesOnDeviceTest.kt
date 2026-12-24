@@ -50,7 +50,7 @@ class LeftoversPagesOnDeviceTest {
     private fun open(route: String, f: File, wait: String) { fresh(route); h.offer = listOf(f); h.open(route); h.tap("Choose a PDF"); assertTrue(h.until(30, wait)) }
     @Test fun leavingARedactionAsksFirst() {
         open("pdfredact", pdf("letter.pdf", 1), "Find personal details"); h.tap("Find personal details"); Thread.sleep(6000); h.find("Redact & preview"); h.ui.pressBack(); assertTrue("it asks", h.until(8, "Leave without saving?")); h.shot("redact-asks")
-        h.tap("Stay||Keep working||Cancel||No"); assertTrue("and the boxes are still there", h.find("Clear this page") != null)
+        h.tap("Keep editing"); assertTrue("and the boxes are still there", h.find("Clear this page") != null)
     }
     @Test fun leavingANewPageOrderAsksFirst() { open("pdfpages", pdf("three.pdf", 3), "3 pages"); h.tap("Reverse the order"); h.ui.pressBack(); assertTrue("it asks", h.until(8, "Leave without saving?")); h.shot("pages-asks") }
     @Test fun aFinishedPdfSaysSavedAndStartAgainStartsAgain() {
