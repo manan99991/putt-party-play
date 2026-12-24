@@ -23,17 +23,40 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
             if (s.startsWith(">")) { finish = Finish(if (s == ">email") "mail" else s.drop(1), left.firstOrNull { it.first == "who" && '@' in it.second }?.second.orEmpty().takeIf { s == ">email" }.orEmpty()); continue }
             val block = Block.entries.firstOrNull { it.id == s } ?: return null; val line = say[s] ?: return null
             // The first value of each sort goes to the first step that takes one.
-            val v = HashMap<String, String>(); for (m in SLOT.findAll(line)) { val k = m.groupValues[1]; if (k in v) continue; val i = left.indexOfFirst { it.first == k }; if (i >= 0) v[k] = left.removeAt(i).second.trim('"', '“', '”', '「', '」', '«', '»') }
-            val made = (Describe.read(told(s, v), answered = true) as? Describe.Said.Plan)?.chain?.steps?.firstOrNull { it.block == block } ?: Step(block, defaults(block))
+            val v = HashMap<String, String>(); for (m in SLOT.findAll(line)) { val k = m.groupValues[1]; if (k in v) continue; val i = if (k == "lang") into(words, left) else left.indexOfFirst { it.first == k }; if (i >= 0) v[k] = left.removeAt(i).second.trim('"', '“', '”', '「', '」', '«', '»') }
             for (f in fetch(kind, block.takes)) { out += Step(f, defaults(f)); kind = f.gives }
             if (kind != null && !kind.feeds(block.takes)) return null
-            if (v.isNotEmpty()) given += out.size to made.settings
+            given += out.size to settings(block, v, words)
             out += Step(block, defaults(block)); kind = block.gives
         }
         if (out.isEmpty()) return null
         // Ways of doing it (which voice, which drawing, how polite) come from the words as before; values the reader pointed at go on top.
         val filled = PlanFill.settings(PlanSpeed.plain(PlanNumbers.digits(words)), Chain(java.util.UUID.randomUUID().toString(), "", out, finish)); if (filled.steps.size != out.size) return null
         val c = filled.copy(steps = filled.steps.mapIndexed { i, s -> given.firstOrNull { it.first == i }?.let { s.copy(settings = s.settings + it.second) } ?: s }); return if (c.problem() != null) null else c.copy(name = ChainPlanner.named(c))
+    }
+    /** The language it should become, not the one it's in: the one that stands after "to", "into", "in" or before に. */
+    private fun into(words: String, left: List<Pair<String, String>>): Int { val l = left.indices.filter { left[it].first == "lang" }; if (l.size < 2) return l.firstOrNull() ?: -1
+        return l.lastOrNull { i -> val at = words.indexOf(left[i].second); at >= 0 && (Regex("(?i)(?:\\b(?:to|into|in|al|en|ins|auf|para|pra|em)(?: an?| the)?|成|用)\\s*$").containsMatchIn(words.substring(0, at)) || Regex("^\\s*(?:に|में|mein)").containsMatchIn(words.substring(at + left[i].second.length))) } ?: l.last() }
+    /** The values as the steps keep them. Only what was said: the rest stays as it was. */
+    private fun settings(b: Block, v: Map<String, String>, words: String): Map<String, String> {
+        val o = HashMap<String, String>(); val low = words.lowercase()
+        fun number(x: String) = Regex("\\d+(?:[.,]\\d+)?").find(PlanNumbers.digits(x))?.value?.replace(',', '.')?.toDoubleOrNull() ?: PARTS.firstOrNull { it.first.containsMatchIn(x) }?.second ?: ONE.takeIf { it.containsMatchIn(x) }?.let { 1.0 }
+        fun plain(d: Double) = if (d == Math.floor(d)) d.toLong().toString() else d.toString()
+        v["size"]?.let { x -> number(x)?.let { n -> if (n > 0) o["mb"] = plain(if (Regex("(?i)k(?:b|o|ilo)?\\b|केबी|キロ|千字").containsMatchIn(x)) n / 1000 else n) } }
+        v["sec"]?.let { x -> number(x)?.let { n -> val s = n * if (Regex("(?i)min|分|मिनट").containsMatchIn(x)) 60 else 1; if (s >= 1) o["secs"] = s.toLong().toString() } }
+        if (b == Block.VIDEO_TRIM) o["side"] = if (Regex("(?i)\\b(?:last|letzten?|[uú]ltim[oa]s?|derni[eè]re?s?|ultimi|aakhri)\\b|आखिर|最後|最后").containsMatchIn(low)) "last" else "first"
+        v["lang"]?.let { x -> (PlanFill.tongue("to $x") ?: PlanFill.tongues("translate to $x").into)?.let { o["to"] = it } }
+        v["n"]?.let { x -> number(x)?.let { o[if (b == Block.PDF_PAGES) "pages" else "sentences"] = plain(it) } }
+        v["pg"]?.let { x -> val d = PlanNumbers.digits(x); val n = Regex("\\d+").findAll(d).map { it.value }.toList(); if (n.size == 2 && Regex("(?i)\\d\\s*(?:-|–|〜|~|to|through|bis|a|à|al?|até a?|से|se|から|到|至)\\s*(?:la |der )?\\d").containsMatchIn(d)) o["pages"] = n.joinToString("-") else if (n.isNotEmpty()) o["pages"] = n.joinToString(", ") }
+        v["dim"]?.let { x -> val n = Regex("\\d+").findAll(x).map { it.value }.toList(); if (n.size == 2 && !Regex("(?i)mm|inch|毫米").containsMatchIn(x)) o["size"] = n.joinToString("x") }
+        v["f"]?.let { x -> val l = x.lowercase(); o["format"] = if ("png" in l) "PNG" else "JPG" }
+        v["pw"]?.let { o["password"] = it }
+        v["w"]?.let { if (b == Block.MEME) o["top"] = it else if (b == Block.WATERMARK) o["text"] = it }
+        v["plat"]?.let { x -> com.handytools.app.tools.postit.PostIt.platform(x)?.let { o["platform"] = it.id } }
+        v["spd"]?.let { x -> number(x)?.let { n -> if (n > 0) o["speed"] = plain(if (n > 1 && SLOW.containsMatchIn(low) && !FAST.containsMatchIn(low)) 1 / n else n) + "x" } }
+        // The way of doing it, by the words for it in the nine languages.
+        val ways = WAYS[b]; if (ways != null) ways.firstOrNull { it.second.containsMatchIn(low) }?.let { val k = when (b) { Block.VOICE_CHANGE -> "voice"; Block.VIDEO_SPEED -> "speed"; else -> "style" }; if (k !in o) o[k] = it.first }
+        return o
     }
     /** What has to be read or listened to first, so that a step gets what it works with. */
     private fun fetch(have: Kind?, need: Kind): List<Block> = when {
@@ -73,6 +96,16 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
         const val LIMIT = .6; const val LIMIT_RULES_SURE = .9; const val LOW = .3
         private val SLOT = Regex("""\{(\w+)}"""); private val NONE = listOf("none"); private val TEXTLIKE = setOf("text", "link", "photo")
         private val FETCH = setOf("readText", "pdfText", "speechText", "videoAudio", "pageText", "cleanText", "@fileviewer")
+        private val PARTS = listOf(Regex("(?i)(?:one|a) and a half|eineinhalb|anderthalb|1分半") to 1.5, Regex("(?i)\\bhalf|\\bhalb|\\bmedi[oa]\\b|\\bdemi|\\bmezzo|\\bmeio|\\baadha|आधा|半") to .5, Regex("(?i)twice|double|doppel|doble|dobro|doppio|deux fois|do guna|दोगुना|倍速") to 2.0)
+        private val ONE = Regex("(?i)^(?:an?|one|eine?|un[ao]?|uma?|une|ek|एक|一|1)\\b|^[一1]")
+        private val SLOW = Regex("(?i)\\bslow|langsam|zeitlupe|lent[oa]|ralenti|rallent|devagar|lenta|dheem|धीम|スロー|ゆっくり|遅|慢"); private val FAST = Regex("(?i)\\bfast|\\bspeed (?:it |this )?up|\\bquick|schnell|r[aá]pid|acelera|acc[eé]l|vite|veloc|tez|तेज़|तेज|速く|早|加速|快")
+        private val WAYS: Map<Block, List<Pair<String, Regex>>> = mapOf(
+            Block.VIDEO_SPEED to listOf("fast" to FAST, "slow" to SLOW),
+            Block.ART_FILTER to listOf("noir" to Regex("(?i)black and white|\\bb&w|schwarz ?-?wei|blanco y negro|noir et blanc|bianco e nero|preto e branco|ब्लैक एंड व्हाइट|kaa?la safed|kaali safed|白黒|モノクロ|黑白"), "comic" to Regex("(?i)comic|cartoon|manga|anime|dibujos animados|dessin anim|\\bbd\\b|fumett|quadrinho|कार्टून|漫画|アニメ|イラスト|漫畫"),
+                "pop" to Regex("(?i)pop ?art|ポップ"), "watercolor" to Regex("(?i)watercolou?r|aquarell|acuarela|aquarelle|acquerello|aquarela|水彩"), "oil" to Regex("(?i)paint(?:ing)?\\b|gemälde|cuadro|peinture|dipinto|pintura|पेंटिंग|油画|油絵|絵画"), "film" to Regex("(?i)look old|vintage|retro|\\balt aussehen|viejit|vieilli|レトロ|复古"), "sketch" to Regex("(?i)sketch|pencil|drawing|zeichnung|bleistift|dibujo|boceto|dessin|croquis|disegno|schizzo|desenho|esboço|स्केच|鉛筆|スケッチ|素描|铅笔")),
+            Block.VOICE_CHANGE to listOf("robot" to Regex("(?i)robot|roboter|robô|रोबोट|ロボット|机器人"), "chipmunk" to Regex("(?i)chipmunk|squirrel|hörnchen|ardilla|écureuil|scoiattolo|esquilo|गिलहरी|リス|花栗鼠"), "monster" to Regex("(?i)monst"), "alien" to Regex("(?i)alien|außerird|extraterr|宇宙人|外星"), "giant" to Regex("(?i)giant|riese|gigante|géant|巨人"), "helium" to Regex("(?i)helium|higher|höher|aguda|aiguë|高く"), "oldman" to Regex("(?i)old man|alter mann|anciano|vieil homme|vecchio|velho|おじ"), "baby" to Regex("(?i)\\bbaby\\b|bebé|bébé"),
+                "ghost" to Regex("(?i)ghost|geist|fantasma|fantôme|幽霊|鬼"), "radio" to Regex("(?i)\\bradio\\b"), "whisper" to Regex("(?i)whisper|flüster|susurr|chuchot|sussurr"), "deep" to Regex("(?i)deep|tief|grave|profond|gross[ao]|भारी|bhaari|低|低沉")),
+            Block.REWRITE to listOf("formal" to Regex("(?i)polite|formal|professional|höflich|förmlich|professionell|educad|formel|poli\\b|professionnel|gentile|educato|विनम्र|शिष्ट|प्रोफेशनल|丁寧|敬語|ビジネス|礼貌|正式"), "friendly" to Regex("(?i)friendl|nicer|kind|warm|netter|freundlich|amable|simp[aá]tic|gentil|sympa|carin|प्यार|दोस्ताना|pyaar|感じよく|やわらか|やさしく|客气|亲切|温和"), "short" to Regex("(?i)\\bshort|kürzer|más corto|plus court|più corto|mais curto|短|छोटा")))
         // Words that speak against a step that would do the reverse. Such a plan is never started, only offered.
         private const val KEEP = """\b(keep|leave|stay|don'?t|without removing|behalt\w*|lass\w*|bleib\w*|deja|dejar|conserva|garde|gardez|laisse|lascia|tieni|mantieni|deixa|mant[eé]m|fica com|rakho|rehne)\b|रहने|रखो|残|そのまま|保留|留着|不要去|别去"""
         private const val OFF = """\b(remove|take\w*|get rid|off|without|unlock\w*|open\w*|no longer|any ?more|entfern\w*|l[oö]sch\w*|weg|ohne|entsperr\w*|aufheb\w*|kein\w*|sin|quita\w*|elimina\w*|desbloque\w*|enl[eè]ve\w*|retire\w*|supprime\w*|sans|d[eé]verrouill\w*|togli\w*|rimuovi\w*|senza|sblocca\w*|tira\w*|remova|sem|desbloqueia|hata\w*|nikal\w*|unlock)\b|हटा|निकाल|खोल|बिना|外|解除|なし|なく|消|去掉|取消|解锁|删|不要"""
