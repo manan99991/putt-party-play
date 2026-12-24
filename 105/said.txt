@@ -1,0 +1,28 @@
+application/pdf shared: 0
+LOCK [('Watermark every page', False)] {Back} | Lock a PDF | Lease agreement.pdf | {Page 1 as it will look} | Watermark every page | {Watermark every page} | Password to open | {Password to open} [x] | Password | Type it again | Type a password, or switch it off. | {Make a strong one for me} | Make a strong one for me | Anyone opening th
+image/jpeg shared: 0
+1 Looking for receipts…  / Reading photo 1 of 4 
+111 Looking for receipts…  / Reading photo 2 of 4  / About 5:39 left
+117 Looking for receipts…  / Reading photo 2 of 4  / About 5:59 left
+121 Looking for receipts…  / Reading photo 2 of 4  / About 6:15 left
+127 Looking for receipts…  / Reading photo 2 of 4  / About 6:29 left
+132 Looking for receipts…  / Reading photo 2 of 4  / About 6:45 left
+137 Looking for receipts…  / Reading photo 2 of 4  / About 7:00 left
+141 Looking for receipts…  / Reading photo 2 of 4  / About 7:15 left
+147 Looking for receipts…  / Reading photo 2 of 4  / About 7:30 left
+151 Looking for receipts…  / Reading photo 2 of 4  / About 7:43 left
+156 Looking for receipts…  / Reading photo 2 of 4  / About 7:58 left
+161 Looking for receipts…  / Reading photo 2 of 4  / About 8:14 left
+166 Looking for receipts…  / Reading photo 2 of 4  / About 8:27 left
+171 Looking for receipts…  / Reading photo 2 of 4  / About 8:41 left
+176 Looking for receipts…  / Reading photo 2 of 4  / About 8:57 left
+181 Looking for receipts…  / Reading photo 2 of 4  / About 9:13 left
+186 Looking for receipts…  / Reading photo 2 of 4  / About 9:27 left
+191 Looking for receipts…  / Reading photo 2 of 4  / About 9:42 left
+196 Looking for receipts…  / Reading photo 2 of 4  / About 9:55 left
+200 Read 4 receipts  / Reading photo 3 of 4  / About 3:24 left
+204 Read 4 receipts  / Reading photo 3 of 4  / About 3:28 left
+208 Read 4 receipts  / Reading photo 4 of 4  / About 1:11 left
+{Back} | 4 receipts | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | {File 3} | {In use. Tap to leave it out.} | {File 4} | {In use. Tap to leave it out.} | Read 4 receipts | Check them, then add to your expense sheet or send as Excel | GREENFIELD HARDWARE | 28 Nov 2026 · Tax 13.41 | 186.38 | {Leave this one out} | Bäckerei Löwenherz GmbH | 3 Dec 2026 · Tax 1.48 | 16.55 | {Leave this one out} | ANNAPURNA SWEETS & SAVOURIES | 5 Dec 2026 · Tax 50.76 | 1065.76 | {Leave this one out} | THE REALLY VERY LONG NAMED INTERNATIONAL | 19 Dec 2026 | 118.45 | {Leave this one out} | Tap anything that isn't right and change it. | {Add 4 to my expense sheet} | Add 4 to my expense sheet | {Send 4 as Excel} | Send 4 as Excel
+
+[281 s]
