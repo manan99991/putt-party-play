@@ -127,7 +127,7 @@ enum MusicTrack {
 
     /// How loud each moment is (`energy`) and how sharply it starts (`onset` — drums, plucks, claps), ~86 a second.
     static func envelope(_ url: URL) -> (energy: [Float], onset: [Float])? {
-        guard let file = try? AVAudioFile(forReading: url) else { return nil }
+        guard let file = SoundFile.open(url) else { return nil }
         let fmt = file.processingFormat
         let hop = max(64, Int(fmt.sampleRate / hopRate))
         guard let buf = AVAudioPCMBuffer(pcmFormat: fmt, frameCapacity: AVAudioFrameCount(hop * 256)) else { return nil }
@@ -242,7 +242,7 @@ enum MusicTrack {
     /// The soundtrack: the song from `start` for `length` seconds (round again from the top if it's shorter), a
     /// quick fade in and a soft fade out, as AAC.
     static func soundtrack(_ pick: Pick, length: Double) -> URL? {
-        guard length > 0, let src = try? AVAudioFile(forReading: pick.file) else { return nil }
+        guard length > 0, let src = SoundFile.open(pick.file) else { return nil }
         let fmt = src.processingFormat
         let rate = fmt.sampleRate
         let out = VideoEngine.tempURL("m4a")
