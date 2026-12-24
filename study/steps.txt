@@ -1,0 +1,62 @@
+readText|IMAGE|Reads the words in a photo.
+pullReceipt|TEXT|Finds store, date, items and total.
+summarize|TEXT|Boils long text down to the key sentences.
+shrinkImage|IMAGE|Makes a photo fit under a size you pick.
+stripLocation|IMAGE|Removes where and when a photo was taken.
+convertImage|IMAGE|Saves the photo as JPG or PNG.
+businessCard|TEXT|Turns card text into a contact file.
+calendarEvent|TEXT|Turns event text into a calendar file.
+actionItems|TEXT|Pulls out the things someone has to do.
+hideSensitive|IMAGE|Covers faces and everything written, as Hide faces and location does. Or only the faces, or faces and numbers.
+cleanText|TEXT|Removes extra spaces, blank gaps and repeated lines.
+pullDetails|TEXT|Lists every web link, email address and phone number.
+makeTable|TEXT|Turns rows of text into a spreadsheet (CSV) file.
+scamCheck|TEXT|Says if a message looks like a scam, and why.
+cleanLinks|TEXT|Strips the tracking off web links.
+makeQr|TEXT|Turns text or a link into a QR code.
+photoPdf|IMAGE|Turns the photo into a PDF.
+watermark|IMAGE|Writes your words and today's date across it, so a copy can't be misused.
+resizePhoto|IMAGE|Fits an exact size in pixels, for ID photos and upload forms.
+expenseRow|TEXT|Date, store and total as one row.
+addToList|TEXT|Adds the rows to the same sheet every time, one sheet a month.
+chatLink|TEXT|Opens a WhatsApp chat with a number without saving it as a contact.
+contactQr|TEXT|A code another phone scans to save the contact. Only what you typed is included.
+priceCompare|TEXT|Ranks priced, sized items by what they really cost per unit.
+describe|IMAGE|Says what the photo shows.
+enhance|IMAGE|Balances a flat or dull photo.
+passportPhoto|IMAGE|Crops to an official ID size on a white background.
+identify|IMAGE|Names the object or reads the barcode.
+cutout|IMAGE|Lifts the main subject off its background.
+returnBy|TEXT|Puts the last day to return it in your calendar, counted from the receipt's date.
+wifiQr|TEXT|Finds the network name and password and makes a code guests scan to join. No typing.
+videoShrink|VIDEO|Makes a video fit under a size you pick, and leaves its location behind.
+videoStill|VIDEO|Picks the sharpest, best-lit frame from the video.
+videoMute|VIDEO|The same video with no sound.
+videoAudio|VIDEO|Just the sound, as an audio file.
+stamp|IMAGE|Puts your saved signature, your name and today's date where you placed them.
+videoTrim|VIDEO|Keeps the first or last part, for stories and status posts with a time limit.
+videoGif|VIDEO|Turns the first few seconds into a GIF that plays anywhere.
+videoRotate|VIDEO|Turns a sideways or upside-down video the right way up.
+videoVertical|VIDEO|Crops the middle to the tall shape phones and stories use.
+videoCaptions|VIDEO|Listens to the video and writes what is said along the bottom.
+speechText|AUDIO|Turns a voice memo or any recording into text. The recording stays on this phone.
+readAloud|TEXT|Reads the text into an audio file you can listen to later.
+translate|TEXT|Puts the text into the language you pick. Works out the original language itself.
+rewrite|TEXT|Rewrites the text clearer, shorter, friendlier or more formal.
+readCode|IMAGE|Reads what a QR code or barcode says, without opening it.
+pageText|TEXT|Opens the link and keeps only the words: no menus, ads or pop-ups.
+textPdf|TEXT|Lays the text out as a clean PDF.
+pdfShrink|PDF|Makes a PDF smaller, so it fits in an email or an upload form.
+pdfLock|PDF|Asks for a password before the PDF opens.
+pdfPages|PDF|Keeps only the pages you list. Leave it empty to keep them all.
+pdfText|PDF|Pulls the words out of a PDF.
+sticker|IMAGE|Cuts out the person, pet or object and gives it a white edge, ready for WhatsApp or Messages.
+emojiFaces|IMAGE|Puts an emoji over every face. Handy for posting a photo without showing who is in it.
+meme|IMAGE|Big white words across the top and bottom of the photo.
+emojiMosaic|IMAGE|Rebuilds the photo out of hundreds of emojis. Zoom in to see them.
+videoSpeed|VIDEO|Slow motion, or faster by as much as you say. Comes out without sound.
+videoLoop|VIDEO|The first couple of seconds played forwards and back, as a GIF that loops for ever.
+artFilter|IMAGE|Redraws the photo as a pencil sketch, a comic, black and white or pop art.
+voiceChange|AUDIO|Plays the recording as a chipmunk, a deep voice or a giant.
+videoCelebrate|VIDEO|Snow, fireworks, diyas, lanterns — any of 50 celebrations, or one you type — with the greeting placed clear of faces.
+postTo|VIDEO|The right shape, length and size for TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X or WhatsApp Status, then it opens the app.

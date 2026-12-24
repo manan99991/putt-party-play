@@ -1,0 +1,21 @@
+@pdfsign|sign a PDF with your own signature
+@pdfconvert|PDF pages into photos, or a PDF into text
+@pdfpages|reorder, turn, join or take out PDF pages
+@docs|scan paper, split a PDF
+@audioedit|trim a recording, cut the silences
+@audiomix|join recordings or songs, slow them down or speed them up
+@audioclean|make a recording louder or clearer
+@audioconvert|change a recording's file type (mp3, wav, m4a)
+@ringtone|make a ringtone
+@gifmaker|several photos into a GIF
+@zipmaker|put files in a zip
+@video|cut the start or the middle out of a video and other video edits
+@media|photo studio: rotate, crop, darker, swap a background
+@scrubber|find and hide what is private in a photo
+@scancsv|a photo of a table into a spreadsheet
+@receipts|keep receipts and add them up
+@textstudio|fix grammar, write a reply, write a text
+email|send the result by email
+message|send the result as a text message
+whatsapp|send the result on WhatsApp
+none|nothing here can do it
