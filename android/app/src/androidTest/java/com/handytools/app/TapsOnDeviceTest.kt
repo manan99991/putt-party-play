@@ -69,12 +69,12 @@ class TapsOnDeviceTest {
     @Test fun stopInMakeItTall() {
         fresh("videofx"); h.offer = listOf(asset("located.mp4")); h.open("videofx"); h.tap("Choose a video or photo"); Thread.sleep(5000); h.tap("Golden hour"); h.tap("Save the video"); assertTrue("the effect is on", h.until(300, "Make it tall")); h.tap("Make it tall for TikTok, Reels, Shorts")
         quick("Stop"); Thread.sleep(1500); h.shot("tall-stopped"); assertEquals(null, h.ui.findObject(By.text("Stop"))); Thread.sleep(20_000); assertTrue("nothing comes after all", h.find("Tall 9:16") == null); assertTrue("the video with its effect is still there", h.find("Share") != null); assertFalse(h.says("Couldn't make it tall"))
-        h.tap("Make it tall for TikTok, Reels, Shorts"); assertTrue("and it can be made after all", h.until(300, "Tall 9:16")); h.shot("tall-done")
+        h.tap("Make it tall for TikTok, Reels, Shorts"); val end = System.currentTimeMillis() + 300_000; while (System.currentTimeMillis() < end && h.find("Tall 9:16") == null) Thread.sleep(1000); assertTrue("and it can be made after all", h.find("Tall 9:16") != null); h.shot("tall-done")
     }
     @Test fun stopInTheReadyToPostCard() {
         val C = com.handytools.app.tools.builder.ChainStore; val was = C.load(h.ctx); try {
             C.save(h.ctx, listOf(com.handytools.app.tools.builder.Chain("taps-post", "Post my clip", listOf(com.handytools.app.tools.builder.Step(com.handytools.app.tools.builder.Block.POST_TO, mapOf("platform" to "tiktok"))))))
-            h.offer = listOf(asset("located.mp4")); h.open("builder"); assertTrue("the saved tool is there", h.find("Post my clip") != null); h.tap("Run"); h.tap("Choose videos"); quick("Stop", 60); Thread.sleep(1000); h.shot("ready-stopped")
+            h.offer = listOf(asset("located.mp4")); h.open("builder"); h.tap("My tools"); assertTrue("the saved tool is there", h.find("Post my clip") != null); h.tap("Run"); h.tap("Choose videos"); quick("Stop", 60); Thread.sleep(1000); h.shot("ready-stopped")
             assertTrue("Try again", h.find("Try again") != null); Thread.sleep(15_000); assertFalse("nothing comes after all", h.says("Get TikTok") || h.says("Open TikTok")); h.tap("Try again"); assertTrue("and then it is made", h.until(300, "Get TikTok||Open TikTok")); h.shot("ready-done")
         } finally { C.save(h.ctx, was) }
     }
@@ -89,14 +89,14 @@ class TapsOnDeviceTest {
     @Test fun recordingsAskFirst() {
         asks("voice", "Save note") { open("voice", "Import", m4a()); assertTrue(h.until(40, "Save note")) }
         asks("audiomix", "Join into one||2 clips||tone") { open("audiomix", "Pick files", m4a(), sound()); Thread.sleep(4000); assertTrue(h.find("Join into one") != null) }
-        asks("audioedit", "Make the clip") { open("audioedit", "Pick a file", asset("long.mp4")); assertTrue(h.until(90, "Cut this part out")); h.tap("Cut this part out"); Thread.sleep(800) }
+        asks("audioedit", "Make the clip") { open("audioedit", "Pick a file", m4a()); assertTrue(h.until(90, "Cut this part out")); h.tap("Cut this part out"); Thread.sleep(800) }
         asks("audiotags", "My own song") { open("audiotags", "Pick a file||Pick files", m4a()); assertTrue(h.until(120, "Artist")); Thread.sleep(3000); typeIn(0, "My own song") }
         asks("meetingnotes", "Follow-up email") { h.open("meetingnotes"); Thread.sleep(1500); val said = "The cabinets arrived on Tuesday but two doors are scratched. Sam will call the supplier by Friday. We agreed to push the countertop to next week."; val d = com.handytools.app.tools.audio.MeetingDigest.builtIn(said); val (a, b) = com.handytools.app.tools.audio.MeetingDigest.email(d, com.handytools.app.tools.audio.MeetingDigest.people(d), "our meeting")
             inst.runOnMainSync { com.handytools.app.tools.audio.AudioJobs.state("meetingnotes").result = com.handytools.app.tools.audio.AudioJobs.Result(emptyList(), "text/plain", d.headline, extra = com.handytools.app.tools.audio.MeetingOut("Team call", said, d, a, b)) }; assertTrue(h.until(20, "Summary||To-dos")) }
         done()
     }
     @Test fun picturesAndVideosAskFirst() {
-        asks("procam", "Love it") { fresh("procam"); h.open("procam"); Thread.sleep(5000); h.tap("Photo"); Thread.sleep(3000); h.shot("cam"); h.tap("Take photo||Take the photo||Take the shot||Shoot||Take"); assertTrue("a photo was taken", h.until(40, "Love it")) }
+        asks("procam", "Love it") { fresh("procam"); h.open("procam"); Thread.sleep(5000); h.tap("Photo"); Thread.sleep(3000); h.shot("cam"); h.tap("Take the best||Take the clearest||Freeze the action"); assertTrue("a photo was taken", h.until(40, "Love it")) }
         asks("measure", "Now tap||Tap its other end") { h.offer = listOf(asset("letter.jpg")); h.open("measure"); h.tap("From a photo"); h.tap("Pick a photo"); Thread.sleep(3000); assertTrue(h.find("Tap one end of the card") != null); val y = h.find("Tap one end of the card")!!.visibleBounds.bottom; h.ui.click(h.ui.displayWidth / 2, y + 300); Thread.sleep(900) }
         asks("videofx", "Save the video") { open("videofx", "Choose a video or photo", asset("located.mp4")); Thread.sleep(5000); h.tap("Golden hour"); Thread.sleep(1500) }
         done()
@@ -110,7 +110,7 @@ class TapsOnDeviceTest {
             asks("claimpack", "It leaks at the seam") { fresh("receipts"); h.open("receipts"); val shop = com.handytools.app.tools.receipts.ReceiptStore.load(h.ctx).single().merchant; h.tap(shop); Thread.sleep(1500); assertTrue("the note", h.find("What's wrong") != null); typeIn(0, "It leaks at the seam") }
         } finally { if (was != null) f.writeBytes(was) else f.delete() }
         asks("shared receipts", "Check them, then add") { val u = arrayListOf(asset("receipt1.jpg"), asset("receipt1.jpg", "receipt2.jpg").also { x -> val b = BitmapFactory.decodeFile(x.path).copy(Bitmap.Config.ARGB_8888, true); Canvas(b).drawRect(0f, 0f, 40f, 40f, Paint().apply { color = Color.BLUE }); x.outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 90, it) } }).mapTo(ArrayList()) { FileProvider.getUriForFile(h.ctx, h.ctx.packageName + ".fileprovider", it) }
-            h.ctx.startActivity(Intent(Intent.ACTION_SEND_MULTIPLE).setClass(h.ctx, MainActivity::class.java).setType("image/jpeg").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK).putParcelableArrayListExtra(Intent.EXTRA_STREAM, u)); assertTrue(h.until(120, "Read 1 receipt||Read 2 receipts")); Thread.sleep(3000) }
+            h.ctx.startActivity(Intent(Intent.ACTION_SEND_MULTIPLE).setClass(h.ctx, MainActivity::class.java).setType("image/jpeg").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK).putParcelableArrayListExtra(Intent.EXTRA_STREAM, u)); assertTrue(h.until(120, "Read 1 receipt||Read 2 receipts")); val end = System.currentTimeMillis() + 150_000; while (System.currentTimeMillis() < end && h.says("Reading photo")) Thread.sleep(500); Thread.sleep(3000) }
         done()
     }
     @Test fun theVaultAsksFirst() {

@@ -57,6 +57,7 @@ class HollowOnDeviceTest {
         for ((f, s) in whole) { val t = System.currentTimeMillis(); val g = gaps(f, s); log("whole ${f.name} ${if (s) "sound" else "film"}: $g in ${System.currentTimeMillis() - t} ms"); assertEquals("${f.name} is whole", emptyList<Pair<Long, Long>>(), g) }
         val a = gaps(hurt(tone(), "hurt.m4a"), true); log("hurt recording: $a"); assertEquals(1, a.size); assertTrue("$a", a[0].first in 500..1_600 && a[0].second in 4_300..5_600)
         val v = gaps(hurt(asset("located.mp4"), "holes.mp4"), false); log("hurt film: $v"); assertTrue("$v", v.isNotEmpty() && v.first().first < 2_500 && v.last().second > 3_500)
+        val s = gaps(File(h.room, "holes.mp4"), true); log("its sound: $s"); assertTrue("$s", s.isNotEmpty() && s.first().first < 500 && s.last().second in 4_000..5_600)
         assertEquals("the part before it is whole", emptyList<Pair<Long, Long>>(), gaps(File(h.room, "hurt.m4a"), true, 0, a[0].first - 50))
         val m = gaps(mp3(true), true); log("hurt mp3: $m"); assertEquals(1, m.size); assertTrue("$m", m[0].first in 1_800..2_400 && m[0].second in 3_300..3_900)
         val cut = File(h.room, "cut.mp4").also { o -> val b = asset("long.mp4").readBytes(); o.writeBytes(b.copyOf(b.size / 2)) }; log("cut short: ${gaps(cut, false)}")
@@ -67,7 +68,7 @@ class HollowOnDeviceTest {
         val good = tone(); val bad = hurt(good, "hurt.m4a"); val out = ArrayList<String>()
         fun page(route: String, go: () -> Unit) { for ((f, hole) in listOf(bad to true, good to false)) try {
             inst.runOnMainSync { com.handytools.app.tools.audio.AudioJobs.state(route).clear() }; open(route, "Pick a file||Pick files", f); Thread.sleep(3000); go()
-            val done = h.until(120, "Save||Couldn't||Choose a different"); val said = h.find("Part of this file was damaged") != null; h.shot("hollow-$route-$hole"); if (!done) out += "$route: never done"; if (said != hole) out += "$route: ${if (hole) "says nothing" else "calls a whole file damaged"}" } catch (e: Throwable) { h.shot("hollow-broke-$route"); out += "$route: ${e.message}" } }
+            val done = h.until(120, "Save||Add to my ringtones||Couldn't||Choose a different"); val said = h.find("Part of this file was damaged") != null; h.shot("hollow-$route-$hole"); if (!done) out += "$route: never done"; if (said != hole) out += "$route: ${if (hole) "says nothing" else "calls a whole file damaged"}" } catch (e: Throwable) { h.shot("hollow-broke-$route"); out += "$route: ${e.message}" } }
         page("audioconvert") { h.tap("WAV"); h.tap("Convert") }
         page("audiocompress") { h.tap("Compress") }
         page("audioclean") { Thread.sleep(5000); h.tap("Clean it up") }
@@ -80,7 +81,7 @@ class HollowOnDeviceTest {
         val good = asset("located.mp4"); val bad = hurt(good, "holes.mp4"); val out = ArrayList<String>()
         fun page(name: String, ready: String, words: String = say, go: () -> Unit) { for ((f, hole) in listOf(bad to true, good to false)) try {
             fresh(name.substringBefore(" ")); com.handytools.app.tools.Trouble.over(); inst.runOnMainSync { com.handytools.app.tools.PickLine.clear() }; h.offer = listOf(f); go()
-            if (!h.until(240, ready)) out += "$name: never ready"; val said = h.find(words) != null; h.shot("hollow-${name.filter { it.isLetter() }}-$hole"); if (said != hole) out += "$name: ${if (hole) "says nothing" else "calls a whole film damaged"}" } catch (e: Throwable) { h.shot("hollow-broke-${name.filter { it.isLetter() }}"); out += "$name: ${e.message}" } }
+            val end = System.currentTimeMillis() + 240_000; while (System.currentTimeMillis() < end && !h.says(ready) && h.find(ready) == null) Thread.sleep(500); if (h.find(ready) == null) out += "$name: never ready"; val said = h.find(words) != null; h.shot("hollow-${name.filter { it.isLetter() }}-$hole"); if (said != hole) out += "$name: ${if (hole) "says nothing" else "calls a whole film damaged"}" } catch (e: Throwable) { h.shot("hollow-broke-${name.filter { it.isLetter() }}"); out += "$name: ${e.message}" } }
         page("gifmaker", "GIF ready") { h.open("gifmaker"); h.tap("Choose a video") }
         page("video gif", "Share") { h.open("video"); h.tap("Choose a video"); Thread.sleep(4000); h.tap("GIF"); h.tap("Make a GIF") }
         page("video sound", "Share") { h.open("video"); h.tap("Choose a video"); Thread.sleep(4000); h.tap("Audio only"); h.tap("Save the audio") }

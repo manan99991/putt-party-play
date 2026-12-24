@@ -77,7 +77,7 @@ class HealthOnDeviceTest {
             open(route)
             assertTrue("$route opens its page", see(said, 15_000) || named(said))
         }
-        open("daydiary-month"); assertTrue("looking back is behind the diary's lock", see("My Day is locked")); assertFalse("the monthly review isn't Home", see("What do you need?", 4_000))
+        open("daydiary-month"); assertTrue("looking back is behind the diary's lock", see("Your diary is locked")); assertFalse("the monthly review isn't Home", see("What do you need?", 4_000))
         // Home: the second card, and each found by typing, with nothing saying it isn't here.
         open(); assertTrue(see("What do you need?")); assertTrue("the medicines card", see("Medicines", 5_000))
         for ((q, said) in listOf("medicine" to "Medicine reminders", "mood diary" to "Mood diary", "sleep sounds" to "Sleep sounds")) {

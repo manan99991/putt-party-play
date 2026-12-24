@@ -132,7 +132,7 @@ fun LensContent() {
         if (savingAudio) return
         savingAudio = true
         scope.launch {
-            val f = com.handytools.app.tools.LongSpeech.make(ctx, text.text, name = "Tenzy-read")
+            val f = com.handytools.app.tools.LongSpeech.make(ctx, text.text)
             savingAudio = false
             if (f != null) com.handytools.app.tools.LookFirst.show(f, if (f.extension == "wav") "audio/x-wav" else "audio/mp4") else error = "Couldn't save the audio on this phone."
         }

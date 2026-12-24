@@ -52,10 +52,11 @@ object Hollow {
             x.selectTrack(t); if (from > 0) x.seekTo(from * 1000, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
             val room = java.nio.ByteBuffer.allocate(8_000_000); val out = ArrayList<Pair<Long, Long>>(); var since = -1L; var last = -1L; var ended = false
             while (true) {
-                val at = x.sampleTime; if (at < 0) { ended = true; break }; val ms = at / 1000; if (ms > to) break
+                if (x.sampleTrackIndex < 0) { ended = true; break }; val ms = maxOf(0L, x.sampleTime / 1000)      // the first pieces of a recording may stand just before its start
+                 if (ms > to) break
                 // Bigger than any piece should be: there's something in it.
                 val n = try { x.readSampleData(room, 0) } catch (_: IllegalArgumentException) { 64 }
-                val hole = n < 0 || n >= 4 && nothing(room, n, kind == "video/")
+                val hole = n <= 0 || n >= 4 && nothing(room, n, kind == "video/")      // a film's empty piece comes as one of no length
                 if (hole) { if (since < 0) since = ms }
                 // After a hole a film's pictures lean on ones that never came, up to the next whole one.
                 else if (since >= 0 && (kind == "audio/" || x.sampleFlags and MediaExtractor.SAMPLE_FLAG_SYNC != 0)) { out += since to ms; since = -1 }

@@ -71,8 +71,8 @@ class WholeOnDeviceTest {
     }
     @Test fun aVoiceIsChangedToItsEnd() = runBlocking<Unit> {
         val src = long(12.5); val out = File(h.room, "robot.m4a"); val t = System.currentTimeMillis(); com.handytools.app.tools.audio.VoiceRender.render(h.ctx, Uri.fromFile(src), "robot", out, { false }) { }; log("12.5 minutes in a robot's voice: ${seconds(out)} s, made in ${(System.currentTimeMillis() - t) / 1000} s")
-        assertEquals(750.0, seconds(out), 3.0); fun loud(from: Double) = com.handytools.app.tools.audio.AudioCore.monoAt(h.ctx, com.handytools.app.tools.audio.AudioCore.Piece(Uri.fromFile(out), from, from + 5), 8000, 5.0)!!.let { x -> kotlin.math.sqrt(x.sumOf { (it * it).toDouble() } / x.size) }
-        val quiet = loud(600.0); val end = loud(743.0); log("loudness at 10 minutes $quiet, at the end $end"); assertTrue("its own end is there", end > quiet * 2)
+        assertEquals(750.0, seconds(out), 3.0); fun loud(from: Double) = com.handytools.app.tools.audio.AudioCore.monoAt(h.ctx, com.handytools.app.tools.audio.AudioCore.Piece(Uri.fromFile(out), from, from + 3), 8000, 3.0)!!.let { x -> kotlin.math.sqrt(x.sumOf { (it * it).toDouble() } / x.size) }
+        val quiet = loud(736.0); val end = loud(743.0); log("loudness just before the loud part $quiet, at the end $end"); assertTrue("its own end is there", end > quiet * 2)
         val r = com.handytools.app.tools.builder.ChainRunner.run(com.handytools.app.tools.builder.Chain("v", "v", listOf(com.handytools.app.tools.builder.Step(com.handytools.app.tools.builder.Block.VOICE_CHANGE))), com.handytools.app.tools.builder.Payload.Doc(src.readBytes(), "wav"))
         val doc = (r as com.handytools.app.tools.builder.Outcome.Done).value as com.handytools.app.tools.builder.Payload.Doc; val f = File(h.room, "step.${doc.ext}").also { it.writeBytes(doc.bytes) }; log("the step: ${seconds(f)} s of ${doc.ext}"); assertEquals(750.0, seconds(f), 3.0)
     }
@@ -90,9 +90,12 @@ class WholeOnDeviceTest {
     }
     @Test fun wordsThatStopEarlyAreSaidToBeAPart() = runBlocking<Unit> {
         val T = com.handytools.app.tools.power.FileTranscriber; val main = android.os.Handler(android.os.Looper.getMainLooper()); fun words(s: String) = android.os.Bundle().apply { putStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION, arrayListOf(s)) }
+        // Older phones' own interface doesn't know these two yet; the reader has them all the same.
+        fun part(e: android.speech.RecognitionListener, s: String) { e.javaClass.getMethod("onSegmentResults", android.os.Bundle::class.java).invoke(e, words(s)) }
+        fun end(e: android.speech.RecognitionListener) { e.javaClass.getMethod("onEndOfSegmentedSession").invoke(e) }
         val was = T.QUIET
-        try { T.QUIET = 4_000; T.stand = { ears, _ -> main.post { ears.onSegmentResults(words("only the beginning")) } }; val a = T.transcribe(h.ctx, m4a(), 3_600_000); val said = T.stoppedEarly(); log("$a / $said"); assertEquals("only the beginning", a); assertTrue(said.orEmpty().contains("only the first part"))
-            T.stand = { ears, _ -> main.post { ears.onSegmentResults(words("the whole")); ears.onSegmentResults(words("of it")); ears.onEndOfSegmentedSession() } }; assertEquals("the whole of it", T.transcribe(h.ctx, m4a(), 2_000)); assertEquals(null, T.stoppedEarly())
+        try { T.QUIET = 4_000; T.stand = { ears, _ -> main.post { part(ears, "only the beginning") } }; val a = T.transcribe(h.ctx, m4a(), 3_600_000); val said = T.stoppedEarly(); log("$a / $said"); assertEquals("only the beginning", a); assertTrue(said.orEmpty().contains("only the first part"))
+            T.stand = { ears, _ -> main.post { part(ears, "the whole"); part(ears, "of it"); end(ears) } }; assertEquals("the whole of it", T.transcribe(h.ctx, m4a(), 2_000)); assertEquals(null, T.stoppedEarly())
         } finally { T.stand = null; T.QUIET = was }
     }
 }

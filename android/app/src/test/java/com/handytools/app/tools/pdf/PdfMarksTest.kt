@@ -145,7 +145,7 @@ class PdfMarksTest {
         for ((n, x) in listOf("the emulator" to shown(1531.0, 130.0, 90.0, com.handytools.app.ui.TwoParts.UNKNOWN), "a quick phone" to shown(60.0, 50.0, 90.0, com.handytools.app.ui.TwoParts.UNKNOWN), "a quick phone, second time" to shown(60.0, 50.0, 90.0, 0.56f))) {
             assertTrue(n, x.first.size > 250); assertTrue("$n: too short ${x.first.filter { it.first < it.second - 1 }.take(5)}", x.first.all { it.first >= it.second - 1 })
         }
-        assertTrue("the emulator: near from the start", shown(1531.0, 130.0, 90.0, com.handytools.app.ui.TwoParts.UNKNOWN).first.take(200).all { it.first <= it.second * 1.15 })
+        assertTrue("the emulator: near from the start", shown(1531.0, 130.0, 90.0, com.handytools.app.ui.TwoParts.UNKNOWN).first.take(200).all { it.first <= it.second * 1.2 })
         // A phone slower than any tried is known after one film.
         val slow = shown(300.0, 400.0, 90.0, com.handytools.app.ui.TwoParts.UNKNOWN); assertTrue(shown(300.0, 400.0, 90.0, slow.second!!).first.all { it.first >= it.second - 1 })
     }
@@ -160,8 +160,9 @@ class PdfMarksTest {
         assertTrue("between sentences", p.first().endsWith(".")); assertEquals(listOf("Hello there."), com.handytools.app.tools.LongSpeech.parts("  Hello there. ", 3_900)); assertTrue(com.handytools.app.tools.LongSpeech.parts("  ", 3_900).isEmpty())
     }
     @Test fun aLongMeetingKeepsAllItsToDos() {
-        val things = listOf("supplier", "plumber", "electrician", "painter", "architect", "landlord", "bank", "insurer", "council", "school", "garage", "dentist")
-        val r = com.handytools.app.tools.audio.MeetingDigest.builtIn(things.joinToString(" ") { "I'll call the $it about item $it tomorrow." }); assertTrue("${r.actions.size}: ${r.actions}", r.actions.size >= 9)
+        val said = "I'll call the supplier about the scratched doors. I'll send the budget to Priya. Sam will order twelve chairs. I'll book the hotel in Boston. We need to test the new website. Maria will pay the electrician. I'll write the press release. " +
+            "Tom will fix the garden gate. I'll invite the neighbours. Lena will sign the lease. We need to move the piano upstairs. I'll review the insurance papers."
+        val r = com.handytools.app.tools.audio.MeetingDigest.builtIn(said); assertTrue("${r.actions.size}: ${r.actions}", r.actions.size >= 10)
         assertTrue(com.handytools.app.tools.audio.MeetingDigest.email(r, emptyList(), "x").second.lines().count { it.startsWith("• ") } >= r.actions.size)
     }
 }

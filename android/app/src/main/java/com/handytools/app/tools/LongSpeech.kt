@@ -30,7 +30,7 @@ object LongSpeech {
     }
 
     /** A .wav when it is one part, an .m4a when there were several (hours of .wav would fill the phone). Null when the phone has no voice, or any part didn't come. */
-    suspend fun make(ctx: Context, text: String, rate: Float = 1f, name: String = "Tenzy-speech", most: Int = (runCatching { TextToSpeech.getMaxSpeechInputLength() }.getOrDefault(4000) - 100).coerceAtLeast(500), done: (Int, Int) -> Unit = { _, _ -> }): File? {
+    suspend fun make(ctx: Context, text: String, rate: Float = 1f, name: String = "Tenzy", most: Int = (runCatching { TextToSpeech.getMaxSpeechInputLength() }.getOrDefault(4000) - 100).coerceAtLeast(500), done: (Int, Int) -> Unit = { _, _ -> }): File? {
         val pieces = parts(text, most); if (pieces.isEmpty()) return null
         val made = ArrayList<File>(); var voice: TextToSpeech? = null; val stamp = System.nanoTime()
         try {
