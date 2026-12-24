@@ -11,14 +11,16 @@ SYSTEM = ("You turn a request into the steps of a phone app. Answer only with id
 # None of these are in the 72.
 SHOTS = [("shrink my photo and email it", "shrinkImage+email"), ("make my video silent", "videoMute"), ("read this pdf and sum it up in english", "pdfText+summarize+translate"),
          ("convierte mi nota de voz en texto", "speechText"), ("don't crop it, just hide the faces in this photo", "hideSensitive"), ("order me a pizza", "none")]
-g = LlamaGrammar.from_string('root ::= id ("+" id){0,4}\nid ::= ' + ' | '.join(json.dumps(i) for i in ids), verbose=False)
+# Qwen3 writes an empty thinking tag first when it's told not to think; without room for it every answer started wrong.
+lead = '"<think>\\n\\n</think>\\n\\n" ' if 'qwen3' in sys.argv[2].lower() else ''
+g = LlamaGrammar.from_string('root ::= ' + lead + 'id ("+" id){0,4}\nid ::= ' + ' | '.join(json.dumps(i) for i in ids), verbose=False)
 t0 = time.time(); m = Llama(path, n_ctx=8192, n_threads=int(os.environ.get('THREADS', os.cpu_count())), verbose=False, seed=1); load = time.time() - t0
 base = [{"role": "system", "content": SYSTEM}]
 for q, a in SHOTS: base += [{"role": "user", "content": q}, {"role": "assistant", "content": a}]
 sam = [l.rstrip('\n').split('\t') for l in open('sample.tsv')]; out = []; ts = []
 def ask(q):
-    kw = dict(messages=base + [{"role": "user", "content": q + (" /no_think" if "qwen3" in name.lower() else "")}], grammar=g, temperature=0, max_tokens=40)
-    return m.create_chat_completion(**kw)["choices"][0]["message"]["content"].strip()
+    kw = dict(messages=base + [{"role": "user", "content": q + (" /no_think" if "qwen3" in name.lower() else "")}], grammar=g, temperature=0, max_tokens=60)
+    return m.create_chat_completion(**kw)["choices"][0]["message"]["content"].split("</think>")[-1].strip()
 t = time.time(); ask("make my photo smaller"); first = time.time() - t          # the list of steps is read once and kept
 for i, q in sam:
     t = time.time()

@@ -13,12 +13,7 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - { name: "SmolLM2 360M", repo: "bartowski/SmolLM2-360M-Instruct-GGUF", file: "SmolLM2-360M-Instruct-Q4_K_M.gguf" }
-          - { name: "Gemma 3 270M", repo: "unsloth/gemma-3-270m-it-GGUF", file: "gemma-3-270m-it-Q8_0.gguf" }
-          - { name: "Qwen2.5 0.5B", repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF", file: "qwen2.5-0.5b-instruct-q4_k_m.gguf" }
           - { name: "Qwen3 0.6B", repo: "unsloth/Qwen3-0.6B-GGUF", file: "Qwen3-0.6B-Q4_K_M.gguf" }
-          - { name: "Gemma 3 1B", repo: "unsloth/gemma-3-1b-it-GGUF", file: "gemma-3-1b-it-Q4_K_M.gguf" }
-          - { name: "Qwen2.5 1.5B", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", file: "qwen2.5-1.5b-instruct-q4_k_m.gguf" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
