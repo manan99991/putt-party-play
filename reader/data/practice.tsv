@@ -1,0 +1,400 @@
+p-1/en	pdfLock|@pdfprotect		Could you please password protect this pdf. Many thanks.
+p-2/en	videoShrink|@video|@fitit		okay so like the video is too big to send or whatever
+p-3/en	none		so basically i want to tell me a joke
+p-4/pt	videoAudio|@video|@audioconvert	videoMute	extrai o áudio do vídeo
+p-5/en	translate		pls put this in spanish
+p-6/it	hideSensitive|@scrubber		dai, sfoca i volti
+p-7/en	videoShrink|@video|@fitit		so basically i want to the video is too big to send or whatever
+p-8/en	none		order pizza
+p-9/en	hideSensitive|@scrubber		If possible, cover the faces in this pic. Thank you very much.
+p-10/en	translate		yo what does this text mean in english
+p-11/de	photoPdf|@docs		erstelle ein PDF aus den Fotos
+p-12/en	videoAudio|@video|@audioconvert	videoMute	Would you mind helping me to save only the audio from this video. Thank you very much.
+p-13/de	pdfLock|@pdfprotect		sperre das PDF mit Passwort
+p-14/en	none		uh can you tell me a joke i think
+p-15/en	@pdfprotect|none	pdfLock	quick unlock thii pdf
+p-16/en	readText|@lens|@docs	translate	uh can you get the text out of the picture please
+p-17/en	speechText|@voice	summarize	pls type out what they say
+p-18/en	speechText+summarize|@meetingnotes		quick what was said in this call, short versiot
+p-19/en	readAloud|@lens		so basically i want to read this aloud yeah
+p-20/en	pdfLock|@pdfprotect		Please could you lock the pdf.
+p-21/zh	@pdfprotect|none	pdfLock	请解锁这个PDF
+p-22/en	none		can u tell me a joke
+p-23/en	pdfShrink|@fitit	pdfLock	right, the pdf is too big to upload i think
+p-24/en	speechText|@voice	summarize	I would like you to transcribe this recording, thanks in advance.
+p-25/en	@pdfprotect|none	pdfLock	can u i want the pdf without a password
+p-26/it	translate		dai, traduci in inglese
+p-27/it	readText|@lens|@docs	translate	copia il testo dalla foto
+p-28/ja	speechText+summarize|@meetingnotes		会議の録音を要約して
+p-29/en	cutout|@media		pls make the background transparent
+p-30/pt	videoShrink|@video|@fitit		você pode comprime o vídeo
+p-31/en	pdfLock|@pdfprotect		Please could you add a password to my pdf. Many thanks.
+p-32/ja	videoAudio|@video|@audioconvert	videoMute	ちょっと動画から音声を取り出して
+p-33/en	@pdfprotect|none	pdfLock	Would you mind helping me to i want the pdf without a password. Many thanks.
+p-34/en	videoTrim|@video		keep the first half minute
+p-35/en	videoMute|@video	videoAudio	right, remove the audio from this video please
+p-36/it	pullReceipt|expenseRow|@receipts		per favore aggiungi lo scontrino alle spese
+p-37/zh	pdfLock|@pdfprotect		请给PDF加密码
+p-38/it	videoAudio|@video|@audioconvert	videoMute	estrai l'audio
+p-39/en	convertImage|@converter	shrinkImage	right, convert heic to jpeg yeah
+p-40/en	convertImage|@converter	shrinkImage	Would you mind helping me to make it a png file. Thank you very much.
+p-41/en	cutout|@media		uh can you remove the background please
+p-42/en	speechText|@voice	summarize	If possible, transcribe this recording. Many thanks.
+p-43/en	pullReceipt|expenseRow|@receipts		Would you mind helping me to log this receipt.
+p-44/en	shrinkImage|@fitit|@shrinkphotos		right, this pic is too big
+p-45/en	readText|@lens|@docs	translate	Would you mind helping me to copy the words from this photo.
+p-46/pt	photoPdf|@docs		converte as fotos em pdf
+p-47/en	videoMute|@video	videoAudio	mute this clip
+p-48/en	videoTrim|@video		Would you mind helping me to cut the end off this clip, thanks in advance.
+p-49/en	@pdfprotect|none	pdfLock	unlock this pdf
+p-50/en	readAloud|@lens		um so i want to listen to this instead of reading
+p-51/hi	stripLocation|@scrubber		कृपया फोटो की लोकेशन मिटाओ
+p-52/es	cutout|@media		quita el fondo
+p-53/en	translate		Please could you what does this text mean in english. Thank you very much.
+p-54/en	hideSensitive|@scrubber		right, cover the faces in this pic yeah
+p-55/en	none		can u who won the gaie last night
+p-56/de	stripLocation|@scrubber		lösche den Standort aus dem Foto
+p-57/en	videoAudio|@video|@audioconvert	videoMute	Please could you extract the sound. Thank you very much.
+p-58/zh	pullReceipt|expenseRow|@receipts		麻烦把这张小票记到账里
+p-59/en	videoAudio|@video|@audioconvert	videoMute	so basically i want to save only the audio from this video
+p-60/en	translate		can u what does this text mean in english
+p-61/en	stripLocation|@scrubber		uh can you strip the location data or whatever
+p-62/en	videoShrink|@video|@fitit		can u make the clip smaller
+p-63/en	@pdfprotect|none	pdfLock	If possible, remove the password from the pdf. Thank you very much.
+p-64/en	stripLocation|@scrubber		quick stri the location data
+p-65/en	pdfLock|@pdfprotect		okay so like add a password to my pdf yeah
+p-66/zh	pullReceipt|expenseRow|@receipts		把这张小票记到账里
+p-67/en	pdfShrink|@fitit	pdfLock	If possible, the pdf is too big to upload. Thank you very much.
+p-68/en	videoShrink|@video|@fitit		um so make the clip smaller please
+p-69/zh	photoPdf|@docs		帮我用这些照片生成PDF
+p-70/en	convertImage|@converter	shrinkImage	uh can you change this to jpg yeah
+p-71/en	readAloud|@lens		um so say this text out loud i think
+p-72/en	cutout|@media		right, cut out the person yeah
+p-73/en	pdfShrink|@fitit	pdfLock	hey the pdf is too big to uplooad
+p-74/en	hideSensitive|@scrubber		hide the number plate
+p-75/en	photoPdf|@docs		okay so like make a pdf from my pictures yeah
+p-76/en	none		who won the game laast niight
+p-77/en	pdfLock|@pdfprotect		right, add a password to my pdf
+p-78/en	shrinkImage|@fitit|@shrinkphotos		If possible, shrink my picture. Thank you very much.
+p-79/en	pullReceipt|expenseRow|@receipts		ad the rceipt to my spending
+p-80/en	hideSensitive|@scrubber		okay so like cover the faces in this pic yeah
+p-81/de	cutout|@media		bitte entferne den Hintergrund
+p-82/en	speechText|@voice	summarize	can u type out what they say
+p-83/en	videoTrim|@video		can u cut the end off tthis clip
+p-84/en	videoTrim|@video		uh can you keep the first half minute or whatever
+p-85/en	pullReceipt|expenseRow|@receipts		can u keep this receipt for my taxes
+p-86/en	convertImage|@converter	shrinkImage	Please could you change this to jpg, thanks in advance.
+p-87/pt	photoPdf|@docs		por favor converte as fotos em pdf
+p-88/it	pdfShrink|@fitit	pdfLock	comprimi il pdf
+p-89/de	none		wie wird das Wetter
+p-90/hi	none		मौसम कैसा है
+p-91/en	cutout|@media		If possible, remove the background, thanks in advance.
+p-92/en	videoTrim|@video		pls cut the end off shis clip
+p-93/en	stripLocation|@scrubber		Could you please delete where the photo was taken. Many thanks.
+p-94/zh	videoAudio|@video|@audioconvert	videoMute	麻烦提取视频里的音频
+p-95/hi	cutout|@media		ज़रा बैकग्राउंड हटाओ
+p-96/en	pdfShrink|@fitit	pdfLock	uh can you compress this pdf or whatever
+p-97/en	none		um so who won the game last night please
+p-98/en	photoPdf|@docs		uh can you combine the images into one pdf please
+p-99/en	speechText+summarize|@meetingnotes		what was said in this call, short version
+p-100/en	videoAudio|@video|@audioconvert	videoMute	Would you mind helping me to i just want the audio track, thanks in advance.
+p-101/en	videoTrim|@video		right, keep the first half minute i think
+p-102/en	videoMute|@video	videoAudio	silence the video
+p-103/en	hideSensitive|@scrubber		If possible, hide the number plate. Thank you very much.
+p-104/en	stripLocation|@scrubber		I would like you to delete where the photo was taken, thanks in advance.
+p-105/hi	stripLocation|@scrubber		भाई, फोटो की लोकेशन मिटाओ
+p-106/en	videoTrim|@video		pls cet the end off this clip
+p-107/it	videoTrim|@video		puoi taglia il video
+p-108/it	photoPdf|@docs		dai, trasforma le foto in pdf
+p-109/en	speechText|@voice	summarize	Please could you transcribe this recording. Many thanks.
+p-110/it	pullReceipt|expenseRow|@receipts		aggiungi lo scontrino alle spese
+p-111/en	videoMute|@video	videoAudio	If possible, no sound on this video please. Many thanks.
+p-112/ja	none		お願い、タクシーを呼んで
+p-113/en	videoTrim|@video		um so keep the first half minute please
+p-114/en	none		pls call the dentist
+p-115/en	pullReceipt|expenseRow|@receipts		Would you mind helping me to log this receipt. Many thanks.
+p-116/en	photoPdf|@docs		combine the images into one pdf
+p-117/en	videoTrim|@video		trim this eideo
+p-118/en	pdfShrink|@fitit	pdfLock	quick compress this ppdf
+p-119/en	videoAudio|@video|@audioconvert	videoMute	I would like you to i just want the audio track, thanks in advance.
+p-120/en	pullReceipt|expenseRow|@receipts		pls keep this rceipt for my taxes
+p-121/pt	stripLocation|@scrubber		por favor remove a localização da foto
+p-122/en	speechText+summarize|@meetingnotes		pls what was said in this cale, short version
+p-123/en	none		uh can you order pizza
+p-124/fr	videoShrink|@video|@fitit		compresse la vidéo
+p-125/en	none		pls who won the game last night
+p-126/fr	readAloud|@lens		lis-le à voix haute
+p-127/en	speechText+summarize|@meetingnotes		right, summarize this meeting audio please
+p-128/en	shrinkImage|@fitit|@shrinkphotos		quick reduce thee photo siie
+p-129/ja	cutout|@media		ちょっと背景を消して
+p-130/en	@pdfprotect|none	pdfLock	Would you mind helping me to remove the password from the pdf. Many thanks.
+p-131/en	none		um so who won the game last night i think
+p-132/en	pdfLock|@pdfprotect		yo lock the pdf
+p-133/en	videoMute|@video	videoAudio	so basically i want to silence the video
+p-134/en	translate		right, put this in spanish or whatever
+p-135/en	translate		If possible, what does this text mean in english, thanks in advance.
+p-136/en	readAloud|@lens		pls i want to listen to this instead of reading
+p-137/it	shrinkImage|@fitit|@shrinkphotos		puoi riduci la foto
+p-138/pt	cutout|@media		por favor remove o fundo
+p-139/en	hideSensitive|@scrubber		yo hide the number plate
+p-140/en	pdfLock|@pdfprotect		so basically i want to password protect this pdf please
+p-141/en	speechText+summarize|@meetingnotes		If possible, summarize this meeting audio, thanks in advance.
+p-142/ja	readAloud|@lens		すみません、読み上げて
+p-143/en	readText|@lens|@docs	translate	what does this image say, as text
+p-144/hi	hideSensitive|@scrubber		भाई, चेहरे धुंधले करो
+p-145/en	shrinkImage|@fitit|@shrinkphotos		hey reduce the photo size
+p-146/en	readAloud|@lens		hey say thhis text oout loud
+p-147/en	hideSensitive|@scrubber		Please could you cover the faces in this pic. Many thanks.
+p-148/en	videoShrink|@video|@fitit		I would like you to compress this video. Many thanks.
+p-149/pt	readText|@lens|@docs	translate	por favor copia o texto da foto
+p-150/en	pullReceipt|expenseRow|@receipts		If possible, log this receipt. Many thanks.
+p-151/en	pullReceipt|expenseRow|@receipts		Could you please log this receipt.
+p-152/en	speechText|@voice	summarize	okay so like type out what they say i think
+p-153/es	readAloud|@lens		¿puedes léelo en voz alta
+p-154/zh	shrinkImage|@fitit|@shrinkphotos		麻烦压缩这张图片
+p-155/en	videoTrim|@video		I would like you to cut the end off this clip. Many thanks.
+p-156/en	pdfShrink|@fitit	pdfLock	the pdf is too big to upload
+p-157/en	none		um so order pizza i think
+p-158/it	readAloud|@lens		puoi leggilo ad alta voce
+p-159/en	videoTrim|@video		uh can you cut the end off this clip
+p-160/en	videoTrim|@video		If possible, trim this video. Thank you very much.
+p-161/es	photoPdf|@docs		oye, convierte las fotos en pdf
+p-162/en	pdfShrink|@fitit	pdfLock	so basically i want to compress this pdf please
+p-163/fr	translate		stp traduis ça en anglais
+p-164/en	pdfShrink|@fitit	pdfLock	pls make te pdf lighter
+p-165/de	photoPdf|@docs		bitte erstelle ein PDF aus den Fotos
+p-166/en	pdfShrink|@fitit	pdfLock	quick make the pdf lihter
+p-167/it	convertImage|@converter	shrinkImage	converti in png
+p-168/en	videoTrim|@video		I would like you to cut the end off this clip, thanks in advance.
+p-169/ja	videoMute|@video	videoAudio	ちょっとこの動画をミュートにして
+p-170/en	pullReceipt|expenseRow|@receipts		so basically i want to add the receipt to my spending please
+p-171/es	stripLocation|@scrubber		¿puedes borra la ubicación de la foto
+p-172/zh	translate		麻烦翻译成英文
+p-173/en	videoAudio|@video|@audioconvert	videoMute	okay so like extract the sound i think
+p-174/en	speechText|@voice	summarize	pls transcribe thiss recording
+p-175/en	videoMute|@video	videoAudio	can u no sound on this videeo pls
+p-176/en	shrinkImage|@fitit|@shrinkphotos		right, this pic is too big yeah
+p-177/en	stripLocation|@scrubber		Could you please remove the gps from this photo. Many thanks.
+p-178/en	pullReceipt|expenseRow|@receipts		If possible, add the receipt to my spending. Thank you very much.
+p-179/en	videoTrim|@video		I would like you to trim this video. Many thanks.
+p-180/fr	none		tu peux appelle maman
+p-181/hi	readAloud|@lens		इसे ज़ोर से पढ़ो
+p-182/en	photoPdf|@docs		pls trn these photos into a pdf
+p-183/en	videoShrink|@video|@fitit		quick compress this video
+p-184/en	translate		um so what does this text mean in english
+p-185/en	hideSensitive|@scrubber		so basically i want to hide the number plate or whatever
+p-186/en	translate		Could you please what does this text mean in english. Many thanks.
+p-187/es	videoTrim|@video		¿puedes recorta el vídeo
+p-188/en	pullReceipt|expenseRow|@receipts		add the receipt to my sending
+p-189/hi	readText|@lens|@docs	translate	भाई, फोटो से टेक्स्ट निकालो
+p-190/en	shrinkImage|@fitit|@shrinkphotos		so basically i want to shrink my picture yeah
+p-191/en	readText|@lens|@docs	translate	okay so like copy the words from this photo yeah
+p-192/en	pdfLock|@pdfprotect		so basically i want to password protect this pdf yeah
+p-193/de	shrinkImage|@fitit|@shrinkphotos		kannst du verkleinere das Bild
+p-194/en	readText|@lens|@docs	translate	Would you mind helping me to what does this image say, as text.
+p-195/en	@pdfprotect|none	pdfLock	right, i want the pdf without a password i think
+p-196/en	videoAudio|@video|@audioconvert	videoMute	quick save only the audio from this video
+p-197/en	pdfLock|@pdfprotect		can u add aa password to my pdf
+p-198/zh	pdfShrink|@fitit	pdfLock	请压缩PDF
+p-199/en	photoPdf|@docs		right, combine the images into one pdf yeah
+p-200/en	pdfShrink|@fitit	pdfLock	Please could you make the pdf lighter. Many thanks.
+p-201/en	hideSensitive|@scrubber		um so cover the faces in this pic
+p-202/en	pullReceipt|expenseRow|@receipts		so basically i want to add the receipt to my spending
+p-203/en	speechText|@voice	summarize	If possible, write down this voice note word for word.
+p-204/en	readAloud|@lens		Could you please read this aloud. Thank you very much.
+p-205/en	shrinkImage|@fitit|@shrinkphotos		Could you please shrink my picture. Many thanks.
+p-206/en	speechText+summarize|@meetingnotes		uh can you key points from this recording or whatever
+p-207/it	pullReceipt|expenseRow|@receipts		puoi aggiungi lo scontrino alle spese
+p-208/en	translate		uh can you translate this to english
+p-209/en	none		call the dentiist
+p-210/en	videoShrink|@video|@fitit		compress this video
+p-211/en	videoShrink|@video|@fitit		Could you please make the clip smaller, thanks in advance.
+p-212/en	pullReceipt|expenseRow|@receipts		add the receipt to my spending
+p-213/en	videoShrink|@video|@fitit		hey make the clip smaller
+p-214/en	videoMute|@video	videoAudio	um so remove the audio from this video
+p-215/hi	photoPdf|@docs		तस्वीरों से पीडीएफ बनाओ
+p-216/en	stripLocation|@scrubber		uh can you remove the gps from this photo please
+p-217/es	speechText|@voice	summarize	¿puedes transcribe esta nota de voz
+p-218/en	videoAudio|@video|@audioconvert	videoMute	If possible, i just want the audio track.
+p-219/en	@pdfprotect|none	pdfLock	I would like you to remove the password from the pdf. Many thanks.
+p-220/en	pdfShrink|@fitit	pdfLock	hey compress this pdf
+p-221/en	speechText|@voice	summarize	hey type out hat they say
+p-222/zh	videoTrim|@video		请剪一下这个视频
+p-223/it	translate		traduci in inglese
+p-224/en	none		hey order piza
+p-225/en	readText|@lens|@docs	translate	um so get the text out of the picture please
+p-226/en	none		can u call the dentist
+p-227/en	pdfLock|@pdfprotect		I would like you to password protect this pdf. Thank you very much.
+p-228/en	videoMute|@video	videoAudio	hey no sound on this video pls
+p-229/en	speechText+summarize|@meetingnotes		yo summarize this meeting audio
+p-230/en	videoAudio|@video|@audioconvert	videoMute	okay so like extract the sound or whatever
+p-231/en	readAloud|@lens		pls say this text out loud
+p-232/en	speechText+summarize|@meetingnotes		yo key points from this recording
+p-233/it	stripLocation|@scrubber		dai, rimuovi la posizione dalla foto
+p-234/en	pullReceipt|expenseRow|@receipts		Please could you log this receipt. Thank you very much.
+p-235/en	speechText+summarize|@meetingnotes		right, key points from this recording yeah
+p-236/en	@pdfprotect|none	pdfLock	remove the passwotd rom the pdf
+p-237/en	none		okay so like call the dentist or whatever
+p-238/en	translate		I would like you to put this in spanish, thanks in advance.
+p-239/en	pdfLock|@pdfprotect		password protect this psf
+p-240/en	shrinkImage|@fitit|@shrinkphotos		pls this pic is too big
+p-241/zh	@pdfprotect|none	pdfLock	麻烦解锁这个PDF
+p-242/en	videoAudio|@video|@audioconvert	videoMute	quick save only the audio from thiis video
+p-243/pt	videoMute|@video	videoAudio	silencia este vídeo
+p-244/fr	pdfLock|@pdfprotect		s'il te plaît protège ce pdf par mot de passe
+p-245/en	videoShrink|@video|@fitit		If possible, make the clip smaller.
+p-246/en	pdfLock|@pdfprotect		If possible, add a password to my pdf, thanks in advance.
+p-247/en	stripLocation|@scrubber		Would you mind helping me to delete where the photo was taken.
+p-248/en	speechText|@voice	summarize	Please could you type out what they say. Many thanks.
+p-249/fr	pullReceipt|expenseRow|@receipts		stp ajoute ce ticket à mes dépenses
+p-250/en	photoPdf|@docs		so basically i want to make a pdf from my pictures or whatever
+p-251/en	videoMute|@video	videoAudio	If possible, silence the video. Thank you very much.
+p-252/de	cutout|@media		kannst du entferne den Hintergrund
+p-253/en	videoAudio|@video|@audioconvert	videoMute	I would like you to extract the sound. Many thanks.
+p-254/zh	photoPdf|@docs		麻烦用这些照片生成PDF
+p-255/en	none		yo who won the game last night
+p-256/en	speechText|@voice	summarize	okay so like transcribe this recording or whatever
+p-257/en	pullReceipt|expenseRow|@receipts		uh can you add the receipt to my spending i think
+p-258/de	readText|@lens|@docs	translate	kopiere den Text aus dem Bild
+p-259/en	pdfLock|@pdfprotect		uh can you add a password to my pdf yeah
+p-260/ja	convertImage|@converter	shrinkImage	JPGに変換して
+p-261/en	translate		can u put this in spanish
+p-262/en	readText|@lens|@docs	translate	Please could you get the text out of the picture. Many thanks.
+p-263/en	translate		um so put this in spanish please
+p-264/en	photoPdf|@docs		so basically i want to turn these photos into a pdf
+p-265/pt	videoShrink|@video|@fitit		oi, comprime o vídeo
+p-266/ja	convertImage|@converter	shrinkImage	ちょっとJPGに変換して
+p-267/en	pdfShrink|@fitit	pdfLock	pls compress this pdf
+p-268/fr	@pdfprotect|none	pdfLock	déverrouille ce pdf
+p-269/en	readAloud|@lens		okay so like i want to listen to this instead of reading please
+p-270/en	pdfShrink|@fitit	pdfLock	Would you mind helping me to compress this pdf.
+p-271/hi	videoShrink|@video|@fitit		वीडियो कंप्रेस करो
+p-272/en	pdfShrink|@fitit	pdfLock	hey maee the pdf lighter
+p-273/de	@pdfprotect|none	pdfLock	bitte entsperre das PDF
+p-274/hi	speechText|@voice	summarize	इस रिकॉर्डिंग को लिखो
+p-275/en	videoShrink|@video|@fitit		Would you mind helping me to the video is too big to send, thanks in advance.
+p-276/en	pdfLock|@pdfprotect		add a password to my pdf
+p-277/en	pdfLock|@pdfprotect		password protect this pdf
+p-278/en	videoAudio|@video|@audioconvert	videoMute	I would like you to save only the audio from this video, thanks in advance.
+p-279/en	readAloud|@lens		Would you mind helping me to say this text out loud. Many thanks.
+p-280/en	hideSensitive|@scrubber		can u cover the faces in this pic
+p-281/en	shrinkImage|@fitit|@shrinkphotos		pls reduce the photo size
+p-282/en	speechText|@voice	summarize	Would you mind helping me to transcribe this recording, thanks in advance.
+p-283/pt	none		qual é a capital da frança
+p-284/en	shrinkImage|@fitit|@shrinkphotos		Please could you this pic is too big. Thank you very much.
+p-285/en	videoMute|@video	videoAudio	If possible, mute this clip, thanks in advance.
+p-286/en	readAloud|@lens		Please could you say this text out loud.
+p-287/en	speechText|@voice	summarize	I would like you to write down this voice note word for word.
+p-288/en	@pdfprotect|none	pdfLock	Could you please remove the password from the pdf. Many thanks.
+p-289/en	none		so basically i want to tell me a joke yeah
+p-290/zh	videoMute|@video	videoAudio	请把视频静音
+p-291/en	videoAudio|@video|@audioconvert	videoMute	I would like you to extract the sound.
+p-292/en	cutout|@media		Would you mind helping me to make the background transparent. Many thanks.
+p-293/pt	videoTrim|@video		você pode corta o vídeo
+p-294/en	videoAudio|@video|@audioconvert	videoMute	can u save only the audio from this video
+p-295/en	translate		Would you mind helping me to put this in spanish. Thank you very much.
+p-296/en	readText|@lens|@docs	translate	pls copy the words from this photo
+p-297/en	pullReceipt|expenseRow|@receipts		pls add the receipt to my spending
+p-298/fr	cutout|@media		s'il te plaît supprime l'arrière-plan
+p-299/zh	videoMute|@video	videoAudio	麻烦把视频静音
+p-300/de	videoMute|@video	videoAudio	schalte den Ton im Video aus
+p-301/zh	readText|@lens|@docs	translate	把图片里的文字复制出来
+p-302/en	@pdfprotect|none	pdfLock	quick unlsck this pdf
+p-303/en	convertImage|@converter	shrinkImage	so basically i want to make it a png file
+p-304/en	shrinkImage|@fitit|@shrinkphotos		I would like you to this pic is too big.
+p-305/en	speechText+summarize|@meetingnotes		so basically i want to key points from this recording please
+p-306/en	@pdfprotect|none	pdfLock	uh can you i want the pdf without a password or whatever
+p-307/hi	pullReceipt|expenseRow|@receipts		कृपया यह रसीद खर्चों में जोड़ो
+p-308/it	convertImage|@converter	shrinkImage	puoi converti in png
+p-309/en	shrinkImage|@fitit|@shrinkphotos		If possible, make this photo smaller. Many thanks.
+p-310/en	stripLocation|@scrubber		pls remove the gps from this pooto
+p-311/en	photoPdf|@docs		Would you mind helping me to turn these photos into a pdf. Many thanks.
+p-312/en	translate		okay so like translate this to english yeah
+p-313/fr	videoMute|@video	videoAudio	coupe le son de cette vidéo
+p-314/es	photoPdf|@docs		convierte las fotos en pdf
+p-315/en	stripLocation|@scrubber		right, remove the gps from this photo i think
+p-316/en	readText|@lens|@docs	translate	can u what does thiis image say, as iext
+p-317/en	pdfShrink|@fitit	pdfLock	uh can you make the pdf lighter yeah
+p-318/en	videoShrink|@video|@fitit		right, make the clip smaller i think
+p-319/de	translate		bitte übersetze das ins Englische
+p-320/en	photoPdf|@docs		I would like you to turn these photos into a pdf.
+p-321/es	cutout|@media		por favor quita el fondo
+p-322/en	pdfLock|@pdfprotect		right, lock the pdf or whatever
+p-323/ja	videoMute|@video	videoAudio	すみません、この動画をミュートにして
+p-324/de	none		kannst du wie wird das Wetter
+p-325/fr	speechText+summarize|@meetingnotes		stp résume cet enregistrement
+p-326/en	translate		pls put his it spanish
+p-327/en	pullReceipt|expenseRow|@receipts		Could you please add the receipt to my spending. Many thanks.
+p-328/en	pdfLock|@pdfprotect		uh can you lock the pdf i think
+p-329/hi	videoTrim|@video		कृपया वीडियो ट्रिम करो
+p-330/en	speechText|@voice	summarize	okay so like type out what they say or whatever
+p-331/zh	speechText|@voice	summarize	请把录音转写成文字
+p-332/en	pullReceipt|expenseRow|@receipts		so basically i want to keep this receipt for my taxes
+p-333/de	readText|@lens|@docs	translate	kannst du kopiere den Text aus dem Bild
+p-334/de	speechText+summarize|@meetingnotes		hey, fasse die Besprechung zusammen
+p-335/de	@pdfprotect|none	pdfLock	hey, entsperre das PDF
+p-336/en	speechText+summarize|@meetingnotes		right, summarize this meeting audio or whatever
+p-337/es	videoMute|@video	videoAudio	oye, silencia este vídeo
+p-338/en	translate		If possible, put this in spanish. Thank you very much.
+p-339/en	shrinkImage|@fitit|@shrinkphotos		so basically i want to make this photo smaller please
+p-340/hi	pdfShrink|@fitit	pdfLock	भाई, पीडीएफ छोटा करो
+p-341/en	videoTrim|@video		uh can you trim this video
+p-342/en	pdfShrink|@fitit	pdfLock	um so make the pdf lighter yeah
+p-343/en	pdfLock|@pdfprotect		I would like you to add a password to my pdf. Many thanks.
+p-344/zh	pdfLock|@pdfprotect		给PDF加密码
+p-345/fr	convertImage|@converter	shrinkImage	tu peux convertis en jpg
+p-346/en	pullReceipt|expenseRow|@receipts		um so log this receipt or whatever
+p-347/en	cutout|@media		yo remove the backgrounnd
+p-348/en	videoTrim|@video		I would like you to trim this video. Thank you very much.
+p-349/it	none		dai, prenota un tavolo
+p-350/en	readText|@lens|@docs	translate	Please could you copy the words from this photo.
+p-351/en	translate		Could you please what does this text mean in english, thanks in advance.
+p-352/en	photoPdf|@docs		okay so like make a pdf from my pictures i think
+p-353/en	pullReceipt|expenseRow|@receipts		keep this receipt for my taxes
+p-354/en	cutout|@media		right, cut out the person please
+p-355/en	readAloud|@lens		red this alou
+p-356/en	stripLocation|@scrubber		If possible, strip the location data.
+p-357/en	pullReceipt|expenseRow|@receipts		can u add the receipt to my spending
+p-358/en	@pdfprotect|none	pdfLock	uh can you i want the pdf without a password i think
+p-359/pt	pdfShrink|@fitit	pdfLock	comprime o pdf
+p-360/en	videoTrim|@video		quick keep the first half minute
+p-361/en	convertImage|@converter	shrinkImage	change thi tto jpg
+p-362/en	photoPdf|@docs		uh can you make a pdf from my pictures yeah
+p-363/en	pdfLock|@pdfprotect		Could you please lock the pdf.
+p-364/en	pdfLock|@pdfprotect		um so add a password to my pdf
+p-365/pt	stripLocation|@scrubber		oi, remove a localização da foto
+p-366/hi	pdfLock|@pdfprotect		कृपया पीडीएफ को लॉक करो
+p-367/de	videoTrim|@video		kannst du schneide das Video zu
+p-368/en	videoAudio|@video|@audioconvert	videoMute	Would you mind helping me to extract the sound. Thank you very much.
+p-369/en	pullReceipt|expenseRow|@receipts		log this receipt
+p-370/en	pdfShrink|@fitit	pdfLock	Please could you make the pdf lighter, thanks in advance.
+p-371/en	speechText+summarize|@meetingnotes		Would you mind helping me to what was said in this call, short version. Thank you very much.
+p-372/en	translate		right, translate this to english
+p-373/en	videoAudio|@video|@audioconvert	videoMute	so basically i want to i just want the audio track
+p-374/en	readAloud|@lens		yo say this text out loud
+p-375/en	speechText|@voice	summarize	Please could you write down this voice note word for word.
+p-376/hi	videoShrink|@video|@fitit		कृपया वीडियो कंप्रेस करो
+p-377/en	pdfLock|@pdfprotect		lock the pdf
+p-378/de	readAloud|@lens		kannst du lies das laut vor
+p-379/en	hideSensitive|@scrubber		hey hide the number plate
+p-380/en	videoAudio|@video|@audioconvert	videoMute	Could you please i just want the audio track. Many thanks.
+p-381/en	videoTrim|@video		Would you mind helping me to keep the first half minute. Many thanks.
+p-382/en	none		uh can you whats the time in tokyo please
+p-383/de	none		hey, wie wird das Wetter
+p-384/de	speechText|@voice	summarize	bitte transkribiere die Aufnahme
+p-385/es	videoMute|@video	videoAudio	por favor silencia este vídeo
+p-386/en	speechText|@voice	summarize	um so type out what they say yeah
+p-387/en	videoShrink|@video|@fitit		Could you please the video is too big to send.
+p-388/en	shrinkImage|@fitit|@shrinkphotos		If possible, reduce the photo size. Thank you very much.
+p-389/en	speechText+summarize|@meetingnotes		right, summarize this meeting audio yeah
+p-390/en	videoAudio|@video|@audioconvert	videoMute	i just want the audio track
+p-391/en	videoTrim|@video		Could you please cut the end off this clip. Thank you very much.
+p-392/it	videoMute|@video	videoAudio	dai, silenzia questo video
+p-393/en	@pdfprotect|none	pdfLock	yo remove the passord from th pdf
+p-394/en	pdfShrink|@fitit	pdfLock	quick the pdf is tooo big to upload
+p-395/en	pdfLock|@pdfprotect		Would you mind helping me to lock the pdf.
+p-396/it	videoMute|@video	videoAudio	per favore silenzia questo video
+p-397/ja	readAloud|@lens		ちょっと読み上げて
+p-398/zh	speechText|@voice	summarize	把录音转写成文字
+p-399/fr	photoPdf|@docs		transforme les photos en pdf
+p-400/en	videoMute|@video	videoAudio	right, mute this clip i think
