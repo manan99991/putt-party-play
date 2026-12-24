@@ -1,0 +1,51 @@
+2026-12-24 19:19:33.705996+0000 HandyTools[50083:131143] [General] Failed to connect to linkd to request update AppShortcut parameters, error: Couldn’t communicate with a helper application.
+SHOW|reader|0 lines
+SHOW|film|true
+SHOW|bill|start
+SHOW|bill|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+SHOW|bill|done
+SHOW|contract|start
+SHOW|contract|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+SHOW|contract|done
+SHOW|receipts|start
+SHOW|receipts|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+SHOW|receipts|done
+SHOW|message|start
+SHOW|message|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+SHOW|message|done
+SHOW|video|start
+SHOW|video|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+SHOW|video|done
+SHOW|bill|start
+SHOW|bill|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
+SHOW|bill|done
+SHOW|contract|start
+SHOW|contract|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
+SHOW|contract|done
+SHOW|receipts|start
+SHOW|receipts|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
+SHOW|receipts|done
+SHOW|message|start
+SHOW|message|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
+SHOW|message|done
+SHOW|video|start
+SHOW|video|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
+SHOW|video|done
+SHOW|real-receipts|start
+SHOW|real-receipts|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+SHOW|real-receipts|done
+SHOW|menu-de|start
+SHOW|menu-de|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+SHOW|menu-de|done
+SHOW|form-ja|start
+SHOW|form-ja|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+SHOW|form-ja|done
+SHOW|scam|start
+SHOW|scam|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+SHOW|scam|done
+Test Case '-[HandyToolsTests.WhatIsItPageTests testPagePictures]' passed (467.802 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testWhatAMessageHasInIt]' passed (0.256 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 468.058 (468.071) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 468.058 (468.074) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 468.058 (468.076) seconds
+** TEST EXECUTE SUCCEEDED **

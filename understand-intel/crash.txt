@@ -1,0 +1,138 @@
+iconservicesagent-2026-12-24-192804.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGABRT'} {'flags': 0, 'code': 6, 'namespace': 'SIGNAL', 'indicator': 'Abort trap: 6', 'byProc': 'iconservicesagent', 'byPid': 60212} None
+   libsystem_kernel.dylib __pthread_kill  
+   libsystem_pthread.dylib pthread_kill  
+   libsystem_c.dylib abort  
+   libsystem_c.dylib __assert_rtn  
+   Metal MTLReportFailure.cold.1  
+   Metal MTLReportFailure  
+   Metal +[MTLLoader sliceIDForDevice:legacyDriverVersion:airntDriverVersion:]  
+   Metal +[_MTLBinaryArchive deserializeBinaryArchiveHeader:fileData:device:]  
+   Metal -[_MTLBinaryArchive loadFromURL:error:]  
+   Metal -[_MTLBinaryArchive initWithOptions:device:url:error:]  
+   RenderBox RB::FunctionLibrary::FunctionLibrary(RB::Device&, RB::CustomShader::Library const&)  
+   RenderBox RB::Device::function_library(RB::CustomShader::Library&)  
+   RenderBox RB::CustomShader::Function::function(RB::RenderFrame&, RB::CustomShader::Type, std::__1::span<RB::CustomShader::Value const, 18446744073709551615ul> const&) const  
+   RenderBox RB::CustomEffect::render(RB::DisplayList::RenderState&, RB::RenderPass&, RB::Rect const&, int vector[2], RB::Texture*, RB::InterpolationMode, RB::AffineTransform const&, RB::Rect const&, bool, float, RB::BlendMode) const  
+   RenderBox RB::DisplayList::Layer::blit(RB::DisplayList::RenderState&, RB::RenderPass&, RB::Texture*, float, RB::Rect, RB::Rect, int vector[2], RB::DisplayList::Layer::Effect, RB::InterpolationMode, bool, float, RB::BlendMode, bool, unsigned char) const  
+   RenderBox RB::DisplayList::LayerTask::render(RB::DisplayList::RenderState&, RB::RenderPass&, int vector[2], RB::Bounds, RB::DisplayList::Layer::Effect, bool, float, RB::BlendMode) const  
+   RenderBox RB::DisplayList::LayerTask::render(RB::RenderPass&, void*)  
+   RenderBox RB::RenderTaskTexture::render_tasks(RB::RenderPass&, void*, unsigned int)  
+   RenderBox RB::DisplayList::RenderState::PackedTexture::render(void*, unsigned int)  
+   RenderBox RB::RenderTaskTexture::render_dependencies(void*, unsigned int)  
+   RenderBox RB::DisplayList::RenderState::PackedTexture::render(void*, unsigned int)  
+   RenderBox RB::RenderTaskTexture::render_dependencies(void*, unsigned int)  
+   RenderBox RB::DisplayList::RenderState::RootTexture::render(void*, unsigned int)  
+   RenderBox RB::DisplayList::RenderState::~RenderState()  
+   RenderBox RB::DisplayList::render_many(RB::RenderParams const&, id<MTLTexture> () block_pointer, std::__1::span<RB::DisplayList::Renderable const, 18446744073709551615ul>)  
+   RenderBox __54-[RBDrawable renderWithFlags:items:count:displayList:]_block_invoke  
+   libdispatch.dylib _dispatch_client_callout  
+   libdispatch.dylib _dispatch_sync_invoke_and_complete_recurse  
+   libdispatch.dylib _dispatch_sync_f_slow  
+   RenderBox -[RBDrawable renderWithFlags:items:count:displayList:]  
+   RenderBox -[RBDrawable renderDisplayList:sourceRect:destinationOffset:flags:]  
+   RenderBox -[RBDrawable renderDisplayList:flags:]  
+   IconRendering None  
+   IconRendering None  
+   IconRendering None  
+   IconRendering None  
+   IconRendering None  
+   IconRendering None  
+   IconServices -[CUINamedIconLayerStack(IconServicesAdditions) _IS_finalizedIconWithCompositingDescriptor:]  
+   IconServices -[ISIconStackAssetCatalogResource _finalizedIconForSize:scale:]  
+   IconServices -[ISIconStackAssetCatalogResource imageForSize:scale:]  
+   IconServices -[ISCompositor(Rendering) scaledImageFromContent:size:scale:needsScaled:]  
+   IconServices -[ISCompositor(Rendering) drawLayer:resourceProvider:inContext:]  
+   IconServices -[ISCompositor(Rendering) drawLayer:resourceProvider:inContext:]  
+   IconServices -[ISCompositor(Rendering) drawElement:inContext:]  
+com.apple.dock.extra-2026-12-24-192836.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGABRT'} {'flags': 0, 'code': 6, 'namespace': 'SIGNAL', 'indicator': 'Abort trap: 6', 'byProc': 'com.apple.dock.extra', 'byPid': 39375} None
+   libsystem_kernel.dylib __pthread_kill  
+   libsystem_pthread.dylib pthread_kill  
+   libsystem_c.dylib abort  
+   libsystem_c.dylib __assert_rtn  
+   Metal MTLReportFailure.cold.1  
+   Metal MTLReportFailure  
+   Metal +[MTLLoader sliceIDForDevice:legacyDriverVersion:airntDriverVersion:]  
+   Metal +[_MTLBinaryArchive deserializeBinaryArchiveHeader:fileData:device:]  
+   Metal -[_MTLBinaryArchive loadFromURL:error:]  
+   Metal -[_MTLBinaryArchive initWithOptions:device:url:error:]  
+   RenderBox RB::FunctionLibrary::FunctionLibrary(RB::Device&, RB::CustomShader::Library const&)  
+   RenderBox RB::Device::function_library(RB::CustomShader::Library&)  
+   RenderBox RB::CustomShader::Function::function(RB::RenderFrame&, RB::CustomShader::Type, std::__1::span<RB::CustomShader::Value const, 18446744073709551615ul> const&) const  
+   RenderBox RB::CustomEffect::render(RB::DisplayList::RenderState&, RB::RenderPass&, RB::Rect const&, int vector[2], RB::Texture*, RB::InterpolationMode, RB::AffineTransform const&, RB::Rect const&, bool, float, RB::BlendMode) const  
+   RenderBox RB::DisplayList::Layer::blit(RB::DisplayList::RenderState&, RB::RenderPass&, RB::Texture*, float, RB::Rect, RB::Rect, int vector[2], RB::DisplayList::Layer::Effect, RB::InterpolationMode, bool, float, RB::BlendMode, bool, unsigned char) const  
+   RenderBox RB::DisplayList::LayerTask::render(RB::DisplayList::RenderState&, RB::RenderPass&, int vector[2], RB::Bounds, RB::DisplayList::Layer::Effect, bool, float, RB::BlendMode) const  
+   RenderBox RB::DisplayList::LayerTask::render(RB::RenderPass&, void*)  
+   RenderBox RB::RenderTaskTexture::render_tasks(RB::RenderPass&, void*, unsigned int)  
+   RenderBox RB::DisplayList::RenderState::PackedTexture::render(void*, unsigned int)  
+   RenderBox RB::RenderTaskTexture::render_dependencies(void*, unsigned int)  
+   RenderBox RB::DisplayList::RenderState::RootTexture::render(void*, unsigned int)  
+   RenderBox RB::DisplayList::RenderState::~RenderState()  
+   RenderBox RB::DisplayList::render_many(RB::RenderParams const&, id<MTLTexture> () block_pointer, std::__1::span<RB::DisplayList::Renderable const, 18446744073709551615ul>)  
+   RenderBox __54-[RBDrawable renderWithFlags:items:count:displayList:]_block_invoke  
+   libdispatch.dylib _dispatch_client_callout  
+   libdispatch.dylib _dispatch_lane_barrier_sync_invoke_and_complete  
+   RenderBox -[RBDrawable renderWithFlags:items:count:displayList:]  
+   RenderBox -[RBDrawable renderDisplayList:sourceRect:destinationOffset:flags:]  
+   RenderBox -[RBDrawable renderDisplayList:flags:]  
+   IconRendering None  
+   IconRendering None  
+   IconRendering None  
+   IconRendering None  
+   IconRendering None  
+   IconRendering None  
+   IconServices -[CUINamedIconLayerStack(IconServicesAdditions) _IS_finalizedIconWithCompositingDescriptor:]  
+   IconServices -[ISICRCompositor _finalizedIconForCompositingDescriptor:]  
+   IconServices -[ISICRCompositor imageForCompositingDescriptor:]  
+   IconServices -[ISDynamicIconStackResource imageForSize:scale:]  
+   IconServices -[ISLayeredIcon _generateImageWithDescriptor:]  
+   IconServices -[ISLayeredIcon _prepareImagesForImageDescriptors:]  
+   IconServices -[ISIcon prepareImagesForImageDescriptors:]  
+   IconServices -[ISLayeredIcon imageForImageDescriptor:]  
+   IconServices -[ISIcon prepareImageForDescriptor:]  
+   CalendarUIKit -[CUIKIcon prepareImagesForImageDescriptors:]  
+Spotlight-2026-12-24-192904.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGABRT'} {'flags': 0, 'code': 6, 'namespace': 'SIGNAL', 'indicator': 'Abort trap: 6', 'byProc': 'Spotlight', 'byPid': 39152} None
+   libsystem_kernel.dylib __pthread_kill  
+   libsystem_pthread.dylib pthread_kill  
+   libsystem_c.dylib abort  
+   libsystem_c.dylib __assert_rtn  
+   Metal MTLReportFailure.cold.1  
+   Metal MTLReportFailure  
+   Metal +[MTLLoader sliceIDForDevice:legacyDriverVersion:airntDriverVersion:]  
+   Metal +[_MTLBinaryArchive deserializeBinaryArchiveHeader:fileData:device:]  
+   Metal -[_MTLBinaryArchive loadFromURL:error:]  
+   Metal -[_MTLBinaryArchive initWithOptions:device:url:error:]  
+   RenderBox RB::FunctionLibrary::FunctionLibrary(RB::Device&, RB::CustomShader::Library const&)  
+   RenderBox RB::Device::function_library(RB::CustomShader::Library&)  
+   RenderBox RB::CustomShader::Function::function(RB::RenderFrame&, RB::CustomShader::Type, std::__1::span<RB::CustomShader::Value const, 18446744073709551615ul> const&) const  
+   RenderBox RB::CustomEffect::render(RB::DisplayList::RenderState&, RB::RenderPass&, RB::Rect const&, int vector[2], RB::Texture*, RB::InterpolationMode, RB::AffineTransform const&, RB::Rect const&, bool, float, RB::BlendMode) const  
+   RenderBox RB::DisplayList::Layer::blit(RB::DisplayList::RenderState&, RB::RenderPass&, RB::Texture*, float, RB::Rect, RB::Rect, int vector[2], RB::DisplayList::Layer::Effect, RB::InterpolationMode, bool, float, RB::BlendMode, bool, unsigned char) const  
+   RenderBox RB::DisplayList::LayerTask::render(RB::DisplayList::RenderState&, RB::RenderPass&, int vector[2], RB::Bounds, RB::DisplayList::Layer::Effect, bool, float, RB::BlendMode) const  
+   RenderBox RB::DisplayList::LayerTask::render(RB::RenderPass&, void*)  
+   RenderBox RB::RenderTaskTexture::render_tasks(RB::RenderPass&, void*, unsigned int)  
+   RenderBox RB::DisplayList::RenderState::PackedTexture::render(void*, unsigned int)  
+   RenderBox RB::RenderTaskTexture::render_dependencies(void*, unsigned int)  
+   RenderBox RB::DisplayList::RenderState::RootTexture::render(void*, unsigned int)  
+   RenderBox RB::DisplayList::RenderState::~RenderState()  
+   RenderBox RB::DisplayList::render_many(RB::RenderParams const&, id<MTLTexture> () block_pointer, std::__1::span<RB::DisplayList::Renderable const, 18446744073709551615ul>)  
+   RenderBox __54-[RBDrawable renderWithFlags:items:count:displayList:]_block_invoke  
+   libdispatch.dylib _dispatch_client_callout  
+   libdispatch.dylib _dispatch_lane_barrier_sync_invoke_and_complete  
+   RenderBox -[RBDrawable renderWithFlags:items:count:displayList:]  
+   RenderBox -[RBDrawable renderDisplayList:sourceRect:destinationOffset:flags:]  
+   RenderBox -[RBDrawable renderDisplayList:flags:]  
+   IconRendering None  
+   IconRendering None  
+   IconRendering None  
+   IconRendering None  
+   IconRendering None  
+   IconRendering None  
+   IconServices -[CUINamedIconLayerStack(IconServicesAdditions) _IS_finalizedIconWithCompositingDescriptor:]  
+   IconServices -[ISICRCompositor _finalizedIconForCompositingDescriptor:]  
+   IconServices -[ISICRCompositor imageForCompositingDescriptor:]  
+   IconServices -[ISDynamicIconStackResource imageForSize:scale:]  
+   IconServices -[ISLayeredIcon _generateImageWithDescriptor:]  
+   IconServices -[ISLayeredIcon _prepareImagesForImageDescriptors:]  
+   IconServices -[ISIcon prepareImagesForImageDescriptors:]  
+   IconServices -[ISLayeredIcon imageForImageDescriptor:]  
+   IconServices -[ISIcon prepareImageForDescriptor:]  
+   CalendarUIKit -[CUIKIcon prepareImagesForImageDescriptors:]  
