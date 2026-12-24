@@ -36,21 +36,21 @@ import XCTest
         let u = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "describe-key", withExtension: "txt")), all = try String(contentsOf: u, encoding: .utf8).split(separator: "\n").map { $0.components(separatedBy: "\t") }
         XCTAssertEqual(all.count, 360); var right: [String: [String: Int]] = [:], asks = 0, times: [Double] = [], none = 0, refused = 0
         func note(_ who: String, _ set: String, _ v: Verdict, _ s: String) {
-            switch v { case .right: right[who, default: [:]][set, default: 0] += 1; case .wrong(let w): print("MEASURE| \(who) \(set) wrong: \(s) → \(w)"); case .asks: print("MEASURE| \(who) \(set) asks: \(s)") }
+            switch v { case .right: right[who, default: [:]][set, default: 0] += 1; case .wrong(let w): print("AUDIT| MEASURE \(who) \(set) wrong: \(s) → \(w)"); case .asks: print("AUDIT| MEASURE \(who) \(set) asks: \(s)") }
         }
-        let model = AIEngine.isAvailable; print("MEASURE| Apple's model on this Mac: \(model ? "ready" : "not there, so only the rules are scored")"); PlanModel.seconds = (30, 0); defer { PlanModel.seconds = (6, 8) }
+        let model = AIEngine.isAvailable; print("AUDIT| MEASURE Apple's model on this Mac: \(model ? "ready" : "not there, so only the rules are scored")"); PlanModel.seconds = (30, 0); defer { PlanModel.seconds = (6, 8) }
         for r in all {
             let set = r[0], ask = r[1], key = r[2], rules = Describe.read(ask); note("rules", set, judge(rules, key), ask)
             guard model else { continue }
             Deadline.Pause.shared.clear(); let t = Date(), m = await PlanModel.plan(ask, by: .phone); times.append(Date().timeIntervalSince(t))
             if m == nil { none += 1 }
-            let faults = m.map { PlanKeep.faults(ask, $0) } ?? ["no answer"]; if !faults.isEmpty { refused += 1; print("MEASURE| check stops it: \(ask) → \(m.map { Describe.lines($0.chain).map(\.text).joined(separator: ", ") } ?? "nothing"): \(faults)") }
+            let faults = m.map { PlanKeep.faults(ask, $0) } ?? ["no answer"]; if !faults.isEmpty { refused += 1; print("AUDIT| MEASURE check stops it: \(ask) → \(m.map { Describe.lines($0.chain).map(\.text).joined(separator: ", ") } ?? "nothing"): \(faults)") }
             if let m, faults.isEmpty { note("model", set, judge(.plan(m), key), ask) } else { note("model", set, .wrong("stopped"), ask) }
             let shown: Describe.Said
             switch PlanModel.choose(ask, rules, m) { case .settled(let x), .open(let x): shown = x; case .between(let a, let b): shown = .ask(.init(question: "", first: ("", ""), second: ("", ""), plans: (a, b))); asks += 1 }
             note("together", set, judge(shown, key), ask)
         }
-        for who in ["rules", "model", "together"] { let r = right[who] ?? [:]; print("MEASURE| \(who): \(r.values.reduce(0, +)) of 360 right; by set \((1...9).map { "\($0): \(r[String($0)] ?? 0)" }.joined(separator: ", "))") }
-        if model { let t = times.sorted(); print("MEASURE| time per answer: half within \(String(format: "%.1f", t[t.count / 2])) s, nine in ten within \(String(format: "%.1f", t[t.count * 9 / 10])) s, longest \(String(format: "%.1f", t.last ?? 0)) s, \(t.filter { $0 > 6 }.count) over 6 s; no answer \(none), stopped by the checks \(refused), asked about \(asks)") }
+        for who in ["rules", "model", "together"] { let r = right[who] ?? [:]; print("AUDIT| MEASURE \(who): \(r.values.reduce(0, +)) of 360 right; by set \((1...9).map { "\($0): \(r[String($0)] ?? 0)" }.joined(separator: ", "))") }
+        if model { let t = times.sorted(); print("AUDIT| MEASURE time per answer: half within \(String(format: "%.1f", t[t.count / 2])) s, nine in ten within \(String(format: "%.1f", t[t.count * 9 / 10])) s, longest \(String(format: "%.1f", t.last ?? 0)) s, \(t.filter { $0 > 6 }.count) over 6 s; no answer \(none), stopped by the checks \(refused), asked about \(asks)") }
     }
 }

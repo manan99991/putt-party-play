@@ -103,7 +103,7 @@ enum PlanKeep {
             if read.isEmpty { out.odd.append(whole) } else { out.blocks.formUnion(read) }
         }
         // Asked for as well as refused ("hide the names but don't hide the faces"): that's about which, not whether.
-        out.blocks.subtract(PlanReader.read(out.rest).jobs.map(\.block))
+        out.blocks.subtract(PlanReader.read(out.rest + " " + thing).jobs.map(\.block))
         if out.blocks.contains(.shrinkImage) || out.blocks.contains(.videoShrink) || out.blocks.contains(.pdfShrink), ChainPlanner.size(in: s) != nil { out.blocks.subtract([.shrinkImage, .videoShrink, .pdfShrink]) }
         return out
     }
@@ -231,6 +231,8 @@ enum PlanKeep {
         // A part that was put aside though a step does it.
         var not: [String] = []
         for q in p.not {
+            // A step's own name: it was read and then dropped because it didn't fit where it was tried.
+            if let b = Block.allCases.first(where: { $0.title == q }), !no.blocks.contains(b), let n = placing(b, in: c, ask) { c = n; continue }
             guard q.hasPrefix("\u{201C}"), let n = adding(q, to: c, no, thing, ask) else { not.append(q); continue }
             c = n
         }
@@ -246,6 +248,12 @@ enum PlanKeep {
         if c.name.isEmpty || c.steps != p0.chain.steps { c.name = ChainPlanner.called(c) }
         p.chain = c; p.not = not; if c.steps != p0.chain.steps || not != p0.not { p.more = PlanFill.more(ask, c, not) }
         return p
+    }
+    /// Steps that do the same to another kind of thing.
+    private static let alike: [[Block]] = [[.photoPdf, .textPdf], [.shrinkImage, .pdfShrink, .videoShrink], [.readText, .pdfText, .speechText, .pageText]]
+    private static func placing(_ b: Block, in c: Chain, _ ask: String) -> Chain? {
+        for x in [b] + (alike.first { $0.contains(b) } ?? []).filter({ $0 != b }) where !c.steps.contains(where: { $0.block == x }) { if let n = PlanFill.put(c, PlanComplete.filled(clean(ask), ask, ChainStep(block: x))) { return n } }
+        return nil
     }
     static func word(_ k: ChainKind) -> String { switch k { case .image, .photoFile: return "photo"; case .video: return "video"; case .pdf: return "pdf"; case .audio: return "recording"; default: return "text" } }
 
@@ -278,9 +286,15 @@ enum PlanKeep {
             let nums = Rx.of(#"\d+(?:\.\d+)?"#).all(q).map(\.value), names = Rx.of(TONGUES).all(q.lowercased()).map(\.value)
             if !(nums + names).allSatisfy(said.contains) { out.append("leaves out \(q)") }
         }
-        let none = PlanProof.unasked(s, c); if !none.isEmpty, !(c.collage == true || c.gif == true || c.versus == true || c.flipbook == true) { out.append("adds \(none.map(\.rawValue))") }
+        // What was asked the other way round is out of the sentence here: "the password off" asks for no password.
+        let heard = PlanSaid.hear(s, raw: ask), about = " " + heard.rest + " ", asked = Set(PlanProof.unasked(about, c)), order = c.steps.map(\.block)
+        // A step that only fetches what the next one works on is asked for by that one.
+        let none = order.enumerated().filter { i, b in asked.contains(b) && !(PlanProof.fetching.contains(b) && order.dropFirst(i + 1).contains { !asked.contains($0) }) }.map(\.element)
+        if !p.unlocks { for m in heard.missing where !p.not.contains(m) { out.append("drops \(m)") } }
+        if !none.isEmpty, !(c.onePage == true || c.collage == true || c.gif == true || c.versus == true || c.flipbook == true) { out.append("adds \(none.map(\.rawValue))") }
         let edge = CharacterSet(charactersIn: "\u{201C}\u{201D} ")
-        for q in PlanProof.extras(no.rest, c) + PlanSaid.leftOver(no.rest.trimmingCharacters(in: .whitespaces), c) {
+        // In another language the parts are quoted as they were said, which can't be laid beside these.
+        for q in PlanReader.english(ask) != ask ? [] : PlanProof.extras(about, c) + PlanSaid.leftOver(heard.rest, c) {
             let core = q.trimmingCharacters(in: edge).lowercased(); if !said.contains(core), !p.not.contains(where: { core.contains($0.trimmingCharacters(in: edge).lowercased()) }) { out.append("drops \(q)") }
         }
         return out

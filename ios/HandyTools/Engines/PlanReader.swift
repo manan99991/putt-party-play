@@ -64,6 +64,7 @@ enum PlanReader {
             if (like(#"\bcaptions?|\bsubtitles?"#)) { add(Block.videoCaptions) }
             if (like(#"\bslow|\bhalf speed"#)) { add(Block.videoSpeed, ["speed": "slow"]) }
             else if (like(#"\bfast(?:er)?\b|\bspeed (?:it |this |the \w+ |my \w+ )?up|\bsped up|\btime ?-?lapse|\bdouble speed|\b[24]x\b"#)) { add(Block.videoSpeed, ["speed": (like(#"4x|lapse"#) ? "faster" : "fast")]) }
+            else if let r = PlanKeep.rate(s), r != 1 { add(Block.videoSpeed, ["speed": ChainPlanner.text(r)]) }
             if (like(#"\breverse|\bbackwards?\b"#)) { add(Block.videoLoop, ["style": "reverse"]) } else if (like(#"\bboomerang"#)) { add(Block.videoLoop, ["style": "snap"]) }
             if (like(#"\bvertical|\b9:16\b|\btall\b|\bportrait\b"#)) { add(Block.videoVertical) }
             if (small || mb != nil) { add(Block.videoShrink, ["mb": ChainPlanner.text(mb ?? ((like(#"whats ?app|chat"#) ? 16 : 25)))]) }

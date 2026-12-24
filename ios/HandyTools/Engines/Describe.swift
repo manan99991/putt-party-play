@@ -168,6 +168,7 @@ enum Describe {
         case .videoAudio: base = L("Keep only the sound, without the picture")
         case .videoRotate: base = L(v["turn"] == "left" ? "Turn it to the left" : v["turn"] == "flip" ? "Turn it upside down" : "Turn it to the right")
         case .videoSpeed: base = f("Change the speed: %@", ChainText.speeds.first { $0.id == v["speed"] }.map { L($0.name) } ?? ChainPlanner.text(ChainText.speedRate(v["speed"])) + "×")
+        case .videoCelebrate: base = L(st.block.title); if let t = Celebrate.themes.first(where: { $0.id == v["theme"] }) { base += ": " + L(t.name) }
         case .speechText: base = L(st.block.title); if let l = v["lang"], l != "auto", !l.isEmpty { base += " (" + ChainText.ownLanguageName(l) + ")" }
         case .videoLoop: base = L(v["style"] == "reverse" ? "Play it backwards, as a GIF" : "Play it forwards and back, as a GIF")
         case .artFilter: base = f("Change the look: %@", L(PixelArt.styles.first { $0.id == PixelArt.style(v["style"]) }?.name ?? ""))

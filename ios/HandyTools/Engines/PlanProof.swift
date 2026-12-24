@@ -98,7 +98,7 @@ enum PlanProof {
         ("list find", texts.union([Block.pullDetails, Block.actionItems, Block.pullReceipt, Block.identify])), ("log track record file", [Block.expenseRow, Block.addToList, Block.cleanLinks]), ("decorate celebrate", [Block.videoCelebrate]),
         ("draw sketch paint", [Block.artFilter]), ("convert", [Block.convertImage, Block.photoPdf, Block.textPdf, Block.videoGif, Block.videoAudio, Block.videoLoop, Block.makeTable, Block.pdfText, Block.readText, Block.speechText, Block.readAloud, Block.artFilter]),
         ("delete erase", [Block.stripLocation, Block.cutout, Block.videoMute, Block.cleanText, Block.cleanLinks, Block.hideSensitive]),
-        ("sort order arrange group organize organise rename count measure calculate add_up fill play print call book buy pay open_app animate colorize dance sing repair", [])
+        ("play", [Block.videoSpeed, Block.videoLoop, Block.readAloud]), ("sort order arrange group organize organise rename count measure calculate add_up fill print call book buy pay open_app animate colorize dance sing repair", [])
 ]
     private static let verbs: [String: Set<Block>] = { var m: [String: Set<Block>] = [:]; for (w, b) in verbList { for x in w.split(separator: " ") { m[String(x)] = b } }; return m }()
 
@@ -132,7 +132,7 @@ enum PlanProof {
         default: return false
         }
     }
-    private static let fetching: Set<Block> = [.readText, .pdfText, .speechText, .pageText, .videoAudio, .photoPdf]
+    static let fetching: Set<Block> = [.readText, .pdfText, .speechText, .pageText, .videoAudio, .photoPdf]
     /// The plan with only the steps that were asked for; nil when that leaves nothing, or it starts from something else: then it was only the nearest tool.
     static func settle(_ s: String, _ c: Chain) -> Chain? {
         if otherThing(s, c) { return nil }
