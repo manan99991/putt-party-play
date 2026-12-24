@@ -252,7 +252,7 @@ fun MediaToolScreen() {
     suspend fun export(edited: EditedMediaItem, configure: (Transformer.Builder) -> Transformer.Builder, outName: String, mime: String, kind: MediaEngine.Kind, /** Looks at what was made before it counts; false throws it away. */ keep: (File) -> Boolean = { true }, onFail: (String) -> Unit): Boolean {
         val out = File(ctx.cacheDir, outName)
         working = true; progress = 0f; status = null; statusIsError = false; kept = null
-        val why = VideoJob.run(ctx, listOfNotNull(edited.mediaItem.localConfiguration?.uri), out, { progress = it }) { l -> configure(Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS)).addListener(l).build().also { it.start(edited, out.absolutePath) } }
+        val why = VideoJob.run(ctx, listOfNotNull(edited.mediaItem.localConfiguration?.uri), out, { progress = it }) { l -> configure(com.handytools.app.tools.power.VideoJob.builder(ctx)).addListener(l).build().also { it.start(edited, out.absolutePath) } }
         working = false; progress = null
         if (why != null) { val stuck = com.handytools.app.tools.Trouble.take(); if (stuck != null) fail(stuck) else onFail(why); return false }
         if (!keep(out)) { out.delete(); return false }

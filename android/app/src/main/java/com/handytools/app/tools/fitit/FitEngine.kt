@@ -114,7 +114,7 @@ object FitEngine {
         com.handytools.app.tools.KeepGoing.during(ctx) { exportNow(ctx, item, out, bitrate, progress) }
 
     private suspend fun exportNow(ctx: Context, item: EditedMediaItem, out: File, bitrate: Int, progress: (Float) -> Unit): Boolean = com.handytools.app.tools.power.VideoJob.run(ctx, listOfNotNull(item.mediaItem.localConfiguration?.uri), out, progress) { l ->
-            Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(l)
+            com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(l)
                 .setEncoderFactory(DefaultEncoderFactory.Builder(ctx).setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate).build()).build())
                 .build().also { it.start(item, out.absolutePath) }
         } == null

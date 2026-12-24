@@ -57,7 +57,7 @@ class StandstillOnDeviceTest {
         fun page(name: String, go: () -> Unit) {
             val bad = holes("located.mp4", "holes.mp4"); val was = sum(bad); com.handytools.app.tools.Trouble.over(); inst.runOnMainSync { com.handytools.app.tools.PickLine.clear() }; h.offer = listOf(bad); fresh(name)
             try { go(); val began = System.currentTimeMillis(); val end = began + 240_000; var said = ""
-                while (System.currentTimeMillis() < end) { said = h.ui.findObjects(By.textContains("damaged")).firstOrNull()?.let { runCatching { it.text }.getOrNull() }.orEmpty(); if (said.isNotEmpty() || h.ui.findObjects(By.textContains("Saved")).isNotEmpty()) break; Thread.sleep(700) }
+                while (System.currentTimeMillis() < end) { said = h.ui.findObjects(By.textContains("damaged")).firstOrNull()?.let { runCatching { it.text }.getOrNull() }.orEmpty(); if (said.isNotEmpty() || h.ui.findObjects(By.textContains("Saved")).isNotEmpty()) break; if (System.currentTimeMillis() - began > 45_000 && h.ui.findObjects(By.text("Stop")).isEmpty() && h.find("damaged") != null) continue; Thread.sleep(700) }
                 h.shot("still-$name"); val took = (System.currentTimeMillis() - began) / 1000; seen += "$name: ${took}s '$said'"
                 if (said.isEmpty()) out += "$name: nothing said in $took s" else if (!said.contains("holes.mp4") || !said.contains("hasn't been changed")) out += "$name: '$said'"
                 if (sum(bad) != was) out += "$name: the original changed"
@@ -67,7 +67,7 @@ class StandstillOnDeviceTest {
         page("post") { h.ctx.getSharedPreferences("post", 0).edit().clear().commit(); h.open("post"); h.tap("Choose a video") }
         page("video") { h.open("video"); h.tap("Choose a video"); Thread.sleep(4000); h.tap("Speed"); h.tap("2×"); h.tap("Change the speed") }
         page("scrubber") { h.open("scrubber"); h.tap("Video"); Thread.sleep(3000); h.tap("Scrub video") }
-        page("fitit") { h.open("fitit"); h.tap("From Photos"); Thread.sleep(4000); h.tap("1 MB"); h.tap("Fit under 1 MB") }
+        page("fitit") { h.open("fitit"); h.tap("From Photos"); Thread.sleep(4000); h.tap("KB"); h.type(0, "60"); h.shot("still-fit-limit"); h.tap("Fit under 60 KB||Fit under") }
         page("converter") { h.open("converter"); h.tap("Choose several photos or videos"); Thread.sleep(4000); h.tap("Convert") }
         page("videofx") { h.open("videofx"); h.tap("Choose a video or photo"); Thread.sleep(5000); h.shot("still-fx"); h.tap("Golden hour||Golden||Neon"); h.tap("Save the video||Make the video||Save") }
         page("funny") { h.open("funny"); h.tap("Choose a video"); Thread.sleep(8000); h.tap("Make it") }
@@ -80,6 +80,7 @@ class StandstillOnDeviceTest {
         suspend fun one(name: String, go: suspend () -> Any?) { com.handytools.app.tools.Trouble.over(); val t = System.currentTimeMillis(); val made = kotlinx.coroutines.withTimeoutOrNull(300_000) { runCatching { go() }.getOrNull() ?: "nothing" }; val s = (System.currentTimeMillis() - t) / 1000
             log("$name: ${s}s ${if (made == null) "NEVER ENDED" else made} ${com.handytools.app.tools.Trouble.take()}"); if (made == null) out += "$name never ended" }
         one("mp4") { com.handytools.app.tools.builder.VideoSteps.toMp4(h.ctx, u) }; one("mute") { com.handytools.app.tools.builder.VideoSteps.mute(h.ctx, u) }; one("shrink") { com.handytools.app.tools.builder.VideoSteps.shrink(h.ctx, u, 60_000L) }
+        assertTrue("the hollow one is told from the good one", com.handytools.app.tools.Trouble.broken(h.ctx, u) && !com.handytools.app.tools.Trouble.broken(h.ctx, Uri.fromFile(asset("located.mp4", "good2.mp4"))) && !com.handytools.app.tools.Trouble.broken(h.ctx, Uri.fromFile(asset("long.mp4"))))
         one("join") { com.handytools.app.tools.builder.VideoSteps.join(h.ctx, listOf(u, Uri.fromFile(asset("located.mp4", "good.mp4")))) }; one("heavy") { com.handytools.app.tools.autoruns.HeavyVideos.encode(h.ctx, u, 200_000, "video/avc") }
         one("tall") { com.handytools.app.tools.postit.TallVideo.make(h.ctx, u) }; one("gif") { com.handytools.app.tools.Trouble.watch(h.ctx, listOf(u)) { com.handytools.app.tools.power.MediaEngine.videoToGif(h.ctx, u, 320, step = it) } }
         // A recording with nothing in its middle.

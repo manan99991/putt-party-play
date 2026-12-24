@@ -103,7 +103,7 @@ object ToolInbox {
 private fun owned(takes: Set<Kind>, busy: () -> Boolean, use: (Uri) -> Unit): String {
     val id = rememberSaveable { java.util.UUID.randomUUID().toString() }
     val now by rememberUpdatedState(use); val nowBusy by rememberUpdatedState(busy)
-    DisposableEffect(id) { PickLine.here(id, { now(it) }, { nowBusy() }); onDispose { PickLine.gone(id) } }
+    DisposableEffect(id) { PickLine.here(id, { Trouble.picked = listOf(it); now(it) }, { nowBusy() }); onDispose { PickLine.gone(id) } }
     LaunchedEffect(id) { ToolInbox.take(takes).let { if (it.isNotEmpty()) PickLine.start(id, it) } }
     return id
 }
@@ -153,17 +153,17 @@ fun rememberManyPhotos(max: Int, takes: Set<Kind> = setOf(Kind.IMAGE), use: (Lis
     val now by rememberUpdatedState(use)
     // More than it holds is never dropped in silence: which ones stay out is asked.
     var over by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<List<Uri>>(emptyList()) }
-    LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.size > max) over = it else if (it.isNotEmpty()) now(it) } }
-    if (over.isNotEmpty()) TooMany(over, max) { over = emptyList(); now(it) }
-    return rememberLauncherForActivityResult(UpTo(max)) { if (it.isNotEmpty()) now(it) }
+    LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.size > max) over = it else if (it.isNotEmpty()) { Trouble.picked = it; now(it) } } }
+    if (over.isNotEmpty()) TooMany(over, max) { over = emptyList(); Trouble.picked = it; now(it) }
+    return rememberLauncherForActivityResult(UpTo(max)) { if (it.isNotEmpty()) { Trouble.picked = it; now(it) } }
 }
 
 /** Files for a tool that takes several together. */
 @Composable
 fun rememberManyFiles(takes: Set<Kind> = emptySet(), use: (List<Uri>) -> Unit): ManagedActivityResultLauncher<Array<String>, List<@JvmSuppressWildcards Uri>> {
     val now by rememberUpdatedState(use)
-    LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.isNotEmpty()) now(it) } }
-    return rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { if (it.isNotEmpty()) now(it) }
+    LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.isNotEmpty()) { Trouble.picked = it; now(it) } } }
+    return rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { if (it.isNotEmpty()) { Trouble.picked = it; now(it) } }
 }
 
 /** "2 of 5 · Next one", under the page the things were picked on. */

@@ -370,7 +370,7 @@ internal object ScrubberEngine {
         val effects = ArrayList<Effect>()
         if (seen.found) effects.add(OverlayEffect(ImmutableList.of<TextureOverlay>(Cover(seen, info.width, info.height))))
         val edited = EditedMediaItem.Builder(MediaItem.fromUri(src)).setEffects(Effects(emptyList(), effects)).build()
-        val why = VideoJob.run(ctx, listOf(src), out, { progress(0.75f + it * 0.25f) }) { l -> Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(VideoJob.PATIENCE_MS).addListener(l).build().also { it.start(edited, out.absolutePath) } }
+        val why = VideoJob.run(ctx, listOf(src), out, { progress(0.75f + it * 0.25f) }) { l -> com.handytools.app.tools.power.VideoJob.builder(ctx).addListener(l).build().also { it.start(edited, out.absolutePath) } }
         if (why != null) out.delete()
         return Scrubbed(why, seen.found)
     }

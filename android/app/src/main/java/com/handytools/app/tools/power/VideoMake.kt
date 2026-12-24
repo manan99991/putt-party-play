@@ -33,7 +33,7 @@ object VideoMake {
         var ok = false
         try {
             val why = VideoJob.run(ctx, listOfNotNull(item.mediaItem.localConfiguration?.uri), out, progress) { l ->
-                val b = Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(VideoJob.PATIENCE_MS).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(l)
+                val b = com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(l)
                 if (bitrate != null) b.setEncoderFactory(DefaultEncoderFactory.Builder(ctx).setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate).build()).build())
                 b.build().also { it.start(item, out.absolutePath) }
             }

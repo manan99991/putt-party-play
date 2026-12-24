@@ -48,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.transformer.Transformer
+import com.handytools.app.tools.comeIntoView
 import com.handytools.app.tools.Share
 import com.handytools.app.ui.ChipRow
 import com.handytools.app.ui.Handy
@@ -406,7 +407,7 @@ fun ConverterToolScreen() {
 
         // ---- error ----
         error?.let {
-            Spacer(Modifier.height(HandyTokens.Space12))
+            Spacer(Modifier.fillMaxWidth().comeIntoView(it, 90).height(HandyTokens.Space12))
             Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, color = HandyColors.Danger)
         }
 
