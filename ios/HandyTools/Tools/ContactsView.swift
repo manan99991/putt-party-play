@@ -31,7 +31,7 @@ struct ContactsView: View {
     struct TidyGroup: Identifiable { let id = UUID(); let title: String; let icon: String; let recs: [ContactRec]; let deletable: Bool }
 
     var body: some View {
-        ToolPage(title: "Contacts", subtitle: "Find anyone by what they have or what's missing, then send, save, back up or fix them together. Duplicates merged, backups on a schedule. All on your phone.", working: busy) {
+        ToolPage(title: "Contacts", subtitle: "Find people by what they have or what's missing. Send, save or fix them together.", working: busy) {
             HowTo("contacts", [
                 "Find contacts that…: tap any box — No email, Has a company, No birthday… — to see just those people.",
                 "They open all ticked: send them to someone, save a spreadsheet, back up, mark, group, fix or delete them together.",

@@ -24,7 +24,7 @@ struct ParkSignView: View {
                 "Got a time limit? Start a parking timer in one tap.",
             ])
             HStack(spacing: HandySpacing.s8) {
-                Button { showCamera = true } label: { Label(L("Photograph the sign"), systemImage: "camera.fill").frame(maxWidth: .infinity) }
+                Button { showCamera = true } label: { Label(L("Take a photo"), systemImage: "camera.fill").frame(maxWidth: .infinity) }
                     .primaryButton().accessibilityIdentifier("parksign-camera")
                 PhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
             }

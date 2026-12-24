@@ -30,7 +30,7 @@ struct ShieldView: View {
                 // row pushed the whole page off the right edge). One lime button on the page: Check it.
                 HStack(spacing: 10) {
                     // 11 Dec deep pass: the usual case is "I just screenshotted a weird text" — one tap checks it.
-                    Button { Task { await newest() } } label: { Label(L("Newest screenshot"), systemImage: "camera.viewfinder").lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: .infinity) }
+                    Button { Task { await newest() } } label: { Label(L("Newest screenshot"), systemImage: "camera.viewfinder").lineLimit(1).minimumScaleFactor(0.7).padding(.horizontal, HandySpacing.s8).frame(maxWidth: .infinity) }
                         .secondaryButton().accessibilityIdentifier("shield-newest")
                     PhotosPicker(selection: $picks, maxSelectionCount: 10, selectionBehavior: .ordered, matching: .images) { Label(L("Choose"), systemImage: "photo").lineLimit(1).frame(maxWidth: .infinity) }.secondaryButton()
                 }
@@ -247,8 +247,9 @@ struct ScamVerdictCard: View {
             Label(L("Report and block it"), systemImage: "hand.raised.fill").font(HandyFont.bodyStrong)
             if ["US", "GB", "CA", "IE"].contains(region), let u = ShieldView.forwardURL(text) {
                 Button { UIApplication.shared.open(u) } label: {
-                    Label(L("Forward it to 7726 (free) — your carrier blocks the sender"), systemImage: "arrowshape.turn.up.right.fill").frame(maxWidth: .infinity)
+                    Label(L("Forward it to 7726 (free)"), systemImage: "arrowshape.turn.up.right.fill").frame(maxWidth: .infinity)
                 }.secondaryButton().accessibilityIdentifier("shield-7726")
+                Text(L("Your carrier then blocks the sender.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
             if let site = ShieldView.officialReport(region) {
                 Link(destination: site.url) { Label("\(L("Report it to")) \(site.name)", systemImage: "building.columns").frame(maxWidth: .infinity) }.secondaryButton()
@@ -256,8 +257,9 @@ struct ScamVerdictCard: View {
             Text(L("To block it: open the message, tap the sender's name at the top, then Block Caller. Then delete the message."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             ShareButton(item: ShieldView.warning(text, findings: r.findings.map(\.title))) {
-                Label(L("Warn my family — they may get the same one"), systemImage: "person.2.wave.2.fill").frame(maxWidth: .infinity)
+                Label(L("Warn my family"), systemImage: "person.2.wave.2.fill").frame(maxWidth: .infinity)
             }.primaryButton()
+            Text(L("They may get the same one.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }.cardStyle(padding: HandySpacing.s12)
     }
 

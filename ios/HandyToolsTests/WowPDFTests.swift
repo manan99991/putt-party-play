@@ -274,6 +274,13 @@ final class WowPDFTests: XCTestCase {
         XCTAssertEqual(DocEngine.onLines(from: CGPoint(x: 0.2, y: 0.7), to: CGPoint(x: 0.4, y: 0.75), lines: lines).count, 1, "no words there: the box as drawn")
     }
 
+    func testMarkingTheSameWordsTwiceStaysYellow() {
+        func h(_ x: CGFloat, _ e: CGFloat, _ y: CGFloat = 0.1, _ c: UIColor = .yellow) -> DocEngine.Annotation { .init(kind: .highlight(CGRect(x: x, y: y, width: e - x, height: 0.02)), color: c) }
+        var m = DocEngine.with([h(0.1, 0.5)], on: []); for _ in 0..<4 { m = DocEngine.with([h(0.1, 0.5)], on: m) }; XCTAssertEqual(m.count, 1)
+        XCTAssertEqual(DocEngine.with([h(0.4, 0.9)], on: m).count, 1); XCTAssertEqual(DocEngine.with([h(0.6, 0.9)], on: m).count, 2); XCTAssertEqual(DocEngine.with([h(0.1, 0.5, 0.13)], on: m).count, 2); XCTAssertEqual(DocEngine.with([h(0.1, 0.5, 0.1, .green)], on: m).count, 2)
+        let box = DocEngine.Annotation(kind: .box(CGRect(x: 0.1, y: 0.1, width: 0.2, height: 0.1), width: 0.004), color: .yellow); XCTAssertEqual(DocEngine.with([box], on: m + [box]).count, 3)
+    }
+
     // MARK: Make Searchable
 
     func testMakingSearchableLeavesThePagesAlone() async throws {

@@ -109,7 +109,7 @@ struct PDFPagesView: View {
             if splitURLs.isEmpty {
                 if items.count > 1 {
                     HStack(spacing: HandySpacing.s8) {
-                        Button { split() } label: { Label(every == 1 ? L("Split into one PDF per page") : LF("Split every %d pages", every), systemImage: "square.split.2x1").lineLimit(1).minimumScaleFactor(0.7).frame(maxWidth: .infinity) }
+                        Button { split() } label: { Label(every == 1 ? L("One PDF per page") : LF("Split every %d pages", every), systemImage: "square.split.2x1").lineLimit(1).minimumScaleFactor(0.7).padding(.horizontal, HandySpacing.s8).frame(maxWidth: .infinity) }
                             .secondaryButton().disabled(working).accessibilityIdentifier("pages-split")
                         Stepper("", value: $every, in: 1...max(1, items.count - 1)).labelsHidden().accessibilityLabel(L("Pages in each PDF")).accessibilityValue("\(every)")
                     }

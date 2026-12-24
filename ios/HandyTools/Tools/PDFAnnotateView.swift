@@ -168,7 +168,7 @@ struct PDFAnnotateView: View {
                 let fit = fitRect(image: img.size, in: geo.size)
                 ZStack(alignment: .topLeading) {
                     Image(uiImage: img).resizable().scaledToFit().frame(width: geo.size.width, height: geo.size.height)
-                    MarksView(marks: thisPageMarks + live).frame(width: fit.width, height: fit.height).offset(x: fit.minX, y: fit.minY).allowsHitTesting(false)
+                    MarksView(marks: DocEngine.with(live, on: thisPageMarks)).frame(width: fit.width, height: fit.height).offset(x: fit.minX, y: fit.minY).allowsHitTesting(false)
                 }
                 .contentShape(Rectangle())
                 .onTapGesture { p in tapped(norm(p, fit)) }
@@ -277,7 +277,7 @@ struct PDFAnnotateView: View {
         if sourceData == data { lines[i] = found }
     }
 
-    private func add(_ new: [DocEngine.Annotation]) { if !new.isEmpty { change(thisPageMarks + new) } }
+    private func add(_ new: [DocEngine.Annotation]) { if !new.isEmpty { change(DocEngine.with(new, on: thisPageMarks)) } }
     private func change(_ marks: [DocEngine.Annotation]) { before[page, default: []].append(thisPageMarks); undone[page] = []; marksByPage[page] = marks }
     private func undo() { guard let last = before[page]?.popLast() else { return }; undone[page, default: []].append(thisPageMarks); marksByPage[page] = last }
     private func redo() { guard let next = undone[page]?.popLast() else { return }; before[page, default: []].append(thisPageMarks); marksByPage[page] = next }

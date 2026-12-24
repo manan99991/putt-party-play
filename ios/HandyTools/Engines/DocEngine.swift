@@ -584,6 +584,23 @@ enum DocEngine {
         }
     }
 
+    /// New marks with the ones already there. Marking the same words twice doesn't make them darker (four times over, yellow came out brown):
+    /// a highlight that meets one of the same colour on its line becomes one with it.
+    static func with(_ new: [Annotation], on old: [Annotation]) -> [Annotation] {
+        var out = old
+        for var m in new {
+            if case .highlight(var r) = m.kind {
+                out.removeAll { o in
+                    guard case .highlight(let q) = o.kind, o.color == m.color, q.insetBy(dx: -0.002, dy: 0).intersects(r), min(q.maxY, r.maxY) - max(q.minY, r.minY) > 0.6 * max(q.height, r.height) else { return false }
+                    r = r.union(q); return true
+                }
+                m.kind = .highlight(r)
+            }
+            out.append(m)
+        }
+        return out
+    }
+
     /// A finger's sweep laid on the lines of writing it went over, the way marking words works in every reader: from where it began to the end of
     /// that line, whole lines between, and up to where it ended. No writing there: just the box that was drawn.
     static func onLines(from a: CGPoint, to b: CGPoint, lines: [OCRLine]) -> [CGRect] {
