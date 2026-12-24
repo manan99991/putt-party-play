@@ -55,6 +55,13 @@ Faults as found on f051058d8. 4, 10 and 14 are fixed as sentences (P042, P047). 
 ![Free phone: no Pro mark, then the lock](final-test/free.jpg)
 ![Now: free Home at three text sizes, receipts at the largest, autorun found, the plan page](final-test/home-free.jpg)
 
+## Not tested
+
+- Anything after b4ac00165: ten commits are on the port branch by now (newest 64e3f3992), among them "the plan marks Pro steps" and "a receipt's day that can't be read stays empty".
+- A real phone, the real camera, real notifications, Play purchases. Everything ran on an Android 14 emulator.
+- Reading a QR code from a photo (P7), a real run of Show it once (B3), turning an autorun on overnight, Spanish pages (X5), and the 40-page PDF beyond opening, signing, locking and keeping pages.
+- What Free up space says when videos are refused: Android gave the permission without asking.
+
 ## Works
 
 - First start on a new phone without any permission: clear, optional, gets to Home (P001, F001).
@@ -91,7 +98,7 @@ Faults as found on f051058d8. 4, 10 and 14 are fixed as sentences (P042, P047). 
 
 **The bar isn't met.** Nothing did the opposite of what was asked. Every sentence with its score: [describe-it-sets-8-9.tsv](final-test/describe-it-sets-8-9.tsv).
 
-How "plan and result differ" was checked: in all 80 the built tool had the plan's steps. I ran 10 built tools on real files and opened 9 of the results (steps P056-058); only 4 of those sentences are from the two sets. Nine did what the plan said. **One didn't:** "make my photo black and white and shrink it to 200 KB" says "smaller than 200 KB" and gave 206,456 bytes (201.6 KB), three times out of three. The cause: KB is divided by 1000 and then multiplied by 1,048,576 (builder/Chain.kt line 995), so "200 KB" lets through 204.8 KB. An upload form with a hard limit refuses it.
+How "plan and result differ" was checked: in all 80 the built tool had the plan's steps. I ran 10 built tools on real files and opened 9 of the results (steps P056-058); only 4 of those sentences are from the two sets. Nine did what the plan said (the turned video only by what the page showed: 7.0 MB for "smaller than 8 MB"; I couldn't open that file; and a small name tag stayed readable-sized where the plan said "all writing"). **One didn't:** "make my photo black and white and shrink it to 200 KB" says "smaller than 200 KB" and gave 206,456 bytes (201.6 KB) for one photo, twice out of twice; another photo came out at 169 KB. The cause: KB is divided by 1000 and then multiplied by 1,048,576 (builder/Chain.kt line 995), so "200 KB" lets through 204.8 KB. An upload form with a hard limit refuses it.
 
 Worst of the misses: "take where and when out of my photo and turn it into a pdf" leaves the location out of the steps (it says so, as "take where"); "hide the text but leave the faces alone" covers both.
 
