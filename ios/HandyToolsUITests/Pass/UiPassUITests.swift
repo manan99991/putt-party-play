@@ -26,7 +26,8 @@ final class UiPassUITests: XCTestCase {
             f.typeText(all[n]); let b = el(a, "describe-build"); guard b.waitForExistence(timeout: 6) else { r += "## \(n + 1) NO BUTTON\n"; continue }
             b.tap(); let asked = el(a, "plan-asked"); let came = asked.waitForExistence(timeout: 20)
             r += "## \(n + 1) \(came ? asked.label : "NO PAGE") => \(words(a))\n"
-            if let j = Optional(XCUIScreen.main.screenshot().image), let d = j.jpegData(compressionQuality: 0.3) { try? d.base64EncodedData().write(to: dir.appendingPathComponent("s\(n + 1).dat")) }
+            let one = a.buttons["which-first"].firstMatch
+            if one.exists { one.tap(); sleep(3); r += "   FIRST => \(words(a).prefix(900))\n" }
             let build = a.buttons["plan-build"].firstMatch
             if build.exists, build.isEnabled { for _ in 0..<6 where !build.isHittable { a.swipeUp() }; build.tap(); _ = build.waitForNonExistence(timeout: 10); sleep(2); r += "   BUILT => \(words(a).prefix(700))\n" }
             try? Data(r.utf8).base64EncodedData().write(to: dir.appendingPathComponent("typed\(part.lowerBound).dat")); a.terminate()
