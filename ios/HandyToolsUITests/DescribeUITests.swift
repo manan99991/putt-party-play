@@ -41,7 +41,7 @@ final class DescribeUITests: XCTestCase {
     }
     func testItsOwnToolAndTheNearestOnes() {
         var app = start("home"); say(app, "take the password off my pdf"); XCTAssertTrue(app.buttons["builtin-open"].firstMatch.waitForExistence(timeout: 12)); keep("own tool")
-        app.buttons["builtin-open"].firstMatch.tap(); sleep(3); XCTAssertEqual(el(app, "current-page").label, "pdfprotect"); keep("own tool opened"); app.terminate()
+        app.buttons["builtin-open"].firstMatch.tap(); XCTAssertTrue(app.staticTexts["Choose a PDF to watermark, lock with a password, block printing and copying — all at once — or unlock."].firstMatch.waitForExistence(timeout: 12)); keep("own tool opened"); app.terminate()
         app = start("home"); say(app, "crop this pdf"); XCTAssertTrue(app.buttons["builder-near-0"].firstMatch.waitForExistence(timeout: 12)); keep("nearest tools"); app.terminate()
         app = start("home"); say(app, "order me a pizza"); XCTAssertTrue(el(app, "plan-none").waitForExistence(timeout: 12)); XCTAssertFalse(app.buttons["builder-near-0"].exists); keep("nothing close")
     }

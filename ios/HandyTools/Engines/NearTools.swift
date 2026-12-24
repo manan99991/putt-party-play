@@ -87,7 +87,7 @@ enum NearTools {
         "mileage": ["log my miles", "business drives"],
         "inventory": ["list what I own", "home inventory for insurance"],
         "brief": ["morning summary", "what's on today"],
-        "ask": ["how much did I spend this month", "what did I spend at the supermarket", "search my own things", "receipts from last month"],
+        "askstuff": ["how much did I spend this month", "what did I spend at the supermarket", "search my own things", "receipts from last month"],
     ]
 
     private static let plain: Set<String> = ["a", "an", "the", "to", "of", "and", "or", "for", "with", "into", "in", "on", "my", "me", "i", "it", "this", "that", "is", "be", "can", "do", "please", "want", "need", "some", "make", "get", "so", "just", "am", "are", "you", "your", "we", "our", "his", "her", "their", "its", "have", "has", "at", "by", "as", "from", "but", "then", "one", "these", "those", "them", "how", "what", "why", "who", "which", "when", "will", "should", "going", "tell", "s", "there", "up", "all", "out", "off"]
@@ -193,7 +193,7 @@ enum NearTools {
 
 /// Android's names for the tools, in the rules both apps share, and ours.
 enum ToolRoutes {
-    private static let ours: [String: String] = ["docs": "scan", "media": "studio", "scrubber": "scrub", "converter": "formatfix", "codes": "qrwifi", "receipts": "warranty", "cleanup": "cleaner", "storage": "cleaner", "lens": "seeread", "voice": "voicenotes", "parked": "gpsdash", "safety": "shield", "videofx": "celebrate", "gifmaker": "video", "scancsv": "datagrab", "texttools": "textstudio", "flashlight": "light"]
+    private static let ours: [String: String] = ["docs": "scan", "media": "studio", "scrubber": "scrub", "converter": "formatfix", "codes": "qrwifi", "receipts": "warranty", "cleanup": "cleaner", "storage": "cleaner", "lens": "seeread", "voice": "voicenotes", "parked": "gpsdash", "safety": "shield", "videofx": "celebrate", "gifmaker": "video", "scancsv": "datagrab", "texttools": "textstudio", "flashlight": "light", "ask": "askstuff"]
     private static let none: Set<String> = ["instruments", "hearing", "network", "myphone", "share", "wallet", "details", "quick"]
     static func id(_ route: String) -> String? { none.contains(route) ? nil : ours[route] ?? route }
 }

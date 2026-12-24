@@ -208,7 +208,7 @@ enum PlanCheck {
         }
         // A to-do list from a photo, a recording or a PDF is a custom tool's job (read it, list the tasks); Untangle plans
         // a day from what you type (28 Nov: "turn my whiteboard photo into a to do list" was sent to Untangle).
-        if (n.contains(.tasks) && n.isDisjoint(with: [.photoIn, .audioIn, .videoIn, .pdfIn])) || (n.contains(.reminders) && !n.contains(.photoIn) && !n.contains(.calendar)) || has(["overwhelmed", "organize my", "organise my", "plan my", "schedule my day"]) {
+        if (n.contains(.tasks) && n.isDisjoint(with: [.photoIn, .audioIn, .videoIn, .pdfIn]) && !Rx.of(#"\b(?:from|out of) (?:this|my|a|the|these) .{0,16}\b(?:list|notes?|letter|page|board|text|e-?mail|message)\b"#).hit(said)) || (n.contains(.reminders) && !n.contains(.photoIn) && !n.contains(.calendar)) || has(["overwhelmed", "organize my", "organise my", "plan my", "schedule my day"]) {
             return BuiltIn(id: "untangle", name: "Untangle",
                            why: "Turns everything on your plate into a timed plan for your day — around how you feel — with a check-in as each step starts and every task added to Reminders with alerts.")
         }
@@ -231,6 +231,7 @@ enum PlanCheck {
         ("pdfannotate", [#"\b(?:highlight|underline|mark up|annotate|draw on)\b.{0,30}\bpdf\b"#]),
         ("pdfpages", [#"\b(?:rotate|reorder|re-order|rearrange)\b.{0,24}\b(?:pages?|pdf)\b"#, #"\b(?:delete|remove|drop|move|turn) (?:a |the |some |blank |two |one |these )*pages?\b"#]),
         ("pdfconvert", [#"\bpages? \d+ (?:as|into|to) (?:a |an )?(?:photo|picture|image|jpe?g|png)\b"#, #"\bpdfs? (?:\w+ ){0,2}(?:in)?to (?:a |an |separate |single )?(?:photos?|images?|pictures?|jpe?gs?|pngs?)\b"#, #"\b(?:take|get|pull|extract|save|rip) (?:all |out )*(?:the |its )?(?:pictures?|photos?|images?) (?:out of|from|in|inside|off) (?:\w+ ){0,2}pdf\b"#, #"\b(?:pages?|each page|every page) (?:of|from|in) (?:\w+ ){0,2}pdf (?:in|as|to|into|out as) (?:a |an |separate )?(?:photos?|images?|pictures?|jpe?gs?|pngs?)\b"#, #"\bpdf (?:in)?to (?:a |an )?(?:photos?|images?|pictures?|jpe?gs?|pngs?|word|docx?)\b"#]),
+        ("audiotags", [#"\b(?:rename|label|tag)\b.{0,16}\b(?:recordings?|voice memos?|songs?|audio)\b"#]),
         ("ringtone", [#"\bringtones?\b"#, #"\b(?:notification|alarm) sound\b"#]),
         ("audioedit", [#"\b(?:trim|cut|remove|take out|get rid of)\b.{0,30}\b(?:silen\w+|pauses?|gaps?)\b"#, #"\b(?:trim|cut|shorten)\b.{0,34}\b(?:recording|voice memo|audio|song|podcast)\b"#]),
         ("audiocompress", [#"\b(?:shrink|compress|smaller|reduce)\b.{0,20}\b(?:recording|voice memo|audio|podcast)\b"#, #"\b(?:recording|voice memo|audio)\b.{0,20}\b(?:smaller|too big|under \d+)\b"#]),
@@ -284,6 +285,8 @@ enum PlanCheck {
     /// One of Tenzy's own tools, with its name and what it does.
     static func tool(_ id: String) -> BuiltIn {
         if let f = fullTools.first(where: { $0.id == id }) { return BuiltIn(id: f.id, name: f.name, why: f.why, offerBuild: false) }
+        // It takes one off as well, and "Lock a PDF" says the opposite to someone who asked for that.
+        if id == "pdfprotect" { return BuiltIn(id: id, name: "PDF password", why: "Puts a password on a PDF, or takes it off when you know it.", offerBuild: false) }
         let t = TOOLS.first { $0.id == id }
         return BuiltIn(id: id, name: HomeShelves.jobName(id) ?? t?.name ?? "Ask your stuff", why: t?.blurb ?? "Looks through what you've kept in Tenzy", offerBuild: false)
     }

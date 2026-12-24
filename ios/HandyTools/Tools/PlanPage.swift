@@ -28,7 +28,7 @@ struct PlanPage: View {
     }
 
     /// The name a tool goes by on Home; nil when this phone doesn't have it.
-    static func label(_ id: String) -> String? { TOOLS.first { $0.id == id }.map { L(HomeShelves.jobName(id) ?? $0.name) } }
+    static func label(_ id: String) -> String? { id == "askstuff" ? L("Ask your stuff") : TOOLS.first { $0.id == id }.map { L(HomeShelves.jobName(id) ?? $0.name) } }
 
     var body: some View {
         ScrollView {

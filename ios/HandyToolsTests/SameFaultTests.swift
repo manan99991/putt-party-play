@@ -212,7 +212,8 @@ import AVFoundation
             if !right { bad.append(ask) }
         }
         XCTAssertEqual(bad, [])
-        XCTAssertEqual(PlanCheck.builtIn("add page numbers to a pdf")?.name, "Organize Pages")
+        // No step numbers pages: that's said, with the page tool one tap away.
+        if case .none(let cannot, let near, _) = Describe.read("add page numbers to a pdf") { XCTAssertEqual(cannot, ["adding page numbers"]); XCTAssertTrue(near.contains("pdfpages"), "\(near)") } else { XCTFail("\(Describe.read("add page numbers to a pdf"))") }
         XCTAssertNotNil(PlanCheck.cantBuild("rename my photos by date"))
         let mp3 = await ChainPlanner.plan("video into an mp3"); XCTAssertTrue(mp3?.cannotDo.contains { $0.contains("M4A") } ?? false)
         let sold = await ChainPlanner.plan("watermark saying Sold"); XCTAssertEqual(sold?.chain.steps.first { $0.block == .watermark }?.settings["text"]?.lowercased(), "sold")
