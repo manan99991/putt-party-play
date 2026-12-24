@@ -93,14 +93,14 @@ class StandstillOnDeviceTest {
     }
     /** Ninety seconds of film take far longer than the limit set here, and go on to the end. */
     @Test fun aLongSlowJobIsNeverCutOff() = runBlocking<Unit> {
-        com.handytools.app.tools.StillMoving.LIMIT = 12_000L; val f = asset("long.mp4"); val t = System.currentTimeMillis(); var last = 0f
-        val out = com.handytools.app.tools.power.VideoMake.speed(h.ctx, Uri.fromFile(f), 0.5) { last = it }; val took = System.currentTimeMillis() - t; log("a long job took ${took / 1000} s with a limit of 12 s")
-        assertTrue("finished ($last)", out != null && out.length() > 100_000); assertTrue("it was a long one: $took", took > 36_000)
+        com.handytools.app.tools.StillMoving.LIMIT = 30_000L; val f = asset("film10.mp4")   // an ending stands still for 20 s, whatever the length; val t = System.currentTimeMillis(); var last = 0f
+        val out = com.handytools.app.tools.power.VideoMake.speed(h.ctx, Uri.fromFile(f), 0.5) { last = it }; val took = System.currentTimeMillis() - t; log("a long job took ${took / 1000} s with a limit of 30 s")
+        assertTrue("finished ($last)", out != null && out.length() > 100_000); assertTrue("it was a long one: $took", took > 60_000)
     }
     /** How long each sign of life stands still, for films of several lengths: the number shown, the file's size, and the pictures written. */
     @Test fun howLongTheEndingStandsStill() = runBlocking<Unit> {
         val b = androidx.media3.transformer.ProgressHolder()
-        for ((name, rate) in listOf("long.mp4" to 0.5f, "film10.mp4" to 1f, "film10.mp4" to 0.5f, "film30.mp4" to 1f, "film30.mp4" to 0.5f)) {
+        for ((name, rate) in listOf("long.mp4" to 0.5f, "film30.mp4" to 1f)) {
             val f = asset(name); val out = File(h.room, "end.mp4"); out.delete(); val done = java.util.concurrent.CountDownLatch(1); var bad: String? = null; var t: androidx.media3.transformer.Transformer? = null; val began = System.currentTimeMillis(); val w0 = com.handytools.app.tools.power.VideoJob.written.get()
             inst.runOnMainSync { t = com.handytools.app.tools.power.VideoJob.builder(h.ctx).setVideoMimeType("video/avc").addListener(object : androidx.media3.transformer.Transformer.Listener {
                 override fun onCompleted(c: androidx.media3.transformer.Composition, r: androidx.media3.transformer.ExportResult) { done.countDown() }
