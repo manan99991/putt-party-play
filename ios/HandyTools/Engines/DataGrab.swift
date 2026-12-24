@@ -724,7 +724,7 @@ enum DataGrab {
             if low.range(of: #"[$€£₹]\s?\d|\bfree\b|price|ticket|admission|entry|rsvp|contact|call|@|www\.|dress|bring|parking|doors"#, options: .regularExpression) != nil { key.append(String(tidy)) }
             else if l.split(separator: " ").count >= 4 { more.append(String(tidy)) }
         }
-        e.notes = (key + more).prefix(8).joined(separator: "\n")
+        e.notes = (key + more).joined(separator: "\n")
         return e
     }
 

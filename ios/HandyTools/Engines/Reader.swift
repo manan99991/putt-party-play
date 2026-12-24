@@ -226,13 +226,9 @@ enum VoiceList {
 enum ReadSource {
     static func fromPDF(_ url: URL) -> String {
         let access = url.startAccessingSecurityScopedResource(); defer { if access { url.stopAccessingSecurityScopedResource() } }
-        guard let doc = PDFDocument(url: url) else { return "" }
-        var parts: [String] = []
-        for i in 0..<doc.pageCount { if let s = doc.page(at: i)?.string, s.trimmingCharacters(in: .whitespacesAndNewlines).count > 20 { parts.append(s) } }
-        if parts.isEmpty {   // scanned PDF: OCR the pages
-            for img in ((try? Data(contentsOf: url)).flatMap { PageImages($0, maxWidth: 1400) } ?? PageImages(images: [])).prefix(30) { parts.append(DocEngine.text(DocEngine.recognize(img))) }
-        }
-        return cleanup(parts.joined(separator: "\n\n"))
+        // Every page, typed or scanned: scans stopped at 30 pages, and scanned pages among typed ones were left out (24 Dec).
+        guard let data = try? Data(contentsOf: url) else { return "" }
+        return cleanup(DocEngine.pdfText(data))
     }
 
     static func fromWeb(_ url: URL) async -> String {

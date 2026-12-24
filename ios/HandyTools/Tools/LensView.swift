@@ -43,7 +43,7 @@ struct LensView: View {
         .onAppear { reader.rate = Float(rate); if Launch.sample, text.isEmpty { text = "Tenant shall indemnify and hold harmless the Landlord. This Agreement shall automatically renew for successive twelve-month terms unless either party gives 60 days' notice. All disputes are subject to binding arbitration. Late fee of $75 applies after a 5-day grace period." } }
         .onDisappear { reader.pause() }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
-            if case .success(let url) = res { busy = true; Task.detached { let t = ReadSource.fromPDF(url); await MainActor.run { busy = false; setText(String(t.prefix(12_000))) } } }
+            if case .success(let url) = res { busy = true; Task.detached { let t = ReadSource.fromPDF(url); await MainActor.run { busy = false; setText(t) } } }
         }
         .onChange(of: photoItem) { _, item in
             guard let item else { return }

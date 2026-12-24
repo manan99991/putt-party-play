@@ -819,10 +819,8 @@ enum ChainRunner {
             switch p {
             case .text(let t): return t
             case .file(let d, let e) where e.lowercased() == "pdf":
-                guard let doc = PDFDocument(data: d) else { return "" }
-                if let s = doc.string, s.contains(where: \.isLetter) { return s }
-                // A scan: its first pages are read.
-                return (0..<min(3, doc.pageCount)).compactMap { doc.page(at: $0) }.map { pg in autoreleasepool { DocEngine.recognize(DocEngine.renderPage(pg, maxWidth: 1600)).map(\.text).joined(separator: "\n") } }.joined(separator: "\n")
+                // Every page, scanned ones too: a word on page four of a scan didn't count (24 Dec).
+                return DocEngine.pdfText(d)
             default: return picture().map { DocEngine.recognize($0).map(\.text).joined(separator: "\n") } ?? ""
             }
         }
@@ -1651,7 +1649,7 @@ enum ChainText {
     static let trimLengths = [15, 30, 60, 90]
     /// The part of a video to keep, in seconds. `side` is "first" or "last"; a video shorter than the length is kept whole.
     static func trimWindow(side: String?, secs: String?, duration: Double) -> (start: Double, end: Double) {
-        let want = Double(min(600, max(1, Int(secs ?? "") ?? 30)))
+        let want = Double(max(1, Int(secs ?? "") ?? 30))
         let d = max(0, duration)
         if d <= want { return (0, d) }
         return side == "last" ? (d - want, d) : (0, want)

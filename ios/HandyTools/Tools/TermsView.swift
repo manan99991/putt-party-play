@@ -109,6 +109,10 @@ struct TermsView: View {
         ShareButton(item: summary(r)) { Label(L("Share this summary"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
         Text(L(r.byAI ? (AIEngine.cloudOn ? "Written by Apple Intelligence from the text you gave." : "Written by the AI on your phone from the text you gave.") : "Found by Tenzy's checks on your phone."))
             .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+        if r.byAI, r.partly {
+            Text(L("This is a long one: the summary is written from its opening and the clauses Tenzy flagged. The checks read all of it."))
+                .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("terms-partly")
+        }
     }
 
     private func card(_ title: String, icon: String, color: Color, @ViewBuilder _ content: () -> some View) -> some View {

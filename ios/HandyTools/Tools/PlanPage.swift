@@ -31,18 +31,18 @@ struct PlanPage: View {
     static func label(_ id: String) -> String? { id == "askstuff" ? L("Ask your stuff") : TOOLS.first { $0.id == id }.map { L(HomeShelves.jobName(id) ?? $0.name) } }
 
     var body: some View {
-        ScrollView {
+        ScrollViewReader { up in ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 switch said {
                 case .ask(let q): which(q)
-                case .plan(let p): PlanLines(plan: p, hint: hint(p), asked: asked, onBuild: { if !onBuild($0) { showPro = true } }, onChange: onChange, onOpen: open, onBack: { dismiss() }).id(words)
+                case .plan(let p): PlanLines(plan: p, hint: hint(p), asked: asked, onBuild: { if !onBuild($0) { showPro = true } }, onChange: onChange, onOpen: open, onBack: { dismiss() }, toTop: { up.scrollTo("plan-top", anchor: .top) }).id(words)
                 case .own(let id, let not, let near, let steps): own(id, not, near, steps)
                 case .none(let cannot, let near, let maybe): closest(cannot, near, maybe)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(HandySpacing.gutter)
-        }
+            .padding(HandySpacing.gutter).id("plan-top")
+        } }
         .background(HandyColor.bg)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { dismiss() }.accessibilityIdentifier("plan-close") } }
         .navigationBarTitleDisplayMode(.inline)
@@ -156,13 +156,16 @@ private struct PlanLines: View {
     let onChange: (Chain, String?) -> Void
     let onOpen: (String) -> Void
     let onBack: () -> Void
+    let toTop: () -> Void
     @State private var c: Chain
+    /// "No, something else": the plan makes room for the other ways to go on, and is kept as it is for the way back.
+    @State private var no = false
     /// The step whose choices are open. A password or words that aren't there yet are asked for straight away.
     @State private var open: Int?
     @ObservedObject private var store = StoreManager.shared
 
-    init(plan: Describe.Plan, hint: String?, asked: String, onBuild: @escaping (Chain) -> Void, onChange: @escaping (Chain, String?) -> Void, onOpen: @escaping (String) -> Void, onBack: @escaping () -> Void) {
-        self.plan = plan; self.hint = hint; self.asked = asked; self.onBuild = onBuild; self.onChange = onChange; self.onOpen = onOpen; self.onBack = onBack
+    init(plan: Describe.Plan, hint: String?, asked: String, onBuild: @escaping (Chain) -> Void, onChange: @escaping (Chain, String?) -> Void, onOpen: @escaping (String) -> Void, onBack: @escaping () -> Void, toTop: @escaping () -> Void) {
+        self.toTop = toTop; self.plan = plan; self.hint = hint; self.asked = asked; self.onBuild = onBuild; self.onChange = onChange; self.onOpen = onOpen; self.onBack = onBack
         _c = State(initialValue: plan.chain); _open = State(initialValue: plan.chain.steps.firstIndex(where: Describe.waits))
     }
 
@@ -172,47 +175,70 @@ private struct PlanLines: View {
     }
 
     var body: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s12) { if no { others } else { thePlan } }
+            .onChange(of: no) { toTop() }
+    }
+
+    private func head(_ title: String, _ id: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(L(title)).font(HandyFont.title).foregroundStyle(HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier(id)
+            Text(asked).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("plan-asked")
+        }
+    }
+
+    /// Title, what was asked, the steps, what isn't in it, and two buttons: yes, or no.
+    @ViewBuilder private var thePlan: some View {
         let lines = Describe.lines(c), nothing = c.steps.isEmpty && lines.allSatisfy { $0.what == .when }
         let problem = c.steps.isEmpty ? nil : c.problem(starting: c.startsWith ?? .image)
         let waits = c.steps.contains(where: Describe.waits)
-        VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(L("This will:")).font(HandyFont.title).foregroundStyle(HandyColor.textPrimary).accessibilityAddTraits(.isHeader).accessibilityIdentifier("plan-page")
-                Text(asked).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("plan-asked")
+        head(plan.sure ? "Here's the plan" : "Is this what you meant?", "plan-page")
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Text(L("This will:")).font(HandyFont.cardTitle).foregroundStyle(HandyColor.textPrimary).accessibilityAddTraits(.isHeader)
+            if nothing { Text(L("Nothing is left to do. Tap “No, something else” to change it or say it another way.")).font(HandyFont.body).accessibilityIdentifier("plan-empty") }
+            ForEach(Array(lines.enumerated()), id: \.element.id) { n, l in
+                if n > 0 { Divider() }
+                row(n, l)
             }
-            VStack(alignment: .leading, spacing: HandySpacing.s8) {
-                if nothing { Text(L("Nothing is left to do. Change it, or say it another way.")).font(HandyFont.body).accessibilityIdentifier("plan-empty") }
-                ForEach(Array(lines.enumerated()), id: \.element.id) { n, l in
-                    if n > 0 { Divider() }
-                    row(n, l)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s16)
-            if !plan.not.isEmpty {
-                Self.left(plan.not)
-                if let r = plan.elsewhere, let name = PlanPage.label(r) {
-                    Button { onOpen(r) } label: { Text(String(format: L("For that part, open “%@”."), name)) }.textButton().accessibilityIdentifier("plan-elsewhere")
-                }
-            }
-            // What was left out and a step does: one tap puts it in.
-            ForEach(Array(offers.enumerated()), id: \.offset) { k, o in
-                Button { withAnimation { c = o.with; open = o.with.steps.firstIndex(where: Describe.waits) } } label: {
-                    Label(String(format: L("Add: %@"), o.say), systemImage: "plus.circle.fill").frame(maxWidth: .infinity)
-                }.secondaryButton().accessibilityIdentifier("plan-add-\(k)")
-            }
-            if let hint { Text(L(hint)).font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("plan-hint") }
-            if let problem { Text(problem).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("plan-problem") }
-            if waits, problem == nil {
-                Text(L(c.steps.contains { $0.block == .pdfLock && Describe.waits($0) } ? "Type the password above to go on." : "Type your words above to go on."))
-                    .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).accessibilityIdentifier("plan-waits")
-            }
-            Button { onBuild(named) } label: { Text(L("Build it")).frame(maxWidth: .infinity) }.primaryButton()
-                .disabled(nothing || problem != nil || waits).accessibilityIdentifier("plan-build")
-            Button { onChange(named, hint) } label: { Text(L("Change it")).frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("plan-edit")
-            Text(L("Nothing is saved or run until you tap Build it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            NearestTools(ids: plan.near, open: onOpen)
-            Button { onBack() } label: { Text(L("Say it another way")).frame(maxWidth: .infinity) }.textButton().accessibilityIdentifier("plan-back")
         }
+        .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s16)
+        if !plan.not.isEmpty {
+            Self.left(plan.not)
+            if let r = partOf, let name = PlanPage.label(r) {
+                Button { onOpen(r) } label: { Text(String(format: L("For that part, open “%@”."), name)) }.textButton().accessibilityIdentifier("plan-elsewhere")
+            }
+        }
+        // What was left out and a step does: one tap puts it in.
+        ForEach(Array(offers.enumerated()), id: \.offset) { k, o in
+            Button { withAnimation { c = o.with; open = o.with.steps.firstIndex(where: Describe.waits) } } label: {
+                Label(String(format: L("Add: %@"), o.say), systemImage: "plus.circle.fill").frame(maxWidth: .infinity)
+            }.secondaryButton().accessibilityIdentifier("plan-add-\(k)")
+        }
+        if let hint { Text(L(hint)).font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("plan-hint") }
+        if let problem { Text(problem).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("plan-problem") }
+        if waits, problem == nil {
+            Text(L(c.steps.contains { $0.block == .pdfLock && Describe.waits($0) } ? "Type the password above to go on." : "Type your words above to go on."))
+                .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).accessibilityIdentifier("plan-waits")
+        }
+        Button { onBuild(named) } label: { Text(L("Build it")).frame(maxWidth: .infinity) }.primaryButton()
+            .disabled(nothing || problem != nil || waits).accessibilityIdentifier("plan-build")
+        Button { no = true } label: { Text(L("No, something else")).frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("plan-no")
+        Text(L("Nothing is saved or run until you tap Build it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+    }
+
+    /// In place of the plan: these steps changed, other words, the closest tools, or back. Each once.
+    @ViewBuilder private var others: some View {
+        head("What would you like instead?", "plan-else")
+        Button { onChange(named, hint) } label: { Text(L("Change the steps")).frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("plan-edit")
+        Button { onBack() } label: { Text(L("Say it another way")).frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("plan-back")
+        NearestTools(ids: near, title: "Open one of these:", open: onOpen)
+        Button { no = false } label: { Label(L("Back to the plan"), systemImage: "chevron.left").frame(maxWidth: .infinity) }.textButton().accessibilityIdentifier("plan-return")
+    }
+
+    /// The tool for the part that isn't in the plan: offered only when no step can be added for it.
+    private var partOf: String? { offers.isEmpty ? plan.elsewhere : nil }
+    private var near: [String] {
+        var seen = Set<String>()
+        return (plan.near + [plan.elsewhere].compactMap { $0 }).filter { $0 != partOf && seen.insert($0).inserted }
     }
 
     /// A plan changed on this page is named for what it does now.
@@ -225,16 +251,8 @@ private struct PlanLines: View {
 
     @ViewBuilder private func row(_ n: Int, _ l: Describe.Line) -> some View {
         Text("\(n + 1). \(l.text)").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("plan-line-\(n)")
-        HStack(spacing: HandySpacing.s16) {
-            // Said here, not after "Build it".
-            if let i = l.step, c.steps.indices.contains(i), c.steps[i].block.isProStep, !store.isPremium { ProTag() }
-            if let i = l.step {
-                Button { withAnimation { open = open == i ? nil : i } } label: { Text(L("Change")).frame(minHeight: 44) }
-                    .accessibilityLabel("\(L("Change")): \(l.text)").accessibilityIdentifier("plan-change-\(n)")
-            }
-            Button { withAnimation { open = nil; c = Describe.without(c, l) } } label: { Text(L("Remove")).frame(minHeight: 44) }
-                .accessibilityLabel("\(L("Remove")): \(l.text)").accessibilityIdentifier("plan-remove-\(n)")
-        }
+        // Side by side; at the largest text sizes one under the other.
+        ViewThatFits(in: .horizontal) { HStack(spacing: HandySpacing.s16) { choices(n, l) }; VStack(alignment: .leading, spacing: 0) { choices(n, l) } }
         .font(HandyFont.body).buttonStyle(.plain).foregroundStyle(HandyColor.accent)
         if let i = l.step, open == i, c.steps.indices.contains(i) {
             StepSettings(step: Binding(get: { c.steps.indices.contains(i) ? c.steps[i] : ChainStep(block: .cleanText) }, set: { if c.steps.indices.contains(i) { c.steps[i] = $0 } }),
@@ -247,5 +265,16 @@ private struct PlanLines: View {
                     .accessibilityIdentifier("plan-swap-\(n)")
             }
         }
+    }
+
+    @ViewBuilder private func choices(_ n: Int, _ l: Describe.Line) -> some View {
+        // Said here, not after "Build it".
+        if let i = l.step, c.steps.indices.contains(i), c.steps[i].block.isProStep, !store.isPremium { ProTag() }
+        if let i = l.step {
+            Button { withAnimation { open = open == i ? nil : i } } label: { Text(L("Change")).fixedSize().frame(minHeight: 44) }
+                .accessibilityLabel("\(L("Change")): \(l.text)").accessibilityIdentifier("plan-change-\(n)")
+        }
+        Button { withAnimation { open = nil; c = Describe.without(c, l) } } label: { Text(L("Remove")).fixedSize().frame(minHeight: 44) }
+            .accessibilityLabel("\(L("Remove")): \(l.text)").accessibilityIdentifier("plan-remove-\(n)")
     }
 }

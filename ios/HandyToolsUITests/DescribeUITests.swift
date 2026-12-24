@@ -50,6 +50,23 @@ final class DescribeUITests: XCTestCase {
         let n = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'plan-line-'")).count; XCTAssertEqual(n, 2)
         app.buttons["plan-change-1"].firstMatch.tap(); sleep(1); keep("a step opened"); app.buttons["plan-remove-0"].firstMatch.tap(); sleep(1)
         XCTAssertFalse(el(app, "plan-line-1").exists); keep("one left")
-        let edit = app.buttons["plan-edit"].firstMatch; reach(app, edit); edit.tap(); XCTAssertTrue(app.textFields["tool-name"].firstMatch.waitForExistence(timeout: 10)); keep("in the editor")
+        XCTAssertFalse(app.buttons["plan-edit"].exists, "the other ways wait behind No"); let no = app.buttons["plan-no"].firstMatch; reach(app, no); no.tap()
+        let edit = app.buttons["plan-edit"].firstMatch; XCTAssertTrue(edit.waitForExistence(timeout: 5)); edit.tap(); XCTAssertTrue(app.textFields["tool-name"].firstMatch.waitForExistence(timeout: 10)); keep("in the editor")
+    }
+    /// Two buttons under the plan. "No, something else" makes room for the rest, each once, and the way back finds the plan as it was left.
+    func testNoSomethingElseReplacesThePlanAndComesBack() {
+        for (name, more) in [("normal", [String]()), ("largest", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])] {
+            let app = start("build", more); let go = el(app, "describe-field"); for _ in 0..<6 where !(go.exists && go.isHittable) { app.swipeUp() }
+            say(app, "shrink my video under 10 mb and add music"); XCTAssertTrue(el(app, "plan-page").waitForExistence(timeout: 15)); sleep(1); keep("page \(name) 1")
+            let no = app.buttons["plan-no"].firstMatch
+            for i in 2..<8 where !no.isHittable { app.swipeUp(); sleep(1); keep("page \(name) \(i)") }
+            for id in ["plan-edit", "plan-back", "builder-near-0"] { XCTAssertFalse(app.buttons[id].exists, id) }
+            app.swipeUp(); sleep(1); keep("page \(name) end"); no.tap(); XCTAssertTrue(app.buttons["plan-edit"].firstMatch.waitForExistence(timeout: 5)); sleep(1); keep("no \(name) 1")
+            XCTAssertFalse(app.buttons["plan-build"].exists); XCTAssertTrue(app.buttons["plan-back"].firstMatch.exists)
+            let labels = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'builder-near-' OR identifier IN {'plan-edit','plan-back','plan-return'}")).allElementsBoundByIndex.map(\.label)
+            XCTAssertEqual(labels.count, Set(labels).count, "\(labels)")
+            let back = app.buttons["plan-return"].firstMatch; for i in 2..<6 where !back.isHittable { app.swipeUp(); sleep(1); keep("no \(name) \(i)") }
+            back.tap(); XCTAssertTrue(el(app, "plan-line-0").waitForExistence(timeout: 5)); app.terminate()
+        }
     }
 }

@@ -83,7 +83,7 @@ struct StickerMakerView: View {
         .onChange(of: preview) { _, _ in rerenderMotion(thumbsToo: true) }
         .onChange(of: motion) { _, _ in rerenderMotion(); resetActions() }
         .onChange(of: animated) { _, on in resetActions(); if on { rerenderMotion(thumbsToo: true) } }
-        .handoffPhotos("sticker") { imgs in cut(Array(imgs.prefix(12))) }
+        .handoffPhotos("sticker") { imgs in cut(imgs) }
     }
 
     // MARK: - Pick

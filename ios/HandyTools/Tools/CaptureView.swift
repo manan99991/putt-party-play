@@ -257,7 +257,7 @@ struct Detected: Identifiable {
     static func scan(_ text: String) -> [Detected] {
         guard let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.phoneNumber.rawValue | NSTextCheckingResult.CheckingType.link.rawValue | NSTextCheckingResult.CheckingType.address.rawValue | NSTextCheckingResult.CheckingType.date.rawValue) else { return [] }
         var out: [Detected] = []
-        for m in det.matches(in: text, range: NSRange(text.startIndex..., in: text)).prefix(12) {
+        for m in det.matches(in: text, range: NSRange(text.startIndex..., in: text)) {
             switch m.resultType {
             case .phoneNumber:
                 if let n = m.phoneNumber, let u = URL(string: "tel:" + n.filter { "+0123456789".contains($0) }) { out.append(Detected(label: "Call \(n)", icon: "phone", url: u)) }

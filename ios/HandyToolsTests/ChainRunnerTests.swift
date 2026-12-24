@@ -780,11 +780,10 @@ final class InputTests: XCTestCase {
         try data.write(to: url); defer { try? FileManager.default.removeItem(at: url) }
         let words = try XCTUnwrap(PDFInput.text(from: url))
         XCTAssertTrue(words.contains("Invoice 1042")); XCTAssertTrue(words.contains("Second page"))
-        let pages = PDFInput.pages(from: url)
-        XCTAssertEqual(pages.count, 2)
-        XCTAssertEqual(pages[0].size.width / pages[0].size.height, 612.0 / 792.0, accuracy: 0.01)
-        XCTAssertEqual(max(pages[0].size.width, pages[0].size.height), 2000, accuracy: 2)
-        XCTAssertEqual(PDFInput.pages(from: url, limit: 1).count, 1)
+        let pages = try XCTUnwrap(PDFInput.pages(from: url)), first = try XCTUnwrap(pages.image(0))
+        XCTAssertEqual(pages.count, 2); XCTAssertNotNil(pages.image(1))
+        XCTAssertEqual(first.size.width / first.size.height, 612.0 / 792.0, accuracy: 0.01)
+        XCTAssertEqual(max(first.size.width, first.size.height), 2000, accuracy: 2)
         XCTAssertNil(PDFInput.text(from: FileManager.default.temporaryDirectory.appendingPathComponent("missing-\(UUID().uuidString).pdf")))
     }
 }

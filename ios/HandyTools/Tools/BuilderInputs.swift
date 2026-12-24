@@ -31,29 +31,35 @@ enum PDFInput {
         return PDFDocument(data: data)
     }
 
-    /// The words in a PDF. nil if it can't be opened; empty if it has no text (a scan).
+    /// The words in a PDF, scanned pages too. nil if it can't be opened.
     static func text(from url: URL) -> String? {
-        guard let doc = open(url) else { return nil }
-        return (doc.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        guard let data = try? Data(contentsOf: url), PDFDocument(data: data) != nil else { return nil }
+        return DocEngine.pdfText(data)
     }
 
-    /// Each page as a picture sharp enough to read (long side about 2000 px), up to `limit` pages.
-    static func pages(from url: URL, limit: Int = 20) -> [UIImage] {
-        guard let doc = open(url) else { return [] }
-        return (0..<min(doc.pageCount, limit)).compactMap { i in
+    /// Every page as a picture sharp enough to read (long side about 2000 px), each drawn when it's asked for: the first twenty were all there was (24 Dec).
+    static func pages(from url: URL) -> Pages? { open(url).flatMap { $0.pageCount > 0 ? Pages(doc: $0) : nil } }
+    final class Pages: @unchecked Sendable {
+        private let doc: PDFDocument, lock = NSLock()
+        init(doc: PDFDocument) { self.doc = doc }
+        var count: Int { doc.pageCount }
+        func image(_ i: Int) -> UIImage? {
+            lock.lock(); defer { lock.unlock() }
             guard let page = doc.page(at: i) else { return nil }
             let b = page.bounds(for: .mediaBox)
             let longSide = max(b.width, b.height, 1)
             let scale = min(3, 2000 / longSide)
             let size = CGSize(width: b.width * scale, height: b.height * scale)
             let f = UIGraphicsImageRendererFormat.default(); f.scale = 1; f.opaque = true
-            return UIGraphicsImageRenderer(size: size, format: f).image { c in
+            return autoreleasepool { UIGraphicsImageRenderer(size: size, format: f).image { c in
                 UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: size))
                 c.cgContext.translateBy(x: 0, y: size.height)
                 c.cgContext.scaleBy(x: scale, y: -scale)
                 c.cgContext.translateBy(x: -b.minX, y: -b.minY)
                 page.draw(with: .mediaBox, to: c.cgContext)
-            }
+            } }
         }
     }
 }

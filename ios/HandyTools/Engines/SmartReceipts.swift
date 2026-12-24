@@ -244,8 +244,8 @@ enum SmartReceipts {
         for u in pdfs {
             if Task.isCancelled { break }
             bar.say("\(L("Reading")) \(u.lastPathComponent)"); bar.begin(u.path, limit: 20, worth: 2)
-            // A PDF of many scanned pages is a long read: a minute at most, then the next one.
-            for e in await Deadline.run(60, { await readPDF(u) }) ?? [] where box.add(e) { found(e) }
+            // As long as its pages take, each with its own limit: a minute for the whole of it lost a long scan's receipts (24 Dec).
+            for e in await readPDF(u) where box.add(e) { found(e) }
             bar.end(u.path)
         }
         bar.finish()
@@ -348,7 +348,8 @@ enum SmartReceipts {
         guard let doc = PDFDocument(url: url), !doc.isLocked else { return [] }
         let taken = (try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? Date()
         var pages: [String] = []
-        for i in 0..<min(doc.pageCount, 40) {
+        for i in 0..<doc.pageCount {
+            if Task.isCancelled { break }
             guard let page = doc.page(at: i) else { continue }
             var t = page.string ?? ""
             if t.trimmingCharacters(in: .whitespacesAndNewlines).count < 20 {

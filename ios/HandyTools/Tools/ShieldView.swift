@@ -280,11 +280,12 @@ struct ScamVerdictCard: View {
         guard AIEngine.isAvailable, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         aiBusy = true
         defer { aiBusy = false }
-        let reply = try? await AIEngine.run(instructions: Self.aiInstructions, prompt: "Message received:\n" + String(text.prefix(4000)), timeout: 30, permissive: true)
+        // All of it, however long: the same reading as the "Check for a scam" step.
+        let said = await ChainMedia.scamOpinion(text)
         guard !Task.isCancelled else { return }
-        guard let reply, let v = Self.readAIVerdict(from: reply) else { aiQuiet = true; return }
+        guard let said else { aiQuiet = true; return }
+        let v = said.verdict, shown = said.words
         aiVerdict = v
-        let shown = Self.aiReadable(reply)
         aiOpinion = shown.isEmpty ? L(v.rawValue) : TextTools.capitalizeSentences("\(L(v.rawValue)). \(shown)")
     }
 }

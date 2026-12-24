@@ -60,7 +60,7 @@ enum SmartTidy {
         var out: [Group] = [], unread: [String] = []
         // Screenshots older than a week.
         progress?(0.02, L("Looking at your screenshots…"))
-        let old = Array(PhotoCleaner.oldScreenshots(days: 7).prefix(600)), all = PhotoFinder.loadCache()
+        let old = PhotoCleaner.oldScreenshots(days: 7), all = PhotoFinder.loadCache()
         let shots = await sort(old.map { SweepPhoto($0.asset) }, cache: all) { f, w in progress?(0.02 + 0.5 * f, w) }
         PhotoFinder.saveCache(shots.cache); unread += shots.unread
         let drop = old.filter { shots.clutter.contains($0.id) }
@@ -98,7 +98,7 @@ enum SmartTidy {
         switch g.id {
         case "screenshots": return String(format: L("Over a week old. %d kept: people, receipts, tickets, codes, cards, menus, documents and favourites."), g.kept)
         case "unread": return L("Still in iCloud, or couldn't be opened. Tenzy leaves these alone.")
-        case "duplicates": return String(format: L("Copies that look the same. The best of each kept (%d sets): your favourite, else the biggest copy."), g.kept)
+        case "duplicates": return String(format: L("Copies that look the same. The best of each kept (%d sets): your favourite, else the biggest copy."), g.kept) + " " + L("Among your newest 600 photos. Free up space looks at all of them.")
         default: return String(format: L("The hidden frames behind %d bursts. The one you or iPhone picked is kept."), g.kept)
         }
     }

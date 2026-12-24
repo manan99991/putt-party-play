@@ -222,7 +222,18 @@ enum ChainMedia {
     /// The scam checker's second opinion from the phone's own model, as Message Shield has it: the step said less than the tool (24 Dec). nil when there is
     /// no model or it says nothing useful.
     static func scamOpinion(_ text: String) async -> (verdict: ScamAnalyzer.Verdict, words: String)? {
-        guard AIEngine.isAvailable, let reply = try? await AIEngine.run(instructions: ScamVerdictCard.aiInstructions, prompt: "Message received:\n" + String(text.prefix(4000)), timeout: 30, permissive: true),
+        // A long one is read piece by piece and the worst answer stands: a scam's link sits at the end as often as at the start (24 Dec).
+        var worst: (verdict: ScamAnalyzer.Verdict, words: String)?
+        for p in pieces(text, limit: 4_000) {
+            if Task.isCancelled { break }
+            guard let o = await scamPiece(p) else { continue }
+            if o.verdict == .likelyScam { return o }
+            if worst == nil || (o.verdict == .suspicious && worst?.verdict != .suspicious) { worst = o }
+        }
+        return worst
+    }
+    private static func scamPiece(_ text: String) async -> (verdict: ScamAnalyzer.Verdict, words: String)? {
+        guard AIEngine.isAvailable, let reply = try? await AIEngine.run(instructions: ScamVerdictCard.aiInstructions, prompt: "Message received:\n" + text, timeout: 30, permissive: true),
               let v = ScamVerdictCard.readAIVerdict(from: reply) else { return nil }
         return (v, ScamVerdictCard.aiReadable(reply))
     }
@@ -274,11 +285,11 @@ enum ChainMedia {
         return (await Deadline.run(limit) { @MainActor in await reader.exportAudio() }) ?? nil
     }
 
-    /// The recording played faster (higher, like a chipmunk) or slower (deeper), as a .wav file. At most the first ten minutes.
+    /// The recording played faster (higher, like a chipmunk) or slower (deeper), as a .wav file. Half an hour at most, which the step says before it starts.
     static func revoice(_ url: URL, rate: Double) -> Data? {
         guard rate > 0, let file = try? AVAudioFile(forReading: url) else { return nil }
         let format = file.processingFormat
-        let limit = Int(min(file.length, Int64(format.sampleRate * 600)))
+        let limit = Int(min(file.length, Int64(format.sampleRate * 1_800)))
         let lanes = max(1, Int(format.channelCount))
         guard limit > 0, let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 65_536) else { return nil }
         var pcm: [UInt8] = []

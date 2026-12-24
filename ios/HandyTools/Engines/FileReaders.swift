@@ -112,7 +112,7 @@ enum FileReaders {
         if ext == "msg" || ext == "oft" || head.starts(with: OfficeMail.Compound.magic) && ext.isEmpty,
            let d = try? Data(contentsOf: url), let e = OfficeMail.msg(d) { return .email(e) }
         if ext == "dat" || ext == "tnef" || head.starts(with: OfficeMail.tnefMagic), let d = try? Data(contentsOf: url), let e = OfficeMail.tnef(d) { return .email(e) }
-        if tableExts.contains(ext), let t = textOf(url) { let rows = table(t, ext: ext); return .table(rows, note: rows.count > 2000 ? "Showing the first 2,000 rows." : nil) }
+        if tableExts.contains(ext), let t = textOf(url) { let rows = table(t, ext: ext); return .table(rows, note: nil) }
         if ["db", "sqlite", "sqlite3", "db3"].contains(ext) || head.starts(with: Array("SQLite format 3".utf8)), let d = sqlite(url) { return .database(d) }
         if ["pbm", "pgm", "ppm", "pnm", "pam"].contains(ext), let img = netpbm(url) { return .image(img) }
         if ext == "xps" || ext == "oxps", let t = xpsText(url) { return .text(t, title: "Text of this XPS document") }
@@ -123,6 +123,7 @@ enum FileReaders {
         }
         // MIDI: iPhone has no MIDI sounds, so the notes are played into a normal audio file you can hear and share.
         if ["mid", "midi", "kar", "smf"].contains(ext) || head.starts(with: Array("MThd".utf8)) {
+            if MIDIRender.tooLong(url) { return info(url, kind: "MIDI music", "This song is over 30 minutes long, more than Tenzy can play from a MIDI file.") }
             if let m4a = MIDIRender.toM4A(url) { return .quickLook(m4a) }
             return info(url, kind: "MIDI music", "This MIDI file has no notes Tenzy can play.")
         }
@@ -151,7 +152,7 @@ enum FileReaders {
             if let a = archive(url) { return .archive(a.entries, kind: a.kind) }
         }
         if ext == "json" || ext == "geojson", let t = prettyJSON(url) { return .text(t, title: "JSON") }
-        if codeExts.contains(ext) || ext.isEmpty || looksLikeText(url), let t = textOf(url) { return .text(String(t.prefix(400_000)), title: ext.isEmpty ? "Text" : ext.uppercased()) }
+        if codeExts.contains(ext) || ext.isEmpty || looksLikeText(url), let t = textOf(url) { return .text(t, title: ext.isEmpty ? "Text" : ext.uppercased()) }
         if let t = UTType(filenameExtension: ext), t.conforms(to: .audiovisualContent) || t.conforms(to: .image) || t.conforms(to: .pdf) { return .quickLook(url) }
         return info(url, kind: typeName(url, head: head), nil)
     }

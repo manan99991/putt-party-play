@@ -173,8 +173,19 @@ struct AudioConvertView: View {
     private func stop() { runTask?.cancel(); runTask = nil; working = false; progress = 0; errorText = nil; HandyHaptics.light() }
 
     private func loadBatch(_ urls: [URL]) {
+        runTask?.cancel(); errorText = nil
+        runTask = Task {
+            // However many were picked, off the main thread: fifty was the most, and the rest were left out (24 Dec).
+            let out = await Task.detached(priority: .userInitiated) { Self.copies(urls) }.value
+            guard !Task.isCancelled else { return }
+            batch = out; batchDone = []; batchFailed = 0; sourceURL = nil; clearResult()
+            if out.count < urls.count { errorText = String(format: L("%d of %d files are here. The others couldn't be opened."), out.count, urls.count) }
+            if out.contains(where: { $0.pathExtension.lowercased() == "mp3" }) { format = .m4a }
+        }
+    }
+    nonisolated private static func copies(_ urls: [URL]) -> [URL] {
         var out: [URL] = []
-        for url in urls.prefix(50) {
+        for url in urls {
             let access = url.startAccessingSecurityScopedResource()
             defer { if access { url.stopAccessingSecurityScopedResource() } }
             let local = FileManager.default.temporaryDirectory.appendingPathComponent("batch-\(UUID().uuidString.prefix(6))", isDirectory: true)
@@ -188,9 +199,7 @@ struct AudioConvertView: View {
                 } else { out.append(dest) }
             }
         }
-        batch = out; batchDone = []; batchFailed = 0; sourceURL = nil; clearResult()
-        if out.count < urls.count { errorText = String(format: L("%d of %d files are here. Up to 50 at a time, and some may not have opened."), out.count, urls.count) }
-        if out.contains(where: { $0.pathExtension.lowercased() == "mp3" }) { format = .m4a }
+        return out
     }
 
     private func runBatch() {

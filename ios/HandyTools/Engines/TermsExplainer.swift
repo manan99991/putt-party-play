@@ -171,6 +171,8 @@ enum TermsExplainer {
         var flags: [Flag]
         var byAI: Bool
         var noticeOnly: Bool
+        /// The model read the flagged clauses and the opening, not every sentence. The checks read all of it.
+        var partly = false
         var changedSinceLast: (added: Int, removed: Int)?
         static func == (a: Explanation, b: Explanation) -> Bool { a.whatItIs == b.whatItIs && a.agreeing == b.agreeing && a.flags == b.flags }
     }
@@ -208,7 +210,7 @@ enum TermsExplainer {
         }
         if let p = plain, !p.whatItIs.trimmingCharacters(in: .whitespaces).isEmpty {
             return Explanation(company: who, whatItIs: p.whatItIs, agreeing: p.agreeing, forYou: p.forYou, actions: p.actions,
-                               flags: flags, byAI: true, noticeOnly: notice, changedSinceLast: changed)
+                               flags: flags, byAI: true, noticeOnly: notice, partly: excerpt(source).count < source.trimmingCharacters(in: .whitespacesAndNewlines).count * 9 / 10, changedSinceLast: changed)
         }
         return fallback(text, flags: flags, notice: notice, company: who, changed: changed)
     }

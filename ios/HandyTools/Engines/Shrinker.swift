@@ -76,7 +76,8 @@ enum Shrinker {
     /// Videos big enough to be worth a try (25 MB and up), and photos saved as JPEG or PNG of 1 MB and up (HEIC photos
     /// are already as small as they get) — biggest first. `onProgress` reports only NEW assets measured, so a repeat
     /// scan finishes almost immediately.
-    static func candidates(_ m: Media, max: Int = 200, onProgress: ((Int) -> Void)? = nil) -> [Candidate] {
+    static let most = 200
+    static func candidates(_ m: Media, max: Int = most, onProgress: ((Int) -> Void)? = nil) -> [Candidate] {
         let o = PHFetchOptions()
         o.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
         let cache = loadCache(m)

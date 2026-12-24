@@ -3495,14 +3495,16 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     }
                 } else if start == .text {
                     // The words in the PDF become the text the tool works on.
-                    if let words = PDFInput.text(from: url), !words.isEmpty { text = InputText.joined(text, words); message = nil }
-                    else { message = "That PDF has no words Tenzy can read (it may be a scan). Use a photo tool with Read text, and choose the PDF there." }
+                    message = nil; busy = true; progress = L("Reading the PDF…")
+                    let words = await offMain { PDFInput.text(from: url) }
+                    busy = false; progress = ""
+                    if let words, !words.isEmpty { text = InputText.joined(text, words) }
+                    else { message = words == nil ? "That PDF couldn't be opened. Try another." : "Tenzy found no words in that PDF." }
                 } else {
                     // Each page becomes a picture and gets the tool's steps, like scanned pages.
-                    let pages = PDFInput.pages(from: url)
-                    if pages.isEmpty { message = "That PDF couldn't be opened. Try another." }
-                    else if pages.count == 1 { go(.image(pages[0])) }
-                    else { runBatch(count: pages.count) { i in pages[i] } }
+                    guard let pages = PDFInput.pages(from: url) else { message = "That PDF couldn't be opened. Try another."; return }
+                    if pages.count == 1 { if let one = pages.image(0) { go(.image(one)) } }
+                    else { runBatch(count: pages.count) { i in await offMain { pages.image(i) } } }
                 }
             }
         }

@@ -249,9 +249,9 @@ struct MenuView: View {
     private func read(pages: [UIImage]) {
         reading = true; errorText = nil; items = []; translated = [:]; sectionNames = [:]; picks = []
         Task {
-            // A big menu gets a minute a page (two at most) to read; after that the person is told, never left waiting.
-            nonisolated(unsafe) let photos = Array(pages.prefix(6))
-            let read: [String]? = await Deadline.run(min(120, 60 * Double(photos.count))) { photos.flatMap { MenuReader.lines(from: MenuReader.read($0)) } }
+            // A big menu gets a minute a page to read; after that the person is told, never left waiting.
+            nonisolated(unsafe) let photos = Array(pages)
+            let read: [String]? = await Deadline.run(60 * Double(max(1, photos.count))) { photos.flatMap { MenuReader.lines(from: MenuReader.read($0)) } }
             guard let lines = read else {
                 await MainActor.run { reading = false; errorText = L("Reading this menu is taking too long. Try one page or column at a time, in good light.") }
                 return
@@ -267,7 +267,6 @@ struct MenuView: View {
                     return
                 }
                 items = kept
-                if pages.count > 6 { errorText = String(format: L("The first 6 of %d pages are here. Read the rest as a second menu."), pages.count) }
                 menuCurrency = MenuReader.currency(in: lines)
                 if let c = menuCurrency { rateText = UserDefaults.standard.string(forKey: "menu.rate.\(c).\(homeCurrency)") ?? "" }
                 // A menu in a script the person can't read is translated straight away.
@@ -310,7 +309,8 @@ struct MenuView: View {
             }
         }
         // Anything the batch missed gets its own short ask, so no dish is left untranslated.
-        for it in missing.filter({ got[$0.id] == nil }).prefix(40) {
+        for it in missing.filter({ got[$0.id] == nil }) {
+            guard await MainActor.run(body: { translating }) else { break }      // stopped after 2½ minutes, which is said
             if let one = try? await AIEngine.run(
                 instructions: "Translate this restaurant dish name into \(lang): short and plain, what the dish is and its main ingredients. Reply with the name only.",
                 prompt: it.name, timeout: 20) {
@@ -346,7 +346,9 @@ struct MenuView: View {
         guard !fitting.isEmpty else { picks = [L("Nothing on this menu clearly fits — ask the staff what they can adapt.")]; return }
         if AIEngine.isAvailable {
             picking = true
-            let list = fitting.prefix(40).map { "\(translated[$0.id].map { "\($0) / " } ?? "")\($0.name)\($0.detail.isEmpty ? "" : " (\($0.detail))") \($0.priceText)" }.joined(separator: "\n")
+            // As many dishes as the model can read at once; a longer menu says how many.
+            let read = Array(fitting.prefix(80))
+            let list = read.map { "\(translated[$0.id].map { "\($0) / " } ?? "")\($0.name)\($0.detail.isEmpty ? "" : " (\($0.detail))") \($0.priceText)" }.joined(separator: "\n")
             let dietText = diets.isEmpty ? "no restrictions" : diets.map(\.title).joined(separator: ", ")
             Task {
                 let out = try? await AIEngine.run(instructions: "You help a traveller choose from a restaurant menu. Reply with exactly 3 lines, each 'Dish — one short reason'. Name each dish by the words before the slash when there is one (the traveller's language). Only use dishes from the list. No preamble.",
@@ -357,6 +359,7 @@ struct MenuView: View {
                     // 11 Dec, Manan's iPhone: the picks came back as "外婆菜炒鸡蛋 — classic comfort." Each dish is named in the
                     // person's language, with the original after it to point at.
                     picks = lines.isEmpty ? fallbackPicks(fitting) : Array(lines.prefix(3)).map { named($0, in: fitting) }
+                    if !lines.isEmpty, read.count < fitting.count { errorText = String(format: L("Picked from the first %d of %d dishes."), read.count, fitting.count) }
                 }
             }
         } else {
