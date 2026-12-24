@@ -1,0 +1,4 @@
+NEWWORK| the step: 2400.64 s of m4a, 21834789 bytes, loudness before the end 0.04310187822290401, at the end 0.49746230876404207
+NEWWORK| the tool took 240 s
+NEWWORK| the tool: 2400.64 s of m4a, 21834789 bytes, loudness before the end 0.04310187822290401, at the end 0.49746230876404207
+NEWWORK| the step: 29999 letters in 8 parts, 1999.36 s of m4a

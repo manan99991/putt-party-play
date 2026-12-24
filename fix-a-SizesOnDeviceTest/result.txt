@@ -1,0 +1,22 @@
+INSTRUMENTATION_STATUS: test=fortyMinutesGetAnotherVoiceInAStep
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=fortyMinutesGetAnotherVoiceInAStep
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=fortyMinutesGetAnotherVoiceInTheTool
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=fortyMinutesGetAnotherVoiceInTheTool
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=thirtyThousandLettersAreReadAloudByTheTool
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Save as audio
+Error in thirtyThousandLettersAreReadAloudByTheTool(com.handytools.app.SizesOnDeviceTest):
+java.lang.AssertionError: on the page: Save as audio
+INSTRUMENTATION_STATUS: test=thirtyThousandLettersAreReadAloudByTheTool
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=thirtyThousandLettersAreReadAloudByAStep
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=thirtyThousandLettersAreReadAloudByAStep
+INSTRUMENTATION_STATUS_CODE: 0
+java.lang.AssertionError: on the page: Save as audio
+FAILURES!!!
+Tests run: 4,  Failures: 1
