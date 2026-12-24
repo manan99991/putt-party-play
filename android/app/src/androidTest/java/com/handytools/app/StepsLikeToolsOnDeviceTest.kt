@@ -83,4 +83,18 @@ class StepsLikeToolsOnDeviceTest {
         f.outputStream().use { d.writeTo(it) }; d.close()
         val said = (run(listOf(Step(Block.PDF_TEXT)), Payload.Doc(f.readBytes(), "pdf")) as Payload.Words).text; assertTrue(said, said.contains("typed words") && said.contains("Garden shed"))
     }
+    /** The event step's own file, line by line: what it's called, the day, the hours and the place; from a poster's photo and from typed words, and the same as Copy a table's event. */
+    @Test fun anEventHasItsNameDayHoursAndPlace() {
+        val lines = listOf("Harvest Concert", "Saturday, March 13, 2027", "7:30 PM - 9:00 PM", "Riverside Hall, 120 Main Street"); val typed = lines.joinToString("\n")
+        val poster = Bitmap.createBitmap(1200, 1000, Bitmap.Config.ARGB_8888).also { b -> val c = Canvas(b); c.drawColor(Color.WHITE); lines.forEachIndexed { i, s -> c.drawText(s, 90f, 180f + 190 * i, Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = if (i == 0) 96f else 60f }) } }
+        val utc = java.text.SimpleDateFormat("yyyyMMdd'T'HHmmss'Z'", java.util.Locale.US).apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
+        fun at(h: Int, m: Int) = utc.format(java.util.GregorianCalendar(2027, 2, 13, h, m).time)
+        for ((from, made) in listOf("words" to run(listOf(Step(Block.CALENDAR_EVENT)), Payload.Words(typed)), "photo" to run(listOf(Step(Block.READ_TEXT), Step(Block.CALENDAR_EVENT)), Payload.Pic(poster)))) {
+            val f = made as Payload.Doc; val t = String(f.bytes); log("event from $from: " + t.replace(Regex("\r?\n"), " / ")); assertEquals("ics", f.ext); fun field(k: String) = t.lines().map { it.trim() }.first { it.startsWith("$k:") }.substringAfter(":").replace("\\,", ",")
+            assertEquals("name, from $from", "Harvest Concert", field("SUMMARY")); assertEquals("starts, from $from", at(19, 30), field("DTSTART")); assertEquals("ends, from $from", at(21, 0), field("DTEND")); assertEquals("place, from $from", "Riverside Hall, 120 Main Street", field("LOCATION"))
+        }
+        val own = com.handytools.app.tools.power.CaptureClassifier.asEvent(photoText(poster)); assertEquals("Harvest Concert", own.event); assertEquals(at(19, 30), utc.format(java.util.Date(own.startMs!!)))
+        // One hour said, no end: it still has the right day and hour.
+        val one = String(file(run(listOf(Step(Block.CALENDAR_EVENT)), Payload.Words("Dentist appointment\nTuesday, April 6, 2027 at 3:15 PM\nLake Street Dental Clinic")))); log("event, one time: " + one.replace("\n", " / ")); assertTrue(one, "DTSTART:" + utc.format(java.util.GregorianCalendar(2027, 3, 6, 15, 15).time) in one)
+    }
 }

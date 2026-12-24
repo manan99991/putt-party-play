@@ -172,4 +172,10 @@ class DescribeTest {
         for (ask in listOf("shrink my photo", "turn my photo into a pdf", "write out my recording and translate it into Spanish", "make my video smaller and put captions on it")) assertTrue(ask, plan(ask).sure)
         for (ask in listOf("speed my video up 1.5 times", "compress my photo but keep the location", "make my photo smaller for the zorbing club")) assertFalse(ask, plan(ask).sure)
     }
+    /** Two questions in a row are one too many: what was picked goes to the plan, and what still has no place is said on it. */
+    @Test fun onlyOneQuestionEver() {
+        for (ask in listOf("summarise my pdf but leave out the prices and don't lose the names", "réduis ma vidéo à 20 mégaoctets sans enlever le son", "make my photo smaller than 4 bananas and leave out the frame", "把视频压缩到20兆，不要去掉声音", "pdf password", "trim my video to 10 seconds and don't lose the end"))
+            asked(ask).let { q -> for (pick in listOf(q.first, q.second)) Describe.read(pick.second, answered = true).let { r -> assertFalse("$ask > ${pick.first}", r is Describe.Said.Ask); if (r is Describe.Said.Plan) assertTrue("not asked again: $ask", r.sure) } }
+        assertTrue((Describe.read("summarise my pdf but leave out the prices", answered = true) as Describe.Said.Plan).not.any { "leave out the prices" in it })
+    }
 }

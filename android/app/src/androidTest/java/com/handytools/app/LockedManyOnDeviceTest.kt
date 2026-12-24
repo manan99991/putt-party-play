@@ -28,7 +28,7 @@ class LockedManyOnDeviceTest {
             h.ui.executeShellCommand("input keyevent 67 67 67 67 67"); h.ui.executeShellCommand("input text maple7"); Thread.sleep(600)
             if (go % 2 == 0) h.ui.findObject(By.text("Open it")).click() else h.ui.executeShellCommand("input keyevent 66")
             val by = System.currentTimeMillis() + 20_000; while (h.says("Its password") && System.currentTimeMillis() < by) Thread.sleep(300)
-            assertTrue("opened, time $go", !h.says("Its password") && !h.says("Choose a PDF"))
+            if (h.says("Its password") || h.says("Choose a PDF")) { Shots.save("locked-not-opened"); val box = h.ui.findObject(By.clazz("android.widget.EditText")); throw AssertionError("opened, time $go: the box holds ${box?.text?.length} of 6, wrong said: ${h.says("didn't open it")}, a page to choose: ${h.says("Choose a PDF")}") }
             android.util.Log.i("NEWWORK", "NEWWORK|locked with a finger|$go of 15 opened")
         }
         // Without the test tool nothing in Tenzy measures the screen from another thread.

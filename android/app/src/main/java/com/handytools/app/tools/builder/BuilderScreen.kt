@@ -241,7 +241,7 @@ fun BuilderScreen() {
     }
 
     // Describe it: a remind-me sentence is set right away (as on the iPhone), anything else becomes a tool to look over.
-    fun describe() {
+    fun describe(answered: Boolean = false) {
         notYet = com.handytools.app.tools.health.NotYet.of(ask)?.let { it to ask }
         if (notYet != null) { note = null; reminderSet = null; return }
         // "Remind me to call Mum at 6": that's a reminder, set right away (as on the iPhone), not a tool.
@@ -255,7 +255,7 @@ fun BuilderScreen() {
         remindOffer = ReminderWords.offered(ask); offer = null; near = emptyList()
         if (remindOffer != null) { note = null; return }
         plan = null; question = null; maybe = null
-        show(Describe.read(ask))
+        show(Describe.read(ask, answered))
     }
     // Said on Home's ask box: built here straight away.
     val openMineNow = BuilderHandoff.openMine
@@ -313,7 +313,7 @@ fun BuilderScreen() {
         if (!BuilderLimits.canSave(mine.size, premium)) { proForSave(); return false }
         mine.add(c); saveAll(); return true
     }
-    question?.let { q -> WhichWay(q, ask, onPick = { question = null; ask = it; describe() }) { question = null }; return }
+    question?.let { q -> WhichWay(q, ask, onPick = { question = null; ask = it; describe(answered = true) }) { question = null }; return }
     plan?.takeIf { running == null }?.let { p ->
         PlanPage(p, ask, if (these.isEmpty()) null else com.handytools.app.tools.power.countLabel(these.size, theseKind), planHint,
             onBuild = { c -> val made = c.copy(name = ChainPlanner.savedName(c)); if (keep(made)) { plan = null; ask = ""; running = made } },

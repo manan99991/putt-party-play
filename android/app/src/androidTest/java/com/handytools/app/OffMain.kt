@@ -12,7 +12,7 @@ class OffMain : AutoCloseable {
         for (i in 0 until n) { val t = g[i] ?: continue; if (t === main || t === Thread.currentThread() || t.state == Thread.State.WAITING || t.state == Thread.State.TIMED_WAITING) continue
             val s = t.stackTrace; if (s.none { "easureAndLayout" in it.methodName }) continue
             val k = t.name + ": " + s.filter { "compose" in it.className || "handytools" in it.className }.joinToString(" < ") { it.className.substringAfterLast('.') + "." + it.methodName }.take(900); seen[k] = (seen[k] ?: 0) + 1 }
-        Thread.sleep(2) } }, "off-main-eye").also { it.priority = Thread.MAX_PRIORITY; it.start() }
+        Thread.sleep(2) } }, "off-main-eye").also { it.start() }
     /** Each different stack and how often it was seen, said in the log. */
     fun said(where: String): Map<String, Int> { val m = synchronized(seen) { LinkedHashMap(seen) }; android.util.Log.i("NEWWORK", "NEWWORK|off main|$where: $looks looks, ${m.values.sum()} times measuring off the main thread"); m.entries.take(6).forEach { (k, n) -> android.util.Log.i("NEWWORK", "NEWWORK|off main|$where|$n x $k") }; return m }
     override fun close() { on = false; eye.join(2000) }

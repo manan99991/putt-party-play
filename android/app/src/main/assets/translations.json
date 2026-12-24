@@ -8433,10 +8433,11 @@
  "Wide 16:9 (1920x1080)": {"de": "Breit 16:9 (1920x1080)", "es": "Panorámica 16:9 (1920x1080)", "fr": "Large 16:9 (1920x1080)", "hi": "चौड़ी 16:9 (1920x1080)", "it": "Larga 16:9 (1920x1080)", "ja": "ワイド 16:9 (1920x1080)", "pt": "Larga 16:9 (1920x1080)", "zh": "宽屏 16:9 (1920x1080)"},
  "%@ days": {"de": "%@ Tage", "es": "%@ días", "fr": "%@ jours", "hi": "%@ दिन", "it": "%@ giorni", "ja": "%@日", "pt": "%@ dias", "zh": "%@ 天"},
  "Is this what you meant?": {"de": "Meintest du das?", "es": "¿Es esto lo que querías?", "fr": "C'est bien ce que tu voulais ?", "hi": "क्या आपका यही मतलब था?", "it": "Intendevi questo?", "ja": "これで合っていますか？", "pt": "É isso que você quis dizer?", "zh": "你是这个意思吗？"},
- "No, let me say it another way": {"de": "Nein, ich sage es anders", "es": "No, lo digo de otra forma", "fr": "Non, je le dis autrement", "hi": "नहीं, मैं दूसरे तरीके से कहता हूँ", "it": "No, lo dico in un altro modo", "ja": "いいえ、別の言い方をします", "pt": "Não, vou dizer de outro jeito", "zh": "不是，我换个说法"},
  "What about “%@”?": {"de": "Was ist mit „%@“?", "es": "¿Y qué pasa con «%@»?", "fr": "Et pour « %@ » ?", "hi": "“%@” का क्या करें?", "it": "E per “%@”?", "ja": "「%@」はどうしますか？", "pt": "E quanto a “%@”?", "zh": "“%@”怎么办？"},
  "Leave that part out": {"de": "Diesen Teil weglassen", "es": "Dejar esa parte fuera", "fr": "Laisser cette partie de côté", "hi": "वह हिस्सा छोड़ दें", "it": "Lascia fuori quella parte", "ja": "その部分は省く", "pt": "Deixar essa parte de fora", "zh": "不管这部分"},
  "Do that part too": {"de": "Diesen Teil auch machen", "es": "Hacer también esa parte", "fr": "Faire aussi cette partie", "hi": "वह हिस्सा भी करें", "it": "Fai anche quella parte", "ja": "その部分もやる", "pt": "Fazer essa parte também", "zh": "这部分也做"},
  "How small is “%@”?": {"de": "Wie klein ist „%@“?", "es": "¿Qué tamaño es «%@»?", "fr": "Quelle taille fait « %@ » ?", "hi": "“%@” कितना छोटा है?", "it": "Quanto è piccolo “%@”?", "ja": "「%@」はどのくらいの大きさですか？", "pt": "Que tamanho é “%@”?", "zh": "“%@”是多大？"},
- "Smaller than %@": {"de": "Kleiner als %@", "es": "Menos de %@", "fr": "Moins de %@", "hi": "%@ से छोटा", "it": "Meno di %@", "ja": "%@より小さく", "pt": "Menor que %@", "zh": "小于 %@"}
+ "Smaller than %@": {"de": "Kleiner als %@", "es": "Menos de %@", "fr": "Moins de %@", "hi": "%@ से छोटा", "it": "Meno di %@", "ja": "%@より小さく", "pt": "Menor que %@", "zh": "小于 %@"},
+ "No, something else": {"de": "Nein, etwas anderes", "es": "No, otra cosa", "fr": "Non, autre chose", "hi": "नहीं, कुछ और", "it": "No, un'altra cosa", "ja": "いいえ、別のこと", "pt": "Não, outra coisa", "zh": "不是，是别的"},
+ "Change the steps": {"de": "Schritte ändern", "es": "Cambiar los pasos", "fr": "Changer les étapes", "hi": "चरण बदलें", "it": "Cambia i passaggi", "ja": "手順を変える", "pt": "Mudar os passos", "zh": "更改步骤"}
 }

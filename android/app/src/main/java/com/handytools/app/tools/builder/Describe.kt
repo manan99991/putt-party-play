@@ -22,8 +22,9 @@ object Describe {
     /** "Keep the originals" is always done: a tool makes a copy. */
     private const val ORIGINALS = "keep the original"
 
-    fun read(ask: String): Said {
-        question(ask)?.let { return it }
+    /** [answered]: this is what somebody picked on a question, so nothing more is asked: the plan comes next, with what has no place in it said there. */
+    fun read(ask: String, answered: Boolean = false): Said {
+        if (!answered) question(ask)?.let { return it }
         val a = ChainPlanner.answer(ask).let { r -> if (r.cannot.none { ORIGINALS in it }) r else ChainPlanner.Answer(r.chain, r.sure, r.cannot.filter { ORIGINALS !in it }, r.tool, r.elsewhere, r.unlocks) }; val plain = PlannerWords.tidy(PlanReader.english(ask)); val near = NearTools.nearest(ask, 4)
         // "The closest there is" was a plan nobody asked for ("what is the capital of france" read a photo): the nearest tools are named, or nothing.
         if (a.cannot.any { "this is the closest" in it }) return none(ask, emptyList(), near)
@@ -35,18 +36,18 @@ object Describe {
             val c = PlanNamed.with(plain, ask, fit).let { it.copy(name = ChainPlanner.named(it)) }
             // Named exactly and not in it: said, unless a part of the sentence that holds it is said already.
             val named = (listOfNotNull(strange) + PlanNamed.missing(plain, c)).filter { w -> a.cannot.none { w in it.lowercase() } }; val cannot = a.cannot + named.map { "“$it”" }
-            doubt(ask, c)?.let { return it }
+            doubt(ask, c)?.let { if (!answered || it !is Said.Ask) return it }
             // Nothing is built past a "don't" that has no place, or on a size that couldn't be read.
-            val dont = PlanDont.settle(ask, c, cannot); dont.ask?.let { return PlanDont.question(ask, it) }
-            PlanDont.size(ask, c)?.let { return PlanDont.sizeQuestion(ask, it, c) }
-            val plan = Said.Plan(c, a.sure && dont.not.isEmpty() && PlanFill.unexplained(plain, c, PlanDont.parts(ask)).isEmpty(), dont.not, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2), PlanFill.more(ask, c, a.cannot + named.filter(PlanNamed::offers).map { "“$it”" }))
+            var dont = PlanDont.settle(ask, c, cannot); dont.ask?.let { if (!answered) return PlanDont.question(ask, it); dont = PlanDont.Settled(null, (dont.not + "“$it”").distinct()) }
+            PlanDont.size(ask, c)?.let { if (!answered) return PlanDont.sizeQuestion(ask, it, c); dont = PlanDont.Settled(null, dont.not + "“$it”") }
+            val plan = Said.Plan(c, answered || a.sure && dont.not.isEmpty() && PlanFill.unexplained(plain, c, PlanDont.parts(ask)).isEmpty(), dont.not, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2), PlanFill.more(ask, c, a.cannot + named.filter(PlanNamed::offers).map { "“$it”" }))
             // The meaning search is a second opinion: when it's clear about another tool, that comes first and the steps are one tap away.
             // Steps that do every part of it are what was asked for.
             if (!a.sure || a.cannot.isNotEmpty()) NearTools.rather(ask, c)?.let { r -> return Said.Own(r, emptyList(), near.filter { it != r }.take(2), plan) }
             return plan
         }
         // A thing and a size and no more words we know ("写真を3メガ以下にして"): made that small, said as a guess.
-        bySize(ask)?.let { c -> val dont = PlanDont.settle(ask, c, emptyList()); return if (dont.ask != null) PlanDont.question(ask, dont.ask) else Said.Plan(c, false, dont.not, null, false, near.take(2)) }
+        bySize(ask)?.let { c -> val dont = PlanDont.settle(ask, c, emptyList()); return if (dont.ask != null && !answered) PlanDont.question(ask, dont.ask) else Said.Plan(c, answered, dont.not + listOfNotNull(dont.ask?.let { "“$it”" }), null, false, near.take(2)) }
         return none(ask, a.cannot, near)
     }
     private fun bySize(ask: String): Chain? {
