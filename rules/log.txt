@@ -1,5 +1,5 @@
-    rules: 16.628250380555556 ms a sentence
-BUILD SUCCESSFUL in 4m 58s
+    rules: 10.386714694444445 ms a sentence
+BUILD SUCCESSFUL in 3m 36s
 
 == today's rules
          of  right   tap  wrong  opposite right+order
