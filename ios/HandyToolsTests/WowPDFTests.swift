@@ -426,7 +426,7 @@ final class WowShareMemoryTests: XCTestCase {
         for n in [8, 40] {
             let u = try scan(n); defer { try? FileManager.default.removeItem(at: u) }
             let d = try Data(contentsOf: u), boxes = [[CGRect]](repeating: [CGRect(x: 0.1, y: 0.05, width: 0.6, height: 0.04)], count: n)
-            let (more, out) = await highest { DocEngine.redact(d, boxes: boxes) }
+            let (more, out) = await highest { PageImages(d, maxWidth: 2000).flatMap { PDFRedactor.proven(d, source: $0, boxes: boxes) }?.data }
             XCTAssertEqual(out.flatMap { PDFDocument(data: $0) }?.pageCount, n); took[n] = more - Double(d.count + (out?.count ?? 0)) / 1_048_576
             print("PROOF| redacting \(n) scanned pages (\(d.count / 1_048_576) MB in, \((out?.count ?? 0) / 1_048_576) MB out) took \(Int(more)) MB more memory at its highest")
         }

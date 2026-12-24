@@ -757,8 +757,8 @@ enum PDFMerge {
 /// instant and never fills the memory. Used exactly like an array of pictures.
 struct PageImages: RandomAccessCollection, @unchecked Sendable {
     private final class Store {
-        let doc: PDFDocument?, fixed: [UIImage], width: CGFloat, cache = NSCache<NSNumber, UIImage>(), lock = NSLock()
-        init(doc: PDFDocument?, fixed: [UIImage], width: CGFloat, keep: Int) { self.doc = doc; self.fixed = fixed; self.width = width; cache.countLimit = keep }
+        var doc: PDFDocument?, drawn = 0; let data: Data?, fixed: [UIImage], width: CGFloat, cache = NSCache<NSNumber, UIImage>(), lock = NSLock()
+        init(doc: PDFDocument?, data: Data?, fixed: [UIImage], width: CGFloat, keep: Int) { self.doc = doc; self.data = data; self.fixed = fixed; self.width = width; cache.countLimit = keep }
     }
     private let store: Store
     let count: Int
@@ -768,15 +768,18 @@ struct PageImages: RandomAccessCollection, @unchecked Sendable {
     /// nil when the PDF can't be read, is locked or has no pages (see `PDFOpen.problem`).
     init?(_ data: Data, maxWidth: CGFloat = 1600, keep: Int = 4) {
         guard let d = PDFDocument(data: data), !d.isLocked, d.pageCount > 0 else { return nil }
-        store = Store(doc: d, fixed: [], width: maxWidth, keep: keep); count = d.pageCount
+        store = Store(doc: d, data: data, fixed: [], width: maxWidth, keep: keep); count = d.pageCount
     }
-    init(images: [UIImage]) { store = Store(doc: nil, fixed: images, width: 0, keep: 1); count = images.count }
+    init(images: [UIImage]) { store = Store(doc: nil, data: nil, fixed: images, width: 0, keep: 1); count = images.count }
 
     subscript(i: Int) -> UIImage {
-        guard let doc = store.doc else { return store.fixed[i] }
+        guard let data = store.data else { return store.fixed[i] }
         store.lock.lock(); defer { store.lock.unlock() }
         if let had = store.cache.object(forKey: i as NSNumber) { return had }
-        let img = autoreleasepool { doc.page(at: i).map { DocEngine.renderPage($0, maxWidth: store.width) } } ?? UIImage()
+        // An opened PDF keeps the pictures of every page it has drawn; opened again now and then, it lets go of them.
+        store.drawn += 1
+        if store.drawn % 8 == 0 { autoreleasepool { if let again = PDFDocument(data: data), !again.isLocked { store.doc = again } } }
+        let img = autoreleasepool { store.doc?.page(at: i).map { DocEngine.renderPage($0, maxWidth: store.width) } } ?? UIImage()
         store.cache.setObject(img, forKey: i as NSNumber)
         return img
     }

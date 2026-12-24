@@ -20,11 +20,11 @@ enum PDFRedactor {
             for w in own(p) where share(w.box, under: boxes[i]) > touched { words.insert(RedactFinder.norm(w.text)) }
         }
         words = words.filter { $0.count >= 2 }
-        guard let first = make(doc, boxes: boxes, words: words, all: false, text: true, progress: progress) else { return nil }
+        guard let first = make(doc, data, boxes: boxes, words: words, all: false, text: true, progress: progress) else { return nil }
         // Read back: a hidden word in anything but a page's visible content means something came along that shouldn't. Then no page is trusted.
         if boxes.contains(where: { !$0.isEmpty }), let inside = PDFInside.read(first), !leaks(words, in: inside).isEmpty {
             print("UPG| redact: a hidden word came along inside the file; every page made afresh")
-            return make(doc, boxes: boxes, words: words, all: true, text: true, progress: progress)
+            return make(doc, data, boxes: boxes, words: words, all: true, text: true, progress: progress)
         }
         return first
     }
@@ -34,7 +34,7 @@ enum PDFRedactor {
     struct Proven { let data: Data; let verdict: Verdict; let bare: Bool; let hidden: [String] }
     static func proven(_ data: Data, source: PageImages, boxes: [[CGRect]], typed: [String] = [], progress: ((Double) -> Void)? = nil) -> Proven? {
         var hidden = Set(typed)
-        for (i, b) in boxes.enumerated() where !b.isEmpty && i < source.count { for l in read(source[i]) ?? [] { for w in l where share(w.box, under: b) > touched { hidden.insert(w.text) } } }
+        for (i, b) in boxes.enumerated() where !b.isEmpty && i < source.count { autoreleasepool { for l in read(source[i]) ?? [] { for w in l where share(w.box, under: b) > touched { hidden.insert(w.text) } } } }
         let known = hidden.sorted()
         var v = Verdict()
         if let out = redact(data, boxes: boxes, hidden: known, progress: { progress?($0 * 0.7) }) {
@@ -42,15 +42,16 @@ enum PDFRedactor {
             v = verify(out, source: source, boxes: boxes, typed: typed) { progress?(0.7 + $0 * 0.2) }
             if v.clean, v.unread == 0 { return Proven(data: out, verdict: v, bare: false, hidden: known) }
         }
-        guard !Task.isCancelled, let doc = PDFDocument(data: data), !doc.isLocked, let out = make(doc, boxes: boxes, words: [], all: true, text: false, progress: { progress?(0.9 + $0 * 0.1) }), isBare(out, boxes: boxes) else { return nil }
+        guard !Task.isCancelled, let doc = PDFDocument(data: data), !doc.isLocked, let out = make(doc, data, boxes: boxes, words: [], all: true, text: false, progress: { progress?(0.9 + $0 * 0.1) }), isBare(out, boxes: boxes) else { return nil }
         v.under = []; v.inside = []
         return Proven(data: out, verdict: v, bare: true, hidden: known)
     }
 
     /// Nothing but pictures of the pages, with black where the boxes are: no words, links, details or notes anywhere in the file.
     static func isBare(_ d: Data, boxes: [[CGRect]]) -> Bool {
-        guard let doc = PDFDocument(data: d), let inside = PDFInside.read(d), inside.said.isEmpty, inside.notes.isEmpty, doc.outlineRoot == nil else { return false }
+        guard var doc = PDFDocument(data: d), let inside = PDFInside.read(d), inside.said.isEmpty, inside.notes.isEmpty, doc.outlineRoot == nil else { return false }
         for i in 0..<doc.pageCount {
+            renew(&doc, d, i)
             guard let p = doc.page(at: i), p.annotations.isEmpty, (p.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
             guard i < boxes.count, !boxes[i].isEmpty else { continue }
             let ok: Bool = autoreleasepool {
@@ -69,13 +70,21 @@ enum PDFRedactor {
         return true
     }
 
+    /// An opened PDF keeps the pictures it has drawn. Opened again every few pages it lets go of them, so a long scan needs no more memory than a short one.
+    private static func renew(_ doc: inout PDFDocument, _ data: Data, _ i: Int) {
+        guard i > 0, i % 4 == 0 else { return }
+        autoreleasepool { if let again = PDFDocument(data: data), !again.isLocked { doc = again } }
+    }
+
     /// `text`: the words that can still be seen are written back, invisibly, so the copy can be searched.
-    private static func make(_ doc: PDFDocument, boxes: [[CGRect]], words: Set<String>, all: Bool, text: Bool, progress: ((Double) -> Void)?) -> Data? {
-        let out = NSMutableData(), any = boxes.contains { !$0.isEmpty }, layers = any && PDFPlain.layers(doc)
+    private static func make(_ whole: PDFDocument, _ data: Data, boxes: [[CGRect]], words: Set<String>, all: Bool, text: Bool, progress: ((Double) -> Void)?) -> Data? {
+        let out = NSMutableData(), any = boxes.contains { !$0.isEmpty }, layers = any && PDFPlain.layers(whole)
+        var doc = whole
         var box = CGRect(x: 0, y: 0, width: 612, height: 792)
         guard let consumer = CGDataConsumer(data: out as CFMutableData), let ctx = CGContext(consumer: consumer, mediaBox: &box, [kCGPDFContextCreator as String: "Tenzy"] as CFDictionary) else { return nil }
         for i in 0..<doc.pageCount {
             if Task.isCancelled { return nil }
+            renew(&doc, data, i)
             let made: Bool = autoreleasepool {
                 guard let page = doc.page(at: i) else { return false }
                 let size = PDFOverlay.displaySize(page), drawn = i < boxes.count ? boxes[i] : []
@@ -220,7 +229,7 @@ enum PDFRedactor {
     /// "Ann" doesn't take a piece out of "Annual". nil for a page that couldn't be looked at.
     static func places(of term: String, in data: Data, progress: ((Double) -> Void)? = nil) -> [[CGRect]?] {
         let t = term.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let doc = PDFDocument(data: data), !doc.isLocked, t.count >= 2 else { return [] }
+        guard var doc = PDFDocument(data: data), !doc.isLocked, t.count >= 2 else { return [] }
         var out = [[CGRect]?](repeating: [], count: doc.pageCount)
         for hit in doc.findString(t, withOptions: [.caseInsensitive, .diacriticInsensitive]) {
             for page in hit.pages {
@@ -239,6 +248,7 @@ enum PDFRedactor {
         }
         for i in 0..<doc.pageCount {
             if Task.isCancelled { return [] }
+            renew(&doc, data, i)
             autoreleasepool {
                 guard let page = doc.page(at: i) else { out[i] = nil; return }
                 guard let seen = places(of: t, on: DocEngine.renderPage(page, maxWidth: 2200)) else { if out[i]?.isEmpty != false { out[i] = nil }; return }
@@ -302,11 +312,11 @@ enum PDFRedactor {
 
     static func verify(_ out: Data, source: PageImages, boxes: [[CGRect]], typed: [String] = [], progress: ((Double) -> Void)? = nil) -> Verdict {
         var v = Verdict()
-        guard let doc = PDFDocument(data: out) else { v.under = ["?"]; return v }
+        guard var doc = PDFDocument(data: out) else { v.under = ["?"]; return v }
         var hidden = Set<String>(), telling = typed
         for (i, b) in boxes.enumerated() where !b.isEmpty && i < source.count {
             // Read before and after: the finished page has to give an answer too.
-            guard let lines = read(source[i]) else { v.unread += 1; continue }
+            guard let lines = autoreleasepool(invoking: { read(source[i]) }) else { v.unread += 1; continue }
             let under = lines.map { $0.filter { share($0.box, under: b) > touched }.map(\.text).joined(separator: " ") }.filter { !$0.isEmpty }
             for l in under { l.split(whereSeparator: \.isWhitespace).map { RedactFinder.norm(String($0)) }.filter { $0.count >= 2 }.forEach { hidden.insert($0) } }
             telling += names(in: under)
@@ -321,6 +331,7 @@ enum PDFRedactor {
         var also = [[Int: [CGRect]]](repeating: [:], count: ask.count)
         for i in 0..<(ask.isEmpty ? 0 : doc.pageCount) {
             if Task.isCancelled { return v }
+            renew(&doc, out, i)
             autoreleasepool {
                 guard let page = doc.page(at: i) else { return }
                 let typedWords = [own(page)], seen = read(DocEngine.renderPage(page, maxWidth: 2200)) ?? []
