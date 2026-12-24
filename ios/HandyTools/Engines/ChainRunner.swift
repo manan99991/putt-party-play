@@ -1614,6 +1614,19 @@ enum ChainText {
     /// 24 Dec: was whole megabytes, so "under 500 KB" made a video of up to 1 MB and "1.5 MB" was cut to 1.
     static func videoLimit(_ setting: String?) -> Double { limit(setting, or: 25, 2000) }
     private static func limit(_ s: String?, or usual: Double, _ most: Double) -> Double { let v = Double(s ?? "") ?? usual; return v > 0 ? min(most, max(0.01, v)) : 1 }
+    /// Every size written in a sentence, in megabytes (1 MB = 1,000 KB), and whether it's the limit asked for ("under", "to", "below") rather than
+    /// the size the thing has now. 24 Dec: only whole megabytes were read for a PDF or a video, so "under 200 KB" became 5 MB, and "1.5 MB" 5 MB.
+    static func sizes(in s: String) -> [(mb: Double, limit: Bool)] {
+        guard let re = try? NSRegularExpression(pattern: #"(?:\b(under|below|less than|smaller than|within|to|at most|no more than|max(?:imum)?(?: of)?|up to|max\.?|menos de|bajo|moins de|sous|unter|weniger als|höchstens|meno di|sotto|menos que|até|abaixo de)\s+)?(?<![\d.,])(\d+(?:[.,]\d+)?)\s*-?(gb|go|mb|mo|megs?|megabytes?|kb|ko|kilobytes?|एमबी|केबी)(?![a-z])\s*(以下|以内|未満|より小さく|से कम|के नीचे|or less|or under|max)?"#, options: .caseInsensitive) else { return [] }
+        return re.matches(in: s, range: NSRange(s.startIndex..., in: s)).compactMap { m in
+            func g(_ i: Int) -> String? { Range(m.range(at: i), in: s).map { String(s[$0]).lowercased() } }
+            guard var n = g(2), let u = g(3) else { return nil }
+            // "1,500 KB" is fifteen hundred; "1,5 MB" is one and a half.
+            if let c = n.firstIndex(of: ","), n.distance(from: c, to: n.endIndex) == 4 { n.remove(at: c) }
+            guard let v = Double(n.replacingOccurrences(of: ",", with: ".")), v > 0 else { return nil }
+            return (v * (u.hasPrefix("g") ? 1000 : u.hasPrefix("k") || u == "केबी" ? 0.001 : 1), g(1) != nil || g(4) != nil)
+        }
+    }
     /// A limit in bytes, counted as upload sites and the phone count them: 1 MB is 1,000,000, 1 KB is 1,000.
     static func bytes(_ mb: Double) -> Int { Int((mb * 1_000_000).rounded(.down)) }
 
@@ -1782,7 +1795,7 @@ enum ChainText {
         if let t = ChainTemplates.all.first(where: { $0.name.caseInsensitiveCompare(n) == .orderedSame }),
            t.steps.map(\.block) == c.steps.map(\.block), !sameChoices(t, c) { return true }
         // "…under 8 MB" on a tool that now aims at 200 KB: two tools for two sizes would carry one name.
-        let limits = c.steps.filter { [.pdfShrink, .shrinkImage, .videoShrink].contains($0.block) }.compactMap { Double($0.settings["mb"] ?? "") }, named = ChainPlanner.sizes(in: n).map(\.mb)
+        let limits = c.steps.filter { [.pdfShrink, .shrinkImage, .videoShrink].contains($0.block) }.compactMap { Double($0.settings["mb"] ?? "") }, named = sizes(in: n).map { $0.mb }
         if !limits.isEmpty, !named.isEmpty, !named.contains(where: { a in limits.contains { abs($0 - a) < 0.0001 } }) { return true }
         let into = Set(c.steps.filter { $0.block == .translate }.map { languageCode($0.settings["to"]) })
         guard !into.isEmpty else { return false }

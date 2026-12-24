@@ -17,19 +17,7 @@ enum ChainPlanner {
     /// when they are unsure does the on-device model get a try, and if it has nothing either, the best guess is used.
     static func plan(_ ask: String) async -> Plan? { await draft(ask).map { named(sized($0, ask), ask: ask) } }
 
-    /// Every size written in a sentence, in megabytes (1 MB = 1,000 KB), and whether it's the limit asked for ("under", "to", "below") rather than
-    /// the size the thing has now. 24 Dec: only whole megabytes were read for a PDF or a video, so "under 200 KB" became 5 MB, and "1.5 MB" 5 MB.
-    static func sizes(in s: String) -> [(mb: Double, limit: Bool)] {
-        guard let re = try? NSRegularExpression(pattern: #"(?:\b(under|below|less than|smaller than|within|to|at most|no more than|max(?:imum)?(?: of)?|up to|max\.?|menos de|bajo|moins de|sous|unter|weniger als|höchstens|meno di|sotto|menos que|até|abaixo de)\s+)?(?<![\d.,])(\d+(?:[.,]\d+)?)\s*-?(gb|go|mb|mo|megs?|megabytes?|kb|ko|kilobytes?|एमबी|केबी)(?![a-z])\s*(以下|以内|未満|より小さく|से कम|के नीचे|or less|or under|max)?"#, options: .caseInsensitive) else { return [] }
-        return re.matches(in: s, range: NSRange(s.startIndex..., in: s)).compactMap { m in
-            func g(_ i: Int) -> String? { Range(m.range(at: i), in: s).map { String(s[$0]).lowercased() } }
-            guard var n = g(2), let u = g(3) else { return nil }
-            // "1,500 KB" is fifteen hundred; "1,5 MB" is one and a half.
-            if let c = n.firstIndex(of: ","), n.distance(from: c, to: n.endIndex) == 4 { n.remove(at: c) }
-            guard let v = Double(n.replacingOccurrences(of: ",", with: ".")), v > 0 else { return nil }
-            return (v * (u.hasPrefix("g") ? 1000 : u.hasPrefix("k") || u == "केबी" ? 0.001 : 1), g(1) != nil || g(4) != nil)
-        }
-    }
+    static func sizes(in s: String) -> [(mb: Double, limit: Bool)] { ChainText.sizes(in: s) }
     /// The size asked for: the one said to be the limit, otherwise the last one.
     static func size(in s: String) -> Double? { let all = sizes(in: s); return (all.last { $0.limit } ?? all.last)?.mb }
     static func text(_ mb: Double) -> String { String(format: "%g", mb) }

@@ -25,7 +25,7 @@ import AVFoundation
         switch p { case .file(let d, _)?: return d.count; case .video(let u)?: return SizeTarget.fileSize(u); case .image(let i)?: return i.jpegData(compressionQuality: 0.95)?.count; default: return nil }
     }
     private func made(_ ask: String, _ given: ChainPayload) async throws -> (Chain, Int) {
-        let c = try XCTUnwrap(await ChainPlanner.plan(ask)?.chain, ask); var now = given
+        let plan = await ChainPlanner.plan(ask), c = try XCTUnwrap(plan?.chain, ask); var now = given
         for s in c.steps {
             switch await ChainRunner.apply(s, to: now) { case .success(let p): now = p; case .failure(let e): XCTFail("\(ask): \(s.block.rawValue) \(e)") }
         }
@@ -48,7 +48,7 @@ import AVFoundation
         }
     }
     func testAVideoIsUnderWhatWasAsked() async throws {
-        let u = try XCTUnwrap(await SampleAssets.movie()), was = try XCTUnwrap(SizeTarget.fileSize(u)); print("AUDIT| size the sample video is \(was) bytes")
+        let film = await SampleAssets.movie(), u = try XCTUnwrap(film), was = try XCTUnwrap(SizeTarget.fileSize(u)); print("AUDIT| size the sample video is \(was) bytes")
         let kb = max(40, was / 2_000)
         let (c, n) = try await made("shrink my video under \(kb) KB", .video(u)); print("AUDIT| size video under \(kb) KB → \(n) bytes, “\(c.name)”"); XCTAssertLessThan(n, kb * 1000)
     }
@@ -60,7 +60,7 @@ import AVFoundation
         for what in ["photo", "pdf", "video"] {
             var names: [String] = []
             for s in ["200 KB", "500 KB", "2 MB", "5 MB", "25 MB"] {
-                let c = try XCTUnwrap(await ChainPlanner.plan("please would you shrink my \(what) to under \(s) for me")?.chain); names.append(c.name)
+                let plan = await ChainPlanner.plan("please would you shrink my \(what) to under \(s) for me"), c = try XCTUnwrap(plan?.chain); names.append(c.name)
                 XCTAssertTrue(c.name.contains(s), "\(what) \(s): “\(c.name)”")
             }
             XCTAssertEqual(Set(names).count, 5, "\(names)")
@@ -72,7 +72,7 @@ import AVFoundation
     }
     func testWhereAndWhenComeOutOfAPhoto() async throws {
         for ask in ["take where and when out of my photo", "remove where and when from this picture", "take where and when out of my photo and turn it into a pdf"] {
-            let b = try XCTUnwrap(await ChainPlanner.plan(ask)?.chain.steps.map(\.block), ask); XCTAssertTrue(b.contains(.stripLocation), "\(ask): \(b)")
+            let plan = await ChainPlanner.plan(ask), b = try XCTUnwrap(plan?.chain.steps.map(\.block), ask); XCTAssertTrue(b.contains(.stripLocation), "\(ask): \(b)")
         }
     }
 }
