@@ -292,7 +292,7 @@ enum ChainMedia {
 
     /// The recording played faster (higher, like a chipmunk) or slower (deeper), as a .wav file. Longer than half an hour goes through `longVoice`.
     static func revoice(_ url: URL, rate: Double) -> Data? {
-        guard rate > 0, seconds(url) < 1_800, let file = try? AVAudioFile(forReading: url) else { return nil }
+        guard rate > 0, seconds(url) < 1_800, let file = SoundFile.open(url) else { return nil }
         let format = file.processingFormat
         let limit = Int(file.length)
         let lanes = max(1, Int(format.channelCount))
@@ -352,7 +352,7 @@ enum ChainMedia {
     /// there to the nearest note of the major scale (C), so speech steps from note to note like a sung line. Silent or
     /// breathy stretches keep the last correction, so nothing jumps between words.
     static func autotuneCurve(file url: URL, from: AVAudioFramePosition = 0, frames: Int64, step: Int) -> [Float] {
-        guard let f = try? AVAudioFile(forReading: url) else { return [] }
+        guard let f = SoundFile.open(url) else { return [] }
         f.framePosition = from
         guard let buf = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(frames)),
               (try? f.read(into: buf, frameCount: AVAudioFrameCount(frames))) != nil, let ch = buf.floatChannelData else { return [] }
@@ -375,7 +375,7 @@ enum ChainMedia {
         return Data(ChainText.wavHeader(sampleRate: Int(rate.rounded()), channels: 1, dataBytes: pcm.count)) + Data(pcm)
     }
 
-    static func seconds(_ url: URL) -> Double { (try? AVAudioFile(forReading: url)).map { Double($0.length) / max(1, $0.processingFormat.sampleRate) } ?? 0 }
+    static func seconds(_ url: URL) -> Double { (SoundFile.open(url)).map { Double($0.length) / max(1, $0.processingFormat.sampleRate) } ?? 0 }
 
     /// A recording of any length in a voice, as an M4A: about ten minutes at a time, cut where nobody speaks, so a two-hour one costs no more memory than a short
     /// one. (24 Dec: over half an hour was refused.)
@@ -409,7 +409,7 @@ enum ChainMedia {
     }
     /// The quietest moment near `t`.
     private static func quiet(_ url: URL, near t: Double) -> Double {
-        guard let f = try? AVAudioFile(forReading: url) else { return t }
+        guard let f = SoundFile.open(url) else { return t }
         let rate = f.processingFormat.sampleRate, reach = min(10, t / 4), from = max(0, t - reach), step = Int(rate / 10)
         f.framePosition = AVAudioFramePosition(from * rate)
         guard let b = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(2 * reach * rate)), (try? f.read(into: b, frameCount: b.frameCapacity)) != nil, let ch = b.floatChannelData, Int(b.frameLength) > step * 4 else { return t }
@@ -420,7 +420,7 @@ enum ChainMedia {
 
     /// One stretch of the recording in the voice, as plain samples.
     private static func shaped(_ url: URL, _ c: VoiceCharacter, voice: String, from: Double = 0, count: Double?) -> ([Float], Double)? {
-        guard let file = try? AVAudioFile(forReading: url) else { return nil }
+        guard let file = SoundFile.open(url) else { return nil }
         let format = file.processingFormat
         let start = AVAudioFramePosition(from * format.sampleRate)
         guard format.sampleRate > 0, file.length > start else { return nil }
@@ -485,7 +485,7 @@ enum ChainMedia {
     /// 4 Dec: the voice renderer opens plain audio files only, so the sound inside a video (or any format AVAudioFile can't
     /// open) failed with "That voice couldn't be made". Everything is first turned into a plain WAV here, any length.
     static func voiceSource(_ url: URL) async -> URL? {
-        if let f = try? AVAudioFile(forReading: url), f.length > 0 { return url }
+        if let f = SoundFile.open(url), f.length > 0 { return url }
         guard case .success(let wav) = await AudioEdit.edit(url, options: AudioEdit.Options(), format: .wav) else { return nil }
         return wav
     }
@@ -735,7 +735,7 @@ enum Transcriber {
         // WhatsApp/Telegram voice notes (Ogg-Opus) are decoded to .m4a up front; the result then flows through
         // the normal readable path. If the decode fails we fall through to the old behaviour rather than crash.
         if oggOpusExts.contains(url.pathExtension.lowercased()), let decoded = oggOpusToM4A(url) { return decoded }
-        guard needsTranscode(url.pathExtension) else { return url }
+        guard needsTranscode(url.pathExtension) || (!SoundFile.steps(url) && (try? AVAudioFile(forReading: url)) != nil) else { return url }
         let asset = AVURLAsset(url: url)
         guard let export = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetAppleM4A) else { return url }
         let out = FileManager.default.temporaryDirectory.appendingPathComponent("tenzy-stt-\(UUID().uuidString).m4a")
@@ -792,7 +792,7 @@ enum Transcriber {
     static func waitFor(seconds: Double) -> Double { min(60, max(8, seconds * 1.5 + 8)) }
 
     private static func probe(_ recognizer: SFSpeechRecognizer, url: URL) async -> (text: String, sure: Double) {
-        guard let file = try? AVAudioFile(forReading: url) else { return ("", 0) }
+        guard let file = SoundFile.open(url) else { return ("", 0) }
         let fmt = file.processingFormat
         let req = SFSpeechAudioBufferRecognitionRequest()
         req.requiresOnDeviceRecognition = true; req.shouldReportPartialResults = false
@@ -890,7 +890,7 @@ enum Transcriber {
         // memos are already .m4a and pass straight through.
         let readURL = await readableAudioURL(for: url)
         defer { if readURL != url { try? FileManager.default.removeItem(at: readURL) } }
-        guard let file = try? AVAudioFile(forReading: readURL) else { return .failure(.nothing) }
+        guard let file = SoundFile.open(readURL) else { return .failure(.nothing) }
         let fmt = file.processingFormat
         let total = file.length
         guard total > 0, fmt.sampleRate > 0 else { return .failure(.nothing) }

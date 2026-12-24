@@ -15,6 +15,7 @@ enum PlanKeep {
         var s = Rx.of(#"(?i)\bhalf a minute\b"#).replace(ask, "30 seconds")
         s = Rx.of(#"(?i)\b(?:a|one) minute and a half\b|\b(?:one|1) and a half minutes\b"#).replace(s, "90 seconds")
         s = Rx.of(#"(?i)\b(first|last) (minute|second)\b(?!s)"#).replace(s, "$1 1 $2")
+        s = Rx.of(#"(?i)(?<!\p{L})(primer|[uú]ltimo|premi[eè]re|derni[eè]re|ersten?|letzten?|primo|primeiro|पहला|पहले|आख़िरी|आखिरी) (minuto|minute|मिनट)(?!\p{L})"#).replace(s, "$1 1 $2")
         s = Rx.of(#"(?i)\b(?:a|one) and a half (megabytes?|megs?|mb)\b"#).replace(s, "1.5 $1")
         return Rx.of(#"(?i)(?<=\b(?:first|last|to|under|below|than|only|just|for|by|within|over|exactly|about|the|in|into|at) )\#(n)[ -](seconds?|secs?|minutes?|mins?|mb|megabytes?|megs?|kb|kilobytes?|percent|sentences?|bullet ?points?|bullets?)\b"#).replace(s) { m in
             numbers[m[1].lowercased()].map { "\(ChainPlanner.text($0)) \(m[2])" } ?? m.value

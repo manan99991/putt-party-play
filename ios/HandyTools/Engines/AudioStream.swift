@@ -147,3 +147,15 @@ enum AudioStream {
         }
     }
 }
+
+/// The one way Tenzy opens a sound file to step through it. An old phone's voice note (.amr, or AMR inside a .3gp) opens, and then closes the whole app
+/// the moment its place is asked for (24 Dec): Apple raises an error there that Swift can't catch. Those are turned down here, and the caller converts
+/// them first (Transcriber.readableAudioURL, ChainMedia.voiceSource) or says it can't read them.
+enum SoundFile {
+    static func open(_ url: URL) -> AVAudioFile? {
+        guard let f = try? AVAudioFile(forReading: url), !stuck.contains(f.fileFormat.streamDescription.pointee.mFormatID) else { return nil }
+        return f
+    }
+    static func steps(_ url: URL) -> Bool { open(url) != nil }
+    private static let stuck: Set<AudioFormatID> = [kAudioFormatAMR, kAudioFormatAMR_WB, kAudioFormatMicrosoftGSM]
+}

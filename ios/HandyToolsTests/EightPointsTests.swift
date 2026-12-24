@@ -26,6 +26,18 @@ final class EightPointsTests: XCTestCase {
             XCTAssertTrue(all.contains(n) || all.contains(ChainPlanner.text(v * 60)) || all.contains(ChainPlanner.text(v / 1000)), "\(s): \(n) is lost in \(t)")
         }
     }
+    // three mistakes found on Android: a first minute that became 30 seconds, a join that said joining is missing, a date counted from another date
+    func testFirstMinutesJoinsAndDates() {
+        for s in ["keep the first minute of my video", "trim my video to the first minute", "cut my video to its last minute", "email the first minute of my video", "quédate con el primer minuto de mi video", "garde la première minute de ma vidéo", "behalte die erste Minute von meinem Video", "tieni il primo minuto del mio video", "fique só com o primeiro minuto do meu vídeo"] {
+            let (p, t) = shown(s); print("AUDIT| THREE \(s): \(t)"); if let st = p?.chain.steps.first(where: { $0.block == .videoTrim }) { XCTAssertEqual(st.settings["secs"], "60", "\(s): \(t)") } else { XCTAssertFalse(t.contains("30 seconds"), "\(s): \(t)") }
+        }
+        for s in ["join these pdfs into one", "merge my pdfs and email them", "combine two pdfs into one and make it smaller", "join these photos into one pdf", "merge these pdfs and add a password", "put my scans together in one pdf", "join these pdfs and number the pages"] {
+            let (p, t) = shown(s); print("AUDIT| THREE \(s): \(t)"); if let p { XCTAssertFalse(p.not.contains { $0.range(of: #"(?i)join|merg|combin|together"#, options: .regularExpression) != nil }, "\(s): \(t)") }
+        }
+        for s in ["remind me 30 days before the date on this letter", "add the return date from my receipt to my calendar, 30 days after I bought it", "count the days between today and the date on this poster", "remind me two weeks before my warranty ends", "remind me 3 days after the date on this invoice"] { print("AUDIT| THREE \(s): \(shown(s).1)") }
+        // The day itself, read from a text that holds another date.
+        for (s, day) in [("Choir concert on 9 October 2026. Tickets go on sale two weeks before, on 25 September 2026.", 9), ("Invoice dated 3 June 2026. Payment is due 30 days after the invoice date.", 3)] { let e = DataGrab.event(s); print("AUDIT| THREE \(s): \(e.title) \(e.start.map { "\($0)" } ?? "no day")"); if let d = e.start, day == 9 { XCTAssertEqual(Calendar.current.component(.day, from: d), day, s) } }
+    }
     // 2. a step that needs words gets the reading step by itself
     func testWordsAreReadFirst() {
         for (s, want) in [("translate this pdf into spanish", [Block.pdfText, .translate]), ("translate a photo of a menu into english", [.readText, .translate]), ("sum up this pdf", [.pdfText, .summarize]), ("read this letter out loud", [.readText, .readAloud]), ("find the phone numbers in this photo", [.readText]),

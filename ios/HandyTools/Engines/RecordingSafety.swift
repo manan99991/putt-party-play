@@ -30,7 +30,7 @@ enum RecordingSafety {
         for u in ((try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? []).filter({ $0.pathExtension == "aac" }).sorted(by: { $0.path < $1.path }) {
             let p = u.deletingPathExtension().lastPathComponent.split(separator: "_").map(String.init)
             guard p.count >= 2, let t = Double(p[0]), t < before.timeIntervalSince1970 else { continue }
-            guard let f = try? AVAudioFile(forReading: u), f.fileFormat.sampleRate > 0, case let s = Double(f.length) / f.fileFormat.sampleRate, s > 1 else { continue }
+            guard let f = SoundFile.open(u), f.fileFormat.sampleRate > 0, case let s = Double(f.length) / f.fileFormat.sampleRate, s > 1 else { continue }
             let began = Date(timeIntervalSince1970: t), time = DateFormatter(); time.locale = Locale(identifier: "en_US_POSIX"); time.dateFormat = "yyyy-MM-dd HH.mm"
             let m4a = FileManager.default.temporaryDirectory.appendingPathComponent("\(L("Recording")) \(time.string(from: began)).m4a")
             try? FileManager.default.removeItem(at: m4a)
