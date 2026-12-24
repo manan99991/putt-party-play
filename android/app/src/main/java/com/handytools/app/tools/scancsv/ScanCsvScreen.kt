@@ -106,6 +106,7 @@ internal fun photoText(photo: android.graphics.Bitmap): String {
     }
     if (DataGrab.detect(slip) == DataGrab.Kind.RECEIPT && !(sheet != null && DataGrab.headedTable(sheet.text().lines()))) return slip
     if (sheet == null) return rowsText(seen)
+    sheet = sheet.copy(rows = sheet.rows.map { r -> r.map { TablePlaces.lettered(it) } })
     val blanks = TablePlaces.blanks(sheet).take(24); if (blanks.isEmpty()) return sheet.text()
     val rows = sheet.rows.map { it.toMutableList() }; val eye = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
     try { for ((r, c) in blanks) runCatching { again(bmp, sheet.columns[c], sheet.lines[r], eye) }.getOrNull()?.let { rows[r][c] = it } } finally { eye.close() }

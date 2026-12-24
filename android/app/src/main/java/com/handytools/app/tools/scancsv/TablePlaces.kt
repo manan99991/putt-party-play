@@ -13,6 +13,8 @@ object TablePlaces {
     data class Word(val text: String, val left: Int, val right: Int)
     data class Cell(val text: String, val left: Int, val top: Int, val right: Int, val bottom: Int, val words: List<Word> = emptyList()) { val mid get() = (top + bottom) / 2.0 }
     /** [rows] of the same width; [title] stood over them; [columns] and [lines] are where they stand, for a second look at a blank. */
+    /** "0ak plank": a zero that starts a word of small letters is the letter O. "0ml" and "0kg" stay. */
+    fun lettered(cell: String): String = Regex("""(?<![\p{L}\p{N}.,])0(?=\p{Ll}{2,})(?!(?:mm|cm|km|kg|mg|ml|cl|pm|am|th|nd|rd|st|hrs?|min|mins|sec|secs|pcs|lbs?|ft|in|oz)\b)""").replace(cell, "O")
     data class Sheet(val title: String?, val rows: List<List<String>>, val columns: List<IntRange>, val lines: List<IntRange>) {
         fun text(): String = (listOfNotNull(title) + rows.map { it.joinToString("\t") }).joinToString("\n")
     }

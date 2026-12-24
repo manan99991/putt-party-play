@@ -938,7 +938,10 @@ internal fun StepSettings(s: Step, onChange: (Step) -> Unit) {
             Text(com.handytools.app.I18n.t("Leave them empty to type new words every time you run the tool."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         // Every choice on the page at once, wrapping onto more lines — never a sideways scroll.
-        Block.VIDEO_SPEED -> ChoiceChips((TextTidy.SPEEDS.map { it.first } + listOfNotNull(s.settings["speed"])).distinct().map { it to TextTidy.speedLabel(it) }, s.settings["speed"] ?: "slow") { set("speed", it) }
+        Block.VIDEO_SPEED -> Column(verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+            com.handytools.app.tools.power.SpeedRows(TextTidy.speedRate(s.settings["speed"]), 0.0) { r -> set("speed", TextTidy.speedSetting(r) ?: "1") }
+            ChoiceChips(listOf("on" to "Keep the sound", "off" to "No sound"), s.settings["sound"] ?: "on") { set("sound", it) }
+        }
         Block.HIDE_SENSITIVE -> ChoiceChips(TextTidy.HIDE_WHAT, s.covers) { set("what", it) }
         Block.ART_FILTER -> ChoiceChips(PixelArt.STYLES.map { it.first to it.second }, PixelArt.style(s.settings["style"])) { set("style", it) }
         Block.VOICE_CHANGE -> ChoiceChips(TextTidy.VOICES.map { it.first to it.second },

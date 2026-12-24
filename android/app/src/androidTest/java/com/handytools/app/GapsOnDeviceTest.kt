@@ -45,7 +45,7 @@ class GapsOnDeviceTest {
     }
 
     @Test fun aVideoTwiceAsFastByHand() {
-        val f = clip(6); h.offer = listOf(f); h.open("video"); h.tap("Choose a video"); Thread.sleep(3000); h.tap("Speed"); h.tap("2×"); h.shot("video-speed"); h.tap("Change the speed")
+        val f = clip(6); h.offer = listOf(f); h.open("video"); h.tap("Choose a video"); Thread.sleep(3000); h.tap("Speed"); h.tap("2×"); h.shot("video-speed"); h.tap("Change speed")
         assertTrue(h.until(120, "Use this as the source")); h.shot("video-faster"); h.ui.pressBack(); Thread.sleep(2500)
         val out = RunHistory.files(h.ctx, RunHistory.all(h.ctx).first()).single(); assertTrue("${ms(out)} of ${ms(f)}", abs(ms(out) - ms(f) / 2) < 400)
     }
@@ -62,8 +62,8 @@ class GapsOnDeviceTest {
         val gif = MediaEngine.videoToGif(h.ctx, Uri.fromFile(f), 320, maxSpanMs = 2000, speed = 2.0, fromMs = 3000)!!; assertTrue(gif.first.length() > 1000)
     }
     @Test fun theVideoPageStops() {
-        h.offer = listOf(clip(100)); h.open("video"); h.tap("Choose a video"); Thread.sleep(3000); h.tap("Speed"); h.tap("2×"); h.tap("Change the speed"); assertTrue(h.until(10, "Stop")); h.tap("Stop")      // every frame is made again; an MP4 to an MP4 was done before a finger got there
-        assertTrue("ready for the next", h.until(10, "Change the speed")); Thread.sleep(3000); assertFalse(h.says("Use this as the source"))
+        h.offer = listOf(clip(100)); h.open("video"); h.tap("Choose a video"); Thread.sleep(3000); h.tap("Speed"); h.tap("10×"); h.tap("Change speed"); assertTrue(h.until(10, "Stop")); h.tap("Stop")      // every frame is made again; an MP4 to an MP4 was done before a finger got there
+        assertTrue("ready for the next", h.until(10, "Change speed")); Thread.sleep(3000); assertFalse(h.says("Use this as the source"))
     }
     @Test fun aReminderForEachPlannerItem() {
         for (r in OwnReminders.load(h.ctx)) OwnReminders.remove(h.ctx, r.id)

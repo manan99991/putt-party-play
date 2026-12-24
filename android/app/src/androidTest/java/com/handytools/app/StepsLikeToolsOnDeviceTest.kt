@@ -97,18 +97,18 @@ class StepsLikeToolsOnDeviceTest {
         // One hour said, no end: it still has the right day and hour.
         val one = String(file(run(listOf(Step(Block.CALENDAR_EVENT)), Payload.Words("Dentist appointment\nTuesday, April 6, 2027 at 3:15 PM\nLake Street Dental Clinic")))); log("event, one time: " + one.replace("\n", " / ")); assertTrue(one, "DTSTART:" + utc.format(java.util.GregorianCalendar(2027, 3, 6, 15, 15).time) in one)
     }
-    /** A named speed is the speed it plays at: 1.5 times faster is two thirds as long. It comes without sound, which the plan and the video page both say. */
+    /** A named speed is the speed it plays at: 1.5 times faster is two thirds as long. Its sound comes with it. */
     @Test fun aVideoPlaysAtTheSpeedThatWasNamed() {
         val f = File(ctx.cacheDir, "speed.mp4"); inst.context.assets.open("tools-a/located.mp4").use { i -> f.outputStream().use { i.copyTo(it) } }
         fun look(u: android.net.Uri, k: Int): String? = android.media.MediaMetadataRetriever().run { try { setDataSource(ctx, u); extractMetadata(k) } finally { release() } }
         fun long(u: android.net.Uri): Long { return (look(u, android.media.MediaMetadataRetriever.METADATA_KEY_DURATION) ?: "0").toLong() }
         val was = long(android.net.Uri.fromFile(f))
         assertTrue("$was", was > 1_000)
-        for ((ask, x) in listOf("speed my video up 1.5 times" to 1.5, "make my video 3 times faster" to 3.0, "play my video at 0.75 speed" to 0.75)) {
+        for ((ask, x) in listOf("speed my video up 1.5 times" to 1.5, "make my video 3 times faster" to 3.0, "play my video at 0.75 speed" to 0.75, "make my video 3 times slower" to 1 / 3.0)) {
             val plan = com.handytools.app.tools.builder.Describe.read(ask) as com.handytools.app.tools.builder.Describe.Said.Plan; assertEquals(ask, emptyList<String>(), plan.not)
             val made = run(plan.chain.steps, Payload.Clip(android.net.Uri.fromFile(f))) as Payload.Clip; val now = long(made.uri); val sound = look(made.uri, android.media.MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO)
             log("$ask: $was ms became $now ms, sound: $sound, picture: ${look(made.uri, android.media.MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO)}")
-            assertEquals("$ask: $was to $now", was / x, now.toDouble(), was / x * 0.12 + 80); assertEquals("no sound, as the plan says", null, sound); assertTrue("it has pictures", android.media.MediaMetadataRetriever().run { try { setDataSource(ctx, made.uri); getFrameAtTime(now * 700) != null } finally { release() } }) }
+            assertEquals("$ask: $was to $now", was / x, now.toDouble(), was / x * 0.12 + 80); assertEquals("with its sound", "yes", sound); assertTrue("it has pictures", android.media.MediaMetadataRetriever().run { try { setDataSource(ctx, made.uri); getFrameAtTime(now * 700) != null } finally { release() } }) }
     }
     /** The same printed table photographed straight, one degree and two degrees crooked: the same seven rows each time, by Copy a table and by the steps. Its missing price stays missing. */
     @Test fun aCrookedTableIsReadStraight() {
