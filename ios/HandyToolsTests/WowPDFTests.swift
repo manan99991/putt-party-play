@@ -398,12 +398,31 @@ final class WowShareMemoryTests: XCTestCase {
     func testLongPapersGoToTheAppAndTheLongestAllowedStaysSmall() async throws {
         let long = try scan(100), most = try scan(25); defer { try? FileManager.default.removeItem(at: long); try? FileManager.default.removeItem(at: most) }
         XCTAssertTrue(DocEngine.needsTheApp(long), "100 scanned pages are handed to Tenzy"); XCTAssertFalse(DocEngine.needsTheApp(most))
-        let d = try Data(contentsOf: most), before = footprint(); let boxes = [[CGRect]](repeating: [CGRect(x: 0.1, y: 0.05, width: 0.6, height: 0.04)], count: 25)
-        nonisolated(unsafe) var top = before, going = true
+        // What the share sheet offers for a PDF, each on the longest it takes. (Blacking out isn't offered there; that is the next test.)
+        let d = try Data(contentsOf: most)
+        for (name, step) in [("under 5 MB", ChainStep(block: .pdfShrink, settings: ["mb": "5"])), ("the first page", ChainStep(block: .pdfPages, settings: ["pages": "1"])), ("the words", ChainStep(block: .pdfText)), ("a password", ChainStep(block: .pdfLock, settings: ["password": "correct horse 12"]))] {
+            let (more, r) = await highest { await ChainRunner.apply(step, to: .file(d, ext: "pdf")) }
+            if case .failure(let e) = r { XCTFail("\(name): \(e)") }
+            print("PROOF| share sheet, 25 scanned pages (\(d.count / 1_048_576) MB), \(name): \(Int(more)) MB more memory at its highest")
+            XCTAssertLessThan(more, 90, "\(name): a share sheet is closed by iPhone at about 120 MB in all")
+        }
+    }
+    private func highest<T: Sendable>(_ job: @escaping @Sendable () async -> T) async -> (Double, T) {
+        let before = footprint(); nonisolated(unsafe) var top = before, going = true
         let watch = Task.detached { while going { top = max(top, self.footprint()); try? await Task.sleep(for: .milliseconds(20)) } }
-        let out = await Task.detached { DocEngine.redact(d, boxes: boxes) }.value; going = false; await watch.value
-        XCTAssertEqual(out.flatMap { PDFDocument(data: $0) }?.pageCount, 25)
-        print("PROOF| redacting 25 scanned pages (\(d.count / 1_048_576) MB) took \(Int(top - before)) MB more memory at its highest")
-        XCTAssertLessThan(top - before, 90, "a share sheet is closed by iPhone at about 120 MB in all")
+        let out = await Task.detached(operation: job).value; going = false; await watch.value
+        return (top - before, out)
+    }
+    /// Redact works in the app only. There a long file may take longer, but not more memory with every page.
+    func testBlackingOutALongScanDoesNotFillTheMemory() async throws {
+        var took: [Int: Double] = [:]
+        for n in [8, 40] {
+            let u = try scan(n); defer { try? FileManager.default.removeItem(at: u) }
+            let d = try Data(contentsOf: u), boxes = [[CGRect]](repeating: [CGRect(x: 0.1, y: 0.05, width: 0.6, height: 0.04)], count: n)
+            let (more, out) = await highest { DocEngine.redact(d, boxes: boxes) }
+            XCTAssertEqual(out.flatMap { PDFDocument(data: $0) }?.pageCount, n); took[n] = more - Double(d.count + (out?.count ?? 0)) / 1_048_576
+            print("PROOF| redacting \(n) scanned pages (\(d.count / 1_048_576) MB in, \((out?.count ?? 0) / 1_048_576) MB out) took \(Int(more)) MB more memory at its highest")
+        }
+        XCTAssertLessThan(try XCTUnwrap(took[40]) - (try XCTUnwrap(took[8])), 60, "five times the pages must not take five times the memory")
     }
 }
