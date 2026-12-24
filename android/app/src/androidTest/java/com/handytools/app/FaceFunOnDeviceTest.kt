@@ -296,7 +296,7 @@ class FaceFunOnDeviceTest {
                 // The nose is small on a far-off face: it is looked for where it belongs, by its color, and the same look must not find one when the effect is off.
                 if (e.id == "clown") {
                     val off = runBlocking { VideoEffects.make(ctx, Uri.fromFile(clip), VideoEffects.Recipe(funny = "none", look = "none", amount = 0.7f), given = found) }?.let { o -> frame(o, 1.0).also { o.delete() } } ?: plain
-                    val tip = com.handytools.app.tools.studio.StickerOverlay(found, "clown", f.width, f.height).placed(1.0).firstOrNull(); val nose = spot?.nose
+                    val tip = com.handytools.app.tools.studio.StickerOverlay(found!!, "clown", f.width, f.height).placed(1.0).firstOrNull(); val nose = spot?.nose
                     if (tip == null || nose == null) failures += "clown: no nose to look at" else {
                         val near = kotlin.math.hypot(tip.at.x / f.width - nose.x, tip.at.y / f.height - nose.y); val on = noseThere(plain, f, tip.at.x, tip.at.y, tip.width); val without = noseThere(plain, off, tip.at.x, tip.at.y, tip.width); val beside = noseThere(plain, f, tip.at.x + tip.width * 1.6f, tip.at.y, tip.width)
                         println("FACEFUN|clown nose|photo$tried|red where it belongs ${"%.2f".format(on)}|beside it ${"%.2f".format(beside)}|with the effect off ${"%.2f".format(without)}|from the face's own nose ${"%.3f".format(near)}")
