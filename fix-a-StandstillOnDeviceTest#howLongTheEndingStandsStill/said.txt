@@ -1,0 +1,5 @@
+NEWWORK| ENDING long.mp4 x0.5: whole 90s, at 99 for 20s; longest standstill: number 20s, size 19s, pictures 19s; after the last picture 19s; 2156 written, 22755161 bytes ok
+NEWWORK| ENDING film10.mp4 x1.0: whole 111s, at 99 for 21s; longest standstill: number 20s, size 19s, pictures 19s; after the last picture 20s; 34837 written, 10939834 bytes ok
+NEWWORK| ENDING film10.mp4 x0.5: whole 111s, at 99 for 20s; longest standstill: number 20s, size 19s, pictures 19s; after the last picture 19s; 8996 written, 9217509 bytes ok
+NEWWORK| ENDING film30.mp4 x1.0: whole 293s, at 99 for 22s; longest standstill: number 22s, size 20s, pictures 19s; after the last picture 19s; 104517 written, 32797074 bytes ok
+NEWWORK| ENDING film30.mp4 x0.5: whole 293s, at 99 for 22s; longest standstill: number 22s, size 19s, pictures 19s; after the last picture 19s; 26996 written, 27661840 bytes ok
