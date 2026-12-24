@@ -1,0 +1,10 @@
+AUTORUNS {Back} | Smart autoruns | Small jobs done for you each day | Money & paperwork | New receipts into my expense sheet | Off | Nudge me about overdue invoices | Off | Business cards into my contacts | Off | New paper into searchable PDFs | Off | Voice memos into written notes | Off | Photos & videos | My newest photos as one collage | Off | My week, as one short film | Off | Get my best new videos ready to post | Off
+Business cards into my contacts | Off | New paper into searchable PDFs | Off | Voice memos into written notes | Off | Photos & videos | My newest photos as one collage | Off | My week, as one short film | Off | Get my best new videos ready to post | Off | Make new heavy videos smaller | Off | Looking after your phone | Tidy up screenshots, duplicates and bursts | Off | Back up my contacts every week | Off
+Pin set to '1234'
+
+
+## vault
+{Back} | Hide private photos | Hide private photos | Lock away private photos and files | Locked | Everything in here is sealed with a key kept in this phone's secure hardware, opened only with your screen lock. | {Unlock} | Unlock | Example | Passport | Expires 12 Mar 2031 | Wi-Fi at home | •••••••••• | Door codes | Garage 4471, side gate 2… | Your passport photo, Wi-Fi password and door code — locked, with a reminder before the passport runs out.
+VAULT {Back} | Hide private photos | Hide private photos | Lock away private photos and files | Locked | Everything in here is sealed with a key kept in this phone's secure hardware, opened only with your screen lock. | {Unlock} | Unlock | Example | Passport | Expires 12 Mar 2031 | Wi-Fi at home | •••••••••• | Door codes | Garage 4471, side gate 2… | Your passport photo, Wi-Fi password and door code — locked, with a reminder before the passport runs out.
+
+[83 s]
