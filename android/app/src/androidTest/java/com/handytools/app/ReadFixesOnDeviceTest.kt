@@ -125,7 +125,7 @@ class ReadFixesOnDeviceTest {
             val item = androidx.media3.common.MediaItem.Builder().setUri(Uri.fromFile(pic)).setImageDurationMs(6_000).build()
             val e = androidx.media3.transformer.EditedMediaItem.Builder(item).setFrameRate(30).setEffects(androidx.media3.transformer.Effects(emptyList(), listOf(
                 androidx.media3.effect.Presentation.createForWidthAndHeight(1280, 720, androidx.media3.effect.Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP)))).build()
-            val why = com.handytools.app.tools.power.VideoJob.run(h.ctx, emptyList(), , {}) { l -> androidx.media3.transformer.Transformer.Builder(h.ctx).setMaxDelayBetweenMuxerSamplesMs(60_000).addListener(l).build().also { it.start(
+            val why = com.handytools.app.tools.power.VideoJob.run(h.ctx, emptyList(), f, {}) { l -> androidx.media3.transformer.Transformer.Builder(h.ctx).setMaxDelayBetweenMuxerSamplesMs(60_000).addListener(l).build().also { it.start(
                 androidx.media3.transformer.Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(e)))).build(), f.absolutePath) } }
             assertEquals(null, why)
         }
