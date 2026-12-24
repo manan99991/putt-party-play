@@ -14,7 +14,7 @@ INFO         |   Checking: hasSufficientSystem
 INFO         |      Ok: System requirements to run avd: `dev` are met
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
 WARNING      | FeatureControl is requesting a non existing feature.
-INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2553
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2528
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
 INFO         | 
@@ -149,14 +149,14 @@ INFO         |   qemu.skin=1080x2400
 INFO         |   qemu.uirenderer=skiagl
 INFO         |   qemu.virtiowifi=1
 INFO         |   qemu.vsync=60
-WARNING: cannnot unmap ptr 0x7f1cefa01000 as it is in the protected range from 0x7f1c6fa00000 to 0x7f1cefc00000
+WARNING: cannnot unmap ptr 0x7f784ca01000 as it is in the protected range from 0x7f77cca00000 to 0x7f784cc00000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2553/jwks/ce49dba8-6a6d-48ba-805d-68f9b86a0b18/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2553/jwks/ce49dba8-6a6d-48ba-805d-68f9b86a0b18 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2528/jwks/4f98f29d-17da-4d4e-a127-e673e6c9bc35/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2528/jwks/4f98f29d-17da-4d4e-a127-e673e6c9bc35 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2553.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2528.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
@@ -164,33 +164,29 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 32820 ms
+INFO         | Boot completed in 33581 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 dlopen "libcuda.so" failed!
 dlopen "libcuda.so" failed!
 dlopen "libcuda.so" failed!
 Failed to call cuInit, cannot use nvidia cuvid decoder for h264 stream
-[h264 @ 0x562eea990400] no frame!
-[h264 @ 0x562eea990400] no frame!
-[h264 @ 0x562eea990400] error while decoding MB 39 19, bytestream -39
-[h264 @ 0x562eea990400] concealing 2090 DC, 2090 AC, 2090 MV errors in I frame
-[h264 @ 0x562eb8605680] no frame!
-[h264 @ 0x562eb8605680] no frame!
-[h264 @ 0x562eb8605680] error while decoding MB 39 19, bytestream -39
-[h264 @ 0x562eb8605680] concealing 2090 DC, 2090 AC, 2090 MV errors in I frame
-[h264 @ 0x562ef9e66d00] no frame!
-[h264 @ 0x562ef9e66d00] no frame!
-[h264 @ 0x562eca7f3600] no frame!
-[h264 @ 0x562eca7f3600] no frame!
-[h264 @ 0x562eca7f3600] no frame!
-[h264 @ 0x562eca7f3600] no frame!
-[h264 @ 0x562eca7f1b00] no frame!
-[h264 @ 0x562eca7f1b00] no frame!
-[h264 @ 0x562eca7f1b00] no frame!
-[h264 @ 0x562eca7f1b00] no frame!
-[h264 @ 0x562eda1aa400] no frame!
-[h264 @ 0x562eda1aa400] no frame!
-[h264 @ 0x562eda1aa400] no frame!
-[h264 @ 0x562eda1aa400] no frame!
-[h264 @ 0x562eda1aa400] no frame!
-[h264 @ 0x562eda1aa400] no frame!
+[h264 @ 0x5619570d3b00] no frame!
+[h264 @ 0x5619570d3b00] no frame!
+[h264 @ 0x5619570d3b00] error while decoding MB 39 19, bytestream -39
+[h264 @ 0x5619570d3b00] concealing 2090 DC, 2090 AC, 2090 MV errors in I frame
+[h264 @ 0x561973e98880] no frame!
+[h264 @ 0x561973e98880] no frame!
+[h264 @ 0x561953f8d600] no frame!
+[h264 @ 0x561953f8d600] no frame!
+[h264 @ 0x561953f8d600] no frame!
+[h264 @ 0x561953f8d600] no frame!
+[h264 @ 0x561953f8d600] no frame!
+[h264 @ 0x561953f8d600] no frame!
+[h264 @ 0x561963136000] no frame!
+[h264 @ 0x561963136000] no frame!
+[h264 @ 0x561963136000] no frame!
+[h264 @ 0x561963136000] no frame!
+[h264 @ 0x561953f8d600] no frame!
+[h264 @ 0x561953f8d600] no frame!
+[h264 @ 0x561953f8d600] no frame!
+[h264 @ 0x561953f8d600] no frame!
