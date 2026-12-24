@@ -26,13 +26,14 @@ INSTRUMENTATION_STATUS: test=aDamagedPhotoIsSaidEverywhere
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=aDamagedPhotoIsSaidEverywhere
 INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=picturesAreNotOpenedOnTheScreensThread
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=picturesAreNotOpenedOnTheScreensThread
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aJobsNameRunsItAndTheResultHasARealName
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: what was shared is named
-Error in aJobsNameRunsItAndTheResultHasARealName(com.handytools.app.LeftoversPhotosOnDeviceTest):
-java.lang.AssertionError: what was shared is named
 INSTRUMENTATION_STATUS: test=aJobsNameRunsItAndTheResultHasARealName
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=theSizeBoxIsWhole
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=theSizeBoxIsWhole
@@ -69,6 +70,4 @@ INSTRUMENTATION_STATUS: test=sharingAFileSpeaksPlainAndroid
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=sharingAFileSpeaksPlainAndroid
 INSTRUMENTATION_STATUS_CODE: 0
-java.lang.AssertionError: what was shared is named
-FAILURES!!!
-Tests run: 17,  Failures: 1
+OK (18 tests)
