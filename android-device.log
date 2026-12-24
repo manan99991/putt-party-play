@@ -1,77 +1,23 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LockedManyOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PlanPagesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=noOpensTheStepsAndTheTools
+com.handytools.app.LockedManyOnDeviceTest:
+INSTRUMENTATION_STATUS: test=fifteenTimesWithoutTheTestTools
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LockedManyOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=2
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: No, something else
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.Hands.tap(Hands.kt:79)
-	at com.handytools.app.PlanPagesOnDeviceTest.press(PlanPagesOnDeviceTest.kt:24)
-	at com.handytools.app.PlanPagesOnDeviceTest.noOpensTheStepsAndTheTools(PlanPagesOnDeviceTest.kt:40)
-
-INSTRUMENTATION_STATUS: stream=
-Error in noOpensTheStepsAndTheTools(com.handytools.app.PlanPagesOnDeviceTest):
-java.lang.AssertionError: on the page: No, something else
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.Hands.tap(Hands.kt:79)
-	at com.handytools.app.PlanPagesOnDeviceTest.press(PlanPagesOnDeviceTest.kt:24)
-	at com.handytools.app.PlanPagesOnDeviceTest.noOpensTheStepsAndTheTools(PlanPagesOnDeviceTest.kt:40)
-
-INSTRUMENTATION_STATUS: test=noOpensTheStepsAndTheTools
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=2
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=thePlanPages
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=2
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: one question, en-normal: 
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.PlanPagesOnDeviceTest.thePlanPages(PlanPagesOnDeviceTest.kt:34)
-
-INSTRUMENTATION_STATUS: stream=
-Error in thePlanPages(com.handytools.app.PlanPagesOnDeviceTest):
-java.lang.AssertionError: one question, en-normal: 
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.PlanPagesOnDeviceTest.thePlanPages(PlanPagesOnDeviceTest.kt:34)
-
-INSTRUMENTATION_STATUS: test=thePlanPages
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fifteenTimesWithoutTheTestTools
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 64.085
-There were 2 failures:
-1) noOpensTheStepsAndTheTools(com.handytools.app.PlanPagesOnDeviceTest)
-java.lang.AssertionError: on the page: No, something else
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.Hands.tap(Hands.kt:79)
-	at com.handytools.app.PlanPagesOnDeviceTest.press(PlanPagesOnDeviceTest.kt:24)
-	at com.handytools.app.PlanPagesOnDeviceTest.noOpensTheStepsAndTheTools(PlanPagesOnDeviceTest.kt:40)
-2) thePlanPages(com.handytools.app.PlanPagesOnDeviceTest)
-java.lang.AssertionError: one question, en-normal: 
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.PlanPagesOnDeviceTest.thePlanPages(PlanPagesOnDeviceTest.kt:34)
+Time: 177.345
 
-FAILURES!!!
-Tests run: 2,  Failures: 2
+OK (1 test)
 
 
 INSTRUMENTATION_CODE: -1
