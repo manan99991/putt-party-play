@@ -108,7 +108,8 @@ final class CodeReviewFixTests: XCTestCase {
     func testNoTextSaysALocationNeverLeavesThePhone() throws {
         for key in ["NSLocationWhenInUseUsageDescription", "NSLocationAlwaysAndWhenInUseUsageDescription"] {
             let said = try XCTUnwrap(Bundle.main.object(forInfoDictionaryKey: key) as? String)
-            XCTAssertTrue(said.contains("Apple Maps"), said); XCTAssertFalse(said.contains("It stays on your phone"), said)
+            if key == "NSLocationWhenInUseUsageDescription" { XCTAssertTrue(said.contains("Apple Maps"), said) }       // Always only saves the spot; it asks no map
+            XCTAssertFalse(said.contains("It stays on your phone"), said)
         }
         let d = try Data(contentsOf: XCTUnwrap(Bundle.main.url(forResource: "translations", withExtension: "json")))
         let all = try XCTUnwrap(JSONSerialization.jsonObject(with: d) as? [String: [String: String]])

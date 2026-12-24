@@ -136,12 +136,9 @@ struct HeardWords: Equatable {
     private func begin() {
         endClosing()
         let session = AVAudioSession.sharedInstance()
-        // Does another app already hold audio (a call, a recorder, music)? Captured before we activate
-        // so we can give an honest message if the mic never frees up.
-        let otherAudioBusy = session.isOtherAudioPlaying
         // Coexist with other audio instead of fighting for the session (.mixWithOthers), and don't duck it.
-        try? session.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .allowBluetooth, .mixWithOthers])
-        try? session.setActive(true, options: .notifyOthersOnDeactivation)
+        guard MicCheck.open(mode: .measurement, options: [.defaultToSpeaker, .allowBluetooth, .mixWithOthers]) else { errorText = MicCheck.text(.busy); return }
+        ear.hush = MicCheck.Hush()
         Task { @MainActor [weak self] in
             guard let self, !self.running else { return }
             // The input reports 0 Hz for a moment after activation (and while a call owns the mic): wait briefly.
@@ -154,9 +151,7 @@ struct HeardWords: Equatable {
                 tries += 1
             }
             guard format.sampleRate > 0 else {
-                self.errorText = MicCheck.onCall ? MicCheck.text(.onCall) : otherAudioBusy
-                    ? "Another app is using the microphone — likely a call. Live Captions listens through the mic, so it can't hear the other side of a call on a headset; put the call on speaker, then tap Start."
-                    : "The microphone didn't start. Close anything else that might be using it (a call or recorder), then tap Start again."
+                self.errorText = MicCheck.text(MicCheck.diagnose())
                 return
             }
             // The best engine first; the older recogniser only where it can't run.
@@ -176,6 +171,8 @@ struct HeardWords: Equatable {
             if !self.tapInstalled {
                 input.installSendableTap(bufferSize: 2048, format: format) { [weak self] buffer, _ in
                     guard let self else { return }
+                    let top = MicCheck.loudest(buffer)
+                    Task { @MainActor in self.level(top) }
                     if let feed = self.feed, let c = self.converter, let t = self.target {
                         if let out = SpeechStream.convert(buffer, with: c, to: t) { feed.yield(AnalyzerInput(buffer: out)) }
                     } else {
@@ -195,7 +192,7 @@ struct HeardWords: Equatable {
             self.watch = MicCheck.watchInterruptions { [weak self] in
                 guard let self, self.running else { return }
                 self.stop()
-                self.errorText = "A call came in, so listening stopped. Everything heard before it is kept."
+                self.errorText = L(MicCheck.cut)
             }
             if self.bgStop == nil {
                 self.bgStop = NotificationCenter.default.addObserver(forName: MicCheck.stopAll, object: nil, queue: .main) { [weak self] _ in
@@ -204,6 +201,14 @@ struct HeardWords: Equatable {
             }
             if !longForm { self.newSegment() }
         }
+    }
+
+    private final class Ear { var hush = MicCheck.Hush() }
+    private let ear = Ear()
+    /// Nothing at all coming in is said while it lasts, instead of an empty page.
+    func level(_ dB: Float, at now: Date = Date()) {
+        let words = MicCheck.text(.silent)
+        if ear.hush.hears(dB, at: now) { errorText = words } else if dB > MicCheck.Hush.floor, errorText == words { errorText = nil }
     }
 
     /// Apple's long-form live transcriber: every word kept through pauses, the words updating as you speak. false when

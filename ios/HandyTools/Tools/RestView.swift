@@ -720,7 +720,6 @@ enum NightClip {
         }
     }
     private func begin() {
-        if MicCheck.onCall { MicCheck.announce(.onCall); return }
         detector = SoundEventDetector()
         startTime = Date(); gap = nil
         armed = listen()
@@ -745,9 +744,8 @@ enum NightClip {
 
     /// The microphone on, with this room's level going to `handle`. False when the phone won't give it.
     private func listen() -> Bool {
-        let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .mixWithOthers, .allowBluetooth])
-        try? session.setActive(true)
+        guard MicCheck.open(options: [.defaultToSpeaker, .mixWithOthers, .allowBluetooth]) else { return false }
+        hush = MicCheck.Hush()
         let input = engine.inputNode
         input.removeTap(onBus: 0); engine.stop()
         let fmt = input.outputFormat(forBus: 0)
@@ -758,14 +756,23 @@ enum NightClip {
             let n = Int(buf.frameLength)
             for i in 0..<n { sum += ch[i] * ch[i] }
             let rms = sqrt(sum / Float(max(1, n)))
-            let power = Double(20 * log10(max(rms, 1e-6)))
+            let power = Double(20 * log10(max(rms, 1e-6))), dead = rms == 0
             nonisolated(unsafe) let b = buf
-            Task { @MainActor in self?.handle(power: power, buffer: b) }
+            Task { @MainActor in self?.still(dead); self?.handle(power: power, buffer: b) }
         }
         try? engine.start()
         RestAudio.listening = engine.isRunning
         return engine.isRunning
     }
+
+    private var hush = MicCheck.Hush()
+    /// Nothing at all coming in counts as a gap in the night, like a call does, until sound is back.
+    private func still(_ dead: Bool) {
+        guard armed else { return }
+        if hush.hears(dead ? -160 : 0) { interrupted(); MicCheck.announce(.silent); deaf = true }
+        else if deaf, !dead { deaf = false; gap = (gap?.from ?? Date(), Date()) }
+    }
+    private var deaf = false
 
     private func interrupted() {
         guard armed else { return }
@@ -774,7 +781,7 @@ enum NightClip {
     }
 
     private func resume() {
-        guard armed, !engine.isRunning, !MicCheck.onCall, listen() else { return }
+        guard armed, !engine.isRunning, listen() else { return }
         gap = (gap?.from ?? Date(), Date())
     }
 

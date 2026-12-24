@@ -235,7 +235,7 @@ enum SensorMath {
     private var recorder: AVAudioRecorder?
     private var timer: Timer?
     private var sum = 0.0, n = 0.0
-    private var quietFor = 0.0
+    private var quietFor = 0.0, hush = MicCheck.Hush()
     var offset: Double { UserDefaults.standard.double(forKey: "instruments.db.offset") }
 
     func start() {
@@ -248,19 +248,18 @@ enum SensorMath {
         }
     }
     private func begin() {
-        let session = AVAudioSession.sharedInstance()
-        if MicCheck.onCall { MicCheck.announce(.onCall); return }
-        try? session.setCategory(.playAndRecord, options: [.defaultToSpeaker, .mixWithOthers])
-        try? session.setActive(true)
+        guard MicCheck.open(options: [.defaultToSpeaker, .mixWithOthers]) else { MicCheck.announce(.busy); return }
+        hush = MicCheck.Hush()
         let settings: [String: Any] = [AVFormatIDKey: Int(kAudioFormatAppleIMA4), AVSampleRateKey: 44100, AVNumberOfChannelsKey: 1, AVEncoderAudioQualityKey: AVAudioQuality.min.rawValue]
         recorder = try? AVAudioRecorder(url: URL(fileURLWithPath: "/dev/null"), settings: settings)
         recorder?.isMeteringEnabled = true
-        if recorder?.record() != true { MicCheck.announce(MicCheck.diagnose()) }
+        guard recorder?.record() == true else { MicCheck.announce(MicCheck.diagnose()); recorder = nil; return }
         timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in Task { @MainActor in self?.sample() } }
     }
     private func sample() {
         guard let r = recorder else { return }
         r.updateMeters()
+        if hush.hears(r.peakPower(forChannel: 0)) { MicCheck.announce(.silent) }
         let v = SensorMath.dbSPL(fromPower: Double(r.averagePower(forChannel: 0)), offset: offset)
         db = v; peak = max(peak, v); sum += v; n += 1; average = sum / n
         history.append(v); if history.count > 300 { history.removeFirst(history.count - 300) }

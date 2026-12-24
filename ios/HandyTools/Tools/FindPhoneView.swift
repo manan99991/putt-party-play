@@ -12,6 +12,7 @@ private final class EarBox: @unchecked Sendable {
     var claps: PhoneFinder.Claps?
     var whistle: PhoneFinder.Whistle?
     var paused = false
+    var hush = MicCheck.Hush()
 }
 
 /// Find My Phone: while it's on, whistle and the phone rings loudly (even on silent), flashes its
@@ -120,20 +121,20 @@ final class FindPhone: ObservableObject {
     }
 
     private func restartEngine() {
-        let session = AVAudioSession.sharedInstance()
         // playAndRecord ignores the silent switch, so the siren is heard even on silent.
-        try? session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .mixWithOthers, .allowBluetoothA2DP])
-        try? session.setActive(true)
+        guard MicCheck.open(options: [.defaultToSpeaker, .mixWithOthers, .allowBluetoothA2DP]) else { deaf(.busy); return }
+        ear.hush = MicCheck.Hush()
         engine.inputNode.removeTap(onBus: 0)
         engine.stop()
         let format = engine.inputNode.outputFormat(forBus: 0)
-        guard format.sampleRate > 0, format.channelCount > 0 else { state = .off; return }
+        guard format.sampleRate > 0, format.channelCount > 0 else { deaf(MicCheck.diagnose()); return }
         ear.claps = claps ? PhoneFinder.Claps(sampleRate: format.sampleRate, sensitivity: sensitivity) : nil
         ear.whistle = whistle ? PhoneFinder.Whistle(sampleRate: format.sampleRate, sensitivity: sensitivity) : nil
         ear.paused = false
         let ear = self.ear
         engine.inputNode.installSendableTap(bufferSize: 4096, format: format) { buffer, _ in
             guard !ear.paused, let ch = buffer.floatChannelData?[0] else { return }
+            if ear.hush.hears(MicCheck.loudest(buffer)) { Task { @MainActor in FindPhone.shared.deaf(.silent) } }
             let x = Array(UnsafeBufferPointer(start: ch, count: Int(buffer.frameLength)))
             let byClap = ear.claps?.feed(x) ?? false
             let byWhistle = ear.whistle?.feed(x) ?? false
@@ -143,7 +144,17 @@ final class FindPhone: ObservableObject {
             }
         }
         engine.prepare()
-        do { try engine.start() } catch { state = .off }
+        do { try engine.start() } catch { deaf(MicCheck.diagnose()) }
+    }
+    /// It can't hear: off, and said, also by a notice when Tenzy isn't on screen. Never "listening" with a dead microphone.
+    private func deaf(_ p: MicCheck.Problem) {
+        let was = state == .listening
+        // Dead silence can pass (a call that ends): it goes on listening, and says that it hears nothing now.
+        if p != .silent { stop() }
+        MicCheck.announce(p)
+        guard was, UIApplication.shared.applicationState != .active else { return }
+        let c = UNMutableNotificationContent(); c.title = L(p == .silent ? "Find My Phone can't hear right now" : "Find My Phone stopped listening"); c.body = MicCheck.text(p); c.sound = .default; c.userInfo = ["open": "findphone"]
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "findphone-deaf", content: c, trigger: nil))
     }
 
     private func heard(_ how: String) {

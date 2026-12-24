@@ -17,8 +17,9 @@ final class AutoParkRealTests: XCTestCase {
         }
         let v = pin.value as? String ?? "(no pin)"
         print("AUTOPARK| pin after catch-up: \(v)")
-        XCTAssertTrue(v.hasPrefix("41.7015,-88.1430"), "the pin isn't at the garage entrance: \(v)")
+        XCTAssertTrue(v.hasPrefix("41.7012,-88.1425"), "the pin isn't near the garage: \(v)")
         XCTAssertTrue(v.contains("auto"), "the pin wasn't saved by itself: \(v)")
+        XCTAssertTrue(v.contains("near") && app.staticTexts["Parked near here"].exists, "a rough spot may not look like a precise pin: \(v)")
         XCTAssertFalse(v.hasPrefix("41.7230"), "the pin is still at the mall")
         XCTAssertFalse(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'km'")).firstMatch.exists, "distances in km on a US phone")
     }

@@ -109,7 +109,7 @@ struct QuietCard: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("Working quietly for you")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                     .lineLimit(1).minimumScaleFactor(0.8)
-                Text(L(running > 0 ? "Receipts, drives, backups — done each day" : "Set once — Tenzy does it every day"))
+                Text(L(running > 0 ? "Receipts, photos, backups — done each day" : "Set once — Tenzy does it every day"))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
             }
             Spacer(minLength: 0)

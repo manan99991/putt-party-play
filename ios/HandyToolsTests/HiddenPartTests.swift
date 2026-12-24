@@ -206,4 +206,23 @@ final class HiddenPartTests: XCTestCase {
         ToolOutputQualityTests.shot(try await still(f, 1.2 + 2.0 / 30), "first-original"); ToolOutputQualityTests.shot(try await still(out, 2.0 / 30), "first-cut")
     }
     private func still(_ u: URL, _ t: Double) async throws -> UIImage { let g = AVAssetImageGenerator(asset: AVURLAsset(url: u)); g.requestedTimeToleranceBefore = .zero; g.requestedTimeToleranceAfter = CMTime(value: 1, timescale: 60); return UIImage(cgImage: try await g.image(at: CMTime(seconds: t + 0.005, preferredTimescale: 6000)).image) }
+
+    // MARK: where it was filmed
+
+    /// Films as a phone writes them, with the place and the phone in every spot there is: QuickTime text, metadata keys, a "loci" box, on the film and on each
+    /// track. What comes out is looked through byte by byte, not by what a player says. (24 Dec: on Android a .mov still had its place after To MP4.)
+    func testThePlaceNeverGoesAlong() async throws {
+        let sound = await VideoEngine.extractAudio(try film("smp-placed", "mp4"))
+        for (n, e) in [("smp-placed-everywhere", "mov"), ("smp-placed-plain", "mov"), ("smp-placed", "mp4"), ("smp-placed-too", "m4v")] {
+            let f = try film(n, e); func holds(_ u: URL) throws -> [String] { let d = try Data(contentsOf: u); return ["+52.5043", "013.4112", "ISO6709", "iPhone 17 Pro", "\u{00a9}xyz", "loci"].filter { w in d.range(of: w == "\u{00a9}xyz" ? Data([0xa9, 0x78, 0x79, 0x7a]) : Data(w.utf8)) != nil } }
+            XCTAssertFalse(try holds(f).isEmpty, "\(n) has no place in it")
+            var made: [(String, URL?)] = [("To MP4", await VideoEngine.toMP4(f)), ("sound off", await VideoEngine.mute(f)), ("to MOV", await VideoEngine.convertContainer(f, type: .mov, ext: "mov")), ("to M4V", await VideoEngine.convertContainer(f, type: .m4v, ext: "m4v")),
+                ("Trim from the start", await VideoEngine.trim(f, start: 0, end: 1)), ("Trim", await VideoEngine.trim(f, start: 0.4, end: 1.1)), ("2x", await Respeed.make(f, rate: 2)), ("half speed", await Respeed.make(f, rate: 0.5)), ("joined", await VideoJoin.join([f, f])), ("sound alone", await VideoEngine.extractAudio(f))]
+            if let sound { made.append(("other sound", await VideoEngine.layAudio(sound, under: f))) }
+            for (what, step) in [("Turn it", ChainStep(block: .videoRotate)), ("Remove the sound", ChainStep(block: .videoMute)), ("shrink", ChainStep(block: .videoShrink)), ("tall", ChainStep(block: .videoVertical)), ("safe to share", ChainStep(block: .stripLocation))] {
+                switch await ChainRunner.apply(step, to: .video(f)) { case .success(.video(let u)): made.append((what, u)); case .success(.file(let d, let x)): let u = FileManager.default.temporaryDirectory.appendingPathComponent("p-\(UUID().uuidString).\(x)"); try d.write(to: u); made.append((what, u)); default: print("AUDIT| PLACE \(n).\(e) \(what): not offered for a video") }
+            }
+            for (what, u) in made { guard let u else { XCTFail("\(n) \(what): nothing made"); continue }; let left = try holds(u); print("AUDIT| PLACE \(n).\(e) \(what): \(left.isEmpty ? "clean" : "STILL \(left)")"); XCTAssertTrue(left.isEmpty, "\(n).\(e) \(what) still has \(left)") }
+        }
+    }
 }

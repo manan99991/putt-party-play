@@ -86,10 +86,10 @@ struct GPSDashboardView: View {
             if let autoNote { Label(L(autoNote), systemImage: "checkmark.circle.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success).cardStyle() }
             // Offered at the moment it helps (Manan, 25 Nov: "simple, runs on behalf of the user without them setting it
             // up"): right after someone saves a spot by hand, one tap makes it happen by itself from then on.
-            if offerAuto && !autoOn {
+            if offerAuto && !autoOn && AutoPark.canTell {
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
                     Label(L("Want Tenzy to do this by itself next time?"), systemImage: "car.side.arrowtriangle.down.fill").font(HandyFont.bodyStrong)
-                    Text(L("When you stop driving and walk away, your spot saves on its own. One tap, nothing else to set up.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Text(L("After a drive, about where you parked saves on its own. One tap, nothing else to set up.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     HStack(spacing: HandySpacing.s8) {
                         Button { askAuto() } label: {
                             Label(L("Turn on"), systemImage: "checkmark").frame(maxWidth: .infinity)
@@ -223,7 +223,7 @@ struct GPSDashboardView: View {
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                     Button { park() } label: { Label(L("My car is here — save it"), systemImage: "mappin.and.ellipse").frame(maxWidth: .infinity) }
                         .primaryButton().disabled(gps.coordinate == nil).accessibilityIdentifier("gps-moved-save")
-                    if !autoOn {
+                    if !autoOn, AutoPark.canTell {
                         Button { askAuto() } label: {
                             Label(L("Save it by itself after every drive"), systemImage: "car.side.arrowtriangle.down.fill").frame(maxWidth: .infinity)
                         }.secondaryButton().accessibilityIdentifier("gps-moved-auto")
@@ -247,15 +247,20 @@ struct GPSDashboardView: View {
                         Spacer()
                     }
                 }
-                Map(initialPosition: .region(MKCoordinateRegion(center: p, latitudinalMeters: 250, longitudinalMeters: 250))) {
-                    Marker("Your car", systemImage: "car.fill", coordinate: p).tint(HandyColor.accent)
+                Map(initialPosition: .region(MKCoordinateRegion(center: p, latitudinalMeters: mapSpan, longitudinalMeters: mapSpan))) {
+                    if ParkStore.isNear { MapCircle(center: p, radius: max(40, ParkStore.accuracy ?? 200)).foregroundStyle(HandyColor.accent.opacity(0.22)).stroke(HandyColor.accent, lineWidth: 2) }
+                    else { Marker("Your car", systemImage: "car.fill", coordinate: p).tint(HandyColor.accent) }
                     UserAnnotation()
                 }
                 .frame(height: 160).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                 .accessibilityIdentifier("gps-pin")
-                .accessibilityValue(Launch.uitest ? String(format: "%.4f,%.4f %@ %@", p.latitude, p.longitude, ParkStore.wasAuto ? "auto" : "hand", movedSince == nil ? "current" : "moved") : "")
+                .accessibilityValue(Launch.uitest ? String(format: "%.4f,%.4f %@ %@", p.latitude, p.longitude, ParkStore.isNear ? "auto near" : ParkStore.wasAuto ? "auto" : "hand", movedSince == nil ? "current" : "moved") : "")
                 // A new spot redraws the map around it (the map kept showing the old place after a new save, 24 Nov).
                 .id("\(p.latitude),\(p.longitude)")
+                if ParkStore.isNear {
+                    Label(L("Parked near here"), systemImage: "mappin.and.ellipse").font(HandyFont.bodyStrong).accessibilityIdentifier("gps-near")
+                    Text(L("Your car is somewhere in the circle. At your car? Tap Move pin here for the exact spot.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                }
                 if let parkedAt {
                     HStack(spacing: 6) {
                         Text(ParkStore.wasAuto
@@ -271,7 +276,7 @@ struct GPSDashboardView: View {
                     }
                 }
                 // An old pin with no way to know about drives since (Motion & Fitness off, not saving by itself): ask.
-                if movedSince == nil, !autoOn, !AutoPark.motionAllowed, let at = parkedAt, Date().timeIntervalSince(at) > 12 * 3600 {
+                if AutoPark.canTell, movedSince == nil, !autoOn, !AutoPark.motionAllowed, let at = parkedAt, Date().timeIntervalSince(at) > 12 * 3600 {
                     Text(L("Moved the car since? Tap Move pin here at your car, or turn on Save my spot automatically below."))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true)
                 }
@@ -391,6 +396,8 @@ struct GPSDashboardView: View {
         .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
     }
 
+    private var mapSpan: Double { ParkStore.isNear ? max(250, (ParkStore.accuracy ?? 200) * 2.6) : 250 }
+
     private func reloadSpot() {
         parked = ParkStore.load(); parkedAt = ParkStore.date(); parkNote = ParkStore.note()
         checkMoved()
@@ -419,10 +426,18 @@ struct GPSDashboardView: View {
         whyAlways = true
     }
 
-    /// One switch, no setup (Manan, 24 Nov): Tenzy notices the drive ending and saves where you got out. Uses only the
-    /// While Using location and Motion & Fitness. Shows what's still needed, with a Settings button for each, and a
-    /// Test run that checks everything and sends a sample alert.
-    private var automaticCard: some View {
+    /// One switch: after a drive, about where the car is saves by itself (AutoPark). Shows what's still needed, with a Settings button for each, and
+    /// a Test run that checks everything and sends a sample alert. On an iPad the reason it isn't there (App Review looked for it on one, 24 Dec).
+    @ViewBuilder private var automaticCard: some View {
+        if AutoPark.canTell { automaticSwitch } else {
+            VStack(alignment: .leading, spacing: 4) {
+                Label(L("Save my spot automatically"), systemImage: "car.side.arrowtriangle.down.fill").font(HandyFont.bodyStrong)
+                Text(L("This one needs an iPhone: an iPad can't tell when a drive ends. Tap Park here when you leave the car.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading).cardStyle().accessibilityElement(children: .combine).accessibilityIdentifier("gps-autopark-phoneonly")
+        }
+    }
+    private var automaticSwitch: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Toggle(isOn: Binding(get: { autoOn }, set: { on in
                 if on { askAuto(); return }
@@ -432,7 +447,7 @@ struct GPSDashboardView: View {
             })) {
                 VStack(alignment: .leading, spacing: 2) {
                     Label(L("Save my spot automatically"), systemImage: "car.side.arrowtriangle.down.fill").font(HandyFont.bodyStrong)
-                    Text(L("When you stop driving and get out, Tenzy saves where you parked and tells you. Nothing to set up.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Text(L("After a drive, Tenzy saves about where you parked and tells you, usually a few minutes later. For the exact spot, tap Park here.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }
             }
             .tint(HandyColor.accent).accessibilityIdentifier("gps-autopark-switch")
@@ -457,7 +472,7 @@ struct GPSDashboardView: View {
                 if let autoTest {
                     Text(autoTest).font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).accessibilityIdentifier("gps-autopark-result")
                 }
-                Text(L(auto.authorization == .authorizedAlways ? "Works quietly: no location arrow on screen, GPS only while you drive. The spot stays on your phone." : "Allow location \u{201C}Always\u{201D} so it saves by itself without the location arrow showing. Until then, it picks up your last drive when you open Tenzy."))
+                Text(L(auto.authorization == .authorizedAlways ? "iPhone tells Tenzy when you've arrived. Tenzy asks for your location once, then stops. Nothing runs while you drive, and the spot stays on your phone." : "Allow location \u{201C}Always\u{201D} so iPhone can tell Tenzy when you've arrived. Until then, it looks at your last drive when you open Tenzy."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 if autoOn && auto.authorization == .authorizedWhenInUse {
                     // iPhone only shows its Always prompt once; after that, Settings is the way.
@@ -508,9 +523,9 @@ struct GPSDashboardView: View {
             case .unknown: seen = L("not sure yet")
             }
             if missing.isEmpty {
-                autoTest = String(format: L("Ready. Right now Tenzy sees you %@. Next time you park and walk away, your spot saves by itself."), seen)
+                autoTest = String(format: L("Ready. Right now Tenzy sees you %@. After your next drive, about where you parked saves by itself."), seen)
                     + (alertsAllowed ? " " + L("A sample alert arrives in 5 seconds.") : "")
-                if alertsAllowed { AutoPark.notify(at: Date(), test: true) }
+                if alertsAllowed { AutoPark.notify(at: Date(), within: 150, test: true) }
                 HandyHaptics.success()
             } else {
                 autoTest = String(format: L("Not ready yet. Still needed: %@."), missing.joined(separator: ", "))
@@ -593,6 +608,7 @@ final class GPSFeed: NSObject, ObservableObject, CLLocationManagerDelegate {
             self.speed = sp >= 0 ? sp : 0; self.course = co; self.accuracy = acc; self.coordinate = c; self.fixTime = t
             if va >= 0 { self.altitude = alt }
             self.trip.add(coordinate: c, speed: max(0, sp), horizontalAccuracy: acc, timestamp: t)
+            AutoPark.shared.saw(locs)
         }
     }
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {

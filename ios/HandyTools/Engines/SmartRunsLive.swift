@@ -8,8 +8,9 @@ import Photos
 /// itself — in the background when iPhone allows (overnight on the charger), or when Tenzy is opened, or on Test run.
 @MainActor final class SmartRunStore: ObservableObject {
     static let shared = SmartRunStore()
+    /// `.drives` is out since 24 Dec: without GPS during a drive its miles would be guessed. It comes back with ios/Parked.
     /// The autoruns built so far. An autorun is only offered once it truly works end to end.
-    static let built: [SmartRuns.Kind] = [.receipts, .paperPDFs, .drives, .overdueInvoices, .heavyVideos, .tidyPhotos, .readyToPost, .dayCollage, .weekFilm, .businessCards, .voiceNotes, .contactsBackup]
+    static let built: [SmartRuns.Kind] = [.receipts, .paperPDFs, .overdueInvoices, .heavyVideos, .tidyPhotos, .readyToPost, .dayCollage, .weekFilm, .businessCards, .voiceNotes, .contactsBackup]
 
     @Published private(set) var plans: [SmartRuns.Kind: SmartRuns.Plan] = [:]
     @Published private(set) var receipts: [SmartReceipts.Entry] = []      // found, waiting for a look

@@ -4,7 +4,7 @@ El Tenzy más grande hasta ahora.
 • Autoruns: una o dos veces al día, Tenzy deja listo el trabajo pesado para que lo revises, como los recibos de hoy en tu hoja de gastos, los videos pesados más ligeros, las fotos de la semana en un video corto o una copia semanal de tus contactos
 • Las herramientas ahora son asistentes, y «Ver todos» muestra los ya hechos de cada sección
 • Limpiador encuentra fotos y videos duplicados en toda tu fototeca
-• Guarda dónde aparcaste desde el Centro de control, o automáticamente al salir del coche; el parquímetro cuenta en la pantalla bloqueada
+• Guarda dónde aparcaste desde el Centro de control; el parquímetro cuenta en la pantalla bloqueada
 • Configúralo una vez y funciona: recordatorios de medicamentos con recuento de reposición y aviso a un cuidador, cumpleaños, un Resumen diario y un aviso para dormir, cada uno con una prueba
 • Nuevos asistentes: Vigilante de precios, gestor de contactos, crear ZIP, tonos, stickers animados, y registro de kilometraje y lista de precios para negocios
 • La cámara Pro graba video, con ajustes de escena y consejos mientras grabas

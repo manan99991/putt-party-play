@@ -75,7 +75,7 @@ struct DayDiaryView: View {
             // A call came in mid-recording: keep what was said before it, and say so.
             guard cut, let m = recordingMood else { return }
             stopAndSave(m)
-            errorText = "A call came in, so the recording stopped. What you said before it is saved."
+            errorText = MicCheck.cut
         }
         .sheet(isPresented: $showReview) { DiaryReviewGate { DiaryCalendarView() } }
         .sheet(isPresented: $showMonth) { MonthlyReviewView() }
@@ -163,6 +163,7 @@ struct DayDiaryView: View {
                 .overlay(Circle().stroke((mood == .good ? Color.green : Color.red).opacity(0.35), lineWidth: 10).scaleEffect(1.15))
             Text(mood == .good ? L("Recording — what made it good?") : L("Recording — what made it hard?")).font(HandyFont.bodyStrong)
             RecordingClock(since: rec.startedAt).font(.system(size: 28, weight: .semibold, design: .rounded)).monospacedDigit()
+            if rec.silent { MicSilence() }
             Button { stopAndSave(mood) } label: { Label(L("Stop and save"), systemImage: "stop.circle.fill").frame(maxWidth: .infinity) }.primaryButton()
             // The day is already saved; cancelling just drops the recording.
             Button(L("Cancel")) { _ = rec.stop(); recordingMood = nil; done(mood) }.textButton()

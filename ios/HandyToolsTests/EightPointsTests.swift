@@ -149,4 +149,29 @@ final class EightPointsTests: XCTestCase {
         func loud(_ from: Double) -> Float { guard let r = try? AVAudioFile(forReading: out), let x = AVAudioPCMBuffer(pcmFormat: r.processingFormat, frameCapacity: 8_000) else { return 0 }; r.framePosition = AVAudioFramePosition(from * r.processingFormat.sampleRate); try? r.read(into: x, frameCount: 8_000); return (0..<Int(x.frameLength)).map { abs(x.floatChannelData![0][$0]) }.max() ?? 0 }
         for t in [10, 624, 626, 1_250, 1_252, got - 5] { XCTAssertGreaterThan(loud(t), 0.03, "silence at \(t) s") }
     }
+
+    // 24 Dec, from Android: the last minute is the last in every language, and an event keeps its time
+    func testTheLastMinuteIsTheLastInEveryLanguage() {
+        let cases: [(String, String)] = [("keep only the last minute of my video", "last 60"), ("keep only the first minute of my video", "first 60"), ("quédate solo con el último minuto de mi vídeo", "last 60"), ("quédate solo con los últimos 30 segundos de mi vídeo", "last 30"), ("quédate solo con el primer minuto de mi vídeo", "first 60"),
+            ("garde seulement la dernière minute de ma vidéo", "last 60"), ("garde seulement les 30 dernières secondes de ma vidéo", "last 30"), ("garde seulement la première minute de ma vidéo", "first 60"), ("behalte nur die letzte Minute von meinem Video", "last 60"), ("behalte nur die letzten 30 Sekunden von meinem Video", "last 30"), ("behalte nur die erste Minute von meinem Video", "first 60"),
+            ("tieni solo l'ultimo minuto del mio video", "last 60"), ("tieni solo gli ultimi 30 secondi del mio video", "last 30"), ("tieni solo il primo minuto del mio video", "first 60"), ("mantenha só o último minuto do meu vídeo", "last 60"), ("mantenha só os últimos 30 segundos do meu vídeo", "last 30"), ("mantenha só o primeiro minuto do meu vídeo", "first 60"),
+            ("मेरे वीडियो का सिर्फ आखिरी मिनट रखो", "last 60"), ("मेरे वीडियो के सिर्फ आखिरी 30 सेकंड रखो", "last 30"), ("मेरे वीडियो का सिर्फ पहला मिनट रखो", "first 60"), ("動画の最後の1分だけ残して", "last 60"), ("動画の最後の30秒だけ残して", "last 30"), ("動画の最初の1分だけ残して", "first 60"), ("只保留视频的最后一分钟", "last 60"), ("只保留视频的最后30秒", "last 30"), ("只保留视频的第一分钟", "first 60")]
+        for (s, want) in cases {
+            let e = PlanKeep.ends(s); if !s.hasPrefix("keep") { XCTAssertTrue(e.contains(want + " seconds"), "\(s) reads as \(e)") }
+            let (p, t) = shown(s); let got = p?.chain.steps.first { $0.block == .videoTrim }.map { "\($0.settings["side"] ?? "first") \($0.settings["secs"] ?? "30")" }
+            print("AUDIT| THREE \(s): \(got ?? "no cut") | \(t.prefix(120))"); if let got { XCTAssertEqual(got, want, s) } else if p != nil { XCTAssertFalse(t.contains("30 seconds") && want.hasSuffix("60"), "\(s): \(t)") }
+        }
+        for s in ["cut the last minute of my video", "coupe la dernière minute de ma vidéo", "corta el último minuto de mi vídeo", "schneide die letzte Minute von meinem Video", "taglia l'ultimo minuto del mio video", "corta o último minuto do meu vídeo"] {
+            let (p, t) = shown(s); print("AUDIT| THREE cut or keep, \(s): \(t.prefix(160))"); if let st = p?.chain.steps.first(where: { $0.block == .videoTrim }) { XCTAssertEqual(st.settings["side"], "last", "\(s): \(t)") }
+        }
+    }
+    func testAnEventKeepsItsTime() throws {
+        let cal = Calendar.current, day = cal.date(byAdding: .day, value: 10, to: cal.startOfDay(for: Date()))!, f = DateFormatter(); f.locale = Locale(identifier: "en_US"); f.dateFormat = "d MMMM yyyy"; let said = f.string(from: day)
+        func on(_ d: Int, _ h: Int, _ m: Int) -> Date { cal.date(bySettingHour: h, minute: m, second: 0, of: cal.date(byAdding: .day, value: d, to: day)!)! }
+        let today = cal.startOfDay(for: Date()), friday = cal.component(.weekday, from: today) == 6 ? today : cal.nextDate(after: today, matching: DateComponents(weekday: 6), matchingPolicy: .nextTime)!, wk = cal.dateComponents([.day], from: day, to: friday).day! + 7
+        for (s, want) in [("Team lunch three days after \(said) at noon", on(3, 12, 0)), ("Dentist a week from Friday 9:30", on(wk, 9, 30)), ("Dentist 2 days before \(said) at 3 pm", on(-2, 15, 0)), ("Dinner \(said) 19:45", on(0, 19, 45)), ("Lunch \(said) at noon", on(0, 12, 0)), ("Dentist \(said) at 9:15 am", on(0, 9, 15)), ("Dentist \(said) 2:30", on(0, 14, 30)), ("Workshop\n\(said)\n9:30 - 11:00", on(0, 9, 30))] {
+            let e = DataGrab.event(s); print("AUDIT| THREE event \(s.replacingOccurrences(of: "\n", with: " / ")): \(e.start.map { "\($0)" } ?? "none") to \(e.end.map { "\($0)" } ?? "none")")
+            XCTAssertEqual(e.start, want, s); XCTAssertLessThanOrEqual(try XCTUnwrap(e.end).timeIntervalSince(try XCTUnwrap(e.start)), 7200, "\(s): all day")
+        }
+    }
 }
