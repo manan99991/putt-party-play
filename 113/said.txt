@@ -1,0 +1,19 @@
+video/mp4 shared: 0
+## c-trim cut away.mov 13 s  selected} | {Trim it} | Trim it | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share | {Save and trash the original} | Save and trash the original | {Use this as the source (e.g. trim, then shrink)} | Use this as the source (e.g. trim, then shrink) | Made on your phone — nothing is uploaded.
+['./cache/funny/source-1107046453742.mp4', './cache/video-made/tenzy-1109087749663.mp4']
+pulled c-trim.mp4 91378
+video/mp4 shared: 0
+## c-conv 27 o. Everything stays on your phone. | cut away.mov | MOV video · 127 KB | WHAT'S IT FOR? | {A website, Windows or Android won't open it, selected} | {Keep the see-through background} | {Smallest file} | {Print or a document} | {Just the sound} | CONVERT TO | {MP4 video, selected} | {Muted MP4} | {Audio only · M4A} | RESOLUTION (H.264) | {480p} | {720p, selected} | {1080p} | {Original} | {Convert again} | Convert again
+['./cache/funny/source-1107046453742.mp4', './cache/converted/1187116075544/cut away (720p).mp4']
+pulled c-conv-0.mp4 126477
+pulled c-conv-1.mp4 219155
+video/mp4 shared: 0
+## c-hide 293 gets where it was taken. | WHAT TO HIDE | Hide faces | {Hide faces} [x] | Hide text (plates, names, numbers) | {Hide text (plates, names, numbers)} [x] | Video ready to scrub | Tenzy looks through the whole clip, covers the faces and words it finds and follows them as they move, and leaves out the location and other hidden details. A long clip takes a while. Watch it before you share it. | {Scrub video} | Scrub video
+['./cache/funny/source-1107046453742.mp4', './cache/converted/1187116075544/cut away (720p).mp4', './cache/Scrubbed-1798155409084.mp4']
+pulled c-hide-0.mp4 126477
+pulled c-hide-1.mp4 219155
+pulled c-hide-2.mp4 126900
+CRASH LOG: none
+None
+
+[566 s]
