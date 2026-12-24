@@ -230,19 +230,24 @@ object CaptureClassifier {
 
     // ---- business card ----
 
-    private fun cardResult(text: String, lines: List<String>, emails: List<String>, phones: List<String>): CaptureResult {
-        val email = emails.firstOrNull().orEmpty()
-        val phone = phones.firstOrNull().orEmpty()
+    /** A card's or an e-mail signature's person, with every number and address: what the Capture page shows and what the build steps save. */
+    fun contact(read: String): com.handytools.app.tools.cards.CardReader.Card {
+        val lines = com.handytools.app.tools.Emails.mended(read).lines().map { it.trim() }.filter { it.isNotBlank() }
         // An email signature's sign-offs ("Sent from my phone", "Get Outlook for…", a confidentiality line) are never a name or a company.
         val boiler = Regex("""(?i)^(sent from my|sent from|get outlook for|this (e-?mail|message)|confidential|disclaimer|please consider the environment|--+$|__+$)""")
         // One reader for every page that reads a card (Business Cards, Data Grabber, here).
-        val c = com.handytools.app.tools.cards.CardReader.card(lines.filter { !boiler.containsMatchIn(it) }.joinToString("\n"))
+        val c = com.handytools.app.tools.cards.CardReader.card(lines.filter { !boiler.containsMatchIn(it) }.joinToString("\n")); val email = c.emails.firstOrNull().orEmpty()
         // "Design Lead, Studio Nine" or "Design Lead at Studio Nine": the title, then the company on the same line.
         val split = if (c.company.isNotBlank()) null else Regex("""^(.+?)(?:,\s+|\s+at\s+|\s+[|·–—-]\s+)(.+)$""").find(c.title)?.takeIf { m -> cardWords.any { w -> Regex("""(?i)\b${Regex.escape(w)}\b""").containsMatchIn(m.groupValues[1]) } &&
             cardWords.none { w -> Regex("""(?i)\b${Regex.escape(w)}\b""").containsMatchIn(m.groupValues[2]) } }
         val name = c.name; val title = split?.groupValues?.get(1)?.trim() ?: c.title
         val generic = setOf("gmail", "yahoo", "outlook", "hotmail", "icloud", "aol", "proton", "protonmail", "live", "msn", "me", "mac", "gmx", "mail")
         val company = split?.groupValues?.get(2)?.trim() ?: c.company.ifBlank { email.substringAfter('@', "").substringBefore('.').takeIf { it.isNotEmpty() && it.lowercase() !in generic && !name.lowercase().filter { x -> x.isLetter() }.contains(it.lowercase()) }?.replaceFirstChar { it.uppercase() }.orEmpty() }
+        return c.copy(title = title, company = company)
+    }
+    private fun cardResult(text: String, lines: List<String>, emails: List<String>, phones: List<String>): CaptureResult {
+        val email = emails.firstOrNull().orEmpty(); val phone = phones.firstOrNull().orEmpty()
+        val c = contact(lines.joinToString("\n")); val name = c.name; val title = c.title; val company = c.company
         val fields = ArrayList<Pair<String, String>>()
         fields.add("Name" to name.ifBlank { "—" })
         if (title.isNotBlank()) fields.add("Title" to title)

@@ -285,7 +285,7 @@ object ChainRunner {
                 }
                 b == Block.CONTACT_QR && input is Payload.Words -> {
                     // Only what is in the text goes into the code, so you choose what the other person gets.
-                    val c = com.handytools.app.tools.cards.CardReader.card(input.text)
+                    val c = CaptureClassifier.contact(input.text)
                     if (c.phones.isEmpty() && c.emails.isEmpty()) Outcome.Stopped(com.handytools.app.I18n.t("Contact as a QR code needs a phone number or an email, and didn't find one."))
                     else com.handytools.app.tools.power.CodesEngine.qrStyled(com.handytools.app.tools.cards.CardReader.vcard(c), step.settings["style"])?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
                 }
@@ -399,7 +399,7 @@ object ChainRunner {
                 }
                 b == Block.BUSINESS_CARD && input is Payload.Words -> {
                     // The Business cards page's own reader: every number and address on the card, not only the first.
-                    val c = com.handytools.app.tools.cards.CardReader.card(input.text)
+                    val c = CaptureClassifier.contact(input.text)
                     // A contact with only a name can't be saved or sent by most apps, so it needs a way to reach the person.
                     if (c.phones.isEmpty() && c.emails.isEmpty()) Outcome.Stopped(com.handytools.app.I18n.t("Make a contact needs a phone number or an email, and didn't find one. Try a business card or a signature."))
                     else Outcome.Done(Payload.Doc((com.handytools.app.tools.cards.CardReader.vcard(c) + "\n").toByteArray(), "vcf"))

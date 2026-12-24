@@ -32,12 +32,12 @@ class DescribeTest {
 
     @Test fun unclearWordsGetOneQuestionAndBothAnswersAreRight() {
         fun ask(s: String) = Describe.read(s) as? Describe.Said.Ask ?: throw AssertionError("not asked: $s")
-        ask("split pdf pages 3-5").let { assertEquals(listOf("Keep only these pages: 3-5"), said(it.first.second)); assertEquals("pdfpages", (Describe.read(it.second.second) as Describe.Said.Own).route) }
-        ask("video sound").let { assertEquals(listOf("Take the sound out of the video"), said(it.first.second)); assertEquals(listOf("Keep only the sound, without the picture"), said(it.second.second)) }
-        ask("cut the first 10 seconds of my video").let { assertEquals(listOf("Keep only the first 10 seconds"), said(it.first.second)); assertEquals("video", (Describe.read(it.second.second) as Describe.Said.Own).route) }
-        ask("pdf password").let { assertEquals(Block.PDF_LOCK, plan(it.first.second).chain.steps.single().block); assertEquals("pdfprotect", (Describe.read(it.second.second) as Describe.Said.Own).route) }
+        ask("split pdf pages 3-5").let { assertEquals(listOf("Keep only these pages: 3-5"), said(it.first.second)); assertEquals("pdfpages", (Describe.read(it.second!!.second) as Describe.Said.Own).route) }
+        ask("video sound").let { assertEquals(listOf("Take the sound out of the video"), said(it.first.second)); assertEquals(listOf("Keep only the sound, without the picture"), said(it.second!!.second)) }
+        ask("cut the first 10 seconds of my video").let { assertEquals(listOf("Keep only the first 10 seconds"), said(it.first.second)); assertEquals("video", (Describe.read(it.second!!.second) as Describe.Said.Own).route) }
+        ask("pdf password").let { assertEquals(Block.PDF_LOCK, plan(it.first.second).chain.steps.single().block); assertEquals("pdfprotect", (Describe.read(it.second!!.second) as Describe.Said.Own).route) }
         // An answer is never asked about again.
-        for (s in listOf("split pdf pages 3-5", "video sound", "first 20 seconds of my video", "pdf password", "faces in my photo", "photo location", "background of my photo")) ask(s).let { q -> listOf(q.first, q.second).forEach { assertNull("asked twice: " + it.second, Describe.question(it.second)) } }
+        for (s in listOf("split pdf pages 3-5", "video sound", "first 20 seconds of my video", "pdf password", "faces in my photo", "photo location", "background of my photo")) ask(s).let { q -> listOfNotNull(q.first, q.second).forEach { assertNull("asked twice: " + it.second, Describe.question(it.second)) } }
     }
 
     @Test fun clearWordsAreNeverAskedAbout() {
@@ -166,7 +166,7 @@ class DescribeTest {
         fun mb(ask: String) = plan(ask).chain.steps.first { it.settings["mb"] != null }.settings["mb"]!!.toDouble()
         for ((ask, n) in listOf("haz mi foto más pequeña que 5 megas" to 5.0, "reduce mi video a menos de ocho megas" to 8.0, "reduce mi pdf a medio mega" to 0.5, "réduis ma photo à moins de 3 Mo" to 3.0, "mach mein PDF kleiner als fünf Megabyte" to 5.0, "riduci la mia foto a 800 kilobyte" to 0.8, "मेरी फ़ोटो को ५ एमबी से छोटा करो" to 5.0,
             "写真を3メガ以下にして" to 3.0, "動画を５MB以下にして、音は消さないで" to 5.0, "把我的照片压缩到5兆以下" to 5.0, "shrink my 40 MB video to 10 MB" to 10.0)) assertEquals(ask, n, mb(ask), 0.001)
-        val q = asked("make my photo smaller than 4 bananas"); assertTrue(q.question, "4 bananas" in q.question); assertEquals(4.0, mb(q.first.second), 0.001); assertEquals(2.0, mb(q.second.second), 0.001)
+        val q = asked("make my photo smaller than 4 bananas"); assertTrue(q.question, "4 bananas" in q.question); assertEquals(4.0, mb(q.first.second), 0.001); assertEquals(2.0, mb(q.second!!.second), 0.001)
     }
     @Test fun itSaysSoWhenItIsNotSure() {
         for (ask in listOf("shrink my photo", "turn my photo into a pdf", "write out my recording and translate it into Spanish", "make my video smaller and put captions on it")) assertTrue(ask, plan(ask).sure)
@@ -175,7 +175,8 @@ class DescribeTest {
     /** Two questions in a row are one too many: what was picked goes to the plan, and what still has no place is said on it. */
     @Test fun onlyOneQuestionEver() {
         for (ask in listOf("summarise my pdf but leave out the prices and don't lose the names", "réduis ma vidéo à 20 mégaoctets sans enlever le son", "make my photo smaller than 4 bananas and leave out the frame", "把视频压缩到20兆，不要去掉声音", "pdf password", "trim my video to 10 seconds and don't lose the end"))
-            asked(ask).let { q -> for (pick in listOf(q.first, q.second)) Describe.read(pick.second, answered = true).let { r -> assertFalse("$ask > ${pick.first}", r is Describe.Said.Ask); if (r is Describe.Said.Plan) assertTrue("not asked again: $ask", r.sure) } }
-        assertTrue((Describe.read("summarise my pdf but leave out the prices", answered = true) as Describe.Said.Plan).not.any { "leave out the prices" in it })
+            asked(ask).let { q -> for (pick in listOfNotNull(q.first, q.second)) Describe.read(pick.second, answered = true, without = q.without).let { r -> assertFalse("$ask > ${pick.first}", r is Describe.Said.Ask); if (r is Describe.Said.Plan) assertTrue("not asked again: $ask", r.sure) } }
+        // Going on without it never hides it: the plan still names what it doesn't do.
+        asked("summarise my pdf but leave out the prices").let { q -> val p = Describe.read(q.first.second, answered = true, without = q.without) as Describe.Said.Plan; assertTrue("${p.not}", p.not.any { "leave out the prices" in it }) }
     }
 }
