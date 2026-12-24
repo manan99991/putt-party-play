@@ -315,14 +315,36 @@ enum PDFRedactor {
         if let inside = PDFInside.read(out) { v.inside = leaks(hidden, in: inside) } else { v.unread += 1 }
         var seen = Set<String>()
         let ask = telling.filter { seen.insert(RedactFinder.norm($0)).inserted }.prefix(12)
-        for (n, t) in ask.enumerated() {
+        // Each page is read once and every name looked for in it (24 Dec: it was read again for every name, minutes on a long contract).
+        var also = [[Int: [CGRect]]](repeating: [:], count: ask.count)
+        for i in 0..<(ask.isEmpty ? 0 : doc.pageCount) {
             if Task.isCancelled { return v }
-            let found = places(of: t, in: out) { p in progress?((Double(n) + p) / Double(ask.count)) }
-            var also: [Int: [CGRect]] = [:]
-            for (i, r) in found.enumerated() { if let r, !r.isEmpty { also[i] = r } }
-            if !also.isEmpty { v.elsewhere.append(.init(term: t, boxes: also)) }
+            autoreleasepool {
+                guard let page = doc.page(at: i) else { return }
+                let typedWords = [own(page)], seen = read(DocEngine.renderPage(page, maxWidth: 2200)) ?? []
+                for (n, t) in ask.enumerated() {
+                    var at = spots(of: t, in: typedWords)
+                    for b in spots(of: t, in: seen) where !at.contains(where: { RedactFinder.covered(b, by: $0) > 0.6 }) { at.append(b) }
+                    if !at.isEmpty { also[n][i] = at }
+                }
+            }
+            progress?(Double(i + 1) / Double(doc.pageCount))
         }
+        for (n, t) in ask.enumerated() where !also[n].isEmpty { v.elsewhere.append(.init(term: t, boxes: also[n])) }
         return v
+    }
+
+    /// Where a name stands among words that were read already: its words one after the other, whole.
+    static func spots(of term: String, in lines: [[DocEngine.OCRLine]]) -> [CGRect] {
+        let want = term.split(whereSeparator: \.isWhitespace).map { RedactFinder.norm(String($0)) }.filter { !$0.isEmpty }; guard !want.isEmpty else { return [] }
+        var out: [CGRect] = []
+        for l in lines {
+            let have = l.map { RedactFinder.norm($0.text) }; guard have.count >= want.count else { continue }
+            for i in 0...(have.count - want.count) where (0..<want.count).allSatisfy({ have[i + $0] == want[$0] || !ranges(of: want[$0], in: l[i + $0].text).isEmpty }) {
+                out.append(roomy(l[i..<(i + want.count)].dropFirst().reduce(l[i].box) { $0.union($1.box) }))
+            }
+        }
+        return out
     }
 
     /// The people, places and companies in these lines, and numbers of four digits or more: what somebody hides because of what it says.
