@@ -211,7 +211,8 @@ enum AudioConvert {
         if !finished, !Task.isCancelled { StuckFile.say(StuckFile.source(asset, part: 0)) } else if finished { StuckFile.clear() }
         if !finished { reader.cancelReading(); if writer.status == .writing { writer.cancelWriting() } }
         // Reading stopped where the file is damaged or cut off: what was read so far isn't the recording. (24 Dec: a cut-off one came out empty, as done.)
-        if finished, !Task.isCancelled, reader.status == .failed || (await AudioStream.info(out))?.duration ?? 0 < 0.03 {
+        let made = finished ? (await AudioStream.info(out))?.duration ?? 0 : 0
+        if finished, !Task.isCancelled, reader.status == .failed || made < 0.03 {
             try? FileManager.default.removeItem(at: out); StuckFile.say(StuckFile.source(asset, part: 0)); return .failure(.damaged)
         }
         if finished { progress?(1); return .success(out) }
