@@ -1,23 +1,137 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.StoreShotsTest:
-INSTRUMENTATION_STATUS: test=yReadBeside
+com.handytools.app.SpeedDamageOnDeviceTest:
+INSTRUMENTATION_STATUS: test=noGoodFilmIsRefused
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=yReadBeside
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[in-pieces.mp4 10x faster: refused: at 10.0, 62.0 a second, hdr false, hevc false: made, but it has 52 pictures, not 36
+at 10.0, 31.0 a second, hdr false, hevc false: made, but it has 36 pictures, not 18
+nothing is made, pictures-late.mp4 10x faster: refused: at 10.0, 62.0 a second, hdr false, hevc false: made, but it has 150 pictures, not 30
+at 10.0, 31.0 a second, hdr false, hevc false: made, but it has 150 pictures, not 15
+nothing is made, screen-still-at-end.mp4 10x faster: refused: at 10.0, 62.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 6
+at 10.0, 31.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 3
+nothing is made, screen-still-at-end.mp4 2x slower: refused: at 0.5, 62.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 28
+at 0.5, 31.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 28
+nothing is made, screen-still-at-end.mp4 10x slower: refused: at 0.1, 62.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 28
+at 0.1, 31.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 28
+nothing is made, trimmed.mp4: Part of this file was damaged. Missing: 0:03–0:06., very-short.mp4 10x faster: refused: sound: Your phone couldn't save the audio. Free some space and try again., pace-hdr.mp4: doesn't match itself, pace-hdr.mp4 10x faster: refused: at 10.0, 62.0 a second, hdr true, hevc true: Video frame processing error (5001)
+at 10.0, 62.0 a second, hdr false, hevc true: Video frame processing error (5001)
+at 10.0, 62.0 a second, hdr false, hevc false: Video frame processing error (5001)
+at 10.0, 31.0 a second, hdr false, hevc false: Video frame processing error (5001)
+this phone can't make the pictures again: all of them are copied
+copied: this phone couldn't open 5 of 5 moments of it. Nothing is made, pace-hdr.mp4 2x faster: refused: at 2.0, copied: this phone couldn't open 5 of 5 moments of it. Its pictures are made again instead
+at 2.0, 62.0 a second, hdr true, hevc true: Video frame processing error (5001)
+at 2.0, 62.0 a second, hdr false, hevc true: Video frame processing error (5001)
+at 2.0, 62.0 a second, hdr false, hevc false: Video frame processing error (5001)
+at 2.0, 31.0 a second, hdr false, hevc false: Video frame processing error (5001)
+nothing is made, pace-hdr.mp4 2x slower: refused: at 0.5, copied: this phone couldn't open 5 of 5 moments of it. Its pictures are made again instead
+at 0.5, 62.0 a second, hdr true, hevc true: Video frame processing error (5001)
+at 0.5, 62.0 a second, hdr false, hevc true: Video frame processing error (5001)
+at 0.5, 62.0 a second, hdr false, hevc false: Video frame processing error (5001)
+at 0.5, 31.0 a second, hdr false, hevc false: Video frame processing error (5001)
+nothing is made, pace-hdr.mp4 10x slower: refused: at 0.1, copied: this phone couldn't open 5 of 5 moments of it. Its pictures are made again instead
+at 0.1, 62.0 a second, hdr true, hevc true: Video frame processing error (5001)
+at 0.1, 62.0 a second, hdr false, hevc true: Video frame processing error (5001)
+at 0.1, 62.0 a second, hdr false, hevc false: Video frame processing error (5001)
+at 0.1, 31.0 a second, hdr false, hevc false: Video frame processing error (5001)
+nothing is made]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SpeedDamageOnDeviceTest.noGoodFilmIsRefused(SpeedDamageOnDeviceTest.kt:82)
+
+INSTRUMENTATION_STATUS: stream=
+Error in noGoodFilmIsRefused(com.handytools.app.SpeedDamageOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[in-pieces.mp4 10x faster: refused: at 10.0, 62.0 a second, hdr false, hevc false: made, but it has 52 pictures, not 36
+at 10.0, 31.0 a second, hdr false, hevc false: made, but it has 36 pictures, not 18
+nothing is made, pictures-late.mp4 10x faster: refused: at 10.0, 62.0 a second, hdr false, hevc false: made, but it has 150 pictures, not 30
+at 10.0, 31.0 a second, hdr false, hevc false: made, but it has 150 pictures, not 15
+nothing is made, screen-still-at-end.mp4 10x faster: refused: at 10.0, 62.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 6
+at 10.0, 31.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 3
+nothing is made, screen-still-at-end.mp4 2x slower: refused: at 0.5, 62.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 28
+at 0.5, 31.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 28
+nothing is made, screen-still-at-end.mp4 10x slower: refused: at 0.1, 62.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 28
+at 0.1, 31.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 28
+nothing is made, trimmed.mp4: Part of this file was damaged. Missing: 0:03–0:06., very-short.mp4 10x faster: refused: sound: Your phone couldn't save the audio. Free some space and try again., pace-hdr.mp4: doesn't match itself, pace-hdr.mp4 10x faster: refused: at 10.0, 62.0 a second, hdr true, hevc true: Video frame processing error (5001)
+at 10.0, 62.0 a second, hdr false, hevc true: Video frame processing error (5001)
+at 10.0, 62.0 a second, hdr false, hevc false: Video frame processing error (5001)
+at 10.0, 31.0 a second, hdr false, hevc false: Video frame processing error (5001)
+this phone can't make the pictures again: all of them are copied
+copied: this phone couldn't open 5 of 5 moments of it. Nothing is made, pace-hdr.mp4 2x faster: refused: at 2.0, copied: this phone couldn't open 5 of 5 moments of it. Its pictures are made again instead
+at 2.0, 62.0 a second, hdr true, hevc true: Video frame processing error (5001)
+at 2.0, 62.0 a second, hdr false, hevc true: Video frame processing error (5001)
+at 2.0, 62.0 a second, hdr false, hevc false: Video frame processing error (5001)
+at 2.0, 31.0 a second, hdr false, hevc false: Video frame processing error (5001)
+nothing is made, pace-hdr.mp4 2x slower: refused: at 0.5, copied: this phone couldn't open 5 of 5 moments of it. Its pictures are made again instead
+at 0.5, 62.0 a second, hdr true, hevc true: Video frame processing error (5001)
+at 0.5, 62.0 a second, hdr false, hevc true: Video frame processing error (5001)
+at 0.5, 62.0 a second, hdr false, hevc false: Video frame processing error (5001)
+at 0.5, 31.0 a second, hdr false, hevc false: Video frame processing error (5001)
+nothing is made, pace-hdr.mp4 10x slower: refused: at 0.1, copied: this phone couldn't open 5 of 5 moments of it. Its pictures are made again instead
+at 0.1, 62.0 a second, hdr true, hevc true: Video frame processing error (5001)
+at 0.1, 62.0 a second, hdr false, hevc true: Video frame processing error (5001)
+at 0.1, 62.0 a second, hdr false, hevc false: Video frame processing error (5001)
+at 0.1, 31.0 a second, hdr false, hevc false: Video frame processing error (5001)
+nothing is made]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SpeedDamageOnDeviceTest.noGoodFilmIsRefused(SpeedDamageOnDeviceTest.kt:82)
+
+INSTRUMENTATION_STATUS: test=noGoodFilmIsRefused
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 64.166
+Time: 758.526
+There was 1 failure:
+1) noGoodFilmIsRefused(com.handytools.app.SpeedDamageOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[in-pieces.mp4 10x faster: refused: at 10.0, 62.0 a second, hdr false, hevc false: made, but it has 52 pictures, not 36
+at 10.0, 31.0 a second, hdr false, hevc false: made, but it has 36 pictures, not 18
+nothing is made, pictures-late.mp4 10x faster: refused: at 10.0, 62.0 a second, hdr false, hevc false: made, but it has 150 pictures, not 30
+at 10.0, 31.0 a second, hdr false, hevc false: made, but it has 150 pictures, not 15
+nothing is made, screen-still-at-end.mp4 10x faster: refused: at 10.0, 62.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 6
+at 10.0, 31.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 3
+nothing is made, screen-still-at-end.mp4 2x slower: refused: at 0.5, 62.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 28
+at 0.5, 31.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 28
+nothing is made, screen-still-at-end.mp4 10x slower: refused: at 0.1, 62.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 28
+at 0.1, 31.0 a second, hdr false, hevc false: made, but it has 16 pictures, not 28
+nothing is made, trimmed.mp4: Part of this file was damaged. Missing: 0:03–0:06., very-short.mp4 10x faster: refused: sound: Your phone couldn't save the audio. Free some space and try again., pace-hdr.mp4: doesn't match itself, pace-hdr.mp4 10x faster: refused: at 10.0, 62.0 a second, hdr true, hevc true: Video frame processing error (5001)
+at 10.0, 62.0 a second, hdr false, hevc true: Video frame processing error (5001)
+at 10.0, 62.0 a second, hdr false, hevc false: Video frame processing error (5001)
+at 10.0, 31.0 a second, hdr false, hevc false: Video frame processing error (5001)
+this phone can't make the pictures again: all of them are copied
+copied: this phone couldn't open 5 of 5 moments of it. Nothing is made, pace-hdr.mp4 2x faster: refused: at 2.0, copied: this phone couldn't open 5 of 5 moments of it. Its pictures are made again instead
+at 2.0, 62.0 a second, hdr true, hevc true: Video frame processing error (5001)
+at 2.0, 62.0 a second, hdr false, hevc true: Video frame processing error (5001)
+at 2.0, 62.0 a second, hdr false, hevc false: Video frame processing error (5001)
+at 2.0, 31.0 a second, hdr false, hevc false: Video frame processing error (5001)
+nothing is made, pace-hdr.mp4 2x slower: refused: at 0.5, copied: this phone couldn't open 5 of 5 moments of it. Its pictures are made again instead
+at 0.5, 62.0 a second, hdr true, hevc true: Video frame processing error (5001)
+at 0.5, 62.0 a second, hdr false, hevc true: Video frame processing error (5001)
+at 0.5, 62.0 a second, hdr false, hevc false: Video frame processing error (5001)
+at 0.5, 31.0 a second, hdr false, hevc false: Video frame processing error (5001)
+nothing is made, pace-hdr.mp4 10x slower: refused: at 0.1, copied: this phone couldn't open 5 of 5 moments of it. Its pictures are made again instead
+at 0.1, 62.0 a second, hdr true, hevc true: Video frame processing error (5001)
+at 0.1, 62.0 a second, hdr false, hevc true: Video frame processing error (5001)
+at 0.1, 62.0 a second, hdr false, hevc false: Video frame processing error (5001)
+at 0.1, 31.0 a second, hdr false, hevc false: Video frame processing error (5001)
+nothing is made]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SpeedDamageOnDeviceTest.noGoodFilmIsRefused(SpeedDamageOnDeviceTest.kt:82)
 
-OK (1 test)
+FAILURES!!!
+Tests run: 1,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
