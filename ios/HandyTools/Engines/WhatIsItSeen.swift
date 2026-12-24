@@ -28,10 +28,11 @@ extension WhatIsItEyes {
         return await see(g.payload, found)
     }
 
-    /// Several photos: three of them are looked at (first, middle, last), which tells what they are together; the rest wait for the tool that's chosen,
-    /// so five photos are ready about as soon as one.
-    static func several(_ all: [ChainPayload]) async -> Seen {
-        let some = all.count <= 3 ? all : [all[0], all[all.count / 2], all[all.count - 1]]
+    /// Several photos: the first, the middle and the last are looked at at once, for an early guess.
+    static func several(_ all: [ChainPayload]) async -> Seen { await together(all.count <= 3 ? all : [all[0], all[all.count / 2], all[all.count - 1]]) }
+    /// All of them (up to thirty): what the page says for good. A pile with one odd photo in it is never called by the name of the rest.
+    static func every(_ all: [ChainPayload]) async -> Seen { await together(Array(all.prefix(ManyReceipts.most))) }
+    private static func together(_ some: [ChainPayload]) async -> Seen {
         var each: [Seen] = []
         for p in some { if Task.isCancelled { break }; each.append(await see(p, RealType.Found(type: .photo, ext: "jpg"))) }
         return Seen(answer: WhatIsIt.together(each.map(\.answer)), text: each.map(\.text).joined(separator: "\n\n"))

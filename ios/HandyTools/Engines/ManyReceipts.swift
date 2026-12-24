@@ -31,7 +31,7 @@ import Vision
     var ready: [SmartReceipts.Entry] { entries.filter(\.ready) }
     var unread: Int { found.filter { $0 == .unread }.count }
     /// Which photos couldn't be read, by their place in what was given, and a small picture of each.
-    var unreadPhotos: [Int] { found.indices.filter { found[$0] == .unread || (!reading && found[$0] == .waiting) }.map { $0 + 1 } }
+    var unreadPhotos: [Int] { found.indices.filter { found[$0] == .unread || (!reading && found[$0] == .waiting && !later.contains($0)) }.map { $0 + 1 } }
     @Published private(set) var unreadThumbs: [Int: UIImage] = [:]
     func showUnread() async {
         for n in unreadPhotos where unreadThumbs[n] == nil {
@@ -46,10 +46,19 @@ import Vision
     func start(_ all: [ChainPayload], single: Bool = false) {
         guard given.isEmpty, all.count > (single ? 0 : 1) else { return }
         given = all; found = all.map { _ in .waiting }
-        read(Array(all.indices))
+        later = Array(all.indices.dropFirst(Self.most))
+        read(Array(all.indices.prefix(Self.most)))
+    }
+    /// So many are looked at by themselves; the rest of a big pile once its receipts are opened ("30 of 120 looked at").
+    static let most = 30
+    private(set) var later: [Int] = []
+    var lookedAt: Int { found.filter { $0 != .waiting }.count }
+    func goOn() {
+        guard !reading, !later.isEmpty else { return }
+        let which = later; later = []; read(which)
     }
     func tryAgain() {
-        let which = found.indices.filter { found[$0] == .unread || found[$0] == .waiting }
+        let which = found.indices.filter { found[$0] == .unread || found[$0] == .waiting && !later.contains($0) }
         guard !reading, !which.isEmpty else { return }
         for i in which { found[i] = .waiting }
         read(which)

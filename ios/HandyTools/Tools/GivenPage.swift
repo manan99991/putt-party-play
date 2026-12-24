@@ -42,6 +42,8 @@ enum PageFont {
     @Published private(set) var type: RealType.Found?
     /// What the person said it is; it wins over what was seen.
     @Published var told: WhatIsIt.Subject? { didSet { if let told { WhatIsItMemory.learned(told, was: seen?.answer.subject) } } }
+    /// Several photos: enough of them were looked at to say what they are.
+    @Published private(set) var settled = false
     private var started = false
 
     func look(_ g: Given) async {
@@ -50,6 +52,9 @@ enum PageFont {
         type = await OffPool.run { WhatIsItEyes.type(of: g) }
         let s = await WhatIsItEyes.see(g)
         seen = s
+        settled = g.count <= 3
+        // The receipts row reads every photo itself; any other kind said of a pile needs all of them looked at first.
+        if !settled, s.answer.sure, ![.receipt, .restaurantBill].contains(s.answer.subject) { let all = await WhatIsItEyes.every(g.all); if !Task.isCancelled { seen = all; settled = true } }
         print("DIAG| what is it: \(s.answer.type.rawValue) \(s.answer.subject?.rawValue ?? "-") sure \(s.answer.sure) \(Int(s.answer.chance * 100))")
     }
     /// The answer now: at first only the type, then what was seen, then what the person said.

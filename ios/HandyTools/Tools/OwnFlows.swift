@@ -56,4 +56,20 @@ extension Notification.Name { static let buildThis = Notification.Name("handytoo
         return WhatIsItJobs.once(WhatIsItJobs.jobs(a).filter { option($0, p, mine: mine) != nil } + ([.pdf, .image, .text].contains(k) ? ["word"] : [])
             + ToolHandoff.tools(for: p.kind).filter { t in t != "fileviewer" && TOOLS.contains { $0.id == t } }.map { "tool-" + $0 } + ChainStore.offers(for: k, mine: mine, last: nil, text: text).map { "chain-" + $0.id })
     }
+
+    /// What the card says of several photos. Only what was counted: "5 receipts", "4 receipts, 1 other photo"; until then just how many there are.
+    static func together(_ n: Int, receipts k: Int, reading: Bool, looked: Int, twice: Int = 0, answer a: WhatIsIt.Answer?, settled: Bool) -> String {
+        if !reading, k > 0 {
+            let others = looked - k - twice       // the same receipt photographed twice isn't another photo
+            let first = LF(k == 1 ? "%d receipt" : "%d receipts", k)
+            if looked < n { return first + ", " + LF("%1$d of %2$d looked at", looked, n) }
+            return others <= 0 ? first : first + ", " + LF(others == 1 ? "%d other photo" : "%d other photos", others)
+        }
+        if settled, let a, a.sure, !a.marks.contains(.mixed) {
+            if a.marks.contains(.samePaper) { return L("These look like pages of one paper") }
+            if a.subject == .menu { return L("These look like pages of a menu") }
+            if a.subject == .businessCard { return L("These look like business cards") }
+        }
+        return LF("%d photos", n)
+    }
 }

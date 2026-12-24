@@ -217,14 +217,11 @@ struct GuideView: View {
 
     // MARK: what the card says
 
-    private var allReceipts: Bool { receipts.count > 0 || eyes.seen.map { $0.answer.sure && [.receipt, .restaurantBill].contains($0.answer.subject) } == true }
+    private var allReceipts: Bool { receipts.count > 0 || receipts.reading && eyes.seen.map { $0.answer.sure && [.receipt, .restaurantBill].contains($0.answer.subject) } == true }
     private var togetherLine: String? {
         let n = given.files.count > 1 ? given.files.count : given.count; guard n > 1 else { return nil }
         guard isPhotos else { return LF(kind == .video ? "%d videos" : kind == .pdf ? "%d PDFs" : kind == .audio ? "%d recordings" : "%d files", n) }
-        if receipts.count == n { return LF("%d receipts", n) }
-        if receipts.reading, let a = eyes.seen?.answer, a.sure, [.receipt, .restaurantBill].contains(a.subject) { return L("These look like receipts") }
-        if let a = eyes.seen?.answer, a.sure, !receipts.reading { if a.marks.contains(.samePaper) { return L("These look like pages of one paper") }; if a.subject == .menu { return L("These look like pages of a menu") }; if a.subject == .businessCard { return L("These look like business cards") } }
-        return LF("%d photos", n)
+        return PageJobs.together(n, receipts: receipts.count, reading: receipts.reading, looked: receipts.lookedAt, twice: receipts.twice, answer: eyes.seen?.answer, settled: eyes.settled)
     }
     /// Something a person uses: the total and the day, how long and how big, how many pages. Never dots per inch, never a camera's file number.
     private var cardLine: (text: String, strong: Bool) {
@@ -248,15 +245,15 @@ struct GuideView: View {
 
     /// Several photos: one row that never jumps. It looks, counting up; then it reads the receipts, or puts the photos together when there are none.
     private var leadRow: some View {
-        let n = given.count, left = receipts.left, looked = max(0, n - left), any = allReceipts
+        let n = given.count, looked = receipts.lookedAt, any = allReceipts
         let busy = receipts.reading || eyes.seen == nil && receipts.count == 0
         return Button {
             Diagnostics.shared.crumb(any ? "Guide: receipts" : "Guide: together")
             if any { path.append(.receipts) } else if let o = option("tool-collage") { open(o) }
         } label: {
             LeadRow(icon: any ? "receipt" : busy ? "sparkle.magnifyingglass" : "square.grid.2x2.fill", tint: Color(hex: 0x10B981),
-                    title: any && busy && receipts.count < n && eyes.seen?.answer.sure != true ? L("Read the receipts") : any ? LF("Read %d receipts", busy ? n : max(1, receipts.count)) : busy ? LF("Looking at %d photos", n) : L("Make a collage"),
-                    line: busy ? LF("Looked at %1$d of %2$d", looked, n) : any ? L("Into your expenses or Excel") : LF("All %d in one picture", n),
+                    title: any ? busy ? L("Read the receipts") : receipts.count == 1 ? L("Read 1 receipt") : LF("Read %d receipts", receipts.count) : busy ? LF("Looking at %d photos", n) : L("Make a collage"),
+                    line: busy || any && looked < n ? LF("Looked at %1$d of %2$d", looked, n) : any ? L("Into your expenses or Excel") : LF("All %d in one picture", n),
                     lit: any, progress: busy ? receipts.progress : nil)
         }.buttonStyle(.plain).allowsHitTesting(any || !busy).accessibilityIdentifier(any ? "receipts-read" : busy ? "receipts-looking" : "lead-together")
     }
@@ -410,7 +407,7 @@ struct GuideView: View {
                 if given.count > 1, isPhoto { ChainRunView(chain: c, initialMany: given.all) } else { ChainRunView(chain: c, initial: given.payload, initialRest: given.rest) }
             }
         case .voices: VoicePickerView(payload: given.payload)
-        case .receipts: ManyReceiptsView(model: receipts) { path.append(.sheets) }
+        case .receipts: ManyReceiptsView(model: receipts) { path.append(.sheets) }.onAppear { receipts.goOn() }
         case .sheets: SheetsView()
         case .everything: everything
         case .word: MakeWordView(payload: given.payload, name: given.name)

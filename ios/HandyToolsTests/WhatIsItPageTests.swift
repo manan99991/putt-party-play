@@ -139,6 +139,13 @@ import AVFoundation
         eyes.told = .restaurantBill; let a = eyes.answer(g)
         XCTAssertTrue(a.sure); XCTAssertEqual(PageJobs.list(a, photo).first?.id, "tool-billsplit")
     }
+    func testAPileIsNamedOnlyByWhatWasCounted() {
+        func t(_ n: Int, _ k: Int, _ reading: Bool, _ looked: Int, _ a: WhatIsIt.Answer? = nil, _ settled: Bool = true) -> String { PageJobs.together(n, receipts: k, reading: reading, looked: looked, answer: a, settled: settled) }
+        XCTAssertEqual(t(5, 5, false, 5), "5 receipts"); XCTAssertEqual(t(5, 4, false, 5), "4 receipts, 1 other photo"); XCTAssertEqual(t(5, 1, false, 5), "1 receipt, 4 other photos")
+        XCTAssertEqual(t(5, 3, true, 3), "5 photos", "not named before all are counted"); XCTAssertEqual(t(120, 28, false, 30), "28 receipts, 30 of 120 looked at")
+        var menu = WhatIsIt.Answer(type: .photo); menu.subject = .menu; menu.sure = true
+        XCTAssertEqual(t(5, 0, false, 5, menu), "These look like pages of a menu"); XCTAssertEqual(t(5, 0, false, 5, menu, false), "5 photos"); menu.marks = [.mixed]; XCTAssertEqual(t(5, 0, false, 5, menu), "5 photos")
+    }
     func testLongNamesGetTheirOwnRow() {
         XCTAssertEqual(PageFont.rows([false, true, true, true, true, true]), [[0], [1, 2], [3, 4], [5]])
         XCTAssertEqual(PageFont.rows([true, false, true, true]), [[0, 2], [1], [3]]); XCTAssertEqual(PageFont.rows([false, false]), [[0], [1]])
@@ -171,7 +178,7 @@ import AVFoundation
             let m = w.safeAreaInsets; host.additionalSafeAreaInsets = UIEdgeInsets(top: 0, left: -m.left, bottom: 0, right: -m.right)
             print("SHOW|\(name)|phone \(Int(scene.screen.bounds.width)) x \(Int(scene.screen.bounds.height)), margins \(m)")
             try await Task.sleep(for: .milliseconds(350)); if name == "bill", !big { try save(w, out.appendingPathComponent(name + "-first.jpg")) }
-            try await Task.sleep(for: .seconds(14)); try save(w, out.appendingPathComponent(name + (big ? "-large" : "") + ".jpg"))
+            try await Task.sleep(for: .seconds(name.contains("receipts") || name == "mixed" ? 60 : 14)); try save(w, out.appendingPathComponent(name + (big ? "-large" : "") + ".jpg"))
             print("SHOW|\(name)|done"); w.isHidden = true; w.rootViewController = nil; Localizer.shared.use(was)
         }
         func files(_ names: String...) async -> Given? { let u = names.map { dir.appendingPathComponent($0) }; return u.allSatisfy { FileManager.default.fileExists(atPath: $0.path) } ? await Task.detached { FileLanding.given(for: u) }.value : nil }
@@ -191,6 +198,7 @@ import AVFoundation
             try await shoot("receipts", await files("rec1.jpg", "rec2.jpg", "rec3.jpg", "bill1.jpg", "bill2.jpg"), big: big); try await shoot("message", Given.from(text: message), big: big)
             try await shoot("video", await Task.detached { film.map { FileLanding.given(for: [$0]) } }.value, big: big)
         }
+        try await shoot("mixed", await files("rec1.jpg", "rec2.jpg", "menu1.jpg", "bill1.jpg", "rec3.jpg"))
         if real.count >= 5 { try await shoot("real-receipts", await Task.detached { FileLanding.given(for: Array(real.prefix(5))) }.value) }
         try await shoot("menu-de", await files("menu1.jpg"), language: "de"); try await shoot("form-ja", await files("form1.jpg"), language: "ja"); try await shoot("scam", await files("scam1.png"))
     }

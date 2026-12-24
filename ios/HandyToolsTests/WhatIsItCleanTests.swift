@@ -30,10 +30,11 @@ final class WhatIsItCleanTests: XCTestCase {
         var seen: [String: Result] = [:]
         for n in names { let r = await one(n, looks); seen[n] = r; say(looks[n] ?? looks[(n as NSString).deletingPathExtension] == nil ? "file" : "photo", n, r) }
         for g in rows("groups.tsv") where g.count > 2 {
-            // The page looks at the first, the middle and the last of several.
-            let f = Array(g.dropFirst()), some = f.count <= 3 ? f : [f[0], f[f.count / 2], f[f.count - 1]]
-            let a = WhatIsIt.together(some.compactMap { seen[$0]?.answer }); guard let p = seen[f[0]]?.payload else { continue }
-            say("group", g[0], Result(answer: a, payload: p, headline: "\(f.count) together", jobs: PageJobs.list(a, p).map(\.id)))
+            // As the page does it: every photo is looked at (up to thirty), and the receipts among them are counted by the row that reads them.
+            let f = Array(g.dropFirst()), a = WhatIsIt.together(f.prefix(ManyReceipts.most).compactMap { seen[$0]?.answer }); guard let p = seen[f[0]]?.payload else { continue }
+            let many = ManyReceipts(); many.start(f.compactMap { seen[$0]?.payload })
+            let t = Date(); while many.reading, Date().timeIntervalSince(t) < 300 { try await Task.sleep(for: .milliseconds(200)) }
+            say("group", g[0], Result(answer: a, payload: p, headline: PageJobs.together(f.count, receipts: many.count, reading: many.reading, looked: many.lookedAt, twice: many.twice, answer: a, settled: true), jobs: (many.count > 0 ? ["receipts-row"] : []) + PageJobs.list(a, p).map(\.id)))
         }
         for s in rows("sentences.tsv") where s.count >= 3 {
             let w: Wish
