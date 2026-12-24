@@ -159,4 +159,13 @@ final class OwnReader: @unchecked Sendable {
         for i in v.indices { while v[i].1 > 0, w(u[v[i].1 - 1]), w(u[v[i].1]) { v[i].1 -= 1 }; while v[i].2 < u.count, w(u[v[i].2]), w(u[v[i].2 - 1]) { v[i].2 += 1 } }
         return v
     }
+    /// Each step can work with what the one before it hands on.
+    func fits(_ steps: [String]) -> Bool {
+        var k: String?
+        for x in steps where !x.hasPrefix(">") && x != "none" {
+            if let k, let t = takes[x], t != k, t != "none", !(["text", "link", "photo"].contains(t) && ["text", "photo", "pdf"].contains(k)), !(t == "text" && ["audio", "video"].contains(k)), !(t == "audio" && k == "video") { return false }
+            if let g = gives[x], g != "none" { k = g }
+        }
+        return true
+    }
 }
