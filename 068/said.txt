@@ -1,0 +1,22 @@
+image/jpeg shared: 0
+OPENS ON ['Table']
+xlsx ['./cache/out/Materials - Unit 7.xlsx']
+pulled ct0.xlsx 2655
+image/jpeg shared: 0
+OPENS ON ['Table']
+xlsx ['./cache/out/Materials - Unit 7.xlsx']
+pulled ct1.xlsx 2694
+text/plain shared: 0
+SWIPES 31
+READ ALOUD 10
+. Sentence 245 says that the garden gate number 245 was painted blue on a wet Tuesday, and nobody really minded it at all. Sentence 246 says that the garden gate number 246 was painted red on a wet Tuesday, and nobody really minded it at all. Sentence 247 says that the garden gate number 247 was painted white on a wet Tuesday, and nobody really minded it at all. Sentence 248 says that the garden gate number 248 was painted green on a wet Tuesday, and nobody really minded it at all. Sentence 249 says that the garden gate number 249 was painted blue on a wet Tuesday, and nobody really minded it at all. /  / END MARKER ZEBRA 249. | {Run} | Run | 10.9 MB · WAV | {Save or share} | Save or share | Read it aloud, listen later.wav | WAV audio · 10.9 MB | {↗  Open with} | {⇪  Share} | {Play} | Play | Duration | 3:45 | Bitrate | 384001 | Speed | {Slow} | {Normal, selected} | {Fast} | {Done} | Done
+FILES ./cache/out/Materials - Unit 7.xlsx
+./cache/Read it aloud, listen later.wav
+
+wav ['./cache/Read it aloud, listen later.wav']
+pulled aloud.wav 10816218
+m4a []
+CRASH LOG: none
+None
+
+[294 s]
