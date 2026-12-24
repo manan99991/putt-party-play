@@ -1,0 +1,467 @@
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.LeftoversPhotosOnDeviceTest:
+INSTRUMENTATION_STATUS: test=cleanerCountsPhotosNotStorageAndPicksNothingUnasked
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stack=java.util.NoSuchElementException
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.cleanerCountsPhotosNotStorageAndPicksNothingUnasked$review(LeftoversPhotosOnDeviceTest.kt:208)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.cleanerCountsPhotosNotStorageAndPicksNothingUnasked(LeftoversPhotosOnDeviceTest.kt:138)
+
+INSTRUMENTATION_STATUS: stream=
+Error in cleanerCountsPhotosNotStorageAndPicksNothingUnasked(com.handytools.app.LeftoversPhotosOnDeviceTest):
+java.util.NoSuchElementException
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.cleanerCountsPhotosNotStorageAndPicksNothingUnasked$review(LeftoversPhotosOnDeviceTest.kt:208)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.cleanerCountsPhotosNotStorageAndPicksNothingUnasked(LeftoversPhotosOnDeviceTest.kt:138)
+
+INSTRUMENTATION_STATUS: test=cleanerCountsPhotosNotStorageAndPicksNothingUnasked
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aFingerOnThePhotoScrollsAndPaintsNothing
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aFingerOnThePhotoScrollsAndPaintsNothing
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aScrubbedPhotoNeverCarriesItsPlace
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aScrubbedPhotoNeverCarriesItsPlace
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=buttonWordsAreWhole
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=buttonWordsAreWhole
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theResultOfOneJobIsNotLeftForTheNext
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theResultOfOneJobIsNotLeftForTheNext
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPersonIsNotAReceipt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPersonIsNotAReceipt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aDamagedPhotoIsSaidEverywhere
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aDamagedPhotoIsSaidEverywhere
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aJobsNameRunsItAndTheResultHasARealName
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aJobsNameRunsItAndTheResultHasARealName
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theSizeBoxIsWhole
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: copies is cut: 12:43 (
+J4/ ND
+original
+US 2x2 in
+UK 35x45
+QUICK CHECK
+X Neutral face
+Shrink or cut out
+/ Eyes open
+31RND
+EU 35x45 mmn
+/ One face, clearly visible
+result
+Crop to passport size
+✔ Looking straight at the camera
+/ Sharp and in focus
+That's a big smile. Most countries want a neutral face.
+✔ Enough detail to print
+4 copies
+✔ Even light, no harsh shadows
+/ Light, plain background
+PRINT SHEET . 4x6 IN
+A helper, not an official check.
+6 copies
+4X0 In0
+Make print sheet
+copies
+size
+India 2x2
+Centres the face and crops to the exact ratio at 300 dpi;
+prints 4 or 6 on a 4x6 sheet. Alvways check your authority's
+exact rules before printing.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.theSizeBoxIsWhole(LeftoversPhotosOnDeviceTest.kt:91)
+
+INSTRUMENTATION_STATUS: stream=
+Error in theSizeBoxIsWhole(com.handytools.app.LeftoversPhotosOnDeviceTest):
+java.lang.AssertionError: copies is cut: 12:43 (
+J4/ ND
+original
+US 2x2 in
+UK 35x45
+QUICK CHECK
+X Neutral face
+Shrink or cut out
+/ Eyes open
+31RND
+EU 35x45 mmn
+/ One face, clearly visible
+result
+Crop to passport size
+✔ Looking straight at the camera
+/ Sharp and in focus
+That's a big smile. Most countries want a neutral face.
+✔ Enough detail to print
+4 copies
+✔ Even light, no harsh shadows
+/ Light, plain background
+PRINT SHEET . 4x6 IN
+A helper, not an official check.
+6 copies
+4X0 In0
+Make print sheet
+copies
+size
+India 2x2
+Centres the face and crops to the exact ratio at 300 dpi;
+prints 4 or 6 on a 4x6 sheet. Alvways check your authority's
+exact rules before printing.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.theSizeBoxIsWhole(LeftoversPhotosOnDeviceTest.kt:91)
+
+INSTRUMENTATION_STATUS: test=theSizeBoxIsWhole
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aVideoOffersNoStyles
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aVideoOffersNoStyles
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aDamagedPhotoSharedInIsSaid
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: it says so
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.aDamagedPhotoSharedInIsSaid(LeftoversPhotosOnDeviceTest.kt:124)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aDamagedPhotoSharedInIsSaid(com.handytools.app.LeftoversPhotosOnDeviceTest):
+java.lang.AssertionError: it says so
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.aDamagedPhotoSharedInIsSaid(LeftoversPhotosOnDeviceTest.kt:124)
+
+INSTRUMENTATION_STATUS: test=aDamagedPhotoSharedInIsSaid
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aDamagedPhotoIsSaidOnTheScrubber
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aDamagedPhotoIsSaidOnTheScrubber
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=eachReadyJobSaysWhatItDoes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=eachReadyJobSaysWhatItDoes
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=saveKeepsEveryPhotoLikeShareAll
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=saveKeepsEveryPhotoLikeShareAll
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=quickSortKeepsClearOfTheBarsAndBackStaysInCleaner
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=quickSortKeepsClearOfTheBarsAndBackStaysInCleaner
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theGifPlays
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.theGifPlays(LeftoversPhotosOnDeviceTest.kt:94)
+
+INSTRUMENTATION_STATUS: stream=
+Error in theGifPlays(com.handytools.app.LeftoversPhotosOnDeviceTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.theGifPlays(LeftoversPhotosOnDeviceTest.kt:94)
+
+INSTRUMENTATION_STATUS: test=theGifPlays
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=sharingAFileSpeaksPlainAndroid
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the button is whole: 12:49 (
+X
+Send files nearby
+Send files nearby
+Send a file
+Send a file, or share your Wi-Fi
+Wi-Fi
+)
+letter.jpg
+216 KB
+Choose fille
+Photo
+Scan on the other device, or open
+http://10.0.2.16:34135/
+Waiting for the other device...
+You can pick up to 20.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.sharingAFileSpeaksPlainAndroid(LeftoversPhotosOnDeviceTest.kt:108)
+
+INSTRUMENTATION_STATUS: stream=
+Error in sharingAFileSpeaksPlainAndroid(com.handytools.app.LeftoversPhotosOnDeviceTest):
+java.lang.AssertionError: the button is whole: 12:49 (
+X
+Send files nearby
+Send files nearby
+Send a file
+Send a file, or share your Wi-Fi
+Wi-Fi
+)
+letter.jpg
+216 KB
+Choose fille
+Photo
+Scan on the other device, or open
+http://10.0.2.16:34135/
+Waiting for the other device...
+You can pick up to 20.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.sharingAFileSpeaksPlainAndroid(LeftoversPhotosOnDeviceTest.kt:108)
+
+INSTRUMENTATION_STATUS: test=sharingAFileSpeaksPlainAndroid
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 907.657
+There were 5 failures:
+1) cleanerCountsPhotosNotStorageAndPicksNothingUnasked(com.handytools.app.LeftoversPhotosOnDeviceTest)
+java.util.NoSuchElementException
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.cleanerCountsPhotosNotStorageAndPicksNothingUnasked$review(LeftoversPhotosOnDeviceTest.kt:208)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.cleanerCountsPhotosNotStorageAndPicksNothingUnasked(LeftoversPhotosOnDeviceTest.kt:138)
+2) theSizeBoxIsWhole(com.handytools.app.LeftoversPhotosOnDeviceTest)
+java.lang.AssertionError: copies is cut: 12:43 (
+J4/ ND
+original
+US 2x2 in
+UK 35x45
+QUICK CHECK
+X Neutral face
+Shrink or cut out
+/ Eyes open
+31RND
+EU 35x45 mmn
+/ One face, clearly visible
+result
+Crop to passport size
+✔ Looking straight at the camera
+/ Sharp and in focus
+That's a big smile. Most countries want a neutral face.
+✔ Enough detail to print
+4 copies
+✔ Even light, no harsh shadows
+/ Light, plain background
+PRINT SHEET . 4x6 IN
+A helper, not an official check.
+6 copies
+4X0 In0
+Make print sheet
+copies
+size
+India 2x2
+Centres the face and crops to the exact ratio at 300 dpi;
+prints 4 or 6 on a 4x6 sheet. Alvways check your authority's
+exact rules before printing.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.theSizeBoxIsWhole(LeftoversPhotosOnDeviceTest.kt:91)
+3) aDamagedPhotoSharedInIsSaid(com.handytools.app.LeftoversPhotosOnDeviceTest)
+java.lang.AssertionError: it says so
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.aDamagedPhotoSharedInIsSaid(LeftoversPhotosOnDeviceTest.kt:124)
+4) theGifPlays(com.handytools.app.LeftoversPhotosOnDeviceTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.theGifPlays(LeftoversPhotosOnDeviceTest.kt:94)
+5) sharingAFileSpeaksPlainAndroid(com.handytools.app.LeftoversPhotosOnDeviceTest)
+java.lang.AssertionError: the button is whole: 12:49 (
+X
+Send files nearby
+Send files nearby
+Send a file
+Send a file, or share your Wi-Fi
+Wi-Fi
+)
+letter.jpg
+216 KB
+Choose fille
+Photo
+Scan on the other device, or open
+http://10.0.2.16:34135/
+Waiting for the other device...
+You can pick up to 20.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.sharingAFileSpeaksPlainAndroid(LeftoversPhotosOnDeviceTest.kt:108)
+
+FAILURES!!!
+Tests run: 17,  Failures: 5
+
+
+INSTRUMENTATION_CODE: -1
