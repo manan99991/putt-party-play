@@ -14,7 +14,7 @@ INFO         |   Checking: hasSufficientSystem
 INFO         |      Ok: System requirements to run avd: `dev` are met
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
 WARNING      | FeatureControl is requesting a non existing feature.
-INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2349
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2350
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
 INFO         | 
@@ -149,14 +149,14 @@ INFO         |   qemu.skin=1080x2400
 INFO         |   qemu.uirenderer=skiagl
 INFO         |   qemu.virtiowifi=1
 INFO         |   qemu.vsync=60
-WARNING: cannnot unmap ptr 0x7f8f63a01000 as it is in the protected range from 0x7f8ee3a00000 to 0x7f8f63c00000
+WARNING: cannnot unmap ptr 0x7f4450c01000 as it is in the protected range from 0x7f43d0c00000 to 0x7f4450e00000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2349/jwks/e96b7817-792a-404d-b3d7-f162feb3e5f2/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2349/jwks/e96b7817-792a-404d-b3d7-f162feb3e5f2 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2350/jwks/e3e1ebc7-1204-4833-9f00-d3616f4b9489/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2350/jwks/e3e1ebc7-1204-4833-9f00-d3616f4b9489 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2349.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2350.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
@@ -164,125 +164,131 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 26601 ms
+INFO         | Boot completed in 32148 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 dlopen "libcuda.so" failed!
 dlopen "libcuda.so" failed!
 dlopen "libcuda.so" failed!
 Failed to call cuInit, cannot use nvidia cuvid decoder for h264 stream
-[h264 @ 0x563b08349a80] no frame!
-[h264 @ 0x563b08349a80] no frame!
-[h264 @ 0x563b08349a80] error while decoding MB 39 19, bytestream -39
-[h264 @ 0x563b08349a80] concealing 2090 DC, 2090 AC, 2090 MV errors in I frame
-[h264 @ 0x563b24c5c900] no frame!
-[h264 @ 0x563b24c5c900] no frame!
-[h264 @ 0x563b10981680] no frame!
-[h264 @ 0x563b10981680] no frame!
-[h264 @ 0x563b17aae480] no frame!
-[h264 @ 0x563b17aae480] no frame!
-[h264 @ 0x563b0716e000] no frame!
-[h264 @ 0x563b0716e000] no frame!
-[h264 @ 0x563aee63c000] no frame!
-[h264 @ 0x563aee63c000] no frame!
-[h264 @ 0x563aefa6d680] no frame!
-[h264 @ 0x563aefa6d680] no frame!
-[h264 @ 0x563aef96b680] no frame!
-[h264 @ 0x563aef96b680] no frame!
-[h264 @ 0x563b05df8d80] no frame!
-[h264 @ 0x563b05df8d80] no frame!
-[h264 @ 0x563b1552b180] no frame!
-[h264 @ 0x563b1552b180] no frame!
-[h264 @ 0x563b10981200] no frame!
-[h264 @ 0x563b10981200] no frame!
-[h264 @ 0x563aee63c900] no frame!
-[h264 @ 0x563aee63c900] no frame!
-[h264 @ 0x563aefa6cd80] no frame!
-[h264 @ 0x563aefa6cd80] no frame!
-[h264 @ 0x563aef8d4900] no frame!
-[h264 @ 0x563aef8d4900] no frame!
-[h264 @ 0x563b07e6f600] no frame!
-[h264 @ 0x563b07e6f600] no frame!
-[h264 @ 0x563b000cf680] no frame!
-[h264 @ 0x563b000cf680] no frame!
-[h264 @ 0x563aef8d4900] no frame!
-[h264 @ 0x563aef8d4900] no frame!
-[h264 @ 0x563afa7ad600] no frame!
-[h264 @ 0x563afa7ad600] no frame!
-[h264 @ 0x563b07e6df80] no frame!
-[h264 @ 0x563b07e6df80] no frame!
-[h264 @ 0x563b07170880] no frame!
-[h264 @ 0x563b07170880] no frame!
-[h264 @ 0x563b05e3a900] no frame!
-[h264 @ 0x563b05e3a900] no frame!
-[h264 @ 0x563b000cf680] no frame!
-[h264 @ 0x563b000cf680] no frame!
-[h264 @ 0x563b000cf680] no frame!
-[h264 @ 0x563b000cf680] no frame!
-[h264 @ 0x563b155e7a80] no frame!
-[h264 @ 0x563b155e7a80] no frame!
-[h264 @ 0x563b155e7a80] no frame!
-[h264 @ 0x563b155e7a80] no frame!
-[h264 @ 0x563b155e7a80] no frame!
-[h264 @ 0x563b155e7a80] no frame!
-[h264 @ 0x563afa7aa480] no frame!
-[h264 @ 0x563afa7aa480] no frame!
-[h264 @ 0x563b1403e400] no frame!
-[h264 @ 0x563b1403e400] no frame!
-[h264 @ 0x563aeeff4880] no frame!
-[h264 @ 0x563aeeff4880] no frame!
-[h264 @ 0x563aeeff4880] no frame!
-[h264 @ 0x563aeeff4880] no frame!
-[h264 @ 0x563b05221a80] no frame!
-[h264 @ 0x563b05221a80] no frame!
-[h264 @ 0x563aee63e880] no frame!
-[h264 @ 0x563aee63e880] no frame!
-[h264 @ 0x563b000d0880] no frame!
-[h264 @ 0x563b000d0880] no frame!
-[h264 @ 0x563aefa6d680] no frame!
-[h264 @ 0x563aefa6d680] no frame!
-[h264 @ 0x563b0521e480] no frame!
-[h264 @ 0x563b0521e480] no frame!
-[h264 @ 0x563b05d78880] no frame!
-[h264 @ 0x563b05d78880] no frame!
-[h264 @ 0x563b14062880] no frame!
-[h264 @ 0x563b14062880] no frame!
-[h264 @ 0x563b14062880] no frame!
-[h264 @ 0x563b14062880] no frame!
-[h264 @ 0x563b08341600] no frame!
-[h264 @ 0x563b08341600] no frame!
-[h264 @ 0x563b07e6fa80] no frame!
-[h264 @ 0x563b07e6fa80] no frame!
-[h264 @ 0x563b24c5ed00] no frame!
-[h264 @ 0x563b24c5ed00] no frame!
-[h264 @ 0x563b24c5c000] no frame!
-[h264 @ 0x563b24c5c000] no frame!
-[h264 @ 0x563b076abf80] no frame!
-[h264 @ 0x563b076abf80] no frame!
-[h264 @ 0x563b155e6d00] no frame!
-[h264 @ 0x563b155e6d00] no frame!
-[h264 @ 0x563b14060000] no frame!
-[h264 @ 0x563b14060000] no frame!
-[h264 @ 0x563b17a4a400] no frame!
-[h264 @ 0x563b17a4a400] no frame!
-[h264 @ 0x563aefa6f180] no frame!
-[h264 @ 0x563aefa6f180] no frame!
-[h264 @ 0x563aef96bf80] no frame!
-[h264 @ 0x563aef96bf80] no frame!
-[h264 @ 0x563aefa6cd80] no frame!
-[h264 @ 0x563aefa6cd80] no frame!
-[h264 @ 0x563b155e4480] no frame!
-[h264 @ 0x563b155e4480] no frame!
-[h264 @ 0x563b154df180] no frame!
-[h264 @ 0x563b154df180] no frame!
-[h264 @ 0x563b08ba8480] no frame!
-[h264 @ 0x563b08ba8480] no frame!
-[h264 @ 0x563b24c5df80] no frame!
-[h264 @ 0x563b24c5df80] no frame!
-[h264 @ 0x563aefa6db00] no frame!
-[h264 @ 0x563aefa6db00] no frame!
-[h264 @ 0x563aef96c880] no frame!
-[h264 @ 0x563aef96c880] no frame!
-[h264 @ 0x563b1403f600] no frame!
-[h264 @ 0x563b1403f600] no frame!
-[h264 @ 0x563b1403f600] no frame!
-[h264 @ 0x563b1403f600] no frame!
+[h264 @ 0x55bb2fcf1b00] no frame!
+[h264 @ 0x55bb2fcf1b00] no frame!
+[h264 @ 0x55bb2fcf1b00] error while decoding MB 39 19, bytestream -39
+[h264 @ 0x55bb2fcf1b00] concealing 2090 DC, 2090 AC, 2090 MV errors in I frame
+[h264 @ 0x55bb2f417180] no frame!
+[h264 @ 0x55bb2f417180] no frame!
+[h264 @ 0x55bb279c7200] no frame!
+[h264 @ 0x55bb279c7200] no frame!
+[h264 @ 0x55bb21268d00] no frame!
+[h264 @ 0x55bb21268d00] no frame!
+[h264 @ 0x55bb3f92cd00] no frame!
+[h264 @ 0x55bb3f92cd00] no frame!
+[h264 @ 0x55bb279ba480] no frame!
+[h264 @ 0x55bb279ba480] no frame!
+[h264 @ 0x55bb279bc400] no frame!
+[h264 @ 0x55bb279bc400] no frame!
+[h264 @ 0x55bb3be64d00] no frame!
+[h264 @ 0x55bb3be64d00] no frame!
+[h264 @ 0x55bb1cbdf600] no frame!
+[h264 @ 0x55bb1cbdf600] no frame!
+[h264 @ 0x55bb2fcf2d00] no frame!
+[h264 @ 0x55bb2fcf2d00] no frame!
+[h264 @ 0x55bb21266480] no frame!
+[h264 @ 0x55bb21266480] no frame!
+[h264 @ 0x55bb2f415b00] no frame!
+[h264 @ 0x55bb2f415b00] no frame!
+[h264 @ 0x55bb1cbec000] no frame!
+[h264 @ 0x55bb1cbec000] no frame!
+[h264 @ 0x55bb3a5b4000] no frame!
+[h264 @ 0x55bb3a5b4000] no frame!
+[h264 @ 0x55bb2c8f3200] no frame!
+[h264 @ 0x55bb2c8f3200] no frame!
+[h264 @ 0x55bb099e0900] no frame!
+[h264 @ 0x55bb099e0900] no frame!
+[h264 @ 0x55bb3f92bb00] no frame!
+[h264 @ 0x55bb3f92bb00] no frame!
+[h264 @ 0x55bb2cd66400] no frame!
+[h264 @ 0x55bb2cd66400] no frame!
+[h264 @ 0x55bb2ff72d80] no frame!
+[h264 @ 0x55bb2ff72d80] no frame!
+[h264 @ 0x55bb2c879680] no frame!
+[h264 @ 0x55bb2c879680] no frame!
+[h264 @ 0x55bb2cd65f80] no frame!
+[h264 @ 0x55bb2cd65f80] no frame!
+[h264 @ 0x55bb15aa8000] no frame!
+[h264 @ 0x55bb15aa8000] no frame!
+[h264 @ 0x55bb15aa8000] no frame!
+[h264 @ 0x55bb15aa8000] no frame!
+[h264 @ 0x55bb3f2adb00] no frame!
+[h264 @ 0x55bb3f2adb00] no frame!
+[h264 @ 0x55bb3f2adb00] no frame!
+[h264 @ 0x55bb3f2adb00] no frame!
+[h264 @ 0x55bb2d3ce900] no frame!
+[h264 @ 0x55bb2d3ce900] no frame!
+[h264 @ 0x55bb099e2880] no frame!
+[h264 @ 0x55bb099e2880] no frame!
+[h264 @ 0x55bb16472480] no frame!
+[h264 @ 0x55bb16472480] no frame!
+[h264 @ 0x55bb0a2a9200] no frame!
+[h264 @ 0x55bb0a2a9200] no frame!
+[h264 @ 0x55bb0a2a9200] no frame!
+[h264 @ 0x55bb0a2a9200] no frame!
+[h264 @ 0x55bb0a2a9200] no frame!
+[h264 @ 0x55bb0a2a9200] no frame!
+[h264 @ 0x55bb2b0b1200] no frame!
+[h264 @ 0x55bb2b0b1200] no frame!
+[h264 @ 0x55bb2d3ce480] no frame!
+[h264 @ 0x55bb2d3ce480] no frame!
+[h264 @ 0x55bb21266d80] no frame!
+[h264 @ 0x55bb21266d80] no frame!
+[h264 @ 0x55bb54e73b00] no frame!
+[h264 @ 0x55bb54e73b00] no frame!
+[h264 @ 0x55bb2c878900] no frame!
+[h264 @ 0x55bb2c878900] no frame!
+[h264 @ 0x55bb3a5b6400] no frame!
+[h264 @ 0x55bb3a5b6400] no frame!
+[h264 @ 0x55bb3f2adf80] no frame!
+[h264 @ 0x55bb3f2adf80] no frame!
+[h264 @ 0x55bb3f2adf80] no frame!
+[h264 @ 0x55bb3f2adf80] no frame!
+[h264 @ 0x55bb3f2adf80] no frame!
+[h264 @ 0x55bb3f2adf80] no frame!
+[h264 @ 0x55bb69bf0d80] no frame!
+[h264 @ 0x55bb69bf0d80] no frame!
+[h264 @ 0x55bb2fcf2d00] no frame!
+[h264 @ 0x55bb2fcf2d00] no frame!
+[h264 @ 0x55bb54e73680] no frame!
+[h264 @ 0x55bb54e73680] no frame!
+[h264 @ 0x55bb3f7e7b00] no frame!
+[h264 @ 0x55bb3f7e7b00] no frame!
+[h264 @ 0x55bb2c8f3b00] no frame!
+[h264 @ 0x55bb2c8f3b00] no frame!
+[h264 @ 0x55bb0a2a8d80] no frame!
+[h264 @ 0x55bb0a2a8d80] no frame!
+[h264 @ 0x55bb3f2af600] no frame!
+[h264 @ 0x55bb3f2af600] no frame!
+[h264 @ 0x55bb2b031180] no frame!
+[h264 @ 0x55bb2b031180] no frame!
+[h264 @ 0x55bb3d871180] no frame!
+[h264 @ 0x55bb3d871180] no frame!
+[h264 @ 0x55bb0a2a9680] no frame!
+[h264 @ 0x55bb0a2a9680] no frame!
+[h264 @ 0x55bb30377180] no frame!
+[h264 @ 0x55bb30377180] no frame!
+[h264 @ 0x55bb3be62900] no frame!
+[h264 @ 0x55bb3be62900] no frame!
+[h264 @ 0x55bb2f416400] no frame!
+[h264 @ 0x55bb2f416400] no frame!
+[h264 @ 0x55bb2ef3cd80] no frame!
+[h264 @ 0x55bb2ef3cd80] no frame!
+[h264 @ 0x55bb3f261180] no frame!
+[h264 @ 0x55bb3f261180] no frame!
+[h264 @ 0x55bb2fcf2880] no frame!
+[h264 @ 0x55bb2fcf2880] no frame!
+[h264 @ 0x55bb51df3b00] no frame!
+[h264 @ 0x55bb51df3b00] no frame!
+[h264 @ 0x55bb663a4d00] no frame!
+[h264 @ 0x55bb663a4d00] no frame!
+[h264 @ 0x55bb663a4d00] no frame!
+[h264 @ 0x55bb663a4d00] no frame!
+[h264 @ 0x55bb663a4d00] no frame!
+[h264 @ 0x55bb663a4d00] no frame!

@@ -110,7 +110,7 @@ INSTRUMENTATION_STATUS: test=videoStudioShowsTheChosenVideo
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 2,235.272
+Time: 2,241.015
 There was 1 failure:
 1) afterAVideoThatFailsAnotherCanBeChosen(com.handytools.app.LeftoversVideosOnDeviceTest)
 java.lang.AssertionError: it says it failed
