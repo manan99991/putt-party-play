@@ -1,48 +1,47 @@
 INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
 com.handytools.app.StandstillOnDeviceTest:
-INSTRUMENTATION_STATUS: test=everyPageGivesUpAndNamesTheFile
+INSTRUMENTATION_STATUS: test=howLongTheEndingStandsStill
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[post: 'One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.', fitit: nothing said in 241 s, converter: nothing said in 240 s, funny: 'One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.']>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.StandstillOnDeviceTest.everyPageGivesUpAndNamesTheFile(StandstillOnDeviceTest.kt:75)
-
-INSTRUMENTATION_STATUS: stream=
-Error in everyPageGivesUpAndNamesTheFile(com.handytools.app.StandstillOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[post: 'One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.', fitit: nothing said in 241 s, converter: nothing said in 240 s, funny: 'One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.']>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.StandstillOnDeviceTest.everyPageGivesUpAndNamesTheFile(StandstillOnDeviceTest.kt:75)
-
-INSTRUMENTATION_STATUS: test=everyPageGivesUpAndNamesTheFile
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=howLongTheEndingStandsStill
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aLongSlowJobIsNeverCutOff
+INSTRUMENTATION_STATUS: test=everyPageGivesUpAndNamesTheFile
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=everyPageGivesUpAndNamesTheFile
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aLongSlowJobIsNeverCutOff
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: finished (0.99)
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.StandstillOnDeviceTest$aLongSlowJobIsNeverCutOff$1.invokeSuspend(StandstillOnDeviceTest.kt:97)
+	at com.handytools.app.StandstillOnDeviceTest$aLongSlowJobIsNeverCutOff$1.invokeSuspend(StandstillOnDeviceTest.kt:98)
 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
 	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
@@ -53,14 +52,14 @@ INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: finished (0.99)
 	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
 	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
 	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
-	at com.handytools.app.StandstillOnDeviceTest.aLongSlowJobIsNeverCutOff(StandstillOnDeviceTest.kt:94)
+	at com.handytools.app.StandstillOnDeviceTest.aLongSlowJobIsNeverCutOff(StandstillOnDeviceTest.kt:95)
 
 INSTRUMENTATION_STATUS: stream=
 Error in aLongSlowJobIsNeverCutOff(com.handytools.app.StandstillOnDeviceTest):
 java.lang.AssertionError: finished (0.99)
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.StandstillOnDeviceTest$aLongSlowJobIsNeverCutOff$1.invokeSuspend(StandstillOnDeviceTest.kt:97)
+	at com.handytools.app.StandstillOnDeviceTest$aLongSlowJobIsNeverCutOff$1.invokeSuspend(StandstillOnDeviceTest.kt:98)
 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
 	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
@@ -71,40 +70,33 @@ java.lang.AssertionError: finished (0.99)
 	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
 	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
 	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
-	at com.handytools.app.StandstillOnDeviceTest.aLongSlowJobIsNeverCutOff(StandstillOnDeviceTest.kt:94)
+	at com.handytools.app.StandstillOnDeviceTest.aLongSlowJobIsNeverCutOff(StandstillOnDeviceTest.kt:95)
 
 INSTRUMENTATION_STATUS: test=aLongSlowJobIsNeverCutOff
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=everyEngineGivesUp
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=everyEngineGivesUp
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,098.844
-There were 2 failures:
-1) everyPageGivesUpAndNamesTheFile(com.handytools.app.StandstillOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[post: 'One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.', fitit: nothing said in 241 s, converter: nothing said in 240 s, funny: 'One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.']>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.StandstillOnDeviceTest.everyPageGivesUpAndNamesTheFile(StandstillOnDeviceTest.kt:75)
-2) aLongSlowJobIsNeverCutOff(com.handytools.app.StandstillOnDeviceTest)
+Time: 1,558.805
+There was 1 failure:
+1) aLongSlowJobIsNeverCutOff(com.handytools.app.StandstillOnDeviceTest)
 java.lang.AssertionError: finished (0.99)
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.StandstillOnDeviceTest$aLongSlowJobIsNeverCutOff$1.invokeSuspend(StandstillOnDeviceTest.kt:97)
+	at com.handytools.app.StandstillOnDeviceTest$aLongSlowJobIsNeverCutOff$1.invokeSuspend(StandstillOnDeviceTest.kt:98)
 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
 	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
@@ -115,10 +107,10 @@ java.lang.AssertionError: finished (0.99)
 	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
 	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
 	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
-	at com.handytools.app.StandstillOnDeviceTest.aLongSlowJobIsNeverCutOff(StandstillOnDeviceTest.kt:94)
+	at com.handytools.app.StandstillOnDeviceTest.aLongSlowJobIsNeverCutOff(StandstillOnDeviceTest.kt:95)
 
 FAILURES!!!
-Tests run: 3,  Failures: 2
+Tests run: 4,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1

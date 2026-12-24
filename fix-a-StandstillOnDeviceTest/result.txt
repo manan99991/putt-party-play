@@ -1,10 +1,11 @@
+INSTRUMENTATION_STATUS: test=howLongTheEndingStandsStill
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=howLongTheEndingStandsStill
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=everyPageGivesUpAndNamesTheFile
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[post: 'One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.', fitit: nothing said in 241 s, converter: nothing said in 240 s, funny: 'One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.']>
-Error in everyPageGivesUpAndNamesTheFile(com.handytools.app.StandstillOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[post: 'One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.', fitit: nothing said in 241 s, converter: nothing said in 240 s, funny: 'One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.']>
 INSTRUMENTATION_STATUS: test=everyPageGivesUpAndNamesTheFile
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aLongSlowJobIsNeverCutOff
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: finished (0.99)
@@ -16,7 +17,6 @@ INSTRUMENTATION_STATUS: test=everyEngineGivesUp
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=everyEngineGivesUp
 INSTRUMENTATION_STATUS_CODE: 0
-java.lang.AssertionError: expected:<[]> but was:<[post: 'One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.', fitit: nothing said in 241 s, converter: nothing said in 240 s, funny: 'One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.']>
 java.lang.AssertionError: finished (0.99)
 FAILURES!!!
-Tests run: 3,  Failures: 2
+Tests run: 4,  Failures: 1
