@@ -85,10 +85,11 @@ class StoreShotsTest {
         val rows = ArrayList<Pair<Int, Int>>()
         fun walk(n: androidx.compose.ui.semantics.SemanticsNode) { val y = n.positionInRoot.y.toInt(); val mine = n.config.contains(androidx.compose.ui.semantics.SemanticsProperties.Text) || n.config.contains(androidx.compose.ui.semantics.SemanticsActions.OnClick) || n.children.isEmpty()
             if (mine && n.size.height in 1 until h / 2) rows += y to y + n.size.height; n.children.forEach { walk(it) } }
-        walk(root)
+        // Read where the page is drawn, not beside it.
+        inst.runOnMainSync { walk(root) }
         // Up from the bar until no row is crossed; a tappable row is kept or left out whole.
         var cut = end; while (true) { val crossed = rows.filter { it.first < cut - 2 && it.second > cut + 2 }; if (crossed.isEmpty()) break; cut = crossed.minOf { it.first } - 8 }
-        last?.let { t -> rule.onAllNodes(hasText(t, substring = true), useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()?.let { cut = minOf(cut, (it.positionInRoot.y + it.size.height).toInt() + 24) } }
+        last?.let { t -> rule.onAllNodes(hasText(t, substring = true), useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()?.let { val mid = it.positionInRoot.y + it.size.height / 2; cut = minOf(cut, rows.filter { r -> r.first < mid && r.second > mid }.maxOf { r -> r.second } + 24) } }
         if (cut < h * 0.6) null else "$cut $end"
     }.getOrNull()
     private fun UiDevice.pressBackIfKeyboard() { if (executeShellCommand("dumpsys input_method").contains("mInputShown=true")) pressBack() }
@@ -123,12 +124,12 @@ class StoreShotsTest {
         for (i in 0 until 4) landscape(i).let { gallery(it, "IMG_20260${i + 5}14_1${i}3205.jpg"); it.recycle() }
         page("shrinkphotos"); tap("shrink-find"); until(60_000) { there("shrink-run") }; tap("shrink-run"); until(240_000) { says("You'll get back") }; shoot("3-space")
     }
-    /** Everything a little smaller, so the whole answer is on the picture. */
-    @Test fun s4Scam() = try { ui.executeShellCommand("wm density 340"); Thread.sleep(2_000); scam() } finally { ui.executeShellCommand("wm density reset"); Thread.sleep(1_000) }
+    /** At the same size as the others, so with a short message and the first warnings. */
+    @Test fun s4Scam() = scam()
     private fun scam() {
         page("safety"); until { says("Check it") }
-        rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Mom, I dropped my phone and this is my new number. I need to pay a bill today, can you send \$850 in gift cards? Please don't call, my speaker is broken.")
-        shoot("4-typed"); rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Check it")).onFirst().performScrollTo().performClick(); live(4_000); shoot("4-scam", "Block")
+        rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Mom, this is my new number. Can you send \$850 in gift cards today?")
+        shoot("4-typed"); rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Check it")).onFirst().performScrollTo().performClick(); live(4_000); shoot("4-scam")
     }
     @Test fun s5CleanScan() { inst.runOnMainSync { com.handytools.app.tools.power.DocsOpenTab.tab = 1 }; page("docs", asset("tools-a/bill.jpg")); until { says("Save PDF") || says("Save as PDF") || says("Add page") }; live(8_000); shoot("5-scan") }
 /** A lease that's ours, signed where it asks, shown as the finished page. (Find my phone isn't advertised: the owner's decision of 14 December.) */
@@ -145,7 +146,7 @@ class StoreShotsTest {
     /** What was asked for, as the numbered plan to agree to: the whole page fits. */
     @Test fun s7BuiltTool() {
         inst.runOnMainSync { com.handytools.app.tools.builder.BuilderHandoff.ask = "hide the faces in my photo, make it smaller than 2 MB and turn it into a pdf" }
-        page("builder"); until { there("plan-page") }; live(2_000); shoot("7-built", "Build it")
+        page("builder"); until { there("plan-page") }; live(2_000); shoot("7-built", "No, something else")
     }
 /** A made-up delivery pass that holds a place: the face, the name, the address and the account number are covered, the rest is tapped back so it can be read. */
     @Test fun s8HidePrivate() {

@@ -74,7 +74,7 @@ object FunSteps {
             b == Block.VIDEO_SPEED && input is Payload.Clip ->
                 if (dryRun) Outcome.Done(input) else {
                     RunProgress.begin()
-                    try { VideoSteps.speed(ctx, input.uri, TextTidy.speedRate(step.settings["speed"])) { RunProgress.set(it.toDouble()) } } finally { RunProgress.end() }?.let { Outcome.Done(Payload.Clip(Uri.fromFile(it))) } ?: fail()
+                    try { VideoSteps.speed(ctx, input.uri, TextTidy.speedRate(step.settings["speed"])) { RunProgress.set(it.toDouble()) } } finally { RunProgress.end() }?.let { Outcome.Done(Payload.Clip(Uri.fromFile(it)), damaged = withContext(Dispatchers.IO) { com.handytools.app.tools.power.Pace.silent(ctx, input.uri, TextTidy.speedRate(step.settings["speed"])) }) } ?: fail()
                 }
 
             // The same decorations and words as the iPhone's Celebrate; an empty choice means the next festival coming up.

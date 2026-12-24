@@ -42,7 +42,7 @@ object VideoSteps {
     /** The video under [limit] bytes, and never bigger than it was: see [com.handytools.app.tools.power.Smaller]. Null only when it can't be read at all. */
     suspend fun shrink(ctx: Context, uri: Uri, limit: Long): File? = com.handytools.app.tools.power.Smaller.video(ctx, uri, limit) { _, h, rate ->
         val out = outFile(ctx, "mp4")
-        val ok = export(ctx, EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), if (h > 0) listOf(Presentation.createForHeight(h)) else emptyList())).build(), out, rate)
+        val ok = export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setEffects(Effects(emptyList(), if (h > 0) listOf(Presentation.createForHeight(h)) else emptyList())).build(), out, rate)
         if (ok && out.length() > 0L) out else { out.delete(); null }
     }?.file
 
@@ -52,7 +52,7 @@ object VideoSteps {
         val dims = MediaEngine.videoFrame(ctx, clips[0]) ?: return null
         val k = minOf(1.0, 1920.0 / maxOf(dims.width, dims.height))
         val w = (dims.width * k).toInt() / 2 * 2; val h = (dims.height * k).toInt() / 2 * 2
-        val items = clips.map { EditedMediaItem.Builder(MediaItem.fromUri(it)).setEffects(Effects(emptyList(),
+        val items = clips.map { EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, it)).setEffects(Effects(emptyList(),
             listOf(Presentation.createForWidthAndHeight(w, h, Presentation.LAYOUT_SCALE_TO_FIT)))).build() }
         val out = outFile(ctx, "mp4")
         // A clip without sound gets silence, so the ones after it keep theirs.
@@ -64,7 +64,7 @@ object VideoSteps {
     /** Re-encode to a plain H.264 MP4 — the one format Windows, Android, WhatsApp and the web all play. Drops metadata. */
     suspend fun toMp4(ctx: Context, uri: Uri): File? {
         val out = outFile(ctx, "mp4")
-        val ok = export(ctx, EditedMediaItem.Builder(MediaItem.fromUri(uri)).build(), out, null)
+        val ok = export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).build(), out, null)
         return if (ok && out.length() > 0L) out else { out.delete(); null }
     }
 
@@ -81,14 +81,14 @@ object VideoSteps {
             val (w, h) = if (ar < 1f) 1080 to (1080 / ar).toInt() / 2 * 2 else (1080 * ar).toInt() / 2 * 2 to 1080
             listOf(com.handytools.app.tools.autoruns.ReadyToPost.TallFrame(w, h))
         }
-        val ok = export(ctx, EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), effects)).build(), out, null)
+        val ok = export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setEffects(Effects(emptyList(), effects)).build(), out, null)
         return if (ok && out.length() > 0L) out else { out.delete(); null }
     }
 
     /** The same video with no sound. */
     suspend fun mute(ctx: Context, uri: Uri): File? {
         val out = outFile(ctx, "mp4")
-        val ok = export(ctx, EditedMediaItem.Builder(MediaItem.fromUri(uri)).setRemoveAudio(true).build(), out, null)
+        val ok = export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setRemoveAudio(true).build(), out, null)
         return if (ok && out.length() > 0L) out else { out.delete(); null }
     }
 
@@ -96,7 +96,7 @@ object VideoSteps {
     suspend fun trim(ctx: Context, uri: Uri, startMs: Long, endMs: Long): File? {
         val out = outFile(ctx, "mp4")
         val clip = MediaItem.Builder().setUri(uri)
-            .setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(startMs).setEndPositionMs(endMs).build()).build()
+            .setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(startMs).setEndPositionMs(com.handytools.app.tools.power.Hidden.end(ctx, uri, endMs)).build()).build()
         val ok = export(ctx, EditedMediaItem.Builder(clip).build(), out, null)
         return if (ok && out.length() > 0L) out else { out.delete(); null }
     }
@@ -106,7 +106,7 @@ object VideoSteps {
         val out = outFile(ctx, "mp4")
         // The effect counts turns the other way round (anticlockwise), so a turn to the right is a negative angle.
         val turn = androidx.media3.effect.ScaleAndRotateTransformation.Builder().setRotationDegrees(-clockwise.toFloat()).build()
-        val ok = export(ctx, EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), listOf(turn))).build(), out, null)
+        val ok = export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setEffects(Effects(emptyList(), listOf(turn))).build(), out, null)
         return if (ok && out.length() > 0L) out else { out.delete(); null }
     }
 
@@ -115,7 +115,7 @@ object VideoSteps {
         if (blurredEdges) return com.handytools.app.tools.postit.TallVideo.make(ctx, uri)      // the whole picture, over a blurred copy of itself
         val out = outFile(ctx, "mp4")
         val effects = listOf(Presentation.createForAspectRatio(9f / 16f, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))
-        val ok = export(ctx, EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), effects)).build(), out, null)
+        val ok = export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setEffects(Effects(emptyList(), effects)).build(), out, null)
         return if (ok && out.length() > 0L) out else { out.delete(); null }
     }
 
@@ -165,7 +165,7 @@ object VideoSteps {
             }, { 1f }, { 0f to -0.74f })
             val effects = listOf<androidx.media3.common.Effect>(Presentation.createForWidthAndHeight(w, h, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP),
                 androidx.media3.effect.OverlayEffect(com.google.common.collect.ImmutableList.of<androidx.media3.effect.TextureOverlay>(overlay)))
-            val item = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), effects)).build()
+            val item = EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setEffects(Effects(emptyList(), effects)).build()
             val out = outFile(ctx, "mp4")
             val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
             return if (ok && out.length() > 0) out to null else { out.delete(); null to null }

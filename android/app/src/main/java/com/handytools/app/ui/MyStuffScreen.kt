@@ -191,9 +191,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
                 if (absent != null) { notYet = absent to said; note = null }
                 else if (parsed == null) note = I18n.t("Say what and when, like “water the plants every Saturday at 9am”.")
                 else {
-                    val r = OwnReminders.from(parsed)
-                    OwnReminders.add(ctx, r)
-                    justSet = r; said = ""; note = null; refresh++; typing.clearFocus()
+                    OwnReminders.set(ctx, parsed) { justSet = it; said = ""; note = null; refresh++; typing.clearFocus() }
                 }
             }
             note?.let { Text(com.handytools.app.I18n.t(it), color = Color.White, style = MaterialTheme.typography.bodySmall) }

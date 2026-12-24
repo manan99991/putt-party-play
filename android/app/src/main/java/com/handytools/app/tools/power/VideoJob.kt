@@ -50,8 +50,22 @@ object VideoJob {
         override fun createForAudioDecoding(format: Format): Codec = f.createForAudioDecoding(format)
         override fun createForVideoDecoding(format: Format, outputSurface: Surface, requestSdrToneMapping: Boolean): Codec = OneAtATime(f.createForVideoDecoding(format, outputSurface, requestSdrToneMapping))
     }
+    /** Makes every picture and sound afresh, whatever could have been copied. */
+    private class Afresh(private val f: Codec.EncoderFactory) : Codec.EncoderFactory {
+        override fun createForAudioEncoding(format: Format): Codec = f.createForAudioEncoding(format)
+        override fun createForVideoEncoding(format: Format): Codec = f.createForVideoEncoding(format)
+        override fun audioNeedsEncoding() = true
+        override fun videoNeedsEncoding() = true
+    }
+    /** For the tests: as it was up to 1.0.24. */
+    @Volatile internal var asBefore = false
+    /** One of the films read next holds a part that isn't shown ([Hidden]). Set and read on the main thread, around the start of one export. */
+    private var afresh = false
+    internal suspend fun hides(ctx: android.content.Context, from: List<android.net.Uri>): Boolean = !asBefore && withContext(Dispatchers.IO) { from.distinct().any { Hidden.of(ctx, it) != null } }
+    internal fun <T> starting(hidden: Boolean, start: () -> T): T { afresh = hidden; try { return start() } finally { afresh = false } }
     /** Every export starts from this one. */
     fun builder(ctx: android.content.Context): Transformer.Builder = Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(PATIENCE_MS).setMuxerFactory(Counts())
+        .apply { if (afresh) setEncoderFactory(Afresh(androidx.media3.transformer.DefaultEncoderFactory.Builder(ctx).build())) }
         .apply { if (android.os.Build.VERSION.SDK_INT <= 30) setAssetLoaderFactory(DefaultAssetLoaderFactory(ctx, Careful(DefaultDecoderFactory.Builder(ctx).build()), Clock.DEFAULT)) }
 
     /** The films and sounds an export reads. */
@@ -59,6 +73,7 @@ object VideoJob {
 
     /** [start] builds and starts the export with the listener it's given. Null when it worked, otherwise why it didn't. */
     suspend fun run(ctx: android.content.Context, /** What it reads, to say which is damaged. */ from: List<android.net.Uri>, /** Where it writes: a file that grows is a job that moves. */ out: java.io.File, progress: (Float) -> Unit, start: (Transformer.Listener) -> Transformer): String? = withContext(Dispatchers.Main) {
+        val hidden = hides(ctx, from)
         coroutineScope {
             var t: Transformer? = null; var giveUp: (() -> Unit)? = null
             val ticker = launch {
@@ -78,7 +93,7 @@ object VideoJob {
                     }
                 }
                 giveUp = { if (cont.isActive) cont.resume(STUCK) }
-                try { t = start(listener) } catch (e: Exception) { if (cont.isActive) cont.resume(e.message?.take(90) ?: "couldn't start") }
+                try { t = starting(hidden) { start(listener) } } catch (e: Exception) { if (cont.isActive) cont.resume(e.message?.take(90) ?: "couldn't start") }
                 cont.invokeOnCancellation { runCatching { t?.cancel() } }
             }
             ticker.cancel()

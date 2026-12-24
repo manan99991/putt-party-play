@@ -51,6 +51,8 @@ object Hollow {
             if (kind == "audio/" && !boxed(ctx, uri)) return streamed(ctx, uri, long).mapNotNull { (a, b) -> within(a, b, from, to) }
             x.selectTrack(t); if (from > 0) x.seekTo(from * 1000, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
             val room = java.nio.ByteBuffer.allocate(8_000_000); val out = ArrayList<Pair<Long, Long>>(); var since = -1L; var last = -1L; var ended = false
+            // The length a trimmed clip gives counts the part the trim hid, which lies before zero.
+            val hid = if (from > 0) 0L else (x.sampleTime / 1000).coerceAtMost(0)
             while (true) {
                 if (x.sampleTrackIndex < 0) { ended = true; break }; val ms = maxOf(0L, x.sampleTime / 1000)      // the first pieces of a recording may stand just before its start
                  if (ms > to) break
@@ -63,7 +65,7 @@ object Hollow {
                 last = maxOf(last, ms); if (n < 0 || !x.advance()) { ended = true; break }
             }
             if (since >= 0) out += since to maxOf(last, if (ended) minOf(long, to) else minOf(last, to))
-            else if (ended && last >= 0 && long > 1_000 && last < long * 9 / 10 && to > last + 1_000) out += last to long        // the list of pieces stops too soon
+            else if (ended && last >= 0 && long > 1_000 && last < (long + hid) * 9 / 10 && to > last + 1_000) out += last to long        // the list of pieces stops too soon
             return out.mapNotNull { (a, b) -> within(a, b, from, to) }
         } finally { x.release() }
     }

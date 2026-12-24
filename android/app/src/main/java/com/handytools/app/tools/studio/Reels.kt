@@ -210,6 +210,7 @@ object Reels {
     private const val STUCK = 3
 
     private suspend fun exportNow(ctx: Context, composition: Composition, out: File, progress: (Double) -> Unit): Int = withContext(Dispatchers.Main) {
+        val hidden = com.handytools.app.tools.power.VideoJob.hides(ctx, com.handytools.app.tools.power.VideoJob.sources(composition))
         run {
             suspendCancellableCoroutine<Int> { cont ->
                 val ticker = Handler(Looper.getMainLooper())
@@ -223,7 +224,7 @@ object Reels {
                     }
                 }
                 val t = try {
-                    com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC).addListener(listener).build()
+                    com.handytools.app.tools.power.VideoJob.starting(hidden) { com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC).addListener(listener).build() }
                 } catch (_: Throwable) { cont.resume(FAILED); return@suspendCancellableCoroutine }
                 cont.invokeOnCancellation { ticker.removeCallbacksAndMessages(null); runCatching { t.cancel() } }
                 try { t.start(composition, out.absolutePath) } catch (_: Throwable) { if (cont.isActive) cont.resume(FAILED); return@suspendCancellableCoroutine }

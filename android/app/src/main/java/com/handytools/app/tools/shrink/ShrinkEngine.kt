@@ -99,6 +99,9 @@ object ShrinkEngine {
             // As much a film as the original: its colors, its sound, its day and its place.
             val same = withContext(Dispatchers.IO) { val a = com.handytools.app.tools.power.Pace.look(ctx, it.uri); val b = com.handytools.app.tools.power.Pace.look(ctx, Uri.fromFile(out)); if (a.hdr && !b.hdr) Keepsake.HDR_VIDEO else if (a.sound && !b.sound || !Keepsake.carry(ctx, it.uri, out, it.taken)) Keepsake.DATE else null }
             if (same != null) { out.delete(); left(same); return null }
+            Keepsake.spoil?.invoke(out)
+            // The last look, at the file as it will be kept: all of its pictures, as long, its sound as long, and it opens.
+            if (!Keepsake.matches(ctx, it.uri, out)) { out.delete(); left(Keepsake.BROKEN); return null }
             progress(1f)
             return Made(it, out, out.length(), db)
         }
@@ -212,6 +215,7 @@ object ShrinkEngine {
         val uri = runCatching { ctx.contentResolver.insert(base, v) }.getOrNull() ?: return null
         val ok = runCatching { ctx.contentResolver.openOutputStream(uri)?.use { o -> m.file.inputStream().use { it.copyTo(o) } } != null }.getOrDefault(false)
         if (!ok) { runCatching { ctx.contentResolver.delete(uri, null, null) }; return null }
+        if (!Keepsake.arrived(ctx, m.file, uri)) return null
         if (Build.VERSION.SDK_INT >= 29) runCatching { ctx.contentResolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null) }
         Keepsake.dayRight(ctx, uri, Keepsake.day(ctx, m.item.uri, m.item.taken))
         return uri

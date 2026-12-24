@@ -60,7 +60,7 @@ object ReadyToPost {
     /** One clip made ready: tall, the whole picture with a blurred fill of itself, the look on top, the sound kept. */
     suspend fun make(ctx: Context, uri: Uri, look: String = LOOK, progress: (Double) -> Unit = {}): File? {
         val video = mutableListOf<Effect>(TallFrame()) + VideoEffects.look(look)
-        val edited = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), video)).build()
+        val edited = EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setEffects(Effects(emptyList(), video)).build()
         val out = File(File(ctx.cacheDir, "autoruns").also { it.mkdirs() }, "ready-${System.nanoTime()}.mp4")
         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
         return if (ok && out.length() > 0) out else { out.delete(); null }

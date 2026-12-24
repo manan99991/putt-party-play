@@ -380,3 +380,17 @@ Tenzy for my business: an idea
 # ui/SettingsScreen.kt
 Tenzy %@ (build %@)
 Tenzy %@\n%@ %@ · Android %@
+
+# tools/power/Pace.kt, for the log only
+%@: %@, so nothing is made
+%@: made, but %@
+%@ of %@ moments don't open
+%@, and it's HDR: copied as it was, and said
+
+# tools/shrink/Keepsake.kt, for the log only
+%@ pictures of %@
+%@ ms of %@
+%@ ms of sound, not %@
+
+# tools/builder/PlanNumbers.kt, a request Tenzy reads itself
+%@, keep only the %@ %@ seconds of the video

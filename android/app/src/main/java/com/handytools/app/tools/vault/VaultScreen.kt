@@ -187,21 +187,8 @@ fun VaultScreen() {
         if (uris.isEmpty()) return
         scope.launch {
             importing = 0 to uris.size
-            var failed = 0; val done = mutableListOf<Uri>()
-            uris.forEachIndexed { i, u ->
-                val type = ctx.contentResolver.getType(u) ?: ""
-                val video = type.startsWith("video")
-                val size = runCatching { ctx.contentResolver.openAssetFileDescriptor(u, "r")?.use { it.length } }.getOrNull() ?: 0L
-                val data = if (size > VaultStore.MAX_BYTES) null else withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openInputStream(u)?.use { it.readBytes() } }.getOrNull() }
-                if (data == null) failed++ else {
-                    val ext = android.webkit.MimeTypeMap.getSingleton().getExtensionFromMimeType(type) ?: if (video) "mp4" else "jpg"
-                    val now = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date())
-                    val item = withContext(Dispatchers.IO) { VaultStore.add(ctx, if (video) VaultStore.Kind.VIDEO else VaultStore.Kind.PHOTO, I18n.t(if (video) "Video" else "Photo") + " · " + now, data = data, ext = ext) }
-                    if (!video && uris.size <= 5) readExpiry(item, data)
-                    done += u
-                }
-                importing = (i + 1) to uris.size
-            }
+            val got = VaultStore.take(ctx, uris, { importing = it to uris.size }) { item, data -> if (item.kind == VaultStore.Kind.PHOTO && uris.size <= 5) readExpiry(item, data) }
+            val failed = got.failed; val done = got.safe
             importing = null; reload()
             val locked = uris.size - failed
             toast = I18n.f("Locked %@.", if (locked == 1) I18n.t("1 item") else I18n.f("%d items", locked)) +

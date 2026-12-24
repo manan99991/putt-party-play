@@ -84,7 +84,8 @@ object FitEngine {
     suspend fun video(ctx: Context, uri: Uri, target: Long, progress: (Float) -> Unit): Video? {
         val ms = MediaEngine.videoDurationMs(ctx, uri)
         val srcH = MediaEngine.videoHeightPx(ctx, uri)
-        if (MediaEngine.sizeOf(ctx, uri) in 1..target) {
+        // Small enough as it is, and nothing hidden in it that a trim left behind.
+        if (MediaEngine.sizeOf(ctx, uri) in 1..target && com.handytools.app.tools.power.Hidden.of(ctx, uri) == null) {
             val f = File(dir(ctx), "fitted-${System.currentTimeMillis()}.mp4")
             ctx.contentResolver.openInputStream(uri)?.use { i -> f.outputStream().use { i.copyTo(it) } }
             if (f.length() > 0) return Video(f, true)
@@ -96,7 +97,7 @@ object FitEngine {
             val h = FitPlan.videoHeight(bitrate, srcH)
             val out = File(dir(ctx), "fitted-${System.currentTimeMillis()}.mp4")
             val effects = if (srcH == 0 || srcH > h) Effects(emptyList(), listOf(Presentation.createForHeight(h))) else Effects(emptyList(), emptyList())
-            val ok = export(ctx, EditedMediaItem.Builder(MediaItem.fromUri(uri)).setRemoveAudio(false).setEffects(effects).build(), out, bitrate) { p ->
+            val ok = export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setRemoveAudio(false).setEffects(effects).build(), out, bitrate) { p ->
                 progress(if (attempt == 0) p * 0.8f else 0.8f + 0.2f * (attempt - 1 + p) / (tries - 1))
             }
             if (!ok || out.length() == 0L) { out.delete(); if (attempt == 0) return null else break }

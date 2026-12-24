@@ -214,7 +214,7 @@ object PostIt {
         val effects = listOf<androidx.media3.common.Effect>(
             androidx.media3.effect.Presentation.createForWidthAndHeight(w, h, androidx.media3.effect.Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP),
             androidx.media3.effect.OverlayEffect(com.google.common.collect.ImmutableList.of<androidx.media3.effect.TextureOverlay>(overlay)))
-        val item = androidx.media3.transformer.EditedMediaItem.Builder(androidx.media3.common.MediaItem.fromUri(uri)).setEffects(androidx.media3.transformer.Effects(emptyList(), effects)).build()
+        val item = androidx.media3.transformer.EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setEffects(androidx.media3.transformer.Effects(emptyList(), effects)).build()
         val out = File(File(ctx.cacheDir, "post").also { it.mkdirs() }, "cover-$at-${System.currentTimeMillis()}.mp4")
         val ok = com.handytools.app.tools.studio.Reels.export(ctx, androidx.media3.transformer.Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out, progress)
         if (!ok) android.util.Log.w("PostIt", "the cover wasn't written")

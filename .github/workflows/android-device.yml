@@ -178,6 +178,10 @@ jobs:
           set -o pipefail
           gradle --no-daemon testDebugUnitTest --warning-mode none 2>&1 | tee ../unit.log | grep -E "^e: |FAILED|AssertionError|ComparisonFailure|tests completed|BUILD|^w: .*tools/(cutout|Reading|Emails)" || true
           grep -rhoE "NEWWORK[^<]*" app/build/test-results/testDebugUnitTest | head -60 || true
+          python3 -c "import glob,xml.etree.ElementTree as E
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/*.xml'):
+            for c in E.parse(f).getroot().iter('testcase'):
+              for x in c.findall('failure'): print('WHY', c.get('name'), '::', x.get('message','')[:6000])" || true
           grep -q "BUILD SUCCESSFUL" ../unit.log
 
   # A phone with the Play Store on it, to see whether Google's own downloads (the cut-out) really arrive. Dispatch with classes = playphone.
@@ -298,7 +302,7 @@ jobs:
           # What each test said, and why any failed (test names and assertion messages only).
           grep -E "INSTRUMENTATION_STATUS: test=|INSTRUMENTATION_STATUS_CODE|AssertionError|Exception:|^OK \(|FAILURES|Tests run" device-tests.log | head -80 || true
           echo "---- What the people tests measured (numbers only)"
-          adb logcat -d -v brief 2>/dev/null | grep -o -E "(PEOPLE|AUTORUN|FACEFUN|ANIMATE|PARITY|IMGDECODE|BPARITY|DEC21|NEWWORK|STUDIO)\|.*" | head -120 || true
+          adb logcat -d -v brief 2>/dev/null | grep -o -E "(PEOPLE|AUTORUN|FACEFUN|ANIMATE|PARITY|IMGDECODE|BPARITY|DEC21|NEWWORK|STUDIO)\|.*" | head -400 || true
           # The Face fun pictures (a drawn face only — never a real photo), to look at.
           mkdir -p "$RUNNER_TEMP/facefun"
           adb exec-out run-as com.tenzy.toolkit tar -c -C files facefun > "$RUNNER_TEMP/facefun.tar" 2>/dev/null \

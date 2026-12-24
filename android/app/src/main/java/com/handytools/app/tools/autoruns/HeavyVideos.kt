@@ -123,7 +123,7 @@ object HeavyVideos {
                 .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate)
                     .apply { if (constant) setBitrateMode(android.media.MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR) }.build())
                 .setEnableFallback(true).build()
-            com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(mime).setEncoderFactory(enc).addListener(l).build().also { it.start(EditedMediaItem.Builder(MediaItem.fromUri(uri)).build(), out.absolutePath) }
+            com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(mime).setEncoderFactory(enc).addListener(l).build().also { it.start(EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).build(), out.absolutePath) }
         } == null
         return if (ok && out.length() > 0) out else { out.delete(); null }
     }
@@ -164,6 +164,9 @@ object HeavyVideos {
         return Smaller(item, made.file, made.after, made.worstDb)
     }
 
+    /** For the tests: a gallery that doesn't take this one. */
+    @Volatile internal var refuse: (Smaller) -> Boolean = { false }
+
     /** Saves the smaller copy beside the original in the phone's videos, with the original's date. The saved copy's uri. */
-    fun save(ctx: Context, s: Smaller): Uri? = ReadyToPost.saveVideo(ctx, s.file, s.item.name.substringBeforeLast('.') + " (smaller).mp4", s.item.created)
+    fun save(ctx: Context, s: Smaller): Uri? = if (refuse(s)) null else ReadyToPost.saveVideo(ctx, s.file, s.item.name.substringBeforeLast('.') + " (smaller).mp4", s.item.created)?.takeIf { com.handytools.app.tools.shrink.Keepsake.arrived(ctx, s.file, it) }
 }

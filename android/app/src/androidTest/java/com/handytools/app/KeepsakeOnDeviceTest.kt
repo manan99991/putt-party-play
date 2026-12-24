@@ -34,7 +34,7 @@ class KeepsakeOnDeviceTest {
     private val inst = InstrumentationRegistry.getInstrumentation(); private val ctx get() = inst.targetContext; private val folder = "DCIM/KeepTest"; private val mine = ArrayList<Uri>()
     private fun log(s: String) = android.util.Log.i("NEWWORK", "NEWWORK|keep|Android ${Build.VERSION.SDK_INT}|$s")
     private fun sh(c: String) = ParcelFileDescriptor.AutoCloseInputStream(inst.uiAutomation.executeShellCommand(c)).use { String(it.readBytes()) }
-    @After fun clear() { mine.forEach { runCatching { ctx.contentResolver.delete(it, null, null) } }; sh("rm -rf /sdcard/$folder"); ShrinkPhotosJob.state.reset() }
+    @After fun clear() { Keepsake.cutAt = 0; Keepsake.spoil = null; mine.forEach { runCatching { ctx.contentResolver.delete(it, null, null) } }; sh("rm -rf /sdcard/$folder"); ShrinkPhotosJob.state.reset() }
 
     /** Put on the phone by the shell, and looked at by Android. */
     private fun onPhone(name: String, bytes: ByteArray, video: Boolean): ShrinkEngine.Item {
@@ -84,7 +84,7 @@ class KeepsakeOnDeviceTest {
         val place = say(u, MediaMetadataRetriever.METADATA_KEY_LOCATION); val day = say(u, MediaMetadataRetriever.METADATA_KEY_DATE); val turned = say(u, MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION); assertTrue("the film has a place", place != null)
         var (m, why) = small(i)
         // Android 14's emulator has no encoder for the smaller kind of film at this size: there it's made in the other kind, and given its day and place by the same hands.
-        if (m == null && why == "couldn't") { val f = runBlocking { com.handytools.app.tools.autoruns.HeavyVideos.encode(ctx, i.uri, 900_000, "video/avc") }!!; assertTrue("$n carried over", Keepsake.carry(ctx, i.uri, f, i.taken)); m = ShrinkEngine.Made(i, f, f.length(), 40.0) }
+        if (m == null && why == "couldn't") { val f = runBlocking { com.handytools.app.tools.autoruns.HeavyVideos.encode(ctx, i.uri, 900_000, "video/avc") }!!; assertTrue("$n carried over", runBlocking { Keepsake.carry(ctx, i.uri, f, i.taken) }); m = ShrinkEngine.Made(i, f, f.length(), 40.0) }
         log("$n: $place, $day, turned $turned; made ${m != null}, $why"); if (m == null) wrong += "placed: $why" else { val copy = ShrinkEngine.saveCopy(ctx, m, true)!!.also { mine += it }; val c = Keepsake.whole(ctx, copy); val p = say(c, MediaMetadataRetriever.METADATA_KEY_LOCATION); val d = say(c, MediaMetadataRetriever.METADATA_KEY_DATE)
             fun numbers(s: String?) = Regex("[+-]\\d+\\.\\d{1,3}").findAll(s.orEmpty()).map { it.value }.toList()
             log("the copy: $p, $d"); if (numbers(p).take(2) != numbers(place).take(2)) wrong += "place: $p, not $place"; if (day != null && !day.startsWith("1904") && d != day) wrong += "day: $d, not $day"; if (say(c, MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION) != turned && say(c, MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH) == say(u, MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)) wrong += "turned"
@@ -92,6 +92,30 @@ class KeepsakeOnDeviceTest {
             ctx.contentResolver.query(copy, arrayOf("datetaken", "relative_path"), null, null, null)!!.use { it.moveToFirst(); val due = Keepsake.day(ctx, i.uri, i.taken); if (due == 0L || kotlin.math.abs(it.getLong(0) - due) > 1000) wrong += "$n: day in the list ${it.getLong(0)}, not $due"; if (it.getString(1) != i.folder) wrong += "album ${it.getString(1)}" } } }
         assertEquals(emptyList<String>(), wrong)
     }
+    /** [f] with only its first [share], or without its sound. */
+    private fun part(f: File, share: Double, sound: Boolean) { val out = File(f.path + ".part"); val x = android.media.MediaExtractor(); x.setDataSource(f.path); val m = android.media.MediaMuxer(out.path, android.media.MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4); val to = HashMap<Int, Int>(); var end = 0L
+        for (i in 0 until x.trackCount) { val g = x.getTrackFormat(i); val film = g.getString("mime")!!.startsWith("video/"); if (film) end = (g.getLong("durationUs") * share).toLong(); if (film || sound) { to[i] = m.addTrack(g); x.selectTrack(i) } }; m.start(); val b = java.nio.ByteBuffer.allocateDirect(4 shl 20)
+        while (x.sampleTrackIndex >= 0) { b.clear(); val n = x.readSampleData(b, 0); if (n < 0) break; if (x.sampleTime <= end) m.writeSampleData(to[x.sampleTrackIndex]!!, b, android.media.MediaCodec.BufferInfo().apply { set(0, n, x.sampleTime, if (x.sampleFlags and 1 != 0) 1 else 0) }); if (!x.advance()) break }
+        m.stop(); m.release(); x.release(); assertTrue(out.renameTo(f)) }
+
+    /** The copy the place is put into stops half way, or the finished one is short, or has lost its sound: none of them takes the original's place, and why is said. */
+    @Test fun aCopyCutOffHalfWayNeverReplacesTheOriginal() { val i = onPhone("whole.mp4", asset("located.mp4"), true); val was = ctx.contentResolver.openInputStream(Keepsake.whole(ctx, i.uri))!!.use { it.readBytes() }; val wrong = ArrayList<String>()
+        fun encoded() = runBlocking { com.handytools.app.tools.autoruns.HeavyVideos.encode(ctx, i.uri, 900_000, "video/avc") }!!
+        fun told(name: String, u: Uri) { val r = runBlocking { Pace.through(ctx, u) }; log("$name: ${r.all} pictures, ${r.times.size} shown, from ${r.times.firstOrNull()} to ${r.times.lastOrNull()}, ${r.us} long, ${r.why}; fault ${runBlocking { Pace.faulty(ctx, u) }}; sound ${Pace.look(ctx, u).let { "${it.sound} from ${it.soundAt}" }}") }
+        told("the original", i.uri); val first = encoded(); told("its copy", Uri.fromFile(first)); val self = runBlocking { Keepsake.matches(ctx, i.uri, first) }; log("before the place goes in: $self ${Keepsake.unlike}")
+        val moved = runBlocking { Keepsake.carry(ctx, i.uri, first, i.taken) }; log("the place goes in: $moved ${Keepsake.unlike}"); told("with its place", Uri.fromFile(first)); val whole = runBlocking { Keepsake.matches(ctx, i.uri, first) }; log("as it will be kept: $whole ${Keepsake.unlike}")
+        assertTrue("before it too: ${Keepsake.unlike}", self); assertTrue("a whole one matches: $self $moved $whole ${Keepsake.unlike}", moved && whole)
+        Keepsake.cutAt = 200; encoded().let { f -> val sum = f.readBytes(); if (runBlocking { Keepsake.carry(ctx, i.uri, f, i.taken) }) wrong += "cut off while the place goes in: taken for good"; if (!f.readBytes().contentEquals(sum)) wrong += "and it took the good one's place" }; Keepsake.cutAt = 0
+        for ((name, spoil) in listOf<Pair<String, (File) -> Unit>>("half of it" to { f -> part(f, 0.5, true) }, "nine tenths" to { f -> part(f, 0.9, true) }, "no sound" to { f -> part(f, 1.0, false) }, "cut in the file" to { f -> f.writeBytes(f.readBytes().let { it.copyOf(it.size / 2) }) })) { val f = encoded(); spoil(f); val good = runBlocking { Keepsake.matches(ctx, i.uri, f) }; log("$name: taken for good $good"); if (good) wrong += "$name: taken for good" }
+        // The whole way, as Shrink Videos, Free up space and the autorun go.
+        fun small(): Pair<ShrinkEngine.Made?, String?> { var why: String? = null; var couldnt = false; val m = runBlocking { ShrinkEngine.video(ctx, i.copy(bytes = 12_000_000), { couldnt = true }, { why = it }) { } }; return m to (why ?: if (couldnt) "couldn't" else null) }
+        val (fine, reason) = small(); log("as it is: made ${fine != null}, $reason")
+        if (fine != null) { Keepsake.cutAt = 200; small().let { (m, why) -> log("cut off while the place goes in: made ${m != null}, $why"); if (m != null || why != Keepsake.DATE) wrong += "the whole way, cut: ${m != null}, $why" }; Keepsake.cutAt = 0
+            Keepsake.spoil = { f -> part(f, 0.5, true) }; small().let { (m, why) -> log("half of it: made ${m != null}, $why"); if (m != null || why != Keepsake.BROKEN) wrong += "the whole way, half: ${m != null}, $why" }; Keepsake.spoil = null
+            // What the gallery took isn't what was made.
+            val copy = ShrinkEngine.saveCopy(ctx, fine, true); if (copy == null) wrong += "a good copy wasn't saved" else { mine += copy; if (!Keepsake.arrived(ctx, fine.file, copy)) wrong += "a good copy isn't known again"; val other = File(ctx.cacheDir, "other.mp4").also { f -> f.writeBytes(fine.file.readBytes().let { it.copyOf(it.size / 2) }) }; if (Keepsake.arrived(ctx, other, copy)) wrong += "half a copy in the gallery is taken for good" } }
+        else if (reason != "couldn't") wrong += "nothing made: $reason"
+        assertArrayEquals("the original is as it was", was, ctx.contentResolver.openInputStream(Keepsake.whole(ctx, i.uri))!!.use { it.readBytes() }); assertEquals(emptyList<String>(), wrong) }
     /** The place taken out byte for byte the way Android does it for an app without the right to it: the same pieces of the details, written over with nothing. */
     @Test fun aHiddenPlaceIsNoticed() { val b = photo(); assertEquals("whole, it can be made smaller", null, Keepsake.photoLoss(b, placed = true)); val x = ExifInterface(b.inputStream()); val gone = b.copyOf(); var n = 0
         for (t in listOf(ExifInterface.TAG_GPS_ALTITUDE, ExifInterface.TAG_GPS_ALTITUDE_REF, ExifInterface.TAG_GPS_LATITUDE, ExifInterface.TAG_GPS_LATITUDE_REF, ExifInterface.TAG_GPS_LONGITUDE, ExifInterface.TAG_GPS_LONGITUDE_REF)) x.getAttributeRange(t)?.let { (at, long) -> java.util.Arrays.fill(gone, at.toInt(), (at + long).toInt(), 0); n++ }

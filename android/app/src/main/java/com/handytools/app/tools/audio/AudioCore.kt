@@ -87,7 +87,9 @@ object AudioCore {
             val fmt = ex.getTrackFormat(t)
             val mime = fmt.getString(MediaFormat.KEY_MIME) ?: return false
             val startUs = (max(0.0, piece.startSec) * 1e6).toLong()
-            val endUs = if (piece.endSec > 0) (piece.endSec * 1e6).toLong() else Long.MAX_VALUE
+            // Behind the end of what a trimmed clip shows there may be sound that was cut off: it's never heard or read out here.
+            val hid = com.handytools.app.tools.power.Hidden.of(ctx, piece.uri)?.us ?: Long.MAX_VALUE
+            val endUs = minOf(if (piece.endSec > 0) (piece.endSec * 1e6).toLong() else Long.MAX_VALUE, hid)
             if (startUs > 0) ex.seekTo(startUs, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
             val c = MediaCodec.createDecoderByType(mime)
             codec = c

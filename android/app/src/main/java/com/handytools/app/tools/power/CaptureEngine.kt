@@ -46,6 +46,8 @@ data class CaptureResult(
     val startMs: Long? = null,
     val endMs: Long? = null,
     val venue: String = "",
+    /** A day is told by counting, but not which one is meant: nothing is guessed. */
+    val unsureDay: Boolean = false,
     // document / sign
     val words: Int = 0,
     /** A bill (something still to pay) and the day it's due. */
@@ -274,11 +276,14 @@ object CaptureClassifier {
 
     private fun flyerResult(text0: String, lines0: List<String>, dates0: List<MatchResult>): CaptureResult {
         val single0 = oneOfList(lines0); val text = single0 ?: text0; val lines = if (single0 != null) listOf(single0) else lines0; val dates = if (single0 != null) dateRe.findAll(single0).toList() else dates0
-        val event = single0?.let { l -> timeRe.replace(timeRangeRe.replace(dateRe.replace(l, " "), " "), " ").replace(Regex("""(?i)\b(?:on|at|by|due|from|before|until)\s*(?=[,;.]|\s*$|\s{2,})"""), " ").replace(Regex("""\s+"""), " ").trim(' ', ',', ';', '-', '–', '.', ':').ifBlank { l } } ?: lines.firstOrNull { l ->
+        val event = single0?.let { l0 -> val l = com.handytools.app.tools.CountedDays.find(l0)?.let { l0.replaceRange(it.range, " ") } ?: l0; timeRe.replace(timeRangeRe.replace(dateRe.replace(l, " "), " "), " ").replace(Regex("""(?i)\b(?:on|at|by|due|from|before|until)\s*(?=[,;.]|\s*$|\s{2,})"""), " ").replace(Regex("""\s+"""), " ").trim(' ', ',', ';', '-', '–', '.', ':').ifBlank { l } } ?: lines.firstOrNull { l ->
             l.length in 4..60 && l.any { it.isLetter() } && !dateRe.containsMatchIn(l) && !timeRe.containsMatchIn(l) &&
                 !venueWords.any { v -> l.lowercase().contains(v.trim()) && v.trim().length > 3 }
         } ?: lines.firstOrNull().orEmpty()
-        val dayMs = dates.firstNotNullOfOrNull { parseDate(it.value) }
+        // A day named outright first; then one told by counting from another ("14 days from Nov 28"), which is never that other day.
+        val counted = com.handytools.app.tools.CountedDays.find(text)
+        val dayMs = dates.filter { d -> counted == null || d.range.first !in counted.range && (counted.day != null || counted.maybe.isEmpty() || '\n' in text.substring(minOf(d.range.last, counted.range.last), maxOf(d.range.first, counted.range.first).coerceAtLeast(minOf(d.range.last, counted.range.last)))) }.firstNotNullOfOrNull { parseDate(it.value) }
+            ?: counted?.day?.atTime(9, 0)?.atZone(java.time.ZoneId.systemDefault())?.toInstant()?.toEpochMilli()
         val range = timeRangeRe.find(text)
         val single = timeRe.find(text)
         var startMs: Long? = null
@@ -307,7 +312,7 @@ object CaptureClassifier {
             else -> "—"
         }
         val fields = listOf("Event" to event.ifBlank { "—" }, "When" to whenText, "Where" to venue.ifBlank { "—" })
-        return CaptureResult(CaptureKind.FLYER, text, fields, event = event, startMs = startMs, endMs = endMs, venue = venue)
+        return CaptureResult(CaptureKind.FLYER, text, fields, event = event, startMs = startMs, endMs = endMs, venue = venue, unsureDay = dayMs == null && counted != null)
     }
 
     private fun at(day: Calendar, hour12: Int, minute: Int, ap: String): Long {

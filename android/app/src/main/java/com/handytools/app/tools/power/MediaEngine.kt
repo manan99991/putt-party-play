@@ -315,6 +315,7 @@ internal object MediaEngine {
 
     /** Lossless copy of the audio track into an .m4a (AAC stays AAC). Throws if the track can't be muxed. */
     fun extractAudio(ctx: Context, uri: Uri, out: File) {
+        val shown = if (VideoJob.asBefore) null else Hidden.of(ctx, uri)
         val extractor = MediaExtractor()
         extractor.setDataSource(ctx, uri, null)
         var track = -1
@@ -334,10 +335,15 @@ internal object MediaEngine {
             while (true) {
                 val n = extractor.readSampleData(buffer, 0)
                 if (n < 0) break
-                info.offset = 0; info.size = n
-                info.presentationTimeUs = extractor.sampleTime
-                info.flags = extractor.sampleFlags
-                muxer.writeSampleData(outTrack, buffer, info)
+                // What a trim hid, before the start or behind the end, isn't in the sound either.
+                val at = extractor.sampleTime
+                if (shown != null && at >= shown.us) break
+                if (shown == null || at > -30_000) {
+                    info.offset = 0; info.size = n
+                    info.presentationTimeUs = if (shown == null) at else at + 30_000
+                    info.flags = extractor.sampleFlags
+                    muxer.writeSampleData(outTrack, buffer, info)
+                }
                 if (!extractor.advance()) break
             }
         } finally {
