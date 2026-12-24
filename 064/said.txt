@@ -1,0 +1,90 @@
+Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | Most loved | All helpers | {Add effects to a video} | Add effects to a video | Funny faces, music | {Find a lost phone} | Find a lost phone | Whistle, even on silent | {Free up space} | Free up space | Duplicates, big videos | Try something new | Find your subscriptions | What you pay for each month, and how to cancel | Try it | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+
+##### table1 | turn a photo of a table into a spreadsheet
+PLAN {Back} | This will: | You asked: turn a photo of a table into a spreadsheet | 1. Read the words in the photo | 2. Text to spreadsheet | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Copy a table} | Copy a table | {Photos to 3D video} | Photos to 3D video | {Say it another way} | Say it another way
+NAME Turn a photo of a table into a spreadsheet
+image/jpeg shared: 0
+TOOK 56
+RESULT {Back} | Turn a photo of a table into a spreadsheet | Read text  ›  Text to spreadsheet | ✓  Read text | ✓  Text to spreadsheet | 288 B · CSV | {Save or share} | Save or share | Turn a photo of a table into a spreadsheet.csv | CSV table · 288 B | {↗  Open with} | {⇪  Share} | Units | Price | Total | Item Supplier | 4 | 18.50 | 74.00 | Oak plank Hartley, Moss & Co | 18.50 | 74.00 | 200 | 0.06 | 12.00 | Screws 40mm Fixit | 31.20 | Fixit 6 | 31.20 | Door hinge | 2 | 24.99 | 49.98
+FILES ./cache/Turn a photo of a table into a spreadsheet.csv
+./files/builder-chains.json
+
+csv ['./cache/Turn a photo of a table into a spreadsheet.csv']
+pulled table1.csv 288
+xlsx []
+
+##### table2 | turn a photo of a table into a spreadsheet
+PLAN {Back} | This will: | You asked: turn a photo of a table into a spreadsheet | 1. Read the words in the photo | 2. Text to spreadsheet | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Copy a table} | Copy a table | {Photos to 3D video} | Photos to 3D video | {Say it another way} | Say it another way
+NAME Turn a photo of a table into a spreadsheet
+image/png shared: 0
+TOOK 10
+RESULT {Back} | Turn a photo of a table into a spreadsheet | Read text  ›  Text to spreadsheet | ✓  Read text | ✓  Text to spreadsheet | 271 B · CSV | {Save or share} | Save or share | Turn a photo of a table into a spreadsheet.csv | CSV table · 271 B | {↗  Open with} | {⇪  Share} | Order | Customer | City | Qty | Amount | 1041 | Maria Gonzalez-Hernandez | Aurora | 3 | $1,204.50 | 1042 | Lee & Sons | Joliet | 12 | $88.00 | 1043 | A. Okonkwo | Naperville | 1 | $15.99 | 1044 | Wrzesniewski Plumbing | Chicago | 40 | $3,310.00 | 1045 | Bright Kids Daycare | Lisle | 7 | $245.75 | 1046 | J. Smith | Aurora | 2 | $60.00 | 6 rows
+FILES ./cache/Turn a photo of a table into a spreadsheet.csv
+./files/builder-chains.json
+
+csv ['./cache/Turn a photo of a table into a spreadsheet.csv']
+pulled table2.csv 271
+xlsx []
+
+##### card | turn a business card into a contact
+PLAN {Back} | Is this what you meant? | You asked: turn a business card into a contact | {No, something else} | No, something else | This will: | 1. Read the words in the photo | 2. Make a contact | That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save. | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Ope
+NAME Turn a business card into a contact
+image/jpeg shared: 0
+TOOK 9
+RESULT {Back} | Turn a business card into a contact | Read text  ›  Make a contact | ✓  Read text | ✓  Make a contact | {Save or share} | Save or share | Dr. Lena Okafor-Smith, DDS | Title | Dentist, Partner | Company | Smile, Bright & Partners | Phone | +44 20 7946 0123 | Email | lena@smilebright.example | {Add to contacts} | Add to contacts | {Choose photos} | Choose photos | {Scan a document} | Scan a document | {Choose a PDF} | Choose a PDF | Pick one, or up to 20 at once. Each one gets the same steps.
+FILES ./cache/Turn a business card into a contact.vcf
+./files/builder-chains.json
+
+vcf ['./cache/Turn a business card into a contact.vcf']
+pulled card.vcf 336
+
+##### event | turn a poster into a calendar event
+PLAN {Back} | This will: | You asked: turn a poster into a calendar event | 1. Read the words in the photo | 2. Make a calendar event | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Photo to checklist} | Photo to checklist | {Make a meme} | Make a meme | {Say it another way} | Say it another way
+NAME Turn a poster into a calendar event
+image/jpeg shared: 0
+TOOK 10
+RESULT {Back} | Turn a poster into a calendar event | Read text  ›  Make a calendar event | ✓  Read text | ✓  Make a calendar event | 261 B · ICS | {Save or share} | Save or share | Turn a poster into a calendar event.ics | ICS text · 261 B | {↗  Open with} | {⇪  Share} | BEGIN:VCALENDAR / VERSION:2.0 / PRODID:-//Tenzy//EN / BEGIN:VEVENT / UID:1800124200000@tenzy / DTSTAMP:20261224T083049Z / DTSTART:20270116T183000Z / DTEND:20270116T210000Z / SUMMARY:Soup\, Songs & Stories / LOCATION:Mill Lane Hall\, 14 Mill Lane\, Leeds / END:VEVENT / END:VCALENDAR /  | {Choose photos}
+FILES ./cache/Turn a poster into a calendar event.ics
+./files/builder-chains.json
+
+ics ['./cache/Turn a poster into a calendar event.ics']
+pulled event.ics 261
+
+##### lock | lock my pdf with a password
+PLAN {Back} | This will: | You asked: lock my pdf with a password | 1. Lock it: the PDF asks for a password | Password | Kept on this phone with the tool. It is left out when you copy the tool to share. | Do something else instead | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Lock a PDF} | Lock a PDF | {Hide private photos} |
+NAME Lock with a password
+application/pdf shared: 0
+TOOK 9
+RESULT {Back} | Lock with a password | Lock with a password | 39 KB · PDF | {Save or share} | Save or share | Lock with a password.pdf | PDF document · 39 KB | {↗  Open with} | {⇪  Share} | Lock with a password.pdf | This PDF is locked. Type its password to read it. The file itself stays locked. | Its password | {Open it} | Open it | {Choose PDFs} | Choose PDFs | Pick one, or several at once. Each one gets the same steps. | {Done} | Done
+FILES ./cache/Lock with a password.pdf
+./cache/in_8582952295794021992.pdf
+./files/builder-chains.json
+
+pdf ['./cache/Lock with a password.pdf', './cache/in_8582952295794021992.pdf']
+pulled lock.pdf 38822
+
+##### scan | read the text out of a scanned pdf
+PLAN {Back} | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | read the text out of a scanned pdf | {Build it for me} | Build it for me | Paste | Show it once | Give Tenzy one thing before and after. It works out the steps, so the next one takes a tap. | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | No steps do this: “read the text out of a scanned
+
+##### pages | put all my photos into one pdf and lock it with a password
+PLAN {Back} | This will: | You asked: put all my photos into one pdf and lock it with a password | 1. Join them into one PDF, in this order | 2. Lock it: the PDF asks for a password | Password | Kept on this phone with the tool. It is left out when you copy the tool to share. | Do something else instead | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant
+NAME Make a PDF + Lock with a password
+image/jpeg shared: 0
+TOOK 9
+RESULT {Back} | Make a PDF + Lock with a password | Make a PDF  ›  Lock with a password | 609 KB · PDF | {Save or share} | Save or share | Photos 24 Dec 2026.pdf | PDF document · 609 KB | {↗  Open with} | {⇪  Share} | Photos 24 Dec 2026.pdf | This PDF is locked. Type its password to read it. The file itself stays locked. | Its password | {Open it} | Open it | {File 1} | {File 2} | {File 3} | {Done} | Done
+FILES ./cache/batch-1798101234756/Tenzy-1.jpg
+./cache/batch-1798101234756/Tenzy-2.jpg
+./cache/batch-1798101234756/Tenzy-3.jpg
+./cache/Photos 24 Dec 2026.pdf
+./cache/in_8466098445756594647.pdf
+./files/builder-chains.json
+
+pdf ['./cache/Photos 24 Dec 2026.pdf', './cache/in_8466098445756594647.pdf']
+pulled pages.pdf 608598
+
+##### ocr | make my scanned pdf searchable
+PLAN Tenzy has a tool for this | Scan a document | Paper into a clean PDF, or join and split PDFs | {Open it} | Open it | Not what you meant? Open one of these: | {Make a PDF searchable} | Make a PDF searchable | {PDF to photos or text} | PDF to photos or text | {Not now} | Not now
+CRASH LOG: none
+None
+
+[581 s]
