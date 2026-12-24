@@ -158,7 +158,7 @@ Examples per job are in `Wish.said` and `NearTools.said`; add an example, never 
 
 ### The rules and the sentence reader (agreed 24 Dec)
 `Wish.read` is the only door for every box, on both phones. `Wish.reader` (a `SentenceReader`) gives its opinion there; it never decides by itself. One function,
-`Wish.settle(rules, heard, offered)`, weighs the two:
+`Wish.settle(rules, heard, offered, asked)`, weighs the two:
 - both say the same: do it
 - they differ: the reader's plan only when `planChance` is high, its steps fit together, it's among what this thing can go to (`offered`) and it doesn't clash with a "don't"; otherwise one question with both as choices
 - a language in which the reader is worse than the rules: the rules alone
@@ -171,7 +171,7 @@ scanned-pdf, locked-pdf, same-kind, same-paper, mixed, handwriting. A name it do
 
 OUT: `want` (do, open, build, find, ask, unclear); `start` (what the steps begin from); for every step and tool a score, "wanted" or "must not happen", and an order; "none" for what
 Tenzy can't do; values as places in the sentence: size, seconds, time, language, pages, count, speed, words, dimensions, format, password, number, platform, person.
-`plans`: up to three, best first, each a list of step names in order (the builder's ids, "tool-…" for whole tools, send-mail, send-message, send-whatsapp); `planChance`: how sure it is of the first plan as a whole.
+`plans`: up to three, best first, each a list of step names in order (the builder's ids, "tool-…" for whole tools, send-mail, send-message, send-whatsapp); `planChance`: how sure it is of the first plan as a whole; `chains`: the same plans as real chains with their values.
 `scores`: every tool, sorted, for the search box.
 
 ## 5. Measuring

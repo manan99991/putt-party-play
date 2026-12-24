@@ -1,0 +1,2 @@
+HandyToolsTests/WhatIsItPageTests/testWhatAMessageHasInIt
+HandyToolsTests/WhatIsItPageTests/testPagePictures

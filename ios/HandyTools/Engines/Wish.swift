@@ -37,12 +37,15 @@ extension Wish {
         var plans: [[String]] = []
         /// How sure it is of the first plan as a whole. wantChance only says how sure it is of the kind of wish: nothing is ever started on that alone.
         var planChance = 0.0
+        /// The same plans as real chains, values filled in, in the same order; nil where a step isn't on this phone.
+        var chains: [Chain?] = []
         /// Every tool, sorted, for the search box.
         var scores: [(id: String, chance: Double)] = []
     }
     /// The one place where the rules and the trained reader are weighed. The reader never decides by itself. Until its own part is in (tenzy-own-reader),
     /// what the rules say stands.
-    static func settle(_ rules: Wish, _ heard: Heard, offered: [String]) -> Wish { rules }
+    /// `asked`: the words are a question about the thing.
+    static func settle(_ rules: Wish, _ heard: Heard, offered: [String], asked: Bool) -> Wish { rules }
     /// The trained reader, once it's in the app.
     nonisolated(unsafe) static var reader: (any SentenceReader)?
 
@@ -64,7 +67,7 @@ extension Wish {
         let words = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !words.isEmpty else { return Wish() }
         let rules = byRules(words, kind: kind, offered: offered)
-        return reader?.read(words, held: held(a, count: count)).map { settle(rules, $0, offered: offered) } ?? rules
+        return reader?.read(words, held: held(a, count: count)).map { settle(rules, $0, offered: offered, asked: question(words)) } ?? rules
     }
     private static func byRules(_ words: String, kind: ChainKind, offered: [String]) -> Wish {
         let said = PlannerWords.tidy(PlanReader.english(words)).lowercased()
@@ -105,7 +108,7 @@ extension Wish {
     static func read(_ raw: String, tools: [String]) -> Wish {
         let words = raw.trimmingCharacters(in: .whitespacesAndNewlines); guard !words.isEmpty else { return Wish() }
         let rules = byRules(words, tools: tools)
-        return reader?.read(words, held: Held()).map { settle(rules, $0, offered: []) } ?? rules
+        return reader?.read(words, held: Held()).map { settle(rules, $0, offered: [], asked: question(words)) } ?? rules
     }
     private static func byRules(_ words: String, tools: [String]) -> Wish {
         let s = PlannerWords.tidy(PlanReader.english(words)).lowercased()
@@ -196,6 +199,7 @@ extension Wish {
     private static func length(_ s: String) -> Bool { Rx.of(#"\b\d+ ?(?:s|secs?|seconds?|mins?|minutes?)\b|\b\d+:\d\d\b"#).hit(s) }
     /// Jobs that answer a question about the thing. Any other job is offered, never started, when what was said is a question: "is this ok to sign" must not open the signing page.
     static let answers: Set<String> = ["tool-shield", "tool-terms", "tool-identify", "tool-parksign", "tool-billsplit", "tool-menu", "tool-pricecheck", "tool-fixit", "tool-thinking", "tool-qrwifi", "chain-photo-words", "chain-photo-listen", "chain-pdf-summary", "tool-translate"]
+    static func question(_ words: String) -> Bool { asks(PlannerWords.tidy(PlanReader.english(words)).lowercased()) || words.contains("？") }
     private static func asks(_ s: String) -> Bool { s.contains("?") || Rx.of(#"^\W*(?:is|are|am|do|does|did|should|what|who|why|when|where|which|how|will|would)\b"#).hit(s) }
     /// The words that carry it. When every word is a small one ("what is this", "is it real"), they're all kept.
     static func words(_ s: String) -> [String] {
