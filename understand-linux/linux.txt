@@ -187,7 +187,7 @@ SCORE|newmade|look1|receipt|false|0.648|receipt|chain-receipt-run,tool-billsplit
 SCORE|newmade|look2|receipt|false|0.395|receipt,menu|chain-receipt-run,tool-menu,tool-billsplit,chain-photo-words,tool-identify,tool-warranty
 SCORE|newmade|look3|invoice|true|0.765||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate
 SCORE|newmade|look4|expense-sheet|true|0.838||tool-datagrab,tool-scan,chain-photo-words,tool-translate
-SCORE|newmade|look5|receipt|true|0.731||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
+SCORE|newmade|look5|receipt|true|0.731||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate
 SCORE|newmade|look6|bill|true|0.799||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield
 SCORE|newmade|look7|poster|false|0.278|poster,invoice|chain-poster-to-event,tool-sorted,tool-menu,chain-photo-words,tool-translate,chain-receipt-run
 SCORE|newmade|mail1|email|true|0.844||tool-textstudio,chain-photo-words,tool-shield,chain-poster-to-event,tool-translate
@@ -220,13 +220,13 @@ SCORE|newmade|price4|product|false|0.34|product,price-tag|tool-identify,tool-pri
 SCORE|newmade|qr1|qr|true|0.909||tool-qrwifi,tool-shield,tool-identify,chain-photo-words
 SCORE|newmade|qr2|qr|true|0.908||tool-qrwifi,tool-shield,tool-identify,chain-photo-words
 SCORE|newmade|qr3|object|false|0.564||tool-identify,tool-qrwifi,chain-photo-listen,tool-studio,tool-pricecheck,tool-shield
-SCORE|newmade|rec1|receipt|true|0.863||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
+SCORE|newmade|rec1|receipt|true|0.863||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate
 SCORE|newmade|rec2|receipt|false|0.399|receipt,menu|chain-receipt-run,tool-menu,tool-identify,chain-photo-words,tool-warranty,tool-translate
-SCORE|newmade|rec3|receipt|true|0.848||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newmade|rec4|receipt|true|0.875||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
+SCORE|newmade|rec3|receipt|true|0.848||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate
+SCORE|newmade|rec4|receipt|true|0.875||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate
 SCORE|newmade|rec5|product|false|0.186|product|tool-identify,chain-photo-words,tool-menu,tool-pricecheck,tool-translate,tool-studio
-SCORE|newmade|rec6|receipt|true|0.791||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newmade|rec7|receipt|true|0.981||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
+SCORE|newmade|rec6|receipt|true|0.791||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate
+SCORE|newmade|rec7|receipt|true|0.981||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate
 SCORE|newmade|recipe1|recipe|true|0.754||tool-planner,chain-photo-words,tool-translate,chain-photo-listen,tool-scan
 SCORE|newmade|recipe2|writing|false|0.214||chain-photo-words,tool-identify,tool-menu,tool-translate,tool-studio,tool-pricecheck
 SCORE|newmade|scam1|scam-like|true|0.863||tool-shield,chain-photo-words,tool-scrub,tool-translate

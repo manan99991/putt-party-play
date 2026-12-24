@@ -147,8 +147,8 @@ SCORE|withfile|f45|do|tool-textstudio|true||||pageText|just the article please
 SCORE|withfile|f46|do|chain-text-to-qr|true||||makeQr|so people can scan it
 SCORE|withfile|f47|do|tool-medreminder|false||||@collage|one next to the other
 SCORE|withfile|f48|do|tool-animate,tool-celebrate|true||||@animate|film with a song
-SCORE|withfile|f49|do|tool-billsplit,tool-scan|false||||@billsplit|split it for 3
-SCORE|withfile|f50|do|tool-menu|true||||@menu|read this menu
+SCORE|withfile|f49|do|tool-scan,tool-billsplit|false||||@billsplit|split it for 3
+SCORE|withfile|f50|do|tool-menu,tool-translate|true||||@menu|read this menu
 SCORE|withfile|f51|do|tool-warranty,chain-receipt-to-row|true|readText+expenseRow+addToList|||@receipts|expenseRow|addToList|add this receipt to my expenses
 SCORE|withfile|f52|unclear|tool-pdfsign,tool-pdfconvert,chain-pdf-summary|false||||pdfShrink|kleiner
 SCORE|withfile|f53|unclear|chain-photo-listen,tool-scan,tool-translate|false|||was wollen die von mir|summarize|actionItems|@terms|@sorted|was wollen die von mir
