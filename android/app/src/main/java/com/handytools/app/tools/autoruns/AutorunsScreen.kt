@@ -65,6 +65,8 @@ import com.handytools.app.ui.HTextButton
 import com.handytools.app.ui.Handy
 import com.handytools.app.ui.HandyTokens
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -185,6 +187,9 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
     val ready = remember { mutableStateListOf<HeavyVideos.Smaller>() }
     val left = remember { mutableStateListOf<Pair<HeavyVideos.Item, String>>() }
     val savedUris = remember { mutableStateListOf<android.net.Uri>() }
+    /** Those whose copy is really in the gallery: only their originals may go. */
+    val safe = remember { mutableStateListOf<HeavyVideos.Smaller>() }
+    var saving by remember { mutableStateOf(false) }
     var done by remember { mutableStateOf<String?>(null) }
     var job by remember { mutableStateOf<Job?>(null) }
     val delete = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
@@ -243,16 +248,21 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
         left.forEach { (item, why) ->
             Text("${item.name}: ${I18n.t(why)}", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        if (ready.isNotEmpty() && savedUris.isEmpty()) {
+        if (ready.isNotEmpty() && (saving || savedUris.isEmpty())) {
             HPrimaryButton("${I18n.t("Save")} ${ready.size} ${I18n.t(if (ready.size == 1) "smaller copy" else "smaller copies")}", Modifier.fillMaxWidth().testTag("smartvideos-save")) {
-                ready.forEach { s -> HeavyVideos.save(ctx, s)?.let { savedUris += it } }
-                done = "${savedUris.size} ${I18n.t(if (savedUris.size == 1) "smaller copy saved to your videos, with its original date." else "smaller copies saved to your videos, with their original dates.")}"
+                if (saving) return@HPrimaryButton
+                saving = true
+                scope.launch {
+                    for (s in ready.toList()) withContext(Dispatchers.IO) { HeavyVideos.save(ctx, s) }?.let { safe += s; savedUris += it }
+                    saving = false
+                    done = "${savedUris.size} ${I18n.t(if (savedUris.size == 1) "smaller copy saved to your videos, with its original date." else "smaller copies saved to your videos, with their original dates.")}"
+                }
             }
         }
-        if (savedUris.isNotEmpty() && Build.VERSION.SDK_INT >= 30) {
-            HSecondaryButton("${I18n.t("Delete the")} ${ready.size} ${I18n.t(if (ready.size == 1) "original" else "originals")} · ${I18n.t("frees")} ${HeavyVideos.human(ready.sumOf { it.saving })}",
+        if (safe.isNotEmpty() && !saving && Build.VERSION.SDK_INT >= 30) {
+            HSecondaryButton("${I18n.t("Delete the")} ${safe.size} ${I18n.t(if (safe.size == 1) "original" else "originals")} · ${I18n.t("frees")} ${HeavyVideos.human(safe.sumOf { it.saving })}",
                 Modifier.fillMaxWidth().testTag("smartvideos-delete")) {
-                runCatching { MediaStore.createTrashRequest(ctx.contentResolver, ready.map { it.item.uri }, true) }.getOrNull()?.let { pi ->
+                runCatching { MediaStore.createTrashRequest(ctx.contentResolver, safe.map { it.item.uri }, true) }.getOrNull()?.let { pi ->
                     delete.launch(IntentSenderRequest.Builder(pi.intentSender).build())
                 }
             }

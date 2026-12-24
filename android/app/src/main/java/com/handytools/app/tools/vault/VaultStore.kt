@@ -115,6 +115,11 @@ object VaultStore {
 
     fun data(ctx: Context, item: Item): ByteArray? = blob(ctx, item.id).takeIf { it.exists() }?.let { open(ctx, it.readBytes()) }
 
+    /** Whether [item] opens again as exactly [plain]: only then may the one in the gallery go. */
+    fun holds(ctx: Context, item: Item, plain: ByteArray): Boolean = runCatching { data(ctx, item)?.contentEquals(plain) == true }.getOrDefault(false)
+    /** One that didn't get in whole. */
+    fun drop(ctx: Context, item: Item) { meta(ctx, item.id).delete(); blob(ctx, item.id).delete() }
+
     /** A readable copy for the phone's viewer; removed when the Vault locks. */
     fun tempFile(ctx: Context, item: Item): File? {
         val d = data(ctx, item) ?: return null

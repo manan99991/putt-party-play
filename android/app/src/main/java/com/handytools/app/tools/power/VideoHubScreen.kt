@@ -65,7 +65,7 @@ private enum class VMode(val title: String) {
     SHRINK("Shrink"), TRIM("Trim"), CONVERT("To MP4"), MUTE("Mute"), AUDIO("Audio only"), GIF("GIF"), SOCIAL("For social"), SPEED("Speed")
 }
 
-private data class VResult(val file: File, val mime: String, val kind: MediaEngine.Kind, val gif: Bitmap? = null, val note: String? = null)
+private data class VResult(val file: File, val mime: String, val kind: MediaEngine.Kind, val gif: Bitmap? = null, val note: String? = null, /** A whole copy of the original, which has to match it before the original goes. */ val whole: Boolean = false)
 
 private val SIZE_PRESETS = listOf(100 to "100 MB", 25 to "25 MB", 16 to "16 MB", 10 to "10 MB", 8 to "8 MB", 5 to "5 MB", 2 to "2 MB")
 private val SOCIAL_FORMATS = listOf(
@@ -154,12 +154,12 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             val r: VResult? = withContext(Dispatchers.IO) {
                 when (m) {
                     VMode.SHRINK -> VideoMake.shrink(ctx, v, under, tell)?.let {
-                        VResult(it.file, "video/mp4", MediaEngine.Kind.VIDEO, note = if (it.same) Smaller.ALREADY else if (it.file.length() <= under) null else "Smallest we could make it on this phone.")
+                        VResult(it.file, "video/mp4", MediaEngine.Kind.VIDEO, note = if (it.same) Smaller.ALREADY else if (it.file.length() <= under) null else "Smallest we could make it on this phone.", whole = true)
                     }
                     VMode.TRIM -> VideoMake.trim(ctx, v, (trimStart * 1000).toLong(), (trimEnd * 1000).toLong(), tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
-                    VMode.CONVERT -> VideoMake.mp4(ctx, v, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
+                    VMode.CONVERT -> VideoMake.mp4(ctx, v, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO, whole = true) }
                     VMode.MUTE -> VideoMake.mute(ctx, v, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
-                    VMode.SPEED -> VideoMake.speed(ctx, v, rate, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
+                    VMode.SPEED -> VideoMake.speed(ctx, v, rate, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO, note = Pace.silent(ctx, v, rate)) }
                     VMode.AUDIO -> VideoSteps.audio(ctx, v)?.let {
                         val out = File(ctx.cacheDir, "Tenzy-audio-${System.currentTimeMillis()}.m4a"); out.writeBytes(it)
                         VResult(out, "audio/mp4", MediaEngine.Kind.AUDIO, note = com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(v)), sound = true))
@@ -177,9 +177,9 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     }
 
     /** Keeps the result in the phone's gallery; true when it's there. */
-    suspend fun save(r: VResult): Boolean = withContext(Dispatchers.IO) {
+    suspend fun save(r: VResult, /** Read back: the original goes after this. */ sure: Boolean = false): Boolean = withContext(Dispatchers.IO) {
         val name = "Tenzy-${mode.name.lowercase()}-${System.currentTimeMillis()}." + if (r.kind == MediaEngine.Kind.AUDIO) "m4a" else if (r.kind == MediaEngine.Kind.IMAGE) "gif" else "mp4"
-        MediaEngine.saveToGallery(ctx, name, r.mime, r.kind, file = r.file) != null
+        MediaEngine.saveToGallery(ctx, name, r.mime, r.kind, file = r.file).let { u -> u != null && (!sure || com.handytools.app.tools.shrink.Keepsake.arrived(ctx, r.file, u)) }
     }
     // Save, then bin the original: only after the new one is safely kept, and Android asks before it moves anything.
     val bin = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
@@ -192,7 +192,9 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             val lib = withContext(Dispatchers.IO) { OriginalVideo.find(ctx, v) }
             // The original only goes when nothing goes with it.
             val lost = lib?.let { u -> withContext(Dispatchers.IO) { com.handytools.app.tools.shrink.Keepsake.run { videoLoss(ctx, u) ?: if (hiddenPlace(ctx, u)) PLACE else if (r.kind == MediaEngine.Kind.VIDEO && !carry(ctx, u, r.file, 0L)) DATE else null } } }
-            if (!save(r)) { kept = "Couldn't save it. Use Share instead."; return@launch }
+            // Looked at as it will be kept, with the place already in it.
+            if (lib != null && r.kind == MediaEngine.Kind.VIDEO && !(if (r.whole) com.handytools.app.tools.shrink.Keepsake.matches(ctx, lib, r.file) else Pace.faulty(ctx, Uri.fromFile(r.file)) == null)) { kept = com.handytools.app.I18n.t(com.handytools.app.tools.shrink.Keepsake.BROKEN); return@launch }
+            if (!save(r, sure = true)) { kept = "Couldn't save it. Use Share instead."; return@launch }
             if (lost != null) { kept = com.handytools.app.I18n.t("Saved. The original stays too.") + " " + com.handytools.app.I18n.t(lost); return@launch }
             val ask = lib?.let { OriginalVideo.binRequest(ctx, it) }
             if (ask == null) kept = com.handytools.app.I18n.t("Saved. The original couldn't be found here, so delete it in your gallery.")

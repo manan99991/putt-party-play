@@ -89,15 +89,14 @@ object Pace {
         story = ""; if (!Speeds.ok(rate)) return null
         val v = withContext(Dispatchers.IO) { look(ctx, uri) }; if (v.width == 0) { note("it can't be read"); return null }
         val src = through(ctx, uri); src.why?.let { return damaged(ctx, uri, it) }
-        val loud = v.sound && rate <= Speeds.SOUND
-        if (loud) withContext(Dispatchers.IO) { com.handytools.app.tools.Hollow.missing(ctx, uri, sound = true) }.firstOrNull()?.let { (a, b) -> return damaged(ctx, uri, "nothing in its sound from $a to $b ms") }
+        val loud = v.sound && rate <= Speeds.SOUND; var soundFrom = v.soundAt
         val copies = v.plain && v.fps * rate <= Speeds.SHOWN; val part = if (copies) 0.85f else 0.25f
         var sound: File? = null
         try {
-            if (loud) sound = try { sound(ctx, uri, rate) { progress(it * part) } } catch (e: AudioCore.Failure) { currentCoroutineContext().ensureActive()
+            if (loud) sound = try { sound(ctx, uri, rate) { progress(it * part) }?.let { (f, at) -> soundFrom = maxOf(at, soundFrom); f } } catch (e: AudioCore.Failure) { currentCoroutineContext().ensureActive()
                 // An empty sound track is no sound. One that can't be read isn't left out in silence: nothing is made, and that's said.
                 if (e.message == AudioCore.NO_AUDIO) null else return null.also { note("sound: ${e.message}") } }
-            val end = (v.seconds * 1e6 / rate).toLong(); val soundAt = (v.soundAt / rate).toLong()
+            val end = (v.seconds * 1e6 / rate).toLong(); val soundAt = (soundFrom / rate).toLong()
             /** The compressed pictures as they are, at new times. [Wrong.damage]: some of them don't open. */
             suspend fun copied(told: (Float) -> Unit): Pair<File?, Wrong?> {
                 val f = join(ctx, uri, rate, sound, soundAt, end, v, told) ?: return null to Wrong("they couldn't be copied", false)
@@ -133,6 +132,9 @@ object Pace {
     /** [f] is thrown away when it isn't good, or when the job is stopped meanwhile. */
     private suspend fun checked(f: File, look: suspend () -> Wrong?): Wrong? { var good = false; try { return look().also { good = it == null } } finally { if (!good) f.delete() } }
 
+    /** What to say with a finished video when a stretch of the original's sound held nothing. */
+    fun silent(ctx: Context, uri: Uri, rate: Double): String? = if (rate > Speeds.SOUND) null else com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(uri)), sound = true)
+
     // ------------------------------------------------------------------ is it whole
 
     /** A film's pictures read from the first to the last, as they are compressed. [times]: when they're shown, without what a trim hid. [why]: what's wrong with it. */
@@ -165,12 +167,17 @@ object Pace {
     private suspend fun wrong(ctx: Context, f: File, want: Int, give: Int, end: Long, gap: Double): Wrong? {
         val uri = Uri.fromFile(f); val r = through(ctx, uri); r.why?.let { return Wrong(it, false) }
         if (abs(r.all - want) > give || r.times.isEmpty()) return Wrong("it has ${r.all} pictures, not $want", false)
-        if (abs(r.us - end) > maxOf(300_000.0, gap * 1_500_000)) return Wrong("it's ${r.us / 1000} ms long, not ${end / 1000}", false)
-        var shut = 0; var unknown = 0; val at = (0..4).map { r.times[(r.times.size - 1) * it / 4] }.distinct()
+        if (abs(r.us - end) > maxOf(300_000.0, gap * 1_500_000) + r.times[0]) return Wrong("it's ${r.us / 1000} ms long, not ${end / 1000}", false)
+        return moments(ctx, uri, r.times)
+    }
+    private suspend fun moments(ctx: Context, uri: Uri, times: List<Long>): Wrong? {
+        var shut = 0; var unknown = 0; val at = (0..4).map { times[(times.size - 1) * it / 4] }.distinct()
         for (t in at) { currentCoroutineContext().ensureActive(); when (withContext(Dispatchers.IO) { opens(ctx, uri, t) ?: opens(ctx, uri, t) }) { true -> {}; false -> shut++; null -> unknown++ } }
         // None at all says something about this phone, not about the film: it can't tell, so it isn't shown as good either.
         return if (shut > 0 && shut < at.size) Wrong("$shut of ${at.size} moments don't open", true) else if (shut + unknown > 0) Wrong("this phone couldn't open ${shut + unknown} of ${at.size} moments of it", false) else null
     }
+    /** Read from its first picture to its last, and opened at five moments. What's wrong, or null. */
+    internal suspend fun faulty(ctx: Context, uri: Uri, r: Read? = null): String? { val all = r ?: through(ctx, uri); return all.why ?: if (all.times.isEmpty()) "it has no pictures" else moments(ctx, uri, all.times)?.why }
     /** The pictures up to [at] from the whole one before it, decoded and thrown away. True when they come out, false when they don't, null when this phone has nothing to open them with. */
     private fun opens(ctx: Context, uri: Uri, at: Long): Boolean? {
         val x = MediaExtractor(); var c: MediaCodec? = null; var room: android.media.ImageReader? = null
@@ -198,10 +205,40 @@ object Pace {
         } catch (e: Exception) { android.util.Log.w("Pace", "at ${at / 1000} ms: $e"); return false } finally { runCatching { c?.release() }; runCatching { room?.close() }; x.release() }
     }
 
-    private suspend fun sound(ctx: Context, uri: Uri, rate: Double, progress: (Float) -> Unit): File = withContext(Dispatchers.IO) {
-        val here = this; val out = File(folder(ctx), "sound-${System.nanoTime()}.m4a"); var ok = false
-        try { val whole = com.handytools.app.tools.Trouble.watch(ctx, listOf(uri)) { step -> AudioCore.render(ctx, listOf(AudioCore.Piece(uri)), out, AudioMath.Format.M4A, bitRate = 192_000, shaper = SpeedShaper(rate.toFloat()), cancelled = { !here.isActive }) { step(); progress(it) } }; ok = whole != null && out.length() > 0        // given up half way isn't sound
-            if (!ok) throw AudioCore.Failure(AudioCore.CANT_READ); out } finally { if (!ok) out.delete() }
+    /** The sound at its new speed and when its first bit is heard in the original; null when there is none. A stretch where there's no sound stays as long as it should, silent, so what comes after it stays beside its picture. */
+    private suspend fun sound(ctx: Context, uri: Uri, rate: Double, progress: (Float) -> Unit): Pair<File, Long>? = withContext(Dispatchers.IO) {
+        val here = this; val out = File(folder(ctx), "sound-${System.nanoTime()}.m4a"); var ok = false; var clean: File? = null; var from = 0L
+        try {
+            // Pieces that hold nothing stop some phones' readers: they're left out first, and their time stays.
+            if (com.handytools.app.tools.Hollow.missing(ctx, uri, sound = true).isNotEmpty()) { note("part of its sound holds nothing: that stretch is silent"); solid(ctx, uri)?.let { (f, at) -> clean = f; from = at } }
+            val use = clean?.let { Uri.fromFile(it) } ?: uri
+            val whole = com.handytools.app.tools.Trouble.watch(ctx, listOf(uri)) { step -> AudioCore.render(ctx, listOf(AudioCore.Piece(use)), out, AudioMath.Format.M4A, bitRate = 192_000, shaper = Gaps(SpeedShaper(rate.toFloat())), cancelled = { !here.isActive }) { step(); progress(it) } }; ok = whole != null && out.length() > 0        // given up half way isn't sound
+            if (!ok) throw AudioCore.Failure(AudioCore.CANT_READ); out to from } finally { if (!ok) out.delete(); clean?.delete() }
+    }
+    /** Where the original has no sound for a while, silence of that length goes in. */
+    private class Gaps(private val then: AudioCore.Shaper) : AudioCore.Shaper {
+        private var next = -1.0
+        override fun shape(x: FloatArray, n: Int, ch: Int, rate: Int, piece: Int, atSec: Double): FloatArray {
+            val out = ArrayList<FloatArray>()
+            if (next >= 0 && atSec - next > 0.04) { var left = ((atSec - next) * rate).toInt(); while (left > 0) { val k = minOf(left, rate); out += then.shape(FloatArray(k * ch), k * ch, ch, rate, piece, next); left -= k } }
+            next = atSec + n.toDouble() / ch / rate; out += then.shape(x, n, ch, rate, piece, atSec)
+            if (out.size == 1) return out[0]
+            val all = FloatArray(out.sumOf { it.size }); var o = 0; for (p in out) { p.copyInto(all, o); o += p.size }; return all
+        }
+        override fun flush(ch: Int, rate: Int) = then.flush(ch, rate)
+    }
+    /** The sound without the pieces that hold nothing, each of the others at its own time, and when the first is heard. Null when it can't be copied. */
+    private fun solid(ctx: Context, uri: Uri): Pair<File, Long>? {
+        val out = File(folder(ctx), "solid-${System.nanoTime()}.m4a"); val x = MediaExtractor(); var m: MediaMuxer? = null; var first = -1L; var ok = false
+        try {
+            x.setDataSource(ctx, uri, null); val f = (0 until x.trackCount).first { x.getTrackFormat(it).getString(MediaFormat.KEY_MIME).orEmpty().startsWith("audio/") }.let { x.selectTrack(it); x.getTrackFormat(it) }
+            m = MediaMuxer(out.path, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4); val t = m.addTrack(f); m.start(); val room = ByteBuffer.allocateDirect(1 shl 20); val info = MediaCodec.BufferInfo()
+            while (x.sampleTrackIndex >= 0) { room.clear(); val n = x.readSampleData(room, 0); val at = x.sampleTime.coerceAtLeast(0)
+                if (n > 0 && (0 until minOf(n, 4_096)).any { room.get(it) != 0.toByte() }) { if (first < 0) first = at; info.set(0, n, at, MediaCodec.BUFFER_FLAG_KEY_FRAME); m.writeSampleData(t, room, info) }
+                if (n < 0 || !x.advance()) break }
+            m.stop(); ok = first >= 0
+        } catch (e: Exception) { android.util.Log.w("Pace", "its sound couldn't be copied: $e") } finally { runCatching { m?.release() }; x.release(); if (!ok) out.delete() }
+        return if (ok) out to first else null
     }
 
     /** The pictures of [uri] exactly as they are compressed, each shown [rate] times as soon, with [sound] beside them. [check]: read back before it counts. */

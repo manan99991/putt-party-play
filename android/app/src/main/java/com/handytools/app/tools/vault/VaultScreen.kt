@@ -196,9 +196,12 @@ fun VaultScreen() {
                 if (data == null) failed++ else {
                     val ext = android.webkit.MimeTypeMap.getSingleton().getExtensionFromMimeType(type) ?: if (video) "mp4" else "jpg"
                     val now = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date())
-                    val item = withContext(Dispatchers.IO) { VaultStore.add(ctx, if (video) VaultStore.Kind.VIDEO else VaultStore.Kind.PHOTO, I18n.t(if (video) "Video" else "Photo") + " · " + now, data = data, ext = ext) }
-                    if (!video && uris.size <= 5) readExpiry(item, data)
-                    done += u
+                    // Opened again before it counts: the one in the gallery may go after this.
+                    val item = withContext(Dispatchers.IO) { runCatching { VaultStore.add(ctx, if (video) VaultStore.Kind.VIDEO else VaultStore.Kind.PHOTO, I18n.t(if (video) "Video" else "Photo") + " · " + now, data = data, ext = ext) }.getOrNull()?.let { if (VaultStore.holds(ctx, it, data)) it else { VaultStore.drop(ctx, it); null } } }
+                    if (item == null) failed++ else {
+                        if (!video && uris.size <= 5) readExpiry(item, data)
+                        done += u
+                    }
                 }
                 importing = (i + 1) to uris.size
             }

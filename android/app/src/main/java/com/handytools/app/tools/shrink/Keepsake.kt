@@ -13,9 +13,13 @@ import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
 import androidx.exifinterface.media.ExifInterface
+import com.handytools.app.tools.power.Pace
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
+import kotlin.math.abs
 
 /**
  * What an original holds besides its picture (24 Dec: a smaller copy never takes its place if something would be lost without a word). Used by Shrink Photos,
@@ -33,6 +37,8 @@ object Keepsake {
     const val HDR_VIDEO = "It's an HDR video, and this phone can't make a smaller one that is."
     const val TRACKS = "It has more than one sound track. A smaller copy would keep only the first."
     const val DATE = "Its date or place couldn't be carried over to a smaller copy."
+
+    const val BROKEN = "The copy didn't come out whole, so your original stays."
 
     /** The original with nothing hidden: Android takes the place out of what other apps read unless they ask for it. */
     fun whole(ctx: Context, u: Uri): Uri = if (Build.VERSION.SDK_INT >= 29 && u.authority == MediaStore.AUTHORITY && allowed(ctx)) runCatching { MediaStore.setRequireOriginal(u) }.getOrDefault(u) else u
@@ -122,24 +128,47 @@ object Keepsake {
         boxes(0, c.size(), read) { name, a, z -> if (name == "moov") boxes(a, z, read) { n, q, e -> if (n == "udta") boxes(q, e, read) { w, _, _ -> if (w == "\u00A9xyz" || w == "loci" || w == "free" || w.all { ch -> ch.code == 0 }) there = true; true }; true }; name != "moov" }; there } } ?: false }.getOrDefault(false)
 
     /** The original's place and date put into [made]; false when they couldn't be, so the copy isn't good enough to take its place. [taken]: the day the phone's list has, in ms. */
-    fun carry(ctx: Context, original: Uri, made: File, taken: Long): Boolean {
+    suspend fun carry(ctx: Context, original: Uri, made: File, taken: Long): Boolean {
         val u = whole(ctx, original); val at = place(ctx, u); val mine = Uri.fromFile(made)
-        if (at != null && place(ctx, mine) == null) { val m = Regex("""([+-]\d+(?:\.\d+)?)([+-]\d+(?:\.\d+)?)""").find(at) ?: return false; if (!placed(made, m.groupValues[1].toFloat(), m.groupValues[2].toFloat()) || place(ctx, mine) == null) return false }
+        if (at != null && place(ctx, mine) == null) { val m = Regex("""([+-]\d+(?:\.\d+)?)([+-]\d+(?:\.\d+)?)""").find(at) ?: return false; if (!placed(ctx, made, m.groupValues[1].toFloat(), m.groupValues[2].toFloat()) || place(ctx, mine) == null) return false }
         val when0 = runCatching { ctx.contentResolver.openFileDescriptor(u, "r")?.use { d -> java.io.FileInputStream(d.fileDescriptor).channel.use { c -> born(c) } } }.getOrNull()?.takeIf { it > 0 } ?: day(ctx, original, taken).let { if (it > 0) it / 1000 + EPOCH else 0 }
         return when0 == 0L || runCatching { RandomAccessFile(made, "rw").use { f -> dated(f, when0) } }.getOrDefault(false)
     }
     /** Seconds between 1904, where films count from, and 1970. */
     private const val EPOCH = 2_082_844_800L
 
+    /** For the tests: the copy stops after so many pieces, as on a phone that runs out of room. */
+    @Volatile internal var cutAt = 0
+    /** For the tests: done to a finished copy after everything has been carried over. */
+    @Volatile internal var spoil: ((File) -> Unit)? = null
+
+    /** Whether [made], as it will be kept, is all of [original]: every picture, as long, its sound as long, and it opens. An original only goes after this. */
+    suspend fun matches(ctx: Context, original: Uri, made: File): Boolean {
+        val mine = Uri.fromFile(made); val a = Pace.through(ctx, original); val b = Pace.through(ctx, mine)
+        fun span(r: Pace.Read) = if (r.times.isEmpty()) 0L else r.times.last() - r.times.first()
+        val (sa, sb) = withContext(Dispatchers.IO) { heard(ctx, original) to heard(ctx, mine) }
+        val why = a.why ?: b.why ?: if (abs(a.times.size - b.times.size) > 2) "${b.times.size} pictures of ${a.times.size}" else if (abs(span(a) - span(b)) > 150_000 || abs(a.us - b.us) > 500_000) "${b.us / 1000} ms of ${a.us / 1000}"
+            else if ((sa == null) != (sb == null) || sa != null && sb != null && abs(sa - sb) > 300_000) "${sb?.div(1000)} ms of sound, not ${sa?.div(1000)}" else Pace.faulty(ctx, mine, b)
+        if (why != null) android.util.Log.w("Keepsake", "the copy isn't whole: $why"); return why == null
+    }
+    /** How long the sound goes on, from its first piece to its last; null without any. */
+    private fun heard(ctx: Context, u: Uri): Long? { val x = MediaExtractor(); try { x.setDataSource(ctx, u, null); val t = (0 until x.trackCount).firstOrNull { x.getTrackFormat(it).getString(MediaFormat.KEY_MIME).orEmpty().startsWith("audio/") } ?: return null
+        x.selectTrack(t); val from = x.sampleTime; if (from < 0) return null; var to = from; while (x.sampleTrackIndex >= 0) { to = maxOf(to, x.sampleTime); if (!x.advance()) break }; return to - from } catch (_: Exception) { return null } finally { x.release() } }
+    /** Whether what the phone's gallery now holds is [f], byte for byte. When it isn't, it's taken away again. */
+    fun arrived(ctx: Context, f: File, u: Uri): Boolean { val ok = runCatching { ctx.contentResolver.openInputStream(whole(ctx, u))!!.buffered(1 shl 16).use { a -> f.inputStream().buffered(1 shl 16).use { b -> val p = ByteArray(1 shl 16); val q = ByteArray(1 shl 16)
+            fun fill(s: java.io.InputStream, z: ByteArray): Int { var n = 0; while (n < z.size) { val k = s.read(z, n, z.size - n); if (k < 0) break; n += k }; return n }
+            var same = true; while (same) { val n = fill(a, p); val m = fill(b, q); if (n != m || !p.contentEquals(q)) same = false; if (n < p.size) break }; same } } }.getOrDefault(false)
+        if (!ok) { android.util.Log.w("Keepsake", "what was saved isn't what was made"); runCatching { ctx.contentResolver.delete(u, null, null) } }; return ok }
+
     /** The same tracks in a new file that also says where. */
-    private fun placed(f: File, lat: Float, lon: Float): Boolean { val out = File(f.path + ".place"); var ok = false; val x = MediaExtractor(); var m: MediaMuxer? = null
+    private suspend fun placed(ctx: Context, f: File, lat: Float, lon: Float): Boolean { val out = File(f.path + ".place"); var ok = false; val x = MediaExtractor(); var m: MediaMuxer? = null
         try { x.setDataSource(f.path); m = MediaMuxer(out.path, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4); m.setLocation(lat, lon); val to = HashMap<Int, Int>(); var room = 1 shl 20; var pictures = 0; var wrote = 0
             for (i in 0 until x.trackCount) { val g = x.getTrackFormat(i); val k = g.getString(MediaFormat.KEY_MIME).orEmpty(); if (!k.startsWith("video/") && !k.startsWith("audio/")) continue
                 if (k.startsWith("video/") && g.containsKey(MediaFormat.KEY_ROTATION)) m.setOrientationHint(g.getInteger(MediaFormat.KEY_ROTATION)); if (g.containsKey(MediaFormat.KEY_MAX_INPUT_SIZE)) room = maxOf(room, g.getInteger(MediaFormat.KEY_MAX_INPUT_SIZE)); to[i] = m.addTrack(g); x.selectTrack(i) }
             m.start(); val b = ByteBuffer.allocateDirect(room); val info = MediaCodec.BufferInfo()
-            while (true) { val n = x.readSampleData(b, 0); if (n < 0) break; info.set(0, n, x.sampleTime, if (x.sampleFlags and MediaExtractor.SAMPLE_FLAG_SYNC != 0) MediaCodec.BUFFER_FLAG_KEY_FRAME else 0); m.writeSampleData(to[x.sampleTrackIndex]!!, b, info); wrote++; x.advance(); b.clear() }
-            m.stop(); ok = wrote > 0
-        } catch (e: Exception) { android.util.Log.w("Keepsake", "place: $e") } finally { runCatching { m?.release() }; x.release() }
+            while (true) { val n = x.readSampleData(b, 0); if (n < 0) break; info.set(0, n, x.sampleTime, if (x.sampleFlags and MediaExtractor.SAMPLE_FLAG_SYNC != 0) MediaCodec.BUFFER_FLAG_KEY_FRAME else 0); m.writeSampleData(to[x.sampleTrackIndex]!!, b, info); wrote++; if (wrote == cutAt) break; x.advance(); b.clear() }
+            m.stop(); ok = wrote > 0 && matches(ctx, Uri.fromFile(f), out)
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("Keepsake", "place: $e") } finally { runCatching { m?.release() }; x.release() }
         return if (ok && out.renameTo(f)) true else { out.delete(); false } }
 
     /** The boxes of an MP4 from [at] to [end]: name, where its inside starts, where it ends. */
