@@ -308,12 +308,13 @@ enum StuckFile {
         guard let c = a as? AVComposition else { return nil }
         let at = CMTimeMultiplyByFloat64(c.duration, multiplier: min(0.999, max(0, part)))
         for t in c.tracks { if let s = t.segment(forTrackTime: at), let u = s.sourceURL { return u } }
-        return c.tracks.lazy.flatMap(\.segments).compactMap(\.sourceURL).first
+        for t in c.tracks { for s in t.segments ?? [] { if let u = s.sourceURL { return u } } }
+        return nil
     }
     /// Did reading the file itself go wrong, and not the writing?
     static func unreadable(_ e: Error?) -> Bool {
-        guard let e = e as NSError?, e.domain == AVFoundationErrorDomain, let c = AVError.Code(rawValue: e.code) else { return false }
-        return [.decodeFailed, .fileFailedToParse, .fileFormatNotRecognized, .failedToParse].contains(c)
+        guard let e = e as NSError?, e.domain == AVFoundationErrorDomain else { return false }
+        return [-11821, -11828, -11829, -11853].contains(e.code)      // can't decode, unknown format, can't be parsed (the file, the media)
     }
 }
 

@@ -67,6 +67,7 @@ final class LanguageTests: XCTestCase {
         XCTAssertEqual(say("“clip (1).mov” stopped partway and couldn't be finished. It may be damaged. Try another copy of it.", "it")?.hasPrefix("“clip (1).mov”"), true)
         XCTAssertNil(say("Dinner with Priya on Friday", "fr")); XCTAssertNil(say("Milk 2% 4.29", "de"))
         // Every sentence with a gap has as many in each language, in the same order of kinds.
-        let bad = all.filter { k, v in v.values.contains { $0.components(separatedBy: "%@").count != k.components(separatedBy: "%@").count } }.map(\.key).sorted(); XCTAssertEqual(bad, [])
+        func gaps(_ s: String) -> Int { s.replacingOccurrences(of: #"%\d\$@"#, with: "%@", options: .regularExpression).components(separatedBy: "%@").count - 1 }
+        let bad = all.filter { k, v in v.values.contains { gaps($0) != gaps(k) } }.map(\.key).sorted(); XCTAssertEqual(bad, [])
     }
 }

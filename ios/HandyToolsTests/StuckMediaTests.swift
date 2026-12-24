@@ -23,14 +23,29 @@ import AVFoundation
         try d.write(to: u); return u
     }
     private func jobs(_ v: URL) -> [(String, () async -> Bool)] {
-        [("to mp4", { await VideoEngine.toMP4(v) != nil }), ("transcode", { await VideoEngine.transcodeH264(AVURLAsset(url: v)) != nil }), ("trim", { await VideoEngine.trim(v, start: 0.5, end: 5) != nil }), ("mute", { await VideoEngine.mute(v) != nil }),
-         ("sound out", { await VideoEngine.extractAudio(v) != nil }), ("gif", { await tenzyGIFFromVideo(url: v, start: 0, duration: 5, fps: 8, speed: 1, maxDim: 320) != nil }), ("shrink", { await SizeTarget.videoBestEffort(url: v, targetBytes: 60_000) != nil }),
-         ("social", { !(await SocialPost.prepare(v, for: SocialPost.platforms[0])).isEmpty }), ("reshape", { await VideoReframe.reframe(v, to: VideoFormat.presets[0], fit: true) != nil }), ("celebrate", { await Celebrate.export(v, theme: Celebrate.themes[0], amount: 1, caption: nil) != nil }),
-         ("funny", { await FunnyMoment.make(v, kind: "scratch", at: 2, words: nil) != nil }), ("join", { await VideoJoin.join([v, v]) != nil }),
-         ("convert sound", { if case .success = await AudioConvert.convert(v, to: .m4a) { return true }; return false }), ("compress sound", { if case .success = await AudioConvert.compress(v, level: AudioConvert.Level.allCases[0]) { return true }; return false }),
-         ("clean sound", { if case .success = await AudioClean.clean(v, options: .init()) { return true }; return false }), ("edit sound", { if case .success = await AudioEdit.edit(v, options: .init(start: 0, end: 4)) { return true }; return false }),
-         ("ringtone", { if case .success = await AudioConvert.ringtone(v, start: 0, length: 4) { return true }; return false }), ("join sound", { if case .success = await AudioMix.merge([v, v]) { return true }; return false }),
-         ("speed", { if case .success = await AudioMix.speed(v, rate: 1.5) { return true }; return false }), ("hide faces", { await Scrubber.scrubVideo(v) != nil })]
+        var j: [(String, () async -> Bool)] = []
+        func add(_ n: String, _ f: @escaping () async -> Bool) { j.append((n, f)) }
+        add("to mp4") { return await VideoEngine.toMP4(v) != nil }
+        add("transcode") { return await VideoEngine.transcodeH264(AVURLAsset(url: v)) != nil }
+        add("trim") { return await VideoEngine.trim(v, start: 0.5, end: 5) != nil }
+        add("mute") { return await VideoEngine.mute(v) != nil }
+        add("sound out") { return await VideoEngine.extractAudio(v) != nil }
+        add("gif") { return await tenzyGIFFromVideo(url: v, start: 0, duration: 5, fps: 8, speed: 1, maxDim: 320) != nil }
+        add("shrink") { return await SizeTarget.videoBestEffort(url: v, targetBytes: 60_000) != nil }
+        add("social") { !(await SocialPost.prepare(v, for: SocialPost.platforms[0])).isEmpty }
+        add("reshape") { return await VideoReframe.reframe(v, to: VideoFormat.presets[0], fit: true) != nil }
+        add("celebrate") { return await Celebrate.export(v, theme: Celebrate.themes[0], amount: 1, caption: nil) != nil }
+        add("funny") { return await FunnyMoment.make(v, kind: "scratch", at: 2, words: nil) != nil }
+        add("join") { return await VideoJoin.join([v, v]) != nil }
+        add("convert sound") { if case .success = await AudioConvert.convert(v, to: .m4a) { return true }; return false }
+        add("compress sound") { if case .success = await AudioConvert.compress(v, level: AudioConvert.Level.allCases[0]) { return true }; return false }
+        add("clean sound") { if case .success = await AudioClean.clean(v, options: .init()) { return true }; return false }
+        add("edit sound") { if case .success = await AudioEdit.edit(v, options: .init(start: 0, end: 4)) { return true }; return false }
+        add("ringtone") { if case .success = await AudioConvert.ringtone(v, start: 0, length: 4) { return true }; return false }
+        add("join sound") { if case .success = await AudioMix.merge([v, v]) { return true }; return false }
+        add("speed") { if case .success = await AudioMix.speed(v, rate: 1.5) { return true }; return false }
+        add("hide faces") { return await Scrubber.scrubVideo(v) != nil }
+        return j
     }
 
     func testADamagedVideoNeverHangsATool() async throws {
