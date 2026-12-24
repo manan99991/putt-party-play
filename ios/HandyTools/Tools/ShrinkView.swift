@@ -12,6 +12,7 @@ struct ShrinkView: View {
     @Environment(\.startAgain) private var startAgain
     @State private var stage: Stage = .start
     @State private var found: [Shrinker.Candidate] = []
+    @State private var strength = VideoStrength.same
     @State private var picked = Set<String>()
     @State private var made: [Shrinker.Made] = []
     @State private var skipped = 0
@@ -60,8 +61,8 @@ struct ShrinkView: View {
 
     private var start: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            Text(L(videos ? "Each video is saved again at about half the size, then checked against the original. Play both before you choose which to keep."
-                          : "JPEG and PNG photos are saved again as HEIC with all their details (date, place, camera), then checked over the whole picture. Only copies that look the same and save real space are offered."))
+            Text(L(videos ? "Videos are saved again with less data, then checked against the original. Play both, then choose. Slow motion, cinematic and 3D videos are left as they are."
+                          : "JPEG and PNG photos are saved again as HEIC with their date, place, HDR and depth, then checked over the whole picture. Live Photos are left as they are, so they keep moving."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             Button { find() } label: { Label(L(videos ? "Find big videos" : "Find big photos"), systemImage: "magnifyingglass").frame(maxWidth: .infinity) }
                 .primaryButton().accessibilityIdentifier("shrink-find")
@@ -87,6 +88,7 @@ struct ShrinkView: View {
                     Button(L(picked.count == found.count ? "Pick none" : "Pick all")) { picked = picked.count == found.count ? [] : Set(found.map(\.id)) }
                         .font(HandyFont.caption.weight(.semibold)).frame(minHeight: 44)
                 }
+                if videos, !picked.isEmpty { StrengthPicker(strength: $strength, bytes: found.filter { picked.contains($0.id) }.reduce(0) { $0 + $1.bytes }) }
                 // 11 Dec, Manan's iPhone: 200 videos (104 GB) were all picked and the Shrink button sat below all of them.
                 // The biggest few are picked; the button is right here too.
                 if found.count > 6 {
@@ -154,9 +156,10 @@ struct ShrinkView: View {
                         .buttonStyle(.plain).accessibilityLabel(L("Preview the new copy")).accessibilityIdentifier("shrink-preview")
                         VStack(alignment: .leading, spacing: 2) {
                             Text("\(Shrinker.size(m.before)) → \(Shrinker.size(m.after))").font(HandyFont.bodyStrong)
-                            Text(String(format: L("%@ smaller · looks the same"), Shrinker.size(m.saving))).font(HandyFont.caption).foregroundStyle(HandyColor.success)
+                            Text(m.savingLine).font(HandyFont.caption).foregroundStyle(HandyColor.success)
                         }
                         Spacer(minLength: 0)
+                        if videos { PlayOriginal(id: m.id) { playing = $0 } }
                     }
                     Segments("", selection: $m.keepNew) {
                         Text(L("Keep new")).tag(true)
@@ -245,7 +248,7 @@ struct ShrinkView: View {
     private func run() {
         let chosen = found.filter { picked.contains($0.id) }
         stage = .working; made = []; skipped = 0; current = 0; progress = 0
-        let m = media
+        let m = media, how = strength
         job = Task {
             let out: [Shrinker.Made] = await Completion.run(videos ? "Shrink Videos" : "Shrink Photos",
                                                              ok: { !$0.isEmpty },
@@ -253,7 +256,7 @@ struct ShrinkView: View {
                                                              open: m == .videos ? "shrinkvideos" : "shrinkphotos") {
                 let out = await BatchRun.run(chosen, atOnce: BatchRun.comfortable, weight: { Double($0.bytes) },
                                              report: { p, n in Task { @MainActor in JobLive.report(p); progress = max(progress, p); current = min(chosen.count - 1, max(current, n)) } }) { c, part in
-                    if m == .videos { return await Shrinker.video(c, progress: part) }
+                    if m == .videos { return await Shrinker.video(c, strength: how, progress: part) }
                     return await Shrinker.photo(c)
                 }
                 return out.compactMap { $0 }
@@ -268,7 +271,7 @@ struct ShrinkView: View {
     }
 
     @MainActor private func keep() async {
-        let r = await Shrinker.keep(made, media: media)
+        let r = await Shrinker.keep(made)
         freed = r.freed; keptBoth = r.deleted ? 0 : r.kept
         if r.kept == 0 && !r.deleted { note = "Photos didn't take the new copies, so nothing changed. Try again." ; return }
         HandyHaptics.success()
@@ -278,6 +281,38 @@ struct ShrinkView: View {
     private func reset() {
         for m in made { try? FileManager.default.removeItem(at: m.file) }
         made = []; found = []; picked = []; freed = 0; keptBoth = 0; note = nil; stage = .start
+    }
+}
+
+/// How much smaller, for videos: three strengths, what each one means, and about how big they'll be. (Shared with ReclaimView.)
+struct StrengthPicker: View {
+    @Binding var strength: VideoStrength
+    let bytes: Int
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Segments(L("How much smaller"), selection: $strength) { ForEach(VideoStrength.allCases) { Text(L($0.title)).tag($0) } }.accessibilityIdentifier("shrink-strength")
+            Text("\(L(strength.line)) \(Shrinker.size(bytes)) → \(L("about")) \(Shrinker.size(Int(Double(bytes) * strength.share(hevc: true))))")
+                .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// The original beside its smaller copy, to play both before choosing.
+struct PlayOriginal: View {
+    let id: String
+    let play: (URL) -> Void
+    @State private var loading = false
+    var body: some View {
+        Button {
+            loading = true
+            Task {
+                let a = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject
+                var v: AVAsset?; if let a { v = await PhotoFetch.video(a) }
+                loading = false
+                if let u = (v as? AVURLAsset)?.url { play(u) }
+            }
+        } label: { if loading { ProgressView() } else { Label(L("Original"), systemImage: "play.circle") } }
+            .compactButton().disabled(loading).accessibilityIdentifier("shrink-play-original")
     }
 }
 

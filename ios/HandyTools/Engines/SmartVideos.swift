@@ -58,26 +58,23 @@ enum SmartVideos {
         fcc == FourCharCode(0x68766331) /* hvc1 */ || fcc == FourCharCode(0x68657631) /* hev1 */
     }
 
-    /// Re-save one video SMALLER to actually free space — a reduced-bitrate HEVC copy, not a lossless re-encode (which
-    /// saves nothing on the HEVC videos iPhones record). Aims for ~45% smaller, then shows before/after so the person
-    /// keeps it only if the picture still looks good. nil when it can't be made meaningfully smaller.
-    static func shrink(_ found: SmartRuns.Found, _ asset: PHAsset, progress: ((Double) -> Void)? = nil) async -> Result? {
+    /// Re-save one video smaller to free real space: HEVC with less data (VideoSaver), then compared with the original and shown
+    /// before and after. nil when it can't be made meaningfully smaller, or when its slow motion, focus or 3D would be lost.
+    static func shrink(_ found: SmartRuns.Found, _ asset: PHAsset, strength: VideoStrength = .same, progress: ((Double) -> Void)? = nil) async -> Result? {
         // Coming down from iCloud is the first fifth of the bar; a video that's on the phone goes straight past it.
         guard let src = await avAsset(asset, progress: { p in progress?(0.2 * p) }) else { note("couldn't open the video"); return nil }
         let before = found.bytes > 0 ? found.bytes : ((src as? AVURLAsset).flatMap { SizeTarget.fileSize($0.url) } ?? 0)
         guard before > 0 else { note("size unknown"); return nil }
         guard let url = (src as? AVURLAsset)?.url else { note("no readable file for this video"); return nil }
-        // Target ~55% of the original — real space back, while the bitrate stays high enough to look great. The
-        // reader/writer transcode (same engine as "Shrink to a size limit") derives the bitrate from this target.
-        let target = max(5_000_000, Int(Double(before) * 0.55))
-        guard let made = await SizeTarget.videoBestEffort(url: url, targetBytes: target, progress: { p in progress?(0.2 + 0.8 * p) }) else {
+        guard !PhotoPlace.special(asset) else { note("slow motion, cinematic or 3D: left as it is"); return nil }
+        guard let made = await VideoSaver.make(url, strength, progress: { p in progress?(0.2 + 0.8 * p) }) else {
             note("couldn't shrink this video"); return nil
         }
         // Stage the result in our own folder (the Result's file lives there).
-        let out = folder.appendingPathComponent("\(UUID().uuidString).mp4")
+        let out = folder.appendingPathComponent("\(UUID().uuidString).mov")
         try? FileManager.default.removeItem(at: out)
-        guard (try? FileManager.default.moveItem(at: made.url, to: out)) != nil, let after = SizeTarget.fileSize(out) else {
-            note("couldn't stage the shrunk file"); try? FileManager.default.removeItem(at: made.url); return nil
+        guard (try? FileManager.default.moveItem(at: made, to: out)) != nil, let after = SizeTarget.fileSize(out) else {
+            note("couldn't stage the shrunk file"); try? FileManager.default.removeItem(at: made); return nil
         }
         guard SmartRuns.worthIt(original: before, smaller: after, minSaving: Launch.uitest && Launch.args.contains("-seedheavyvideo") ? 1_000_000 : 10_000_000) else {
             note("not worth it: \(before) → \(after) bytes"); try? FileManager.default.removeItem(at: out); return nil
@@ -85,7 +82,7 @@ enum SmartVideos {
         // A reduced-bitrate copy is by design a touch softer; reject only a clearly degraded one (the person still sees
         // the before/after and keeps it only if happy), instead of the strict same-picture bar that blocked all shrinking.
         let worst = await worstMatch(src, AVURLAsset(url: out), seconds: found.seconds)
-        guard worst >= Reclaim.videoFloorDB else { note("looked too different: worst frame \(String(format: "%.1f", worst)) dB"); try? FileManager.default.removeItem(at: out); return nil }
+        guard worst >= strength.floor else { note("looked too different: worst frame \(String(format: "%.1f", worst)) dB"); try? FileManager.default.removeItem(at: out); return nil }
         note("made smaller: \(before) → \(after) bytes, worst frame \(String(format: "%.1f", worst)) dB")
         return Result(id: asset.localIdentifier, file: out.lastPathComponent, before: before, after: after, seconds: found.seconds,
                       worstDB: worst, created: asset.creationDate)
@@ -113,22 +110,11 @@ enum SmartVideos {
         return worst
     }
 
-    /// Puts the smaller copy into Photos with the original's date, place and favourite mark. Returns the new id.
+    /// Puts the smaller copy into Photos with the original's date, place, favourite mark and albums. Returns the new id.
     static func saveToPhotos(_ r: Result) async -> String? {
         let url = folder.appendingPathComponent(r.file)
         let original = PHAsset.fetchAssets(withLocalIdentifiers: [r.id], options: nil).firstObject
-        var newID: String?
-        do {
-            try await PHPhotoLibrary.shared().performChanges {
-                let req = PHAssetCreationRequest.forAsset()
-                req.addResource(with: .video, fileURL: url, options: nil)
-                req.creationDate = original?.creationDate
-                req.location = original?.location
-                req.isFavorite = original?.isFavorite ?? false
-                newID = req.placeholderForCreatedAsset?.localIdentifier
-            }
-        } catch { return nil }
-        return newID
+        return await PhotoPlace.put([PhotoPlace.Copy(file: url, original: original, video: true)])?.first
     }
 
     /// iPhone's own prompt to delete the originals; true if the person allowed it.

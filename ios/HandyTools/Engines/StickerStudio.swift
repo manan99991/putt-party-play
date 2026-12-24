@@ -66,9 +66,9 @@ enum StickerStudio {
     // MARK: - Render
 
     /// The finished sticker. `subject` is a see-through cut-out (any size); `side` is the longest edge
-    /// of the subject in the output.
-    static func render(_ subject: UIImage, style: Style, side: CGFloat = 900) -> UIImage? {
-        guard let trimmed = trim(subject) else { return nil }
+    /// of the subject in the output. `trims` off: frames of one moving sticker keep the box they share.
+    static func render(_ subject: UIImage, style: Style, side: CGFloat = 900, trims: Bool = true) -> UIImage? {
+        guard let trimmed = trims ? trim(subject) : subject else { return nil }
         let k = side / max(trimmed.size.width, trimmed.size.height)
         let subjSize = CGSize(width: (trimmed.size.width * k).rounded(), height: (trimmed.size.height * k).rounded())
         let looked = applyLook(style.look, to: resize(trimmed, subjSize))
@@ -106,13 +106,13 @@ enum StickerStudio {
             if style.sparkles { drawSparkles(around: subjRect, side: side) }
             if captionH > 0 { drawCaption(style.caption, under: subjRect, height: captionH, canvasWidth: canvas.width) }
         }
-        guard style.shadow else { return trim(art) ?? art }
+        guard style.shadow else { return trims ? trim(art) ?? art : art }
         // Soft drop shadow under the whole design.
         let shadowed = UIGraphicsImageRenderer(size: canvas, format: fmt).image { c in
             c.cgContext.setShadow(offset: CGSize(width: 0, height: shadowR * 0.6), blur: shadowR, color: UIColor(white: 0, alpha: 0.35).cgColor)
             art.draw(at: .zero)
         }
-        return trim(shadowed) ?? shadowed
+        return trims ? trim(shadowed) ?? shadowed : shadowed
     }
 
     // MARK: - Pieces

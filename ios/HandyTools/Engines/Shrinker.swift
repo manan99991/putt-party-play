@@ -29,6 +29,8 @@ enum Shrinker {
         let worstDB: Double
         var keepNew = true
         var saving: Int { max(0, before - after) }
+        /// A video made much smaller is a touch softer, and it says so.
+        var savingLine: String { String(format: L(worstDB >= Reclaim.samePictureDB ? "%@ smaller · looks the same" : "%@ smaller · a touch softer"), Shrinker.size(saving)) }
     }
 
     /// A photo is only offered when the new copy saves real space: 20% and 300 KB.
@@ -104,6 +106,8 @@ enum Shrinker {
                 tick()
             }
             fresh[id] = b
+            // A Live Photo's motion, slow motion, cinematic focus and 3D aren't in the picture itself: a copy would lose them.
+            if PhotoPlace.special(a) { return }
             let floor = (m == .videos) ? 25_000_000 : 1_000_000
             if b >= floor { out.append(Candidate(asset: a, bytes: b)) }
         }
@@ -127,23 +131,20 @@ enum Shrinker {
         return d
     }
 
-    /// One video: Apple's HEVC at the highest quality (same size, frame rate, HDR), checked frame by frame.
-    static func video(_ c: Candidate, progress: ((Double) -> Void)? = nil) async -> Made? {
+    /// One video: written again in HEVC at the strength asked (same size, frame rate and HDR unless "Smallest"), checked frame by frame.
+    static func video(_ c: Candidate, strength: VideoStrength = .same, progress: ((Double) -> Void)? = nil) async -> Made? {
         let found = SmartRuns.Found(id: c.id, created: c.asset.creationDate ?? Date(), isVideo: true, bytes: c.bytes,
                                     seconds: c.seconds, width: c.asset.pixelWidth, height: c.asset.pixelHeight)
-        guard let r = await SmartVideos.shrink(found, c.asset, progress: progress) else { return nil }
+        guard let r = await SmartVideos.shrink(found, c.asset, strength: strength, progress: progress) else { return nil }
         return Made(id: c.id, file: SmartVideos.folder.appendingPathComponent(r.file), before: r.before, after: r.after, worstDB: r.worstDB)
     }
 
     /// One photo: re-saved as HEIC at high quality with every bit of its metadata (date, place, camera), then compared
     /// with the original over the whole picture.
     static func photo(_ c: Candidate) async -> Made? {
-        let data = await PhotoFetch.data(c.asset)?.0
-        guard let data, let src = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+        guard !PhotoPlace.special(c.asset), let data = await PhotoFetch.data(c.asset)?.0 else { return nil }
         let out = folder.appendingPathComponent("\(UUID().uuidString).heic")
-        guard let dst = CGImageDestinationCreateWithURL(out as CFURL, UTType.heic.identifier as CFString, 1, nil) else { return nil }
-        CGImageDestinationAddImageFromSource(dst, src, 0, [kCGImageDestinationLossyCompressionQuality: 0.85] as CFDictionary)
-        guard CGImageDestinationFinalize(dst), let after = SizeTarget.fileSize(out) else { return nil }
+        guard HeicCopy.write(data, to: out), let after = SizeTarget.fileSize(out) else { return nil }
         let before = max(c.bytes, data.count)
         guard photoWorthIt(original: before, smaller: after) else { try? FileManager.default.removeItem(at: out); return nil }
         guard let a = UIImage(data: data), let b = UIImage(contentsOfFile: out.path) else { try? FileManager.default.removeItem(at: out); return nil }
@@ -156,56 +157,15 @@ enum Shrinker {
 
     // MARK: Keeping
 
-    /// Puts each kept new copy into Photos with its original's date, place and favourite mark, then deletes those
-    /// originals in one iPhone prompt. Returns the space freed (0 if the person said no to the delete: then the new
-    /// copies are removed again, so nothing is doubled).
-    @MainActor static func keep(_ made: [Made], media: Media) async -> (freed: Int, kept: Int, deleted: Bool) {
+    /// Puts each kept new copy into Photos in its original's place (date, place, favourite, name, albums), then deletes those originals in
+    /// one iPhone prompt. Said no there: both stay, and the screen says so. Photos and videos may be mixed.
+    @MainActor static func keep(_ made: [Made]) async -> (freed: Int, kept: Int, deleted: Bool) {
         let chosen = made.filter(\.keepNew)
         guard !chosen.isEmpty else { return (0, 0, false) }
-        let originals = PHAsset.fetchAssets(withLocalIdentifiers: chosen.map(\.id), options: nil)
         var byID: [String: PHAsset] = [:]
-        originals.enumerateObjects { a, _, _ in byID[a.localIdentifier] = a }
-        do {
-            try await PHPhotoLibrary.shared().performChanges {
-                for m in chosen {
-                    let o = byID[m.id]
-                    let req = PHAssetCreationRequest.forAsset()
-                    req.addResource(with: media == .videos ? .video : .photo, fileURL: m.file, options: nil)
-                    req.creationDate = o?.creationDate
-                    req.location = o?.location
-                    req.isFavorite = o?.isFavorite ?? false
-                }
-            }
-        } catch { return (0, 0, false) }
-        let deleted = await SmartVideos.deleteOriginals(chosen.map(\.id))
-        // Said no at iPhone's prompt: both copies stay in Photos (a second delete prompt for the new ones would be one
-        // too many); the screen says so, and either can be deleted in Photos.
-        if !deleted { return (0, chosen.count, false) }
-        for m in made { try? FileManager.default.removeItem(at: m.file) }
-        DeletedNote.show(.photos)
-        return (chosen.reduce(0) { $0 + $1.saving }, chosen.count, true)
-    }
-
-    /// Mixed photos + videos (the bulk Free-up-space flow): same as `keep`, but the resource type for each new copy is
-    /// read from its original asset (video vs photo), so one batch of both kinds keeps in a single iPhone delete prompt.
-    @MainActor static func keepMixed(_ made: [Made]) async -> (freed: Int, kept: Int, deleted: Bool) {
-        let chosen = made.filter(\.keepNew)
-        guard !chosen.isEmpty else { return (0, 0, false) }
-        let originals = PHAsset.fetchAssets(withLocalIdentifiers: chosen.map(\.id), options: nil)
-        var byID: [String: PHAsset] = [:]
-        originals.enumerateObjects { a, _, _ in byID[a.localIdentifier] = a }
-        do {
-            try await PHPhotoLibrary.shared().performChanges {
-                for m in chosen {
-                    let o = byID[m.id]
-                    let req = PHAssetCreationRequest.forAsset()
-                    req.addResource(with: o?.mediaType == .video ? .video : .photo, fileURL: m.file, options: nil)
-                    req.creationDate = o?.creationDate
-                    req.location = o?.location
-                    req.isFavorite = o?.isFavorite ?? false
-                }
-            }
-        } catch { return (0, 0, false) }
+        PHAsset.fetchAssets(withLocalIdentifiers: chosen.map(\.id), options: nil).enumerateObjects { a, _, _ in byID[a.localIdentifier] = a }
+        let copies = chosen.map { PhotoPlace.Copy(file: $0.file, original: byID[$0.id], video: byID[$0.id]?.mediaType == .video) }
+        guard let new = await PhotoPlace.put(copies), new.count == chosen.count else { return (0, 0, false) }
         let deleted = await SmartVideos.deleteOriginals(chosen.map(\.id))
         if !deleted { return (0, chosen.count, false) }
         for m in made { try? FileManager.default.removeItem(at: m.file) }
