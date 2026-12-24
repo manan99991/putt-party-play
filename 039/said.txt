@@ -1,0 +1,104 @@
+FIRST Skip | Everyday jobs, done on your phone | Sign a PDF, shrink a video, find your car, remember your pills. Nothing is uploaded. | What do you want help with? (optional) | Photos and space | Documents and PDFs | Daily life and health | Car and travel | Contacts and phone | Words and messages | Running a small business | Start
+
+## Photo This app can only access the photos you select | Recent | {Photo taken on Dec 24, 2026, 11:15:18 PM} | {Photo taken on Dec 24, 2026, 11:15:18 PM} | {Photo taken on Dec 24, 2026, 11:15:18 PM} | {Photo taken on Dec 24, 2026, 11:15:18 PM} | {Photo taken on Dec 24, 2026, 11:15:18 PM} | {Photo taken on Dec 24, 2026, 11:15:18 PM} | {Photo taken on Dec 24, 2026, 11:15:18 PM} | {Photo taken on Dec 24, 2026, 11:15:18 PM} | {Photo taken on Dec 24, 2026, 11:15:18 PM} | {Photo taken on Dec 24, 2026, 11:15:18 PM} | {Photo taken on Dec 24, 2026, 11:15:18 PM} | {Photo taken on Dec 24, 2026, 11:15:18 PM} | {Photo taken on Dec 24, 2026, 11:15:18 PM} | {Photo taken on Dec 24, 2026, 11:15:18 PM} | {Photo taken on Dec 24, 2026, 11:15:18 PM} | {Cancel} | {Photos} | Photos | {Albums} | Albums
+BACK Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Star
+
+## Video This app can only access the photos you select | Recent | {Video taken on Dec 24, 2026, 11:15:18 PM with duration 00:06} | 00:06 | {Video taken on Dec 24, 2026, 11:15:18 PM with duration 00:14} | 00:14 | {Video taken on Dec 24, 2026, 11:15:18 PM with duration 00:14} | 00:14 | {Cancel} | {Photos} | Photos | {Albums} | Albums
+BACK Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Star
+
+## PDF Large files | This week | Recent files | {Grid view} | {Show roots} | Recent | {Search} | {More options} | Bank letter (locked).pdf | 11:15 PM, 4.53 kB, PDF document | {Preview the file Bank letter (locked).pdf} | Lease agreement.pdf | 11:15 PM, 37.96 kB, PDF document | {Preview the file Lease agreement.pdf} | Scanned bill.pdf | 11:15 PM, 130 kB, PDF document | {Preview the file Scanned bill.pdf} | empty.pdf | 11:15 PM, 0 B, PDF document | {Preview the file empty.pdf}
+BACK Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Star
+
+## Audio Large files | This week | Recent files | {Grid view} | {Show roots} | Recent | {Search} | {More options} | No items
+BACK Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Star
+
+## File Images | Audio | Videos | Documents | Recent files | {Grid view} | {Show roots} | Recent | {Search} | {More options} | Bank letter (locked).pdf | 11:15 PM, 4.53 kB, PDF document | {Preview the file Bank letter (locked).pdf} | Budget 2026.xlsx | 11:15 PM, 5.46 kB, XLSX spreadsheet | {Preview the file Budget 2026.xlsx} | Cover letter.docx | 11:15 PM, 36.49 kB, DOCX document | {Preview the file Cover letter.docx} | Kunden.csv | 11:15 PM, 98 B, CSV document | {Preview the file Kunden.csv} | Lease agreement.pdf | 11:15 PM, 37.96 kB, PDF document | {Preview the file Lease agreement.pdf} | Scanned bill.pdf | 11:15 PM, 130 kB, PDF document | {Preview the file Scanned bill.pdf} | empty.pdf | 11:15 PM, 0 B, PDF document | {Preview the file empty.pdf} | notes.txt | 11:15 PM, 256 B, TXT document | {Preview the file notes.txt} | IMG_2041.jpg | 11:15 PM, 1.43 MB, JPG image | {Preview the file IMG_2041
+BACK Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Star
+
+## SPOT {Back} | Find my car | Find my car | Save the spot when you park | Turn on location to drop and find your parking pin. Your location is used only on this phone to measure the distance back — it's never uploaded. | {Allow location} | Allow location | ⏱ Parking meter | Paid parking? Tell Tenzy when it runs out and get a heads-up in time to walk back. | {30 min} | {1 hour} | {2 hours} | {4 hours} | Or runs out at… | Remind me | {5 min before} | {10 min before, selected} | {15 min before} | {Test run} | Test run
+None
+{Back} | Find my car | Find my car | Save the spot when you park | Turn on location to drop and find your parking pin. Your location is used only on this phone to measure the distance back — it's never uploaded. | {Allow location} | Allow location | ⏱ Parking meter | Paid parking? Tell Tenzy when it runs out and get a heads-up in time to walk back. | {30 min} | {1 hour} | {2 hours} | {4 hours} | Or runs out at… | Remind me | {5 min before} | {10 min before, selected} | {15 min before} | {Test ru
+
+## Find your subscriptions {Back} | Find my subscriptions | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+
+## Free up space {Back} | Free up space | Free up space | Delete copies, old screenshots and big files | {Space, selected} | {Contacts} | {Trash} | Photos & videos | Tenzy needs to see your photos and videos to find what you can free up. | Scanned on this phone only — nothing is uploaded. | {Allow} | Allow | Tap Scan to find what you can free up. | {Scan photos & videos} | Scan photos & videos | Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act. | {Free up space in bulk (photos + videos)} | Free up space in bulk (photos + videos)
+
+## My stuff My stuff | Your helpers, autoruns, results and sheets, all in one place. | 0 | helpers | 0 | running | 0 | results kept | 0 | sheets | Ask your stuff | What did the drill cost? | Build a helper | Start from one of ours or say what you need | Set an autorun | Jobs Tenzy does for you each day, or a nudge at a time | Recently deleted | Build your own reminder | Say what and when — it reminds you, and can open the tool you need. | e.g. remind me to call Mom every Sunday at 6pm | {Set reminder} | Set reminder | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+
+## Settings Settings | Make Tenzy yours | Tenzy Pro | $2.99 a month | See Pro | Theme | Aurora | Language | Phone language | Alerts | Choose which ones you hear | Permissions | Camera, mic, location, photos | Smart autoruns | Small jobs done for you each day | I run a small business | Invoices, expenses, customers | Help and how-tos | How Tenzy works, and all it does | Rate Tenzy | 30 seconds, means a lot | Share Tenzy with a friend | Send feedback | tenzy.app@gmail.com | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+
+## ALL Tenzy | {Back} | All helpers | 92 helpers, all on your phone | Find a helper | {Camera, 12 helpers} | Camera | 12 | {Photos, 11 helpers} | Photos | 11 | {Video, 9 helpers} | Video | 9 | {Documents, 12 helpers} | Documents | 12 | {Audio, 12 helpers} | Audio | 12 | {Words, 12 helpers} | Words | 12 | {Everyday, 12 helpers} | Everyday | 12 | {Phone, 12 helpers} | Phone | 12 | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+CRASH LOG: none
+None
+
+## picked {Back} | What to do with this photo | Pick a job. Your file is already in it. | {File 1} | 1000000065.jpg | JPEG image · 1.1 MB | Open | See it full size | Tools for a photo | Hide faces and location | A copy that's safe to post | PRO | Fit under a size limit | Small enough for any upload | PRO | Change its format | JPG, PNG, WebP or PDF | PRO | Cut out or retouch it | New background, passport photo, better light | PRO | Make a sticker | Photos into stickers for WhatsApp and more | Photos to 3D video | PRO
+
+## locask Allow Tenzy to access this device’s location? | Precise [x] | Approximate | While using the app | Only this time | Don’t allow
+
+## spot2 {Back} | Find my car | Find my car | Save the spot when you park | Note (optional) — e.g. Level 3, Blue | {Save this spot} | Save this spot | ⏱ Parking meter | Paid parking? Tell Tenzy when it runs out and get a heads-up in time to walk back. | {30 min} | {1 hour} | {2 hours} | {4 hours} | Or runs out at… | Remind me | {5 min before} | {10 min before, selected} | {15 min before} | {Test run} | Test run
+COULD NOT TAP Drop
+
+## spot3 {Back} | Find my car | Find my car | Save the spot when you park | {Direction to car} | 0 ft | to your parking pin | {Clear pin} | Clear pin | ⏱ Parking meter | Paid parking? Tell Tenzy when it runs out and get a heads-up in time to walk back. | {30 min} | {1 hour} | {2 hours} | {4 hours} | Or runs out at… | Remind me | {5 min before} | {10 min before, selected} | {15 min before}
+NOT OFFERED qr code Make a QR code Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Your car is parked | 0 minutes ago | Show the way | Medicines | Never miss a dose | Add | PRO | Most loved | All helpers | {Add effects to a video} | Add effects to a video | Funny faces, music | Pro | {Find a lost phone} | Find a lost phone | Whistle, even
+
+## timer
+{Back} | Sleep sounds | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+
+## split a bill
+{Back} | Split a bill | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+NOT OFFERED unit Convert Tenzy | The Everything App | unit | {Clear} | {Speak} | {Camera} | Build it for me | Compare prices | Best value per unit | PRO | {Back} | {Switch input method}
+
+## invoice
+{Back} | Invoices & Quotes | Invoices & Quotes | Make a PDF invoice or quote, track unpaid | Invoice | Quote | INV-0001 | From — your name or business, phone, email | {Add your logo} | Add your logo | Bill to — customer name and address | What for | Work done or item sold | 1 | Qty | Price each | {Add a line} | Add a line | $ | Symbol | Tax % | % off
+
+## notes
+{Back} | Notes from a meeting | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+
+## typed Tenzy | The Everything App | make my photo smaller | {Clear} | {Speak} | {Camera} | Build it for me | Shrink big photos | Only photos: make the biggest ones smaller | PRO | Fit under a size limit | Shrink any file under an upload limit | PRO | Shrink or cut out | Shrink it, cut it out or fix the light | PRO | Free up gigabytes | Shrink the biggest photos and videos together | PRO | Hide, strip and shrink a photo to share | Hide faces and writing  ›  Strip location  ›  Shrink to size | Scan a document | Paper into a clean PDF, or join and split PDFs | Make a passport photo | Passport photo | Get a product photo ready to sell online | Cut out subject  ›  Enhance  ›  Exact pixel size  ›  Strip 
+
+## plan {Back} | Here's the plan | You asked: make my photo smaller | This will: | 1. Make the photo smaller than 2 MB | PRO | {Change: Make the photo smaller than 2 MB} | Change | {Remove: Make the photo smaller than 2 MB} | Remove | {Build it} | Build it | {No, something else} | No, something else
+
+## built {Close sheet} | {Drag handle} | Tenzy Pro | Every helper and every builder step, no limits. | Unlock every tool | Every Build-your-own step, unlimited saved tools | Every theme | No daily limits — build and run freely | Yearly | Renews yearly · cancel anytime | $29.99 | Monthly | Renews monthly · cancel anytime | $2.99 | {Go Pro · $29.99 a year} | Go Pro · $29.99 a year | Renews automatically until you cancel in Google Play › Subscriptions. | {Not now} | Not now
+
+## nothing {Back} | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | fly me to the moon | {Build it for me} | Build it for me | Paste | Show it once | Give Tenzy one thing before and after. It works out the steps, so the next one takes a tap. | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | No steps do that yet. This is what Tenzy can do with what you have: | What do you have? | {A photo} | {A video} | {A PDF} | {A recording} | {Some text} | {Say it another way} | Say it another way
+CRASH LOG: none
+None
+
+## rem Allow Tenzy to send you notifications? | Allow | Don’t allow
+
+## rem2 Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Reminder set | Call mum | Fri 25 Dec, 6:00 PM | Test it | Undo | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Your car is parked | 4 minutes ago | Show the way | Medicines | Never miss a dose | Add | PRO | Most loved | All helpers | {Add effects to a video} | Add effects to a video | Funny faces, music | Pro | {Find a lost phone} | Find a lost phone | Whistle, even on silent | {Free up space} | Free up space | Duplicates, big videos | Try something new | Morning summary | {Back} | {Switch input me
+
+## mine My stuff | Your helpers, autoruns, results and sheets, all in one place. | 0 | helpers | 1 | running | 0 | results kept | 0 | sheets | Ask your stuff | What did the drill cost? | Build a helper | Start from one of ours or say what you need | Set an autorun | Jobs Tenzy does for you each day, or a nudge at a time | Recently deleted | Build your own reminder | Say what and when — it reminds you, and can open the tool you need. | e.g. remind me to call Mom every Sunday at 6pm | {Set reminder} | Set reminder | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+
+## compare prices
+{Back} | Compare prices | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+
+## level
+{Back} | Level and compass | Level and compass | Level, compass, sound and light meters | {Level, selected} | {Compass} | {Sound} | {Light} | {Altitude} | {Metal} | {Ruler} | {Magnifier} | {Torch} | 85.3° | Tilted toward you | {Bubble, selected} | {Bar} | {Calibrate} | Lay the phone flat on the surface. Calibrate zeroes it against a surface you know is level.
+
+## magnify
+{Back} | See, read or magnify | See, read or magnify | Small print, big or out loud | {Read text, selected} | {Describe scene} | {Magnify} | Type, paste a page link, or use a button below… | {Photo} | Photo | {Camera} | Camera | {Paste or link} | Paste or link | {PDF} | PDF
+
+## scan
+{Back} | Scan a document | Scan a document | Paper into a clean PDF, or join and split PDFs | {Capture, selected} | {Scan} | {Merge & split} | {Word Finder} | Point the camera at a receipt, card, flyer, sign or document. | Tenzy works out what it is and offers the next step. | {📷 Take photo} | 📷 Take photo | {🖼 Library} | 🖼 Library | OR TRY A SAMPLE | {Receipt} | {Business card} | {Event flyer} | {Document} | Read on your phone. Nothing is uploaded.
+
+## storage
+{Back} | Free up space | Free up space | Delete copies, old screenshots and big files | {Space, selected} | {Contacts} | {Trash} | Photos & videos | Tenzy needs to see your photos and videos to find what you can free up. | Scanned on this phone only — nothing is uploaded. | {Allow} | Allow | Tap Scan to find what you can free up. | {Scan photos & videos} | Scan photos & videos | Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act. | {Free up space in bulk (photos + videos)} | Free up space in bulk (photos + videos)
+NOT OFFERED flash Flashlight Tenzy | The Everything App | flash | {Clear} | {Speak} | {Camera} | Build it for me | Level and compass | Level, compass, sound and light meters | Quick buttons | Light, camera and hotspot on big buttons | PRO | {Back} | {Switch input method}
+
+## password
+{Back} | Lock a PDF | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+
+## speed
+{Back} | Speedometer | Speedometer | Speed, heading & altitude | Find my car | Drop a pin where you parked, then get walking directions back to it. | 🚗 Your car · 11:20 PM | 0 ft away | {Walk me back} | Walk me back | ⏱ Parking meter | My location | Your exact coordinates — copy them or text them to someone meeting you. | 39.23726, -123.15003 | 39°14'14.1"N 123°09'00.1"W | {Copy} | Copy | {Send my location} | Send my location | Driving dashboard | Live speed, heading, altitude and a trip computer. Tap HUD to reflect speed in your windshield at night.
+
+## theme Settings | Make Tenzy yours | Tenzy Pro | $2.99 a month | See Pro | Theme | Aurora | {Aurora theme, selected} | {Selected} | Aurora | Deep space, lime spark | {Daylight theme, Pro — tap to unlock} | {Pro} | Daylight | Pro | {Midnight theme, Pro — tap to unlock} | {Pro} | Midnight | Pro | {Warm Paper theme, Pro — tap to unlock} | {Pro} | Warm Paper | Pro | {Neo Pop theme, Pro — tap to unlock} | {Pro} | Neo Pop | Pro | {Mono theme, Pro — tap to unlock} | {Pro} | Mono | Pro | Language | Phone language | Alerts | Choose which ones you hear | Permissions | Camera, mic, location, photos | Smart autoruns | Small jobs done for you each day | I run a small business | Invoices, expenses, customers | {
+
+## help Help and how-tos | Say what you need | Type it on Home, like “shrink a video” or “sign a PDF”. Tenzy opens the tool for it. | Or bring the file | Tap Photo, Video, PDF, Audio or File on Home, or share it to Tenzy from another app. You see what can be done with it. | Do the same job often? | Build your own puts the steps into one tap, and can remind you. | Close
+LAND Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Your car is parked | 8 minutes ago | Show the way | Medic
+CRASH LOG: none
+None
+ANR 0
+
+
+[774 s]
