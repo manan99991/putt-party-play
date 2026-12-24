@@ -33,10 +33,10 @@ enum SmartVideos {
         return d
     }
 
-    /// The window's videos (taken or saved in it), as the picking rules need them.
-    static func found(in window: DateInterval) -> [(SmartRuns.Found, PHAsset)] {
+    /// The window's videos (taken or saved in it), as the picking rules need them. `whole`: only those a smaller copy can stand in for.
+    static func found(in window: DateInterval, whole: Bool = false) -> [(SmartRuns.Found, PHAsset)] {
         var out: [(SmartRuns.Found, PHAsset)] = []
-        for a in WindowPhotos.fetch(.video, in: window) {
+        for a in WindowPhotos.fetch(.video, in: window) where !(whole && Shrinker.losesSomething(a)) {
             let res = PHAssetResource.assetResources(for: a).first { $0.type == .video || $0.type == .fullSizeVideo }
             let bytes = (res?.value(forKey: "fileSize") as? NSNumber)?.intValue ?? 0
             out.append((SmartRuns.Found(id: a.localIdentifier, created: a.creationDate ?? window.end, isVideo: true, bytes: bytes,
@@ -67,17 +67,20 @@ enum SmartVideos {
         let before = found.bytes > 0 ? found.bytes : ((src as? AVURLAsset).flatMap { SizeTarget.fileSize($0.url) } ?? 0)
         guard before > 0 else { note("size unknown"); return nil }
         guard let url = (src as? AVURLAsset)?.url else { note("no readable file for this video"); return nil }
+        guard await Shrinker.plainVideo(src) else { note("HDR, or more than one sound or picture track: left alone"); return nil }
         // Target ~55% of the original — real space back, while the bitrate stays high enough to look great. The
         // reader/writer transcode (same engine as "Shrink to a size limit") derives the bitrate from this target.
         let target = max(5_000_000, Int(Double(before) * 0.55))
-        guard let made = await SizeTarget.videoBestEffort(url: url, targetBytes: target, progress: { p in progress?(0.2 + 0.8 * p) }) else {
-            note("couldn't shrink this video"); return nil
-        }
+        // Same size and same pictures a second; the older way only when this phone can't do that. HDR never gets here. (24 Dec: it was saved again in ordinary
+        // colour while the page said it looks the same.)
+        var small = await Respeed.smaller(url, bytes: target, progress: { p in progress?(0.2 + 0.8 * p) })
+        if small == nil, !Task.isCancelled { small = await SizeTarget.videoBestEffort(url: url, targetBytes: target, progress: { p in progress?(0.2 + 0.8 * p) })?.url }
+        guard let small else { note("couldn't shrink this video"); return nil }
         // Stage the result in our own folder (the Result's file lives there).
         let out = folder.appendingPathComponent("\(UUID().uuidString).mp4")
         try? FileManager.default.removeItem(at: out)
-        guard (try? FileManager.default.moveItem(at: made.url, to: out)) != nil, let after = SizeTarget.fileSize(out) else {
-            note("couldn't stage the shrunk file"); try? FileManager.default.removeItem(at: made.url); return nil
+        guard (try? FileManager.default.moveItem(at: small, to: out)) != nil, let after = SizeTarget.fileSize(out) else {
+            note("couldn't stage the shrunk file"); try? FileManager.default.removeItem(at: small); return nil
         }
         guard SmartRuns.worthIt(original: before, smaller: after, minSaving: Launch.uitest && Launch.args.contains("-seedheavyvideo") ? 1_000_000 : 10_000_000) else {
             note("not worth it: \(before) → \(after) bytes"); try? FileManager.default.removeItem(at: out); return nil
@@ -115,20 +118,7 @@ enum SmartVideos {
 
     /// Puts the smaller copy into Photos with the original's date, place and favourite mark. Returns the new id.
     static func saveToPhotos(_ r: Result) async -> String? {
-        let url = folder.appendingPathComponent(r.file)
-        let original = PHAsset.fetchAssets(withLocalIdentifiers: [r.id], options: nil).firstObject
-        var newID: String?
-        do {
-            try await PHPhotoLibrary.shared().performChanges {
-                let req = PHAssetCreationRequest.forAsset()
-                req.addResource(with: .video, fileURL: url, options: nil)
-                req.creationDate = original?.creationDate
-                req.location = original?.location
-                req.isFavorite = original?.isFavorite ?? false
-                newID = req.placeholderForCreatedAsset?.localIdentifier
-            }
-        } catch { return nil }
-        return newID
+        await Shrinker.copyIn([(r.id, folder.appendingPathComponent(r.file))])?.first
     }
 
     /// iPhone's own prompt to delete the originals; true if the person allowed it.

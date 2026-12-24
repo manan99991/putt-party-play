@@ -14,7 +14,7 @@ final class SpeedUITests: XCTestCase {
             let app = XCUIApplication.tenzy(); app.launchArguments = ["-route", "run-video-fast", "-uitest", "-sample", "-picked"] + more; app.launch()
             XCTAssertTrue(el(app, "speed-length").waitForExistence(timeout: 60), "\(name): no speeds"); keep("\(name)-1")
             let wide = app.windows.firstMatch.frame.width
-            for way in ["faster", "slower"] { for n in ["1.5", "2", "3", "4", "5", "10"] { let b = app.buttons["speed-\(way)-\(n)"].firstMatch; XCTAssertTrue(b.exists, "\(way) \(n)"); XCTAssertGreaterThanOrEqual(b.frame.minX, 0); XCTAssertLessThanOrEqual(b.frame.maxX, wide + 0.5, "\(way) \(n) runs off the side"); XCTAssertGreaterThanOrEqual(b.frame.height, 43.5) } }
+            for way in ["faster", "slower"] { for n in ["1.5", "2", "3", "4", "5", "10"] { let b = app.buttons["speed-\(way)-\(n)"].firstMatch; reach(app, b); XCTAssertTrue(b.exists, "\(way) \(n)"); XCTAssertGreaterThanOrEqual(b.frame.minX, 0); XCTAssertLessThanOrEqual(b.frame.maxX, wide + 0.5, "\(way) \(n) runs off the side"); XCTAssertGreaterThanOrEqual(b.frame.height, 43.5) } }
             let three = app.buttons["speed-slower-3"].firstMatch; reach(app, three); three.tap(); sleep(1); keep("\(name)-2")
             XCTAssertTrue(el(app, "speed-length").label.contains("3× slower"), el(app, "speed-length").label); XCTAssertTrue(el(app, "speed-length").label.contains("→"))
             let go = app.buttons["speed-use"].firstMatch; reach(app, go); keep("\(name)-3"); go.tap()

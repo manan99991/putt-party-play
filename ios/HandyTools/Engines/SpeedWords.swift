@@ -19,7 +19,7 @@ enum SpeedWords {
     }()
 
     static func english(_ ask: String) -> String {
-        guard slow.hit(ask) || fast.hit(ask) else { return ask }
+        guard slow.hit(ask) || fast.hit(ask) || half.hit(ask) || double.hit(ask) else { return ask }
         var t = half.replace(ask, " half speed "); t = double.replace(t, " double speed ")
         let english = Rx.of(#"(?i)\b(?:slow\w*|fast\w*|speed\w*|sped|quick\w*|my|the|this)\b"#).hit(ask)
         let sFast = fast.hit(ask), sSlow = slow.hit(ask)

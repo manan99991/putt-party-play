@@ -1932,6 +1932,9 @@ enum ChainText {
         }
     }
 
+    /// How much of the video becomes the GIF: what was asked for in words, up to 20 seconds, or what goes with the look.
+    static func videoGifSecs(_ v: [String: String]) -> Double { v["secs"].flatMap(Double.init).map { min(20, max(1, $0)) } ?? videoGifLook(v["look"]).secs }
+
     /// The looks a GIF of your photos can be switched between on its result. The first is the default.
     static let gifLooks: [(id: String, name: String)] = [("normal", "Normal"), ("slow", "Slow"), ("fast", "Fast"),
                                                          ("bounce", "Back and forth"), ("fade", "Fade between")]

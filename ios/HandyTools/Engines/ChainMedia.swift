@@ -96,7 +96,7 @@ enum ChainMedia {
             // The first six seconds. Put "Keep the start or the end" before this step to pick another part.
             let length = await VideoEngine.duration(url)
             let look = ChainText.videoGifLook(step.settings["look"])
-            guard let gif = await tenzyGIFFromVideo(url: url, start: 0, duration: min(max(length, 0.2), look.secs), fps: look.fps, speed: look.speed, maxDim: look.dim),
+            guard let gif = await tenzyGIFFromVideo(url: url, start: 0, duration: min(max(length, 0.2), ChainText.videoGifSecs(step.settings)), fps: look.fps, speed: look.speed, maxDim: look.dim),
                   let d = try? Data(contentsOf: gif) else { return .failure(.failed(b)) }
             return .success(.file(d, ext: "gif"))
 

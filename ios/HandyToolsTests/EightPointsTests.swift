@@ -78,10 +78,12 @@ final class EightPointsTests: XCTestCase {
     // 8. a recording of over half an hour, in a voice
     func testALongRecordingInAVoice() async throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("long-\(UUID().uuidString).wav"), rate = 8_000.0, secs = 1_900; defer { try? FileManager.default.removeItem(at: url) }
+        do {      // closed at the end of this, or it has no length yet
         let f = try AVAudioFile(forWriting: url, settings: [AVFormatIDKey: kAudioFormatLinearPCM, AVSampleRateKey: rate, AVNumberOfChannelsKey: 1, AVLinearPCMBitDepthKey: 16, AVLinearPCMIsFloatKey: false])
         // Speech-like bursts with a breath each second; the last ten seconds higher, to know the end is there.
         let b = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: 8_000)); b.frameLength = 8_000
         for s in 0..<secs { let hz: Float = s >= secs - 10 ? 440 : 220; for i in 0..<8_000 { b.floatChannelData![0][i] = i < 6_400 ? 0.3 * sinf(Float(i) * 2 * .pi * hz / 8_000) : 0 }; try f.write(from: b) }
+        }
         let made = await ChainRunner.apply(ChainStep(block: .voiceChange, settings: ["voice": "deep"]), to: .file(try Data(contentsOf: url), ext: "wav"))
         guard case .success(.file(let d, let ext)) = made else { return XCTFail("a long recording was refused: \(made)") }
         XCTAssertEqual(ext, "m4a"); let out = FileManager.default.temporaryDirectory.appendingPathComponent("long-made-\(UUID().uuidString).m4a"); try d.write(to: out); defer { try? FileManager.default.removeItem(at: out) }

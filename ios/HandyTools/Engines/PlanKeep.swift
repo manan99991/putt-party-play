@@ -202,7 +202,7 @@ enum PlanKeep {
         return out
     }
 
-    private static let UNITS = #"(seconds?|secs?|minutes?|mins?|hours?|%|percent|px|pixels?|cm|mm|centimet(?:er|re)s?|inch(?:es)?|dpi|fps|degrees?|°|sentences?|bullet ?points?|bullets?|points|words|lines|paragraphs?|copies|columns?)"#
+    private static let UNITS = #"(seconds?|secs?|minutes?|mins?|hours?|%|percent|px|pixels?|cm|mm|centimet(?:er|re)s?|inch(?:es)?|dpi|fps|degrees?|°|sentences?|bullet ?points?|bullets?|points|words|lines|paragraphs?|copies|columns?|stickers|versions|parts|pieces|gifs|memes)"#
     /// Numbers that say what they have, not what they want: "my 40 minute recording".
     private static let having = Rx.of(#"\b(?:my|this|the|these|our) $"#)
 
@@ -257,6 +257,8 @@ enum PlanKeep {
             if c.steps.contains(where: { $0.block == .videoSpeed }) { c = c.with(.videoSpeed, ["speed": speed(r)]) }
             else if c.startsWith == .video, let n = PlanFill.put(c, ChainStep(block: .videoSpeed, settings: ["speed": speed(r)])) { c = n }
         }
+        // "A GIF of the first 8 seconds" is 8 seconds long, not 6.
+        if let n = c.steps.first(where: { $0.block == .videoTrim })?.settings["secs"].flatMap(Double.init), n > 6, c.steps.contains(where: { $0.block == .videoGif }) { c = c.with(.videoGif, ["secs": ChainPlanner.text(min(20, n))]) }
         if c.steps.contains(where: { $0.block == .pdfLock }) { c = c.with(.pdfLock, guards(s, ask)) }
         if let t = turn(no.rest) { c = c.with(.videoRotate, ["turn": t]) }
         let was = from(s); if let was, c.steps.contains(where: { $0.block == .speechText }) { c = c.with(.speechText, ["lang": was]) }

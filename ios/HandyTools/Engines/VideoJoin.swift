@@ -87,6 +87,7 @@ enum VideoJoin {
         let out = VideoEngine.tempURL("mp4")
         session.outputURL = out; session.outputFileType = .mp4; session.videoComposition = vc; session.metadata = []
         session.audioTimePitchAlgorithm = .spectral
+        session.timeRange = CMTimeRange(start: .zero, duration: CMTimeMultiplyByFloat64(total, multiplier: 1 / r))      // stretched sound may run a little over
         let ok = await ExportGuard.run(session, progress: progress)
         return ok ? out : nil
     }
