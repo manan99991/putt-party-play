@@ -52,8 +52,24 @@ enum DocEngine {
     /// How far the whole page leans, from its longer lines; 0 when it's as good as level.
     static func lean(_ lines: [OCRLine]) -> CGFloat {
         let long = lines.filter { $0.box.width > 0.12 }.map(\.lean).sorted()
-        guard long.count >= 3 else { return 0 }
-        let m = long[long.count / 2]; return abs(m) > 0.004 && abs(m) < 0.4 ? m : 0
+        let m = long.count >= 3 ? long[long.count / 2] : 0, own = abs(m) > 0.004 && abs(m) < 0.4 ? m : 0
+        return slope(lines, own) ?? own
+    }
+    /// The reader often gives level boxes for writing that isn't: then a table's rows show the angle themselves. The slope at which the most pieces
+    /// stand side by side, when that is clearly more than at `own`; nil when it isn't. (24 Dec: a table photographed 2 degrees off lost its columns.)
+    static func slope(_ lines: [OCRLine], _ own: CGFloat) -> CGFloat? {
+        guard lines.count >= 6, lines.count <= 400 else { return nil }
+        let tall = lines.map(\.box.height).sorted()[lines.count / 4], near = tall * 0.35; guard near > 0 else { return nil }
+        var pairs: [(dx: CGFloat, dy: CGFloat)] = []
+        for i in lines.indices { for j in lines.indices where lines[j].box.minX > lines[i].box.maxX - 0.005 {
+            let dx = lines[j].box.midX - lines[i].box.midX, dy = lines[j].box.midY - lines[i].box.midY; if abs(dy) <= 0.16 * dx + near { pairs.append((dx, dy)) }
+        } }
+        guard pairs.count >= 4 else { return nil }
+        func score(_ s: CGFloat) -> CGFloat { var t: CGFloat = 0; for p in pairs { let d = (p.dy - s * p.dx) / near; if abs(d) < 1 { t += 1 - d * d } }; return t }
+        var best = own, top = score(own)
+        let was = max(top, score(0)); top = was
+        for k in -75...75 { let s = CGFloat(k) * 0.002, v = score(s); if v > top { top = v; best = s } }
+        return top >= was * 1.2 + 1 ? best : nil
     }
 
     /// The picture turned so its lines run level; nil when they do already (under a third of a degree).

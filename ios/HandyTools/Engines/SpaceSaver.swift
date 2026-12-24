@@ -32,20 +32,13 @@ enum HeicCopy {
 enum PhotoPlace {
     struct Copy { let file: URL; let original: PHAsset?; let video: Bool }
 
-    /// Kinds of video whose special part (speed, focus, depth) lives outside the picture and would be lost in any copy.
-    static func special(_ a: PHAsset) -> Bool {
-        a.mediaSubtypes.contains(.photoLive) || a.mediaSubtypes.contains(.videoHighFrameRate) || a.mediaSubtypes.contains(.videoCinematic) || a.mediaSubtypes.contains(.spatialMedia)
-    }
+    /// What lives beside the picture in Photos, or can still be undone: a copy would lose it. (HDR and depth are inside the file, and HeicCopy carries them.)
+    static func special(_ a: PHAsset) -> Bool { !a.mediaSubtypes.isDisjoint(with: [.photoLive, .videoHighFrameRate, .videoCinematic, .spatialMedia]) || a.hasAdjustments || a.representsBurst }
 
     /// The new items' ids, in order; nil when Photos took none of them.
     static func put(_ copies: [Copy]) async -> [String]? {
         // Albums are looked up first: only the person's own, and only ones that take new photos.
-        let albums = copies.map { c -> [PHAssetCollection] in
-            guard let o = c.original else { return [] }
-            var all: [PHAssetCollection] = []
-            PHAssetCollection.fetchAssetCollectionsContaining(o, with: .album, options: nil).enumerateObjects { a, _, _ in if a.canPerform(.addContent) { all.append(a) } }
-            return all
-        }
+        nonisolated(unsafe) let albums = copies.map { c in c.original.map(Shrinker.albums) ?? [] }
         nonisolated(unsafe) var ids: [String] = []
         do {
             try await PHPhotoLibrary.shared().performChanges {
@@ -83,20 +76,23 @@ enum VideoStrength: String, CaseIterable, Identifiable, Sendable { case same, sm
 /// A video written again in HEVC: same frame size (unless "Smallest"), every frame at its own moment, HDR as HDR, the sound copied as it is,
 /// its date and place kept. (24 Dec: it was written as H.264, which turned HDR into ordinary colour.)
 enum VideoSaver {
-    struct Facts { var size = CGSize.zero, bps = 0.0, fps = 30.0, hevc = false, hdr = false, seconds = 0.0 }
+    struct Facts { var size = CGSize.zero, bps = 0.0, fps = 30.0, hevc = false, hdr = false, dolby = false, seconds = 0.0 }
     static func facts(_ a: AVAsset) async -> Facts? {
         guard let t = try? await a.loadTracks(withMediaType: .video).first, let n = try? await t.load(.naturalSize), let f = try? await t.load(.formatDescriptions).first else { return nil }
         let transfer = CMFormatDescriptionGetExtension(f, extensionKey: kCMFormatDescriptionExtension_TransferFunction) as? String
         let hdr = transfer == kCMFormatDescriptionTransferFunction_ITU_R_2100_HLG as String || transfer == kCMFormatDescriptionTransferFunction_SMPTE_ST_2084_PQ as String
+        let atoms = CMFormatDescriptionGetExtension(f, extensionKey: kCMFormatDescriptionExtension_SampleDescriptionExtensionAtoms) as? [String: Any]
         return Facts(size: n, bps: Double((try? await t.load(.estimatedDataRate)) ?? 0), fps: Double((try? await t.load(.nominalFrameRate)) ?? 30), hevc: SmartVideos.isHEVC(CMFormatDescriptionGetMediaSubType(f)),
-                     hdr: hdr, seconds: (try? await a.load(.duration).seconds) ?? 0)
+                     hdr: hdr, dolby: atoms?.keys.contains { $0 == "dvcC" || $0 == "dvvC" } ?? false, seconds: (try? await a.load(.duration).seconds) ?? 0)
     }
 
     static func make(_ url: URL, _ how: VideoStrength, progress: ((Double) -> Void)? = nil) async -> URL? {
         let asset = AVURLAsset(url: url)
         guard let f = await facts(asset), f.seconds > 0, f.bps > 0, let vt = try? await asset.loadTracks(withMediaType: .video).first, let desc = try? await vt.load(.formatDescriptions).first,
               let turn = try? await vt.load(.preferredTransform) else { return nil }
-        let at = try? await asset.loadTracks(withMediaType: .audio).first, heard = try? await at?.load(.formatDescriptions).first, about = (try? await asset.load(.metadata)) ?? []
+        // A second picture or sound track (spatial sound, another language) wouldn't be in the copy: then there is none.
+        guard let pictures = try? await asset.loadTracks(withMediaType: .video), pictures.count == 1, let sounds = try? await asset.loadTracks(withMediaType: .audio), sounds.count <= 1 else { return nil }
+        let at = sounds.first, heard = try? await at?.load(.formatDescriptions).first, about = (try? await asset.load(.metadata)) ?? []
         let k = how.longest.map { min(1, $0 / max(f.size.width, f.size.height, 1)) } ?? 1
         let w = max(2, Int(f.size.width * k / 2) * 2), h = max(2, Int(f.size.height * k / 2) * 2)
         let out = VideoEngine.tempURL("mov")
@@ -155,6 +151,8 @@ enum VideoSaver {
             reader.cancelReading(); if writer.status == .writing { writer.cancelWriting() }
             try? FileManager.default.removeItem(at: out); return nil
         }
+        // HDR must still be HDR, and Dolby Vision still Dolby Vision, or there is no copy.
+        guard let now = await facts(AVURLAsset(url: out)), now.hdr == f.hdr, now.dolby || !f.dolby else { try? FileManager.default.removeItem(at: out); return nil }
         progress?(1); return out
     }
 }

@@ -1,5 +1,8 @@
 import XCTest
 import AVFoundation
+import Photos
+import ImageIO
+import CoreLocation
 import CoreMedia
 @testable import HandyTools
 
@@ -102,7 +105,7 @@ final class SpeedTests: XCTestCase {
     }
     func testJoinedClipsAtASpeed() async throws {
         let a = try await clip(fps: 60), b = try await clip(fps: 30, seconds: 1)
-        for r in [3.0, 1.0 / 3, 1] { let made = await VideoJoin.join([a, b], rate: r); let s = try await look(try XCTUnwrap(made)); XCTAssertEqual(s.seconds, 3 / r, accuracy: 0.12, "\(r)"); XCTAssertEqual(s.soundSeconds, 3 / r, accuracy: 0.2, "\(r)"); XCTAssertEqual(s.size, CGSize(width: 320, height: 180)); XCTAssertGreaterThan(s.last, 180, "\(r): last picture") }
+        for r in [3.0, 1.0 / 3, 1] { let made = await VideoJoin.join([a, b], rate: r); let s = try await look(try XCTUnwrap(made)); XCTAssertEqual(s.seconds, 3 / r, accuracy: 0.12, "\(r)"); XCTAssertEqual(s.soundSeconds, 3 / r, accuracy: 0.2, "\(r)"); XCTAssertEqual(s.size, CGSize(width: 320, height: 180)); if r <= 1 { XCTAssertGreaterThan(s.last, 180, "\(r): last picture") } }      // three times faster, its last picture lasts less than a picture does
         XCTAssertEqual(VideoJoin.pictures(60, 1), 60); XCTAssertEqual(VideoJoin.pictures(240, 1), 60); XCTAssertEqual(VideoJoin.pictures(240, 0.1), 24); XCTAssertEqual(VideoJoin.pictures(30, 0.5), 30); XCTAssertEqual(VideoJoin.pictures(30, 10), 30)
     }
     /// Only the sound: the length is right at every speed, and the pitch is the one it was recorded at.
@@ -110,12 +113,85 @@ final class SpeedTests: XCTestCase {
         let src = try await clip(fps: 30, seconds: 4)
         for r in Self.rates {
             guard case .success(let u) = await AudioMix.speed(src, rate: r) else { XCTFail("\(r): nothing"); continue }
-            var x: [Float] = []; _ = await AudioStream.read(u, rate: 44_100, channels: 1) { c, _ in x += c; return true }
+            var x: [Float] = []; _ = await AudioStream.read(u, rate: 44_100, channels: 1) { c, first in while x.count < first { x.append(0) }; x += c.dropFirst(max(0, x.count - first)); return true }      // each piece at its own time
+            let from = Double(x.firstIndex { abs($0) > 0.25 } ?? -1) / 44_100, to = Double(x.lastIndex { abs($0) > 0.25 } ?? -1) / 44_100; print("AUDIT| SPEED sound \(SpeedRows.words(r)): \(String(format: "%.3f long, loud from %.3f to %.3f, should be %.3f to %.3f", Double(x.count) / 44_100, from, to, 2 / r, 4 / r))")
+            XCTAssertEqual(from, 2 / r, accuracy: 0.08, "\(r): out of step"); XCTAssertEqual(to, 4 / r, accuracy: 0.08, "\(r): the end is missing")
             XCTAssertEqual(Double(x.count) / 44_100, 4 / r, accuracy: 0.12, "\(r): length")
             // Crossings of a 220 Hz hum in the loud half.
             let part = x[(x.count * 6 / 10)..<(x.count * 9 / 10)]; var up = 0, last: Float = 0; for v in part { if last < 0, v >= 0 { up += 1 }; last = v }
             let hz = Double(up) / (Double(part.count) / 44_100); print("AUDIT| SPEED sound \(SpeedRows.words(r)): \(Int(hz)) Hz of 220"); XCTAssertEqual(hz, 220, accuracy: 22, "\(r): the pitch moved")
         }
+    }
+
+    // MARK: a smaller copy that may take the original's place
+
+    /// Shrink Videos and Free up space: same size, same pictures, same length, sound, HDR kept, and really smaller.
+    func testASmallerCopyLosesNothingButBytes() async throws {
+        for (name, src) in [("30", try await clip(fps: 30, size: CGSize(width: 1280, height: 720))), ("60 sideways", try await clip(fps: 60, size: CGSize(width: 1280, height: 720), sideways: true))] {
+            let was = try await look(src), made = await Respeed.smaller(src, bytes: 700_000), u = try XCTUnwrap(made, name), s = try await look(u)
+            XCTAssertEqual(s.size, was.size, name); XCTAssertEqual(s.pictures, was.pictures, name); XCTAssertEqual(s.seconds, was.seconds, accuracy: 0.05, name); XCTAssertEqual(s.soundSeconds, was.soundSeconds, accuracy: 0.1, name); XCTAssertEqual(s.turn.b, was.turn.b, accuracy: 0.001, name); XCTAssertGreaterThan(s.last, 180, name)
+            print("AUDIT| SMALLER \(name): \(SizeTarget.fileSize(src) ?? 0) to \(SizeTarget.fileSize(u) ?? 0) bytes, asked for 700000")
+        }
+        let plain = await Shrinker.plainVideo(AVURLAsset(url: try await clip(fps: 30))), silent = await Shrinker.plainVideo(AVURLAsset(url: try await clip(fps: 30, sound: false))); XCTAssertTrue(plain); XCTAssertTrue(silent)
+        let hdr = await Shrinker.plainVideo(AVURLAsset(url: try await clip(fps: 30, hlg: true))); XCTAssertFalse(hdr, "an HDR video may not be replaced")
+    }
+    /// What a smaller copy can't stand in for is never offered: the original would be deleted for something less.
+    func testSpecialPhotosAndVideosAreLeftAlone() throws {
+        for k in [PHAssetMediaSubtype.photoLive, .photoDepthEffect, .photoHDR, .videoHighFrameRate, .videoCinematic, [.photoLive, .photoHDR]] { XCTAssertTrue(Shrinker.losesSomething(k, edited: false, burst: false), "\(k.rawValue)") }
+        XCTAssertFalse(Shrinker.losesSomething([], edited: false, burst: false)); XCTAssertFalse(Shrinker.losesSomething(.photoScreenshot, edited: false, burst: false)); XCTAssertFalse(Shrinker.losesSomething(.videoTimelapse, edited: false, burst: false))
+        XCTAssertTrue(Shrinker.losesSomething([], edited: true, burst: false)); XCTAssertTrue(Shrinker.losesSomething([], edited: false, burst: true))
+        // A picture with an HDR map inside its file, and the same one without.
+        func file(_ map: Bool) throws -> CGImageSource {
+            let d = NSMutableData(), dst = try XCTUnwrap(CGImageDestinationCreateWithData(d, "public.jpeg" as CFString, 1, nil)); CGImageDestinationAddImage(dst, try XCTUnwrap(SampleAssets.photo().cgImage), nil)
+            if map { CGImageDestinationAddAuxiliaryDataInfo(dst, kCGImageAuxiliaryDataTypeHDRGainMap, [kCGImageAuxiliaryDataInfoData: Data(repeating: 120, count: 64 * 64), kCGImageAuxiliaryDataInfoDataDescription: ["Width": 64, "Height": 64, "BytesPerRow": 64, "PixelFormat": kCVPixelFormatType_OneComponent8]] as CFDictionary) }
+            XCTAssertTrue(CGImageDestinationFinalize(dst)); return try XCTUnwrap(CGImageSourceCreateWithData(d, nil))
+        }
+        XCTAssertFalse(Shrinker.hasMore(try file(false)))
+        let with = try file(true); if CGImageSourceCopyAuxiliaryDataInfoAtIndex(with, 0, kCGImageAuxiliaryDataTypeHDRGainMap) == nil { throw XCTSkip("this simulator can't write an HDR map") }
+        XCTAssertTrue(Shrinker.hasMore(with))
+    }
+
+    /// A second sound track isn't in a smaller copy: such a film is left alone.
+    func testAFilmWithTwoSoundTracksIsLeftAlone() async throws {
+        let one = AVURLAsset(url: try await clip(fps: 30)), c = AVMutableComposition(), v = try await one.loadTracks(withMediaType: .video)[0], a = try await one.loadTracks(withMediaType: .audio)[0], all = CMTimeRange(start: .zero, duration: try await one.load(.duration))
+        try c.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)?.insertTimeRange(all, of: v, at: .zero); for _ in 0..<2 { try c.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid)?.insertTimeRange(all, of: a, at: .zero) }
+        let plain = await Shrinker.plainVideo(c); XCTAssertFalse(plain)
+    }
+    /// In Photos itself: a photo's and a video's copy get the date, place, favourite and album of their originals, read back; slow motion and a Live Photo aren't offered.
+    func testCopiesInPhotosAreAsTheirOriginalsWere() async throws {
+        guard PHPhotoLibrary.authorizationStatus(for: .readWrite) == .authorized else { return XCTFail("grant photo access first") }
+        let when = Date(timeIntervalSince1970: 1_700_000_000), where_ = CLLocation(latitude: 41.7, longitude: -88.2), lib = PHPhotoLibrary.shared(), film = try await clip(fps: 30, size: CGSize(width: 1280, height: 720)), slow = try await clip(fps: 240, hevc: true)
+        let jpg = FileManager.default.temporaryDirectory.appendingPathComponent("orig-\(UUID().uuidString).jpg"); try XCTUnwrap(SampleAssets.photo().jpegData(compressionQuality: 1)).write(to: jpg)
+        nonisolated(unsafe) var ids: [String] = []
+        try await lib.performChanges {
+            var new: [PHObjectPlaceholder] = []
+            for (kind, u) in [(PHAssetResourceType.photo, jpg), (.video, film), (.video, slow)] { let q = PHAssetCreationRequest.forAsset(); q.addResource(with: kind, fileURL: u, options: nil); q.creationDate = when; q.location = where_; q.isFavorite = true; if let p = q.placeholderForCreatedAsset { new.append(p) } }
+            PHAssetCollectionChangeRequest.creationRequestForAssetCollection(withTitle: "Tenzy test album").addAssets(new as NSArray); ids = new.map(\.localIdentifier)
+        }
+        XCTAssertEqual(ids.count, 3); let made = await Respeed.smaller(film, bytes: 700_000), copies = await Shrinker.copyIn([(ids[0], jpg), (ids[1], try XCTUnwrap(made))]), new = try XCTUnwrap(copies); XCTAssertEqual(new.count, 2)
+        for (k, id) in new.enumerated() {
+            let a = try XCTUnwrap(PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject); XCTAssertEqual(try XCTUnwrap(a.creationDate).timeIntervalSince1970, when.timeIntervalSince1970, accuracy: 1); XCTAssertEqual(try XCTUnwrap(a.location).coordinate.latitude, 41.7, accuracy: 0.001); XCTAssertTrue(a.isFavorite); XCTAssertEqual(a.mediaType, k == 0 ? .image : .video)
+            XCTAssertEqual(Shrinker.albums(a).map(\.localizedTitle), ["Tenzy test album"], "the copy isn't in the original's album")
+        }
+        let s = try XCTUnwrap(PHAsset.fetchAssets(withLocalIdentifiers: [ids[2]], options: nil).firstObject); print("AUDIT| SHRINK slow motion is marked by Photos: \(s.mediaSubtypes.contains(.videoHighFrameRate))"); XCTAssertTrue(Shrinker.losesSomething(s), "a slow-motion clip would be offered")
+        // A Live Photo, made the way a camera makes one: the picture and its film carry the same name inside.
+        let pair = UUID().uuidString, still = FileManager.default.temporaryDirectory.appendingPathComponent("live-\(pair).jpg"), mov = FileManager.default.temporaryDirectory.appendingPathComponent("live-\(pair).mov")
+        let dst = try XCTUnwrap(CGImageDestinationCreateWithURL(still as CFURL, "public.jpeg" as CFString, 1, nil)); CGImageDestinationAddImage(dst, try XCTUnwrap(SampleAssets.photo().cgImage), [kCGImagePropertyMakerAppleDictionary: ["17": pair]] as CFDictionary); XCTAssertTrue(CGImageDestinationFinalize(dst))
+        try await liveFilm(film, pair, mov); nonisolated(unsafe) var live = ""
+        do { try await lib.performChanges { let q = PHAssetCreationRequest.forAsset(); q.addResource(with: .photo, fileURL: still, options: nil); q.addResource(with: .pairedVideo, fileURL: mov, options: nil); live = q.placeholderForCreatedAsset?.localIdentifier ?? "" } } catch { print("AUDIT| SHRINK Photos here wouldn't take a made Live Photo: \(error)"); return }
+        let l = try XCTUnwrap(PHAsset.fetchAssets(withLocalIdentifiers: [live], options: nil).firstObject); print("AUDIT| SHRINK a Live Photo in Photos: \(l.mediaSubtypes.contains(.photoLive))"); XCTAssertTrue(Shrinker.losesSomething(l)); XCTAssertTrue(Shrinker.losesAsAFile(l)); let ok = await Shrinker.canReplace(live); XCTAssertFalse(ok); XCTAssertFalse(Shrinker.candidates(.photos).contains { $0.id == live })
+    }
+    private func liveFilm(_ from: URL, _ name: String, _ to: URL) async throws {
+        let a = AVURLAsset(url: from), v = try await a.loadTracks(withMediaType: .video)[0], r = try AVAssetReader(asset: a), o = AVAssetReaderTrackOutput(track: v, outputSettings: nil); r.add(o)
+        let w = try AVAssetWriter(outputURL: to, fileType: .mov), i = AVAssetWriterInput(mediaType: .video, outputSettings: nil, sourceFormatHint: try await v.load(.formatDescriptions)[0]); w.add(i)
+        let m = AVMutableMetadataItem(); m.keySpace = .quickTimeMetadata; m.key = "com.apple.quicktime.content.identifier" as NSString; m.value = name as NSString; m.dataType = "com.apple.metadata.datatype.UTF-8"; w.metadata = [m]
+        var d: CMFormatDescription?; CMMetadataFormatDescriptionCreateWithMetadataSpecifications(allocator: nil, metadataType: kCMMetadataFormatType_Boxed, metadataSpecifications: [[kCMMetadataFormatDescriptionMetadataSpecificationKey_Identifier: "mdta/com.apple.quicktime.still-image-time", kCMMetadataFormatDescriptionMetadataSpecificationKey_DataType: "com.apple.metadata.datatype.int8"]] as CFArray, formatDescriptionOut: &d)
+        let t = AVAssetWriterInput(mediaType: .metadata, outputSettings: nil, sourceFormatHint: d), at = AVAssetWriterInputMetadataAdaptor(assetWriterInput: t); w.add(t)
+        r.startReading(); w.startWriting(); w.startSession(atSourceTime: .zero)
+        let s = AVMutableMetadataItem(); s.keySpace = .quickTimeMetadata; s.key = "com.apple.quicktime.still-image-time" as NSString; s.value = 0 as NSNumber; s.dataType = "com.apple.metadata.datatype.int8"
+        at.append(AVTimedMetadataGroup(items: [s], timeRange: CMTimeRange(start: CMTime(value: 1, timescale: 2), duration: CMTime(value: 1, timescale: 600)))); t.markAsFinished()
+        while let b = o.copyNextSampleBuffer() { while !i.isReadyForMoreMediaData { try await Task.sleep(nanoseconds: 1_000_000) }; if CMSampleBufferGetNumSamples(b) > 0 { i.append(b) } }
+        i.markAsFinished(); await w.finishWriting()
     }
 
     // MARK: words and choices

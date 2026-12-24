@@ -730,6 +730,9 @@ enum DataGrab {
         // Poster capitals read as a normal title ("Speed Dating DINNER" → "Speed Dating Dinner").
         e.title = e.title.split(separator: " ").map { w in w.count > 3 && w == w.uppercased() ? w.capitalized : String(w) }.joined(separator: " ")
 
+        // "Book Club" is what it is, not where: a line that is the title is no place, unless it says "at" or "in".
+        if !e.location.isEmpty, e.location.lowercased() == e.title.lowercased(), e.title.range(of: #"\b(?:at|in)\b"#, options: [.regularExpression, .caseInsensitive]) == nil { e.location = "" }
+
         // The rest worth keeping with the event: prices, tickets, contact, the details.
         if let link = matches(#"(?:https?://)?(?:www\.)[a-z0-9-]+\.[a-z.]{2,}(?:/\S*)?"#, in: joined, options: .caseInsensitive).first(where: { !isWatermark($0) }) {
             e.url = link.lowercased().hasPrefix("http") ? link : "https://" + link.lowercased()

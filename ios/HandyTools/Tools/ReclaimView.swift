@@ -177,7 +177,7 @@ struct ReclaimView: View {
                               : String(format: L("You'll get back %@."), Reclaim.human(total.reclaimed)))
                 .font(HandyFont.title).fixedSize(horizontal: false, vertical: true)
             if skipped > 0 {
-                Text("\(skipped) \(L("left as they are — smaller copies would have looked different or saved too little."))")
+                Text("\(skipped) \(L("left as they are — smaller copies would have looked different, lost something or saved too little."))")
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
             ForEach($made) { $m in
@@ -293,7 +293,7 @@ struct ReclaimView: View {
                                                   videos: videos.map { Reclaim.Pick(id: $0.id, bytes: $0.bytes, isVideo: true) },
                                                   n: 20).map(\.id))
                     await MainActor.run {
-                        found = list; picked = big; stage = .picking
+                        found = list; picked = big; stage = .picking; note = Shrinker.leftNote([.photos, .videos])
                         if s == .limited { note = "Tenzy can only see the photos you chose. Allow full access in Settings to find everything." }
                     }
                 }

@@ -56,7 +56,17 @@ enum Respeed {
             if let out = await write(asset, v, whole: whole, rate: r, fps: fps, copy: k, progress: progress) { return out }
             if Task.isCancelled { return nil }
         }
-        return await write(asset, v, whole: whole, rate: r, fps: fps, copy: nil, progress: progress)
+        if let out = await write(asset, v, whole: whole, rate: r, fps: fps, copy: nil, progress: progress) { StuckFile.clear(); return out }
+        if !Task.isCancelled { StuckFile.say(url) }
+        return nil
+    }
+
+    /// The same video at about `bytes`: HEVC at its own size, its own pictures a second and its own colours (HDR stays HDR), with what the camera wrote in it.
+    static func smaller(_ url: URL, bytes: Int, progress: ((Double) -> Void)? = nil) async -> URL? {
+        let asset = AVURLAsset(url: url)
+        guard let v = try? await asset.loadTracks(withMediaType: .video).first, let whole = try? await asset.load(.duration), whole.seconds > 0 else { return nil }
+        let bits = Double(bytes) * 8 / whole.seconds - 260_000; guard bits > 200_000 else { return nil }
+        return await write(asset, v, whole: whole, rate: 1, fps: Double((try? await v.load(.nominalFrameRate)) ?? 30), copy: nil, bits: bits, progress: progress)
     }
 
     /// Pictures in the file, hidden ones too, without decoding any.
@@ -79,7 +89,9 @@ enum Respeed {
         guard writer.canAdd(input) else { return nil }
         writer.add(input)
         let length = CMTimeMultiplyByFloat64(whole, multiplier: 1 / r)
-        return await run(writer, readers: [track.reader], end: length, lanes: [Lane(input: input, next: { track.output.copyNextSampleBuffer() })], length: length.seconds, progress: progress) ? out : nil
+        if await run(writer, readers: [track.reader], end: length, lanes: [Lane(input: input, next: { within(length) { track.output.copyNextSampleBuffer() } })], length: length.seconds, progress: progress) { StuckFile.clear(); return out }
+        if !Task.isCancelled { StuckFile.say(src) }
+        return nil
     }
 
     // MARK: the work
@@ -108,7 +120,19 @@ enum Respeed {
         return Sound(reader: reader, output: out, settings: [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: hz, AVNumberOfChannelsKey: ch, AVEncoderBitRateKey: AACRate.safe(ch == 2 ? 256_000 : 128_000, sampleRate: hz, channels: ch)])
     }
 
-    private static func write(_ asset: AVURLAsset, _ v: AVAssetTrack, whole: CMTime, rate r: Double, fps: Double, copy: CMFormatDescription?, progress: ((Double) -> Void)?) async -> URL? {
+    /// Stretched sound comes out a little longer than asked for: what lies beyond the end isn't written.
+    private static func within(_ end: CMTime, _ pull: () -> CMSampleBuffer?) -> CMSampleBuffer? {
+        guard let s = pull() else { return nil }
+        guard let d = CMSampleBufferGetFormatDescription(s), let hz = CMAudioFormatDescriptionGetStreamBasicDescription(d)?.pointee.mSampleRate, hz > 0 else { return s }
+        let n = CMSampleBufferGetNumSamples(s), left = Int(((end - CMSampleBufferGetPresentationTimeStamp(s)).seconds * hz).rounded())
+        if left >= n { return s }
+        // Read on to the end all the same, so the reader is finished too.
+        guard left > 0 else { while pull() != nil {}; return nil }
+        var cut: CMSampleBuffer?; CMSampleBufferCopySampleBufferForRange(allocator: nil, sampleBuffer: s, sampleRange: CFRange(location: 0, length: left), sampleBufferOut: &cut)
+        return cut ?? s
+    }
+
+    private static func write(_ asset: AVURLAsset, _ v: AVAssetTrack, whole: CMTime, rate r: Double, fps: Double, copy: CMFormatDescription?, bits fixed: Double? = nil, progress: ((Double) -> Void)?) async -> URL? {
         let out = VideoEngine.tempURL("mp4")
         guard let size = try? await v.load(.naturalSize), size.width > 1, size.height > 1, let reader = try? AVAssetReader(asset: asset), let writer = try? AVAssetWriter(outputURL: out, fileType: .mp4) else { return nil }
         let kind = (try? await v.load(.formatDescriptions))?.first, turn = (try? await v.load(.preferredTransform)) ?? .identity
@@ -140,43 +164,42 @@ enum Respeed {
             guard reader.canAdd(o) else { return nil }
             reader.add(o)
             // As many pictures a second as the original had, 60 at most.
-            let steady = min(60, max(1, fps.rounded())), thin = fps * r > shown
-            let newer = hdr != nil || kind.map { CMFormatDescriptionGetMediaSubType($0) != kCMVideoCodecType_H264 } ?? false
+            let steady = min(60, max(1, fps.rounded())), thin = fixed == nil && fps * r > shown
+            let newer = fixed != nil || hdr != nil || kind.map { CMFormatDescriptionGetMediaSubType($0) != kCMVideoCodecType_H264 } ?? false
             // At least the original's own data for each picture, and never less than looks clean at this size.
             let was = Double((try? await v.load(.estimatedDataRate)) ?? 0) / max(1, fps), pictures = thin ? steady : fps * r
-            let bits = max(was * 1.5, Double(side.0 * side.1) * (newer ? 0.14 : 0.24)) * max(10, pictures)
+            let bits = fixed ?? max(was * 1.5, Double(side.0 * side.1) * (newer ? 0.14 : 0.24)) * max(10, pictures)
             var squeeze: [String: Any] = [AVVideoAverageBitRateKey: Int(min(bits, 160_000_000)), AVVideoExpectedSourceFrameRateKey: Int(max(1, pictures.rounded()))]
             if hdr != nil { squeeze[AVVideoProfileLevelKey] = kVTProfileLevel_HEVC_Main10_AutoLevel as String } else if !newer { squeeze[AVVideoProfileLevelKey] = AVVideoProfileLevelH264HighAutoLevel }
             var set: [String: Any] = [AVVideoCodecKey: newer ? AVVideoCodecType.hevc : .h264, AVVideoWidthKey: side.0, AVVideoHeightKey: side.1, AVVideoCompressionPropertiesKey: squeeze]
             if let hdr { set[AVVideoColorPropertiesKey] = [AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_2020, AVVideoTransferFunctionKey: hdr, AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_2020] }
             guard writer.canApply(outputSettings: set, forMediaType: .video) else { return nil }
             let i = AVAssetWriterInput(mediaType: .video, outputSettings: set); i.expectsMediaDataInRealTime = false; i.transform = turn; i.mediaTimeScale = 90_000
-            var slot = -1, spare: CMSampleBuffer?, over = false
+            var slot = -1, held: CMSampleBuffer?, last: CMSampleBuffer?, over = false
             func timed(_ s: CMSampleBuffer, _ t: CMTime) -> CMSampleBuffer? { try? CMSampleBuffer(copying: s, withNewTiming: [CMSampleTimingInfo(duration: .invalid, presentationTimeStamp: t, decodeTimeStamp: .invalid)]) }
             picture = Lane(input: i, next: {
                 while !over {
-                    guard let s = o.copyNextSampleBuffer() else {
-                        over = true
-                        // The very last picture of the original is the last one here too.
-                        guard let s = spare else { return nil }
-                        slot += 1; return timed(s, CMTime(value: CMTimeValue(slot), timescale: CMTimeScale(steady)))
-                    }
+                    func out(_ s: CMSampleBuffer) -> CMSampleBuffer? { timed(s, CMTime(value: CMTimeValue(slot), timescale: CMTimeScale(steady))) }
+                    // One picture is held back until the next one's place is known: the very last picture of the original is the last one here too.
+                    guard let s = o.copyNextSampleBuffer() else { over = true; return (last ?? held).flatMap(out) }
                     guard CMSampleBufferGetImageBuffer(s) != nil else { continue }
                     let t = CMSampleBufferGetPresentationTimeStamp(s)
                     if !thin { return timed(s, again(t)) }
                     let k = Int((t.seconds / r * steady + 0.001).rounded(.down))
-                    if k > slot { slot = k; spare = nil; return timed(s, CMTime(value: CMTimeValue(k), timescale: CMTimeScale(steady))) }
-                    spare = s
+                    guard k > slot else { last = s; continue }
+                    let ready = held.flatMap(out); held = s; last = nil; slot = k
+                    if let ready { return ready }
                 }
                 return nil
             })
         }
+        if fixed != nil { writer.metadata = (try? await asset.load(.metadata)) ?? [] }
         guard writer.canAdd(picture.input) else { return nil }
         writer.add(picture.input)
         var lanes = [picture], readers = [reader]
         if r <= soundMost, let a = try? await asset.loadTracks(withMediaType: .audio).first, let s = await squeezed(a, whole, r) {
             let i = AVAssetWriterInput(mediaType: .audio, outputSettings: s.settings); i.expectsMediaDataInRealTime = false
-            if writer.canAdd(i) { writer.add(i); lanes.append(Lane(input: i, next: { s.output.copyNextSampleBuffer() })); readers.append(s.reader) }
+            if writer.canAdd(i) { writer.add(i); lanes.append(Lane(input: i, next: { within(length) { s.output.copyNextSampleBuffer() } })); readers.append(s.reader) }
         }
         return await run(writer, readers: readers, end: length, lanes: lanes, length: length.seconds, progress: progress) ? out : nil
     }

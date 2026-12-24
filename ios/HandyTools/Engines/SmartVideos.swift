@@ -33,10 +33,10 @@ enum SmartVideos {
         return d
     }
 
-    /// The window's videos (taken or saved in it), as the picking rules need them.
-    static func found(in window: DateInterval) -> [(SmartRuns.Found, PHAsset)] {
+    /// The window's videos (taken or saved in it), as the picking rules need them. `whole`: only those a smaller copy can stand in for.
+    static func found(in window: DateInterval, whole: Bool = false) -> [(SmartRuns.Found, PHAsset)] {
         var out: [(SmartRuns.Found, PHAsset)] = []
-        for a in WindowPhotos.fetch(.video, in: window) {
+        for a in WindowPhotos.fetch(.video, in: window) where !(whole && Shrinker.losesSomething(a)) {
             let res = PHAssetResource.assetResources(for: a).first { $0.type == .video || $0.type == .fullSizeVideo }
             let bytes = (res?.value(forKey: "fileSize") as? NSNumber)?.intValue ?? 0
             out.append((SmartRuns.Found(id: a.localIdentifier, created: a.creationDate ?? window.end, isVideo: true, bytes: bytes,

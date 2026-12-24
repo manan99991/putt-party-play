@@ -1,6 +1,7 @@
 import Foundation
 import UIKit
 import Photos
+import AVFoundation
 import ImageIO
 import UniformTypeIdentifiers
 
@@ -50,6 +51,48 @@ enum Shrinker {
         PHAssetResource.assetResources(for: a).first { $0.type == .photo || $0.type == .fullSizePhoto }?.uniformTypeIdentifier ?? ""
     }
 
+    // MARK: What is never touched
+
+    /// A smaller copy can't be all that this one is: the moving part of a Live Photo, the depth of a portrait, HDR, a slow-motion clip's timing, a film's focus,
+    /// an edit that can still be undone, the other shots of a burst. Such originals are left alone. (24 Dec: a Live Photo saved as JPEG came back as a still,
+    /// and the original was offered for deletion.)
+    static func losesSomething(_ kind: PHAssetMediaSubtype, edited: Bool, burst: Bool) -> Bool {
+        var special: PHAssetMediaSubtype = [.photoLive, .photoDepthEffect, .photoHDR, .videoHighFrameRate, .videoCinematic]
+        if #available(iOS 18.0, *) { special.insert(.spatialMedia) }
+        return !kind.isDisjoint(with: special) || edited || burst
+    }
+    static func losesSomething(_ a: PHAsset) -> Bool { losesSomething(a.mediaSubtypes, edited: a.hasAdjustments, burst: a.representsBurst) }
+    /// Even its own file, byte for byte, hasn't got these: they are kept beside it in Photos.
+    static func losesAsAFile(_ a: PHAsset) -> Bool { !a.mediaSubtypes.isDisjoint(with: [.photoLive, .videoHighFrameRate, .videoCinematic]) || a.hasAdjustments || a.representsBurst }
+    /// Whether deleting `a` as a copy of `kept` loses something `kept` hasn't got: a Live Photo beside its own still isn't a duplicate.
+    static func isMore(_ a: PHAsset, than kept: PHAsset) -> Bool {
+        let special: PHAssetMediaSubtype = [.photoLive, .photoDepthEffect, .photoHDR, .videoHighFrameRate, .videoCinematic]
+        return !a.mediaSubtypes.intersection(special).isSubset(of: kept.mediaSubtypes) || a.hasAdjustments && !kept.hasAdjustments
+    }
+    /// Depth, mattes or an HDR map inside the photo's file: a plain copy hasn't got them.
+    static func hasMore(_ src: CGImageSource) -> Bool {
+        let kinds = [kCGImageAuxiliaryDataTypeHDRGainMap, kCGImageAuxiliaryDataTypeISOGainMap, kCGImageAuxiliaryDataTypeDepth, kCGImageAuxiliaryDataTypeDisparity, kCGImageAuxiliaryDataTypePortraitEffectsMatte]
+        return CGImageSourceGetCount(src) > 1 || kinds.contains { CGImageSourceCopyAuxiliaryDataInfoAtIndex(src, 0, $0) != nil }
+    }
+    /// How many big ones the last scan left alone for that reason.
+    nonisolated(unsafe) static var leftAlone: [Media: Int] = [:]
+    static func leftNote(_ media: [Media]) -> String? {
+        let n = media.reduce(0) { $0 + (leftAlone[$1] ?? 0) }
+        return n == 0 ? nil : String(format: L("%d left alone: Live Photos, slow motion, bursts and edited ones would lose something."), n)
+    }
+
+    /// The person's own albums it is in, so the copy goes there too.
+    static func albums(_ a: PHAsset) -> [PHAssetCollection] {
+        var out: [PHAssetCollection] = []
+        PHAssetCollection.fetchAssetCollectionsContaining(a, with: .album, options: nil).enumerateObjects { c, _, _ in if c.canPerform(.addContent) { out.append(c) } }
+        return out
+    }
+    /// Inside a change to the library: puts the new copy in those albums.
+    static func sameAlbums(_ new: PHObjectPlaceholder?, _ albums: [PHAssetCollection]) {
+        guard let new else { return }
+        for c in albums { PHAssetCollectionChangeRequest(for: c)?.addAssets([new] as NSArray) }
+    }
+
     // MARK: Scan cache — remember what we already measured so a re-scan only reads NEW media.
     // Reading each asset's file size (and photo kind) is the slow part of a scan; caching it by asset id
     // makes the first scan full and every scan after near-instant. Value meaning:
@@ -85,7 +128,7 @@ enum Shrinker {
         let cache = loadCache(m)
         var fresh: [String: Int] = [:]               // rebuilt for the assets that still exist (drops deleted ones)
         var out: [Candidate] = []
-        var measuredNew = 0
+        var measuredNew = 0, left = 0
         func tick() { measuredNew += 1; if measuredNew % 20 == 0 { onProgress?(measuredNew) } }
         let type: PHAssetMediaType = (m == .videos) ? .video : .image
         PHAsset.fetchAssets(with: type, options: o).enumerateObjects { a, _, _ in
@@ -106,12 +149,10 @@ enum Shrinker {
                 tick()
             }
             fresh[id] = b
-            // A Live Photo's motion, slow motion, cinematic focus and 3D aren't in the picture itself: a copy would lose them.
-            if PhotoPlace.special(a) { return }
             let floor = (m == .videos) ? 25_000_000 : 1_000_000
-            if b >= floor { out.append(Candidate(asset: a, bytes: b)) }
+            if b >= floor { if PhotoPlace.special(a) { left += 1 } else { out.append(Candidate(asset: a, bytes: b)) } }
         }
-        saveCache(m, fresh)
+        saveCache(m, fresh); leftAlone[m] = left
         onProgress?(measuredNew)
         return Array(out.sorted { $0.bytes > $1.bytes }.prefix(max))
     }
@@ -161,16 +202,34 @@ enum Shrinker {
     /// one iPhone prompt. Said no there: both stay, and the screen says so. Photos and videos may be mixed.
     @MainActor static func keep(_ made: [Made]) async -> (freed: Int, kept: Int, deleted: Bool) {
         let chosen = made.filter(\.keepNew)
-        guard !chosen.isEmpty else { return (0, 0, false) }
-        var byID: [String: PHAsset] = [:]
-        PHAsset.fetchAssets(withLocalIdentifiers: chosen.map(\.id), options: nil).enumerateObjects { a, _, _ in byID[a.localIdentifier] = a }
-        let copies = chosen.map { PhotoPlace.Copy(file: $0.file, original: byID[$0.id], video: byID[$0.id]?.mediaType == .video) }
-        guard let new = await PhotoPlace.put(copies), new.count == chosen.count else { return (0, 0, false) }
+        guard !chosen.isEmpty, await copyIn(chosen.map { ($0.id, $0.file) })?.count == chosen.count else { return (0, 0, false) }
         let deleted = await SmartVideos.deleteOriginals(chosen.map(\.id))
+        // Said no at iPhone's prompt: both copies stay in Photos (a second delete prompt for the new ones would be one
+        // too many); the screen says so, and either can be deleted in Photos.
         if !deleted { return (0, chosen.count, false) }
         for m in made { try? FileManager.default.removeItem(at: m.file) }
         DeletedNote.show(.photos)
         return (chosen.reduce(0) { $0 + $1.saving }, chosen.count, true)
+    }
+
+    /// Puts copies into Photos as their originals were: date, place, favourite, file name and the person's own albums. The new ids, or nil when Photos said no.
+    static func copyIn(_ copies: [(id: String, file: URL)]) async -> [String]? {
+        var found: [String: PHAsset] = [:]
+        PHAsset.fetchAssets(withLocalIdentifiers: copies.map(\.id), options: nil).enumerateObjects { a, _, _ in found[a.localIdentifier] = a }
+        return await PhotoPlace.put(copies.map { c in let o = found[c.id]; return PhotoPlace.Copy(file: c.file, original: o, video: o.map { $0.mediaType == .video } ?? KeepFiles.isVideo(c.file)) })
+    }
+
+    /// The same question for a result that could take an original's place ("Save and delete the big original"): its file is looked into as well.
+    static func canReplace(_ id: String) async -> Bool {
+        guard let a = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject, !losesSomething(a) else { return false }
+        if a.mediaType == .video { guard let v = await SmartVideos.avAsset(a) else { return false }; return await plainVideo(v) }
+        guard let d = await PhotoFetch.data(a)?.0, let src = CGImageSourceCreateWithData(d as CFData, nil) else { return false }
+        return !hasMore(src)
+    }
+    /// One picture track in ordinary colour and at most one sound track: anything more (HDR, another language, spatial) wouldn't all be in a smaller copy.
+    static func plainVideo(_ v: AVAsset) async -> Bool {
+        guard let p = try? await v.loadTracks(withMediaType: .video), p.count == 1, let s = try? await v.loadTracks(withMediaType: .audio), s.count <= 1, let kinds = try? await p[0].load(.formatDescriptions) else { return false }
+        return kinds.allSatisfy { Respeed.transfer(of: $0) == nil }
     }
 
     static func size(_ n: Int) -> String { ByteCountFormatter.string(fromByteCount: Int64(n), countStyle: .file) }
