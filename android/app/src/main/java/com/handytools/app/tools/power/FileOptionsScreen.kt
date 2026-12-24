@@ -236,6 +236,7 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
     wrong?.takeIf { it != com.handytools.app.tools.DamagedFile.LOCKED }?.let { why ->
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
             FileHead(u, m); WrongNote(why, u)
+            if (why == com.handytools.app.tools.DamagedFile.CUT) OpenFirstRow(line) { onOpen(u) }
             Text(I18n.t("It may not have downloaded all the way: get it or have it sent again."), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground)
             OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
             OptionRow(Icons.Outlined.Share, "Share or save", "Send it on, or keep a copy", Modifier.testTag("file-share")) { shareAll(ctx, listOf(u)) }

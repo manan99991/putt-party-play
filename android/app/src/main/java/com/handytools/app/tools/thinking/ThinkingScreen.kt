@@ -93,7 +93,7 @@ fun ThinkingScreen() {
     }
 
     PowerToolPage("thinking", compactHeader = answer != null) {
-        com.handytools.app.tools.AskForWork(answer?.let { listOf(it, board, broken) })
+        com.handytools.app.tools.AskForWork(answer?.let { listOf(it, board, broken) } ?: input.trim().ifEmpty { null })
         val a = answer
         if (a == null) {
             OutlinedTextField(
