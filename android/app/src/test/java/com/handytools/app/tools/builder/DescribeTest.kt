@@ -98,4 +98,12 @@ class DescribeTest {
         assertNull("unknown step", PlanModel.parse("readText\nprintIt", "read this photo")); assertNull("they don't fit", PlanModel.parse("videoMute\nreadText", "read this photo"))
         assertNull("a lock nobody asked for", PlanModel.parse("pdfShrink\npdfLock", "make my pdf smaller")); assertNull("the other way round", PlanModel.parse("pdfLock", "take the password off my pdf")); assertNull(PlanModel.parse("NONE", "order a pizza"))
     }
+
+    /** "With the location" means it stays; "rename my recordings" is a tool of its own (the same rules as the iPhone's). */
+    @Test fun theLocationStaysWhenItIsAskedFor() {
+        fun strips(q: String) = (Describe.read(q) as? Describe.Said.Plan)?.chain?.steps?.any { it.block == Block.STRIP_LOCATION } == true
+        for (q in listOf("send my photo with the location", "email this picture with its location", "shrink my photo with the location")) assertFalse(q, strips(q))
+        for (q in listOf("send my photo with the location taken out", "remove the location from my photo", "send my photo without the location")) assertTrue(q, strips(q))
+        for (q in listOf("rename my recordings", "rename my voice memos")) assertEquals(q, "audiotags", (Describe.read(q) as Describe.Said.Own).route)
+    }
 }

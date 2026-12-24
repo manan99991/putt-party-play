@@ -46,7 +46,7 @@ class SweepOnDeviceTest {
             inst.runOnMainSync { PickLine.clear(); KeptPages.drop(KeptPages.of(h.ctx, o.route)); com.handytools.app.tools.scancsv.DataGrabSession.text = "" }
             h.offer = o.files(); h.open(o.route); o.first?.let { h.tap(it) }; h.tap(o.pick)
             assertTrue("no '1 of 3'", h.until(30, "1 of 3")); var ok = false; val end = System.currentTimeMillis() + 60_000
-            while (!ok && System.currentTimeMillis() < end) { if (o.route == "planner") h.ui.findObject(By.text("Cancel"))?.let { it.click(); Thread.sleep(800) }; h.ui.findObject(By.text("Next one"))?.takeIf { it.isEnabled || it.parent?.isEnabled == true }?.let { it.click(); ok = h.until(20, "2 of 3") } ?: Thread.sleep(500) }
+            while (!ok && System.currentTimeMillis() < end) { if (o.route == "planner") h.ui.findObject(By.text("Cancel"))?.let { it.click(); Thread.sleep(800) }; h.ui.findObject(By.text("Next one"))?.takeIf { it.isEnabled || it.parent?.isEnabled == true }?.let { val at = System.currentTimeMillis(); val was = h.ui.findObjects(By.textContains("of 3")).map { t -> t.text }; it.click(); ok = h.until(20, "2 of 3"); android.util.Log.i("NEWWORK", "NEWWORK|next one|${o.route}: $was, then ${h.ui.findObjects(By.textContains("of 3")).map { t -> t.text }} after ${System.currentTimeMillis() - at} ms") } ?: Thread.sleep(500) }
             assertTrue("Next one doesn't bring the second", ok); seen += o.route
         }.onFailure { e -> Shots.save("sweep-${o.route}"); out += "${o.route}: ${e.message}" }
         android.util.Log.i("NEWWORK", "NEWWORK| takes several: $seen; not: $out"); assertEquals(emptyList<String>(), out)
