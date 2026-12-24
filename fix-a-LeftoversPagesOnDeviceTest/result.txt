@@ -16,8 +16,9 @@ INSTRUMENTATION_STATUS: test=todaysPlanIsThereAfterTenzyWasClosed
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=theKeyboardsTickSearches
 INSTRUMENTATION_STATUS_CODE: 1
+Error in theKeyboardsTickSearches(com.handytools.app.LeftoversPagesOnDeviceTest):
 INSTRUMENTATION_STATUS: test=theKeyboardsTickSearches
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=aZipSaysItIsSaved
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=aZipSaysItIsSaved
@@ -43,4 +44,4 @@ INSTRUMENTATION_STATUS: test=protectStartsWithNothingOnAndSaysWhatIsMissing
 INSTRUMENTATION_STATUS_CODE: 0
 java.lang.AssertionError
 FAILURES!!!
-Tests run: 10,  Failures: 1
+Tests run: 10,  Failures: 2
