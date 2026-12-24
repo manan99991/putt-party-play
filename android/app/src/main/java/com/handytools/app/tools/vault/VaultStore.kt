@@ -122,7 +122,7 @@ object VaultStore {
         val before = dir(ctx).list().orEmpty().toSet()
         val item = runCatching { add(ctx, kind, title, data = data, ext = ext) }.getOrElse { android.util.Log.w("Vault", "not locked: $it"); null }
         if (item != null) { spoil?.invoke(blob(ctx, item.id)); if (holds(ctx, item, data)) return item; drop(ctx, item) }
-        else dir(ctx).listFiles().orEmpty().filter { it.name !in before }.forEach { it.delete() }
+        else dir(ctx).listFiles().orEmpty().filter { it.name !in before && (it.name.endsWith(".item") || it.name.endsWith(".blob")) }.forEach { it.delete() }        // never the key, which may be new too
         return null
     }
     /** Photos and videos locked in: which of them are safe in here, and how many aren't. [each] is told of a safe one, with what it holds. */

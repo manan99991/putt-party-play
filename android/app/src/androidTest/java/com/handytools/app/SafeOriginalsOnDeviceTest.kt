@@ -63,7 +63,9 @@ class SafeOriginalsOnDeviceTest {
         val two = (1..2).map { n -> ctx.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, ContentValues().apply { put("_display_name", "SafeTest photo $n.jpg"); put("mime_type", "image/jpeg") })!!.also { u -> ctx.contentResolver.openOutputStream(u)!!.use { o -> inst.context.assets.open("tools-a/person.jpg").use { it.copyTo(o) } }; put += u } }
         var n = 0; VaultStore.spoil = { f -> if (n++ == 0) f.writeBytes(f.readBytes().let { it.copyOf(it.size / 2) }) }
         val told = ArrayList<String>(); val got = runBlocking { VaultStore.take(ctx, two, { }) { i, _ -> told += i.id } }
-        assertEquals("only the whole one may leave the gallery", listOf(two[1]), got.safe); assertEquals(1, got.failed); assertEquals("nothing half stays", 1, told.size); assertEquals(setOf("${told[0]}.item", "${told[0]}.blob"), VaultStore.dir(ctx).list().orEmpty().toSet() - before)
+        assertEquals("only the whole one may leave the gallery", listOf(two[1]), got.safe); assertEquals(1, got.failed); assertEquals("nothing half stays", 1, told.size); assertEquals(setOf("${told[0]}.item", "${told[0]}.blob"), VaultStore.dir(ctx).list().orEmpty().toSet() - before - ".key")
         val all = VaultStore.all(ctx); assertEquals(had + 1, all.size); assertTrue("it opens as it was", VaultStore.data(ctx, all.first { it.id == told[0] })!!.contentEquals(inst.context.assets.open("tools-a/person.jpg").use { it.readBytes() })); assertTrue(two.all { u -> ctx.contentResolver.openInputStream(u)!!.use { it.read() } >= 0 })
+        // The phone fills up on the very first thing locked in: nothing of it stays, and the key does.
+        val folder = VaultStore.dir(ctx); assertTrue(File(folder, ".key").exists())
         VaultStore.drop(ctx, all.first { it.id == told[0] }); assertFalse(File(VaultStore.dir(ctx), "${told[0]}.blob").exists()); log("a half written one is thrown out") }
 }
