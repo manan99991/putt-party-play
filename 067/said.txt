@@ -1,0 +1,13 @@
+image/jpeg shared: 0
+TABLE CHIP {Back} | Copy a table | {Receipt} | {Card} | {Event} | {Table, selected} | Detected as receipt — you switched to table. | 17 rows × 3 columns | Price: 95.99 · Total: 291.73 | ⚠ 3 cells may be misread — marked in orange. Compare with the photo. | Units | Price | Total | Item Supplier | 4 | 18.50 | 74.00 | Oak plank Hartley, Moss & Co | 18.50 | 74.00 | 200 | 0.06 | 12.00 | Screws 40mm Fixit | 31.20 | Fixit 6 | 31.20 | Door hinge | 2 | 24.99 | 49.98 | Varnish Peel Paints | 24.99 | 15 | 0.80 | 12.00 | Hartley, Moss & Co | 0.80 | Sandpaper | 1 | 7.35 | 7.35 | Peel Paints | Glue | First row is the header | {Save as Excel (.xlsx)}
+FILES ./cache/out/Materials - Unit 7.xlsx
+
+xlsx ['./cache/out/Materials - Unit 7.xlsx']
+pulled ct.xlsx 2686
+text/plain shared: 0
+SWIPES TO REACH RUN 31
+AFTER 58464
+SWIPES TO REACH COPY 22
+CLIP 28253 True nobody minded it at all. Sentence 249 says that the garden gate number 249 was painted blue on a wet Tuesday, and nobody minded it at all. END MARKER ZEBRA 249.
+
+[297 s]
