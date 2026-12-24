@@ -87,6 +87,10 @@ enum PlanModel {
             steps.append(PlanComplete.filled(s, ask, ChainStep(block: b, settings: set.merging(values(b, x.value, ask)) { $1 })))
         }
         guard !steps.isEmpty else { return nil }
+        // The small model fills the form up: a still from the video, a PNG, the PDF's words, though nobody asked (24 Dec, 61 of 211 sentences). What no word
+        // of the sentence asks for goes, the same step twice too; a reading step comes back by itself below where the next step needs it.
+        let spare = Set(PlanProof.unasked(" " + heard.rest + " ", Chain(id: "", name: "", steps: steps))), asked = steps.filter { !spare.contains($0.block) }
+        if !asked.isEmpty { steps = asked.enumerated().filter { i, x in !asked[..<i].contains { $0.block == x.block } }.map(\.element) }
         var c = Chain(id: UUID().uuidString, name: "", steps: steps)
         // "Read this and sum it up", from a photo by its own account: the words are fetched first.
         if c.startsWith == .text, PlanKeep.named(s) == nil { c = c.fitted(f.start == "photo" ? .image : f.start == "pdf" ? .pdf : f.start == "recording" ? .audio : .text) }

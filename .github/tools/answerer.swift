@@ -24,9 +24,9 @@ enum Box {
         while Box.read("ready") == nil { try? await Task.sleep(nanoseconds: 100_000_000) }
         let how = Box.read("instructions") ?? "", files = FileManager.default; print("MODEL| reading \(how.count) letters of instructions, \(Box.ids.count) steps")
         // As in the app: the next one is loaded while the person types.
-        var next = LanguageModelSession(instructions: how); next.prewarm(); var n = 0
-        while Box.read("done") == nil {
-            guard let ask = Box.read("q-\(n)") else { try? await Task.sleep(nanoseconds: 5_000_000); continue }
+        var next = LanguageModelSession(instructions: how); next.prewarm(); var last = ""
+        while true {        // the job ends it
+            guard let n = Box.read("next"), n != last, let ask = Box.read("q-\(n)") else { try? await Task.sleep(nanoseconds: 5_000_000); continue }
             let s = next, t = Date(); var out: [String: Any] = [:]
             do {
                 let w = try await s.respond(to: ask, generating: Wire.self, options: GenerationOptions(sampling: .greedy)).content
@@ -34,7 +34,7 @@ enum Box {
             } catch { out = ["problem": String("\(error)".prefix(300))] }
             out["seconds"] = Date().timeIntervalSince(t)
             try? JSONSerialization.data(withJSONObject: out).write(to: Box.dir.appendingPathComponent("a-\(n).part")); try? files.moveItem(at: Box.dir.appendingPathComponent("a-\(n).part"), to: Box.dir.appendingPathComponent("a-\(n)"))
-            next = LanguageModelSession(instructions: how); next.prewarm(); n += 1
+            next = LanguageModelSession(instructions: how); next.prewarm(); last = n
         }
     }
 }
