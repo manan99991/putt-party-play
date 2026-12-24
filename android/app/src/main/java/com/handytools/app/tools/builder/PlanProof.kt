@@ -100,6 +100,8 @@ object PlanProof {
         "sort order arrange group organize organise rename count measure calculate add_up fill play print call book buy pay open_app animate colorize dance sing repair" to emptySet()
     ).flatMap { (w, b) -> w.split(" ").map { it to b } }.toMap()
     private val lead = Regex("""^(?:please |can you |could you |would you |i (?:want|need|would like|'d like) (?:you )?(?:to )?|help me |let me |just |also |then |now |to |and )*(\w+)(?= (?:my|the|this|these|that|those|a|an|it|them|all|every|each|our|his|her|their|some|out|up|down|one|\w+s)\b)""")
+    /** The steps a part's own verb can mean ("crop it"): empty when it's an order no step carries out, null when it isn't one we know. */
+    fun leads(part: String): Set<Block>? = Regex("""\p{L}+""").findAll(part.lowercase()).firstNotNullOfOrNull { m -> verbs[m.value] ?: verbs[m.value.removeSuffix("ing")] ?: verbs[m.value.removeSuffix("ing") + "e"] }
     /** The order this part of a sentence gives is one that no step of [c] carries out. */
     fun undone(part: String, c: Chain): Boolean {
         val v = lead.find(part.trim())?.groupValues?.get(1) ?: return false

@@ -36,13 +36,23 @@ object Describe {
             // Named exactly and not in it: said, unless a part of the sentence that holds it is said already.
             val named = (listOfNotNull(strange) + PlanNamed.missing(plain, c)).filter { w -> a.cannot.none { w in it.lowercase() } }; val cannot = a.cannot + named.map { "“$it”" }
             doubt(ask, c)?.let { return it }
-            val plan = Said.Plan(c, a.sure, cannot, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2), PlanFill.more(ask, c, a.cannot + named.filter(PlanNamed::offers).map { "“$it”" }))
+            // Nothing is built past a "don't" that has no place, or on a size that couldn't be read.
+            val dont = PlanDont.settle(ask, c, cannot); dont.ask?.let { return PlanDont.question(ask, it) }
+            PlanDont.size(ask, c)?.let { return PlanDont.sizeQuestion(ask, it, c) }
+            val plan = Said.Plan(c, a.sure && dont.not.isEmpty() && PlanFill.unexplained(plain, c, PlanDont.parts(ask)).isEmpty(), dont.not, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2), PlanFill.more(ask, c, a.cannot + named.filter(PlanNamed::offers).map { "“$it”" }))
             // The meaning search is a second opinion: when it's clear about another tool, that comes first and the steps are one tap away.
             // Steps that do every part of it are what was asked for.
             if (!a.sure || a.cannot.isNotEmpty()) NearTools.rather(ask, c)?.let { r -> return Said.Own(r, emptyList(), near.filter { it != r }.take(2), plan) }
             return plan
         }
+        // A thing and a size and no more words we know ("写真を3メガ以下にして"): made that small, said as a guess.
+        bySize(ask)?.let { c -> val dont = PlanDont.settle(ask, c, emptyList()); return if (dont.ask != null) PlanDont.question(ask, dont.ask) else Said.Plan(c, false, dont.not, null, false, near.take(2)) }
         return none(ask, a.cannot, near)
+    }
+    private fun bySize(ask: String): Chain? {
+        val plain = PlannerWords.tidy(PlanReader.english(ask)); if (plain == PlannerWords.tidy(ask) || PlanFill.sizes(ask).isEmpty() || PlanSaid.clauses(ask).size > 2) return null
+        val b = when (PlanProof.given(plain)) { "photo" -> Block.SHRINK; "video" -> Block.VIDEO_SHRINK; "pdf" -> Block.PDF_SHRINK; else -> return null }
+        return PlanFill.settings(ask, Chain(java.util.UUID.randomUUID().toString(), "", listOf(Step(b, defaults(b))))).let { it.copy(name = ChainPlanner.named(it)) }
     }
     /** Nothing was read from the words: the nearest tools, and the step whose own examples come closest. Never steps for something else altogether. */
     private fun none(ask: String, cannot: List<String>, near: List<String>): Said.None {

@@ -52,7 +52,9 @@ internal fun PlanPage(plan: Describe.Said.Plan, said: String, files: String?, hi
     val problem = if (nothing || c.steps.isEmpty()) null else c.problem()
     fun set(i: Int, s: Step) { c = c.copy(steps = c.steps.toMutableList().also { it[i] = s }) }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter).testTag("plan-page"), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader(I18n.t("This will:"), I18n.f("You asked: %@", said))
+        ToolHeader(I18n.t(if (plan.sure) "This will:" else "Is this what you meant?"), I18n.f("You asked: %@", said))
+        // Not sure: the way to say no comes before the plan, not only under it.
+        if (!plan.sure) { HSecondaryButton("No, let me say it another way", Modifier.testTag("plan-no")) { onBack() }; Text(I18n.t("This will:"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground) }
         files?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary) }
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.fillMaxWidth().padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
