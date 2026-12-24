@@ -9,6 +9,7 @@ struct ShrinkView: View {
     let media: Shrinker.Media
 
     enum Stage { case start, picking, working, results, done }
+    @Environment(\.startAgain) private var startAgain
     @State private var stage: Stage = .start
     @State private var found: [Shrinker.Candidate] = []
     @State private var picked = Set<String>()
@@ -173,7 +174,7 @@ struct ShrinkView: View {
                 Text(L("The new copies go into Photos with the same date and place. iPhone then asks to delete the originals — they wait in Recently Deleted for 30 days."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
-            Button(L("Start over")) { reset() }.compactButton()
+            Button(L("Start over")) { reset(); startAgain?() }.compactButton()
         }
         .cardStyle()
     }
@@ -233,6 +234,7 @@ struct ShrinkView: View {
                     await MainActor.run {
                         // Videos take minutes each: the five biggest are picked, the rest are a tap away. Photos are quick: all.
                         found = list; picked = Set((m == .videos ? Array(list.prefix(5)) : list).map(\.id)); stage = .picking
+                        if list.count == Shrinker.most { note = "These are the 200 biggest. When they're done, look again for the next ones." }
                         if s == .limited { note = "Tenzy can only see the photos you chose. Allow full access in Settings to find everything." }
                     }
                 }

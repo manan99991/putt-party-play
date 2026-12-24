@@ -10,6 +10,8 @@ struct TermsView: View {
     @State private var picks: [PhotosPickerItem] = []
     @State private var busy = false
     @State private var stage = ""
+    /// The words as they were read off a picture or a PDF.
+    @State private var fromPaper = ""
     @State private var result: TermsExplainer.Explanation?
     @State private var note: String?
     @FocusState private var typing: Bool
@@ -51,13 +53,14 @@ struct TermsView: View {
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
         }
         .asksBeforeLeaving(result != nil)
+        .onChange(of: text) { _, t in if t.isEmpty { fromPaper = "" } }
         .onChange(of: picks) { _, items in if !items.isEmpty { readShots(items) } }
         .handoff("terms") { p in
             if case .text(let t) = p {
                 if t.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("http"), !t.contains(" ") { link = t } else { text = t }
                 explain()
             } else if let img = ToolHandoff.image(p) {
-                Task { busy = true; stage = "Reading the screenshot…"; text = await AIEngine.recognizeText(img); explain() }
+                Task { busy = true; stage = "Reading the screenshot…"; text = await AIEngine.recognizeText(img); fromPaper = text; explain() }
             }
         }
     }
@@ -106,6 +109,10 @@ struct TermsView: View {
         ShareButton(item: summary(r)) { Label(L("Share this summary"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
         Text(L(r.byAI ? (AIEngine.cloudOn ? "Written by Apple Intelligence from the text you gave." : "Written by the AI on your phone from the text you gave.") : "Found by Tenzy's checks on your phone."))
             .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+        if r.byAI, r.partly {
+            Text(L("This is a long one: the summary is written from its opening and the clauses Tenzy flagged. The checks read all of it."))
+                .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("terms-partly")
+        }
     }
 
     private func card(_ title: String, icon: String, color: Color, @ViewBuilder _ content: () -> some View) -> some View {
@@ -149,7 +156,7 @@ struct TermsView: View {
         Task {
             var all = ""
             for img in imgs { all += await AIEngine.recognizeText(img) + "\n" }
-            text = all.trimmingCharacters(in: .whitespacesAndNewlines)
+            text = all.trimmingCharacters(in: .whitespacesAndNewlines); fromPaper = text
             if text.isEmpty { busy = false; note = "No words found in those screenshots. Try a sharper one." } else { explain() }
         }
     }
@@ -174,7 +181,8 @@ struct TermsView: View {
             stage = "Reading it for you…"
             let who = TermsExplainer.company(in: body)
             let previous = who.flatMap { TermsExplainer.saved($0)?.text }
-            let r = await TermsExplainer.explain(body, previous: previous)
+            // Read off a photo, a scan or a PDF: it stays on the phone, like every paper.
+            let r = await TermsExplainer.explain(body, previous: previous, cloud: fromPaper.isEmpty)
             if let who { TermsExplainer.save(body, company: who) }
             result = r
             busy = false

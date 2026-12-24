@@ -108,7 +108,7 @@ struct ProCameraView: View {
                             .padding(.horizontal, 12).padding(.vertical, 8).background(.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
                             .transition(.opacity).id(t)
                     }
-                    if cam.accumulating { Text("Exposing… \(cam.accumulated)/\(longSeconds * 30) frames").font(HandyFont.caption).foregroundStyle(.white).padding(6).background(.black.opacity(0.5), in: Capsule()) }
+                    if cam.accumulating { Text(L("Exposing… \(cam.accumulated)/\(longSeconds * 30) frames")).font(HandyFont.caption).foregroundStyle(.white).padding(6).background(.black.opacity(0.5), in: Capsule()) }
                 }.padding(HandySpacing.s8)
                 GeometryReader { g in
                     Color.clear.contentShape(Rectangle())

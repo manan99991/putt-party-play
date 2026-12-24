@@ -176,7 +176,7 @@ struct RingtoneView: View {
                 HStack {
                     Text(L("Length")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     Spacer()
-                    Text("\(clock(length)) / \(clock(cap)) max").font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).monospacedDigit()
+                    Text(L("\(clock(length)) / \(clock(cap)) max")).font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).monospacedDigit()
                 }
                 Slider(value: $length, in: 0.5...max(1.0, maxLen))
                     .tint(HandyColor.accent)

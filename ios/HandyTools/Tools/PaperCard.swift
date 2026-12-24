@@ -27,7 +27,7 @@ struct PaperCard: View {
                     Label(L("What this is"), systemImage: icon).font(HandyFont.micro).foregroundStyle(HandyColor.accent)
                     Text(L(read.name)).font(HandyFont.title).fixedSize(horizontal: false, vertical: true)
                     if !read.gist.isEmpty {
-                        Text(read.gist).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                        Text(L(read.gist)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 Spacer(minLength: 0)
@@ -66,7 +66,7 @@ struct PaperCard: View {
         case .receipt:
             ReceiptResult(receipt: DataGrab.receipt(words), photo: picture, refineFrom: words).id(paper + papers.count)
         case .poster:
-            let e = DataGrab.event(read.text)
+            let e = DataGrab.event(read.text, heights: DataGrab.heights(for: read.text))
             EventCard(event: ICSParse.Event(title: e.title, start: e.start, end: e.end, location: e.location, notes: e.notes, url: e.url.isEmpty ? nil : e.url), primary: true)
             textBox
         case .card, .bill:

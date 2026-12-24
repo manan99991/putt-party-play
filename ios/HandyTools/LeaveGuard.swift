@@ -12,7 +12,8 @@ import UIKit
 /// a kept draft) don't ask: nothing is lost there, and it's all back when the tool is opened again.
 @MainActor final class LeaveGuard: ObservableObject {
     @Published var asking = false
-    fileprivate var has = false
+    /// There's something on the page. Read by its "Start over" row too.
+    @Published fileprivate(set) var has = false
     fileprivate var since = Date.distantFuture
     fileprivate var go: () -> Void = {}
     var holds: Bool { has && since > SavedMark.at }
@@ -26,6 +27,43 @@ private struct StartAgainKey: EnvironmentKey { nonisolated(unsafe) static let de
 extension EnvironmentValues {
     /// Opens this tool's page as new. nil where a page isn't a tool's own.
     var startAgain: (() -> Void)? { get { self[StartAgainKey.self] } set { self[StartAgainKey.self] = newValue } }
+}
+
+private struct KeptHereKey: EnvironmentKey { nonisolated(unsafe) static let defaultValue: String? = nil }
+private struct ScrollUpToKey: EnvironmentKey { nonisolated(unsafe) static let defaultValue: ((String) -> Void)? = nil }
+extension EnvironmentValues {
+    /// The name this page keeps its work under, while it has some.
+    var keptHere: String? { get { self[KeptHereKey.self] } set { self[KeptHereKey.self] = newValue } }
+    /// Brings a part of the page to the top: a result that has just been made is seen without scrolling to it.
+    var scrollUpTo: ((String) -> Void)? { get { self[ScrollUpToKey.self] } set { self[ScrollUpToKey.self] = newValue } }
+}
+
+/// "Start over" at the end of every tool page that holds something: the page is built anew, so nothing from before stays behind.
+/// 24 Dec: about ten finished pages had no way back to the beginning but closing the tool, and one cleared only half of itself.
+struct StartOverRow: View {
+    let toolID: String
+    let guardHere: LeaveGuard?
+    var holds = false
+    @Environment(\.startAgain) private var startAgain
+    @Environment(\.keptHere) private var kept
+    /// Pages with a button of their own that says it better ("Another photo", "Do another").
+    static let own: Set<String> = ["animate", "stitch", "pdfprotect", "pdfsearchable", "datagrab", "celebrate", "funny", "post", "shrinkvideos", "shrinkphotos", "reclaim", "audiotags", "pricecheck", "warranty", "medreminder", "inventory", "sorted", "untangle"]
+    var body: some View {
+        if let startAgain, !Self.own.contains(toolID) {
+            if let kept { button { KeptWork.shared.startOver(kept); startAgain() } }
+            else if holds { button { if let guardHere { guardHere.leave(startAgain) } else { startAgain() } } }
+            else if let guardHere { Watching(g: guardHere) { button { guardHere.leave(startAgain) } } }
+        }
+    }
+    private func button(_ go: @escaping () -> Void) -> some View {
+        Button(action: go) { Label(L("Start over"), systemImage: "arrow.counterclockwise").frame(maxWidth: .infinity) }
+            .textButton().accessibilityIdentifier("page-start-over")
+    }
+    private struct Watching<C: View>: View {
+        @ObservedObject var g: LeaveGuard
+        @ViewBuilder let shown: () -> C
+        var body: some View { if g.has { shown() } }
+    }
 }
 
 private struct AsksBeforeLeaving: ViewModifier {
@@ -88,5 +126,23 @@ private struct SwipeAsk: UIViewControllerRepresentable {
         func presentationControllerDidAttemptToDismiss(_ c: UIPresentationController) { if !tried() { first?.presentationControllerDidAttemptToDismiss?(c) } }
         override func responds(to s: Selector!) -> Bool { super.responds(to: s) || (first?.responds(to: s) ?? false) }
         override func forwardingTarget(for s: Selector!) -> Any? { first?.responds(to: s) == true ? first : super.forwardingTarget(for: s) }
+    }
+}
+
+/// Names a video or recording that stopped partway, on the page it was opened on, until something else is tried.
+struct StuckNote: View {
+    var working = false
+    @State private var name: String?
+    var body: some View {
+        Group {
+            if let name {
+                Label(name.isEmpty ? L("That file stopped partway and couldn't be finished. It may be damaged. Try another copy of it.")
+                      : String(format: L("“%@” stopped partway and couldn't be finished. It may be damaged. Try another copy of it."), name), systemImage: "exclamationmark.triangle.fill")
+                    .font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12).accessibilityIdentifier("file-stuck")
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: StuckFile.changed).receive(on: DispatchQueue.main)) { n in name = n.userInfo?["name"] as? String }
+        .onChange(of: working) { _, on in if on { name = nil } }
     }
 }

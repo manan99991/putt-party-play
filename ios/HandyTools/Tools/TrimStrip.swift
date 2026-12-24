@@ -115,7 +115,7 @@ extension VideoEngine {
         var out: [UIImage] = []
         for i in 0..<count {
             let t = d * (Double(i) + 0.5) / Double(count)
-            if let cg = try? gen.copyCGImage(at: CMTime(seconds: t, preferredTimescale: 600), actualTime: nil) { out.append(UIImage(cgImage: cg)) }
+            if let cg = gen.grab(t) { out.append(UIImage(cgImage: cg)) }
         }
         return out
     }

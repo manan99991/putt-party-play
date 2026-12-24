@@ -184,14 +184,15 @@ enum MeetingDigest {
     """
 
     /// Map every part, then merge; reports (part, of) as it goes. Nil when the model can't run.
-    static func onDevice(_ transcript: String, progress: @escaping (Int, Int) -> Void) async -> Result? {
+    /// `cloud`: only Meeting Notes, which says so. Voice notes and the voice memos an autorun reads stay on the phone, as the privacy page promises.
+    static func onDevice(_ transcript: String, cloud: Bool = false, progress: @escaping (Int, Int) -> Void) async -> Result? {
         guard AIEngine.isAvailable else { return nil }
         let parts = chunks(clean(transcript))
         guard !parts.isEmpty else { return nil }
         var notes: [Notes] = []
         for (i, p) in parts.enumerated() {
             progress(i + 1, parts.count + 1)
-            if let out = try? await AIEngine.run(instructions: mapInstructions, prompt: p, timeout: 50) { notes.append(parse(out)) }
+            if let out = try? await AIEngine.run(instructions: mapInstructions, prompt: p, timeout: 50, cloud: cloud) { notes.append(parse(out)) }
         }
         guard !notes.isEmpty else { return nil }
         progress(parts.count + 1, parts.count + 1)
@@ -204,7 +205,7 @@ enum MeetingDigest {
             let groups = chunkLines(lines, words: 900)
             var next: [Notes] = []
             for g in groups {
-                if let out = try? await AIEngine.run(instructions: reduceInstructions, prompt: g.joined(separator: "\n"), timeout: 50) { next.append(parse(out)) }
+                if let out = try? await AIEngine.run(instructions: reduceInstructions, prompt: g.joined(separator: "\n"), timeout: 50, cloud: cloud) { next.append(parse(out)) }
             }
             if next.isEmpty { break }
             if next.count == 1 { merged = next[0]; break }

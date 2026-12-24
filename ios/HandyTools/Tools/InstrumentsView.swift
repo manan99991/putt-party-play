@@ -302,7 +302,7 @@ struct InstrumentsView: View {
             Text(light.lux < 100 ? String(format: "%.0f", light.lux) : light.lux < 10_000 ? "\(Int(light.lux / 10) * 10)" : "\(Int(light.lux / 100) * 100)")
                 .font(.system(size: 72, weight: .bold, design: .rounded)).monospacedDigit()
                 + Text(L(" lux")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
-            Text(SensorMath.luxLabel(light.lux)).font(HandyFont.bodyStrong)
+            Text(L(SensorMath.luxLabel(light.lux))).font(HandyFont.bodyStrong)
             if let r = lightResult {
                 let v = SensorMath.lightVerdict(r)
                 VStack(alignment: .leading, spacing: 6) {

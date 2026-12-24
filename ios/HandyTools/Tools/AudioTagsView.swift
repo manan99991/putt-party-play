@@ -7,6 +7,7 @@ import UniformTypeIdentifiers
 /// official cover; a voice note or meeting is named from what's said, with a cover drawn from its own waveform.
 /// You see the finished cover and name first, change anything with a tap, hear it, then save or share.
 struct AudioTagsView: View {
+    @Environment(\.startAgain) private var startAgain
     @State private var sourceURL: URL?
     @State private var fileName = "Audio"
     @State private var guess: AudioNamer.Guess?
@@ -164,7 +165,7 @@ struct AudioTagsView: View {
                 Button(L(editing ? "Done changing" : "Change something")) { withAnimation { editing.toggle() } }
                     .textButton().font(HandyFont.caption)
                 Spacer()
-                Button(L("Pick another file")) { reset() }.textButton().font(HandyFont.caption)
+                Button(L("Pick another file")) { reset(); startAgain?() }.textButton().font(HandyFont.caption)
             }
         }
     }

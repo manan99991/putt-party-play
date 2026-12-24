@@ -111,6 +111,7 @@ private struct KeepsWork: ViewModifier {
     @Environment(\.startAgain) private var startAgain
     func body(content: Content) -> some View {
         content
+            .environment(\.keptHere, has ? name : nil)
             .safeAreaInset(edge: .top, spacing: 0) {
                 if before, has {
                     HStack(spacing: HandySpacing.s8) {

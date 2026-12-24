@@ -97,7 +97,7 @@ enum AudioConvert {
     /// Convert `src` to `format`. Streams the source through a decoder → encoder, reporting 0…1
     /// `progress`, and never hangs: a hard `timeout` cancels the pipeline and resolves cleanly.
     static func convert(_ src: URL, to format: Format,
-                        timeout: TimeInterval = 180,
+                        timeout: TimeInterval = 60,
                         bitRate: Int? = nil, maxChannels: Int = 2, maxSampleRate: Double? = nil,
                         progress: ((Double) -> Void)? = nil) async -> Result<URL, Failure> {
         let asset = AVURLAsset(url: src)
@@ -207,6 +207,7 @@ enum AudioConvert {
                 }
                 return writer.status == .completed
         } ?? false
+        if !finished, !Task.isCancelled { StuckFile.say(StuckFile.source(asset, part: 0)) } else if finished { StuckFile.clear() }
         if !finished { reader.cancelReading(); if writer.status == .writing { writer.cancelWriting() } }
         if finished { progress?(1); return .success(out) }
         try? FileManager.default.removeItem(at: out)
@@ -296,7 +297,7 @@ extension AudioConvert {
                          progress: ((Double) -> Void)? = nil) async -> Result<(url: URL, level: Level), Failure> {
         var lastError: Failure = .cannotWrite
         for l in Level.allCases.reversed() where l.rawValue <= level.rawValue {
-            let r = await convert(src, to: .m4a, timeout: 600, bitRate: l.bitRate, maxChannels: l.channels,
+            let r = await convert(src, to: .m4a, bitRate: l.bitRate, maxChannels: l.channels,
                                   maxSampleRate: l.sampleRate, progress: progress)
             switch r {
             case .success(let url):

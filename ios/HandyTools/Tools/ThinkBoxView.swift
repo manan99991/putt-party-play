@@ -460,7 +460,7 @@ struct ThinkBoxView: View {
             if let d = await item.loadData(), let img = BigPhoto.open(d) { text = await AIEngine.recognizeText(img) }
             reading = false; shot = nil
             if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { errorText = "Couldn't read any text in that picture — try a clearer screenshot." }
-            else { input = input.isEmpty ? text : input + "\n" + text }
+            else { talk.phoneOnly = true; input = input.isEmpty ? text : input + "\n" + text }
         }
     }
 

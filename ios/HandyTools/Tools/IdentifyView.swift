@@ -18,7 +18,7 @@ struct IdentifyView: View {
     private var best: Identifier.Guess? { outcome?.guesses.first }
 
     var body: some View {
-        ToolPage(title: "Identify", subtitle: "Point, snap, know. A best guess at what you're looking at — on-device — with a one-tap way to be sure.", working: busy) {
+        ToolPage(title: "Identify", subtitle: "Point, snap, know. A best guess at what you're looking at — on-device — with a one-tap way to be sure.", working: busy, holds: image != nil) {
             HowTo("identify", [
                 "Photograph the thing — a plant, an animal, an object, a barcode.",
                 "See the best guesses, most likely first, with how confident each is.",
@@ -72,7 +72,7 @@ struct IdentifyView: View {
                     }
                     if let best {
                         Link(destination: searchURL(best.label)) {
-                            Label("Search the web for “\(best.label)”", systemImage: "magnifyingglass").frame(maxWidth: .infinity)
+                            Label(L("Search the web for “\(best.label)”"), systemImage: "magnifyingglass").frame(maxWidth: .infinity)
                         }.secondaryButton()
                     }
                     Text(L("Best guess from on-device recognition — a quick search confirms the exact species or model."))

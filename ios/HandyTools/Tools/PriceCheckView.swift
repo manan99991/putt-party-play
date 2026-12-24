@@ -225,7 +225,7 @@ private struct SalePanel: View {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack { Text(L("You pay")).font(HandyFont.bodyStrong); Spacer(); Text(PriceBrain.money(r.final)).font(.system(size: 26, weight: .bold, design: .rounded)) }
                     HStack { Text(L("You save")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary); Spacer(); Text(PriceBrain.money(r.saved)).font(HandyFont.body).foregroundStyle(HandyColor.success) }
-                    HStack { Text(L("Real discount")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary); Spacer(); Text("\(PriceMath.percent(r.realPercent))% off").font(HandyFont.bodyStrong) }
+                    HStack { Text(L("Real discount")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary); Spacer(); Text(L("\(PriceMath.percent(r.realPercent))% off")).font(HandyFont.bodyStrong) }
                     if (PriceBrain.price(extra) ?? 0) > 0 {
                         Text("\(L("Not")) \(PriceMath.percent((PriceBrain.price(first) ?? 0) + (PriceBrain.price(extra) ?? 0)))% — \(L("the extra discount comes off the already-lower price."))")
                             .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
@@ -313,7 +313,7 @@ private struct LabelPanel: View {
                                 .foregroundStyle(f.kind == .contains ? HandyColor.danger : f.kind == .mayContain ? HandyColor.amber : HandyColor.textSecondary).accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(f.kind == .contains ? "\(L("Contains")): \(f.term)" : f.kind == .mayContain ? "\(L("May contain")): \(f.term)" : f.term.capitalized).font(HandyFont.body)
-                                Text(f.note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                                Text(L(f.note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                             }
                         }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s8)
                     }

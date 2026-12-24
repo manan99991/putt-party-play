@@ -50,6 +50,7 @@ struct CollageView: View {
         .handoffPhotos("collage") { imgs in
             let p = imgs.prefix(12).map { $0.resized(maxDimension: 1600).normalizedUp() }
             photos = p; layout = p.count >= 5 ? .mosaic : (p.count == 3 ? .hero : .grid); refresh()
+            if imgs.count > 12 { errorText = String(format: L("The first %d of %d photos are here."), 12, imgs.count) }
         }
     }
 

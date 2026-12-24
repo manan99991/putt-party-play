@@ -57,6 +57,8 @@ final class LeaveUITests: XCTestCase {
         let make = app.buttons["protect-make"].firstMatch; for _ in 0..<6 where !make.isHittable { app.swipeUp() }; make.tap(); sleep(1)
         for _ in 0..<6 where !run.isHittable { app.swipeUp() }; XCTAssertTrue(run.isEnabled); run.tap()
         let over = app.buttons["protect-start-over"].firstMatch; XCTAssertTrue(over.waitForExistence(timeout: 40)); for _ in 0..<8 where !over.isHittable { app.swipeUp() }; over.tap()
-        XCTAssertTrue(over.waitForNonExistence(timeout: 8)); XCTAssertTrue(run.waitForExistence(timeout: 10)); keep("protect started over"); XCTAssertFalse(run.isEnabled, "the password from before is still there")
+        XCTAssertTrue(over.waitForNonExistence(timeout: 8)); XCTAssertTrue(app.buttons["Choose a PDF"].firstMatch.waitForExistence(timeout: 10), "the first page isn't back"); keep("protect started over")
+        // Nothing of the last one is left: no PDF, no password, nothing to press.
+        XCTAssertFalse(run.exists, "the PDF from before is still there"); XCTAssertEqual(app.secureTextFields.count, 0, "the password from before is still there")
     }
 }

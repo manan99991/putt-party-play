@@ -718,17 +718,20 @@ enum ThinkBrain {
         var detail: Detail = .balanced
 
         var last: Answer? { turns.last?.answer }
-        func reset() { turns = []; session = nil; saved = UUID() }
+        /// Something in this talk was read off a picture: all of it stays on the phone, like every photo.
+        var phoneOnly = false { didSet { if phoneOnly, engine == .cloud { session = nil } } }
+        private var cloudAllowed: Bool { !phoneOnly && AIEngine.userAllowsCloud }
+        func reset() { turns = []; session = nil; saved = UUID(); phoneOnly = false }
         /// Pick up an earlier conversation from history: the answers come back as they were, and a follow-up is
         /// asked on a fresh session told what was said before.
-        func restore(_ s: ThinkHistory.Saved) { turns = s.turns; session = nil; saved = s.id }
+        func restore(_ s: ThinkHistory.Saved) { turns = s.turns; session = nil; saved = s.id; phoneOnly = true }        // it isn't kept whether a picture was in it
         private func keep() { ThinkHistory.save(id: saved, turns: turns) }
 
         /// One step broken into smaller ones (the "too big to start" fix), in the same conversation so it knows
         /// what the step is part of. Built-in breakdown when there's no model.
         func breakDown(_ step: Step) async -> [Step] {
             #if canImport(FoundationModels)
-            if #available(iOS 26.0, *), let session = self.session as? LanguageModelSession {
+            if #available(iOS 26.0, *), engine != .cloud || cloudAllowed, let session = self.session as? LanguageModelSession {
                 let prompt = "Break this step into smaller steps they can start right now. \(detail.prompt) Step: \(step.text)"
                 if let r = await AIEngine.ask(60, { try? await session.respond(to: prompt, generating: AIBreakdown.self).content }), !r.steps.isEmpty {
                     return r.steps.map { Step(text: $0.text, minutes: $0.minutes > 0 ? $0.minutes : nil) }
@@ -760,9 +763,11 @@ enum ThinkBrain {
             if #available(iOS 26.0, *) {
                 let session: LanguageModelSession
                 var fresh = false
+                // Turned off in Settings partway through a talk: the next question stays on the phone.
+                if engine == .cloud, !cloudAllowed { self.session = nil }
                 if let s = self.session as? LanguageModelSession { session = s }
                 else {
-                    guard let made = Self.makeSession() else { return nil }
+                    guard let made = Self.makeSession(cloud: cloudAllowed) else { return nil }
                     session = made.0; engine = made.1; self.session = made.0; fresh = true
                 }
                 let earlier = turns.map { "- \($0.asked)" }.joined(separator: "\n")
@@ -844,15 +849,8 @@ enum ThinkBrain {
             return LanguageModelSession { ThinkBrain.instructions }
         }
         @available(iOS 26.0, *)
-        private static func makeSession() -> (LanguageModelSession, Engine)? {
-            #if TENZY_PCC
-            if #available(iOS 27.0, *) {
-                let cloud = PrivateCloudComputeLanguageModel()
-                if case .available = cloud.availability, !cloud.quotaUsage.isLimitReached {
-                    return (LanguageModelSession(model: cloud, instructions: ThinkBrain.instructions), .cloud)
-                }
-            }
-            #endif
+        private static func makeSession(cloud: Bool) -> (LanguageModelSession, Engine)? {
+            if cloud, let cloud = AIEngine.cloudSession(instructions: ThinkBrain.instructions) { return (cloud, .cloud) }
             return phoneSession().map { ($0, .phone) }
         }
         #endif

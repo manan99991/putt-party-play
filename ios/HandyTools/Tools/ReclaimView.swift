@@ -19,6 +19,7 @@ struct ReclaimView: View {
     }
 
     enum Stage { case start, scanning, picking, working, results, done }
+    @Environment(\.startAgain) private var startAgain
     @State private var stage: Stage = .start
     @State private var scanned = 0
     @State private var found: [Item] = []
@@ -201,7 +202,7 @@ struct ReclaimView: View {
                 Text(L("The new copies go into Photos with the same date and place. iPhone then asks to delete the originals — they wait in Recently Deleted for 30 days."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
-            Button(L("Start over")) { reset() }.compactButton()
+            Button(L("Start over")) { reset(); startAgain?() }.compactButton()
         }
         .cardStyle()
     }

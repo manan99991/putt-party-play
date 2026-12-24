@@ -488,7 +488,7 @@ struct ToolDestination: View {
         }
         // Carry the tool id down into the shared ToolPage scaffold so it can show the right page art.
         .environment(\.toolID, id)
-        .environment(\.startAgain, { round += 1 })
+        .environment(\.startAgain, { Launch.startedOver = true; round += 1 })
         .id(round)
     }
     /// "Start over" builds the page anew: nothing typed, picked, chosen or made before can stay behind.
@@ -608,6 +608,7 @@ enum AppEnv {
     /// beta testers and reviewers can open every tool without paying. A real App Store install has a
     /// production receipt, so the Pro gate stays on for paying users.
     static var isTestBuild: Bool {
+        if Launch.freeAccount { return false }
         #if DEBUG
         return true
         #else
@@ -631,12 +632,16 @@ enum Launch {
     static var screenshots: Bool { args.contains("-screenshots") }
     static var uitest: Bool { args.contains("-uitest") }
     static var live: Bool { args.contains("-live") }
+    /// UI tests only: the app as someone without Pro sees it.
+    static var freeAccount: Bool { uitest && args.contains("-freeaccount") }
     /// Whether camera / mic / audio should auto-start: normally yes; in the `-live` UI test that
     /// deliberately drives those paths yes; in the ordinary `-uitest` smoke run no.
     static var startHardware: Bool { !uitest || live }
     /// UI tests can't drive the system photo picker reliably, so with `-sample` each tool preloads
     /// a generated sample (photo, screenshots, receipt, movie) and the flow runs like a user's would.
-    static var sample: Bool { args.contains("-sample") }
+    static var sample: Bool { args.contains("-sample") && !startedOver }
+    /// "Start over" was tapped: a test's sample isn't put back, so what is left behind can be seen.
+    nonisolated(unsafe) static var startedOver = false
     /// UI test only: Translate's translator never answers, to prove the screen stops waiting and says so.
     static var stallTranslate: Bool { uitest && args.contains("-stalltranslate") }
 }
@@ -1011,7 +1016,7 @@ struct SearchResults: View {
             if results.isEmpty {
                 VStack(spacing: HandySpacing.s8) {
                     Image(systemName: "magnifyingglass").font(.nunito(size: 36)).foregroundStyle(HandyColor.textSecondary)
-                    Text("No tools match “\(query)”").font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
+                    Text(L("No tools match “\(query)”")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                     Text(L("Try “photo”, “pdf”, “scan”, or “ai”.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }.frame(maxWidth: .infinity).padding(.top, HandySpacing.s48)
             } else {
@@ -1070,7 +1075,7 @@ struct AllToolsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s24) {
-                Text(L("Every tool in one place — tap any to open it. It all runs on your phone."))
+                Text(L("Every tool in one place. Tap any to open it."))
                     .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, HandySpacing.gutter)
@@ -1382,6 +1387,8 @@ struct ToolPage<Content: View>: View {
     /// Optional strip pinned at the top, above the scrolling controls — a preview that must stay in sight while you choose
     /// (Video Studio: the picture scrolled away as soon as you reached the effects, 30 Nov).
     var pinned: AnyView? = nil
+    /// Something has been picked or made here, on a page that has no other way to say so: "Start over" shows at its end.
+    var holds: Bool = false
     @ViewBuilder let content: () -> Content
     @Environment(\.toolID) private var toolID
     @Environment(\.dismiss) private var dismiss
@@ -1413,6 +1420,7 @@ struct ToolPage<Content: View>: View {
                     .frame(maxWidth: .infinity)
                     .background(HandyColor.bg.opacity(0.94))
             }
+            ScrollViewReader { reader in
             ScrollView {
                 // Tighter than the app-wide s16: a tool's controls should land on one screen without
                 // scrolling, so the header + options stay compact (the ScrollView remains for the few
@@ -1426,8 +1434,11 @@ struct ToolPage<Content: View>: View {
                     }
                     .padding(.bottom, HandySpacing.s4)
                     if let g = ToolGuide.all[toolID] { FirstLook(id: toolID, lines: g) }
+                    StuckNote(working: working)
                     content()
+                    StartOverRow(toolID: toolID, guardHere: leaveGuard, holds: holds)
                 }
+                .environment(\.scrollUpTo) { id in withAnimation(.easeInOut(duration: 0.3)) { reader.scrollTo(id, anchor: .top) } }
                 .padding(.horizontal, HandySpacing.gutter)
                 .padding(.vertical, HandySpacing.s8)
                 .padding(.bottom, HandySpacing.s24)
@@ -1435,6 +1446,7 @@ struct ToolPage<Content: View>: View {
             .scrollDismissesKeyboard(.interactively)
             .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 90 } action: { _, gone in
                 if gone != heroGone { withAnimation(.easeInOut(duration: 0.15)) { heroGone = gone } }
+            }
             }
             if let footer { footer }
             BannerAd()

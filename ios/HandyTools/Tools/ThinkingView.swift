@@ -87,15 +87,15 @@ struct ThinkingHubView: View {
             HowTo("thinking", [
                 "Pick a tool, type or paste what's on your mind, and run it.",
                 "Clear My Head and My Day work on every phone; the rest use Apple Intelligence where you have it.",
-                AIEngine.cloudOn ? "Nothing is collected. Apple's private cloud may help with an answer; it keeps nothing." : "Nothing leaves your phone.",
+                AIEngine.cloudOn ? "We collect nothing. Apple's private cloud may help with an answer and keeps nothing. You can turn it off in Settings." : "Nothing leaves your phone.",
             ])
             LazyVGrid(columns: cols, spacing: HandySpacing.s12) {
                 ForEach(ThinkingTool.allCases) { t in
                     Button { selected = t } label: {
                         VStack(alignment: .leading, spacing: HandySpacing.s8) {
                             Image(systemName: t.icon).font(.nunito(size: 22)).foregroundStyle(HandyColor.accent).frame(height: 26)
-                            Text(t.title).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                            Text(t.blurb).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading).lineLimit(3, reservesSpace: true)
+                            Text(L(t.title)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                            Text(L(t.blurb)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading).lineLimit(3, reservesSpace: true)
                         }.frame(maxWidth: .infinity, alignment: .leading).cardStyle()
                     }.buttonStyle(.plain)
                 }

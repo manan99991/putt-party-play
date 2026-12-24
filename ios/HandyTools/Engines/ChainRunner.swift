@@ -819,10 +819,8 @@ enum ChainRunner {
             switch p {
             case .text(let t): return t
             case .file(let d, let e) where e.lowercased() == "pdf":
-                guard let doc = PDFDocument(data: d) else { return "" }
-                if let s = doc.string, s.contains(where: \.isLetter) { return s }
-                // A scan: its first pages are read.
-                return (0..<min(3, doc.pageCount)).compactMap { doc.page(at: $0) }.map { pg in autoreleasepool { DocEngine.recognize(DocEngine.renderPage(pg, maxWidth: 1600)).map(\.text).joined(separator: "\n") } }.joined(separator: "\n")
+                // Every page, scanned ones too: a word on page four of a scan didn't count (24 Dec).
+                return DocEngine.pdfText(d)
             default: return picture().map { DocEngine.recognize($0).map(\.text).joined(separator: "\n") } ?? ""
             }
         }
@@ -969,7 +967,8 @@ enum ChainRunner {
             return .success(.file(d, ext: "ics"))
 
         case (.actionItems, .text(let t)):
-            let items = TextTools.actionItems(t)
+            var items = TextTools.actionItems(t)
+            if !dryRun, let said = await ChainMedia.spokenTasks(t) { items = said }
             guard !items.isEmpty else { return .failure(.nothingFound(b)) }
             // Smart task list: any task that means "go somewhere" gets a one-tap Maps directions link, and
             // obvious first/last tasks are ordered. Tasks with no place are listed plainly, so it never
@@ -991,7 +990,10 @@ enum ChainRunner {
 
         case (.scamCheck, .text(let t)):
             guard !t.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return .failure(.nothingFound(b)) }
-            return .success(.text(ChainText.scamReport(ScamAnalyzer.analyze(String(t.prefix(100_000))))))
+            let r = ScamAnalyzer.analyze(String(t.prefix(100_000)))
+            var second: (verdict: ScamAnalyzer.Verdict, words: String)?
+            if !dryRun { second = await ChainMedia.scamOpinion(t) }
+            return .success(.text(ChainText.scamReport(r, second: second)))
 
         case (.cleanLinks, .text(let t)):
             guard let out = ChainText.cleanLinks(in: t) else { return .failure(.nothingFound(b)) }
@@ -1554,8 +1556,12 @@ enum ChainText {
         let t = l.text.trimmingCharacters(in: .whitespaces)
         return t.range(of: #"^\d{1,2}:\d{2}"#, options: .regularExpression) != nil || t.count <= 4
     }
-    static func scamReport(_ r: ScamAnalyzer.Report) -> String {
-        var out = [r.verdict.rawValue + "."]
+    /// `second`: the phone's own model on the same message. The worse of the two is what it says, as in Message Shield.
+    static func scamReport(_ r: ScamAnalyzer.Report, second: (verdict: ScamAnalyzer.Verdict, words: String)? = nil) -> String {
+        func bad(_ v: ScamAnalyzer.Verdict) -> Int { v == .likelyScam ? 2 : v == .suspicious ? 1 : 0 }
+        let verdict = second.map { bad($0.verdict) > bad(r.verdict) ? $0.verdict : r.verdict } ?? r.verdict
+        var out = [verdict.rawValue + "."]
+        if let s = second, !s.words.isEmpty { out.append("• " + s.words) }
         out += r.findings.sorted { $0.weight > $1.weight }.prefix(4).map { "• \($0.title)" }
         for l in r.links where !l.issues.isEmpty { out.append("• Link \(l.host): \(l.issues.joined(separator: "; "))") }
         if let first = ScamAnalyzer.advice(for: r).first { out.append(""); out.append(first) }
@@ -1643,7 +1649,7 @@ enum ChainText {
     static let trimLengths = [15, 30, 60, 90]
     /// The part of a video to keep, in seconds. `side` is "first" or "last"; a video shorter than the length is kept whole.
     static func trimWindow(side: String?, secs: String?, duration: Double) -> (start: Double, end: Double) {
-        let want = Double(min(600, max(1, Int(secs ?? "") ?? 30)))
+        let want = Double(max(1, Int(secs ?? "") ?? 30))
         let d = max(0, duration)
         if d <= want { return (0, d) }
         return side == "last" ? (d - want, d) : (0, want)
@@ -1874,7 +1880,8 @@ enum ChainText {
     static func toolName(ask: String, chain: Chain) -> String {
         let t = ask.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "\n", with: " ")
         let candidate = Chain(id: "", name: t.prefix(1).uppercased() + t.dropFirst(), steps: chain.steps, finish: chain.finish)
-        guard !t.isEmpty, t.count <= 28 else { return autoName(chain) }
+        // One word is no name, and it may be misspelt ("Colage"): the tool is called what it does.
+        guard !t.isEmpty, t.count <= 28, t.contains(" ") || t.unicodeScalars.contains(where: { $0.value > 0x2E7F }) else { return autoName(chain) }
         return displayName(candidate)
     }
     /// What a tool is saved as: the name typed, or `autoName` when it was left empty or as "My tool".

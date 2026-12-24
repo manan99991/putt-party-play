@@ -47,12 +47,15 @@ enum ChainMedia {
                 if !text.isEmpty, !heard.cantDo.isEmpty {
                     text += "\n\n(" + "This phone can't write out \(heard.cantDo.joined(separator: ", ")) on the device, so those parts may be missing or spelled as English." + ")"
                 }
+                hear(text)
                 return text.isEmpty ? .failure(.invalid(LF("%@ didn't hear any words in that recording.", L(b.title)))) : .success(.text(text))
             }
 
         case (.readAloud, .text(let t)):
-            let words = String(t.trimmingCharacters(in: .whitespacesAndNewlines).prefix(20_000))
+            // All of it, or a plain word that it's too much: it used to stop at 20,000 letters without saying so.
+            let words = t.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !words.isEmpty else { return .failure(.nothingFound(b)) }
+            guard words.count <= 300_000 else { return .failure(.invalid("That's too long to read aloud in one go. Pick fewer pages and try again.")) }
             guard let url = await speak(words, rate: ttsRate(step.settings["speed"]), voice: step.settings["voice"]), let d = try? Data(contentsOf: url), !d.isEmpty else {
                 return .failure(.invalid("Read it aloud couldn't make the audio on this phone. Check that a voice is installed in Settings, under Accessibility, Spoken Content."))
             }
@@ -70,11 +73,16 @@ enum ChainMedia {
             return .success(.text(out))
 
         case (.rewrite, .text(let t)):
-            let words = String(t.trimmingCharacters(in: .whitespacesAndNewlines).prefix(6000))
+            let words = t.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !words.isEmpty else { return .failure(.nothingFound(b)) }
             let ask = ChainText.rewriteAsk(ChainText.rewriteStyle(step.settings["style"]))
-            guard let out = try? await AIEngine.run(instructions: ask, prompt: words), !out.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return .failure(.failed(b)) }
-            return .success(.text(out.trimmingCharacters(in: .whitespacesAndNewlines)))
+            // The model reads a page or so at a time, so a long text goes to it in pieces and comes back whole. It used to be cut at 6,000 letters.
+            var done: [String] = []
+            for piece in pieces(words, limit: 5_000) {
+                guard let out = try? await AIEngine.run(instructions: ask, prompt: piece).trimmingCharacters(in: .whitespacesAndNewlines), !out.isEmpty else { return .failure(.failed(b)) }
+                done.append(out)
+            }
+            return .success(.text(done.joined(separator: "\n\n")))
 
         case (.videoTrim, .video(let url)):
             let length = await VideoEngine.duration(url)
@@ -102,6 +110,8 @@ enum ChainMedia {
             guard let src = await voiceSource(url) else {
                 return .failure(.invalid("That file has no sound Tenzy can read. Try another recording, or a video with sound."))
             }
+            // Only what the voice can take whole: past half an hour it fell back to the first ten minutes without saying so.
+            if let f = try? AVAudioFile(forReading: src), Double(f.length) / max(1, f.processingFormat.sampleRate) >= 1_800 { return .failure(.invalid("That recording is over 30 minutes. Cut it shorter in Trim & Fade, then change the voice.")) }
             let wav = (voiceID.flatMap { id in characters[id].flatMap { revoiceDSP(src, $0, voice: id) } })
                 ?? revoice(src, rate: ChainText.voiceRate(voiceID))
             guard let wav else {
@@ -192,6 +202,53 @@ enum ChainMedia {
         }
     }
 
+    /// `text` in pieces of at most `limit` letters, cut between paragraphs, else between sentences; nothing is left out.
+    static func pieces(_ text: String, limit: Int) -> [String] {
+        guard text.count > limit else { return [text] }
+        var out: [String] = [], now = ""
+        func add(_ s: String, _ gap: String) { if !now.isEmpty, now.count + s.count + gap.count > limit { out.append(now); now = "" }; now += (now.isEmpty ? "" : gap) + s }
+        for p in text.components(separatedBy: "\n\n") where !p.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            if p.count <= limit { add(p, "\n\n"); continue }
+            for (i, w) in p.split(separator: " ", omittingEmptySubsequences: false).enumerated() {
+                // A new piece starts after a full stop once there's enough in this one.
+                if now.count > limit * 3 / 4, let l = now.last, ".!?。！？।".contains(l) { out.append(now); now = "" }
+                add(String(w), i == 0 ? "\n\n" : " ")
+            }
+        }
+        if !now.isEmpty { out.append(now) }
+        return out
+    }
+
+    /// The scam checker's second opinion from the phone's own model, as Message Shield has it: the step said less than the tool (24 Dec). nil when there is
+    /// no model or it says nothing useful.
+    static func scamOpinion(_ text: String) async -> (verdict: ScamAnalyzer.Verdict, words: String)? {
+        // A long one is read piece by piece and the worst answer stands: a scam's link sits at the end as often as at the start (24 Dec).
+        var worst: (verdict: ScamAnalyzer.Verdict, words: String)?
+        for p in pieces(text, limit: 4_000) {
+            if Task.isCancelled { break }
+            guard let o = await scamPiece(p) else { continue }
+            if o.verdict == .likelyScam { return o }
+            if worst == nil || (o.verdict == .suspicious && worst?.verdict != .suspicious) { worst = o }
+        }
+        return worst
+    }
+    private static func scamPiece(_ text: String) async -> (verdict: ScamAnalyzer.Verdict, words: String)? {
+        guard AIEngine.isAvailable, let reply = try? await AIEngine.run(instructions: ScamVerdictCard.aiInstructions, prompt: "Message received:\n" + text, timeout: 30, permissive: true),
+              let v = ScamVerdictCard.readAIVerdict(from: reply) else { return nil }
+        return (v, ScamVerdictCard.aiReadable(reply))
+    }
+
+    /// What was said in a recording, remembered for the next step: people commit to things in other words than a list does.
+    nonisolated(unsafe) private static var heard: Set<Int> = []
+    private static let heardLock = NSLock()
+    static func hear(_ t: String) { heardLock.lock(); heard.insert(t.hashValue); heardLock.unlock() }
+    /// The tasks in something said, found the way Meeting Notes finds them; nil for text that wasn't spoken, or when nothing was found.
+    static func spokenTasks(_ t: String) async -> [String]? {
+        heardLock.lock(); let was = heard.contains(t.hashValue); heardLock.unlock(); guard was else { return nil }
+        let r = await MeetingDigest.onDevice(t) { _, _ in } ?? MeetingDigest.builtIn(t)
+        return r.actions.isEmpty ? nil : r.actions.map(\.line)
+    }
+
     /// The speaking rate for "Read it aloud", from the tool's speed option. Normal is the device default.
     static func ttsRate(_ speed: String?) -> Float {
         let d = AVSpeechUtteranceDefaultSpeechRate
@@ -228,11 +285,11 @@ enum ChainMedia {
         return (await Deadline.run(limit) { @MainActor in await reader.exportAudio() }) ?? nil
     }
 
-    /// The recording played faster (higher, like a chipmunk) or slower (deeper), as a .wav file. At most the first ten minutes.
+    /// The recording played faster (higher, like a chipmunk) or slower (deeper), as a .wav file. Half an hour at most, which the step says before it starts.
     static func revoice(_ url: URL, rate: Double) -> Data? {
         guard rate > 0, let file = try? AVAudioFile(forReading: url) else { return nil }
         let format = file.processingFormat
-        let limit = Int(min(file.length, Int64(format.sampleRate * 600)))
+        let limit = Int(min(file.length, Int64(format.sampleRate * 1_800)))
         let lanes = max(1, Int(format.channelCount))
         guard limit > 0, let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 65_536) else { return nil }
         var pcm: [UInt8] = []

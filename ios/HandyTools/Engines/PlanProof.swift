@@ -14,6 +14,10 @@ enum PlanProof {
     static func given(_ s0: String) -> String? {
         var s = " \(s0.lowercased()) "
         let any = "(?:\(PHOTO)|\(VIDEO)|\(AUDIO)|\(PDF)|\(ZIP))"
+        // A film of the screen is a video. "Sign this pdf", "my receipt pdf", "the photos in this pdf" are about the PDF, "sign" and "label" being orders.
+        s = Rx.of(#"\bscreen ?recordings?\b"#).replace(s, "video")
+        s = Rx.of(#"\b(?:sign|label|scan|snap|picture|film)\b(?= (?:this|my|the|these|it|a|an|all|every)\b)|\b(?:receipts?|menus?|posters?|flyers?|scans?|scanned|labels?|signs?|lectures?|photo|picture|image|recordings?|songs?)(?= pdfs?\b)"#).replace(s, " ")
+        s = Rx.of(#"\b(?:\#(PHOTO)|\#(AUDIO))(?: \w+)? (?:from|in|inside|out of|version of) (?=(?:this|my|the|these) (?:\w+ )?\#(PDF)\b)"#).replace(s, " ")
         s = Rx.of(#"\b(?:in)?to (?:(?:a|an|one|my|single|separate|the) )?(?:\w+ )?\#(any)\b|\bas (?:(?:a|an|one|single|separate) )?(?:\w+ )?\#(any)\b"#).replace(s, " ")
         s = Rx.of(#"\b(?:make|create|build|get|give|want|need|save|send|add)(?: me)? (?:a|an|one|some) (?:\w+ )?\#(any)\b"#).replace(s, " ")
         s = Rx.of(#"\b(?:and|then) (?:zip|pdf) (?:it|them)\b|\bin (?:a|one) (?:\#(PDF)|\#(ZIP)|\#(VIDEO))\b|\bon (?:my|the|a) \#(VIDEO) call\b"#).replace(s, " ")
@@ -55,7 +59,7 @@ enum PlanProof {
         Block.videoCelebrate: #"\b(?:celebrat\w*|birthday|christmas|new year|diwali|eid|holi|wedding|anniversary|easter|halloween|valentine\w*|snow|fireworks|confetti|greeting|hanukkah|thanksgiving|party|decorat\w*|congrat\w*|graduat\w*|festival|merry|happy)\b"#,
         Block.postTo: #"\b(?:post\w*|upload\w*|publish\w*|share\w*|tiktok|reels?|instagram|insta|youtube|shorts|facebook|snapchat|twitter|status|stor(?:y|ies)|social|ready)\b"#,
         Block.voiceChange: #"\b(?:voice|sound\w*|chipmunk|robot|deep\w*|giant|squeaky|funny|scary|monster|alien|radio|high|low)\b"#,
-        Block.pdfLock: #"\b(?:lock\w*|passwords?|protect\w*|encrypt\w*|secur\w*|private|copy\w*|confidential|only|nobody)\b"#,
+        Block.pdfLock: #"\b(?:lock\w*|passwords?|protect\w*|encrypt\w*|secur\w*|private|copy\w*|print\w*|confidential|draft|only|nobody)\b"#,
         Block.pdfPages: #"\b(?:pages?|join\w*|merg\w*|combin\w*|together|into one|one pdf|single|put|add\w*|stitch\w*|attach\w*)\b"#,
         Block.translate: #"\b(?:translat\w*|english|spanish|french|german|italian|portuguese|hindi|japanese|chinese|arabic|russian|korean|dutch|polish|turkish|greek|ukrainian|indonesian|vietnamese|thai|swedish|language|foreign|understand)\b"#,
         Block.summarize: #"\b(?:summar\w*|short\w*|gist|points?|tl;?dr|brief\w*|sum|boil|sentences?|minutes|main|quick\w*|long|explain\w*|condens\w*)\b"#,
@@ -94,10 +98,14 @@ enum PlanProof {
         ("list find", texts.union([Block.pullDetails, Block.actionItems, Block.pullReceipt, Block.identify])), ("log track record file", [Block.expenseRow, Block.addToList, Block.cleanLinks]), ("decorate celebrate", [Block.videoCelebrate]),
         ("draw sketch paint", [Block.artFilter]), ("convert", [Block.convertImage, Block.photoPdf, Block.textPdf, Block.videoGif, Block.videoAudio, Block.videoLoop, Block.makeTable, Block.pdfText, Block.readText, Block.speechText, Block.readAloud, Block.artFilter]),
         ("delete erase", [Block.stripLocation, Block.cutout, Block.videoMute, Block.cleanText, Block.cleanLinks, Block.hideSensitive]),
-        ("sort order arrange group organize organise rename count measure calculate add_up fill play print call book buy pay open_app animate colorize dance sing repair", [])
+        ("play", [Block.videoSpeed, Block.videoLoop, Block.readAloud]), ("sort order arrange group organize organise rename count measure calculate add_up fill print call book buy pay open_app animate colorize dance sing repair", [])
 ]
     private static let verbs: [String: Set<Block>] = { var m: [String: Set<Block>] = [:]; for (w, b) in verbList { for x in w.split(separator: " ") { m[String(x)] = b } }; return m }()
 
+    /// The steps an order's first word can lead to; nil for a word the list hasn't got.
+    static func does(_ verb: String) -> Set<Block>? { verbs[verb] }
+    /// An order for how things come, or a way out ("newest first", "except the last"): no step does it.
+    static func extra(_ s: String) -> Bool { Rx.of(#"\b(?:first|last|order|except|apart from|other than|all but|if|unless|when)\b"#).hit(s) }
     /// The order this part of a sentence gives is one that no step of `c` carries out.
     static func undone(_ part: String, _ c: Chain) -> Bool {
         guard let v = Rx.of(#"^(?:please |can you |could you |would you |i (?:want|need|would like|'d like) (?:you )?(?:to )?|help me |let me |just |also |then |now |to |and )*(\w+)(?= (?:my|the|this|these|that|those|a|an|it|them|all|every|each|our|his|her|their|some|out|up|down|one|\w+s)\b)"#).find(part.trimmingCharacters(in: .whitespaces))?[1], let can = verbs[v] else { return false }
@@ -124,7 +132,7 @@ enum PlanProof {
         default: return false
         }
     }
-    private static let fetching: Set<Block> = [.readText, .pdfText, .speechText, .pageText, .videoAudio, .photoPdf]
+    static let fetching: Set<Block> = [.readText, .pdfText, .speechText, .pageText, .videoAudio, .photoPdf]
     /// The plan with only the steps that were asked for; nil when that leaves nothing, or it starts from something else: then it was only the nearest tool.
     static func settle(_ s: String, _ c: Chain) -> Chain? {
         if otherThing(s, c) { return nil }

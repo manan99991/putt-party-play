@@ -95,13 +95,9 @@ enum ChainExtras {
             return .success(.file(data, ext: "pdf"))
 
         case (.pdfText, .file(let d, _)):
-            guard let doc = PDFDocument(data: d), doc.pageCount > 0 else { return .failure(.invalid(cantOpen(b))) }
-            var words = (doc.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-            if words.isEmpty {
-                // A scan has no words of its own, so read its pages as pictures (the first 20).
-                words = (0..<min(doc.pageCount, 20)).compactMap { doc.page(at: $0) }.map { ChainRunner.rows(DocEngine.recognize(picture(of: $0))) }
-                    .joined(separator: "\n\n").trimmingCharacters(in: .whitespacesAndNewlines)
-            }
+            guard let doc = PDFDocument(data: d), doc.pageCount > 0, !doc.isLocked else { return .failure(.invalid(cantOpen(b))) }
+            // The same reader as "PDF to photos or text": every page, typed or scanned.
+            let words = DocEngine.pdfText(d).trimmingCharacters(in: .whitespacesAndNewlines)
             return words.isEmpty ? .failure(.invalid("Read the PDF's words found no words in that PDF.")) : .success(.text(words))
 
         default:

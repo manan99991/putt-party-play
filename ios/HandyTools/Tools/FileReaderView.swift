@@ -128,7 +128,7 @@ struct DataGrid: View {
     var body: some View {
         ScrollView([.horizontal, .vertical]) {
             LazyVStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(rows.prefix(2000).enumerated()), id: \.offset) { i, r in
+                ForEach(Array(rows.enumerated()), id: \.offset) { i, r in
                     HStack(spacing: 0) {
                         ForEach(Array(r.enumerated()), id: \.offset) { _, c in
                             Text(c).font(i == 0 ? HandyFont.caption.weight(.semibold) : HandyFont.caption).lineLimit(2)
@@ -149,6 +149,12 @@ struct DataGrid: View {
 private struct TextReader: View {
     let text: String
     let title: String
+    private let blocks: [String]
+    init(text: String, title: String) {
+        self.text = text; self.title = title
+        let lines = text.split(separator: "\n", omittingEmptySubsequences: false)
+        blocks = stride(from: 0, to: lines.count, by: 100).map { lines[$0..<min($0 + 100, lines.count)].joined(separator: "\n") }
+    }
     @State private var find = ""
     private var hits: Int { find.count < 2 ? 0 : text.lowercased().components(separatedBy: find.lowercased()).count - 1 }
     var body: some View {
@@ -161,13 +167,16 @@ private struct TextReader: View {
             TextField(L("Find in this file"), text: $find).textFieldStyle(.handy).autocorrectionDisabled().textInputAutocapitalization(.never)
             if find.count >= 2 { Text("\(hits) \(L(hits == 1 ? "match" : "matches"))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
             ScrollView([.vertical, .horizontal]) {
-                Text(highlighted).font(.system(size: 12, design: .monospaced)).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading).padding(8)
+                // A piece at a time, drawn as it's reached: a whole log in one Text took seconds, so it was cut at 400,000 letters (24 Dec).
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    ForEach(blocks.indices, id: \.self) { i in Text(highlighted(blocks[i])).font(.system(size: 12, design: .monospaced)).textSelection(.enabled) }
+                }.frame(maxWidth: .infinity, alignment: .leading).padding(8)
             }
             .frame(height: 460).background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 10))
         }
     }
-    private var highlighted: AttributedString {
-        var a = AttributedString(text)
+    private func highlighted(_ piece: String) -> AttributedString {
+        var a = AttributedString(piece)
         guard find.count >= 2 else { return a }
         var range = a.startIndex..<a.endIndex
         while let r = a[range].range(of: find, options: .caseInsensitive) { a[r].backgroundColor = .yellow.opacity(0.5); range = r.upperBound..<a.endIndex }
@@ -368,7 +377,7 @@ private struct ArchiveReader: View {
     @State private var exportURLs: [URL] = []
     @State private var exporting = false
 
-    private var shown: [FileReaders.ArchiveEntry] { Array(entries.filter { !$0.name.hasSuffix("/") }.prefix(1000)) }
+    private var shown: [FileReaders.ArchiveEntry] { entries.filter { !$0.name.hasSuffix("/") } }
     private var picked: [FileReaders.ArchiveEntry] { shown.filter { selected.contains($0.id.uuidString) } }
     private var pickedMedia: Int { picked.filter { [.image, .video].contains(FileKind.of(ext: ($0.name as NSString).pathExtension)) }.count }
 

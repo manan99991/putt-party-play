@@ -78,15 +78,18 @@ struct TextFinishCard: View {
 final class TextVoice: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     @Published var speaking = false
     private let synth = AVSpeechSynthesizer()
+    private var left = 0
     override init() { super.init(); synth.delegate = self }
     func toggle(_ text: String) {
         if speaking { stop(); return }
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
-        let u = AVSpeechUtterance(string: String(text.prefix(20_000)))
-        if let lang = NLLanguageGuess.language(of: text) { u.voice = AVSpeechSynthesisVoice(language: lang) }
-        synth.speak(u); speaking = true
+        let voice = NLLanguageGuess.language(of: text).flatMap { AVSpeechSynthesisVoice(language: $0) }
+        // All of it, a piece after the other: one long piece stopped at 20,000 letters without a word about it (24 Dec).
+        let parts = ChainMedia.pieces(text, limit: 4_000); left = parts.count
+        for p in parts { let u = AVSpeechUtterance(string: p); u.voice = voice; synth.speak(u) }
+        speaking = !parts.isEmpty
     }
     func stop() { synth.stopSpeaking(at: .immediate); speaking = false }
-    func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { DispatchQueue.main.async { self.speaking = false } }
+    func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { DispatchQueue.main.async { self.left -= 1; if self.left <= 0 { self.speaking = false } } }
     func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) { DispatchQueue.main.async { self.speaking = false } }
 }

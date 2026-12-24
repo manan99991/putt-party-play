@@ -171,7 +171,7 @@ enum FormatFix {
         }
         // A one-second loop is over before anyone sees it: short loops play again until they last about three seconds.
         let once = frames; while Double(frames.count) / fps < 3, frames.count + once.count <= 180 { frames += once }
-        return await ChainMotion.framesToMP4(Array(frames.prefix(3600)), fps: fps, size: size) { i in CGImageSourceCreateImageAtIndex(src, i, nil) }
+        return await ChainMotion.framesToMP4(frames, fps: fps, size: size) { i in CGImageSourceCreateImageAtIndex(src, i, nil) }
     }
 }
 

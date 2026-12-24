@@ -226,7 +226,7 @@ struct FlashlightView: View {
                         HandyHaptics.light()
                         torch.select(m)
                     } label: {
-                        Text(m.label)
+                        Text(L(m.label))
                             .font(.nunito(size: 14, weight: .medium))
                             .lineLimit(1).minimumScaleFactor(0.8)
                             .frame(maxWidth: .infinity, minHeight: HandySpacing.touchTarget)

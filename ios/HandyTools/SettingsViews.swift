@@ -49,7 +49,7 @@ struct SetupView: View {
                 VStack(alignment: .leading, spacing: HandySpacing.s12) {
                     Text(L("Set up once")).font(HandyFont.display)
                     Text(L("Grant what you'll use; skip the rest. Any tool will ask again the first time it needs something.")).font(.nunito(size: 15)).foregroundStyle(HandyColor.textSecondary)
-                    Text("\(done) of 5 granted").font(HandyFont.micro).foregroundStyle(HandyColor.accent)
+                    Text(L("\(done) of 5 granted")).font(HandyFont.micro).foregroundStyle(HandyColor.accent)
                     SetupRow(icon: "camera", title: "Camera", why: "Scan, Capture, Color Vision, Magnifier+, Pro Camera, Measure and the light meter. Frames are processed on the phone.", unlocks: "Camera tools", granted: camera) {
                         Permission.camera { _ in Task { @MainActor in await refresh() } }
                     }
@@ -268,7 +268,7 @@ struct SettingsView: View {
 
                     // 3 — privacy, the phone, purchases.
                     group {
-                        row(icon: "lock.shield.fill", hex: 0x10B981, title: L("Privacy"), sub: L(AIEngine.cloudOn ? "Nothing is collected or stored" : "What you keep stays on your phone")) { showPrivacy = true }
+                        row(icon: "lock.shield.fill", hex: 0x10B981, title: L("Privacy"), sub: L(AIEngine.cloudOn ? "We collect nothing" : "What you keep stays on your phone")) { showPrivacy = true }
                         divider
                         row(icon: "hand.raised.fill", hex: 0x0EA5E9, title: L("Privacy Policy"), sub: L("How your data is handled")) {
                             UIApplication.shared.open(URL(string: "https://manan99991.github.io/tenzy/privacy.html")!)
@@ -477,9 +477,9 @@ struct AboutView: View {
                 }.padding(.top, HandySpacing.s32)
 
                 Text(L("Tenzy")).font(.nunito(size: 30, weight: .bold))
-                Text("Version \(version)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Text(L("Version \(version)")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
 
-                Text(L(AIEngine.cloudOn ? "Your personal assistant: medicines, bills, birthdays, paperwork, prices and your phone itself — set it once and it's handled. Nothing is collected or stored." : "Your personal assistant: medicines, bills, birthdays, paperwork, prices and your phone itself — set it once and it's handled. Everything runs on your phone; nothing is uploaded."))
+                Text(L(AIEngine.cloudOn ? "Your personal assistant: medicines, bills, birthdays, paperwork, prices and your phone itself — set it once and it's handled. We collect nothing." : "Your personal assistant: medicines, bills, birthdays, paperwork, prices and your phone itself — set it once and it's handled. Everything runs on your phone; nothing is uploaded."))
                     .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                     .multilineTextAlignment(.center).padding(.horizontal, HandySpacing.s8)
 
@@ -546,12 +546,12 @@ struct PrivacyView: View {
             VStack(alignment: .leading, spacing: HandySpacing.s24) {
                 VStack(alignment: .leading, spacing: HandySpacing.s4) {
                     Text(L("Privacy")).font(HandyFont.display).padding(.top, HandySpacing.s24)
-                    Text(L(AIEngine.cloudOn ? "Short version: Tenzy collects nothing. Some AI answers come from Apple's Private Cloud Compute, which stores nothing." : "Short version: what you do in Tenzy stays on this iPhone, apart from the few lookups listed under Network use.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
+                    Text(L(AIEngine.cloudOn ? "Short version: we collect nothing. Some AI answers can come from Apple's Private Cloud Compute, which stores nothing. You can turn that off in Settings." : "Short version: what you do in Tenzy stays on this iPhone, apart from the few lookups listed under Network use.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                 }
                 Block("Stays on your phone", check: true, [
                     "Photos, videos, PDFs and files you open in a tool, and the results — until you save or share them yourself",
                     "Scans, extracted text, receipts, warranties and invoices you make",
-                    "Voice notes and transcripts, only when you tap record",
+                    "Voice notes and what is said in them, only when you tap record",
                     "What Memory indexes from your photos — the index is built and kept on this iPhone",
                     "Vault items — encrypted with a key only your Face ID or passcode can release",
                     "Your saved tools, clips, notes and settings",
@@ -568,7 +568,7 @@ struct PrivacyView: View {
                 Block("Permissions — each asked for by the tool that needs it", check: false, [
                     "Camera: scanning, QR and barcodes, Pro Camera, Identify, Color Vision.",
                     "Microphone: Voice notes, Hearing Boost, Rest, and the sound meter (which measures level only, unless you record).",
-                    "Speech recognition: turning a recording into text, on your phone. For a language your iPhone can't do itself, Apple's speech service may.",
+                    "Speech recognition: turning a recording into text, on your phone only.",
                     "Contacts: the Contacts tool, only when you open it.",
                     "Location: compass, GPS dashboard, weather, travel times, street names and places nearby, and where you parked. Parking spots stay on this phone; Apple's Weather and Maps get your location, or an address you use, only to answer.",
                     "Always location: only if you switch on Save my spot automatically, to notice when a drive ends.",
@@ -576,9 +576,9 @@ struct PrivacyView: View {
                 ], note: nil)
                 if AIEngine.cloudOn {
                     Block("Apple Intelligence", check: true, [
-                        "Think, Describe it, Meeting Notes, What Am I Agreeing To? and the writing tools may send your words to Apple's Private Cloud Compute for a better answer.",
+                        "On iOS 27, unless you turn it off in Settings, these may send words to Apple's Private Cloud Compute for a better answer: what you type or paste in Think, Describe it, Text Studio and the thinking tools, terms you paste or link, and the words of a meeting in Meeting Notes.",
                         "Apple's servers keep nothing, and no one, not Apple and not us, can see what you send.",
-                        "Receipts, scans, papers, IDs and the recordings themselves are read on your phone only. So are your photos, apart from the cartoon pictures below.",
+                        "Receipts, scans, papers, IDs and photos are read on your phone only, and so are the words Tenzy finds in them. Recordings never leave it. The cartoon pictures below are the one exception.",
                     ], note: nil)
                 }
                 Block("Cartoon pictures", check: false, [
@@ -591,7 +591,7 @@ struct PrivacyView: View {
                     "Addresses: the Location step, plans with a contact, a drive's start and end, and shops near you ask Apple Maps, which gets that one location or address to answer.",
                     "What Am I Agreeing To? opens the terms page you give it, or the one linked from an email you share, to read it.",
                     "Ask for details: the request and the answers travel only inside the links you send each other. Our page reads them on the phone and stores nothing.",
-                    "Tools run on your phone with no connection, unless you ask for something that's online.",
+                    "Apart from this list and the AI answers above, tools run on your phone with no connection.",
                     "Purchases, as described above.",
                 ], note: nil)
                 Block("Children", check: false, ["Tenzy isn't for children under 13 and doesn't knowingly collect anything from them."], note: nil)
@@ -599,7 +599,7 @@ struct PrivacyView: View {
                 Block("Open-source credits", check: false, [
                     "Old videos (DVD, WMV, Flash and more) are played with FFmpeg (ffmpeg.org), licensed under the LGPL 2.1. The exact build Tenzy uses, with its source and licences: github.com/superuser404notfound/FFmpegBuild (version 4.1.1).",
                 ], note: nil)
-                Text("Questions: \(SUPPORT_EMAIL) · Last updated December 22, 2026").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).padding(.bottom, HandySpacing.s32)
+                Text(L("Questions: \(SUPPORT_EMAIL) · Last updated December 24, 2026")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).padding(.bottom, HandySpacing.s32)
             }
             .padding(.horizontal, HandySpacing.gutter)
         }

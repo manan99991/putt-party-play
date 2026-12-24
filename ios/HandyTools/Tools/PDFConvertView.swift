@@ -155,7 +155,7 @@ struct PDFConvertView: View {
 
     private var resultImages: some View {
         VStack(spacing: HandySpacing.s8) {
-            Label("\(imageURLs.count) image\(imageURLs.count == 1 ? "" : "s") ready — \(asPNG ? "PNG" : "JPEG")",
+            Label(L("\(imageURLs.count) image\(imageURLs.count == 1 ? "" : "s") ready — \(asPNG ? "PNG" : "JPEG")"),
                   systemImage: "checkmark.circle.fill")
                 .font(HandyFont.caption).foregroundStyle(HandyColor.success)
                 .frame(maxWidth: .infinity, alignment: .leading)

@@ -259,7 +259,7 @@ struct RestView: View {
                     Spacer()
                     Text("\(Int(recorder.db)) dB").font(HandyFont.caption).monospacedDigit().foregroundStyle(HandyColor.textSecondary)
                 }
-                if recorder.armed { Text("Room baseline \(Int(recorder.baseline)) dB · triggers above \(Int(recorder.baseline + 12)) dB").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading) }
+                if recorder.armed { Text(L("Room baseline \(Int(recorder.baseline)) dB · triggers above \(Int(recorder.baseline + 12)) dB")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading) }
                 if let g = recorder.gap {
                     let at = g.from.formatted(date: .omitted, time: .shortened)
                     Text(g.until == nil ? String(format: L("A call or an alarm took the microphone at %@. Listening starts again when it ends."), at)
@@ -277,7 +277,7 @@ struct RestView: View {
             } else {
                 if let sm = RestNight.summary(recorder.events.map { (date: $0.date, seconds: $0.seconds, peakDB: $0.peakDB) }) { nightCard(sm) }
                 HStack {
-                    Text("\(recorder.events.count) moment\(recorder.events.count == 1 ? "" : "s") · \(GeoFormat.duration(recorder.events.reduce(0) { $0 + $1.seconds })) total").font(HandyFont.bodyStrong)
+                    Text(L("\(recorder.events.count) moment\(recorder.events.count == 1 ? "" : "s") · \(GeoFormat.duration(recorder.events.reduce(0) { $0 + $1.seconds })) total")).font(HandyFont.bodyStrong)
                     Spacer()
                     Button(role: .destructive) { recorder.clearAll(); playingClip = nil } label: { Text(L("Clear all")) }.textButton()
                 }
@@ -286,7 +286,7 @@ struct RestView: View {
                         Button { toggle(e) } label: { Image(systemName: playingClip == e.url ? "stop.circle.fill" : "play.circle.fill").accessibilityLabel(L("Play")).font(.nunito(size: 30)).foregroundStyle(HandyColor.accent) }.buttonStyle(.plain)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(e.date.formatted(date: .abbreviated, time: .shortened)).font(HandyFont.bodyStrong)
-                            Text("\(GeoFormat.duration(e.seconds)) · peak \(Int(e.peakDB)) dB").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                            Text(L("\(GeoFormat.duration(e.seconds)) · peak \(Int(e.peakDB)) dB")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                         }
                         Spacer()
                         ShareButton(item: e.url) { Image(systemName: "square.and.arrow.up") }.shareTarget(tinted: false).foregroundStyle(HandyColor.textSecondary)

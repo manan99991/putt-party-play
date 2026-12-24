@@ -36,7 +36,7 @@ struct MeetingNotesView: View {
     var body: some View {
         ToolPage(title: "Meeting Notes",
                  subtitle: "Pick a meeting recording — get the turns, a summary, the to-dos and a follow-up email.",
-                 working: working) {
+                 working: working, holds: digest != nil) {
             HowTo("meetingnotes", [
                 "Pick a meeting recording — an audio file, or a video (its sound is used).",
                 "Tenzy transcribes it on your phone the moment you pick it; the recording is never uploaded.",
@@ -308,7 +308,7 @@ struct MeetingNotesView: View {
         var result: MeetingDigest.Result?
         if AIEngine.isAvailable, Usage.hasRoom("ai", limit: Limits.freeAiPerDay) {
             progress = 0
-            result = await MeetingDigest.onDevice(text) { i, n in
+            result = await MeetingDigest.onDevice(text, cloud: true) { i, n in
                 Task { @MainActor in phase = "Writing the notes · part \(i) of \(n)…"; progress = Double(i - 1) / Double(max(1, n)) }
             }
             if result != nil { _ = Usage.use("ai", limit: Limits.freeAiPerDay) }

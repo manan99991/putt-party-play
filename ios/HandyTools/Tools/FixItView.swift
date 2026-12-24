@@ -16,7 +16,7 @@ struct FixItView: View {
     private let cols = [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)]
 
     var body: some View {
-        ToolPage(title: "Fix It", subtitle: "Snap the problem. See what it means and how to fix it.", working: busy) {
+        ToolPage(title: "Fix It", subtitle: "Snap the problem. See what it means and how to fix it.", working: busy, holds: image != nil) {
             HowTo("fixit", [
                 "Photograph the warning light, error code, router, stain or plant.",
                 "See what it means and how urgent it is.",

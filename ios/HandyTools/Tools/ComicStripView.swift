@@ -56,7 +56,7 @@ struct ComicStripView: View {
         .imagePlaygroundSheet(isPresented: $showSheet, concepts: sheetConcepts, sourceImage: sheetPhoto.map { Image(uiImage: $0) },
                               onCompletion: { url in drewInSheet(url) }, onCancellation: { sheetPanel = nil })
         .imagePlaygroundGenerationStyle(look == .illustration ? .illustration : .animation, in: [.animation, .illustration])
-        .handoffPhotos("comicstrip") { imgs in ink(imgs.prefix(4).map { $0.resized(maxDimension: 1400).normalizedUp() }) }
+        .handoffPhotos("comicstrip") { imgs in ink(imgs.prefix(4).map { $0.resized(maxDimension: 1400).normalizedUp() }); if imgs.count > 4 { errorText = String(format: L("The first %d of %d photos are here."), 4, imgs.count) } }
     }
 
     private var pickCard: some View {

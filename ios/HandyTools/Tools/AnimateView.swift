@@ -59,7 +59,7 @@ struct AnimateView: View {
         }
         .asksBeforeLeaving(photos.count > 1, change: photos.count)
         .onChange(of: picks) { _, items in load(items) }
-        .handoffPhotos("animate") { imgs in adopt(imgs.prefix(Self.maxPhotos).map { $0.resized(maxDimension: 1440).normalizedUp() }) }
+        .handoffPhotos("animate") { imgs in adopt(imgs.prefix(Self.maxPhotos).map { $0.resized(maxDimension: 1440).normalizedUp() }); if imgs.count > Self.maxPhotos { errorText = String(format: L("The first %d of %d photos are here."), Self.maxPhotos, imgs.count) } }
         .onChange(of: settings) { _, _ in schedulePreview() }
         .onChange(of: look) { _, _ in restyle() }
         .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemDidPlayToEndTime)) { n in

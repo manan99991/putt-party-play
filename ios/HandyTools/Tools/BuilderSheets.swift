@@ -52,7 +52,7 @@ struct SheetsView: View {
             Button(L("Cancel"), role: .cancel) { renaming = nil }
         } message: { Text(L("Tools that add to this sheet by its old name will start a new one.")) }
         .confirmationDialog(L("Delete this sheet?"), isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible) {
-            Button("Delete \(deleting?.name ?? "sheet")", role: .destructive) {
+            Button(L("Delete \(deleting?.name ?? "sheet")"), role: .destructive) {
                 if let d = deleting { AppBin.keep(.sheet, title: d.name, item: SheetCopy(file: d.file, text: RunningList.read(d.file))); RunningList.delete(d.file); note = "Deleted \(d.name)."; if open?.file == d.file { open = nil }; reload() }
                 deleting = nil
             }
@@ -147,7 +147,7 @@ struct SheetsView: View {
         let total = Self.total(lines)
         return VStack(alignment: .leading, spacing: 4) {
             if let total { Text("\(L("Total")): \(total)").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary) }
-            if lines.count > 31 { Text("Showing the last 30 of \(lines.count - 1) entries.").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if lines.count > 31 { Text(L("Showing the last 30 of \(lines.count - 1) entries.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             // Each entry as its own block, the column's name beside each value: a wide sheet no longer slides off the side.
             let heads = RunningList.fields(shown.first ?? "")
             ForEach(Array(shown.dropFirst().enumerated()), id: \.offset) { _, line in

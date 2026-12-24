@@ -32,7 +32,7 @@ Sag, was du brauchst („lies diesen Brief auf Englisch vor“, „verkleinere e
 UND ALLES ANDERE, WAS DU BRAUCHST
 Eine Kamera mit Szene-Einstellungen, ein Stimmverzerrer, Sticker (still oder animiert) und Collagen, eine Taschenlampe mit SOS, ein AR-Maßband, das Farbe und Boden für einen Raum berechnet, Übersetzen, weißes Rauschen, Farbsehen, ein GPS-Tacho und ein Tresor mit Face ID.
 
-Auf unterstützten iPhones nutzen die Denk- und Schreibhelfer das Modell in deinem Handy, ab iOS 27 für schwierigere Fragen auch Apples Private Cloud Compute: Apple speichert nichts, und du kannst es in den Einstellungen ausschalten. In neun Sprachen.
+Auf unterstützten iPhones nutzen Denk- und Schreibhelfer das Modell im Handy oder ab iOS 27 Apples Private Cloud Compute: Apple speichert nichts, abschaltbar in den Einstellungen. Belege, Scans und Fotos werden nur auf dem Handy gelesen. In neun Sprachen.
 
 Tenzy erinnert dich; es gibt keinen medizinischen Rat. Frag zu deinen Medikamenten immer deine Ärztin, deinen Arzt oder die Apotheke.
 

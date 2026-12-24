@@ -5,6 +5,7 @@ import PhotosUI
 /// becomes a calendar event; a printed table becomes a CSV. On-device OCR + rules, with an optional
 /// on-device AI pass to tidy the result. No typing.
 struct DataGrabView: View {
+    @Environment(\.startAgain) private var startAgain
     @State private var photo: UIImage?
     @State private var text = ""
     @State private var kind: DataGrab.Kind = .text
@@ -40,7 +41,7 @@ struct DataGrabView: View {
                 HandyFlow(spacing: HandySpacing.s8) {
                     ForEach([DataGrab.Kind.receipt, .card, .event, .table], id: \.rawValue) { k in HChip(text: k.rawValue, selected: kind == k) { kind = k; run(detect: false) } }
                 }
-                if kind != autoKind && autoKind != .text { Text("Detected as \(autoKind.rawValue.lowercased()) — you switched to \(kind.rawValue.lowercased()).").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                if kind != autoKind && autoKind != .text { Text(L("Detected as \(autoKind.rawValue.lowercased()) — you switched to \(kind.rawValue.lowercased()).")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                 PaperChips(papers: papers, kind: kind, at: $paper).onChange(of: paper) { _, i in if papers.indices.contains(i) { photo = papers[i].picture; text = papers[i].text; run(detect: false) } }
                 switch kind {
                 case .receipt: receiptView
@@ -57,11 +58,15 @@ struct DataGrabView: View {
                     }
                 }
                 DisclosureGroup("Text that was read") { Text(text).font(HandyFont.caption).textSelection(.enabled).foregroundStyle(HandyColor.textSecondary) }.font(HandyFont.caption)
-                HStack { SmartPhotoButton(kind: findKind, picked: { if let i = $0.first { usePhoto(i) } }) { Label(L("Different photo"), systemImage: "photo") }.textButton(); Button { text = ""; aiText = ""; papers = [] } label: { Label(L("Start over"), systemImage: "arrow.counterclockwise") }.textButton(); Spacer() }
+                HStack { SmartPhotoButton(kind: findKind, picked: { if let i = $0.first { usePhoto(i) } }) { Label(L("Different photo"), systemImage: "photo") }.textButton(); Button { text = ""; aiText = ""; papers = []; photo = nil; errorText = nil; startAgain?() } label: { Label(L("Start over"), systemImage: "arrow.counterclockwise") }.textButton(); Spacer() }
             }
             if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .asksBeforeLeaving(photo != nil || !text.isEmpty, change: text)
+        .onAppear {
+            // UI tests: a photo of theirs, as if picked.
+            if Launch.uitest, !Launch.startedOver, text.isEmpty, let i = Launch.args.firstIndex(of: "-grabphoto"), Launch.args.indices.contains(i + 1), let img = UIImage(contentsOfFile: Launch.args[i + 1]) { usePhoto(img) }
+        }
         .onAppear { if Launch.sample, text.isEmpty { Task { let s = await AIEngine.recognizeText(SampleAssets.receipt()); await MainActor.run { if !s.isEmpty { text = s; run() } } } } }
         .onChange(of: photoItem) { _, item in
             guard let item else { return }

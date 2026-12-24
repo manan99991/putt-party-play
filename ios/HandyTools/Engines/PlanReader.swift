@@ -64,6 +64,7 @@ enum PlanReader {
             if (like(#"\bcaptions?|\bsubtitles?"#)) { add(Block.videoCaptions) }
             if (like(#"\bslow|\bhalf speed"#)) { add(Block.videoSpeed, ["speed": "slow"]) }
             else if (like(#"\bfast(?:er)?\b|\bspeed (?:it |this |the \w+ |my \w+ )?up|\bsped up|\btime ?-?lapse|\bdouble speed|\b[24]x\b"#)) { add(Block.videoSpeed, ["speed": (like(#"4x|lapse"#) ? "faster" : "fast")]) }
+            else if let r = PlanKeep.rate(s), r != 1 { add(Block.videoSpeed, ["speed": ChainPlanner.text(r)]) }
             if (like(#"\breverse|\bbackwards?\b"#)) { add(Block.videoLoop, ["style": "reverse"]) } else if (like(#"\bboomerang"#)) { add(Block.videoLoop, ["style": "snap"]) }
             if (like(#"\bvertical|\b9:16\b|\btall\b|\bportrait\b"#)) { add(Block.videoVertical) }
             if (small || mb != nil) { add(Block.videoShrink, ["mb": ChainPlanner.text(mb ?? ((like(#"whats ?app|chat"#) ? 16 : 25)))]) }
@@ -196,6 +197,7 @@ enum PlanReader {
 
     /// "Pages 3 to 5", "pages 1, 4 and 6", as the step lists them; empty when no number was said.
     static func pages(_ s: String) -> String {
+        if let m = Rx.of(#"\bfirst (\d+) pages\b"#).find(s), let n = Int(m[1]), n > 1 { return "1-\(n)" }
         guard let m = Rx.of(#"\bpages? (\d+(?: ?(?:-|–|to|until|through|till|and|&|,) ?(?:and )?\d+)*)"#).find(s) else { return "" }
         return Rx.of(#" ?(?:,? ?\band\b|&|,) ?"#).replace(Rx.of(#" ?(?:–|\bto\b|\buntil\b|\bthrough\b|\btill\b) ?"#).replace(m[1], "-"), ", ")
     }

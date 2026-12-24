@@ -17,7 +17,7 @@ PERMISSIONS (processed on-device unless noted)
 - Apple Music: "Add music" uses non-protected songs on the phone.
 - Motion: level and compass in Measure; when a drive ends, for automatic parking (if switched on).
 - Location (When In Use): compass, GPS Dashboard, parked car, Morning Summary weather (WeatherKit), travel times, street names and places nearby (Apple Maps). Always: one opt-in feature, below.
-- Speech Recognition: on-device; Apple's speech service only for a language with no on-device model.
+- Speech Recognition: on-device only. A language with no on-device model is refused.
 - Background audio: Rest plays sleep sounds; Find My Phone, only after the user taps Turn on, listens on-device for a whistle (nothing recorded) and stops after the time chosen.
 - Face ID: Vault; stops Phone Guard.
 - Notifications: only reminders the user turns on.
@@ -29,4 +29,4 @@ BACKGROUND LOCATION (Always): only for GPS Dashboard > Find my car > "Save my sp
 
 CARTOONS (Comic Strip, Put Me In): Apple's Image Playground, only when the user starts it. iOS 26: on the phone. iOS 27: in Apple's own window, where the photo and words go to Apple's Private Cloud Compute, never to us.
 
-AI: Foundation Models. On iOS 27, harder text requests (Think it through, Build a helper, Meeting Notes, terms explainer, writing tools) may use Apple's Private Cloud Compute; Apple keeps nothing. Receipts, scans, documents, IDs and photos (except the cartoons above) stay on the device. Settings > "Use Apple's private cloud" turns it off.
+AI: Foundation Models. On iOS 27, text typed or pasted in Think it through, Build a helper, Text Studio and the thinking tools, terms pasted or linked, Meeting Notes transcripts and a story idea in Comic Strip may use Apple's Private Cloud Compute; Apple keeps nothing. Receipts, scans, documents, IDs and photos, and text read from them, stay on the device (except the cartoons above). Settings > "Use Apple's private cloud" turns it off.

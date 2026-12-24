@@ -311,9 +311,9 @@ struct VideoView: View {
 
     private var gifControls: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            HStack { Text("From \(Self.clock(gifFrom))").font(HandyFont.caption).monospacedDigit().frame(width: 90, alignment: .leading); Slider(value: $gifFrom, in: 0...max(0.5, duration - 0.5)).tint(HandyColor.accent) }
-            HStack { Text("Length \(String(format: "%.1fs", gifLength))").font(HandyFont.caption).monospacedDigit().frame(width: 90, alignment: .leading); Slider(value: $gifLength, in: 0.5...max(0.6, min(10, duration))).tint(HandyColor.accent) }
-            HStack { Text("Speed \(String(format: "%.1f×", gifSpeed))").font(HandyFont.caption).monospacedDigit().frame(width: 90, alignment: .leading); Slider(value: $gifSpeed, in: 0.5...3, step: 0.5).tint(HandyColor.accent) }
+            HStack { Text(L("From \(Self.clock(gifFrom))")).font(HandyFont.caption).monospacedDigit().frame(width: 90, alignment: .leading); Slider(value: $gifFrom, in: 0...max(0.5, duration - 0.5)).tint(HandyColor.accent) }
+            HStack { Text(L("Length \(String(format: "%.1fs", gifLength))")).font(HandyFont.caption).monospacedDigit().frame(width: 90, alignment: .leading); Slider(value: $gifLength, in: 0.5...max(0.6, min(10, duration))).tint(HandyColor.accent) }
+            HStack { Text(L("Speed \(String(format: "%.1f×", gifSpeed))")).font(HandyFont.caption).monospacedDigit().frame(width: 90, alignment: .leading); Slider(value: $gifSpeed, in: 0.5...3, step: 0.5).tint(HandyColor.accent) }
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(0..<gifWidths.count, id: \.self) { i in HChip(text: gifWidths[i].0, selected: gifWidthIdx == i) { gifWidthIdx = i } }
             }
@@ -326,8 +326,8 @@ struct VideoView: View {
 
     private var photoGIFControls: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Text("\(gifPhotos.count) photos → one looping GIF").font(HandyFont.bodyStrong)
-            HStack { Text("Each frame \(String(format: "%.1fs", gifPhotoDelay))").font(HandyFont.caption).monospacedDigit().frame(width: 110, alignment: .leading); Slider(value: $gifPhotoDelay, in: 0.1...2, step: 0.1).tint(HandyColor.accent) }
+            Text(L("\(gifPhotos.count) photos → one looping GIF")).font(HandyFont.bodyStrong)
+            HStack { Text(L("Each frame \(String(format: "%.1fs", gifPhotoDelay))")).font(HandyFont.caption).monospacedDigit().frame(width: 110, alignment: .leading); Slider(value: $gifPhotoDelay, in: 0.1...2, step: 0.1).tint(HandyColor.accent) }
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(0..<gifWidths.count, id: \.self) { i in HChip(text: gifWidths[i].0, selected: gifWidthIdx == i) { gifWidthIdx = i } }
             }
@@ -410,7 +410,7 @@ struct VideoView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(resultTitle(r)).font(HandyFont.bodyStrong)
                     if sourceBytes > 0, r.kind == .video, r.bytes < sourceBytes {
-                        Text("Down from \(SizeTarget.format(sourceBytes)) · \(Int((1 - Double(r.bytes) / Double(sourceBytes)) * 100))% smaller").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                        Text(L("Down from \(SizeTarget.format(sourceBytes)) · \(Int((1 - Double(r.bytes) / Double(sourceBytes)) * 100))% smaller")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     }
                     if let resultNote { Text(resultNote).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
                 }

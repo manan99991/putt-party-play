@@ -57,7 +57,7 @@ struct WarrantyView: View {
                     .autocorrectionDisabled().textInputAutocapitalization(.never)
 
                 if results.isEmpty {
-                    Text("No receipt matches “\(query)”. Try fewer or rougher words — spelling doesn't have to be exact.")
+                    Text(L("No receipt matches “\(query)”. Try fewer or rougher words — spelling doesn't have to be exact."))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 4)
                 } else {
                     ForEach(results) { r in
@@ -155,7 +155,7 @@ struct WarrantyView: View {
 
     private var expiringCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Label("\(expiring.count) warrant\(expiring.count == 1 ? "y" : "ies") ending soon", systemImage: "alarm.fill")
+            Label(L("\(expiring.count) warrant\(expiring.count == 1 ? "y" : "ies") ending soon"), systemImage: "alarm.fill")
                 .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.danger)
             ForEach(expiring.prefix(3)) { r in
                 Button { open = r } label: {

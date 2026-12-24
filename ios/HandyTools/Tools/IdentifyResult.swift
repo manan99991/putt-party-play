@@ -32,16 +32,16 @@ struct IdentifyResult: View {
                 if sure {
                     Text(label ?? "").font(HandyFont.title)
                     if let c = confidence {
-                        Text("\(c)% sure").font(HandyFont.caption)
+                        Text(L("\(c)% sure")).font(HandyFont.caption)
                             .foregroundStyle(c >= 70 ? HandyColor.accent : HandyColor.amber)
                     }
                 } else {
                     Text("Not sure — closest guesses").font(HandyFont.body).foregroundStyle(HandyColor.amber)
                     if let label { Text(label).font(HandyFont.title) }
                 }
-                if let also { Text("Also: \(also)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                if let also { Text(L("Also: \(also)")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             }
-            if let ocr { Label("Reads: \(ocr)", systemImage: "text.viewfinder").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let ocr { Label(L("Reads: \(ocr)"), systemImage: "text.viewfinder").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             if let barcode { Label(barcode, systemImage: "barcode").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
 
             // Next steps — web hand-offs, so nothing leaves the phone until you tap one.

@@ -137,7 +137,7 @@ struct VaultView: View {
             deletedCard
 
             HStack {
-                Text("\(vault.items.count) item\(vault.items.count == 1 ? "" : "s") · \(SizeTarget.format(vault.totalBytes))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Text(L("\(vault.items.count) item\(vault.items.count == 1 ? "" : "s") · \(SizeTarget.format(vault.totalBytes))")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 Spacer()
                 Button { vault.lock(); thumbs = [:]; revealed = [] } label: { Label(L("Lock now"), systemImage: "lock.fill") }.compactButton()
             }

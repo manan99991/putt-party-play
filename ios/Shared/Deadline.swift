@@ -269,14 +269,82 @@ extension VNRequest {
 enum ExportGuard {
     static func run(_ s: AVAssetExportSession, still: Double? = nil, progress: ((Double) -> Void)? = nil) async -> Bool {
         nonisolated(unsafe) let session = s, tell = progress
+        let from = StuckFile.source(s.asset, part: 0); if StuckFile.spent(from) { return false }
         let ok = await Deadline.moving(for: .export, still: still) { beat -> Bool in
             let poll = Task.detached { while !Task.isCancelled { let p = Double(session.progress); beat.at(p); tell?(p); try? await Task.sleep(nanoseconds: 300_000_000) } }
             defer { poll.cancel() }
             await session.export()
             return session.status == .completed
         }
-        if ok == nil { session.cancelExport() }
+        // Stood still, or the file itself couldn't be read: it's named. Stopped by the person: nothing to say.
+        if ok == true { StuckFile.clear() }
+        else if !Task.isCancelled, ok == nil || StuckFile.unreadable(session.error) { StuckFile.say(StuckFile.source(session.asset, part: Double(session.progress))) }
+        if ok == nil { session.cancelExport(); StuckFile.stalled(from) }
         if ok != true, let out = session.outputURL { try? FileManager.default.removeItem(at: out) }
         return ok ?? false
+    }
+}
+
+/// The recording or video that stopped partway, by name: the page it was opened on says so (`StuckNote`). 24 Dec: a video damaged in the middle was
+/// given up on after a minute, and the page only said "try again".
+enum StuckFile {
+    static let changed = Notification.Name("tenzy.stuckfile")
+    private static let lock = NSLock()
+    nonisolated(unsafe) private static var names: [String: String] = [:]
+    /// What a copy was called where it came from ("IMG_0412.MOV").
+    static func remember(_ copy: URL, as name: String) { lock.lock(); names[copy.lastPathComponent] = name; lock.unlock() }
+    /// The name a person would know it by; nil for one of Tenzy's own working copies.
+    static func name(_ u: URL?) -> String? {
+        guard let u else { return nil }
+        lock.lock(); let known = names[u.lastPathComponent]; lock.unlock()
+        let n = known ?? u.lastPathComponent
+        return n.range(of: "[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}", options: .regularExpression) == nil ? n : nil
+    }
+    static func say(_ u: URL?) { NotificationCenter.default.post(name: changed, object: nil, userInfo: ["name": name(u) ?? ""]) }
+    /// It worked after all, another way.
+    static func clear() { lock.lock(); stalls = [:]; lock.unlock(); NotificationCenter.default.post(name: changed, object: nil) }
+    nonisolated(unsafe) private static var stalls: [String: [Date]] = [:]
+    static func stalled(_ u: URL?) { guard let u else { return }; lock.lock(); stalls[u.lastPathComponent, default: []].append(Date()); lock.unlock() }
+    /// It gave nothing for a minute, twice, just now: a third way of reading it would keep the person waiting over three minutes for the same. Trying
+    /// again by hand starts afresh.
+    static func spent(_ u: URL?) -> Bool {
+        guard let u else { return false }
+        lock.lock(); defer { lock.unlock() }
+        let now = Date(), last = (stalls[u.lastPathComponent] ?? []).filter { now.timeIntervalSince($0) < 200 * Deadline.scale }
+        return last.count >= 2 && now.timeIntervalSince(last.last!) < 2
+    }
+    /// The file an export was reading `part` of the way through: of several joined clips, the one it had got to.
+    static func source(_ a: AVAsset, part: Double) -> URL? {
+        if let u = a as? AVURLAsset { return u.url }
+        guard let c = a as? AVComposition else { return nil }
+        let at = CMTimeMultiplyByFloat64(c.duration, multiplier: min(0.999, max(0, part)))
+        for t in c.tracks { if let s = t.segment(forTrackTime: at), let u = s.sourceURL { return u } }
+        for t in c.tracks { for s in t.segments ?? [] { if let u = s.sourceURL { return u } } }
+        return nil
+    }
+    /// Did reading the file itself go wrong, and not the writing?
+    static func unreadable(_ e: Error?) -> Bool {
+        guard let e = e as NSError?, e.domain == AVFoundationErrorDomain else { return false }
+        return [-11821, -11828, -11829, -11853].contains(e.code)      // can't decode, unknown format, can't be parsed (the file, the media)
+    }
+}
+
+extension AVAssetReaderOutput {
+    private final class Held: @unchecked Sendable { var v: CMSampleBuffer? }
+    /// The next piece, or nil at the end, and also when the file gives nothing for a minute: reading a damaged one can wait for ever.
+    func next(of asset: AVAsset? = nil, still: Double = 60) -> CMSampleBuffer? {
+        let held = Held(), done = DispatchSemaphore(value: 0); nonisolated(unsafe) let me = self
+        let hang = Deadline.hanging.contains(.export), from = asset.flatMap { StuckFile.source($0, part: 0) }; if StuckFile.spent(from) { return nil }
+        DispatchQueue.global(qos: .userInitiated).async { if !hang { held.v = me.copyNextSampleBuffer(); done.signal() } }
+        guard done.wait(timeout: .now() + still * Deadline.scale) == .success else { StuckFile.stalled(from); StuckFile.say(from); return nil }   // waits: a minute, never on the main thread
+        return held.v
+    }
+}
+
+extension AVAssetImageGenerator {
+    /// One picture from a video, or nil when it can't be had or doesn't come: a damaged stretch never holds a page up.
+    func grab(_ seconds: Double) -> CGImage? {
+        nonisolated(unsafe) let me = self
+        return Deadline.blocking(for: .export, 20, kind: "frame") { try? me.copyCGImage(at: CMTime(seconds: seconds, preferredTimescale: 600), actualTime: nil) } ?? nil
     }
 }

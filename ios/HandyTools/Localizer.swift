@@ -131,8 +131,40 @@ final class Localizer {
         let table = words(lang)
         lock.unlock()
         // An empty entry counts as missing, so a gap in the file shows English, never a blank label.
-        guard let t = table[english] else { return english }
+        guard let t = table[english] else { return Self.filled(english, lang, table) ?? english }
         return t
+    }
+
+    // MARK: sentences with a name or a number in them
+
+    /// "Added 3 photos." is kept as "Added %@ photos.": the sentence is found by its shape, and what stood in it goes into the translation. 24 Dec:
+    /// some two hundred lines put a value straight into the English and stayed English in every language.
+    private struct Shape { let re: NSRegularExpression; let to: String; let holes: Int }
+    private static let shapeLock = NSLock()
+    nonisolated(unsafe) private static var shapes: (lang: String, all: [Shape])?
+    nonisolated(unsafe) private static var known: [String: String?] = [:]
+    static func filled(_ s: String, _ lang: String, _ table: [String: String]) -> String? {
+        guard s.count > 4, s.count < 600, s.contains(" ") || s.contains("%") else { return nil }
+        shapeLock.lock(); defer { shapeLock.unlock() }
+        if shapes?.lang != lang {
+            known = [:]
+            // The longest first: "Delete %@ empty contacts?" before "Delete %@".
+            let keys = table.keys.filter { $0.contains("%@") && $0.replacingOccurrences(of: "%@", with: "").filter(\.isLetter).count >= 4 }.sorted { $0.count > $1.count }
+            shapes = (lang, keys.compactMap { k in
+                let p = "^" + k.components(separatedBy: "%@").map(NSRegularExpression.escapedPattern(for:)).joined(separator: "(.+?)") + "$"
+                return (try? NSRegularExpression(pattern: p, options: .dotMatchesLineSeparators)).map { Shape(re: $0, to: table[k]!, holes: k.components(separatedBy: "%@").count - 1) }
+            })
+        }
+        if let k = known[s] { return k }
+        var found: String?
+        for x in shapes!.all {
+            guard let m = x.re.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)), x.to.components(separatedBy: "%@").count - 1 == x.holes else { continue }
+            var out = "", parts = x.to.components(separatedBy: "%@"); out = parts.removeFirst()
+            for (i, p) in parts.enumerated() { let v = Range(m.range(at: i + 1), in: s).map { String(s[$0]) } ?? ""; out += (table[v] ?? v) + p }
+            found = out; break
+        }
+        if known.count > 600 { known = [:] }
+        known[s] = .some(found); return found
     }
 }
 

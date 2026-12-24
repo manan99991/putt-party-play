@@ -89,7 +89,7 @@ struct ContactsView: View {
         .confirmationDialog(L("Merge these contacts?"),
                             isPresented: Binding(get: { pendingMerge != nil }, set: { if !$0 { pendingMerge = nil } }),
                             titleVisibility: .visible) {
-            Button("Merge \(pendingMerge?.count ?? 0) into one", role: .destructive) { if let g = pendingMerge { doMerge(g) }; pendingMerge = nil }
+            Button(L("Merge \(pendingMerge?.count ?? 0) into one"), role: .destructive) { if let g = pendingMerge { doMerge(g) }; pendingMerge = nil }
             Button(L("Cancel"), role: .cancel) { pendingMerge = nil }
         } message: {
             Text(L("Every number and email is kept on one contact; the duplicates are removed. A copy of each is kept in Recently deleted for 30 days."))
@@ -97,7 +97,7 @@ struct ContactsView: View {
         .confirmationDialog(L("Merge all duplicate groups?"),
                             isPresented: Binding(get: { pendingMergeAll != nil }, set: { if !$0 { pendingMergeAll = nil } }),
                             titleVisibility: .visible) {
-            Button("Merge all \(pendingMergeAll?.count ?? 0) groups", role: .destructive) { if let gs = pendingMergeAll { doMergeAll(gs) }; pendingMergeAll = nil }
+            Button(L("Merge all \(pendingMergeAll?.count ?? 0) groups"), role: .destructive) { if let gs = pendingMergeAll { doMergeAll(gs) }; pendingMergeAll = nil }
             Button(L("Cancel"), role: .cancel) { pendingMergeAll = nil }
         } message: {
             Text(L("Each group collapses to one contact, keeping every number and email. A copy of each is kept in Recently deleted for 30 days."))
@@ -128,7 +128,7 @@ struct ContactsView: View {
 
     @ViewBuilder private func reportBody(_ r: ContactsReport) -> some View {
         HStack {
-            Text("\(r.total) contacts · \(r.duplicateCount) duplicate\(r.duplicateCount == 1 ? "" : "s")")
+            Text(L("\(r.total) contacts · \(r.duplicateCount) duplicate\(r.duplicateCount == 1 ? "" : "s")"))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             Spacer()
             Button { scan() } label: { Label(L("Rescan"), systemImage: "arrow.clockwise") }.textButton().disabled(scanning || busy)
@@ -159,7 +159,7 @@ struct ContactsView: View {
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }
                 Button { pendingMerge = g } label: {
-                    Label("Merge \(g.count) into one", systemImage: "arrow.triangle.merge").frame(maxWidth: .infinity)
+                    Label(L("Merge \(g.count) into one"), systemImage: "arrow.triangle.merge").frame(maxWidth: .infinity)
                 }.secondaryButton().disabled(busy)
             }.cardStyle()
         }
@@ -380,7 +380,7 @@ private struct ContactsTidySheet: View {
                     }.secondaryButton().disabled(busy)
                 }
                 if group.deletable {
-                    Button(role: .destructive) { confirmDelete = true } label: { Label("Delete \(group.recs.count)", systemImage: "trash").frame(maxWidth: .infinity) }.primaryButton().disabled(busy)
+                    Button(role: .destructive) { confirmDelete = true } label: { Label(L("Delete \(group.recs.count)"), systemImage: "trash").frame(maxWidth: .infinity) }.primaryButton().disabled(busy)
                 }
             }.padding(HandySpacing.s12).background(.ultraThinMaterial)
         }
@@ -388,7 +388,7 @@ private struct ContactsTidySheet: View {
             AppleContactCard(close: { editing = nil; onChanged() }) { ContactEditor(id: t.id) { editing = nil; onChanged() } }
         }
         .confirmationDialog("Delete \(group.recs.count) empty contacts?", isPresented: $confirmDelete, titleVisibility: .visible) {
-            Button("Delete \(group.recs.count)", role: .destructive) { deleteAll() }
+            Button(L("Delete \(group.recs.count)"), role: .destructive) { deleteAll() }
             Button(L("Cancel"), role: .cancel) {}
         } message: { Text(L("They have no name and no number. They're kept in Recently deleted for 30 days.")) }
     }

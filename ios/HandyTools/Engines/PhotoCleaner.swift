@@ -388,12 +388,11 @@ enum PhotoCleaner {
 
     /// Burst photos: iPhone keeps every frame (hidden behind the cover photo) and they all take space. Keep the
     /// one you picked, else the one iPhone picked as best, else the cover — and say which.
-    static func bursts(limit: Int = 4000) -> [Burst] {
+    static func bursts() -> [Burst] {
         let o = PHFetchOptions()
         o.includeAllBurstAssets = true
         o.predicate = NSPredicate(format: "burstIdentifier != nil")
         o.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
-        o.fetchLimit = limit
         var byBurst: [String: [PHAsset]] = [:]
         PHAsset.fetchAssets(with: .image, options: o).enumerateObjects { a, _, _ in
             if let b = a.burstIdentifier { byBurst[b, default: []].append(a) }

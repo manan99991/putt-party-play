@@ -19,7 +19,7 @@ final class StoreManager: ObservableObject {
 
     @Published private(set) var yearly: Product?
     @Published private(set) var monthly: Product?
-    @Published private(set) var isPremium: Bool = Premium.isActive
+    @Published private(set) var isPremium: Bool = Premium.isActive && !Launch.freeAccount
     @Published var purchaseError: String?
 
     private var updates: Task<Void, Never>?

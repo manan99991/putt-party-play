@@ -413,7 +413,7 @@ struct CleanerView: View {
                        sub: cat == .duplicates ? checkedLine : cat == .videos ? (receivedOnly ? "No received or downloaded videos found." : "No large videos found.") : "No screenshots found.")
         } else {
             HStack {
-                Text("\(all.count) item\(all.count == 1 ? "" : "s") · about \(PhotoCleaner.format(totalBytes))")
+                Text(L("\(all.count) item\(all.count == 1 ? "" : "s") · about \(PhotoCleaner.format(totalBytes))"))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 Spacer()
             }

@@ -129,7 +129,7 @@ enum SizeTarget {
     static func lines(_ page: PDFPage) -> [DocEngine.OCRLine] {
         let box = page.bounds(for: .mediaBox), shown = PDFOverlay.displaySize(page), t = page.transform(for: .mediaBox)
         guard shown.width > 0, shown.height > 0, let all = page.selection(for: box) else { return [] }
-        return all.selectionsByLine().prefix(400).compactMap { s in
+        return all.selectionsByLine().compactMap { s in
             let r = s.bounds(for: page).applying(t)
             guard let text = s.string?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty, r.width > 0.5, r.height > 0.5 else { return nil }
             return DocEngine.OCRLine(text: text, box: CGRect(x: r.minX / shown.width, y: 1 - r.maxY / shown.height, width: r.width / shown.width, height: r.height / shown.height))

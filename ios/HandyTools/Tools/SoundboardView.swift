@@ -30,7 +30,7 @@ struct SoundboardView: View {
     var body: some View {
         ToolPage(title: "Soundboard",
                  subtitle: "Pick a clip, tap a voice — robot, alien, chipmunk and more, on your phone.",
-                 working: working || loading) {
+                 working: working || loading, holds: audioURL != nil) {
             VStack(spacing: HandySpacing.s16) {
                 if audioURL == nil && !loading {
                     pickCard

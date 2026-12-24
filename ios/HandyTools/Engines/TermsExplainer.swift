@@ -171,6 +171,8 @@ enum TermsExplainer {
         var flags: [Flag]
         var byAI: Bool
         var noticeOnly: Bool
+        /// The model read the flagged clauses and the opening, not every sentence. The checks read all of it.
+        var partly = false
         var changedSinceLast: (added: Int, removed: Int)?
         static func == (a: Explanation, b: Explanation) -> Bool { a.whatItIs == b.whatItIs && a.agreeing == b.agreeing && a.flags == b.flags }
     }
@@ -185,7 +187,7 @@ enum TermsExplainer {
     static var language: String { Locale.current.localizedString(forLanguageCode: Locale.current.language.languageCode?.identifier ?? "en") ?? "English" }
 
     /// The rules first, then the AI on top when this phone has it. Always returns an answer.
-    static func explain(_ text: String, previous: String? = nil) async -> Explanation {
+    static func explain(_ text: String, previous: String? = nil, cloud: Bool = false) async -> Explanation {
         let flags = flags(in: text)
         let notice = isJustANotice(text)
         let who = company(in: text)
@@ -204,11 +206,11 @@ enum TermsExplainer {
             \(clues.isEmpty ? "" : "Important clauses found:\n\(clues)\n\n")Text:
             \(excerpt(source))
             """
-            plain = await AIEngine.generate(Plain.self, instructions: instructions + " Write your answer in \(language).", prompt: prompt, options: GenerationOptions(temperature: 0.2))
+            plain = await AIEngine.generate(Plain.self, instructions: instructions + " Write your answer in \(language).", prompt: prompt, options: GenerationOptions(temperature: 0.2), cloud: cloud)
         }
         if let p = plain, !p.whatItIs.trimmingCharacters(in: .whitespaces).isEmpty {
             return Explanation(company: who, whatItIs: p.whatItIs, agreeing: p.agreeing, forYou: p.forYou, actions: p.actions,
-                               flags: flags, byAI: true, noticeOnly: notice, changedSinceLast: changed)
+                               flags: flags, byAI: true, noticeOnly: notice, partly: excerpt(source).count < source.trimmingCharacters(in: .whitespacesAndNewlines).count * 9 / 10, changedSinceLast: changed)
         }
         return fallback(text, flags: flags, notice: notice, company: who, changed: changed)
     }

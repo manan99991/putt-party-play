@@ -177,7 +177,7 @@ struct ScamVerdictCard: View {
             ForEach(r.findings) { f in
                 HStack(alignment: .top, spacing: HandySpacing.s8) {
                     Image(systemName: f.weight >= 3 ? "exclamationmark.triangle.fill" : "exclamationmark.circle").foregroundStyle(f.weight >= 3 ? HandyColor.danger : HandyColor.accent).frame(width: 20)
-                    VStack(alignment: .leading, spacing: 2) { Text(f.title).font(HandyFont.bodyStrong); Text(f.detail).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                    VStack(alignment: .leading, spacing: 2) { Text(L(f.title)).font(HandyFont.bodyStrong); Text(L(f.detail)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                 }
             }
             if !r.links.isEmpty {
@@ -240,7 +240,7 @@ struct ScamVerdictCard: View {
     /// The on-device model's own read: a verdict line it must start with, then the reason and what to do. The message
     /// is the thing being judged, so Apple's permissive mode lets the model read a scam that names an adult site
     /// (with the default mode that stops with "safety guardrails were triggered").
-    static let aiInstructions = """
+    nonisolated static let aiInstructions = """
     You judge whether a message someone received is a scam. Reply in exactly this form:
     VERDICT: scam | suspicious | ordinary
     WHY: one or two plain sentences naming the trick.
@@ -249,7 +249,7 @@ struct ScamVerdictCard: View {
     """
 
     /// Reads the "VERDICT:" line; falls back to the words in the reply.
-    static func readAIVerdict(from s: String) -> ScamAnalyzer.Verdict? {
+    nonisolated static func readAIVerdict(from s: String) -> ScamAnalyzer.Verdict? {
         let l = s.lowercased()
         if let r = l.range(of: "verdict:") {
             let line = l[r.upperBound...].prefix(while: { $0 != "\n" })
@@ -265,7 +265,7 @@ struct ScamVerdictCard: View {
     }
 
     /// The reply without the form's labels, for showing.
-    static func aiReadable(_ s: String) -> String {
+    nonisolated static func aiReadable(_ s: String) -> String {
         s.split(separator: "\n").map { line -> String in
             var t = line.trimmingCharacters(in: .whitespaces)
             for k in ["VERDICT:", "WHY:", "DO:"] where t.uppercased().hasPrefix(k) { t = String(t.dropFirst(k.count)).trimmingCharacters(in: .whitespaces) }
@@ -280,11 +280,12 @@ struct ScamVerdictCard: View {
         guard AIEngine.isAvailable, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         aiBusy = true
         defer { aiBusy = false }
-        let reply = try? await AIEngine.run(instructions: Self.aiInstructions, prompt: "Message received:\n" + String(text.prefix(4000)), timeout: 30, permissive: true)
+        // All of it, however long: the same reading as the "Check for a scam" step.
+        let said = await ChainMedia.scamOpinion(text)
         guard !Task.isCancelled else { return }
-        guard let reply, let v = Self.readAIVerdict(from: reply) else { aiQuiet = true; return }
+        guard let said else { aiQuiet = true; return }
+        let v = said.verdict, shown = said.words
         aiVerdict = v
-        let shown = Self.aiReadable(reply)
         aiOpinion = shown.isEmpty ? L(v.rawValue) : TextTools.capitalizeSentences("\(L(v.rawValue)). \(shown)")
     }
 }

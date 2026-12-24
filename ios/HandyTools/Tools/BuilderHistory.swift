@@ -124,7 +124,7 @@ struct HistoryView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
-                Text("The last \(RunHistory.limit) things your tools made. They stay on this phone until you clear them.")
+                Text(L("The last \(RunHistory.limit) things your tools made. They stay on this phone until you clear them."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 if items.isEmpty, loaded {
                     Text(L("Nothing yet. Run a tool and its result appears here.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).cardStyle()

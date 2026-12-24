@@ -344,7 +344,7 @@ enum VideoFX {
         guard reader.startReading() else { return steady(dur) }
         let per = Int(rate * hop)
         var loud: [Double] = [], acc = 0.0, n = 0
-        while let buf = out.copyNextSampleBuffer(), let block = CMSampleBufferGetDataBuffer(buf) {
+        while let buf = out.next(of: asset), let block = CMSampleBufferGetDataBuffer(buf) {
             var len = 0; var ptr: UnsafeMutablePointer<Int8>?
             guard CMBlockBufferGetDataPointer(block, atOffset: 0, lengthAtOffsetOut: nil, totalLengthOut: &len, dataPointerOut: &ptr) == noErr, let ptr else { continue }
             ptr.withMemoryRebound(to: Int16.self, capacity: len / 2) { s in

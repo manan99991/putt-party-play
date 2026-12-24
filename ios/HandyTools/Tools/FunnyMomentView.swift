@@ -6,6 +6,7 @@ import AVKit
 /// horns, boing, ba-dum-tss — and Tenzy finds the moment (the loudest laugh or shout), puts it in with its sound, and
 /// shows the result to watch before you keep or share it. The moment can be moved; the freeze's words can be changed.
 struct FunnyMomentView: View {
+    @Environment(\.startAgain) private var startAgain
     @State private var source: URL?
     @State private var duration = 0.0
     @State private var pick: PhotosPickerItem?
@@ -51,7 +52,7 @@ struct FunnyMomentView: View {
                 HStack(spacing: HandySpacing.s8) {
                     Button { self.result = nil; player.pause() } label: { Label(L("Try another joke"), systemImage: "arrow.uturn.backward").frame(maxWidth: .infinity) }
                         .secondaryButton()
-                    Button { reset() } label: { Label(L("Another video"), systemImage: "film").frame(maxWidth: .infinity) }.secondaryButton()
+                    Button { reset(); startAgain?() } label: { Label(L("Another video"), systemImage: "film").frame(maxWidth: .infinity) }.secondaryButton()
                 }
             } else {
                 Text(L("Which joke?")).font(HandyFont.cardTitle)
@@ -103,7 +104,7 @@ struct FunnyMomentView: View {
                     ToolProgressBar(value: progress > 0 ? progress : nil, label: "Putting the joke in…")
                     Button(L("Stop")) { runTask?.cancel() }.textButton().frame(maxWidth: .infinity)
                 }
-                Button(L("Choose another video")) { reset() }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
+                Button(L("Choose another video")) { reset(); startAgain?() }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
             }
             if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }

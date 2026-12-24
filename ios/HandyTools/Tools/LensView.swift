@@ -43,7 +43,7 @@ struct LensView: View {
         .onAppear { reader.rate = Float(rate); if Launch.sample, text.isEmpty { text = "Tenant shall indemnify and hold harmless the Landlord. This Agreement shall automatically renew for successive twelve-month terms unless either party gives 60 days' notice. All disputes are subject to binding arbitration. Late fee of $75 applies after a 5-day grace period." } }
         .onDisappear { reader.pause() }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
-            if case .success(let url) = res { busy = true; Task.detached { let t = ReadSource.fromPDF(url); await MainActor.run { busy = false; setText(String(t.prefix(12_000))) } } }
+            if case .success(let url) = res { busy = true; Task.detached { let t = ReadSource.fromPDF(url); await MainActor.run { busy = false; setText(t) } } }
         }
         .onChange(of: photoItem) { _, item in
             guard let item else { return }
@@ -130,7 +130,7 @@ struct LensView: View {
                 Button { reader.load(text); reader.play() } label: { Label(L("Read it aloud"), systemImage: "play.fill").frame(maxWidth: .infinity) }.primaryButton()
             } else {
                 ProgressView(value: reader.progress).tint(HandyColor.accent)
-                HStack { Text("\(reader.index + 1) / \(reader.sentences.count)").font(HandyFont.caption).monospacedDigit(); Spacer(); Text("~\(reader.remainingMinutes) min left").font(HandyFont.caption) }.foregroundStyle(HandyColor.textSecondary)
+                HStack { Text("\(reader.index + 1) / \(reader.sentences.count)").font(HandyFont.caption).monospacedDigit(); Spacer(); Text(L("~\(reader.remainingMinutes) min left")).font(HandyFont.caption) }.foregroundStyle(HandyColor.textSecondary)
                 HStack(spacing: HandySpacing.s16) {
                     Button { reader.previous() } label: { Image(systemName: "backward.fill").font(.nunito(size: 22)) }.buttonStyle(.plain).accessibilityLabel(L("Previous sentence"))
                     Button { reader.playing ? reader.pause() : reader.play() } label: {
@@ -185,7 +185,7 @@ struct LensView: View {
                     ForEach(terms) { t in
                         VStack(alignment: .leading, spacing: 2) {
                             HStack { Text(t.term.capitalized).font(HandyFont.bodyStrong); Text(t.domain).font(HandyFont.micro).foregroundStyle(HandyColor.accent).padding(.horizontal, 6).padding(.vertical, 2).background(HandyColor.accentSoft, in: Capsule()) }
-                            Text(t.meaning).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                            Text(L(t.meaning)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                         }
                     }
                 }.cardStyle()

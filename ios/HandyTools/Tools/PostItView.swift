@@ -111,6 +111,7 @@ struct SocialReadyCard: View {
     @State private var installed: [String: Bool] = [:]
     @ObservedObject private var prog = RunProgress.shared
     @Environment(\.scenePhase) private var phase
+    @Environment(\.scrollUpTo) private var scrollUpTo
 
     private var current: SocialPost.Platform { platforms.first { $0.id == showing } ?? platforms[0] }
     private var currentParts: [URL] { versions.first { v in v.apps.contains { $0.id == current.id } }?.parts ?? [] }
@@ -134,12 +135,15 @@ struct SocialReadyCard: View {
         .task { showing = platforms[0].id; checkInstalled(); await make() }
         .onChange(of: phase) { _, p in if p == .active { checkInstalled() } }
         .onDisappear { player?.pause() }
+        // "Ready" is what they waited for: it comes to the top, wherever the page was.
+        .onChange(of: versions.isEmpty) { _, none in if !none { scrollUpTo?("social-ready") } }
     }
 
     @ViewBuilder private var ready: some View {
         let parts = currentParts
+        Color.clear.frame(height: 1).id("social-ready").accessibilityHidden(true)
         Label("\(L("Ready for")) \(names)", systemImage: "checkmark.circle.fill")
-            .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success).fixedSize(horizontal: false, vertical: true)
+            .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("post-is-ready")
         if platforms.count > 1 {
             // Which version is playing — every chosen app at once, no sideways scrolling.
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 6)], spacing: 6) {

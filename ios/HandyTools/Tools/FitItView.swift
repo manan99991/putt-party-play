@@ -111,7 +111,7 @@ struct FitItView: View {
             Image(systemName: sourceIcon).font(.nunito(size: 22)).foregroundStyle(HandyColor.accent).frame(width: 36)
             VStack(alignment: .leading, spacing: 2) {
                 Text(sourceName).font(HandyFont.bodyStrong).lineLimit(1)
-                Text("Now \(SizeTarget.format(sourceBytes))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Text(L("Now \(SizeTarget.format(sourceBytes))")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
             Spacer()
         }
@@ -168,7 +168,7 @@ struct FitItView: View {
                 Image(systemName: fitNote == nil ? "checkmark.circle.fill" : "exclamationmark.circle.fill").foregroundStyle(fitNote == nil ? HandyColor.success : HandyColor.accent).font(.nunito(size: 22))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(fitNote == nil ? "Fits — \(SizeTarget.format(outputBytes))" : "Smallest — \(SizeTarget.format(outputBytes))").font(HandyFont.bodyStrong)
-                    Text("Down from \(SizeTarget.format(sourceBytes)) · \(savingsText)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Text(L("Down from \(SizeTarget.format(sourceBytes)) · \(savingsText)")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     if let fitNote { Text(fitNote).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
                     if let fitInfo { Text(fitInfo).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                 }
