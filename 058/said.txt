@@ -1,0 +1,41 @@
+Success
+
+
+##RUN make my photo black and white and shrink it to 200 KB 
+PLAN This will: | You asked: make my photo black and white and shrink it to 200 KB | 1. Change the look: Black and white | 2. Make the photo smaller than 200 KB | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Fit under a size limit} | Fit 
+NAME Black and white photo + Shrink to size
+image/jpeg shared: 0
+RESULT {Back} | Black and white photo + Shrink to size | Sketch, comic or pop art  ›  Shrink to size | ✓  Sketch, comic or pop art | ✓  Shrink to size | 202 KB · JPG | {Save or share} | Save or share | Black and white photo + Shrink to size.jpg | JPEG image · 201.6 KB · 1200 × 1600px | {↗  Open with} | {⇪  Share} | {Image preview}
+./cache/Black and white photo + Shrink to size.jpg
+./files/history/cee9d547-d37b-4486-aa3d-0bcd7f1942be/Black and white photo + Shrink to size.jpg
+
+['./cache/Black and white photo + Shrink to size.jpg', './files/history/cee9d547-d37b-4486-aa3d-0bcd7f1942be/Black and white photo + Shrink to size.jpg']
+pulled bwA.jpg 206456
+Success
+
+
+##RUN shrink this photo under 200 KB 
+PLAN This will: | You asked: shrink this photo under 200 KB | 1. Make the photo smaller than 200 KB | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Fit under a size limit} | Fit under a size limit | {Shrink or cut out} | Shrink or cut out 
+NAME Shrink to size
+image/jpeg shared: 0
+RESULT {Back} | Shrink to size | Shrink to size | 136 KB · JPG | {Save or share} | Save or share | Shrink to size.jpg | JPEG image · 136.0 KB · 1928 × 2570px | {↗  Open with} | {⇪  Share} | {Image preview} | Pinch to zoom, drag to pan. | {Choose photos}
+./cache/Shrink to size.jpg
+./files/history/fe835edb-1470-4e8c-a024-19839f64c62e/Shrink to size.jpg
+
+['./cache/Shrink to size.jpg', './files/history/fe835edb-1470-4e8c-a024-19839f64c62e/Shrink to size.jpg']
+pulled sA.jpg 139216
+Success
+
+
+##RUN shrink this photo under 200 KB 
+PLAN This will: | You asked: shrink this photo under 200 KB | 1. Make the photo smaller than 200 KB | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Fit under a size limit} | Fit under a size limit | {Shrink or cut out} | Shrink or cut out 
+NAME Shrink to size
+image/jpeg shared: 0
+RESULT {Back} | Shrink to size | Shrink to size | 164 KB · JPG | {Save or share} | Save or share | Shrink to size.jpg | JPEG image · 164.0 KB · 1928 × 2570px | {↗  Open with} | {⇪  Share} | {Image preview} | Pinch to zoom, drag to pan. | {Choose photos}
+./cache/Shrink to size.jpg
+./files/history/781a1b6a-6b11-4854-904e-047788d3780a/Shrink to size.jpg
+
+['./cache/Shrink to size.jpg', './files/history/781a1b6a-6b11-4854-904e-047788d3780a/Shrink to size.jpg']
+pulled sB.jpg 167928
+
+[241 s]
