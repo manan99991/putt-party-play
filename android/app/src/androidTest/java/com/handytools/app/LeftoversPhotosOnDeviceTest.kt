@@ -143,4 +143,15 @@ class LeftoversPhotosOnDeviceTest {
         assertTrue("title at ${t.top}, clock ends at $bar", t.top >= bar); val full = inst.uiAutomation.takeScreenshot().height; for (c in h.ui.findObjects(By.text("Close"))) assertTrue("Close at ${c.visibleBounds.bottom} of $full, bar $nav", c.visibleBounds.bottom <= full - nav)
         h.ui.pressBack(); Thread.sleep(1200); assertTrue("still in the cleaner", h.says("Free up space"))
     }
+    /** Android itself says when a file is read on the screen's own thread: opening a paper, and the pictures of a search, never is. */
+    @Test fun picturesAreNotOpenedOnTheScreensThread() {
+        val seen = java.util.Collections.synchronizedList(ArrayList<String>()); val run = java.util.concurrent.Executors.newSingleThreadExecutor()
+        inst.runOnMainSync { android.os.StrictMode.setThreadPolicy(android.os.StrictMode.ThreadPolicy.Builder().detectDiskReads().penaltyListener(run) { v -> seen += android.util.Log.getStackTraceString(v) }.build()) }
+        fun ours() = seen.filter { t -> Regex("SafeBitmap|loadThumb|MemoryEngine").containsMatchIn(t) }
+        try { val p = asset("letter.jpg"); inst.runOnMainSync { com.handytools.app.SafeBitmap.decode(h.ctx, Uri.fromFile(p)) }; Thread.sleep(1000); assertTrue("the check itself sees one that is", ours().isNotEmpty()); seen.clear()
+            pick("sorted", "Photo", asset("letter.jpg")); assertTrue(h.until(60, "Check it and fix anything")); Thread.sleep(1000); assertEquals("Receipts & Bills", emptyList<String>(), ours().map { it.take(1500) }); seen.clear()
+            add("night.jpg", "Pictures/Leftovers", asset("letter.jpg").readBytes()); add("paper.jpg", "Pictures/Leftovers", asset("receipt1.jpg").readBytes()); Thread.sleep(2000); h.open("memory"); h.tap("Read my photos||Check for new photos||Read the rest||Keep reading"); assertTrue(h.until(200, "photos & videos read")); Thread.sleep(3000)
+            h.find("Search"); h.type(0, "total"); h.tap("Search"); assertTrue(h.until(20, "Tap to open the photo")); Thread.sleep(2000); h.shot("memory-found"); val m = ours().filter { it.contains("loadThumb") || it.contains("BitmapFactory") }; assertEquals("Search My Photos", emptyList<String>(), m.map { it.take(1500) })
+        } finally { inst.runOnMainSync { android.os.StrictMode.setThreadPolicy(android.os.StrictMode.ThreadPolicy.LAX) }; run.shutdown() }
+    }
 }
