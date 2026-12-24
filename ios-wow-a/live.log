@@ -1,0 +1,9 @@
+2026-12-24 23:33:16.803464+0000 HandyTools[32721:93660] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+Test Case '-[HandyToolsTests.WowShowTests testAMovedBubbleIsDrawnWhereItWasPut]' started.
+Test Case '-[HandyToolsTests.WowShowTests testAMovedBubbleIsDrawnWhereItWasPut]' passed (0.809 seconds).
+Test Case '-[HandyToolsTests.WowShowTests testAnotherJokeGoesWhereItsLoudAndFree]' started.
+Test Case '-[HandyToolsTests.WowShowTests testAnotherJokeGoesWhereItsLoudAndFree]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WowShowTests testAReelToTheirOwnSongCutsOnItsBeat]' started.
+DIAG|reel own song (size: (1080.0, 1080.0), seconds: 8.808333333333334), beat 0.49999999999999933 from 0.0
+Test Case '-[HandyToolsTests.WowShowTests testAReelToTheirOwnSongCutsOnItsBeat]' passed (15.572 seconds).
+Test Case '-[HandyToolsTests.WowShowTests testAShortWideTrailer]' started.
