@@ -26,7 +26,7 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
             val v = HashMap<String, String>(); for (m in SLOT.findAll(line)) { val k = m.groupValues[1]; if (k in v) continue; val i = if (k == "lang") into(words, left) else left.indexOfFirst { it.first == k }; if (i >= 0) v[k] = left.removeAt(i).second.trim('"', '“', '”', '「', '」', '«', '»') }
             for (f in fetch(kind, block.takes)) { out += Step(f, defaults(f)); kind = f.gives }
             if (kind != null && !kind.feeds(block.takes)) return null
-            given += out.size to settings(block, v, words)
+            given += out.size to (settings(block, v, words) ?: return null)
             out += Step(block, defaults(block)); kind = block.gives
         }
         if (out.isEmpty()) return null
@@ -37,23 +37,23 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
     /** The language it should become, not the one it's in: the one that stands after "to", "into", "in" or before に. */
     private fun into(words: String, left: List<Pair<String, String>>): Int { val l = left.indices.filter { left[it].first == "lang" }; if (l.size < 2) return l.firstOrNull() ?: -1
         return l.lastOrNull { i -> val at = words.indexOf(left[i].second); at >= 0 && (Regex("(?i)(?:\\b(?:to|into|in|al|en|ins|auf|para|pra|em)(?: an?| the)?|成|用)\\s*$").containsMatchIn(words.substring(0, at)) || Regex("^\\s*(?:に|में|mein)").containsMatchIn(words.substring(at + left[i].second.length))) } ?: l.last() }
-    /** The values as the steps keep them. Only what was said: the rest stays as it was. */
-    private fun settings(b: Block, v: Map<String, String>, words: String): Map<String, String> {
+    /** The values as the steps keep them. Only what was said: the rest stays as it was. Null when what was said can't be done (a language or a file type there isn't): never something else instead. */
+    private fun settings(b: Block, v: Map<String, String>, words: String): Map<String, String>? {
         val o = HashMap<String, String>(); val low = words.lowercase()
         fun number(x: String) = Regex("\\d+(?:[.,]\\d+)?").find(PlanNumbers.digits(x))?.value?.replace(',', '.')?.toDoubleOrNull() ?: PARTS.firstOrNull { it.first.containsMatchIn(x) }?.second ?: ONE.takeIf { it.containsMatchIn(x) }?.let { 1.0 }
         fun plain(d: Double) = if (d == Math.floor(d)) d.toLong().toString() else d.toString()
         v["size"]?.let { x -> number(x)?.let { n -> if (n > 0) o["mb"] = plain(if (Regex("(?i)k(?:b|o|ilo)?\\b|केबी|キロ|千字").containsMatchIn(x)) n / 1000 else n) } }
         v["sec"]?.let { x -> number(x)?.let { n -> val s = n * if (Regex("(?i)min|分|मिनट").containsMatchIn(x)) 60 else 1; if (s >= 1) o["secs"] = s.toLong().toString() } }
         if (b == Block.VIDEO_TRIM) o["side"] = if (Regex("(?i)\\b(?:last|letzten?|[uú]ltim[oa]s?|derni[eè]re?s?|ultimi|aakhri)\\b|आखिर|最後|最后").containsMatchIn(low)) "last" else "first"
-        v["lang"]?.let { x -> (PlanFill.tongue("to $x") ?: PlanFill.tongues("translate to $x").into)?.let { o["to"] = it } }
+        v["lang"]?.let { x -> val y = x.lowercase().replace("\u093c", ""); o["to"] = PlanFill.tongue("to $x") ?: PlanFill.tongues("translate to $x").into ?: TONGUES.firstOrNull { it.first in y }?.second ?: return null }
         v["n"]?.let { x -> number(x)?.let { o[if (b == Block.PDF_PAGES) "pages" else "sentences"] = plain(it) } }
         v["pg"]?.let { x -> val d = PlanNumbers.digits(x); val n = Regex("\\d+").findAll(d).map { it.value }.toList(); if (n.size == 2 && Regex("(?i)\\d\\s*(?:-|–|〜|~|to|through|bis|a|à|al?|até a?|से|se|から|到|至)\\s*(?:la |der )?\\d").containsMatchIn(d)) o["pages"] = n.joinToString("-") else if (n.isNotEmpty()) o["pages"] = n.joinToString(", ") }
         v["dim"]?.let { x -> val n = Regex("\\d+").findAll(x).map { it.value }.toList(); if (n.size == 2 && !Regex("(?i)mm|inch|毫米").containsMatchIn(x)) o["size"] = n.joinToString("x") }
-        v["f"]?.let { x -> val l = x.lowercase(); o["format"] = if ("png" in l) "PNG" else "JPG" }
+        v["f"]?.let { x -> val l = x.lowercase(); o["format"] = if ("png" in l) "PNG" else if (Regex("jpe?g|जेपीजी").containsMatchIn(l)) "JPG" else return null }
         v["pw"]?.let { o["password"] = it }
         v["w"]?.let { if (b == Block.MEME) o["top"] = it else if (b == Block.WATERMARK) o["text"] = it }
-        v["plat"]?.let { x -> com.handytools.app.tools.postit.PostIt.platform(x)?.let { o["platform"] = it.id } }
-        v["spd"]?.let { x -> number(x)?.let { n -> if (n > 0) o["speed"] = plain(if (n > 1 && SLOW.containsMatchIn(low) && !FAST.containsMatchIn(low)) 1 / n else n) + "x" } }
+        v["plat"]?.let { x -> val p = x.lowercase(); com.handytools.app.tools.postit.PostIt.platforms.let { l -> l.firstOrNull { it.id == p || it.name.lowercase() == p } ?: l.firstOrNull { q -> PLACES.firstOrNull { it.first.containsMatchIn(p) }?.second == q.id } }?.let { o["platform"] = it.id } }
+        v["spd"]?.let { x -> number(x)?.let { n -> if (n > 0) TextTidy.speedSetting(if (n > 1 && SLOW.containsMatchIn(low) && !FAST.containsMatchIn(low)) 1 / n else n)?.let { o["speed"] = it } } }
         // The way of doing it, by the words for it in the nine languages.
         val ways = WAYS[b]; if (ways != null) ways.firstOrNull { it.second.containsMatchIn(low) }?.let { val k = when (b) { Block.VOICE_CHANGE -> "voice"; Block.VIDEO_SPEED -> "speed"; else -> "style" }; if (k !in o) o[k] = it.first }
         return o
@@ -78,9 +78,11 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
         val asks = rules.firstOrNull() == listOf("?"); val ru = rules.filter { it != listOf("?") }; val b = ru.firstOrNull()
         val speaks = against(words, a); val ok = fits(a) && !speaks
         fun chain(s: List<String>) = chain(words, first(h.start, s), said)
-        if (b != null && core(a) == core(b)) return if (ok || fits(a) && p > .97) Settled(a, chain(a), true) else Settled(a, chain(a), false, h.steps.getOrNull(1), h.steps.getOrNull(1)?.let(::chain))
+        /** Straight ahead only with a plan in hand, or a tool of Tenzy's own that does it. */
+        fun ahead(): Settled { val c = chain(a); val tool = a.any { it.startsWith("@") } || a == NONE; return Settled(a, c, c != null || tool, if (c == null && !tool) b else null, if (c == null && !tool && b != null) chain(b) else null) }
+        if (b != null && core(a) == core(b)) return if (ok || fits(a) && p > .97) ahead() else Settled(a, chain(a), false, h.steps.getOrNull(1), h.steps.getOrNull(1)?.let(::chain))
         val need = if (b != null && rulesSure && !asks && b != NONE && b.none { it in no }) LIMIT_RULES_SURE else LIMIT
-        if (ok && p >= need) return Settled(a, chain(a), true)
+        if (ok && p >= need) return ahead()
         val second = if (b != null && b != NONE && (rulesSure || p < LOW) && b.none { it in no }) b else h.steps.drop(1).firstOrNull { fits(it) } ?: b
         return Settled(a, chain(a), false, second, second?.let(::chain))
     }
@@ -99,6 +101,8 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
         private val PARTS = listOf(Regex("(?i)(?:one|a) and a half|eineinhalb|anderthalb|1分半") to 1.5, Regex("(?i)\\bhalf|\\bhalb|\\bmedi[oa]\\b|\\bdemi|\\bmezzo|\\bmeio|\\baadha|आधा|半") to .5, Regex("(?i)twice|double|doppel|doble|dobro|doppio|deux fois|do guna|दोगुना|倍速") to 2.0)
         private val ONE = Regex("(?i)^(?:an?|one|eine?|un[ao]?|uma?|une|ek|एक|一|1)\\b|^[一1]")
         private val SLOW = Regex("(?i)\\bslow|langsam|zeitlupe|lent[oa]|ralenti|rallent|devagar|lenta|dheem|धीम|スロー|ゆっくり|遅|慢"); private val FAST = Regex("(?i)\\bfast|\\bspeed (?:it |this )?up|\\bquick|schnell|r[aá]pid|acelera|acc[eé]l|vite|veloc|tez|तेज़|तेज|速く|早|加速|快")
+        private val TONGUES = listOf("अंग्रेजी" to "en", "फ्रेंच" to "fr", "स्पेनिश" to "es", "जर्मन" to "de", "जापानी" to "ja", "चीनी" to "zh", "इतालवी" to "it", "पुर्तगाली" to "pt", "हिंदी" to "hi", "mandarin" to "zh", "ingles" to "en", "brazilian" to "pt")
+        private val PLACES = listOf("stor|स्टोरी|ストーリー" to "stories", "status|estado|statut|stato|状态" to "whatsapp", "short|ショート" to "shorts", "reel|リール|insta|इंस्टा|インスタ|^ins$" to "reels", "youtube|यूट्यूब" to "youtube", "tiktok|ティックトック|抖音" to "tiktok", "face" to "facebook", "snap" to "snapchat", "^x$|twitter" to "x", "whatsapp|zap" to "whatsapp").map { Regex(it.first) to it.second }
         private val WAYS: Map<Block, List<Pair<String, Regex>>> = mapOf(
             Block.VIDEO_SPEED to listOf("fast" to FAST, "slow" to SLOW),
             Block.ART_FILTER to listOf("noir" to Regex("(?i)black and white|\\bb&w|schwarz ?-?wei|blanco y negro|noir et blanc|bianco e nero|preto e branco|ब्लैक एंड व्हाइट|kaa?la safed|kaali safed|白黒|モノクロ|黑白"), "comic" to Regex("(?i)comic|cartoon|manga|anime|dibujos animados|dessin anim|\\bbd\\b|fumett|quadrinho|कार्टून|漫画|アニメ|イラスト|漫畫"),
