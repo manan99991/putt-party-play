@@ -1,0 +1,100 @@
+w1		photo	restaurant-bill	how much each for 4	do	billsplit
+w2		photo	restaurant-bill	split this with 3 friends	do	billsplit
+w3	!	photo	restaurant-bill	what do we each owe	do	billsplit
+w4		photo	receipt	put this in my expenses	do	receipt-run,receipt-to-row
+w5	!	photo	receipt	remind me before I can't return it	do	return-by
+w6		photo	receipt	make this a doc	do	photo-to-pdf,scan,photo-words
+w7		photo	receipt	send as pdf	do	photo-to-pdf,scan
+w8	!	photo	letter	turn it into a pdf	do	photo-to-pdf,scan
+w9		photo	letter	translate this into spanish	do	translate,photo-translate
+w10	!	photo	letter	what does it say in english	do	translate,photo-translate
+w11		photo	menu	what can I eat without nuts	do	menu
+w12	!	photo	menu	read it to me in french	do	menu,translate,photo-translate
+w13		photo	business-card	save her to my contacts	do	cards,card-to-contact
+w14	!	photo	business-card	add this person	do	cards,card-to-contact
+w15		photo	poster	put it in my calendar	do	poster-to-event
+w16	!	photo	poster	remind me about this	do	poster-to-event
+w17		photo	form	fill this in	do	scan,pdfform
+w18		photo	whiteboard	email me the to-dos	do	whiteboard-email,planner
+w19	!	photo	whiteboard	make a checklist from this	do	planner,whiteboard-email
+w20		photo	expense-sheet	put this in excel	do	datagrab
+w21	!	photo	table	make a spreadsheet out of it	do	datagrab
+w22		photo	parking-sign	can I park here now	do	parksign
+w23		photo	medicine-label	remind me to take it	do	medreminder
+w24	!	photo	medicine-label	set up my doses	do	medreminder
+w25		photo	scam-like	is this real	do	shield
+w26	!	photo	scam-like	should I trust this	do	shield
+w27		photo	person	remove the background	do	studio,cutout-photo,photo-cutout,sticker
+w28	!	photo	person	make a passport picture	do	studio,passport-photo
+w29		photo	person	hide her face	do	scrub,emoji-faces,faceemoji
+w30		photo	animal	make a sticker of him	do	sticker
+w31	!	photo	plant	what is this	do	identify
+w32		photo	plain-photo	make it under 500 kb	do	fitit,photo-under-2mb,shrink
+w33	!	photo	plain-photo	smaller please so I can email it	do	fitit,photo-under-2mb,shrink
+w34		photo	plain-photo	convert to png	do	formatfix,convert
+w35		photo	plain-photo	take out where it was taken	do	scrub,safe-to-share
+w36	!	photo	plain-photo	make it brighter	do	studio,enhance
+w37		photo	id	lock this away	do	vault
+w38		photo	qr	what does this code say	do	qrwifi,read-code
+w39		pdf	contract	what am I agreeing to	do	terms
+w40	!	pdf	contract	sign it	do	pdfsign
+w41		pdf	form	fill it in	do	pdfform
+w42		pdf	typed-pdf	convert this file into doc	do	pdfconvert
+w43	!	pdf	typed-pdf	make it a word document	do	pdfconvert
+w44		pdf	typed-pdf	sum it up	do	pdf-summary
+w45		pdf	typed-pdf	read it to me	do	pdf-listen,seeread
+w46	!	pdf	scanned-pdf	let me search in it	do	pdfsearchable
+w47		pdf	typed-pdf	only pages 2 to 4	do	pdfpages
+w48		pdf	typed-pdf	put a password on it	do	pdfprotect
+w49	!	pdf	typed-pdf	black out the names	do	pdfredact
+w50		pdf	typed-pdf	too big for email	do	fitit,pdf-email
+w51		video	none	make it a gif	do	video-gif,formatfix,video
+w52	!	video	none	too big for whatsapp	do	fitit,video-email,post
+w53		video	speech	add captions	do	reel-captions,video-captions,celebrate
+w54		video	speech	write out what he says	do	meetingnotes,memo-to-notes,speech
+w55	!	video	none	just the sound please	do	audioconvert,video-audio
+w56		video	none	cut the first 10 seconds	do	video
+w57		video	vertical	put this on tiktok	do	post,video-post
+w58	!	video	none	convert the video	do	formatfix
+w59		audio	speech	write this down	do	meetingnotes,memo-to-notes
+w60	!	audio	speech	what were the action points	do	meetingnotes
+w61		audio	song	make it my ringtone	do	ringtone
+w62		audio	speech	too much noise	do	audioclean
+w63	!	audio	none	turn it into mp3	do	audioconvert
+w64		audio	speech	make me sound like a robot	do	soundboard,voices,voice-robot
+w65		text	message	write a reply	do	textstudio,rewrite
+w66	!	text	message	make it sound nicer	do	textstudio,rewrite
+w67		text	writing	shorter	do	textstudio,short-summary,rewrite
+w68		text	writing	translate to german	do	translate
+w69	!	text	web-link	make a qr code	do	qrwifi,link-to-qr
+w70		text	event	add to calendar	do	poster-to-event,text-to-event
+w71		zip	none	open it	open	fileviewer
+w72	!	pdf	typed-pdf	open	open	fileviewer
+w73		photo	plain-photo	view	open	fileviewer
+w74		none	none	open the translate tool	open	translate
+w75		none	none	qr code scanner	open	qrwifi
+w76	!	none	none	flashlight	open	light
+w77		none	none	where are my receipts	find	-
+w78	!	none	none	find the photo of my car insurance card	find	-
+w79		none	none	show me the pdf I signed last week	find	-
+w80		none	none	how much did I spend in november	find	-
+w81	!	none	none	what did I pay the dentist	find	-
+w82		none	none	what is 18% of 64	ask	-
+w83	!	none	none	how many miles is 10 km	ask	-
+w84		none	none	should I rent or buy a car	ask	thinking
+w85		none	none	make a tool that shrinks my photos and emails them to my boss	build	-
+w86	!	none	none	every time I screenshot a receipt add it to my expense sheet	build	-
+w87		none	none	build me something that turns voice memos into spanish text	build	-
+w88	!	none	none	I want a helper for scanning homework to pdf under 1 MB	build	-
+w89		none	none	remind me to water the plants every sunday	build	-
+w90		photo	plain-photo	print it	unclear	cannot
+w91	!	photo	plain-photo	order a pizza	unclear	cannot
+w92		video	none	make this a 3d model	unclear	cannot
+w93		photo	receipt	hmm	unclear	-
+w94	!	pdf	typed-pdf	help	unclear	-
+w95		photo	receipt	haz un pdf	do	photo-to-pdf,scan
+w96	!	pdf	typed-pdf	convertir en word	do	pdfconvert
+w97		photo	letter	übersetzen	do	translate,photo-translate
+w98	!	video	none	plus petit	do	fitit,video-email
+w99		photo	restaurant-bill	partager l'addition	do	billsplit
+w100	!	photo	restaurant-bill	割り勘	do	billsplit
