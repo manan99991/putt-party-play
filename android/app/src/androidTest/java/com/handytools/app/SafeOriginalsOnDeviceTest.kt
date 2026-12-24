@@ -61,7 +61,8 @@ class SafeOriginalsOnDeviceTest {
 
     /** The phone fills up while something is locked in: into an empty Vault, and into one that holds things. Nothing of it stays, and everything else still opens, also after the key is read from its file again. */
     @Test fun aFailedItemNeverCostsTheOthers() { val ctx = h.ctx; val dir = VaultStore.dir(ctx); val aside = File(ctx.cacheDir, "vault-aside"); aside.deleteRecursively(); val had = dir.listFiles().orEmpty().toList(); aside.mkdirs(); had.forEach { it.copyTo(File(aside, it.name), true); it.delete() }
-        fun files() = dir.listFiles().orEmpty().map { it.name }.filter { it != ".key" }.toSet(); fun words(n: Int) = "Something kept, number $n, ".repeat(200).toByteArray()
+        fun files() = dir.listFiles().orEmpty().map { it.name }.filter { it != ".key" }.toSet()
+        fun words(n: Int) = "Something kept, number $n, ".repeat(200).toByteArray()
         try { for (spoiled in listOf(false, true)) {
             dir.listFiles().orEmpty().forEach { it.delete() }; VaultStore.forget(); assertEquals("empty, without even a key", 0, dir.list().orEmpty().size)
             fun fails(n: Int) { if (spoiled) VaultStore.spoil = { f -> f.writeBytes(ByteArray(5)) } else VaultStore.full = true; val before = files(); assertEquals("not taken for locked", null, VaultStore.lock(ctx, VaultStore.Kind.PHOTO, "gone $n", words(n), "jpg")); VaultStore.spoil = null; VaultStore.full = false; assertEquals("nothing half stays", before, files()) }
