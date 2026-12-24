@@ -106,4 +106,46 @@ class DescribeTest {
         for (q in listOf("send my photo with the location taken out", "remove the location from my photo", "send my photo without the location")) assertTrue(q, strips(q))
         for (q in listOf("rename my recordings", "rename my voice memos")) assertEquals(q, "audiotags", (Describe.read(q) as Describe.Said.Own).route)
     }
+
+    // ------------------------------------------------------------------ six general faults looked for on 24 Dec
+
+    private fun steps(ask: String) = plan(ask).chain.steps.map { it.block }
+
+    @Test fun itStartsFromWhatWasNamed() {
+        for ((ask, k) in listOf("take this pdf and turn it into a spoken recording" to Kind.PDF, "a photo of a letter, translate it to English and read it aloud" to Kind.IMAGE, "don't lock my pdf, just shrink it" to Kind.PDF, "take a voice memo, write it out and save it as a pdf" to Kind.AUDIO,
+            "make a pdf from my photos, not a video" to Kind.IMAGE, "my recording should become a pdf" to Kind.AUDIO, "write out what is said in my Italian video and translate it to English" to Kind.VIDEO)) assertEquals(ask, k, plan(ask).chain.start)
+    }
+    @Test fun nothingIsMissingThatAStepDoes() {
+        for (ask in listOf("take the sound out of my video and write it out", "a screenshot, blur the faces and send it", "transcribe my video then translate the words to Hindi and save a pdf", "my recording should become a pdf")) assertEquals(ask, emptyList<String>(), plan(ask).not)
+        assertEquals(Block.TEXT_PDF, steps("transcribe my video then translate the words to Hindi and save a pdf").last())
+    }
+    @Test fun whatToLeaveAloneIsLeftAlone() {
+        for ((ask, never) in listOf("shrink my photos, keep the GPS data" to Block.STRIP_LOCATION, "compress my photo but keep the location" to Block.STRIP_LOCATION, "shrink my video, do not remove the sound" to Block.VIDEO_MUTE, "translate my pdf to French but not aloud" to Block.READ_ALOUD,
+            "write out my recording, don't translate it" to Block.TRANSLATE, "don't lock my pdf, just shrink it" to Block.PDF_LOCK, "make a pdf from my photos without a watermark" to Block.WATERMARK)) assertFalse(ask, never in steps(ask))
+        // A step that can't help losing it says so, and no step that takes it away is offered.
+        for (ask in listOf("compress my photo but keep the location", "speed up my video but keep the sound")) { assertTrue(ask, plan(ask).not.any { "keep the" in it }); assertEquals(ask, 0, plan(ask).more.size) }
+        assertEquals(emptyList<String>(), plan("shrink my video but keep the sound").not)
+    }
+    @Test fun whatWasNamedExactlyIsInItOrSaid() {
+        fun set(ask: String, b: Block, k: String) = plan(ask).chain.steps.first { it.block == b }.settings[k]
+        assertEquals("faster", set("make my video 4 times faster", Block.VIDEO_SPEED, "speed")); assertEquals("fast", set("make my video twice as fast", Block.VIDEO_SPEED, "speed")); assertEquals("slow", set("play my video at half speed", Block.VIDEO_SPEED, "speed"))
+        assertEquals("10", set("shrink my 40 MB video to 10 MB", Block.VIDEO_SHRINK, "mb")); assertEquals("slow", set("read this text aloud slowly", Block.READ_ALOUD, "speed"))
+        for ((ask, what) in listOf("speed my video up 1.5 times" to "1.5 times", "make my video 50% smaller" to "50%", "make a gif from my video that is 3 seconds long" to "3 seconds", "from my recording make a word document" to "word document", "write my video's words and turn them into Italian subtitles" to "italian"))
+            assertTrue("$ask: ${plan(ask).not}", plan(ask).not.any { what in it.lowercase() })
+        for (ask in listOf("make my video twice as fast", "shrink my 40 MB video to 10 MB", "my 10 minute recording, write it out", "resize my photo to 800 by 600", "trim my video to the first 20 seconds")) assertEquals(ask, emptyList<String>(), plan(ask).not)
+        assertEquals("flip", set("rotate my video 180 degrees", Block.VIDEO_ROTATE, "turn")); assertEquals("hi", set("write out this Hindi lecture and summarise it", Block.SPEECH_TEXT, "lang"))
+        assertTrue(plan("translate my letter to Japanese and French").not.any { "french" in it.lowercase() }); assertTrue(plan("make this photo smaller without losing quality").not.any { "quality" in it })
+        // A language there is no translation for is never English instead.
+        assertTrue((Describe.read("translate this text into Swahili") as Describe.Said.None).cannot.any { "swahili" in it })
+    }
+    @Test fun itIsOnlySentWhenAsked() {
+        for (ask in listOf("shrink my pdf so it fits in an email", "make my photo small enough for an email", "turn this email into a pdf", "compress my pdf but don't email it")) assertTrue(ask, plan(ask).chain.finish.let { it == null || it.kind != "mail" })
+        assertEquals("mail", plan("turn my photos into a pdf and email it").chain.finish?.kind)
+    }
+    @Test fun theSpokenLanguageIsNeverTheOneItBecomes() {
+        for ((ask, langs) in listOf("write out my recording and translate it into Spanish" to (null to "es"), "write out my German recording and translate it into English" to ("de" to "en"), "translate the voice memo from German into English" to ("de" to "en"), "write out my recording in French" to (null to "fr"),
+            "transcribe mi grabación en alemán y tradúcela al inglés" to ("de" to "en"), "trascrivi la mia registrazione e traducila in tedesco" to (null to "de"), "transcreva minha gravação e traduza para o francês" to (null to "fr"), "transcris mon enregistrement et traduis-le en anglais" to (null to "en"))) {
+            val c = plan(ask).chain; assertEquals(ask, langs.first, c.steps.first { it.block == Block.SPEECH_TEXT }.settings["lang"]); assertEquals(ask, langs.second, c.steps.first { it.block == Block.TRANSLATE }.settings["to"]) }
+        assertEquals("es", plan("write out my spanish voice memo").chain.steps[0].settings["lang"])
+    }
 }

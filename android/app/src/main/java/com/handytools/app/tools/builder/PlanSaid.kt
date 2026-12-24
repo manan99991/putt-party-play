@@ -77,7 +77,7 @@ object PlanSaid {
     fun hear(s0: String, raw: String = s0): Heard {
         var s = " " + s0.trim() + " "; val missing = ArrayList<String>(); var route: String? = null; var thing = ""
         // "Take the sound from a video and save it" keeps the sound; "take the sound out of it" loses it.
-        s = s.replace(Regex("""\b(?:take|get|grab|pull|rip) (?:just )?(?:the |its )?(?:sound|audio|music|song) (?:from|out of|off) (?=.*\b(?:save|as (?:a|an|my)|into|ringtone|mp3|listen|make|use it)\b)"""), "keep only the sound from ")
+        s = s.replace(Regex("""\b(?:take|get|grab|pull|rip) (?:just )?(?:the |its )?(?:sound|audio|music|song) (?:from|out of|off) (?=.*\b(?:save|as (?:a|an|my)|into|ringtone|mp3|listen|make|use it|transcri\w*|(?:write|type) (?:it|this|that|everything|what))\b)"""), "keep only the sound from ")
         // The captions as a text are what was said, written down.
         s = s.replace(Regex("""\b(?:save|get|export|extract|pull|copy|download) (?:the |my )?(?:captions?|subtitles?) (?:from|of|out of|in|on) (?=.*\b(?:text|words|file|note|document|txt)\b)"""), "write out what is said in ")
         // A voice note made of a letter is the letter read aloud; a letter made of a voice note is what was said.
@@ -92,6 +92,16 @@ object PlanSaid {
         if (Regex("""\bslow\w* (?:\w+ ){0,3}?down\b|\bslower\b""").containsMatchIn(s)) s = s.replace(Regex("""\b(?:fast|sped[- ]up) (?=video|clip|footage|movie)"""), "")
         // "Don't let anyone copy it" is a job, not something to leave alone.
         if (!Regex("""\b(?:don'?t|do not) (?:let|allow|want)\b""").containsMatchIn(s)) s = leave.replace(s) { if (Regex("""\bnot? (?:e-?mail|text|formal)""").containsMatchIn(it.value)) it.value else " " }
+        // "…, not a video", "but not aloud": what it shouldn't be is never what it starts from or a job.
+        s = s.replace(Regex("""(?:,| but| and) ?(?:just |please )?not (?!(?:too|so|more|less|only|just|all|any\w*|formal|under|over|bigger|smaller|sure|working|yet)\b)(?:(?:a|an|the|my|as|in|into|by|via|to|out) )*\p{L}+(?= *(?:$|,|;|\.| and\b| but\b| then\b))"""), " ")
+        // "Don't lock my pdf, just shrink it": the PDF goes with those words, and is still what it's about.
+        if (named(s) == null) named(s0)?.let { thing = it }
+        // "Play my video at half speed" is a change to it, not a wish to watch it.
+        s = s.replace(Regex("""\bplay (?=(?:my|the|this|it|a|these)\b.*\b(?:speed|faster|slower|slow(?:ly| motion)|backwards?|in reverse)\b)"""), "make ")
+        // "This Hindi lecture" is a lecture; which language is spoken in it is read from the whole sentence.
+        s = s.replace(Regex("""\b(this|my|the|an?|our|that) (?:${TextTidy.LANGUAGES.joinToString("|") { it.second.lowercase() }}) (?=(?:recording|lecture|meeting|interview|talk|podcast|voice|audio|speech|video|clip|film|call)\b)"""), "$1 ")
+        // "It should become a PDF"
+        s = s.replace(Regex("""\b(?:should|must|needs? to|has to|ought to) (?:become|be|turn into) (an?|one) """), "into $1 ")
         // "Darker, not brighter"
         s = s.replace(Regex("""(?:,|\bbut| and)? ?\bnot (?:too )?\w+er\b"""), " ")
         for (w in ways) {
@@ -126,7 +136,7 @@ object PlanSaid {
 
     // MARK: What nobody picked up
 
-    private val split = Regex("""\s*(?:,|;|、|。|\.(?= |$)|\band then\b|\bthen\b|\band also\b|\balso\b|\band\b|\bplus\b|&|\bbut\b|\bafter that\b|\bfinally\b)\s*""")
+    private val split = Regex("""\s*(?:,(?!\d)|;|、|。|\.(?= |$)|\band then\b|\bthen\b|\band also\b|\balso\b|\band\b|\bplus\b|&|\bbut\b|\bafter that\b|\bfinally\b)\s*""")
     private const val VERB = """(?:put|add|make|turn|change|give|swap|replace|insert|draw|paint|move|place|colou?r|remove|delete|erase|take|get|find|play|show|print|post|upload|order|book|call|count|measure|calculate|fill|sign|rotate|crop|flip|merge|split|join|group|sort|name|rename|label|tag|round|animate|sing|dance|zoom|blend|mix|record|number|mark|highlight|underline|circle|frame|decorate|write|tell|check|compare|schedule|share|sharpen|smooth|whiten|lighten|darken|straighten|mirror|bend|melt|age|dress|spin|bounce|build|create|generate|invent|design|bake|cook|pay|buy|open|close|connect|sync|track|scan|read|copy|send|email|text|blur|hide|cover|shrink|compress|translate|summari[sz]e)"""
     private const val POLITE = """^(?:please |can you |could you |i want (?:it )?to |i need (?:it )?to |to |just |help me |let me |it should |should |must |will )*"""
     // A verb we know, or any word that does something to "it", "the…", "my…": "burn it to a dvd".
@@ -145,6 +155,8 @@ object PlanSaid {
         // Said back in the person's own words, also when they were read in another language.
         val own = (if (foreign) spoken else split).split(" ${whole(raw.lowercase())} ").map { it.trim() }.filter { it.isNotEmpty() }.takeIf { it.size == parts.size } ?: parts
         return parts.indices.filter { n -> val p = parts[n]
+            // "A screenshot, blur the faces and send it" was put as "send a screenshot": what's made can always be sent.
+            if (Regex("""(?:send|share) (?:it|them|this|that|the (?:result|file)|(?:a|an|my|the|this) (?:\w+ )?$THINGS)""").matches(p)) return@filter false
             (order.containsMatchIn(p) && !idle.matches(p) || foreign && !Regex("""(?:por favor|s'?il (?:te|vous) pla[iî]t|bitte|per favore|send it|please|gracias|merci|danke|grazie|obrigad[oa])(?: by \w+)?""").matches(p) && p.replace(Regex(THINGS), " ").count { it.isLetter() } >= 5) && !(Regex("""\btell me (?:if|whether|what)\b""").containsMatchIn(p) && c.steps.any { it.block == Block.SCAM_CHECK || it.block == Block.READ_CODE || it.block == Block.DESCRIBE }) && PlanComplete.beyond(" $p ").isEmpty() && ChainPlanner.ending(p) == null && ChainPlanner.timing(p) == null &&
                 PlanComplete.wanted(" $p ", c).isEmpty() && !done(p, thing, c) || PlanProof.undone(p, c)
         }.map { quoted(own[it]) }.distinct()

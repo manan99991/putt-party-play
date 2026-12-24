@@ -63,6 +63,8 @@ object PlanFill {
         val steps = c.steps.map { st -> when (st.block) {
             in SHRINKS -> if (size != null && shrinks == 1 && size > 0) put(st, "mb" to number(size)) else st
             Block.VIDEO_TRIM -> if (secs != null && secs > 0) put(st, "secs" to "$secs") else st
+            // "Traducila in tedesco" came out as English: the language is read in the person's own words too.
+            Block.TRANSLATE -> if (PlanReader.language(s) == null || c.steps.any { it.block == Block.SPEECH_TEXT }) tongues(ask).into?.let { put(st, "to" to it) } ?: st else st
             Block.HIDE_SENSITIVE -> {
                 val faces = Regex("""\b$LEAVE (?:\w+ ){0,3}?$FACES\b|\b$FACES (?:\w+ ){0,2}?(?:alone|visible|as (?:they are|it is))\b"""); val words = Regex("""\b$LEAVE (?:\w+ ){0,3}?$WRITING\b|\b$WRITING (?:\w+ ){0,2}?(?:alone|visible|readable|as (?:they are|it is))\b""")
                 val f = faces.containsMatchIn(s); val w = words.containsMatchIn(s)
@@ -121,6 +123,23 @@ object PlanFill {
             else if (Regex("""(?<!\p{L})(?:in|into|to|en|al|ins|auf|nach|em|para|para o|au|vers l'|in lingua) (?:the |el |l'|lo |o )?$p(?!\p{L})""").containsMatchIn(t) && !Regex("""(?:letter|page|menu|sign|book|text|message|article|website) in $p""").containsMatchIn(t)) return code
         }
         return null
+    }
+
+    /** The languages named, told apart by the words before each: what it's translated into, and what a recording is in. */
+    class Tongues(val into: String?, val spoken: String?)
+    fun tongues(ask: String): Tongues {
+        val t = " " + ask.lowercase() + " "; val hits = ArrayList<Pair<Int, String>>()
+        for ((code, _) in TextTidy.LANGUAGES) for (l in listOf("en", "es", "fr", "de", "it", "pt", "hi", "ja", "zh")) {
+            val name = java.util.Locale.forLanguageTag(code).getDisplayLanguage(java.util.Locale.forLanguageTag(l)).lowercase(); if (name.length < 2 || name == code) continue
+            val p = Regex.escape(name)
+            val rx = if (l == "hi") """$p ?(?:में|मे)""" else if (l == "ja") """$p ?(?:に|へ)""" else if (l == "zh") """(?:成|为|為|到) ?$p""" else """(?<!\p{L})(?:in|into|to|en|al|ins|auf|nach|em|para|au|in lingua) (?:the |el |l'|lo |o )?$p(?:e|en)?(?!\p{L})"""
+            Regex(rx).findAll(t).forEach { hits += it.range.first to code }
+        }
+        if (hits.isEmpty()) return Tongues(null, null)
+        val verb = Regex("""tradu|trad[uú]|[uü]berset|translat|अनुवाद|翻訳|翻译|訳"""); val thing = Regex("""grabaci|enregistr|aufnahme|registrazion|grava[cç]|recording|memo|v[ií]deo|[aá]udio|nota de voz|nota vocal|note vocal|sprachna|interview|entrevista|lecture""")
+        fun last(r: Regex, to: Int) = r.findAll(t.substring(0, to)).lastOrNull()?.range?.first ?: -1
+        val (spoken, into) = hits.sortedBy { it.first }.partition { (at, _) -> last(thing, at) > last(verb, at) && verb.containsMatchIn(t) }
+        return Tongues(into.lastOrNull()?.second, spoken.lastOrNull()?.second)
     }
 
     // ------------------------------------------------------------------ when nothing could be read

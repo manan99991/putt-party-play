@@ -792,7 +792,7 @@ object ChainPlanner {
             blocks[i] == Block.SHRINK -> com.handytools.app.I18n.f("Shrink to %@", TextTidy.limitLabel(chain.steps[i].settings["mb"]?.toDoubleOrNull() ?: 2.0))
             blocks[i] == Block.VIDEO_SHRINK -> com.handytools.app.I18n.f("Shrink a video to %@", TextTidy.limitLabel(TextTidy.videoLimit(chain.steps[i].settings["mb"])))
             blocks[i] == Block.PDF_SHRINK -> com.handytools.app.I18n.f("Shrink a PDF to %@", TextTidy.limitLabel(TextTidy.pdfLimit(chain.steps[i].settings["mb"])))
-            blocks[i] == Block.TRANSLATE -> com.handytools.app.I18n.f("Translate into %@", TextTidy.languageName(TextTidy.languageCode(chain.steps[i].settings["to"])))
+            blocks[i] == Block.TRANSLATE -> com.handytools.app.I18n.f("Translate into %@", TextTidy.languageShown(chain.steps[i].settings["to"]))
             blocks[i] == Block.PDF_PAGES && !chain.steps[i].settings["pages"].isNullOrBlank() -> com.handytools.app.I18n.f("Keep pages %@", chain.steps[i].settings["pages"])
             blocks[i] == Block.VIDEO_TRIM -> com.handytools.app.I18n.f(if (chain.steps[i].settings["side"] == "last") "Keep the last %@ seconds" else "Keep the first %@ seconds", chain.steps[i].settings["secs"] ?: "30")
             blocks[i] == Block.WATERMARK && !chain.steps[i].settings["text"].isNullOrBlank() -> "Write “" + chain.steps[i].settings["text"]!!.take(20) + "” on it"

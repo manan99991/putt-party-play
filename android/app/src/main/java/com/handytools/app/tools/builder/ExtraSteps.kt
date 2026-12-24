@@ -227,7 +227,7 @@ object ExtraSteps {
                         words.isEmpty() -> stop(com.handytools.app.I18n.t("Translate didn't find anything in that text."))
                         from == to -> Outcome.Done(Payload.Words(words))       // already in that language
                         else -> try { Outcome.Done(Payload.Words(TranslateEngine.translate(from, to, words))) } catch (_: Throwable) {
-                            stop(com.handytools.app.I18n.f("Translate couldn't finish. The first time, it downloads %@ and needs a connection. After that it works with none.", TextTidy.languageName(to)))
+                            stop(com.handytools.app.I18n.f("Translate couldn't finish. The first time, it downloads %@ and needs a connection. After that it works with none.", TextTidy.languageShown(to)))
                         }
                     }
                 }

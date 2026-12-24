@@ -8422,5 +8422,14 @@
  "Beacon": {"es": "Baliza", "fr": "Balise", "de": "Leuchtfeuer", "it": "Faro", "pt": "Sinalizador", "hi": "बीकन", "ja": "ビーコン", "zh": "信标"},
  "Pulse": {"es": "Pulso", "fr": "Pulsation", "de": "Puls", "it": "Pulsazione", "pt": "Pulso", "hi": "पल्स", "ja": "パルス", "zh": "脉冲"},
  "Candle": {"es": "Vela", "fr": "Bougie", "de": "Kerze", "it": "Candela", "pt": "Vela", "hi": "मोमबत्ती", "ja": "ろうそく", "zh": "烛光"},
- "The one before": {"es": "El anterior", "fr": "Le précédent", "de": "Das vorige", "it": "Il precedente", "pt": "O anterior", "hi": "पिछला वाला", "ja": "1つ前", "zh": "上一个"}
+ "The one before": {"es": "El anterior", "fr": "Le précédent", "de": "Das vorige", "it": "Il precedente", "pt": "O anterior", "hi": "पिछला वाला", "ja": "1つ前", "zh": "上一个"},
+ "Write out what is said in %@": {"de": "Schreib auf, was auf %@ gesagt wird", "es": "Escribir lo que se dice en %@", "fr": "Écrire ce qui est dit en %@", "hi": "%@ में जो कहा गया है उसे लिखें", "it": "Scrivi quello che viene detto in %@", "ja": "%@で話された内容を文字にする", "pt": "Escrever o que é dito em %@", "zh": "把用%@说的话写成文字"},
+ "%@ sec": {"de": "%@ Sek.", "es": "%@ s", "fr": "%@ s", "hi": "%@ सेकंड", "it": "%@ sec", "ja": "%@秒", "pt": "%@ s", "zh": "%@ 秒"},
+ "Spoken: %@": {"de": "Gesprochen: %@", "es": "Idioma hablado: %@", "fr": "Langue parlée : %@", "hi": "बोली गई भाषा: %@", "it": "Lingua parlata: %@", "ja": "話している言語: %@", "pt": "Idioma falado: %@", "zh": "说的语言：%@"},
+ "35x45 mm photo (413x531)": {"de": "Foto 35x45 mm (413x531)", "es": "Foto de 35x45 mm (413x531)", "fr": "Photo 35x45 mm (413x531)", "hi": "35x45 mm फ़ोटो (413x531)", "it": "Foto 35x45 mm (413x531)", "ja": "35x45 mmの写真 (413x531)", "pt": "Foto 35x45 mm (413x531)", "zh": "35x45 mm 照片 (413x531)"},
+ "2x2 inch photo (600x600)": {"de": "Foto 2x2 Zoll (600x600)", "es": "Foto de 2x2 pulgadas (600x600)", "fr": "Photo 2x2 pouces (600x600)", "hi": "2x2 इंच फ़ोटो (600x600)", "it": "Foto 2x2 pollici (600x600)", "ja": "2x2インチの写真 (600x600)", "pt": "Foto 2x2 polegadas (600x600)", "zh": "2x2 英寸照片 (600x600)"},
+ "Square 1080": {"de": "Quadrat 1080", "es": "Cuadrada 1080", "fr": "Carré 1080", "hi": "चौकोर 1080", "it": "Quadrata 1080", "ja": "正方形 1080", "pt": "Quadrada 1080", "zh": "正方形 1080"},
+ "Portrait 4:5 (1080x1350)": {"de": "Hochformat 4:5 (1080x1350)", "es": "Vertical 4:5 (1080x1350)", "fr": "Portrait 4:5 (1080x1350)", "hi": "खड़ी 4:5 (1080x1350)", "it": "Verticale 4:5 (1080x1350)", "ja": "縦長 4:5 (1080x1350)", "pt": "Vertical 4:5 (1080x1350)", "zh": "竖向 4:5 (1080x1350)"},
+ "Wide 16:9 (1920x1080)": {"de": "Breit 16:9 (1920x1080)", "es": "Panorámica 16:9 (1920x1080)", "fr": "Large 16:9 (1920x1080)", "hi": "चौड़ी 16:9 (1920x1080)", "it": "Larga 16:9 (1920x1080)", "ja": "ワイド 16:9 (1920x1080)", "pt": "Larga 16:9 (1920x1080)", "zh": "宽屏 16:9 (1920x1080)"},
+ "%@ days": {"de": "%@ Tage", "es": "%@ días", "fr": "%@ jours", "hi": "%@ दिन", "it": "%@ giorni", "ja": "%@日", "pt": "%@ dias", "zh": "%@ 天"}
 }

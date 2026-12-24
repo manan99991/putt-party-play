@@ -85,7 +85,7 @@ internal fun ShowOnceScreen(onClose: () -> Unit, use: (Chain, String?) -> Unit) 
 /** The choice inside a step, as the editor has it: "2 MB", "Spanish", "1-3". */
 private fun choice(s: Step): String? = when {
     s.settings["mb"] != null -> I18n.t("Under") + " " + s.settings["mb"]!!.toDoubleOrNull()?.let { TextTidy.limitLabel(it) }
-    s.block == Block.TRANSLATE -> TextTidy.languageName(TextTidy.languageCode(s.settings["to"]))
+    s.block == Block.TRANSLATE -> TextTidy.languageShown(s.settings["to"])
     !s.settings["pages"].isNullOrEmpty() -> I18n.t("Pages") + " " + s.settings["pages"]
     s.settings["secs"] != null -> s.settings["secs"] + " " + I18n.t("seconds")
     else -> s.settings["size"] ?: s.settings["format"]?.takeIf { it != "bullets" }
