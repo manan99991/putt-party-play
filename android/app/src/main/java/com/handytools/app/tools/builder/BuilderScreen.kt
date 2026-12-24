@@ -221,13 +221,13 @@ fun BuilderScreen() {
                 note = null
                 planHint = when {
                     said.unlocks -> "It asks for your PDF's password when you use it. The new copy opens without one."
-                    !said.sure -> "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
+                    !said.sure && said.not.isEmpty() -> "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
                     // A condition that can't sit on any step isn't dropped in silence.
                     said.chain.steps.none { it.only != null } && RuleReader.condition(PlannerWords.tidy(ask)) != null -> "Tenzy can't check that condition here, so these steps always run. Under each step you can choose when it runs."
                     else -> null
                 }
                 // Built for what was picked: words are read off a photo, a PDF or a recording first when the steps start with text.
-                plan = if (these.isEmpty()) said else Describe.Said.Plan(said.chain.fitted(theseKind), said.sure, said.not, said.elsewhere, said.unlocks, said.near)
+                plan = if (these.isEmpty()) said else Describe.Said.Plan(said.chain.fitted(theseKind), said.sure, said.not, said.elsewhere, said.unlocks, said.near, said.more)
             }
             is Describe.Said.None -> {
                 near = here(said.near); maybe = said.maybe
@@ -659,7 +659,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, described: Boolean =
                 for (j in i + 1 until chain.steps.size) previews[j] = Preview.Doc(com.handytools.app.I18n.t(chain.steps[j].block.blurb))
                 return@LaunchedEffect
             }
-            when (val r = ChainRunner.apply(s, v, dryRun = true)) {   // a preview never saves anything
+            when (val r = ChainRunner.apply(StepReading.ready(chain.steps, i), v, dryRun = true)) {   // a preview never saves anything
                 is Outcome.Done -> { v = r.value; previews[i] = Preview.of(r.value) }
                 is Outcome.Stopped -> { previews[i] = Preview.Bad(r.why); return@LaunchedEffect }
             }

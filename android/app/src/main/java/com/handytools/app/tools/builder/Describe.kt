@@ -36,13 +36,23 @@ object Describe {
             // Named exactly and not in it: said, unless a part of the sentence that holds it is said already.
             val named = (listOfNotNull(strange) + PlanNamed.missing(plain, c)).filter { w -> a.cannot.none { w in it.lowercase() } }; val cannot = a.cannot + named.map { "“$it”" }
             doubt(ask, c)?.let { return it }
-            val plan = Said.Plan(c, a.sure, cannot, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2), PlanFill.more(ask, c, a.cannot + named.filter(PlanNamed::offers).map { "“$it”" }))
+            // Nothing is built past a "don't" that has no place, or on a size that couldn't be read.
+            val dont = PlanDont.settle(ask, c, cannot); dont.ask?.let { return PlanDont.question(ask, it) }
+            PlanDont.size(ask, c)?.let { return PlanDont.sizeQuestion(ask, it, c) }
+            val plan = Said.Plan(c, a.sure && dont.not.isEmpty() && PlanFill.unexplained(plain, c, PlanDont.parts(ask)).isEmpty(), dont.not, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2), PlanFill.more(ask, c, a.cannot + named.filter(PlanNamed::offers).map { "“$it”" }))
             // The meaning search is a second opinion: when it's clear about another tool, that comes first and the steps are one tap away.
             // Steps that do every part of it are what was asked for.
             if (!a.sure || a.cannot.isNotEmpty()) NearTools.rather(ask, c)?.let { r -> return Said.Own(r, emptyList(), near.filter { it != r }.take(2), plan) }
             return plan
         }
+        // A thing and a size and no more words we know ("写真を3メガ以下にして"): made that small, said as a guess.
+        bySize(ask)?.let { c -> val dont = PlanDont.settle(ask, c, emptyList()); return if (dont.ask != null) PlanDont.question(ask, dont.ask) else Said.Plan(c, false, dont.not, null, false, near.take(2)) }
         return none(ask, a.cannot, near)
+    }
+    private fun bySize(ask: String): Chain? {
+        val plain = PlannerWords.tidy(PlanReader.english(ask)); if (plain == PlannerWords.tidy(ask) || PlanFill.sizes(ask).isEmpty() || PlanSaid.clauses(ask).size > 2) return null
+        val b = when (PlanProof.given(plain)) { "photo" -> Block.SHRINK; "video" -> Block.VIDEO_SHRINK; "pdf" -> Block.PDF_SHRINK; else -> return null }
+        return PlanFill.settings(ask, Chain(java.util.UUID.randomUUID().toString(), "", listOf(Step(b, defaults(b))))).let { it.copy(name = ChainPlanner.named(it)) }
     }
     /** Nothing was read from the words: the nearest tools, and the step whose own examples come closest. Never steps for something else altogether. */
     private fun none(ask: String, cannot: List<String>, near: List<String>): Said.None {
@@ -63,7 +73,7 @@ object Describe {
     }
     private val GUESSED = setOf("For verification only", "Sample")
     /** What only the person can say: a password, the words to write. */
-    fun waits(st: Step): Boolean = st.block == Block.PDF_LOCK && st.settings["password"].isNullOrBlank() || st.block == Block.WATERMARK && st.settings["text"].isNullOrBlank()
+    fun waits(st: Step): Boolean = st.block == Block.PDF_LOCK && st.settings["open"] != "0" && st.settings["password"].isNullOrBlank() || st.block == Block.WATERMARK && st.settings["text"].isNullOrBlank()
 
     private const val SECS = """(\d+|one|two|three|five|ten|twenty|thirty|few) ?-?(seconds?|secs?|s|minutes?|mins?|min)\b"""
     private const val PAGES = """pages? (\d+(?: ?(?:-|–|to|,|and|&) ?\d+)*)"""
@@ -72,7 +82,7 @@ object Describe {
     private fun doubt(ask: String, c: Chain): Said? {
         val s = PlannerWords.tidy(PlanReader.english(ask)); val b = c.steps.map { it.block }
         fun has(p: String) = Regex("""\b(?:$p)\b""").containsMatchIn(s)
-        if (Block.PDF_LOCK in b && has("without|no|not|open\\w*|never|stop\\w*|nobody|anyone|everyone") && !has("lock\\w*|protect\\w*|encrypt\\w*|add|put|set"))
+        if (Block.PDF_LOCK in b && c.steps.none { it.settings["open"] == "0" } && has("without|no|not|open\\w*|never|stop\\w*|nobody|anyone|everyone") && !has("lock\\w*|protect\\w*|encrypt\\w*|add|put|set"))
             return Said.Ask("Should the PDF ask for a password?", "Put a password on it" to "put a password on my pdf", "Take the password off" to "take the password off my pdf")
         if (Block.STRIP_LOCATION in b && has("show|see|tell|find|what|which|map|know|look up") && has("where|place|location") && !has("hid\\w*|remov\\w*|tak(?:e|ing) (?:out|off)|delet\\w*|strip\\w*|without|off|private|safe\\w*|clean\\w*|share|post"))
             return Said.Ask("What should happen to the place it was taken?", "Take it out of the photo" to "remove the location from my photo", "Look for photos by place" to "find photos by where they were taken")
@@ -155,7 +165,8 @@ object Describe {
             Block.WATERMARK -> if (v["date"] == "no") (if (v["text"].isNullOrBlank()) t("Write your words across it") else f("Write “%@” across it", v["text"]!!)) else if (v["text"].isNullOrBlank()) t("Write your words and today's date across it") else f("Write “%@” and today's date across it", v["text"]!!)
             Block.TRANSLATE -> f("Translate it into %@", TextTidy.languageShown(v["to"]))
             Block.SUMMARIZE -> (v["sentences"]?.toIntOrNull() ?: 3).let { n -> if (n == 1) t("Sum it up in one sentence") else f("Sum it up in %@ sentences", n) }
-            Block.PDF_LOCK -> t("Lock it: the PDF asks for a password")
+            Block.PDF_LOCK -> listOfNotNull(t("Lock it: the PDF asks for a password").takeIf { v["open"] != "0" }, t("Block copying the words").takeIf { v["nocopy"] == "1" }, t("Block printing").takeIf { v["noprint"] == "1" },
+                v["mark"]?.takeIf { it.isNotBlank() }?.let { f("Write “%@” across it", it) }).joinToString(" · ")
             Block.PDF_PAGES -> v["pages"].orEmpty().let { if (it.isBlank()) t("Keep all the pages") else f("Keep only these pages: %@", it) }
             Block.VIDEO_TRIM -> (v["secs"]?.toIntOrNull() ?: 30).let { n -> if (v["side"] == "last") f("Keep only the last %@ seconds", n) else f("Keep only the first %@ seconds", n) }
             Block.VIDEO_MUTE -> t("Take the sound out of the video")

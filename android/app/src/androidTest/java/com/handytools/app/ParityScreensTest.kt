@@ -128,9 +128,11 @@ class ParityScreensTest {
         rule.waitUntil(20_000) { rule.onAllNodesWithTag("seeread-magnified").fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithTag("seeread-freeze").performScrollTo().performClick()
         rule.onNodeWithContentDescription("Yellow on black").performScrollTo().performClick()
-        rule.waitForIdle(); Thread.sleep(800); rule.waitForIdle()
-        val img = rule.onNodeWithTag("seeread-magnified").captureToImage()
-        val px = IntArray(img.width * img.height); img.readPixels(px)
+        // Waits for the new look and says how long it took: on a busy phone the frozen picture is drawn again a little later.
+        val began = System.currentTimeMillis(); var img = rule.onNodeWithTag("seeread-magnified").captureToImage(); var px = IntArray(img.width * img.height)
+        fun blue(): Int { rule.waitForIdle(); img = rule.onNodeWithTag("seeread-magnified").captureToImage(); px = IntArray(img.width * img.height); img.readPixels(px); return (img.height / 4 * img.width until img.height * 3 / 4 * img.width step 97).count { (px[it] and 255) > 45 } }
+        while (blue() > px.size / 97 / 200 && System.currentTimeMillis() - began < 15_000) Thread.sleep(200)
+        log("seeread look changed after ${System.currentTimeMillis() - began} ms")
         var off = 0; var yellow = 0
         // The middle band only: the "Frozen" note sits top-left and the Light and Save buttons over the bottom, on top of the picture.
         val band = (img.height * 20 / 100 * img.width) until (img.height * 75 / 100 * img.width)

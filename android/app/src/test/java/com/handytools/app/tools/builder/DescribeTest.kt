@@ -148,4 +148,28 @@ class DescribeTest {
             val c = plan(ask).chain; assertEquals(ask, langs.first, c.steps.first { it.block == Block.SPEECH_TEXT }.settings["lang"]); assertEquals(ask, langs.second, c.steps.first { it.block == Block.TRANSLATE }.settings["to"]) }
         assertEquals("es", plan("write out my spanish voice memo").chain.steps[0].settings["lang"])
     }
+
+    // ------------------------------------------------------------------ a "don't" and a size: placed, or asked about
+
+    private fun asked(ask: String) = Describe.read(ask) as? Describe.Said.Ask ?: throw AssertionError("not asked about: $ask, but ${Describe.read(ask)::class.simpleName}")
+    @Test fun aDontWithNoPlaceIsAskedAndNothingIsBuilt() {
+        for ((ask, part) in listOf("summarise my pdf but leave out the prices" to "leave out the prices", "trim my video to 10 seconds and don't lose the end" to "don't lose the end", "translate my pdf to French but keep the names" to "keep the names", "shrink my pdf without changing the order" to "without changing the order"))
+            asked(ask).let { q -> assertTrue("$ask: ${q.question}", part in q.question); assertTrue("without it, it's a plan: ${q.first.second}", Describe.read(q.first.second) is Describe.Said.Plan); assertFalse(part in q.first.second) }
+        for (ask in listOf("make my photo smaller but don't crop it", "make a pdf from my photos, not a video", "convert my photo to png, not jpg", "make my pdf smaller and don't send it", "make my photo no more than 3 MB", "blur the faces but not the number plates in my photo", "haz mi foto más pequeña sin recortarla", "mach mein Foto kleiner, aber nicht zuschneiden"))
+            assertTrue("it has its place: $ask", Describe.read(ask) is Describe.Said.Plan)
+    }
+    @Test fun aNoIsHeardInEveryLanguage() {
+        for (no in listOf("don't translate it", "sin sonido", "no lo recortes", "sans le son", "ne le coupe pas", "nicht zuschneiden", "ohne Ton", "non tagliarlo", "senza audio", "não corte", "sem som", "आवाज़ मत हटाओ", "音は消さないで", "切り取らないで", "不要去掉声音", "别裁剪")) assertEquals(no, 1, PlanDont.parts(no).size)
+        for (yes in listOf("make my photo smaller", "haz mi foto más pequeña", "keep only the first 10 seconds of my video", "keep pages 2 to 4 of my pdf", "nothing", "make my photo no bigger than 3 MB")) assertEquals(yes, 0, PlanDont.parts(yes).size)
+    }
+    @Test fun aSizeIsReadInEveryLanguageOrAskedAbout() {
+        fun mb(ask: String) = plan(ask).chain.steps.first { it.settings["mb"] != null }.settings["mb"]!!.toDouble()
+        for ((ask, n) in listOf("haz mi foto más pequeña que 5 megas" to 5.0, "reduce mi video a menos de ocho megas" to 8.0, "reduce mi pdf a medio mega" to 0.5, "réduis ma photo à moins de 3 Mo" to 3.0, "mach mein PDF kleiner als fünf Megabyte" to 5.0, "riduci la mia foto a 800 kilobyte" to 0.8, "मेरी फ़ोटो को ५ एमबी से छोटा करो" to 5.0,
+            "写真を3メガ以下にして" to 3.0, "動画を５MB以下にして、音は消さないで" to 5.0, "把我的照片压缩到5兆以下" to 5.0, "shrink my 40 MB video to 10 MB" to 10.0)) assertEquals(ask, n, mb(ask), 0.001)
+        val q = asked("make my photo smaller than 4 bananas"); assertTrue(q.question, "4 bananas" in q.question); assertEquals(4.0, mb(q.first.second), 0.001); assertEquals(2.0, mb(q.second.second), 0.001)
+    }
+    @Test fun itSaysSoWhenItIsNotSure() {
+        for (ask in listOf("shrink my photo", "turn my photo into a pdf", "write out my recording and translate it into Spanish", "make my video smaller and put captions on it")) assertTrue(ask, plan(ask).sure)
+        for (ask in listOf("speed my video up 1.5 times", "compress my photo but keep the location", "make my photo smaller for the zorbing club")) assertFalse(ask, plan(ask).sure)
+    }
 }

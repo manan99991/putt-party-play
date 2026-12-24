@@ -81,16 +81,16 @@ object PdfConvert {
     }
 
     /** The iPhone's "Tables as a spreadsheet": read each chosen page, keep rows with at least two filled cells. */
-    suspend fun tables(src: File, only: List<Int>, onPage: (Int, Int) -> Unit = { _, _ -> }): List<List<String>> {
-        val rec = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+    suspend fun tables(src: File, only: List<Int>, onPage: (Int, Int) -> Unit = { _, _ -> }): List<List<String>> = withContext(Dispatchers.IO) {
         val all = ArrayList<List<String>>()
         only.forEachIndexed { k, i ->
             onPage(k + 1, only.size)
             val b = PdfCore.render(src, i, 1654) ?: return@forEachIndexed
-            val vt = runCatching { rec.process(InputImage.fromBitmap(b, 0)).await() }.getOrNull() ?: return@forEachIndexed
-            all += keepRows(com.handytools.app.tools.scancsv.DataGrab.tableRows(com.handytools.app.tools.scancsv.rowsText(vt)).first)
+            // Copy a table's reader: every value under its own heading, a value that wasn't read left blank.
+            val read = runCatching { com.handytools.app.tools.scancsv.photoText(b) }.getOrNull() ?: return@forEachIndexed
+            all += keepRows(com.handytools.app.tools.scancsv.DataGrab.tableRows(read).first)
         }
-        return all
+        all
     }
 
     /** Pure: rows with at least two filled cells. */

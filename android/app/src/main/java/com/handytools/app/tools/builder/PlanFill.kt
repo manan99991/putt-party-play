@@ -38,6 +38,14 @@ object PlanFill {
         return best.entries.sortedByDescending { it.value }.map { it.key to it.value }
     }
 
+    private const val PLAIN = """take|turn|put|add|make|get|give|from|into|onto|twice|half|double|times?|more|less|no|not|x|up|down|out|that|which|then|than|just|only|so|is|be|should|spoken|fast|faster|save|file|files|e-?mail\w*|send\w*|share\w*|whats ?app|message|friend|mum|mom|dad|boss|work|phone|please|tool|quickly|quick|easy|nice|new|old|big|small\w*|long|mb|kb|gb|seconds?|minutes?|one|two|three|first|last|page|pages|english|spanish|french|german|italian|portuguese|hindi|japanese|chinese|arabic|russian|korean|dutch|polish|turkish"""
+    /** Words that say something and that nothing in the plan answers to: with any of them left, it's asked whether this was meant. */
+    fun unexplained(plain: String, c: Chain, aside: List<String>): List<String> {
+        val own = c.steps.map { it.block }.toSet(); val said = lines.filter { it.first in own }.flatMap { it.second }.toSet(); val apart = aside.joinToString(" ").lowercase()
+        return Regex("""\p{L}[\p{L}\p{M}'-]*""").findAll(plain.lowercase()).map { it.value }.distinct().filter { w ->
+            val stem = NearTools.words(w); stem.isNotEmpty() && w !in apart && !Regex(PLAIN).matches(w) && stem.none { it in nouns || it in said } && own.none { b -> PlanProof.evidence(b)?.let { Regex(it).containsMatchIn(" $w ") } == true } && PlanProof.given(w) == null }.toList()
+    }
+
     /** How much of what should happen in [text] one example of [b] has: the rest would be a part nobody answered. */
     private fun covered(text: String, b: Block): Double {
         val q = NearTools.words(text).toSet() - nouns; fun w(x: String) = (weight[x] ?: 3.5).let { it * it }
@@ -48,7 +56,24 @@ object PlanFill {
 
     private const val UNIT_S = """(?:seconds?|secs?|sec|s\b|segundos?|secondes?|sekunden?|secondi|秒|सेकंड|सेकेंड)"""
     private const val UNIT_M = """(?:minutes?|mins?|min\b|minutos?|minuten?|minuti|分|मिनट)"""
-    private fun sizes(raw: String): List<Double> = Regex("""(\d+(?:[.,]\d+)?) ?(kb|mb|ko|mo|kilobytes?|megabytes?)(?![a-z])""").findAll(raw.lowercase()).map { m -> m.groupValues[1].replace(',', '.').toDouble() / if (m.groupValues[2][0] == 'k') 1000.0 else 1.0 }.toList()
+    /** Figures as 0 to 9 whatever the script ("५", "５"), and the numbers people write out before a size. */
+    internal fun digits(raw: String): String {
+        val t = raw.map { ch -> if (ch.isDigit() && ch !in '0'..'9') ('0' + Character.digit(ch, 10)) else ch }.joinToString("")
+        return written.replace(t) { m -> val w = m.groupValues[1].lowercase(); "${figures[w]} ${m.groupValues[2]}" }
+    }
+    private val figures: Map<String, String> by lazy { val m = LinkedHashMap<String, String>()
+        fun put(n: String, w: String) = w.split(" ").forEach { m[it] = n }
+        put("0.5", "half medio media demi halbes halben halbe mezzo mezza meio meia आधा आधे 半"); put("1", "one un uno una une ein eine einem um uma एक 一"); put("2", "two dos deux zwei due dois duas दो 二 两"); put("3", "three tres trois drei tre três तीन 三"); put("4", "four cuatro quatre vier quattro quatro चार 四")
+        put("5", "five cinco cinq fünf fuenf cinque पांच पाँच 五"); put("6", "six seis sechs sei छह छः 六"); put("7", "seven siete sept sieben sette sete सात 七"); put("8", "eight ocho huit acht otto oito आठ 八"); put("9", "nine nueve neuf neun nove नौ 九"); put("10", "ten diez dix zehn dieci dez दस 十")
+        put("12", "twelve doce douze zwölf dodici बारह"); put("15", "fifteen quince quinze fünfzehn quindici पंद्रह"); put("20", "twenty veinte vingt zwanzig venti vinte बीस 二十"); put("25", "veinticinco fünfundzwanzig venticinque पच्चीस"); put("30", "thirty treinta trente dreißig trenta trinta तीस"); put("50", "fifty cincuenta cinquante fünfzig cinquanta cinquenta पचास 五十")
+        put("100", "hundred cien cent hundert cento cem सौ 百"); put("200", "doscientos zweihundert duecento duzentos"); put("500", "quinientos fünfhundert cinquecento quinhentos"); m }
+    private const val KB = """kilobytes?|kilo-?octets?|kilobyte|kilos?|kbs?|kio|ko|केबी|किलोबाइट|キロバイト|キロ|千字节"""
+    private const val MB = """megabytes?|m[eé]ga-?octets?|m[eé]gas?|megs?|mbs?|mio|mo|एमबी|एम बी|मेगाबाइट|मेगा|メガバイト|メガ|兆字节|兆"""
+    private const val GB = """gigabytes?|giga-?octets?|gigas?|gigs?|gbs?|go|जीबी|गीगाबाइट|ギガバイト|ギガ|吉字节"""
+    private val written by lazy { Regex("""(?<![\p{L}\p{M}])(${figures.keys.sortedByDescending { it.length }.joinToString("|")})(?: (?:an?|un|una))? ?($KB|$MB|$GB)(?![\p{L}\p{M}])""", RegexOption.IGNORE_CASE) }
+    private val sized = Regex("""(\d+(?:[.,]\d+)?) ?-?(?:($KB)|($MB)|($GB))(?![a-zà-ÿ])""")
+    /** The sizes said, in megabytes, in any of the app's nine languages. */
+    internal fun sizes(raw: String): List<Double> = sized.findAll(digits(raw).lowercase()).mapNotNull { m -> m.groupValues[1].replace(',', '.').toDoubleOrNull()?.let { if (m.groupValues[2].isNotEmpty()) it / 1000 else if (m.groupValues[4].isNotEmpty()) it * 1000 else it } }.toList()
     private fun lengths(raw: String): List<Int> = Regex("""(\d+)[ -]?(?:(?:first|last|primer[oa]s|[uú]ltim[oa]s|premi[eè]res|derni[eè]res|ersten|letzten|primi|ultimi|primeiros) )?(?:($UNIT_S)|($UNIT_M))""").findAll(raw.lowercase()).map { m -> m.groupValues[1].toInt() * if (m.groupValues[3].isNotEmpty()) 60 else 1 }.toList()
 
     private const val LEAVE = """(?:leave|keep|not|don't|do not|except|without (?:hiding|covering|touching)|but not|apart from|only show|still (?:see|read))"""
@@ -57,7 +82,8 @@ object PlanFill {
 
     /** The settings the sentence gives, put on the steps they belong to. One size or one length in the sentence is that step's, whatever rule made the step. */
     fun settings(ask: String, c: Chain): Chain {
-        val s = PlannerWords.tidy(PlanReader.english(ask)); val size = sizes(ask).distinct().singleOrNull(); val secs = lengths(ask).distinct().singleOrNull()
+        val s = PlannerWords.tidy(PlanReader.english(ask)); val size = sizes(ask).minOrNull()          // "my 40 mb video to 10": what it becomes is the smaller one
+        val secs = lengths(ask).distinct().singleOrNull()
         val shrinks = c.steps.count { it.block in SHRINKS }
         fun put(st: Step, vararg kv: Pair<String, String>) = st.copy(settings = st.settings + kv)
         val steps = c.steps.map { st -> when (st.block) {

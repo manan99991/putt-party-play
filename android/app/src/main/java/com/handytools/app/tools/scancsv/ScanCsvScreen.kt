@@ -93,7 +93,8 @@ internal fun rowsText(vt: com.google.mlkit.vision.text.Text): String {
 internal fun sheetOf(seen: com.google.mlkit.vision.text.Text): TablePlaces.Sheet? = TablePlaces.sheet(seen.textBlocks.flatMap { it.lines }.mapNotNull { l -> l.boundingBox?.let { r -> TablePlaces.Cell(l.text, r.left, r.top, r.right, r.bottom, l.elements.mapNotNull { e -> e.boundingBox?.let { TablePlaces.Word(e.text, it.left, it.right) } }) } })
 
 /** A photo's words, in the order its kind needs: a table by its columns, a receipt by its rows, anything else line by line. Waits; not on the main thread. */
-internal fun photoText(bmp: android.graphics.Bitmap): String {
+internal fun photoText(photo: android.graphics.Bitmap): String {
+    val bmp = com.handytools.app.tools.receipts.ReceiptRows.readable(photo)
     val seen = com.handytools.app.tools.receipts.ReceiptEyes.read(bmp); val slip = com.handytools.app.tools.receipts.ReceiptRows.text(seen)
     if (DataGrab.detect(slip) == DataGrab.Kind.RECEIPT) return slip
     val sheet = sheetOf(seen) ?: return rowsText(seen)
