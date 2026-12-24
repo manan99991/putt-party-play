@@ -61,7 +61,11 @@ enum AudioTags {
             guard (try? ID3.retag(data, with: tags).write(to: out)) != nil else { return .failure(.cannotWrite) }
             return .success(out)
         case .mp4:
-            return await wrapMP4(src, tags: tags)
+            guard await HiddenPart.inFile(src) else { return await wrapMP4(src, tags: tags) }
+            // Copied, the cut-off part would go along.
+            guard case .success(let m4a) = await AudioConvert.convert(src, to: .m4a) else { return .failure(.cannotRead) }
+            defer { try? FileManager.default.removeItem(at: m4a) }
+            return await wrapMP4(m4a, tags: tags)
         case .convert:
             guard case .success(let m4a) = await AudioConvert.convert(src, to: .m4a) else { return .failure(.cannotRead) }
             defer { try? FileManager.default.removeItem(at: m4a) }

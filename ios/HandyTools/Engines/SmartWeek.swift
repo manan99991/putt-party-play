@@ -132,7 +132,7 @@ enum SmartWeek {
         let length = await VideoEngine.duration(clip)
         guard length > 0 else { return nil }
         let span = await VideoJoin.busiestMoment(clip, length: 3) ?? 0...min(3, length)
-        guard let cut = await VideoEngine.trim(clip, start: span.lowerBound, end: span.upperBound), let p = SocialPost.platform("reels") else { return nil }
+        guard let cut = await VideoEngine.trim(clip, start: span.lowerBound, end: span.upperBound, strict: true), let p = SocialPost.platform("reels") else { return nil }
         let tall = await SocialPost.prepare(cut, for: p).first
         if tall != cut { try? FileManager.default.removeItem(at: cut) }   // an already-tall clip comes back as itself
         return tall

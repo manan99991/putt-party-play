@@ -133,6 +133,82 @@ final class SpeedTests: XCTestCase {
         }
     }
 
+    /// Pictures at the times given (seconds), so the pace can change or stand still.
+    private func paced(_ times: [Double], end: Double, reorder: Bool = true) async throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("paced-\(UUID().uuidString).mp4"), w = try AVAssetWriter(outputURL: url, fileType: .mp4)
+        let v = AVAssetWriterInput(mediaType: .video, outputSettings: [AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: 640, AVVideoHeightKey: 360, AVVideoCompressionPropertiesKey: [AVVideoAllowFrameReorderingKey: reorder, AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel]]); v.expectsMediaDataInRealTime = false
+        let feed = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: v, sourcePixelBufferAttributes: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey as String: 640, kCVPixelBufferHeightKey as String: 360]); w.add(v); XCTAssertTrue(w.startWriting()); w.startSession(atSourceTime: .zero)
+        for (i, t) in times.enumerated() {
+            while !v.isReadyForMoreMediaData { try await Task.sleep(nanoseconds: 1_000_000) }
+            var pb: CVPixelBuffer?; CVPixelBufferPoolCreatePixelBuffer(nil, try XCTUnwrap(feed.pixelBufferPool), &pb); let b = try XCTUnwrap(pb); CVPixelBufferLockBaseAddress(b, []); memset(CVPixelBufferGetBaseAddress(b)!, Int32(20 + i * 180 / times.count), CVPixelBufferGetDataSize(b)); CVPixelBufferUnlockBaseAddress(b, [])
+            XCTAssertTrue(feed.append(b, withPresentationTime: CMTime(seconds: t, preferredTimescale: 90_000)))
+        }
+        v.markAsFinished(); w.endSession(atSourceTime: CMTime(seconds: end, preferredTimescale: 90_000)); await w.finishWriting(); XCTAssertEqual(w.status, .completed); return url
+    }
+    /// `film`'s picture with its sound only in `parts` (seconds): starting late, ending early, or with a gap.
+    private func sounded(_ film: URL, _ parts: [(Double, Double)], picture: Double = 0) async throws -> URL {
+        let a = AVURLAsset(url: film), c = AVMutableComposition(), v = try await a.loadTracks(withMediaType: .video)[0], s = try await a.loadTracks(withMediaType: .audio)[0], d = try await a.load(.duration), at = { (x: Double) in CMTime(seconds: x, preferredTimescale: 44_100) }
+        try c.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)?.insertTimeRange(CMTimeRange(start: .zero, duration: d), of: v, at: at(picture))
+        let t = try XCTUnwrap(c.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid)); for p in parts { try t.insertTimeRange(CMTimeRange(start: at(p.0), end: at(p.1)), of: s, at: at(p.0)) }
+        return try await passed(c)
+    }
+    private func passed(_ a: AVAsset, _ preset: String = AVAssetExportPresetPassthrough, _ range: CMTimeRange? = nil) async throws -> URL {
+        let out = FileManager.default.temporaryDirectory.appendingPathComponent("odd-\(UUID().uuidString).mp4"), e = try XCTUnwrap(AVAssetExportSession(asset: a, presetName: preset)); e.outputURL = out; e.outputFileType = .mp4; e.shouldOptimizeForNetworkUse = true; if let range { e.timeRange = range }
+        await e.export(); XCTAssertEqual(e.status, .completed, "\(String(describing: e.error))"); return out
+    }
+    /// The other way round: a good video is never called damaged, however odd it is. A gap in the sound is no damage either.
+    func testOddButGoodVideosAreNeverRefused() async throws {
+        let film = try await clip(fps: 30, seconds: 6, size: CGSize(width: 640, height: 360)), short = try await clip(fps: 30, seconds: 3, size: CGSize(width: 640, height: 360))
+        var uneven: [Double] = [], t = 0.0; for i in 0..<150 { uneven.append(t); t += i % 50 < 25 ? 1.0 / 30 : i % 7 == 0 ? 0.21 : 1.0 / 13 }
+        let cut = { (a: Double, b: Double) in CMTimeRange(start: CMTime(seconds: a, preferredTimescale: 600), end: CMTime(seconds: b, preferredTimescale: 600)) }
+        let mov = FileManager.default.temporaryDirectory.appendingPathComponent("live-\(UUID().uuidString).mov"); try await liveFilm(short, UUID().uuidString, mov)
+        let trimmed = await VideoEngine.trim(film, start: 1.37, end: 4.6)
+        var odd: [(String, URL)] = [("plain", film), ("changing pace", try await paced(uneven, end: t)), ("changing pace, no reordering", try await paced(uneven, end: t, reorder: false)), ("screen recording that stands still", try await paced([0, 0.02, 0.04, 3.5, 3.52, 9.8], end: 12)), ("one picture", try await paced([0], end: 4)),
+            ("first picture late", try await paced((0..<90).map { 0.4 + Double($0) / 30 }, end: 3.4)), ("through a messenger", try await passed(AVURLAsset(url: film), AVAssetExportPreset640x480)), ("cut without saving again", try await passed(AVURLAsset(url: film), AVAssetExportPresetPassthrough, cut(1.37, 4.6))), ("messenger, then cut", try await passed(AVURLAsset(url: try await passed(AVURLAsset(url: film), AVAssetExportPreset640x480)), AVAssetExportPresetPassthrough, cut(0.9, 5.2))), ("trimmed by Tenzy", try XCTUnwrap(trimmed)),
+            ("sound starts late", try await sounded(film, [(2, 6)])), ("sound ends early", try await sounded(film, [(0, 2.5)])), ("a gap in the sound", try await sounded(film, [(0, 1), (4, 6)])), ("a moment of sound", try await sounded(film, [(3, 3.2)])), ("picture starts late", try await sounded(film, [(0, 6)], picture: 0.5)), ("silent", try await clip(fps: 30, sound: false)),
+            ("slow motion", try await clip(fps: 240, hevc: true)), ("60 sideways", try await clip(fps: 60, sideways: true)), ("Live Photo clip", mov)]
+        if let hdr = try? await clip(fps: 30, hlg: true) { odd.append(("HDR", hdr)); odd.append(("HDR, cut", try await passed(AVURLAsset(url: hdr), AVAssetExportPresetPassthrough, cut(0.5, 1.7)))) } else { print("AUDIT| ODD no HDR clip can be made here") }
+        for (name, u) in odd {
+            let a = AVURLAsset(url: u), d = try await a.load(.duration).seconds, fine = await Respeed.whole(u); XCTAssertTrue(fine, "\(name): called damaged"); var got: [String] = []
+            for r in [10.0, 2, 0.5, 0.1] {
+                let made = await Respeed.make(u, rate: r); guard let m = made else { XCTFail("\(name): refused at \(r)"); got.append("REFUSED"); continue }
+                let s = try await AVURLAsset(url: m).load(.duration).seconds, pic = try await look(m).pictures; got.append(String(format: "%.2f s, %d", s, pic)); XCTAssertEqual(s, d / r, accuracy: max(0.12, d / r * 0.02), "\(name) at \(r)"); XCTAssertGreaterThan(pic, 0, name); try? FileManager.default.removeItem(at: m)
+            }
+            let small = await Respeed.smaller(u, bytes: 3_000_000); XCTAssertNotNil(small, "\(name): a smaller copy is refused"); print("AUDIT| ODD \(name), \(String(format: "%.2f", d)) s: \(got.joined(separator: " | "))")
+        }
+    }
+    /// What the look at every picture costs on a long film.
+    func testTheLookAtEveryPictureOnTenMinutes() async throws {
+        let one = AVURLAsset(url: try await clip(fps: 30, seconds: 30, size: CGSize(width: 1920, height: 1080))), c = AVMutableComposition(), all = CMTimeRange(start: .zero, duration: try await one.load(.duration)); for k in 0..<20 { try await c.insertTimeRange(all, of: one, at: CMTime(seconds: Double(k) * 30, preferredTimescale: 600)) }
+        let long = try await passed(c), len = try await AVURLAsset(url: long).load(.duration).seconds; var t = Date(); let fine = await Respeed.whole(long), look = Date().timeIntervalSince(t); XCTAssertTrue(fine)
+        t = Date(); let made = await Respeed.make(long, rate: 2), whole = Date().timeIntervalSince(t); XCTAssertNotNil(made); print("AUDIT| ODD ten minutes: \(Int(len)) s of 1080p, the look \(String(format: "%.1f", look)) s, all of 2x \(String(format: "%.1f", whole)) s"); XCTAssertLessThan(look, 300)
+    }
+
+    /// A video with damaged or missing pieces: nothing is made of it at any speed, it's named, and the original stays as it was. Android made a finished,
+    /// smeared video of one. (24 Dec)
+    @MainActor func testADamagedVideoIsRefusedAtEverySpeed() async throws {
+        let src = try await clip(fps: 30, seconds: 6, size: CGSize(width: 640, height: 360)), front = FileManager.default.temporaryDirectory.appendingPathComponent("front-\(UUID().uuidString).mp4")
+        // The lists in front, as in videos from the web, so the end can be missing and the file still opens.
+        let e = try XCTUnwrap(AVAssetExportSession(asset: AVURLAsset(url: src), presetName: AVAssetExportPresetPassthrough)); e.outputURL = front; e.outputFileType = .mp4; e.shouldOptimizeForNetworkUse = true; await e.export()
+        let good = try Data(contentsOf: front), m = try XCTUnwrap(good.range(of: Data("mdat".utf8))).upperBound, size = good.count - m
+        func hurt(_ from: Double, _ to: Double, _ f: (Int) -> UInt8) -> Data { var d = good; for i in (m + Int(Double(size) * from))..<(m + Int(Double(size) * to)) { d[i] = f(i) }; return d }
+        let kinds: [(String, Data)] = [("a third damaged", hurt(0.33, 0.66) { UInt8(truncatingIfNeeded: $0 &* 197 &+ 91) }), ("a little damaged", hurt(0.5, 0.53) { UInt8(truncatingIfNeeded: $0 &* 197 &+ 91) }), ("a hole in it", hurt(0.4, 0.5) { _ in 0 }), ("the end missing", good.prefix(m + size * 6 / 10))]
+        let whole = await Respeed.whole(front); XCTAssertTrue(whole, "a good file is called damaged")
+        final class Said: @unchecked Sendable { var names: [String] = [] }
+        for (name, d) in kinds {
+            let u = FileManager.default.temporaryDirectory.appendingPathComponent("IMG_2041.mp4"); try? FileManager.default.removeItem(at: u); try d.write(to: u)
+            for r in [10.0, 2, 0.5, 0.1] {
+                let said = Said(), t = NotificationCenter.default.addObserver(forName: StuckFile.changed, object: nil, queue: nil) { n in if let s = n.userInfo?["name"] as? String { said.names.append(s) } }
+                let made = await ChainMedia.respeed(u, rate: r); NotificationCenter.default.removeObserver(t)
+                print("AUDIT| HURT \(name) \(SpeedRows.words(r)): \(made == nil ? "refused" : "MADE"), named \(said.names)")
+                XCTAssertNil(made, "\(name), \(r): a finished video was made"); XCTAssertTrue(said.names.contains("IMG_2041.mp4"), "\(name), \(r): not named")
+                let step = await ChainRunner.apply(ChainStep(block: .videoSpeed, settings: ["speed": ChainPlanner.text(r)]), to: .video(u)); if case .success = step { XCTFail("\(name), \(r): the built tool says it's done") }
+            }
+            let small = await Respeed.smaller(u, bytes: 700_000); XCTAssertNil(small, "\(name): a smaller copy was made")
+            XCTAssertEqual(try Data(contentsOf: u), d, "\(name): the original changed")
+        }
+    }
+
     // MARK: a smaller copy that may take the original's place
 
     /// Shrink Videos and Free up space: same size, same pictures, same length, sound, HDR kept, and really smaller.
@@ -190,6 +266,21 @@ final class SpeedTests: XCTestCase {
         try await liveFilm(film, pair, mov); nonisolated(unsafe) var live = ""
         do { try await lib.performChanges { let q = PHAssetCreationRequest.forAsset(); q.addResource(with: .photo, fileURL: still, options: nil); q.addResource(with: .pairedVideo, fileURL: mov, options: nil); live = q.placeholderForCreatedAsset?.localIdentifier ?? "" } } catch { print("AUDIT| SHRINK Photos here wouldn't take a made Live Photo: \(error)"); return }
         let l = try XCTUnwrap(PHAsset.fetchAssets(withLocalIdentifiers: [live], options: nil).firstObject); print("AUDIT| SHRINK a Live Photo in Photos: \(l.mediaSubtypes.contains(.photoLive))"); XCTAssertTrue(Shrinker.losesSomething(l)); XCTAssertTrue(Shrinker.losesAsAFile(l)); let ok = await Shrinker.canReplace(live); XCTAssertFalse(ok); XCTAssertFalse(Shrinker.candidates(.photos).contains { $0.id == live })
+    }
+    /// Smaller videos: one of four can't be saved. Its original isn't among those that may be deleted, and neither is one whose copy has gone since.
+    @MainActor func testOnlyOriginalsWithACopyInPhotosMayBeDeleted() async throws {
+        guard PHPhotoLibrary.authorizationStatus(for: .readWrite) == .authorized else { return XCTFail("grant photo access first") }
+        try FileManager.default.createDirectory(at: SmartVideos.folder, withIntermediateDirectories: true); let store = SmartRunStore(); let was = store.videos; defer { store.seed(was) }
+        var list: [SmartVideos.Result] = []
+        for k in 0..<4 {
+            let film = try await clip(fps: 30, seconds: 1), name = "test-\(UUID().uuidString).mp4"; nonisolated(unsafe) var id = ""
+            try await PHPhotoLibrary.shared().performChanges { let q = PHAssetCreationRequest.forAsset(); q.addResource(with: .video, fileURL: film, options: nil); id = q.placeholderForCreatedAsset?.localIdentifier ?? "" }
+            if k != 2 { try FileManager.default.copyItem(at: film, to: SmartVideos.folder.appendingPathComponent(name)) }      // the third one's copy isn't there
+            list.append(SmartVideos.Result(id: id, file: name, before: 100, after: 50, seconds: 1, worstDB: 40))
+        }
+        store.seed(list); let n = await store.saveVideos(Set(list.map(\.id))); XCTAssertEqual(n, 3); XCTAssertEqual(store.replaceable().map(\.id), [list[0].id, list[1].id, list[3].id])
+        var gone = store.videos; gone[0].savedID = "not-there/L0/001"; store.seed(gone); XCTAssertEqual(store.replaceable().map(\.id), [list[1].id, list[3].id])
+        print("AUDIT| ORIGINALS 4 videos, \(n) saved, may go: \(store.replaceable().count)")
     }
     private func liveFilm(_ from: URL, _ name: String, _ to: URL) async throws {
         let a = AVURLAsset(url: from), v = try await a.loadTracks(withMediaType: .video)[0], r = try AVAssetReader(asset: a), o = AVAssetReaderTrackOutput(track: v, outputSettings: nil); r.add(o)

@@ -74,7 +74,7 @@ enum SmartVideos {
         // Same size and same pictures a second; the older way only when this phone can't do that. HDR never gets here. (24 Dec: it was saved again in ordinary
         // colour while the page said it looks the same.)
         var small = await Respeed.smaller(url, bytes: target, progress: { p in progress?(0.2 + 0.8 * p) })
-        if small == nil, !Task.isCancelled { small = await SizeTarget.videoBestEffort(url: url, targetBytes: target, progress: { p in progress?(0.2 + 0.8 * p) })?.url }
+        if small == nil, !Task.isCancelled { guard await Respeed.whole(url) else { note("damaged: left alone"); return nil }; small = await SizeTarget.videoBestEffort(url: url, targetBytes: target, progress: { p in progress?(0.2 + 0.8 * p) })?.url }
         guard let small else { note("couldn't shrink this video"); return nil }
         // Stage the result in our own folder (the Result's file lives there).
         let out = folder.appendingPathComponent("\(UUID().uuidString).mp4")

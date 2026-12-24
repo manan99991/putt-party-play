@@ -49,10 +49,10 @@ enum MeetingNotes {
     static func transcribe(_ url: URL,
                            locale: Locale = .current,
                            progress: @escaping (Double) -> Void) async -> Result<(text: String, words: [Timed]), Transcriber.Problem> {
-        guard await Transcriber.opens(url) else { return .failure(.damaged) }
+        guard await Transcriber.opens(url), await AudioStream.plays(url) else { return .failure(.damaged) }
         let asked = Once<SFSpeechRecognizerAuthorizationStatus>()
         Permission.speech { asked.finish($0) }
-        let status = await withCheckedContinuation { asked.wait($0) }  // waits: a person
+        let status = await Deadline.run(120 * Deadline.scale) { await withCheckedContinuation { asked.wait($0) } }  // waits: a person, but not for ever when the question can't be shown
         guard status == .authorized else { return .failure(.denied) }
         if locale != .current, !(await SpokenLanguages.canWrite(locale)) { return .failure(.language(SpokenLanguages.name(locale))) }
         let readURL = await Transcriber.readableAudioURL(for: url)
@@ -66,7 +66,7 @@ enum MeetingNotes {
                 ?? SFSpeechRecognizer(locale: Locale.current) ?? SFSpeechRecognizer(),
               recognizer.isAvailable, recognizer.supportsOnDeviceRecognition else { return .failure(.unavailable) }
 
-        guard let file = try? AVAudioFile(forReading: readURL) else { return .failure(.nothing) }
+        guard let file = SoundFile.open(readURL) else { return .failure(.nothing) }
         let fmt = file.processingFormat
         let total = file.length
         guard total > 0, fmt.sampleRate > 0 else { return .failure(.nothing) }

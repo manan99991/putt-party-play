@@ -62,7 +62,10 @@ import AVFoundation
                     if size < 3_000_000 { let to = out.appendingPathComponent("r\(n)\(tag).\(v.pathExtension)"); try? FileManager.default.removeItem(at: to); try? FileManager.default.copyItem(at: v, to: to) }
                 }
             }
-            switch await ChainRunner.runKeepingBest(c, input: first) {
+            let left: ChainPayload = first, tool = c
+            let came = await Deadline.run(420) { await ChainRunner.runKeepingBest(tool, input: left) }
+            guard let came else { r += "NEVER CAME BACK in 420 s\n"; continue }
+            switch came {
             case .done(let x): said = "DONE "; save(x, "")
             case .partial(let x, let f): said = "PARTIAL \(f) "; save(x, "p")
             case .failed(let f): said = "FAILED \(f)"
@@ -103,7 +106,10 @@ import AVFoundation
                 case .image, .video: return "a picture or a video"
                 }
             }
-            switch await ChainRunner.runKeepingBest(c, input: first) {
+            let left: ChainPayload = first, tool = c
+            let came = await Deadline.run(420) { await ChainRunner.runKeepingBest(tool, input: left) }
+            guard let came else { r += "NEVER CAME BACK in 420 s\n"; continue }
+            switch came {
             case .done(let x): r += "\(tag) DONE \(await save(x))"
             case .partial(let x, let why): r += "\(tag) PARTIAL \(why) \(await save(x))"
             case .failed(let why): r += "\(tag) FAILED \(why)"

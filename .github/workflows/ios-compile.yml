@@ -7,7 +7,7 @@ on:
     paths: ['.github/compile-only/**']
   workflow_dispatch:      # so it can be asked for without a push
 permissions: { contents: read }
-concurrency: { group: ios-compile-only, cancel-in-progress: true }
+concurrency: { group: ui-pass-compile, cancel-in-progress: true }
 jobs:
   compile:
     runs-on: xcode-27

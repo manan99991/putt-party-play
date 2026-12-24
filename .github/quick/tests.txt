@@ -1,6 +1,6 @@
-HandyToolsTests/UiPassTests/testEach
-HandyToolsTests/UiPassTests/testOnFiles
-HandyToolsTests/UiPassTests/testLongAndCrooked
 HandyToolsUITests/UiPassUITests/testFirstPart
 HandyToolsUITests/UiPassUITests/testSecondPart
 HandyToolsUITests/UiPassUITests/testThirdPart
+HandyToolsTests/UiPassTests/testEach
+HandyToolsTests/UiPassTests/testLongAndCrooked
+HandyToolsTests/UiPassTests/testOnFiles

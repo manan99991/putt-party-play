@@ -21,7 +21,7 @@ enum DataGrab {
         static func == (a: Receipt, b: Receipt) -> Bool { a.merchant == b.merchant && a.total == b.total && a.items.map(\.0) == b.items.map(\.0) }
     }
     struct Card: Equatable { var name = ""; var title = ""; var company = ""; var phones: [String] = []; var emails: [String] = []; var website = ""; var address = "" }
-    struct Event: Equatable { var title = ""; var start: Date?; var end: Date?; var location = ""; var notes = ""; var url = "" }
+    struct Event: Equatable { var unsure = false; var title = ""; var start: Date?; var end: Date?; var location = ""; var notes = ""; var url = "" }
 
     // MARK: detect
 
@@ -633,11 +633,25 @@ enum DataGrab {
     private static let timeRange = #"(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?\s*(?:-|–|—|to|until|till)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)"#
     private static let oneTime = #"\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)"#
 
+    /// The one weekday a line names, when it gives no date in figures: 1 for Sunday.
+    private static func weekday(_ l: String) -> Int? {
+        let found = Rx.of(#"(?i)(?<!\p{L})(sun|mon|tue|wed|thu|fri|sat)(?:s|nes|rs|ur)?(?:day)?(?!\p{L})"#).all(l).map { $0[1].lowercased() }
+        guard found.count == 1, !Rx.of(#"(?i)(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\p{L}*\.? ?\d|\d(?:st|nd|rd|th)?(?: of)? ?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|\d{1,2}[./-]\d{1,2}"#).hit(l) else { return nil }
+        return ["sun", "mon", "tue", "wed", "thu", "fri", "sat"].firstIndex(of: found[0]).map { $0 + 1 }
+    }
+    private static func squash(_ s: String) -> String { s.lowercased().filter { $0.isLetter || $0.isNumber } }
     /// An event from a poster, flyer or invite. `heights` (each piece of text → its printed height, from the
     /// photo) lets the biggest words become the title, the way a person reads a poster.
     static func event(_ text: String, heights: [String: CGFloat] = [:], now: Date = Date()) -> Event {
         var e = Event()
         // Stock watermarks are read in pieces ("utterstoc", "hutterstock") stuck to real words: cut them out.
+        // "14 days from Nov 28" is 12 December. A line whose day isn't certain gives none: never the day it's counted from.
+        var guessed: Set<String> = [], counted = false
+        let text = text.split(separator: "\n", omittingEmptySubsequences: false).map { l -> String in
+            let r = DayCount.read(String(l), now: now); counted = counted || r.counted
+            if r.unclear { guessed.insert(squash(r.text)) }
+            return r.text
+        }.joined(separator: "\n")
         let lines = text.split(whereSeparator: \.isNewline).map { stripWatermark(String($0)).trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty && !isWatermark($0) }
         // Posters set the day and time between bullets and icons ("WHEN× © 9PM • 12 MARCH"): read them as spaces.
         let flat = lines.map { columns($0).joined(separator: " ").replacingOccurrences(of: #"[•·×©®™|◆●▪︎★☆]+"#, with: " ", options: .regularExpression)
@@ -654,7 +668,8 @@ enum DataGrab {
             return (hh, mm)
         }
         var startHM: (Int, Int)?, endHM: (Int, Int)?
-        let joined = flat.joined(separator: "\n")
+        let certain = guessed.isEmpty ? flat : flat.filter { !guessed.contains(squash($0)) }; e.unsure = !guessed.isEmpty
+        let joined = certain.joined(separator: "\n")
         if let re = try? NSRegularExpression(pattern: timeRange, options: .caseInsensitive),
            let m = re.firstMatch(in: joined, range: NSRange(joined.startIndex..., in: joined)) {
             func g(_ i: Int) -> String? { Range(m.range(at: i), in: joined).map { String(joined[$0]) } }
@@ -667,11 +682,13 @@ enum DataGrab {
         }
         var day: Date?
         var dayLine: Int?
-        for (i, l) in flat.enumerated() where !l.lowercased().contains("rsvp") && !l.lowercased().contains("deadline") {
-            if let d = dateMatches(in: l).first?.date { day = d; dayLine = i; break }
+        for (i, l) in flat.enumerated() where !l.lowercased().contains("rsvp") && !l.lowercased().contains("deadline") && !guessed.contains(squash(l)) {
+            if let d = dateMatches(in: l, daysFirst: true).first?.date { day = d; dayLine = i; break }
         }
-        if day == nil, let d = dateMatches(in: joined).first?.date { day = d }
+        if day == nil, let d = dateMatches(in: joined, daysFirst: true).first?.date { day = d }
         if day == nil, let d = monthDay(in: joined, now: now) { day = d }
+        // "Before 5pm Saturday" is a Saturday: a weekday that's named, with no date beside it, is the next one of that name.
+        if let i = dayLine, let d = day, let named = weekday(flat[i]), cal.component(.weekday, from: d) != named { day = cal.nextDate(after: cal.startOfDay(for: now).addingTimeInterval(-1), matching: DateComponents(weekday: named), matchingPolicy: .nextTime) ?? d }
         if var d = day {
             // "Saturday Oct 20" with no year is the next one, never one already gone.
             if !hasYear, d < cal.startOfDay(for: now), let next = cal.date(byAdding: .year, value: 1, to: d) { d = next }
@@ -727,6 +744,13 @@ enum DataGrab {
         } else {
             e.title = flat.indices.filter(plain).first { flat[$0].range(of: eventWords, options: [.regularExpression, .caseInsensitive]) != nil }.map { flat[$0] }
                 ?? flat.indices.first(where: plain).map { flat[$0] } ?? lines.first ?? "Event"
+        }
+        // A list of things to do isn't one event: it's the line the day came from, never one line's name with another's day.
+        let listed = text.split(separator: "\n").filter { $0.range(of: #"^\s*(?:[-–•*☐]|\[ ?\]|\d{1,2}[.)])\s+\S"#, options: .regularExpression) != nil }
+        if listed.count >= 2, let i = dayLine, listed.contains(where: { squash(String($0)) == squash(flat[i]) }) {
+            var t = flat[i].replacingOccurrences(of: #"^\s*(?:[-–•*☐]|\[ ?\]|\d{1,2}[.)])\s+"#, with: "", options: .regularExpression)
+            if counted { t = t.replacingOccurrences(of: #",?\s*on [A-Z][a-z]+ \d{1,2},? \d{4}"#, with: "", options: .regularExpression) }
+            e.title = t.prefix(1).uppercased() + t.dropFirst(); if e.location != "", !squash(flat[i]).contains(squash(e.location)) { e.location = "" }
         }
         // Poster capitals read as a normal title ("Speed Dating DINNER" → "Speed Dating Dinner").
         e.title = e.title.split(separator: " ").map { w in w.count > 3 && w == w.uppercased() ? w.capitalized : String(w) }.joined(separator: " ")
@@ -934,7 +958,13 @@ enum DataGrab {
         }
     }
 
-    private static func dateMatches(in text: String) -> [(date: Date, duration: TimeInterval)] {
+    /// `daysFirst`: what names a day comes before a bare time ("before 5pm Saturday" was read as 5 pm today).
+    private static func dateMatches(in text: String, daysFirst: Bool = false) -> [(date: Date, duration: TimeInterval)] {
+        if daysFirst, let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) {
+            let all = det.matches(in: text, range: NSRange(text.startIndex..., in: text)), bare = #"(?i)^\W*(?:at |um |à |alle |a las |às )?\d{1,2}(?:[:.h]\d{0,2})?\s*(?:[ap]\.?m\.?|uhr|h)?\W*$"#
+            let days = all.filter { m in Range(m.range, in: text).map { text[$0].range(of: bare, options: .regularExpression) == nil } ?? false }
+            if !days.isEmpty { return days.compactMap { m in m.date.map { ($0, m.duration) } } }
+        }
         guard let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) else { return [] }
         return det.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap { m in m.date.map { ($0, m.duration) } }
     }

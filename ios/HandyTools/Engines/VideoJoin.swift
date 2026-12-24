@@ -33,7 +33,9 @@ enum VideoJoin {
         guard !sources.isEmpty else { return nil }
         let r = Respeed.limited(rate)
         // One clip needs no joining: its own pictures at new times, nothing lost.
-        if sources.count == 1, r != 1 { if let one = await Respeed.make(sources[0], rate: r, progress: progress) { return one }; if Task.isCancelled { return nil } }
+        if sources.count == 1, r != 1 { if let one = await Respeed.make(sources[0], rate: r, progress: progress) { return one }; if Task.isCancelled { return nil }
+            // Not a file that is damaged: the other way would make a smeared video of it and call it done.
+            guard await Respeed.whole(sources[0]) else { return nil } }
         // Much faster: joined first as they are, then sped up, so the sound stays in step (see Respeed.squeezed) and the last picture is kept.
         if r > 2.05, sources.count > 1 {
             guard let whole = await join(sources, rate: 1, progress: { p in progress?(p * 0.6) }) else { return nil }
@@ -160,7 +162,7 @@ extension VideoJoin {
     /// Normal speed, then `moment` at `rate` (0.25 = 4× slower), then normal again — the slow-mo ramp phones do,
     /// with the sound kept (voices at natural pitch).
     static func ramp(_ url: URL, moment: ClosedRange<Double>, rate: Double, progress: ((Double) -> Void)? = nil) async -> URL? {
-        let asset = AVURLAsset(url: url)
+        let asset = AVURLAsset(url: await VideoEngine.withoutHidden(url) ?? url)
         guard let v = try? await asset.loadTracks(withMediaType: .video).first, let dur = try? await asset.load(.duration) else { return nil }
         let comp = AVMutableComposition()
         guard let cv = comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid) else { return nil }
@@ -179,6 +181,11 @@ extension VideoJoin {
         guard let s = AVAssetExportSession(asset: comp, presetName: AVAssetExportPresetHighestQuality) else { return nil }
         let out = VideoEngine.tempURL("mp4")
         s.outputURL = out; s.outputFileType = .mp4; s.metadata = []; s.audioTimePitchAlgorithm = .spectral
+        // Every picture drawn: an H.264 film with a slowed part came out as nothing at all, because this way first tries to copy it. (24 Dec)
+        if let vc = try? await AVMutableVideoComposition.videoComposition(withPropertiesOf: comp) {
+            if Respeed.transfer(of: (try? await v.load(.formatDescriptions))?.first) == nil { vc.inStandardColor() }
+            s.videoComposition = vc
+        }
         return await VideoEngine.run(s, seconds: dur.seconds) ? out : nil
     }
 }

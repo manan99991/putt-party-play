@@ -66,8 +66,9 @@ jobs:
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json,sys
           d=json.load(sys.stdin)["devices"]
-          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone") and x["udid"]!="73472400-5570-4650-924A-AC2250737D25"]      # never the phone of the other project
           c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
+          bash "$GITHUB_WORKSPACE/.github/tools/ours.sh" "$UDID" || exit 1
           echo "simulator=$UDID"; echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
           # A unit test asked for photo access and the "Allow?" popup had nobody to tap it; a clean simulator with the
           # on-screen keyboard and every permission pre-granted (same setup as ios.yml) keeps the runs from stalling.
@@ -90,6 +91,7 @@ jobs:
             xcrun swiftc -parse-as-library -module-cache-path "$RUNNER_TEMP/model-cache" -o "$RUNNER_TEMP/answerer" ../.github/tools/answerer.swift && { "$RUNNER_TEMP/answerer" "$BOX" & ANSWERER=$!; }
           fi
           SPLIT_LIST=../.github/quick/tests.txt bash ../.github/split/run.sh quick 115 && r=0 || r=$?
+          [ -z "${ANSWERER:-}" ] || kill "$ANSWERER" 2>/dev/null || true; rm -rf "$RUNNER_TEMP/model-box" "$RUNNER_TEMP/model-cache" "$RUNNER_TEMP/answerer"
           [ -z "$(ls shots)" ] || (cd .. && bash .github/publish-log.sh ui-pass "$PWD/ios/shots") || true
           exit $r
       # A page or two at normal and at the largest text, light and dark, for a person to look at: .github/quick/looks.txt names them.

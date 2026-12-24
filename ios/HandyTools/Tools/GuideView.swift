@@ -100,6 +100,7 @@ struct GuideView: View {
         .task {
             Diagnostics.shared.crumb("Guide: \(given.label)")
             guard !Self.skip.contains("task") else { return }
+            if kind == .audio, let u = given.source ?? given.files.first, !(await AudioStream.plays(u)) { mute = AudioStream.whyNot(u) }
             guard isPhoto else { return }
             if isPhotos {
                 receipts.start(given.all)
@@ -125,6 +126,8 @@ struct GuideView: View {
     @StateObject private var leaving = LeaveGuard()
     /// The first five jobs show; the rest sit behind "More options" so the page stays one clean screen.
     @State private var showAllGoals = false
+    /// A recording this phone can't play: why, and what to do.
+    @State private var mute: String?
     private static let firstRows = 5
 
     private var start: some View {
@@ -135,6 +138,7 @@ struct GuideView: View {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 if !Self.skip.contains("header") { fileCard }
                 leftOutLine
+                if let mute { Label(L(mute), systemImage: "exclamationmark.triangle.fill").font(HandyFont.body).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("file-mute") }
                 Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
                 if isPhotos || receipts.count > 1 || receipts.entries.contains(where: { $0.block == DataGrab.typeIt }), !Self.skip.contains("receipts") { receiptsRow }     // the job that fits what was brought stands first, above Open
                 openRow

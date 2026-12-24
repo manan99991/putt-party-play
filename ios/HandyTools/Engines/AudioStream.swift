@@ -147,3 +147,28 @@ enum AudioStream {
         }
     }
 }
+
+extension AudioStream {
+    /// Can this phone play anything in it? The first second is really read, not only looked up.
+    static func plays(_ url: URL) async -> Bool {
+        guard let u = AudioIntake.local(url)?.url else { return false }; defer { try? FileManager.default.removeItem(at: u) }
+        var n = 0; _ = await read(u, rate: 8_000, channels: 1, to: 1) { c, _ in n += c.count; return n < 400 }; return n > 0
+    }
+    /// What to say about a recording that can't be played: what it is and what to do about it.
+    static func whyNot(_ url: URL) -> String {
+        ["amr", "3gp"].contains(FileSniff.ext(of: url) ?? "") ? "This is a voice note from an older phone, and this iPhone can't play it. Ask for it again as M4A or MP3, or listen to it on the phone it came from."
+            : "This file is damaged or only partly downloaded, so nothing can open it. Ask for it to be sent again, or pick another copy."
+    }
+}
+
+/// The one way Tenzy opens a sound file to step through it. An old phone's voice note (.amr, or AMR inside a .3gp) opens, and then closes the whole app
+/// the moment its place is asked for (24 Dec): Apple raises an error there that Swift can't catch. Those are turned down here, and the caller converts
+/// them first (Transcriber.readableAudioURL, ChainMedia.voiceSource) or says it can't read them.
+enum SoundFile {
+    static func open(_ url: URL) -> AVAudioFile? {
+        guard let f = try? AVAudioFile(forReading: url), !stuck.contains(f.fileFormat.streamDescription.pointee.mFormatID) else { return nil }
+        return f
+    }
+    static func steps(_ url: URL) -> Bool { open(url) != nil }
+    private static let stuck: Set<AudioFormatID> = [kAudioFormatAMR, kAudioFormatAMR_WB, kAudioFormatMicrosoftGSM]
+}
