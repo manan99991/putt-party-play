@@ -175,8 +175,8 @@ enum ParkSign {
             }
             if let c = carry, k.banned { k = c == .towAway ? .towAway : k }
             carry = nil
-            // "TOW-AWAY ZONE" with no times of its own, below a ban: it says what happens then, not another rule.
-            if k == .towAway, bare, out.last?.kind.banned == true { continue }
+            // "TOW-AWAY ZONE" or "STREET CLEANING" with no times of its own, below a ban: it says what happens then or why, not another rule.
+            if k == .towAway || k == .cleaning, bare, out.last?.kind.banned == true { continue }
             var rule = Rule(kind: k)
             if let h = hours(in: chunk) { rule.start = h.0; rule.end = h.1 }
             if let d = days(in: chunk) { rule.days = d }

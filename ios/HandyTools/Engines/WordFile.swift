@@ -53,7 +53,7 @@ enum WordFile {
     }
 
     /// The pieces of each typed line that stand apart, for tables: a wide gap between two letters starts a new one.
-    private static func cells(_ page: PDFPage, _ shown: CGSize) -> [DocEngine.OCRLine] {
+    static func cells(_ page: PDFPage, _ shown: CGSize) -> [DocEngine.OCRLine] {
         guard let words = page.string as NSString?, words.length > 0, words.length < 20_000 else { return [] }
         let turn = page.transform(for: .mediaBox)
         var out: [DocEngine.OCRLine] = [], text = "", box = CGRect.null

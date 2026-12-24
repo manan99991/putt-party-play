@@ -96,9 +96,8 @@ enum PlaceStrip {
                         if g == 3, b[x] == 0x3C { inTag = true }
                         let tag = inTag
                         if g == 3, b[x] == 0x3E { inTag = false }
-                        if !tag { b[x] = 0x20 }
+                        if !tag, b[x] != 0x20 { b[x] = 0x20; changed = true }
                     }
-                    changed = true
                 }
             }
             from = z + close.count

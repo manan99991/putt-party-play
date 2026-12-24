@@ -22,7 +22,7 @@ enum ContactTidy {
         }
         if g.isEmpty, f.isEmpty, c.company.isEmpty, let e = c.emails.first, let n = named(e) { (g, f) = n }
         let both = g + f, shout = both.filter(\.isLetter)
-        if shout.count >= 4, latin(shout), shout == shout.uppercased() || shout == shout.lowercased() { g = nice(g); f = nice(f) }
+        if shout.count >= 4, latin(shout), shout == shout.uppercased() || shout == shout.lowercased() { g = nice(g); f = nice(f, family: !g.isEmpty) }
         if g != c.given || f != c.family { add(.name, 0, who.isEmpty ? shown : who, [g, f].filter { !$0.isEmpty }.joined(separator: " ")) { $0.given = g; $0.family = f } }
         // Addresses that can't be right.
         for (i, e) in c.emails.enumerated() { let n = mail(e); if n != e { add(.email, i, e, n) { $0.emails[i] = n } } }
@@ -39,12 +39,13 @@ enum ContactTidy {
     private static func latin(_ s: String) -> Bool { s.unicodeScalars.allSatisfy { $0.value < 0x250 } }
 
     /// "MARY-ANNE O'BRIEN" → "Mary-Anne O'Brien", "JAN VAN DER BERG" → "Jan van der Berg", "RONALD MCDONALD III" → "Ronald McDonald III".
-    static func nice(_ s: String) -> String {
+    static func nice(_ s: String, family: Bool = false) -> String {
         let small: Set<String> = ["van", "von", "der", "den", "de", "da", "di", "del", "della", "la", "le", "bin", "ibn", "al", "dos", "das", "do", "y", "e", "zu", "ter", "ten"], keep: Set<String> = ["II", "III", "IV", "MD", "PHD", "DDS", "CPA", "RN"]
         return s.split(separator: " ").enumerated().map { i, w0 -> String in
             let w = String(w0)
             if keep.contains(w.uppercased()) { return w.uppercased() == "PHD" ? "PhD" : w.uppercased() }
-            if i > 0, small.contains(w.lowercased()) { return w.lowercased() }
+            // A family name that begins with one keeps it small, unless it's the whole name ("Do", "Le").
+            if i > 0 || (family && s.contains(" ")), small.contains(w.lowercased()) { return w.lowercased() }
             var out = "", up = true
             for ch in w.lowercased() { out += up && ch.isLetter ? ch.uppercased() : String(ch); if ch.isLetter { up = false } else if "-'’.".contains(ch) { up = true } }
             if out.hasPrefix("Mc"), out.count > 3 { out = "Mc" + out.dropFirst(2).prefix(1).uppercased() + out.dropFirst(3) }

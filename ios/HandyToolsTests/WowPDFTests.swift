@@ -86,8 +86,10 @@ final class WowPDFTests: XCTestCase {
         let out = try XCTUnwrap(DocEngine.redact(Self.trap(), boxes: [[box], [], []]))
         let all = try everything(out)
         XCTAssertFalse(all.contains("SECRETNAME")); XCTAssertFalse(all.contains("SECRETHIDDEN"), "invisible text came along")
-        for s in ["LINK", "NOTE", "WRITER", "VALUE", "TITLE", "AUTHOR", "CHAPTER", "FILE", "ATTACHED"] { XCTAssertFalse(all.contains("SECRET" + s), "SECRET\(s) is still in the file") }
+        for s in ["LINK", "NOTE", "WRITER", "TITLE", "AUTHOR", "CHAPTER", "FILE", "ATTACHED"] { XCTAssertFalse(all.contains("SECRET" + s), "SECRET\(s) is still in the file") }
         let inside = try XCTUnwrap(PDFInside.read(out))
+        // The form's value was printed on the page outside the box, so it may still be seen and found there, but the field that held it is gone.
+        XCTAssertFalse(inside.strings.contains { $0.contains("SECRETVALUE") }, "the form value itself came along"); XCTAssertFalse(String(decoding: out, as: UTF8.self).contains("/AcroForm"))
         XCTAssertFalse(inside.pictures.contains(CGSize(width: 37, height: 11)), "page 1's own picture is still in the file: \(inside.pictures)")
         let doc = try XCTUnwrap(PDFDocument(data: out))
         XCTAssertEqual(doc.pageCount, 3); XCTAssertNil(doc.outlineRoot?.child(at: 0)); XCTAssertEqual(doc.page(at: 0)?.annotations.count, 0)
@@ -158,6 +160,15 @@ final class WowPDFTests: XCTestCase {
         let doc = try XCTUnwrap(PDFDocument(data: typed([{ _ in self.put("One", 60, 100) }, { _ in self.put("Two", 60, 100) }, { _ in self.put("Three", 60, 100) }])))
         let root = PDFOutline(), ch = PDFOutline(); ch.label = "Chapter three"; ch.destination = PDFDestination(page: try XCTUnwrap(doc.page(at: 2)), at: CGPoint(x: 0, y: 792)); root.insertChild(ch, at: 0); doc.outlineRoot = root
         let jump = PDFAnnotation(bounds: CGRect(x: 60, y: 600, width: 100, height: 20), forType: .link, withProperties: nil); jump.action = PDFActionGoTo(destination: PDFDestination(page: try XCTUnwrap(doc.page(at: 1)), at: .zero)); doc.page(at: 0)?.addAnnotation(jump)
+        let again = PDFDocument(data: try XCTUnwrap(doc.dataRepresentation())); print("PROOF| outline source \(String(describing: again?.outlineRoot?.child(at: 0)?.label)) wants \(String(describing: again.flatMap(PDFOverlay.contents)))")
+        for (name, late, title, dest) in [("early", false, true, 3 as Any), ("late", true, true, 3 as Any), ("late no root title", true, false, 3 as Any), ("late named", true, false, "p2" as Any)] {
+            let d = NSMutableData(); var box = CGRect(x: 0, y: 0, width: 300, height: 300); let c = CGContext(consumer: CGDataConsumer(data: d)!, mediaBox: &box, nil)!
+            var root: [String: Any] = [kCGPDFOutlineChildren as String: [[kCGPDFOutlineTitle as String: "Chapter", kCGPDFOutlineDestination as String: dest]]]; if title { root[kCGPDFOutlineTitle as String] = "" }
+            if !late { CGPDFContextSetOutline(c, root as CFDictionary) }
+            for i in 0..<3 { c.beginPDFPage(nil); c.addDestination("p\(i)" as CFString, at: .zero); c.fill(CGRect(x: 5, y: 5, width: 9, height: 9)); c.endPDFPage() }
+            if late { CGPDFContextSetOutline(c, root as CFDictionary) }; c.closePDF()
+            let r = PDFDocument(data: d as Data)?.outlineRoot; print("PROOF| outline \(name): in file \(String(decoding: d as Data, as: UTF8.self).contains("/Outlines")) root \(r != nil) \(r?.child(at: 0)?.label ?? "-") page \(String(describing: r?.child(at: 0)?.destination?.page?.label))")
+        }
         let out = try XCTUnwrap(PDFOverlay.watermark(try XCTUnwrap(doc.dataRepresentation()), text: "DRAFT")), made = try XCTUnwrap(PDFDocument(data: out))
         let c = try XCTUnwrap(made.outlineRoot?.child(at: 0)); XCTAssertEqual(c.label, "Chapter three")
         XCTAssertEqual((c.destination ?? (c.action as? PDFActionGoTo)?.destination)?.page.map { made.index(for: $0) }, 2)
@@ -200,6 +211,7 @@ final class WowPDFTests: XCTestCase {
             self.put("• Keys: two sets", 60, 220, 13); self.put("• Deposit & fees < 500", 60, 245, 13)
             for (r, row) in [["Month", "Rent", "Paid"], ["January", "950", "yes"], ["February", "950", "no"], ["March", "975", "yes"]].enumerated() { for (c, t) in row.enumerated() { self.put(t, 60 + CGFloat(c) * 160, 320 + CGFloat(r) * 28, 13) } }
         }, { _ in self.put("Second page words", 60, 100) }])
+        if let p = PDFDocument(data: src)?.page(at: 0) { let c = WordFile.cells(p, PDFOverlay.displaySize(p)); print("PROOF| word cells \(c.map { "\($0.text)@\(Int($0.box.minX * 612)),\(Int($0.box.midY * 792)),\(Int($0.box.width * 612))x\(Int($0.box.height * 792))" }) grid \(TableGrid.grid(c)?.rows.count ?? -1) string \(p.string ?? "")".replacingOccurrences(of: "\n", with: "⏎")) }
         let made = try XCTUnwrap(WordFile.make(src))
         let u = FileManager.default.temporaryDirectory.appendingPathComponent("wow-\(UUID().uuidString).docx"); try made.data.write(to: u); defer { try? FileManager.default.removeItem(at: u) }
         let names = Given.Zip.names(in: u)
@@ -290,14 +302,14 @@ final class WowShareMemoryTests: XCTestCase {
         return u
     }
     func testLongPapersGoToTheAppAndTheLongestAllowedStaysSmall() async throws {
-        let long = try scan(100), most = try scan(40); defer { try? FileManager.default.removeItem(at: long); try? FileManager.default.removeItem(at: most) }
+        let long = try scan(100), most = try scan(25); defer { try? FileManager.default.removeItem(at: long); try? FileManager.default.removeItem(at: most) }
         XCTAssertTrue(DocEngine.needsTheApp(long), "100 scanned pages are handed to Tenzy"); XCTAssertFalse(DocEngine.needsTheApp(most))
-        let d = try Data(contentsOf: most), before = footprint(); let boxes = [[CGRect]](repeating: [CGRect(x: 0.1, y: 0.05, width: 0.6, height: 0.04)], count: 40)
+        let d = try Data(contentsOf: most), before = footprint(); let boxes = [[CGRect]](repeating: [CGRect(x: 0.1, y: 0.05, width: 0.6, height: 0.04)], count: 25)
         nonisolated(unsafe) var top = before, going = true
         let watch = Task.detached { while going { top = max(top, self.footprint()); try? await Task.sleep(for: .milliseconds(20)) } }
         let out = await Task.detached { DocEngine.redact(d, boxes: boxes) }.value; going = false; await watch.value
-        XCTAssertEqual(out.flatMap { PDFDocument(data: $0) }?.pageCount, 40)
-        print("PROOF| redacting 40 scanned pages (\(d.count / 1_048_576) MB) took \(Int(top - before)) MB more memory at its highest")
+        XCTAssertEqual(out.flatMap { PDFDocument(data: $0) }?.pageCount, 25)
+        print("PROOF| redacting 25 scanned pages (\(d.count / 1_048_576) MB) took \(Int(top - before)) MB more memory at its highest")
         XCTAssertLessThan(top - before, 90, "a share sheet is closed by iPhone at about 120 MB in all")
     }
 }

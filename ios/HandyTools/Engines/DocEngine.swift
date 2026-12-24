@@ -456,10 +456,10 @@ enum DocEngine {
         return out
     }
 
-    /// Too long or too heavy for the share sheet's small memory: over 40 pages or 40 MB.
+    /// Too long or too heavy for the share sheet's small memory: over 25 pages or 15 MB.
     static func needsTheApp(_ u: URL) -> Bool {
         let bytes = (try? u.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
-        return bytes > 40_000_000 || (PDFDocument(url: u)?.pageCount ?? 0) > 40
+        return bytes > 15_000_000 || (PDFDocument(url: u)?.pageCount ?? 0) > 25
     }
 
     /// True redaction (see PDFRedactor). `boxes[i]` are the regions to hide on page i, normalized top-left (0...1). nil only if the
@@ -527,7 +527,7 @@ enum DocEngine {
         return PDFOverlay.rewrite(data) { i, size, cg in
             autoreleasepool {
                 if let page = doc.page(at: i), PDFSearchable.letters(page) < 20 {
-                    drawInvisible(recognize(renderPage(page, maxWidth: 2000)), in: CGRect(origin: .zero, size: size), on: cg)
+                    drawInvisible(PDFSearchable.missing(page), in: CGRect(origin: .zero, size: size), on: cg)
                 }
                 for m in (i < marks.count ? marks[i] : []) { paint(m, in: size, context: cg) }
             }

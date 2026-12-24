@@ -25,15 +25,20 @@ enum PDFSearchable {
                 guard let page = doc.page(at: i) else { return }
                 guard every || letters(page) < 200 else { left += 1; return }
                 autoreleasepool {
-                    let had = SizeTarget.lines(page)
-                    let new = DocEngine.recognize(render(page, maxWidth: 2400)).filter { l in !had.contains { RedactFinder.covered(l.box, by: $0.box.insetBy(dx: -0.01, dy: -0.004)) > 0.45 } }
-                    if new.isEmpty, !had.isEmpty { left += 1 }
+                    let new = missing(page)
+                    if new.isEmpty, letters(page) > 0 { left += 1 }
                     words += new.reduce(0) { $0 + $1.text.split(separator: " ").count }
                     DocEngine.drawInvisible(new, in: CGRect(origin: .zero, size: size), on: cg)
                 }
             }
             return out.map { Made(data: $0, words: words, left: left) }
         }
+    }
+
+    /// What can be seen on the page but not found in its own words yet.
+    static func missing(_ page: PDFPage) -> [DocEngine.OCRLine] {
+        let had = SizeTarget.lines(page)
+        return DocEngine.recognize(render(page, maxWidth: 2400)).filter { l in !had.contains { RedactFinder.covered(l.box, by: $0.box.insetBy(dx: -0.01, dy: -0.004)) > 0.45 } }
     }
 
     /// One page as a sharp, upright image for OCR.

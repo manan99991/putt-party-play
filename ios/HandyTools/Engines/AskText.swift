@@ -20,7 +20,10 @@ enum AskText {
         var out: [String] = []
         t.enumerateTags(in: s.startIndex..<s.endIndex, unit: .word, scheme: .lemma, options: [.omitWhitespace, .omitPunctuation]) { tag, r in
             let raw = s[r].lowercased().folding(options: .diacriticInsensitive, locale: nil)
-            out.append((tag?.rawValue.isEmpty == false ? tag!.rawValue : raw).lowercased().folding(options: .diacriticInsensitive, locale: nil)); return true
+            var w = (tag?.rawValue.isEmpty == false ? tag!.rawValue : raw).lowercased().folding(options: .diacriticInsensitive, locale: nil)
+            // Without the phone's word forms (they come with a download) at least one and many are the same word.
+            if w == raw, w.count > 4, w.hasSuffix("s"), !w.hasSuffix("ss") { w.removeLast() }
+            out.append(w); return true
         }
         return out
     }
@@ -41,7 +44,7 @@ enum AskText {
             for k in key {
                 if b.contains(k) { s += rare(k) }
                 else if let g = same.first(where: { $0.contains(k) }), !g.isDisjoint(with: b) { s += rare(k) * 0.7 }
-                else if k.count > 4, b.contains(where: { $0.count > 4 && ($0.hasPrefix(k.prefix(5)) && abs($0.count - k.count) < 4) }) { s += rare(k) * 0.7 }
+                else if k.count > 4, b.contains(where: { $0.contains(k) || $0.count > 4 && $0.hasPrefix(k.prefix(5)) && abs($0.count - k.count) < 4 }) { s += rare(k) * 0.7 }
             }
             guard s > 0 else { continue }
             let l = lines[i]

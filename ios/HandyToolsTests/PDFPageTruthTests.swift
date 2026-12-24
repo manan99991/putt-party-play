@@ -61,7 +61,9 @@ final class PDFPageTruthTests: XCTestCase {
             let out = try XCTUnwrap(DocEngine.redact(d, boxes: [[CGRect(x: 0, y: 0, width: 0.3, height: 0.22)]]))
             var want = truth; want[0] = "black"
             XCTAssertEqual(try corners(reader(out)), want, "turned \(turned)")
-            XCTAssertFalse((PDFDocument(data: out)?.string ?? "").contains("4421"), "the words are still in the file")
+            // 24 Dec: the account number stands in the middle, outside this box, so it can still be seen and may still be found. Under a box of its own it's gone.
+            let both = try XCTUnwrap(DocEngine.redact(d, boxes: [[CGRect(x: 0, y: 0, width: 0.3, height: 0.22), CGRect(x: 0.25, y: 0.25, width: 0.55, height: 0.5)]]))
+            XCTAssertFalse((PDFDocument(data: both)?.string ?? "").contains("4421"), "the words are still in the file"); XCTAssertFalse(String(decoding: both, as: UTF8.self).contains("4421"))
         }
     }
 

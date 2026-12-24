@@ -169,7 +169,7 @@ enum SubFinder {
             subs[c.name] = Sub(name: c.name, amount: c.amount, yearly: false, lastCharged: last, times: group.count, cancelURL: nil, known: false)
         }
         // Unknown merchants whose price went up: at least three charges in an even rhythm, never far apart in price.
-        for (name, group) in Dictionary(grouping: others, by: \.name) where subs[name] == nil {
+        for (name, group) in Dictionary(grouping: others, by: \.name) {
             let dated = group.filter { $0.date != nil }.sorted { $0.date! < $1.date! }
             guard dated.count >= 3, let every = PayEvery.rhythm(dated.map { $0.date! }), every != .weekly, let lo = dated.map(\.amount).min(), let hi = dated.map(\.amount).max(), hi <= lo * 1.35, let c = dated.last else { continue }
             subs[name] = Sub(name: name, amount: c.amount, yearly: every == .yearly, lastCharged: c.date, times: dated.count, cancelURL: nil, known: false)
