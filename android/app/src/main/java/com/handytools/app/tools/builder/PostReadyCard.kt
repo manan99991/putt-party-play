@@ -61,7 +61,7 @@ fun PostReadyCard(source: Uri, p: PostIt.Platform) {
             failed -> Text(t("That video couldn't be made ready — try another, or use Post it."), color = MaterialTheme.colorScheme.error)
             stopped -> HSecondaryButton("Try again", Modifier.testTag("ready-again")) { stopped = false }
             made == null -> { WorkProgress(step.ifEmpty { "Getting it ready…" }, startedAt = started)
-                com.handytools.app.ui.HTextButton(t("Stop"), Modifier.fillMaxWidth().testTag("ready-stop")) { stopped = true } }
+                com.handytools.app.ui.HTextButton(t("Stop"), Modifier.testTag("ready-stop")) { stopped = true } }
             else -> {
                 // Watch it before it leaves the app (the first part, when it was cut into several).
                 com.handytools.app.tools.studio.ResultPlayer(made[0], "post-preview")
