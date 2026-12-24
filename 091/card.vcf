@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Okafor-Smith;Lena;;Dr.;DDS
+FN:Dr. Lena Okafor-Smith\, DDS
+ORG:Smile\, Bright & Partners
+TITLE:Dentist\, Partner
+TEL;TYPE=WORK,VOICE:+44 20 7946 0123
+EMAIL;TYPE=WORK:lena@smilebright.example
+URL:https://www.smilebright.example
+ADR;TYPE=WORK:;;Flat 2\, 14 Mill Lane\, Leeds\, LS1 4AB;;;;
+END:VCARD
