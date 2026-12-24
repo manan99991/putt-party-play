@@ -1,40 +1,40 @@
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|studio|image|good|PASS|0.243|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|studio|image|damaged|n/a|0.000|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-2026-12-24 00:20:49.999724-0600 HandyTools[43020:4065478] [default] CSU exception: Failed to create espresso context.
-ENTRY|sticker|image|good|PASS|0.010|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|sticker|image|damaged|n/a|0.000|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|animate|image|good|PASS|0.226|
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|animate|image|damaged|n/a|0.000|
-2026-12-24 00:21:29.915661-0600 HandyTools[43020:4066433] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-24 00:21:29.916363-0600 HandyTools[43020:4066433] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-24 00:21:31.852890-0600 HandyTools[43020:4066566] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-24 00:21:31.852949-0600 HandyTools[43020:4066566] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-24 00:21:32.117096-0600 HandyTools[43020:4053890] [AVKit] Unable to get Enhance Dialogue enhancement level: need xpcConnection to access Enhance Dialogue preferences
-ENTRY|celebrate|image|good|PASS|0.534|
-ENTRY|celebrate|image|damaged|PASS|0.006|O Take a photo / Couldn't turn that photo into a video - try another.
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-ENTRY|collage|image|good|PASS|0.272|
+2026-12-24 00:31:15.060743-0600 HandyTools[43020:4079696] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 00:31:15.060803-0600 HandyTools[43020:4079696] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 00:31:15.065319-0600 HandyTools[43020:4077697] [] (Fig) signalled err=-12482 at <>:125
+2026-12-24 00:31:15.065395-0600 HandyTools[43020:4077697] [] (Fig) signalled err=-12482 at <>:125
+2026-12-24 00:31:15.065505-0600 HandyTools[43020:4077697] [] (Fig) signalled err=-12482 at <>:125
+2026-12-24 00:31:15.065563-0600 HandyTools[43020:4077697] [] (Fig) signalled err=-12482 at <>:125
+2026-12-24 00:31:15.065726-0600 HandyTools[43020:4077697] [] (Fig) signalled err=-12482 at <>:125
+2026-12-24 00:31:15.065787-0600 HandyTools[43020:4077697] [] (Fig) signalled err=-12482 at <>:125
+DIAG| read-aloud m4a: ok in 0s
+MATRIX|pdf-listen|PASS|25.1s|
+2026-12-24 00:31:15.102905-0600 HandyTools[43020:4077697] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
+2026-12-24 00:31:15.103581-0600 HandyTools[43020:4053890] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+2026-12-24 00:31:15.105056-0600 HandyTools[43020:4078944] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+DIAG| read-aloud speech: 0/5 sentences, 3s of audio in 25s
+2026-12-24 00:31:40.128585-0600 HandyTools[43020:4079313] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 00:31:40.128759-0600 HandyTools[43020:4079313] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 00:31:40.141436-0600 HandyTools[43020:4079313] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-24 00:31:40.141539-0600 HandyTools[43020:4079313] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-24 00:31:40.141610-0600 HandyTools[43020:4079313] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-24 00:31:40.141637-0600 HandyTools[43020:4079313] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-24 00:31:40.142541-0600 HandyTools[43020:4080176] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 00:31:40.142647-0600 HandyTools[43020:4080176] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 00:31:40.149253-0600 HandyTools[43020:4079708] [] (Fig) signalled err=-12482 at <>:125
+2026-12-24 00:31:40.149353-0600 HandyTools[43020:4079708] [] (Fig) signalled err=-12482 at <>:125
+2026-12-24 00:31:40.149469-0600 HandyTools[43020:4079708] [] (Fig) signalled err=-12482 at <>:125
+2026-12-24 00:31:40.149537-0600 HandyTools[43020:4079708] [] (Fig) signalled err=-12482 at <>:125
+2026-12-24 00:31:40.149654-0600 HandyTools[43020:4079708] [] (Fig) signalled err=-12482 at <>:125
+2026-12-24 00:31:40.149712-0600 HandyTools[43020:4079708] [] (Fig) signalled err=-12482 at <>:125
+DIAG| read-aloud m4a: ok in 0s
+MATRIX|page-listen|PASS|25.1s|
+2026-12-24 00:31:40.198462-0600 HandyTools[43020:4079313] [] CVPixelBufferCreate returned err -6680. width 1300, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+MATRIX|whiteboard-email|PASS|1.1s|
+2026-12-24 00:31:41.312094-0600 HandyTools[43020:4079313] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+MATRIX|photo-words|PASS|0.5s|
+2026-12-24 00:31:41.868764-0600 HandyTools[43020:4079313] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-24 00:31:42.409471-0600 HandyTools[43020:4079313] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
+2026-12-24 00:31:42.410111-0600 HandyTools[43020:4053890] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+2026-12-24 00:31:42.411315-0600 HandyTools[43020:4079710] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
