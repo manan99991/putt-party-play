@@ -62,7 +62,7 @@ object PlanReader {
             if (like("""\bsideways|\bupside ?down|\brotate|\bwrong way (?:up|round)|\bflip\b|\bright way up""")) { add(Block.VIDEO_ROTATE, mapOf("turn" to if (like("""upside|flip|wrong way up""")) "flip" else if (like("""\bleft\b""")) "left" else "right")) }
             if (like("""\bcaptions?|\bsubtitles?""")) { add(Block.VIDEO_CAPTIONS) }
             if (like("""\bslow|\bhalf speed""")) { add(Block.VIDEO_SPEED, mapOf("speed" to "slow")) }
-            else if (like("""\bfast(?:er)?\b|\bspeed (?:it |this |the \w+ |my \w+ )?up|\bsped up|\btime ?-?lapse|\bdouble speed|\b[24]x\b""")) { add(Block.VIDEO_SPEED, mapOf("speed" to if (like("""4x|lapse""")) "faster" else "fast")) }
+            else if (like("""\bfast(?:er)?\b|\bspeed (?:it |this |the \w+ |my \w+ )?up|\bsped up|\btime ?-?lapse|\bdouble speed|\b[24]x\b|\b\d+(?:[.,]\d+)? ?x? speed\b""")) { add(Block.VIDEO_SPEED, mapOf("speed" to if (like("""4x|lapse""")) "faster" else "fast")) }
             if (like("""\breverse|\bbackwards?\b""")) { add(Block.VIDEO_LOOP, mapOf("style" to "reverse")) } else if (like("""\bboomerang""")) { add(Block.VIDEO_LOOP, mapOf("style" to "snap")) }
             if (like("""\bvertical|\b9:16\b|\btall\b|\bportrait\b""")) { add(Block.VIDEO_VERTICAL) }
             if (small || mb != null) { add(Block.VIDEO_SHRINK, mapOf("mb" to (mb ?: (if (like("""whats ?app|chat""")) 16 else 25)).toString())) }

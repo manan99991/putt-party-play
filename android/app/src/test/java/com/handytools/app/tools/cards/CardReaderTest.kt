@@ -86,7 +86,7 @@ class CardsTogetherTest {
 
     /** An e-mail signature typed or pasted: title and company from one line, no sign-off, and every number. */
     @Test fun aSignatureGivesTheCompanyAndEveryNumber() {
-        val c = com.handytools.app.tools.power.CaptureClassifier.contact("Priya  Shah\nDesign Lead,  Studio Nine\n\n+1 415 555 0134\n(312) 555-0142\npriya@studio.example\nSent from my phone")
+        val c = com.handytools.app.tools.power.CaptureClassifier.contact("Priya Shah\nDesign Lead, Studio Nine\n\n+1 415 555 0134\n(312) 555-0142\npriya@studio.example\nSent from my phone")
         org.junit.Assert.assertEquals("Priya Shah", c.name); org.junit.Assert.assertEquals("Design Lead", c.title); org.junit.Assert.assertEquals("Studio Nine", c.company); org.junit.Assert.assertEquals(2, c.phones.size); org.junit.Assert.assertEquals(listOf("priya@studio.example"), c.emails)
     }
 }

@@ -221,7 +221,6 @@ fun BuilderScreen() {
                 note = null
                 planHint = when {
                     said.unlocks -> "It asks for your PDF's password when you use it. The new copy opens without one."
-                    !said.sure && said.not.isEmpty() -> "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
                     // A condition that can't sit on any step isn't dropped in silence.
                     said.chain.steps.none { it.only != null } && RuleReader.condition(PlannerWords.tidy(ask)) != null -> "Tenzy can't check that condition here, so these steps always run. Under each step you can choose when it runs."
                     else -> null
@@ -939,8 +938,7 @@ internal fun StepSettings(s: Step, onChange: (Step) -> Unit) {
             Text(com.handytools.app.I18n.t("Leave them empty to type new words every time you run the tool."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         // Every choice on the page at once, wrapping onto more lines — never a sideways scroll.
-        Block.VIDEO_SPEED -> ChoiceChips(TextTidy.SPEEDS.map { it.first to it.second },
-            TextTidy.SPEEDS.firstOrNull { it.first == s.settings["speed"] }?.first ?: "slow") { set("speed", it) }
+        Block.VIDEO_SPEED -> ChoiceChips((TextTidy.SPEEDS.map { it.first } + listOfNotNull(s.settings["speed"])).distinct().map { it to TextTidy.speedLabel(it) }, s.settings["speed"] ?: "slow") { set("speed", it) }
         Block.HIDE_SENSITIVE -> ChoiceChips(TextTidy.HIDE_WHAT, s.covers) { set("what", it) }
         Block.ART_FILTER -> ChoiceChips(PixelArt.STYLES.map { it.first to it.second }, PixelArt.style(s.settings["style"])) { set("style", it) }
         Block.VOICE_CHANGE -> ChoiceChips(TextTidy.VOICES.map { it.first to it.second },

@@ -559,8 +559,12 @@ object TextTidy {
     fun memeText(raw: String): String = raw.uppercase().split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ").take(120)
 
     /** Speeds "Slow it down or speed it up" offers: id, label, and how many times faster it plays. */
-    val SPEEDS = listOf(Triple("slow", "Slow motion", 0.5), Triple("fast", "2x faster", 2.0), Triple("faster", "4x faster", 4.0))
-    fun speedRate(setting: String?): Double = SPEEDS.firstOrNull { it.first == setting }?.third ?: 0.5
+    val SPEEDS = listOf(Triple("slow", "Slow motion", 0.5), Triple("x1.5", "1.5x faster", 1.5), Triple("fast", "2x faster", 2.0), Triple("faster", "4x faster", 4.0))
+    /** Any other speed somebody names is "x" and the number: "x1.25", "x0.75". */
+    fun speedRate(setting: String?): Double = SPEEDS.firstOrNull { it.first == setting }?.third ?: setting?.removePrefix("x")?.toDoubleOrNull()?.coerceIn(0.1, 10.0) ?: 0.5
+    fun speedSetting(rate: Double): String? = SPEEDS.firstOrNull { it.third == rate }?.first ?: if (rate in 0.1..10.0 && rate != 1.0) "x" + plainNumber(rate) else null
+    fun speedLabel(setting: String?): String = (SPEEDS.firstOrNull { it.first == setting } ?: if (setting == null) SPEEDS[0] else null)?.let { com.handytools.app.I18n.t(it.second) } ?: speedRate(setting).let { com.handytools.app.I18n.f(if (it > 1) "%@x faster" else "%@x speed", plainNumber(it)) }
+    private fun plainNumber(d: Double) = if (d == Math.floor(d)) d.toLong().toString() else String.format(java.util.Locale.US, "%.2f", d).trimEnd('0')
 
     /**
      * The order a loop plays its frames in. "reverse" plays them backwards; anything else is a boomerang: forwards,

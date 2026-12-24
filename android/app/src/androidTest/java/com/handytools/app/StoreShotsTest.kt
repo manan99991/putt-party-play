@@ -145,7 +145,7 @@ class StoreShotsTest {
     /** What was asked for, as the numbered plan to agree to: the whole page fits. */
     @Test fun s7BuiltTool() {
         inst.runOnMainSync { com.handytools.app.tools.builder.BuilderHandoff.ask = "hide the faces in my photo, make it smaller than 2 MB and turn it into a pdf" }
-        page("builder"); until { there("plan-page") }; live(2_000); shoot("7-built", "Nothing is saved or run")
+        page("builder"); until { there("plan-page") }; live(2_000); shoot("7-built", "Build it")
     }
 /** A made-up delivery pass that holds a place: the face, the name, the address and the account number are covered, the rest is tapped back so it can be read. */
     @Test fun s8HidePrivate() {

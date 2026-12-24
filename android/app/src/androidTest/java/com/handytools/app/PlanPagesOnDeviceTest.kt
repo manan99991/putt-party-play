@@ -24,20 +24,22 @@ class PlanPagesOnDeviceTest {
     private fun press(tag: String) { h.tap(w(tag)); Thread.sleep(1200) }
 
     @Test fun thePlanPages() {
-        val unsure = mapOf("en" to "speed my video up 1.5 times", "es" to "haz mi foto más pequeña que 5 megas", "hi" to "मेरी फ़ोटो को 5 एमबी से छोटा करो")
+        val unsure = mapOf("en" to "make my video 50% smaller", "es" to "haz mi foto más pequeña que 5 megas", "hi" to "मेरी फ़ोटो को 5 एमबी से छोटा करो")
+        val sure = mapOf("en" to "shrink my photo and turn it into a pdf", "es" to "turn my photo into a pdf", "hi" to "turn my photo into a pdf")
         val dont = mapOf("en" to "summarise my pdf but leave out the prices", "es" to "reduce mi video a 20 megas sin cambiar el orden", "hi" to "मेरे पीडीएफ का सारांश बनाओ, कीमत मत लिखो")
         for (l in listOf("en", "es", "hi")) { inst.runOnMainSync { I18n.choose(h.ctx, if (l == "en") "" else l) }
             for (scale in listOf("1.0", "2.0")) { sh("settings put system font_scale $scale"); Thread.sleep(2500); val n = "$l-${if (scale == "1.0") "normal" else "largest"}"
                 ask(unsure[l]!!); assertTrue("it asks whether this was meant, $n", h.until(10, I18n.t("Is this what you meant?"))); h.shot("plan-meant-$n")
                 press("plan-no"); assertTrue("No leads somewhere, $n", h.find(w("plan-else-change")) != null); h.shot("plan-no-$n")
-                assertTrue(h.find(w("plan-else-say")) != null); h.shot("plan-no-more-$n")
+                assertTrue(h.find(w("plan-else-say")) != null); h.shot("plan-no-more-$n"); h.tap(I18n.t("Back to the plan")); assertTrue("back to the plan, $n", h.until(10, I18n.t("Is this what you meant?")))
+                ask(sure[l]!!); assertTrue("the same page when it's sure, $n", h.until(10, I18n.t("This will:"))); assertTrue(!h.says(I18n.t("Is this what you meant?"))); h.shot("plan-sure-$n")
                 ask(dont[l]!!); assertTrue("one question, $n: ", h.until(10, dontWords(l))); h.shot("plan-dont-$n")
                 press("which-first"); assertTrue("then the plan, $n", h.until(10, I18n.t("This will:"))); assertTrue("not asked again, $n", !h.says(I18n.t("Is this what you meant?")) && !h.says(w("which-first"))); assertTrue("it names what it leaves, $n", h.find(I18n.t("Not included: %@.").substringBefore("%").trim()) != null); h.shot("plan-answered-$n") } }
     }
     private fun dontWords(l: String) = I18n.t("Go on without it")
     @Test fun noOpensTheStepsAndTheTools() {
-        ask("speed my video up 1.5 times"); assertTrue(h.until(10, "Is this what you meant?")); press("plan-no"); press("plan-else-change"); assertTrue("the steps to change", h.until(10, "Save||Add a step||Build a tool")); h.shot("plan-no-steps")
-        ask("speed my video up 1.5 times"); press("plan-no"); h.tap("Edit a video"); Thread.sleep(1500); assertTrue("a tool opened", h.until(10, "Choose a video")); h.shot("plan-no-tool")
-        ask("speed my video up 1.5 times"); press("plan-no"); press("plan-else-say"); assertTrue("the words are still there to change", h.ui.findObjects(By.clazz("android.widget.EditText")).any { "1.5 times" in it.text }); h.shot("plan-no-say")
+        ask("make my video 50% smaller"); assertTrue(h.until(10, "Is this what you meant?")); press("plan-no"); press("plan-else-change"); assertTrue("the steps to change", h.until(10, "Save||Add a step||Build a tool")); h.shot("plan-no-steps")
+        ask("make my video 50% smaller"); press("plan-no"); h.tap("Edit a video"); Thread.sleep(1500); assertTrue("a tool opened", h.until(10, "Choose a video")); h.shot("plan-no-tool")
+        ask("make my video 50% smaller"); press("plan-no"); press("plan-else-say"); assertTrue("the words are still there to change", h.ui.findObjects(By.clazz("android.widget.EditText")).any { "50% smaller" in it.text }); h.shot("plan-no-say")
     }
 }
