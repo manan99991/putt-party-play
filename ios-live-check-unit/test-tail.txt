@@ -1,40 +1,40 @@
-2026-12-24 00:31:15.060743-0600 HandyTools[43020:4079696] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 00:31:15.060803-0600 HandyTools[43020:4079696] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 00:31:15.065319-0600 HandyTools[43020:4077697] [] (Fig) signalled err=-12482 at <>:125
-2026-12-24 00:31:15.065395-0600 HandyTools[43020:4077697] [] (Fig) signalled err=-12482 at <>:125
-2026-12-24 00:31:15.065505-0600 HandyTools[43020:4077697] [] (Fig) signalled err=-12482 at <>:125
-2026-12-24 00:31:15.065563-0600 HandyTools[43020:4077697] [] (Fig) signalled err=-12482 at <>:125
-2026-12-24 00:31:15.065726-0600 HandyTools[43020:4077697] [] (Fig) signalled err=-12482 at <>:125
-2026-12-24 00:31:15.065787-0600 HandyTools[43020:4077697] [] (Fig) signalled err=-12482 at <>:125
-DIAG| read-aloud m4a: ok in 0s
-MATRIX|pdf-listen|PASS|25.1s|
-2026-12-24 00:31:15.102905-0600 HandyTools[43020:4077697] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
-2026-12-24 00:31:15.103581-0600 HandyTools[43020:4053890] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-2026-12-24 00:31:15.105056-0600 HandyTools[43020:4078944] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
-DIAG| read-aloud speech: 0/5 sentences, 3s of audio in 25s
-2026-12-24 00:31:40.128585-0600 HandyTools[43020:4079313] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 00:31:40.128759-0600 HandyTools[43020:4079313] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 00:31:40.141436-0600 HandyTools[43020:4079313] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-24 00:31:40.141539-0600 HandyTools[43020:4079313] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-24 00:31:40.141610-0600 HandyTools[43020:4079313] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-24 00:31:40.141637-0600 HandyTools[43020:4079313] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-24 00:31:40.142541-0600 HandyTools[43020:4080176] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 00:31:40.142647-0600 HandyTools[43020:4080176] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 00:31:40.149253-0600 HandyTools[43020:4079708] [] (Fig) signalled err=-12482 at <>:125
-2026-12-24 00:31:40.149353-0600 HandyTools[43020:4079708] [] (Fig) signalled err=-12482 at <>:125
-2026-12-24 00:31:40.149469-0600 HandyTools[43020:4079708] [] (Fig) signalled err=-12482 at <>:125
-2026-12-24 00:31:40.149537-0600 HandyTools[43020:4079708] [] (Fig) signalled err=-12482 at <>:125
-2026-12-24 00:31:40.149654-0600 HandyTools[43020:4079708] [] (Fig) signalled err=-12482 at <>:125
-2026-12-24 00:31:40.149712-0600 HandyTools[43020:4079708] [] (Fig) signalled err=-12482 at <>:125
-DIAG| read-aloud m4a: ok in 0s
-MATRIX|page-listen|PASS|25.1s|
-2026-12-24 00:31:40.198462-0600 HandyTools[43020:4079313] [] CVPixelBufferCreate returned err -6680. width 1300, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|whiteboard-email|PASS|1.1s|
-2026-12-24 00:31:41.312094-0600 HandyTools[43020:4079313] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|photo-words|PASS|0.5s|
-2026-12-24 00:31:41.868764-0600 HandyTools[43020:4079313] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 00:31:42.409471-0600 HandyTools[43020:4079313] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
-2026-12-24 00:31:42.410111-0600 HandyTools[43020:4053890] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-2026-12-24 00:31:42.411315-0600 HandyTools[43020:4079710] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+2026-12-24 00:41:37.845063-0600 HandyTools[43020:4107084] [] CVPixelBufferCreate returned err -6680. width 1314, height 1700, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-24 00:41:38.480080-0600 HandyTools[43020:4107084] [] CVPixelBufferCreate returned err -6680. width 1314, height 1700, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF]' passed (2.374 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testAStepRunsOnlyWhenItsRuleHolds]' started.
+2026-12-24 00:41:42.815760-0600 HandyTools[43020:4106237] [] CVPixelBufferCreate returned err -6680. width 1200, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.StepRuleTests testAStepRunsOnlyWhenItsRuleHolds]' passed (3.783 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testAToolThatCouldGetStuckIsRefused]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testAToolThatCouldGetStuckIsRefused]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testDescribedConditions]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testDescribedConditions]' passed (1.577 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testLineByLineKeepsTheLines]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testLineByLineKeepsTheLines]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testOldAndNewToolsBothOpen]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testOldAndNewToolsBothOpen]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testSaysMeansTheWholeWordHoweverItIsWritten]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testSaysMeansTheWholeWordHoweverItIsWritten]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testSaysReadsAPhotoAndAPDF]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testSaysReadsAPhotoAndAPDF]' passed (1.981 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testStepsRulesAndNamesAreInEveryLanguage]' started.
+Test Case '-[HandyToolsTests.StepRuleTests testStepsRulesAndNamesAreInEveryLanguage]' passed (0.131 seconds).
+Test Suite 'StepRuleTests' passed at 2026-12-24 00:41:46.599.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 9.864 (9.867) seconds
+Test Suite 'StickerMotionTests' started at 2026-12-24 00:41:46.599.
+Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveLoopsWithNoSeam]' started.
+Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveLoopsWithNoSeam]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveMovesStaysInsideAndKeepsCornersClear]' started.
+Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveMovesStaysInsideAndKeepsCornersClear]' passed (2.841 seconds).
+Test Case '-[HandyToolsTests.StickerMotionTests testFilesPlayAsLoops]' started.
+STICKER| APNG 546 KB for 24 frames at 512px
+STICKER| GIF 94 KB for 24 frames at 512px
+Test Case '-[HandyToolsTests.StickerMotionTests testFilesPlayAsLoops]' passed (0.122 seconds).
+Test Suite 'StickerMotionTests' passed at 2026-12-24 00:41:49.564.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 2.964 (2.965) seconds
+Test Suite 'StickerWordsTests' started at 2026-12-24 00:41:49.564.
+Test Case '-[HandyToolsTests.StickerWordsTests testWordsFitWhatsInThePhoto]' started.
+Test Case '-[HandyToolsTests.StickerWordsTests testWordsFitWhatsInThePhoto]' passed (0.001 seconds).
+Test Suite 'StickerWordsTests' passed at 2026-12-24 00:41:49.565.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'StopJobTests' started at 2026-12-24 00:41:49.565.
+Test Case '-[HandyToolsTests.StopJobTests testASearchablePDFStops]' started.
