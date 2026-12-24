@@ -317,8 +317,6 @@ enum ChainPlanner {
             let faces = said(#"\b(?:blur|hide|cover)\b.{0,20}\bfaces?\b"#) ? [ChainStep(block: .hideSensitive, settings: ["what": "faces"])] : []
             var c = build(ask, faces + [ChainStep(block: .stripLocation)]); c?.collage = true; return c
         }
-        // "Put 9 photos on one page": all of them on a single sheet.
-        if has(["photo", "picture", "image"]), said(#"\b(?:on|onto|in) (?:one|a single|1|the same) (?:page|sheet|a4)\b"#) { var c = build(ask, [ChainStep(block: .stripLocation)]); c?.combine = true; c?.onePage = true; return c }
         if has(["meme"]) { return build(ask, [ChainStep(block: .meme, settings: ["top": "", "bottom": ""])]) }
         if has(["sticker"]) { return build(ask, [ChainStep(block: .sticker)]) }
         if has(["mosaic"]) || (has(["emoji"]) && has(["made of", "out of", "made from", "rebuild", " art "])) { return build(ask, [ChainStep(block: .emojiMosaic)]) }

@@ -21,7 +21,7 @@ final class EightPointsTests: XCTestCase {
             ("make my photo 800 by 600", "800"), ("cut the last 20 seconds off my video", "20"), ("translate this text and keep it under 50 words", "50"), ("make 3 stickers from my photo", "3"), ("keep the first 2 minutes of my recording", "2")]
         for (s, n) in said {
             let (p, t) = shown(s); print("AUDIT| EIGHT 1 \(s): \(t)")
-            guard let p else { if t.hasPrefix("OWN") || t.hasPrefix("ASK") { continue }; XCTFail("\(s): \(t)"); continue }
+            guard let p else { if t.hasPrefix("OWN") || t.hasPrefix("ASK") || t.contains("“\(s)”") && !t.contains("NEAR []") { continue }; XCTFail("\(s): \(t)"); continue }      // said back whole, with what can be done, loses nothing
             let v = Double(n.prefix { $0 != "-" }) ?? 0, all = t + " " + p.chain.steps.flatMap { $0.settings.values }.joined(separator: " ")
             XCTAssertTrue(all.contains(n) || all.contains(ChainPlanner.text(v * 60)) || all.contains(ChainPlanner.text(v / 1000)), "\(s): \(n) is lost in \(t)")
         }

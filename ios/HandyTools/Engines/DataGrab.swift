@@ -701,8 +701,7 @@ enum DataGrab {
         } else if let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.address.rawValue),
                   let l = flat.first(where: { !reach($0) && det.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }) {
             e.location = l
-        } else if let l = flat.first(where: { !reach($0) && $0.range(of: venueWords, options: [.regularExpression, .caseInsensitive]) != nil && dateMatches(in: $0).isEmpty
-                    && ($0.lowercased() != e.title.lowercased() || $0.range(of: #"\b(?:at|in)\b"#, options: [.regularExpression, .caseInsensitive]) != nil) }) {      // "Book Club" is what it is, not where
+        } else if let l = flat.first(where: { !reach($0) && $0.range(of: venueWords, options: [.regularExpression, .caseInsensitive]) != nil && dateMatches(in: $0).isEmpty }) {
             e.location = l
         }
         if e.location == e.location.uppercased() { e.location = e.location.capitalized }
@@ -730,6 +729,9 @@ enum DataGrab {
         }
         // Poster capitals read as a normal title ("Speed Dating DINNER" → "Speed Dating Dinner").
         e.title = e.title.split(separator: " ").map { w in w.count > 3 && w == w.uppercased() ? w.capitalized : String(w) }.joined(separator: " ")
+
+        // "Book Club" is what it is, not where: a line that is the title is no place, unless it says "at" or "in".
+        if !e.location.isEmpty, e.location.lowercased() == e.title.lowercased(), e.title.range(of: #"\b(?:at|in)\b"#, options: [.regularExpression, .caseInsensitive]) == nil { e.location = "" }
 
         // The rest worth keeping with the event: prices, tickets, contact, the details.
         if let link = matches(#"(?:https?://)?(?:www\.)[a-z0-9-]+\.[a-z.]{2,}(?:/\S*)?"#, in: joined, options: .caseInsensitive).first(where: { !isWatermark($0) }) {

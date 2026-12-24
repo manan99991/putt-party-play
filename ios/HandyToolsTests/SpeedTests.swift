@@ -113,7 +113,9 @@ final class SpeedTests: XCTestCase {
         let src = try await clip(fps: 30, seconds: 4)
         for r in Self.rates {
             guard case .success(let u) = await AudioMix.speed(src, rate: r) else { XCTFail("\(r): nothing"); continue }
-            var x: [Float] = []; _ = await AudioStream.read(u, rate: 44_100, channels: 1) { c, _ in x += c; return true }
+            var x: [Float] = []; _ = await AudioStream.read(u, rate: 44_100, channels: 1) { c, first in while x.count < first { x.append(0) }; x += c.dropFirst(max(0, x.count - first)); return true }      // each piece at its own time
+            let from = Double(x.firstIndex { abs($0) > 0.25 } ?? -1) / 44_100, to = Double(x.lastIndex { abs($0) > 0.25 } ?? -1) / 44_100; print("AUDIT| SPEED sound \(SpeedRows.words(r)): \(String(format: "%.3f long, loud from %.3f to %.3f, should be %.3f to %.3f", Double(x.count) / 44_100, from, to, 2 / r, 4 / r))")
+            XCTAssertEqual(from, 2 / r, accuracy: 0.08, "\(r): out of step"); XCTAssertEqual(to, 4 / r, accuracy: 0.08, "\(r): the end is missing")
             XCTAssertEqual(Double(x.count) / 44_100, 4 / r, accuracy: 0.12, "\(r): length")
             // Crossings of a 220 Hz hum in the loud half.
             let part = x[(x.count * 6 / 10)..<(x.count * 9 / 10)]; var up = 0, last: Float = 0; for v in part { if last < 0, v >= 0 { up += 1 }; last = v }

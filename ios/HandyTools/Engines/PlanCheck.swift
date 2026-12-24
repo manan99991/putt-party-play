@@ -239,6 +239,7 @@ enum PlanCheck {
         ("audioclean", [#"\b(?:voices?|speech|words|sound) (?:\w+ )?(?:clearer|clear|easier to hear)\b.{0,20}\b(?:recording|audio|memo)\b"#, #"\b(?:clearer|clear up)\b.{0,24}\b(?:recording|audio|memo)\b"#, #"\b(?:louder|turn .{0,12}up|too quiet|even out the volume)\b.{0,24}(?:recording|voice|audio|memo)?"#, #"\b(?:noise|hiss|hum|background noise)\b.{0,24}\b(?:recording|voice|audio|memo)\b"#, #"\b(?:wind|background|fan|traffic|street|engine|crowd|static) noises?\b|\b(?:hiss|hum|static)\b"#, #"\bclean(?: up)? (?:a |my |the |this )?(?:recording|audio|voice memo)\b"#]),
         ("audioconvert", [#"\b(?:recording|audio|voice memo|song|m4a|wav|ogg)\b.{0,16}\b(?:to|into|as) (?:an? )?(?:m4a|wav|ogg|mp3)\b"#]),
         ("animate", [#"\b(?:photos?|pictures?|pics)\b.{0,24}\b(?:into|as|to) (?:a |an )?(?:slideshow |short )?(?:video|movie|film)\b"#, #"\b(?:make|create|build|into|as) (?:me )?(?:a )?slide ?show\b"#, #"\bslideshow (?:video|with (?:music|a song))\b"#, #"\bvideo (?:from|of|out of) (?:my |the |these )?(?:\w+ )?(?:photos|pictures)\b"#]),
+        ("collage", [#"\b(?:photos|pictures|images|pics) (?:all )?(?:on|onto|in) (?:one|a single|1|the same) (?:page|sheet)\b"#]),
         ("trailer", [#"\bmovie trailer\b"#, #"\btrailer (?:from|of|for) my\b"#]),
         ("beatreel", [#"\bto the beat\b"#, #"\bbeat (?:reel|sync)\b"#]),
         ("billsplit", [#"\bsplit (?:a |the |our |this )?(?:bill|check|cheque|receipt|dinner|cost)\b"#, #"\bwho owes (?:what|me|who)\b"#, #"\bdivide (?:a |the )?(?:bill|check|cost)\b"#]),
