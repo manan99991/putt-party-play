@@ -24,6 +24,11 @@ commit has its own set, and its run is in the report that goes with it.
 | Post to social apps | video finished | "Ready" was small, the caption and the Post button were under the edge of the screen | Fixed: large tick, video, caption and button on one screen |
 | Copy a table | several photos | nothing said that the next photo was being read, and two quick presses could pass one by | Fixed: "Reading…", one press moves one, and the one before can be opened again |
 | The line under several picked files | largest text | "Next one" broke into single letters | Fixed: it has a row of its own |
+| Edit a video, speed | normal | six uneven chips and "plays without sound" | Changed: rows Faster and Slower, an own number, and the new length before anything is made |
+| Edit a video, speed | a clip of a few seconds | the new length said 0:00 | Fixed: tenths under a second |
+| Fix or rewrite text | 30,000 letters | the styles, the button and Copy were far below the text | Fixed: long text has a box of its own; Copy is one swipe away |
+| Build your own, nothing fits | normal | a bare "Tenzy can't do that" | Changed: what can be done with a photo, video, PDF, recording or text |
+| Shrink, results | motion, HDR, portrait or slow-motion files | nothing said what a smaller copy would lose | Fixed: left alone, with the reason |
 | Your own tool, a step's choices | any other language | sizes, speeds, languages and "days" stayed English | Fixed |
 | About my phone | any other language | the whole page stayed English | Fixed |
 | Quick buttons, Flashlight, Build your own tiles, notes under tools | any other language | words stayed English | Fixed |
