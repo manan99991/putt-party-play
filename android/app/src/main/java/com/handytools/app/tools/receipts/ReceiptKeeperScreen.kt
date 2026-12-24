@@ -130,7 +130,9 @@ fun ReceiptKeeperScreen() {
 
     PowerToolPage("receipts", compactHeader = draft != null || open != null) {
         val dr = draft; val op = open
-        androidx.activity.compose.BackHandler(dr != null || op != null) { if (dr != null) { File(dr.image).delete(); draft = null } else open = null }
+        androidx.activity.compose.BackHandler(dr == null && op != null) { open = null }
+        // Read but not saved: Back asks first, for the photo may be the only one there is.
+        com.handytools.app.tools.AskBeforeLeaving(dr != null) { dr?.let { File(it.image).delete() }; draft = null }
         when {
             dr != null -> DraftCard(dr, onCancel = { File(dr.image).delete(); draft = null }) { r ->
                 receipts.add(0, r); persist(); draft = null; HandyHaptics.success(ctx)
@@ -322,6 +324,7 @@ private fun Detail(r: Receipt, onClose: () -> Unit, onDay: (LocalDate) -> Unit, 
     var pack by remember { mutableStateOf<File?>(null) }
     var packPreview by remember { mutableStateOf<Bitmap?>(null) }
     var making by remember { mutableStateOf(false) }
+    com.handytools.app.tools.AskForWork(if (pack != null || problem == null && note.isBlank()) null else listOf(problem, note), onClose)
     fun useProblem(u: Uri?) { if (u != null) scope.launch { problem = withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, u, 1600) }; pack = null } }
     // One only: the warranty letter shows one photo of the fault.
     val pickProblem = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { useProblem(it) }
@@ -366,7 +369,7 @@ private fun Detail(r: Receipt, onClose: () -> Unit, onDay: (LocalDate) -> Unit, 
                         making = false
                     }
                 }
-                pack?.let { f -> ResultCard(f, "application/pdf", packPreview, t("Receipt, warranty details and the problem — ready to send to the shop or maker.")) { pack = null } }
+                pack?.let { f -> ResultCard(f, "application/pdf", packPreview, t("Receipt, warranty details and the problem — ready to send to the shop or maker.")) { pack = null; problem = null; note = "" } }
             }
         }
         HSecondaryButton("Delete", Modifier.fillMaxWidth().testTag("warranty-delete")) { onDelete() }

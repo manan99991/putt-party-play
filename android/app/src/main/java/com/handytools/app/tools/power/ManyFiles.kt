@@ -261,6 +261,7 @@ fun ReceiptsCard(uris: List<Uri>, look: PileLook) {
     val list = look.slips.withIndex().filter { it.value.from in uris }.sortedBy { uris.indexOf(it.value.from) }
     val shown = list.filter { !it.value.out }; val ready = shown.filter { !it.value.needsLook }; val toAdd = ready.filter { it.value.receipt !in added }
     val held = shown.size - ready.size
+    com.handytools.app.tools.AskForWork(if (!look.done || shown.isEmpty()) null else shown.map { it.value.receipt })
     fun count(n: Int, one: String, many: String) = if (n == 1) I18n.t(one) else I18n.fmt(many, n)
     HCard(Modifier.fillMaxWidth().testTag("receipts-card")) {
         Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
@@ -390,17 +391,22 @@ internal fun ManyFiles(all: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Un
     val ctx = LocalContext.current
     val openTool = com.handytools.app.LocalOpenTool.current
     val out = remember(all) { mutableStateListOf<Uri>() }
-    val uris = all.filter { it !in out }
+    var bad by remember(all) { mutableStateOf<Set<Uri>>(emptySet()) }
+    val uris = all.filter { it !in out && it !in bad }
     // From what's in each file, away from the screen (one of them can still be in the cloud).
     var known by remember(all) { mutableStateOf<Map<Uri, Kind?>?>(null) }
-    LaunchedEffect(all) { known = withContext(Dispatchers.IO) { all.associateWith { kindOf(FileArrivals.mimeOf(ctx, it), false) } } }
+    LaunchedEffect(all) {
+        // A damaged or empty one is left out of every job, and said.
+        val (k, b) = withContext(Dispatchers.IO) { all.associateWith { kindOf(FileArrivals.mimeOf(ctx, it), false) } to all.filter { u -> fault(ctx, u).let { it != null && it != com.handytools.app.tools.DamagedFile.LOCKED } }.toSet() }
+        bad = b; known = k
+    }
     val kinds = known
     if (kinds == null) {
         Column(Modifier.fillMaxWidth().padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
             ToolHeader(countLabel(all.size, null), I18n.t("Looking at your files…")); LinearProgressIndicator(Modifier.fillMaxWidth()) }
         return
     }
-    val look = rememberPileLook(all, kinds)
+    val look = rememberPileLook(remember(all, bad) { all.filter { it !in bad } }, kinds)
     var running by remember { mutableStateOf<Pair<Chain, List<Uri>>?>(null) }
     var askedReceipts by remember { mutableStateOf(false) }
     running?.let { (c, list) ->
@@ -425,7 +431,11 @@ internal fun ManyFiles(all: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Un
     Column(Modifier.fillMaxWidth().testTag("many-files").verticalScroll(scroll).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         ToolHeader(if (look.done && lead == PileKind.RECEIPT && papers.size == uris.size && uris.all { look.kinds[it] == PileKind.RECEIPT }) I18n.fmt("%d receipts", uris.size)
             else groups.singleOrNull()?.let { countLabel(uris.size, it.first) } ?: countLabel(uris.size, null), I18n.t("Pick a job. It's done on all of them."))
-        ThumbRow(all, out)
+        ThumbRow(all.filter { it !in bad }, out)
+        if (bad.isNotEmpty()) HCard(Modifier.fillMaxWidth().testTag("files-bad")) { Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+            Text(if (bad.size == 1) I18n.t("1 file is damaged or empty, so it's left out.") else I18n.fmt("%d files are damaged or empty, so they're left out.", bad.size), style = MaterialTheme.typography.titleSmall)
+            bad.forEach { Text(MediaEngine.displayName(ctx, it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) } } }
+        if (uris.isEmpty()) return@Column
         // The job for what they are.
         val receipts = lead == PileKind.RECEIPT || askedReceipts
         val led = HashSet<String>()

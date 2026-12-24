@@ -61,7 +61,9 @@ internal fun PlanPage(plan: Describe.Said.Plan, said: String, files: String?, hi
                     if (n > 0) HorizontalDivider(color = Handy.palette.border)
                     Text("${n + 1}. ${l.text}", Modifier.fillMaxWidth().testTag("plan-line-$n"), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
                     val i = l.step
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8), verticalArrangement = Arrangement.Center) {
+                        // Said here, not after "Build it".
+                        if (i != null && c.steps[i].block.isProStep) Box(Modifier.heightIn(min = HandyTokens.PrimaryButtonHeight), contentAlignment = androidx.compose.ui.Alignment.Center) { ProMark() }
                         if (i != null) TextButton({ open = if (open == i) -1 else i }, Modifier.testTag("plan-change-$n").semantics { contentDescription = I18n.t("Change") + ": " + l.text }) { Text(I18n.t("Change")) }
                         TextButton({ open = -1; c = Describe.without(c, l) }, Modifier.testTag("plan-remove-$n").semantics { contentDescription = I18n.t("Remove") + ": " + l.text }) { Text(I18n.t("Remove")) }
                     }

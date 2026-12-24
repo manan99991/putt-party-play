@@ -187,11 +187,15 @@ internal fun QuickSortScreen(onClose: () -> Unit) {
         confirmButton = { androidx.compose.material3.TextButton({ val keep = wiping.map { it.last() }.toSet(); sort.pile.filter { QuickSortFetch.uri(it) in keep }.forEach { sort = sort.restore(it) }; wiping = emptyList(); trash() }) { Text(I18n.t("Keep one of each"), color = HandyColors.Accent) } },
         dismissButton = { androidx.compose.material3.TextButton({ wiping = emptyList(); trash() }) { Text(I18n.t("Delete every copy"), color = HandyColors.Danger) } })
 
+    // Close and Back alike: a pile swiped together isn't dropped without a word.
+    com.handytools.app.tools.AskBeforeLeaving(sort.pile.isNotEmpty() && freed == null, onClose)
+    val back = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    val leave = { if (back != null) back.onBackPressed() else onClose() }
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).systemBarsPadding().padding(16.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(I18n.t("Quick Sort"), fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             Box(Modifier.size(40.dp).clip(CircleShape).background(Handy.palette.accentSoft)
-                .clickable(onClickLabel = I18n.t("Close")) { onClose() }
+                .clickable(onClickLabel = I18n.t("Close")) { leave() }
                 .testTag("quicksort-close"), contentAlignment = Alignment.Center) {
                 Icon(Icons.Outlined.Close, I18n.t("Close"), tint = HandyColors.Accent, modifier = Modifier.size(22.dp))
             }
@@ -209,7 +213,7 @@ internal fun QuickSortScreen(onClose: () -> Unit) {
                 onReview = { reviewing = true })
         }
         Spacer(Modifier.size(8.dp))
-        HSecondaryButton(I18n.t("Close"), Modifier.testTag("quicksort-close-btn")) { onClose() }
+        HSecondaryButton(I18n.t("Close"), Modifier.testTag("quicksort-close-btn")) { leave() }
     }
 }
 

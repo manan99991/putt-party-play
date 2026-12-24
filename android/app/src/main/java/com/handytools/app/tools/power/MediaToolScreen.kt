@@ -521,6 +521,7 @@ fun MediaToolScreen() {
     // The question comes first, as on the iPhone; the row of jobs only once there is an answer (or a video, which has jobs of its own).
     val choosing = photo != null && !asked
     PowerToolPage("media", tabs = if (asked && photo != null || video != null) TABS else emptyList(), selected = tab, compactHeader = photo != null || video != null, onTab = { if (it != tab && !working) { clearResult(); stripped = false }; tab = it }, accent = tabTints.getOrNull(tab)) {
+        com.handytools.app.tools.AskForWork(if (boxes.isEmpty() || ready.isNotEmpty()) null else boxes.toList())
         val shown = result ?: photo?.bitmap
         val vid = video
         if (shown != null) {
@@ -744,7 +745,7 @@ fun MediaToolScreen() {
 @Composable
 private fun Going(words: String, part: Float?, onStop: () -> Unit) {
     val began = remember { System.currentTimeMillis() }
-    com.handytools.app.ui.WorkProgress(words, ((part ?: 0f) * 100).toInt(), if ((part ?: 0f) > 0f) 100 else 0, began)
+    com.handytools.app.ui.WorkProgress(words, ((part ?: 0f) * 10_000).toInt(), if ((part ?: 0f) > 0f) 10_000 else 0, began)
     com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Stop"), Modifier.fillMaxWidth().testTag("media-stop")) { onStop() }
 }
 

@@ -411,6 +411,7 @@ fun VoiceToolScreen() {
     val liveText = (finalText + " " + partial).trim()
 
     PowerToolPage(route = "voice") {
+        com.handytools.app.tools.AskForWork(if (recording) "recording" else if (savedId == null) current else null)
         // Preview: waveform + timer + live transcript / player
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp)) {

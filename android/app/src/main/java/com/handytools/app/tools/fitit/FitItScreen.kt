@@ -164,7 +164,7 @@ fun FitItScreen() {
         note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.padding(top = 6.dp)) }
         Spacer(Modifier.height(12.dp))
         if (working) {
-            WorkProgress(if (k == FitKind.VIDEO) "Fitting your video…" else "Fitting…", (progress * 100).toInt(), if (progress > 0f) 100 else 0, started)
+            WorkProgress(if (k == FitKind.VIDEO) "Fitting your video…" else "Fitting…", (progress * 10_000).toInt(), if (progress > 0f) 10_000 else 0, started)
             HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("fitit-stop")) { job?.cancel(); job = null; working = false }
         }
         val out = outFile

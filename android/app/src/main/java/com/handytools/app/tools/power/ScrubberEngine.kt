@@ -366,11 +366,11 @@ internal object ScrubberEngine {
     suspend fun scrubVideo(ctx: Context, src: Uri, out: File, faces: Boolean, text: Boolean, progress: (Float) -> Unit = {}): Scrubbed {
         val info = withContext(Dispatchers.IO) { videoInfo(ctx, src) } ?: return Scrubbed("it couldn't be opened", false)
         val seen = if (!faces && !text) Seen(emptyList()) else
-            withContext(Dispatchers.IO) { look(ctx, src, info, faces, text) { progress(it * 0.6f) } } ?: return Scrubbed("it couldn't be looked through", false)
+            withContext(Dispatchers.IO) { look(ctx, src, info, faces, text) { progress(it * 0.75f) } } ?: return Scrubbed("it couldn't be looked through", false)
         val effects = ArrayList<Effect>()
         if (seen.found) effects.add(OverlayEffect(ImmutableList.of<TextureOverlay>(Cover(seen, info.width, info.height))))
         val edited = EditedMediaItem.Builder(MediaItem.fromUri(src)).setEffects(Effects(emptyList(), effects)).build()
-        val why = VideoJob.run({ progress(0.6f + it * 0.4f) }) { l -> Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(VideoJob.PATIENCE_MS).addListener(l).build().also { it.start(edited, out.absolutePath) } }
+        val why = VideoJob.run({ progress(0.75f + it * 0.25f) }) { l -> Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(VideoJob.PATIENCE_MS).addListener(l).build().also { it.start(edited, out.absolutePath) } }
         if (why != null) out.delete()
         return Scrubbed(why, seen.found)
     }

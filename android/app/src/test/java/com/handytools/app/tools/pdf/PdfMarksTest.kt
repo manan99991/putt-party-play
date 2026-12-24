@@ -128,5 +128,6 @@ class PdfMarksTest {
         assertEquals(45L, WorkClock.secondsLeft(1, 10, 5000))
         assertNull(WorkClock.secondsLeft(10, 10, 5000))
         assertEquals("1:05", WorkClock.clock(65))
+        assertNull("too early to say", WorkClock.soonLeft(50, 10_000, 9_000)); assertEquals(990L, WorkClock.soonLeft(100, 10_000, 10_000)); assertEquals(45L, WorkClock.soonLeft(1, 10, 5000))
     }
 }

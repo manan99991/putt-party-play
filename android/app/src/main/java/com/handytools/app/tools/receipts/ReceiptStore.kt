@@ -39,6 +39,7 @@ object ReceiptStore {
     }
 
     fun save(ctx: Context, list: List<Receipt>) {
+        com.handytools.app.tools.Handed.over()
         val arr = JSONArray()
         list.forEach { r ->
             arr.put(JSONObject().apply {

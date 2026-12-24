@@ -127,7 +127,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             strip = BestPart.strip(ctx, uri)
         }
         // The limit starts below the size it has now: 25 MB for a 15 MB clip made it bigger.
-        MediaEngine.sizeOf(ctx, uri).let { now -> if (now > 0 && limit >= now) SIZE_PRESETS.indices.firstOrNull { SIZE_PRESETS[it].first * 1_048_576L < now * 0.9 }.let { i -> if (i != null) { sizeIdx = i; own = "" } else own = String.format(java.util.Locale.US, "%.1f", now * 0.6 / 1_048_576) } }
+        MediaEngine.sizeOf(ctx, uri).let { now -> if (now > 0 && limit >= now) SIZE_PRESETS.indices.firstOrNull { SIZE_PRESETS[it].first * 1_048_576L < now * 0.9 }.let { i -> if (i != null) { sizeIdx = i; own = "" } else own = (now * 0.6 / 1_048_576).let { mb -> String.format(java.util.Locale.US, if (mb < 1) "%.2f" else "%.1f", maxOf(0.01, mb)) } } }
     }
 
     LaunchedEffect(initialUri) { if (initialUri != null && !page.busy && source != initialUri) load(initialUri) }
@@ -305,7 +305,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
         Spacer(Modifier.size(16.dp))
         if (working) {
             Column(Modifier.testTag("video-progress").comeIntoView(began, 120)) {
-                com.handytools.app.ui.WorkProgress("Working…", (part * 100).toInt(), if (part > 0f) 100 else 0, began)
+                com.handytools.app.ui.WorkProgress("Working…", (part * 10_000).toInt(), if (part > 0f) 10_000 else 0, began)
                 Text(I18n.t("you can leave, it keeps going").replaceFirstChar { it.uppercase() }, color = Handy.palette.textSecondary, fontSize = 12.sp)
                 com.handytools.app.ui.HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("video-stop")) { job?.cancel(); job = null; working = false }
             }

@@ -76,6 +76,7 @@ object Share {
     }
 
     fun text(ctx: Context, text: String) {
+        Handed.over()
         open(ctx) { Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text) }
     }
 
@@ -109,7 +110,7 @@ object Share {
             else -> return false
         }
         return try {
-            ctx.startActivity(i)
+            ctx.startActivity(i); Handed.over()
             // No "did it arrive?" prompt after WhatsApp: the share just delivers (standing rule, 5 Dec).
             true
         } catch (_: Exception) { false }
