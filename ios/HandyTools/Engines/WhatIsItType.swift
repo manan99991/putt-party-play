@@ -28,7 +28,7 @@ enum RealType: String, CaseIterable, Codable, Sendable {
         }
     }
 
-    static func of(size: Int, ext: String, read: Read) -> Found {
+    static func of(size: Int, ext: String, read: @escaping Read) -> Found {
         if size == 0 { var f = named(ext); f.state = .empty; return f }
         let b = read(0, 4096)
         func word(_ i: Int, _ n: Int) -> String { b.count >= i + n ? String(decoding: b[i..<(i + n)], as: UTF8.self) : "" }
@@ -123,7 +123,7 @@ enum RealType: String, CaseIterable, Codable, Sendable {
     // MARK: inside the boxes
 
     /// MP4 and its family: the same box holds films, songs, HEIC pictures. The tracks inside say which.
-    private static func film(brand: String, _ size: Int, _ ext: String, _ read: Read) -> Found {
+    private static func film(brand: String, _ size: Int, _ ext: String, _ read: @escaping Read) -> Found {
         if ["heic", "heix", "hevc", "heim", "heis", "mif1", "msf1"].contains(brand) { return Found(type: .photo, ext: "heic") }
         if brand.hasPrefix("avi") { return Found(type: .photo, ext: "avif") }
         if brand == "crx " { return Found(type: .photo, ext: "cr3") }
@@ -165,7 +165,7 @@ enum RealType: String, CaseIterable, Codable, Sendable {
     }
 
     /// The Office files of before 2007. A locked new one is kept in the same old box.
-    private static func oldOffice(_ ext: String, _ size: Int, _ read: Read) -> Found {
+    private static func oldOffice(_ ext: String, _ size: Int, _ read: @escaping Read) -> Found {
         // The names of its parts are written two bytes a letter; they sit in one of its blocks, wherever that is.
         func wide(_ s: String) -> [UInt8] { s.utf8.flatMap { [$0, 0] } }
         let all = read(0, min(size, 4_000_000)) + (size > 4_000_000 ? read(size - 1_000_000, 1_000_000) : [])

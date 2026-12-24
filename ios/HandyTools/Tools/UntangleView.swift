@@ -67,6 +67,7 @@ struct UntangleView: View {
         .onChange(of: startIn) { _, _ in if plan != nil { build() } }
         .onReceive(timer) { tick = $0 }
         .onDisappear { speech.stop() }
+        .handoff("untangle") { p in if case .text(let t) = p { input = t; build() } }
         .onAppear {
             // Late at night the plan is for tomorrow (10 Dec, 11:21 PM on Manan's iPhone: "Done by 3:03 AM").
             if plan == nil, Self.isLate() { startIn = Self.tomorrow }

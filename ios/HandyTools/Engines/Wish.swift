@@ -1,0 +1,186 @@
+import Foundation
+
+/// What a person wants when they type or say something, with the thing in hand as part of the meaning ("make this a doc", "how much each for 4").
+/// One decision for every box where words go in (docs/UNDERSTAND.md, "What they want"). The trained sentence reader plugs in as `Wish.reader`;
+/// until it's there, or when it isn't sure, the rules below answer behind the same door.
+struct Wish: Sendable {
+    enum Want: String, Sendable { case `do`, open, build, find, ask, unclear }
+    var want: Want = .unclear
+    /// The jobs that were meant, best first ("tool-…", "chain-…", "word"). Empty: none was.
+    var jobs: [String] = []
+    /// Sure: do it now. Not sure: ask which one.
+    var sure = false
+    /// What was asked that Tenzy can't do, in the person's own words.
+    var cannot: [String] = []
+    /// The answer itself, when it was a small question ("what is 18% of 64").
+    var answer: String?
+    /// Several steps at once ("make it a PDF and lock it").
+    var plan: Chain?
+}
+
+/// The form agreed with the trained reader. It sees the sentence and what the thing is, never what the thing says.
+protocol SentenceReader: Sendable { func read(_ words: String, held: Wish.Held) -> Wish.Heard? }
+
+extension Wish {
+    /// What the reader is told about the thing in hand.
+    struct Held: Sendable, Equatable { var kind = "none", count = "1"; var shows: [String] = [] }
+    /// What the reader answers: what is wanted, how sure of each job (0...1), what must not happen, and the values as places in the sentence.
+    struct Heard: Sendable {
+        var want: Want; var wantChance = 0.0
+        var start: String?
+        var jobs: [(id: String, chance: Double, order: Int)] = []
+        var mustNot: [String] = []
+        /// "none" from the reader: Tenzy has nothing for it.
+        var nothing = false
+        var values: [(kind: String, range: Range<Int>)] = []
+    }
+    /// The trained reader, once it's in the app.
+    nonisolated(unsafe) static var reader: (any SentenceReader)?
+
+    static func held(_ a: WhatIsIt.Answer?, count: Int = 1) -> Held {
+        guard let a else { return Held() }
+        let kind: String
+        switch a.type {
+        case .photo, .gif: kind = a.marks.contains(.screenshot) ? "screenshot" : "photo"
+        case .video: kind = "video"; case .audio: kind = "audio"; case .pdf: kind = "pdf"; case .sheet: kind = "sheet"; case .word: kind = "word"; case .zip: kind = "zip"
+        case .link: kind = "link"; case .contact: kind = "contact"; case .text, .web, .email, .event: kind = "text"; case .slides, .book, .other: kind = "other"
+        }
+        return Held(kind: kind, count: count == 1 ? "1" : count <= 5 ? "2-5" : "more", shows: a.forReader)
+    }
+
+    // MARK: with a thing in hand
+
+    /// `offered`: every job this thing can go to, the ones that fit it best first.
+    static func read(_ raw: String, file a: WhatIsIt.Answer, kind: ChainKind, offered: [String], count: Int = 1) -> Wish {
+        let words = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !words.isEmpty else { return Wish() }
+        if let h = reader?.read(words, held: held(a, count: count)), h.wantChance >= 0.8 {
+            if h.nothing { return Wish(want: .unclear, jobs: Array(offered.prefix(3)), cannot: [words]) }
+            let here = h.jobs.filter { offered.contains($0.id) && !h.mustNot.contains($0.id) }.sorted { $0.chance > $1.chance }
+            if h.want != .do || !here.isEmpty { return Wish(want: h.want, jobs: here.prefix(3).map(\.id), sure: (here.first?.chance ?? 0) >= 0.8) }
+        }
+        let said = PlannerWords.tidy(PlanReader.english(words)).lowercased()
+        // Only looking: "open it", "view".
+        if Rx.of(#"^\W*(?:please |just |can you |let me )*(?:open|view|show|see|look at|play|watch|preview)(?: me)?(?: it| this| that| the \w+| file)*\W*(?:please)?\W*$"#).hit(said) { return Wish(want: .open, sure: true) }
+        if standing(said) { return Wish(want: .build) }
+        if let q = QuickAnswer.answer(words) { return Wish(want: .ask, sure: true, answer: q.line) }
+
+        let ranked = rank(words, offered)
+        // A size, two jobs at once: what the planner builds from it runs on this very thing.
+        let answer = ChainPlanner.answer(withNoun(said, kind))
+        if let c = answer.chain, answer.sure, answer.cannot.isEmpty, c.problem(starting: kind) == nil, c.unavailable == nil, c.steps.count > 1 || c.steps.first?.settings.isEmpty == false && (ranked.first?.score ?? 0) < sure {
+            return Wish(want: .do, jobs: ranked.prefix(2).map(\.id), sure: true, plan: c)
+        }
+        guard let best = ranked.first, best.score >= near else {
+            // Nothing here does it. Said plainly when it was an order; when it was only a word or two, the page asks again.
+            let order = PlanReader.outside(said) || !PlanComplete.beyond(" " + said + " ").isEmpty || PlannerWords.words(said).count > 1
+            return Wish(want: .unclear, jobs: Array(offered.prefix(3)), cannot: order ? [words] : [])
+        }
+        let second = ranked.count > 1 ? ranked[1].score : 0
+        return Wish(want: .do, jobs: ranked.prefix(3).filter { $0.score >= best.score * 0.55 }.map(\.id), sure: best.score >= sure && best.score - second >= 0.12)
+    }
+
+    /// "Every time…", "a tool that…": something to keep, not something to do once.
+    static func standing(_ s: String) -> Bool {
+        Rx.of(#"^\W*(?:every ?time|whenever|each time|always|from now on)\b|\b(?:make|build|create|want|need) (?:me )?(?:a |an |my own )(?:\w+ )?(?:tool|helper|shortcut|automation)\b|\bbuild me\b"#).hit(s)
+    }
+
+    // MARK: with nothing in hand
+
+    /// Home's box. `tools`: what the search finds for the words, best first, already sorted by meaning.
+    static func read(_ raw: String, tools: [String]) -> Wish {
+        let words = raw.trimmingCharacters(in: .whitespacesAndNewlines); guard !words.isEmpty else { return Wish() }
+        if let h = reader?.read(words, held: Held()), h.wantChance >= 0.8 { return Wish(want: h.want, jobs: h.jobs.sorted { $0.chance > $1.chance }.prefix(3).map(\.id), sure: true, cannot: h.nothing ? [words] : []) }
+        let s = PlannerWords.tidy(PlanReader.english(words)).lowercased()
+        if ReminderWords.isReminder(words) || standing(s) { return Wish(want: .build, sure: true) }
+        if let q = QuickAnswer.answer(words) { return Wish(want: .ask, sure: true, answer: q.line) }
+        // Something of theirs: "where are my …", "find the … of my …", "the … I signed last week", "how much did I spend".
+        if Rx.of(#"\b(?:where(?:'s| is| are)|find|show me|look for|which)\b.*\b(?:my|i)\b|\b(?:how much|how many|what|when) did i\b|\bi (?:signed|scanned|saved|made|sent|took|recorded)\b"#).hit(s) { return Wish(want: .find) }
+        if Rx.of(#"^\W*(?:open|launch|start|go to|take me to)\b"#).hit(s), !tools.isEmpty { return Wish(want: .open, jobs: tools, sure: true) }
+        if Rx.of(#"^\W*(?:should|why|who|when|is it|are there|do i|does|what is|what are|how (?:do|does|many|much|long))\b"#).hit(s) { return Wish(want: .ask, jobs: tools) }
+        // One or two words name a tool; a whole sentence asks for steps.
+        if !tools.isEmpty, s.split(separator: " ").count <= 3 { return Wish(want: .open, jobs: tools, sure: true) }
+        return Wish(want: tools.isEmpty ? .unclear : .build, jobs: tools)
+    }
+
+    // MARK: which job
+
+    static let sure = 0.62, near = 0.34
+
+    /// "make this a doc" about a photo is "make this photo a doc" to the planner.
+    static func withNoun(_ s: String, _ kind: ChainKind) -> String {
+        let noun: String
+        switch kind { case .image, .photoFile: noun = "photo"; case .video: noun = "video"; case .audio: noun = "recording"; case .pdf: noun = "pdf"; case .text: noun = "text"; case .file: noun = "file" }
+        if Rx.of("\\b" + noun).hit(s) { return s }
+        if let r = s.range(of: #"\b(?:it|this|that|this file|the file)\b"#, options: .regularExpression) { return s.replacingCharacters(in: r, with: "this " + noun) }
+        return s + " " + noun
+    }
+
+    /// What people say for jobs on a thing they're holding, beside each tool's own sentences (NearTools.said). A few examples each: the scorer compares, it doesn't look up. None is a sentence of the test set (.github/what-lab/set/wishes.tsv).
+    static let said: [String: [String]] = [
+        "word": ["convert to word", "turn it into a word document", "docx", "a doc I can edit", "a word file I can type in", "microsoft word"],
+        "tool-scan": ["save as pdf", "a pdf of it", "pdf please"],
+        "tool-billsplit": ["divide it by 3 people", "split it evenly", "share the cost between us", "everyone's part"],
+        "tool-warranty": ["when can I return it", "keep it for the guarantee"],
+        "chain-receipt-run": ["log this expense", "add it to my spending"],
+        "chain-return-by": ["last day to return", "warn me before the return window closes"],
+        "chain-poster-to-event": ["save the date", "make it an event"],
+        "chain-own-text-event": ["save the date", "make it an event"],
+        "tool-datagrab": ["rows and columns I can edit", "csv of it"],
+        "chain-photo-words": ["copy the words", "get the text", "write out the text", "text out of the picture"],
+        "chain-photo-listen": ["read it aloud", "say it out loud", "speak it", "read aloud"], "chain-pdf-listen": ["read it aloud", "listen to it", "speak it", "read aloud"],
+        "chain-pdf-summary": ["summary", "the main points", "too long to read", "short version"], "chain-short-summary": ["summary", "the main points", "short version"],
+        "chain-pdf-email": ["shrink and email it", "mail it smaller"],
+        "tool-menu": ["dishes safe for my allergy"],
+        "tool-cards": ["save the number", "keep this contact", "new contact"],
+        "tool-pdfform": ["fill it out", "type my answers on it", "complete the form"], "tool-pdfsign": ["sign here", "my signature on it"],
+        "tool-terms": ["any catch", "what does the small print mean"], "tool-pdfpages": ["keep the first page", "take out page 3", "drop the last page", "keep just the first page"],
+        "tool-pdfprotect": ["lock it", "lock it with a code"], "tool-pdfsearchable": ["find words inside the scan"], "tool-pdfredact": ["cover private parts"],
+        "tool-parksign": ["how long can I stay", "am I allowed to stop here"], "tool-medreminder": ["tell me when the next pill is due", "dose times"],
+        "tool-shield": ["is it fake", "looks fake", "is it safe to answer"], "tool-vault": ["keep it private", "keep it where nobody sees it"],
+        "tool-scrub": ["hide my address", "cover the face", "location off"], "tool-sticker": [],
+        "tool-studio": ["cut the background away", "brighter", "nicer"], "tool-identify": ["tell me the name of it"],
+        "tool-fitit": ["make it smaller", "less megabytes", "small enough to send"],
+        "tool-formatfix": ["change the format", "save as jpg", "another format", "jpeg please"],
+        "chain-reel-captions": ["add subtitles", "words on the screen as they talk", "subtitles"], "tool-meetingnotes": ["who said what", "type up what they say"],
+        "tool-audioconvert": ["the audio only", "only the audio", "wav please"], "tool-video": ["trim it", "slow it down", "shorten the clip", "loop it"],
+        "tool-post": ["make it fit instagram", "for my reel", "ready for instagram"], "tool-ringtone": ["use it when people call"], "tool-audioclean": ["make the voice clearer", "you can't hear them well", "hiss in the background"],
+        "voices": ["change the voice", "deeper voice", "a deeper voice", "sound like someone else"], "chain-memo-to-notes": ["as text"],
+        "tool-textstudio": ["fix the spelling", "answer them", "friendlier wording"], "tool-translate": ["translate it", "in my language", "what language is it"],
+        "chain-text-to-qr": ["a code people can scan"], "tool-qrwifi": ["scan the code"], "tool-planner": ["make a list of it", "to do list out of it"], "chain-whiteboard-email": ["send the tasks to my mail"],
+        "tool-animate": ["make it move", "make a video of it"], "tool-collage": ["put them together"], "tool-zipmaker": ["zip it"]]
+
+    private struct Line { let id: String; let words: Set<String>; let pairs: Set<String> }
+    private static func pairs(_ w: [String]) -> Set<String> { Set(zip(w, w.dropFirst()).map { $0 + " " + $1 }) }
+    private static let lines: [Line] = {
+        var out: [Line] = []
+        func add(_ id: String, _ s: String) { let w = Wish.words(s); if !w.isEmpty { out.append(Line(id: id, words: Set(w), pairs: pairs(w))) } }
+        for (t, l) in NearTools.said.sorted(by: { $0.key < $1.key }) { for s in l { add("tool-" + t, s) } }
+        for (t, l) in said.sorted(by: { $0.key < $1.key }) { for s in l { add(t, s) } }
+        for c in ChainTemplates.all { add("chain-" + c.id, c.name) }
+        return out
+    }()
+    private static let weight: [String: Double] = {
+        var m: [String: Set<String>] = [:]; for l in lines { for w in l.words { m[w, default: []].insert(l.id) } }
+        let all = Double(Set(lines.map(\.id)).count)
+        return m.mapValues { 0.35 + log(1 + all / Double($0.count)) }
+    }()
+    /// The words that carry it. When every word is a small one ("what is this", "is it real"), they're all kept.
+    static func words(_ s: String) -> [String] {
+        let w = NearTools.words(s)
+        return w.isEmpty ? s.lowercased().split { !$0.isLetter && !$0.isNumber }.map(String.init) : w
+    }
+    /// The offered jobs scored against the words. A job that fits the thing itself starts a little ahead, so "remind me about this" on a poster is the calendar.
+    static func rank(_ raw: String, _ offered: [String]) -> [(id: String, score: Double)] {
+        let q = words(PlannerWords.tidy(PlanReader.english(raw))); guard !q.isEmpty else { return [] }
+        let set = Set(q), two = pairs(q), can = Set(offered); func w(_ x: String) -> Double { let v = weight[x] ?? 1.8; return v * v }
+        let own = set.reduce(0) { $0 + w($1) }.squareRoot(); var best: [String: Double] = [:]
+        for l in lines where can.contains(l.id) {
+            let hit = l.words.intersection(set); if hit.isEmpty { continue }
+            let score = hit.reduce(0) { $0 + w($1) } / (own * l.words.reduce(0) { $0 + w($1) }.squareRoot()) + 0.12 * Double(l.pairs.intersection(two).count)
+            best[l.id] = best[l.id].map { max($0, score) + 0.08 * min($0, score) } ?? score
+        }
+        let place = Dictionary(offered.enumerated().map { ($1, $0) }, uniquingKeysWith: min)
+        return best.map { (id: $0.key, score: $0.value + 0.15 * max(0, 1 - Double(place[$0.key] ?? 9) / 6)) }.sorted { $0.score != $1.score ? $0.score > $1.score : $0.id < $1.id }
+    }
+}

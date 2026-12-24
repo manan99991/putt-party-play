@@ -4,7 +4,7 @@ import UIKit
 
 /// "Make this a doc": a PDF, a scan, a photo of a page or plain words as a Word file whose text can be edited. Paragraphs, headings, bold and page
 /// breaks are kept; pictures and exact layout are not, and the page says so. Made on the phone, opened by Word, Pages and Google Docs.
-enum WordFile {
+enum WordFromAnything {
     struct Line: Equatable, Sendable { var text: String; var x: Double; var y: Double; var h: Double; var right: Double; var bold = false }
     struct Block: Equatable, Sendable { enum Kind: Sendable { case heading, body, newPage }; var kind: Kind; var text: String; var bold = false }
 
