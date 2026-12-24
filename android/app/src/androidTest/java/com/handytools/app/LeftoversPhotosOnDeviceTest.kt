@@ -121,7 +121,7 @@ class LeftoversPhotosOnDeviceTest {
         val all = com.handytools.app.tools.builder.ChainTemplates.all; fun line(id: String) = all.first { it.id == id }.line
         assertEquals("All of them in one picture", line("photo-collage")); assertEquals("One moving picture", line("photos-gif")); assertEquals("All in one PDF, in this order", line("pdf-join")); assertEquals("Both on one page", all.first { it.onePage }.line)
     }
-    @Test fun aDamagedPhotoSharedInIsSaid() { share(damaged(), "image/jpeg"); h.shot("shared-damaged"); assertTrue("it says so", h.says("damaged") || h.says("couldn't be opened") || h.says("isn't really")) }
+    @Test fun aDamagedPhotoSharedInIsSaid() { share(damaged(), "image/jpeg"); h.shot("shared-damaged"); assertTrue("it says so", h.says("This photo is damaged") && h.find("Tools for a photo") == null) }
     @Test fun aPersonIsNotAReceipt() { share(asset("person.jpg"), "image/jpeg"); assertTrue("the photo's name", h.until(20, "person")); h.shot("shared-person"); assertFalse(h.says("Read this receipt") || h.says("Keep this receipt")) }
 
     // ---- the cleaner
