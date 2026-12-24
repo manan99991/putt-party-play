@@ -199,25 +199,11 @@ final class HiddenPartTests: XCTestCase {
         try? FileManager.default.removeItem(at: long); try? FileManager.default.removeItem(at: u)
     }
 
-    /// Other ways to set the encoder, side by side: how like the original, how sharp the first pictures are, how big. The third picture of each is kept to be looked at.
-    func testTheFirstPicturesAfterACut() async throws {
-        defer { Respeed.trial = nil }
-        func q(_ v: Double) -> ([String: Any]) -> [String: Any] { { var s = $0; s[AVVideoAverageBitRateKey] = nil; s[AVVideoQualityKey] = v; return s } }
-        let ways: [(String, (([String: Any]) -> [String: Any])?)] = [("as it is", nil), ("twice the data", { var s = $0; s[AVVideoAverageBitRateKey] = (s[AVVideoAverageBitRateKey] as! Int) * 2; return s }), ("quality 0.7", q(0.7)), ("quality 0.8", q(0.8)), ("quality 0.9", q(0.9)),
-            ("both", { var s = $0; s[AVVideoQualityKey] = 0.85; return s })]
-        for n in ["smp-life", "smp-detail"] {
-            let f = try film(n, "mp4"), was = try await greys(f, from: 1.2, most: 60); var row: [UIImage] = [try await still(f, 1.2 + 2.0 / 30)]
-            for (name, way) in ways {
-                Respeed.trial = way; let out = await VideoEngine.trim(f, start: 1.2, end: 3.2); guard let out else { print("AUDIT| FIRST \(n) \(name): nothing made"); continue }
-                let now = try await greys(out); var db: [Double] = [], sharp: [Double] = []
-                for (a, b) in zip(was, now) { var e = 0.0; for i in stride(from: 0, to: a.count, by: 2) { let d = Double(a[i]) - Double(b[i]); e += d * d }; db.append(10 * log10(255 * 255 / max(0.01, e / Double(a.count / 2)))); sharp.append(edges(b, 1280) / edges(a, 1280)) }
-                print("AUDIT| FIRST \(n) \(name): likeness \(db.prefix(8).map { Int($0) }) then \(Int(db.dropFirst(8).reduce(0, +) / Double(max(1, db.count - 8)))) dB, sharpness \(sharp.prefix(8).map { Int($0 * 100) }) then \(Int(sharp.dropFirst(8).reduce(0, +) / Double(max(1, sharp.count - 8)) * 100))%, \((SizeTarget.fileSize(out) ?? 0) / 1000) KB")
-                row.append(try await still(out, 2.0 / 30))
-            }
-            let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1
-            let sheet = UIGraphicsImageRenderer(size: CGSize(width: 420 * row.count, height: 420), format: fmt).image { _ in for (k, i) in row.enumerated() { let c = i.cgImage!.cropping(to: CGRect(x: 480, y: 120, width: 400, height: 400))!; UIImage(cgImage: c).draw(in: CGRect(x: k * 420, y: 0, width: 400, height: 400)) } }
-            ToolOutputQualityTests.shot(sheet, "first-\(n)")
-        }
+    /// The first pictures after a cut on a filmed face: as sharp as the original's from the very first one. The third is kept to be looked at.
+    func testTheFirstPicturesAfterACutAreSharp() async throws {
+        let f = try film("smp-life", "mp4"), made = await VideoEngine.trim(f, start: 1.2, end: 3.2), out = try XCTUnwrap(made), was = try await greys(f, from: 1.2, most: 60), now = try await greys(out)
+        let sharp = zip(was, now).map { edges($1, 1280) / edges($0, 1280) }; print("AUDIT| FIRST a filmed face: sharpness of the first ones \(sharp.prefix(8).map { Int($0 * 100) })%, the least \(Int((sharp.min() ?? 0) * 100))%"); XCTAssertGreaterThan(sharp.min() ?? 0, 0.9)
+        ToolOutputQualityTests.shot(try await still(f, 1.2 + 2.0 / 30), "first-original"); ToolOutputQualityTests.shot(try await still(out, 2.0 / 30), "first-cut")
     }
     private func still(_ u: URL, _ t: Double) async throws -> UIImage { let g = AVAssetImageGenerator(asset: AVURLAsset(url: u)); g.requestedTimeToleranceBefore = .zero; g.requestedTimeToleranceAfter = CMTime(value: 1, timescale: 60); return UIImage(cgImage: try await g.image(at: CMTime(seconds: t + 0.005, preferredTimescale: 6000)).image) }
 }

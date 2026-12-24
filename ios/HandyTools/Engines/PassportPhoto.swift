@@ -570,7 +570,7 @@ enum PassportPhoto {
         func off(_ p: [Double]) -> Double { max(abs(p[0] - mean[0]), abs(p[1] - mean[1]), abs(p[2] - mean[2])) }
         let spread = (wall.reduce(0.0) { $0 + off($1) * off($1) } / Double(wall.count)).squareRoot()
         guard spread < 0.06 else { return nil }          // not a plain wall
-        let limit = max(0.09, spread * 3), half = box.width * 0.18
+        let limit = max(0.09, spread * 2.2), half = box.width * 0.18
         let x0 = max(0, Int(face.centreX * k - half)), x1 = min(w - 1, Int(face.centreX * k + half)); guard x1 > x0, eye > 0 else { return nil }
         // From as high as a head can reach, down: the first rows that stay something else than wall. (From the eyes up, a bright forehead passed for a beige wall.)
         let run = max(2, Int(tall * 0.05)), start = max(0, Int(chinY - tall * 2.9)); var on = 0; guard start < eye else { return nil }

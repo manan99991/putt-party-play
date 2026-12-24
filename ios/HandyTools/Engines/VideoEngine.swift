@@ -240,11 +240,15 @@ enum VideoEngine {
 
     /// The day it was filmed, and nothing else the camera wrote: a trimmed clip is often shared, and the place may not travel along. (24 Dec)
     static func day(_ asset: AVAsset) async -> [AVMetadataItem] {
-        var out = ((try? await asset.load(.metadata)) ?? []).filter { i in
-            let k = (i.identifier?.rawValue ?? "").lowercased(); return i.commonKey == .commonKeyCreationDate || k.hasSuffix("creationdate") || k.hasSuffix("%a9day")
+        var said: String?
+        for i in (try? await asset.load(.metadata)) ?? [] where said == nil {
+            let k = (i.identifier?.rawValue ?? "").lowercased()
+            if i.commonKey == .commonKeyCreationDate || k.hasSuffix("creationdate") || k.hasSuffix("%a9day") { said = try? await i.load(.stringValue) }
         }
-        if out.isEmpty, let d = try? await asset.load(.creationDate) { out = [d] }
-        return out
+        if said == nil, let d = try? await asset.load(.creationDate) { if let t = try? await d.load(.stringValue) { said = t } else if let t = try? await d.load(.dateValue) { said = ISO8601DateFormatter().string(from: t) } }
+        guard let said, !said.isEmpty else { return [] }
+        // An MP4 has its own place for it: iPhone's own name for the day is left out of one without a word.
+        return [AVMetadataIdentifier.quickTimeMetadataCreationDate, .iTunesMetadataReleaseDate].map { k in let m = AVMutableMetadataItem(); m.identifier = k; m.value = said as NSString; m.dataType = kCMMetadataBaseDataType_UTF8 as String; return m }
     }
 
     /// Every picture made again, in the same kind of video as the original: its own size, its own pictures a second, HDR stays HDR. Nothing of what was cut off comes along.

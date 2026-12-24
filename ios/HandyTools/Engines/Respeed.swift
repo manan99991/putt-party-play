@@ -87,9 +87,6 @@ enum Respeed {
         return await write(asset, v, whole: whole, rate: 1, fps: Double((try? await v.load(.nominalFrameRate)) ?? 30), copy: nil, bits: bits, all: all, progress: progress)
     }
 
-    #if DEBUG
-    nonisolated(unsafe) static var trial: (([String: Any]) -> [String: Any])?       // tests: other ways to set the encoder, side by side
-    #endif
     /// The part of a video that is wanted, every picture of it made again at its own size, its own pictures a second and its own colours, with its own sound.
     static func again(_ asset: AVURLAsset, range: CMTimeRange? = nil, metadata: [AVMetadataItem], progress: ((Double) -> Void)? = nil) async -> URL? {
         guard let v = try? await asset.loadTracks(withMediaType: .video).first, let long = try? await asset.load(.duration), long.seconds > 0 else { return nil }
@@ -255,9 +252,6 @@ enum Respeed {
             let measured = Double((try? await v.load(.estimatedDataRate)) ?? 0), was = (own?.rate ?? measured) / max(1, fps), pictures = thin ? steady : fps * r
             let bits = fixed ?? max(was * 1.5, Double(side.0 * side.1) * (newer ? 0.14 : 0.24)) * max(10, pictures)
             var squeeze: [String: Any] = [AVVideoAverageBitRateKey: Int(min(bits, 160_000_000)), AVVideoExpectedSourceFrameRateKey: Int(max(1, pictures.rounded()))]
-            #if DEBUG
-            if own != nil, let trial { squeeze = trial(squeeze) }
-            #endif
             if hdr != nil { squeeze[AVVideoProfileLevelKey] = kVTProfileLevel_HEVC_Main10_AutoLevel as String } else if !newer { squeeze[AVVideoProfileLevelKey] = AVVideoProfileLevelH264HighAutoLevel }
             var set: [String: Any] = [AVVideoCodecKey: newer ? AVVideoCodecType.hevc : .h264, AVVideoWidthKey: side.0, AVVideoHeightKey: side.1, AVVideoCompressionPropertiesKey: squeeze]
             if let hdr { set[AVVideoColorPropertiesKey] = [AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_2020, AVVideoTransferFunctionKey: hdr, AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_2020] }

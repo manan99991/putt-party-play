@@ -559,7 +559,7 @@ enum DataGrab {
     }
 
     /// A name in its parts: "Dr. Mia Lopez, DDS" is Mia Lopez, a doctor. The letters after a name were filed as the family name (24 Dec).
-    static func person(_ name: String) -> (before: String, given: String, family: String, after: String) {
+    static func person(_ name: String) -> (before: String, given: String, middle: String, family: String, after: String) {
         let letters = #"(?i)^(?:jr|sr|ii|iii|iv|esq|dds|dmd|dvm|ph\.?d|cpa|cfa|pmp|rn|psy\.?d|pharm\.?d|mba|b\.?sc|m\.?sc|ll\.?[bm])\.?$|^(?-i:M\.?D|J\.?D|P\.?E|MA|BA|FRCS|OBE)\.?$"#
         var w = name.replacingOccurrences(of: ",", with: " ").split(separator: " ").map(String.init), after: [String] = [], before: [String] = []
         while w.count > 1, let l = w.last, l.range(of: letters, options: .regularExpression) != nil { after.insert(w.removeLast(), at: 0) }
@@ -568,13 +568,16 @@ enum DataGrab {
         // "Maria de la Cruz", "Jan van den Berg": the small words belong to the family name.
         let small: Set<String> = ["de", "la", "las", "los", "del", "da", "do", "dos", "das", "di", "van", "von", "den", "der", "ter", "bin", "ibn", "al", "el", "le", "du", "st", "st."]
         while !family.isEmpty, w.count > 1, let l = w.last, small.contains(l.lowercased()) { family = w.removeLast() + " " + family }
-        return (before.joined(separator: " "), w.joined(separator: " "), family, after.joined(separator: " "))
+        // "Jane R. Doe": the letter is a middle name, not part of the first one.
+        var middle: [String] = []
+        while w.count > 1, let l = w.last, l.range(of: #"^\p{L}\.?$"#, options: .regularExpression) != nil { middle.insert(w.removeLast(), at: 0) }
+        return (before.joined(separator: " "), w.joined(separator: " "), middle.joined(separator: " "), family, after.joined(separator: " "))
     }
 
     static func vcard(_ c: Card) -> String {
         var v = ["BEGIN:VCARD", "VERSION:3.0"]
         let p = person(c.name)
-        v.append("N:\(VCardText.safe(p.family));\(VCardText.safe(p.given));;\(VCardText.safe(p.before));\(VCardText.safe(p.after))")
+        v.append("N:\(VCardText.safe(p.family));\(VCardText.safe(p.given));\(VCardText.safe(p.middle));\(VCardText.safe(p.before));\(VCardText.safe(p.after))")
         v.append("FN:\(VCardText.safe(c.name))")
         if !c.company.isEmpty { v.append("ORG:\(VCardText.safe(c.company))") }
         if !c.title.isEmpty { v.append("TITLE:\(VCardText.safe(c.title))") }
