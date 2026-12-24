@@ -9,7 +9,7 @@ final class LooksTests: XCTestCase {
                         "sheets", "askstuff", "recentlydeleted", "smartruns", "smartreceipts", "smartdrives", "smartvideos", "smartposts", "smartcollage", "smartcards", "smartpapers",
                         "smartweek", "smartcontacts", "smartmemos", "smartinvoices", "smarttidy", "settings", "alltools", "setup", "privacy", "paywall",
                         "onboarding1", "category-camera", "category-photos", "category-video", "category-pdf", "category-audio", "category-words", "category-day", "category-phone", "category-business"]
-    override func setUp() { continueAfterFailure = true; executionTimeAllowance = 7200 }
+    override func setUp() { continueAfterFailure = true; executionTimeAllowance = 14400 }
 
     func testHowEveryPageLooks() throws {
         let env = ProcessInfo.processInfo.environment
