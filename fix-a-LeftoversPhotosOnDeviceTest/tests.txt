@@ -254,26 +254,13 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
 INSTRUMENTATION_STATUS: current=17
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the button is whole: You can pick up to 20.
-Way
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.LeftoversPhotosOnDeviceTest.sharingAFileSpeaksPlainAndroid(LeftoversPhotosOnDeviceTest.kt:108)
-
-INSTRUMENTATION_STATUS: stream=
-Error in sharingAFileSpeaksPlainAndroid(com.handytools.app.LeftoversPhotosOnDeviceTest):
-java.lang.AssertionError: the button is whole: You can pick up to 20.
-Way
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.LeftoversPhotosOnDeviceTest.sharingAFileSpeaksPlainAndroid(LeftoversPhotosOnDeviceTest.kt:108)
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=sharingAFileSpeaksPlainAndroid
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,232.088
-There were 3 failures:
+Time: 1,193.433
+There were 2 failures:
 1) cleanerCountsPhotosNotStorageAndPicksNothingUnasked(com.handytools.app.LeftoversPhotosOnDeviceTest)
 java.lang.AssertionError: the big video isn't listed
 	at org.junit.Assert.fail(Assert.java:89)
@@ -283,15 +270,9 @@ java.lang.AssertionError: made
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
 	at com.handytools.app.LeftoversPhotosOnDeviceTest.theGifPlays(LeftoversPhotosOnDeviceTest.kt:94)
-3) sharingAFileSpeaksPlainAndroid(com.handytools.app.LeftoversPhotosOnDeviceTest)
-java.lang.AssertionError: the button is whole: You can pick up to 20.
-Way
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.LeftoversPhotosOnDeviceTest.sharingAFileSpeaksPlainAndroid(LeftoversPhotosOnDeviceTest.kt:108)
 
 FAILURES!!!
-Tests run: 17,  Failures: 3
+Tests run: 17,  Failures: 2
 
 
 INSTRUMENTATION_CODE: -1

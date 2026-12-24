@@ -70,13 +70,9 @@ INSTRUMENTATION_STATUS: test=theGifPlays
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=sharingAFileSpeaksPlainAndroid
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the button is whole: You can pick up to 20.
-Error in sharingAFileSpeaksPlainAndroid(com.handytools.app.LeftoversPhotosOnDeviceTest):
-java.lang.AssertionError: the button is whole: You can pick up to 20.
 INSTRUMENTATION_STATUS: test=sharingAFileSpeaksPlainAndroid
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 java.lang.AssertionError: the big video isn't listed
 java.lang.AssertionError: made
-java.lang.AssertionError: the button is whole: You can pick up to 20.
 FAILURES!!!
-Tests run: 17,  Failures: 3
+Tests run: 17,  Failures: 2
