@@ -4,117 +4,20 @@ INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
 com.handytools.app.StoreShotsTest:
-INSTRUMENTATION_STATUS: test=yReadBeside
+INSTRUMENTATION_STATUS: test=yReadOnThePagesThread
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
-INSTRUMENTATION_STATUS: stack=java.lang.IllegalArgumentException: Detected multithreaded access to SnapshotStateObserver: previousThreadId=386), currentThread={id=2, name=main}. Note that observation on multiple threads in layout/draw is not supported. Make sure your measure/layout/draw for each Owner (AndroidComposeView) is executed on the same thread.
-	at androidx.compose.runtime.PreconditionsKt.throwIllegalArgumentException(Preconditions.kt:26)
-	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:708)
-	at androidx.compose.ui.node.OwnerSnapshotObserver.observeReads$ui_release(OwnerSnapshotObserver.kt:133)
-	at androidx.compose.ui.node.OwnerSnapshotObserver.observeMeasureSnapshotReads$ui_release(OwnerSnapshotObserver.kt:113)
-	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performMeasure-BRTryo0(LayoutNodeLayoutDelegate.kt:1782)
-	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.access$performMeasure-BRTryo0(LayoutNodeLayoutDelegate.kt:40)
-	at androidx.compose.ui.node.LayoutNodeLayoutDelegate$MeasurePassDelegate.remeasure-BRTryo0(LayoutNodeLayoutDelegate.kt:696)
-	at androidx.compose.ui.node.LayoutNode.remeasure-_Sx5XlM$ui_release(LayoutNode.kt:1222)
-	at androidx.compose.ui.node.LayoutNode.remeasure-_Sx5XlM$ui_release$default(LayoutNode.kt:1213)
-	at androidx.compose.ui.node.MeasureAndLayoutDelegate.doRemeasure-sdFAvZA(MeasureAndLayoutDelegate.kt:369)
-	at androidx.compose.ui.node.MeasureAndLayoutDelegate.remeasureAndRelayoutIfNeeded(MeasureAndLayoutDelegate.kt:566)
-	at androidx.compose.ui.node.MeasureAndLayoutDelegate.remeasureAndRelayoutIfNeeded$default(MeasureAndLayoutDelegate.kt:534)
-	at androidx.compose.ui.node.MeasureAndLayoutDelegate.measureAndLayout(MeasureAndLayoutDelegate.kt:390)
-	at androidx.compose.ui.platform.AndroidComposeView.measureAndLayout(AndroidComposeView.android.kt:1268)
-	at androidx.compose.ui.node.Owner.measureAndLayout$default(Owner.kt:248)
-	at androidx.compose.ui.platform.AndroidComposeView.dispatchDraw(AndroidComposeView.android.kt:1556)
-	at android.view.View.draw(View.java:22353)
-	at android.view.View.updateDisplayListIfDirty(View.java:21226)
-	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4500)
-	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4473)
-	at android.view.View.updateDisplayListIfDirty(View.java:21186)
-	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4500)
-	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4473)
-	at android.view.View.updateDisplayListIfDirty(View.java:21186)
-	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4500)
-	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4473)
-	at android.view.View.updateDisplayListIfDirty(View.java:21186)
-	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4500)
-	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4473)
-	at android.view.View.updateDisplayListIfDirty(View.java:21186)
-	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:559)
-	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:565)
-	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:642)
-	at android.view.ViewRootImpl.draw(ViewRootImpl.java:4101)
-	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:3828)
-	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:3099)
-	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:1952)
-	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:8171)
-	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:972)
-	at android.view.Choreographer.doCallbacks(Choreographer.java:796)
-	at android.view.Choreographer.doFrame(Choreographer.java:731)
-	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:957)
-	at android.os.Handler.handleCallback(Handler.java:938)
-	at android.os.Handler.dispatchMessage(Handler.java:99)
-	at android.os.Looper.loop(Looper.java:223)
-	at android.app.ActivityThread.main(ActivityThread.java:7656)
-	at java.lang.reflect.Method.invoke(Native Method)
-	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=yReadOnThePagesThread
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
 
-INSTRUMENTATION_STATUS: stream=
-Process crashed while executing yReadBeside(com.handytools.app.StoreShotsTest):
-java.lang.IllegalArgumentException: Detected multithreaded access to SnapshotStateObserver: previousThreadId=386), currentThread={id=2, name=main}. Note that observation on multiple threads in layout/draw is not supported. Make sure your measure/layout/draw for each Owner (AndroidComposeView) is executed on the same thread.
-	at androidx.compose.runtime.PreconditionsKt.throwIllegalArgumentException(Preconditions.kt:26)
-	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:708)
-	at androidx.compose.ui.node.OwnerSnapshotObserver.observeReads$ui_release(OwnerSnapshotObserver.kt:133)
-	at androidx.compose.ui.node.OwnerSnapshotObserver.observeMeasureSnapshotReads$ui_release(OwnerSnapshotObserver.kt:113)
-	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performMeasure-BRTryo0(LayoutNodeLayoutDelegate.kt:1782)
-	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.access$performMeasure-BRTryo0(LayoutNodeLayoutDelegate.kt:40)
-	at androidx.compose.ui.node.LayoutNodeLayoutDelegate$MeasurePassDelegate.remeasure-BRTryo0(LayoutNodeLayoutDelegate.kt:696)
-	at androidx.compose.ui.node.LayoutNode.remeasure-_Sx5XlM$ui_release(LayoutNode.kt:1222)
-	at androidx.compose.ui.node.LayoutNode.remeasure-_Sx5XlM$ui_release$default(LayoutNode.kt:1213)
-	at androidx.compose.ui.node.MeasureAndLayoutDelegate.doRemeasure-sdFAvZA(MeasureAndLayoutDelegate.kt:369)
-	at androidx.compose.ui.node.MeasureAndLayoutDelegate.remeasureAndRelayoutIfNeeded(MeasureAndLayoutDelegate.kt:566)
-	at androidx.compose.ui.node.MeasureAndLayoutDelegate.remeasureAndRelayoutIfNeeded$default(MeasureAndLayoutDelegate.kt:534)
-	at androidx.compose.ui.node.MeasureAndLayoutDelegate.measureAndLayout(MeasureAndLayoutDelegate.kt:390)
-	at androidx.compose.ui.platform.AndroidComposeView.measureAndLayout(AndroidComposeView.android.kt:1268)
-	at androidx.compose.ui.node.Owner.measureAndLayout$default(Owner.kt:248)
-	at androidx.compose.ui.platform.AndroidComposeView.dispatchDraw(AndroidComposeView.android.kt:1556)
-	at android.view.View.draw(View.java:22353)
-	at android.view.View.updateDisplayListIfDirty(View.java:21226)
-	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4500)
-	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4473)
-	at android.view.View.updateDisplayListIfDirty(View.java:21186)
-	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4500)
-	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4473)
-	at android.view.View.updateDisplayListIfDirty(View.java:21186)
-	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4500)
-	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4473)
-	at android.view.View.updateDisplayListIfDirty(View.java:21186)
-	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4500)
-	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4473)
-	at android.view.View.updateDisplayListIfDirty(View.java:21186)
-	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:559)
-	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:565)
-	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:642)
-	at android.view.ViewRootImpl.draw(ViewRootImpl.java:4101)
-	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:3828)
-	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:3099)
-	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:1952)
-	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:8171)
-	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:972)
-	at android.view.Choreographer.doCallbacks(Choreographer.java:796)
-	at android.view.Choreographer.doFrame(Choreographer.java:731)
-	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:957)
-	at android.os.Handler.handleCallback(Handler.java:938)
-	at android.os.Handler.dispatchMessage(Handler.java:99)
-	at android.os.Looper.loop(Looper.java:223)
-	at android.app.ActivityThread.main(ActivityThread.java:7656)
-	at java.lang.reflect.Method.invoke(Native Method)
-	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+Time: 65.098
 
-INSTRUMENTATION_STATUS: test=yReadBeside
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_RESULT: shortMsg=Process crashed.
-INSTRUMENTATION_CODE: 0
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
