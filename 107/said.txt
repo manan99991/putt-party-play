@@ -1,0 +1,13 @@
+text/plain shared: 0
+SWIPES 0
+READ ALOUD 78
+. Sentence 245 says that the garden gate number 245 was painted blue on a wet Tuesday, and nobody really minded it at all. Sentence 246 says that the garden gate number 246 was painted red on a wet Tuesday, and nobody really minded it at all. Sentence 247 says that the garden gate number 247 was painted white on a wet Tuesday, and nobody really minded it at all. Sentence 248 says that the garden gate number 248 was painted green on a wet Tuesday, and nobody really minded it at all. Sentence 249 says that the garden gate number 249 was painted blue on a wet Tuesday, and nobody really minded it at all. /  / END MARKER ZEBRA 249. | {Run} | Run | 15.3 MB · M4A | {Save or share} | Save or share | Read it aloud, listen later.m4a | M4A audio · 15.3 MB | {↗  Open with} | {⇪  Share} | {Play} | Play | Duration | 31:29 | Bitrate | 64000 | Speed | {Slow} | {Normal, selected} | {Fast} | {Done} | Done
+FILES ./cache/Read it aloud, listen later.m4a
+
+wav []
+m4a ['./cache/Read it aloud, listen later.m4a']
+pulled aloud.m4a 15295012
+CRASH LOG: none
+None
+
+[126 s]
