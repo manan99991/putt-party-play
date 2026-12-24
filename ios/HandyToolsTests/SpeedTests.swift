@@ -105,7 +105,7 @@ final class SpeedTests: XCTestCase {
     }
     func testJoinedClipsAtASpeed() async throws {
         let a = try await clip(fps: 60), b = try await clip(fps: 30, seconds: 1)
-        for r in [3.0, 1.0 / 3, 1] { let made = await VideoJoin.join([a, b], rate: r); let s = try await look(try XCTUnwrap(made)); XCTAssertEqual(s.seconds, 3 / r, accuracy: 0.12, "\(r)"); XCTAssertEqual(s.soundSeconds, 3 / r, accuracy: 0.2, "\(r)"); XCTAssertEqual(s.size, CGSize(width: 320, height: 180)); if r <= 1 { XCTAssertGreaterThan(s.last, 180, "\(r): last picture") } }      // three times faster, its last picture lasts less than a picture does
+        for r in [3.0, 1.0 / 3, 1] { let made = await VideoJoin.join([a, b], rate: r); let s = try await look(try XCTUnwrap(made)); XCTAssertEqual(s.seconds, 3 / r, accuracy: 0.12, "\(r)"); XCTAssertEqual(s.soundSeconds, 3 / r, accuracy: 0.2, "\(r)"); XCTAssertEqual(s.size, CGSize(width: 320, height: 180)); XCTAssertGreaterThan(s.last, 180, "\(r): last picture") }
         XCTAssertEqual(VideoJoin.pictures(60, 1), 60); XCTAssertEqual(VideoJoin.pictures(240, 1), 60); XCTAssertEqual(VideoJoin.pictures(240, 0.1), 24); XCTAssertEqual(VideoJoin.pictures(30, 0.5), 30); XCTAssertEqual(VideoJoin.pictures(30, 10), 30)
     }
     /// Only the sound: the length is right at every speed, and the pitch is the one it was recorded at.
@@ -120,6 +120,16 @@ final class SpeedTests: XCTestCase {
             // Crossings of a 220 Hz hum in the loud half.
             let part = x[(x.count * 6 / 10)..<(x.count * 9 / 10)]; var up = 0, last: Float = 0; for v in part { if last < 0, v >= 0 { up += 1 }; last = v }
             let hz = Double(up) / (Double(part.count) / 44_100); print("AUDIT| SPEED sound \(SpeedRows.words(r)): \(Int(hz)) Hz of 220"); XCTAssertEqual(hz, 220, accuracy: 22, "\(r): the pitch moved")
+        }
+    }
+
+    /// Longer than a moment: the sound is still in step, and there to its end, at every speed.
+    func testAMinuteIsInStepAtEverySpeed() async throws {
+        let src = try await clip(fps: 30, seconds: 60)
+        for r in [2.0, 4, 10, 30, 0.5] {
+            guard case .success(let u) = await AudioMix.speed(src, rate: r) else { XCTFail("\(r): nothing"); continue }
+            var from = -1.0, to = -1.0; _ = await AudioStream.read(u, rate: 8_000, channels: 1) { c, first in for (k, v) in c.enumerated() where abs(v) > 0.25 { let t = Double(first + k) / 8_000; if from < 0 { from = t }; to = t }; return true }
+            print("AUDIT| SPEED minute \(r): loud from \(from) to \(to), should be \(30 / r) to \(60 / r)"); XCTAssertEqual(from, 30 / r, accuracy: 0.12, "\(r): out of step"); XCTAssertEqual(to, 60 / r, accuracy: 0.12, "\(r): the end is missing")
         }
     }
 

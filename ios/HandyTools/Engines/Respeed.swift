@@ -83,6 +83,7 @@ enum Respeed {
     static func sound(_ src: URL, rate: Double, progress: ((Double) -> Void)? = nil) async -> URL? {
         let asset = AVURLAsset(url: src), r = min(soundMost, max(least, rate))
         guard let whole = try? await asset.load(.duration), whole.seconds > 0, let a = try? await asset.loadTracks(withMediaType: .audio).first, let track = await squeezed(a, whole, r) else { return nil }
+        defer { track.clear() }
         let out = VideoEngine.tempURL("m4a")
         guard let writer = try? AVAssetWriter(outputURL: out, fileType: .m4a) else { return nil }
         let input = AVAssetWriterInput(mediaType: .audio, outputSettings: track.settings); input.expectsMediaDataInRealTime = false
@@ -97,10 +98,33 @@ enum Respeed {
     // MARK: the work
 
     private struct Lane: @unchecked Sendable { let input: AVAssetWriterInput; let next: () -> CMSampleBuffer? }
-    private struct Sound: @unchecked Sendable { let reader: AVAssetReader; let output: AVAssetReaderAudioMixOutput; let settings: [String: Any] }
+    private struct Sound: @unchecked Sendable { let reader: AVAssetReader; let output: AVAssetReaderAudioMixOutput; let settings: [String: Any]; var steps: [URL] = []
+        func clear() { for u in steps { try? FileManager.default.removeItem(at: u) } } }
 
-    /// The sound on a timeline as long as the new picture: where it started late in the original it starts late here.
+    /// Squeezed to a third or less in one go, the phone's own stretcher falls behind: the end was missing from a recording at 10x. So it's done in
+    /// steps of up to twice as fast, each one whole on disk before the next. (24 Dec)
     private static func squeezed(_ a: AVAssetTrack, _ whole: CMTime, _ r: Double) async -> Sound? {
+        let n = r > 2.05 ? Int((log2(r) - 0.03).rounded(.up)) : 1; guard n > 1 else { return await once(a, whole, r) }
+        let each = pow(r, 1 / Double(n)); var track = a, length = whole, made: [URL] = [], keep: [AVURLAsset] = []
+        func drop() { for u in made { try? FileManager.default.removeItem(at: u) } }
+        for _ in 1..<n {
+            guard let s = await once(track, length, each) else { drop(); return nil }
+            let out = VideoEngine.tempURL("caf"), to = CMTimeMultiplyByFloat64(length, multiplier: 1 / each); var pcm = s.settings
+            pcm = [AVFormatIDKey: kAudioFormatLinearPCM, AVSampleRateKey: pcm[AVSampleRateKey]!, AVNumberOfChannelsKey: pcm[AVNumberOfChannelsKey]!, AVLinearPCMBitDepthKey: 16, AVLinearPCMIsFloatKey: false, AVLinearPCMIsBigEndianKey: false, AVLinearPCMIsNonInterleaved: false]
+            guard let w = try? AVAssetWriter(outputURL: out, fileType: .caf) else { drop(); return nil }
+            let i = AVAssetWriterInput(mediaType: .audio, outputSettings: pcm); i.expectsMediaDataInRealTime = false
+            guard w.canAdd(i) else { drop(); return nil }
+            w.add(i); made.append(out)
+            guard await run(w, readers: [s.reader], end: to, lanes: [Lane(input: i, next: { within(to) { s.output.copyNextSampleBuffer() } })], length: to.seconds, progress: nil) else { drop(); return nil }
+            let next = AVURLAsset(url: out); keep.append(next)
+            guard let t = try? await next.loadTracks(withMediaType: .audio).first else { drop(); return nil }
+            track = t; length = to
+        }
+        guard var last = await once(track, length, each) else { drop(); return nil }
+        last.steps = made; return withExtendedLifetime(keep) { last }
+    }
+    /// The sound on a timeline as long as the new picture: where it started late in the original it starts late here.
+    private static func once(_ a: AVAssetTrack, _ whole: CMTime, _ r: Double) async -> Sound? {
         let comp = AVMutableComposition()
         guard let t = comp.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid), let range = try? await a.load(.timeRange), range.duration.seconds > 0 else { return nil }
         let part = CMTimeRangeGetIntersection(range, otherRange: CMTimeRange(start: .zero, duration: whole))
@@ -196,8 +220,9 @@ enum Respeed {
         if fixed != nil { writer.metadata = (try? await asset.load(.metadata)) ?? [] }
         guard writer.canAdd(picture.input) else { return nil }
         writer.add(picture.input)
-        var lanes = [picture], readers = [reader]
+        var lanes = [picture], readers = [reader], sound: Sound?; defer { sound?.clear() }
         if r <= soundMost, let a = try? await asset.loadTracks(withMediaType: .audio).first, let s = await squeezed(a, whole, r) {
+            sound = s
             let i = AVAssetWriterInput(mediaType: .audio, outputSettings: s.settings); i.expectsMediaDataInRealTime = false
             if writer.canAdd(i) { writer.add(i); lanes.append(Lane(input: i, next: { within(length) { s.output.copyNextSampleBuffer() } })); readers.append(s.reader) }
         }
