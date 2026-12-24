@@ -17,6 +17,7 @@ class LockedManyOnDeviceTest {
     @After fun down() { h.close() }
     @Test fun fifteenTimesWithoutTheTestTools() {
         val plain = File(h.room, "plain.pdf").also { o -> androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().context.assets.open("files/letter.pdf").use { i -> o.outputStream().use { i.copyTo(it) } } }
+        OffMain().use { eye ->
         for (go in 1..15) {
             File(h.ctx.cacheDir, "unlocked").deleteRecursively()
             val shut = File(h.room, "locked$go.pdf"); assertTrue(com.handytools.app.tools.pdf.PdfSecure.apply(h.ctx, plain, shut, com.handytools.app.tools.pdf.PdfSecureRules.Protection(watermark = "", openPassword = "maple7")))
@@ -30,5 +31,7 @@ class LockedManyOnDeviceTest {
             assertTrue("opened, time $go", !h.says("Its password") && !h.says("Choose a PDF"))
             android.util.Log.i("NEWWORK", "NEWWORK|locked with a finger|$go of 15 opened")
         }
+        // Without the test tool nothing in Tenzy measures the screen from another thread.
+        assertTrue("measured off the main thread", eye.said("with a finger only").isEmpty()); assertTrue("it looked", eye.looks > 1000) }
     }
 }
