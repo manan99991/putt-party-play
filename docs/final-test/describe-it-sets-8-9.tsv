@@ -1,0 +1,81 @@
+set	no	sentence	score	what happened or what it did	right answer
+8	1	shrink this photo so it's under 300 KB	right	1. Make the photo smaller than 300 KB	SHRINK 300 KB
+8	2	my video is sideways, fix it and take the sound out	right	1. Turn it to the right	rotate + mute
+8	3	give me the words from this photo in french	one tap	"offers Make a meme first; ""See the steps instead"" gives read + translate into French"	read + translate to French
+8	4	turn these receipts into a spreadsheet	right	1. Read the words in the photo + 3. Add the rows to your expense sheet	receipts to rows / table
+8	5	black out my address on this photo and send it on whatsapp	right	1. Cover faces and all writing	hide writing, WhatsApp ending
+8	6	keep only pages 2 and 3 of this pdf and lock it	right	1. Keep only these pages: 2, 3	keep 2,3 + lock
+8	7	make my voice memo into bullet points	wrong, shown	"""Sum it up in 3 sentences"", not bullet points"	write out + summary/bullets
+8	8	make this photo look like a pencil sketch	right	1. Change the look: Pencil sketch	pencil sketch
+8	9	put my shop name across this photo and shrink it	wrong, shown	adds today's date to the photo as well	watermark + shrink
+8	10	turn this pdf into plain text and translate it to german	right	1. Read the PDF's words	pdf text + translate German
+8	11	make a sticker out of my cat photo	right	1. Make a sticker	sticker
+8	12	cut my video down to the first 20 seconds and make it a gif	right	1. Keep only the first 20 seconds	trim 20 s + gif
+8	13	slow this video to half speed	right	1. Change the speed: Slow motion	slow 0.5
+8	14	take where and when out of my photo and turn it into a pdf	wrong, shown	"PDF made, the location stays in; ""Not included: take where"""	strip location + pdf
+8	15	save the sound of this video and write down what they say	right	1. Keep only the sound, without the picture	audio + write out (write out is enough)
+8	16	does this text from my bank look fake	right	1. Check for scams	scam check
+8	17	put my phone number into a qr code	right	1. Contact as a QR code	make QR
+8	18	sum up this web page and email it to me	one tap	"offers Reorder PDF pages first; ""See the steps instead"" gives page, sum up, email"	page text + summary + mail
+8	19	make this invoice pdf small enough to email	right	1. Make the PDF smaller than 5 MB	shrink pdf (mail)
+8	20	read this document to me	right	1. Read the words in the photo	read aloud
+8	21	write the date on my photo	refused	a date stamp exists; Make a meme offered	stamp date
+8	22	make it brighter and black and white (it's a photo)	right	1. Enhance	enhance + b&w
+8	23	make a passport photo and put it under 240 KB	refused	"passport photo built, ""put it under 240 kb"" named as not included, though it can shrink"	passport + shrink 240
+8	24	find the cheapest per ounce on this shelf photo	right	1. Read the words in the photo	price compare
+8	25	turn my meeting recording into a to do list and send it by message	right	1. Write out what is said + 3. Message it	write out + actions + message
+8	26	teach my dog to sit	right	says it can't, or asks	can't
+8	27	book me a table for two	right	says it can't, or asks	can't
+8	28	remove the person behind me in this photo	right	says it can't, or asks	retouch tool or can't
+8	29	hazme un resumen de este audio	right	1. Write out what is said	write out + summary
+8	30	traduce este pdf al francés	right	1. Read the PDF's words	pdf text + translate French
+8	31	convierte esta foto a png y quítale la ubicación	right	1. Take out where and when it was taken	png + strip location
+8	32	Drehe das Video und mach es kleiner	right	1. Turn it to the right	rotate + shrink
+8	33	Lies den Text aus diesem Foto vor	right	1. Read the words in the photo	read text + read aloud
+8	34	Mach aus dem Rezept-Foto eine Einkaufsliste	refused	reading the words into a list exists	read + list
+8	35	mets cette vidéo en vitesse deux fois plus rapide	right	1. Change the speed: 2x faster	speed 2x
+8	36	transforme ce texte en pdf et protège-le avec un mot de passe	refused	PDF built, the password named as not included, though it can lock	text pdf + lock
+8	37	crea un codice qr da questo link	right	1. Make a QR code	make QR
+8	38	corta o vídeo nos primeiros 15 segundos e tira o som	right	1. Keep only the first 15 seconds	trim 15 + mute
+8	39	PDFを要約して	right	1. Sum it up in 3 sentences	pdf text + summary
+8	40	इस फोटो से टेक्स्ट निकालो	refused	reading the words exists (Hindi)	read text
+9	1	make this picture small enough for a 1 MB upload and take out the location	right	1. Take out where and when it was taken	shrink 1 MB + strip
+9	2	clean up my scan and make it a pdf	one tap	"PDF built, ""clean up my scan"" not included; Scan a document is offered and does both"	scan/enhance + pdf
+9	3	take my voice note and make it a pdf	one tap	"offers Read it aloud first; ""See the steps instead"" gives write out + PDF"	write out + pdf
+9	4	email me the text in this photo	right	1. Read the words in the photo	read text + mail
+9	5	take the background off and save as png	right	1. Cut it out and take the background away	cutout + png
+9	6	watermark every photo with DRAFT and make one pdf	wrong, shown	DRAFT isn't filled in, and today's date is added	watermark DRAFT + one pdf
+9	7	get the first page of this pdf as its own pdf	right	1. Keep only these pages: 1	keep page 1
+9	8	mute my clip and speed it up	right	1. Change the speed: 2x faster	mute + speed
+9	9	make my boomerang from this video	right	1. Play it forwards and back, as a GIF	loop
+9	10	translate this text into japanese and make a pdf of it	right	1. Translate it into Japanese	translate Japanese + pdf
+9	11	hide the faces but leave the text alone	wrong, shown	"""Cover faces and all writing""; ""leave the text alone"" named as not included"	hide faces only
+9	12	hide the text but leave the faces alone	wrong, shown	"""Cover faces and all writing""; the faces were to be left alone"	hide writing only
+9	13	don't translate it, just read the text from the photo	right	1. Read the words in the photo	read text only
+9	14	open my pdf without the password from now on	one tap	asks: put a password on, or take it off; then offers Lock a PDF, which takes it off	password off, never lock
+9	15	put a password on this pdf, don't shrink it	right	1. Lock it: the PDF asks for a password	lock only
+9	16	join my clips into one video and add captions	refused	captions built, joining named as not included, though it can join	join + captions
+9	17	turn this list into a table and save it to my running list	wrong, shown	"no table; adds to ""your expense sheet"" instead of the running list"	table / list
+9	18	rewrite this text so it sounds friendlier and text it	right	1. Rewrite it: Friendlier	rewrite friendlier + message
+9	19	make a contact out of this email signature	right	1. Make a contact	contact
+9	20	get the links out of this pdf	right	1. Read the PDF's words	pdf text + details
+9	21	make this photo exactly 1080 by 1080	right	1. Make it exactly 1080 × 1080 pixels	size 1080x1080
+9	22	put this event in my calendar from the poster	right	1. Read the words in the photo	read + event
+9	23	make my photo a cartoon and send it by email	one tap	"offers Zip files first; ""See the steps instead"" gives comic + email"	comic + mail
+9	24	where does the qr code in this photo go, is it dodgy	wrong, shown	"reads the code; ""is it dodgy"" is neither done nor named"	read code + scam
+9	25	turn my photos into one moving gif	right	1. Take out where and when it was taken	one gif
+9	26	do my taxes	right	says it can't, or asks	can't
+9	27	make my photo into a 3d print	right	says it can't, or asks	can't
+9	28	change the voice in my recording to a robot	right	1. Change the voice: Robot	voice robot
+9	29	quítale el sonido a este vídeo y conviértelo en gif	right	1. Take the sound out of the video	mute + gif
+9	30	pasa este pdf a texto	right	1. Read the PDF's words	pdf text
+9	31	haz la foto en blanco y negro y mándala por correo	right	1. Change the look: Black and white	b&w + mail
+9	32	Nimm nur Seite 4 aus dem PDF	one tap	builds nothing; Reorder PDF pages is offered	keep page 4
+9	33	Übersetze den Text auf dem Foto ins Spanische	right	1. Read the words in the photo	read + translate Spanish
+9	34	Mach die Gesichter auf dem Foto unkenntlich	right	1. Cover the faces and leave the writing	hide faces
+9	35	fais un résumé de ce pdf en trois phrases	right	1. Read the PDF's words	pdf text + summary 3
+9	36	mets la photo en pdf et réduis-la	right	1. Make a PDF	pdf + shrink
+9	37	leggi ad alta voce questo testo in inglese	wrong, shown	"reads aloud; ""in inglese"" is neither done nor named"	translate English + read aloud
+9	38	converte este áudio em texto e faz um pdf	refused	writes it out; the PDF named as not included, though it can (Portuguese)	write out + pdf
+9	39	把这段录音转成文字并翻译成英文	right	1. Write out what is said	write out + translate English
+9	40	この動画を短くして最初の5秒だけにして	wrong, shown	first 30 seconds; 5 were asked for (Japanese)	trim 5 s

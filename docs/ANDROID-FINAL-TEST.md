@@ -11,9 +11,9 @@ Tested commit: f051058d8 (both repair branches joined). Runs: [51396676113](http
 <!--RESULTS-->
 ## Wrong, worst first
 
-**The frozen candidate is b4ac00165** (build 51463041133, green). I repeated every fault below marked Fixed on it, except 4, 10 and 14 (Describe it, see the sets), 11 (the slow phone) and 24, which I last saw right on e1be425ac. All held. Steps P054-055 (receipts, table, 30 photos, chat, video, locked and empty PDF, copies, full phone; branch `tenzy-hands-out`) and F033 (free phone, large text, autorun, no internet; run [51464455857](https://github.com/manan99991/putt-party-play/actions/runs/51464455857)). Sentence sets 8 and 9 ran on [51464452565](https://github.com/manan99991/putt-party-play/actions/runs/51464452565), branch `tenzy-hands-out-b`.
+**The frozen candidate is b4ac00165** (build 51463041133, green). I repeated every fault below marked Fixed on it, except 11 (the slow phone) and 24, which I last saw right on e1be425ac. All held. Steps P054-055 (receipts, table, 30 photos, chat, video, locked and empty PDF, copies, full phone; branch `tenzy-hands-out`) and F033 (free phone, large text, autorun, no internet; run [51464455857](https://github.com/manan99991/putt-party-play/actions/runs/51464455857)). Sentence sets 8 and 9 ran on [51464452565](https://github.com/manan99991/putt-party-play/actions/runs/51464452565), branch `tenzy-hands-out-b`.
 
-Faults as found on f051058d8. **Fixed** means I saw it fixed myself, on the phones built from 2f634092a (runs [51442218681](https://github.com/manan99991/putt-party-play/actions/runs/51442218681) and [51442224656](https://github.com/manan99991/putt-party-play/actions/runs/51442224656), steps P039-041 and F025-027), or on the port branch and fix-a's branch together (497295749, runs [51447397904](https://github.com/manan99991/putt-party-play/actions/runs/51447397904) and [51447401359](https://github.com/manan99991/putt-party-play/actions/runs/51447401359), steps P042-046 and F028-030).
+Faults as found on f051058d8. 4, 10 and 14 are fixed as sentences (P042, P047). **Fixed** means I saw it fixed myself, on the phones built from 2f634092a (runs [51442218681](https://github.com/manan99991/putt-party-play/actions/runs/51442218681) and [51442224656](https://github.com/manan99991/putt-party-play/actions/runs/51442224656), steps P039-041 and F025-027), or on the port branch and fix-a's branch together (497295749, runs [51447397904](https://github.com/manan99991/putt-party-play/actions/runs/51447397904) and [51447401359](https://github.com/manan99991/putt-party-play/actions/runs/51447401359), steps P042-046 and F028-030).
 
 | # | What happens | What it should do | Step | Who has it |
 |---|---|---|---|---|
@@ -45,6 +45,8 @@ Faults as found on f051058d8. **Fixed** means I saw it fixed myself, on the phon
 | 26 | Translate without internet: "Downloading the Spanish pack" for the 75 seconds I watched, never that there's no internet | "No internet" at once | F027 | Translate (sent to af3446). **Fixed** (F033: "Couldn't download... Connect once" within 8 s) |
 | 27 | Large and largest text: a shop's name breaks inside the word ("GREENFI / ELD") on the receipts card | Break between words | F025 | ManyFiles (af3446). **Fixed** (F033: whole words, except a very long one at the largest size) |
 | 28 | Free phone, Describe it: the "This will:" page doesn't say a step is Pro. Tapping Build it opens the Pro page | A Pro mark on the step, before the tap | F032-033 | Describe it (af3446) |
+| 29 | Describe it: "under 200 KB" can give 201.6 KB, because the limit is worked out as 204.8 KB. **Open** | Never over the size said | P056, P058 | Chain.kt line 995 (af3446) |
+| 30 | My tools: tools for different sizes have the same name, "Shrink to size". **Open** | The size in the name | P057 | Describe it (af3446) |
 
 ![Receipts: list, Excel, Keep receipts, Split a bill](final-test/receipts.jpg)
 ![Copy a table, its Excel file, Join screenshots](final-test/table.jpg)
@@ -78,7 +80,24 @@ Faults as found on f051058d8. **Fixed** means I saw it fixed myself, on the phon
 - Make a PDF searchable: 34 words found, really in the saved file (P040). Sign a PDF: the name is on page 1 of the saved file, all 40 pages are there (P041).
 - No crash in the app's crash log in my steps. The owner found one after f051058d8 (joining photos into one PDF closes the app on 2f634092a and b5fb5921b) and says it's fixed; I haven't tried that yet.
 
-## Describe it, 278 fresh sentences
+## Describe it on the frozen candidate: the two sets that decide
+
+80 new sentences on b4ac00165, typed into Home on a Pro phone; every plan was built. 24 weren't English. Bar: 38 of 40 right or right after one tap, and 0 where plan and result differ.
+
+| Set | Right | Right after one tap | Wrong, but shown in the plan | Plan and result differ | Refused though Tenzy can | Right in the first two |
+|---|---|---|---|---|---|---|
+| 8 | 30 | 2 | 3 | 0 | 5 | **32 of 40** |
+| 9 | 26 | 5 | 7 | 0 | 2 | **31 of 40** |
+
+**The bar isn't met.** Nothing did the opposite of what was asked. Every sentence with its score: [describe-it-sets-8-9.tsv](final-test/describe-it-sets-8-9.tsv).
+
+How "plan and result differ" was checked: in all 80 the built tool had the plan's steps. I ran 10 built tools on real files and opened 9 of the results (steps P056-058); only 4 of those sentences are from the two sets. Nine did what the plan said. **One didn't:** "make my photo black and white and shrink it to 200 KB" says "smaller than 200 KB" and gave 206,456 bytes (201.6 KB), three times out of three. The cause: KB is divided by 1000 and then multiplied by 1,048,576 (builder/Chain.kt line 995), so "200 KB" lets through 204.8 KB. An upload form with a hard limit refuses it.
+
+Worst of the misses: "take where and when out of my photo and turn it into a pdf" leaves the location out of the steps (it says so, as "take where"); "hide the text but leave the faces alone" covers both.
+
+Also seen: two tools for different sizes are both named "Shrink to size" in My tools, so nobody can tell the 300 KB one from the 200 KB one.
+
+## Describe it, the seven earlier sets (278 fresh sentences)
 
 Run through the planner alone, not on a phone. Each set was new when it was run; the owner then fixed what was wrong in it.
 
