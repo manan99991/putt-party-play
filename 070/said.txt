@@ -1,0 +1,25 @@
+ANY WORD OF IT [' forty minutes ']
+
+## read it aloud
+{Back} | Read it aloud | Read it aloud | Hear any text, or just its main points | Type, paste a page link, or use a button below… | {Photo} | Photo | {Camera} | Camera | {Paste or link} | Paste or link | {PDF} | PDF
+PASTED Read it aloud True 30245 []
+6 says that the garden gate number 246 was painted red on a wet Tuesday, and nobody really minded it at all. Sentence 247 says that the garden gate number 247 was painted white on a wet Tuesday, and nobody really minded it at all. Sentence 248 says that the garden gate number 248 was painted green on a wet Tuesday, and nobody really minded it at all. Sentence 249 says that the garden gate number 249 was painted blue on a wet Tuesday, and nobody really minded it at all. /  / END MARKER ZEBRA 249.
+
+## fix or rewrite
+{Back} | Fix or rewrite text | Fix or rewrite text | Fix, rewrite, shorten, summarize or reply | Type or paste your text, email, or the message you're replying to… | Paste | {Fix, selected} | {Rewrite} | {Shorten} | {Expand} | {Bullets} | {Summarize} | {Reply} | {Subject line} | {Fix spelling & grammar} | Fix spelling & grammar
+PASTED Fix or rewrite text True 30260 []
+6 says that the garden gate number 246 was painted red on a wet Tuesday, and nobody really minded it at all. Sentence 247 says that the garden gate number 247 was painted white on a wet Tuesday, and nobody really minded it at all. Sentence 248 says that the garden gate number 248 was painted green on a wet Tuesday, and nobody really minded it at all. Sentence 249 says that the garden gate number 249 was painted blue on a wet Tuesday, and nobody really minded it at all. /  / END MARKER ZEBRA 249.
+
+##### evt | turn a poster into a calendar event
+PLAN {Back} | This will: | You asked: turn a poster into a calendar event | 1. Read the words in the photo | 2. Make a calendar event | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Photo to checklist} | Photo to checklist | {Make a meme} | Make a meme | {Say it another way} | Say it another way
+NAME Turn a poster into a calendar event
+image/jpeg shared: 0
+TOOK 10
+RESULT {Back} | Turn a poster into a calendar event | Read text  ›  Make a calendar event | ✓  Read text | ✓  Make a calendar event | 261 B · ICS | {Save or share} | Save or share | Turn a poster into a calendar event.ics | ICS text · 261 B | {↗  Open with} | {⇪  Share} | BEGIN:VCALENDAR / VERSION:2.0 / PRODID:-//Tenzy//EN / BEGIN:VEVENT / UID:1800145800000@tenzy / DTSTAMP:20261224T090255Z / DTSTART:20270117T003000Z / DTEND:20270117T030000Z / SUMMARY:Soup\, Songs & Stories / LOCATION:Mill Lane Hall\, 14 Mill Lane\, Leeds / END:VEVENT / END:VCALENDAR /  | {Choose photos}
+FILES ./cache/Turn a poster into a calendar event.ics
+./files/builder-chains.json
+
+ics ['./cache/Turn a poster into a calendar event.ics']
+pulled evt.ics 261
+
+[160 s]
