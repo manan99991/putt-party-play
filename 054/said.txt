@@ -1,0 +1,30 @@
+Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | Most loved | All helpers | {Add effects to a video} | Add effects to a video | Funny faces, music | {Find a lost phone} | Find a lost phone | Whistle, even on silent | {Free up space} | Free up space | Duplicates, big videos | Try something new | Sleep sounds | Rain, waves or a fan | Try it | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+
+===== tbl
+image/png shared: 0
+['./cache/out/Orders - November.xlsx']
+pulled table.xlsx 2686
+
+===== keep
+image/jpeg shared: 0
+{Back} | Keep receipts | Save receipt | Bäckerei Löwenherz GmbH | Store | 16.55 | Total | {Date: Dec 3, 2026} | Date: Dec 3, 2026 | Warranty | {No warranty, selected} | {1 year} | {2 years} | {3 years} | Return window | {Not tracking, selected} | {14 days} | {
+
+===== keepinr
+image/jpeg shared: 0
+{Back} | Keep receipts | Save receipt | ANNAPURNA SWEETS & SAVOURIES | Store | 1065.76 | Total | {Date: Dec 5, 2026} | Date: Dec 5, 2026 | Warranty | {No warranty, selected} | {1 year} | {2 years} | {3 years} | Return window | {Not tracking, selected} | {14 da
+
+===== blur
+image/jpeg shared: 0
+{Back} | Keep receipts | Save receipt | GREENFIELD HARDHARE | Store | 86.38 | Total | ⚠ Check this total | It's right | {Date: Dec 24, 2026} | Date: Dec 24, 2026 | Warranty | {No warranty, selected} | {1 year} | {2 years} | {3 years} | Return window | {Not tra
+
+===== split
+image/jpeg shared: 0
+{Back} | Split a bill | Add a name | {Add} | Brezel | €3.80 | {Change Brezel} | Käsekuchen Stück | €3.60 | {Change Käsekuchen Stück} | Milchkaffee groß | €4.20 | {Change Milchkaffee groß} | Vollkornbrot 750g | €4.95 | {Change Vollkornbrot 750g} | {Add an item} | Add an item | Nobody tapped on an item? It's shared by everyone. | Tax | {Tax} | 0 | Tip | {0%, selected} | {15%} | {18%} | {20%} | {25%} | Me | €8.28 | {Send Me} | Friend | €8.27 | {Send Friend} | Total | €16.55 | {Send everyone's share in one message} | Send everyone's share in one message
+image/jpeg shared: 0
+{Back} | Make one PDF | Each photo a page, in this order | 7.0 MB · PDF | {Save or share} | Save or share | Photos 24 Dec 2026.pdf | PDF document · 7.0 MB · 30 pages | {↗  Open with} | {⇪  Share} | {PDF page 1} | {‹ Prev} | ‹ Prev | Page 1 / 30 | {Next ›} | Next › | {File 1} | {File 2} | {File 3} | 
+['./cache/Photos 24 Dec 2026.pdf', './files/history/28230f1a-c54a-4d1e-93a6-a77cd65972a2/Photos 24 Dec 2026.pdf']
+pulled thirty.pdf 7292304
+image/png shared: 0
+{Back} | Join screenshots | {Add more} | Add more | {Start over} | Start over | 1080 × 5840 | Joined in 2 places — the lines show where. Check nothing is doubled or missing. | {Save & share} | Save & share | {Save as PDF} | Save as PDF | {Hide private details} | Hide private details
+
+[898 s]
