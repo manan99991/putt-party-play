@@ -1,0 +1,97 @@
+
+##STEPS give me the words from this photo in french {Back} | This will: | You asked: give me the words from this photo in french | 1. Read the words in the photo | {Change: Read the words in the photo} | Change | {Remove: Read the words in the photo} | Remove | 2. Translate it into French | {Change: Translate it into French} | Change | {Remove: Translate it into French} | Remove | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Make a meme} | Make a meme | {Trim a recording} | Trim a recording | {Say it another way} | Say it another way
+
+##STEPS sum up this web page and email it to me {Back} | This will: | You asked: sum up this web page and email it to me | 1. Read the page at a link | {Change: Read the page at a link} | Change | {Remove: Read the page at a link} | Remove | 2. Sum it up in 3 sentences | {Change: Sum it up in 3 sentences} | Change | {Remove: Sum it up in 3 sentences} | Remove | 3. Email it | {Remove: Email it} | Remove | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | {Say it another way} | Say it another way
+
+##RUN shrink this photo so it's under 300 KB 
+PLAN This will: | You asked: shrink this photo so it's under 300 KB | 1. Make the photo smaller than 300 KB | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Fit under a size limit} | Fit under a size limit | {Shrink or cut out} | Shrink or 
+NAME Shrink to size
+image/jpeg shared: 0
+RESULT {Back} | Shrink to size | Shrink to size | 204 KB · JPG | {Save or share} | Save or share | Shrink to size.jpg | JPEG image · 204.4 KB · 1928 × 2570px | {↗  Open with} | {⇪  Share} | {Image preview} | Pinch to zoom, drag to pan. | {Choose photos}
+./cache/Shrink to size.jpg
+./files/history/b0d8fcd0-448b-4734-923c-a32fd099edf5/Shrink to size.jpg
+
+['./cache/Shrink to size.jpg', './files/history/b0d8fcd0-448b-4734-923c-a32fd099edf5/Shrink to size.jpg']
+pulled r300.jpg 209272
+
+##RUN make this photo look like a pencil sketch 
+PLAN This will: | You asked: make this photo look like a pencil sketch | 1. Change the look: Pencil sketch | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Shrink or cut out} | Shrink or cut out | {Say it another way} | Say it another way
+NAME Turn a photo into a pencil sketch
+image/jpeg shared: 0
+RESULT {Back} | Turn a photo into a pencil sketch | Sketch, comic or pop art | Try another look | {Pencil sketch, selected} | {Comic} | {Black and white} | {Pop art} | {Watercolour} | {Oil paint} | {Neon glow} | {Retro film} | {Halftone print} | {Save or share} | Save or share | {Choose photos} | Choose photos
+./cache/Shrink to size.jpg
+./files/history/b0d8fcd0-448b-4734-923c-a32fd099edf5/Shrink to size.jpg
+./files/history/9fa4d66d-441d-4341-875f-c6ae0439b3c2/Turn a photo into a pencil sketch.jpg
+
+['./cache/Shrink to size.jpg', './files/history/b0d8fcd0-448b-4734-923c-a32fd099edf5/Shrink to size.jpg', './files/history/9fa4d66d-441d-4341-875f-c6ae0439b3c2/Turn a photo into a pencil sketch.jpg']
+pulled sketch.jpg 272509
+
+##RUN keep only pages 2 and 3 of this pdf 
+PLAN This will: | You asked: keep only pages 2 and 3 of this pdf | 1. Keep only these pages: 2, 3 | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Reorder PDF pages} | Reorder PDF pages | {PDF to photos or text} | PDF to photos or text | {S
+NAME Keep some pages
+application/pdf shared: 0
+RESULT {Back} | Keep some pages | Keep some pages | 2 KB · PDF | {Save or share} | Save or share | Keep some pages.pdf | PDF document · 2.2 KB · 2 pages | {↗  Open with} | {⇪  Share} | {PDF page 1}
+./files/history/9fa4d66d-441d-4341-875f-c6ae0439b3c2/Turn a photo into a pencil sketch.jpg
+
+['./cache/Keep some pages.pdf', './files/history/1f3402e9-2f06-4594-9b32-b040bdc12ab5/Keep some pages.pdf']
+pulled p23.pdf 2277
+
+##RUN keep only the first 5 seconds of my video and take the sound out 
+PLAN This will: | You asked: keep only the first 5 seconds of my video and take the sound out | 1. Keep only the first 5 seconds | 2. Take the sound out of the video | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Reorder PDF pages} | Reor
+NAME Keep the start or the end + Remove the sound
+video/mp4 shared: 0
+RESULT {Back} | Keep the start or the end + Remove the sound | Keep the start or the end  ›  Remove the sound | ✓  Keep the start or the end | ✓  Remove the sound | Your video is ready · 5.4 MB | {Save or share} | Save or share | {Choose videos} | Choose videos | Long videos take a little while. You can use other apps meanwhile. | {Done} | Done
+./cache/video-steps/tenzy-1798071892277.mp4
+./cache/video-steps/tenzy-1798071893795.mp4
+./files/history/cf39b517-2335-4cfb-a2e9-95f367a37b59/tenzy-1798071893795.mp4
+
+['./cache/video-steps/tenzy-1798071892277.mp4', './cache/video-steps/tenzy-1798071893795.mp4', './files/history/cf39b517-2335-4cfb-a2e9-95f367a37b59/tenzy-1798071893795.mp4']
+pulled v5.mp4 5627621
+
+##RUN convierte esta foto a png y quítale la ubicación 
+PLAN This will: | You asked: convierte esta foto a png y quítale la ubicación | 1. Take out where and when it was taken | 2. Save it as PNG | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Hide faces and location} | Hide faces and location 
+NAME Strip location + Convert format
+image/jpeg shared: 0
+RESULT {Back} | Strip location + Convert format | Strip location  ›  Convert format | ✓  Strip location | ✓  Convert format | 2.0 MB · PNG | {Save or share} | Save or share | Strip location + Convert format.png | PNG image · 2.0 MB · 1600 × 1066px | {↗  Open with} | {⇪  Share} | {Image preview}
+./cache/video-steps/tenzy-1798071892277.mp4
+./cache/video-steps/tenzy-1798071893795.mp4
+./cache/Strip location + Convert format.png
+./files/history/cf39b517-2335-4cfb-a2e9-95f367a37b59/tenzy-1798071893795.mp4
+./files/history/1609341b-4bfb-4e95-86d6-756772def3b7/Strip location + Convert format.png
+
+['./cache/Strip location + Convert format.png', './files/history/1609341b-4bfb-4e95-86d6-756772def3b7/Strip location + Convert format.png']
+pulled loc.png 2090051
+
+##RUN make my photo black and white and shrink it to 200 KB 
+PLAN This will: | You asked: make my photo black and white and shrink it to 200 KB | 1. Change the look: Black and white | 2. Make the photo smaller than 200 KB | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Fit under a size limit} | Fit 
+NAME Black and white photo + Shrink to size
+image/jpeg shared: 0
+RESULT {Back} | Black and white photo + Shrink to size | Sketch, comic or pop art  ›  Shrink to size | ✓  Sketch, comic or pop art | ✓  Shrink to size | 202 KB · JPG | {Save or share} | Save or share | Black and white photo + Shrink to size.jpg | JPEG image · 201.6 KB · 1200 × 1600px | {↗  Open with} | {⇪  Share} | {Image preview}
+./cache/Strip location + Convert format.png
+./cache/Black and white photo + Shrink to size.jpg
+./files/history/1609341b-4bfb-4e95-86d6-756772def3b7/Strip location + Convert format.png
+./files/history/42b9035d-f3fd-45b4-8fa1-bfbeacb6d53d/Black and white photo + Shrink to size.jpg
+
+['./cache/Black and white photo + Shrink to size.jpg', './files/history/42b9035d-f3fd-45b4-8fa1-bfbeacb6d53d/Black and white photo + Shrink to size.jpg']
+pulled bw.jpg 206456
+
+##RUN Drehe das Video und mach es kleiner als 8 MB 
+PLAN This will: | You asked: Drehe das Video und mach es kleiner als 8 MB | 1. Turn it to the right | 2. Make the video smaller than 8 MB | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Edit a video} | Edit a video | {Say it another way} |
+NAME Turn it + Shrink video to size
+video/mp4 shared: 0
+RESULT {Back} | Turn it + Shrink video to size | Turn it  ›  Shrink video to size | ✓  Turn it | ✓  Shrink video to size | Your video is ready · 7.0 MB
+
+[]
+
+##RUN hide the faces but leave the text alone 
+PLAN This will: | You asked: hide the faces but leave the text alone | 1. Cover faces and all writing | Not included: “leave the text alone”. | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Hide faces and location} | Hide faces and locatio
+NAME Hide faces and writing in a photo
+image/jpeg shared: 0
+RESULT {Back} | Hide faces and writing in a photo | Hide faces and writing | 164 KB · JPG | {Save or share} | Save or share | Hide faces and writing in a photo.jpg | JPEG image · 163.8 KB · 1024 × 1024px | {↗  Open with} | {⇪  Share} | {Image preview}
+./cache/Hide faces and writing in a photo.jpg
+./files/history/32e01e72-8348-4515-bd7f-8e428f370e54/Hide faces and writing in a photo.jpg
+
+['./cache/Hide faces and writing in a photo.jpg', './files/history/32e01e72-8348-4515-bd7f-8e428f370e54/Hide faces and writing in a photo.jpg']
+pulled faces.jpg 167772
+
+[984 s]
