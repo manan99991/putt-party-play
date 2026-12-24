@@ -89,7 +89,7 @@ class StoreShotsTest {
         inst.runOnMainSync { walk(root) }
         // Up from the bar until no row is crossed; a tappable row is kept or left out whole.
         var cut = end; while (true) { val crossed = rows.filter { it.first < cut - 2 && it.second > cut + 2 }; if (crossed.isEmpty()) break; cut = crossed.minOf { it.first } - 8 }
-        last?.let { t -> rule.onAllNodes(hasText(t, substring = true), useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()?.let { cut = minOf(cut, (it.positionInRoot.y + it.size.height).toInt() + 24) } }
+        last?.let { t -> rule.onAllNodes(hasText(t, substring = true), useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()?.let { val mid = it.positionInRoot.y + it.size.height / 2; cut = minOf(cut, rows.filter { r -> r.first < mid && r.second > mid }.maxOf { r -> r.second } + 24) } }
         if (cut < h * 0.6) null else "$cut $end"
     }.getOrNull()
     private fun UiDevice.pressBackIfKeyboard() { if (executeShellCommand("dumpsys input_method").contains("mInputShown=true")) pressBack() }

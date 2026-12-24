@@ -137,6 +137,10 @@ jobs:
           set -o pipefail
           gradle --no-daemon testDebugUnitTest --warning-mode none 2>&1 | tee ../unit.log | grep -E "^e: |FAILED|AssertionError|ComparisonFailure|tests completed|BUILD|^w: .*tools/(cutout|Reading|Emails)" || true
           grep -rhoE "NEWWORK[^<]*" app/build/test-results/testDebugUnitTest | head -60 || true
+          python3 -c "import glob,xml.etree.ElementTree as E
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/*.xml'):
+            for c in E.parse(f).getroot().iter('testcase'):
+              for x in c.findall('failure'): print('WHY', c.get('name'), '::', x.get('message','')[:6000])" || true
           grep -q "BUILD SUCCESSFUL" ../unit.log
 
   # A phone with the Play Store on it, to see whether Google's own downloads (the cut-out) really arrive. Dispatch with classes = playphone.
