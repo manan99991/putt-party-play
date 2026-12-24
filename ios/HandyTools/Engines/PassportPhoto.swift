@@ -566,7 +566,7 @@ enum PassportPhoto {
             }
         }
         guard wall.count >= 30 else { return nil }
-        let mean = (0..<3).map { i in wall.reduce(0.0) { $0 + $1[i] } / Double(wall.count) }
+        var mean = (0..<3).map { i in wall.reduce(0.0) { $0 + $1[i] } / Double(wall.count) }
         func off(_ p: [Double]) -> Double { max(abs(p[0] - mean[0]), abs(p[1] - mean[1]), abs(p[2] - mean[2])) }
         let spread = (wall.reduce(0.0) { $0 + off($1) * off($1) } / Double(wall.count)).squareRoot()
         guard spread < 0.06 else { return nil }          // not a plain wall
@@ -577,6 +577,11 @@ enum PassportPhoto {
         for y in start...eye {
             on = Double((x0...x1).filter { off(at($0, y)) > limit }.count) / Double(x1 - x0 + 1) >= 0.25 ? on + 1 : 0
             guard on == run else { continue }
+            // Well beside the head it changes in the same row too: that's the edge of a picture or a second colour of wall, not a head. From there on that is the wall.
+            let beside = (Array(max(0, Int(box.minX - box.width * 0.8))..<max(0, Int(box.minX - box.width * 0.5))) + Array(min(w, Int(box.maxX + box.width * 0.5))..<min(w, Int(box.maxX + box.width * 0.8)))).map { at($0, y) }
+            if beside.count >= 6, beside.filter({ off($0) > limit }).count * 2 > beside.count {
+                mean = (0..<3).map { i in beside.reduce(0.0) { $0 + $1[i] } / Double(beside.count) }; on = 0; continue
+            }
             let top = CGFloat(y - run + 1)
             // Something from the very first row: the head runs off the top, or this isn't the wall.
             return y - run + 1 == start || (chinY - top) / tall < 1.9 ? nil : CGPoint(x: face.centreX, y: top / k)
