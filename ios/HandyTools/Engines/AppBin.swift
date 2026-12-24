@@ -10,7 +10,7 @@ enum AppBin {
     static let days = 30
 
     enum Kind: String, Codable, CaseIterable {
-        case tool, result, voiceNote, receipt, letter, trip, priceItem, invoice, nightClip, sheet, measure, medicine, clip, plan, belonging, watch, reminder, translation
+        case tool, result, voiceNote, receipt, letter, trip, priceItem, invoice, nightClip, sheet, measure, medicine, clip, plan, belonging, watch, reminder, translation, subscription
 
         var label: String {
             switch self {
@@ -32,6 +32,7 @@ enum AppBin {
             case .watch: return "Watched price"
             case .reminder: return "Reminder"
             case .translation: return "Translation"
+            case .subscription: return "Subscription"
             }
         }
         var symbol: String {
@@ -54,6 +55,7 @@ enum AppBin {
             case .watch: return "tag.circle.fill"
             case .reminder: return "bell.fill"
             case .translation: return "character.bubble.fill"
+            case .subscription: return "arrow.triangle.2.circlepath"
             }
         }
     }
@@ -191,6 +193,9 @@ enum AppBin {
             var all = OwnReminders.load(); guard all.count < OwnReminders.limit || all.contains(where: { $0.id == r.id }) else { return false }
             if !all.contains(where: { $0.id == r.id }) { all.append(r) }
             OwnReminders.save(all); ok = true
+        case .subscription:
+            guard let s = item(e, as: SubFinder.Sub.self) else { return false }
+            SubStore.shared.put(s); ok = true
         case .translation:
             guard let t = item(e, as: TranslateHistory.Item.self) else { return false }
             TranslateHistory.shared.restore(t); ok = true

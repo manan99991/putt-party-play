@@ -61,7 +61,7 @@ enum FixIt {
         var hex: UInt32 { switch self { case .stopNow: 0xDC2626; case .soon: 0xF59E0B; case .info: 0x16A34A } }
     }
 
-    struct Answer: Identifiable, Equatable {
+    struct Answer: Identifiable, Equatable, Codable {
         let id: String
         let title: String
         let meaning: String
@@ -104,6 +104,10 @@ enum FixIt {
         Answer(id: "car-fuel", title: "Low fuel (fuel pump)", meaning: "You're on the reserve.", urgency: .soon, steps: ["Fill up soon; most cars have 30–50 miles left, less in older cars."], icon: "fuelpump.fill"),
         Answer(id: "car-washer", title: "Washer fluid low", meaning: "The windscreen washer fluid is low.", urgency: .info, steps: ["Top up with screenwash (not just water in freezing weather)."], icon: "windshield.front.and.fluid.and.spray"),
         Answer(id: "car-service", title: "Service due (spanner)", meaning: "The car is due its routine service.", urgency: .info, steps: ["Book a service; the car's handbook says how to reset the light afterwards."], icon: "wrench.and.screwdriver.fill"),
+        Answer(id: "car-adblue", title: "AdBlue or DEF low (blue drop, diesels)", meaning: "The fluid that cleans the exhaust is running out. When it's empty, the car won't start again.",
+               urgency: .soon, steps: ["Buy AdBlue or DEF at a fuel station and fill it into its own cap, usually blue.", "Never put it in the fuel tank. If that happens, don't start the engine and call a garage.", "The light can take a few miles to go out."], icon: "drop.fill"),
+        Answer(id: "car-turtle", title: "Reduced power (turtle, electric cars)", meaning: "The car limits its power, mostly because the battery is very low, very cold or very hot.",
+               urgency: .soon, steps: ["Drive gently to a charger.", "If the battery isn't low, let the car stand for a while, then try again.", "If it stays on, have it checked."], icon: "tortoise.fill"),
         Answer(id: "car-belt", title: "Seat belt", meaning: "Someone isn't buckled in, or a bag on a seat is being read as a person.", urgency: .info, steps: ["Buckle up, or move the heavy bag off the seat."], icon: "figure.seated.seatbelt"),
     ]
 
@@ -137,10 +141,19 @@ enum FixIt {
             Code(brand: "Bosch", codes: ["E15"], answer: a("bosch-e15", "Bosch E15: water in the base", "The leak sensor in the base found water, so it stopped.", ["Turn it off and unplug it.", "Tip it back gently (or soak up the water in the base tray) so the float drops.", "Use less detergent and check the door seal and hoses for leaks.", "Leave it a few hours to dry, then try again."], .stopNow)),
             Code(brand: "Bosch", codes: ["E24", "E25"], answer: a("bosch-e24", "Bosch E24 / E25: not draining", "The water can't drain out.", ["Turn it off.", "Take out the filter at the bottom of the tub and rinse it.", "Lift the little cover beside the filter and clear anything stuck in the pump.", "Check the drain hose isn't kinked, and the sink drain it goes into isn't blocked."])),
             Code(brand: "Bosch", codes: ["E22"], answer: a("bosch-e22", "Bosch E22: filter blocked", "The filter at the bottom of the tub is clogged.", ["Twist out the filter, rinse it under the tap and scrub the mesh.", "Put it back firmly and run the cycle again."])),
+            Code(brand: "Whirlpool", codes: ["F8E1", "LOFL", "LF", "LO"], answer: a("whi-f8e1", "Whirlpool F8 E1 / LO FL: not enough water", "The water comes in too slowly or not at all.", noWater)),
+            Code(brand: "Whirlpool", codes: ["F9E1"], answer: a("whi-f9e1", "Whirlpool F9 E1: draining too slowly", "The water takes too long to drain out.", noDrain)),
+            Code(brand: "Whirlpool", codes: ["F5E2"], answer: a("whi-f5e2", "Whirlpool F5 E2: door isn't locked", "The door isn't shut or the lock can't latch.", door)),
+            Code(brand: "Whirlpool", codes: ["SUD", "SD"], answer: a("whi-sud", "Whirlpool Sud: too many suds", "There's too much foam inside.", suds, .info)),
+            Code(brand: "Whirlpool", codes: ["LOC", "LC"], answer: a("whi-lc", "Whirlpool LC: controls are locked", "Not a fault: the buttons are locked.", ["Hold the button with the lock on it for 3 seconds."], .info)),
+            Code(brand: "Miele", codes: ["F11"], answer: a("mie-f11", "Miele F11: not draining", "The water can't drain out.", ["Turn the machine off.", "Straighten the drain hose if it's kinked.", "Take out the filters, rinse them, and clear anything from under them.", "Put them back firmly and run the cycle again."])),
+            Code(brand: "Miele", codes: ["F12", "F13", "F132"], answer: a("mie-f13", "Miele F12 / F13: no water coming in", "The machine can't fill with water.", noWater)),
+            Code(brand: "Miele", codes: ["F33"], answer: a("mie-f33", "Miele F33: door isn't closed", "Something keeps the door from closing.", door)),
+            Code(brand: "Miele", codes: ["F70"], answer: a("mie-f70", "Miele F70: leak protection", "The waterproof system found water and stopped the machine.", ["Turn the machine off and close the water tap.", "Look for water under it and at the hoses.", "Don't use it again until it has been repaired."], .stopNow)),
         ]
     }()
 
-    static let brands = ["Samsung", "LG", "Bosch"]
+    static let brands = ["Samsung", "LG", "Bosch", "Whirlpool", "Miele"]
 
     /// Error codes and makers the camera read on a display or a sticker.
     static func codes(in text: String) -> (brand: String?, matches: [Code]) {
@@ -149,6 +162,9 @@ enum FixIt {
         let tokens = Set(up.components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty && $0.count <= 4 })
         // Displays mix up 0/O and 5/S: "OE" can read as "0E", "5UD" as "SUD".
         var seen = tokens
+        // "F8 E1" is shown in two halves.
+        let row = up.components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }
+        for (a, b) in zip(row, row.dropFirst()) where a.count + b.count <= 4 && a.count >= 2 && b.count >= 2 { seen.insert(a + b) }
         for t in tokens { seen.insert(t.replacingOccurrences(of: "0", with: "O")); seen.insert(t.replacingOccurrences(of: "O", with: "0")); seen.insert(t.replacingOccurrences(of: "5", with: "S")) }
         var found = codes.filter { c in c.codes.contains { seen.contains($0) } }
         if let brand { let mine = found.filter { $0.brand == brand }; if !mine.isEmpty { found = mine } }

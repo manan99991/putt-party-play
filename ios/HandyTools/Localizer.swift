@@ -64,7 +64,7 @@ final class Localizer {
     }
     /// One language's words. The file holds all eight (5 MB, a fifth of a second to go through on the way to the first screen), so the
     /// one in use is kept on its own after the first time, and that takes a few milliseconds.
-    private static func read(_ lang: String) -> [String: String] {
+    static func read(_ lang: String) -> [String: String] {
         guard let url = words else { return [:] }
         let size = (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
         let build = "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") ?? "0")-\(size)"

@@ -32,12 +32,12 @@ struct DayDiaryView: View {
     @State private var notifOff = false
 
     var body: some View {
-        ToolPage(title: "Mood Diary", subtitle: "How did today go? One tap saves it — then say why if you like. Private, locked, only on your phone.", working: saving) {
+        ToolPage(title: "Mood Diary", subtitle: "How did today go? One tap saves it — then say or write why if you like. Private, locked, only on your phone.", working: saving) {
             VStack(spacing: HandySpacing.s16) {
                 Text(DayDiary.diaryDay().formatted(date: .complete, time: .omitted)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 if let r = recordingMood { recordingCard(r) } else if let m = finished { finishedCard(m) } else if let m = askWhy { followUp(m) } else { moodButton }
                 if finished != nil {
-                    EmptyView()
+                    DiaryMoreCard(day: $today)
                 } else if let t = thanks {
                     Label { Text(L(t)).font(HandyFont.body) } icon: { Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.green) }
                         .cardStyle(padding: HandySpacing.s12).transition(.opacity)
@@ -378,6 +378,8 @@ struct DiaryCalendarView: View {
     @State private var picked: DayDiary.Day?
     @State private var showMonthReview = false
     @State private var insight: DayDiary.Insight?
+    @State private var together: [DayDiary.Together] = []
+    @State private var whole = ""
     private let cal = Calendar.current
     private let store = DiaryStore.shared
 
@@ -425,6 +427,15 @@ struct DiaryCalendarView: View {
                     }
                 }.font(HandyFont.caption)
 
+                if !together.isEmpty {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(L("What went with your good days")).font(HandyFont.bodyStrong)
+                        ForEach(together.prefix(4), id: \.what) { t in Text(LF("%1$@: %2$d%% good days, %3$d%% without it", L(t.what), t.good, t.usual)).font(HandyFont.body).fixedSize(horizontal: false, vertical: true) }
+                        Text(L("Only what went together in your diary. It doesn't say why, and it isn't medical advice.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                    }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
+                }
+                if !whole.isEmpty { ShareButton(item: whole) { Label(L("Take my diary out as text"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("diary-export") }
+
                 // Already unlocked here, so the month's review opens straight away — no second PIN.
                 Button { showMonthReview = true } label: {
                     Label(L("This month's review"), systemImage: "sparkles.rectangle.stack").frame(maxWidth: .infinity)
@@ -438,7 +449,7 @@ struct DiaryCalendarView: View {
         }
         .onAppear(perform: load)
         // The look-back insight decrypts every logged day, so it's computed off the main thread (never freeze).
-        .task { if insight == nil { let all = await Task.detached { DiaryStore.shared.allDays() }.value; insight = DayDiary.insight(all) } }
+        .task { if insight == nil { let all = await Task.detached { DiaryStore.shared.allDays() }.value; insight = DayDiary.insight(all); together = DayDiary.together(all); whole = all.isEmpty ? "" : DayDiary.text(all) } }
         .sheet(item: Binding(get: { picked.map { DayBox(day: $0) } }, set: { picked = $0?.day })) { DiaryDayView(day: $0.day) }
     }
 
@@ -473,9 +484,10 @@ struct DiaryDayView: View {
         NavigationStack {
             List {
                 Section {
-                    Label(day.mood == .good ? L("A good day") : L("A hard day"), systemImage: "circle.fill")
+                    Label(L(DayDiary.words(day)), systemImage: "circle.fill")
                         .foregroundStyle(day.mood == .good ? Color(hex: 0x2FBF71) : Color(hex: 0xFF5A5F)).font(HandyFont.bodyStrong)
                 }
+                if let w = day.did, !w.isEmpty { Text(w.map { L($0) }.joined(separator: " · ")).font(HandyFont.body) }
                 if day.notes.isEmpty {
                     Text(L("You logged the day with one tap — no voice note.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }

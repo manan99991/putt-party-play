@@ -10,6 +10,7 @@ struct PriceListView: View {
     @State private var name = ""
     @State private var price = ""
     @State private var unit = ""
+    @State private var group = ""
     @State private var editing: PriceList.Item?
     @State private var note = ""
     @State private var sendURL: URL?
@@ -26,7 +27,9 @@ struct PriceListView: View {
             ])
             PriceReadCard()
             addCard
-            if !list.items.isEmpty { itemsCard; sendCard }
+            if !list.items.isEmpty { itemsCard }
+            PriceSheetCard()
+            if !list.items.isEmpty { sendCard }
             Text(L("Stays on your phone. Nothing is uploaded.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
         }
         .onAppear(perform: seedForTests)
@@ -48,11 +51,14 @@ struct PriceListView: View {
                 Spacer(minLength: 0)
                 Text(currency).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
+            TextField(L("Group (optional), e.g. Repairs"), text: $group).bizField().accessibilityIdentifier("price-group")
+            let groups = Array(Set(list.items.compactMap(\.group))).sorted()
+            if !groups.isEmpty { HandyFlow(spacing: 6) { ForEach(groups, id: \.self) { g in Button(g) { group = g }.buttonStyle(.bordered).tint(group == g ? HandyColor.accent : .gray) } } }
             HStack(spacing: HandySpacing.s8) {
                 Button(action: save) { Label(L(editing == nil ? "Add to list" : "Save"), systemImage: "plus.circle.fill").frame(maxWidth: .infinity) }
                     .primaryButton().disabled(!canSave).accessibilityIdentifier("price-add")
                 if editing != nil {
-                    Button(L("Cancel")) { editing = nil; name = ""; price = ""; unit = "" }.secondaryButton()
+                    Button(L("Cancel")) { editing = nil; name = ""; price = ""; unit = ""; group = "" }.secondaryButton()
                 }
             }
         }
@@ -62,7 +68,9 @@ struct PriceListView: View {
     private var itemsCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Text(String(format: L("Your list (%d)"), list.items.count)).font(HandyFont.cardTitle).foregroundStyle(HandyColor.textPrimary)
-            ForEach(list.items) { i in
+            ForEach(PriceList.grouped(list.items), id: \.name) { g in
+            if !g.name.isEmpty { Text(g.name).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent).padding(.top, 6) }
+            ForEach(g.items) { i in
                 HStack(spacing: HandySpacing.s8) {
                     Text(i.label).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary).lineLimit(2)
                     Spacer(minLength: 4)
@@ -70,14 +78,15 @@ struct PriceListView: View {
                 }
                 .padding(.vertical, 4)
                 .contentShape(Rectangle())
-                .onTapGesture { editing = i; name = i.name; price = Amount.typed(i.price); unit = i.unit }
+                .onTapGesture { editing = i; name = i.name; price = Amount.typed(i.price); unit = i.unit; group = i.group ?? "" }
                 .contextMenu {
-                    Button { editing = i; name = i.name; price = Amount.typed(i.price); unit = i.unit } label: { Label(L("Change"), systemImage: "pencil") }
+                    Button { editing = i; name = i.name; price = Amount.typed(i.price); unit = i.unit; group = i.group ?? "" } label: { Label(L("Change"), systemImage: "pencil") }
                     Button(role: .destructive) { list.remove(i.id) } label: { Label(L("Delete"), systemImage: "trash") }
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityAction(named: L("Delete")) { list.remove(i.id) }
                 .accessibilityIdentifier("price-item-\(i.name)")
+            }
             }
             Text(L("Tap an item to change it; touch and hold to delete.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
         }
@@ -118,11 +127,12 @@ struct PriceListView: View {
     private func save() {
         guard canSave else { return }
         let n = name.trimmingCharacters(in: .whitespaces)
-        if var e = editing { e.name = n; e.price = number(price); e.unit = unit; list.update(e); editing = nil }
-        else { list.add(PriceList.Item(name: n, price: number(price), unit: unit)) }
+        if var e = editing { e.name = n; e.price = number(price); e.unit = unit; e.group = heading; list.update(e); editing = nil }
+        else { list.add(PriceList.Item(name: n, price: number(price), unit: unit, group: heading)) }
         HandyHaptics.success()
-        name = ""; price = ""; unit = ""
+        name = ""; price = ""; unit = ""      // the group stays: the next thing is mostly in the same one
     }
+    private var heading: String? { let g = group.trimmingCharacters(in: .whitespaces); return g.isEmpty ? nil : g }
 
     private func makePDF() {
         guard let u = list.file(from: from, currency: currency, note: note) else { return }

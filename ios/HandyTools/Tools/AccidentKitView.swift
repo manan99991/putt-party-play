@@ -21,6 +21,10 @@ struct AccidentKitView: View {
     @StateObject private var whereAmI = WhereAmI()
     @State private var scenePicks: [PhotosPickerItem] = []
     @State private var checks: Set<Int> = []
+    @State private var drawing = false
+    /// Counts drawings, so a new one is kept like any other change.
+    @State private var drawings = 0
+    @State private var showMine = false
 
     private let safety = [
         "Are you or anyone hurt? Call emergency services first.",
@@ -38,7 +42,11 @@ struct AccidentKitView: View {
             ])
             safetyCard
             otherCard
+            ForEach(report.others.indices, id: \.self) { i in moreCard(i) }
+            Button { report.others.append(.init()) } label: { Label(L("Another car"), systemImage: "plus").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("accident-add-car")
+            mineCard
             photosCard
+            sketchCard
             detailsCard
             if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             Button { makeReport() } label: { Label(L("Make the report"), systemImage: "doc.richtext.fill").frame(maxWidth: .infinity) }
@@ -50,9 +58,10 @@ struct AccidentKitView: View {
             else if canBringBack { Button(L("Bring back the last report")) { draft.bringBack(); Task { await open() } }.textButton().accessibilityIdentifier("accident-back") }
         }
         .confirmationDialog(L("Start a new report?"), isPresented: $askNew, titleVisibility: .visible) {
-            Button(L("Start a new report")) { draft.startOver(); report = AccidentKit.Report(); names = []; made = nil; problem = nil; note = nil; canBringBack = draft.canBringBack }
+            Button(L("Start a new report")) { draft.startOver(); report = AccidentKit.Report(); if let m = AccidentKit.myDetails() { report.mine = m }; names = []; made = nil; problem = nil; note = nil; canBringBack = draft.canBringBack }
             Button(L("Cancel"), role: .cancel) {}
         } message: { Text(L("This one is kept, and you can bring it back until you start another.")) }
+        .sheet(isPresented: $drawing) { AccidentSketchPage(cars: [L("Me")] + (0...report.others.count).map { $0 == 0 ? L("Other") : L("Other") + " \($0 + 1)" }) { report.sketch = $0; drawings += 1 } }
         .sheet(item: $shot) { k in
             CameraShot { img in shot = nil; if let img { handle(img, k) } }.ignoresSafeArea()
         }
@@ -110,6 +119,42 @@ struct AccidentKitView: View {
             field("Policy number", $report.other.policy)
             field("Plate", $report.other.plate)
             field("Car (make, model, colour)", $report.other.car)
+            DamagePicker(title: "Where is it damaged?", spots: $report.other.damage)
+        }.cardStyle()
+    }
+
+    private func moreCard(_ i: Int) -> some View {
+        let d = Binding(get: { report.others.indices.contains(i) ? report.others[i] : .init() }, set: { if report.others.indices.contains(i) { report.others[i] = $0 } })
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack { Text(L("Another driver") + (report.others.count > 1 ? " \(i + 2)" : "")).font(HandyFont.bodyStrong); Spacer(); Button { report.others.remove(at: i) } label: { Image(systemName: "trash").frame(width: 40, height: 40).contentShape(Rectangle()) }.buttonStyle(.plain).foregroundStyle(HandyColor.textSecondary).accessibilityLabel(L("Take this car out")) }
+            field("Name", d.name); field("Phone", d.phone, .phonePad); field("Licence number", d.licence); field("Insurer", d.insurer); field("Policy number", d.policy); field("Plate", d.plate); field("Car (make, model, colour)", d.car)
+            DamagePicker(title: "Where is it damaged?", spots: d.damage)
+        }.cardStyle()
+    }
+
+    /// Your own side: typed once, there next time.
+    private var mineCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(L("Your car")).font(HandyFont.bodyStrong)
+            DamagePicker(title: "Where is it damaged?", spots: $report.mine.damage)
+            DisclosureGroup(L("Your details"), isExpanded: $showMine) {
+                VStack(spacing: 10) {
+                    field("Name", $report.mine.name); field("Phone", $report.mine.phone, .phonePad); field("Licence number", $report.mine.licence); field("Insurer", $report.mine.insurer); field("Policy number", $report.mine.policy); field("Plate", $report.mine.plate); field("Car (make, model, colour)", $report.mine.car)
+                    Text(L("Kept on your phone for the next report.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                }.padding(.top, 8)
+            }.font(HandyFont.body).tint(HandyColor.accent)
+        }.cardStyle()
+        .onChange(of: report.mine) { _, m in if loaded { AccidentKit.myDetails(m) } }
+    }
+
+    private var sketchCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(L("Sketch")).font(HandyFont.bodyStrong)
+            if let s = report.sketch { Image(uiImage: s).resizable().scaledToFit().frame(maxHeight: 220).frame(maxWidth: .infinity).clipShape(RoundedRectangle(cornerRadius: 8)).overlay(RoundedRectangle(cornerRadius: 8).stroke(HandyColor.border)) }
+            HStack(spacing: 8) {
+                Button { drawing = true } label: { Label(L(report.sketch == nil ? "Draw what happened" : "Draw it again"), systemImage: "scribble.variable").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("accident-sketch")
+                if report.sketch != nil { Button { report.sketch = nil; drawings += 1 } label: { Image(systemName: "trash").accessibilityLabel(L("Take the sketch out")) }.compactButton() }
+            }
         }.cardStyle()
     }
 
@@ -190,12 +235,13 @@ struct AccidentKitView: View {
     }
 
     private func add(_ img: UIImage) { report.photos.append(img); names.append(UUID().uuidString + ".jpg") }
-    private var stamp: String { [report.place, report.other.all, report.witness, report.notes, report.police, String(report.injuries), names.joined()].joined(separator: "\u{1}") }
+    private var stamp: String { [report.place, report.other.all, report.mine.all, report.others.map(\.all).joined(), String(drawings), report.witness, report.notes, report.police, String(report.injuries), names.joined()].joined(separator: "\u{1}") }
 
     private func open() async {
         let d = draft
         let kept = await Task.detached(priority: .userInitiated) { d.load() }.value
         if let kept, report.isEmpty { report = kept.0; names = kept.1; if !kept.0.isEmpty { note = "Everything from before is still here." } }
+        if report.mine.isEmpty, let m = AccidentKit.myDetails() { report.mine = m }
         canBringBack = d.canBringBack; loaded = true
     }
 
