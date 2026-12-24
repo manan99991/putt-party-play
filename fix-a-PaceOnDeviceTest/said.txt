@@ -1,0 +1,74 @@
+NEWWORK|pace|sound 1.5x faster: 219 Hz, loud at 1.41, 2.670294784580499 s
+NEWWORK|pace|sound 2x faster: 220 Hz, loud at 1.07, 1.9969160997732427 s
+NEWWORK|pace|sound 3x faster: 219 Hz, loud at 0.72, 1.3235374149659864 s
+NEWWORK|pace|sound 4x faster: 220 Hz, loud at 0.55, 0.9984580498866213 s
+NEWWORK|pace|sound 5x faster: 219 Hz, loud at 0.45, 0.7894784580498866 s
+NEWWORK|pace|sound 10x faster: 219 Hz, loud at 0.25, 0.3947392290249433 s
+NEWWORK|pace|sound 1.5x slower: 219 Hz, loud at 3.11, 6.013968253968254 s
+NEWWORK|pace|sound 2x slower: 220 Hz, loud at 4.13, 8.034104308390022 s
+NEWWORK|pace|sound 3x slower: 220 Hz, loud at 6.18, 12.027936507936507 s
+NEWWORK|pace|sound 4x slower: 220 Hz, loud at 8.22, 16.04498866213152 s
+NEWWORK|pace|sound 5x slower: 220 Hz, loud at 10.26, 20.06204081632653 s
+NEWWORK|pace|sound 10x slower: 220 Hz, loud at 20.47, 40.147301587301584 s
+NEWWORK|pace|sound 32x faster: 315 Hz, loud at 0.04, 0.11609977324263039 s
+NEWWORK|pace|pace-30-quiet.mp4 1.5x faster: 2.667 s of 2.67, (360, 640), 120 of 120 pictures, last 119, sound none, 13 KB to 15 KB, made in 30 ms
+NEWWORK|pace|pace-30-quiet.mp4 2x faster: 2.0 s of 2.00, (360, 640), 120 of 120 pictures, last 119, sound none, 13 KB to 15 KB, made in 33 ms
+NEWWORK|pace|pace-30-quiet.mp4 3x faster: 1.333 s of 1.33, (360, 640), 59 of 120 pictures, last 119, sound none, 13 KB to 46 KB, made in 21959 ms
+NEWWORK|pace|pace-30-quiet.mp4 4x faster: 1.0 s of 1.00, (360, 640), 59 of 120 pictures, last 119, sound none, 13 KB to 46 KB, made in 21776 ms
+NEWWORK|pace|pace-30-quiet.mp4 5x faster: 0.8 s of 0.80, (360, 640), 40 of 120 pictures, last 119, sound none, 13 KB to 46 KB, made in 21755 ms
+NEWWORK|pace|pace-30-quiet.mp4 10x faster: 0.4 s of 0.40, (360, 640), 24 of 120 pictures, last 119, sound none, 13 KB to 28 KB, made in 21796 ms
+NEWWORK|pace|pace-30-quiet.mp4 1.5x slower: 6.0 s of 6.00, (360, 640), 120 of 120 pictures, last 119, sound none, 13 KB to 15 KB, made in 25 ms
+NEWWORK|pace|pace-30-quiet.mp4 2x slower: 8.0 s of 8.00, (360, 640), 120 of 120 pictures, last 119, sound none, 13 KB to 15 KB, made in 26 ms
+NEWWORK|pace|pace-30-quiet.mp4 3x slower: 12.0 s of 12.00, (360, 640), 120 of 120 pictures, last 119, sound none, 13 KB to 15 KB, made in 24 ms
+NEWWORK|pace|pace-30-quiet.mp4 4x slower: 16.0 s of 16.00, (360, 640), 120 of 120 pictures, last 119, sound none, 13 KB to 15 KB, made in 26 ms
+NEWWORK|pace|pace-30-quiet.mp4 5x slower: 20.0 s of 20.00, (360, 640), 120 of 120 pictures, last 119, sound none, 13 KB to 15 KB, made in 27 ms
+NEWWORK|pace|pace-30-quiet.mp4 10x slower: 40.0 s of 40.00, (360, 640), 120 of 120 pictures, last 119, sound none, 13 KB to 15 KB, made in 25 ms
+NEWWORK|pace|pace-slow-240.mp4 1.5x faster: 1.347 s of 1.35, (640, 360), 81 of 480 pictures, last 479, sound 219 Hz, loud at 0.71, 1.35 s, 75 KB to 109 KB, made in 26839 ms
+NEWWORK|pace|pace-slow-240.mp4 2x faster: 1.0 s of 1.01, (640, 360), 61 of 480 pictures, last 479, sound 220 Hz, loud at 0.54, 1.00 s, 75 KB to 70 KB, made in 26730 ms
+NEWWORK|pace|pace-slow-240.mp4 3x faster: 0.673 s of 0.67, (640, 360), 41 of 480 pictures, last 479, sound 220 Hz, loud at 0.37, 0.67 s, 75 KB to 54 KB, made in 26742 ms
+NEWWORK|pace|pace-slow-240.mp4 4x faster: 0.5 s of 0.51, (640, 360), 31 of 480 pictures, last 479, sound 218 Hz, loud at 0.29, 0.49 s, 75 KB to 37 KB, made in 26794 ms
+NEWWORK|pace|pace-slow-240.mp4 5x faster: 0.4 s of 0.40, (640, 360), 25 of 480 pictures, last 479, sound 219 Hz, loud at 0.24, 0.39 s, 75 KB to 37 KB, made in 26623 ms
+NEWWORK|pace|pace-slow-240.mp4 10x faster: 0.201 s of 0.20, (640, 360), 14 of 480 pictures, last 479, sound 224 Hz, loud at 0.14, 0.19 s, 75 KB to 23 KB, made in 26485 ms
+NEWWORK|pace|pace-slow-240.mp4 1.5x slower: 3.019 s of 3.03, (640, 360), 160 of 480 pictures, last 479, sound 220 Hz, loud at 1.54, 3.02 s, 75 KB to 223 KB, made in 27095 ms
+NEWWORK|pace|pace-slow-240.mp4 2x slower: 4.04 s of 4.05, (640, 360), 239 of 480 pictures, last 479, sound 219 Hz, loud at 2.04, 4.04 s, 75 KB to 272 KB, made in 27194 ms
+NEWWORK|pace|pace-slow-240.mp4 3x slower: 6.06 s of 6.07, (640, 360), 239 of 480 pictures, last 479, sound 220 Hz, loud at 3.04, 6.06 s, 75 KB to 309 KB, made in 27341 ms
+NEWWORK|pace|pace-slow-240.mp4 4x slower: 8.081 s of 8.09, (640, 360), 480 of 480 pictures, last 479, sound 220 Hz, loud at 4.03, 8.08 s, 75 KB to 187 KB, made in 2205 ms
+NEWWORK|pace|pace-slow-240.mp4 5x slower: 10.101 s of 10.12, (640, 360), 480 of 480 pictures, last 479, sound 220 Hz, loud at 5.03, 10.10 s, 75 KB to 221 KB, made in 2594 ms
+NEWWORK|pace|pace-slow-240.mp4 10x slower: 20.178 s of 20.23, (640, 360), 480 of 480 pictures, last 479, sound 220 Hz, loud at 10.00, 20.18 s, 75 KB to 389 KB, made in 4254 ms
+NEWWORK|pace|pace-30.mp4 20x faster: 0.2 s of 0.20, (640, 360), 13 of 120 pictures, last 119, sound 215 Hz, loud at 0.14, 0.19 s, 66 KB to 17 KB, made in 24265 ms
+NEWWORK|pace|pace-30.mp4 32x faster: 0.125 s of 0.13, (640, 360), 9 of 120 pictures, last 119, sound 258 Hz, loud at 0.10, 0.12 s, 66 KB to 11 KB, made in 24102 ms
+NEWWORK|pace|pace-30.mp4 50x faster: 0.08 s of 0.08, (640, 360), 6 of 120 pictures, last 119, sound none, 66 KB to 8 KB, made in 21827 ms
+NEWWORK|pace|pace-30.mp4 100x faster: 0.041 s of 0.04, (640, 360), 4 of 120 pictures, last 119, sound none, 66 KB to 6 KB, made in 21816 ms
+NEWWORK|pace|joined 3x slower: 10.031 to 30.093 s, sound true, 256 pictures
+NEWWORK|pace|joined 1.5x faster: 10.031 to 6.687 s, sound true, 256 pictures
+NEWWORK|pace|joined 5x faster: 10.031 to 2.0 s, sound true, 85 pictures
+NEWWORK|pace|HDR 10x slower: true, video/hevc, 40.0 s, sound true
+NEWWORK|pace|HDR 3x slower: true, video/hevc, 12.0 s, sound true
+NEWWORK|pace|HDR 2x slower: true, video/hevc, 8.0 s, sound true
+NEWWORK|pace|HDR 1.5x faster: true, video/hevc, 2.666666 s, sound true
+NEWWORK|pace|HDR 2x faster: true, video/hevc, 2.0 s, sound true
+NEWWORK|pace|HDR 5x faster, made again: hdr true, video/hevc, 0.8 s
+NEWWORK|pace|pace-60-up.mp4 1.5x faster: 2.67 s of 2.68, (360, 640), 119 of 240 pictures, last 239, sound 219 Hz, loud at 1.37, 2.67 s, 78 KB to 155 KB, made in 25654 ms
+NEWWORK|pace|pace-60-up.mp4 2x faster: 2.0 s of 2.01, (360, 640), 119 of 240 pictures, last 239, sound 220 Hz, loud at 1.04, 2.00 s, 78 KB to 144 KB, made in 25629 ms
+NEWWORK|pace|pace-60-up.mp4 3x faster: 1.333 s of 1.34, (360, 640), 80 of 240 pictures, last 239, sound 219 Hz, loud at 0.71, 1.32 s, 78 KB to 110 KB, made in 25534 ms
+NEWWORK|pace|pace-60-up.mp4 4x faster: 1.0 s of 1.01, (360, 640), 60 of 240 pictures, last 239, sound 220 Hz, loud at 0.54, 1.00 s, 78 KB to 70 KB, made in 25569 ms
+NEWWORK|pace|pace-60-up.mp4 5x faster: 0.8 s of 0.80, (360, 640), 48 of 240 pictures, last 239, sound 219 Hz, loud at 0.44, 0.79 s, 78 KB to 72 KB, made in 25508 ms
+NEWWORK|pace|pace-60-up.mp4 10x faster: 0.4 s of 0.40, (360, 640), 25 of 240 pictures, last 239, sound 219 Hz, loud at 0.24, 0.39 s, 78 KB to 37 KB, made in 25395 ms
+NEWWORK|pace|pace-60-up.mp4 1.5x slower: 6.014 s of 6.03, (360, 640), 240 of 240 pictures, last 239, sound 220 Hz, loud at 3.04, 6.01 s, 78 KB to 130 KB, made in 3198 ms
+NEWWORK|pace|pace-60-up.mp4 2x slower: 8.034 s of 8.05, (360, 640), 240 of 240 pictures, last 239, sound 219 Hz, loud at 4.04, 8.03 s, 78 KB to 163 KB, made in 3476 ms
+NEWWORK|pace|pace-60-up.mp4 3x slower: 12.051 s of 12.07, (360, 640), 240 of 240 pictures, last 239, sound 220 Hz, loud at 6.04, 12.05 s, 78 KB to 230 KB, made in 3653 ms
+NEWWORK|pace|pace-60-up.mp4 4x slower: 16.068 s of 16.09, (360, 640), 240 of 240 pictures, last 239, sound 220 Hz, loud at 8.03, 16.07 s, 78 KB to 298 KB, made in 4304 ms
+NEWWORK|pace|pace-60-up.mp4 5x slower: 20.085 s of 20.12, (360, 640), 240 of 240 pictures, last 239, sound 220 Hz, loud at 10.03, 20.09 s, 78 KB to 365 KB, made in 4882 ms
+NEWWORK|pace|pace-60-up.mp4 10x slower: 40.171 s of 40.23, (360, 640), 240 of 240 pictures, last 239, sound 220 Hz, loud at 20.00, 40.17 s, 78 KB to 701 KB, made in 8559 ms
+NEWWORK|pace|pace-30.mp4 1.5x faster: 2.67 s of 2.68, (640, 360), 120 of 120 pictures, last 119, sound 219 Hz, loud at 1.37, 2.67 s, 66 KB to 60 KB, made in 2764 ms
+NEWWORK|pace|pace-30.mp4 2x faster: 2.0 s of 2.01, (640, 360), 120 of 120 pictures, last 119, sound 220 Hz, loud at 1.04, 2.00 s, 66 KB to 49 KB, made in 2630 ms
+NEWWORK|pace|pace-30.mp4 3x faster: 1.333 s of 1.34, (640, 360), 59 of 120 pictures, last 119, sound 219 Hz, loud at 0.71, 1.32 s, 66 KB to 67 KB, made in 24273 ms
+NEWWORK|pace|pace-30.mp4 4x faster: 1.0 s of 1.01, (640, 360), 59 of 120 pictures, last 119, sound 220 Hz, loud at 0.54, 1.00 s, 66 KB to 62 KB, made in 24267 ms
+NEWWORK|pace|pace-30.mp4 5x faster: 0.8 s of 0.80, (640, 360), 40 of 120 pictures, last 119, sound 219 Hz, loud at 0.44, 0.79 s, 66 KB to 55 KB, made in 24265 ms
+NEWWORK|pace|pace-30.mp4 10x faster: 0.4 s of 0.40, (640, 360), 24 of 120 pictures, last 119, sound 219 Hz, loud at 0.24, 0.39 s, 66 KB to 34 KB, made in 24159 ms
+NEWWORK|pace|pace-30.mp4 1.5x slower: 6.014 s of 6.03, (640, 360), 120 of 120 pictures, last 119, sound 220 Hz, loud at 3.04, 6.01 s, 66 KB to 115 KB, made in 3306 ms
+NEWWORK|pace|pace-30.mp4 2x slower: 8.034 s of 8.05, (640, 360), 120 of 120 pictures, last 119, sound 219 Hz, loud at 4.04, 8.03 s, 66 KB to 152 KB, made in 3451 ms
+NEWWORK|pace|pace-30.mp4 3x slower: 12.051 s of 12.07, (640, 360), 120 of 120 pictures, last 119, sound 220 Hz, loud at 6.04, 12.05 s, 66 KB to 219 KB, made in 3683 ms
+NEWWORK|pace|pace-30.mp4 4x slower: 16.068 s of 16.09, (640, 360), 120 of 120 pictures, last 119, sound 220 Hz, loud at 8.03, 16.07 s, 66 KB to 286 KB, made in 4361 ms
+NEWWORK|pace|pace-30.mp4 5x slower: 20.085 s of 20.12, (640, 360), 120 of 120 pictures, last 119, sound 220 Hz, loud at 10.03, 20.09 s, 66 KB to 353 KB, made in 4819 ms
+NEWWORK|pace|pace-30.mp4 10x slower: 40.171 s of 40.23, (640, 360), 120 of 120 pictures, last 119, sound 220 Hz, loud at 20.00, 40.17 s, 66 KB to 689 KB, made in 8132 ms
