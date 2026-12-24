@@ -128,23 +128,12 @@ struct GuideView: View {
 
     // MARK: the page — what it is, Open, the jobs that fit, anything else, all tools
 
-    /// The jobs for exactly this thing, best first: only what this phone can do and this page can open, never the same name twice.
+    /// The jobs for exactly this thing, best first. Worked out when what it is changes, not on every redraw.
     private var jobs: [(id: String, title: String)] {
-        let a = what; var seen = Set<String>(), out: [(id: String, title: String)] = []
-        for id in WhatIsItJobs.jobs(a) where option(id) != nil {
-            let t = WhatIsItJobs.title(id, a)
-            if !t.isEmpty, seen.insert(t).inserted { out.append((id, t)) }
-        }
-        // A page of words can also become a Word file, which no tool of its own does.
-        if a.type == .pdf && a.state != .locked || a.type == .photo && [.letter, .contract, .cv, .bookPage, .recipe, .homework, .handwriting].contains(a.subject) || [.text, .word].contains(a.type) && a.subject != .phone { out.insert(("word", "Turn into Word"), at: min(3, out.count)) }
-        return Array(out.prefix(6))
+        let a = what; if let k = memo.jobs, k.0 == a { return k.1 }
+        return memo.keep(jobs: PageJobs.list(a, given.payload, mine: mine), for: a)
     }
-    /// The option a name stands for, or nil when it isn't here on this phone.
-    private func option(_ id: String) -> Guide.Option? {
-        if id == "voices" { return kind == .audio ? .voices : nil }
-        if id.hasPrefix("tool-") { let t = String(id.dropFirst(5)); return TOOLS.contains { $0.id == t } && ToolHandoff.takes(t, given.payload) ? .tool(t) : nil }
-        let c = String(id.dropFirst(6)); return (OwnFlows.all + chains).first { $0.id == c }.map { .chain($0) } ?? (kind == .image ? ChainTemplates.all.first { $0.id == c && $0.unavailable == nil }.map { .chain($0) } : nil)
-    }
+    private func option(_ id: String) -> Guide.Option? { PageJobs.option(id, given.payload, mine: mine) }
     private func start(_ id: String) {
         Diagnostics.shared.crumb("Page: chose \(id)")
         if id == "word" { path.append(.word) } else if let o = option(id) { open(o) }
@@ -212,7 +201,7 @@ struct GuideView: View {
     private func askForIt() {
         let q = wish.trimmingCharacters(in: .whitespacesAndNewlines); guard !q.isEmpty, !wishing else { return }
         wishing = true; answered = nil
-        let a = what, can = everyJob
+        let a = what, can = PageJobs.all(a, given.payload, mine: mine)
         Task {
             let w = await OffPool.run { Wish.read(q, file: a, kind: given.payload.kind, offered: can) }
             wishing = false
@@ -224,10 +213,6 @@ struct GuideView: View {
             default: withAnimation { answered = w }
             }
         }
-    }
-    /// Every job this thing can go to from here: the ones on the page, then all the rest.
-    private var everyJob: [String] {
-        WhatIsItJobs.once(WhatIsItJobs.jobs(what).filter { option($0) != nil } + ["word"].filter { _ in [.pdf, .image, .photoFile, .text].contains(given.payload.kind) } + tools.map { "tool-" + $0 } + chains.map { "chain-" + $0.id })
     }
     /// Never a dead end: what can't be done is said plainly, then the closest jobs, one tap each.
     private func wishAnswer(_ w: Wish) -> some View {
@@ -796,6 +781,8 @@ final class GuideMemo: ObservableObject {
     var goals: [(goal: String, options: [Guide.Option])]?
     var videoJobs: [(goal: String, options: [Guide.Option])]?
     var whole: [(goal: String, options: [Guide.Option])]?
+    var jobs: (WhatIsIt.Answer, [(id: String, title: String)])?
+    func keep(jobs j: [(id: String, title: String)], for a: WhatIsIt.Answer) -> [(id: String, title: String)] { jobs = (a, j); return j }
     func keep(whole w: [(goal: String, options: [Guide.Option])]) -> [(goal: String, options: [Guide.Option])] { whole = w; return w }
     func keep(chains c: [Chain]) -> [Chain] { chains = c; return c }
     func keep(goals g: [(goal: String, options: [Guide.Option])]) -> [(goal: String, options: [Guide.Option])] { goals = g; return g }

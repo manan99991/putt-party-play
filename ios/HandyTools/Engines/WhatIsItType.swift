@@ -154,7 +154,7 @@ enum RealType: String, CaseIterable, Codable, Sendable {
         let whole = find([0x50, 0x4B, 5, 6], in: tail[...]) != nil
         var f: Found
         if has("word/") { f = Found(type: .word, ext: "docx") } else if has("xl/") { f = Found(type: .sheet, ext: "xlsx") } else if has("ppt/") { f = Found(type: .slides, ext: "pptx") }
-        else if has("application/epub") { f = Found(type: .book, ext: "epub") }
+        else if has("application/epub") || has("META-INF/container.xml") { f = Found(type: .book, ext: "epub") }
         else if has("opendocument.text") { f = Found(type: .word, ext: "odt") } else if has("opendocument.spreadsheet") { f = Found(type: .sheet, ext: "ods") } else if has("opendocument.presentation") { f = Found(type: .slides, ext: "odp") }
         else if has("Index/Document.iwa") || has("index.apxl") { f = named(["pages", "numbers", "key"].contains(ext) ? ext : "pages") }
         else if has("AndroidManifest.xml") { f = Found(type: .zip, ext: "apk") }

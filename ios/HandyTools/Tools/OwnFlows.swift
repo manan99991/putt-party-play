@@ -22,3 +22,38 @@ enum OptionLook {
 /// "Every time I …": the sentence goes to Home's box, where helpers are built.
 @MainActor enum BuildThis { static var words: String? }
 extension Notification.Name { static let buildThis = Notification.Name("handytools.buildThis") }
+
+/// The page's jobs for one thing: what WhatIsItJobs names, less what this phone or this page can't do, never the same name twice.
+@MainActor enum PageJobs {
+    /// The option a name stands for, or nil when it isn't here for this thing.
+    static func option(_ id: String, _ p: ChainPayload, mine: [Chain] = []) -> Guide.Option? {
+        if id == "voices" { return p.kind == .audio ? .voices : nil }
+        if id.hasPrefix("tool-") { let t = String(id.dropFirst(5)); return TOOLS.contains { $0.id == t } && ToolHandoff.takes(t, p) ? .tool(t) : nil }
+        guard id.hasPrefix("chain-") else { return nil }
+        let c = String(id.dropFirst(6)), k: ChainKind = p.kind == .photoFile ? .image : p.kind
+        return (OwnFlows.all + mine + ChainTemplates.all).first { $0.id == c && $0.problem(starting: k) == nil && $0.unavailable == nil }.map { .chain($0) }
+    }
+    static func wordy(_ a: WhatIsIt.Answer) -> Bool {
+        switch a.type {
+        case .pdf: return a.state == .fine
+        case .photo: return a.subject.map { [.letter, .contract, .cv, .bookPage, .recipe, .homework, .handwriting, .writing].contains($0) } ?? false
+        case .text, .word: return a.subject.map { ![.phone, .webLink, .trackingNumber, .address, .code].contains($0) } ?? true
+        default: return false
+        }
+    }
+    /// Four to six, best first. `word`: with "Turn into Word", which no tool of its own does.
+    static func list(_ a: WhatIsIt.Answer, _ p: ChainPayload, mine: [Chain] = [], word: Bool = true) -> [(id: String, title: String)] {
+        var seen = Set<String>(), out: [(id: String, title: String)] = []
+        for id in WhatIsItJobs.jobs(a) where option(id, p, mine: mine) != nil { let t = WhatIsItJobs.title(id, a); if !t.isEmpty, seen.insert(t).inserted { out.append((id, t)) } }
+        if word, wordy(a) { out.insert(("word", "Turn into Word"), at: min(3, out.count)) }
+        // Never a bare page: what every thing of this type can do fills it up to four.
+        for id in all(a, p, mine: mine) where out.count < 4 { let t = WhatIsItJobs.title(id, a); if !t.isEmpty, seen.insert(t).inserted { out.append((id, t)) } }
+        return Array(out.prefix(6))
+    }
+    /// Every job this thing can go to: the ones that fit, then all the rest. Nothing missing, nothing twice.
+    static func all(_ a: WhatIsIt.Answer, _ p: ChainPayload, mine: [Chain] = []) -> [String] {
+        let k: ChainKind = p.kind == .photoFile ? .image : p.kind, text: String? = { if case .text(let t) = p { return t }; return nil }()
+        return WhatIsItJobs.once(WhatIsItJobs.jobs(a).filter { option($0, p, mine: mine) != nil } + ([.pdf, .image, .text].contains(k) ? ["word"] : [])
+            + ToolHandoff.tools(for: p.kind).filter { t in t != "fileviewer" && TOOLS.contains { $0.id == t } }.map { "tool-" + $0 } + ChainStore.offers(for: k, mine: mine, last: nil, text: text).map { "chain-" + $0.id })
+    }
+}

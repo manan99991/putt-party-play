@@ -159,7 +159,8 @@ enum WhatIsIt {
         if short, lines.count <= 3 {
             if asks, words.count <= 14, lines.count == 1, !greets(words) { sum[.question, default: 0] += 1.5 }
             else if firstAsks(words) { sum[.question, default: 0] += 1.2 }
-            if when, !asks { sum[.event, default: 0] += 0.9 }
+            // A day and an hour together is something to go to; one of them alone may be anything.
+            if when, !asks { sum[.event, default: 0] += tokens.contains("#time") && (tokens.contains("#date") || !dayWords.isDisjoint(with: tokens)) ? 2.2 : 0.9 }
             if greets(words) { sum[.message, default: 0] += 1.5 }
         }
         if greets(words) { sum[.message, default: 0] += 0.8 }

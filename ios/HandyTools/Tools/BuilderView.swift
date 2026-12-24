@@ -988,6 +988,13 @@ struct BuilderView: View {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) { buildFromAsk() }
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .buildThis)) { _ in
+            // "Every time I …" said on a file's page: the sentence is built here, once that page has closed.
+            guard let words = BuildThis.words else { return }
+            BuildThis.words = nil; ask = words
+            NotificationCenter.default.post(name: .showTab, object: RootTab.home.rawValue)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { buildFromAsk() }
+        }
         .onReceive(NotificationCenter.default.publisher(for: .openTool)) { _ in
             // A tool opened from a link was saved before this arrived, so pick it up.
             let saved = ChainStore.load()
