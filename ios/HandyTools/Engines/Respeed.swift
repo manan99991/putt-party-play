@@ -87,6 +87,22 @@ enum Respeed {
         return await write(asset, v, whole: whole, rate: 1, fps: Double((try? await v.load(.nominalFrameRate)) ?? 30), copy: nil, bits: bits, all: all, progress: progress)
     }
 
+    /// The part of a video that is wanted, every picture of it made again at its own size, its own pictures a second and its own colours, with its own sound.
+    static func again(_ asset: AVURLAsset, range: CMTimeRange? = nil, metadata: [AVMetadataItem], progress: ((Double) -> Void)? = nil) async -> URL? {
+        guard let v = try? await asset.loadTracks(withMediaType: .video).first, let long = try? await asset.load(.duration), long.seconds > 0 else { return nil }
+        let all = CMTimeRange(start: .zero, duration: long), part = range.map { CMTimeRangeGetIntersection($0, otherRange: all) } ?? all
+        let comp = AVMutableComposition(); guard part.duration.seconds > 0, let cv = comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid), (try? cv.insertTimeRange(part, of: v, at: .zero)) != nil else { return nil }
+        cv.preferredTransform = (try? await v.load(.preferredTransform)) ?? .identity
+        if let a = try? await asset.loadTracks(withMediaType: .audio).first, let has = try? await a.load(.timeRange) {
+            let heard = CMTimeRangeGetIntersection(has, otherRange: part)
+            if heard.duration.seconds > 0, let ca = comp.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) { guard (try? ca.insertTimeRange(heard, of: a, at: heard.start - part.start)) != nil else { return nil } }
+        }
+        let fps = Double((try? await v.load(.nominalFrameRate)) ?? 30), rate = Double((try? await v.load(.estimatedDataRate)) ?? 0)
+        guard let out = await write(comp, cv, whole: part.duration, rate: 1, fps: fps, copy: nil, own: (rate, metadata), progress: progress) else { if !Task.isCancelled { StuckFile.say(asset.url) }; return nil }
+        StuckFile.clear(); if await lasts(out, part.duration.seconds) { return out }
+        try? FileManager.default.removeItem(at: out); return nil
+    }
+
     /// Can every picture in the video be opened? No when one is damaged or missing.
     static func whole(_ url: URL) async -> Bool {
         let a = AVURLAsset(url: url); guard let v = try? await a.loadTracks(withMediaType: .video).first else { return false }
@@ -198,7 +214,7 @@ enum Respeed {
         return cut ?? s
     }
 
-    private static func write(_ asset: AVURLAsset, _ v: AVAssetTrack, whole: CMTime, rate r: Double, fps: Double, copy: CMFormatDescription?, bits fixed: Double? = nil, all: Int? = nil, even: Bool = false, progress: ((Double) -> Void)?) async -> URL? {
+    private static func write(_ asset: AVAsset, _ v: AVAssetTrack, whole: CMTime, rate r: Double, fps: Double, copy: CMFormatDescription?, bits fixed: Double? = nil, own: (rate: Double, said: [AVMetadataItem])? = nil, all: Int? = nil, even: Bool = false, progress: ((Double) -> Void)?) async -> URL? {
         let out = VideoEngine.tempURL("mp4")
         guard let size = try? await v.load(.naturalSize), size.width > 1, size.height > 1, let reader = try? AVAssetReader(asset: asset), let writer = try? AVAssetWriter(outputURL: out, fileType: .mp4) else { return nil }
         let kind = (try? await v.load(.formatDescriptions))?.first, turn = (try? await v.load(.preferredTransform)) ?? .identity
@@ -230,10 +246,10 @@ enum Respeed {
             guard reader.canAdd(o) else { return nil }
             reader.add(o)
             // As many pictures a second as the original had, 60 at most.
-            let steady = even ? 60 : min(60, max(1, fps.rounded())), thin = fixed == nil && (even || fps * r > shown)
+            let steady = even ? 60 : min(60, max(1, fps.rounded())), thin = fixed == nil && own == nil && (even || fps * r > shown)
             let newer = fixed != nil || hdr != nil || kind.map { CMFormatDescriptionGetMediaSubType($0) != kCMVideoCodecType_H264 } ?? false
             // At least the original's own data for each picture, and never less than looks clean at this size.
-            let was = Double((try? await v.load(.estimatedDataRate)) ?? 0) / max(1, fps), pictures = thin ? steady : fps * r
+            let was = (own?.rate ?? Double((try? await v.load(.estimatedDataRate)) ?? 0)) / max(1, fps), pictures = thin ? steady : fps * r
             let bits = fixed ?? max(was * 1.5, Double(side.0 * side.1) * (newer ? 0.14 : 0.24)) * max(10, pictures)
             var squeeze: [String: Any] = [AVVideoAverageBitRateKey: Int(min(bits, 160_000_000)), AVVideoExpectedSourceFrameRateKey: Int(max(1, pictures.rounded()))]
             if hdr != nil { squeeze[AVVideoProfileLevelKey] = kVTProfileLevel_HEVC_Main10_AutoLevel as String } else if !newer { squeeze[AVVideoProfileLevelKey] = AVVideoProfileLevelH264HighAutoLevel }
@@ -260,6 +276,7 @@ enum Respeed {
                 return nil
             })
         }
+        if let own { writer.metadata = own.said }
         if fixed != nil { writer.metadata = (try? await asset.load(.metadata)) ?? [] }
         guard writer.canAdd(picture.input) else { return nil }
         writer.add(picture.input)

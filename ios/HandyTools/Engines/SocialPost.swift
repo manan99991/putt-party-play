@@ -156,13 +156,13 @@ enum SocialPost {
         if let parts = plan.parts {
             for (i, r) in parts.enumerated() {
                 progress?("\(L("Making part")) \(i + 1) / \(parts.count)…")
-                guard let t = await VideoEngine.trim(url, start: r.lowerBound, end: r.upperBound) else { return [] }
+                guard let t = await VideoEngine.trim(url, start: r.lowerBound, end: r.upperBound, strict: true) else { return [] }
                 pieces.append(t)
             }
         } else if let keep = plan.keepSeconds {
             progress?(L("Finding the liveliest part…"))
             let start = await VideoJoin.busiestMoment(url, length: keep)?.lowerBound ?? 0
-            guard let t = await VideoEngine.trim(url, start: start, end: min(f.seconds, start + keep)) else { return [] }
+            guard let t = await VideoEngine.trim(url, start: start, end: min(f.seconds, start + keep), strict: true) else { return [] }
             pieces = [t]
         } else {
             pieces = [url]

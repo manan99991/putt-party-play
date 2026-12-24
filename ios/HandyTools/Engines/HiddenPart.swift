@@ -3,6 +3,14 @@ import AVFoundation
 /// What was cut off a clip but is still in its file. A cut that only copies has to start at a key picture, so the pictures before
 /// the cut stay in, and only a note in the file (its edit list) says not to show them: another app can bring them back. (24 Dec)
 enum HiddenPart {
+    static let words = "The cut part may still be inside this file."
+    private static let lock = NSLock(); nonisolated(unsafe) private static var marked: Set<String> = []
+    /// Files that could only be copied: said wherever they're shown.
+    static func mark(_ u: URL) { lock.lock(); marked.insert(u.lastPathComponent); lock.unlock() }
+    static func mayStay(_ u: URL) -> Bool { lock.lock(); defer { lock.unlock() }; return marked.contains(u.lastPathComponent) }
+    #if DEBUG
+    nonisolated(unsafe) static var cannot = false       // tests: the phone can't make the pictures again
+    #endif
     /// Pictures or sound in the file that it never shows. A few hundredths are normal: encoders put a moment of silence in front of the sound.
     static func inFile(_ url: URL) async -> Bool { await inside(AVURLAsset(url: url)) }
     static func inside(_ asset: AVAsset) async -> Bool {

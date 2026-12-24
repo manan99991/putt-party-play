@@ -92,4 +92,100 @@ final class HiddenPartTests: XCTestCase {
             if let small = await SizeTarget.video(url: cut, targetBytes: 5_000_000) { try await check(small, "\(n) cut, under 5 MB") }
         }
     }
+
+    // MARK: what iPhones film
+
+    /// The red, green and blue film as an iPhone would make it: HDR, or 240 pictures a second.
+    private func filmed(fps: Int, hlg: Bool, size: CGSize = CGSize(width: 640, height: 360)) async throws -> URL {
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent("filmed-\(UUID().uuidString).mov"), w = try AVAssetWriter(outputURL: u, fileType: .mov)
+        var set: [String: Any] = [AVVideoCodecKey: AVVideoCodecType.hevc, AVVideoWidthKey: Int(size.width), AVVideoHeightKey: Int(size.height)], squeeze: [String: Any] = [AVVideoMaxKeyFrameIntervalKey: 10_000, AVVideoMaxKeyFrameIntervalDurationKey: 100]
+        if hlg { squeeze[AVVideoProfileLevelKey] = "HEVC_Main10_AutoLevel"; set[AVVideoColorPropertiesKey] = [AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_2020, AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_2100_HLG, AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_2020] }
+        set[AVVideoCompressionPropertiesKey] = squeeze
+        let v = AVAssetWriterInput(mediaType: .video, outputSettings: set); v.expectsMediaDataInRealTime = false; v.mediaTimeScale = 24_000
+        let kind = hlg ? kCVPixelFormatType_420YpCbCr10BiPlanarVideoRange : kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange
+        let feed = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: v, sourcePixelBufferAttributes: [kCVPixelBufferPixelFormatTypeKey as String: kind, kCVPixelBufferWidthKey as String: Int(size.width), kCVPixelBufferHeightKey as String: Int(size.height)])
+        w.add(v); XCTAssertTrue(w.startWriting(), "\(String(describing: w.error))"); w.startSession(atSourceTime: .zero)
+        for i in 0..<fps * 6 {
+            while !v.isReadyForMoreMediaData { try await Task.sleep(nanoseconds: 1_000_000) }
+            var pb: CVPixelBuffer?; CVPixelBufferPoolCreatePixelBuffer(nil, try XCTUnwrap(feed.pixelBufferPool), &pb); let b = try XCTUnwrap(pb); CVPixelBufferLockBaseAddress(b, [])
+            let c = [(65, 100, 212), (112, 72, 58), (41, 212, 114)][min(2, i / (fps * 2))]
+            for p in 0..<2 {
+                let base = CVPixelBufferGetBaseAddressOfPlane(b, p)!, n = CVPixelBufferGetBytesPerRowOfPlane(b, p) * CVPixelBufferGetHeightOfPlane(b, p)
+                if hlg { let q = base.assumingMemoryBound(to: UInt16.self); for k in 0..<n / 2 { q[k] = UInt16((p == 0 ? c.0 : k % 2 == 0 ? c.1 : c.2) * 4) << 6 } }
+                else { let q = base.assumingMemoryBound(to: UInt8.self); for k in 0..<n { q[k] = UInt8(p == 0 ? c.0 : k % 2 == 0 ? c.1 : c.2) } }
+            }
+            CVPixelBufferUnlockBaseAddress(b, []); XCTAssertTrue(feed.append(b, withPresentationTime: CMTime(value: CMTimeValue(i), timescale: CMTimeScale(fps))))
+        }
+        v.markAsFinished(); w.endSession(atSourceTime: CMTime(value: 6, timescale: 1)); await w.finishWriting(); XCTAssertEqual(w.status, .completed); return u
+    }
+    private func facts(_ u: URL) async throws -> (hdr: Bool, fps: Double, turn: CGAffineTransform) {
+        let v = try await AVURLAsset(url: u).loadTracks(withMediaType: .video)[0], d = try await v.load(.formatDescriptions)[0]; return (Respeed.transfer(of: d) != nil, Double(try await v.load(.nominalFrameRate)), try await v.load(.preferredTransform))
+    }
+    func testHDRAndSlowMotionCutsLeaveNothingBehindAndStayWhatTheyAre() async throws {
+        for (what, fps, hlg) in [("HDR", 30, true), ("slow motion", 240, false), ("HDR at 60", 60, true)] {
+            let f = try await filmed(fps: fps, hlg: hlg), was = try await facts(f), whole = try await look(f); XCTAssertEqual(was.hdr, hlg); XCTAssertTrue(whole.red > fps && whole.blue > fps, "the film itself is wrong: \(whole)")
+            let cut = await VideoEngine.trim(f, start: 2.3, end: 3.7); try await check(cut, "\(what), Trim", longer: 1.38...1.42)
+            let now = try await facts(try XCTUnwrap(cut)), n = try await look(try XCTUnwrap(cut)).green; print("AUDIT| CUT \(what): HDR \(was.hdr) to \(now.hdr), \(was.fps) to \(now.fps) pictures a second, \(n) of \(Int(1.4 * Double(fps)))")
+            XCTAssertEqual(now.hdr, hlg, "\(what): HDR lost"); XCTAssertEqual(now.fps, Double(fps), accuracy: Double(fps) * 0.03); XCTAssertEqual(Double(n), 1.4 * Double(fps), accuracy: 2)
+            // Cut before, the way Photos does it.
+            let old = try await copied(f, .mov), raw = try await look(try bare(old)), seen = await HiddenPart.inFile(old); print("AUDIT| CUT \(what) copied: in the file red \(raw.red) blue \(raw.blue)"); XCTAssertTrue(raw.red > 5 && seen, "\(what): hides nothing, or the app doesn't see it")
+            for r in [2.0, 0.5] { try await check(await Respeed.make(old, rate: r), "\(what) cut, \(r)x", longer: 1.4 / r * 0.9...1.4 / r * 1.1 + 0.05) }
+            let quiet = await VideoEngine.mute(old); try await check(quiet, "\(what) cut, sound off", longer: 1.35...1.45); let q = try await facts(try XCTUnwrap(quiet)); XCTAssertEqual(q.hdr, hlg); XCTAssertEqual(q.fps, Double(fps), accuracy: Double(fps) * 0.03)
+            try await check(await VideoEngine.toMP4(old), "\(what) cut, To MP4", longer: 1.35...1.45); try await check(await VideoEngine.convertContainer(old, type: .mov, ext: "mov"), "\(what) cut, to MOV", longer: 1.35...1.45)
+            try await check(await VideoJoin.join([old, old]), "\(what) cut, joined twice", longer: 2.7...2.9)
+            if case .success(.video(let u)) = await ChainRunner.apply(ChainStep(block: .videoRotate), to: .video(old)) { try await check(u, "\(what) cut, turned", longer: 1.35...1.5) } else { XCTFail("\(what): not turned") }
+        }
+    }
+
+    // MARK: as good as the original
+
+    /// Brightness of every picture.
+    private func greys(_ u: URL, from: Double = 0, most: Int = .max) async throws -> [[UInt8]] {
+        let a = AVURLAsset(url: u), v = try await a.loadTracks(withMediaType: .video)[0], r = try AVAssetReader(asset: a), o = AVAssetReaderTrackOutput(track: v, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange]); r.add(o)
+        r.timeRange = CMTimeRange(start: CMTime(seconds: from, preferredTimescale: 600), duration: .positiveInfinity); r.startReading(); var out: [[UInt8]] = []
+        while out.count < most, let b = o.copyNextSampleBuffer() {
+            guard let p = CMSampleBufferGetImageBuffer(b), CMSampleBufferGetPresentationTimeStamp(b).seconds >= from - 0.001 else { continue }
+            CVPixelBufferLockBaseAddress(p, .readOnly); defer { CVPixelBufferUnlockBaseAddress(p, .readOnly) }
+            let w = CVPixelBufferGetWidth(p), h = CVPixelBufferGetHeight(p), row = CVPixelBufferGetBytesPerRowOfPlane(p, 0), q = CVPixelBufferGetBaseAddressOfPlane(p, 0)!.assumingMemoryBound(to: UInt8.self)
+            var one = [UInt8](); one.reserveCapacity(w * h); for y in 0..<h { one.append(contentsOf: UnsafeBufferPointer(start: q + y * row, count: w)) }; out.append(one)
+        }
+        r.cancelReading(); return out
+    }
+    private func edges(_ p: [UInt8], _ w: Int) -> Double { var s = 0.0; for i in stride(from: w, to: p.count - w - 1, by: 3) { s += abs(Double(p[i]) * 4 - Double(p[i - 1]) - Double(p[i + 1]) - Double(p[i - w]) - Double(p[i + w])) }; return s / Double(p.count / 3) }
+    func testACutIsAsSharpAndKeepsDatePlaceAndSound() async throws {
+        let f = try film("smp-detail", "mp4"), out = await VideoEngine.trim(f, start: 1.2, end: 4.2), cut = try XCTUnwrap(out)
+        let was = try await greys(f, from: 1.2, most: 90), now = try await greys(cut); XCTAssertEqual(Double(now.count), 90, accuracy: 1)
+        var worst = 99.0, sum = 0.0, sharp: [Double] = []
+        for (a, b) in zip(was, now) { var e = 0.0; for i in stride(from: 0, to: a.count, by: 2) { let d = Double(a[i]) - Double(b[i]); e += d * d }; let db = 10 * log10(255 * 255 / max(0.01, e / Double(a.count / 2))); worst = min(worst, db); sum += db; sharp.append(edges(b, 1280) / edges(a, 1280)) }
+        let mean = sum / Double(min(was.count, now.count)), crisp = sharp.reduce(0, +) / Double(sharp.count), old = SizeTarget.fileSize(f) ?? 0, new = SizeTarget.fileSize(cut) ?? 0
+        print("AUDIT| CUT beside the original: likeness \(String(format: "%.1f", mean)) dB, worst picture \(String(format: "%.1f", worst)) dB, sharpness \(Int(crisp * 100))%, least \(Int((sharp.min() ?? 0) * 100))%, \(new / 1000) KB for 3 s (the original 5 s are \(old / 1000) KB)")
+        XCTAssertGreaterThan(mean, 38); XCTAssertGreaterThan(worst, 34); XCTAssertGreaterThan(crisp, 0.9)
+        let off = await VideoEngine.mute(f), quiet = try XCTUnwrap(off)
+        for (name, u) in [("Trim", cut), ("sound off", quiet)] {
+            func said(_ u: URL) async throws -> (String?, String?) { let m = try await AVURLAsset(url: u).load(.metadata); var place: String?, day: String?; for i in m { let k = i.identifier?.rawValue.lowercased() ?? ""; if k.contains("location") || k.contains("xyz") { place = try await i.load(.stringValue) }; if k.contains("date") || k.contains("%a9day") { day = try await i.load(.stringValue) } }
+                if day == nil, let c = try await AVURLAsset(url: u).load(.creationDate) { day = try await c.load(.stringValue) }; return (place, day) }
+            let a = try await said(f), b = try await said(u); print("AUDIT| CUT \(name): place \(a.0 ?? "none") to \(b.0 ?? "none"), day \(a.1 ?? "none") to \(b.1 ?? "none")"); XCTAssertNotNil(a.0); XCTAssertEqual(a.0, b.0, "\(name): the place"); XCTAssertEqual(a.1?.prefix(10), b.1?.prefix(10), "\(name): the day")
+        }
+        let s = try await look(cut); XCTAssertGreaterThan(s.loud, 1.0, "the sound is gone"); let strict = await VideoEngine.trim(f, start: 1.2, end: 4.2, strict: true), m = try await AVURLAsset(url: try XCTUnwrap(strict)).load(.metadata); XCTAssertFalse(m.contains { ($0.identifier?.rawValue ?? "").contains("xyz") || ($0.identifier?.rawValue ?? "").lowercased().contains("location") }, "a piece for others carries the place")
+    }
+
+    /// The phone can't make the pictures again: there's still a result, and it's said that the cut part may be in it. Never silently.
+    func testACutThatCanOnlyBeCopiedSaysSo() async throws {
+        HiddenPart.cannot = true; defer { HiddenPart.cannot = false }
+        let f = try film("smp-redfilm", "mp4"), out = await VideoEngine.trim(f, start: 2.3, end: 3.7), u = try XCTUnwrap(out); XCTAssertTrue(HiddenPart.mayStay(u))
+        let post = await VideoEngine.trim(f, start: 2.3, end: 3.7, strict: true); XCTAssertNil(post, "a piece for a post may not be made that way")
+        var c = Chain(id: "t", name: "t", steps: [ChainStep(block: .videoTrim, settings: ["start": "2.3", "end": "3.7"])]); let r = await ChainRunner.runReport(c, input: .video(f)); XCTAssertTrue(r.completed); XCTAssertEqual(r.caution, L(HiddenPart.words))
+        c.steps = [ChainStep(block: .videoMute)]; let m = await ChainRunner.runReport(c, input: .video(try await copied(f, .mp4))); XCTAssertTrue(m.completed); XCTAssertEqual(m.caution, L(HiddenPart.words))
+    }
+
+    /// Ten minutes of a full-size film, cut away from a key picture: how long, and does the bar move all the way.
+    func testCuttingATenMinuteFilm() async throws {
+        let f = try film("smp-detail", "mp4"), one = AVURLAsset(url: f), c = AVMutableComposition(), all = CMTimeRange(start: .zero, duration: CMTime(value: 5, timescale: 1)); for k in 0..<122 { try await c.insertTimeRange(all, of: one, at: CMTime(value: CMTimeValue(k * 5), timescale: 1)) }
+        let s = try XCTUnwrap(AVAssetExportSession(asset: c, presetName: AVAssetExportPresetPassthrough)), long = FileManager.default.temporaryDirectory.appendingPathComponent("long-\(UUID().uuidString).mp4"); s.outputURL = long; s.outputFileType = .mp4; await s.export(); XCTAssertEqual(s.status, .completed)
+        final class Bar: @unchecked Sendable { let l = NSLock(); var at: [(Double, Double)] = []; let t = Date(); func set(_ f: Double) { l.lock(); at.append((f, Date().timeIntervalSince(t))); l.unlock() } }
+        let bar = Bar(), out = await VideoEngine.trim(long, start: 2.5, end: 602.5, progress: { bar.set($0) }), took = Date().timeIntervalSince(bar.t), u = try XCTUnwrap(out), len = await VideoEngine.duration(u); XCTAssertEqual(len, 600, accuracy: 0.5)
+        var still = 0.0, last = 0.0; for (_, t) in bar.at { still = max(still, t - last); last = t }; let down = zip(bar.at, bar.at.dropFirst()).contains { $1.0 < $0.0 - 0.001 }
+        print("AUDIT| CUT ten minutes at 1280×720: \(Int(took)) s on the mini, the bar moved \(bar.at.count) times, longest wait \(String(format: "%.1f", still)) s, back \(down)"); XCTAssertFalse(down); XCTAssertLessThan(still, 15); XCTAssertGreaterThan(bar.at.count, 50)
+        try? FileManager.default.removeItem(at: long); try? FileManager.default.removeItem(at: u)
+    }
 }

@@ -100,7 +100,8 @@ enum VideoEngine {
     /// Every path is time-bounded, so a wedged codec fails cleanly instead of freezing the UI.
     static func toMP4(_ src: URL, progress: ((Double) -> Void)? = nil) async -> URL? {
         let asset = AVURLAsset(url: src)
-        if await isH264(asset), let fast = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4") {
+        // A clip that still holds a cut-off part is made again below, never copied.
+        if await isH264(asset), await !HiddenPart.inFile(src), let fast = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4") {
             progress?(1); return fast
         }
         return await transcodeH264(asset, progress: progress)
@@ -224,31 +225,47 @@ enum VideoEngine {
         return nil
     }
 
-    /// Keep only [start, end].
-    static func trim(_ src: URL, start: Double, end: Double) async -> URL? {
-        let range = CMTimeRange(start: CMTime(seconds: start, preferredTimescale: 600), end: CMTime(seconds: end, preferredTimescale: 600))
-        if let fast = await export(src, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", range: range) { return fast }
-        return await afresh(AVURLAsset(url: src), range: range)
+    /// Keep only [start, end]. Copied when the cut falls on a key picture; otherwise every picture is made again, so that nothing of what was cut off
+    /// stays in the file. `strict` (posts and pieces for others): nil rather than a copy that may still hold it, and no date or place in it.
+    static func trim(_ src: URL, start: Double, end: Double, strict: Bool = false, progress: ((Double) -> Void)? = nil) async -> URL? {
+        let range = CMTimeRange(start: CMTime(seconds: start, preferredTimescale: 600), end: CMTime(seconds: end, preferredTimescale: 600)), asset = AVURLAsset(url: src)
+        let said = strict ? [] : (try? await asset.load(.metadata)) ?? []
+        if let fast = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", range: range, metadata: said) { return fast }
+        if Task.isCancelled { return nil }
+        if let made = await afresh(asset, range: range, metadata: said, progress: progress) { return made }
+        guard !strict, !Task.isCancelled, let copy = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", range: range, metadata: said, anyway: true) else { return nil }
+        return copy
     }
 
-    /// Every picture made again, in the same kind of video as the original (HDR stays HDR): nothing of what was cut off comes along.
-    private static func afresh(_ asset: AVAsset, range: CMTimeRange? = nil) async -> URL? {
-        let codec = ((try? await asset.loadTracks(withMediaType: .video).first?.load(.formatDescriptions)) ?? [])?.first.map { CMFormatDescriptionGetMediaSubType($0) }
-        if let codec, codec != kCMVideoCodecType_H264, let out = await export(asset, preset: AVAssetExportPresetHEVCHighestQuality, type: .mp4, ext: "mp4", range: range) { return out }
+    /// Every picture made again, in the same kind of video as the original: its own size, its own pictures a second, HDR stays HDR. Nothing of what was cut off comes along.
+    private static func afresh(_ asset: AVURLAsset, range: CMTimeRange? = nil, metadata: [AVMetadataItem], progress: ((Double) -> Void)? = nil) async -> URL? {
+        #if DEBUG
+        if HiddenPart.cannot { return nil }
+        #endif
+        await MainActor.run { RunProgress.shared.begin() }
+        let out = await Respeed.again(asset, range: range, metadata: metadata) { f in progress?(f); Task { @MainActor in RunProgress.shared.set(min(0.99, f)) } }
+        await MainActor.run { RunProgress.shared.end() }
+        if let out { if await !HiddenPart.inFile(out) { return out }; try? FileManager.default.removeItem(at: out) }
         if Task.isCancelled { return nil }
-        return await export(asset, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4", range: range, drawn: await drawn(asset))
-    }
-    /// Has the export draw every picture: "highest quality" alone only copies an H.264 film, with what was cut off still in it. (24 Dec, seen on a test film)
-    static func drawn(_ asset: AVAsset) async -> AVVideoComposition? {
+        // "Highest quality" alone only copies an H.264 film, with what was cut off still in it: it's told to draw every picture. (24 Dec, seen on a test film)
         guard let v = try? await asset.loadTracks(withMediaType: .video).first, let c = try? await AVMutableVideoComposition.videoComposition(withPropertiesOf: asset) else { return nil }
-        c.sourceTrackIDForFrameTiming = v.trackID; c.inStandardColor(); return c
+        c.sourceTrackIDForFrameTiming = v.trackID; c.inStandardColor()
+        return await export(asset, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4", range: range, metadata: metadata, drawn: c)
     }
-    /// The clip itself, or made again when something that was cut off is still in its file.
-    static func withoutHidden(_ src: URL) async -> URL? { await HiddenPart.inFile(src) ? await afresh(AVURLAsset(url: src)) : src }
+    /// The clip itself, or made again when something that was cut off is still in its file. nil when that can't be done.
+    static func withoutHidden(_ src: URL, progress: ((Double) -> Void)? = nil) async -> URL? {
+        guard await HiddenPart.inFile(src) else { return src }
+        let asset = AVURLAsset(url: src)
+        if let made = await afresh(asset, metadata: (try? await asset.load(.metadata)) ?? [], progress: progress) { return made }
+        if !Task.isCancelled { HiddenPart.mark(src) }          // whoever goes on with it as it is shows the words with it
+        return nil
+    }
+    /// For a job that copies: the clean clip, or the clip as it is, and then what it makes is marked as maybe still holding the cut-off part.
+    private static func cleaned(_ src: URL) async -> (url: URL, clean: Bool) { if let u = await withoutHidden(src) { return (u, true) }; return (src, false) }
 
     /// Video only — strip every audio track.
     static func mute(_ src: URL) async -> URL? {
-        let asset = AVURLAsset(url: src)
+        let (from, clean) = await cleaned(src), asset = AVURLAsset(url: from), said = (try? await asset.load(.metadata)) ?? []; if Task.isCancelled { return nil }
         guard let vTrack = try? await asset.loadTracks(withMediaType: .video).first else { return nil }
         let comp = AVMutableComposition()
         guard let cv = comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid) else { return nil }
@@ -257,15 +274,15 @@ enum VideoEngine {
         cv.preferredTransform = (try? await vTrack.load(.preferredTransform)) ?? .identity
         // Dropping the sound needs no re-encoding: copy the picture as it is (seconds, not minutes), and only
         // re-encode if this phone can't pass the picture straight through.
-        if let fast = await export(comp, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4") { return fast }
-        if let fast = await export(comp, preset: AVAssetExportPresetPassthrough, type: .mov, ext: "mov") { return fast }
-        return await afresh(comp)
+        if let fast = await export(comp, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", metadata: said, anyway: !clean) { return fast }
+        if let fast = await export(comp, preset: AVAssetExportPresetPassthrough, type: .mov, ext: "mov", metadata: said, anyway: !clean) { return fast }
+        return await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4", metadata: said, anyway: !clean)
     }
 
     /// The video with its sound swapped for `audio` (a changed voice, say): the picture is copied as it is, the new
     /// sound laid over it from the start, trimmed to the video's length.
     static func replaceAudio(video src: URL, with audio: URL) async -> URL? {
-        let v = AVURLAsset(url: src), a = AVURLAsset(url: audio)
+        let (from, clean) = await cleaned(src), v = AVURLAsset(url: from), a = AVURLAsset(url: audio)
         guard let vTrack = try? await v.loadTracks(withMediaType: .video).first,
               let aTrack = try? await a.loadTracks(withMediaType: .audio).first,
               let vDur = try? await v.load(.duration), let aDur = try? await a.load(.duration) else { return nil }
@@ -276,15 +293,14 @@ enum VideoEngine {
               (try? ca.insertTimeRange(CMTimeRange(start: .zero, duration: CMTimeMinimum(vDur, aDur)), of: aTrack, at: .zero)) != nil else { return nil }
         cv.preferredTransform = (try? await vTrack.load(.preferredTransform)) ?? .identity
         // The new sound is WAV/PCM, which an MP4 can't carry as-is, so the export re-encodes the sound only where needed.
-        if let fast = await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4") { return fast }
-        if let made = await afresh(comp) { return made }
-        return await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mov, ext: "mov")
+        if let fast = await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4", anyway: !clean) { return fast }
+        return await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mov, ext: "mov", anyway: !clean)
     }
 
     /// A soundtrack (AAC) laid under a silent video — picture and sound both copied as they are, so it takes seconds
     /// and the picture loses nothing. Re-encodes only if this phone can't copy them straight across.
     static func layAudio(_ audio: URL, under src: URL) async -> URL? {
-        let v = AVURLAsset(url: src), a = AVURLAsset(url: audio)
+        let (from, clean) = await cleaned(src), v = AVURLAsset(url: from), a = AVURLAsset(url: audio)
         guard let vTrack = try? await v.loadTracks(withMediaType: .video).first,
               let aTrack = try? await a.loadTracks(withMediaType: .audio).first,
               let vDur = try? await v.load(.duration), let aDur = try? await a.load(.duration) else { return nil }
@@ -294,8 +310,8 @@ enum VideoEngine {
         guard (try? cv.insertTimeRange(CMTimeRange(start: .zero, duration: vDur), of: vTrack, at: .zero)) != nil,
               (try? ca.insertTimeRange(CMTimeRange(start: .zero, duration: CMTimeMinimum(vDur, aDur)), of: aTrack, at: .zero)) != nil else { return nil }
         cv.preferredTransform = (try? await vTrack.load(.preferredTransform)) ?? .identity
-        if let fast = await export(comp, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4") { return fast }
-        return await afresh(comp)
+        if let fast = await export(comp, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", anyway: !clean) { return fast }
+        return await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4", anyway: !clean)
     }
 
     /// Audio only, as M4A (AAC). iOS has no built-in MP3 encoder; M4A plays everywhere.
@@ -309,25 +325,29 @@ enum VideoEngine {
     /// already fits the container; otherwise re-encodes at high quality. Metadata is dropped. Returns
     /// nil only if the device can't produce that container for this source (caller skips + reports it).
     static func convertContainer(_ src: URL, type: AVFileType, ext: String) async -> URL? {
-        let asset = AVURLAsset(url: src)
-        if let fast = await export(asset, preset: AVAssetExportPresetPassthrough, type: type, ext: ext) { return fast }
-        return await export(asset, preset: AVAssetExportPresetHighestQuality, type: type, ext: ext, drawn: await HiddenPart.inside(asset) ? drawn(asset) : nil)
+        let (from, clean) = await cleaned(src), asset = AVURLAsset(url: from)
+        if let fast = await export(asset, preset: AVAssetExportPresetPassthrough, type: type, ext: ext, anyway: !clean) { return fast }
+        return await export(asset, preset: AVAssetExportPresetHighestQuality, type: type, ext: ext, anyway: !clean)
     }
 
-    private static func export(_ asset: AVAsset, preset: String, type: AVFileType, ext: String, range: CMTimeRange? = nil, drawn: AVVideoComposition? = nil) async -> URL? {
+    private static func export(_ asset: AVAsset, preset: String, type: AVFileType, ext: String, range: CMTimeRange? = nil, metadata: [AVMetadataItem] = [], drawn: AVVideoComposition? = nil, anyway: Bool = false) async -> URL? {
         guard let session = AVAssetExportSession(asset: asset, presetName: preset) else { return nil }
         let out = tempURL(ext)
         session.outputURL = out
         session.outputFileType = type
         session.shouldOptimizeForNetworkUse = true
-        session.metadata = []
+        session.metadata = metadata
         if let range { session.timeRange = range }
         if let drawn { session.videoComposition = drawn }
         let whole = (try? await asset.load(.duration))?.seconds ?? 0
         let seconds = range?.duration.seconds ?? whole
         guard await run(session, seconds: seconds) else { return nil }
-        // A copy that carries the cut-off part along isn't handed over: the next way makes the pictures afresh.
-        if type != .m4a, await HiddenPart.inFile(out) { print("DIAG| \(preset) kept a cut-off part: made afresh"); try? FileManager.default.removeItem(at: out); return nil }
+        // A copy that carries the cut-off part along isn't handed over: the next way makes the pictures afresh. Only when nothing else worked is it, and marked.
+        if type != .m4a, await HiddenPart.inFile(out) {
+            print("DIAG| \(preset) kept a cut-off part\(anyway ? ", said on the page" : ": made afresh")")
+            guard anyway else { try? FileManager.default.removeItem(at: out); return nil }
+            HiddenPart.mark(out)
+        }
         return out
     }
 
@@ -339,9 +359,6 @@ enum VideoEngine {
         let completed = await ExportGuard.run(session) { p in Task { @MainActor in RunProgress.shared.set(min(0.99, p)) } }
         await MainActor.run { RunProgress.shared.end() }
         return completed
-    }
-    private static func export(_ src: URL, preset: String, type: AVFileType, ext: String, range: CMTimeRange? = nil) async -> URL? {
-        await export(AVURLAsset(url: src), preset: preset, type: type, ext: ext, range: range)
     }
 }
 

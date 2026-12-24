@@ -694,7 +694,10 @@ enum ChainRunner {
         /// Set when it stopped (a step failed, or the person tapped Stop) after at least one step was done.
         var checkpoint: Checkpoint? = nil
         /// Said with the result, wherever it is shown.
-        var caution: String? { lines.contains { $0.mark == .ranEmpty } ? L("No faces or personal text were found, so nothing was covered. Check it before you share it.") : lines.contains { $0.mark == .ranUnready } ? L("This passport photo isn't ready to hand in yet. Open Passport photo to see what to change.") : nil }
+        var caution: String? {
+            if case .video(let u)? = result, HiddenPart.mayStay(u) { return L(HiddenPart.words) }
+            return lines.contains { $0.mark == .ranEmpty } ? L("No faces or personal text were found, so nothing was covered. Check it before you share it.") : lines.contains { $0.mark == .ranUnready } ? L("This passport photo isn't ready to hand in yet. Open Passport photo to see what to change.") : nil
+        }
     }
     /// `runKeepingBest`, with what has to be said about the result.
     static func runTelling(_ chain: Chain, input: ChainPayload) async -> (Outcome, caution: String?) {
