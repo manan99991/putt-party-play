@@ -146,7 +146,9 @@ object Keepsake {
     @Volatile internal var unlike = ""
     /** Whether [made], as it will be kept, is all of [original]: every picture, as long, its sound as long, and it opens. An original only goes after this. */
     suspend fun matches(ctx: Context, original: Uri, made: File): Boolean {
-        val mine = Uri.fromFile(made); val a = Pace.through(ctx, original); val b = Pace.through(ctx, mine)
+        val mine = Uri.fromFile(made); val b = Pace.through(ctx, mine)
+        // A trimmed original counts by what it shows.
+        val a = Pace.through(ctx, original).let { r -> withContext(Dispatchers.IO) { com.handytools.app.tools.power.Hidden.of(ctx, original) }?.let { h -> Pace.Read(r.all, r.times.filter { it < h.us - 1_000 }, h.us, r.why) } ?: r }
         fun span(r: Pace.Read) = if (r.times.isEmpty()) 0L else r.times.last() - r.times.first()
         val (sa, sb) = withContext(Dispatchers.IO) { heard(ctx, original) to heard(ctx, mine) }
         val why = a.why ?: b.why ?: if (abs(a.times.size - b.times.size) > 2) "${b.times.size} pictures of ${a.times.size}" else if (abs(span(a) - span(b)) > 150_000 || abs(a.us - b.us) > 500_000) "${b.us / 1000} ms of ${a.us / 1000}"
@@ -157,7 +159,7 @@ object Keepsake {
     private fun heard(ctx: Context, u: Uri): Long? { val x = MediaExtractor(); try { x.setDataSource(ctx, u, null); val t = (0 until x.trackCount).firstOrNull { x.getTrackFormat(it).getString(MediaFormat.KEY_MIME).orEmpty().startsWith("audio/") } ?: return null
         x.selectTrack(t); if (x.sampleTrackIndex < 0) return null
         // Most films start their sound a few hundredths before zero (what the encoder needs to get going): that's sound too.
-        val from = x.sampleTime.coerceAtLeast(0); var to = from; while (x.sampleTrackIndex >= 0) { to = maxOf(to, x.sampleTime); if (!x.advance()) break }; return to - from } catch (_: Exception) { return null } finally { x.release() } }
+        val from = x.sampleTime.coerceAtLeast(0); var to = from; val end = com.handytools.app.tools.power.Hidden.of(ctx, u)?.us ?: Long.MAX_VALUE; while (x.sampleTrackIndex >= 0 && x.sampleTime < end) { to = maxOf(to, x.sampleTime); if (!x.advance()) break }; return to - from } catch (_: Exception) { return null } finally { x.release() } }
     /** Whether what the phone's gallery now holds is [f], byte for byte. When it isn't, it's taken away again. */
     fun arrived(ctx: Context, f: File, u: Uri): Boolean { val ok = runCatching { ctx.contentResolver.openInputStream(whole(ctx, u))!!.buffered(1 shl 16).use { a -> f.inputStream().buffered(1 shl 16).use { b -> val p = ByteArray(1 shl 16); val q = ByteArray(1 shl 16)
             fun fill(s: java.io.InputStream, z: ByteArray): Int { var n = 0; while (n < z.size) { val k = s.read(z, n, z.size - n); if (k < 0) break; n += k }; return n }

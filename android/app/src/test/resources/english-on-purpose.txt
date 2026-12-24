@@ -385,6 +385,7 @@ Tenzy %@\n%@ %@ · Android %@
 %@: %@, so nothing is made
 %@: made, but %@
 %@ of %@ moments don't open
+%@, and it's HDR: copied as it was, and said
 
 # tools/shrink/Keepsake.kt, for the log only
 %@ pictures of %@

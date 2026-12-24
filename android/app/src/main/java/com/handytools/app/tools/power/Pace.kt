@@ -65,14 +65,13 @@ object Pace {
                     val start = some(); fps = each(start)
                     // What a trim hid lies before the first picture or on top of it: that is decoded, never copied.
                     plain = sync && start.isNotEmpty() && start[0] >= 0 && start[0] == start.min() && start.toSet().size == start.size
-                    val hid = start.minOrNull()?.coerceAtMost(0) ?: 0L
                     if (us > 8_000_000) { x.seekTo(us / 2, MediaExtractor.SEEK_TO_PREVIOUS_SYNC); fps = maxOf(fps, each(some())) }
                     x.seekTo(maxOf(us, 1), MediaExtractor.SEEK_TO_PREVIOUS_SYNC); while (true) { val t = x.sampleTime; if (t < 0) break; last = maxOf(last, t); if (!x.advance()) break }
-                    // The film's own length counts the part a trim hid; what is shown is that much shorter.
-                    if (hid < 0) us = maxOf(us + hid, last + (1e6 / (if (fps > 0) fps else 30.0)).toLong())
                     x.unselectTrack(i) } }
         } finally { x.release() } }
         runCatching { MediaMetadataRetriever().run { try { setDataSource(ctx, uri); if (us <= 0) extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()?.let { us = it * 1000 }; if (rate <= 0) rate = extractMetadata(MediaMetadataRetriever.METADATA_KEY_BITRATE)?.toIntOrNull() ?: 0 } finally { release() } } }
+        // What a trim hid is neither shown nor counted, and its pictures are never copied.
+        Hidden.of(ctx, uri)?.let { h -> plain = false; us = h.us; last = minOf(last, h.us) }
         return Look(maxOf(us, last) / 1e6, if (fps > 0) fps else 30.0, w, h, rate, mime, sound, soundAt, hdr, last, plain)
     }
     private fun MediaFormat.whole(k: String) = if (containsKey(k)) runCatching { getInteger(k) }.getOrDefault(0) else 0
@@ -93,7 +92,7 @@ object Pace {
     suspend fun make(ctx: Context, uri: Uri, rate: Double, progress: (Float) -> Unit = {}): File? {
         story = ""; unseen = false; if (!Speeds.ok(rate)) return null
         val v = withContext(Dispatchers.IO) { look(ctx, uri) }; if (v.width == 0) { note("it can't be read"); return null }
-        val src = through(ctx, uri); src.why?.let { return damaged(ctx, uri, it) }
+        val src = through(ctx, uri).let { r -> withContext(Dispatchers.IO) { Hidden.of(ctx, uri) }?.let { h -> Read(r.all, r.times.filter { it < h.us - 1_000 }, h.us, r.why) } ?: r }; src.why?.let { return damaged(ctx, uri, it) }
         val loud = v.sound && rate <= Speeds.SOUND && v.seconds / rate > 0.06        // shorter than one piece of sound: there's nothing to hear
         var soundFrom = v.soundAt
         val copies = v.plain && v.fps * rate <= Speeds.SHOWN; val part = if (copies) 0.85f else 0.25f
@@ -139,7 +138,7 @@ object Pace {
     private suspend fun checked(f: File, look: suspend () -> Wrong?): Wrong? { var good = false; try { return look().also { good = it == null } } finally { if (!good) f.delete() } }
 
     /** What to say with a finished video when a stretch of the original's sound held nothing. */
-    fun silent(ctx: Context, uri: Uri, rate: Double): String? = listOfNotNull(if (rate > Speeds.SOUND) null else com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(uri)), sound = true),
+    fun silent(ctx: Context, uri: Uri, rate: Double): String? = listOfNotNull(if (rate > Speeds.SOUND) null else com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(uri, 0, Hidden.of(ctx, uri)?.let { it.us / 1000 } ?: 0)), sound = true),
         if (unseen) com.handytools.app.I18n.t("This phone can't open HDR videos, so Tenzy couldn't look at the result. Check it before you delete the original.") else null).joinToString(" ").ifEmpty { null }
 
     // ------------------------------------------------------------------ is it whole
@@ -222,7 +221,7 @@ object Pace {
             // Pieces that hold nothing stop some phones' readers: they're left out first, and their time stays.
             if (com.handytools.app.tools.Hollow.missing(ctx, uri, sound = true).isNotEmpty()) { note("part of its sound holds nothing: that stretch is silent"); solid(ctx, uri)?.let { (f, at) -> clean = f; from = at } }
             val use = clean?.let { Uri.fromFile(it) } ?: uri
-            val whole = com.handytools.app.tools.Trouble.watch(ctx, listOf(uri)) { step -> AudioCore.render(ctx, listOf(AudioCore.Piece(use)), out, AudioMath.Format.M4A, bitRate = 192_000, shaper = Gaps(SpeedShaper(rate.toFloat())), cancelled = { !here.isActive }) { step(); progress(it) } }; ok = whole != null && out.length() > 0        // given up half way isn't sound
+            val whole = com.handytools.app.tools.Trouble.watch(ctx, listOf(uri)) { step -> AudioCore.render(ctx, listOf(AudioCore.Piece(use, 0.0, Hidden.of(ctx, use)?.let { it.us / 1e6 } ?: 0.0)), out, AudioMath.Format.M4A, bitRate = 192_000, shaper = Gaps(SpeedShaper(rate.toFloat())), cancelled = { !here.isActive }) { step(); progress(it) } }; ok = whole != null && out.length() > 0        // given up half way isn't sound
             if (!ok) throw AudioCore.Failure(AudioCore.CANT_READ); out to from } finally { if (!ok) out.delete(); clean?.delete() }
     }
     /** Where the original has no sound for a while, silence of that length goes in. */
