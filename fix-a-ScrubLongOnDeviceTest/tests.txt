@@ -43,7 +43,7 @@ INSTRUMENTATION_STATUS: test=theVideoForgetsWhereItWasFilmed
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 2,408.363
+Time: 2,255.985
 
 OK (3 tests)
 
