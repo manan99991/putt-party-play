@@ -1,0 +1,84 @@
+name: Own reader, e5
+# One model, one run, so it can be stopped alone. Made-up sentences only; this branch only; starts when reader/go/e5 changes.
+# reader/go/e5: total minutes, the run to go on from (or -), minutes a part. What it has learned is kept every 20 minutes.
+on:
+  push:
+    branches: [tenzy-own-reader]
+    paths: ["reader/go/e5"]
+permissions: { contents: write, actions: read }
+concurrency: { group: own-reader-e5, cancel-in-progress: false }
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env: { KIND: e5 }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "reader\n.github" }
+      - id: go
+        run: |
+          lscpu | grep "Model name"; read TOTAL FROM PART < reader/go/$KIND; [ "$FROM" = - ] && FROM=; echo "part=${PART:-20}" >> "$GITHUB_OUTPUT"; echo "total=$TOTAL" >> "$GITHUB_OUTPUT"; echo "from=$FROM" >> "$GITHUB_OUTPUT"
+          grep -qE "amx_bf16|avx512_bf16" /proc/cpuinfo || { echo "a slow machine: stops, run it again"; exit 1; }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "transformers==4.49.0" "numpy<2.3" sentencepiece protobuf onnx==1.17.0 onnxruntime==1.21.0 wordfreq
+          mkdir -p out "$RUNNER_TEMP/m"; R=https://huggingface.co/intfloat/multilingual-e5-small/resolve/main
+          curl -sfL -o "$RUNNER_TEMP/m/sentencepiece.bpe.model" "$R/sentencepiece.bpe.model"
+          if [ "$KIND" != zero ]; then for f in config.json model.safetensors; do curl -sfL -o "$RUNNER_TEMP/m/$f" "$R/$f"; done; fi
+      - if: steps.go.outputs.from
+        uses: actions/download-artifact@v4
+        with: { name: "state-${{ env.KIND }}", path: out, run-id: "${{ steps.go.outputs.from }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
+      - run: cd reader; { [ -f ../out/pieces.tsv ] || python vocab.py "$RUNNER_TEMP/m/sentencepiece.bpe.model" ../out/pieces.tsv ../out/keep.txt; } 2>&1 | tee -a ../out/log.txt
+      - name: Part 1
+        run: cd reader; set -o pipefail; { python train.py "$KIND" "${{ steps.go.outputs.total }}" ../out "$RUNNER_TEMP/m" "${{ steps.go.outputs.part }}" && python check.py ../out short; } 2>&1 | grep -v "^- This\|pre-processing" | tee -a ../out/log.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "state-${{ env.KIND }}", path: "out/state.pt\nout/pieces.tsv\nout/keep.txt\nout/log.txt", retention-days: 7, overwrite: true, compression-level: 1 }
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
+        run: bash .github/publish-log.sh "$KIND-live" out/log.txt
+      - name: Part 2
+        run: cd reader; set -o pipefail; { python train.py "$KIND" "${{ steps.go.outputs.total }}" ../out "$RUNNER_TEMP/m" "${{ steps.go.outputs.part }}" && python check.py ../out short; } 2>&1 | grep -v "^- This\|pre-processing" | tee -a ../out/log.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "state-${{ env.KIND }}", path: "out/state.pt\nout/pieces.tsv\nout/keep.txt\nout/log.txt", retention-days: 7, overwrite: true, compression-level: 1 }
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
+        run: bash .github/publish-log.sh "$KIND-live" out/log.txt
+      - name: Part 3
+        run: cd reader; set -o pipefail; { python train.py "$KIND" "${{ steps.go.outputs.total }}" ../out "$RUNNER_TEMP/m" "${{ steps.go.outputs.part }}" && python check.py ../out short; } 2>&1 | grep -v "^- This\|pre-processing" | tee -a ../out/log.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "state-${{ env.KIND }}", path: "out/state.pt\nout/pieces.tsv\nout/keep.txt\nout/log.txt", retention-days: 7, overwrite: true, compression-level: 1 }
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
+        run: bash .github/publish-log.sh "$KIND-live" out/log.txt
+      - name: Part 4
+        run: cd reader; set -o pipefail; { python train.py "$KIND" "${{ steps.go.outputs.total }}" ../out "$RUNNER_TEMP/m" "${{ steps.go.outputs.part }}" && python check.py ../out short; } 2>&1 | grep -v "^- This\|pre-processing" | tee -a ../out/log.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "state-${{ env.KIND }}", path: "out/state.pt\nout/pieces.tsv\nout/keep.txt\nout/log.txt", retention-days: 7, overwrite: true, compression-level: 1 }
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
+        run: bash .github/publish-log.sh "$KIND-live" out/log.txt
+      - name: Part 5
+        run: cd reader; set -o pipefail; { python train.py "$KIND" "${{ steps.go.outputs.total }}" ../out "$RUNNER_TEMP/m" "${{ steps.go.outputs.part }}" && python check.py ../out short; } 2>&1 | grep -v "^- This\|pre-processing" | tee -a ../out/log.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "state-${{ env.KIND }}", path: "out/state.pt\nout/pieces.tsv\nout/keep.txt\nout/log.txt", retention-days: 7, overwrite: true, compression-level: 1 }
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
+        run: bash .github/publish-log.sh "$KIND-live" out/log.txt
+      - name: Part 6
+        run: cd reader; set -o pipefail; { python train.py "$KIND" "${{ steps.go.outputs.total }}" ../out "$RUNNER_TEMP/m" "${{ steps.go.outputs.part }}" && python check.py ../out short; } 2>&1 | grep -v "^- This\|pre-processing" | tee -a ../out/log.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "state-${{ env.KIND }}", path: "out/state.pt\nout/pieces.tsv\nout/keep.txt\nout/log.txt", retention-days: 7, overwrite: true, compression-level: 1 }
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
+        run: bash .github/publish-log.sh "$KIND-live" out/log.txt
+      - name: Part 7
+        run: cd reader; set -o pipefail; { python train.py "$KIND" "${{ steps.go.outputs.total }}" ../out "$RUNNER_TEMP/m" "${{ steps.go.outputs.part }}" && python check.py ../out short; } 2>&1 | grep -v "^- This\|pre-processing" | tee -a ../out/log.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "state-${{ env.KIND }}", path: "out/state.pt\nout/pieces.tsv\nout/keep.txt\nout/log.txt", retention-days: 7, overwrite: true, compression-level: 1 }
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
+        run: bash .github/publish-log.sh "$KIND-live" out/log.txt
+      - name: Part 8
+        run: cd reader; set -o pipefail; { python train.py "$KIND" "${{ steps.go.outputs.total }}" ../out "$RUNNER_TEMP/m" "${{ steps.go.outputs.part }}" && python check.py ../out short; } 2>&1 | grep -v "^- This\|pre-processing" | tee -a ../out/log.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "state-${{ env.KIND }}", path: "out/state.pt\nout/pieces.tsv\nout/keep.txt\nout/log.txt", retention-days: 7, overwrite: true, compression-level: 1 }
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
+        run: bash .github/publish-log.sh "$KIND-live" out/log.txt
+      - run: cd reader; python check.py ../out 2>&1 | tee -a ../out/log.txt
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
+        run: rm -f out/reader.onnx out/state.pt; bash .github/publish-log.sh "$KIND" out

@@ -543,3 +543,287 @@ zh|none|(叫|点|订)(出租车|披萨|酒店)
 zh|none|(做|画)个(图表|饼图)
 zh|enhance|(把|){p}(调亮|变清晰|弄漂亮)(一点|)
 zh|meme|在{p}上写{w}
+en|cutout|(get|make) {p} ready (for ebay|to sell online|for my shop|for vinted|for a listing)
+en|stripLocation|(check|see|show me) what's hidden (in|inside) {p}( before i post it|)
+en|stripLocation|(is there|what) (private|hidden) (stuff|info|data) (in|inside) {p}
+en|priceCompare|(what is|how much is) (this price|the price in {p}|it) in (euros|dollars|pounds)
+en|speechText|(write down|give me|type out) the (lyrics|words) (of|from|in) (this song|{a})
+en|convertImage|(make|change) {p} so (my pc|windows|my laptop|the website|my old computer) can open it
+en|passportPhoto|(get|make) {p} (right|ready) for (my passport|a visa|my id|my driving licence)
+en|shrinkImage|(so|small enough that) {p} (fits|goes) (into an email|through|on the site)
+en|videoShrink|(send|get) (this big video|{v}) (by email|through whatsapp|to {who}), it's too big
+en|>email|(and |)(send|share) (it|them|that|the result) (by|in an|via) (email|mail)( to {who}|)
+en|>message|(and |)(send|text|message) (it|them|that) (to {who}|as a text|in a message|as a message)
+de|videoStill|(hol|nimm|mach) (ein foto|ein bild|einen screenshot) aus {v}
+de|videoLoop|(mach|mache) (einen boomerang|eine schleife) aus {v}
+de|videoVertical|(mach|mache) {v} (hochkant|im hochformat)
+de|videoCelebrate|(schnee|konfetti|feuerwerk|luftballons) (auf|über) {v}
+de|postTo|(mach|mache) {v} (fertig für|passend für) {plat}
+de|pageText|(nur den text|den artikel) von {l}
+de|cleanLinks|(das tracking|den müll) aus {l} (entfernen|raus)
+de|makeQr|(mach|mache) einen qr-code (aus|von|für) ({l}|{t})
+de|scamCheck|(ist {t} (echt|ein betrug|gefälscht)|kann ich {t} trauen)
+de|calendarEvent|(trag|trage) (das|den termin|die einladung) in (den|meinen) kalender ein
+de|businessCard|(speicher|speichere) die visitenkarte (in|zu) (meinen|den) kontakten
+de|pullDetails|(such|zeig) (die telefonnummer|alle links|die mailadresse) (in|aus) {t}
+de|makeTable|(mach|mache) aus {t} eine tabelle
+de|pullReceipt|(was|wie viel) (hab ich|habe ich) laut (bon|beleg) (bezahlt|ausgegeben)
+de|emojiFaces|(setz|mach|kleb) (ein emoji|einen smiley) (auf|über) (das gesicht|die gesichter)
+de|passportPhoto|(mach|mache) (ein passfoto|ein passbild)( aus {p}|)
+de|resizePhoto|{p} (auf|genau) {dim}( pixel|) (bringen|ändern|machen)
+de|textPdf|(mach|speicher) {t} als pdf
+de|pdfText|(hol|kopier) den text aus {d}
+de|@pdfsign|{d} (unterschreiben|signieren)
+de|@pdfconvert|(mach|speicher) (aus {d} bilder|jede seite von {d} als bild)
+de|@pdfpages|(lösch|entferne) (seite {n}|die letzte seite|leere seiten) aus {d}
+de|@pdfredact|(schwärz|verdeck) (meinen namen|die kontonummer) in {d}
+de|@pdfprotect|(entfern|lösch) das passwort von {d}
+de|@audioedit|(schneid|schneide) (die stille|die pausen|die ersten {sec}|das ende) (aus {a}|weg|raus)
+de|@audiomix|(füg|füge) meine (aufnahmen|sprachmemos|lieder) zusammen
+de|@audioclean|(mach|mache) {a} (lauter|leiser|klarer|ohne rauschen)
+de|@audioconvert|(mach|wandle) {a} (als|in) (mp3|wav)( um|)
+de|@ringtone|(mach|nimm) {a} (als|zum) klingelton
+de|voiceChange|(mach|verstell) meine stimme (tiefer|höher|wie ein roboter|unkenntlich)
+de|@trailer|(füg|füge) (meine|die|zwei) videos (zusammen|aneinander)
+de|@videofx|(leg|setz) (musik|ein lied) (unter|in) {v}
+de|@animate|(mach|mache) (eine diashow|ein video) aus {pp}( mit musik|)
+de|@collage|(mach|mache) (eine collage|ein einziges bild) aus {pp}
+de|@stitch|(füg|füge) die screenshots (zusammen|zu einem langen bild)
+de|@zipmaker|(pack|packe) (die dateien|alles) in (ein|eine) zip
+de|@cleanup|(lösch|lösche) (alte|doppelte|unscharfe) (fotos|bilder|screenshots)
+de|@contacts|(sicher|sichere) meine kontakte
+de|@textstudio|(korrigier|prüf) (die rechtschreibung|die grammatik|die fehler)( in {t}|)
+de|@texttools|(sortier|ordne) die liste (alphabetisch|nach dem abc)
+de|@receipts|(rechne|zähl) meine (belege|kassenbons) zusammen
+de|@billsplit|(teil|teile) die rechnung (durch|auf) {n}( leute|)
+es|videoStill|(saca|coge|haz) (una foto|una captura) de {v}
+es|videoLoop|(haz un boomerang|pon en bucle)( de {v}|)
+es|videoVertical|(pon|haz) {v} (vertical|en vertical)
+es|videoCelebrate|(pon|añade) (nieve|confeti|fuegos artificiales|globos) (a|en) {v}
+es|postTo|(prepara|deja listo) {v} para {plat}
+es|pageText|(solo el texto|el artículo) de {l}
+es|cleanLinks|(limpia|quita el rastreo de) {l}
+es|makeQr|(haz|crea|hazme) un (código qr|qr) (de|con|para) ({l}|{t})
+es|scamCheck|(es {t} (una estafa|falso|real)|puedo fiarme de {t})
+es|calendarEvent|(pon|añade|apunta) (esto|la cita|la fecha|la invitación) en mi calendario
+es|businessCard|(guarda|añade) la tarjeta (en|a) mis contactos
+es|pullDetails|(busca|saca) (el teléfono|los enlaces|los correos) (de|en) {t}
+es|makeTable|(haz|convierte {t} en) una tabla
+es|pullReceipt|cuánto (gasté|pagué) según el (ticket|recibo)
+es|rewrite|(haz|escribe) {t} más (amable|formal|educado|corto)
+es|emojiFaces|(pon|ponle) (un emoji|una carita) (en|encima de) (la cara|las caras)
+es|passportPhoto|(haz|necesito) una foto (de pasaporte|de carnet|para el visado)
+es|resizePhoto|(pon|cambia) {p} a {dim}( píxeles|)
+es|textPdf|(guarda|pasa|convierte) {t} (en|a) pdf
+es|@pdfsign|firma {d}
+es|@pdfpages|(borra|quita) (la página {n}|la última página|las páginas en blanco) de {d}
+es|@pdfredact|(tacha|tapa) (mi nombre|la cuenta) en {d}
+es|@pdfprotect|(quita|quítale) la contraseña a {d}
+es|@audioedit|(corta|quita) (los silencios|el principio|el final) de {a}
+es|@audiomix|(une|junta) mis (grabaciones|notas de voz|canciones)
+es|@audioclean|(sube el volumen|quita el ruido) (de|a) {a}
+es|@audioconvert|(convierte|pasa) {a} a (mp3|wav)
+es|@ringtone|(pon|usa) {a} (de|como) tono( de llamada|)
+es|voiceChange|(cambia|pon) mi voz (más grave|más aguda|de robot|para que no me reconozcan)
+es|@videofx|(pon|añade) música a {v}
+es|@animate|(haz|crea) (un vídeo|una presentación) con {pp}( y música|)
+es|@collage|(haz|crea) un collage (con|de) {pp}
+es|@stitch|(une|junta) las capturas( en una larga|)
+es|@zipmaker|(mete|pon) (todo|los archivos) en un zip
+es|@cleanup|(borra|elimina) (las capturas viejas|las fotos repetidas|las fotos borrosas)
+es|@textstudio|(corrige|revisa) (la ortografía|la gramática|los errores)( de {t}|)
+es|@texttools|(ordena|pon) la lista (alfabéticamente|en orden alfabético)
+es|@receipts|suma (mis|los) (recibos|tickets)
+es|@billsplit|(divide|reparte) la cuenta entre {n}
+fr|videoStill|(prends|sors) (une photo|une image) de {v}
+fr|videoLoop|(fais|fais-en) un boomerang( avec {v}|)
+fr|videoVertical|mets {v} (à la verticale|en vertical|en portrait)
+fr|videoCelebrate|(mets|ajoute) (de la neige|des confettis|un feu d'artifice|des ballons) sur {v}
+fr|postTo|(prépare|adapte) {v} pour {plat}
+fr|cleanLinks|(nettoie|enlève le pistage de) {l}
+fr|makeQr|(fais|crée) un qr code (de|avec|pour) ({l}|{t})
+fr|scamCheck|(est-ce que {t} est (vrai|faux|une arnaque)|je peux croire {t})
+fr|calendarEvent|(mets|ajoute|note) (ça|le rendez-vous|la date|l'invitation) dans mon (agenda|calendrier)
+fr|businessCard|(enregistre|ajoute) la carte de visite (dans|à) mes contacts
+fr|pullDetails|(trouve|sors) (le numéro|les liens|les adresses mail) (de|dans) {t}
+fr|makeTable|(fais|mets {t} dans) un tableau
+fr|rewrite|(rends|écris) {t} plus (poli|gentil|formel|court)
+fr|emojiFaces|(mets|colle) (un emoji|un smiley) sur (le visage|les visages)
+fr|passportPhoto|(fais|il me faut) une photo (d'identité|de passeport|pour le visa)
+fr|resizePhoto|mets {p} en {dim}( pixels|)
+fr|pdfText|(récupère|copie) le texte de {d}
+fr|@pdfsign|signe {d}
+fr|@pdfconvert|(transforme|mets) {d} en (images|photos|jpg)
+fr|@pdfpages|(supprime|enlève) (la page {n}|la dernière page|les pages blanches) de {d}
+fr|@pdfredact|(cache|barre) (mon nom|le numéro de compte) dans {d}
+fr|@pdfprotect|(enlève|supprime) le mot de passe de {d}
+fr|@audioedit|(coupe|enlève) (les silences|le début|la fin) de {a}
+fr|@audiomix|(colle|assemble) mes (enregistrements|vocaux|chansons)
+fr|@audioclean|(monte le son|enlève le bruit) de {a}
+fr|@audioconvert|(convertis|mets) {a} en (mp3|wav)
+fr|@ringtone|(mets|utilise) {a} (comme|en) sonnerie
+fr|voiceChange|(rends|change) ma voix (plus grave|plus aiguë|en robot|méconnaissable)
+fr|@trailer|(colle|assemble|mets) (mes|ces|deux) vidéos (ensemble|bout à bout)
+fr|@videofx|(mets|ajoute) (de la musique|une chanson) (sur|à) {v}
+fr|@animate|(fais|crée) (un diaporama|une vidéo) avec {pp}( en musique|)
+fr|@gifmaker|(fais|crée) un gif avec {pp}
+fr|@collage|(fais|crée) un collage (avec|de) {pp}
+fr|@stitch|assemble les captures( en une longue image|)
+fr|@zipmaker|mets (tout|les fichiers) dans un zip
+fr|@cleanup|(supprime|efface) (les vieilles captures|les photos en double|les photos floues)
+fr|@textstudio|corrige (les fautes|l'orthographe|la grammaire)( de {t}|)
+fr|@texttools|(trie|mets) la liste (par ordre alphabétique|dans l'ordre alphabétique)
+fr|@receipts|additionne (mes|les) (tickets|reçus)
+fr|@billsplit|(partage|divise) l'addition (en|par) {n}
+it|videoStill|(prendi|salva) (una foto|un fotogramma) da {v}
+it|videoVertical|(metti|fai) {v} in verticale
+it|postTo|(prepara|adatta) {v} per {plat}
+it|cleanLinks|(pulisci|togli il tracciamento da) {l}
+it|scamCheck|({t} è (una truffa|falso|vero)|posso fidarmi di {t})
+it|calendarEvent|(metti|segna|aggiungi) (questo|l'appuntamento|la data|l'invito) (in|nel) calendario
+it|businessCard|(salva|aggiungi) il biglietto da visita (nei|ai) contatti
+it|pullDetails|(trova|prendi) (il numero|i link|le email) (di|in) {t}
+it|makeTable|(fai una tabella|metti in tabella) {t}
+it|rewrite|(rendi|scrivi) {t} più (gentile|formale|corto|educato)
+it|emojiFaces|(metti|incolla) (un emoji|una faccina) (sulla faccia|sulle facce)
+it|passportPhoto|(fai|mi serve) una (fototessera|foto per il passaporto)
+it|textPdf|(salva|trasforma) {t} in pdf
+it|pdfText|(prendi|copia) il testo (di|da) {d}
+it|@pdfsign|firma {d}
+it|@pdfpages|(elimina|togli) (la pagina {n}|l'ultima pagina|le pagine bianche) da {d}
+it|@pdfprotect|(togli|rimuovi) la password da {d}
+it|@audioedit|(taglia|togli) (i silenzi|l'inizio|la fine) (di|da) {a}
+it|@audiomix|(unisci|metti insieme) (le mie registrazioni|i vocali|le canzoni)
+it|@audioclean|(alza il volume|togli il rumore) (di|da) {a}
+it|@audioconvert|(converti|trasforma) {a} in (mp3|wav)
+it|@ringtone|(metti|usa) {a} come suoneria
+it|voiceChange|(cambia|rendi) la mia voce (più profonda|da robot|irriconoscibile)
+it|@trailer|(unisci|metti insieme) (questi|i miei|due) video
+it|@videofx|(metti|aggiungi) la musica (a|su) {v}
+it|@animate|(fai|crea) (un video|una presentazione) con {pp}( e la musica|)
+it|@gifmaker|(fai|crea) una gif con {pp}
+it|@collage|(fai|crea) un collage con {pp}
+it|@textstudio|correggi (gli errori|l'ortografia|la grammatica)( di {t}|)
+it|@receipts|somma (i miei|gli) scontrini
+it|@billsplit|dividi il conto (per|in) {n}
+it|@cleanup|(elimina|cancella) (i vecchi screenshot|le foto doppie|le foto sfocate)
+pt|videoStill|(tira|pega) (uma foto|um quadro) de {v}
+pt|videoVertical|(põe|deixa) {v} (na vertical|em pé)
+pt|postTo|(prepara|ajusta) {v} pro {plat}
+pt|cleanLinks|(limpa|tira o rastreio de) {l}
+pt|makeQr|(faz|cria) um (qr code|qr) (de|com|pra) ({l}|{t})
+pt|scamCheck|({t} é (golpe|falso|verdade)|posso confiar em {t})
+pt|calendarEvent|(põe|coloca|marca) (isso|a data|o compromisso|o convite) na (agenda|minha agenda)
+pt|businessCard|(salva|guarda) o cartão (nos|em) meus contatos
+pt|pullDetails|(acha|pega) (o telefone|os links|os emails) (de|em) {t}
+pt|makeTable|(faz uma tabela com|põe numa tabela) {t}
+pt|rewrite|(deixa|escreve) {t} mais (educado|formal|curto|gentil)
+pt|emojiFaces|(põe|cola) (um emoji|uma carinha) (no rosto|nos rostos)
+pt|passportPhoto|(faz|preciso de) uma foto (de passaporte|3x4|pro visto)
+pt|pdfText|(pega|copia) o texto de {d}
+pt|@pdfsign|(assina|assinar) {d}
+pt|@pdfpages|(apaga|tira) (a página {n}|a última página|as páginas em branco) de {d}
+pt|@pdfprotect|(tira|remove) a senha de {d}
+pt|@audioedit|(corta|tira) (os silêncios|o começo|o fim) de {a}
+pt|@audiomix|(junta|une) (minhas gravações|os áudios|as músicas)
+pt|@audioclean|(aumenta o volume|tira o ruído) de {a}
+pt|@audioconvert|(converte|passa) {a} pra (mp3|wav)
+pt|@ringtone|(põe|usa) {a} (como|de) toque
+pt|voiceChange|(muda|deixa) minha voz (mais grossa|de robô|irreconhecível)
+pt|@trailer|(junta|une) (esses|meus|dois) vídeos
+pt|@videofx|(põe|coloca) música em {v}
+pt|@animate|(faz|cria) (um vídeo|uma apresentação) com {pp}( e música|)
+pt|@gifmaker|(faz|cria) um gif com {pp}
+pt|@collage|(faz|cria) uma colagem com {pp}
+pt|@textstudio|corrige (os erros|a ortografia|a gramática)( de {t}|)
+pt|@receipts|soma (meus|os) (recibos|cupons)
+pt|@billsplit|divide a conta (por|entre) {n}
+pt|@cleanup|(apaga|exclui) (os prints antigos|as fotos repetidas|as fotos tremidas)
+hi|videoAudio|{v} (से|का) (सिर्फ |)(ऑडियो|गाना|आवाज़) (निकालो|सेव करो)
+hi|videoRotate|{v} (को|) (घुमाओ|सीधा करो)
+hi|videoGif|{v} (को|से) (gif|जिफ) (बनाओ|bana do)
+hi|videoSpeed|{v} (को|) (तेज़|धीमा|slow|fast) (करो|kar do)
+hi|videoCaptions|{v} (पर|में) (सबटाइटल|कैप्शन) (लगाओ|डालो)
+hi|hideSensitive|{p} में (चेहरे|नंबर प्लेट|नाम|पता) (छुपाओ|धुंधला करो|ढक दो)
+hi|stripLocation|{p} (से|की) (लोकेशन|जगह) (हटाओ|मिटाओ)
+hi|convertImage|{p} को {f} (में बदलो|बनाओ)
+hi|readAloud|{t} (पढ़कर सुनाओ|ज़ोर से पढ़ो|padh ke sunao)
+hi|rewrite|{t} (को|) (और विनम्र|अच्छा|formal) (लिखो|बनाओ)
+hi|makeQr|{l} का (क्यूआर|qr) (बनाओ|code bana do)
+hi|scamCheck|(क्या {t} (असली|नकली|फ्रॉड) है|{t} asli hai kya)
+hi|calendarEvent|(इसे|यह तारीख) (कैलेंडर|calendar) में (डालो|जोड़ो)
+hi|expenseRow|(इस|मेरी) रसीद को खर्च में (जोड़ो|लिखो)
+hi|@pdfsign|{d} (पर|pe) (साइन|हस्ताक्षर) (करो|करना है)
+hi|@docs|(दो|सब) पीडीएफ (जोड़ो|मिलाओ|एक करो)
+hi|@audioclean|{a} (की आवाज़ बढ़ाओ|से शोर हटाओ|ki awaaz tez karo)
+hi|@audioconvert|{a} को (mp3|wav) (में बदलो|बनाओ)
+hi|@ringtone|{a} को रिंगटोन बनाओ
+hi|@videofx|{v} (में|पर) (गाना|म्यूज़िक) (डालो|लगाओ)
+hi|@trailer|(दो|मेरे) वीडियो (जोड़ो|एक करो)
+hi|@animate|{pp} (से|का) (वीडियो|स्लाइडशो) बनाओ
+hi|@collage|{pp} (का|से) कोलाज बनाओ
+hi|sticker|{p} (का|से) स्टिकर (बनाओ|bana do)
+hi|passportPhoto|(पासपोर्ट|वीज़ा) (साइज़ |)फोटो (बनाओ|चाहिए)
+hi|>message|{who} को (मैसेज|sms|संदेश) (करो|भेजो)
+ja|videoAudio|{v}(から|の)(音|音声|音楽)だけ(を|)(取り出して|保存して)
+ja|videoSpeed|{v}を(速く|遅く|スローに|{spd}に)して
+ja|videoRotate|{v}を(回転して|正しい向きにして)
+ja|videoCaptions|{v}に(字幕|テロップ)を(つけて|入れて)
+ja|videoStill|{v}から(写真|画像)を(取って|切り出して)
+ja|readText|{p}の(文字|テキスト)を(取り出して|コピーして|抜き出して)
+ja|convertImage|{p}を{f}に(変換して|して)
+ja|pdfShrink|{d}を(小さくして|軽くして|{size}以下にして)
+ja|pdfPages|{d}の{pg}ページだけ(残して|保存して)
+ja|textPdf|{t}をpdfに(して|保存して)
+ja|rewrite|{t}を(丁寧に|やさしく|短く|ビジネス向けに)(書き直して|して)
+ja|makeQr|{l}の(qrコード|qr)を(作って|作成して)
+ja|scamCheck|{t}は(詐欺|本物|怪しい)？
+ja|calendarEvent|(これ|この日|招待状)を(カレンダー|予定)に(入れて|追加して)
+ja|sticker|{p}を(スタンプ|ステッカー)にして
+ja|watermark|{p}に(透かし|ウォーターマーク)を(入れて|つけて)
+ja|passportPhoto|(パスポート|証明|ビザ)写真(を作って|にして)
+ja|@pdfsign|{d}に(サイン|署名)(して|を入れて)
+ja|@docs|pdfを(つなげて|まとめて|結合して)
+ja|@pdfpages|{d}の(最後のページ|白紙のページ|{n}ページ目)を(消して|削除して)
+ja|@audioclean|{a}の(雑音を消して|音を大きくして|音量を上げて)
+ja|@audioedit|{a}の(無音|最初|最後)を(カットして|切って)
+ja|@audioconvert|{a}を(mp3|wav)に(変換して|して)
+ja|@ringtone|{a}を着信音にして
+ja|@videofx|{v}に(音楽|曲|bgm)を(つけて|入れて)
+ja|@trailer|(動画|ビデオ)を(つなげて|まとめて一本にして)
+ja|@animate|{pp}で(動画|スライドショー)を作って
+ja|@gifmaker|{pp}でgifを作って
+ja|@collage|{pp}を(コラージュにして|一枚にまとめて)
+ja|voiceChange|(声|{a}の声)を(低く|高く|ロボットに)して
+ja|>message|{who}に(メッセージ|sms)で送って
+zh|videoAudio|(只要|提取|保存){v}(的|里的)(声音|音频|音乐)
+zh|videoSpeed|(把|){v}(加速|放慢|变成{spd}|快一点)
+zh|videoRotate|(把|){v}(转过来|旋转一下|转正)
+zh|videoCaptions|(给|){v}(加|配)(字幕|文字)
+zh|videoStill|从{v}(截|取)(一张图|一张照片)
+zh|readText|(提取|复制|识别){p}(上|里)的(文字|字)
+zh|convertImage|(把|){p}(转成|存成|保存为){f}
+zh|pdfShrink|(把|){d}(压缩|变小|压到{size})
+zh|pdfPages|(只要|只留|提取){d}的第{pg}页
+zh|textPdf|(把|){t}(存成|做成|转成)pdf
+zh|rewrite|(把|){t}(改得|写得)(礼貌|正式|简短|客气)(一点|些|)
+zh|makeQr|(给|用){l}(做|生成)(个|一个|)二维码
+zh|scamCheck|{t}(是诈骗吗|是真的吗|靠谱吗)
+zh|calendarEvent|(把|)(这个|日期|请柬)(加到|记到)日历(里|)
+zh|sticker|(把|){p}(做成|变成)(贴纸|表情包)
+zh|watermark|(给|){p}加(水印|上水印)
+zh|passportPhoto|(做|要)(一张|张)(护照|证件|签证)照
+zh|@pdfsign|(在|给){d}(上|)(签名|签字)
+zh|@docs|(把|)(几个|两个|这些)pdf(合并|合在一起|拼起来)
+zh|@pdfpages|删掉{d}(最后一页|第{n}页|的空白页)
+zh|@audioclean|(把|){a}(声音调大|去噪|弄清楚)
+zh|@audioedit|(把|){a}(剪短|的空白剪掉|开头剪掉)
+zh|@audioconvert|(把|){a}(转成|存成)(mp3|wav)
+zh|@ringtone|(把|){a}(设成|当|做成)铃声
+zh|@videofx|(给|){v}(加|配)(音乐|背景音乐)
+zh|@trailer|(把|)(几个|这些|两个)视频(合并|接起来|拼在一起)
+zh|@animate|(把|){pp}(做成|变成)(视频|幻灯片)
+zh|@gifmaker|(把|){pp}(做成|变成)动图
+zh|@collage|(把|){pp}(拼成一张|做成拼图)
+zh|voiceChange|(把|)(我的声音|{a}的声音)(变低沉|变成机器人|变一下)
+zh|>message|(用|通过)(短信|信息)发(给{who}|出去)

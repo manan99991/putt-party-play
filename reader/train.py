@@ -1,8 +1,8 @@
-"""Trains the reader and writes it small: python train.py zero|e5 minutes"""
+"""Trains the reader and writes it small: python train.py zero|e5|e5-8 total_minutes out base part_minutes. Goes on from out/state.pt when it is there."""
 import sys,os,time,math,random,json,multiprocessing as mp,numpy as np,torch,torch.nn.functional as F
 import gen,tok,score
 from model import Reader
-KIND,MIN=sys.argv[1],float(sys.argv[2]); OUT=sys.argv[3]; BASE=sys.argv[4]; torch.manual_seed(7); torch.set_num_threads(os.cpu_count())
+KIND,MIN=sys.argv[1],float(sys.argv[2]); OUT=sys.argv[3]; BASE=sys.argv[4]; PART=float(sys.argv[5]); torch.manual_seed(7); torch.set_num_threads(os.cpu_count())
 T=None
 def init():
     global T; T=tok.Tok(OUT+'/pieces.tsv'); torch.set_num_threads(1)
@@ -47,9 +47,10 @@ if __name__=='__main__':
     else:
         d=256; enc=BertModel._from_config(BertConfig(vocab_size=nv,hidden_size=d,num_hidden_layers=4,num_attention_heads=4,intermediate_size=1024,max_position_embeddings=128,pad_token_id=1),attn_implementation='sdpa'); enc.pooler=None; lr=5e-4
     M=Reader(enc,d,len(gen.ITEMS),len(gen.ROUTES),len(gen.TAGS),len(gen.WANT),len(gen.START)); print(KIND,sum(p.numel() for p in M.parameters())/1e6,'M numbers',nv,'pieces',flush=True)
-    if os.path.exists(OUT+'/before.pt'): M.load_state_dict({k:v.float() for k,v in torch.load(OUT+'/before.pt').items()}); print('goes on from the last one',flush=True)
+    was=torch.load(OUT+'/state.pt') if os.path.exists(OUT+'/state.pt') else None
+    if was: M.load_state_dict(was['m'],strict=False)
     hp=[p for n,p in M.named_parameters() if not n.startswith('enc.')]; opt=torch.optim.AdamW([{'params':[p for p in enc.parameters() if p.requires_grad],'lr':lr},{'params':hp,'lr':1e-3}],weight_decay=.01); base=[g['lr'] for g in opt.param_groups]
-    pool=mp.Pool(max(1,os.cpu_count()-1),init); seed=int(os.environ.get('SEED','100')); todo=[pool.apply_async(make,(('train',seed+i,6000),)) for i in range(4)]; seed+=4
+    pool=mp.Pool(max(1,os.cpu_count()-1),init); seed=was['seed']+50 if was else 100; todo=[pool.apply_async(make,(('train',seed+i,6000),)) for i in range(4)]; seed+=4
     def save(tell=False):
         M.eval()
         a=torch.randint(4,nv,(2,17)); torch.onnx.export(M,(a,torch.ones_like(a)),OUT+'/reader.onnx',input_names=['ids','mask'],output_names=['want','start','on','off','order','route','tag'],dynamic_axes={k:{0:'b',1:'n'} for k in('ids','mask','tag')}|{k:{0:'b'} for k in('want','start','on','off','order','route')},opset_version=17,dynamo=False)
@@ -58,9 +59,11 @@ if __name__=='__main__':
         if tell:
          for f in('reader.onnx','reader-int8.onnx','pieces.tsv'): print(f,round(os.path.getsize(OUT+'/'+f)/1e6,1),'MB')
         M.train()
-    save(); print('it can be written out',flush=True)
+    if was: opt.load_state_dict(was['o']); print('goes on after',round(was['t'],1),'minutes',flush=True)
+    else: save(); print('it can be written out',flush=True)
     fl=open('/proc/cpuinfo').read(); bf='avx512_bf16' in fl or 'amx_bf16' in fl; print('half numbers',bf,flush=True)
-    t0=time.time(); end=t0+MIN*60; step=0; ema=0; said=0; M.train(); seen=0
+    t0=time.time()-(was['t']*60 if was else 0); end=min(t0+MIN*60,time.time()+PART*60); step=was['step'] if was else 0; ema=was['ema'] if was else 0; seen=was['seen'] if was else 0; M.train()
+    if end<=time.time()+5: print('nothing left to train'); pool.terminate(); sys.exit()
     while time.time()<end:
         d_=todo.pop(0).get(); todo.append(pool.apply_async(make,(('train',seed,6000),))); seed+=1
         d_.sort(key=lambda x:len(x[0])+random.random()*4); bs=[d_[i:i+64] for i in range(0,len(d_),64)]; random.shuffle(bs)
@@ -73,8 +76,8 @@ if __name__=='__main__':
             if not torch.isfinite(l): print('left out a batch',step,flush=True); continue
             l.backward(); torch.nn.utils.clip_grad_norm_(M.parameters(),1.); opt.step(); step+=1; seen+=len(b); ema=float(l) if not ema else .99*ema+.01*float(l)
             if step%500==0: print(f'{(time.time()-t0)/60:.0f} min, step {step}, sentences {seen}, loss {ema:.3f}',flush=True)
-            if (time.time()-t0)//3000>said:
-                said+=1; save(); os.system(f'python check.py {OUT} short')
             if time.time()>end: break
-    pool.terminate(); M.eval(); torch.save({k:v.half() for k,v in M.state_dict().items()},OUT+'/reader.pt')
+    pool.terminate(); print(f'stops at {(time.time()-t0)/60:.0f} min, step {step}, sentences {seen}, loss {ema:.3f}',flush=True)
+    frozen={n for n,p in M.named_parameters() if not p.requires_grad}
+    torch.save({'m':{k:v for k,v in M.state_dict().items() if k not in frozen},'o':opt.state_dict(),'t':(time.time()-t0)/60,'step':step,'seen':seen,'ema':ema,'seed':seed},OUT+'/state.pt')
     save(True)

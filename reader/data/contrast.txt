@@ -1,0 +1,61 @@
+# language|wanted|must not happen|pattern: one thing and not its neighbour
+en|@media|enhance|(make {p} darker, not brighter|darker not lighter please|{p} should get darker, not brighter)
+en|enhance|@media|(make {p} brighter, not darker|only brighten {p}, don't crop it|fix the light in {p} but leave the frame)
+en|videoAudio|videoMute|(keep the (sound|music|audio) (but|and) (drop|lose|throw away) the (picture|video|film)( of {v}|)|i want the (sound|audio) of {v}, not the (picture|video)|don't remove the sound, i want only the sound of {v})
+en|videoMute|videoAudio|(keep the (picture|video) (but|and) (drop|lose|throw away) the (sound|audio)( of {v}|)|i want the picture without the sound|only the picture of {v}, not the sound)
+en|convertImage|shrinkImage|(don't shrink it, (just|only) (save|turn) {p} (as|into) {f}|same size, just as {f}|make {p} {f} but keep the size)
+en|shrinkImage|convertImage|(make {p} smaller but keep it a jpg|smaller, but don't change the file type|shrink {p}, same format)
+en|stripLocation|hideSensitive|(don't (hide|blur) the faces, (just|only) take the (location|place) (out|away)|only (take out|remove) where {p} was taken, leave the faces|the faces can stay, the location can't)
+en|hideSensitive|stripLocation|(keep the location but (hide|blur|cover) the (faces|number plate|names)|only (blur|cover) the faces, the place can stay)
+en|readText|translate|(don't translate it, (just|only) (read|copy|give me) the (text|words) (from|in|of) {p}|the words in {p} as they are, not translated)
+en|translate|summarize|(translate all of {t} (to|into) {lang}, don't shorten it|every word of {t} in {lang}, no summary)
+en|summarize|translate|(sum up {t} but (leave|keep) it in the same language|short version, don't translate)
+en|pdfLock|pdfShrink|((lock|protect) {d}, don't (shrink|compress) it|a password on {d}, leave the size alone)
+en|pdfShrink|pdfLock|(make {d} smaller, no password|shrink {d} but don't lock it)
+en|@pdfprotect|pdfLock|((take|get) the password off {d}, don't add one|i don't want a password on {d} any more|{d} without its password from now on)
+en|videoTrim|videoSpeed|(make {v} shorter, not faster|cut {v} to {sec}, don't speed it up)
+en|videoSpeed|videoTrim|(make {v} faster, don't cut anything|speed {v} up but keep all of it)
+en|videoShrink|videoTrim|(make {v} smaller but don't cut it|{v} under {size}, all of it|less megabytes, same length)
+en|rewrite|summarize|(make {t} (politer|nicer|friendlier) but not shorter|rewrite {t}, don't cut anything)
+en|@textstudio|rewrite|(fix the (spelling|grammar) but (don't change|leave|keep) my words|only correct the mistakes in {t})
+en|cutout|enhance|(only remove the background, don't touch the colours|background away, the rest stays as it is)
+en|photoPdf|readText|(make {p} a pdf, i don't need the text|just a pdf of {p}, no text)
+en|speechText|summarize|(write down every word of {a}, no summary|all of {a} as text, not a summary)
+en|@audioclean|@audioedit|(make {a} louder, don't cut it|only take the noise out of {a}, leave the length)
+en|@audioedit|@audioclean|(cut the silences but don't change the volume|just trim {a}, keep the sound as it is)
+en|watermark|hideSensitive|(put {w} across {p} but don't cover the face|only the watermark, don't hide anything)
+de|videoAudio|videoMute|(nur den ton von {v}, nicht das bild|den ton behalten, das bild weg)
+de|videoMute|videoAudio|(nur das bild, ohne den ton|das bild behalten, der ton weg)
+de|convertImage|shrinkImage|nicht verkleinern, nur (als|in) {f} speichern
+de|stripLocation|hideSensitive|(nur den ort entfernen, gesichter lassen|gesichter dürfen bleiben, der ort nicht)
+de|shrinkImage|enhance|{p} kleiner, aber (nicht unscharf|ohne die farben zu ändern)
+de|readText|translate|nicht übersetzen, nur den text aus {p}
+es|videoAudio|videoMute|(solo el sonido de {v}, no la imagen|quédate con el audio y tira la imagen)
+es|videoMute|videoAudio|(solo la imagen, sin el sonido|deja la imagen y quita el audio de {v})
+es|convertImage|shrinkImage|no la reduzcas, solo pásala a {f}
+es|stripLocation|hideSensitive|(solo quita la ubicación, deja las caras|las caras se quedan, el lugar no)
+es|readText|translate|no lo traduzcas, solo el texto de {p}
+fr|videoAudio|videoMute|(juste le son de {v}, pas l'image|garde le son et enlève l'image)
+fr|videoMute|videoAudio|(juste l'image, pas le son|garde l'image et enlève le son de {v})
+fr|convertImage|shrinkImage|ne la réduis pas, passe-la juste en {f}
+fr|stripLocation|hideSensitive|(enlève seulement le lieu, laisse les visages|les visages restent, pas la position)
+fr|readText|translate|ne traduis pas, juste le texte de {p}
+it|videoAudio|videoMute|(solo il suono di {v}, non l'immagine|tieni l'audio e togli l'immagine)
+it|videoMute|videoAudio|(solo l'immagine, non il suono|tieni l'immagine e togli l'audio di {v})
+it|convertImage|shrinkImage|non ridurla, salvala solo in {f}
+it|stripLocation|hideSensitive|togli solo la posizione, lascia le facce
+pt|videoAudio|videoMute|(só o som de {v}, não a imagem|fica com o áudio e tira a imagem)
+pt|videoMute|videoAudio|(só a imagem, sem o som|deixa a imagem e tira o áudio de {v})
+pt|convertImage|shrinkImage|não diminui, só passa pra {f}
+pt|stripLocation|hideSensitive|tira só a localização, deixa os rostos
+hi|videoAudio|videoMute|(सिर्फ {v} की आवाज़, तस्वीर नहीं|awaaz rakho, video hata do)
+hi|videoMute|videoAudio|(सिर्फ तस्वीर, आवाज़ नहीं|{v} rakho par awaaz hata do)
+hi|stripLocation|hideSensitive|सिर्फ लोकेशन हटाओ, चेहरे रहने दो
+ja|videoAudio|videoMute|({v}の音だけ、映像はいらない|音は残して映像を消して)
+ja|videoMute|videoAudio|(映像だけで音はいらない|映像は残して音を消して)
+ja|convertImage|shrinkImage|小さくしないで{f}にするだけ
+ja|stripLocation|hideSensitive|顔はそのままで位置情報だけ消して
+zh|videoAudio|videoMute|(只要{v}的声音，不要画面|保留声音，去掉画面)
+zh|videoMute|videoAudio|(只要画面，不要声音|保留画面，把{v}声音去掉)
+zh|convertImage|shrinkImage|不要变小，只转成{f}
+zh|stripLocation|hideSensitive|只去掉位置，脸不用遮

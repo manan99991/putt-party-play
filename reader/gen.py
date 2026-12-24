@@ -76,6 +76,7 @@ GRAM={g:{} for g in LANGS}
 for l in open(D+'/grammar.txt'):
     if l[0]=='#' or l.count('|')<2: continue
     g,i,p=l.rstrip('\n').split('|',2); assert i in IX,l; GRAM[g].setdefault(i,[]).append(p)
+CONTRAST=[l.rstrip('\n').split('|',3) for l in open(D+'/contrast.txt') if l[0]!='#' and l.count('|')>2]
 def held(g,ph): return int(hashlib.md5((g+'|'+ph).encode()).hexdigest(),16)%12==0
 r=random.Random()
 def num(s):
@@ -244,6 +245,14 @@ class Gen:
             w=r.choice(T['build']); a,b=w.split('{x}'); segs=[[a,'O']]+segs+[[b,'O']]
         else: segs=s.wrap(g,segs)
         return s.pack(g,segs,want,start,items,order,c,'do%d'%len(st))
+    def contrast(s):
+        """One thing and not its neighbour: "the sound, not the picture"."""
+        q=[x for x in CONTRAST if held(x[0],x[3])==(s.split=='check')] or CONTRAST; g0=r.choice(['en','en',r.choice(LANGS)]); q=[x for x in q if x[0]==g0] or q
+        g,i,no,p=r.choice(q)
+        for _ in range(5):
+            x=opts(p)
+            if not near(x): break
+        x,k=fill(g,x); st=k or TAKES.get(i,'none'); return s.pack(g,s.wrap(g,x),'do',st,{i:1,no:-1},[i],s.ctx(st,[i]),'neg')
     def negonly(s):
         """What must not happen said first or alone with one step: the step it forbids never counts as wanted."""
         g=s.lang(); T=L[g]; i=r.choice([x for x in T['neg']]); c=[j for j in s.B[g] if j!=i and j!='none' and j[0]!='>' and TAKES.get(j)==TAKES.get(i)]
@@ -293,7 +302,8 @@ class Gen:
         q=r.random()
         if q<.56: return s.do()
         if q<.62: return s.do('build')
-        if q<.67: return s.negonly()
+        if q<.64: return s.contrast()
+        if q<.68: return s.negonly()
         if q<.77: return s.byfile()
         if q<.83: return s.tool()
         if q<.87: return s.saying()
