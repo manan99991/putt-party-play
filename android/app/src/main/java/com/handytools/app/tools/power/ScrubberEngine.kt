@@ -248,7 +248,7 @@ internal object ScrubberEngine {
     // ---------------------------------------------------------------- video (best-effort)
 
     /** Oriented pixel size of a video (width/height swapped for 90°/270° rotation). */
-    data class VideoInfo(val width: Int, val height: Int)
+    data class VideoInfo(val width: Int, val height: Int, val seconds: Double = 0.0)
 
     fun videoInfo(ctx: Context, uri: Uri): VideoInfo? {
         val r = MediaMetadataRetriever()
@@ -257,7 +257,8 @@ internal object ScrubberEngine {
             val w = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull() ?: return null
             val h = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull() ?: return null
             val rot = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
-            if (rot % 180 != 0) VideoInfo(h, w) else VideoInfo(w, h)
+            val long = (r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L) / 1000.0
+            if (rot % 180 != 0) VideoInfo(h, w, long) else VideoInfo(w, h, long)
         } catch (_: Exception) {
             null
         } finally {
@@ -365,13 +366,16 @@ internal object ScrubberEngine {
     @androidx.annotation.OptIn(UnstableApi::class)
     suspend fun scrubVideo(ctx: Context, src: Uri, out: File, faces: Boolean, text: Boolean, progress: (Float) -> Unit = {}): Scrubbed {
         val info = withContext(Dispatchers.IO) { videoInfo(ctx, src) } ?: return Scrubbed("it couldn't be opened", false)
+        // How long the writing takes is known from the last film; the looking tells its own time as it goes.
+        val kept = ctx.getSharedPreferences("scrubber", 0); val film = info.seconds * maxOf(1.0, info.width.toDouble() * info.height / (1920 * 1080))
+        val clock = com.handytools.app.ui.TwoParts(film, kept.getFloat("writes", com.handytools.app.ui.TwoParts.UNKNOWN))
         val seen = if (!faces && !text) Seen(emptyList()) else
-            com.handytools.app.tools.Trouble.watch(ctx, listOf(src)) { step -> look(ctx, src, info, faces, text) { step(); progress(it * 0.75f) } } ?: return Scrubbed("it couldn't be looked through", false)
+            com.handytools.app.tools.Trouble.watch(ctx, listOf(src)) { step -> look(ctx, src, info, faces, text) { step(); progress(clock.looked(it)) } } ?: return Scrubbed("it couldn't be looked through", false)
         val effects = ArrayList<Effect>()
         if (seen.found) effects.add(OverlayEffect(ImmutableList.of<TextureOverlay>(Cover(seen, info.width, info.height))))
         val edited = EditedMediaItem.Builder(MediaItem.fromUri(src)).setEffects(Effects(emptyList(), effects)).build()
-        val why = VideoJob.run(ctx, listOf(src), out, { progress(0.75f + it * 0.25f) }) { l -> com.handytools.app.tools.power.VideoJob.builder(ctx).addListener(l).build().also { it.start(edited, out.absolutePath) } }
-        if (why != null) out.delete()
+        val why = VideoJob.run(ctx, listOf(src), out, { progress(clock.written(it)) }) { l -> com.handytools.app.tools.power.VideoJob.builder(ctx).addListener(l).build().also { it.start(edited, out.absolutePath) } }
+        if (why != null) out.delete() else clock.learned()?.let { kept.edit().putFloat("writes", it).apply() }
         return Scrubbed(why, seen.found)
     }
 

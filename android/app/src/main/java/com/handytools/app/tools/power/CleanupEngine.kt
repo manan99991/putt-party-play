@@ -41,7 +41,7 @@ internal data class LegacyTrashRecord(val original: String, val trashed: String,
 /** Clean Up: builds on SpaceCleanerEngine (exact copies, screenshots). */
 internal object CleanupEngine {
     private const val LARGE_VIDEO = 100L * 1024 * 1024
-    private const val BLUR_CAP = 500
+    private const val BLUR_CAP = 3_000
     private const val PREFS = "tenzy_cleanup_trash"
 
     /** "Free 1 GB" — the biggest items first until [target] bytes are covered. Pure and generic, so a JVM test
@@ -106,7 +106,10 @@ internal object CleanupEngine {
         return out
     }
 
-    /** Laplacian variance + mean luminance on a 64 px thumbnail: cheap, newest 500 photos, screenshots skipped. */
+    /** How many of the newest photos were looked at for blur, when that isn't all of them. */
+    @Volatile var looked = 0; private set
+
+    /** Laplacian variance + mean luminance on a 64 px thumbnail: cheap, newest [BLUR_CAP] photos, screenshots skipped. */
     private fun blurryOrDark(ctx: Context, skip: Set<Uri>): List<CleanItem> {
         val out = ArrayList<CleanItem>()
         val proj = arrayOf(MediaStore.Images.Media._ID, MediaStore.Images.Media.DISPLAY_NAME, MediaStore.Images.Media.SIZE, MediaStore.Images.Media.BUCKET_DISPLAY_NAME)
@@ -117,6 +120,7 @@ internal object CleanupEngine {
                 val iN = c.getColumnIndexOrThrow(MediaStore.Images.Media.DISPLAY_NAME)
                 val iS = c.getColumnIndexOrThrow(MediaStore.Images.Media.SIZE)
                 val iB = c.getColumnIndexOrThrow(MediaStore.Images.Media.BUCKET_DISPLAY_NAME)
+                looked = if (c.count > BLUR_CAP) BLUR_CAP else 0
                 while (c.moveToNext() && candidates.size < BLUR_CAP) {
                     if ((c.getString(iB) ?: "").equals("Screenshots", true)) continue
                     val uri = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, c.getLong(iId))

@@ -203,7 +203,7 @@ object FileViewer {
         return text to truncated
     }
 
-    fun csvRows(ctx: Context, uri: Uri, maxBytes: Int = 1_000_000): List<List<String>> {
+    fun csvRows(ctx: Context, uri: Uri, maxBytes: Int = 30_000_000): List<List<String>> {
         return table(String(readBytes(ctx, uri, maxBytes), Charsets.UTF_8))
     }
     /** The cells of a csv, tsv or the like. */
@@ -234,7 +234,7 @@ object FileViewer {
         return sb.toString()
     }
 
-    fun strings(ctx: Context, uri: Uri, min: Int = 4, maxBytes: Int = 1_000_000): List<String> {
+    fun strings(ctx: Context, uri: Uri, min: Int = 4, maxBytes: Int = 4_000_000): List<String> {
         val b = readBytes(ctx, uri, maxBytes)
         val out = ArrayList<String>()
         val cur = StringBuilder()
@@ -242,7 +242,7 @@ object FileViewer {
             val c = byte.toInt() and 0xFF
             if (c in 0x20..0x7E) cur.append(c.toChar())
             else { if (cur.length >= min) out.add(cur.toString()); cur.setLength(0) }
-            if (out.size >= 2000) break
+            if (out.size >= 5000) { out.add("— " + com.handytools.app.I18n.t("Showing the first part of a large file.") + " —"); cur.setLength(0); break }
         }
         if (cur.length >= min) out.add(cur.toString())
         return out
@@ -342,7 +342,7 @@ object FileViewer {
 
     fun zipEntries(ctx: Context, uri: Uri): List<ZEntry> {
         val out = ArrayList<ZEntry>()
-        walkArchive(ctx, uri) { name, size, dir, _ -> out.add(ZEntry(name, size, dir)); out.size < 5000 }
+        walkArchive(ctx, uri) { name, size, dir, _ -> out.add(ZEntry(name, size, dir)); out.size < 200_000 }
         return out.sortedWith(compareBy({ !it.isDir }, { it.name }))
     }
 
@@ -558,7 +558,6 @@ object FileViewer {
                 else -> field.append(c)
             }
             i++
-            if (rows.size >= 1000) break
         }
         if (field.isNotEmpty() || row.isNotEmpty()) { row.add(field.toString()); rows.add(ArrayList(row)) }
         return rows
@@ -623,16 +622,18 @@ object FileViewer {
         return best
     }
 
+    private val PART get() = "\n\n— " + com.handytools.app.I18n.t("Showing the first part of a large file.") + " —"
+
     /** EPUB (and other zip e-books): pull the readable text out of the XHTML, in spine/name order. */
     fun ebookText(ctx: Context, uri: Uri): String {
         return try {
             val entries = zipEntries(ctx, uri).filter { !it.isDir && it.name.substringAfterLast('.', "").lowercase() in setOf("xhtml", "html", "htm") }
             if (entries.isEmpty()) return "(no readable text found — this e-book format isn't supported yet; try “Open with” a reader app)"
             val sb = StringBuilder()
-            for (e in entries.take(300)) {
+            for (e in entries) {
                 val bytes = zipEntryBytes(ctx, uri, e.name, 2_000_000) ?: continue
                 sb.append(stripHtml(String(bytes, Charsets.UTF_8))).append("\n\n")
-                if (sb.length > 2_000_000) break
+                if (sb.length > 2_000_000) { sb.append(PART); break }
             }
             sb.toString().trim().ifEmpty { "(this e-book had no extractable text)" }
         } catch (_: Exception) { "(couldn't read this e-book)" }
@@ -662,8 +663,8 @@ object FileViewer {
     }.getOrNull()
 
     /** The first sheet of an Excel file as rows of cells: words, numbers and dates as a person reads them. Null when it isn't one. */
-    fun sheetRows(ctx: Context, uri: Uri, most: Int = 2000): List<List<String>>? = runCatching {
-        fun part(n: String) = zipEntryBytes(ctx, uri, n, 12_000_000)?.toString(Charsets.UTF_8)
+    fun sheetRows(ctx: Context, uri: Uri, most: Int = 1_100_000): List<List<String>>? = runCatching {
+        fun part(n: String) = zipEntryBytes(ctx, uri, n, 60_000_000)?.toString(Charsets.UTF_8)
         val names = zipEntries(ctx, uri).map { it.name }
         val sheet = names.filter { it.startsWith("xl/worksheets/sheet", true) && it.endsWith(".xml", true) }.minByOrNull { Regex("(\\d+)\\.xml").find(it)?.groupValues?.get(1)?.toIntOrNull() ?: 99 } ?: return null
         SheetXml.rows(part(sheet) ?: return null, part("xl/sharedStrings.xml"), part("xl/styles.xml"), most)
@@ -689,7 +690,7 @@ object FileViewer {
                 val bytes = zipEntryBytes(ctx, uri, n, 4_000_000) ?: continue
                 if (ext == "pptx" && parts.size > 1) sb.append("— Slide ${idx + 1} —\n")
                 sb.append(stripOfficeXml(String(bytes, Charsets.UTF_8))).append("\n\n")
-                if (sb.length > 2_000_000) break
+                if (sb.length > 2_000_000) { sb.append(PART); break }
             }
             sb.toString().trim().ifEmpty { "(this document had no extractable text)" }
         } catch (_: Exception) { "(couldn't read this document)" }

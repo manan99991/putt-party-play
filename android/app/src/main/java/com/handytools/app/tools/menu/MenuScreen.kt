@@ -89,8 +89,10 @@ object MenuSession {
 
     fun reader(): String = Locale.getDefault().language.ifEmpty { "en" }
 
-    fun read(ctx: Context, pages: List<Bitmap>) {
-        if (reading || pages.isEmpty()) return
+    fun read(ctx: Context, pages: List<Bitmap>): Unit = read(ctx, pages.size) { pages[it] }
+    /** [count] pages, each fetched when its turn comes, so a long menu fits. */
+    fun read(ctx: Context, count: Int, page: (Int) -> Bitmap?) {
+        if (reading || count == 0) return
         val app = ctx.applicationContext
         reading = true; readStarted = System.currentTimeMillis(); error = null
         items = emptyList(); translated = emptyMap(); sectionNames = emptyMap()
@@ -105,9 +107,9 @@ object MenuSession {
             // One look at each page shows the dishes at once; then the small print is read closer up, half a minute a page at most, and
             // the list is only replaced when that found at least as many dishes. What was read is never thrown away.
             val some = ArrayList<String>(); var kept = emptyList<Item>(); var got = emptyList<String>()
-            val end = System.currentTimeMillis() + minOf(90_000L, 40_000L * pages.size)
-            val all = withTimeoutOrNull(120_000L + 30_000L * pages.size) {
-                pages.take(6).flatMap { p ->
+            val end = System.currentTimeMillis() + minOf(90_000L, 40_000L * count)
+            val all = withTimeoutOrNull(120_000L + 30_000L * count) {
+                (0 until count).flatMap { i -> val p = page(i) ?: return@flatMap emptyList<String>()
                     MenuReader.lines(MenuOcr.read(p, until = end) { boxes ->
                         some += MenuReader.lines(boxes); val d = dishes(some)
                         if (priced(d) >= 2) { kept = d; got = some.toList(); withContext(Dispatchers.Main) { show(got, kept) } }
@@ -177,7 +179,7 @@ object MenuSession {
             }
             // Any dish still in a script the person can't read goes to the phone's AI, one short ask each.
             val lang = Locale.forLanguageTag(reader()).getDisplayLanguage(Locale.ENGLISH).ifEmpty { "English" }
-            for (it in items.filter { d -> !d.note && map[d.id] == null && MenuReader.needsTranslation(listOf(d.name), reader()) }.take(40)) {
+            for (it in items.filter { d -> !d.note && map[d.id] == null && MenuReader.needsTranslation(listOf(d.name), reader()) }.take(200)) {
                 val one = OnDeviceAI.ask("Translate this restaurant dish name into $lang: short and plain, what the dish is and its main ingredients. Reply with the name only.", it.name, 20_000)
                 val tr = one?.lines()?.firstOrNull()?.trim(' ', '.', '"', '\'') ?: continue
                 if (tr.isNotEmpty() && tr.length < 80 && !MenuReader.needsTranslation(listOf(tr), reader())) map[it.id] = tr
@@ -235,8 +237,8 @@ fun MenuScreen() {
     val camera = rememberCamera { load(listOf(it)) }
     val pdf = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { u ->
         if (u != null) scope.launch {
-            val pages = withContext(Dispatchers.IO) { MenuOcr.pdfPages(ctx, u) }
-            if (pages.isEmpty()) s.error = t("Couldn't open that PDF.") else { picks = emptyList(); s.read(ctx, pages) }
+            val f = withContext(Dispatchers.IO) { com.handytools.app.tools.pdf.PdfCore.copy(ctx, u) }; val n = f?.let { withContext(Dispatchers.IO) { com.handytools.app.tools.pdf.PdfCore.pageCount(it) } } ?: 0
+            if (f == null || n == 0) s.error = t("Couldn't open that PDF.") else { picks = emptyList(); s.read(ctx, n) { i -> MenuOcr.pdfPages(ctx, Uri.fromFile(f), i).firstOrNull() } }
         }
     }
 
@@ -247,7 +249,7 @@ fun MenuScreen() {
         if (fitting.isEmpty()) { picks = listOf(t("Nothing on this menu clearly fits — ask the staff what they can adapt.")); return }
         picking = true
         scope.launch {
-            val list = fitting.take(40).joinToString("\n") { (s.translated[it.id]?.let { tr -> "$tr / " } ?: "") + it.name + (if (it.detail.isEmpty()) "" else " (${it.detail})") + " " + it.priceText }
+            val list = fitting.take(120).joinToString("\n") { (s.translated[it.id]?.let { tr -> "$tr / " } ?: "") + it.name + (if (it.detail.isEmpty()) "" else " (${it.detail})") + " " + it.priceText }
             val dietText = if (diets.isEmpty()) "no restrictions" else diets.joinToString(", ") { it.title }
             val out = OnDeviceAI.ask("You help a traveller choose from a restaurant menu. Reply with exactly 3 lines, each 'Dish — one short reason'. " +
                 "Name each dish by the words before the slash when there is one (the traveller's language). Only use dishes from the list. No preamble.",

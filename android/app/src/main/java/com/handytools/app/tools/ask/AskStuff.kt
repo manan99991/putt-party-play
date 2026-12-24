@@ -34,7 +34,7 @@ object AskStuff {
                     /** Miles, for a trip. */ val miles: Double? = null)
 
     /** [line] only when the items below really say it: their total, or a date. */
-    data class Answer(val line: String?, val items: List<Item>)
+    data class Answer(val line: String?, val items: List<Item>, /** How many matched, when that is more than are shown. */ val all: Int = items.size)
     private val NONE = Answer(null, emptyList())
 
     const val LIMIT = 30
@@ -84,7 +84,7 @@ object AskStuff {
             whenIt && items[0].date != null -> items[0].title + ": " + items[0].date!!.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.FULL).withLocale(Locale.getDefault()))
             else -> null
         }
-        return Answer(line, items.take(LIMIT))
+        return Answer(line, items.take(LIMIT), items.size)
     }
 
     /** The items' own amounts added up, said with how many there are. Null when any amount can't be read or they are in different money. */

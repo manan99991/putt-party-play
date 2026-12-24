@@ -100,7 +100,7 @@ fun AudioMixScreen() {
     }
     LaunchedEffect(Unit) { AudioInbox.take("audiomix")?.let { add(listOf(it)) } }
     val picker = rememberSoundPicker(multiple = true) { uris ->
-        scope.launch { add(uris.take(30).mapNotNull { takeLocal(ctx, it) }) }
+        scope.launch { add(uris.mapNotNull { takeLocal(ctx, it) }) }
     }
     val total = remember(version, clips.size, gap) { clips.sumOf { it.seconds } + if (clips.size > 1) joinExtra(clips.map { it.seconds }, gap) else 0.0 }
 
@@ -112,7 +112,7 @@ fun AudioMixScreen() {
             val out = AudioCore.outFile(ctx, list[0].name + " (joined)", "m4a")
             joinSounds(ctx, list.map { it.uri }, out, gap = max(0.0, g), blend = if (g < 0) BLEND else 0.0, even = same, cancelled = cancelled, progress = report)
             AudioJobs.Result(listOf(out), "audio/mp4", t("Joined") + " — " + AudioMath.clock(list.sumOf { it.seconds } + joinExtra(list.map { it.seconds }, g)),
-                listOfNotNull("${list.size} " + t("clips"), t("Same loudness").takeIf { same }))
+                listOfNotNull("${list.size} " + t("clips"), t("Same loudness").takeIf { same }), used = list.map { AudioCore.Piece(it.uri) })
         }
     }
 
@@ -133,7 +133,7 @@ fun AudioMixScreen() {
                 made += out
             }
             AudioJobs.Result(made, "audio/mp4", "${made.size} " + t(if (made.size == 1) "file" else "files") + " " + " · $shown",
-                listOf(t("new length") + " " + AudioMath.clock(list.sumOf { it.seconds } / r), t("Voices keep their natural pitch.")))
+                listOf(t("new length") + " " + AudioMath.clock(list.sumOf { it.seconds } / r), t("Voices keep their natural pitch.")), used = list.map { AudioCore.Piece(it.uri) })
         }
     }
 

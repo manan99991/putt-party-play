@@ -77,7 +77,7 @@ class HealthOnDeviceTest {
             open(route)
             assertTrue("$route opens its page", see(said, 15_000) || named(said))
         }
-        open("daydiary-month"); assertTrue("looking back is behind the diary's lock", see("My Day is locked")); assertFalse("the monthly review isn't Home", see("What do you need?", 4_000))
+        open("daydiary-month"); assertTrue("looking back is behind the diary's lock", see("Your diary is locked")); assertFalse("the monthly review isn't Home", see("What do you need?", 4_000))
         // Home: the second card, and each found by typing, with nothing saying it isn't here.
         open(); assertTrue(see("What do you need?")); assertTrue("the medicines card", see("Medicines", 5_000))
         for ((q, said) in listOf("medicine" to "Medicine reminders", "mood diary" to "Mood diary", "sleep sounds" to "Sleep sounds")) {
@@ -105,6 +105,16 @@ class HealthOnDeviceTest {
         val day = System.currentTimeMillis()
         assertTrue(MorningSummary.compose(MorningSummary.gather(ctx, day), day).third.any { "Testamol" in it })
         assertEquals("medreminder", HealthTools.running(ctx)!!.route)
+    }
+
+    /** The notice of a test run can't be taken for a real dose: it says Test, and answering it logs nothing. */
+    @Test fun aTestRunIsMarkedAsATest() {
+        MedStore.save(ctx, listOf(med), emptyList()); open("medreminder"); assertTrue(see("Testamol"))
+        val screen = ui; for (k in 0 until 12) { if (screen.hasObject(By.text("Test run"))) break; screen.swipe(14, screen.displayHeight * 3 / 4, 14, screen.displayHeight / 3, 20); Thread.sleep(500) }
+        assertNotNull("the button", screen.findObject(By.text("Test run"))); screen.findObject(By.text("Test run")).click()
+        assertTrue("the notice comes", until(15_000) { nm.activeNotifications.any { "Testamol" in it.notification.extras.getCharSequence("android.title").toString() } })
+        val n = nm.activeNotifications.first { "Testamol" in it.notification.extras.getCharSequence("android.title").toString() }.notification
+        assertEquals("Test · Time for Testamol", n.extras.getCharSequence("android.title").toString())
     }
 
     @Test fun someoneWhoWasToldTheyStoppedGetsThemBack() {

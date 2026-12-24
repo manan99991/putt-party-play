@@ -428,13 +428,13 @@ internal fun tableFit(data: List<List<String>>, room: Float): List<Float>? {
 
 /** Rows and columns that always fit the page: narrow columns wrap, and a table with many columns shows each row as a card. Never sideways. */
 @Composable
-internal fun TableView(data: List<List<String>>) {
+internal fun TableView(data: List<List<String>>, /** How many rows there are, when only the first came. */ all: Int = 0) {
     if (data.isEmpty()) { NoteText(com.handytools.app.I18n.t("No rows found.")); return }
     val scroll = rememberScrollState(); val scale = androidx.compose.ui.platform.LocalDensity.current.fontScale
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().heightIn(max = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.62f).dp.coerceAtLeast(300.dp)).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp)).testTag("table-view")) {
         val fit = remember(data, maxWidth, scale) { tableFit(data, (maxWidth.value - 16f) / scale) }
         Column(Modifier.verticalScroll(scroll).padding(8.dp)) {
-            if (fit != null) data.take(500).forEachIndexed { ri, row ->
+            if (fit != null) data.take(501).forEachIndexed { ri, row ->
                 Row(Modifier.fillMaxWidth()) {
                     fit.forEachIndexed { c, w ->
                         com.handytools.app.ui.WholeWords(row.getOrElse(c) { "" }, Modifier.weight(w).padding(horizontal = 6.dp, vertical = 5.dp),
@@ -442,7 +442,7 @@ internal fun TableView(data: List<List<String>>) {
                             if (ri == 0) HandyColors.Accent else MaterialTheme.colorScheme.onSurface, maxLines = 4)
                     }
                 }
-            } else data.drop(1).take(300).forEachIndexed { ri, row ->
+            } else data.drop(1).take(500).forEachIndexed { ri, row ->
                 Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 8.dp).testTag("table-card-$ri"), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     row.forEachIndexed { c, v -> if (v.isNotBlank()) Row {
                         Text(data[0].getOrElse(c) { "" }, Modifier.weight(0.36f), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent)
@@ -454,7 +454,8 @@ internal fun TableView(data: List<List<String>>) {
         }
     }
     val n = (data.size - 1).coerceAtLeast(0)
-    NoteText("$n " + com.handytools.app.I18n.t(if (n == 1) "row" else "rows"))
+    val shown = minOf(n, 500); val whole = maxOf(n, all)
+    NoteText(if (shown < whole) com.handytools.app.I18n.f("Showing the first %@ of %@.", shown, whole) else "$n " + com.handytools.app.I18n.t(if (n == 1) "row" else "rows"))
 }
 
 /** What's inside an archive (the iPhone's, 10 Dec — Manan: "preview all the files inside, select several, save and share
@@ -477,7 +478,7 @@ private fun ArchiveRenderer(uri: Uri) {
     LaunchedEffect(uri) { entries = withContext(Dispatchers.IO) { runCatching { FileViewer.zipEntries(ctx, uri) }.getOrNull() ?: emptyList() } }
     val list = entries
     if (list == null) { com.handytools.app.ui.Coming(); return }
-    val files = list.filter { !it.isDir }.take(1000)
+    val every = list.filter { !it.isDir }; val files = every.take(1000)
     fun isPic(n: String) = n.substringAfterLast('.', "").lowercase() in setOf("png", "jpg", "jpeg", "gif", "webp", "bmp", "heic")
     fun isVid(n: String) = n.substringAfterLast('.', "").lowercase() in setOf("mp4", "mov", "m4v", "3gp", "webm", "mkv")
     // Thumbnails for the pictures, made off the main thread, a few at a time.
@@ -496,7 +497,7 @@ private fun ArchiveRenderer(uri: Uri) {
             if (bmp != null) thumbs[e.name] = bmp
         }
     }
-    val picked = files.filter { it.name in selected }
+    val picked = every.filter { it.name in selected }
     val pickedMedia = picked.count { isPic(it.name) || isVid(it.name) }
 
     fun act(kind: String, tree: Uri? = null) {
@@ -537,9 +538,9 @@ private fun ArchiveRenderer(uri: Uri) {
     val pickFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree -> if (tree != null) act("folder", tree) }
 
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(com.handytools.app.I18n.t("%d files").format(files.size), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
-        if (selecting) Text(com.handytools.app.I18n.t(if (selected.size == files.size) "Clear" else "Select all"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.clickable { selected = if (selected.size == files.size) emptySet() else files.map { it.name }.toSet() }.padding(8.dp))
+        Text(com.handytools.app.I18n.t("%d files").format(every.size), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
+        if (selecting) Text(com.handytools.app.I18n.t(if (selected.size == every.size) "Clear" else "Select all"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.clickable { selected = if (selected.size == every.size) emptySet() else every.map { it.name }.toSet() }.padding(8.dp))
         Text(com.handytools.app.I18n.t(if (selecting) "Done" else "Select"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
             modifier = Modifier.clickable { selecting = !selecting; if (!selecting) selected = emptySet() }.padding(8.dp))
     }
@@ -547,6 +548,7 @@ private fun ArchiveRenderer(uri: Uri) {
         style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
     Spacer(Modifier.height(8.dp))
 
+    if (every.size > files.size) NoteText(com.handytools.app.I18n.f("Showing the first %@ of %@; Select all still covers every one.", files.size, every.size))
     // Hold and slide across files to pick (or un-pick) a run in one stroke, like the iPhone.
     val bounds = remember(uri) { mutableMapOf<String, androidx.compose.ui.geometry.Rect>() }
     var origin by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
@@ -625,7 +627,7 @@ private fun ArchiveRenderer(uri: Uri) {
         val pb = peekBmp; val pt = peekText
         when {
             pb != null -> Image(pb.asImageBitmap(), pn, Modifier.fillMaxWidth().heightIn(max = 420.dp).clip(RoundedCornerShape(10.dp)).background(HandyColors.SurfaceDark))
-            pt != null -> MonoPanel(pt.take(60_000), maxHeight = 320)
+            pt != null -> { MonoPanel(pt.take(60_000), maxHeight = 320); if (pt.length > 60_000) NoteText(com.handytools.app.I18n.t("Showing the first part of a large file.")) }
             else -> com.handytools.app.ui.Coming()
         }
     }
@@ -654,12 +656,12 @@ private fun SqliteRenderer(uri: Uri) {
     val sel = selected; val f = dbFile
     if (sel != null && f != null) {
         LaunchedEffect(sel) {
-            val r = withContext(Dispatchers.IO) { FileViewer.sqliteRows(f, sel, 100) }
+            val r = withContext(Dispatchers.IO) { FileViewer.sqliteRows(f, sel, 500) }
             cols = r.first; rows = r.second
         }
         Spacer(Modifier.height(8.dp))
         if (cols.isEmpty()) { NoteText(com.handytools.app.I18n.t("(empty)")); return }
-        TableView(listOf(cols) + rows)
+        TableView(listOf(cols) + rows, tl.firstOrNull { it.first == sel }?.second?.toString()?.toIntOrNull() ?: 0)
     }
 }
 

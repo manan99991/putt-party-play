@@ -93,7 +93,7 @@ object ReceiptVault {
         dates(text, today).filter { !it.isAfter(today.plusDays(1)) && it.year >= 1990 }.maxOrNull()
 
     /** What was bought, for search and the claim pack: the lines with a price of their own (an address or a phone number isn't one). */
-    fun items(text: String): List<String> = ReceiptRules.read(text).items.map { it.first }.filter { n -> n.count { it.isLetter() } >= 3 }.take(12).ifEmpty { guessItems(text.lines().map { it.trim() }.filter { it.isNotEmpty() }) }
+    fun items(text: String): List<String> = ReceiptRules.read(text).items.map { it.first }.filter { n -> n.count { it.isLetter() } >= 3 }.take(60).ifEmpty { guessItems(text.lines().map { it.trim() }.filter { it.isNotEmpty() }) }
     fun guessItems(lines: List<String>): List<String> = lines.filter { l ->
         val low = l.lowercase()
         l.count { it.isLetter() } >= 3 && listOf("total", "subtotal", "tax", "change", "cash", "visa", "mastercard", "balance", "receipt", "thank").none { low.contains(it) }

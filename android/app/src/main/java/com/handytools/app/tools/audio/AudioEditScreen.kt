@@ -135,7 +135,7 @@ fun AudioEditScreen() {
             val out = AudioCore.outFile(ctx, f.second + " (edited)", fmt.ext)
             AudioCore.render(ctx, keep.map { AudioCore.Piece(f.first, it.start, it.endInclusive) }, out, fmt,
                 shaper = EditShaper(len, e.fadeIn, e.fadeOut, gain, lens, if (keep.size > 1) 0.012 else 0.0), cancelled = cancelled, progress = report)
-            AudioJobs.Result(listOf(out), fmt.mime, "Your clip is ready. Play it, then save or share.", facts)
+            AudioJobs.Result(listOf(out), fmt.mime, "Your clip is ready. Play it, then save or share.", facts, used = keep.map { AudioCore.Piece(f.first, it.start, it.endInclusive) })
         }
     }
 

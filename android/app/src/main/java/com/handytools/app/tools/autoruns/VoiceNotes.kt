@@ -63,7 +63,7 @@ object VoiceNotes {
 
     /** A transcript written up. Pure, so it's tested. */
     fun writeUp(memo: Memo, transcript: String): Note =
-        Note(memo, VoiceText.summary(transcript), VoiceText.keyDetails(transcript).take(6), VoiceText.todos(transcript).take(8), transcript)
+        Note(memo, VoiceText.summary(transcript), VoiceText.keyDetails(transcript), VoiceText.todos(transcript), transcript)
 
     /** Each memo listened to and written up. [progress] runs 0…1. */
     suspend fun make(ctx: Context, window: LongRange, progress: (Double) -> Unit = {}): List<Note> = withContext(Dispatchers.Default) {
@@ -76,7 +76,7 @@ object VoiceNotes {
                 ctx.contentResolver.openInputStream(m.uri)?.use { input -> f.outputStream().use { input.copyTo(it) } } ?: return@mapIndexedNotNull null
                 val ms = com.handytools.app.tools.power.VoiceAudio.durationMs(f)
                 val text = FileTranscriber.transcribe(ctx, f, ms)?.takeIf { it.isNotBlank() } ?: return@mapIndexedNotNull null
-                writeUp(m, text)
+                writeUp(m, text + (FileTranscriber.stoppedEarly()?.let { "\n\n$it" } ?: ""))
             } finally { f.delete(); progress((i + 1).toDouble() / list.size) }
         }
     }

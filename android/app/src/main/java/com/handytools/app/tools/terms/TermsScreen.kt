@@ -187,6 +187,7 @@ private fun Cards(r: TermsExplainer.Explanation) {
         s += "\n" + t("Not legal advice. Explained by Tenzy.")
         runCatching { ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s), null)) }
     }
+    if (r.chosen) Text(t("It is long, so the AI read the parts that matter most. Tenzy's own checks read all of it."), fontSize = 12.sp, color = com.handytools.app.ui.Handy.palette.textSecondary)
     Text(t(if (r.byAI) "Written by the AI on your phone from the text you gave." else "Found by Tenzy's checks on your phone."),
         fontSize = 11.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp))
 }

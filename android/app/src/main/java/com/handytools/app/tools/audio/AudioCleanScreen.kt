@@ -144,7 +144,7 @@ fun AudioCleanScreen() {
             if (shaperArgs[1]) facts += t(if (NoiseReducer.worth(p.noise, st)) "Background noise down" else "No steady noise found to take out")
             if (shaperArgs[0]) facts += if (p.hum != null) t("Rumble and") + " ${p.hum.toInt()} Hz " + t("hum cut") else t("Rumble cut")
             if (shaperArgs[2]) { val db = 20 * log10(p.boost.toDouble()); if (abs(db) >= 1) facts += "%+d dB".format(db.roundToInt()) }
-            AudioJobs.Result(listOf(out), fmt.mime, "Cleaned up — play it below, then save or share.", facts, extra = f.first)
+            AudioJobs.Result(listOf(out), fmt.mime, "Cleaned up — play it below, then save or share.", facts, extra = f.first, used = listOf(AudioCore.Piece(f.first)))
         }
     }
 

@@ -94,7 +94,7 @@ fun RingtoneScreen() {
             AudioCore.render(ctx, listOf(AudioCore.Piece(f.first, s, s + len)), out, AudioMath.Format.M4A, bitRate = 160_000,
                 shaper = EditShaper(len, if (fade) 0.6 else 0.0, if (fade) min(2.0, len / 4) else 0.0), cancelled = cancelled, progress = report)
             AudioJobs.Result(listOf(out), "audio/mp4", "Ringtone ready — play it, then add it to your phone.",
-                listOf(AudioMath.clock(s) + " – " + AudioMath.clock(s + len), t(k.title)), extra = k)
+                listOf(AudioMath.clock(s) + " – " + AudioMath.clock(s + len), t(k.title)), extra = k, used = listOf(AudioCore.Piece(f.first, s, s + len)))
         }
     }
 

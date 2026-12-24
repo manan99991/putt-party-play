@@ -1176,7 +1176,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                             else -> joinable = false
                         }
                         val had = weight(ctx, given); val got = weight(ctx, r.value)
-                        out.add(BatchItem.of(i + 1, r.value, dir, name, r.doubt ?: if (had > 0 && got > 0 && perPage.steps.isNotEmpty() && perPage.steps.all { it.block in SHRINKS }) shrunk(had, got, perPage.steps[0]) else null))
+                        out.add(BatchItem.of(i + 1, r.value, dir, name, r.doubt ?: if (had > 0 && got > 0 && perPage.steps.isNotEmpty() && perPage.steps.all { it.block in SHRINKS }) shrunk(had, got, perPage.steps[0]) else r.damaged))
                     }
                     is Outcome.Stopped -> out.add(BatchItem(i + 1, note = r.why, name = name))
                 }
@@ -1306,12 +1306,12 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         busy = true; message = null
         scope.launch {
             if (chain.start == Kind.TEXT) {
-                val words = withContext(Dispatchers.IO) { uris.map { BuilderInputs.pdfText(ctx, it) } }
-                busy = false
-                if (words.any { it.isNullOrBlank() }) message = "That PDF has no words Tenzy can read (it may be a scan). Use a photo tool with Read text, and choose the PDF there."
+                val words = withContext(Dispatchers.IO) { uris.map { BuilderInputs.words(ctx, it) { d, n -> progress = com.handytools.app.I18n.f("Reading page %@ of %@…", d, n) } } }
+                busy = false; progress = ""
+                if (words.any { it.isNullOrBlank() }) message = "No words found in that PDF."
                 words.forEach { w -> if (!w.isNullOrBlank()) text = TextTidy.joined(text, w) }
             } else {
-                val pages = withContext(Dispatchers.IO) { uris.flatMap { BuilderInputs.pdfPages(ctx, it, chain.most) } }
+                val pages = withContext(Dispatchers.IO) { java.io.File(ctx.cacheDir, "pdf-in").deleteRecursively(); uris.flatMap { BuilderInputs.pdfPages(ctx, it) } }
                 busy = false
                 if (pages.isEmpty()) message = "That PDF couldn't be opened. Try another." else runBatch(pages)
             }

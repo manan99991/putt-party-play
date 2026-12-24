@@ -349,7 +349,8 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
     androidx.compose.runtime.LaunchedEffect(c.input) {
         if (c.kind == SafetyEngine.Kind.MESSAGE && c.input.isNotBlank() && com.handytools.app.tools.ai.OnDeviceAI.isAvailable()) {
             aiBusy = true
-            val reply = com.handytools.app.tools.ai.OnDeviceAI.ask(com.handytools.app.tools.shield.ScamAI.INSTRUCTIONS, "Message received:\n" + c.input.take(4000))
+            // A long message is read to its end, a part at a time; the most worrying answer counts.
+            val reply = com.handytools.app.tools.LongSpeech.parts(c.input, 4000).mapNotNull { com.handytools.app.tools.ai.OnDeviceAI.ask(com.handytools.app.tools.shield.ScamAI.INSTRUCTIONS, "Message received:\n" + it) }.let { l -> l.maxByOrNull { r -> com.handytools.app.tools.shield.ScamAI.verdict(r)?.let { v -> com.handytools.app.tools.shield.ScamAI.score(0, v) } ?: -1 } }
             aiBusy = false
             val v = reply?.let { com.handytools.app.tools.shield.ScamAI.verdict(it) }
             if (reply != null && v != null) { aiVerdict = v; aiText = com.handytools.app.tools.shield.ScamAI.readable(reply) }

@@ -30,7 +30,7 @@ object PhotoDays {
     data class Photo(val uri: Uri, val created: Long, val width: Int, val height: Int, val screenshot: Boolean, val added: Long = created)
 
     /** The photos added in [window], oldest first (at most [limit], the newest kept). */
-    fun find(ctx: Context, window: LongRange, limit: Int = 300): List<Photo> = runCatching {
+    fun find(ctx: Context, window: LongRange, limit: Int = 20_000): List<Photo> = runCatching {
         val cols = arrayOf(MediaStore.Images.Media._ID, MediaStore.Images.Media.DATE_TAKEN, MediaStore.Images.Media.DATE_ADDED,
             MediaStore.Images.Media.WIDTH, MediaStore.Images.Media.HEIGHT, MediaStore.Images.Media.DISPLAY_NAME, MediaStore.Images.Media.BUCKET_DISPLAY_NAME)
         val out = ArrayList<Photo>()

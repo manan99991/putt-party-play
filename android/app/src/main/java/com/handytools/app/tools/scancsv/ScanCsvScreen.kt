@@ -107,7 +107,7 @@ internal fun photoText(photo: android.graphics.Bitmap): String {
     if (DataGrab.detect(slip) == DataGrab.Kind.RECEIPT && !(sheet != null && DataGrab.headedTable(sheet.text().lines()))) return slip
     if (sheet == null) return rowsText(seen)
     sheet = sheet.copy(rows = sheet.rows.map { r -> r.map { TablePlaces.lettered(it) } })
-    val blanks = TablePlaces.blanks(sheet).take(24); if (blanks.isEmpty()) return sheet.text()
+    val blanks = TablePlaces.blanks(sheet).take(200); if (blanks.isEmpty()) return sheet.text()
     val rows = sheet.rows.map { it.toMutableList() }; val eye = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
     try { for ((r, c) in blanks) runCatching { again(bmp, sheet.columns[c], sheet.lines[r], eye) }.getOrNull()?.let { rows[r][c] = it } } finally { eye.close() }
     return sheet.copy(rows = rows).text()
@@ -316,7 +316,7 @@ private fun EventPart(text: String) {
     HPrimaryButton("Add to Calendar", Modifier.testTag("datagrab-calendar")) {
         val i = Intent(Intent.ACTION_INSERT).setData(CalendarContract.Events.CONTENT_URI)
             .putExtra(CalendarContract.Events.TITLE, title).putExtra(CalendarContract.Events.EVENT_LOCATION, place)
-            .putExtra(CalendarContract.Events.DESCRIPTION, text.take(800))
+            .putExtra(CalendarContract.Events.DESCRIPTION, text.take(8_000))
         e.startMs?.let { i.putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, it) }
         e.endMs?.let { i.putExtra(CalendarContract.EXTRA_EVENT_END_TIME, it) }
         runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }

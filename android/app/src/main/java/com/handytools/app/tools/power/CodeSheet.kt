@@ -17,10 +17,10 @@ import java.io.File
 
 /** Many codes on printable pages, and the Wi-Fi card for guests (the iPhone's batch and QRGen.wifiCard). */
 object CodeSheet {
-    const val ACROSS = 3; const val DOWN = 4; const val MOST = 120
+    const val ACROSS = 3; const val DOWN = 4
 
     /** One code per line: "Label, https://…" or "Label<tab>text" prints the label under the code; otherwise the text itself. Pure. */
-    fun lines(raw: String): List<Pair<String, String>> = raw.lines().map { it.trim() }.filter { it.isNotEmpty() }.take(MOST).map { l ->
+    fun lines(raw: String): List<Pair<String, String>> = raw.lines().map { it.trim() }.filter { it.isNotEmpty() }.map { l ->
         val tab = l.split("\t", limit = 2)
         if (tab.size == 2 && tab.all { it.isNotBlank() }) return@map tab[0].trim() to tab[1].trim()
         val m = Regex("^(.{1,60}?)[,;]\\s*(https?://\\S+|www\\.\\S+)$").find(l)

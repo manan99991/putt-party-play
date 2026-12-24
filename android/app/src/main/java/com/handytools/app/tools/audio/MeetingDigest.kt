@@ -125,7 +125,7 @@ object MeetingDigest {
     }
 
     /** Same task said twice → kept once (keeping whichever knows who and when). */
-    fun dedupeActions(actions: List<Action>, limit: Int = 8): List<Action> {
+    fun dedupeActions(actions: List<Action>, limit: Int = 60): List<Action> {
         val out = ArrayList<Action>()
         for (a in actions) {
             val i = out.indexOfFirst { similarity(it.task, a.task) >= 0.5 }
@@ -147,7 +147,7 @@ object MeetingDigest {
         "ACTION: <task, starting with a verb> | <who will do it, or -> | <deadline as said, or ->\nAt most 4 POINT lines. A DECISION only when something was clearly agreed. An ACTION only for a clear commitment or request that someone will do something — never for things merely mentioned. If nothing qualifies, reply NONE."
     const val REDUCE = "You write the final notes of a meeting from notes taken part by part, in order. Merge repeats, keep what matters most, write short plain English.\n" +
         "Reply only with lines in exactly these forms:\nHEADLINE: <what the meeting was about, under 12 words>\nPOINT: <the 3 to 5 most important things discussed, most important first, under 20 words each>\n" +
-        "DECISION: <each decision that was made, if any>\nACTION: <task, starting with a verb> | <who, or -> | <deadline, or ->\nAt most 8 ACTION lines: only real commitments, merged when they are the same task."
+        "DECISION: <each decision that was made, if any>\nACTION: <task, starting with a verb> | <who, or -> | <deadline, or ->\nACTION lines for every real commitment, and only those, merged when they are the same task."
 
     private fun lines(n: Notes) = n.points.map { "POINT: $it" } + n.decisions.map { "DECISION: $it" } + n.actions.map { "ACTION: ${it.task} | ${it.owner ?: "-"} | ${it.due ?: "-"}" }
 
@@ -176,14 +176,16 @@ object MeetingDigest {
         val m = merged ?: Notes(null, notes.flatMap { it.points }, notes.flatMap { it.decisions }, notes.flatMap { it.actions })
         val points = dedupeLines(m.points, 5)
         if (points.isEmpty() && m.actions.isEmpty()) return null
-        return Result(m.headline ?: headline(transcript), points, dedupeLines(m.decisions, 5), dedupeActions(m.actions, 8), Engine.ON_DEVICE)
+        return Result(m.headline ?: headline(transcript), points, dedupeLines(m.decisions, 20), dedupeActions(m.actions), Engine.ON_DEVICE)
     }
 
     // ---------------------------------------------------------------- built in (every phone)
 
     fun builtIn(transcript: String): Result {
         val sents = sentences(transcript).map { clean(it) }.filter { !isNoise(it) }
-        return Result(headline(transcript), keyPoints(sents), decisions(sents), commitments(sents), Engine.BUILT_IN)
+        // "I'll send the budget to Priya" is short, and still a promise: only small talk is left out here.
+        val all = sentences(transcript).map { clean(it) }.filter { s -> !smallTalk.matches(s.trim(' ', '.', '!', '?', ',')) }
+        return Result(headline(transcript), keyPoints(sents), decisions(all), commitments(all), Engine.BUILT_IN)
     }
 
     private val notTopics = setOf("meeting", "time", "today", "week", "call", "people", "guys", "point", "part", "kind", "sort", "way", "lot", "yeah", "okay", "need", "want", "make", "take", "look", "come", "going", "doing", "done", "thanks", "great", "next")
@@ -228,7 +230,7 @@ object MeetingDigest {
     }
 
     private val decisionWords = Regex("(?i)\\b(we (agreed|decided|'?re going with|will go with)|let'?s go with|decision is|we'?ll go with|agreed to|final(ly)? decided)\\b")
-    fun decisions(sents: List<String>): List<String> = dedupeLines(sents.filter { decisionWords.containsMatchIn(it) }.map { shorten(it) }, 4)
+    fun decisions(sents: List<String>): List<String> = dedupeLines(sents.filter { decisionWords.containsMatchIn(it) }.map { shorten(it) }, 20)
 
     private val actionVerbs = setOf("do", "send", "share", "email", "call", "review", "update", "schedule", "book", "set", "fix", "finish", "prepare", "draft", "write", "create", "build", "test", "check", "confirm", "follow", "start", "deliver", "submit", "file", "order", "buy", "pay", "invite", "ask", "talk", "meet", "look", "add", "remove", "change", "move", "plan", "organize", "organise", "get", "put", "make", "sort", "finalize", "finalise", "approve", "sign", "publish", "deploy", "release", "ship", "upload", "document", "rebase", "merge", "push", "investigate", "find", "reach", "loop", "circle", "contact", "arrange", "complete", "cancel", "clean", "post", "print", "renew", "register", "install", "configure", "migrate", "present", "demo", "run", "work")
     private const val LEAD = "(?:^|[,;:] |\\b(?i:so|and|then|but|now|okay|yeah) )"
@@ -240,7 +242,7 @@ object MeetingDigest {
     private val notActions = Regex("(?i)\\b(drop (?:off )?(?:another|the) call|hop off|jump off|talk to you|see you|have a (?:good|great|wonderful)|let me know if|i guess|whatever|if you want|you know what i mean)\\b")
 
     /** Real commitments and requests, rewritten to start with the verb, with who and when where it was said. */
-    fun commitments(sents: List<String>, limit: Int = 8): List<Action> {
+    fun commitments(sents: List<String>, limit: Int = 60): List<Action> {
         val out = ArrayList<Action>()
         for (s in sents) {
             val t = s.trim(' ', '.', '!')
@@ -294,7 +296,7 @@ object MeetingDigest {
         if (r.actions.isEmpty()) b.append(com.handytools.app.I18n.t("\n\nNo action items came up — reply if I missed one."))
         else {
             b.append(com.handytools.app.I18n.t("\n\nNext steps:\n"))
-            for (a in r.actions.take(6)) {
+            for (a in r.actions) {
                 var l = "\n• "
                 val o = a.owner
                 l += if (o != null && o != "Us") (if (o == "Me") "I'll " + a.task.replaceFirstChar { it.lowercase() } else "$o: ${a.task}") else a.task
