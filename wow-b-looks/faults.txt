@@ -1,0 +1,439 @@
+translate|normal|top|small target 338x22: How to use
+translate|normal|top|small target 60x37: Text
+translate|normal|top|small target 59x37: Talk
+translate|normal|top|small target 70x37: Photo
+translate|normal|top|small target 72x37: Travel
+translate|normal|top|small target 87x34: Paste
+translate|normal|end|small target 338x22: How to use
+translate|normal|end|small target 60x37: Text
+translate|normal|end|small target 59x37: Talk
+translate|normal|end|small target 70x37: Photo
+translate|normal|end|small target 72x37: Travel
+translate|normal|end|small target 87x34: Paste
+translate|largest|top|small target 338x22: How to use
+translate|largest|top|small target 60x37: Text
+translate|largest|top|small target 59x37: Talk
+translate|largest|top|small target 70x37: Photo
+translate|largest|top|small target 72x37: Travel
+translate|largest|top|small target 94x37: Paste
+translate|largest|end|small target 338x22: How to use
+translate|largest|end|small target 60x37: Text
+translate|largest|end|small target 59x37: Talk
+translate|largest|end|small target 70x37: Photo
+translate|largest|end|small target 72x37: Travel
+translate|largest|end|small target 94x37: Paste
+pdfredact|normal|top|small target 338x21: What it does
+pdfredact|normal|end|small target 338x21: What it does
+pdfredact|largest|top|small target 338x21: What it does
+pdfredact|largest|end|small target 338x21: What it does
+pdfannotate|normal|top|small target 338x21: What it does
+pdfannotate|normal|top|small target 92x37: Highlight
+pdfannotate|normal|top|small target 95x37: Underline
+pdfannotate|normal|top|small target 93x37: Strike out
+pdfannotate|normal|top|small target 68x37: Draw
+pdfannotate|normal|top|small target 73x37: Arrow
+pdfannotate|normal|top|small target 57x37: Box
+pdfannotate|normal|top|small target 75x37: Words
+pdfannotate|normal|top|small target 35x35: Yellow
+pdfannotate|normal|top|small target 33x33: Green
+pdfannotate|normal|top|small target 33x33: Pink
+pdfannotate|normal|top|small target 33x33: Blue
+pdfannotate|normal|top|small target 33x33: Red
+pdfannotate|normal|top|small target 33x33: Black
+pdfannotate|normal|end|small target 338x21: What it does
+pdfannotate|normal|end|small target 92x37: Highlight
+pdfannotate|normal|end|small target 95x37: Underline
+pdfannotate|normal|end|small target 93x37: Strike out
+pdfannotate|normal|end|small target 68x37: Draw
+pdfannotate|normal|end|small target 73x37: Arrow
+pdfannotate|normal|end|small target 57x37: Box
+pdfannotate|normal|end|small target 75x37: Words
+pdfannotate|normal|end|small target 35x35: Yellow
+pdfannotate|normal|end|small target 33x33: Green
+pdfannotate|normal|end|small target 33x33: Pink
+pdfannotate|normal|end|small target 33x33: Blue
+pdfannotate|normal|end|small target 33x33: Red
+pdfannotate|normal|end|small target 33x33: Black
+pdfannotate|largest|top|small target 338x21: What it does
+pdfannotate|largest|top|small target 92x37: Highlight
+pdfannotate|largest|top|small target 95x37: Underline
+pdfannotate|largest|top|small target 93x37: Strike out
+pdfannotate|largest|top|small target 68x37: Draw
+pdfannotate|largest|top|small target 73x37: Arrow
+pdfannotate|largest|top|small target 57x37: Box
+pdfannotate|largest|top|small target 75x37: Words
+pdfannotate|largest|top|small target 35x35: Yellow
+pdfannotate|largest|top|small target 33x33: Green
+pdfannotate|largest|top|small target 33x33: Pink
+pdfannotate|largest|top|small target 33x33: Blue
+pdfannotate|largest|top|small target 33x33: Red
+pdfannotate|largest|top|small target 33x33: Black
+pdfannotate|largest|end|small target 338x21: What it does
+pdfannotate|largest|end|small target 92x37: Highlight
+pdfannotate|largest|end|small target 95x37: Underline
+pdfannotate|largest|end|small target 93x37: Strike out
+pdfannotate|largest|end|small target 68x37: Draw
+pdfannotate|largest|end|small target 73x37: Arrow
+pdfannotate|largest|end|small target 57x37: Box
+pdfannotate|largest|end|small target 75x37: Words
+pdfannotate|largest|end|small target 35x35: Yellow
+pdfannotate|largest|end|small target 33x33: Green
+pdfannotate|largest|end|small target 33x33: Pink
+pdfannotate|largest|end|small target 33x33: Blue
+pdfannotate|largest|end|small target 33x33: Red
+pdfannotate|largest|end|small target 33x33: Black
+pdfconvert|normal|top|small target 298x22: How to use
+pdfconvert|normal|top|small target 104x34: Images
+pdfconvert|normal|top|small target 104x34: Word
+pdfconvert|normal|top|small target 104x34: Text
+pdfconvert|normal|end|small target 104x34: Images
+pdfconvert|normal|end|small target 104x34: Word
+pdfconvert|normal|end|small target 104x34: Text
+pdfconvert|normal|end|small target 132x37: Small, for email
+pdfconvert|normal|end|small target 145x37: Sharp, for sharing
+pdfconvert|normal|end|small target 168x37: For printing (300 dpi)
+pdfconvert|normal|end|small target 168x22: Choose a different PDF
+pdfconvert|normal|end|small target 96x22: Start over
+pdfconvert|largest|top|small target 298x22: How to use
+pdfconvert|largest|top|small target 104x34: Images
+pdfconvert|largest|top|small target 104x34: Word
+pdfconvert|largest|top|small target 104x34: Text
+pdfconvert|largest|top|small target 132x37: Small, for email
+pdfconvert|largest|top|small target 145x37: Sharp, for sharing
+pdfconvert|largest|top|small target 168x37: For printing (300 dpi)
+pdfconvert|largest|end|small target 298x22: How to use
+pdfconvert|largest|end|small target 104x34: Images
+pdfconvert|largest|end|small target 104x34: Word
+pdfconvert|largest|end|small target 104x34: Text
+pdfconvert|largest|end|small target 132x37: Small, for email
+pdfconvert|largest|end|small target 145x37: Sharp, for sharing
+pdfconvert|largest|end|small target 168x37: For printing (300 dpi)
+pdfconvert|largest|end|small target 168x22: Choose a different PDF
+pdfconvert|largest|end|small target 96x22: Start over
+pdfpages|normal|top|small target 298x22: How to use
+pdfpages|normal|top|small target 52x22: Tick all
+pdfpages|normal|top|small target 40x40: Undo
+pdfpages|normal|end|small target 52x22: Tick all
+pdfpages|normal|end|small target 40x40: Undo
+pdfpages|normal|end|small target 104x34: None
+pdfpages|normal|end|small target 104x34: 1, 2, 3
+pdfpages|normal|end|small target 104x34: 1 / 12
+pdfpages|normal|end|small target 47x32: Pages in each PDF, Decrement
+pdfpages|normal|end|small target 47x32: Pages in each PDF, Increment
+pdfpages|normal|end|small target 169x22: Choose a different PDF
+pdfpages|normal|end|small target 96x22: Start over
+pdfpages|largest|top|small target 298x22: How to use
+pdfpages|largest|top|small target 52x22: Tick all
+pdfpages|largest|top|small target 40x40: Undo
+pdfpages|largest|top|small target 104x34: None
+pdfpages|largest|top|small target 104x34: 1, 2, 3
+pdfpages|largest|top|small target 104x34: 1 / 12
+pdfpages|largest|end|small target 52x22: Tick all
+pdfpages|largest|end|small target 40x40: Undo
+pdfpages|largest|end|small target 104x34: None
+pdfpages|largest|end|small target 104x34: 1, 2, 3
+pdfpages|largest|end|small target 104x34: 1 / 12
+pdfpages|largest|end|small target 47x32: Pages in each PDF, Decrement
+pdfpages|largest|end|small target 47x32: Pages in each PDF, Increment
+pdfpages|largest|end|small target 169x22: Choose a different PDF
+pdfpages|largest|end|small target 96x22: Start over
+pdfsearchable|normal|top|small target 338x21: What it does
+pdfsearchable|normal|top|small target 168x22: Choose a different PDF
+pdfsearchable|normal|end|small target 338x22: What it does
+pdfsearchable|normal|end|small target 168x22: Choose a different PDF
+pdfsearchable|largest|top|small target 338x21: What it does
+pdfsearchable|largest|top|small target 168x22: Choose a different PDF
+pdfsearchable|largest|end|small target 338x21: What it does
+pdfsearchable|largest|end|small target 168x22: Choose a different PDF
+contacts|normal|top|small target 338x22: How to use
+contacts|normal|top|cut-off words: Find anyone by what they have or what's missing, then send, 
+contacts|normal|end|small target 76x22: Rescan
+contacts|normal|end|small target 53x37: Off
+contacts|normal|end|small target 80x37: Weekly
+contacts|normal|end|small target 85x37: Monthly
+contacts|normal|end|small target 93x37: Quarterly
+contacts|normal|end|small target 71x37: Yearly
+contacts|normal|end|overlap: Contacts and backup / No duplicates found.
+contacts|largest|top|small target 338x22: How to use
+contacts|largest|end|small target 76x22: Rescan
+contacts|largest|end|small target 53x37: Off
+contacts|largest|end|small target 80x37: Weekly
+contacts|largest|end|small target 85x37: Monthly
+contacts|largest|end|small target 93x37: Quarterly
+contacts|largest|end|small target 71x37: Yearly
+contacts|largest|end|overlap: Contacts and backup / No duplicates found.
+textstudio|normal|top|small target 338x22: How to use
+textstudio|normal|top|small target 87x34: Paste
+textstudio|normal|top|small target 39x22: Clear
+textstudio|normal|top|small target 52x37: Fix
+textstudio|normal|top|small target 82x37: Rewrite
+textstudio|normal|top|small target 83x37: Shorten
+textstudio|normal|top|small target 80x37: Expand
+textstudio|normal|top|small target 78x37: Bullets
+textstudio|normal|top|small target 103x37: Summarize
+textstudio|normal|top|small target 69x37: Reply
+textstudio|normal|top|small target 107x37: Subject line
+textstudio|normal|top|small target 91x37: Your way
+textstudio|normal|end|small target 338x22: How to use
+textstudio|normal|end|small target 87x34: Paste
+textstudio|normal|end|small target 39x22: Clear
+textstudio|normal|end|small target 52x37: Fix
+textstudio|normal|end|small target 82x37: Rewrite
+textstudio|normal|end|small target 83x37: Shorten
+textstudio|normal|end|small target 80x37: Expand
+textstudio|normal|end|small target 78x37: Bullets
+textstudio|normal|end|small target 103x37: Summarize
+textstudio|normal|end|small target 69x37: Reply
+textstudio|normal|end|small target 107x37: Subject line
+textstudio|normal|end|small target 91x37: Your way
+textstudio|normal|end|overlap: Fix or rewrite text / Fix or rewrite text, Fix, rewrite, shorten, bullet
+textstudio|largest|top|small target 338x22: How to use
+textstudio|largest|top|small target 94x36: Paste
+textstudio|largest|top|small target 39x22: Clear
+textstudio|largest|top|small target 52x37: Fix
+textstudio|largest|top|small target 82x37: Rewrite
+textstudio|largest|top|small target 83x37: Shorten
+textstudio|largest|top|small target 80x37: Expand
+textstudio|largest|top|small target 78x37: Bullets
+textstudio|largest|top|small target 103x37: Summarize
+textstudio|largest|top|small target 69x37: Reply
+textstudio|largest|top|small target 107x37: Subject line
+textstudio|largest|top|small target 91x37: Your way
+textstudio|largest|end|small target 338x22: How to use
+textstudio|largest|end|small target 94x36: Paste
+textstudio|largest|end|small target 39x22: Clear
+textstudio|largest|end|small target 52x37: Fix
+textstudio|largest|end|small target 82x37: Rewrite
+textstudio|largest|end|small target 83x37: Shorten
+textstudio|largest|end|small target 80x37: Expand
+textstudio|largest|end|small target 78x37: Bullets
+textstudio|largest|end|small target 103x37: Summarize
+textstudio|largest|end|small target 69x37: Reply
+textstudio|largest|end|small target 107x37: Subject line
+textstudio|largest|end|small target 91x37: Your way
+medreminder|normal|top|small target 338x21: What it does
+medreminder|normal|top|small target 40x44: More, Vitamin D
+medreminder|normal|top|small target 40x44: 
+medreminder|normal|top|small target 40x44: More, Magnesium
+medreminder|normal|top|small target 70x32: Add
+medreminder|normal|top|small target 298x30: Family & caregiver
+medreminder|normal|end|small target 338x22: What it does
+medreminder|normal|end|small target 40x44: More, Vitamin D
+medreminder|normal|end|small target 40x44: 
+medreminder|normal|end|small target 40x44: More, Magnesium
+medreminder|normal|end|small target 70x32: Add
+medreminder|normal|end|small target 298x30: Family & caregiver
+medreminder|normal|end|overlap: Medicine reminders / What it does
+medreminder|largest|top|small target 338x21: What it does
+medreminder|largest|top|small target 40x44: More, Vitamin D
+medreminder|largest|top|small target 40x44: 
+medreminder|largest|top|small target 40x44: More, Magnesium
+medreminder|largest|top|small target 70x32: Add
+medreminder|largest|top|small target 298x30: Family & caregiver
+medreminder|largest|end|small target 338x22: What it does
+medreminder|largest|end|small target 40x44: More, Vitamin D
+medreminder|largest|end|small target 40x44: 
+medreminder|largest|end|small target 40x44: More, Magnesium
+medreminder|largest|end|small target 70x32: Add
+medreminder|largest|end|small target 298x30: Family & caregiver
+sorted|normal|top|small target 338x22: How to use
+sorted|normal|top|small target 87x34: Paste
+sorted|normal|top|small target 39x22: Clear
+sorted|normal|end|small target 338x22: How to use
+sorted|normal|end|small target 87x34: Paste
+sorted|normal|end|small target 39x22: Clear
+sorted|largest|top|small target 338x22: How to use
+sorted|largest|top|small target 94x37: Paste
+sorted|largest|top|small target 39x22: Clear
+sorted|largest|end|small target 338x22: How to use
+sorted|largest|end|small target 94x37: Paste
+sorted|largest|end|small target 39x22: Clear
+zipmaker|normal|top|small target 338x21: What it does
+zipmaker|normal|end|small target 338x21: What it does
+zipmaker|largest|top|small target 338x21: What it does
+zipmaker|largest|end|small target 338x21: What it does
+pdfprotect|normal|top|small target 338x21: What it does
+pdfprotect|normal|top|small target 21x13: Show password
+pdfprotect|normal|end|small target 21x13: Show password
+pdfprotect|normal|end|small target 169x22: Choose a different PDF
+pdfprotect|normal|end|overlap: Lock a PDF / Password to open
+pdfprotect|normal|end|out of line by 1: Watermark every page
+pdfprotect|normal|end|out of line by 2: Password to open
+pdfprotect|largest|top|small target 338x21: What it does
+pdfprotect|largest|top|small target 21x13: Show password
+pdfprotect|largest|end|small target 21x13: Show password
+pdfprotect|largest|end|small target 169x22: Choose a different PDF
+pdfprotect|largest|end|overlap: Lock a PDF / Password to open
+pdfprotect|largest|end|out of line by 2: Password to open
+pdfprotect|largest|end|out of line by 1: Watermark every page
+voicenotes|normal|top|small target 338x22: How to use
+voicenotes|normal|end|small target 338x22: How to use
+voicenotes|largest|top|small target 338x22: How to use
+voicenotes|largest|end|small target 338x22: How to use
+meetingnotes|normal|top|small target 338x22: How to use
+meetingnotes|normal|top|small target 115x22: Pick any file
+meetingnotes|normal|top|small target 176x34: Spoken language, Work it out for me
+meetingnotes|normal|end|small target 338x22: How to use
+meetingnotes|normal|end|small target 115x22: Pick any file
+meetingnotes|normal|end|small target 176x34: Spoken language, Work it out for me
+meetingnotes|normal|end|overlap: Notes from a meeting / Pick a meeting recording — get a summary, the to-d
+meetingnotes|largest|top|small target 338x22: How to use
+meetingnotes|largest|top|small target 115x22: Pick any file
+meetingnotes|largest|top|small target 192x37: Spoken language, Work it out for me
+meetingnotes|largest|end|small target 338x22: How to use
+meetingnotes|largest|end|small target 115x22: Pick any file
+meetingnotes|largest|end|small target 192x37: Spoken language, Work it out for me
+shield|normal|top|small target 338x22: How to use
+shield|normal|top|small target 87x34: Paste
+shield|normal|top|small target 39x22: Clear
+shield|normal|end|small target 250x22: Share this check with someone
+shield|normal|end|small target 119x37: Gave my card
+shield|normal|end|small target 108x37: Sent money
+shield|normal|end|small target 142x37: Bought gift cards
+shield|normal|end|small target 106x37: Sent crypto
+shield|normal|end|small target 192x37: Gave a code or password
+shield|normal|end|small target 152x37: Gave my ID details
+shield|normal|end|small target 134x37: Installed an app
+shield|normal|end|small target 162x37: Only tapped the link
+shield|normal|end|overlap: Is this a scam? / Reply nothing. Block and report the sender.
+shield|normal|end|out of line by 6: Share this check with someone
+shield|largest|top|small target 338x22: How to use
+shield|largest|top|small target 94x36: Paste
+shield|largest|top|small target 39x22: Clear
+shield|largest|end|small target 250x22: Share this check with someone
+shield|largest|end|small target 119x37: Gave my card
+shield|largest|end|small target 108x37: Sent money
+shield|largest|end|small target 142x37: Bought gift cards
+shield|largest|end|small target 106x37: Sent crypto
+shield|largest|end|small target 192x37: Gave a code or password
+shield|largest|end|small target 152x37: Gave my ID details
+shield|largest|end|small target 134x37: Installed an app
+shield|largest|end|small target 162x37: Only tapped the link
+shield|largest|end|overlap: Is this a scam? / Reply nothing. Block and report the sender.
+shield|largest|end|out of line by 6: Share this check with someone
+planner|normal|top|small target 338x22: What it does
+planner|normal|top|cut-off words: Snap a whiteboard, wall calendar, list or schedule. It becom
+planner|normal|end|small target 338x22: What it does
+planner|largest|top|small target 338x22: What it does
+planner|largest|end|small target 338x22: What it does
+untangle|normal|top|small target 338x21: What it does
+untangle|normal|top|small target 87x34: Paste
+untangle|normal|end|small target 338x21: What it does
+untangle|normal|end|small target 87x34: Paste
+untangle|largest|top|small target 338x21: What it does
+untangle|largest|top|small target 94x37: Paste
+untangle|largest|end|small target 338x21: What it does
+untangle|largest|end|small target 94x37: Paste
+thinking|normal|top|small target 34x22: New
+thinking|normal|end|small target 155x18: Too big? Break it down
+thinking|normal|end|small target 35x35: Ask
+thinking|normal|end|overlap: Think it through / Add these to Reminders
+thinking|largest|top|small target 34x22: New
+thinking|largest|end|small target 155x18: Too big? Break it down
+thinking|largest|end|small target 35x35: Ask
+thinking|largest|end|overlap: Think it through / Add these to Reminders
+subfinder|normal|top|small target 338x21: How to use
+subfinder|normal|end|small target 338x22: How to use
+subfinder|largest|top|small target 338x21: How to use
+subfinder|largest|end|small target 338x21: How to use
+menu|normal|top|small target 338x22: What it does
+menu|normal|top|small target 101x37: Vegetarian
+menu|normal|top|small target 73x37: Vegan
+menu|normal|top|small target 83x37: No pork
+menu|normal|top|small target 83x37: No beef
+menu|normal|top|small target 108x37: No shellfish
+menu|normal|top|small target 82x37: No nuts
+menu|normal|top|small target 106x36: Gluten-free
+menu|normal|top|small target 97x36: Dairy-free
+menu|normal|end|small target 338x22: What it does
+menu|normal|end|small target 101x37: Vegetarian
+menu|normal|end|small target 73x37: Vegan
+menu|normal|end|small target 83x37: No pork
+menu|normal|end|small target 83x37: No beef
+menu|normal|end|small target 108x37: No shellfish
+menu|normal|end|small target 82x37: No nuts
+menu|normal|end|small target 106x37: Gluten-free
+menu|normal|end|small target 97x37: Dairy-free
+menu|normal|end|overlap: Read a menu / Snap a menu — dishes, prices in your money, what's
+menu|largest|top|small target 338x22: What it does
+menu|largest|top|small target 101x37: Vegetarian
+menu|largest|top|small target 73x37: Vegan
+menu|largest|top|small target 83x37: No pork
+menu|largest|top|small target 83x37: No beef
+menu|largest|top|small target 108x37: No shellfish
+menu|largest|top|small target 82x37: No nuts
+menu|largest|top|small target 106x37: Gluten-free
+menu|largest|top|small target 97x37: Dairy-free
+menu|largest|end|small target 338x22: What it does
+menu|largest|end|small target 101x37: Vegetarian
+menu|largest|end|small target 73x37: Vegan
+menu|largest|end|small target 83x37: No pork
+menu|largest|end|small target 83x37: No beef
+menu|largest|end|small target 108x37: No shellfish
+menu|largest|end|small target 82x37: No nuts
+menu|largest|end|small target 106x37: Gluten-free
+menu|largest|end|small target 97x37: Dairy-free
+menu|largest|end|overlap: Read a menu / Read a menu, Snap a menu — dishes, prices in your 
+daydiary|normal|top|small target 338x22: What it does
+daydiary|normal|top|out of line by -8: What it does
+daydiary|normal|end|small target 338x22: What it does
+daydiary|normal|end|overlap: Mood diary / What it does
+daydiary|largest|top|small target 338x22: What it does
+daydiary|largest|top|out of line by -8: What it does
+daydiary|largest|end|small target 338x22: What it does
+daydiary|largest|end|overlap: Mood diary / How did today go? One tap saves it — then say or w
+daydiary|largest|end|out of line by -8: What it does
+fixit|normal|top|small target 338x21: How to use
+fixit|normal|end|small target 338x21: How to use
+fixit|largest|top|small target 338x21: How to use
+fixit|largest|end|small target 338x21: How to use
+terms|normal|top|small target 338x21: How to use
+terms|normal|end|small target 338x21: How to use
+terms|largest|top|small target 338x21: How to use
+terms|largest|end|small target 338x21: How to use
+parksign|normal|top|small target 338x21: How to use
+parksign|normal|top|small target 233x22: Type what the sign says instead
+parksign|normal|end|small target 338x21: How to use
+parksign|normal|end|small target 233x22: Type what the sign says instead
+parksign|largest|top|small target 338x21: How to use
+parksign|largest|top|small target 233x22: Type what the sign says instead
+parksign|largest|end|small target 338x21: How to use
+parksign|largest|end|small target 233x22: Type what the sign says instead
+accident|normal|top|small target 338x21: How to use
+accident|normal|top|out of line by -5: How to use
+accident|normal|top|out of line by -1: Call 911
+accident|normal|top|out of line by -1: Someone is hurt
+accident|normal|end|small target 106x40: Back left
+accident|normal|end|small target 106x40: Back
+accident|normal|end|small target 106x40: Back right
+accident|normal|end|small target 330x30: Your details
+accident|normal|end|small target 18x18: Use my location
+accident|largest|top|small target 338x21: How to use
+accident|largest|top|out of line by -1: Call 911
+accident|largest|top|out of line by -1: Someone is hurt
+accident|largest|top|out of line by -5: How to use
+accident|largest|end|small target 106x40: Back left
+accident|largest|end|small target 106x40: Back
+accident|largest|end|small target 106x40: Back right
+accident|largest|end|small target 330x30: Your details
+accident|largest|end|small target 20x19: Use my location
+pricelist|normal|top|small target 338x22: How to use
+pricelist|normal|end|small target 103x37: To the cent
+pricelist|normal|end|small target 80x37: To 0.50
+pricelist|normal|end|small target 150x37: To whole numbers
+pricelist|normal|end|small target 116x37: Ending in .99
+pricelist|normal|end|overlap: Price List / Faucet repair (each)
+pricelist|normal|end|overlap: Faucet repair (each), $120.00 / Faucet repair (each)
+pricelist|normal|end|overlap: Call-out (per visit), $65.00 / Call-out (per visit)
+pricelist|normal|end|overlap: Labour (per hour), $85.00 / Labour (per hour)
+pricelist|largest|top|small target 338x22: How to use
+pricelist|largest|top|overlap: Faucet repair (each), $120.00 / Faucet repair (each)
+pricelist|largest|top|overlap: Call-out (per visit), $65.00 / Call-out (per visit)
+pricelist|largest|end|small target 103x37: To the cent
+pricelist|largest|end|small target 80x37: To 0.50
+pricelist|largest|end|small target 150x37: To whole numbers
+pricelist|largest|end|small target 116x37: Ending in .99
+pricelist|largest|end|overlap: Price List / Faucet repair (each)
+pricelist|largest|end|overlap: Faucet repair (each), $120.00 / Faucet repair (each)
+pricelist|largest|end|overlap: Call-out (per visit), $65.00 / Call-out (per visit)
+pricelist|largest|end|overlap: Labour (per hour), $85.00 / Labour (per hour)
