@@ -45,9 +45,11 @@ enum Respeed {
         let fps = Double((try? await v.load(.nominalFrameRate)) ?? 30), kinds = (try? await v.load(.formatDescriptions)) ?? []
         // A trimmed clip can hold pictures from before its start that only its edit list hides: those are decoded, never copied.
         let pieces = ((try? await v.load(.segments)) ?? []).filter { !$0.isEmpty }
-        // (Encoders also start a file a picture or two "late" for reordering; nothing is hidden then: the first picture is the start itself.)
-        let first = v.canProvideSampleCursors ? v.makeSampleCursorAtFirstSampleInDecodeOrder()?.presentationTimeStamp.seconds : nil
-        let plain = kinds.count == 1 && pieces.count == 1 && (first ?? -1) >= pieces[0].timeMapping.source.start.seconds - 0.001 && abs(pieces[0].timeMapping.target.start.seconds) < 0.001
+        let late = pieces.first?.timeMapping.source.start.seconds ?? 0
+        // (Encoders also start a file a picture or two "late" for reordering, with nothing hidden: then there are just as many pictures as its length needs.)
+        var whole0 = late < 0.001
+        if !whole0, late < 3.5 / max(1, fps), let length = pieces.first?.timeMapping.source.duration.seconds { whole0 = Double(count(asset, v)) < length * fps + 0.5 }
+        let plain = kinds.count == 1 && pieces.count == 1 && whole0 && abs(pieces[0].timeMapping.target.start.seconds) < 0.001
             && abs(pieces[0].timeMapping.source.duration.seconds - pieces[0].timeMapping.target.duration.seconds) < 0.001
         let codecs: Set<FourCharCode> = [kCMVideoCodecType_H264, kCMVideoCodecType_HEVC, kCMVideoCodecType_DolbyVisionHEVC]
         if plain, fps * r <= shown, let k = kinds.first, codecs.contains(CMFormatDescriptionGetMediaSubType(k)) {
@@ -55,6 +57,16 @@ enum Respeed {
             if Task.isCancelled { return nil }
         }
         return await write(asset, v, whole: whole, rate: r, fps: fps, copy: nil, progress: progress)
+    }
+
+    /// Pictures in the file, hidden ones too, without decoding any.
+    private static func count(_ asset: AVURLAsset, _ v: AVAssetTrack) -> Int {
+        guard let r = try? AVAssetReader(asset: asset) else { return .max }
+        let o = AVAssetReaderTrackOutput(track: v, outputSettings: nil); o.alwaysCopiesSampleData = false
+        guard r.canAdd(o) else { return .max }
+        r.add(o); guard r.startReading() else { return .max }
+        var n = 0; while let s = o.copyNextSampleBuffer() { n += CMSampleBufferGetNumSamples(s) }
+        return r.status == .completed ? n : .max
     }
 
     /// `src`'s sound at `rate`, voices at their own pitch, as an M4A at the recording's own sample rate.
