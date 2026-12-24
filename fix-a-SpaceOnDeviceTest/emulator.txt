@@ -14,7 +14,7 @@ INFO         |   Checking: hasSufficientSystem
 INFO         |      Ok: System requirements to run avd: `dev` are met
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
 WARNING      | FeatureControl is requesting a non existing feature.
-INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2426
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2555
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
 INFO         | 
@@ -149,14 +149,14 @@ INFO         |   qemu.skin=1080x2400
 INFO         |   qemu.uirenderer=skiagl
 INFO         |   qemu.virtiowifi=1
 INFO         |   qemu.vsync=60
-WARNING: cannnot unmap ptr 0x7f6f0b601000 as it is in the protected range from 0x7f6e8b600000 to 0x7f6f0b800000
+WARNING: cannnot unmap ptr 0x7f6ef2201000 as it is in the protected range from 0x7f6e72200000 to 0x7f6ef2400000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2426/jwks/8624dab0-4954-4e1a-92cb-7410c2ca9a27/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2426/jwks/8624dab0-4954-4e1a-92cb-7410c2ca9a27 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2555/jwks/dfb3b9fd-bcf5-48b0-bc44-6f21e9592836/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2555/jwks/dfb3b9fd-bcf5-48b0-bc44-6f21e9592836 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2426.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2555.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
@@ -164,33 +164,53 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 27096 ms
+INFO         | Boot completed in 32606 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 dlopen "libcuda.so" failed!
 dlopen "libcuda.so" failed!
 dlopen "libcuda.so" failed!
 Failed to call cuInit, cannot use nvidia cuvid decoder for h264 stream
-[h264 @ 0x55b7ee9ae480] no frame!
-[h264 @ 0x55b7ee9ae480] no frame!
-[h264 @ 0x55b7eebb5b00] no frame!
-[h264 @ 0x55b7eebb5b00] no frame!
-[h264 @ 0x55b7d8e6d680] no frame!
-[h264 @ 0x55b7d8e6d680] no frame!
-[h264 @ 0x55b7ef1fbf80] no frame!
-[h264 @ 0x55b7ef1fbf80] no frame!
-[h264 @ 0x55b7eeb51b00] no frame!
-[h264 @ 0x55b7eeb51b00] no frame!
-[h264 @ 0x55b7d8e6d680] no frame!
-[h264 @ 0x55b7d8e6d680] no frame!
-[h264 @ 0x55b7ed9c0900] no frame!
-[h264 @ 0x55b7ed9c0900] no frame!
-[h264 @ 0x55b7d877fa80] no frame!
-[h264 @ 0x55b7d877fa80] no frame!
-[h264 @ 0x55b801ef3f80] no frame!
-[h264 @ 0x55b801ef3f80] no frame!
-[h264 @ 0x55b7f92ed600] no frame!
-[h264 @ 0x55b7f92ed600] no frame!
-[h264 @ 0x55b7f1e98d00] no frame!
-[h264 @ 0x55b7f1e98d00] no frame!
-[h264 @ 0x55b7d89f5200] no frame!
-[h264 @ 0x55b7d89f5200] no frame!
+[h264 @ 0x5585d35b3180] no frame!
+[h264 @ 0x5585d35b3180] no frame!
+[h264 @ 0x5585ba144480] no frame!
+[h264 @ 0x5585ba144480] no frame!
+[h264 @ 0x5585d35b3180] no frame!
+[h264 @ 0x5585d35b3180] no frame!
+[h264 @ 0x5585c3b7a480] no frame!
+[h264 @ 0x5585c3b7a480] no frame!
+[h264 @ 0x5585d30cc400] no frame!
+[h264 @ 0x5585d30cc400] no frame!
+[h264 @ 0x5585c3049680] no frame!
+[h264 @ 0x5585c3049680] no frame!
+[h264 @ 0x5585dd6ae900] no frame!
+[h264 @ 0x5585dd6ae900] no frame!
+[h264 @ 0x5585c362f180] no frame!
+[h264 @ 0x5585c362f180] no frame!
+[h264 @ 0x5585c362e400] no frame!
+[h264 @ 0x5585c362e400] no frame!
+[h264 @ 0x5585d3112d00] no frame!
+[h264 @ 0x5585d3112d00] no frame!
+[h264 @ 0x5585ba385a80] no frame!
+[h264 @ 0x5585ba385a80] no frame!
+[h264 @ 0x5585df617f80] no frame!
+[h264 @ 0x5585df617f80] no frame!
+[h264 @ 0x5585cc8e5600] no frame!
+[h264 @ 0x5585cc8e5600] no frame!
+[h264 @ 0x5585c34dbb00] no frame!
+[h264 @ 0x5585c34dbb00] no frame!
+[h264 @ 0x5585bb8f2900] no frame!
+[h264 @ 0x5585bb8f2900] no frame!
+[h264 @ 0x558601c90d00] no frame!
+[h264 @ 0x558601c90d00] no frame!
+[h264 @ 0x558601c18880] no frame!
+[h264 @ 0x558601c18880] no frame!
+[h264 @ 0x5585f724bf80] no frame!
+[h264 @ 0x5585f724bf80] no frame!
+[h264 @ 0x5585bb8f5180] no frame!
+[h264 @ 0x5585bb8f5180] no frame!
+[h264 @ 0x5585d630da80] no frame!
+[h264 @ 0x5585d630da80] no frame!
+[h264 @ 0x5585fba57180] no frame!
+[h264 @ 0x5585fba57180] no frame!
+[h264 @ 0x5585c35dad80] no frame!
+[h264 @ 0x5585c35dad80] no frame!
