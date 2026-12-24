@@ -1,6 +1,6 @@
 # one small run a line, each published as it ends
-HandyToolsTests/WowShowTests
 HandyToolsTests/WowDailyTests
+HandyToolsTests/WowShowTests
 HandyToolsTests/WowVideoTests
 HandyToolsTests/WowPhotoTests
 HandyToolsTests/ShrinkKeepsTests/testAShrunkPhotoKeepsItsHDRAndDepth
