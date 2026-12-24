@@ -1,37 +1,4 @@
-::error::ScamAnalyzer.swift:15: error: cannot find type 'Sender' in scope
-::error::? cannot find type 'Sender' in scope
-::error::error: The file “ShareExtension.swiftmodule” couldn’t be opened because there is no such file. (in target 'ShareExtension' from project 'HandyTools')
-::error::error: The file “ShareExtension.swiftdoc” couldn’t be opened because there is no such file. (in target 'ShareExtension' from project 'HandyTools')
-::error::error: The file “ShareExtension.abi.json” couldn’t be opened because there is no such file. (in target 'ShareExtension' from project 'HandyTools')
-::error::error: The file “ShareExtension.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'ShareExtension' from project 'HandyTools')
-::error::ScamAnalyzer.swift:185: error: cannot find 'senders' in scope
-::error::? cannot find 'senders' in scope
-::error::SubFinderView.swift:145: error: '@State' can only be applied to a 'var' declaration with a simple name (from macro 'State ')
-::error::? '@State' can only be applied to a 'var' declaration with a simple name (from macro 'State ')
-::error::SubFinderView.swift:145: error: accessor macro 'State()' can only apply to a single variable
-::error::? accessor macro 'State()' can only apply to a single variable
-::error::PhotoTranslate.swift:48: error: ambiguous use of 'split(maxSplits:omittingEmptySubsequences:whereSeparator:)'
-::error::? ambiguous use of 'split(maxSplits:omittingEmptySubsequences:whereSeparator:)'
-::error::SubFinderView.swift:151: error: cannot find '$name' in scope
-::error::? cannot find '$name' in scope
-::error::SubFinderView.swift:153: error: cannot find '$price' in scope
-::error::? cannot find '$price' in scope
-::error::SubFinderView.swift:154: error: cannot find '$currency' in scope
-::error::? cannot find '$currency' in scope
-::error::SubFinderView.swift:156: error: cannot find '$every' in scope
-::error::? cannot find '$every' in scope
-::error::SubFinderView.swift:157: error: cannot find '$known' in scope
-::error::? cannot find '$known' in scope
-::error::SubFinderView.swift:158: error: cannot find '$next' in scope
-::error::? cannot find '$next' in scope
-::error::SubFinderView.swift:168: error: cannot assign to property: 'self' is immutable
-::error::? cannot assign to property: 'self' is immutable
-::error::error: The file “HandyTools.swiftmodule” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
-::error::error: The file “HandyTools.swiftdoc” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
-::error::error: The file “HandyTools.abi.json” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
-::error::error: The file “HandyTools.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
-::error::AccidentKitTests.swift:3: error: Unable to resolve module dependency: 'HandyTools' (in target 'HandyToolsTests' from project 'HandyTools')
-::error::error: The file “HandyToolsTests.swiftmodule” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
-::error::error: The file “HandyToolsTests.swiftdoc” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
-::error::error: The file “HandyToolsTests.abi.json” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
-::error::error: The file “HandyToolsTests.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
+::error::WowPDFTests.swift:99: error: call can throw, but it is executed in a non-throwing autoclosure
+::error::? call can throw, but it is executed in a non-throwing autoclosure
+::error::WowPDFTests.swift:123: error: call can throw, but it is executed in a non-throwing autoclosure
+::error::WowPDFTests.swift:187: error: call can throw, but it is executed in a non-throwing autoclosure
