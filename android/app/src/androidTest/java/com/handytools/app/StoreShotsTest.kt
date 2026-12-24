@@ -65,6 +65,11 @@ class StoreShotsTest {
         for (c in listOf("enter", "clock -e hhmm 0941", "battery -e level 100 -e plugged false", "network -e wifi show -e level 4 -e fully true -e mobile hide", "notifications -e visible false"))
             ui.executeShellCommand("am broadcast -a com.android.systemui.demo -e command $c")
     }
+    /** Side branch only: when the drawing is caught on two threads, who the other one is and what it was doing. */
+    private fun who() { val was = Thread.getDefaultUncaughtExceptionHandler(); android.util.Log.i("NEWWORK", "NEWWORK|who|the test itself runs on ${Thread.currentThread().name}, id ${Thread.currentThread().id}")
+        Thread.setDefaultUncaughtExceptionHandler { t, e -> val id = Regex("previousThreadId=(\\d+)").find(e.message.orEmpty())?.groupValues?.get(1)?.toLong(); val o = Thread.getAllStackTraces().entries.firstOrNull { it.key.id == id }
+            android.util.Log.i("NEWWORK", "NEWWORK|who|crash on ${t.name}; the other is id $id, ${o?.key?.name}"); o?.value?.forEach { android.util.Log.i("NEWWORK", "NEWWORK|who|  $it") }; Thread.sleep(500); was?.uncaughtException(t, e) } }
+    @Test fun zSignAgainAndAgain() { who(); for (i in 1..40) { s6SignedPdf(); repeat(10) { wholeRows(null) }; android.util.Log.i("NEWWORK", "NEWWORK|who|round $i fine"); runCatching { open?.close() } } }
     @After fun away() { runCatching { open?.close() }; LookFirst.files = emptyList(); put.forEach { runCatching { ctx.contentResolver.delete(it, null, null) } }; ui.executeShellCommand("am broadcast -a com.android.systemui.demo -e command exit") }
 
     private fun asset(path: String): File = File(File(ctx.cacheDir, "several").also { it.mkdirs() }, path.substringAfterLast('/')).also { f -> inst.context.assets.open(path).use { i -> f.outputStream().use { i.copyTo(it) } } }
