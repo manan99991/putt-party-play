@@ -1,0 +1,8 @@
+e: Daemon compilation failed: null
+java.lang.Exception
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
+--
+BUILD SUCCESSFUL in 5m 47s
+68 actionable tasks: 68 executed
+1204c37 The release up to 6d661b8a2 joined [skip ci]
