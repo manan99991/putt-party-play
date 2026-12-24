@@ -1,0 +1,34 @@
+
+## Photo This app can only access the photos you select | Recent | {Photo taken on Dec 24, 2026, 2:02:38 PM} | {Photo taken on Dec 24, 2026, 2:02:38 PM} | {Photo taken on Dec 24, 2026, 2:02:38 PM} | {Photo taken on Dec 24, 2026, 2:02:38 PM} | {Photo taken on Dec 24, 2026, 2:02:38 PM} | {Photo taken on Dec 24, 2026, 2:02:38 PM} | {Photo taken on Dec 24, 2026, 2:02:38 PM} | {Photo taken on Dec 24, 2026, 2:02:38 PM} | {Photo taken on Dec 24, 2026, 2:02:38 PM} | {Photo taken on Dec 24, 2026, 2:02:38 PM} | {Photo taken on Dec 24, 2026, 2:02:38 PM} | {Photo taken on Dec 24, 2026, 2:02:38 PM} | {Photo taken on Dec 24, 2026, 2:02:38 PM} | {Photo taken on Dec 24, 2026, 2:02:38 PM} | {Photo taken on Dec 24, 2026, 2:02:38 PM} | {Cancel} | {Photos} | Photos | {Albums} | Albums
+BACK Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Star
+
+## Video This app can only access the photos you select | Recent | {Video taken on Dec 24, 2026, 2:02:38 PM with duration 00:06} | 00:06 | {Video taken on Dec 24, 2026, 2:02:38 PM with duration 00:14} | 00:14 | {Video taken on Dec 24, 2026, 2:02:38 PM with duration 00:14} | 00:14 | {Cancel} | {Photos} | Photos | {Albums} | Albums
+BACK Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Star
+
+## PDF Large files | This week | Recent files | {Grid view} | {Show roots} | Recent | {Search} | {More options} | Lease agreement.pdf | 2:02 PM, 37.96 kB, PDF document | {Preview the file Lease agreement.pdf} | Scanned bill.pdf | 2:02 PM, 130 kB, PDF document | {Preview the file Scanned bill.pdf} | empty.pdf | 2:02 PM, 0 B, PDF document | {Preview the file empty.pdf} | Bank letter (locked).pdf | 2:02 PM, 4.53 kB, PDF document | {Preview the file Bank letter (locked).pdf}
+BACK Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Star
+
+## Audio Large files | This week | Recent files | {Grid view} | {Show roots} | Recent | {Search} | {More options} | No items
+BACK Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Star
+
+## File Images | Audio | Videos | Documents | Recent files | {Grid view} | {Show roots} | Recent | {Search} | {More options} | Kunden.csv | 2:02 PM, 98 B, CSV document | {Preview the file Kunden.csv} | Lease agreement.pdf | 2:02 PM, 37.96 kB, PDF document | {Preview the file Lease agreement.pdf} | Scanned bill.pdf | 2:02 PM, 130 kB, PDF document | {Preview the file Scanned bill.pdf} | empty.pdf | 2:02 PM, 0 B, PDF document | {Preview the file empty.pdf} | notes.txt | 2:02 PM, 256 B, TXT document | {Preview the file notes.txt} | IMG_2042.jpg | 2:02 PM, 1.31 MB, JPG image | {Preview the file IMG_2042.jpg} | IMG_2043.jpg | 2:02 PM, 1.30 MB, JPG image | {Preview the file IMG_2043.jpg} | IMG_2044.jpg | 2:02 PM, 1.01 MB, JPG image | {Preview the file IMG_2044.jpg} | IMG_7001.HEIC | 2:02 PM, 3.73 MB, HEIC image | {Preview the file IMG_7001.HEIC} | Screenshot_20261201-094100.png | 2:02 PM, 72.51 kB, PNG
+BACK Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Star
+
+## SPOT {Back} | Find my car | Find my car | Save the spot when you park | Turn on location to drop and find your parking pin. Your location is used only on this phone to measure the distance back — it's never uploaded. | {Allow location} | Allow location | ⏱ Parking meter | Paid parking? Tell Tenzy when it runs out and get a heads-up in time to walk back. | {30 min} | {1 hour} | {2 hours} | {4 hours} | Or runs out at… | Remind me | {5 min before} | {10 min before, selected} | {15 min before} | {Test run} | Test run
+None
+{Back} | Find my car | Find my car | Save the spot when you park | Turn on location to drop and find your parking pin. Your location is used only on this phone to measure the distance back — it's never uploaded. | {Allow location} | Allow location | ⏱ Parking meter | Paid parking? Tell Tenzy when it runs out and get a heads-up in time to walk back. | {30 min} | {1 hour} | {2 hours} | {4 hours} | Or runs out at… | Remind me | {5 min before} | {10 min before, selected} | {15 min before} | {Test ru
+COULD NOT TAP Find your subscriptions
+
+## Find your subscriptions {Back} | Hide faces and location | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+
+## Free up space {Back} | Free up space | Free up space | Delete copies, old screenshots and big files | {Space, selected} | {Contacts} | {Trash} | Photos & videos | Tenzy needs to see your photos and videos to find what you can free up. | Scanned on this phone only — nothing is uploaded. | {Allow} | Allow | Tap Scan to find what you can free up. | {Scan photos & videos} | Scan photos & videos | Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act. | {Free up space in bulk (photos + videos)} | Free up space in bulk (photos + videos)
+
+## My stuff My stuff | Your helpers, autoruns, results and sheets, all in one place. | 0 | helpers | 0 | running | 0 | results kept | 0 | sheets | Ask your stuff | What did the drill cost? | Build a helper | Start from one of ours or say what you need | Set an autorun | Jobs Tenzy does for you each day, or a nudge at a time | Recently deleted | Build your own reminder | Say what and when — it reminds you, and can open the tool you need. | e.g. remind me to call Mom every Sunday at 6pm | {Set reminder} | Set reminder | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+
+## Settings Settings | Make Tenzy yours | Tenzy Pro | $2.99 a month | See Pro | Theme | Aurora | Language | Phone language | Alerts | Choose which ones you hear | Permissions | Camera, mic, location, photos | Smart autoruns | Small jobs done for you each day | I run a small business | Invoices, expenses, customers | Help and how-tos | How Tenzy works, and all it does | Rate Tenzy | 30 seconds, means a lot | Share Tenzy with a friend | Send feedback | tenzy.app@gmail.com | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+
+## ALL Tenzy | {Back} | All helpers | 92 helpers, all on your phone | Find a helper | {Camera, 12 helpers} | Camera | 12 | {Photos, 11 helpers} | Photos | 11 | {Video, 9 helpers} | Video | 9 | {Documents, 12 helpers} | Documents | 12 | {Audio, 12 helpers} | Audio | 12 | {Words, 12 helpers} | Words | 12 | {Everyday, 12 helpers} | Everyday | 12 | {Phone, 12 helpers} | Phone | 12 | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+CRASH LOG: none
+None
+
+[176 s]
