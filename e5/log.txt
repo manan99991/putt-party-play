@@ -1,0 +1,203 @@
+Model name:                              AMD EPYC 7763 64-Core Processor
+4
+pieces kept 55510 of 250001
+Some weights of the model checkpoint at /home/runner/work/_temp/m were not used when initializing BertModel: ['pooler.dense.bias', 'pooler.dense.weight']
+- This IS expected if you are initializing BertModel from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing BertModel from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+e5 43.466527 M numbers 55510 pieces
+15 min, step 500, sentences 31920, loss 6.110
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+reader.onnx 174.1 MB
+reader-int8.onnx 44.6 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    216    95     49         5         214   60%
+en      282    172    80     30         5         170   61%
+es       20     13     3      4         0          13   65%
+de       19     10     3      6         0          10   53%
+fr       14      6     6      2         0           6   43%
+it        7      4     1      2         0           4   57%
+pt        6      2     1      3         0           2   33%
+ja        6      5     0      1         0           5   83%
+hi        3      2     0      1         0           2   67%
+zh        3      2     1      0         0           2   67%
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    216    95     49         5         215   60%
+en      282    176    78     28         5         175   62%
+es       20     11     5      4         0          11   55%
+de       19      8     5      6         0           8   42%
+fr       14      6     4      4         0           6   43%
+it        7      4     1      2         0           4   57%
+pt        6      2     1      3         0           2   33%
+ja        6      5     0      1         0           5   83%
+hi        3      2     0      1         0           2   67%
+zh        3      2     1      0         0           2   67%
+1-1 | get this video under 8 MB for discord and mute it | videoShrink | videoShrink+videoMute | tap | 
+1-2 | mute this video and get it under 8 MB for discord | videoShrink | videoMute+videoShrink | tap | 
+1-7 | translate my voice memo to polish and give me a pdf | translate | speechText+translate+textPdf | tap | 
+1-9 | black out the account numbers on my bank statement and email it | >email | hideSensitive+>email|@pdfredact+>email | tap | 
+1-12 | turn these photos back into a pdf and lock it | @pdfprotect | photoPdf+pdfLock | WRONG | 
+1-18 | make my photo darker, not brighter | enhance | @media|none | tap | OPPOSITE
+1-22 | stop my gif from looping | videoGif | none|@gifmaker|@video | tap | 
+1-23 | join my three voice memos and cut the silences | @audiomix | @audiomix+@audioedit | tap | 
+1-24 | cut out the silences and then join my voice memos | @audioedit | @audioedit+@audiomix | tap | 
+1-29 | put my logo on every page of this contract | @pdfsign | @pdfprotect|watermark | WRONG | 
+1-30 | hide the kids' faces and put the picture on instagram | none | hideSensitive|emojiFaces|hideSensitive+postTo | tap | 
+1-38 | Schneide die ersten 10 Sekunden vom Video weg und mach es kleiner | videoTrim+videoShrink | @video+videoShrink | WRONG | 
+1-40 | rimuovi lo sfondo dalla foto e salvala in png | convertImage | cutout+convertImage | tap | 
+2-3 | split my pdf into single pages | pdfPages | @docs|@pdfpages | tap | 
+2-5 | email me pages 3 to 7 of my report | pdfPages | pdfPages+>email | tap | 
+2-13 | make a birthday card from my photo with the words happy birthday nana | businessCard | meme|watermark|@media | tap | 
+2-14 | write happy birthday nana on my photo | none | meme|watermark | tap | 
+2-15 | take the writing off my photo | readText | none|@media | tap | 
+2-16 | make this photo a sticker, then shrink it | sticker | sticker+shrinkImage | tap | 
+2-17 | shrink this photo, then make it a sticker | sticker | shrinkImage+sticker | tap | 
+2-19 | make my video slower and take out the sound | videoSpeed | videoSpeed+videoMute | tap | 
+2-20 | take out the sound and make my video slower | videoSpeed | videoMute+videoSpeed | tap | 
+2-26 | make my cv fit on one page | pdfPages | none|summarize|@textstudio | WRONG | 
+2-27 | fill in this form and sign it | stamp+@pdfform+@pdfsign | @pdfform+@pdfsign|@pdfform|stamp | tap | 
+2-30 | make this pdf black and white so it prints cheaper | priceCompare | none|artFilter|@pdfpages|@pdfconvert | tap | 
+2-31 | put page numbers on my pdf and shrink it | pdfShrink | @pdfpages+pdfShrink|@pdfprotect+pdfShrink|none+pdfShrink | tap | 
+2-33 | write a caption for my photo | meme | describe|@textstudio|none | WRONG | 
+2-36 | read it aloud in french, this english text | translate | translate+readAloud | tap | 
+2-38 | mach aus diesen Fotos ein GIF | @gifmaker+videoGif | @gifmaker | tap | 
+2-39 | supprime le lieu de ma photo et mets-la en noir et blanc | stripLocation | stripLocation+artFilter | WRONG | 
+2-40 | junte estes pdfs e coloque uma senha | pdfLock+@pdfprotect | @docs+pdfLock|pdfPages+pdfLock|@pdfpages+pdfLock | WRONG | 
+3-4 | hide everything except the total on this receipt | @receipts | hideSensitive|@pdfredact | WRONG | 
+3-6 | put the two sides of my driving licence on one page | pdfPages | photoPdf|@collage|watermark+photoPdf | WRONG | 
+3-7 | crop the black bars off my video | @videofx | @video|videoVertical | WRONG | 
+3-8 | stabilise my shaky video | videoShrink | none|@video | WRONG | 
+3-9 | turn my live photo into a video | videoStill | none|@video|@converter|@animate | WRONG | 
+3-10 | turn my video into a flipbook | @videofx | @animate|@gifmaker|videoGif|none | tap | 
+3-14 | make the voices clearer in my recording and send it on whatsapp | >whatsapp | @audioclean+>whatsapp | tap | 
+3-15 | put subtitles on my video in spanish | translate | videoCaptions+translate|videoCaptions|translate+videoCaptions | tap | 
+3-16 | write down what is said in my video | videoCaptions | speechText | tap | 
+3-19 | turn this whiteboard photo into a to do list | @planner+actionItems | actionItems|@planner | tap | 
+3-28 | make my photo under 240 KB and 600 by 600 | resizePhoto | shrinkImage+resizePhoto|resizePhoto+shrinkImage | tap | 
+3-34 | turn this english pdf into a spanish audio | translate | translate+readAloud | tap | 
+3-36 | borra la ubicación y pon una marca de agua | none | stripLocation+watermark | WRONG | 
+3-37 | Entferne den Hintergrund und speichere es unter 100 KB | cutout | cutout+shrinkImage | WRONG | 
+3-38 | mets ces deux pdf ensemble et envoie-les par mail | >email | @docs+>email|pdfPages+>email|@pdfpages+>email | tap | 
+3-39 | riduci il video e togli l'audio | videoMute | videoShrink+videoMute | WRONG | 
+3-40 | この写真を白黒にして小さくして | shrinkImage | artFilter+shrinkImage | WRONG | 
+4-3 | cut the first minute off this podcast episode | videoTrim | @audioedit | tap | 
+4-11 | find the phone number in this screenshot | contactQr | pullDetails|readText+pullDetails | tap | 
+4-12 | make this screenshot into an excel table | @scancsv+makeTable | @scancsv|makeTable | tap | 
+4-16 | make bullet points out of this article and email them to me | pullDetails+>email | summarize+>email | WRONG | 
+4-17 | read this web page to me | pageText | readAloud | tap | 
+4-19 | delete the blank pages from my scan and email it | >email | @pdfpages+>email | tap | 
+4-21 | cover the phone number on my photo and make it smaller | shrinkImage | hideSensitive+shrinkImage | WRONG | 
+4-23 | burn these files to a cd | @zipmaker | none | tap | 
+4-25 | add rain sounds to my video | videoCelebrate | @videofx | WRONG | 
+4-29 | make a slideshow of my photos and shrink it under 16 MB | shrinkImage | @animate+videoShrink | WRONG | 
+4-30 | crop this pdf | @pdfannotate | @pdfpages | tap | 
+4-33 | take a screenshot every hour | @stitch | none | tap | 
+4-36 | corta los primeros cinco segundos del vídeo y quítale el sonido | videoTrim | @video+videoMute | WRONG | 
+4-38 | Fasse dieses PDF zusammen und lies es vor | @docs | summarize+readAloud | WRONG | 
+4-39 | enlève le fond et transforme-la en autocollant | none | cutout+sticker|sticker | WRONG | 
+5-2 | make this pdf bigger so I can read it | pdfShrink | none|@seeread|@pdfpages | tap | 
+5-5 | split my recording into two parts | @audiomix | @audioedit | tap | 
+5-6 | translate this voice message from my aunt | speechText | speechText+translate|translate | tap | 
+5-7 | answer this email politely saying no | @textstudio+rewrite | @textstudio|rewrite | tap | 
+5-10 | sort my photos by size | shrinkImage | @storage|@cleanup | tap | 
+5-12 | make my pictures all the same size | @collage | resizePhoto | WRONG | 
+5-17 | cut out my face and put it on a meme | none | cutout+meme|meme | tap | 
+5-20 | turn off the flash in my photo | @flashlight | none | tap | 
+5-21 | speed up my voice memo and make it louder | @audioclean | @audiomix+@audioclean|@audioclean+@audiomix | WRONG | 
+5-23 | check this link before I open it | cleanLinks | scamCheck | tap | 
+5-25 | make a collage of my trip and blur the faces | none | @collage+hideSensitive|hideSensitive+@collage | WRONG | 
+5-30 | resume este texto y mándalo por whatsapp | >whatsapp | summarize+>whatsapp | tap | 
+5-31 | une estos vídeos y añade subtítulos | @trailer | @trailer+videoCaptions | tap | 
+5-34 | Setze ein Wasserzeichen auf das PDF | @pdfannotate | @pdfprotect|watermark | WRONG | 
+5-36 | cache les visages sur la photo et enlève la date | stripLocation | hideSensitive+stripLocation|hideSensitive | tap | 
+5-40 | 把这张照片转成pdf并加密 | photoPdf | photoPdf+pdfLock | tap | 
+6-3 | get rid of the audio in my kid's concert video | videoAudio | videoMute | tap | OPPOSITE
+6-6 | make this video start at the 30 second mark | videoTrim | @video | WRONG | 
+6-7 | make a voice note out of this letter | speechText | readAloud | tap | 
+6-9 | make the writing in this scan easy to copy | @docs | readText|@pdfsearchable | tap | 
+6-14 | make this message longer | summarize | @textstudio|rewrite | tap | 
+6-15 | merge my resume and cover letter into one file | @pdfform | @docs|pdfPages|@pdfpages | tap | 
+6-18 | send this big video by email | >email | videoShrink+>email | tap | 
+6-21 | what's in this ingredients list, translate it | @menu | translate | tap | 
+6-30 | make every photo black and white and put them in one pdf | photoPdf | artFilter+photoPdf | tap | 
+6-32 | gira el vídeo y quítale el audio | videoMute | videoRotate+videoMute | WRONG | 
+6-33 | Mach aus dem Video nur eine Tondatei | @videofx | videoAudio | WRONG | 
+6-34 | Sperre dieses PDF mit einem Passwort und schick es per Mail | pdfLock+@pdfprotect+>email | pdfLock+>email | tap | 
+6-36 | réduis la photo et enlève la position | stripLocation | shrinkImage+stripLocation | WRONG | 
+6-38 | diminua o pdf e envie por whatsapp | >whatsapp | pdfShrink+>whatsapp | tap | 
+7-3 | trim the silence at the end of my recording | @audioedit+@audioclean | @audioedit | tap | 
+7-4 | make my video louder | videoMute | @audioclean|@video|@videofx | tap | 
+7-7 | make this handwritten recipe typed up | @menu | readText | tap | 
+7-13 | make my product photos ready for ebay | @cleanup | cutout|cutout+resizePhoto|@media|enhance|cutout+enhance | WRONG | 
+7-14 | darken the sky in my photo | @scenes | @media|enhance | tap | 
+7-15 | make this logo transparent | @media | cutout | WRONG | 
+7-17 | remove the email addresses from this text | pullDetails | none|@texttools|cleanText|hideSensitive | WRONG | 
+7-21 | read my pdf out loud in spanish | translate | translate+readAloud | tap | 
+7-22 | protect my pdf from printing | pdfLock+@pdfprotect | @pdfprotect|pdfLock | tap | 
+7-23 | check what's hidden in this photo before I post it | describe | stripLocation|@scrubber|hideSensitive+stripLocation | tap | 
+7-24 | make a loop of my dog jumping | none | videoLoop|videoGif|@gifmaker | tap | 
+7-25 | join the front and back of my card into one picture | businessCard | @collage|photoPdf | tap | 
+7-29 | quita el sonido y haz el vídeo más pequeño | @audiocompress | videoMute+videoShrink | WRONG | 
+7-32 | Mach aus dieser Sprachnachricht einen Text und schick ihn per WhatsApp | >message+>whatsapp | speechText+>whatsapp | tap | 
+7-34 | Mach das Bild schwarzweiß und entferne den Ort | @media | artFilter+stripLocation | WRONG | 
+7-35 | mets un mot de passe sur ce pdf et envoie-le par mail | >email | pdfLock+>email | tap | 
+7-37 | unisci questi pdf e riducili | @docs | @docs+pdfShrink|pdfPages+pdfShrink|@pdfpages+pdfShrink | WRONG | 
+7-38 | tira o fundo desta foto e faz uma figurinha | none | sticker|cutout+sticker | WRONG | 
+7-40 | इस वीडियो को छोटा करो और आवाज़ हटाओ | @audiocompress | videoShrink+videoMute | WRONG | 
+8-2 | my video is sideways, fix it and take the sound out | videoRotate | videoRotate+videoMute | tap | 
+8-5 | black out my address on this photo and send it on whatsapp | >whatsapp | hideSensitive+>whatsapp | tap | 
+8-7 | make my voice memo into bullet points | speechText | speechText+summarize|speechText+actionItems|@meetingnotes | tap | 
+8-9 | put my shop name across this photo and shrink it | shrinkImage | watermark+shrinkImage | WRONG | 
+8-14 | take where and when out of my photo and turn it into a pdf | stripLocation | stripLocation+photoPdf | tap | 
+8-15 | save the sound of this video and write down what they say | videoCaptions+speechText | videoAudio+speechText|speechText | tap | 
+8-18 | sum up this web page and email it to me | >email | summarize+>email | tap | 
+8-21 | write the date on my photo | calendarEvent | stamp|watermark|meme | WRONG | 
+8-23 | make a passport photo and put it under 240 KB | passportPhoto | passportPhoto+shrinkImage | WRONG | 
+8-25 | turn my meeting recording into a to do list and send it by message | >message | actionItems+>message|@meetingnotes+>message | tap | 
+8-26 | teach my dog to sit | @untangle | none | WRONG | 
+8-29 | hazme un resumen de este audio | summarize+readAloud | speechText+summarize | tap | 
+8-32 | Drehe das Video und mach es kleiner | videoShrink | videoRotate+videoShrink | tap | 
+8-33 | Lies den Text aus diesem Foto vor | readText | readAloud | tap | 
+8-36 | transforme ce texte en pdf et protège-le avec un mot de passe | pdfLock+@pdfprotect | textPdf+pdfLock | WRONG | 
+8-38 | corta o vídeo nos primeiros 15 segundos e tira o som | videoTrim | videoTrim+videoMute | WRONG | 
+9-5 | take the background off and save as png | convertImage | cutout+convertImage | tap | 
+9-6 | watermark every photo with DRAFT and make one pdf | photoPdf | watermark+photoPdf | tap | 
+9-8 | mute my clip and speed it up | videoSpeed | videoMute+videoSpeed | tap | 
+9-12 | hide the text but leave the faces alone | @vault | hideSensitive | WRONG | 
+9-13 | don't translate it, just read the text from the photo | readText+translate | readText | tap | OPPOSITE
+9-14 | open my pdf without the password from now on | pdfLock+@pdfprotect | @pdfprotect | tap | OPPOSITE
+9-15 | put a password on this pdf, don't shrink it | pdfLock+pdfShrink | pdfLock | WRONG | OPPOSITE
+9-16 | join my clips into one video and add captions | @trailer | @trailer+videoCaptions | tap | 
+9-17 | turn this list into a table and save it to my running list | makeTable | makeTable+addToList | tap | 
+9-18 | rewrite this text so it sounds friendlier and text it | rewrite | rewrite+>message | tap | 
+9-23 | make my photo a cartoon and send it by email | >email | artFilter+>email | tap | 
+9-26 | do my taxes | @receipts | none | WRONG | 
+9-27 | make my photo into a 3d print | artFilter | none | WRONG | 
+9-29 | quítale el sonido a este vídeo y conviértelo en gif | videoGif | videoMute+videoGif | tap | 
+9-31 | haz la foto en blanco y negro y mándala por correo | >email | artFilter+>email | tap | 
+9-36 | mets la photo en pdf et réduis-la | photoPdf | photoPdf+pdfShrink | tap | 
+time a sentence, 1 thread(s): middle 5.9 ms, slowest in a hundred 8.2 ms
+time a sentence, 2 thread(s): middle 4.0 ms, slowest in a hundred 5.6 ms
+
+== kept apart
+         of  right   tap  wrong  opposite right+order
+all    5376   2421  1170   1785       122        2296   45%
+zh      460    197    72    191        12         189   43%
+fr      461    168   105    188         6         166   36%
+hi      445    243    80    122         5         217   55%
+pt      489    240   114    135         6         228   49%
+en     1689    724   392    573        40         693   43%
+it      489    229   126    134        25         219   47%
+de      514    244   110    160         7         226   47%
+es      404    190    89    125        12         178   47%
+ja      425    186    82    157         9         180   44%
+by sort {'flow': '114/131', 'do1': '1455/2153', 'tool': '100/220', 'do2': '378/1667', 'do3': '39/525', 'do4': '2/124', 'neg': '191/307', 'file': '62/79', 'said': '80/170'}
+what they want {'open': '245/361', 'do': '4793/4970', 'unclear': '30/65', 'build': '175/383', 'find': '110/133', 'ask': '53/88'}
+starts with [5060, 6000]
+search: first 4054 in the first three 5121 of 5789 ; tool names and words first [87, 358]
+the file decides [62, 79]
+values right 0 given 18 there 1424
