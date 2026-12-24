@@ -256,4 +256,4 @@ SCORE|newmade|wb1|slides|false|0.319|slides,whiteboard|chain-photo-words,tool-pl
 SCORE|newmade|wb2|object|false|0.217|product,whiteboard|tool-identify,chain-photo-words,tool-planner,tool-studio,tool-pricecheck,tool-translate
 SCORE|newmade|wb3|object|false|0.13|contract,slides|tool-identify,tool-terms,chain-photo-words,tool-studio,tool-pdfsign,tool-scan
 SCORE|newmade|wb4|whiteboard|false|0.186|whiteboard,handwriting|tool-planner,chain-photo-words,tool-identify,chain-whiteboard-email,tool-translate,tool-studio
-SCORE|speed|138 pages, 2 ms each (debug build)
+SCORE|speed|138 pages, 1 ms each (debug build)
