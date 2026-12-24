@@ -445,9 +445,7 @@ enum ChainMedia {
         return revoice(url, rate: ChainText.voiceRate(voice))
     }
 
-    /// The same video played slower or faster. It comes out without sound, since sound at another speed is only noise.
-    /// Faster or slower, sound kept: voices keep their natural pitch (no chipmunk, no growl), the picture is turned
-    /// upright. (It used to drop the sound entirely.)
+    /// The same video slower or faster, in its own size and quality, sound in step at its natural pitch (see `Respeed`).
     static func respeed(_ url: URL, rate: Double) async -> URL? {
         guard rate > 0 else { return nil }
         await MainActor.run { RunProgress.shared.begin() }

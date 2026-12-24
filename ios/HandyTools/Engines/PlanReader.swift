@@ -231,7 +231,7 @@ enum PlanReader {
     /// request is in that language, so "die", "note" or "per" in an English sentence are left alone.
     static func english(_ ask: String) -> String {
         if let known = kept.object(forKey: ask as NSString) { return known as String }
-        let out = inEnglish(ask); kept.setObject(out as NSString, forKey: ask as NSString); return out
+        let out = inEnglish(SpeedWords.english(ask)); kept.setObject(out as NSString, forKey: ask as NSString); return out
     }
     nonisolated(unsafe) private static let kept: NSCache<NSString, NSString> = { let c = NSCache<NSString, NSString>(); c.countLimit = 200; return c }()       // a sentence is read several times while it's planned
     private static func inEnglish(_ ask: String) -> String {
