@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -143,7 +144,8 @@ fun LensContent() {
     androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth()) {
         HCard(Modifier.fillMaxWidth().testTag("lens-text")) {
             Column(Modifier.padding(16.dp)) {
-                BasicTextField(value = text, onValueChange = { text = it }, modifier = Modifier.fillMaxWidth(),
+                // A long text scrolls in its own box: with 30,000 letters Listen and Save as audio were some forty screens down.
+                BasicTextField(value = text, onValueChange = { text = it }, modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp),
                     textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
                     decorationBox = { inner ->
                         if (text.text.isBlank()) Text(com.handytools.app.I18n.t("Type, paste a page link, or use a button below…"), color = Handy.palette.textSecondary)
