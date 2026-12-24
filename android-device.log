@@ -1,156 +1,94 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PaceOnDeviceTest:
-INSTRUMENTATION_STATUS: test=theSoundToolKeepsThePitch
+com.handytools.app.KeepsakeOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theSoundToolKeepsThePitch
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=withoutSound
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=withoutSound
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aRealSlowMotionClip
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aRealSlowMotionClip
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theFarEnds
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theFarEnds
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=joinedVideosAtASpeed
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=joinedVideosAtASpeed
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=thePagesShowEverySpeed
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.PaceOnDeviceTest.thePagesShowEverySpeed(PaceOnDeviceTest.kt:103)
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[placed: couldn't]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:90)
 
 INSTRUMENTATION_STATUS: stream=
-Error in thePagesShowEverySpeed(com.handytools.app.PaceOnDeviceTest):
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.PaceOnDeviceTest.thePagesShowEverySpeed(PaceOnDeviceTest.kt:103)
+Error in aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(com.handytools.app.KeepsakeOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[placed: couldn't]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:90)
 
-INSTRUMENTATION_STATUS: test=thePagesShowEverySpeed
+INSTRUMENTATION_STATUS: test=aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone
 INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=hdrStaysHdr
+INSTRUMENTATION_STATUS: test=aPhotoKeepsEveryDetailOrIsLeftAlone
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=hdrStaysHdr
+INSTRUMENTATION_STATUS: test=aPhotoKeepsEveryDetailOrIsLeftAlone
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=sixtyPicturesUpright
+INSTRUMENTATION_STATUS: test=aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=sixtyPicturesUpright
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: refused: it says it may be there expected:<null> but was:<true>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.KeepsakeOnDeviceTest.aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission(KeepsakeOnDeviceTest.kt:101)
+
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=thirtyPicturesSideways
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=thirtyPicturesSideways
-INSTRUMENTATION_STATUS_CODE: 0
+Error in aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission(com.handytools.app.KeepsakeOnDeviceTest):
+java.lang.AssertionError: refused: it says it may be there expected:<null> but was:<true>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.KeepsakeOnDeviceTest.aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission(KeepsakeOnDeviceTest.kt:101)
+
+INSTRUMENTATION_STATUS: test=aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 499.248
-There was 1 failure:
-1) thePagesShowEverySpeed(com.handytools.app.PaceOnDeviceTest)
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.PaceOnDeviceTest.thePagesShowEverySpeed(PaceOnDeviceTest.kt:103)
+Time: 64.866
+There were 2 failures:
+1) aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(com.handytools.app.KeepsakeOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[placed: couldn't]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:90)
+2) aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission(com.handytools.app.KeepsakeOnDeviceTest)
+java.lang.AssertionError: refused: it says it may be there expected:<null> but was:<true>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.KeepsakeOnDeviceTest.aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission(KeepsakeOnDeviceTest.kt:101)
 
 FAILURES!!!
-Tests run: 9,  Failures: 1
+Tests run: 3,  Failures: 2
 
 
 INSTRUMENTATION_CODE: -1
