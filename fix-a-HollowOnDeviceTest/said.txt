@@ -1,11 +1,11 @@
-NEWWORK| whole tone6.m4a sound: [] in 17 ms
-NEWWORK| whole tone.wav sound: [] in 4 ms
-NEWWORK| whole located.mp4 film: [] in 18 ms
-NEWWORK| whole located.mp4 sound: [] in 23 ms
-NEWWORK| whole long.mp4 film: [] in 54 ms
-NEWWORK| whole long.mp4 sound: [] in 5 ms
-NEWWORK| whole film10.mp4 film: [] in 1247 ms
-NEWWORK| whole quiet.mp3 sound: [] in 6 ms
+NEWWORK| whole tone6.m4a sound: [] in 11 ms
+NEWWORK| whole tone.wav sound: [] in 3 ms
+NEWWORK| whole located.mp4 film: [] in 10 ms
+NEWWORK| whole located.mp4 sound: [] in 17 ms
+NEWWORK| whole long.mp4 film: [] in 91 ms
+NEWWORK| whole long.mp4 sound: [] in 13 ms
+NEWWORK| whole film10.mp4 film: [] in 1957 ms
+NEWWORK| whole quiet.mp3 sound: [] in 5 ms
 NEWWORK| hurt recording: [(835, 4945)]
 NEWWORK| hurt film: [(166, 6000)]
 NEWWORK| its sound: [(0, 4736)]
