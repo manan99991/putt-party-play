@@ -33,22 +33,16 @@ INSTRUMENTATION_STATUS: test=aJobsNameRunsItAndTheResultHasARealName
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=theSizeBoxIsWhole
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: copies is cut: 12:43 (
-Error in theSizeBoxIsWhole(com.handytools.app.LeftoversPhotosOnDeviceTest):
-java.lang.AssertionError: copies is cut: 12:43 (
 INSTRUMENTATION_STATUS: test=theSizeBoxIsWhole
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aVideoOffersNoStyles
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=aVideoOffersNoStyles
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aDamagedPhotoSharedInIsSaid
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: it says so
-Error in aDamagedPhotoSharedInIsSaid(com.handytools.app.LeftoversPhotosOnDeviceTest):
-java.lang.AssertionError: it says so
 INSTRUMENTATION_STATUS: test=aDamagedPhotoSharedInIsSaid
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aDamagedPhotoIsSaidOnTheScrubber
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=aDamagedPhotoIsSaidOnTheScrubber
@@ -67,21 +61,19 @@ INSTRUMENTATION_STATUS: test=quickSortKeepsClearOfTheBarsAndBackStaysInCleaner
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=theGifPlays
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: made
 Error in theGifPlays(com.handytools.app.LeftoversPhotosOnDeviceTest):
-java.lang.AssertionError
+java.lang.AssertionError: made
 INSTRUMENTATION_STATUS: test=theGifPlays
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=sharingAFileSpeaksPlainAndroid
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the button is whole: 12:49 (
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the button is whole: 1:41 (°
 Error in sharingAFileSpeaksPlainAndroid(com.handytools.app.LeftoversPhotosOnDeviceTest):
-java.lang.AssertionError: the button is whole: 12:49 (
+java.lang.AssertionError: the button is whole: 1:41 (°
 INSTRUMENTATION_STATUS: test=sharingAFileSpeaksPlainAndroid
 INSTRUMENTATION_STATUS_CODE: -2
-java.lang.AssertionError: copies is cut: 12:43 (
-java.lang.AssertionError: it says so
-java.lang.AssertionError
-java.lang.AssertionError: the button is whole: 12:49 (
+java.lang.AssertionError: made
+java.lang.AssertionError: the button is whole: 1:41 (°
 FAILURES!!!
-Tests run: 17,  Failures: 5
+Tests run: 17,  Failures: 3
