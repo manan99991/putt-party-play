@@ -2122,7 +2122,6 @@ struct BuilderView: View {
                     .padding(.leading, 14).accessibilityElement(children: .combine).accessibilityIdentifier("describe-reading")
             }
         }
-        .onChange(of: askFocused) { _, on in if on { PlanModel.warm() } }
         .onChange(of: askVoice.live) { _, _ in
             if askVoice.running { ask = (askVoice.committed + [askVoice.live]).filter { !$0.isEmpty }.joined(separator: " ") }
         }
