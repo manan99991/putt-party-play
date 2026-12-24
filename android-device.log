@@ -1,159 +1,97 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.StepsLikeToolsOnDeviceTest:
-INSTRUMENTATION_STATUS: test=aVideoPlaysAtTheSpeedThatWasNamed
+com.handytools.app.PlanPagesOnDeviceTest:
+INSTRUMENTATION_STATUS: test=addPutsTheMissingPartIn
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aVideoPlaysAtTheSpeedThatWasNamed
+INSTRUMENTATION_STATUS: test=addPutsTheMissingPartIn
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=upToFiveDegreesCrookedIsTheSameTable
+INSTRUMENTATION_STATUS: test=nothingFitsShowsWhatCanBeDone
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stack=java.io.FileNotFoundException: materials-straight.jpg
-	at android.content.res.AssetManager.nativeOpenAsset(Native Method)
-	at android.content.res.AssetManager.open(AssetManager.java:874)
-	at android.content.res.AssetManager.open(AssetManager.java:851)
-	at com.handytools.app.StepsLikeToolsOnDeviceTest.asset(StepsLikeToolsOnDeviceTest.kt:35)
-	at com.handytools.app.StepsLikeToolsOnDeviceTest.upToFiveDegreesCrookedIsTheSameTable(StepsLikeToolsOnDeviceTest.kt:123)
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=nothingFitsShowsWhatCanBeDone
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=noOpensTheStepsAndTheTools
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=noOpensTheStepsAndTheTools
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aLongTextKeepsItsButtonsInSight
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Rewrite without a swipe
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.PlanPagesOnDeviceTest.aLongTextKeepsItsButtonsInSight(PlanPagesOnDeviceTest.kt:63)
 
 INSTRUMENTATION_STATUS: stream=
-Error in upToFiveDegreesCrookedIsTheSameTable(com.handytools.app.StepsLikeToolsOnDeviceTest):
-java.io.FileNotFoundException: materials-straight.jpg
-	at android.content.res.AssetManager.nativeOpenAsset(Native Method)
-	at android.content.res.AssetManager.open(AssetManager.java:874)
-	at android.content.res.AssetManager.open(AssetManager.java:851)
-	at com.handytools.app.StepsLikeToolsOnDeviceTest.asset(StepsLikeToolsOnDeviceTest.kt:35)
-	at com.handytools.app.StepsLikeToolsOnDeviceTest.upToFiveDegreesCrookedIsTheSameTable(StepsLikeToolsOnDeviceTest.kt:123)
+Error in aLongTextKeepsItsButtonsInSight(com.handytools.app.PlanPagesOnDeviceTest):
+java.lang.AssertionError: Rewrite without a swipe
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.PlanPagesOnDeviceTest.aLongTextKeepsItsButtonsInSight(PlanPagesOnDeviceTest.kt:63)
 
-INSTRUMENTATION_STATUS: test=upToFiveDegreesCrookedIsTheSameTable
+INSTRUMENTATION_STATUS: test=aLongTextKeepsItsButtonsInSight
 INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=whatALockShouldStopIsStopped
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=whatALockShouldStopIsStopped
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=everyNumberOnACardComesAlong
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyNumberOnACardComesAlong
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=anEventHasItsNameDayHoursAndPlace
+INSTRUMENTATION_STATUS: test=thePlanPages
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=anEventHasItsNameDayHoursAndPlace
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aTableIsTheSameSheetEitherWay
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aTableIsTheSameSheetEitherWay
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aTableInAPdfIsTheSameSheetEitherWay
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aTableInAPdfIsTheSameSheetEitherWay
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aScannedPageBetweenTypedOnesIsRead
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aScannedPageBetweenTypedOnesIsRead
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aCrookedTableIsReadStraight
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aCrookedTableIsReadStraight
+INSTRUMENTATION_STATUS: test=thePlanPages
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 177.208
+Time: 261.276
 There was 1 failure:
-1) upToFiveDegreesCrookedIsTheSameTable(com.handytools.app.StepsLikeToolsOnDeviceTest)
-java.io.FileNotFoundException: materials-straight.jpg
-	at android.content.res.AssetManager.nativeOpenAsset(Native Method)
-	at android.content.res.AssetManager.open(AssetManager.java:874)
-	at android.content.res.AssetManager.open(AssetManager.java:851)
-	at com.handytools.app.StepsLikeToolsOnDeviceTest.asset(StepsLikeToolsOnDeviceTest.kt:35)
-	at com.handytools.app.StepsLikeToolsOnDeviceTest.upToFiveDegreesCrookedIsTheSameTable(StepsLikeToolsOnDeviceTest.kt:123)
+1) aLongTextKeepsItsButtonsInSight(com.handytools.app.PlanPagesOnDeviceTest)
+java.lang.AssertionError: Rewrite without a swipe
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.PlanPagesOnDeviceTest.aLongTextKeepsItsButtonsInSight(PlanPagesOnDeviceTest.kt:63)
 
 FAILURES!!!
-Tests run: 9,  Failures: 1
+Tests run: 5,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
