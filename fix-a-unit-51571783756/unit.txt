@@ -1,0 +1,2 @@
+BUILD SUCCESSFUL in 5m 24s
+1020 tests 0 failed
