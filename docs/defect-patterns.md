@@ -134,6 +134,9 @@ offline, backgrounded. "Gracefully" is the bar: never a dead end, never a crash,
 49. Apple's sound stretcher (`audioTimePitchAlgorithm`, reader or export) falls behind above about 3x: at 5x the sound came late, at 10x the second half was gone, though the file had the right length. Squeeze in steps of 2x at most (`Respeed.squeezed`), and test where a loud part begins and ends, not only how long the file is.
 50. Vision often gives level boxes for writing that leans 1 to 5 degrees, so the lean of each line can't be trusted: the angle comes from how the pieces of a table's rows line up (`DocEngine.slope`).
 51. A smaller copy may only take the place of the original when nothing is lost with it: Live Photo, depth, HDR, slow motion, a second picture or sound track, edits, date, place, favourite, albums. Anything else is left alone and said (`Shrinker.losesSomething`).
+52. A cut that copies keeps what was cut off inside the file, hidden by its edit list only; Apple's "highest quality" export also just copies an H.264 film. Read the finished file with the edit list taken away (`HiddenPartTests`), look at every export (`HiddenPart.inFile`), and make the pictures afresh or say that the part may still be there.
+53. An estimate shown as a measurement is a wrong result: the top of a head guessed from eyes and chin came out a tenth short and was called right. Measure it, or say it wasn't found. Check the finished picture by another way than the tool's own.
+54. A background check must look inside the photo, not at the strip the tool filled in beside it.
 
 ---
 
