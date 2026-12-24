@@ -38,6 +38,11 @@ extension WhatIsItEyes {
         return Seen(answer: WhatIsIt.together(each.map(\.answer)), text: each.map(\.text).joined(separator: "\n\n"))
     }
 
+    /// Is this picture surely a receipt or a restaurant bill? Asked only of one with some words on it.
+    static func isReceipt(_ img: UIImage, _ words: String) async -> Bool {
+        guard words.split(whereSeparator: { $0.isWhitespace }).count >= 8, let l = await photo(Carried(v: { img }), png: nil) else { return false }
+        let a = await OffPool.run { WhatIsIt.decide(l) }; return a.sure && [.receipt, .restaurantBill].contains(a.subject)
+    }
     static func see(_ p: ChainPayload, _ found: RealType.Found) async -> Seen {
         var look = WhatIsIt.Look(type: found.type); look.state = found.state
         guard found.state != .empty, found.state != .damaged else { return Seen(answer: WhatIsIt.decide(look)) }
