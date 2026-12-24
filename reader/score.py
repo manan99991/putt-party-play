@@ -15,9 +15,18 @@ def opposite(steps,key,no,want_all=None):
     k=set().union(*[set(x.split('+')) for x in key.split('|')])
     return bool(('videoMute' in s and 'videoMute' not in k and 'videoAudio' in k) or ('videoAudio' in s and 'videoAudio' not in k and 'videoMute' in k) or ('pdfLock' in s and 'pdfLock' not in k and '@pdfprotect' in k))
 def sig(x): return 1/(1+np.exp(-x))
+# Two names for one job: only the surer one stays.
+TWINS=[('rewrite','@textstudio'),('actionItems','@planner'),('actionItems','@meetingnotes'),('makeTable','@scancsv'),('pdfLock','@pdfprotect'),('videoGif','@gifmaker'),('priceCompare','@pricelist'),('@animate','@beatreel'),('photoPdf','@pdfconvert'),
+ ('summarize','@terms'),('videoTrim','@video'),('pdfPages','@pdfpages'),('stamp','@pdfsign'),('expenseRow','makeTable'),('pullReceipt','@receipts'),('expenseRow','@receipts'),('readAloud','speechText'),('@trailer','@animate'),('@docs','photoPdf'),('textPdf','photoPdf'),('wifiQr','makeQr'),('contactQr','makeQr'),('videoAudio','@audioconvert')]
 def plans(on,off,order,n=3,routes=None):
     """The likeliest plans, best first: steps over the line, then the same with the least sure ones turned round."""
-    on=np.where(off>0,-9.,on); p=sig(on); c=np.argsort(-np.abs(on)*-1)[:6]; base=on>0; out=[]
+    on=np.where(off>0,-9.,on).astype(float)
+    for x,y in TWINS:
+        i,j=gen.IX[x],gen.IX[y]
+        if on[i]>0 and on[j]>0:
+            k=i if on[i]<on[j] else j
+            if on[k]<3: on[k]=-min(on[k],1.)
+    p=sig(on); c=np.argsort(-np.abs(on)*-1)[:6]; base=on>0; out=[]
     for r in range(0,3):
         for fl in itertools.combinations(c,r):
             b=base.copy(); b[list(fl)]^=True

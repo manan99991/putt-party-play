@@ -1,0 +1,29 @@
+name: Today's rules on the open sentences
+# The side-by-side for Tenzy's own reader. This branch alone; sets 1 to 9 only.
+on:
+  push:
+    branches: [tenzy-own-reader]
+    paths: [".github/workflows/own-rules.yml", "reader/rules/RulesOutTest.kt"]
+permissions: { contents: write }
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: 1204c379ca7f8368f2fb307347a8d48424ea8d56 }
+      - uses: actions/checkout@v4
+        with: { path: own, sparse-checkout: "reader\n.github" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      - uses: ./.github/actions/android-ffmpeg
+      - run: |
+          set -o pipefail; mkdir -p out; cp own/reader/rules/RulesOutTest.kt android/app/src/test/java/com/handytools/app/tools/builder/
+          export SENTENCES=$PWD/own/reader/data/sets1-9.tsv RULES_OUT=$PWD/out/rules.tsv
+          (cd android; gradle --no-daemon testDebugUnitTest --tests '*RulesOutTest*' --info --warning-mode none 2>&1 | grep -E "^e: |rules:|FAILED|BUILD" ) | tee out/log.txt
+          pip install --quiet numpy; cd own/reader; python3 rules_score.py ../../out/rules.tsv | tee -a ../../out/log.txt
+      - if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
+        run: bash own/.github/publish-log.sh rules out

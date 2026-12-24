@@ -1,0 +1,78 @@
+en	pasword on pdf	pdfprotect
+en	split bill	billsplit
+en	wifi speed	network
+en	jpeg to pdf	docs,converter
+en	background eraser	media
+en	voice to text	voice,speechnotes
+en	duplicate pics	cleanup
+en	mp3 cutter	audioedit
+en	karaoke	audioclean,audiomix,audiostudio
+en	loyalty cards	wallet
+en	how loud is it	instruments
+en	magnifying glass	seeread
+en	unzip	fileviewer,zipmaker
+en	docx	fileviewer
+en	blur face	scrubber,faceemoji
+en	merge pdf	docs,pdfpages
+en	resume to one file	docs,pdfpages
+en	guitar tuner	audiolab
+en	plant	identify
+en	allergy menu	menu
+en	tax receipts	receipts
+en	car broken	fixit,accident
+en	speedo	gpsdash
+en	morse	flashlight
+en	hide pics	vault
+en	instagram size	post,media
+en	remind me to pay	sorted
+en	fake sms	safety
+en	secret folder	vault
+en	collge	collage
+en	stiker	sticker
+en	slo mo	video
+en	heic	converter
+en	handwriting	docs,planner,lens
+en	netflix cancel	subfinder
+en	quote for customer	invoice
+de	pdf zusammenfügen	docs,pdfpages
+de	taschenlampe	flashlight
+de	rechnung teilen	billsplit
+de	hintergrund entfernen	media
+de	klingelton	ringtone
+de	parkschild	parksign
+de	speicher voll	cleanup,reclaim,storage
+de	untertitel	video,translate
+es	unir pdf	docs,pdfpages
+es	dividir cuenta	billsplit
+es	traductor	translate
+es	quitar fondo	media
+es	linterna	flashlight
+es	recibos	receipts
+fr	fusionner pdf	docs,pdfpages
+fr	enlever fond	media
+fr	lampe torche	flashlight
+fr	carte de visite	cards
+fr	scanner	docs
+fr	sonnerie	ringtone
+it	unire pdf	docs,pdfpages
+it	togliere sfondo	media
+it	scontrini	receipts
+it	bussola	instruments
+pt	juntar pdf	docs,pdfpages
+pt	figurinha	sticker
+pt	dividir conta	billsplit
+pt	senha pdf	pdfprotect
+hi	पीडीएफ जोड़ो	docs,pdfpages
+hi	टॉर्च	flashlight
+hi	bill split	billsplit
+hi	फोटो छोटी	fitit,shrinkphotos,media
+ja	懐中電灯	flashlight
+ja	pdf結合	docs,pdfpages
+ja	割り勘	billsplit
+ja	背景削除	media
+ja	翻訳	translate
+zh	手电筒	flashlight
+zh	合并pdf	docs,pdfpages
+zh	抠图	media
+zh	翻译	translate
+zh	铃声	ringtone

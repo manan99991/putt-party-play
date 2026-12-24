@@ -12,10 +12,25 @@ short=sys.argv[2:]==['short']
 if len(sys.argv)>2 and not short:
     score.report(sys.argv[2],of([l.rstrip('\n').split('\t') for l in open(sys.argv[2]) if l.count('\t')==3])); sys.exit()
 rows=[l.rstrip('\n').split('\t') for l in open(gen.D+'/sets1-9.tsv')]
-for f in('reader.onnx','reader-int8.onnx'):
+import os
+for f in[x for x in('reader.onnx','reader-int8.onnx') if os.path.exists(D+'/'+x)]:
     if short and f=='reader.onnx': continue
     S=sess(f,2); bad=score.report('sets 1 to 9, '+f,of(rows))
+def words(rows):
+    a=b=0; miss=[]
+    for g,q,k in rows:
+        o=run(S,q)[0]; k=k.split(','); top=[gen.ROUTES[i] for i in np.argsort(-o[5])[:3]]; a+=top[0] in k; b+=any(x in k for x in top)
+        if top[0] not in k: miss.append(f'{q}: {top}')
+    return a,b,len(rows),miss
+def file():
+    out=[]
+    for i,l in enumerate(open(gen.D+'/withfile.tsv')):
+        c,q,k=l.rstrip('\n').split('\t'); c=c.split(); out.append((f'{score.lang(q)}:{i}',c[0]+' '+' '.join(c[2:])+' / '+q,k,'',score.plans(*run(S,q,(c[0],c[1],c[2:]))[0][2:5])))
+    return out
+a,b,n,miss=words([l.rstrip('\n').split('\t') for l in open(gen.D+'/search.tsv')]); print(f'\nsearch words: first {a}, in the first three {b}, of {n}')
+fb=score.report('a file and a few words',file())
 if short: sys.exit()
+print('\n'.join(miss)); print('\n'.join(' | '.join(x) for x in fb)); print()
 for b in bad: print(' | '.join(b))
 for n in(1,2):
     S=sess('reader-int8.onnx',n); t=[]
