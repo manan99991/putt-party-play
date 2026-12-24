@@ -1,6 +1,12 @@
 NEWWORK| post closed while at work
+NEWWORK| post took 196 s after it was closed
 NEWWORK| fitit closed while at work
+NEWWORK| fitit took 36 s after it was closed
 NEWWORK| animate closed while at work
+NEWWORK| animate took 55 s after it was closed
 NEWWORK| pdfsearchable closed while at work
+NEWWORK| pdfsearchable took 78 s after it was closed
 NEWWORK| gifmaker closed while at work
+NEWWORK| gifmaker took 12 s after it was closed
 NEWWORK| scrubber closed while at work
+NEWWORK| scrubber took 137 s after it was closed
