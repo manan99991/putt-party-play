@@ -207,9 +207,6 @@ object CardReader {
     fun vcard(c: Card, note: String = ""): String = com.handytools.app.tools.VCard.of(c.name, c.company, c.title, c.phones, c.emails,
         if (c.website.isEmpty() || c.website.startsWith("http")) c.website else "https://" + c.website, c.address, note, ";TYPE=WORK,VOICE", ";TYPE=WORK", "\r\n")
 
-    /** Given and family name for a new contact ("JANE R. DOE" → "JANE", "R. DOE"). */
-    fun nameParts(name: String): Pair<String, String> {
-        val p = name.split(' ').filter { it.isNotEmpty() }
-        return (p.firstOrNull() ?: "") to p.drop(1).joinToString(" ")
-    }
+    /** Given and family name for a new contact ("JANE R. DOE" → "JANE R.", "DOE"). */
+    fun nameParts(name: String): Pair<String, String> = com.handytools.app.tools.VCard.name(name).let { it.given.ifEmpty { it.family } to if (it.given.isEmpty()) "" else it.family }
 }

@@ -110,4 +110,12 @@ class StepsLikeToolsOnDeviceTest {
             log("$ask: $was ms became $now ms, sound: $sound, picture: ${look(made.uri, android.media.MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO)}")
             assertEquals("$ask: $was to $now", was / x, now.toDouble(), was / x * 0.12 + 80); assertEquals("no sound, as the plan says", null, sound); assertTrue("it has pictures", android.media.MediaMetadataRetriever().run { try { setDataSource(ctx, made.uri); getFrameAtTime(now * 700) != null } finally { release() } }) }
     }
+    /** The same printed table photographed straight, one degree and two degrees crooked: the same seven rows each time, by Copy a table and by the steps. Its missing price stays missing. */
+    @Test fun aCrookedTableIsReadStraight() {
+        val truth = listOf("Item,Supplier,Units,Price,Total", "Oak plank,\"Hartley, Moss & Co\",4,18.50,74.00", "Screws 40mm,Fixit,200,0.06,12.00", "Door hinge,Fixit,6,,31.20", "Varnish,Peel Paints,2,24.99,49.98", "Sandpaper,\"Hartley, Moss & Co\",15,0.80,12.00", "Glue,Peel Paints,1,7.35,7.35").joinToString("\n")
+        val ready = com.handytools.app.tools.builder.ChainTemplates.all.first { it.id == "table-to-sheet" }.steps; val wrong = ArrayList<String>()
+        for (n in listOf("materials-straight.jpg", "materials-one-degree.jpg", "materials.jpg")) { val b = asset("tools-a/$n"); val words = photoText(b); val own = DataGrab.tableCSV(DataGrab.tableRows(words).first); val built = String(file(run(ready, Payload.Pic(b))))
+            log("$n: " + own.replace("\n", " / ")); if (DataGrab.detect(words) != DataGrab.Kind.TABLE) wrong += "$n opens as ${DataGrab.detect(words)}"; if (own != truth) wrong += "$n: $own"; if (built != own) wrong += "$n, steps: $built" }
+        assertEquals(emptyList<String>(), wrong)
+    }
 }

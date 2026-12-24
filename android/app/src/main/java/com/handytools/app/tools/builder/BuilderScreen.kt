@@ -1388,7 +1388,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 TextButton({ pdf.launch(arrayOf("application/pdf")) }) { Text(com.handytools.app.I18n.t("PDF")) }
                 TextButton({ locationAsk.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION)) }) { Text(com.handytools.app.I18n.t("Location")) }
             }
-            OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().heightIn(min = 140.dp), label = { Text(com.handytools.app.I18n.t("Your text")) })
+            OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().heightIn(min = 140.dp, max = 300.dp), label = { Text(com.handytools.app.I18n.t("Your text")) })
             HPrimaryButton("Run", enabled = text.isNotBlank() && !busy) { dictation.stop(); go(Payload.Words(text)) }
         } else if (chain.start == Kind.VIDEO) {
             HPrimaryButton("Choose videos", enabled = !busy) { videoPicker.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
@@ -1417,7 +1417,8 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         }
         when (val r = result) {
             is Payload.Words -> {
-                Text(r.text, style = MaterialTheme.typography.bodyMedium)
+                // A long text scrolls in a box of its own, so what can be done with it stays in reach (24 Dec: 31 swipes to Run).
+                Column(Modifier.fillMaxWidth().heightIn(max = 340.dp).verticalScroll(rememberScrollState())) { Text(r.text, style = MaterialTheme.typography.bodyMedium) }
                 HSecondaryButton("Copy") {
                     (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("Tenzy"), r.text))
                     if (android.os.Build.VERSION.SDK_INT < 33) android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), android.widget.Toast.LENGTH_SHORT).show()
