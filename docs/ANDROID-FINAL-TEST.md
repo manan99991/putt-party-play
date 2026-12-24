@@ -88,7 +88,26 @@ Faults as found on f051058d8. 4, 10 and 14 are fixed as sentences (P042, P047). 
 - Make a PDF searchable: 34 words found, really in the saved file (P040). Sign a PDF: the name is on page 1 of the saved file, all 40 pages are there (P041).
 - No crash in the app's crash log in my steps. The owner found one after f051058d8 (joining photos into one PDF closes the app on 2f634092a and b5fb5921b) and says it's fixed; I haven't tried that yet.
 
-## Newest: 34a053b55 (24 Dec, version 1.0.25)
+## Newest: e11919bb8 (24 Dec, release candidate 1.0.25)
+
+Phones: [51658475640](https://github.com/manan99991/putt-party-play/actions/runs/51658475640) (steps 098-109), [51658479110](https://github.com/manan99991/putt-party-play/actions/runs/51658479110) (015-016), [51658482652](https://github.com/manan99991/putt-party-play/actions/runs/51658482652) (free, 038), [51683368414](https://github.com/manan99991/putt-party-play/actions/runs/51683368414) (110-113), [51683373097](https://github.com/manan99991/putt-party-play/actions/runs/51683373097) (free, 039).
+
+**Answer: no, not this commit.** Faults 38 and 39 break privacy promises; 40 and 41 give wrong results.
+
+| # | What happens | Step | Who has it |
+|---|---|---|---|
+| 38 | **"Hide faces and location" on a video: the copy still says where it was filmed**, though the page says it forgets that. Seen with a film without faces or words | 113 | af3446. Open |
+| 39 | **Edit a video, To MP4: the place stays**, though the page says "Location and device details are dropped". Also seen, without a promise on the page that I know of: Mute, Shrink, Trim, Turn, Change a file's format | 098, 100, 110, 113 | af3446. Open |
+| 40 | Calendar event: a day counted from another day loses its time. "at noon" and "9:30" become 09:00 to 09:00 the next day | 102 | af3446. Open |
+| 41 | A French request about the last minute of a video gives "Keep only the first 60 seconds" | 015 (second phone) | af3446. Open |
+
+Right: every old fault I repeated held (receipts, bill, tables, 30 photos, chat, video size, locked and empty PDF, copies, full and very slow phone, Pro marks, large text, no internet, 31:29 read aloud, 40:00 voice). "14 days from Nov 28" is 12 December. "The first minute" is 60 seconds. Two cut films are named as damaged at once, two films damaged inside when they are changed. All nine odd films came through 2x whole. **No hidden part of a film came through** in Mute, To MP4, Audio only, 2x, GIF, Turn, Shrink, Trim, Convert or Hide. Shrink big photos kept the place and put the originals in the trash. No crash of Tenzy; one crash of the emulator's own video reader.
+
+Not proven: a smaller film taking its original's place, and "Smaller videos" with a failed save. This emulator can't make the smaller copy.
+
+Sets 12 and 13 again (known sentences): 24 and 28 of 40.
+
+## Before that: 34a053b55 (24 Dec, version 1.0.25)
 
 Phones: [51597326573](https://github.com/manan99991/putt-party-play/actions/runs/51597326573) (steps 075-097), [51597330557](https://github.com/manan99991/putt-party-play/actions/runs/51597330557) (010-013), [51597335847](https://github.com/manan99991/putt-party-play/actions/runs/51597335847) (free, 035-037). A newer release commit is on its way; nothing here speaks for that one.
 
