@@ -144,7 +144,7 @@ enum OwnPlan {
 
     // Words that speak against a step that would do the reverse. Such a plan is never started, only offered.
     private static let keep = #"\b(keep|leave|stay|don'?t|without removing|behalt\w*|lass\w*|bleib\w*|deja|dejar|conserva|garde|gardez|laisse|lascia|tieni|mantieni|deixa|mant[eé]m|fica com|rakho|rehne)\b|रहने|रखो|残|そのまま|保留|留着|不要去|别去"#
-    private static let off = #"\b(remove|take\w*|get rid|off|without|unlock\w*|open\w*|no longer|any ?more|entfern\w*|l[oö]sch\w*|weg|ohne|entsperr\w*|aufheb\w*|kein\w*|sin|quita\w*|elimina\w*|desbloque\w*|enl[eè]ve\w*|retire\w*|supprime\w*|sans|d[eé]verrouill\w*|togli\w*|rimuovi\w*|senza|sblocca\w*|tira\w*|remova|sem|desbloqueia|hata\w*|nikal\w*|unlock)\b|हटा|निकाल|खोल|बिना|外|解除|なし|なく|消|去掉|取消|解锁|删|不要"#
+    private static let off = #"\b(remove|take\w*|get rid|off|without|stop asking|not ask|unlock\w*|open\w*|no longer|any ?more|entfern\w*|l[oö]sch\w*|weg|ohne|entsperr\w*|aufheb\w*|kein\w*|sin|quita\w*|elimina\w*|desbloque\w*|enl[eè]ve\w*|retire\w*|supprime\w*|sans|d[eé]verrouill\w*|togli\w*|rimuovi\w*|senza|sblocca\w*|tira\w*|remova|sem|desbloqueia|hata\w*|nikal\w*|unlock)\b|हटा|निकाल|खोल|बिना|外|解除|なし|なく|消|去掉|取消|解锁|删|不要"#
     private static let pass = #"password|passwor|passcode|\bcode\b|passwort|contrase|clave|mot de passe|\bsenha\b|पासवर्ड|パスワード|鍵|ロック|密码|暗証"#
     private static let sound = #"\b(sound|audio|music|song|voice|ton|musik|sonido|audio|m[uú]sica|son|musique|suono|musica|som|awaa?z)\b|आवाज|音|声|声音"#
     private static let face = #"\b(faces?|people|gesichter|caras|visages|facce|volti|rostos|chehre)\b|चेहर|顔|脸"#
