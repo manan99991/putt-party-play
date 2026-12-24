@@ -76,6 +76,17 @@ object OwnReminders {
         UUID.randomUUID().toString(), said.text, said.once, said.onceAt?.toInstant()?.toEpochMilli(),
         Schedule(said.hour, said.minute, said.days))
 
+    /** Sets it and hands it to [done], which shows it. When it isn't clear which day is meant, that's asked first, and nothing is set without an answer. */
+    fun set(ctx: Context, said: ReminderWords.Said, done: (Reminder) -> Unit) {
+        fun put(s: ReminderWords.Said) { val r = from(s); add(ctx, r); done(r) }
+        if (!said.unsure) return put(said)
+        fun on(t: java.time.ZonedDateTime) = put(said.copy(onceAt = t, unsure = false))
+        val names = said.maybe.map { it.format(DateTimeFormatter.ofPattern("EEEE d MMMM yyyy")) }; val now = java.time.ZonedDateTime.now()
+        android.app.AlertDialog.Builder(ctx).setTitle(com.handytools.app.I18n.t("Which day do you mean?")).setItems((names + com.handytools.app.I18n.t("Pick another day")).toTypedArray()) { _, i ->
+            said.maybe.getOrNull(i)?.let(::on) ?: android.app.DatePickerDialog(ctx, { _, y, m, d -> on(now.withYear(y).withDayOfMonth(1).withMonth(m + 1).withDayOfMonth(d).withHour(said.hour).withMinute(said.minute).withSecond(0).withNano(0)) }, now.year, now.monthValue - 1, now.dayOfMonth).apply { datePicker.minDate = System.currentTimeMillis() - 1000 }.show()
+        }.setNegativeButton(com.handytools.app.I18n.t("Cancel"), null).show()
+    }
+
     fun load(ctx: Context): List<Reminder> {
         return SavedList.parse(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null), this::one)
     }

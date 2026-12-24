@@ -1,0 +1,63 @@
+package com.handytools.app.tools
+
+import com.handytools.app.tools.builder.Describe
+import com.handytools.app.tools.builder.PlannerCases
+import com.handytools.app.tools.builder.ReminderWords
+import com.handytools.app.tools.builder.Block
+import com.handytools.app.tools.builder.ChainPlanner
+import com.handytools.app.tools.power.CaptureClassifier
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.ZonedDateTime
+
+/** Days counted from another one, lengths said without a figure, and plans that don't deny what they have (24 Dec, each from a real sentence that went wrong). */
+class CountedDaysTest {
+    private val thu = LocalDate.of(2026, 12, 24)
+    private fun day(s: String, on: LocalDate = thu) = CountedDays.find(s, on)?.day?.toString()
+
+    @Test fun daysCountedFromADate() { val wrong = ArrayList<String>()
+        for ((s, d) in listOf("return the drill, 14 days from Nov 28" to "2026-12-12", "14 days after 28 November" to "2026-12-12", "two weeks from Nov 28" to "2026-12-12", "2 weeks after November 28th" to "2026-12-12", "within 14 days of Nov 28" to "2026-12-12", "no later than 10 days after Dec 20" to "2026-12-30",
+            "3 days before December 5" to "2026-12-02", "a week before Christmas" to "2026-12-18", "the day before Dec 31" to "2026-12-30", "the day after January 1" to "2027-01-02", "3 days before Jan 2" to "2026-12-30", "10 days from Dec 28" to "2027-01-07", "a fortnight after Dec 25, 2026" to "2027-01-08",
+            "a month after January 31" to "2027-02-28", "one month from Jan 31, 2028" to "2028-02-29", "2 months after Dec 31" to "2027-02-28", "3 months before May 31, 2027" to "2027-02-28", "90 days after Dec 1" to "2027-03-01", "a year from Feb 29, 2028" to "2029-02-28",
+            "2 days before the party on December 30" to "2026-12-28", "30 days from today" to "2027-01-23", "a week from tomorrow" to "2027-01-01", "10 days from now" to "2027-01-03", "two days before Monday" to "2026-12-26", "a week from Friday" to "2027-01-01", "3 days before the 5th" to "2027-01-02", "3 days before Friday, January 8" to "2027-01-05", "5 days after 2026-12-28" to "2027-01-02")) if (day(s) != d) wrong += "$s: ${day(s)}, not $d"
+        assertEquals(emptyList<String>(), wrong) }
+
+    @Test fun whenItIsntClearItIsntGuessed() { val wrong = ArrayList<String>()
+        for (s in listOf("2 days before my flight", "14 days after delivery", "a week before the exam", "a few days after Dec 26", "5 working days after Dec 24", "Borrowed Nov 28, return within 14 days", "bought on Dec 20, send it back 10 days later", "the day after")) { val f = CountedDays.find(s, thu); if (f == null || f.day != null) wrong += "$s: ${f?.day ?: "nothing noticed"}" }
+        assertEquals(listOf("2026-12-28", "2026-12-29"), CountedDays.find("a few days after Dec 26", thu)!!.maybe.map { it.toString() }); assertEquals("over the weekend", listOf("2026-12-31"), CountedDays.find("5 working days after Dec 24", thu)!!.maybe.map { it.toString() })
+        for (s in listOf("dentist on Dec 5 at 3", "remind me in 3 days to call", "2 weeks of holiday in May", "one pill a day before breakfast", "the day after tomorrow", "call mum at 6", "a 14 day trip", "days like these")) CountedDays.find(s, thu)?.let { wrong += "$s: taken for counting (${it.day})" }
+        assertEquals(emptyList<String>(), wrong) }
+
+    @Test fun aReminderOnACountedDay() { val now = ZonedDateTime.of(2026, 12, 24, 10, 0, 0, 0, ZoneId.of("America/Chicago")); fun r(s: String) = ReminderWords.parse(s, now)!!; val wrong = ArrayList<String>()
+        for ((s, w) in listOf("remind me 3 days before Jan 5 to pack" to "2027-01-02 9 Pack", "remind me two weeks from Friday at 5 pm to pay rent" to "2027-01-08 17 Pay rent", "Remind me to return the drill 14 days from Dec 20 at 8 am" to "2027-01-03 8 Return the drill", "remind me to call Mum a week from tomorrow at 6" to "2027-01-01 18 Call Mum", "remind me a month after January 31 to renew the pass" to "2027-02-28 9 Renew the pass", "remind me the day before Dec 31 to buy ice" to "2026-12-30 9 Buy ice")) { val x = r(s); val got = "${x.onceAt?.toLocalDate()} ${x.hour} ${x.text}"; if (x.unsure || got != w) wrong += "$s: $got, unsure ${x.unsure}" }
+        for (s in listOf("remind me 2 days before my flight to pack", "remind me 14 days from Nov 28 to return the drill", "remind me a few days after Dec 26 to call")) { val x = r(s); if (!x.unsure || x.onceAt != null) wrong += "$s: set for ${x.onceAt}" }
+        assertEquals("what it's about stays whole", "My flight to pack", r("remind me 2 days before my flight to pack").text)
+        for ((s, w) in listOf("remind me tomorrow at 9 to water the plants" to "2026-12-25 9", "remind me in 3 days to check the oven" to "2026-12-27 9", "remind me the day after tomorrow to call" to "2026-12-26 9", "remind me on January 5 to stop eating 2 days before surgery" to "2027-01-05 9")) { val x = r(s); val got = "${x.onceAt?.toLocalDate()} ${x.hour}"; if (x.unsure || got != w) wrong += "$s: $got, unsure ${x.unsure}" }
+        assertEquals(emptyList<String>(), wrong) }
+
+    @Test fun anEventOnACountedDay() { fun at(ms: Long?) = ms?.let { java.time.Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDate() }; val t = LocalDate.now(); fun name(d: LocalDate) = d.format(java.time.format.DateTimeFormatter.ofPattern("MMM d, yyyy", java.util.Locale.US)); val a = t.minusDays(20)
+        val list = CaptureClassifier.asEvent("To do\n- buy milk\n- return the drill, 14 days from ${name(a)}\n- call Ann"); assertEquals("not the day it was borrowed", a.plusDays(14), at(list.startMs)); assertEquals("return the drill", list.event)
+        assertEquals(t.plusDays(27), at(CaptureClassifier.asEvent("Spring party\n3 days before ${name(t.plusDays(30))} at 7 pm").startMs)); assertEquals("a day named outright is the event's", t.plusDays(30), at(CaptureClassifier.asEvent("Spring party ${name(t.plusDays(30))}\nRSVP 3 days before ${name(t.plusDays(30))}").startMs))
+        val unsure = CaptureClassifier.asEvent("- borrowed the drill ${name(a)}, return within 14 days\n- buy milk"); assertEquals("never the day it was borrowed", null, unsure.startMs); assertTrue(unsure.unsureDay)
+        assertEquals(t.plusDays(9), at(CaptureClassifier.asEvent("Dentist appointment\n${name(t.plusDays(9))} at 3 pm").startMs)) }
+
+    private fun trim(s: String): String = when (val r = Describe.read(s)) { is Describe.Said.Plan -> r.chain.steps.firstOrNull { it.block == Block.VIDEO_TRIM }?.settings?.let { "${it["side"]} ${it["secs"]}" } ?: "no trim"; is Describe.Said.Ask -> "asks"; else -> r::class.simpleName.orEmpty() }
+    @Test fun aLengthThatWasSaidIsTheLength() { val wrong = ArrayList<String>()
+        for ((s, w) in listOf("only keep the first minute of my video" to "first 60", "I'm only in the first minute of this video, keep that" to "first 60", "cut my video to the first half a minute" to "first 30", "trim my video to the first 90 seconds" to "first 90", "keep only the first 1:30 of my video" to "first 90", "trim my video to 1:30" to "first 90", "keep only the first minute and a half of my video" to "first 90", "keep only the first 1 minute 30 seconds of my video" to "first 90", "keep only the first 2 and a half minutes of my clip" to "first 150",
+            "keep only the last minute of my video" to "last 60", "keep only the first two minutes of my video" to "first 120", "trim my video to a minute" to "first 60", "keep only the last 0:45 of my video" to "last 45")) trim(s).let { if (it != w) wrong += "$s: $it, not $w" }
+        for (s in listOf("keep only the first couple of minutes of my video", "keep only the first few seconds of my video", "keep only the first several minutes of my video")) trim(s).let { if (it != "asks") wrong += "$s: $it" }
+        assertEquals(emptyList<String>(), wrong) }
+
+    @Test fun aPlanNeverDeniesAStepItHas() { val wrong = ArrayList<String>()
+        fun look(ask: String) { val p = Describe.read(ask) as? Describe.Said.Plan ?: return; val has = p.chain.steps.map { it.block }.toSet()
+            for (n in p.not) { val part = n.trim('“', '”'); if (part == n || Regex("(?i)\\b(?:don'?t|not|without|except|keep|leave|but)\\b").containsMatchIn(part)) continue
+                val own = ChainPlanner.answer(part); val blocks = own.chain?.steps?.map { it.block }.orEmpty().toSet(); val joins = Regex("(?i)\\b(?:join|merge|combine|together|stitch)").containsMatchIn(part) && (p.chain.combine || p.chain.collage || p.chain.onePage)
+                if ((blocks.isNotEmpty() && own.sure && own.cannot.isEmpty() && has.containsAll(blocks) && part.none { it.isDigit() }) || joins && blocks.isEmpty()) wrong += "$ask: has ${has.map { it.name }}${if (joins) " and joins" else ""}, yet says $n is missing" } }
+        for (ask in listOf("trim two videos to 10 seconds each and put both of these videos together", "put both of these videos together and make it smaller", "mute my clips then join them into one", "combine these videos and add captions", "turn my videos black and white and stitch them together", "put my photos on one page and make a pdf", "shrink my photos and join them into one pdf")) look(ask)
+        // Every kind of plan there is, alone and two together.
+        val all = (PlannerCases.iphone.map { it.first }).distinct(); all.forEach(::look); val short = all.filter { it.split(" ").size <= 9 }; for (i in short.indices step 3) for (k in 1..4) look(short[i] + " and then " + short[(i * 7 + k * 13) % short.size])
+        assertEquals("${wrong.size}: " + wrong.take(25).joinToString("\n"), 0, wrong.size) }
+}

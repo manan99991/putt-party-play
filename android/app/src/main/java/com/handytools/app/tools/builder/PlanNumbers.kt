@@ -28,11 +28,32 @@ internal object PlanNumbers {
         if (PlanComplete.saying(ask) != null) return ask
         var t = HALF.replace(ask) { if (it.value.any { c -> c in '\u4E00'..'\u9FFF' }) "30秒" else if (it.value.any { c -> c in '\u0900'..'\u097F' }) "30 सेकंड" else "30 seconds" }
         t = t.map { ch -> if (ch.isDigit() && ch !in '0'..'9' && ch.code < 0xFF00) ('0' + Character.digit(ch, 10)) else ch }.joinToString("")
+        t = lengths(t)
         val from = t
         // "On one page" is how it's laid out, not a count.
         t = written.replace(t) { m -> val n = figures[m.groupValues[1].lowercase()]; if (n == null || n == "1" && Regex("""^ ?-?(?:${Of.PAGE.said})""").containsMatchIn(from.substring(m.range.last + 1).lowercase())) m.value else n }
         return if (t.any { it in '\u4E00'..'\u9FFF' }) han.replace(t) { m -> hanNumber(m.groupValues[1]) ?: m.value } else t
     }
+    private val MINUTE_ONE = Regex("""(?i)(?<![\p{L}\p{M}\d])(?:(first|last|opening|final|primer|[uú]ltimo|premi[eè]re|derni[eè]re|erste[nr]?|letzte[nr]?|primo|ultimo|primeiro) (?:full )?(minute|minuto)|(पहले|पहला|पहली|आख़िरी|आखिरी|अंतिम) मिनट)(?![\p{L}\p{M}])(?! (?:changes?|deals?|gifts?|plans?|tickets?|offers?|trip|holiday))""")
+    private val AND_A_HALF = Regex("""(?i)\b(?:(\d{1,3}|an?|one|two|three|four|five) )?minutes? and a half\b|\b(\d{1,3}|an?|one|two|three|four|five) and a half minutes?\b""")
+    private val BOTH by lazy { Regex("""(?i)(?<![\p{L}\d.:])(\d{1,3}) ?-?(?:${Of.MINUTE.said}) ?(?:(?:and|y|et|und|e|और) )?(\d{1,2}) ?-?(?:${Of.SECOND.said})?(?![\p{L}\p{M}\d])""") }
+    private val ABOUT_A = Regex("""(?i)\b(only|just|to|down to|under|about|exactly|keep) (?:about |just |only )?an? (minute|second)\b(?! and)""")
+    /** "1:30" is a length only where a length is meant: next to first, last, or how far. "At 1:30" is a time of day. */
+    private val CLOCK = Regex("""(?i)\b(first|last|only|just|down to|up to|until|till|to|erste[n]?|letzte[n]?|primeros?|[uú]ltimos?|premi[eè]re?s?|derni[eè]re?s?|primi|ultimi|primeiros?) (\d{1,2}):([0-5]\d)(?!\d|:| ?[ap]\.?m)""")
+    private val ABOUT_FILM = Regex("""(?i)videos?|vídeos?|vidéos?|clips?|films?|movies?|reels?|recordings?|grabaci|enregistr|aufnahm|registraz|grava[cç]|वीडियो|動画|ビデオ|视频|影片""")
+    /** Lengths people say without a figure ("the first minute"), in two parts ("1 minute 30") or as a clock ("the first 1:30"). */
+    private fun lengths(t0: String): String { if (!ABOUT_FILM.containsMatchIn(t0) && !Regex("""(?i)\bminut|मिनट""").containsMatchIn(t0)) return t0
+        var t = AND_A_HALF.replace(t0) { m -> val w = m.groupValues[1].ifEmpty { m.groupValues[2] }.lowercase(); val n = w.toIntOrNull() ?: listOf("a", "one", "two", "three", "four", "five").indexOf(w.removeSuffix("n")).coerceAtLeast(1); "${n * 60 + 30} seconds" }
+        t = BOTH.replace(t) { m -> val a = m.groupValues[1].toInt(); val b = m.groupValues[2].toInt(); if (b > 59) m.value else "${a * 60 + b} seconds" }
+        t = MINUTE_ONE.replace(t) { m -> if (m.groupValues[3].isNotEmpty()) "${m.groupValues[3]} 1 मिनट" else "${m.groupValues[1]} 1 ${m.groupValues[2]}" }
+        if (ABOUT_FILM.containsMatchIn(t)) { t = ABOUT_A.replace(t) { m -> "${m.groupValues[1]} 1 ${m.groupValues[2]}" }; t = CLOCK.replace(t) { m -> "${m.groupValues[1]} ${m.groupValues[2].toInt() * 60 + m.groupValues[3].toInt()} seconds" } }
+        return t }
+    /** A length was said for a video and couldn't be read ("the first couple of minutes"): it's asked, and the 30 seconds a step starts with never stand in for it. */
+    fun unread(ask: String, c: Chain): Boolean { if (c.steps.none { it.block == Block.VIDEO_TRIM }) return false
+        val t = digits(ask).lowercase(); if (said(ask).any { !now(ask, it) && seconds(it) != null }) return said(ask).filterNot { now(ask, it) }.mapNotNull { seconds(it) }.distinct().let { it.size > 1 && c.steps.none { s -> s.block == Block.VIDEO_TRIM && s.settings["secs"]?.toDoubleOrNull() in it } }
+        val without = said(ask).filter { now(ask, it) }.fold(t) { x, f -> x.replace(f.words.lowercase(), " ") }
+        return Regex("""(?<![\p{L}\p{M}])(?:seconds?|secs|minutes?|mins|segundos?|minutos?|secondes?|sekunden?|minuten|second[oi]|minut[oi])(?![\p{L}\p{M}])|सेकंड|मिनट|秒|分钟|分間|(?<!\d)\d{1,2}:[0-5]\d(?!\d| ?[ap]m)""").containsMatchIn(without) }
+
     private fun hanNumber(s: String): String? { val one = "一二三四五六七八九"; fun d(c: Char) = if (c == '两' || c == '兩') 2 else one.indexOf(c) + 1
         if (s == "半") return null; val at = s.indexOf('十'); return (if (at < 0) s.singleOrNull()?.let { d(it) } else (if (at == 0) 1 else d(s[at - 1])) * 10 + (if (at == s.lastIndex) 0 else d(s[at + 1])))?.takeIf { it > 0 }?.toString() }
 
@@ -123,4 +144,19 @@ internal object PlanMend {
     /** The page made for joining the rest: photos side by side, screenshots, recordings. */
     fun page(s0: String, ask: String): String? { val s = s0 + " | " + ask.lowercase(); return if (!joins(s) || Regex("""\bpdfs?\b""").containsMatchIn(s)) null else when { Regex("""\bscreen ?shots?\b""").containsMatchIn(s) -> "stitch"; Regex("""\b(?:photos|pictures|images|pics)\b""").containsMatchIn(s) -> "collage"
         Regex("""\b(?:recordings|voice (?:memos|notes)|songs|audios|audio files|sounds)\b""").containsMatchIn(s) -> "audiomix"; else -> null } }
+}
+
+/** A plan never says a step is missing that it has. Pure, tested over every kind of plan. */
+internal object PlanHeld {
+    /** Whether the part [said] (in the person's words, between quotes) is wholly in [c]: every job it names is a step or how the plan ends, and nothing else in it is left over. */
+    fun has(said: String, c: Chain): Boolean {
+        val part = said.trim().removeSurrounding("“", "”").trim(); if (part == said.trim() || part.isEmpty()) return false
+        val plain = PlannerWords.tidy(PlanReader.english(part)).lowercase()
+        if (PlanDont.parts(part).isNotEmpty() || PlanNumbers.missing(part, c, emptyList()).isNotEmpty()) return false
+        val made = c.combine || c.collage || c.gif || c.versus || c.flipbook || c.onePage
+        val jobs = PlanReader.read(plain).jobs.map { it.block }.toSet() - PlanReader.read(PlanProof.given(plain) ?: "thing").jobs.map { it.block }.toSet()
+        val joins = PlanMend.joins(plain) && made; if (jobs.isEmpty() && !joins) return false
+        val rest = PlanFill.unexplained(plain, c, emptyList()).filterNot { joins && Regex("join\\w*|merg\\w*|combin\\w*|stitch\\w*|glue|together|single|both|two|three|all|these|those|another|other|after|one").matches(it) }
+        return jobs.all { b -> c.steps.any { it.block == b } } && rest.isEmpty()
+    }
 }

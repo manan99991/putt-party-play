@@ -248,9 +248,7 @@ fun BuilderScreen() {
         if (notYet != null) { note = null; reminderSet = null; return }
         // "Remind me to call Mum at 6": that's a reminder, set right away (as on the iPhone), not a tool.
         ReminderWords.parse(ask)?.let { said ->
-            val r = OwnReminders.from(said)
-            OwnReminders.add(ctx, r)
-            reminderSet = r; ask = ""; note = null
+            OwnReminders.set(ctx, said) { reminderSet = it; ask = ""; note = null }
             return
         }
         // "Call mum at 6" names no reminder, so it's offered, not set.
@@ -482,7 +480,7 @@ fun BuilderScreen() {
             HCard(Modifier.fillMaxWidth().testTag("builder-remind-offer")) {
                 Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
                 Text(com.handytools.app.I18n.t("No tool does that, but Tenzy can remind you."), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground)
-                HPrimaryButton("Set this reminder", Modifier.fillMaxWidth().testTag("builder-remind-set")) { val r = OwnReminders.from(said); OwnReminders.add(ctx, r); reminderSet = r; ask = ""; remindOffer = null }
+                HPrimaryButton("Set this reminder", Modifier.fillMaxWidth().testTag("builder-remind-set")) { OwnReminders.set(ctx, said) { reminderSet = it; ask = ""; remindOffer = null } }
                 }
             }
         }

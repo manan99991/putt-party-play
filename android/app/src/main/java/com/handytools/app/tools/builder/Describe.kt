@@ -41,17 +41,20 @@ object Describe {
             if (strange != null && (fit.steps.isEmpty() || fit.problem() != null)) return none(ask, listOf("“$strange”"), near)
             val c = PlanNumbers.settle(ask, PlanMend.fit(PlanNamed.with(plain, ask, fit), PlanProof.given(plain))).let { PlanMend.videos(plain, it) ?: it }.let { it.copy(name = ChainPlanner.named(it)) }
             // Named exactly and not in it: said, unless a part of the sentence that holds it is said already.
-            val named = (listOfNotNull(strange) + PlanNamed.missing(plain, c)).filter { w -> a.cannot.none { w in it.lowercase() } }; val told = a.cannot + named.map { "“$it”" }; val cannot = told + PlanNumbers.missing(ask, c, told).map { "“$it”" }
+            val named = (listOfNotNull(strange) + PlanNamed.missing(plain, c)).filter { w -> a.cannot.none { w in it.lowercase() } }; val told = a.cannot.filterNot { PlanHeld.has(it, c) } + named.map { "“$it”" }; val cannot = told + PlanNumbers.missing(ask, c, told).map { "“$it”" }
             // Steps that don't hand each other what they need are never a plan.
             if (c.problem() != null) return none(ask, cannot, near)
+            // Asked even after another question: a length nobody said is never what comes out.
+            if (PlanNumbers.unread(ask, c)) { val end = if (c.steps.first { it.block == Block.VIDEO_TRIM }.settings["side"] == "last") "last" else "first"
+                return Said.Ask("How much of the video should stay?", (if (end == "last") "The last 30 seconds" else "The first 30 seconds") to "keep only the $end 30 seconds of my video", (if (end == "last") "The last minute" else "The first minute") to "keep only the $end 60 seconds of my video") }
             doubt(ask, c)?.let { if (!answered || it !is Said.Ask) return it }
             // Nothing is built past a "don't" that has no place, or on a size that couldn't be read.
             var dont = PlanDont.settle(ask, c, cannot); dont.ask?.let { if (!answered) return PlanDont.question(ask, it); dont = PlanDont.Settled(null, (dont.not + "“$it”").distinct()) }
             PlanDont.size(ask, c)?.let { if (!answered) return PlanDont.sizeQuestion(ask, it, c); dont = PlanDont.Settled(null, dont.not + "“$it”") }
-            val plan = Said.Plan(c, answered || a.sure && dont.not.isEmpty() && PlanFill.unexplained(plain, c, PlanDont.parts(ask)).isEmpty(), dont.not, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2), PlanFill.more(ask, c, a.cannot + named.filter(PlanNamed::offers).map { "“$it”" }))
+            val plan = Said.Plan(c, answered || a.sure && dont.not.isEmpty() && PlanFill.unexplained(plain, c, PlanDont.parts(ask)).isEmpty(), dont.not, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2), PlanFill.more(ask, c, a.cannot.filterNot { PlanHeld.has(it, c) } + named.filter(PlanNamed::offers).map { "“$it”" }))
             // The meaning search is a second opinion: when it's clear about another tool, that comes first and the steps are one tap away.
             // Steps that do every part of it are what was asked for.
-            if (!a.sure || a.cannot.isNotEmpty()) NearTools.rather(ask, c)?.let { r -> return Said.Own(r, emptyList(), near.filter { it != r }.take(2), plan) }
+            if (!a.sure || a.cannot.any { !PlanHeld.has(it, c) }) NearTools.rather(ask, c)?.let { r -> return Said.Own(r, emptyList(), near.filter { it != r }.take(2), plan) }
             return plan
         }
         // A thing and a size and no more words we know ("写真を3メガ以下にして"): made that small, said as a guess.

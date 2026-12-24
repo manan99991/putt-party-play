@@ -375,7 +375,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             if (said.isEmpty()) return
             if (NotYet.of(said) != null) return               // the card under the box already says it isn't here yet
             ReminderWords.asked(said)?.let { r ->
-                val set = OwnReminders.from(r); OwnReminders.add(ctx, set); reminderSet = set; query = ""; return
+                OwnReminders.set(ctx, r) { reminderSet = it; query = "" }; return
             }
             onBuild(said)
         }
@@ -603,7 +603,7 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
             if (query.isNotBlank()) {
                 val found = HomeSearch.find(query, com.handytools.app.tools.builder.ChainStore.load(ctx))
                 val said = ReminderWords.asked(query)
-                if (said != null) item { HPrimaryButton("Set this reminder", Modifier.testTag("allhelpers-remind")) { val r = OwnReminders.from(said); OwnReminders.add(ctx, r); reminder = r; query = "" } }
+                if (said != null) item { HPrimaryButton("Set this reminder", Modifier.testTag("allhelpers-remind")) { OwnReminders.set(ctx, said) { reminder = it; query = "" } } }
                 else if (found.isEmpty()) item { Text(I18n.t("No tool does that yet."), color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space12)) }
                 items(found, key = { "q-" + it.key }) { h -> HitRow(h, onOpen) }
             } else if (shelf != null) {

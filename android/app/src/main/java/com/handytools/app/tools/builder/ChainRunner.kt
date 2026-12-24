@@ -410,7 +410,7 @@ object ChainRunner {
                 b == Block.CALENDAR_EVENT && input is Payload.Words -> {
                     val c = CaptureClassifier.asEvent(input.text)
                     val start = c.startMs
-                    if (start == null) none()
+                    if (start == null) { if (c.unsureDay) Outcome.Stopped(com.handytools.app.I18n.t("It isn't clear which day is meant. Write the date itself, like “12 December”, and try again.")) else none() }
                     else Outcome.Done(Payload.Doc(ics(c.event.ifBlank { "Event" }, start, c.endMs, c.venue).toByteArray(), "ics"))
                 }
                 // The newer steps (recordings, PDFs, links, codes, translating, more video) live in ExtraSteps.

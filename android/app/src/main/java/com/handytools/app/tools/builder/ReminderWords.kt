@@ -14,7 +14,7 @@ import java.time.ZonedDateTime
  */
 object ReminderWords {
     /** What was said: the words to show, and when — once at [onceAt], or every [days] (1 = Sunday … 7 = Saturday; empty = every day) at [hour]:[minute]. */
-    data class Said(val text: String, val once: Boolean, val onceAt: ZonedDateTime?, val days: List<Int>, val hour: Int, val minute: Int)
+    data class Said(val text: String, val once: Boolean, val onceAt: ZonedDateTime?, val days: List<Int>, val hour: Int, val minute: Int, /** It isn't clear which day is meant: it's asked, with the days it could be. */ val unsure: Boolean = false, val maybe: List<ZonedDateTime> = emptyList())
 
     fun isReminder(text: String): Boolean {
         val s = " " + text.lowercase().replace("’", "'") + " "
@@ -51,7 +51,8 @@ object ReminderWords {
     /** 1 = Sunday … 7 = Saturday, like the iPhone's calendar. */
     fun weekday(d: ZonedDateTime): Int = d.dayOfWeek.value % 7 + 1
 
-    fun parse(text: String, now: ZonedDateTime = ZonedDateTime.now()): Said? {
+    fun parse(text: String, now: ZonedDateTime = ZonedDateTime.now()): Said? = parse0(text, now, count = true)
+    private fun parse0(text: String, now: ZonedDateTime, count: Boolean = false): Said? {
         if (!isReminder(text)) return null
         // Matched in lower case; what to be reminded of keeps the person's own capitals ("Call Mom").
         var said = " " + text.replace("’", "'") + " "
@@ -59,6 +60,9 @@ object ReminderWords {
         said = said.replace(Regex("(\\d)(st|nd|rd|th)\\b", RegexOption.IGNORE_CASE), "$1")
         for ((w, n) in numberWords) said = said.replace(Regex("\\b(in|at|for) $w\\b", RegexOption.IGNORE_CASE)) { "${it.groupValues[1]} $n" }
         said = said.replace(Regex("\\bo' ?clock\\b|\\boclock\\b", RegexOption.IGNORE_CASE), " ")
+        // "3 days before December 5", "two weeks from Friday": the day it comes to, and none of its numbers is a clock.
+        val counted = if (count) com.handytools.app.tools.CountedDays.find(said, now.toLocalDate()) else null
+        if (counted != null) said = said.replaceRange(counted.range, " ").let { if (it.startsWith(" ")) it else " $it" }.replace(Regex(" +"), " ")
         val s = said.lowercase()
         val cut = mutableListOf<String>()           // the time words found, taken out of what's left to say
 
@@ -208,6 +212,12 @@ object ReminderWords {
         // Put it together
         exact?.let { return Said(what, true, it, emptyList(), it.hour, it.minute) }
         val h = hour ?: 9
+        // Another day named outright ("tomorrow", "on Friday") is the one it's for; the counting is then part of what to remember.
+        if (counted != null && !repeats && dayOffset == null && onWeekday == null && onDay == null && daysAhead == null) {
+            val day = counted.day?.let { at(now.with(it), h, minute) }?.takeIf { it.isAfter(now) }
+            return if (day != null) Said(what, true, day, emptyList(), h, minute) else Said(what, true, null, emptyList(), h, minute, unsure = true, maybe = counted.maybe.map { at(now.with(it), h, minute) }.filter { it.isAfter(now) })
+        }
+        if (counted != null && (repeats || dayOffset != null || onWeekday != null || onDay != null || daysAhead != null)) return parse0(text, now)
         if (repeats) return Said(what, false, null, days, h, minute)
         val wd = onWeekday
         val dd = onDay
