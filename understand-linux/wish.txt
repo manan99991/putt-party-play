@@ -43,7 +43,7 @@ SCORE|newwish|w42|do|word|true||||do pdfconvert|convert this file into doc
 SCORE|newwish|w43|do|word,tool-pdfconvert|true||||do pdfconvert|make it a word document
 SCORE|newwish|w44|do|chain-pdf-summary|true||||do pdf-summary|sum it up
 SCORE|newwish|w45|do|chain-pdf-listen,chain-pdf-summary|true|pdfText+readAloud|||do pdf-listen,seeread|read it to me
-SCORE|newwish|w46|unclear|tool-pdfsearchable,tool-pdfconvert,tool-pdfsign|false|||let me search in it|do pdfsearchable|let me search in it
+SCORE|newwish|w46|do|tool-pdfsearchable|true||||do pdfsearchable|let me search in it
 SCORE|newwish|w47|do|tool-pdfpages|true||||do pdfpages|only pages 2 to 4
 SCORE|newwish|w48|do|tool-pdfprotect,tool-zipmaker,tool-vault|true||||do pdfprotect|put a password on it
 SCORE|newwish|w49|do|tool-pdfsign,tool-pdfredact|false||||do pdfredact|black out the names
@@ -110,7 +110,7 @@ SCORE|withfile|f8|do|tool-pdfsign|false||||@terms|is this ok to sign
 SCORE|withfile|f9|do|tool-terms|true||||@terms|what's the catch
 SCORE|withfile|f10|do|tool-pdfsign|true||||@pdfsign|sign here please
 SCORE|withfile|f11|do|word|true||||pdfText|@pdfconvert|convert this file into doc
-SCORE|withfile|f12|unclear|tool-pdfsearchable,tool-pdfconvert,tool-pdfsign|false|||let me search in it|@pdfsearchable|let me search in it
+SCORE|withfile|f12|do|tool-pdfsearchable|true||||@pdfsearchable|let me search in it
 SCORE|withfile|f13|unclear|tool-pdfsign,tool-pdfconvert,chain-pdf-summary|false|||half the size|pdfShrink|half the size
 SCORE|withfile|f14|do|tool-pdfpages|true||||pdfPages|page 3 only
 SCORE|withfile|f15|do|tool-pdfform,tool-textstudio|true||||@pdfform|i want to write my answers in it
@@ -140,7 +140,7 @@ SCORE|withfile|f38|do|tool-meetingnotes,tool-audioclean|true||||speechText|i'm i
 SCORE|withfile|f39|do|tool-ringtone,tool-meetingnotes|false||||@ringtone|when somebody calls me
 SCORE|withfile|f40|do|tool-audiocompress|false||||@audioclean|too quiet
 SCORE|withfile|f41|do|tool-untangle|false||||rewrite|@textstudio|too rude?
-SCORE|withfile|f42|unclear|tool-textstudio,tool-translate,chain-tidy-text|false|||auf deutsch|translate|auf deutsch
+SCORE|withfile|f42|do|tool-translate|false||||translate|auf deutsch
 SCORE|withfile|f43|do|tool-sorted|true||||calendarEvent|remind me
 SCORE|withfile|f44|do|tool-shield|true||||scamCheck|real?
 SCORE|withfile|f45|do|tool-textstudio|true||||pageText|just the article please
@@ -154,7 +154,7 @@ SCORE|withfile|f52|unclear|tool-pdfsign,tool-pdfconvert,chain-pdf-summary|false|
 SCORE|withfile|f53|unclear|chain-photo-listen,tool-scan,tool-translate|false|||was wollen die von mir|summarize|actionItems|@terms|@sorted|was wollen die von mir
 SCORE|withfile|f54|unclear|tool-studio,tool-sticker,tool-scrub|false|||sin fondo|cutout|sin fondo
 SCORE|withfile|f55|do|tool-video|true||||videoTrim|más corto, 10 segundos
-SCORE|withfile|f56|unclear|tool-pdfsign,tool-pdfconvert,chain-pdf-summary|false|||en español|translate|en español
+SCORE|withfile|f56|do|tool-translate|false||||translate|en español
 SCORE|withfile|f57|do|chain-receipt-run,tool-warranty,chain-receipt-to-row|false||||@receipts|expenseRow|addToList|mets-le avec mes dépenses
 SCORE|withfile|f58|unclear|chain-memo-to-notes,tool-meetingnotes,tool-audioclean|false|||par écrit|speechText|par écrit
 SCORE|withfile|f59|do|tool-scrub|true||||stripLocation|日付と場所を消して
