@@ -11,8 +11,8 @@ struct ToolHub: View {
     static func jobs(_ hub: String) -> [Job] {
         switch hub {
         case "speechnotes": return [
-            Job(id: "voicenotes", title: "Talk and take notes", line: "Speak and watch the words appear. When you stop, you get a summary and the to-dos.", gets: "Notes kept on your phone, searchable and shareable"),
-            Job(id: "meetingnotes", title: "Notes from a meeting recording", line: "Pick a recording or a video of a meeting.", gets: "Who said what, a summary, a to-do list and a ready follow-up email"),
+            Job(id: "voicenotes", title: "Talk and take notes", line: "Speak and watch the words appear. When you stop, you get a summary and the to-dos.", gets: "Notes kept with their sound, searchable and shareable"),
+            Job(id: "meetingnotes", title: "Notes from a meeting recording", line: "Pick a recording or a video of a meeting.", gets: "A summary, a to-do list, a ready follow-up email, and every word to search and hear"),
         ]
         case "audiostudio": return [
             Job(id: "audioedit", title: "Trim and fade", line: "Keep just the part you want, fade it in and out, cut long silences.", gets: "A clean M4A or WAV you can hear before saving"),
@@ -39,6 +39,7 @@ struct ToolHub: View {
         ToolPage(title: tool?.name ?? "", subtitle: L("What would you like to do?")) {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 ForEach(Self.jobs(id)) { j in ToolJobCard(job: j, big: true) }
+                if id == "speechnotes" { SavedNotesList(kind: nil, most: 5) }
             }
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)

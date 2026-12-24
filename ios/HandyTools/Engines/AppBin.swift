@@ -146,7 +146,7 @@ enum AppBin {
             RunHistory.restore(r); ok = true
         case .voiceNote:
             guard let n = item(e, as: VoiceNote.self) else { return false }
-            VoiceNoteStore().restore(n); ok = true
+            VoiceNoteStore.shared.restore(n); ok = true
         case .receipt:
             guard let r = item(e, as: Receipt.self) else { return false }
             ReceiptStore().restore(r); ok = true
