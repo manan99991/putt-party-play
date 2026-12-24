@@ -207,9 +207,9 @@ object PostIt {
             try {
                 r.setDataSource(ctx, uri)
                 val dur = r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
-                r.getFrameAtTime(dur * 1000 * (2 * at + 1) / (2 * count), android.media.MediaMetadataRetriever.OPTION_CLOSEST)?.let { android.graphics.Bitmap.createScaledBitmap(it, w, h, true).copy(android.graphics.Bitmap.Config.ARGB_8888, false) }
+                r.getFrameAtTime(dur * 1000 * (2 * at + 1) / (2 * count), android.media.MediaMetadataRetriever.OPTION_CLOSEST).let { b -> b ?: r.getFrameAtTime(dur * 1000 * (2 * at + 1) / (2 * count), android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC) }?.let { android.graphics.Bitmap.createScaledBitmap(it, w, h, true).copy(android.graphics.Bitmap.Config.ARGB_8888, false) }
             } catch (_: Throwable) { null } finally { runCatching { r.release() } }
-        } ?: return null
+        } ?: return null.also { android.util.Log.w("PostIt", "no picture for the cover") }
         val overlay = com.handytools.app.tools.studio.TimedOverlay({ t -> if (t < COVER_SECONDS) pic to 1f else null })
         val effects = listOf<androidx.media3.common.Effect>(
             androidx.media3.effect.Presentation.createForWidthAndHeight(w, h, androidx.media3.effect.Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP),
@@ -217,6 +217,7 @@ object PostIt {
         val item = androidx.media3.transformer.EditedMediaItem.Builder(androidx.media3.common.MediaItem.fromUri(uri)).setEffects(androidx.media3.transformer.Effects(emptyList(), effects)).build()
         val out = File(File(ctx.cacheDir, "post").also { it.mkdirs() }, "cover-$at-${System.currentTimeMillis()}.mp4")
         val ok = com.handytools.app.tools.studio.Reels.export(ctx, androidx.media3.transformer.Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out, progress)
+        if (!ok) android.util.Log.w("PostIt", "the cover wasn't written")
         return if (ok && out.length() > 0) out else { out.delete(); null }
     }
     const val COVER_SECONDS = 0.12
