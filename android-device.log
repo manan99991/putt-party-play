@@ -1,121 +1,41 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.StoreShotsTest:
-INSTRUMENTATION_STATUS: test=s7BuiltTool
+com.handytools.app.KeepsakeOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aCopyCutOffHalfWayNeverReplacesTheOriginal
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=s7BuiltTool
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: a whole one matches: false true false 6013 ms of sound, not null
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.KeepsakeOnDeviceTest.aCopyCutOffHalfWayNeverReplacesTheOriginal(KeepsakeOnDeviceTest.kt:107)
+
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=s5CleanScan
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=s5CleanScan
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=s3SpaceFreed
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=s3SpaceFreed
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=s4Scam
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=s4Scam
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=s1FourReceiptsToExcel
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=s1FourReceiptsToExcel
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=s2FaceEffect
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=s2FaceEffect
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=s8HidePrivate
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=s8HidePrivate
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=s6SignedPdf
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=s6SignedPdf
-INSTRUMENTATION_STATUS_CODE: 0
+Error in aCopyCutOffHalfWayNeverReplacesTheOriginal(com.handytools.app.KeepsakeOnDeviceTest):
+java.lang.AssertionError: a whole one matches: false true false 6013 ms of sound, not null
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.KeepsakeOnDeviceTest.aCopyCutOffHalfWayNeverReplacesTheOriginal(KeepsakeOnDeviceTest.kt:107)
+
+INSTRUMENTATION_STATUS: test=aCopyCutOffHalfWayNeverReplacesTheOriginal
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 177.417
+Time: 18.873
+There was 1 failure:
+1) aCopyCutOffHalfWayNeverReplacesTheOriginal(com.handytools.app.KeepsakeOnDeviceTest)
+java.lang.AssertionError: a whole one matches: false true false 6013 ms of sound, not null
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.KeepsakeOnDeviceTest.aCopyCutOffHalfWayNeverReplacesTheOriginal(KeepsakeOnDeviceTest.kt:107)
 
-OK (8 tests)
+FAILURES!!!
+Tests run: 1,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
