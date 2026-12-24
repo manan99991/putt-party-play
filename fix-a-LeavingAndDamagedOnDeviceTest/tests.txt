@@ -1,0 +1,234 @@
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.LeavingAndDamagedOnDeviceTest:
+INSTRUMENTATION_STATUS: test=typedWorkAsksFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[mileage: Back didn't ask, thinking: Back didn't ask, trailer: a box to type in (0 of 0)]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.done(LeavingAndDamagedOnDeviceTest.kt:59)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.typedWorkAsksFirst(LeavingAndDamagedOnDeviceTest.kt:91)
+
+INSTRUMENTATION_STATUS: stream=
+Error in typedWorkAsksFirst(com.handytools.app.LeavingAndDamagedOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[mileage: Back didn't ask, thinking: Back didn't ask, trailer: a box to type in (0 of 0)]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.done(LeavingAndDamagedOnDeviceTest.kt:59)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.typedWorkAsksFirst(LeavingAndDamagedOnDeviceTest.kt:91)
+
+INSTRUMENTATION_STATUS: test=typedWorkAsksFirst
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=papersReadInAskFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[billsplit: null]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.done(LeavingAndDamagedOnDeviceTest.kt:59)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.papersReadInAskFirst(LeavingAndDamagedOnDeviceTest.kt:72)
+
+INSTRUMENTATION_STATUS: stream=
+Error in papersReadInAskFirst(com.handytools.app.LeavingAndDamagedOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[billsplit: null]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.done(LeavingAndDamagedOnDeviceTest.kt:59)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.papersReadInAskFirst(LeavingAndDamagedOnDeviceTest.kt:72)
+
+INSTRUMENTATION_STATUS: test=papersReadInAskFirst
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=picturesWorkedOnAskFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[collage: 'Mosaic||Grid' is gone after Keep editing, comicstrip: 'Start' is gone after Keep editing, faceemoji: 'Save||Share||Done||Make' is gone after Keep editing, stitch: null]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.done(LeavingAndDamagedOnDeviceTest.kt:59)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.picturesWorkedOnAskFirst(LeavingAndDamagedOnDeviceTest.kt:84)
+
+INSTRUMENTATION_STATUS: stream=
+Error in picturesWorkedOnAskFirst(com.handytools.app.LeavingAndDamagedOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[collage: 'Mosaic||Grid' is gone after Keep editing, comicstrip: 'Start' is gone after Keep editing, faceemoji: 'Save||Share||Done||Make' is gone after Keep editing, stitch: null]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.done(LeavingAndDamagedOnDeviceTest.kt:59)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.picturesWorkedOnAskFirst(LeavingAndDamagedOnDeviceTest.kt:84)
+
+INSTRUMENTATION_STATUS: test=picturesWorkedOnAskFirst
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aDamagedFileOfAnyKindIsSaidAndOffersNoTools
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[cut.pdf: not said, cut.pdf: offers 'Tools for', cut.pdf: offers 'Quick jobs', cut.mp4: not said, cut.mp4: offers 'Tools for', cut.mp4: offers 'Quick jobs', cut.m4a: not said, cut.m4a: offers 'Tools for']>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.aDamagedFileOfAnyKindIsSaidAndOffersNoTools(LeavingAndDamagedOnDeviceTest.kt:118)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aDamagedFileOfAnyKindIsSaidAndOffersNoTools(com.handytools.app.LeavingAndDamagedOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[cut.pdf: not said, cut.pdf: offers 'Tools for', cut.pdf: offers 'Quick jobs', cut.mp4: not said, cut.mp4: offers 'Tools for', cut.mp4: offers 'Quick jobs', cut.m4a: not said, cut.m4a: offers 'Tools for']>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.aDamagedFileOfAnyKindIsSaidAndOffersNoTools(LeavingAndDamagedOnDeviceTest.kt:118)
+
+INSTRUMENTATION_STATUS: test=aDamagedFileOfAnyKindIsSaidAndOffersNoTools
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aFinishedFileAsksUntilItIsSaved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aFinishedFileAsksUntilItIsSaved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aGoodFileIsNotCalledDamaged
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aGoodFileIsNotCalledDamaged
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=startAgainStartsAgainEverywhere
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=startAgainStartsAgainEverywhere
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPileSwipedAwayAsksFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPileSwipedAwayAsksFirst
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=oneDamagedAmongSeveralIsLeftOut
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=oneDamagedAmongSeveralIsLeftOut
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1,783.877
+There were 4 failures:
+1) typedWorkAsksFirst(com.handytools.app.LeavingAndDamagedOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[mileage: Back didn't ask, thinking: Back didn't ask, trailer: a box to type in (0 of 0)]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.done(LeavingAndDamagedOnDeviceTest.kt:59)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.typedWorkAsksFirst(LeavingAndDamagedOnDeviceTest.kt:91)
+2) papersReadInAskFirst(com.handytools.app.LeavingAndDamagedOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[billsplit: null]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.done(LeavingAndDamagedOnDeviceTest.kt:59)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.papersReadInAskFirst(LeavingAndDamagedOnDeviceTest.kt:72)
+3) picturesWorkedOnAskFirst(com.handytools.app.LeavingAndDamagedOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[collage: 'Mosaic||Grid' is gone after Keep editing, comicstrip: 'Start' is gone after Keep editing, faceemoji: 'Save||Share||Done||Make' is gone after Keep editing, stitch: null]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.done(LeavingAndDamagedOnDeviceTest.kt:59)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.picturesWorkedOnAskFirst(LeavingAndDamagedOnDeviceTest.kt:84)
+4) aDamagedFileOfAnyKindIsSaidAndOffersNoTools(com.handytools.app.LeavingAndDamagedOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[cut.pdf: not said, cut.pdf: offers 'Tools for', cut.pdf: offers 'Quick jobs', cut.mp4: not said, cut.mp4: offers 'Tools for', cut.mp4: offers 'Quick jobs', cut.m4a: not said, cut.m4a: offers 'Tools for']>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.aDamagedFileOfAnyKindIsSaidAndOffersNoTools(LeavingAndDamagedOnDeviceTest.kt:118)
+
+FAILURES!!!
+Tests run: 9,  Failures: 4
+
+
+INSTRUMENTATION_CODE: -1

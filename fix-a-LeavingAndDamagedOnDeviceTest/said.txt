@@ -1,0 +1,4 @@
+NEWWORK| asks before leaving: [pricelist]
+NEWWORK| asks before leaving: [receipts, capture, sorted, cards, planner]
+NEWWORK| asks before leaving: [scrubber, media, meme]
+NEWWORK| asks before leaving: [zip, pdfpages]
