@@ -128,11 +128,11 @@ class LeftoversPhotosOnDeviceTest {
     private fun add(name: String, folder: String, bytes: ByteArray, video: Boolean = false) {
         val to = if (video) MediaStore.Video.Media.EXTERNAL_CONTENT_URI else MediaStore.Images.Media.EXTERNAL_CONTENT_URI
         val u = h.ctx.contentResolver.insert(to, ContentValues().apply { put(MediaStore.MediaColumns.DISPLAY_NAME, name); put(MediaStore.MediaColumns.MIME_TYPE, if (video) "video/mp4" else "image/jpeg"); put(MediaStore.MediaColumns.RELATIVE_PATH, folder) })!!
-        h.ctx.contentResolver.openOutputStream(u)!!.use { it.write(bytes) }; added += u
+        h.ctx.contentResolver.openOutputStream(u)!!.use { o -> o.write(bytes); if (video) { val none = ByteArray(1_000_000); repeat(110) { o.write(none) } } }; added += u
     }
     private fun picture(n: Int): ByteArray { val b = Bitmap.createBitmap(500, 700, Bitmap.Config.ARGB_8888); val c = Canvas(b); c.drawColor(Color.rgb(50 * n, 120, 220 - 40 * n)); c.drawText("$n", 60f + 90 * n, 400f, Paint().apply { color = Color.WHITE; textSize = 260f }); return java.io.ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.JPEG, 90, it) }.toByteArray() }
     @Test fun cleanerCountsPhotosNotStorageAndPicksNothingUnasked() {
-        repeat(3) { add("shot$it.jpg", "Pictures/Screenshots", picture(it + 1)) }; val clip = asset("long.mp4").readBytes(); add("big.mp4", "Movies/Leftovers", clip + ByteArray(110_000_000 - clip.size), true); Thread.sleep(4000)
+        repeat(3) { add("shot$it.jpg", "Pictures/Screenshots", picture(it + 1)) }; val clip = asset("long.mp4").readBytes(); add("big.mp4", "Movies/Leftovers", clip, true); Thread.sleep(4000)
         h.open("cleanup"); h.tap("Scan photos"); assertTrue(h.until(120, "Checked all")); h.shot("clean-counts"); assertTrue("photos and videos counted", h.ui.findObjects(By.textContains("Checked all")).any { Regex("Checked all \\d+ photos and [1-9]\\d* videos").containsMatchIn(it.text) }); assertFalse("no storage called photos", h.says("scanned"))
         assertTrue("screenshots are listed", h.find("Screenshots") != null); fun review(t: String) { h.find(t); Thread.sleep(1500); val y = h.ui.findObject(By.text(t)).visibleBounds.centerY(); h.ui.findObjects(By.desc("Review")).minBy { kotlin.math.abs(it.visibleBounds.centerY() - y) }.click(); Thread.sleep(2500) }
         review("Screenshots"); assertTrue(h.until(60, "Nothing selected")); assertFalse("three are few: none is ticked, and it doesn't say so", h.says("already selected")); h.shot("clean-shots"); h.ui.pressBack(); Thread.sleep(1000); h.open("cleanup"); h.tap("Scan photos"); assertTrue(h.until(120, "Checked all"))
