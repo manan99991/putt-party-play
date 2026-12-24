@@ -59,6 +59,8 @@ enum WhatIsIt {
         var likely: [Subject] = []
         /// There are words to copy, or a code to read, whatever else it is.
         var hasWords = false, hasCode = false
+        /// The second kind isn't far behind: its first job is offered too.
+        var close = false
 
         /// What the sentence reader is told: names only, never what the thing says.
         var forReader: [String] {
@@ -69,8 +71,11 @@ enum WhatIsIt {
         }
     }
 
-    /// Said as a fact only from here on. Below it the page asks. Set on the open test pictures so that fewer than 1 in 100 are said wrongly.
-    static let sureFrom = 0.8
+    /// Said as a fact only from here on; below it the page asks. Two cuts, set on the open and practice pictures: a paper's own words give it away, so
+    /// from 0.65 none of them was said wrongly; the kinds that are mostly picture need 0.8.
+    static let sureFrom = 0.8, sureForPapers = 0.65
+    static let pictured: Set<Subject> = [.menu, .person, .product, .place, .handwriting, .whiteboard, .priceTag, .food, .plant, .animal, .map, .list, .address, .code]
+    static func cut(_ s: Subject) -> Double { pictured.contains(s) ? sureFrom : sureForPapers }
 
     // MARK: deciding
 
@@ -93,12 +98,13 @@ enum WhatIsIt {
     /// on the open pictures was one of these, so they're offered and never stated. "Writing" is only what's left when nothing closer is known.
     static let loose: Set<Subject> = [.writing, .bookPage, .poster, .slides, .object, .plainPhoto]
 
-    private static func settle(_ ranked: [(Subject, Double)], _ a: inout Answer) {
+    private static func settle(_ ranked: [(Subject, Double)], _ a: inout Answer, cut given: Double? = nil) {
         guard let top = ranked.first else { return }
+        let cut = given ?? cut(top.0)
         a.subject = top.0; a.chance = top.1
-        a.sure = top.1 >= sureFrom && !loose.contains(top.0)
-        let rest = ranked.filter { ![.writing, .plainPhoto, .object].contains($0.0) && (a.sure ? $0.0 != top.0 : true) && $0.1 > 0.02 }.map(\.0)
-        a.maybe = Array(rest.prefix(2)); a.likely = ranked.prefix(4).map(\.0)
+        a.sure = top.1 >= cut && !loose.contains(top.0)
+        let rest = ranked.filter { ![.writing, .plainPhoto, .object].contains($0.0) && (a.sure ? $0.0 != top.0 : true) && $0.1 > 0.05 }.map(\.0)
+        a.maybe = Array(rest.prefix(2)); a.likely = ranked.prefix(4).map(\.0); a.close = ranked.count > 1 && ranked[1].1 >= 0.15
     }
 
     /// Kinds that are answered with the same first jobs: saying "a receipt" of a café bill is the plain truth, so their chances count together.
@@ -174,7 +180,7 @@ enum WhatIsIt {
         if greets(words) { sum[.message, default: 0] += 0.8 }
         if lines.count >= 3, lines.allSatisfy({ $0.count < 40 }), Double(tokens.filter { $0 == "#money" }.count) < Double(lines.count) / 2, (sum[.recipe] ?? 0) < 0.4, (sum[.address] ?? 0) < 0.4 { sum[.list, default: 0] += 0.9 }
         let all = max(1e-9, sum.values.reduce(0, +)); ranked = sum.map { ($0, $1 / all) }.sorted { $0.1 != $1.1 ? $0.1 > $1.1 : $0.0.rawValue < $1.0.rawValue }
-        settle(ranked, &a)
+        settle(ranked, &a, cut: sureFrom)
     }
 
     private static let dayWords: Set<String> = Set("monday tuesday wednesday thursday friday saturday sunday tomorrow tonight lunes martes miercoles jueves viernes sabado domingo manana lundi mardi mercredi jeudi vendredi samedi dimanche demain montag dienstag mittwoch donnerstag freitag samstag sonntag morgen lunedi martedi mercoledi giovedi venerdi domenica domani segunda terca quarta quinta sexta amanha सोमवार मंगलवार बुधवार गुरुवार शुक्रवार शनिवार रविवार कल 明日 明天".split(separator: " ").map { WhatIsItModel.fold(String($0)) })

@@ -45,6 +45,35 @@ import SwiftUI
         let picture = await ToolHandoff.suited("datagrab", .file(SampleAssets.pdf(), ext: "pdf")); XCTAssertNotNil(picture.first.flatMap(ToolHandoff.image))
     }
 
+    /// The page opens for every file there is a type for, for empty and unreadable ones, for words, several at once and a missing file, and the app stays up.
+    func testThePageOpensForEveryKindOfFile() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene), dir = FileManager.default.temporaryDirectory.appendingPathComponent("page-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true); defer { try? FileManager.default.removeItem(at: dir) }
+        func make(_ name: String, _ d: Data) -> URL { let u = dir.appendingPathComponent(name); try? d.write(to: u); return u }
+        let junk = Data((0..<3000).map { UInt8(truncatingIfNeeded: $0 &* 37) }), photo = SampleAssets.photo(), film = await SampleAssets.movie(seconds: 2, withSound: true)
+        var all: [(String, Given?)] = []
+        func add(_ urls: [URL], _ name: String) async { all.append((name, await Task.detached { FileLanding.given(for: urls) }.value)) }
+        // One good file of each common kind, then the same endings empty and unreadable, so nothing here needs the test set.
+        let good = [make("a.jpg", photo.jpegData(compressionQuality: 0.8)!), make("a.png", photo.pngData()!), make("a.pdf", SampleAssets.pdf()), make("a.wav", SampleAssets.tone(seconds: 1)), make("a.txt", Data("Dinner on Friday at 7:30 pm".utf8)), make("a.csv", Data("name,price\npens,4\n".utf8))] + [film].compactMap { $0 }
+        for u in good { await add([u], u.lastPathComponent) }
+        for e in ["jpg", "heic", "png", "gif", "pdf", "mp4", "mov", "avi", "mp3", "m4a", "docx", "xlsx", "pptx", "zip", "epub", "txt", "csv", "vcf", "ics", "eml", "xyz", ""] {
+            await add([make("empty.\(e)", Data())], "empty \(e)"); await add([make("junk.\(e)", junk)], "junk \(e)")
+        }
+        await add([dir.appendingPathComponent("gone.pdf")], "missing"); await add([good[0], good[1]], "two photos"); await add([good[0], good[2]], "a photo and a PDF")
+        for t in ["Hi Sam, are you coming on Saturday?", "https://example.com", "+1 212 555 0123", "1Z999AA10123456784", " "] { all.append(("words \(t.prefix(8))", Given.from(text: t))) }
+        if let set = WhatIsItScoreTests.folder?.appendingPathComponent("files") { for u in (try? FileManager.default.contentsOfDirectory(at: set, includingPropertiesForKeys: nil)) ?? [] where u.lastPathComponent != "files.json" { await add([u], u.lastPathComponent) } }
+        var opened = 0
+        for (name, g) in all {
+            guard let g else { continue }
+            print("OPEN|\(name)")          // the last one printed is the one that closed the app
+            let w = UIWindow(windowScene: scene); w.frame = CGRect(x: 0, y: 0, width: 393, height: 852)
+            w.rootViewController = UIHostingController(rootView: GuideView(given: g, mine: []).environmentObject(StoreManager.shared).environmentObject(ThemeManager.shared)); w.isHidden = false
+            w.layoutIfNeeded(); try await Task.sleep(for: .milliseconds(700)); opened += 1
+            w.isHidden = true; w.rootViewController = nil
+        }
+        XCTAssertGreaterThan(opened, 50); print("SHOW|opened|\(opened) of \(all.count)")
+    }
+
     func testPagePictures() async throws {
         guard let dir = WhatIsItScoreTests.folder else { throw XCTSkip("no test set here") }
         let out = dir.appendingPathComponent("shots"); try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)

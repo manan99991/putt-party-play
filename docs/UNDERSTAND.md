@@ -28,7 +28,7 @@ lines (BEGIN:VCARD, BEGIN:VCALENDAR, From:/Subject:, <html, a lone address).
 3. Joining: those chances and 13 marks (how much writing, faces, codes, screenshot, wide) and groups of labels give the final chance for 43 kinds.
 4. Only one thing it can be: a passport's two printed lines (id); three or more boxes to type in (form); the careful scam check on a message (scam-like).
 
-**Sure** from 0.8, and never for the loose kinds: writing, book-page, poster, slides, object, plain-photo. Every confident mistake on the open pictures was one of
+**Sure** from 0.65 for papers and 0.8 for kinds that are mostly picture (`pictured`: menu, person, product, place, handwriting, whiteboard, price-tag, food, plant, animal, map, list, address, code), and never for the loose kinds: writing, book-page, poster, slides, object, plain-photo. Every confident mistake on the open pictures was one of
 those. Sure: "This looks like a restaurant bill". Not sure: only the plain type, which is always true, and "Is it one of these?" with the likeliest two. "Not
 right?" shows every kind on one page; what the person says wins.
 
@@ -47,7 +47,7 @@ Card (picture, what it is, facts that were read for certain, name) · receipts r
 else? Tell me" · "All tools for photos". Usable at once: the jobs re-order when the subject arrives and stay as they are after that.
 
 Jobs: sure, the kind's own list. Not sure, the first job of each of the likeliest four, then their second ones. Copy the words (six words or more) and Read the
-code (a QR code) are always among the first four when it isn't sure. Dropped: what this phone can't do, the same name twice. A page of words also gets Turn into Word, fourth.
+code (a QR code) are always among the first four when it isn't sure. Sure, with a second kind at 0.15 or more: its first job comes third. Dropped: what this phone can't do, the same name twice. A page of words also gets Turn into Word, fourth.
 
 `*` is a ready-made flow, the rest are tools.
 

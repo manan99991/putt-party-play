@@ -86,6 +86,8 @@ enum WhatIsItJobs {
             var out = two(photo, a.subject == nil || a.subject == .writing ? photo[.writing] : nil)
             // Not sure what it is, but there is a code or there are words in it: reading those is always among the first four.
             if !a.sure { for (has, id) in [(a.hasWords, "chain-photo-words"), (a.hasCode, "tool-qrwifi")] where has && !out.prefix(4).contains(id) { out.removeAll { $0 == id }; out.insert(id, at: min(3, out.count)) } }
+            // Sure of a receipt, with a restaurant bill close behind: splitting it is offered as well.
+            if a.sure, a.close, a.likely.count > 1, let id = list(photo[a.likely[1]]).first, !out.prefix(4).contains(id) { out.removeAll { $0 == id }; out.insert(id, at: min(2, out.count)) }
             return out
         case .gif: return list("tool-formatfix tool-fitit tool-studio tool-sticker")
         case .pdf: return a.state == .locked ? list("tool-pdfprotect") : two(pdf, a.marks.contains(.scannedPDF) ? scanned : anyPDF)
@@ -142,14 +144,13 @@ enum WhatIsItJobs {
     /// "A photo", "A PDF": the plain type, always true.
     static func plain(_ a: WhatIsIt.Answer) -> String {
         switch a.type {
-        case .photo: return a.marks.contains(.screenshot) ? "A screenshot" : a.subject == .writing || a.maybe.contains(where: written.contains) ? "A photo with writing" : "A photo"
+        case .photo: return a.marks.contains(.screenshot) ? "A screenshot" : a.hasWords ? (a.subject == .bookPage && a.chance >= 0.8 ? "A page of text" : "A photo with writing") : "A photo"
         case .gif: return "A moving picture"; case .video: return a.marks.contains(.screenRecording) ? "A screen recording" : "A video"; case .audio: return "A recording"
         case .pdf: return a.state == .locked ? "A locked PDF" : a.marks.contains(.scannedPDF) ? "A scanned PDF" : "A PDF"
         case .word: return "A document"; case .sheet: return "A spreadsheet"; case .slides: return "Slides"; case .text: return "Some text"; case .web: return "A web page"; case .link: return "A link"; case .contact: return "A contact"
         case .event: return "A calendar event"; case .email: return "An email"; case .book: return "An e-book"; case .zip: return "A ZIP of files"; case .other: return "A file"
         }
     }
-    private static let written: Set<Subject> = Set(Subject.allCases).subtracting([.person, .animal, .plant, .food, .product, .place, .object, .plainPhoto, .speech, .song, .sound])
 }
 
 /// A job's own short name on the page: what happens to this thing, in two or three words.
