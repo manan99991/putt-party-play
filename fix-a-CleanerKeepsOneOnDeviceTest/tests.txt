@@ -71,7 +71,7 @@ INSTRUMENTATION_STATUS: test=quickSortKnowsWhenBothCopiesWouldGo
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 38.553
+Time: 29.355
 
 OK (5 tests)
 
