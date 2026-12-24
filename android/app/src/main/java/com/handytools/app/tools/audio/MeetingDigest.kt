@@ -183,7 +183,9 @@ object MeetingDigest {
 
     fun builtIn(transcript: String): Result {
         val sents = sentences(transcript).map { clean(it) }.filter { !isNoise(it) }
-        return Result(headline(transcript), keyPoints(sents), decisions(sents), commitments(sents), Engine.BUILT_IN)
+        // "I'll send the budget to Priya" is short, and still a promise: only small talk is left out here.
+        val all = sentences(transcript).map { clean(it) }.filter { s -> !smallTalk.matches(s.trim(' ', '.', '!', '?', ',')) }
+        return Result(headline(transcript), keyPoints(sents), decisions(all), commitments(all), Engine.BUILT_IN)
     }
 
     private val notTopics = setOf("meeting", "time", "today", "week", "call", "people", "guys", "point", "part", "kind", "sort", "way", "lot", "yeah", "okay", "need", "want", "make", "take", "look", "come", "going", "doing", "done", "thanks", "great", "next")

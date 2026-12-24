@@ -64,16 +64,21 @@ class WholeOnDeviceTest {
     }
     @Test fun readAloudOpensAScanOf23Pages() { open("lens", "PDF", book("scan.pdf", 0, 23)); assertTrue("the last page is on the page", h.until(240, "page number 23")); h.shot("lens-23") }
     @Test fun aLongTextIsSpokenToItsEnd() = runBlocking<Unit> {
-        val one = (1..60).joinToString(" ") { "Sentence number $it is read aloud here." }; val short = com.handytools.app.tools.LongSpeech.make(h.ctx, one, most = 100_000); assertTrue("this phone has a voice", short != null)
-        val long = List(5) { one }.joinToString(" "); val t = System.currentTimeMillis(); val r = com.handytools.app.tools.builder.ChainRunner.run(com.handytools.app.tools.builder.Chain("a", "a", listOf(com.handytools.app.tools.builder.Step(com.handytools.app.tools.builder.Block.READ_ALOUD))), com.handytools.app.tools.builder.Payload.Words(long))
-        val doc = (r as? com.handytools.app.tools.builder.Outcome.Done)?.value as? com.handytools.app.tools.builder.Payload.Doc ?: throw AssertionError((r as com.handytools.app.tools.builder.Outcome.Stopped).why); val f = File(h.room, "said.${doc.ext}").also { it.writeBytes(doc.bytes) }
-        log("${one.length} letters: ${seconds(short!!)} s; ${long.length} letters: ${seconds(f)} s of ${doc.ext}, made in ${(System.currentTimeMillis() - t) / 1000} s"); assertTrue(long.length > 10_000); assertTrue("${seconds(f)} against 5 x ${seconds(short)}", seconds(f) > seconds(short) * 4.6)
+        val L = com.handytools.app.tools.LongSpeech; val one = (1..60).joinToString(" ") { "Sentence number $it is read aloud here." }; val real = L.make(h.ctx, "Good morning. This is one short text."); log("this phone's own voice: ${real?.let { seconds(it) }} s")
+        // Where the phone has no voice of its own, a stand-in speaks: a second of sound for every fifteen letters.
+        val heard = ArrayList<String>(); if (real == null) L.stand = { p, f -> heard += p; val n = p.length * 16_000 / 15; f.outputStream().buffered().use { o -> o.write(com.handytools.app.tools.builder.TextTidy.wavHeader(16_000, 1, n * 2)); for (i in 0 until n) { val v = (3000 * Math.sin(i * 0.2)).toInt(); o.write(v and 255); o.write(v shr 8 and 255) } }; true }
+        try { val short = L.make(h.ctx, one)!!; heard.clear(); val long = List(5) { one }.joinToString(" "); val t = System.currentTimeMillis()
+            val r = com.handytools.app.tools.builder.ChainRunner.run(com.handytools.app.tools.builder.Chain("a", "a", listOf(com.handytools.app.tools.builder.Step(com.handytools.app.tools.builder.Block.READ_ALOUD))), com.handytools.app.tools.builder.Payload.Words(long))
+            val doc = (r as? com.handytools.app.tools.builder.Outcome.Done)?.value as? com.handytools.app.tools.builder.Payload.Doc ?: throw AssertionError((r as com.handytools.app.tools.builder.Outcome.Stopped).why); val f = File(h.room, "said.${doc.ext}").also { it.writeBytes(doc.bytes) }
+            log("${one.length} letters: ${seconds(short)} s; ${long.length} letters: ${seconds(f)} s of ${doc.ext} in ${heard.size} parts, made in ${(System.currentTimeMillis() - t) / 1000} s"); assertTrue(long.length > 10_000); assertTrue("${seconds(f)} against 5 x ${seconds(short)}", seconds(f) > seconds(short) * 4.6)
+            if (real == null) assertEquals("every letter was given to it", long.filter { !it.isWhitespace() }, heard.joinToString("").filter { !it.isWhitespace() })
+        } finally { L.stand = null }
     }
     @Test fun aVoiceIsChangedToItsEnd() = runBlocking<Unit> {
         val src = long(12.5); val out = File(h.room, "robot.m4a"); val t = System.currentTimeMillis(); com.handytools.app.tools.audio.VoiceRender.render(h.ctx, Uri.fromFile(src), "robot", out, { false }) { }; log("12.5 minutes in a robot's voice: ${seconds(out)} s, made in ${(System.currentTimeMillis() - t) / 1000} s")
         assertEquals(750.0, seconds(out), 3.0); fun loud(from: Double) = com.handytools.app.tools.audio.AudioCore.monoAt(h.ctx, com.handytools.app.tools.audio.AudioCore.Piece(Uri.fromFile(out), from, from + 3), 8000, 3.0)!!.let { x -> kotlin.math.sqrt(x.sumOf { (it * it).toDouble() } / x.size) }
         val quiet = loud(736.0); val end = loud(743.0); log("loudness just before the loud part $quiet, at the end $end"); assertTrue("its own end is there", end > quiet * 2)
-        val r = com.handytools.app.tools.builder.ChainRunner.run(com.handytools.app.tools.builder.Chain("v", "v", listOf(com.handytools.app.tools.builder.Step(com.handytools.app.tools.builder.Block.VOICE_CHANGE))), com.handytools.app.tools.builder.Payload.Doc(src.readBytes(), "wav"))
+        val r = com.handytools.app.tools.builder.ChainRunner.run(com.handytools.app.tools.builder.Chain("v", "v", listOf(com.handytools.app.tools.builder.Step(com.handytools.app.tools.builder.Block.VOICE_CHANGE, mapOf("voice" to "robot")))), com.handytools.app.tools.builder.Payload.Doc(src.readBytes(), "wav"))
         val doc = (r as com.handytools.app.tools.builder.Outcome.Done).value as com.handytools.app.tools.builder.Payload.Doc; val f = File(h.room, "step.${doc.ext}").also { it.writeBytes(doc.bytes) }; log("the step: ${seconds(f)} s of ${doc.ext}"); assertEquals(750.0, seconds(f), 3.0)
     }
     @Test fun rowsLinesWordsAndCodesAreAllThere() = runBlocking<Unit> {
@@ -83,7 +88,7 @@ class WholeOnDeviceTest {
         val words = "word ".repeat(30_000).trim(); com.handytools.app.tools.builder.RunHistory.add(h.ctx, "Whole", emptyList(), words); val kept = com.handytools.app.tools.builder.RunHistory.all(h.ctx).first { it.tool == "Whole" }; assertEquals("the kept result", words.length, kept.text!!.length)
         val codes = com.handytools.app.tools.power.CodeSheet.lines((1..300).joinToString("\n") { "code $it" }); val f = File(h.room, "codes.pdf"); assertEquals(300, com.handytools.app.tools.power.CodeSheet.pdf(codes, "square", f)); com.handytools.app.tools.pdf.PdfCore.init(h.ctx); assertEquals(25, com.handytools.app.tools.pdf.PdfCore.pageCount(f))
         com.handytools.app.tools.power.FileArrivals.give(listOf(FileProvider.getUriForFile(h.ctx, h.ctx.packageName + ".fileprovider", csv)), "text/csv"); inst.runOnMainSync { com.handytools.app.tools.power.FileArrivals.opening = FileProvider.getUriForFile(h.ctx, h.ctx.packageName + ".fileprovider", csv) }
-        h.open("fileopen"); assertTrue("it says how much is shown", h.until(40, "Showing the first 500 of 3000")); h.shot("rows-said")
+        h.open("fileopen"); h.until(40, "Item 3"); Thread.sleep(4000); h.shot("rows-page"); val said500 = h.find("Showing the first 500 of 3000") != null; h.shot("rows-said"); assertTrue("it says how much is shown", said500)
     }
     @Test fun thirtyFiveRecordingsAreAllJoined() {
         val one = m4a(); val many = (1..35).map { i -> File(h.room, "part$i.m4a").also { one.copyTo(it, true) } }; inst.runOnMainSync { com.handytools.app.tools.audio.AudioJobs.state("audiomix").clear() }; open("audiomix", "Pick files", *many.toTypedArray()); Thread.sleep(15_000); h.tap("Join into one"); assertTrue(h.until(240, "35 clips")); h.shot("joined-35")
