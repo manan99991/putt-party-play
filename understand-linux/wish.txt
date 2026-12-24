@@ -54,7 +54,7 @@ SCORE|newwish|w53|do|chain-reel-captions,tool-celebrate|false||||do reel-caption
 SCORE|newwish|w54|do|tool-meetingnotes,chain-video-words|true|videoAudio+speechText|||do meetingnotes,memo-to-notes,speech|write out what he says
 SCORE|newwish|w55|do|tool-video,tool-audioconvert,tool-audiomix|true||||do audioconvert,video-audio|just the sound please
 SCORE|newwish|w56|do|tool-video,tool-audioedit|false||||do video|cut the first 10 seconds
-SCORE|newwish|w57|do|tool-post,tool-celebrate,chain-video-post|true||||do post,video-post|put this on tiktok
+SCORE|newwish|w57|do|tool-post,chain-video-post,tool-celebrate|true||||do post,video-post|put this on tiktok
 SCORE|newwish|w58|do|tool-video|true||||do formatfix|convert the video
 SCORE|newwish|w59|do|tool-meetingnotes,tool-audiomix|false||||do meetingnotes,memo-to-notes|write this down
 SCORE|newwish|w60|unclear|chain-memo-to-notes,tool-meetingnotes,tool-audioclean|false|||what were the action points|do meetingnotes|what were the action points
@@ -89,7 +89,7 @@ SCORE|newwish|w88|build||true||||build -|I want a helper for scanning homework t
 SCORE|newwish|w89|build||true||||build -|remind me to water the plants every sunday
 SCORE|newwish|w90|unclear|tool-studio,tool-scrub,tool-fitit|false|||print it|unclear cannot|print it
 SCORE|newwish|w91|do|tool-textstudio|true||||unclear cannot|order a pizza
-SCORE|newwish|w92|unclear|tool-celebrate,tool-fitit,tool-video|false|||make this a 3d model|unclear cannot|make this a 3d model
+SCORE|newwish|w92|unclear|tool-fitit,tool-video,tool-celebrate|false|||make this a 3d model|unclear cannot|make this a 3d model
 SCORE|newwish|w93|unclear|chain-receipt-run,tool-warranty,chain-return-by|false||||unclear -|hmm
 SCORE|newwish|w94|unclear|tool-pdfsign,tool-pdfconvert,chain-pdf-summary|false||||unclear -|help
 SCORE|newwish|w95|do|tool-scan|true||||do photo-to-pdf,scan|haz un pdf
@@ -131,10 +131,10 @@ SCORE|withfile|f29|do|tool-datagrab,tool-warranty|true|readText+makeTable|||@sca
 SCORE|withfile|f30|do|chain-photo-under-2mb|false||||@parksign|2 hours ok?
 SCORE|withfile|f31|do|tool-shield,tool-scrub,chain-safe-to-share|true||||readCode+scamCheck|readCode|scamCheck|is this one safe
 SCORE|withfile|f32|do|chain-photo-listen|false||||@seeread|can't read the tiny letters
-SCORE|withfile|f33|do|tool-video,tool-audioedit,tool-audioconvert|true||||videoTrim|only the first 15 seconds
-SCORE|withfile|f34|do|tool-video,tool-celebrate,tool-audioconvert|false||||videoMute|no sound
+SCORE|withfile|f33|do|tool-video,tool-audioconvert,tool-audioedit|true||||videoTrim|only the first 15 seconds
+SCORE|withfile|f34|do|tool-video,tool-audioconvert,tool-celebrate|false||||videoMute|no sound
 SCORE|withfile|f35|do|tool-audioconvert|true||||videoAudio|mp3
-SCORE|withfile|f36|do|tool-post,tool-fitit,tool-audiocompress|true||||videoShrink|too large for whatsapp
+SCORE|withfile|f36|do|tool-fitit,tool-post,tool-audiocompress|false||||videoShrink|too large for whatsapp
 SCORE|withfile|f37|do|tool-meetingnotes|true||||speechText|videoCaptions|i want to read what they say
 SCORE|withfile|f38|do|tool-meetingnotes,tool-audioclean|true||||speechText|i'm in a meeting, can't listen
 SCORE|withfile|f39|do|tool-ringtone,tool-meetingnotes|false||||@ringtone|when somebody calls me
@@ -158,7 +158,7 @@ SCORE|withfile|f56|do|tool-translate|false||||translate|en español
 SCORE|withfile|f57|do|chain-receipt-run,tool-warranty,chain-receipt-to-row|false||||@receipts|expenseRow|addToList|mets-le avec mes dépenses
 SCORE|withfile|f58|unclear|chain-memo-to-notes,tool-meetingnotes,tool-audioclean|false|||par écrit|speechText|par écrit
 SCORE|withfile|f59|do|tool-scrub|true||||stripLocation|日付と場所を消して
-SCORE|withfile|f60|unclear|tool-celebrate,tool-fitit,tool-video|false||||videoMute|静かにして
+SCORE|withfile|f60|unclear|tool-fitit,tool-video,tool-celebrate|false||||videoMute|静かにして
 SCORE|withfile|f61|unclear|tool-pdfsign,tool-pdfconvert,chain-pdf-summary|false||||summarize|太长了，讲重点
 SCORE|withfile|f62|do|tool-translate,tool-menu|true|readText+translate|||translate|翻译
 SCORE|withfile|f63|unclear|tool-sorted,tool-scan,chain-receipt-run|false||||@sorted|calendarEvent|pullReceipt|कब तक भरना है
