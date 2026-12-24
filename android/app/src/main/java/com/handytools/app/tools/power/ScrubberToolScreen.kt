@@ -208,6 +208,7 @@ fun ScrubberToolScreen() {
     }
 
     PowerToolPage("scrubber", compactHeader = shots.isNotEmpty() || videoUri != null) {
+        com.handytools.app.tools.AskForWork(if (shots.isEmpty()) null else listOf(shots.map { it.uri }, manual.values.map { it.size }, shownAgain.toList(), hideFaces, hideText, style))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
             HPrimaryButton("Pick photos", Modifier.weight(1.3f)) {
                 imagePicker.launch(arrayOf("image/*"))

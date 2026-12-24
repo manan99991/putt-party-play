@@ -127,6 +127,7 @@ fun VideoEffectsScreen() {
     LaunchedEffect(arrived) { arrived?.let { arrived = null; use(it) } }
 
     PowerToolPage("videofx") {
+        com.handytools.app.tools.AskForWork(if (source == null || recipe.isPlain || saved != null || saving) null else recipe)
         val u = source
         if (u == null) {
             HPrimaryButton(I18n.t("Choose a video or photo"), Modifier.testTag("fx-pick")) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }

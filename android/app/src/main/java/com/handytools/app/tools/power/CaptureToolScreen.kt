@@ -98,7 +98,7 @@ private fun toast(ctx: Context, msg: String) = Toast.makeText(ctx, msg, Toast.LE
 
 /** Starts the intent; on failure shows [fallback] and runs [onFail] (e.g. copy the data instead). */
 private fun open(ctx: Context, intent: Intent, fallback: String = "No app on this phone can do that.", onFail: () -> Unit = {}) {
-    try { ctx.startActivity(intent) } catch (_: Exception) { toast(ctx, fallback); onFail() }
+    try { ctx.startActivity(intent); com.handytools.app.tools.Handed.over() } catch (_: Exception) { toast(ctx, fallback); onFail() }
 }
 
 private fun copy(ctx: Context, text: String, msg: String = "Copied") {
@@ -142,6 +142,8 @@ fun ColumnScope.CapturePanel() {
         tts.value = engine
         onDispose { engine.stop(); engine.shutdown() }
     }
+
+    com.handytools.app.tools.AskForWork(if (result == null) null else bitmap)
 
     fun reset() { result = null; several = emptyList(); noText = false; status = null; quotaNote = null; speaking = false; tts.value?.stop() }
 

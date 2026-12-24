@@ -76,7 +76,7 @@ object LetterStore {
     private fun file(ctx: Context) = File(ctx.filesDir, "letters.json")
     @Synchronized fun load(ctx: Context): List<Letter> = SavedList.read(file(ctx), Letters::from)
     private fun write(ctx: Context, all: List<Letter>) { SavedList.write(file(ctx), JSONArray().also { a -> all.forEach { a.put(Letters.json(it)) } }, Letters::from) }
-    @Synchronized fun save(ctx: Context, l: Letter) { val all = load(ctx); write(ctx, if (all.any { it.id == l.id }) all.map { if (it.id == l.id) l else it } else all + l); arm(ctx, l) }
+    @Synchronized fun save(ctx: Context, l: Letter) { com.handytools.app.tools.Handed.over(); val all = load(ctx); write(ctx, if (all.any { it.id == l.id }) all.map { if (it.id == l.id) l else it } else all + l); arm(ctx, l) }
     /** To Recently deleted, where it can be put back for 30 days. */
     @Synchronized fun delete(ctx: Context, l: Letter) { AppBin.keep(ctx, "letter", l.title, file(ctx), "id", l.id); arm(ctx, l.copy(done = true)); write(ctx, load(ctx).filter { it.id != l.id }) }
     fun sync(ctx: Context) = load(ctx).forEach { arm(ctx, it) }

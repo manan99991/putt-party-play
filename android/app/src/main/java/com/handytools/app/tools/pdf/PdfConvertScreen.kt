@@ -176,7 +176,7 @@ fun PdfConvertScreen() {
             }
             images.isNotEmpty() -> {
                 ResultCard(images.first(), if (png) "image/png" else "image/jpeg", remember(images) { android.graphics.BitmapFactory.decodeFile(images.first().path) },
-                    if (images.size == 1) I18n.t("1 photo") else "${images.size} " + I18n.t("photos, one per page"), all = images) { fresh() }
+                    if (images.size == 1) I18n.t("1 photo") else "${images.size} " + I18n.t("photos, one per page"), all = images, stays = true) { fresh() }
                 if (images.size > 1) {
                     Spacer(Modifier.size(12.dp))
                     PageGrid(images)

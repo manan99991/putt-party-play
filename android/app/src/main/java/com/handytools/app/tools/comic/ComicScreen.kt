@@ -121,6 +121,7 @@ fun ComicScreen() {
     }
 
     PowerToolPage("comicstrip") {
+        com.handytools.app.tools.AskForWork(if (panels.isEmpty()) null else listOf(panels.size, title, words.toList(), format))
         if (panels.isEmpty()) {
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {

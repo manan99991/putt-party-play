@@ -127,8 +127,10 @@ private fun AddCardDialog(found: com.handytools.app.tools.power.CodesEngine.Deco
     var code by remember { mutableStateOf("") }
     var qr by remember { mutableStateOf(false) }
     androidx.compose.runtime.LaunchedEffect(found) { found?.let { code = it.raw; qr = it.isQr } }
-    AlertDialog(
-        onDismissRequest = onDismiss,
+    var asking by remember { mutableStateOf(false) }
+    if (asking) com.handytools.app.tools.LeaveQuestion({ asking = false }, onDismiss)
+    else AlertDialog(
+        onDismissRequest = { if (name.isBlank() && code.isBlank()) onDismiss() else asking = true },
         title = { Text(com.handytools.app.I18n.t("Add card")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {

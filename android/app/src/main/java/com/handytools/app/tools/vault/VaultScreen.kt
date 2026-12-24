@@ -245,6 +245,7 @@ fun VaultScreen() {
     }
 
     PowerToolPage("vault") {
+        com.handytools.app.tools.AskForWork(if (adding != null && (title.isNotBlank() || body.isNotBlank())) listOf(title, body) else editing?.takeIf { draftTitle.isNotBlank() || draftText.isNotBlank() }?.let { listOf(draftTitle, draftText) })
         if (!unlocked) {
             val secure = km?.isDeviceSecure == true
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {

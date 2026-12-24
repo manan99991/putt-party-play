@@ -414,6 +414,7 @@ fun ProCameraToolScreen() {
 
     val tabs = listOf("Photo", "Video", "Guided shots")
     PowerToolPage("procam", tabs = tabs, selected = tab, onTab = { if (recording == null) { tab = it; message = null } }, compactHeader = shot != null || clip != null || report != null) {
+        com.handytools.app.tools.AskForWork(if (recording != null) "recording" else shot ?: clip ?: if (report == null) taken.toList().ifEmpty { null } else null)
         if (!granted) {
             Text(t("Pro Camera needs camera access. Nothing is uploaded — photos save to your gallery only."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
             Spacer(Modifier.height(12.dp))

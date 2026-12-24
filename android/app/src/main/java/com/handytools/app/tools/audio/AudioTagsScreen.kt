@@ -243,6 +243,7 @@ fun AudioTagsScreen() {
     }
 
     PowerToolPage("audiotags", compactHeader = file != null || many.isNotEmpty() || job.result != null) {
+        com.handytools.app.tools.AskForWork(if (file == null || job.result != null || job.running || title.isBlank() && artist.isBlank() && album.isBlank()) null else listOf(title, artist, album))
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val res = job.result
             val cur = file

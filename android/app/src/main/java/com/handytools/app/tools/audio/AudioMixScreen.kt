@@ -138,6 +138,7 @@ fun AudioMixScreen() {
     }
 
     PowerToolPage("audiomix", compactHeader = clips.isNotEmpty() || job.result != null) {
+        com.handytools.app.tools.AskForWork(if (job.result != null || job.running || clips.size < 2) null else clips.toList())
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val res = job.result
             if (res != null) { ResultCard(res, "Back to editing") { job.clear() }; return@Column }

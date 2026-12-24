@@ -193,13 +193,15 @@ fun PdfPicker(line: String, mime: String = "application/pdf", unlocks: Boolean =
  * ([all]), both mean every one of them; pictures are saved to Photos. "Start again" goes back to choosing a file.
  */
 @Composable
-fun ResultCard(file: File, mime: String, preview: Bitmap?, line: String, all: List<File> = listOf(file), onAgain: () -> Unit) {
+fun ResultCard(file: File, mime: String, preview: Bitmap?, line: String, all: List<File> = listOf(file), /** Its page still has it when it is opened again. */ stays: Boolean = false, onAgain: () -> Unit) {
+    com.handytools.app.tools.AskForWork(if (stays) null else file)
     val ctx = LocalContext.current
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     var said by remember(file) { mutableStateOf<String?>(null) }
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(mime)) { uri ->
         if (uri != null) scope.launch {
             val ok = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openOutputStream(uri)!!.use { o -> file.inputStream().use { it.copyTo(o) } } > 0 }.getOrDefault(false) }
+            if (ok) com.handytools.app.tools.Handed.over()
             said = if (ok) "Saved." else "Couldn't save it there. Try Share instead."
         }
     }

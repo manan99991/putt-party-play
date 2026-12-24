@@ -193,6 +193,8 @@ fun BusinessCardsScreen() {
         } catch (_: Throwable) { fallback() }
     }
     var pendingAll by remember { mutableStateOf(false) }
+    // The ones that are in Contacts now, so leaving loses nothing of them.
+    var inContacts by remember { mutableStateOf<Set<String>>(emptySet()) }
     val askWrite = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { r ->
         if (r.values.all { it }) pendingAll = true else error = t("Tenzy needs Contacts access to save them all at once — allow it in Settings, or save each card on its own.")
     }
@@ -208,12 +210,14 @@ fun BusinessCardsScreen() {
                     if (CardContacts.insert(ctx, e.card, CardReader.metNote(where), e.front)) { added++; FollowUp.set(ctx, e.card, where, days) }
                 }
             }
+            inContacts = inContacts + list.map { it.id }
             note = t("Saved") + " $added " + t("to Contacts") + (if (skipped > 0) " · $skipped " + t("already there") else "")
         }
     }
     androidx.compose.runtime.LaunchedEffect(pendingAll) { if (pendingAll) { pendingAll = false; saveAll() } }
 
     PowerToolPage("cards", compactHeader = entries.isNotEmpty()) {
+        com.handytools.app.tools.AskForWork(entries.filter { it.id !in inContacts }.map { it.card }.ifEmpty { null })
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // Cards that were read come first; the ways to add more go under them.
             val more: @Composable () -> Unit = {
@@ -247,7 +251,7 @@ fun BusinessCardsScreen() {
                 }
                 if (entries.size > 1) Text(t("Tap ✕ on any card you don't want — it won't be saved."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 entries.toList().forEach { e ->
-                    androidx.compose.runtime.key(e.id) { CardEditor(e, place, followUp, onRemove = { entries.remove(e) }, onSaved = { msg -> note = msg }) }
+                    androidx.compose.runtime.key(e.id) { CardEditor(e, place, followUp, onRemove = { entries.remove(e) }, onSaved = { msg -> note = msg }, onAdded = { inContacts = inContacts + e.id }) }
                 }
             }
             if (entries.isNotEmpty() && !reading) more()
@@ -276,12 +280,12 @@ private fun NotACard(text: String, onDismiss: () -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CardEditor(e: CardEntry, place: String, followUp: Int, onRemove: () -> Unit, onSaved: (String) -> Unit) {
+private fun CardEditor(e: CardEntry, place: String, followUp: Int, onRemove: () -> Unit, onSaved: (String) -> Unit, onAdded: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var showQr by remember { mutableStateOf(false) }
     val c = e.card
-    val add = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { }
+    val add = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { if (it.resultCode == android.app.Activity.RESULT_OK) onAdded() }
     HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.Top) {
@@ -308,7 +312,7 @@ private fun CardEditor(e: CardEntry, place: String, followUp: Int, onRemove: () 
                 scope.launch {
                     val dup = withContext(Dispatchers.IO) { CardContacts.existing(ctx, e.card) }
                     FollowUp.set(ctx, e.card, place, followUp)
-                    if (dup != null) { onSaved(dup + " " + t("is already in your Contacts — nothing duplicated.")); return@launch }
+                    if (dup != null) { onAdded(); onSaved(dup + " " + t("is already in your Contacts — nothing duplicated.")); return@launch }
                     // The phone's own contact screen: check once more, then Save keeps it.
                     runCatching { add.launch(CardContacts.insertIntent(e.card, CardReader.metNote(place), e.front)) }
                         .onFailure { onSaved(t("Couldn't open Contacts. Use Share contact instead.")) }

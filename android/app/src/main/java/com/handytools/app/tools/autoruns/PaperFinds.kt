@@ -258,6 +258,7 @@ object PaperFinds {
 
     /** Adds [receipts] to the expense sheet, each once. */
     fun addToSheet(ctx: Context, receipts: List<Receipt>): Added {
+        com.handytools.app.tools.Handed.over()
         val f = expenseSheet(ctx)
         var sheet = if (f.exists()) f.readText() else ""
         receipts.forEach { r -> sheet = TextTidy.mergedList(sheet, TextTidy.expenseRow(r.dateMs, r.merchant, r.total, r.tax)) }
