@@ -23,7 +23,7 @@ class StickerManyOnDeviceTest {
             inst.runOnMainSync { StickerSession.reset() }; h.offer = listOf(asset(if (go % 2 == 0) "person.jpg" else "cat.jpg")); h.open("sticker"); h.tap("Choose photos||Choose a photo||Choose photo")
             val from = System.currentTimeMillis(); while (StickerSession.subjects.isEmpty() && StickerSession.error == null && System.currentTimeMillis() - from < 240_000) Thread.sleep(100)
             assertTrue("cut out, time $go: ${StickerSession.error}", StickerSession.subjects.isNotEmpty()); val cut = System.currentTimeMillis()
-            if (!h.until(20, "Share sticker||Add to WhatsApp")) { Shots.save("sticker-stood-still"); throw AssertionError("time $go: cut out, and after 20 seconds the page doesn't show it") }
+            if (!h.until(20, "Classic")) { Shots.save("sticker-stood-still"); throw AssertionError("time $go: cut out, and after 20 seconds the page doesn't show it") }
             android.util.Log.i("NEWWORK", "NEWWORK|sticker with a finger|$go of 10: cut in ${cut - from} ms, shown ${System.currentTimeMillis() - cut} ms later")
         }
     }

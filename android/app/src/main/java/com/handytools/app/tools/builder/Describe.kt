@@ -10,7 +10,7 @@ import com.handytools.app.I18n
 object Describe {
     sealed class Said {
         /** One short question; each answer is what its button says and the request it makes. */
-        class Ask(val question: String, val first: Pair<String, String>, val second: Pair<String, String>) : Said()
+        class Ask(val question: String, val first: Pair<String, String>, val second: Pair<String, String>? = null, /** What the first answer goes on without: the plan says so. */ val without: String? = null) : Said()
         /** Steps to look over. [near]: other tools it may have been. */
         class Plan(val chain: Chain, val sure: Boolean, val not: List<String>, val elsewhere: String?, val unlocks: Boolean, val near: List<String>, /** Steps it could have as well, for what was left out. */ val more: List<PlanFill.More> = emptyList()) : Said()
         /** A tool of Tenzy's own does it. */
@@ -23,7 +23,9 @@ object Describe {
     private const val ORIGINALS = "keep the original"
 
     /** [answered]: this is what somebody picked on a question, so nothing more is asked: the plan comes next, with what has no place in it said there. */
-    fun read(ask: String, answered: Boolean = false): Said {
+    fun read(ask: String, answered: Boolean = false, without: String? = null): Said {
+        if (without != null) return when (val r = read(ask, answered = true)) {
+            is Said.Plan -> Said.Plan(r.chain, r.sure, (r.not + "“$without”").distinct(), r.elsewhere, r.unlocks, r.near, r.more); is Said.Own -> Said.Own(r.route, (r.not + "“$without”").distinct(), r.near, r.steps); else -> r }
         if (!answered) question(ask)?.let { return it }
         val a = ChainPlanner.answer(ask).let { r -> if (r.cannot.none { ORIGINALS in it }) r else ChainPlanner.Answer(r.chain, r.sure, r.cannot.filter { ORIGINALS !in it }, r.tool, r.elsewhere, r.unlocks) }; val plain = PlannerWords.tidy(PlanReader.english(ask)); val near = NearTools.nearest(ask, 4)
         // "The closest there is" was a plan nobody asked for ("what is the capital of france" read a photo): the nearest tools are named, or nothing.

@@ -20,7 +20,7 @@ class PlanPagesOnDeviceTest {
     @After fun down() { sh("settings put system font_scale 1.0"); I18n.choose(h.ctx, ""); h.close() }
     private fun ask(s: String) { h.open("builder"); inst.runOnMainSync { BuilderHandoff.ask = s }; Thread.sleep(1800) }
     /** The words on each button: this page's tags aren't seen from outside. */
-    private fun w(tag: String) = I18n.t(mapOf("plan-no" to "No, something else", "plan-else-change" to "Change the steps", "plan-else-say" to "Say it another way", "which-first" to "Leave that part out")[tag]!!)
+    private fun w(tag: String) = I18n.t(mapOf("plan-no" to "No, something else", "plan-else-change" to "Change the steps", "plan-else-say" to "Say it another way", "which-first" to "Go on without it")[tag]!!)
     private fun press(tag: String) { h.tap(w(tag)); Thread.sleep(1200) }
 
     @Test fun thePlanPages() {
@@ -32,9 +32,9 @@ class PlanPagesOnDeviceTest {
                 press("plan-no"); assertTrue("No leads somewhere, $n", h.find(w("plan-else-change")) != null); h.shot("plan-no-$n")
                 assertTrue(h.find(w("plan-else-say")) != null); h.shot("plan-no-more-$n")
                 ask(dont[l]!!); assertTrue("one question, $n: ", h.until(10, dontWords(l))); h.shot("plan-dont-$n")
-                press("which-first"); assertTrue("then the plan, $n", h.until(10, I18n.t("This will:"))); assertTrue("not asked again, $n", !h.says(I18n.t("Is this what you meant?")) && !h.says(w("which-first"))); h.shot("plan-answered-$n") } }
+                press("which-first"); assertTrue("then the plan, $n", h.until(10, I18n.t("This will:"))); assertTrue("not asked again, $n", !h.says(I18n.t("Is this what you meant?")) && !h.says(w("which-first"))); assertTrue("it names what it leaves, $n", h.find(I18n.t("Not included: %@.").substringBefore("%").trim()) != null); h.shot("plan-answered-$n") } }
     }
-    private fun dontWords(l: String) = I18n.t("What about “%@”?").substringBefore("“").substringBefore("«").trim().ifEmpty { I18n.t("Leave that part out") }
+    private fun dontWords(l: String) = I18n.t("Go on without it")
     @Test fun noOpensTheStepsAndTheTools() {
         ask("speed my video up 1.5 times"); assertTrue(h.until(10, "Is this what you meant?")); press("plan-no"); press("plan-else-change"); assertTrue("the steps to change", h.until(10, "Save||Add a step||Build a tool")); h.shot("plan-no-steps")
         ask("speed my video up 1.5 times"); press("plan-no"); h.tap("Edit a video"); Thread.sleep(1500); assertTrue("a tool opened", h.until(10, "Choose a video")); h.shot("plan-no-tool")

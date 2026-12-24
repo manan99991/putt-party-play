@@ -63,7 +63,7 @@ class StepsLikeToolsOnDeviceTest {
         assertEquals(own, built); assertTrue(built, built.contains("\$3,310.00") && built.lines().size == 7)
     }
     @Test fun everyNumberOnACardComesAlong() {
-        for (n in listOf("tools-a/card1.jpg", "tools-b/businesscard.jpg")) { val b = asset(n); val own = CardReader.card(runBlocking { cardsIn(com.handytools.app.tools.receipts.ReceiptRows.readable(b)) }.first().second)
+        for (n in listOf("tools-a/card1.jpg", "tools-b/businesscard.jpg")) { val b = asset(n); val own = com.handytools.app.tools.power.CaptureClassifier.contact(runBlocking { cardsIn(com.handytools.app.tools.receipts.ReceiptRows.readable(b)) }.first().second)
             val made = String(file(run(listOf(Step(Block.READ_TEXT), Step(Block.BUSINESS_CARD)), Payload.Pic(b)))); log("$n: " + made.replace("\r\n", " / ")); assertEquals(CardReader.vcard(own).trim(), made.trim()) }
         val two = "Maria Lopez\nSales Manager\nBrightwave Solar\n(630) 555-0188\n(312) 555-0142\nmaria@brightwave.example\noffice@brightwave.example"
         val made = String(file(run(listOf(Step(Block.BUSINESS_CARD)), Payload.Words(two)))); for (s in listOf("555-0188", "555-0142", "maria@", "office@")) assertTrue("$s is missing: $made", s in made)

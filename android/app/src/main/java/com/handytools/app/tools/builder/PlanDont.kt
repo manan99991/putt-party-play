@@ -82,11 +82,11 @@ object PlanDont {
         Of("shape", "dimensions|shape|proportions|stretch\\w*|crop\\w*|recort\\w*|recadr\\w*|zuschneiden|ritagli\\w*|cort[aá]\\w*", "切り取|裁剪|क्रॉप", setOf(Block.RESIZE_PHOTO, Block.VIDEO_VERTICAL, Block.PASSPORT_PHOTO)),
         Of("pages", "pages?|páginas?|seiten?|pagine", "ページ|पन्ने|पेज", setOf(Block.PDF_PAGES)))
 
-    /** Asked before anything is built: the same "which way round" page as a password's. */
+    /** Said before anything is built: go on without that wish, which the plan then names, or say it another way. */
     fun question(ask: String, part: String): Describe.Said.Ask {
         val at = ask.indexOf(part); val without = (if (at < 0) ask else ask.removeRange(at, at + part.length)).replace(Regex(""" +"""), " ").trim().trimEnd(',', ';', '.', '、', '，').trim().replace(Regex("""(?i)(?:,|\s)+(?:and|but|then|y|pero|et|mais|und|aber|e|ma|mas|और|लेकिन|पर)$"""), "").trim()
-        val t = part.lowercase(); val m = first.find(t) ?: last.find(t); val with = if (m == null || at < 0) ask else ask.replaceRange(at + m.range.first, at + m.range.last + 1, "").replace(Regex(" +"), " ").trim()
-        return Describe.Said.Ask(I18n.f("What about “%@”?", part.take(60)), I18n.t("Leave that part out") to without.ifEmpty { with }, I18n.t("Do that part too") to with)
+        // "Leave that part out" read as if the prices would go; this says what happens.
+        return Describe.Said.Ask(I18n.f("Tenzy can't keep to “%@”.", part.take(60)), I18n.t("Go on without it") to without.ifEmpty { ask }, without = part)
     }
 
     // ------------------------------------------------------------------ a size nobody could read
