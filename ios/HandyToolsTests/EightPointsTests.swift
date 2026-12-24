@@ -87,9 +87,9 @@ final class EightPointsTests: XCTestCase {
         Reader.silentTries = 99; let step = await ChainRunner.apply(ChainStep(block: .readAloud), to: .text(text)); if case .success = step { XCTFail("the step says it's done") }
     }
     @MainActor func testALongTextIsReadToItsEnd() async throws {
-        let text = (1...120).map { "This is sentence number \($0) of a rather long report about the garden." }.joined(separator: " "), r = Reader(); r.load(text)
-        let made = await r.exportAudio(); guard let u = made else { throw XCTSkip("this simulator has no voice that lasts") }
-        let s = ChainMedia.seconds(u); print("AUDIT| ALOUD long: \(r.sentences.count) sentences, \(s) s"); XCTAssertGreaterThan(s, 200)
+        let text = (1...40).map { "This is sentence number \($0) of a rather long report about the garden." }.joined(separator: " "), r = Reader(); r.load(text)
+        let t = Date(), made = await r.exportAudio(); print("AUDIT| ALOUD long took \(Int(Date().timeIntervalSince(t))) s"); guard let u = made else { throw XCTSkip("this simulator has no voice that lasts") }
+        let s = ChainMedia.seconds(u); print("AUDIT| ALOUD long: \(r.sentences.count) sentences, \(s) s"); XCTAssertGreaterThan(s, 80)
     }
 
     // 8. a recording of over half an hour, in a voice

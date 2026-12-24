@@ -52,11 +52,14 @@ enum Respeed {
         let plain = kinds.count == 1 && pieces.count == 1 && whole0 && abs(pieces[0].timeMapping.target.start.seconds) < 0.001
             && abs(pieces[0].timeMapping.source.duration.seconds - pieces[0].timeMapping.target.duration.seconds) < 0.001
         let codecs: Set<FourCharCode> = [kCMVideoCodecType_H264, kCMVideoCodecType_HEVC, kCMVideoCodecType_DolbyVisionHEVC]
+        // Pictures that are only copied carry a damaged one along: smeared, in a file that looks finished. So every picture is opened too, once. (24 Dec)
+        let all = plain ? count(asset, v) : nil
         if plain, fps * r <= shown, let k = kinds.first, codecs.contains(CMFormatDescriptionGetMediaSubType(k)) {
-            if let out = await write(asset, v, whole: whole, rate: r, fps: fps, copy: k, progress: progress) { return out }
+            guard await opens(asset, v, all, progress: { p in progress?(p * 0.8) }) else { if !Task.isCancelled { StuckFile.say(url) }; return nil }
+            if let out = await write(asset, v, whole: whole, rate: r, fps: fps, copy: k, progress: { p in progress?(0.8 + p * 0.2) }) { return out }
             if Task.isCancelled { return nil }
         }
-        if let out = await write(asset, v, whole: whole, rate: r, fps: fps, copy: nil, progress: progress) { StuckFile.clear(); return out }
+        if let out = await write(asset, v, whole: whole, rate: r, fps: fps, copy: nil, all: all, progress: progress) { StuckFile.clear(); return out }
         if !Task.isCancelled { StuckFile.say(url) }
         return nil
     }
@@ -66,7 +69,31 @@ enum Respeed {
         let asset = AVURLAsset(url: url)
         guard let v = try? await asset.loadTracks(withMediaType: .video).first, let whole = try? await asset.load(.duration), whole.seconds > 0 else { return nil }
         let bits = Double(bytes) * 8 / whole.seconds - 260_000; guard bits > 200_000 else { return nil }
-        return await write(asset, v, whole: whole, rate: 1, fps: Double((try? await v.load(.nominalFrameRate)) ?? 30), copy: nil, bits: bits, progress: progress)
+        let pieces = ((try? await v.load(.segments)) ?? []).filter { !$0.isEmpty }, all = pieces.count == 1 && pieces[0].timeMapping.source.start.seconds < 0.001 ? count(asset, v) : nil
+        return await write(asset, v, whole: whole, rate: 1, fps: Double((try? await v.load(.nominalFrameRate)) ?? 30), copy: nil, bits: bits, all: all, progress: progress)
+    }
+
+    /// Can every picture in the video be opened? No when one is damaged or missing.
+    static func whole(_ url: URL) async -> Bool {
+        let a = AVURLAsset(url: url); guard let v = try? await a.loadTracks(withMediaType: .video).first else { return false }
+        return await opens(a, v, nil, progress: nil)
+    }
+    private static func opens(_ asset: AVURLAsset, _ v: AVAssetTrack, _ all: Int?, progress: ((Double) -> Void)?) async -> Bool {
+        let length = max(0.1, ((try? await asset.load(.duration)) ?? .zero).seconds)
+        nonisolated(unsafe) let v = v, tell = progress
+        return await Deadline.moving(for: .export) { beat -> Bool in
+            guard let r = try? AVAssetReader(asset: asset) else { return false }
+            let o = AVAssetReaderTrackOutput(track: v, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange]); o.alwaysCopiesSampleData = false
+            guard r.canAdd(o) else { return false }
+            r.add(o); guard r.startReading() else { return false }
+            var n = 0
+            while let s = o.copyNextSampleBuffer() {
+                if Task.isCancelled { r.cancelReading(); return false }
+                if CMSampleBufferGetImageBuffer(s) != nil { n += 1; beat.mark(); if n % 15 == 0 { tell?(min(1, CMSampleBufferGetPresentationTimeStamp(s).seconds / length)) } }
+            }
+            print("DIAG| pictures opened: \(n) of \(all.map(String.init) ?? "?"), \(r.status == .completed ? "to the end" : "stopped: \(r.error.map { ($0 as NSError).code } ?? 0)")")
+            return r.status == .completed && n > 0 && (all.map { n >= $0 - 1 } ?? true)
+        } ?? false
     }
 
     /// Pictures in the file, hidden ones too, without decoding any.
@@ -97,6 +124,7 @@ enum Respeed {
 
     // MARK: the work
 
+    private final class Opened: @unchecked Sendable { var n = 0 }
     private struct Lane: @unchecked Sendable { let input: AVAssetWriterInput; let next: () -> CMSampleBuffer? }
     private struct Sound: @unchecked Sendable { let reader: AVAssetReader; let output: AVAssetReaderAudioMixOutput; let settings: [String: Any]; var steps: [URL] = []
         func clear() { for u in steps { try? FileManager.default.removeItem(at: u) } } }
@@ -156,13 +184,13 @@ enum Respeed {
         return cut ?? s
     }
 
-    private static func write(_ asset: AVURLAsset, _ v: AVAssetTrack, whole: CMTime, rate r: Double, fps: Double, copy: CMFormatDescription?, bits fixed: Double? = nil, progress: ((Double) -> Void)?) async -> URL? {
+    private static func write(_ asset: AVURLAsset, _ v: AVAssetTrack, whole: CMTime, rate r: Double, fps: Double, copy: CMFormatDescription?, bits fixed: Double? = nil, all: Int? = nil, progress: ((Double) -> Void)?) async -> URL? {
         let out = VideoEngine.tempURL("mp4")
         guard let size = try? await v.load(.naturalSize), size.width > 1, size.height > 1, let reader = try? AVAssetReader(asset: asset), let writer = try? AVAssetWriter(outputURL: out, fileType: .mp4) else { return nil }
         let kind = (try? await v.load(.formatDescriptions))?.first, turn = (try? await v.load(.preferredTransform)) ?? .identity
         let length = CMTimeMultiplyByFloat64(whole, multiplier: 1 / r)
         @Sendable func again(_ t: CMTime) -> CMTime { t.isNumeric ? CMTimeConvertScale(CMTimeMultiplyByFloat64(t, multiplier: 1 / r), timescale: 90_000, method: .default) : t }
-        let picture: Lane
+        let picture: Lane, opened = Opened()
         if let copy {
             let o = AVAssetReaderTrackOutput(track: v, outputSettings: nil); o.alwaysCopiesSampleData = false
             guard reader.canAdd(o) else { return nil }
@@ -207,6 +235,7 @@ enum Respeed {
                     // One picture is held back until the next one's place is known: the very last picture of the original is the last one here too.
                     guard let s = o.copyNextSampleBuffer() else { over = true; return (last ?? held).flatMap(out) }
                     guard CMSampleBufferGetImageBuffer(s) != nil else { continue }
+                    opened.n += 1
                     let t = CMSampleBufferGetPresentationTimeStamp(s)
                     if !thin { return timed(s, again(t)) }
                     let k = Int((t.seconds / r * steady + 0.001).rounded(.down))
@@ -226,7 +255,10 @@ enum Respeed {
             let i = AVAssetWriterInput(mediaType: .audio, outputSettings: s.settings); i.expectsMediaDataInRealTime = false
             if writer.canAdd(i) { writer.add(i); lanes.append(Lane(input: i, next: { within(length) { s.output.copyNextSampleBuffer() } })); readers.append(s.reader) }
         }
-        return await run(writer, readers: readers, end: length, lanes: lanes, length: length.seconds, progress: progress) ? out : nil
+        guard await run(writer, readers: readers, end: length, lanes: lanes, length: length.seconds, progress: progress) else { return nil }
+        // Fewer pictures opened than there are: some were damaged, and left out without a word.
+        if copy == nil, let all, opened.n < all - 1 { print("DIAG| only \(opened.n) of \(all) pictures opened"); try? FileManager.default.removeItem(at: out); return nil }
+        return out
     }
 
     /// Reads and writes every lane to its end. True only when all of it was read and the file is finished.

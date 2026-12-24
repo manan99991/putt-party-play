@@ -133,6 +133,31 @@ final class SpeedTests: XCTestCase {
         }
     }
 
+    /// A video with damaged or missing pieces: nothing is made of it at any speed, it's named, and the original stays as it was. Android made a finished,
+    /// smeared video of one. (24 Dec)
+    @MainActor func testADamagedVideoIsRefusedAtEverySpeed() async throws {
+        let src = try await clip(fps: 30, seconds: 6, size: CGSize(width: 640, height: 360)), front = FileManager.default.temporaryDirectory.appendingPathComponent("front-\(UUID().uuidString).mp4")
+        // The lists in front, as in videos from the web, so the end can be missing and the file still opens.
+        let e = try XCTUnwrap(AVAssetExportSession(asset: AVURLAsset(url: src), presetName: AVAssetExportPresetPassthrough)); e.outputURL = front; e.outputFileType = .mp4; e.shouldOptimizeForNetworkUse = true; await e.export()
+        let good = try Data(contentsOf: front), m = try XCTUnwrap(good.range(of: Data("mdat".utf8))).upperBound, size = good.count - m
+        func hurt(_ from: Double, _ to: Double, _ f: (Int) -> UInt8) -> Data { var d = good; for i in (m + Int(Double(size) * from))..<(m + Int(Double(size) * to)) { d[i] = f(i) }; return d }
+        let kinds: [(String, Data)] = [("a third damaged", hurt(0.33, 0.66) { UInt8(truncatingIfNeeded: $0 &* 197 &+ 91) }), ("a little damaged", hurt(0.5, 0.53) { UInt8(truncatingIfNeeded: $0 &* 197 &+ 91) }), ("a hole in it", hurt(0.4, 0.5) { _ in 0 }), ("the end missing", good.prefix(m + size * 6 / 10))]
+        let whole = await Respeed.whole(front); XCTAssertTrue(whole, "a good file is called damaged")
+        final class Said: @unchecked Sendable { var names: [String] = [] }
+        for (name, d) in kinds {
+            let u = FileManager.default.temporaryDirectory.appendingPathComponent("IMG_2041.mp4"); try? FileManager.default.removeItem(at: u); try d.write(to: u)
+            for r in [10.0, 2, 0.5, 0.1] {
+                let said = Said(), t = NotificationCenter.default.addObserver(forName: StuckFile.changed, object: nil, queue: nil) { n in if let s = n.userInfo?["name"] as? String { said.names.append(s) } }
+                let made = await ChainMedia.respeed(u, rate: r); NotificationCenter.default.removeObserver(t)
+                print("AUDIT| HURT \(name) \(SpeedRows.words(r)): \(made == nil ? "refused" : "MADE"), named \(said.names)")
+                XCTAssertNil(made, "\(name), \(r): a finished video was made"); XCTAssertTrue(said.names.contains("IMG_2041.mp4"), "\(name), \(r): not named")
+                let step = await ChainRunner.apply(ChainStep(block: .videoSpeed, settings: ["speed": ChainPlanner.text(r)]), to: .video(u)); if case .success = step { XCTFail("\(name), \(r): the built tool says it's done") }
+            }
+            let small = await Respeed.smaller(u, bytes: 700_000); XCTAssertNil(small, "\(name): a smaller copy was made")
+            XCTAssertEqual(try Data(contentsOf: u), d, "\(name): the original changed")
+        }
+    }
+
     // MARK: a smaller copy that may take the original's place
 
     /// Shrink Videos and Free up space: same size, same pictures, same length, sound, HDR kept, and really smaller.
