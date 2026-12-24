@@ -328,6 +328,9 @@ targets:
       # Signing tools sign on the form's own lines, in the share sheet too.
       - HandyTools/Engines/SignSpots.swift
       - HandyTools/Engines/PDFOverlay.swift
+      - HandyTools/Engines/PDFRedactor.swift
+      - HandyTools/Engines/PDFSearchable.swift
+      - HandyTools/Engines/RedactFinder.swift
       - HandyTools/Localizer.swift
       - HandyTools/Engines/DataGrab.swift
       - HandyTools/Engines/ExpenseCheck.swift

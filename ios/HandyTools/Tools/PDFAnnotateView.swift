@@ -26,7 +26,8 @@ struct PDFAnnotateView: View {
     @Kept("PDFAnnotateView.color") private var color: Color = .yellow
     @Kept("PDFAnnotateView.size") private var size = 1           // 0 thin, 1 middle, 2 thick
     @Kept("PDFAnnotateView.lines") private var lines: [Int: [DocEngine.OCRLine]] = [:]
-    @State private var from: CGPoint?, to: CGPoint?
+    @State private var from: CGPoint?
+    @State private var to: CGPoint?
     @State private var drawingPts: [CGPoint] = []
     @State private var noteAt: CGPoint?
     @State private var noteText = ""

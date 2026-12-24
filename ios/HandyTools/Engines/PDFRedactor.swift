@@ -227,9 +227,9 @@ enum PDFInside {
 
     static func read(_ data: Data) -> All? {
         guard let src = CGDataProvider(data: data as CFData), let doc = CGPDFDocument(src) else { return nil }
-        var out = All(), seen = Set<OpaquePointer>(), todo: [CGPDFObjectRef] = []
+        var out = All(), seen = Set<Int>(), todo: [CGPDFObjectRef] = []
         func open(_ d: CGPDFDictionaryRef) {
-            guard seen.insert(d).inserted else { return }
+            guard seen.insert(unsafeBitCast(d, to: Int.self)).inserted else { return }
             CGPDFDictionaryApplyBlock(d, { _, o, _ in todo.append(o); return true }, nil)
         }
         if let c = doc.catalog { open(c) }
@@ -244,12 +244,12 @@ enum PDFInside {
                 if CGPDFObjectGetValue(o, .dictionary, &d), let d { open(d) }
             case .array:
                 var a: CGPDFArrayRef?
-                if CGPDFObjectGetValue(o, .array, &a), let a, seen.insert(a).inserted {
+                if CGPDFObjectGetValue(o, .array, &a), let a, seen.insert(unsafeBitCast(a, to: Int.self)).inserted {
                     for i in 0..<CGPDFArrayGetCount(a) { var x: CGPDFObjectRef?; if CGPDFArrayGetObject(a, i, &x), let x { todo.append(x) } }
                 }
             case .stream:
                 var st: CGPDFStreamRef?
-                guard CGPDFObjectGetValue(o, .stream, &st), let st, seen.insert(st).inserted, let d = CGPDFStreamGetDictionary(st) else { continue }
+                guard CGPDFObjectGetValue(o, .stream, &st), let st, seen.insert(unsafeBitCast(st, to: Int.self)).inserted, let d = CGPDFStreamGetDictionary(st) else { continue }
                 open(d)
                 if name(d, "Subtype") == "Image" {
                     var w: CGPDFInteger = 0, h: CGPDFInteger = 0

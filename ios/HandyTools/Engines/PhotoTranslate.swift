@@ -45,7 +45,7 @@ enum PhotoTranslate {
                 func attributes(_ s: CGFloat) -> [NSAttributedString.Key: Any] { [.font: UIFont.systemFont(ofSize: s, weight: .semibold), .foregroundColor: ink, .paragraphStyle: style] }
                 func room(_ s: CGFloat) -> CGSize { (w as NSString).boundingRect(with: CGSize(width: over.width, height: .greatestFiniteMagnitude), options: [.usesLineFragmentOrigin, .usesFontLeading], attributes: attributes(s), context: nil).size }
                 // As big as it was; smaller only until it fits. A long word must fit in the width too.
-                let longest = w.split(whereSeparator: \.isWhitespace).max { $0.count < $1.count }.map(String.init) ?? w
+                let longest = w.split(whereSeparator: { (c: Character) in c.isWhitespace }).max { $0.count < $1.count }.map(String.init) ?? w
                 var s = max(6, row * 0.86)
                 while s > 6 {
                     let need = room(s), one = (longest as NSString).size(withAttributes: attributes(s)).width
