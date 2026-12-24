@@ -1,38 +1,38 @@
 INSTRUMENTATION_STATUS: test=cleanerCountsPhotosNotStorageAndPicksNothingUnasked
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.OutOfMemoryError: Failed to allocate a 110000016 byte allocation with 25165824 free bytes and 84MB until OOM, target footprint 137947976, growth limit 201326592
-Error in cleanerCountsPhotosNotStorageAndPicksNothingUnasked(com.handytools.app.LeftoversPhotosOnDeviceTest):
-java.lang.OutOfMemoryError: Failed to allocate a 110000016 byte allocation with 25165824 free bytes and 84MB until OOM, target footprint 137947976, growth limit 201326592
 INSTRUMENTATION_STATUS: test=cleanerCountsPhotosNotStorageAndPicksNothingUnasked
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=aFingerOnThePhotoScrollsAndPaintsNothing
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=aFingerOnThePhotoScrollsAndPaintsNothing
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=aScrubbedPhotoNeverCarriesItsPlace
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=aScrubbedPhotoNeverCarriesItsPlace
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=buttonWordsAreWhole
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=buttonWordsAreWhole
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=theResultOfOneJobIsNotLeftForTheNext
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=theResultOfOneJobIsNotLeftForTheNext
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=aPersonIsNotAReceipt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=aPersonIsNotAReceipt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=aDamagedPhotoIsSaidEverywhere
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=aDamagedPhotoIsSaidEverywhere
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=aJobsNameRunsItAndTheResultHasARealName
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: what was shared is named
+Error in aJobsNameRunsItAndTheResultHasARealName(com.handytools.app.LeftoversPhotosOnDeviceTest):
+java.lang.AssertionError: what was shared is named
+INSTRUMENTATION_STATUS: test=aJobsNameRunsItAndTheResultHasARealName
 INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: test=aFingerOnThePhotoScrollsAndPaintsNothing
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=aFingerOnThePhotoScrollsAndPaintsNothing
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=aScrubbedPhotoNeverCarriesItsPlace
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=aScrubbedPhotoNeverCarriesItsPlace
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=buttonWordsAreWhole
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=buttonWordsAreWhole
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=theResultOfOneJobIsNotLeftForTheNext
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=theResultOfOneJobIsNotLeftForTheNext
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=aPersonIsNotAReceipt
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=aPersonIsNotAReceipt
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=aDamagedPhotoIsSaidEverywhere
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=aDamagedPhotoIsSaidEverywhere
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=aJobsNameRunsItAndTheResultHasARealName
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: test=aJobsNameRunsItAndTheResultHasARealName
-INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=theSizeBoxIsWhole
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=theSizeBoxIsWhole
@@ -69,6 +69,6 @@ INSTRUMENTATION_STATUS: test=sharingAFileSpeaksPlainAndroid
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=sharingAFileSpeaksPlainAndroid
 INSTRUMENTATION_STATUS_CODE: 0
-java.lang.OutOfMemoryError: Failed to allocate a 110000016 byte allocation with 25165824 free bytes and 84MB until OOM, target footprint 137947976, growth limit 201326592
+java.lang.AssertionError: what was shared is named
 FAILURES!!!
 Tests run: 17,  Failures: 1

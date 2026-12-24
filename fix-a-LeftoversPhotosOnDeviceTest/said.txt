@@ -1,5 +1,4 @@
 NEWWORK| job: Shrink a PDF under 5 MB and email it
-NEWWORK| result is called: Shrink a PDF under 5 MB and email it.pdf
 NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
 NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
 NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
