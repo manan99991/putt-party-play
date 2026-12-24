@@ -26,7 +26,8 @@ lines (BEGIN:VCARD, BEGIN:VCALENDAR, From:/Subject:, <html, a lone address).
 1. The phone's reader gives the words with their places; its other readers give labels, faces, animals and codes.
 2. The word model: whole words, word pairs and four-letter pieces hashed into 16384 slots, plus 46 marks of the layout, give a chance for each of 33 kinds.
 3. Joining: those chances and 13 marks (how much writing, faces, codes, screenshot, wide) and groups of labels give the final chance for 43 kinds.
-4. Only one thing it can be: a passport's two printed lines (id); three or more boxes to type in (form); the careful scam check on a message (scam-like).
+4. Proof: items, tax and tip that come to the printed total (`adds`) leave only receipt, restaurant-bill, invoice and bill in the running.
+5. Only one thing it can be: a passport's two printed lines (id); three or more boxes to type in (form); the careful scam check on a message (scam-like).
 
 **Sure** from 0.65 for papers and 0.8 for kinds that are mostly picture (`pictured`: menu, person, product, place, handwriting, whiteboard, price-tag, food, plant, animal, map, list, address, code), and never for the loose kinds: writing, book-page, poster, slides, object, plain-photo. Every confident mistake on the open pictures was one of
 those. Sure: "This looks like a restaurant bill". Not sure: only the plain type, which is always true, and "Is it one of these?" with the likeliest two. "Not
@@ -43,8 +44,21 @@ The names below are shared with the sentence reader. **Never rename one.**
 
 ## 3. The page
 
-Card (picture, what it is, facts that were read for certain, name) · receipts row when receipts were found · Open · four to six jobs, two by two · "Something
-else? Tell me" · "All tools for photos". Usable at once: the jobs re-order when the subject arrives and stay as they are after that.
+Card · Open · jobs · "Something else? Tell me" · "All tools for photos". Usable at once: the jobs re-order when the subject arrives. Title: "What now?".
+
+**Card.** The picture; what it is; one line a person uses ("Total $48.20 · 3 Dec" when a receipt is said surely, "3 min · 15 MB", "2 pages · 14 KB", "23 words"); a file's own name
+only when a person gave it one. Not sure: "Is it a restaurant bill?" Yes / Other, or "Is it one of these?" with two when the second is a real rival (a third of the first's
+chance or more, and 0.12). Yes makes it sure at once.
+
+**Several photos.** One row above Open that never jumps: "Looking at 5 photos", then "Read 5 receipts" counting up, or "Make a collage" when there are none. The job that row does isn't
+repeated below. The first, middle and last photo tell what they are together. Eight or fewer are held at 2048 pixels, up to twenty at 1400, more at 900; the files stay whole beside them.
+
+**In a message.** A day still to come: "Remind me Sat 26 Dec". Its time only when the words decide it (am, pm, from 13 on, dinner, breakfast); "7:30" alone is asked: morning or evening? No
+time in the text: asked too. A time that isn't there is never put in. A whole address: Directions. A whole number: Call. Money: "Is it a scam?" comes second. None of these for a message with
+scam signs.
+
+**Job buttons.** One letter size. Two side by side when a name fits half the page in two lines with no word broken; a longer one has its own row. Exactly one is lit when it's sure, none when
+it isn't. The letters follow the phone's text size; at the large ones there is one column.
 
 Jobs: sure, the kind's own list. Not sure, the first job of each of the likeliest four, then their second ones. Copy the words (six words or more) and Read the
 code (a QR code) are always among the first four when it isn't sure. Sure, with a second kind at 0.15 or more: its first job comes third. Dropped: what this phone can't do, the same name twice. A page of words also gets Turn into Word, fourth.
@@ -55,7 +69,7 @@ code (a QR code) are always among the first four when it isn't sure. Sure, with 
 | Kind | Jobs, best first |
 |---|---|
 | restaurant-bill | billsplit, *receipt-run, warranty, scan, translate, *photo-words |
-| receipt | *receipt-run, warranty, *return-by, scan, billsplit, datagrab |
+| receipt | *receipt-run, warranty, *return-by, scan, datagrab, translate |
 | bill | sorted, scan, *receipt-run, translate, *photo-listen, shield |
 | invoice | sorted, *receipt-run, scan, datagrab, pdfsign, translate |
 | statement | subfinder, datagrab, vault, scrub, scan, sorted |
