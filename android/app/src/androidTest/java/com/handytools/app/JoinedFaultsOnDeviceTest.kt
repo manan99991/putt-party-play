@@ -343,6 +343,7 @@ class JoinedFaultsOnDeviceTest {
         try {
             send(file("tools-b/cat.jpg"), type = "image/jpeg"); until { says("Tools for a photo") }; until { marks() > 3 }; Shots.save("joined-pro-marks")
             open?.close(); page("alltools"); until { tag("allhelpers-search") }; rule.onNode(hasTestTag("allhelpers-search")).performTextInput("collage"); until { marks() >= 1 }
+            open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "make my photo black and white and shrink it" }; page("builder"); until { tag("plan-page") && marks() == 1 }; Shots.save("joined-plan-pro")
             b.setPreviewPremium(true); until { marks() == 0 }
         } finally { b.setPreviewPremium(was) }
     }

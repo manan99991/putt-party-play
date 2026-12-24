@@ -107,7 +107,7 @@ class NewWorkOnDeviceTest {
         override val activityResultRegistry = object : ActivityResultRegistry() {
             override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
                 val all = files.map(::address)
-                val many = contract.javaClass.simpleName.contains("Multiple")
+                val many = contract.javaClass.simpleName.let { it.contains("Multiple") || it == "UpTo" }
                 dispatchResult(requestCode, if (many) all else all.first())
             }
         }

@@ -16,6 +16,8 @@ class DescribeTest {
         assertEquals(listOf("Join them into one PDF, in this order", "Lock it: the PDF asks for a password"), said("join my pdfs and lock it"))
     }
 
+    @Test fun oneSizeIsOneShrink() = assertEquals(listOf("Cover the faces and leave the writing", "Make a PDF", "Make the PDF smaller than 2 MB"), said("hide the faces in my photo, make it smaller than 2 MB and turn it into a pdf"))
+
     @Test fun wordsNobodySaidAreAskedFor() {
         val c = plan("add a watermark to my photo").chain; assertTrue(c.steps.any { Describe.waits(it) }); assertEquals("Write your words and today's date across it", Describe.say(c.steps[0]))
         assertFalse("said, so not asked", plan("add a watermark saying SOLD to my photo").chain.steps.any { Describe.waits(it) })

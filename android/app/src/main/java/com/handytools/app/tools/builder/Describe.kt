@@ -41,7 +41,9 @@ object Describe {
     /** Words nobody said aren't written on their picture: the plan asks for them. Both sides of a card go on one page as they are. */
     private fun yours(c: Chain, ask: String): Chain {
         val s = PlannerWords.tidy(PlanReader.english(ask))
-        return c.copy(steps = c.steps.map { st -> when {
+        // The size asked for is the PDF's: the photo in it isn't squeezed first and the PDF again.
+        val twice = c.steps.any { it.block == Block.PDF_SHRINK } && c.steps.any { it.block == Block.PHOTO_PDF }
+        return c.copy(steps = c.steps.filterNot { twice && it.block == Block.SHRINK }.map { st -> when {
             st.block != Block.WATERMARK || (st.settings["text"] ?: "").let { it.isNotBlank() && it !in GUESSED || it.lowercase() in s && it.isNotBlank() } -> st
             c.onePage && !Regex("""\b(?:watermark\w*|write|stamp\w*|across|words?|name|verification|copy)\b""").containsMatchIn(s) -> Step(Block.STRIP_LOCATION)
             else -> st.copy(settings = st.settings + ("text" to ""))
