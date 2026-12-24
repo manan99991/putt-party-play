@@ -11,6 +11,8 @@ Tested commit: f051058d8 (both repair branches joined). Runs: [51396676113](http
 <!--RESULTS-->
 ## Wrong, worst first
 
+**The frozen candidate is b4ac00165** (build 51463041133, green). Phones on it: [51464455857](https://github.com/manan99991/putt-party-play/actions/runs/51464455857) (free, F033), [51464452565](https://github.com/manan99991/putt-party-play/actions/runs/51464452565) (sentence sets 8 and 9, branch `tenzy-hands-out-b`), and a third repeating every fault. On e1be425ac, two versions earlier, all wrong results held on a second run (P051-053).
+
 Faults as found on f051058d8. **Fixed** means I saw it fixed myself, on the phones built from 2f634092a (runs [51442218681](https://github.com/manan99991/putt-party-play/actions/runs/51442218681) and [51442224656](https://github.com/manan99991/putt-party-play/actions/runs/51442224656), steps P039-041 and F025-027), or on the port branch and fix-a's branch together (497295749, runs [51447397904](https://github.com/manan99991/putt-party-play/actions/runs/51447397904) and [51447401359](https://github.com/manan99991/putt-party-play/actions/runs/51447401359), steps P042-046 and F028-030).
 
 | # | What happens | What it should do | Step | Who has it |
@@ -25,7 +27,7 @@ Faults as found on f051058d8. **Fixed** means I saw it fixed myself, on the phon
 | 8 | A German receipt, read perfectly, is called "not a receipt" and left out | Read: SUMME, MwSt | P008, P014 | receipts (fix-a). **Fixed** (F028: read, tax 1.48) |
 | 9 | Split a bill, same receipt: the sum and both tax lines are listed as dishes, so the bill is about double; dollars instead of euros | Four dishes, 16.55 EUR | P029 | receipts (fix-a). **Fixed** (P046: four items, EUR 16.55) |
 | 10 | Describe it: "remove the background and put me on a beach" builds the cut-out only. The beach is dropped without a word | Say what's missing | P023-024 | Describe it (af3446) |
-| 11 | Slow phone: reading is given up after 10 seconds a photo, then "Looking for receipts..." just vanishes. Nothing says four receipts weren't read | "Couldn't read 4 photos. Try again" | P010-011 | PaperFinds, ManyFiles (af3446) |
+| 11 | Slow phone: reading is given up after 10 seconds a photo, then "Looking for receipts..." just vanishes. Nothing says four receipts weren't read | "Couldn't read 4 photos. Try again" | P010-011 | PaperFinds, ManyFiles (af3446). **Fixed** (P051: over 100 s a photo, waits, says how far, reads right) |
 | 12 | A PDF with a password, Open: "can't be opened on this phone's viewer" | Ask for the password | P017 | File Viewer (af3446). **Fixed** |
 | 13 | Free phone: a shared photo or video lists Pro tools without a Pro mark; only tapping tells | A Pro mark in the list | F011 | share page (af3446). **Fixed** |
 | 14 | "Join 3 pdfs, number the pages and lock" is refused whole because of the page numbers | Build the rest, say what's missing | P023 | Describe it (af3446) |
@@ -37,17 +39,19 @@ Faults as found on f051058d8. **Fixed** means I saw it fixed myself, on the phon
 | 20 | Free up space: "0 videos ... your photos are tidy" on a phone with 3 videos. Only pictures were allowed, and it doesn't say so | Ask for videos too | P035-036 | CleanupEngine (fix-a). **Fixed** (F030: it now checks the 3 videos) |
 | 21 | Free up space misses two pairs of the same picture, saved again as a messenger does. The iPhone finds them | The iPhone's rule (sameContent) | P035-036 | CleanupEngine (fix-a). **Fixed** (F029: both pairs, one of each kept) |
 | 22 | A full phone: "Couldn't convert this video. It may be protected or damaged" | Say the phone is full | P031 | video tool (fix-a). **Fixed** (P045: "Your phone is full") |
-| 23 | Home's box: "autorun" finds "No tool does that yet", though Smart autoruns exists | Offer Smart autoruns | F020 | Home (af3446) |
-| 24 | Lock a PDF: "Watermark every page, CONFIDENTIAL" is already on. Someone who only wants a password sends a stamped contract. The iPhone starts the same way (PDFProtectView, useMark = true) | Off until asked for, on both phones | P040-041 | Lock a PDF (sent to af3446) |
-| 25 | Free phone: Home's "Medicines, Never miss a dose, Add" has no Pro mark and leads to the Pro page | A Pro mark | F026 | Home (af3446) |
-| 26 | Translate without internet: "Downloading the Spanish pack" for the 75 seconds I watched, never that there's no internet | "No internet" at once | F027 | Translate (sent to af3446) |
-| 27 | Large and largest text: a shop's name breaks inside the word ("GREENFI / ELD") on the receipts card | Break between words | F025 | ManyFiles (af3446) |
+| 23 | Home's box: "autorun" finds "No tool does that yet", though Smart autoruns exists | Offer Smart autoruns | F020 | Home (af3446). **Fixed** (F033: Smart autoruns first) |
+| 24 | Lock a PDF: "Watermark every page, CONFIDENTIAL" is already on. Someone who only wants a password sends a stamped contract. The iPhone starts the same way (PDFProtectView, useMark = true) | Off until asked for, on both phones | P040-041 | Lock a PDF (sent to af3446). **Fixed** (P048: off until asked for) |
+| 25 | Free phone: Home's "Medicines, Never miss a dose, Add" has no Pro mark and leads to the Pro page | A Pro mark | F026 | Home (af3446). **Fixed** (F033: PRO beside the button) |
+| 26 | Translate without internet: "Downloading the Spanish pack" for the 75 seconds I watched, never that there's no internet | "No internet" at once | F027 | Translate (sent to af3446). **Fixed** (F033: "Couldn't download... Connect once" within 8 s) |
+| 27 | Large and largest text: a shop's name breaks inside the word ("GREENFI / ELD") on the receipts card | Break between words | F025 | ManyFiles (af3446). **Fixed** (F033: whole words, except a very long one at the largest size) |
+| 28 | Free phone, Describe it: the "This will:" page doesn't say a step is Pro. Tapping Build it opens the Pro page | A Pro mark on the step, before the tap | F032-033 | Describe it (af3446) |
 
 ![Receipts: list, Excel, Keep receipts, Split a bill](final-test/receipts.jpg)
 ![Copy a table, its Excel file, Join screenshots](final-test/table.jpg)
 ![30 photos into one PDF, its end, a locked PDF, an empty PDF](final-test/thirty.jpg)
 ![Describe it: password off, a sentence](final-test/describe.jpg)
 ![Free phone: no Pro mark, then the lock](final-test/free.jpg)
+![Now: free Home at three text sizes, receipts at the largest, autorun found, the plan page](final-test/home-free.jpg)
 
 ## Works
 
