@@ -4,8 +4,11 @@ INSTRUMENTATION_STATUS: test=typedWorkAsksFirst
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aVideoThatNeverFinishesIsGivenUp
 INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: it says it couldn't
+Error in aVideoThatNeverFinishesIsGivenUp(com.handytools.app.LeavingAndDamagedOnDeviceTest):
+java.lang.AssertionError: it says it couldn't
 INSTRUMENTATION_STATUS: test=aVideoThatNeverFinishesIsGivenUp
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=papersReadInAskFirst
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=papersReadInAskFirst
@@ -38,4 +41,6 @@ INSTRUMENTATION_STATUS: test=oneDamagedAmongSeveralIsLeftOut
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=oneDamagedAmongSeveralIsLeftOut
 INSTRUMENTATION_STATUS_CODE: 0
-OK (10 tests)
+java.lang.AssertionError: it says it couldn't
+FAILURES!!!
+Tests run: 10,  Failures: 1

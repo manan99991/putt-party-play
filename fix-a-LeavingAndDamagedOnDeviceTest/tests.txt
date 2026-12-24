@@ -24,9 +24,20 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: it says it couldn't
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.aVideoThatNeverFinishesIsGivenUp(LeavingAndDamagedOnDeviceTest.kt:140)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aVideoThatNeverFinishesIsGivenUp(com.handytools.app.LeavingAndDamagedOnDeviceTest):
+java.lang.AssertionError: it says it couldn't
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.aVideoThatNeverFinishesIsGivenUp(LeavingAndDamagedOnDeviceTest.kt:140)
+
 INSTRUMENTATION_STATUS: test=aVideoThatNeverFinishesIsGivenUp
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -141,9 +152,16 @@ INSTRUMENTATION_STATUS: test=oneDamagedAmongSeveralIsLeftOut
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,904.763
+Time: 2,476.077
+There was 1 failure:
+1) aVideoThatNeverFinishesIsGivenUp(com.handytools.app.LeavingAndDamagedOnDeviceTest)
+java.lang.AssertionError: it says it couldn't
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeavingAndDamagedOnDeviceTest.aVideoThatNeverFinishesIsGivenUp(LeavingAndDamagedOnDeviceTest.kt:140)
 
-OK (10 tests)
+FAILURES!!!
+Tests run: 10,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
