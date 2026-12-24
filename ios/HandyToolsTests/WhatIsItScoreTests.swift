@@ -20,8 +20,9 @@ final class WhatIsItScoreTests: XCTestCase {
         }
     }
     /// The same read-out as the new engine sees it.
-    static func looks(_ name: String) -> [(id: String, look: WhatIsIt.Look)] {
-        guard let u = folder?.appendingPathComponent(name), let t = try? String(contentsOf: u, encoding: .utf8) else { return [] }
+    static func looks(_ name: String) -> [(id: String, look: WhatIsIt.Look)] { folder.map { looks(at: $0.appendingPathComponent(name)) } ?? [] }
+    static func looks(at u: URL) -> [(id: String, look: WhatIsIt.Look)] {
+        guard let t = try? String(contentsOf: u, encoding: .utf8) else { return [] }
         func num(_ v: Any?) -> Double { (v as? NSNumber)?.doubleValue ?? 0 }
         return t.split(separator: "\n").compactMap { l in
             guard let j = try? JSONSerialization.jsonObject(with: Data(l.utf8)) as? [String: Any], let id = j["id"] as? String else { return nil }
