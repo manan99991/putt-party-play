@@ -1,0 +1,41 @@
+{Back} | Make a calendar event | Make a calendar event | Paste | Speak | Contact | PDF | Location | Your text | {Run} | Run | {Done} | Done
+text/plain shared: 0
+## 0 return the drill, 14 days from Nov 28 => ys from Nov 28 | Your text | {Run} | Run | 230 B · ICS | {Save or share} | Save or share | Make a calendar event.ics | ICS text · 230 B | {↗  Open with} | {⇪  Share} | BEGIN:VCALENDAR / VERSION:2.0 / PRODID:-//Tenzy//EN / BEGIN:VEVENT / UID:1797066000000@tenzy / DTSTAMP:20261224T205204Z / DTSTART:20261212T090000Z / DTEND:20261213T090000Z / SUMMARY:return the drill\, 14 days from Nov 28 / END:VEVENT / END:VCALENDAR / 
+pulled d0.ics 230
+text/plain shared: 0
+## 1 Team lunch three days after 10 January at noon => t noon | Your text | {Run} | Run | 238 B · ICS | {Save or share} | Save or share | Make a calendar event.ics | ICS text · 238 B | {↗  Open with} | {⇪  Share} | BEGIN:VCALENDAR / VERSION:2.0 / PRODID:-//Tenzy//EN / BEGIN:VEVENT / UID:1799830800000@tenzy / DTSTAMP:20261224T205240Z / DTSTART:20270113T090000Z / DTEND:20270114T090000Z / SUMMARY:Team lunch three days after 10 January at noon / END:VEVENT / END:VCALENDAR / 
+pulled d1.ics 238
+text/plain shared: 0
+## 2 Pay the plumber two weeks before 1 March 2027 => ch 2027 | Your text | {Run} | Run | 237 B · ICS | {Save or share} | Save or share | Make a calendar event.ics | ICS text · 237 B | {↗  Open with} | {⇪  Share} | BEGIN:VCALENDAR / VERSION:2.0 / PRODID:-//Tenzy//EN / BEGIN:VEVENT / UID:1802682000000@tenzy / DTSTAMP:20261224T205315Z / DTSTART:20270215T090000Z / DTEND:20270216T090000Z / SUMMARY:Pay the plumber two weeks before 1 March 2027 / END:VEVENT / END:VCALENDAR / 
+pulled d2.ics 237
+text/plain shared: 0
+## 3 Dentist a week from Friday 9:30 => week from Friday 9:30 | Your text | {Run} | Run | 223 B · ICS | {Save or share} | Save or share | Make a calendar event.ics | ICS text · 223 B | {↗  Open with} | {⇪  Share} | BEGIN:VCALENDAR / VERSION:2.0 / PRODID:-//Tenzy//EN / BEGIN:VEVENT / UID:1798794000000@tenzy / DTSTAMP:20261224T205350Z / DTSTART:20270101T090000Z / DTEND:20270102T090000Z / SUMMARY:Dentist a week from Friday 9:30 / END:VEVENT / END:VCALENDAR / 
+pulled d3.ics 223
+text/plain shared: 0
+## 4 Parents evening on the day after tomorrow at 6pm => {Back} | Make a calendar event | Make a calendar event | Paste | Speak | Contact | PDF | Location | Parents evening on the day after tomorrow at 6pm | Your text | {Run} | Run | Make a calendar event didn't find anything in that text. | {Done} | Done
+pulled d4.ics 223
+text/plain shared: 0
+## LIST {Back} | Make a calendar event | Make a calendar event | Paste | Speak | Contact | PDF | Location | Things for the weekend / - pick up dry cleaning before 5pm Saturday / - call Dr. Alvarez's office (630) 555-0188 / - return the drill, 14 days from Nov 28 / - mum's birthday dinner Sunday 7pm at Olive & Thyme, 22 Main St / Wifi at cabin: PineTree_Guest / moose-4417 /  | Your text | {Run} | Run | 208 B · ICS | {Save or share} | Save or share | Make a calendar event.ics | ICS text · 208 B | {↗  Open with} | {⇪  Share}
+
+## REM remind me to return the drill 14 days from Nov 28 => Which day do you mean? | Pick another day | CANCEL
+
+## REM remind me to call the bank three days after the 10th => Allow Tenzy to send you notifications? | Allow | Don’t allow
+COULD NOT TAP What do you need
+COULD NOT TAP Set this reminder
+COULD NOT TAP Build it for me
+
+## REM remind me to water the plants in a couple of days at 8 => Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Maps | Messages | Phone | Photos | Settings | Tenzy | TMoble | YouTube | YT Music | YouTube | Settings | Photos | Gmail | {Search} | {Google app} | Search apps, web and more | {Voice search} | {Google Lens} | {Home}
+
+## PLAN add captions to my video but only the first minute => This will: | 1. Keep only the first 60 seconds | Change | Remove | 2. Add captions | Change | Remove | Build it | No, something else
+
+## PLAN keep the first minute and a half of my video => This will: | 1. Keep only the first 90 seconds | Change | Remove | Build it | No, something else
+
+## PLAN keep a couple of minutes of my video => Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | keep a couple of minutes of my video | Build it for me | Paste | Show it once | Give Tenzy one thing before and after. It works out the steps, so the next one takes a tap. | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | No steps do this: “keep a couple of minutes of my video”. These tools come c
+
+## PLAN keep only the first 1:30 of my video => This will: | 1. Keep only the first 90 seconds | Change | Remove | Build it | No, something else
+
+## PLAN join my two videos and mute them => This will: | 1. Take the sound out of the video | Change | Remove | 2. Join the videos one after another | Remove | Build it | No, something else
+CRASH LOG: none
+None
+
+[463 s]
