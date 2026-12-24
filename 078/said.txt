@@ -1,0 +1,33 @@
+
+## 1 PLAN This will: | 1. Change the look: Black and white | 2. Make the photo smaller than 200 KB | {Build it} | Build it | {No, something else} | No, something else
+NAME Black and white photo + Shrink to 200 KB
+image/jpeg shared: 0
+RESULT {Back} | Black and white photo + Shrink to 200 KB | Sketch, comic or pop art  ›  Shrink to size | ✓  Sketch, comic or pop art | ✓  Shrink to size | 149 KB · JPG | {Save or share} | Save or share | Black and white photo + Shrink to 200 KB.jpg | JPEG image · 149 KB · 1200 × 1600px | {↗  Open with} | {⇪  Share} | {Image preview}
+['./cache/Black and white photo + Shrink to 200 KB.jpg', './files/history/8f80c454-a80d-4a99-a70e-157b98b4bd01/Black and white photo + Shrink to 200 KB.jpg']
+pulled r1.jpg 148513
+
+## 2 PLAN This will: | 1. Change the look: Black and white | 2. Make the photo smaller than 200 KB | {Build it} | Build it | {No, something else} | No, something else
+NAME Black and white photo + Shrink to 200 KB
+image/jpeg shared: 0
+RESULT {Back} | Black and white photo + Shrink to 200 KB | Sketch, comic or pop art  ›  Shrink to size | ✓  Sketch, comic or pop art | ✓  Shrink to size | 174 KB · JPG | {Save or share} | Save or share | Black and white photo + Shrink to 200 KB.jpg | JPEG image · 174 KB · 1200 × 1600px | {↗  Open with} | {⇪  Share} | {Image preview}
+['./cache/Black and white photo + Shrink to 200 KB.jpg', './files/history/08138f22-9beb-4e60-96dd-ec69fc796d17/Black and white photo + Shrink to 200 KB.jpg']
+pulled r2.jpg 173104
+NAME Shrink to 300 KB
+NAME Shrink to 200 KB
+
+-- take the password off a pdf and shrink it {Back} | Is this what you meant? | You asked: take the password off a pdf and shrink it | This will: | 1. Make the PDF smaller than 5 MB | {Change: Make the PDF smaller than 5 MB} | Change | {Remove: Make the PDF smaller than 5 MB} | Remove | It asks for your PDF's password when you use it. The new copy opens without one. | {Build it} | Build it | {No, something else} | No, something else
+
+-- remove the background and put me on a beach Tenzy has a tool for this | Put me in a scene | A funny picture of you or anyone | {Open it} | Open it | Not what you meant? Open one of these: | {Add effects to a video} | Add effects to a video | {Shrink or cut out} | Shrink or cut out | {Not now} | Not now
+
+-- join 3 pdfs, number the pages and lock with a password {Back} | Is this what you meant? | You asked: join 3 pdfs, number the pages and lock with a password | This will: | 1. Join them into one PDF, in this order | {Remove: Join them into one PDF, in this order} | Remove | 2. Lock it: the PDF asks for a password | {Change: Lock it: the PDF asks for a password} | Change | {Remove: Lock it: the PDF asks for a password} | Remove | Password | Kept on this phone with the tool. It is left out when you copy the tool to share. | Do something else instead | Not included: adding 
+COULD NOT TAP Build it for me
+
+-- call mum at 6 Tenzy | The Everything App | call mum at 6 | {Clear} | {Speak} | {Camera} | Set this reminder | For when it won't play somewhere | Hide private photos | Lock away private photos and files | Price List | Your prices, as a PDF and on invoices | Change a file's format | Photos, PDFs, sound and video as another kind of file | Make a reel to the beat | Your clips and photos, in time with a song | Copy a table | A photo of a table into a spreadsheet | What is this? | Plants, animals and things, from a photo | Add a funny
+
+-- order me a pizza {Back} | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | order me a pizza | {Build it for me} | Build it for me | Paste | Show it once | Give Tenzy one thing before and after. It works out the steps, so the next one takes a tap. | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | No steps do that yet. This is what Tenzy can do with what you have: | What do you have? | {A photo} | {A video} | {A PDF} | {A recording} | {Some text} | {Say it anoth
+image/png shared: 0
+TABLE ['{Back}', 'What to do with this photo', 'Pick a job. Your file is already in it.', '{File 1}', 'Screenshot_20261201-094100.png', 'PNG image · 73 KB', 'Copy the table', 'Into a spreadsheet, each value under its own heading.', '{Copy it}', 'Copy it', 'Open', 'See it full size', 'My tools', 'Black and white photo + Shrink to 200 KB', 'Sketch, comic or pop art  ›  Shrink to size', 'Shrink to 300 KB', 'Shrink to size', 'Shrink to 200 KB', 'Shrink to size']
+CRASH LOG: none
+None
+
+[363 s]
