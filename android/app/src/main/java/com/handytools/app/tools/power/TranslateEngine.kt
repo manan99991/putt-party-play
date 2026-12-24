@@ -91,18 +91,24 @@ object TranslateEngine {
             withTimeoutOrNull(DOWNLOAD_MS) { client.downloadModelIfNeeded().await(); true } ?: throw TimeoutException("download")
             val out = StringBuilder()
             var done = 0
-            for (part in chunks(text)) {
+            val parts = chunks(text); left = 0
+            for (part in parts) {
                 val t = withTimeoutOrNull(PART_MS) { try { client.translate(part).await() } catch (e: Exception) { null } }
                 if (t != null) done++
                 if (out.isNotEmpty()) out.append('\n')
                 out.append(t ?: part)        // a part that didn't make it stays as written
             }
             if (done == 0) throw TimeoutException("translate")
+            left = parts.size - done
             return out.toString()
         } finally {
             client.close()
         }
     }
+
+    @Volatile private var left = 0
+    /** Said once with a translation that isn't whole: a part that didn't make it stays as it was written. */
+    fun kept(): String? = if (left > 0) com.handytools.app.I18n.t("Part of it couldn't be translated and is left as it was written. Try again for the rest.").also { left = 0 } else null
 
     /** A long text goes in parts of about 800 characters, split at line ends, so a whole menu is never one giant request. */
     fun chunks(text: String): List<String> {

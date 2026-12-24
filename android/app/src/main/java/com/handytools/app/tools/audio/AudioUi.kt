@@ -170,7 +170,7 @@ fun SoundPickCard(line: String, note: String? = null, multiple: Boolean = false,
         busy = true; error = null
         // Not this card's own scope: with several picked, the card is gone by the time the next one is opened.
         kotlinx.coroutines.MainScope().launch {
-            val got = uris.take(50).mapNotNull { takeLocal(ctx, it) }
+            val got = uris.mapNotNull { takeLocal(ctx, it) }
             busy = false
             if (got.isEmpty()) error = t("Couldn't open that file. Try another one.") else onFiles(got)
         }
@@ -427,6 +427,7 @@ fun ResultCard(result: AudioJobs.Result, again: String, saveLabel: String? = nul
                 Text(t(result.headline), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
             }
             if (result.facts.isNotEmpty()) Text(result.facts.joinToString(" · ") { t(it) }, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            result.damaged?.let { DamagedPart(it) }
             // Every file is heard before it leaves (a batch shows each one, the first six).
             if (result.files.size == 1) PlayRow(result.files[0]) else result.files.take(6).forEach { PlayRow(it, it.nameWithoutExtension) }
             extra()
@@ -443,6 +444,10 @@ fun ResultCard(result: AudioJobs.Result, again: String, saveLabel: String? = nul
         }
     }
 }
+
+/** Part of what it was made from was damaged: said with the result, never left to be found out later. */
+@Composable
+fun DamagedPart(words: String) = Text(words, Modifier.testTag("damaged-part"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
 
 /** A file row: its name and what we know (length, size), with Change. */
 @Composable

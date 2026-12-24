@@ -230,19 +230,24 @@ object CaptureClassifier {
 
     // ---- business card ----
 
-    private fun cardResult(text: String, lines: List<String>, emails: List<String>, phones: List<String>): CaptureResult {
-        val email = emails.firstOrNull().orEmpty()
-        val phone = phones.firstOrNull().orEmpty()
+    /** A card's or an e-mail signature's person, with every number and address: what the Capture page shows and what the build steps save. */
+    fun contact(read: String): com.handytools.app.tools.cards.CardReader.Card {
+        val lines = com.handytools.app.tools.Emails.mended(read).lines().map { it.trim() }.filter { it.isNotBlank() }
         // An email signature's sign-offs ("Sent from my phone", "Get Outlook for…", a confidentiality line) are never a name or a company.
         val boiler = Regex("""(?i)^(sent from my|sent from|get outlook for|this (e-?mail|message)|confidential|disclaimer|please consider the environment|--+$|__+$)""")
         // One reader for every page that reads a card (Business Cards, Data Grabber, here).
-        val c = com.handytools.app.tools.cards.CardReader.card(lines.filter { !boiler.containsMatchIn(it) }.joinToString("\n"))
+        val c = com.handytools.app.tools.cards.CardReader.card(lines.filter { !boiler.containsMatchIn(it) }.joinToString("\n")); val email = c.emails.firstOrNull().orEmpty()
         // "Design Lead, Studio Nine" or "Design Lead at Studio Nine": the title, then the company on the same line.
         val split = if (c.company.isNotBlank()) null else Regex("""^(.+?)(?:,\s+|\s+at\s+|\s+[|·–—-]\s+)(.+)$""").find(c.title)?.takeIf { m -> cardWords.any { w -> Regex("""(?i)\b${Regex.escape(w)}\b""").containsMatchIn(m.groupValues[1]) } &&
             cardWords.none { w -> Regex("""(?i)\b${Regex.escape(w)}\b""").containsMatchIn(m.groupValues[2]) } }
         val name = c.name; val title = split?.groupValues?.get(1)?.trim() ?: c.title
         val generic = setOf("gmail", "yahoo", "outlook", "hotmail", "icloud", "aol", "proton", "protonmail", "live", "msn", "me", "mac", "gmx", "mail")
         val company = split?.groupValues?.get(2)?.trim() ?: c.company.ifBlank { email.substringAfter('@', "").substringBefore('.').takeIf { it.isNotEmpty() && it.lowercase() !in generic && !name.lowercase().filter { x -> x.isLetter() }.contains(it.lowercase()) }?.replaceFirstChar { it.uppercase() }.orEmpty() }
+        return c.copy(title = title, company = company)
+    }
+    private fun cardResult(text: String, lines: List<String>, emails: List<String>, phones: List<String>): CaptureResult {
+        val email = emails.firstOrNull().orEmpty(); val phone = phones.firstOrNull().orEmpty()
+        val c = contact(lines.joinToString("\n")); val name = c.name; val title = c.title; val company = c.company
         val fields = ArrayList<Pair<String, String>>()
         fields.add("Name" to name.ifBlank { "—" })
         if (title.isNotBlank()) fields.add("Title" to title)
@@ -254,8 +259,22 @@ object CaptureClassifier {
 
     // ---- flyer ----
 
-    private fun flyerResult(text: String, lines: List<String>, dates: List<MatchResult>): CaptureResult {
-        val event = lines.firstOrNull { l ->
+    private val BULLET = Regex("""^\s*(?:[-*•‣▪◦☐☑✓]|\d{1,2}[.)]|\[[ xX]?])\s+""")
+    /** The day something is due is not the day something happens. */
+    private val DEADLINE = Regex("""(?i)\b(?:due|deadline|by|before|until|expires?|return(?:s|ed)?|pay|renew|cancel)\b""")
+    /** A line to act on or to reach somebody by is no place: "call Dr. Alvarez's office (630) 555-0188". */
+    private val NOT_PLACE = Regex("""(?i)^(?:please )?(?:call|ring|phone|tel|text|e-?mail|fax|buy|get|pay|pick up|return|send|ask|book|bring|contact|rsvp|tickets?)\b|\(?\d{3}\)?[ .-]?\d{3}[ .-]\d{4}|\+\d[\d ()-]{7,}|\S+@\S+|\bwww\.|https?:""")
+    private val PLACE by lazy { Regex("""(?i)\b(?:${venueWords.map { it.trim() }.filter { it.length > 3 || it == "bar" }.joinToString("|") { Regex.escape(it) }})\b|\d+ [\p{L} .']*\b(?:st|ave|rd|dr|ln)\b""") }
+    /** A to-do list isn't one event: the line with the day (one that happens before one that's only due) gives its own title, time and place. */
+    private fun oneOfList(lines: List<String>): String? {
+        val bullets = lines.filter { BULLET.containsMatchIn(it) }; if (bullets.size < 2 || bullets.size * 2 < lines.size) return null
+        val dated = bullets.filter { l -> dateRe.findAll(l).any { parseDate(it.value) != null } }
+        return (dated.firstOrNull { !DEADLINE.containsMatchIn(it) } ?: dated.firstOrNull())?.replace(BULLET, "")?.trim()
+    }
+
+    private fun flyerResult(text0: String, lines0: List<String>, dates0: List<MatchResult>): CaptureResult {
+        val single0 = oneOfList(lines0); val text = single0 ?: text0; val lines = if (single0 != null) listOf(single0) else lines0; val dates = if (single0 != null) dateRe.findAll(single0).toList() else dates0
+        val event = single0?.let { l -> timeRe.replace(timeRangeRe.replace(dateRe.replace(l, " "), " "), " ").replace(Regex("""(?i)\b(?:on|at|by|due|from|before|until)\s*(?=[,;.]|\s*$|\s{2,})"""), " ").replace(Regex("""\s+"""), " ").trim(' ', ',', ';', '-', '–', '.', ':').ifBlank { l } } ?: lines.firstOrNull { l ->
             l.length in 4..60 && l.any { it.isLetter() } && !dateRe.containsMatchIn(l) && !timeRe.containsMatchIn(l) &&
                 !venueWords.any { v -> l.lowercase().contains(v.trim()) && v.trim().length > 3 }
         } ?: lines.firstOrNull().orEmpty()
@@ -278,8 +297,8 @@ object CaptureClassifier {
                 startMs = dayMs; endMs = dayMs + 24 * 3_600_000L
             }
         }
-        val venue = lines.firstOrNull { l -> l != event && venueWords.any { v -> l.lowercase().contains(v) } && !timeRe.containsMatchIn(l) }
-            ?: lines.firstOrNull { l -> l != event && Regex("""^\d{1,5}\s+\w+""").containsMatchIn(l) }.orEmpty()
+        val venue = if (single0 != null) "" else (lines.firstOrNull { l -> l != event && PLACE.containsMatchIn(l) && !timeRe.containsMatchIn(l) && !NOT_PLACE.containsMatchIn(l.replace(BULLET, "")) }
+            ?: lines.firstOrNull { l -> l != event && Regex("""^\d{1,5}\s+[^\d\s]\w+""").containsMatchIn(l) && !NOT_PLACE.containsMatchIn(l) && !dateRe.containsMatchIn(l) }).orEmpty()
         val whenText = when {
             startMs != null && range != null -> dayFmt.format(Date(startMs)) + " · " + range.value.trim()
             startMs != null && single != null -> whenFmt.format(Date(startMs))

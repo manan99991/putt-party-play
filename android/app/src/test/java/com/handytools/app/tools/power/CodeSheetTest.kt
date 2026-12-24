@@ -10,7 +10,7 @@ class CodeSheetTest {
     @Test fun oneCodePerLineWithItsLabel() {
         val l = CodeSheet.lines("Table 1, https://example.com/menu?t=1\nTable 2\thttps://example.com/2\n\nHello, world\nhttps://example.com/3")
         assertEquals(listOf("Table 1" to "https://example.com/menu?t=1", "Table 2" to "https://example.com/2", "Hello, world" to "Hello, world", "https://example.com/3" to "https://example.com/3"), l)
-        assertEquals(CodeSheet.MOST, CodeSheet.lines((1..500).joinToString("\n") { "code $it" }).size)
+        assertEquals("every line", 500, CodeSheet.lines((1..500).joinToString("\n") { "code $it" }).size)
     }
 
     @Test fun twelveToAPage() { assertEquals(1, CodeSheet.pages(12)); assertEquals(2, CodeSheet.pages(13)); assertEquals(0, CodeSheet.pages(0)) }

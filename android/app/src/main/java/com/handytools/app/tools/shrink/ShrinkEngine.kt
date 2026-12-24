@@ -10,7 +10,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
-import androidx.exifinterface.media.ExifInterface
 import androidx.media3.common.MimeTypes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -77,7 +76,8 @@ object ShrinkEngine {
      * worse is never offered. Null when no try is both smaller and good; [couldnt] is called when that says nothing about its looks:
      * the phone couldn't make the copy at this picture size, or its frames couldn't be read to check it. The same for Shrink Videos, Free up space and the autorun.
      */
-    suspend fun video(ctx: Context, given: Item, couldnt: () -> Unit = {}, progress: (Float) -> Unit): Made? {
+    suspend fun video(ctx: Context, given: Item, couldnt: () -> Unit = {}, /** Told why, when a smaller copy would lose something: it's left alone. */ left: (String) -> Unit = {}, progress: (Float) -> Unit): Made? {
+        withContext(Dispatchers.IO) { Keepsake.videoLoss(ctx, given.uri) ?: if (Keepsake.hiddenPlace(ctx, given.uri)) Keepsake.PLACE else null }?.let { left(it); return null }
         var tried = false
         // A film that has only just reached the phone has no length in Android's list yet; the film itself has.
         val it = if (given.durationMs > 0) given else given.copy(durationMs = withContext(Dispatchers.IO) { com.handytools.app.tools.power.MediaEngine.videoDurationMs(ctx, given.uri) })
@@ -96,24 +96,26 @@ object ShrinkEngine {
             if (!videoWorthIt(it.bytes, after)) { out.delete(); continue }
             val db = withContext(Dispatchers.Default) { worstVideoMatch(ctx, it.uri, out, it.durationMs) } ?: run { out.delete(); couldnt(); return null }
             if (db < com.handytools.app.tools.autoruns.SmartRuns.VIDEO_FLOOR_DB) { out.delete(); return null }     // smaller still would only look worse
+            // As much a film as the original: its colors, its sound, its day and its place.
+            val same = withContext(Dispatchers.IO) { val a = com.handytools.app.tools.power.Pace.look(ctx, it.uri); val b = com.handytools.app.tools.power.Pace.look(ctx, Uri.fromFile(out)); if (a.hdr && !b.hdr) Keepsake.HDR_VIDEO else if (a.sound && !b.sound || !Keepsake.carry(ctx, it.uri, out, it.taken)) Keepsake.DATE else null }
+            if (same != null) { out.delete(); left(same); return null }
             progress(1f)
-            return Made(it, out, after, db)
+            return Made(it, out, out.length(), db)
         }
         if (!tried) couldnt()
         return null
     }
 
-    /** JPEG again at quality 85 with every EXIF detail copied, checked over the whole picture. */
-    suspend fun photo(ctx: Context, it: Item): Made? = withContext(Dispatchers.Default) {
-        val bytes = runCatching { ctx.contentResolver.openInputStream(it.uri)?.use { s -> s.readBytes() } }.getOrNull() ?: return@withContext null
+    /** JPEG again at quality 85 with every detail as it was, checked over the whole picture. [left]: told why, when the photo holds something a copy would lose. */
+    suspend fun photo(ctx: Context, it: Item, left: (String) -> Unit = {}): Made? = withContext(Dispatchers.Default) {
+        fun read(u: Uri) = runCatching { ctx.contentResolver.openInputStream(u)?.use { s -> s.readBytes() } }.getOrNull()
+        // Refused after all, it's read as Android gives it, and a place that may be missing counts.
+        val open = if (Keepsake.allowed(ctx)) read(Keepsake.whole(ctx, it.uri)) else null; val bytes = open ?: read(it.uri) ?: return@withContext null
+        Keepsake.photoLoss(bytes, open != null || it.uri.authority != MediaStore.AUTHORITY)?.let { why -> left(why); return@withContext null }
         val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return@withContext null
         val out = File(outDir(ctx), "tenzy-${System.currentTimeMillis()}.jpg")
-        out.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 85, it) }
-        runCatching {
-            val src = ExifInterface(bytes.inputStream()); val dst = ExifInterface(out.absolutePath)
-            EXIF_TAGS.forEach { tag -> src.getAttribute(tag)?.let { v -> dst.setAttribute(tag, v) } }
-            dst.saveAttributes()
-        }
+        val made = java.io.ByteArrayOutputStream().also { o -> bmp.compress(Bitmap.CompressFormat.JPEG, 85, o) }.toByteArray()
+        out.writeBytes(Keepsake.withDetails(made, bytes))
         val after = out.length()
         if (!photoWorthIt(it.bytes, after)) { out.delete(); return@withContext null }
         val again = BitmapFactory.decodeFile(out.absolutePath) ?: run { out.delete(); return@withContext null }
@@ -122,12 +124,6 @@ object ShrinkEngine {
         if (db < SAME_PICTURE_DB) { out.delete(); return@withContext null }
         Made(it, out, after, db)
     }
-
-    private val EXIF_TAGS = listOf(ExifInterface.TAG_DATETIME, ExifInterface.TAG_DATETIME_ORIGINAL, ExifInterface.TAG_DATETIME_DIGITIZED,
-        ExifInterface.TAG_OFFSET_TIME_ORIGINAL, ExifInterface.TAG_ORIENTATION, ExifInterface.TAG_MAKE, ExifInterface.TAG_MODEL,
-        ExifInterface.TAG_GPS_LATITUDE, ExifInterface.TAG_GPS_LATITUDE_REF, ExifInterface.TAG_GPS_LONGITUDE, ExifInterface.TAG_GPS_LONGITUDE_REF,
-        ExifInterface.TAG_GPS_ALTITUDE, ExifInterface.TAG_GPS_ALTITUDE_REF, ExifInterface.TAG_GPS_TIMESTAMP, ExifInterface.TAG_GPS_DATESTAMP,
-        ExifInterface.TAG_F_NUMBER, ExifInterface.TAG_EXPOSURE_TIME, ExifInterface.TAG_FOCAL_LENGTH, ExifInterface.TAG_PHOTOGRAPHIC_SENSITIVITY)
 
     // MARK: checking
 
@@ -199,21 +195,25 @@ object ShrinkEngine {
 
     /** Adds the new copy next to the original (same album, same date). Null if the phone wouldn't take it. */
     fun saveCopy(ctx: Context, m: Made, videos: Boolean): Uri? {
-        val base = if (videos) MediaStore.Video.Media.EXTERNAL_CONTENT_URI else MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+        // On the same card as the original, and a favorite if it was one.
+        val was = Keepsake.listed(ctx, m.item.uri); val card = was.volume?.takeIf { Build.VERSION.SDK_INT >= 29 }
+        val base = if (card != null) (if (videos) MediaStore.Video.Media.getContentUri(card) else MediaStore.Images.Media.getContentUri(card)) else if (videos) MediaStore.Video.Media.EXTERNAL_CONTENT_URI else MediaStore.Images.Media.EXTERNAL_CONTENT_URI
         val name = m.item.name.substringBeforeLast('.') + (if (videos) ".mp4" else ".jpg")
         val v = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, name)
             put(MediaStore.MediaColumns.MIME_TYPE, if (videos) "video/mp4" else "image/jpeg")
-            if (m.item.taken > 0) put("datetaken", m.item.taken)
+            val day = Keepsake.day(ctx, m.item.uri, m.item.taken); if (day > 0) put("datetaken", day)
             if (Build.VERSION.SDK_INT >= 29) {
                 put(MediaStore.MediaColumns.RELATIVE_PATH, m.item.folder ?: (if (videos) Environment.DIRECTORY_MOVIES else Environment.DIRECTORY_PICTURES))
                 put(MediaStore.MediaColumns.IS_PENDING, 1)
+                if (Build.VERSION.SDK_INT >= 30 && was.favorite) put(MediaStore.MediaColumns.IS_FAVORITE, 1)
             }
         }
         val uri = runCatching { ctx.contentResolver.insert(base, v) }.getOrNull() ?: return null
         val ok = runCatching { ctx.contentResolver.openOutputStream(uri)?.use { o -> m.file.inputStream().use { it.copyTo(o) } } != null }.getOrDefault(false)
         if (!ok) { runCatching { ctx.contentResolver.delete(uri, null, null) }; return null }
         if (Build.VERSION.SDK_INT >= 29) runCatching { ctx.contentResolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null) }
+        Keepsake.dayRight(ctx, uri, Keepsake.day(ctx, m.item.uri, m.item.taken))
         return uri
     }
 

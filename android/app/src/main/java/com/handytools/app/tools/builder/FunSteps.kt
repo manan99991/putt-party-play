@@ -64,15 +64,18 @@ object FunSteps {
                 val src = java.io.File(java.io.File(ctx.cacheDir, "extra-steps").also { it.mkdirs() }, "voice-${System.nanoTime()}.${input.ext.lowercase().ifEmpty { "m4a" }}").also { it.writeBytes(input.bytes) }
                 try {
                     val voice = step.settings["voice"] ?: "chipmunk"
-                    val wav = withContext(Dispatchers.Default) { revoiceIn(src, voice) ?: revoice(src, TextTidy.voiceRate(voice)) }
-                    if (wav == null) stop(com.handytools.app.I18n.t("Change the voice couldn't read that recording. Try another one.")) else Outcome.Done(Payload.Doc(wav, "wav"))
+                    val wav = withContext(Dispatchers.Default) { if (com.handytools.app.tools.power.VoiceAudio.durationMs(src) > 600_000) long(ctx, src, voice) else (revoiceIn(src, voice) ?: revoice(src, TextTidy.voiceRate(voice)))?.let { Payload.Doc(it, "wav") } }
+                    if (wav == null) stop(com.handytools.app.I18n.t("Change the voice couldn't read that recording. Try another one.")) else Outcome.Done(wav, damaged = withContext(Dispatchers.IO) { com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(android.net.Uri.fromFile(src))), sound = true) })
                 } finally { src.delete() }
             }
 
             b == Block.EMOJI_MOSAIC && input is Payload.Pic -> mosaic(input.bmp, step.settings["style"])?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
 
             b == Block.VIDEO_SPEED && input is Payload.Clip ->
-                VideoSteps.speed(ctx, input.uri, TextTidy.speedRate(step.settings["speed"]))?.let { Outcome.Done(Payload.Clip(Uri.fromFile(it))) } ?: fail()
+                if (dryRun) Outcome.Done(input) else {
+                    RunProgress.begin()
+                    try { VideoSteps.speed(ctx, input.uri, TextTidy.speedRate(step.settings["speed"])) { RunProgress.set(it.toDouble()) } } finally { RunProgress.end() }?.let { Outcome.Done(Payload.Clip(Uri.fromFile(it))) } ?: fail()
+                }
 
             // The same decorations and words as the iPhone's Celebrate; an empty choice means the next festival coming up.
             b == Block.VIDEO_CELEBRATE && input is Payload.Clip -> {
@@ -227,9 +230,21 @@ object FunSteps {
 
     // ------------------------------------------------------------------ voices
 
+    /** More than ten minutes: made stretch by stretch into an .m4a, all of it (as a .wav it wouldn't fit in the phone's memory). */
+    private fun long(ctx: android.content.Context, src: java.io.File, voice: String): Payload.Doc? {
+        val out = java.io.File(src.path + ".m4a")
+        return try {
+            if (com.handytools.app.tools.studio.Voices.characters[voice] != null) com.handytools.app.tools.audio.VoiceRender.render(ctx, android.net.Uri.fromFile(src), voice, out, { false }) { }
+            else { val (pcm, rate) = com.handytools.app.tools.power.FileTranscriber.monoPcm(src) ?: return null; val wav = java.io.File(src.path + ".wav")
+                try { wav.outputStream().use { o -> o.write(TextTidy.wavHeader(Math.round(rate * TextTidy.voiceRate(voice)).toInt(), 1, pcm.length().coerceAtMost(Int.MAX_VALUE - 100L).toInt())); pcm.inputStream().use { it.copyTo(o) } }
+                    com.handytools.app.tools.audio.AudioCore.render(ctx, listOf(com.handytools.app.tools.audio.AudioCore.Piece(android.net.Uri.fromFile(wav))), out, com.handytools.app.tools.audio.AudioMath.Format.M4A) } finally { pcm.delete(); wav.delete() } }
+            Payload.Doc(out.readBytes(), "m4a")
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { null } finally { out.delete() }
+    }
+
     /**
      * The recording in one of the nineteen voices (pitch moved, words kept at their pace, the voice's room and
-     * character), as the bytes of a .wav file. At most the first ten minutes. Null if it can't be read or rendered,
+     * character), as the bytes of a .wav file. Up to ten minutes; [long] does more. Null if it can't be read or rendered,
      * so the caller falls back to plain faster-or-slower playback.
      */
     fun revoiceIn(src: java.io.File, voice: String): ByteArray? {
@@ -247,7 +262,7 @@ object FunSteps {
         } catch (_: Throwable) { null } finally { pcm.delete() }
     }
 
-    /** The recording played faster (higher, like a chipmunk) or slower (deeper), as the bytes of a .wav file. At most the first ten minutes. */
+    /** The recording played faster (higher, like a chipmunk) or slower (deeper), as the bytes of a .wav file. Up to ten minutes; [long] does more. */
     fun revoice(src: java.io.File, rate: Double): ByteArray? {
         if (rate <= 0.0) return null
         val (pcm, sampleRate) = com.handytools.app.tools.power.FileTranscriber.monoPcm(src) ?: return null

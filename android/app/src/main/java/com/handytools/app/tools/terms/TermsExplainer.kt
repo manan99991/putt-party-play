@@ -144,6 +144,7 @@ object TermsExplainer {
     data class Explanation(
         val company: String?, val whatItIs: String, val agreeing: List<String>, val forYou: List<String>, val actions: List<String>,
         val flags: List<Flag>, val byAI: Boolean, val noticeOnly: Boolean, val changed: Pair<Int, Int>?,
+        /** The phone's AI was given the parts that matter most, not every word. */ val chosen: Boolean = false,
     )
 
     private const val INSTRUCTIONS = "You explain terms of service, privacy policies, account agreements and \"we've updated our terms\" emails to ordinary people. " +
@@ -191,7 +192,7 @@ object TermsExplainer {
             (if (clues.isEmpty()) "" else "Important clauses found:\n$clues\n\n") + "Text:\n" + excerpt(source, 4_000) + "\n\n" + FORMAT
         val lang = Locale.getDefault().getDisplayLanguage(Locale.ENGLISH).ifEmpty { "English" }
         val ai = OnDeviceAI.ask("$INSTRUCTIONS Write your answer in $lang.", prompt, 30_000)?.let { parse(it) }
-        if (ai != null) return Explanation(who, ai.first, ai.second[0], ai.second[1], ai.second[2], flags, true, notice, changed)
+        if (ai != null) return Explanation(who, ai.first, ai.second[0], ai.second[1], ai.second[2], flags, true, notice, changed, chosen = source.length > 4_000)
         return fallback(flags, notice, who, changed, legal(text), tr)
     }
 

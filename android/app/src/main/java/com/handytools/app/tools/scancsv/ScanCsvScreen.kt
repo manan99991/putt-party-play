@@ -94,11 +94,20 @@ internal fun sheetOf(seen: com.google.mlkit.vision.text.Text): TablePlaces.Sheet
 
 /** A photo's words, in the order its kind needs: a table by its columns, a receipt by its rows, anything else line by line. Waits; not on the main thread. */
 internal fun photoText(photo: android.graphics.Bitmap): String {
-    val bmp = com.handytools.app.tools.receipts.ReceiptRows.readable(photo)
-    val seen = com.handytools.app.tools.receipts.ReceiptEyes.read(bmp); val slip = com.handytools.app.tools.receipts.ReceiptRows.text(seen)
-    if (DataGrab.detect(slip) == DataGrab.Kind.RECEIPT) return slip
-    val sheet = sheetOf(seen) ?: return rowsText(seen)
-    val blanks = TablePlaces.blanks(sheet).take(24); if (blanks.isEmpty()) return sheet.text()
+    var bmp = com.handytools.app.tools.receipts.ReceiptRows.readable(photo)
+    var seen = com.handytools.app.tools.receipts.ReceiptEyes.read(bmp); val slip = com.handytools.app.tools.receipts.ReceiptRows.text(seen); var sheet = sheetOf(seen)
+    // One degree crooked split every row of a table in two, and the second look at a blank landed on its neighbor (24 Dec): turned straight, it's read again.
+    val tilt = com.handytools.app.tools.ReadingOrder.tilt(seen)
+    if (kotlin.math.abs(tilt) in 0.35..20.0) {
+        val m = android.graphics.Matrix().apply { postRotate(-tilt.toFloat()) }; val flat = android.graphics.Bitmap.createBitmap(bmp, 0, 0, bmp.width, bmp.height, m, true)
+        val again = com.handytools.app.tools.receipts.ReceiptEyes.read(flat); val straight = sheetOf(again)
+        if (straight != null && DataGrab.detect(straight.text()) == DataGrab.Kind.TABLE) { bmp = flat; seen = again; sheet = straight }
+        else if (DataGrab.detect(slip) != DataGrab.Kind.RECEIPT) { bmp = flat; seen = again; sheet = straight }
+    }
+    if (DataGrab.detect(slip) == DataGrab.Kind.RECEIPT && !(sheet != null && DataGrab.headedTable(sheet.text().lines()))) return slip
+    if (sheet == null) return rowsText(seen)
+    sheet = sheet.copy(rows = sheet.rows.map { r -> r.map { TablePlaces.lettered(it) } })
+    val blanks = TablePlaces.blanks(sheet).take(200); if (blanks.isEmpty()) return sheet.text()
     val rows = sheet.rows.map { it.toMutableList() }; val eye = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
     try { for ((r, c) in blanks) runCatching { again(bmp, sheet.columns[c], sheet.lines[r], eye) }.getOrNull()?.let { rows[r][c] = it } } finally { eye.close() }
     return sheet.copy(rows = rows).text()
@@ -307,7 +316,7 @@ private fun EventPart(text: String) {
     HPrimaryButton("Add to Calendar", Modifier.testTag("datagrab-calendar")) {
         val i = Intent(Intent.ACTION_INSERT).setData(CalendarContract.Events.CONTENT_URI)
             .putExtra(CalendarContract.Events.TITLE, title).putExtra(CalendarContract.Events.EVENT_LOCATION, place)
-            .putExtra(CalendarContract.Events.DESCRIPTION, text.take(800))
+            .putExtra(CalendarContract.Events.DESCRIPTION, text.take(8_000))
         e.startMs?.let { i.putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, it) }
         e.endMs?.let { i.putExtra(CalendarContract.EXTRA_EVENT_END_TIME, it) }
         runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }

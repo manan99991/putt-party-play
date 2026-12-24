@@ -63,7 +63,7 @@ class StepsLikeToolsOnDeviceTest {
         assertEquals(own, built); assertTrue(built, built.contains("\$3,310.00") && built.lines().size == 7)
     }
     @Test fun everyNumberOnACardComesAlong() {
-        for (n in listOf("tools-a/card1.jpg", "tools-b/businesscard.jpg")) { val b = asset(n); val own = CardReader.card(runBlocking { cardsIn(com.handytools.app.tools.receipts.ReceiptRows.readable(b)) }.first().second)
+        for (n in listOf("tools-a/card1.jpg", "tools-b/businesscard.jpg")) { val b = asset(n); val own = com.handytools.app.tools.power.CaptureClassifier.contact(runBlocking { cardsIn(com.handytools.app.tools.receipts.ReceiptRows.readable(b)) }.first().second)
             val made = String(file(run(listOf(Step(Block.READ_TEXT), Step(Block.BUSINESS_CARD)), Payload.Pic(b)))); log("$n: " + made.replace("\r\n", " / ")); assertEquals(CardReader.vcard(own).trim(), made.trim()) }
         val two = "Maria Lopez\nSales Manager\nBrightwave Solar\n(630) 555-0188\n(312) 555-0142\nmaria@brightwave.example\noffice@brightwave.example"
         val made = String(file(run(listOf(Step(Block.BUSINESS_CARD)), Payload.Words(two)))); for (s in listOf("555-0188", "555-0142", "maria@", "office@")) assertTrue("$s is missing: $made", s in made)
@@ -96,5 +96,36 @@ class StepsLikeToolsOnDeviceTest {
         val own = com.handytools.app.tools.power.CaptureClassifier.asEvent(photoText(poster)); assertEquals("Harvest Concert", own.event); assertEquals(at(19, 30), utc.format(java.util.Date(own.startMs!!)))
         // One hour said, no end: it still has the right day and hour.
         val one = String(file(run(listOf(Step(Block.CALENDAR_EVENT)), Payload.Words("Dentist appointment\nTuesday, April 6, 2027 at 3:15 PM\nLake Street Dental Clinic")))); log("event, one time: " + one.replace("\n", " / ")); assertTrue(one, "DTSTART:" + utc.format(java.util.GregorianCalendar(2027, 3, 6, 15, 15).time) in one)
+    }
+    /** A named speed is the speed it plays at: 1.5 times faster is two thirds as long. Its sound comes with it. */
+    @Test fun aVideoPlaysAtTheSpeedThatWasNamed() {
+        val f = File(ctx.cacheDir, "speed.mp4"); inst.context.assets.open("tools-a/located.mp4").use { i -> f.outputStream().use { i.copyTo(it) } }
+        fun look(u: android.net.Uri, k: Int): String? = android.media.MediaMetadataRetriever().run { try { setDataSource(ctx, u); extractMetadata(k) } finally { release() } }
+        fun long(u: android.net.Uri): Long { return (look(u, android.media.MediaMetadataRetriever.METADATA_KEY_DURATION) ?: "0").toLong() }
+        val was = long(android.net.Uri.fromFile(f))
+        assertTrue("$was", was > 1_000)
+        for ((ask, x) in listOf("speed my video up 1.5 times" to 1.5, "make my video 3 times faster" to 3.0, "play my video at 0.75 speed" to 0.75, "make my video 3 times slower" to 1 / 3.0)) {
+            val plan = com.handytools.app.tools.builder.Describe.read(ask) as com.handytools.app.tools.builder.Describe.Said.Plan; assertEquals(ask, emptyList<String>(), plan.not)
+            val made = run(plan.chain.steps, Payload.Clip(android.net.Uri.fromFile(f))) as Payload.Clip; val now = long(made.uri); val sound = look(made.uri, android.media.MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO)
+            log("$ask: $was ms became $now ms, sound: $sound, picture: ${look(made.uri, android.media.MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO)}")
+            assertEquals("$ask: $was to $now", was / x, now.toDouble(), was / x * 0.12 + 80); assertEquals("with its sound", "yes", sound); assertTrue("it has pictures", android.media.MediaMetadataRetriever().run { try { setDataSource(ctx, made.uri); getFrameAtTime(now * 700) != null } finally { release() } }) }
+    }
+    /** The same printed table photographed straight, one degree and two degrees crooked: the same seven rows each time, by Copy a table and by the steps. Its missing price stays missing. */
+    @Test fun aCrookedTableIsReadStraight() {
+        val truth = listOf("Item,Supplier,Units,Price,Total", "Oak plank,\"Hartley, Moss & Co\",4,18.50,74.00", "Screws 40mm,Fixit,200,0.06,12.00", "Door hinge,Fixit,6,,31.20", "Varnish,Peel Paints,2,24.99,49.98", "Sandpaper,\"Hartley, Moss & Co\",15,0.80,12.00", "Glue,Peel Paints,1,7.35,7.35").joinToString("\n")
+        val ready = com.handytools.app.tools.builder.ChainTemplates.all.first { it.id == "table-to-sheet" }.steps; val wrong = ArrayList<String>()
+        for (n in listOf("materials-straight.jpg", "materials-one-degree.jpg", "materials.jpg")) { val b = asset("tools-a/$n"); val words = photoText(b); val own = DataGrab.tableCSV(DataGrab.tableRows(words).first); val built = String(file(run(ready, Payload.Pic(b))))
+            log("$n: " + own.replace("\n", " / ")); if (DataGrab.detect(words) != DataGrab.Kind.TABLE) wrong += "$n opens as ${DataGrab.detect(words)}"; if (own != truth) wrong += "$n: $own"; if (built != own) wrong += "$n, steps: $built" }
+        assertEquals(emptyList<String>(), wrong)
+    }
+    /** One to five degrees crooked, either way: the same rows, nothing doubled, or the cells that can't be trusted are named with the sheet. */
+    @Test fun upToFiveDegreesCrookedIsTheSameTable() {
+        val straight = asset("tools-a/materials-straight.jpg"); val truth = DataGrab.tableRows(photoText(straight)).first; val wrong = ArrayList<String>(); val steps = com.handytools.app.tools.builder.ChainTemplates.all.first { it.id == "table-to-sheet" }.steps
+        for (d in listOf(-5f, -4f, -3f, -2f, -1f, 1f, 2f, 3f, 4f, 5f)) {
+            val m = android.graphics.Matrix().apply { postRotate(d) }; val turned = Bitmap.createBitmap(straight, 0, 0, straight.width, straight.height, m, true); val b = Bitmap.createBitmap(turned.width, turned.height, Bitmap.Config.ARGB_8888); Canvas(b).apply { drawColor(Color.rgb(235, 233, 228)); drawBitmap(turned, 0f, 0f, null) }
+            val rows = DataGrab.tableRows(photoText(b)).first; val off = if (rows.size != truth.size) listOf("${rows.size} rows") else truth.indices.flatMap { r -> truth[r].indices.filter { c -> rows[r].getOrNull(c) != truth[r][c] }.map { c -> "$r,$c '${rows[r].getOrNull(c)}'" } }
+            val out = runBlocking { ChainRunner.report(Chain("t", "t", steps), Payload.Pic(b)) }; log("table at $d degrees: ${if (off.isEmpty()) "the same" else off.toString()}; said with it: ${out.caution}")
+            if (rows.size != truth.size || off.size > 2 || off.isNotEmpty() && out.caution == null) wrong += "$d: $off, ${out.caution}" }
+        assertEquals(emptyList<String>(), wrong)
     }
 }

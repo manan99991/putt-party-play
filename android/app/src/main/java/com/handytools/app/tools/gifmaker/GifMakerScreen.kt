@@ -72,11 +72,12 @@ fun GifMakerScreen() {
     page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(gif)) }
     var preview by page.keep("preview") { mutableStateOf<Bitmap?>(null) }
 
+    var missing by page.keep("missing") { mutableStateOf<String?>(null) }
     var last by page.keep("last") { mutableStateOf<Uri?>(null) }
 
     var job by page.keep("job") { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     fun build(uri: Uri) {
-        last = uri; busy = true; status = null; gif = null; preview = null
+        last = uri; busy = true; status = null; gif = null; preview = null; missing = null
         job = page.long {
             val out = com.handytools.app.tools.Trouble.watch(ctx, listOf(uri)) { step ->
                 val mmr = MediaMetadataRetriever()
@@ -118,12 +119,12 @@ fun GifMakerScreen() {
                     frames.forEach { it.recycle() }
                     val file = File(ctx.cacheDir, "gif_${System.currentTimeMillis()}.gif")
                     file.writeBytes(bytes)
-                    file to previewBmp
+                    Triple(file, previewBmp, com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(uri, startMs, startMs + minOf(spanMs, t))), sound = false))
                 } catch (e: Exception) { null } finally { try { mmr.release() } catch (_: Exception) {} }
             }
             busy = false
             if (out == null) status = com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't read that video. Try a short MP4.")
-            else { gif = out.first; preview = out.second; HandyHaptics.success(ctx) }
+            else { gif = out.first; preview = out.second; missing = out.third; HandyHaptics.success(ctx) }
         }
     }
 
@@ -152,6 +153,7 @@ fun GifMakerScreen() {
             gif?.let { f ->
                 val kb = ((f.length() + 999) / 1000)
                 Text(com.handytools.app.I18n.f("GIF ready · %@ KB", kb), color = Handy.palette.textSecondary, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
+                missing?.let { com.handytools.app.tools.audio.DamagedPart(it) }
                 Spacer(Modifier.size(10.dp))
                 HSecondaryButton("Share GIF", modifier = Modifier.fillMaxWidth()) { Share.file(ctx, f, "image/gif"); HandyHaptics.light(ctx) }
             }

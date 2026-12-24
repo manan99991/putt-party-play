@@ -86,7 +86,7 @@ fun StitchToolScreen() {
 
     /** One more for a part that was missed: it joins the others, and nothing already put in order is moved. */
     val more = com.handytools.app.tools.rememberManyPhotos(12) { uris ->
-        if (uris.isNotEmpty()) { sources = (sources + uris).distinct().take(24); result = null; seams = emptyList(); gaps = emptyList(); error = null }
+        if (uris.isNotEmpty()) { val all = (sources + uris).distinct(); sources = all.take(24); result = null; seams = emptyList(); gaps = emptyList(); error = if (all.size > 24) com.handytools.app.I18n.fmt("This takes %d at a time", 24) else null }
     }
 
     LaunchedEffect(sources) {

@@ -72,7 +72,7 @@ class ScrubLongOnDeviceTest {
         android.util.Log.i("NEWWORK", "NEWWORK| time left as shown: $told"); assertTrue("the time left moves: $told", told.size >= 3); h.shot("long-left")
         val said = told.map { it.removePrefix("About ").substringBefore(" ").split(":").let { p -> p[0].toLong() * 60 + p[1].toLong() } }; val at = (System.currentTimeMillis() - began) / 1000
         assertTrue("finished", ends(3000)); val took = (System.currentTimeMillis() - began) / 1000; android.util.Log.i("NEWWORK", "NEWWORK| long clip took $took s; after $at s it said ${said.last()} s left")
-        assertTrue("it said ${said.last()} s left when ${took - at} were", said.last() < (took - at) * 2 && said.last() > (took - at) / 2); h.shot("long-done"); h.tap("Share"); Thread.sleep(3000)
+        assertTrue("it said ${said.last()} s left when ${took - at} were", said.last() < (took - at) * 13 / 10 && said.last() > (took - at) * 95 / 100); h.shot("long-done"); h.tap("Share"); Thread.sleep(3000)
         val out = h.got.last(); val len = MediaMetadataRetriever().run { setDataSource(out.path); extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)!!.toLong().also { release() } }; assertTrue("all of it is there: $len", len > 89_000)
         val left = frames(out, times) { b -> if (b.width > 0) faces(b) to digits(b) else 0 to 0 }.filter { it.second.first > 0 || it.second.second >= 4 }
         assertTrue("still to be seen at $left", left.isEmpty())

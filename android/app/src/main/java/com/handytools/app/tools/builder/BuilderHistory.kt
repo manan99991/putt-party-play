@@ -84,7 +84,7 @@ object RunHistory {
                 val to = File(home(ctx, id).also { it.mkdirs() }, src.name)
                 if (runCatching { src.copyTo(to, overwrite = true) }.isSuccess) { names.add(src.name); total += src.length() }
             }
-            val words = text?.trim()?.take(50_000)?.takeIf { it.isNotEmpty() }
+            val words = text?.trim()?.takeIf { it.isNotEmpty() }
             if (names.isEmpty() && words == null) return
             val before = all(ctx)
             val now = kept(before + HistoryItem(id, tool.ifBlank { "Tool" }, System.currentTimeMillis(), names, words))

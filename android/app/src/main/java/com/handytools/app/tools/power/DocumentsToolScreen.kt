@@ -606,7 +606,7 @@ internal fun DocSignPanel(st: DocSignState) {
         if (st.pageCount > 1) {
             Spacer(Modifier.height(8.dp))
             com.handytools.app.ui.ChipRow {
-                for (i in 0 until minOf(st.pageCount, 60)) HChip("Page ${i + 1}", st.pageIndex == i) { if (!st.loading) loadPage(i) }
+                for (i in 0 until st.pageCount) HChip("Page ${i + 1}", st.pageIndex == i) { if (!st.loading) loadPage(i) }
             }
         }
     }

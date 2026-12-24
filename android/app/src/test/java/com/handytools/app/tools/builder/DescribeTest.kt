@@ -32,12 +32,12 @@ class DescribeTest {
 
     @Test fun unclearWordsGetOneQuestionAndBothAnswersAreRight() {
         fun ask(s: String) = Describe.read(s) as? Describe.Said.Ask ?: throw AssertionError("not asked: $s")
-        ask("split pdf pages 3-5").let { assertEquals(listOf("Keep only these pages: 3-5"), said(it.first.second)); assertEquals("pdfpages", (Describe.read(it.second.second) as Describe.Said.Own).route) }
-        ask("video sound").let { assertEquals(listOf("Take the sound out of the video"), said(it.first.second)); assertEquals(listOf("Keep only the sound, without the picture"), said(it.second.second)) }
-        ask("cut the first 10 seconds of my video").let { assertEquals(listOf("Keep only the first 10 seconds"), said(it.first.second)); assertEquals("video", (Describe.read(it.second.second) as Describe.Said.Own).route) }
-        ask("pdf password").let { assertEquals(Block.PDF_LOCK, plan(it.first.second).chain.steps.single().block); assertEquals("pdfprotect", (Describe.read(it.second.second) as Describe.Said.Own).route) }
+        ask("split pdf pages 3-5").let { assertEquals(listOf("Keep only these pages: 3-5"), said(it.first.second)); assertEquals("pdfpages", (Describe.read(it.second!!.second) as Describe.Said.Own).route) }
+        ask("video sound").let { assertEquals(listOf("Take the sound out of the video"), said(it.first.second)); assertEquals(listOf("Keep only the sound, without the picture"), said(it.second!!.second)) }
+        ask("cut the first 10 seconds of my video").let { assertEquals(listOf("Keep only the first 10 seconds"), said(it.first.second)); assertEquals("video", (Describe.read(it.second!!.second) as Describe.Said.Own).route) }
+        ask("pdf password").let { assertEquals(Block.PDF_LOCK, plan(it.first.second).chain.steps.single().block); assertEquals("pdfprotect", (Describe.read(it.second!!.second) as Describe.Said.Own).route) }
         // An answer is never asked about again.
-        for (s in listOf("split pdf pages 3-5", "video sound", "first 20 seconds of my video", "pdf password", "faces in my photo", "photo location", "background of my photo")) ask(s).let { q -> listOf(q.first, q.second).forEach { assertNull("asked twice: " + it.second, Describe.question(it.second)) } }
+        for (s in listOf("split pdf pages 3-5", "video sound", "first 20 seconds of my video", "pdf password", "faces in my photo", "photo location", "background of my photo")) ask(s).let { q -> listOfNotNull(q.first, q.second).forEach { assertNull("asked twice: " + it.second, Describe.question(it.second)) } }
     }
 
     @Test fun clearWordsAreNeverAskedAbout() {
@@ -123,14 +123,52 @@ class DescribeTest {
         for ((ask, never) in listOf("shrink my photos, keep the GPS data" to Block.STRIP_LOCATION, "compress my photo but keep the location" to Block.STRIP_LOCATION, "shrink my video, do not remove the sound" to Block.VIDEO_MUTE, "translate my pdf to French but not aloud" to Block.READ_ALOUD,
             "write out my recording, don't translate it" to Block.TRANSLATE, "don't lock my pdf, just shrink it" to Block.PDF_LOCK, "make a pdf from my photos without a watermark" to Block.WATERMARK)) assertFalse(ask, never in steps(ask))
         // A step that can't help losing it says so, and no step that takes it away is offered.
-        for (ask in listOf("compress my photo but keep the location", "speed up my video but keep the sound")) { assertTrue(ask, plan(ask).not.any { "keep the" in it }); assertEquals(ask, 0, plan(ask).more.size) }
-        assertEquals(emptyList<String>(), plan("shrink my video but keep the sound").not)
+        for (ask in listOf("compress my photo but keep the location", "make a gif from my video but keep the sound")) { assertTrue(ask, plan(ask).not.any { "keep the" in it }); assertEquals(ask, 0, plan(ask).more.size) }
+        assertEquals(emptyList<String>(), plan("shrink my video but keep the sound").not); assertEquals(emptyList<String>(), plan("speed up my video but keep the sound").not)
+    }
+    /** Every number, length and count that is said is in the plan, or the page says it isn't. */
+    @Test fun noNumberIsLostInSilence() {
+        fun one(ask: String, b: Block, k: String, v: String) { val p = plan(ask); assertEquals(ask, v, p.chain.steps.firstOrNull { it.block == b }?.settings?.get(k)); assertEquals(ask, emptyList<String>(), p.not) }
+        for (ask in listOf("trim my video to one minute", "recorta mi video a un minuto", "把我的视频剪到一分钟", "cut my video to the first 1 minute")) one(ask, Block.VIDEO_TRIM, "secs", "60")
+        one("cut my video down to the first two minutes", Block.VIDEO_TRIM, "secs", "120"); one("schneide mein Video auf zwei Minuten", Block.VIDEO_TRIM, "secs", "120"); one("trim my video to half a minute", Block.VIDEO_TRIM, "secs", "30"); one("trim my video to 1.5 minutes", Block.VIDEO_TRIM, "secs", "90")
+        one("summarise my pdf in five sentences", Block.SUMMARIZE, "sentences", "5"); one("résume mon pdf en cinq phrases", Block.SUMMARIZE, "sentences", "5"); one("make my photos into an a4 pdf", Block.PHOTO_PDF, "pagesize", "a4")
+        for ((ask, w) in listOf("summarise my pdf in 120 words" to "120 words", "make a 10 second gif from my video" to "10 second", "make my photo into an a3 pdf" to "a3")) { val n = plan(ask).not; assertTrue("$ask: $n", n.any { w in it.lowercase() }) }
+        // What there is already isn't something to do.
+        for (ask in listOf("turn my 3 photos into one pdf", "shrink my 40 MB video to 10 MB", "my 10 minute recording, write it out", "keep pages 2 to 6 of my pdf", "translate my 2024 report pdf to french", "shrink my photo to 300 kb", "resize my photo to 800 by 600")) assertEquals(ask, emptyList<String>(), plan(ask).not)
+    }
+    @Test fun stepsAlwaysFitAndSeveralAreJoined() {
+        fun c(vararg b: Block) = Chain("t", "t", b.map { Step(it) })
+        assertEquals(listOf(Block.PDF_TEXT, Block.TRANSLATE), PlanMend.fit(c(Block.TRANSLATE), "pdf").steps.map { it.block }); assertEquals(listOf(Block.READ_TEXT, Block.TRANSLATE, Block.READ_ALOUD), PlanMend.fit(c(Block.TRANSLATE, Block.READ_ALOUD), "photo").steps.map { it.block })
+        assertEquals(listOf(Block.VIDEO_AUDIO, Block.SPEECH_TEXT, Block.SUMMARIZE), PlanMend.fit(c(Block.SUMMARIZE), "video").steps.map { it.block }); assertEquals(listOf(Block.SHRINK, Block.READ_TEXT, Block.TRANSLATE), PlanMend.fit(c(Block.SHRINK, Block.TRANSLATE), "photo").steps.map { it.block }); assertEquals(listOf(Block.TRANSLATE), PlanMend.fit(c(Block.TRANSLATE), null).steps.map { it.block })
+        for (ask in listOf("join my videos together", "merge three videos into one", "put my two videos into one")) { val p = plan(ask).chain; assertEquals(ask, Kind.VIDEO, p.start); assertTrue(ask, p.onlyJoins && p.problem() == null) }
+        plan("mute my videos and join them into one").chain.let { assertEquals(listOf(Block.VIDEO_MUTE), it.steps.map { s -> s.block }); assertTrue(it.combine) }
+        assertEquals("stitch", (Describe.read("stitch my screenshots together") as Describe.Said.Own).route); assertEquals("audiomix", (Describe.read("join my recordings") as Describe.Said.Own).route)
+        assertTrue(plan("combine three pdfs and shrink the result to 5 mb").chain.let { it.combine && it.steps.map { s -> s.block } == listOf(Block.PDF_PAGES, Block.PDF_SHRINK) })
+        val back = Chain.fromJson(plan("join my videos together").chain.toJson())!!; assertTrue("kept as it was", back.onlyJoins && back.problem() == null)
+    }
+    @Test fun anySpeedInAnyLanguage() {
+        val slow3 = listOf("make my video 3 times slower", "slow my video down 3x", "make my video three times slower", "haz mi vídeo 3 veces más lento", "ralentis ma vidéo 3 fois", "mach mein Video 3 mal langsamer", "rallenta il mio video 3 volte", "deixa meu vídeo 3 vezes mais lento", "मेरा वीडियो 3 गुना धीमा करो", "動画を3倍遅くして", "把我的视频放慢3倍", "把视频慢3倍")
+        val half = listOf("play my video at half speed", "pon mi vídeo a mitad de velocidad", "mets ma vidéo à la moitié de la vitesse", "spiele mein Video mit halber Geschwindigkeit ab", "metti il mio video a metà velocità", "coloque meu vídeo na metade da velocidade", "मेरा वीडियो आधी गति पर चलाओ", "動画を半分の速度にして", "把我的视频变成一半速度")
+        val ten = listOf("play my video at 10x", "make my video 10x faster", "speed my video up ten times", "acelera mi vídeo 10x", "accélère ma vidéo 10 fois", "mach mein Video 10x schneller", "velocizza il mio video 10 volte", "acelere meu vídeo 10 vezes", "मेरा वीडियो 10 गुना तेज़ करो", "動画を10倍速くして", "把我的视频加快10倍")
+        val wrong = ArrayList<String>()
+        for ((asks, x) in listOf(slow3 to 1 / 3.0, half to 0.5, ten to 10.0)) for (ask in asks) { val c = runCatching { plan(ask).chain }.getOrNull(); val got = c?.steps?.firstOrNull { it.block == Block.VIDEO_SPEED }?.let { TextTidy.speedRate(it.settings["speed"]) }
+            if (got == null || kotlin.math.abs(got - x) > 0.005 || c.steps.size != 1) wrong += "$ask: $got ${c?.steps?.map { it.block }}" }
+        assertEquals(emptyList<String>(), wrong)
+        for ((ask, x) in listOf("speed up my slow motion video 4x" to 4.0, "slow down my fast video 1.5 times" to 1 / 1.5, "slow my video down 10x" to 0.1, "make my video ten times slower" to 0.1)) assertEquals(ask, x, TextTidy.speedRate(plan(ask).chain.steps.first { it.block == Block.VIDEO_SPEED }.settings["speed"]), 0.006)
+        for (r in listOf(1 / 3.0, 0.1, 100.0, 1 / 1.5, 0.75, 1.5, 3.0, 20.0)) assertEquals(r, TextTidy.speedRate(TextTidy.speedSetting(r)), 0.005)
+        assertEquals("3x slower", TextTidy.speedLabel("0.333333")); assertEquals("2x slower", TextTidy.speedLabel("slow")); assertEquals("10x faster", TextTidy.speedLabel("10")); assertEquals(null, TextTidy.speedSetting(300.0)); assertEquals(0.4, com.handytools.app.tools.power.Speeds.typed("2,5", true, 100.0)!!, 1e-9); assertEquals(100.0, com.handytools.app.tools.power.Speeds.typed("500", false, 100.0)!!, 0.0); assertEquals(null, com.handytools.app.tools.power.Speeds.typed("0", false, 100.0))
+    }
+    @Test fun picturesAreLeftOutEvenly() {
+        val e = com.handytools.app.tools.power.Speeds
+        for ((fps, rate, n) in listOf(Triple(30.0, 2.0, 1), Triple(30.0, 10.0, 5), Triple(60.0, 10.0, 10), Triple(60.0, 1.5, 2), Triple(240.0, 0.25, 1), Triple(29.97, 4.0, 2), Triple(30.0, 100.0, 49), Triple(30.0, 0.1, 1))) assertEquals("$fps at $rate", n, e.every(fps, rate))
+        assertTrue(e.choppy(30.0, 0.2)); assertTrue(!e.choppy(240.0, 0.1)); assertTrue(e.choppy(30.0, 0.5)); assertTrue(!e.choppy(60.0, 0.5)); assertTrue(!e.choppy(30.0, 3.0))
     }
     @Test fun whatWasNamedExactlyIsInItOrSaid() {
         fun set(ask: String, b: Block, k: String) = plan(ask).chain.steps.first { it.block == b }.settings[k]
         assertEquals("faster", set("make my video 4 times faster", Block.VIDEO_SPEED, "speed")); assertEquals("fast", set("make my video twice as fast", Block.VIDEO_SPEED, "speed")); assertEquals("slow", set("play my video at half speed", Block.VIDEO_SPEED, "speed"))
+        for ((ask, x) in listOf("speed my video up 1.5 times" to 1.5, "make my video 3 times faster" to 3.0, "play my video at 0.75 speed" to 0.75, "make my video 1.25x faster" to 1.25, "convertir mi video a 1,5 veces más rápido" to 1.5)) { assertEquals(ask, x, TextTidy.speedRate(set(ask, Block.VIDEO_SPEED, "speed")), 0.0); assertEquals(ask, emptyList<String>(), plan(ask).not) }
         assertEquals("10", set("shrink my 40 MB video to 10 MB", Block.VIDEO_SHRINK, "mb")); assertEquals("slow", set("read this text aloud slowly", Block.READ_ALOUD, "speed"))
-        for ((ask, what) in listOf("speed my video up 1.5 times" to "1.5 times", "make my video 50% smaller" to "50%", "make a gif from my video that is 3 seconds long" to "3 seconds", "from my recording make a word document" to "word document", "write my video's words and turn them into Italian subtitles" to "italian"))
+        for ((ask, what) in listOf("speed my video up 200 times" to "200 times", "make my video 50% smaller" to "50%", "make a gif from my video that is 3 seconds long" to "3 seconds", "from my recording make a word document" to "word document", "write my video's words and turn them into Italian subtitles" to "italian"))
             assertTrue("$ask: ${plan(ask).not}", plan(ask).not.any { what in it.lowercase() })
         for (ask in listOf("make my video twice as fast", "shrink my 40 MB video to 10 MB", "my 10 minute recording, write it out", "resize my photo to 800 by 600", "trim my video to the first 20 seconds")) assertEquals(ask, emptyList<String>(), plan(ask).not)
         assertEquals("flip", set("rotate my video 180 degrees", Block.VIDEO_ROTATE, "turn")); assertEquals("hi", set("write out this Hindi lecture and summarise it", Block.SPEECH_TEXT, "lang"))
@@ -166,16 +204,19 @@ class DescribeTest {
         fun mb(ask: String) = plan(ask).chain.steps.first { it.settings["mb"] != null }.settings["mb"]!!.toDouble()
         for ((ask, n) in listOf("haz mi foto más pequeña que 5 megas" to 5.0, "reduce mi video a menos de ocho megas" to 8.0, "reduce mi pdf a medio mega" to 0.5, "réduis ma photo à moins de 3 Mo" to 3.0, "mach mein PDF kleiner als fünf Megabyte" to 5.0, "riduci la mia foto a 800 kilobyte" to 0.8, "मेरी फ़ोटो को ५ एमबी से छोटा करो" to 5.0,
             "写真を3メガ以下にして" to 3.0, "動画を５MB以下にして、音は消さないで" to 5.0, "把我的照片压缩到5兆以下" to 5.0, "shrink my 40 MB video to 10 MB" to 10.0)) assertEquals(ask, n, mb(ask), 0.001)
-        val q = asked("make my photo smaller than 4 bananas"); assertTrue(q.question, "4 bananas" in q.question); assertEquals(4.0, mb(q.first.second), 0.001); assertEquals(2.0, mb(q.second.second), 0.001)
+        val q = asked("make my photo smaller than 4 bananas"); assertTrue(q.question, "4 bananas" in q.question); assertEquals(4.0, mb(q.first.second), 0.001); assertEquals(2.0, mb(q.second!!.second), 0.001)
     }
     @Test fun itSaysSoWhenItIsNotSure() {
         for (ask in listOf("shrink my photo", "turn my photo into a pdf", "write out my recording and translate it into Spanish", "make my video smaller and put captions on it")) assertTrue(ask, plan(ask).sure)
-        for (ask in listOf("speed my video up 1.5 times", "compress my photo but keep the location", "make my photo smaller for the zorbing club")) assertFalse(ask, plan(ask).sure)
+        for (ask in listOf("make my video 50% smaller", "compress my photo but keep the location", "make my photo smaller for the zorbing club")) assertFalse(ask, plan(ask).sure)
     }
     /** Two questions in a row are one too many: what was picked goes to the plan, and what still has no place is said on it. */
     @Test fun onlyOneQuestionEver() {
         for (ask in listOf("summarise my pdf but leave out the prices and don't lose the names", "réduis ma vidéo à 20 mégaoctets sans enlever le son", "make my photo smaller than 4 bananas and leave out the frame", "把视频压缩到20兆，不要去掉声音", "pdf password", "trim my video to 10 seconds and don't lose the end"))
-            asked(ask).let { q -> for (pick in listOf(q.first, q.second)) Describe.read(pick.second, answered = true).let { r -> assertFalse("$ask > ${pick.first}", r is Describe.Said.Ask); if (r is Describe.Said.Plan) assertTrue("not asked again: $ask", r.sure) } }
-        assertTrue((Describe.read("summarise my pdf but leave out the prices", answered = true) as Describe.Said.Plan).not.any { "leave out the prices" in it })
+            asked(ask).let { q -> for (pick in listOfNotNull(q.first, q.second)) Describe.read(pick.second, answered = true, without = q.without).let { r -> assertFalse("$ask > ${pick.first}", r is Describe.Said.Ask); if (r is Describe.Said.Plan) assertTrue("not asked again: $ask", r.sure) } }
+        // Going on without it never hides it: the plan still names what it doesn't do.
+        asked("summarise my pdf but leave out the prices").let { q -> val p = Describe.read(q.first.second, answered = true, without = q.without) as Describe.Said.Plan; assertTrue("${p.not}", p.not.any { "leave out the prices" in it }) }
     }
+    /** The Add button knows which missing part it puts in. */
+    @Test fun whatIsAddedIsNoLongerMissing() { val p = plan("make a gif from my video that is 3 seconds long"); val m = p.more.single(); assertEquals(Block.VIDEO_TRIM, m.step.block); assertTrue("${m.part} of ${p.not}", m.part in p.not); assertEquals("3", m.step.settings["secs"]) }
 }

@@ -42,6 +42,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -143,6 +144,7 @@ fun BuilderScreen() {
     var remindOffer by remember { mutableStateOf<ReminderWords.Said?>(null) }   // "call mum at 6": no tool, but a reminder it could be
     var offerNot by remember { mutableStateOf<String?>(null) }   // a part the offered tool doesn't do
     var described by remember { mutableStateOf(false) }      // it came from a sentence: what it will do is said in one line
+    var nothing by remember { mutableStateOf(false) }; val wordsAt = remember { androidx.compose.ui.focus.FocusRequester() }
     var near by remember { mutableStateOf<List<String>>(emptyList()) }   // nothing could be built: the nearest there is
     var plan by remember { mutableStateOf<Describe.Said.Plan?>(null) }   // what a described tool will do, to agree to before it's built
     var planHint by remember { mutableStateOf<String?>(null) }
@@ -214,6 +216,7 @@ fun BuilderScreen() {
 
     /** What was understood, on the page: a question, a plan to agree to, a tool that does it, or the nearest there is. Nothing is built here. */
     fun show(said: Describe.Said) {
+        nothing = said is Describe.Said.None
         when (said) {
             is Describe.Said.Ask -> { note = null; question = said }
             is Describe.Said.Own -> { note = null; offer = PlanCheck.BuiltIn(said.route); orSteps = said.steps; alsoNear = here(said.near); offerNot = if (said.not.isEmpty()) null else com.handytools.app.I18n.fmt("Not included: %@.", said.not.joinToString(", ") { com.handytools.app.I18n.t(it) }) }
@@ -221,7 +224,6 @@ fun BuilderScreen() {
                 note = null
                 planHint = when {
                     said.unlocks -> "It asks for your PDF's password when you use it. The new copy opens without one."
-                    !said.sure && said.not.isEmpty() -> "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
                     // A condition that can't sit on any step isn't dropped in silence.
                     said.chain.steps.none { it.only != null } && RuleReader.condition(PlannerWords.tidy(ask)) != null -> "Tenzy can't check that condition here, so these steps always run. Under each step you can choose when it runs."
                     else -> null
@@ -231,7 +233,7 @@ fun BuilderScreen() {
             }
             is Describe.Said.None -> {
                 near = here(said.near); maybe = said.maybe
-                note = if (near.isEmpty() && maybe == null) "Tenzy can't do that. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it."
+                note = if (near.isEmpty() && maybe == null) "No steps do that yet. This is what Tenzy can do with what you have:"
                     else if (said.cannot.isNotEmpty()) com.handytools.app.I18n.fmt("No steps do this: %@. These tools come closest.", said.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) }) else "These tools come closest."
             }
         }
@@ -241,7 +243,7 @@ fun BuilderScreen() {
     }
 
     // Describe it: a remind-me sentence is set right away (as on the iPhone), anything else becomes a tool to look over.
-    fun describe(answered: Boolean = false) {
+    fun describe(answered: Boolean = false, without: String? = null) {
         notYet = com.handytools.app.tools.health.NotYet.of(ask)?.let { it to ask }
         if (notYet != null) { note = null; reminderSet = null; return }
         // "Remind me to call Mum at 6": that's a reminder, set right away (as on the iPhone), not a tool.
@@ -255,7 +257,7 @@ fun BuilderScreen() {
         remindOffer = ReminderWords.offered(ask); offer = null; near = emptyList()
         if (remindOffer != null) { note = null; return }
         plan = null; question = null; maybe = null
-        show(Describe.read(ask, answered))
+        show(Describe.read(ask, answered, without))
     }
     // Said on Home's ask box: built here straight away.
     val openMineNow = BuilderHandoff.openMine
@@ -313,7 +315,7 @@ fun BuilderScreen() {
         if (!BuilderLimits.canSave(mine.size, premium)) { proForSave(); return false }
         mine.add(c); saveAll(); return true
     }
-    question?.let { q -> WhichWay(q, ask, onPick = { question = null; ask = it; describe(answered = true) }) { question = null }; return }
+    question?.let { q -> WhichWay(q, ask, onPick = { pick, less -> question = null; ask = pick; describe(answered = true, without = less) }) { question = null }; return }
     plan?.takeIf { running == null }?.let { p ->
         PlanPage(p, ask, if (these.isEmpty()) null else com.handytools.app.tools.power.countLabel(these.size, theseKind), planHint,
             onBuild = { c -> val made = c.copy(name = ChainPlanner.savedName(c)); if (keep(made)) { plan = null; ask = ""; running = made } },
@@ -422,7 +424,7 @@ fun BuilderScreen() {
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 Text(com.handytools.app.I18n.t("Describe it"), style = MaterialTheme.typography.titleMedium)
-                OutlinedTextField(ask, { ask = it; notYet = null; remindOffer = null; near = emptyList(); maybe = null }, Modifier.fillMaxWidth().testTag("describe-field"), placeholder = { Text(com.handytools.app.I18n.t("e.g. shrink a photo under 1 MB and hide where it was taken")) }, minLines = 1, maxLines = 2)
+                OutlinedTextField(ask, { ask = it; notYet = null; remindOffer = null; near = emptyList(); maybe = null; nothing = false }, Modifier.fillMaxWidth().focusRequester(wordsAt).testTag("describe-field"), placeholder = { Text(com.handytools.app.I18n.t("e.g. shrink a photo under 1 MB and hide where it was taken")) }, minLines = 1, maxLines = 2)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     HPrimaryButton("Build it for me", Modifier.weight(1f), enabled = ask.isNotBlank()) { describe() }
                     // A request someone sent, a link, or a screenshot of either: its words go in the box.
@@ -473,6 +475,8 @@ fun BuilderScreen() {
             maybe?.let { p -> HPrimaryButton(Describe.lines(p.chain).joinToString(" › ") { it.text }, Modifier.testTag("builder-maybe")) { note = null; near = emptyList(); maybe = null; planHint = null; plan = p } }
             NearestTools(near, "Open one of these:") { openWith(it) }
         }
+        if (note != null && nothing) { WhatYouHave(ask) { openWith(it) }
+            HSecondaryButton("Say it another way", Modifier.testTag("builder-again")) { note = null; nothing = false; near = emptyList(); maybe = null; runCatching { wordsAt.requestFocus() } } }
         notYet?.let { (n, words) -> com.handytools.app.tools.health.NotYetCard(n, words) }
         remindOffer?.let { said ->
             HCard(Modifier.fillMaxWidth().testTag("builder-remind-offer")) {
@@ -939,8 +943,9 @@ internal fun StepSettings(s: Step, onChange: (Step) -> Unit) {
             Text(com.handytools.app.I18n.t("Leave them empty to type new words every time you run the tool."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         // Every choice on the page at once, wrapping onto more lines — never a sideways scroll.
-        Block.VIDEO_SPEED -> ChoiceChips(TextTidy.SPEEDS.map { it.first to it.second },
-            TextTidy.SPEEDS.firstOrNull { it.first == s.settings["speed"] }?.first ?: "slow") { set("speed", it) }
+        Block.VIDEO_SPEED -> Column(verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+            com.handytools.app.tools.power.SpeedRows(TextTidy.speedRate(s.settings["speed"]), 0.0) { r -> set("speed", TextTidy.speedSetting(r) ?: "1") }
+        }
         Block.HIDE_SENSITIVE -> ChoiceChips(TextTidy.HIDE_WHAT, s.covers) { set("what", it) }
         Block.ART_FILTER -> ChoiceChips(PixelArt.STYLES.map { it.first to it.second }, PixelArt.style(s.settings["style"])) { set("style", it) }
         Block.VOICE_CHANGE -> ChoiceChips(TextTidy.VOICES.map { it.first to it.second },
@@ -1171,7 +1176,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                             else -> joinable = false
                         }
                         val had = weight(ctx, given); val got = weight(ctx, r.value)
-                        out.add(BatchItem.of(i + 1, r.value, dir, name, if (had > 0 && got > 0 && perPage.steps.isNotEmpty() && perPage.steps.all { it.block in SHRINKS }) shrunk(had, got, perPage.steps[0]) else null))
+                        out.add(BatchItem.of(i + 1, r.value, dir, name, r.doubt ?: if (had > 0 && got > 0 && perPage.steps.isNotEmpty() && perPage.steps.all { it.block in SHRINKS }) shrunk(had, got, perPage.steps[0]) else r.damaged))
                     }
                     is Outcome.Stopped -> out.add(BatchItem(i + 1, note = r.why, name = name))
                 }
@@ -1262,6 +1267,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
     fun take(uris: List<Uri>, kind: Kind) {
         if (uris.isEmpty()) return
         // One photo can't be a collage, a flipbook or a before and after: ask for the rest instead of handing it back with bars.
+        if (chain.onlyJoins && uris.size == 1) { message = "This needs two videos or more. Pick them together."; return }
         if (uris.size == 1 && kind == Kind.IMAGE && (chain.collage || chain.gif || chain.versus || chain.flipbook)) {
             message = if (chain.versus) "Pick two photos: the before, then the after." else "This needs two photos or more. Pick them together."; return
         }
@@ -1300,12 +1306,12 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         busy = true; message = null
         scope.launch {
             if (chain.start == Kind.TEXT) {
-                val words = withContext(Dispatchers.IO) { uris.map { BuilderInputs.pdfText(ctx, it) } }
-                busy = false
-                if (words.any { it.isNullOrBlank() }) message = "That PDF has no words Tenzy can read (it may be a scan). Use a photo tool with Read text, and choose the PDF there."
+                val words = withContext(Dispatchers.IO) { uris.map { BuilderInputs.words(ctx, it) { d, n -> progress = com.handytools.app.I18n.f("Reading page %@ of %@…", d, n) } } }
+                busy = false; progress = ""
+                if (words.any { it.isNullOrBlank() }) message = "No words found in that PDF."
                 words.forEach { w -> if (!w.isNullOrBlank()) text = TextTidy.joined(text, w) }
             } else {
-                val pages = withContext(Dispatchers.IO) { uris.flatMap { BuilderInputs.pdfPages(ctx, it, chain.most) } }
+                val pages = withContext(Dispatchers.IO) { java.io.File(ctx.cacheDir, "pdf-in").deleteRecursively(); uris.flatMap { BuilderInputs.pdfPages(ctx, it) } }
                 busy = false
                 if (pages.isEmpty()) message = "That PDF couldn't be opened. Try another." else runBatch(pages)
             }
@@ -1390,7 +1396,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 TextButton({ pdf.launch(arrayOf("application/pdf")) }) { Text(com.handytools.app.I18n.t("PDF")) }
                 TextButton({ locationAsk.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION)) }) { Text(com.handytools.app.I18n.t("Location")) }
             }
-            OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().heightIn(min = 140.dp), label = { Text(com.handytools.app.I18n.t("Your text")) })
+            OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().heightIn(min = 140.dp, max = 300.dp), label = { Text(com.handytools.app.I18n.t("Your text")) })
             HPrimaryButton("Run", enabled = text.isNotBlank() && !busy) { dictation.stop(); go(Payload.Words(text)) }
         } else if (chain.start == Kind.VIDEO) {
             HPrimaryButton("Choose videos", enabled = !busy) { videoPicker.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
@@ -1419,7 +1425,8 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         }
         when (val r = result) {
             is Payload.Words -> {
-                Text(r.text, style = MaterialTheme.typography.bodyMedium)
+                // A long text scrolls in a box of its own, so what can be done with it stays in reach (24 Dec: 31 swipes to Run).
+                Column(Modifier.fillMaxWidth().heightIn(max = 340.dp).verticalScroll(rememberScrollState())) { Text(r.text, style = MaterialTheme.typography.bodyMedium) }
                 HSecondaryButton("Copy") {
                     (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("Tenzy"), r.text))
                     if (android.os.Build.VERSION.SDK_INT < 33) android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), android.widget.Toast.LENGTH_SHORT).show()

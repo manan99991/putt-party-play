@@ -26,7 +26,7 @@ object ClaimPack {
         val out = mutableListOf(I18n.t("Bought from") to r.merchant)
         if (r.dated) out += I18n.t("Date of purchase") to ReceiptVault.day(r.purchaseMs).format(df)
         if (r.total.isNotBlank()) out += I18n.t("Paid") to r.total
-        if (r.items.isNotEmpty()) out += I18n.t("Items") to r.items.take(6).joinToString(", ")
+        if (r.items.isNotEmpty()) out += I18n.t("Items") to r.items.joinToString(", ")
         r.warrantyEnds()?.let { end ->
             val days = r.daysLeftOnWarranty(today) ?: 0
             out += I18n.t("Warranty") to I18n.fmt("%1\$d months, until %2\$@", r.warrantyMonths, end.format(df)) +

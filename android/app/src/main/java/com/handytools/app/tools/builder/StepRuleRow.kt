@@ -83,6 +83,7 @@ internal fun RunStepLog(lines: List<ChainRunner.Line>, onContinue: (() -> Unit)?
             lines.forEach { l ->
                 val (sign, said) = when (val m = l.mark) {
                     ChainRunner.Mark.Ran -> "✓" to null
+                    is ChainRunner.Mark.Doubt -> "✓" to m.why
                     ChainRunner.Mark.Bare -> "✓" to I18n.t("No faces or personal text found.")
                     ChainRunner.Mark.Skipped -> "–" to I18n.t("Found nothing here, so it was skipped — the next steps still ran.")
                     is ChainRunner.Mark.NotNeeded -> "–" to I18n.t("Not needed this time:") + " " + m.rule.label + "."

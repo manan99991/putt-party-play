@@ -71,7 +71,7 @@ import java.io.File
 import androidx.compose.ui.platform.testTag
 
 /** One picked photo: the loaded bitmap plus the faces and text found in it (bitmap pixel coords). */
-private class Shot(val uri: Uri, val bitmap: Bitmap, val faces: List<Rect>, val text: List<Rect>, val hasLocation: Boolean)
+private class Shot(val uri: Uri, val bitmap: Bitmap, val faces: List<Rect>, val text: List<Rect>, val hasLocation: Boolean, /** Android keeps the place from us. */ val hidden: Boolean)
 
 /**
  * Scrubber. Hand it a photo (or several) and it finds every face and every piece of text — licence
@@ -138,7 +138,7 @@ fun ScrubberToolScreen() {
                     val bmp = ScrubberEngine.loadBitmap(ctx, uri)?.takeUnless { com.handytools.app.tools.DamagedPhoto.looks(ctx, uri) } ?: return@mapNotNull null
                     val faces = ScrubberEngine.detectFaces(bmp)
                     val text = ScrubberEngine.detectText(bmp)
-                    Shot(uri, bmp, faces, text, ScrubberEngine.hasLocation(ctx, uri))
+                    com.handytools.app.tools.shrink.Keepsake.photoPlace(ctx, uri).let { Shot(uri, bmp, faces, text, it == true, it == null) }
                 }
             }
             loading = false
@@ -226,7 +226,7 @@ fun ScrubberToolScreen() {
         shots.getOrNull(current)?.let { shot ->
             Spacer(Modifier.height(HandyTokens.Space8))
             Text(
-                com.handytools.app.I18n.t(ScrubberEngine.locationNote(shot.hasLocation)),
+                com.handytools.app.I18n.t(if (shot.hidden) "This photo may contain your location. Android keeps it from Tenzy, and the clean copy won't have it." else ScrubberEngine.locationNote(shot.hasLocation)),
                 style = MaterialTheme.typography.titleSmall,
                 color = if (shot.hasLocation) HandyColors.Accent else Handy.palette.textSecondary,
             )

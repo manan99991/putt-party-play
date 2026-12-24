@@ -79,7 +79,7 @@ class MemoryNightJob : JobService() {
     override fun onStartJob(params: JobParameters): Boolean {
         stop = false
         work = scope.launch {
-            runCatching { MemoryEngine.index(applicationContext, shouldPause = { stop || ThermalGuard.busy(applicationContext) }) { } }
+            runCatching { MemoryEngine.index(applicationContext, limit = Int.MAX_VALUE, shouldPause = { stop || ThermalGuard.busy(applicationContext) }) { } }
             jobFinished(params, false)
         }
         return true

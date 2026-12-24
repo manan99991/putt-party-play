@@ -1,0 +1,72 @@
+<en-US>
+• Videos up to 10x faster or slower, or your own number, with voices at their natural pitch
+• Describe it says plainly what it will do and what it leaves out, and can join several videos
+• Shrink keeps the date and place, and leaves motion, HDR and portrait photos alone
+• Photos of crooked tables are read straight, and doubtful cells are pointed out
+• Long texts, recordings and PDFs go through whole
+• The last pictures of a video are never lost
+</en-US>
+<es-ES>
+• Vídeos hasta 10x más rápidos o lentos, o tu propio número, con voces en su tono natural
+• Descríbelo dice claramente qué hará y qué deja fuera, y puede unir varios vídeos
+• Reducir conserva la fecha y el lugar, y no toca fotos en movimiento, HDR ni retratos
+• Las tablas torcidas se leen rectas y se señalan las celdas dudosas
+• Los textos, grabaciones y PDF largos pasan enteros
+• No se pierde el final de los vídeos
+</es-ES>
+<fr-FR>
+• Vidéos jusqu'à 10x plus rapides ou lentes, ou votre propre nombre, voix à leur hauteur naturelle
+• La description dit clairement ce qui sera fait et ce qui manque, et peut assembler des vidéos
+• Réduire garde la date et le lieu, et laisse les photos animées, HDR et portraits
+• Les tableaux de travers sont lus droit, les cellules douteuses signalées
+• Textes, enregistrements et PDF longs passent en entier
+• La fin des vidéos n'est plus perdue
+</fr-FR>
+<de-DE>
+• Videos bis 10x schneller oder langsamer, oder deine eigene Zahl, Stimmen in natürlicher Tonhöhe
+• Beschreiben sagt klar, was passiert und was fehlt, und verbindet mehrere Videos
+• Verkleinern behält Datum und Ort und lässt Bewegtfotos, HDR und Porträts in Ruhe
+• Schiefe Tabellen werden gerade gelesen, unsichere Zellen genannt
+• Lange Texte, Aufnahmen und PDFs gehen ganz durch
+• Das Ende von Videos geht nicht verloren
+</de-DE>
+<it-IT>
+• Video fino a 10x più veloci o lenti, o il tuo numero, voci al tono naturale
+• La descrizione dice chiaramente cosa farà e cosa manca, e può unire più video
+• Riduci conserva data e luogo e non tocca foto in movimento, HDR e ritratti
+• Le tabelle storte si leggono dritte e le celle dubbie sono indicate
+• Testi, registrazioni e PDF lunghi passano interi
+• La fine dei video non si perde più
+</it-IT>
+<pt-BR>
+• Vídeos até 10x mais rápidos ou lentos, ou seu próprio número, vozes no tom natural
+• Descreva diz claramente o que fará e o que fica de fora, e pode juntar vídeos
+• Reduzir mantém data e local e não mexe em fotos com movimento, HDR e retratos
+• Tabelas tortas são lidas retas, e células duvidosas são apontadas
+• Textos, gravações e PDFs longos passam inteiros
+• O final dos vídeos não se perde
+</pt-BR>
+<hi-IN>
+• वीडियो 10x तक तेज़ या धीमा, या आपकी अपनी संख्या, आवाज़ का सुर वैसा ही
+• बताइए अब साफ़ कहता है कि क्या करेगा और क्या छूटेगा, और कई वीडियो जोड़ सकता है
+• छोटा करने पर तारीख और जगह बनी रहती है; मोशन, HDR और पोर्ट्रेट फ़ोटो नहीं बदले जाते
+• टेढ़ी टेबल सीधी पढ़ी जाती है, शक वाले खाने बताए जाते हैं
+• लंबे टेक्स्ट, रिकॉर्डिंग और PDF पूरे जाते हैं
+• वीडियो का अंत नहीं कटता
+</hi-IN>
+<ja-JP>
+• 動画を最大10倍速く、または遅く。好きな数字も選べ、声の高さは自然なまま
+• 説明するだけで、することと含まれないことをはっきり表示。複数の動画もつなげます
+• 縮小しても日付と場所はそのまま。モーション、HDR、ポートレートは変更しません
+• 傾いた表もまっすぐ読み取り、怪しいセルをお知らせ
+• 長い文章、録音、PDFも最後まで処理
+• 動画の最後が欠けません
+</ja-JP>
+<zh-CN>
+• 视频最多可加快或放慢 10 倍，也可自填数字，人声音调自然
+• 描述需求后会清楚说明会做什么、不包含什么，还能合并多个视频
+• 缩小照片会保留日期和地点，动态、HDR 和人像照片不会被改动
+• 拍歪的表格也能读正，并指出可疑的单元格
+• 长文字、录音和 PDF 都能完整处理
+• 视频结尾不再丢失
+</zh-CN>

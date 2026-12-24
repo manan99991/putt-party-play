@@ -16,7 +16,6 @@ import androidx.media3.effect.BaseGlShaderProgram
 import androidx.media3.effect.GlEffect
 import androidx.media3.effect.GlShaderProgram
 import androidx.media3.effect.Presentation
-import androidx.media3.effect.SpeedChangeEffect
 import androidx.media3.transformer.DefaultEncoderFactory
 import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.Effects
@@ -54,9 +53,8 @@ object VideoMake {
         val clip = MediaItem.Builder().setUri(uri).setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(from).setEndPositionMs(to).build()).build()
         return export(ctx, EditedMediaItem.Builder(clip).build(), progress)
     }
-    /** [rate] times as fast (0.5 is slow motion), without sound: at another speed it is only noise. */
-    suspend fun speed(ctx: Context, uri: Uri, rate: Double, progress: (Float) -> Unit) =
-        if (rate <= 0) null else export(ctx, item(uri, listOf(SpeedChangeEffect(rate.toFloat()))).setRemoveAudio(true).build(), progress)
+    /** [rate] times as fast (0.5 is slow motion): see [Pace]. */
+    suspend fun speed(ctx: Context, uri: Uri, rate: Double, progress: (Float) -> Unit) = Pace.make(ctx, uri, rate, progress)
     /** Cut to [w]:[h], or the whole picture over a blurred copy of itself. */
     suspend fun reframe(ctx: Context, uri: Uri, w: Int, h: Int, whole: Boolean, progress: (Float) -> Unit) =
         export(ctx, item(uri, listOf(if (whole) { val (a, b) = size(w, h); WholeFrame(a, b) } else Presentation.createForAspectRatio(w.toFloat() / h, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))).build(), progress)

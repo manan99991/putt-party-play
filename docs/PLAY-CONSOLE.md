@@ -103,6 +103,9 @@ This is the declaration most likely to be questioned. If Google refuses it, thos
 ## Location and contacts
 
 - Location is used only while the app is open. Background location isn't requested, so its form doesn't apply.
+- **OWNER: new in this release:** the permission to read where photos were taken (`ACCESS_MEDIA_LOCATION`). It is asked for only by
+  Shrink, Free up space and "Save and trash the original", and only copies the place from an original to its smaller copy, on the
+  phone. Refused, such a photo is left alone.
 - Contacts are read and written by the Contacts tool, Business Cards, birthdays and the weekly copy.
 - From 27 January 2027 Google limits broad contacts access where its picker would do. Recheck before any update after that.
 
@@ -132,6 +135,7 @@ Why:
 - Location and address are there because Android's address lookup goes to Google: the Location step in Build your own, the
   place on Pro Camera photos, and the drive time to a contact. Google counts anything sent off the phone, so this is the
   careful answer. "Processed ephemerally" is No (entered 22 December): Google doesn't say how long it keeps a lookup.
+- Where a photo was taken is read and copied on the phone only: not collected, not shared. The table stays as it is.
 - Photos, videos, files, audio, contacts lists, health, messages and money are worked on inside the phone.
 - The IP address a website or Cloudflare sees isn't kept by us.
 

@@ -336,7 +336,7 @@ object TextTidy {
     val TRIM_LENGTHS = listOf(15, 30, 60, 90)
     /** The part of a video to keep, in milliseconds. [side] is "first" or "last"; a video shorter than the length is kept whole. */
     fun trimWindow(side: String?, secs: String?, durationMs: Long): Pair<Long, Long> {
-        val want = (secs?.toIntOrNull() ?: 30).coerceIn(1, 600) * 1000L
+        val want = (secs?.toIntOrNull() ?: 30).coerceIn(1, 86_400) * 1000L
         val d = durationMs.coerceAtLeast(0L)
         return if (d <= want) 0L to d else if (side == "last") (d - want) to d else 0L to want
     }
@@ -558,9 +558,14 @@ object TextTidy {
     /** A line of meme text as it is drawn: capitals, one line's worth of spaces, at most 120 characters. */
     fun memeText(raw: String): String = raw.uppercase().split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ").take(120)
 
-    /** Speeds "Slow it down or speed it up" offers: id, label, and how many times faster it plays. */
-    val SPEEDS = listOf(Triple("slow", "Slow motion", 0.5), Triple("fast", "2x faster", 2.0), Triple("faster", "4x faster", 4.0))
-    fun speedRate(setting: String?): Double = SPEEDS.firstOrNull { it.first == setting }?.third ?: 0.5
+    /** A speed as the step keeps it, the same as on the iPhone: "slow", "fast" and "faster" (what older tools say) or how many times as fast, "0.333333" for three times slower. */
+    private val SPOKEN = mapOf("slow" to 0.5, "fast" to 2.0, "faster" to 4.0)
+    fun speedRate(setting: String?): Double = SPOKEN[setting] ?: setting?.toDoubleOrNull()?.takeIf { it > 0 }?.coerceIn(com.handytools.app.tools.power.Speeds.LEAST, com.handytools.app.tools.power.Speeds.MOST) ?: 0.5
+    /** Null when it's no change, or more than there is. */
+    fun speedSetting(rate: Double): String? { val p = com.handytools.app.tools.power.Speeds; return SPOKEN.entries.firstOrNull { p.same(it.value, rate) }?.key ?: if (p.same(rate, 1.0) || !p.ok(rate)) null else String.format(java.util.Locale.US, "%.6f", rate).trimEnd('0').trimEnd('.') }
+    fun speedLabel(setting: String?): String = speedWords(speedRate(setting))
+    /** "3x slower", "1.5x faster". */
+    fun speedWords(rate: Double): String = if (com.handytools.app.tools.power.Speeds.same(rate, 1.0)) com.handytools.app.I18n.t("Normal speed") else com.handytools.app.I18n.f(if (rate > 1) "%@x faster" else "%@x slower", com.handytools.app.tools.power.Speeds.number(if (rate > 1) rate else 1 / rate))
 
     /**
      * The order a loop plays its frames in. "reverse" plays them backwards; anything else is a boomerang: forwards,

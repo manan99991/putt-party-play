@@ -97,6 +97,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     var gifFrom by page.keep("gifFrom") { mutableStateOf(0f) }
     var gifSpeed by page.keep("gifSpeed") { mutableStateOf(1f) }
     var rate by page.keep("rate") { mutableStateOf(2.0) }
+    var look by page.keep("look") { mutableStateOf<Pace.Look?>(null) }
     val limit = com.handytools.app.tools.Amount.parse(own)?.takeIf { it > 0.0 }?.let { com.handytools.app.tools.Bytes.of(it) } ?: (SIZE_PRESETS[page.keep("sizeIdx") { mutableStateOf(1) }.value].first * 1_000_000L)
     var began by page.keep("began") { mutableStateOf(0L) }
     var strip by page.keep("strip") { mutableStateOf<List<Bitmap>>(emptyList()) }
@@ -117,13 +118,14 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     var socialFill by page.keep("socialFill") { mutableStateOf(true) }
 
     fun load(uri: Uri) {
-        source = uri; result = null; status = null; kept = null; strip = emptyList()
+        source = uri; look = null; result = null; status = null; kept = null; strip = emptyList()
         scope.launch {
             val d = withContext(Dispatchers.IO) { MediaEngine.videoDurationMs(ctx, uri) }
             val t = withContext(Dispatchers.IO) { MediaEngine.videoFrame(ctx, uri) }
             durationMs = d; sourceBytes = MediaEngine.sizeOf(ctx, uri); dims = withContext(Dispatchers.IO) { MediaEngine.videoDims(ctx, uri) }
             thumb = t; trimStart = 0f; trimEnd = (d / 1000f)
             gifSecs = minOf(3f, maxOf(0.5f, d / 1000f)); gifFrom = 0f
+            look = withContext(Dispatchers.IO) { runCatching { Pace.look(ctx, uri) }.getOrNull() }
             strip = BestPart.strip(ctx, uri)
         }
         // The limit starts below the size it has now: 25 MB for a 15 MB clip made it bigger.
@@ -160,9 +162,9 @@ fun VideoHubScreen(initialUri: Uri? = null) {
                     VMode.SPEED -> VideoMake.speed(ctx, v, rate, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
                     VMode.AUDIO -> VideoSteps.audio(ctx, v)?.let {
                         val out = File(ctx.cacheDir, "Tenzy-audio-${System.currentTimeMillis()}.m4a"); out.writeBytes(it)
-                        VResult(out, "audio/mp4", MediaEngine.Kind.AUDIO)
+                        VResult(out, "audio/mp4", MediaEngine.Kind.AUDIO, note = com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(v)), sound = true))
                     }
-                    VMode.GIF -> com.handytools.app.tools.Trouble.watch(ctx, listOf(v)) { step -> MediaEngine.videoToGif(ctx, v, gifWidths[gifWidthIdx].first, maxSpanMs = (gifSecs * 1000).toLong(), speed = gifSpeed.toDouble(), fromMs = (gifFrom * 1000).toLong(), step = step) }?.let { (f, b) -> VResult(f, "image/gif", MediaEngine.Kind.IMAGE, gif = b) }
+                    VMode.GIF -> com.handytools.app.tools.Trouble.watch(ctx, listOf(v)) { step -> MediaEngine.videoToGif(ctx, v, gifWidths[gifWidthIdx].first, maxSpanMs = (gifSecs * 1000).toLong(), speed = gifSpeed.toDouble(), fromMs = (gifFrom * 1000).toLong(), step = step) }?.let { (f, b) -> VResult(f, "image/gif", MediaEngine.Kind.IMAGE, gif = b, note = com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(v, (gifFrom * 1000).toLong(), ((gifFrom + gifSecs) * 1000).toLong())), sound = false)) }
                     VMode.SOCIAL -> { val fmt = SOCIAL_FORMATS[socialIdx].first; VideoMake.reframe(ctx, v, fmt.first, fmt.second, !socialFill, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) } }
                 }
             }
@@ -187,14 +189,17 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     fun saveAndBin() {
         val r = result ?: return; val v = source ?: return
         scope.launch {
-            if (!save(r)) { kept = "Couldn't save it. Use Share instead."; return@launch }
             val lib = withContext(Dispatchers.IO) { OriginalVideo.find(ctx, v) }
+            // The original only goes when nothing goes with it.
+            val lost = lib?.let { u -> withContext(Dispatchers.IO) { com.handytools.app.tools.shrink.Keepsake.run { videoLoss(ctx, u) ?: if (hiddenPlace(ctx, u)) PLACE else if (r.kind == MediaEngine.Kind.VIDEO && !carry(ctx, u, r.file, 0L)) DATE else null } } }
+            if (!save(r)) { kept = "Couldn't save it. Use Share instead."; return@launch }
+            if (lost != null) { kept = com.handytools.app.I18n.t("Saved. The original stays too.") + " " + com.handytools.app.I18n.t(lost); return@launch }
             val ask = lib?.let { OriginalVideo.binRequest(ctx, it) }
             if (ask == null) kept = com.handytools.app.I18n.t("Saved. The original couldn't be found here, so delete it in your gallery.")
             else bin.launch(androidx.activity.result.IntentSenderRequest.Builder(ask).build())
         }
     }
-    val askLibrary = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { saveAndBin() }
+    val askLibrary = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { saveAndBin() }
 
     PowerToolPage("video", compactHeader = source != null) {
         if (source == null) {
@@ -283,10 +288,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
                 }
             }
             VMode.SPEED -> {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(0.25, 0.5, 0.75, 1.5, 2.0, 4.0).forEach { x -> HChip(times(x), rate == x) { rate = x } }
-                }
-                note("It plays without sound at another speed.")
+                SpeedRows(rate, durationMs / 1000.0, look?.fps ?: 0.0) { rate = it }
             }
             VMode.SOCIAL -> {
                 Text(I18n.t("Where will you post it?"), color = Handy.palette.textSecondary, fontSize = 13.sp)
@@ -334,7 +336,8 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             if (kept == null && android.os.Build.VERSION.SDK_INT >= 30 && mode in listOf(VMode.SHRINK, VMode.TRIM, VMode.CONVERT, VMode.MUTE)) {
                 Spacer(Modifier.size(8.dp))
                 HSecondaryButton(I18n.t("Save and trash the original"), Modifier.fillMaxWidth().testTag("video-save-bin")) {
-                    askLibrary.launch(if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_VIDEO else android.Manifest.permission.READ_EXTERNAL_STORAGE)
+                    // The place too: it goes from the original into the copy that takes its place.
+                    askLibrary.launch(arrayOf(if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_VIDEO else android.Manifest.permission.READ_EXTERNAL_STORAGE, android.Manifest.permission.ACCESS_MEDIA_LOCATION))
                 }
             }
             if (r.kind == MediaEngine.Kind.VIDEO) com.handytools.app.ui.HTextButton(I18n.t("Use this as the source (e.g. trim, then shrink)"), Modifier.fillMaxWidth().testTag("video-again")) { load(Uri.fromFile(r.file)) }
@@ -363,7 +366,7 @@ private fun actionLabel(mode: VMode, sizeLbl: String): String = when (mode) {
     VMode.AUDIO -> "Save the audio"
     VMode.GIF -> "Make a GIF"
     VMode.SOCIAL -> "Reshape it"
-    VMode.SPEED -> "Change the speed"
+    VMode.SPEED -> "Change speed"
 }
 
 private fun failText(mode: VMode): String = when (mode) {

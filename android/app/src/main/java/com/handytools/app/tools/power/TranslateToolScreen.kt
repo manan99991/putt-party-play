@@ -178,7 +178,7 @@ fun TranslateToolScreen() {
         textJob = scope.launch {
             try {
                 val res = TranslateEngine.translate(from, to, q) { downloading = true }
-                output = res
+                output = res; textError = TranslateEngine.kept()
                 Usage.use(ctx, QUOTA, Limits.FREE_TRANSLATE_PER_DAY) // only after success
                 packReady = true
                 HandyHaptics.light(ctx)

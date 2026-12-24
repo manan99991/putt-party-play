@@ -42,7 +42,8 @@ sealed class Payload {
 
 sealed class Outcome {
     /** [bare]: a hiding step that found nothing to hide. The copy is clean, but nobody may think something was covered. */
-    class Done(val value: Payload, val bare: Boolean = false) : Outcome()
+    /** [doubt]: what has to be looked at again in a result that was read off a picture. */
+    class Done(val value: Payload, val bare: Boolean = false, val doubt: String? = null, /** Said with the result: what is missing from a damaged recording or clip, or what was left out. */ val damaged: String? = null) : Outcome()
     /** [empty]: there was nothing in it to find, which isn't the same as going wrong. */
     class Stopped(val why: String, val empty: Boolean = false) : Outcome()
 }
@@ -116,21 +117,22 @@ object ChainRunner {
     /** @param dryRun true while the builder previews on sample data, so a step that keeps something (a running list) doesn't save it. */
     suspend fun run(chain: Chain, input: Payload, dryRun: Boolean = false): Outcome {
         val r = report(chain, input, dryRun = dryRun)
-        return r.result?.takeIf { r.completed }?.let { Outcome.Done(it) } ?: Outcome.Stopped(r.why ?: "Stopped.")
+        return r.result?.takeIf { r.completed }?.let { v -> Outcome.Done(v, doubt = r.lines.firstNotNullOfOrNull { (it.mark as? Mark.Doubt)?.why }, damaged = r.damaged) } ?: Outcome.Stopped(r.why ?: "Stopped.")
     }
 
     /** What happened to each step, for the person to see. */
     sealed class Mark {
+        /** Done, with something in it to look at again. */ class Doubt(val why: String) : Mark()
         object Ran : Mark(); object Bare : Mark(); object Skipped : Mark()
         /** Its "only if" didn't hold this time. */ class NotNeeded(val rule: StepRule) : Mark()
         class Stopped(val why: String) : Mark()
     }
     class Line(val block: Block, val mark: Mark)
     /** Where a run stands after a finished step, with everything made so far, so it can go on from there. */
-    class Checkpoint(val next: Int, val value: Payload, val lines: List<Line>, val size: Long)
-    class Report(val lines: List<Line>, val result: Payload?, val completed: Boolean, val why: String? = null, val checkpoint: Checkpoint? = null) {
+    class Checkpoint(val next: Int, val value: Payload, val lines: List<Line>, val size: Long, val damaged: String? = null)
+    class Report(val lines: List<Line>, val result: Payload?, val completed: Boolean, val why: String? = null, val checkpoint: Checkpoint? = null, val damaged: String? = null) {
         /** Said with the result, wherever it's shown. */
-        val caution: String? get() = if (lines.any { it.mark is Mark.Bare }) "No faces or personal text were found, so nothing was covered. Check it before you share it." else null
+        val caution: String? get() = damaged ?: if (lines.any { it.mark is Mark.Bare }) "No faces or personal text were found, so nothing was covered. Check it before you share it." else lines.firstNotNullOfOrNull { (it.mark as? Mark.Doubt)?.why }
     }
 
     /**
@@ -142,7 +144,7 @@ object ChainRunner {
         chain.problem(input.kind)?.let { return Report(emptyList(), null, false, it) }
         // A checkpoint from a tool that has since been changed is no use: start again.
         val start = from?.takeIf { it.next < chain.steps.size && chain.steps[it.next].gives(it.value.kind) != null }
-        var v = start?.value ?: input; val lines = ArrayList(start?.lines.orEmpty())
+        var v = start?.value ?: input; val lines = ArrayList(start?.lines.orEmpty()); var damaged = start?.damaged
         val size = start?.size ?: StepChecks.bytes(input)
         for (i in (start?.next ?: 0) until chain.steps.size) {
             kotlin.coroutines.coroutineContext.ensureActive()
@@ -150,21 +152,21 @@ object ChainRunner {
             val rule = s.only?.takeIf { !it.isBlank }
             if (rule != null && !StepChecks.holds(rule, v, if (v === input) size else 0)) lines += Line(s.block, Mark.NotNeeded(rule))
             else when (val r = perform(s, v, dryRun)) {
-                is Outcome.Done -> { v = r.value; lines += Line(s.block, if (r.bare) Mark.Bare else Mark.Ran) }
+                is Outcome.Done -> { v = r.value; damaged = damaged ?: r.damaged; lines += Line(s.block, if (r.doubt != null) Mark.Doubt(r.doubt) else if (r.bare) Mark.Bare else Mark.Ran) }
                 is Outcome.Stopped -> {
                     val why = com.handytools.app.tools.Trouble.take() ?: r.why
                     kotlin.coroutines.coroutineContext.ensureActive()
                     if (r.empty && i < chain.steps.size - 1 && (s.block.takes == s.block.gives || s.each)) lines += Line(s.block, Mark.Skipped)
                     else {
-                        val at = if (i > 0) Checkpoint(i, v, lines.toList(), size) else null
+                        val at = if (i > 0) Checkpoint(i, v, lines.toList(), size, damaged) else null
                         return Report(lines + Line(s.block, Mark.Stopped(why)), v.takeIf { it !== input }, false, why, at)
                     }
                 }
             }
-            if (i < chain.steps.size - 1) told(Checkpoint(i + 1, v, lines.toList(), size))
+            if (i < chain.steps.size - 1) told(Checkpoint(i + 1, v, lines.toList(), size, damaged))
         }
         // Nothing had to be done: what comes back is the very file that was given.
-        return Report(lines, if (v === input) StepChecks.asGiven(input) else v, true)
+        return Report(lines, if (v === input) StepChecks.asGiven(input) else v, true, damaged = damaged)
     }
 
     /** A step as the tool has it: once, or on every page or line. */
@@ -209,7 +211,7 @@ object ChainRunner {
                 b == Block.VIDEO_STILL && input is Payload.Clip ->
                     MediaEngine.videoFrame(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
                 b == Block.VIDEO_AUDIO && input is Payload.Clip ->
-                    VideoSteps.audio(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Doc(it, "m4a")) }
+                    VideoSteps.audio(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Doc(it, "m4a"), damaged = withContext(Dispatchers.IO) { com.handytools.app.tools.Hollow.say(com.handytools.app.HandyApp.instance, listOf(com.handytools.app.tools.Hollow.Used(input.uri)), sound = true) }) }
                         ?: Outcome.Stopped(com.handytools.app.I18n.t("Keep only the sound didn't find any sound in that video."))
                 b == Block.PRICE_COMPARE && input is Payload.Words ->
                     PriceDeal.bestDeal(input.text)?.let { Outcome.Done(Payload.Words(it)) } ?: none()
@@ -285,7 +287,7 @@ object ChainRunner {
                 }
                 b == Block.CONTACT_QR && input is Payload.Words -> {
                     // Only what is in the text goes into the code, so you choose what the other person gets.
-                    val c = com.handytools.app.tools.cards.CardReader.card(input.text)
+                    val c = CaptureClassifier.contact(input.text)
                     if (c.phones.isEmpty() && c.emails.isEmpty()) Outcome.Stopped(com.handytools.app.I18n.t("Contact as a QR code needs a phone number or an email, and didn't find one."))
                     else com.handytools.app.tools.power.CodesEngine.qrStyled(com.handytools.app.tools.cards.CardReader.vcard(c), step.settings["style"])?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
                 }
@@ -334,7 +336,8 @@ object ChainRunner {
                 b == Block.PULL_DETAILS && input is Payload.Words ->
                     TextTidy.details(input.text).let { if (it.isEmpty()) none() else Outcome.Done(Payload.Words(it.text)) }
                 b == Block.MAKE_TABLE && input is Payload.Words ->
-                    StepReading.sheet(input.text).let { if (it.isEmpty()) none() else Outcome.Done(Payload.Doc(it.toByteArray(), "csv")) }
+                    StepReading.sheet(input.text).let { if (it.isEmpty()) none() else { val d = com.handytools.app.tools.scancsv.DataGrab.doubts(com.handytools.app.tools.scancsv.DataGrab.tableRows(input.text).first, true)
+                        Outcome.Done(Payload.Doc(it.toByteArray(), "csv"), doubt = if (d.isEmpty()) null else com.handytools.app.I18n.f("Look at these cells again before you use the sheet: %@.", d.joinToString(", "))) } }
                 b == Block.SHRINK && input is Payload.Pic -> {
                     val mb = step.settings["mb"]?.toDoubleOrNull() ?: 2.0
                     val e = com.handytools.app.tools.power.Smaller.photo(input.bmp, com.handytools.app.tools.Bytes.of(mb.coerceAtLeast(0.01)), input.size)
@@ -399,7 +402,7 @@ object ChainRunner {
                 }
                 b == Block.BUSINESS_CARD && input is Payload.Words -> {
                     // The Business cards page's own reader: every number and address on the card, not only the first.
-                    val c = com.handytools.app.tools.cards.CardReader.card(input.text)
+                    val c = CaptureClassifier.contact(input.text)
                     // A contact with only a name can't be saved or sent by most apps, so it needs a way to reach the person.
                     if (c.phones.isEmpty() && c.emails.isEmpty()) Outcome.Stopped(com.handytools.app.I18n.t("Make a contact needs a phone number or an email, and didn't find one. Try a business card or a signature."))
                     else Outcome.Done(Payload.Doc((com.handytools.app.tools.cards.CardReader.vcard(c) + "\n").toByteArray(), "vcf"))

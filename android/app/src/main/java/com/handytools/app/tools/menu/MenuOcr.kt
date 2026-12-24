@@ -119,10 +119,10 @@ object MenuOcr {
     }
 
     /** The pages of a restaurant's PDF menu, as pictures (up to six). */
-    fun pdfPages(ctx: Context, uri: Uri): List<Bitmap> = runCatching {
+    fun pdfPages(ctx: Context, uri: Uri, from: Int = 0, most: Int = 1): List<Bitmap> = runCatching {
         ctx.contentResolver.openFileDescriptor(uri, "r")!!.use { fd ->
             PdfRenderer(fd).use { r ->
-                (0 until min(6, r.pageCount)).map { i ->
+                (from until min(from + most, r.pageCount)).map { i ->
                     r.openPage(i).use { p ->
                         val k = 2400f / max(p.width, p.height)
                         val b = Bitmap.createBitmap(max(1, (p.width * k).toInt()), max(1, (p.height * k).toInt()), Bitmap.Config.ARGB_8888)

@@ -74,7 +74,7 @@ enum class Block(val id: String, val title: String, val takes: Kind, val gives: 
     EMOJI_FACES("emojiFaces", "Emoji over faces", Kind.IMAGE, Kind.IMAGE, "Puts an emoji over every face. Handy for posting a photo without showing who is in it."),
     MEME("meme", "Add meme text", Kind.IMAGE, Kind.IMAGE, "Big white words across the top and bottom of the photo."),
     EMOJI_MOSAIC("emojiMosaic", "Rebuild it from emojis", Kind.IMAGE, Kind.IMAGE, "Rebuilds the photo out of hundreds of emojis. Zoom in to see them."),
-    VIDEO_SPEED("videoSpeed", "Slow it down or speed it up", Kind.VIDEO, Kind.VIDEO, "Slow motion, or two or four times faster. Comes out without sound."),
+    VIDEO_SPEED("videoSpeed", "Slow it down or speed it up", Kind.VIDEO, Kind.VIDEO, "1.5× to 10× faster or slower, or your own number. Full size and quality, voices at their own pitch."),
     VIDEO_LOOP("videoLoop", "Boomerang GIF", Kind.VIDEO, Kind.FILE, "The first couple of seconds played forwards and back, as a GIF that loops for ever."),
     ART_FILTER("artFilter", "Sketch, comic or pop art", Kind.IMAGE, Kind.IMAGE, "Redraws the photo as a pencil sketch, a comic, black and white or pop art."),
     VOICE_CHANGE("voiceChange", "Change the voice", Kind.AUDIO, Kind.AUDIO, "Plays the recording as a chipmunk, a deep voice or a giant."),
@@ -294,8 +294,10 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
                  val versus: Boolean = false,
                  /** Several photos flip like the pages of a book: a page-riffle video (the iPhone's flipbook). */
                  val flipbook: Boolean = false) {
-    val start: Kind get() = steps.firstOrNull()?.takes ?: Kind.IMAGE
-    val end: Kind? get() = if (steps.isEmpty()) null else given(steps.size)
+    /** Several videos joined and nothing else: a tool with no step of its own. */
+    val onlyJoins: Boolean get() = steps.isEmpty() && combine
+    val start: Kind get() = steps.firstOrNull()?.takes ?: if (onlyJoins) Kind.VIDEO else Kind.IMAGE
+    val end: Kind? get() = if (onlyJoins) Kind.VIDEO else if (steps.isEmpty()) null else given(steps.size)
     /** What step [i] is given when every step before it runs. */
     fun given(i: Int): Kind = steps.take(i).fold(start) { k, s -> s.gives(k) ?: s.block.gives }
 
@@ -305,7 +307,7 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
         return when {
             collage -> t("All of them in one picture"); gif -> t("One moving picture"); versus -> t("One picture that wipes from before to after"); onePage -> t("Both on one page")
             id == "where-i-am" -> t("Your place as a map link, in a message")
-            steps.isEmpty() -> t("One after another, with their own sound")
+            steps.isEmpty() -> t("One after another, with their own sound"); combine && start == Kind.VIDEO -> steps.joinToString("  ›  ") { t(it.title) } + "  ›  " + t("Join videos")
             combine && steps.first().block == Block.PDF_PAGES -> t("All in one PDF, in this order"); combine && steps.last().block == Block.PHOTO_PDF -> t("Each photo a page, in this order")
             else -> steps.joinToString("  ›  ") { t(it.title) }
         }
@@ -326,6 +328,7 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
 
     /** null when the steps fit together, otherwise a plain-words reason. */
     fun problem(starting: Kind = start): String? {
+        if (onlyJoins && starting == Kind.VIDEO) return null
         if (steps.isEmpty()) return com.handytools.app.I18n.t("Add at least one step.")
         // Everything the step above might hand over: a step with "only if" may be left out, and then what it was given goes on.
         var kinds = listOf(starting); var maybe: Int? = null
@@ -454,7 +457,7 @@ fun unsupportedNote(mime: String?, name: String?): String {
 object ChainOffers {
     fun forKind(kind: Kind, mine: List<Chain>, last: String?, text: String? = null): List<Chain> {
         val all = (mine + ChainTemplates.listed).filter {
-            it.steps.isNotEmpty() && it.start == kind && it.problem(kind) == null &&
+            (it.steps.isNotEmpty() || it.onlyJoins) && it.start == kind && it.problem(kind) == null &&
                 (kind != Kind.TEXT || text == null || fitsText(it, text))
         }.toMutableList()
         val i = all.indexOfFirst { it.id == last }
@@ -787,7 +790,7 @@ object ChainPlanner {
         fun title(i: Int): String = when {
             blocks[i] == Block.ART_FILTER -> when (chain.steps[i].settings["style"]) { "noir" -> com.handytools.app.I18n.t("Black and white photo"); "comic" -> com.handytools.app.I18n.t("Photo as a comic"); "pop" -> com.handytools.app.I18n.t("Pop art photo"); "sketch" -> com.handytools.app.I18n.t("Pencil sketch of a photo"); "film" -> com.handytools.app.I18n.t("Photo with an old film look"); "oil" -> com.handytools.app.I18n.t("Photo as an oil painting"); "watercolor" -> com.handytools.app.I18n.t("Photo as a watercolor"); else -> blocks[i].title }
             blocks[i] == Block.PDF_PAGES && chain.combine && chain.steps[i].settings["pages"].isNullOrEmpty() -> "Join PDFs"
-            blocks[i] == Block.VIDEO_SPEED -> if (chain.steps[i].settings["speed"] == "slow") com.handytools.app.I18n.t("Slow it down") else com.handytools.app.I18n.t("Speed it up")
+            blocks[i] == Block.VIDEO_SPEED -> if (TextTidy.speedRate(chain.steps[i].settings["speed"]) < 1) com.handytools.app.I18n.t("Slow it down") else com.handytools.app.I18n.t("Speed it up")
             // Two tools for two sizes, languages or lengths are told apart by name.
             blocks[i] == Block.SHRINK -> com.handytools.app.I18n.f("Shrink to %@", TextTidy.limitLabel(chain.steps[i].settings["mb"]?.toDoubleOrNull() ?: 2.0))
             blocks[i] == Block.VIDEO_SHRINK -> com.handytools.app.I18n.f("Shrink a video to %@", TextTidy.limitLabel(TextTidy.videoLimit(chain.steps[i].settings["mb"])))

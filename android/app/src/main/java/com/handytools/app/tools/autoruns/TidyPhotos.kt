@@ -54,7 +54,7 @@ object TidyPhotos {
     suspend fun scan(ctx: Context, now: Long = System.currentTimeMillis(), progress: (Double) -> Unit = {}): List<Group> = withContext(Dispatchers.Default) {
         val groups = ArrayList<Group>()
         // Old screenshots: read each (on the phone) and keep any with a code or the words of a ticket, booking or receipt.
-        val old = oldScreenshots(screenshots(ctx), now).take(400)
+        val old = oldScreenshots(screenshots(ctx), now)
         val text = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
         val codes = BarcodeScanning.getClient()
         val go = ArrayList<Shot>(); val stay = ArrayList<Shot>()

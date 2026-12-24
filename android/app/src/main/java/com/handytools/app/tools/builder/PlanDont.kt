@@ -71,7 +71,7 @@ object PlanDont {
     private class Of(val id: String, words: String, scripts: String, val by: Set<Block>, val itself: Set<Block> = by, val added: Boolean = false) {
         private val rx = Regex("""(?<!\p{L})(?:$words)(?!\p{L})|$scripts"""); fun named(s: String) = rx.containsMatchIn(s) }
     private val kinds: List<Of> = listOf(
-        Of("sound", "sounds?|audio|music|voices?|sonido|musique|música|musica|son|ton|musik|suono|som|áudio", "आवाज़|आवाज|संगीत|音楽|音声|音を|音は|声音|音乐", setOf(Block.VIDEO_MUTE, Block.VIDEO_SPEED, Block.VIDEO_GIF, Block.VIDEO_LOOP, Block.VIDEO_STILL), setOf(Block.VIDEO_MUTE)),
+        Of("sound", "sounds?|audio|music|voices?|sonido|musique|música|musica|son|ton|musik|suono|som|áudio", "आवाज़|आवाज|संगीत|音楽|音声|音を|音は|声音|音乐", setOf(Block.VIDEO_MUTE, Block.VIDEO_GIF, Block.VIDEO_LOOP, Block.VIDEO_STILL), setOf(Block.VIDEO_MUTE)),
         Of("place", "locations?|gps|metadata|exif|ubicación|localisation|lieu|standort|posizione|localização", "स्थान|位置|場所", setOf(Block.STRIP_LOCATION, Block.SHRINK, Block.CONVERT, Block.VIDEO_SHRINK, Block.WATERMARK, Block.RESIZE_PHOTO, Block.HIDE_SENSITIVE, Block.ENHANCE, Block.ART_FILTER), setOf(Block.STRIP_LOCATION)),
         Of("back", "background|fondo|fond|arrière-plan|hintergrund|sfondo|fundo", "背景|पृष्ठभूमि|बैकग्राउंड", setOf(Block.CUTOUT, Block.STICKER, Block.PASSPORT_PHOTO)), Of("color", "colou?rs?|colores|couleurs?|farben?|colori|cores", "रंग|色|颜色", setOf(Block.ART_FILTER)),
         Of("look", "quality|resolution|sharpness|blurry|blurred|calidad|qualité|qualität|qualità|qualidade", "画質|质量|画质|क्वालिटी", setOf(Block.SHRINK, Block.PDF_SHRINK, Block.VIDEO_SHRINK), emptySet()),
@@ -82,11 +82,11 @@ object PlanDont {
         Of("shape", "dimensions|shape|proportions|stretch\\w*|crop\\w*|recort\\w*|recadr\\w*|zuschneiden|ritagli\\w*|cort[aá]\\w*", "切り取|裁剪|क्रॉप", setOf(Block.RESIZE_PHOTO, Block.VIDEO_VERTICAL, Block.PASSPORT_PHOTO)),
         Of("pages", "pages?|páginas?|seiten?|pagine", "ページ|पन्ने|पेज", setOf(Block.PDF_PAGES)))
 
-    /** Asked before anything is built: the same "which way round" page as a password's. */
+    /** Said before anything is built: go on without that wish, which the plan then names, or say it another way. */
     fun question(ask: String, part: String): Describe.Said.Ask {
         val at = ask.indexOf(part); val without = (if (at < 0) ask else ask.removeRange(at, at + part.length)).replace(Regex(""" +"""), " ").trim().trimEnd(',', ';', '.', '、', '，').trim().replace(Regex("""(?i)(?:,|\s)+(?:and|but|then|y|pero|et|mais|und|aber|e|ma|mas|और|लेकिन|पर)$"""), "").trim()
-        val t = part.lowercase(); val m = first.find(t) ?: last.find(t); val with = if (m == null || at < 0) ask else ask.replaceRange(at + m.range.first, at + m.range.last + 1, "").replace(Regex(" +"), " ").trim()
-        return Describe.Said.Ask(I18n.f("What about “%@”?", part.take(60)), I18n.t("Leave that part out") to without.ifEmpty { with }, I18n.t("Do that part too") to with)
+        // "Leave that part out" read as if the prices would go; this says what happens.
+        return Describe.Said.Ask(I18n.f("Tenzy can't keep to “%@”.", part.take(60)), I18n.t("Go on without it") to without.ifEmpty { ask }, without = part)
     }
 
     // ------------------------------------------------------------------ a size nobody could read

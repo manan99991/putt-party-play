@@ -33,7 +33,9 @@ import java.io.File
 object AudioJobs {
     /** What a finished run made. [files] are ready to play, save and share; [text] is for the notes tools. */
     data class Result(val files: List<File>, val mime: String, val headline: String, val facts: List<String> = emptyList(),
-                      val text: String? = null, val extra: Any? = null)
+                      val text: String? = null, val extra: Any? = null,
+                      /** What of the person's own files went into it, so a damaged stretch is told; [damaged] is what is said about it. */
+                      val used: List<AudioCore.Piece> = emptyList(), val damaged: String? = null)
 
     class State(val tool: String) {
         var running by mutableStateOf(false); internal set
@@ -73,7 +75,7 @@ object AudioJobs {
                     // At most 5 updates a second, so the page never drowns in redraws.
                     val now = System.currentTimeMillis()
                     if (now - lastTick > 200 || p >= 1f) { lastTick = now; s.progress = p }
-                }, cancelled)
+                }, cancelled).let { r -> if (r.used.isEmpty()) r else r.copy(damaged = listOfNotNull(r.damaged, com.handytools.app.tools.Hollow.say(app, r.used.map { com.handytools.app.tools.Hollow.Used(it.uri, (it.startSec * 1000).toLong(), (it.endSec * 1000).toLong()) }, sound = true)).joinToString(" ").ifEmpty { null }) }
             }
             withContext(Dispatchers.Main) {
                 s.running = false
