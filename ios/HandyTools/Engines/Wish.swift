@@ -68,7 +68,7 @@ extension Wish {
         let ranked = rank(words, offered)
         // A size, two jobs at once: what the planner builds from it runs on this very thing.
         let answer = ChainPlanner.answer(withNoun(said, kind))
-        if let c = answer.chain, answer.sure, answer.cannot.isEmpty, c.problem(starting: kind) == nil, c.unavailable == nil, c.steps.count > 1 || c.steps.first?.settings.isEmpty == false && (ranked.first?.score ?? 0) < sure {
+        if !asks(said), let c = answer.chain, answer.sure, answer.cannot.isEmpty, c.problem(starting: kind) == nil, c.unavailable == nil, c.steps.count > 1 || c.steps.first?.settings.isEmpty == false && (ranked.first?.score ?? 0) < sure {
             return Wish(want: .do, jobs: ranked.prefix(2).map(\.id), sure: true, plan: c)
         }
         let beyond = !PlanComplete.beyond(" " + said + " ").isEmpty
@@ -78,7 +78,7 @@ extension Wish {
             return Wish(want: .unclear, jobs: Array(offered.prefix(3)), cannot: order ? [words] : [])
         }
         let second = ranked.count > 1 ? ranked[1].score : 0
-        return Wish(want: .do, jobs: ranked.prefix(3).filter { $0.score >= best.score * 0.55 }.map(\.id), sure: best.score >= sure && best.score - second >= 0.12)
+        return Wish(want: .do, jobs: ranked.prefix(3).filter { $0.score >= best.score * 0.55 }.map(\.id), sure: best.score >= sure && best.score - second >= 0.12 && (answers.contains(best.id) || !asks(said)))
     }
 
     /// "Every time…", "a tool that…": something to keep, not something to do once.
@@ -176,6 +176,10 @@ extension Wish {
         let all = Double(Set(lines.map(\.id)).count)
         return m.mapValues { 0.35 + log(1 + all / Double($0.count)) }
     }()
+    private static func length(_ s: String) -> Bool { Rx.of(#"\b\d+ ?(?:s|secs?|seconds?|mins?|minutes?)\b|\b\d+:\d\d\b"#).hit(s) }
+    /// Jobs that answer a question about the thing. Any other job is offered, never started, when what was said is a question: "is this ok to sign" must not open the signing page.
+    static let answers: Set<String> = ["tool-shield", "tool-terms", "tool-identify", "tool-parksign", "tool-billsplit", "tool-menu", "tool-pricecheck", "tool-fixit", "tool-thinking", "tool-qrwifi", "chain-photo-words", "chain-photo-listen", "chain-pdf-summary", "tool-translate"]
+    private static func asks(_ s: String) -> Bool { s.contains("?") || Rx.of(#"^\W*(?:is|are|am|do|does|did|should|what|who|why|when|where|which|how|will|would)\b"#).hit(s) }
     /// The words that carry it. When every word is a small one ("what is this", "is it real"), they're all kept.
     static func words(_ s: String) -> [String] {
         let w = NearTools.words(s)
@@ -192,6 +196,9 @@ extension Wish {
             best[l.id] = best[l.id].map { max($0, score) + 0.08 * min($0, score) } ?? score
         }
         let place = Dictionary(offered.enumerated().map { ($1, $0) }, uniquingKeysWith: min)
+        // A value in the sentence says what it's for: a language, a size, a time, page numbers.
+        let said = PlannerWords.tidy(PlanReader.english(raw)).lowercased()
+        for (id, there) in [("tool-translate", PlanReader.language(said) != nil), ("tool-fitit", !ChainPlanner.sizes(in: said).isEmpty), ("tool-video", length(said)), ("tool-audioedit", length(said)), ("tool-pdfpages", Rx.of(#"\bpages? \d|\b\d+(?:st|nd|rd|th)? page\b"#).hit(said))] where there && can.contains(id) { best[id, default: 0] += 0.4 }
         return best.map { (id: $0.key, score: $0.value + 0.25 * max(0, 1 - Double(place[$0.key] ?? 9) / 8)) }.sorted { $0.score != $1.score ? $0.score > $1.score : $0.id < $1.id }
     }
 }
