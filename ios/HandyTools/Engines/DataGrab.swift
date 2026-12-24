@@ -633,6 +633,12 @@ enum DataGrab {
     private static let timeRange = #"(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?\s*(?:-|–|—|to|until|till)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)"#
     private static let oneTime = #"\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)"#
 
+    /// The one weekday a line names, when it gives no date in figures: 1 for Sunday.
+    private static func weekday(_ l: String) -> Int? {
+        let found = Rx.of(#"(?i)(?<!\p{L})(sun|mon|tue|wed|thu|fri|sat)(?:s|nes|rs|ur)?(?:day)?(?!\p{L})"#).all(l).map { $0[1].lowercased() }
+        guard found.count == 1, !Rx.of(#"(?i)(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\p{L}*\.? ?\d|\d(?:st|nd|rd|th)?(?: of)? ?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|\d{1,2}[./-]\d{1,2}"#).hit(l) else { return nil }
+        return ["sun", "mon", "tue", "wed", "thu", "fri", "sat"].firstIndex(of: found[0]).map { $0 + 1 }
+    }
     private static func squash(_ s: String) -> String { s.lowercased().filter { $0.isLetter || $0.isNumber } }
     /// An event from a poster, flyer or invite. `heights` (each piece of text → its printed height, from the
     /// photo) lets the biggest words become the title, the way a person reads a poster.
@@ -681,6 +687,8 @@ enum DataGrab {
         }
         if day == nil, let d = dateMatches(in: joined, daysFirst: true).first?.date { day = d }
         if day == nil, let d = monthDay(in: joined, now: now) { day = d }
+        // "Before 5pm Saturday" is a Saturday: a weekday that's named, with no date beside it, is the next one of that name.
+        if let i = dayLine, let d = day, let named = weekday(flat[i]), cal.component(.weekday, from: d) != named { day = cal.nextDate(after: cal.startOfDay(for: now).addingTimeInterval(-1), matching: DateComponents(weekday: named), matchingPolicy: .nextTime) ?? d }
         if var d = day {
             // "Saturday Oct 20" with no year is the next one, never one already gone.
             if !hasYear, d < cal.startOfDay(for: now), let next = cal.date(byAdding: .year, value: 1, to: d) { d = next }

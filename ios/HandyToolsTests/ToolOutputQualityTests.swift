@@ -43,6 +43,7 @@ final class ToolOutputQualityTests: XCTestCase {
     }
     /// The same bar for all: every case is right. Which ones aren't stands in the failure.
     private func passed(_ good: Double, _ n: Double, _ lines: [String], least: Double, file: StaticString = #filePath, line: UInt = #line) {
+        if good != n { for l in lines.dropFirst() where !l.hasSuffix("| ok") && !l.hasSuffix("| ") && !l.hasSuffix("| no location") && !(l.hasPrefix("under 2 MB") && l.hasSuffix("KB")) { print("AUDIT| BAD " + l.replacingOccurrences(of: "\t", with: " / ").prefix(240)) } }
         XCTAssertGreaterThanOrEqual(n, least, "too few cases ran", file: file, line: line); XCTAssertEqual(good, n, lines.filter { l in l.range(of: #"\| *\S"#, options: .regularExpression) != nil && !l.hasSuffix("| ok") }.dropFirst().prefix(12).joined(separator: " ## "), file: file, line: line)
     }
 
