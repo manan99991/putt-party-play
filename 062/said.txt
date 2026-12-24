@@ -1,0 +1,22 @@
+application/pdf shared: 0
+LOCK [('Watermark every page', False)] {Back} | Lock a PDF | Lease agreement.pdf | {Page 1 as it will look} | Watermark every page | {Watermark every page} | Password to open | {Password to open} [x] | Password | Type it again | Type a password, or switch it off. | {Make a strong one for me} | Make a strong one for me | Anyone opening th
+image/jpeg shared: 0
+2 Looking for receipts…  / Reading photo 1 of 4 
+133 Looking for receipts…  / Reading photo 2 of 4  / About 6:40 left
+140 Looking for receipts…  / Reading photo 2 of 4  / About 7:09 left
+146 Looking for receipts…  / Reading photo 2 of 4  / About 7:30 left
+152 Looking for receipts…  / Reading photo 2 of 4  / About 7:46 left
+158 Looking for receipts…  / Reading photo 2 of 4  / About 8:05 left
+164 Looking for receipts…  / Reading photo 2 of 4  / About 8:22 left
+169 Looking for receipts…  / Reading photo 2 of 4  / About 8:38 left
+175 Looking for receipts…  / Reading photo 2 of 4  / About 8:54 left
+180 Looking for receipts…  / Reading photo 2 of 4  / About 9:12 left
+185 Looking for receipts…  / Reading photo 2 of 4  / About 9:27 left
+189 Read 4 receipts  / Reading photo 3 of 4  / About 3:14 left
+193 Read 4 receipts  / Reading photo 3 of 4  / About 3:18 left
+197 Read 4 receipts  / Reading photo 4 of 4  / About 1:08 left
+201 Read 4 receipts  / Reading photo 4 of 4  / About 1:09 left
+205 Read 4 receipts 
+{Back} | 4 receipts | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | {File 3} | {In use. Tap to leave it out.} | {File 4} | {In use. Tap to leave it out.} | Read 4 receipts | Check them, then add to your expense sheet or send as Excel | GREENFIELD HARDWARE | 28 Nov 2026 · Tax 13.41 | 186.38 | {Leave this one out} | Bäckerei Löwenherz GmbH | 3 Dec 2026 · Tax 1.48 | 16.55 | {Leave this one out} | ANNAPURNA SWEETS & SAVOURIES | 5 Dec 2026 · Tax 50.76 | 1065.76 | {Leave this one out} | THE REALLY VERY LONG NAMED INTERNATIONAL | 19 Dec 2026 | 118.45 | {Leave this one out} | Tap anything that isn't right and change it. | {Add 4 to my expense sheet} | Add 4 to my expense sheet | {Send 4 as Excel} | Send 4 as Excel
+
+[293 s]
