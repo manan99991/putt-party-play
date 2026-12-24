@@ -65,7 +65,8 @@ class LeftoversPhotosOnDeviceTest {
     @Test fun aFingerOnThePhotoScrollsAndPaintsNothing() {
         pick("scrubber", "Pick photos", asset("person.jpg")); assertTrue(h.until(40, "Hiding ")); h.shot("scrub-ready")
         assertTrue("the photo's own lines are in sight after choosing", h.ui.findObjects(By.descContains("Scrubbed preview")).any { it.visibleBounds.height() > 300 })
-        fun areas() = h.ui.findObjects(By.textContains("Hiding ")).firstOrNull()?.text; h.find("Hiding "); val was = areas()
+        fun areas() = h.ui.findObjects(By.textContains("Hiding ")).firstOrNull()?.text
+        h.find("Hiding "); val was = areas()
         val p = h.ui.findObject(By.descContains("Scrubbed preview")).visibleBounds; h.ui.swipe(p.centerX(), p.centerY() + p.height() / 5, p.centerX(), p.centerY() - p.height() / 5, 20); Thread.sleep(1200)
         val moved = h.ui.findObject(By.descContains("Scrubbed preview"))?.visibleBounds; h.find("Hiding "); assertEquals("nothing painted", was, areas()); assertTrue("the page moved: $p to $moved", moved != p); assertFalse(h.says("Clear my brush strokes"))
         h.tap("Hide more with your finger"); h.find("Brush on"); val q = h.ui.findObject(By.descContains("Scrubbed preview")).visibleBounds; h.ui.swipe(q.left + 60, q.centerY(), q.left + 200, q.centerY(), 20); assertTrue("with the brush it does", h.find("Clear my brush strokes") != null)
