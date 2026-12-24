@@ -107,11 +107,14 @@ final class WowShowTests: XCTestCase {
 
     // MARK: Put Me In, Pro Camera
 
-    func testOwnScenesAreLookedAtFirst() {
-        XCTAssertNil(SceneWords.problem("riding a giant snail through Rome")); XCTAssertNil(SceneWords.problem("montando un caballo en la playa")); XCTAssertNil(SceneWords.problem("海辺で乗馬している"))
-        for bad in ["", "  ", "!!", "a"] { XCTAssertNotNil(SceneWords.problem(bad)) }
+    func testOwnScenesAreLookedAtFirst() async {
+        let none: @Sendable (String) -> [String] = { _ in [] }
+        for good in ["riding a giant snail through Rome", "montando un caballo en la playa", "海辺で乗馬している"] { let p = await SceneWords.problem(good, reader: none); XCTAssertNil(p) }
+        for bad in ["", "  ", "!!", "a"] { let p = await SceneWords.problem(bad, reader: none); XCTAssertNotNil(p) }
+        let named = await SceneWords.problem("dinner with Someone Famous", reader: { _ in ["Someone Famous"] }); XCTAssertEqual(named?.hasPrefix("Real people"), true)
         XCTAssertEqual(SceneWords.clean("  on a   beach. "), "on a beach")
-        print("DIAG|names \(SceneWords.names("having dinner with Abraham Lincoln in Paris"))")
+        // A reader that never answers doesn't hold the page.
+        let from = Date(), slow = await SceneWords.problem("on a beach", reader: { _ in Thread.sleep(forTimeInterval: 30); return ["x"] }); XCTAssertNil(slow); XCTAssertLessThan(Date().timeIntervalSince(from), 8)
     }
     func testTheCameraRow() {
         XCTAssertEqual(CamChoice.times(120, main: 73), 0.5); XCTAssertEqual(CamChoice.times(73, main: 73), 1); XCTAssertEqual(CamChoice.times(28, main: 73), 3); XCTAssertEqual(CamChoice.times(17, main: 73), 5); XCTAssertEqual(CamChoice.times(0, main: 73), 1)

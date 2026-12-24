@@ -50,6 +50,7 @@ struct SceneSwapView: View {
     @State private var look: CartoonMaker.Look = .cartoon
     @State private var own = ""
     @State private var ownProblem: String?
+    @State private var checking = false
     @State private var result: UIImage?
     @State private var resultURL: URL?
     @State private var working = false
@@ -72,7 +73,7 @@ struct SceneSwapView: View {
                     HStack(spacing: HandySpacing.s8) {
                         TextField(L("Riding a giant snail through Rome"), text: Binding(get: { own }, set: { own = String($0.prefix(SceneWords.most)); ownProblem = nil })).textFieldStyle(.handy)
                             .submitLabel(.go).onSubmit { drawOwn() }.accessibilityIdentifier("scene-own")
-                        Button(L("Draw")) { drawOwn() }.compactButton().disabled(working || own.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityIdentifier("scene-own-draw")
+                        Button(L("Draw")) { drawOwn() }.compactButton().disabled(working || checking || own.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityIdentifier("scene-own-draw")
                     }
                     if let ownProblem { SayText(ownProblem).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                     ForEach(Self.groups) { g in
@@ -145,9 +146,15 @@ struct SceneSwapView: View {
 
     /// Their own words, looked at first so Apple's window doesn't open just to say no.
     private func drawOwn() {
-        if let why = SceneWords.problem(own) { ownProblem = why; return }
-        let t = SceneWords.clean(own)
-        ownProblem = nil; scene = Situation(id: "own", emoji: "✍️", name: t, prompt: t); draw()
+        guard !checking else { return }
+        checking = true; ownProblem = nil
+        let said = own
+        Task { @MainActor in
+            let why = await SceneWords.problem(said); checking = false
+            guard said == own else { return }
+            if let why { ownProblem = why; return }
+            let t = SceneWords.clean(said); scene = Situation(id: "own", emoji: "✍️", name: t, prompt: t); draw()
+        }
     }
 
     private func take(_ img: UIImage) {
