@@ -20,7 +20,7 @@ object PlanNamed {
     fun with(s0: String, ask: String, c0: Chain): Chain { val s = " " + s0.trim() + " "; val c = c0.copy(steps = c0.steps.filterNot { against(s, it.block) }); return c.copy(steps = c.steps.map { st -> when (st.block) {
         // Two sizes ("my 40 mb video to 10 mb"): the one that's wanted, not the one it has.
         Block.SHRINK, Block.PDF_SHRINK, Block.VIDEO_SHRINK -> SIZE.findAll(s).toList().takeIf { it.size > 1 }?.lastOrNull { !now(s, it) }?.let { m -> mb(m)?.let { x -> st.copy(settings = st.settings + ("mb" to if (st.block == Block.SHRINK) x.toString() else maxOf(1, x.toInt()).toString())) } } ?: st
-        Block.VIDEO_SPEED -> SPEED.findAll(s).firstNotNullOfOrNull { rate(it) }?.let { n -> TextTidy.SPEEDS.firstOrNull { it.third == n } }?.let { st.copy(settings = st.settings + ("speed" to it.first)) } ?: st
+        Block.VIDEO_SPEED -> SPEED.findAll(s).firstNotNullOfOrNull { rate(it) }?.let { TextTidy.speedSetting(it) }?.let { st.copy(settings = st.settings + ("speed" to it)) } ?: st
         Block.VIDEO_ROTATE -> Regex("""\b(180|270) ?(?:degrees?|°)""").find(s)?.let { st.copy(settings = st.settings + ("turn" to if (it.groupValues[1] == "180") "flip" else "left")) } ?: st
         Block.SPEECH_TEXT -> (spoken(s) ?: PlanFill.tongues(ask).spoken)?.let { st.copy(settings = st.settings + ("lang" to it)) } ?: st
         Block.READ_ALOUD -> Regex("""\bread\b.{0,30}\b(slow|fast|quick)\w*\b|\b(slow|fast|quick)\w* (?:\w+ )?read\w*\b""").find(s)?.let { m -> st.copy(settings = st.settings + ("speed" to if ("slow" in m.value) "slow" else "fast")) } ?: st
@@ -33,7 +33,7 @@ object PlanNamed {
     private val SIZE = Regex("""\b(\d+(?:[.,]\d+)?) ?(mb|megabytes?|kb|kilobytes?|gb|gigabytes?)\b""")
     private fun mb(m: MatchResult): Double? = m.groupValues[1].replace(',', '.').toDoubleOrNull()?.let { it * when (m.groupValues[2][0]) { 'k' -> 0.001; 'g' -> 1000.0; else -> 1.0 } }
     // "1.5 times", "1.5x", "at half speed", "twice as fast"; the word for times in the app's languages.
-    private val SPEED = Regex("""\b(?:(\d+(?:[.,]\d+)?) ?(?:x|times|veces|fois|volte|vezes|mal|fache?n?|गुना|倍)(?! ?\d)(?! a | per )(?: (?:as )?(?:fast\w*|slow\w*|speed|quick\w*))?|(half|double|twice|triple|three times|four times) (?:as |the )?(?:fast\w*|slow\w*|speed|quick\w*))""")
+    private val SPEED = Regex("""\b(?:(\d+(?:[.,]\d+)?) ?(?:x|times|veces|fois|volte|vezes|mal|fache?n?|गुना|倍|(?= ?speed\b))(?! ?\d)(?! a | per )(?: (?:as )?(?:fast\w*|slow\w*|speed|quick\w*))?|(half|double|twice|triple|three times|four times) (?:as |the )?(?:fast\w*|slow\w*|speed|quick\w*))""")
     private fun rate(m: MatchResult): Double? = (m.groupValues[1].replace(',', '.').toDoubleOrNull() ?: number[m.groupValues[2]])?.let { if ("slow" in m.value && it > 1) 1 / it else it }
     private const val SOUND = "sound|audio|music|voices?"; private const val PLACE = "locations?|gps(?: data| info| tags?)?|metadata|exif|place it was taken"
     private fun keeps(s: String, what: String) = Regex("""\b(?:keep\w*|leave|leaving|with|don'?t (?:\w+ )?(?:remove|lose|touch|mute|take|drop|delete|strip|change)|do not (?:\w+ )?(?:remove|lose|touch|mute|take|drop|delete|strip|change)|without (?:losing|removing|touching|changing|muting)|not lose) (?:out |off )?(?:the |its |my |any |all the |original )*(?:$what)\b(?! (?:\w+ ){0,2}(?:removed|taken|stripped|off|out|gone|deleted|hidden|erased|cleared))""").find(s)

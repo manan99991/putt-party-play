@@ -129,8 +129,9 @@ class DescribeTest {
     @Test fun whatWasNamedExactlyIsInItOrSaid() {
         fun set(ask: String, b: Block, k: String) = plan(ask).chain.steps.first { it.block == b }.settings[k]
         assertEquals("faster", set("make my video 4 times faster", Block.VIDEO_SPEED, "speed")); assertEquals("fast", set("make my video twice as fast", Block.VIDEO_SPEED, "speed")); assertEquals("slow", set("play my video at half speed", Block.VIDEO_SPEED, "speed"))
+        for ((ask, x) in listOf("speed my video up 1.5 times" to 1.5, "make my video 3 times faster" to 3.0, "play my video at 0.75 speed" to 0.75, "make my video 1.25x faster" to 1.25, "convertir mi video a 1,5 veces más rápido" to 1.5)) { assertEquals(ask, x, TextTidy.speedRate(set(ask, Block.VIDEO_SPEED, "speed")), 0.0); assertEquals(ask, emptyList<String>(), plan(ask).not) }
         assertEquals("10", set("shrink my 40 MB video to 10 MB", Block.VIDEO_SHRINK, "mb")); assertEquals("slow", set("read this text aloud slowly", Block.READ_ALOUD, "speed"))
-        for ((ask, what) in listOf("speed my video up 1.5 times" to "1.5 times", "make my video 50% smaller" to "50%", "make a gif from my video that is 3 seconds long" to "3 seconds", "from my recording make a word document" to "word document", "write my video's words and turn them into Italian subtitles" to "italian"))
+        for ((ask, what) in listOf("speed my video up 30 times" to "30 times", "make my video 50% smaller" to "50%", "make a gif from my video that is 3 seconds long" to "3 seconds", "from my recording make a word document" to "word document", "write my video's words and turn them into Italian subtitles" to "italian"))
             assertTrue("$ask: ${plan(ask).not}", plan(ask).not.any { what in it.lowercase() })
         for (ask in listOf("make my video twice as fast", "shrink my 40 MB video to 10 MB", "my 10 minute recording, write it out", "resize my photo to 800 by 600", "trim my video to the first 20 seconds")) assertEquals(ask, emptyList<String>(), plan(ask).not)
         assertEquals("flip", set("rotate my video 180 degrees", Block.VIDEO_ROTATE, "turn")); assertEquals("hi", set("write out this Hindi lecture and summarise it", Block.SPEECH_TEXT, "lang"))
@@ -170,7 +171,7 @@ class DescribeTest {
     }
     @Test fun itSaysSoWhenItIsNotSure() {
         for (ask in listOf("shrink my photo", "turn my photo into a pdf", "write out my recording and translate it into Spanish", "make my video smaller and put captions on it")) assertTrue(ask, plan(ask).sure)
-        for (ask in listOf("speed my video up 1.5 times", "compress my photo but keep the location", "make my photo smaller for the zorbing club")) assertFalse(ask, plan(ask).sure)
+        for (ask in listOf("make my video 50% smaller", "compress my photo but keep the location", "make my photo smaller for the zorbing club")) assertFalse(ask, plan(ask).sure)
     }
     /** Two questions in a row are one too many: what was picked goes to the plan, and what still has no place is said on it. */
     @Test fun onlyOneQuestionEver() {

@@ -175,7 +175,7 @@ object Describe {
             Block.VIDEO_MUTE -> t("Take the sound out of the video")
             Block.VIDEO_AUDIO -> t("Keep only the sound, without the picture")
             Block.VIDEO_ROTATE -> t(when (v["turn"]) { "left" -> "Turn it to the left"; "flip" -> "Turn it upside down"; else -> "Turn it to the right" })
-            Block.VIDEO_SPEED -> f("Change the speed: %@", t(TextTidy.SPEEDS.firstOrNull { it.first == v["speed"] }?.second ?: TextTidy.SPEEDS[0].second))
+            Block.VIDEO_SPEED -> f("Change the speed: %@", TextTidy.speedLabel(v["speed"]))
             Block.VIDEO_LOOP -> t(if (v["style"] == "reverse") "Play it backwards, as a GIF" else "Play it forwards and back, as a GIF")
             Block.ART_FILTER -> f("Change the look: %@", t(PixelArt.STYLES.firstOrNull { it.first == PixelArt.style(v["style"]) }?.second ?: ""))
             Block.VOICE_CHANGE -> f("Change the voice: %@", t(TextTidy.VOICES.firstOrNull { it.first == v["voice"] }?.second ?: TextTidy.VOICES[0].second))

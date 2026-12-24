@@ -74,7 +74,7 @@ enum class Block(val id: String, val title: String, val takes: Kind, val gives: 
     EMOJI_FACES("emojiFaces", "Emoji over faces", Kind.IMAGE, Kind.IMAGE, "Puts an emoji over every face. Handy for posting a photo without showing who is in it."),
     MEME("meme", "Add meme text", Kind.IMAGE, Kind.IMAGE, "Big white words across the top and bottom of the photo."),
     EMOJI_MOSAIC("emojiMosaic", "Rebuild it from emojis", Kind.IMAGE, Kind.IMAGE, "Rebuilds the photo out of hundreds of emojis. Zoom in to see them."),
-    VIDEO_SPEED("videoSpeed", "Slow it down or speed it up", Kind.VIDEO, Kind.VIDEO, "Slow motion, or two or four times faster. Comes out without sound."),
+    VIDEO_SPEED("videoSpeed", "Slow it down or speed it up", Kind.VIDEO, Kind.VIDEO, "Slow motion, or faster by as much as you say. Comes out without sound."),
     VIDEO_LOOP("videoLoop", "Boomerang GIF", Kind.VIDEO, Kind.FILE, "The first couple of seconds played forwards and back, as a GIF that loops for ever."),
     ART_FILTER("artFilter", "Sketch, comic or pop art", Kind.IMAGE, Kind.IMAGE, "Redraws the photo as a pencil sketch, a comic, black and white or pop art."),
     VOICE_CHANGE("voiceChange", "Change the voice", Kind.AUDIO, Kind.AUDIO, "Plays the recording as a chipmunk, a deep voice or a giant."),
@@ -787,7 +787,7 @@ object ChainPlanner {
         fun title(i: Int): String = when {
             blocks[i] == Block.ART_FILTER -> when (chain.steps[i].settings["style"]) { "noir" -> com.handytools.app.I18n.t("Black and white photo"); "comic" -> com.handytools.app.I18n.t("Photo as a comic"); "pop" -> com.handytools.app.I18n.t("Pop art photo"); "sketch" -> com.handytools.app.I18n.t("Pencil sketch of a photo"); "film" -> com.handytools.app.I18n.t("Photo with an old film look"); "oil" -> com.handytools.app.I18n.t("Photo as an oil painting"); "watercolor" -> com.handytools.app.I18n.t("Photo as a watercolor"); else -> blocks[i].title }
             blocks[i] == Block.PDF_PAGES && chain.combine && chain.steps[i].settings["pages"].isNullOrEmpty() -> "Join PDFs"
-            blocks[i] == Block.VIDEO_SPEED -> if (chain.steps[i].settings["speed"] == "slow") com.handytools.app.I18n.t("Slow it down") else com.handytools.app.I18n.t("Speed it up")
+            blocks[i] == Block.VIDEO_SPEED -> if (TextTidy.speedRate(chain.steps[i].settings["speed"]) < 1) com.handytools.app.I18n.t("Slow it down") else com.handytools.app.I18n.t("Speed it up")
             // Two tools for two sizes, languages or lengths are told apart by name.
             blocks[i] == Block.SHRINK -> com.handytools.app.I18n.f("Shrink to %@", TextTidy.limitLabel(chain.steps[i].settings["mb"]?.toDoubleOrNull() ?: 2.0))
             blocks[i] == Block.VIDEO_SHRINK -> com.handytools.app.I18n.f("Shrink a video to %@", TextTidy.limitLabel(TextTidy.videoLimit(chain.steps[i].settings["mb"])))

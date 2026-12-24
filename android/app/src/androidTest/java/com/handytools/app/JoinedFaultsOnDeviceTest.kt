@@ -321,7 +321,7 @@ class JoinedFaultsOnDeviceTest {
         inst.runOnMainSync { BuilderHandoff.ask = "make my photo black and white and shrink it" }; page("builder"); until { tag("plan-page") }
         assertTrue(says("1. Change the look: Black and white") && says("2. Make the photo smaller than 2 MB")); assertEquals("nothing is saved before Build it", 0, com.handytools.app.tools.builder.ChainStore.load(ctx).size); rule.waitForIdle(); Thread.sleep(400); rule.waitForIdle(); Shots.save("joined-plan")
         rule.onNode(hasTestTag("plan-change-0")).performScrollTo().performClick(); until { tag("plan-swap-0") }; Shots.save("joined-plan-change")
-        rule.onNode(hasTestTag("plan-remove-1")).performScrollTo().performClick(); until { !tag("plan-line-1") }; rule.onNode(hasTestTag("plan-edit")).performScrollTo().assertIsDisplayed()
+        rule.onNode(hasTestTag("plan-remove-1")).performScrollTo().performClick(); until { !tag("plan-line-1") }; rule.onNode(hasTestTag("plan-no")).performScrollTo().assertIsDisplayed()
         rule.onNode(hasTestTag("plan-build")).performScrollTo().performClick(); until { !tag("plan-page") && com.handytools.app.tools.builder.ChainStore.load(ctx).size == 1 }
         assertEquals(listOf(Block.ART_FILTER), com.handytools.app.tools.builder.ChainStore.load(ctx).single().steps.map { it.block }); Shots.save("joined-plan-built")
         open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "add rain sounds to my video" }; page("builder"); until { tag("builder-near-0") }; Shots.save("joined-nearest")
