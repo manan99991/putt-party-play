@@ -33,7 +33,7 @@ Faults as found on f051058d8. 4, 10 and 14 are fixed as sentences (P042, P047). 
 | 14 | "Join 3 pdfs, number the pages and lock" is refused whole because of the page numbers | Build the rest, say what's missing | P023 | Describe it (af3446) |
 | 15 | An empty PDF is offered every PDF tool; Open shows Hex and "Ask us to support this file type" | "This file is empty" | P016-017 | File Viewer (af3446). **Fixed** |
 | 16 | Largest text: Home's tiles are cut to "Phot", "Vide", "Audi" | Whole words | F002 | HomeTabsScreen (af3446). **Fixed** |
-| 17 | A shared screenshot of a table has "Copy a table" as job 14, two screens down | Among the first jobs | P016-017 | share page (af3446) |
+| 17 | A shared screenshot of a table has "Copy a table" as job 14, two screens down | Among the first jobs | P016-017 | share page (af3446). **Fixed** (P061: "Copy the table" is the first card) |
 | 18 | Edit a video, Shrink: a 15.2 MB clip opens with 25 MB picked and comes out at **20.3 MB**, bigger than it went in | Never bigger; a limit below its size | P032 | video tool (fix-a). **Fixed** (P046: starts at 10 MB, 8.8 MB out, 14 s, upright) |
 | 19 | Keep it as a receipt, blurred photo of 186.38: fills in **3.25**, an item's price, and today's date. No warning | 186.38, or empty with "check this" | P032 | receipts (fix-a). **Fixed** (P044: 86.38 with "Check this total". The number is still wrong, but it asks) |
 | 20 | Free up space: "0 videos ... your photos are tidy" on a phone with 3 videos. Only pictures were allowed, and it doesn't say so | Ask for videos too | P035-036 | CleanupEngine (fix-a). **Fixed** (F030: it now checks the 3 videos) |
@@ -44,9 +44,10 @@ Faults as found on f051058d8. 4, 10 and 14 are fixed as sentences (P042, P047). 
 | 25 | Free phone: Home's "Medicines, Never miss a dose, Add" has no Pro mark and leads to the Pro page | A Pro mark | F026 | Home (af3446). **Fixed** (F033: PRO beside the button) |
 | 26 | Translate without internet: "Downloading the Spanish pack" for the 75 seconds I watched, never that there's no internet | "No internet" at once | F027 | Translate (sent to af3446). **Fixed** (F033: "Couldn't download... Connect once" within 8 s) |
 | 27 | Large and largest text: a shop's name breaks inside the word ("GREENFI / ELD") on the receipts card | Break between words | F025 | ManyFiles (af3446). **Fixed** (F033: whole words, except a very long one at the largest size) |
-| 28 | Free phone, Describe it: the "This will:" page doesn't say a step is Pro. Tapping Build it opens the Pro page | A Pro mark on the step, before the tap | F032-033 | Describe it (af3446) |
-| 29 | Describe it: "under 200 KB" can give 201.6 KB, because the limit is worked out as 204.8 KB. **Open** | Never over the size said | P056, P058 | Chain.kt line 995 (af3446) |
-| 30 | My tools: tools for different sizes have the same name, "Shrink to size". **Open** | The size in the name | P057 | Describe it (af3446) |
+| 28 | Free phone, Describe it: the "This will:" page doesn't say a step is Pro. Tapping Build it opens the Pro page | A Pro mark on the step, before the tap | F032-033 | Describe it (af3446). **Fixed** (F034: PRO beside the step) |
+| 29 | Describe it: "under 200 KB" can give 201.6 KB, because the limit is worked out as 204.8 KB. | Never over the size said | P056, P058 | Chain.kt line 995 (af3446). **Fixed** (P061: 149 KB and 174 KB) |
+| 30 | My tools: tools for different sizes have the same name, "Shrink to size". | The size in the name | P057 | Describe it (af3446). **Fixed** (P061: "Shrink to 300 KB", "Shrink to 200 KB") |
+| 31 | **A built tool that turns a photo of a table into a spreadsheet still makes the old wrong file**: prices under Qty in 2 of 6 orders, two quantities missing, the clock "9:41" as the heading. Copy a table itself is fixed (fault 3); the steps Read the words + Text to spreadsheet don't use that fix. The iPhone's steps give the right file. **Open** | The same table reader behind both | B005 | Build steps (fix-a, af3446) |
 
 ![Receipts: list, Excel, Keep receipts, Split a bill](final-test/receipts.jpg)
 ![Copy a table, its Excel file, Join screenshots](final-test/table.jpg)
@@ -57,7 +58,7 @@ Faults as found on f051058d8. 4, 10 and 14 are fixed as sentences (P042, P047). 
 
 ## Not tested
 
-- Anything after b4ac00165: ten commits are on the port branch by now (newest 64e3f3992), among them "the plan marks Pro steps" and "a receipt's day that can't be read stays empty".
+- Anything after d7df3d36d.
 - A real phone, the real camera, real notifications, Play purchases. Everything ran on an Android 14 emulator.
 - Reading a QR code from a photo (P7), a real run of Show it once (B3), turning an autorun on overnight, Spanish pages (X5), and the 40-page PDF beyond opening, signing, locking and keeping pages.
 - What Free up space says when videos are refused: Android gave the permission without asking.
@@ -86,6 +87,24 @@ Faults as found on f051058d8. 4, 10 and 14 are fixed as sentences (P042, P047). 
 - German: share pages, receipts and jobs are fully translated (F022).
 - Make a PDF searchable: 34 words found, really in the saved file (P040). Sign a PDF: the name is on page 1 of the saved file, all 40 pages are there (P041).
 - No crash in the app's crash log in my steps. The owner found one after f051058d8 (joining photos into one PDF closes the app on 2f634092a and b5fb5921b) and says it's fixed; I haven't tried that yet.
+
+## Newest: d7df3d36d (24 Dec)
+
+Build 51506904069 is green. Phones: [51509945662](https://github.com/manan99991/putt-party-play/actions/runs/51509945662) (Pro, every fault again, P059-063), [51509951638](https://github.com/manan99991/putt-party-play/actions/runs/51509951638) (free, F034), [51512809662](https://github.com/manan99991/putt-party-play/actions/runs/51512809662) (sentence sets 10 and 11 and real files, B003-005).
+
+- **Every earlier fault marked Fixed held on a repeat**, the very slow phone and the lock page included. New: a blurred receipt's date is now empty with "Check the date".
+- One old fault is still there by another way in: number 31.
+
+Two more fresh sets, their answers written and sealed before any run. The sentences are kept out of this file until both apps are done with them.
+
+| Set | App | Right | Right after one tap | Wrong, but shown in the plan | Plan and result differ | Refused though it can | First two |
+|---|---|---|---|---|---|---|---|
+| 10 | Android | 28 | 4 | 6 | 0 | 2 | **32 of 40** |
+| 11 | Android | 20 | 2 | 11 | 1 | 6 | **22 of 40** |
+| 10 | iPhone (39d4bf564) | 24 | 4 | 10 | 0 | 2 | **28 of 40** |
+| 11 | iPhone (39d4bf564) | 20 | 3 | 11 | 0 | 6 | **23 of 40** |
+
+Bar: 38 of 40, and 0 where plan and result differ. **Not met on either app.** On Android 19 built tools ran on real files. One gave a wrong file: number 31.
 
 ## Describe it on the frozen candidate: the two sets that decide
 
