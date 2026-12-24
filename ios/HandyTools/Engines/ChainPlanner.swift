@@ -94,7 +94,7 @@ enum ChainPlanner {
         if PlanComplete.hopeless(s) {
             let rest = PlanComplete.without(s)
             // "Add page numbers to a pdf" leaves "to a pdf", which isn't a request for one.
-            let bare = Rx.of(#"\b(?:to|on|in|onto|of|from|for|a|an|the|my|this|these|all|please|pdfs?|photos?|pictures?|images?|videos?|files?|documents?|recordings?)\b"#).replace(rest, " ")
+            let bare = Rx.of(#"\b(?:add|put|insert|include|give|make|write|do|to|on|in|onto|of|from|for|a|an|the|my|this|these|all|and|please|pdfs?|photos?|pictures?|images?|videos?|files?|documents?|recordings?)\b"#).replace(rest, " ")
             if !PlanSaid.asks(rest) || !bare.contains(where: \.isLetter) { return Answer(sure: false, cannot: extra + PlanComplete.beyond(s)) }
             extra += PlanComplete.beyond(s).filter { !PlanComplete.beyond(rest).contains($0) }; plain = rest.trimmingCharacters(in: .whitespaces); s = rest
         }

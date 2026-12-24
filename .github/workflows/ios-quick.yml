@@ -97,6 +97,10 @@ jobs:
           TEST_RUNNER_LOOKS_DIR="$D" TEST_RUNNER_LOOKS_ROUTES="$(tr '\n' ' ' < ../.github/quick/looks.txt)" xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" \
             -only-testing:HandyToolsUITests/LooksTests 2>&1 | grep -aE "error: |LOOKS|Test Case .*(passed|failed)" || true
           ls "$D"; (cd .. && bash .github/publish-log.sh ios-quick-looks "$D") || true
+      - name: Where a cold launch spends its time
+        if: ${{ !cancelled() && env.SIM_UDID != '' && hashFiles('.github/quick/launch.txt') != '' }}
+        timeout-minutes: 8
+        run: bash ../.github/tools/launch-profile.sh; rm -f launch-*.txt
       - name: Leave nothing behind
         if: always()
         run: |

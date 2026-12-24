@@ -109,7 +109,8 @@ import XCTest
         XCTAssertFalse(try plan("put the two sides of my driving licence on one page").chain.steps.contains { $0.block == .watermark })
     }
     func testWhatIsntIncludedIsNamed() throws {
-        XCTAssertFalse(try plan("straighten my photo and brighten it").not.contains { $0.contains("straighten") })
+        // Enhance doesn't level a photo on the iPhone, so that part is said, never dropped.
+        XCTAssertEqual(try plan("straighten my photo and brighten it").not, ["“straighten my photo”"])
         XCTAssertEqual(try plan("shrink all my photos but keep the originals").not, [], "it always makes a copy")
         XCTAssertEqual(ChainPlanner.answer("trim my recording and make it louder").cannot, ["“make it louder”"], "the other tool's part is named")
     }
