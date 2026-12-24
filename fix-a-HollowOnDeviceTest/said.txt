@@ -1,11 +1,17 @@
-NEWWORK| whole tone6.m4a sound: [] in 13 ms
-NEWWORK| whole tone.wav sound: [] in 8 ms
-NEWWORK| whole located.mp4 film: [] in 29 ms
-NEWWORK| whole located.mp4 sound: [] in 11 ms
-NEWWORK| whole long.mp4 film: [] in 45 ms
-NEWWORK| whole long.mp4 sound: [] in 5 ms
-NEWWORK| whole film10.mp4 film: [] in 1111 ms
+NEWWORK| whole tone6.m4a sound: [] in 10 ms
+NEWWORK| whole tone.wav sound: [] in 9 ms
+NEWWORK| whole located.mp4 film: [] in 24 ms
+NEWWORK| whole located.mp4 sound: [] in 39 ms
+NEWWORK| whole long.mp4 film: [] in 83 ms
+NEWWORK| whole long.mp4 sound: [] in 2 ms
+NEWWORK| whole film10.mp4 film: [] in 1171 ms
 NEWWORK| whole quiet.mp3 sound: [] in 3 ms
 NEWWORK| hurt recording: [(835, 4945)]
-NEWWORK| hurt film: []
-NEWWORK| VIDEO_GIF: true null
+NEWWORK| hurt film: [(166, 6000)]
+NEWWORK| its sound: [(0, 4736)]
+NEWWORK| hurt mp3: [(2058, 3648)]
+NEWWORK| cut short: [(41958, 90000)]
+NEWWORK| Part of “hurt.m4a” was damaged. Missing: 0:00–0:05.
+NEWWORK| VIDEO_GIF: true Part of this file was damaged. Missing: 0:00–0:06.
+NEWWORK| VIDEO_AUDIO: true Part of this file was damaged. Missing: 0:00–0:05.
+NEWWORK| VOICE_CHANGE: true Part of this file was damaged. Missing: 0:00–0:05.
