@@ -2029,7 +2029,7 @@ struct BuilderView: View {
         planning = true; askFocused = false
         let request = ask
         Task {
-            let said = await ChainPlanner.said(request)
+            let said = await PlanModel.said(request)
             await MainActor.run { planning = false; planned = Planned(ask: request, said: said) }
         }
     }
@@ -2066,7 +2066,7 @@ struct BuilderView: View {
         // 28 Nov (Manan): the box takes the row; the mic lives inside it and becomes the blue "Make it" arrow once
         // there are words — so there's never a grey button that can't be tapped. One camera button beside it, for a
         // picture or a video, shown while the box is empty.
-        return HStack(alignment: .bottom, spacing: HandySpacing.s8) {
+        return VStack(alignment: .leading, spacing: 6) { HStack(alignment: .bottom, spacing: HandySpacing.s8) {
                 HStack(alignment: .bottom, spacing: 8) {
                     Image(systemName: "sparkles").font(.nunito(size: 15, weight: .semibold)).foregroundStyle(HandyColor.accent)
                         .frame(height: 40).accessibilityHidden(true)
@@ -2116,6 +2116,13 @@ struct BuilderView: View {
                     .accessibilityIdentifier("home-camera")
                 }
         }
+            // The phone's own model may take a few seconds: said in words, so nobody taps twice.
+            if planning {
+                HStack(spacing: 8) { ProgressView().controlSize(.small); Text(L("Working out the steps…")).font(HandyFont.caption).foregroundStyle(onBrand ? Color.white : HandyColor.textSecondary) }
+                    .padding(.leading, 14).accessibilityElement(children: .combine).accessibilityIdentifier("describe-reading")
+            }
+        }
+        .onChange(of: askFocused) { _, on in if on { PlanModel.warm() } }
         .onChange(of: askVoice.live) { _, _ in
             if askVoice.running { ask = (askVoice.committed + [askVoice.live]).filter { !$0.isEmpty }.joined(separator: " ") }
         }
@@ -2929,7 +2936,7 @@ struct StepSettings: View {
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8)).accessibilityIdentifier("meme-bottom")
             Text(L("Leave them empty to type new words every time you run the tool.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .videoSpeed:
-            Segments(L("Speed"), selection: Binding(get: { ChainText.speeds.first { $0.id == step.settings["speed"] }?.id ?? "slow" }, set: { step.settings["speed"] = $0 })) {
+            Segments(L("Speed"), selection: Binding(get: { ChainText.speeds.first { $0.id == step.settings["speed"] }?.id ?? (Double(step.settings["speed"] ?? "") == nil ? "slow" : "") }, set: { step.settings["speed"] = $0 })) {
                 ForEach(ChainText.speeds, id: \.id) { Text($0.name).tag($0.id) }
             }
         case .artFilter:

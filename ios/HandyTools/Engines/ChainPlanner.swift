@@ -1,65 +1,24 @@
 import Foundation
-#if canImport(FoundationModels)
-import FoundationModels
-#endif
-
-/// "Describe it": turn a sentence into a chain of built-in blocks. The on-device language model proposes one where
-/// the phone has it; a deterministic keyword planner covers every other phone and backs the model up. Whatever comes
+/// "Describe it": turn a sentence into a chain of built-in blocks. The rules here read every sentence on every phone;
+/// `PlanModel` reads it too where the phone has a language model, and `PlanKeep` has the last word on both. Whatever comes
 /// back is only ever a list of existing block names with settings, and it is validated before anyone sees it, so
 /// a description can never run anything that isn't already in the app.
 enum ChainPlanner {
     /// `guessed`: the words didn't say enough to be sure, so this is the closest sensible tool rather than an exact match.
     struct Plan { let chain: Chain; let usedModel: Bool; var guessed = false; var cannotDo: [String] = [] }
-    /// What the model said it couldn't do on its last plan (shown with the request-it button).
-    @MainActor static var modelGaps: [String] = []
 
     static func sizes(in s: String) -> [(mb: Double, limit: Bool)] { ChainText.sizes(in: s) }
     /// The size asked for: the one said to be the limit, otherwise the last one.
     static func size(in s: String) -> Double? { let all = sizes(in: s); return (all.last { $0.limit } ?? all.last)?.mb }
     static func text(_ mb: Double) -> String { String(format: "%g", mb) }
 
-    /// The plan someone would be shown for a sentence, without its page: what "Describe" reads, and the on-device model when the rules are unsure. The
-    /// model only chooses from Tenzy's steps, and what it chooses passes the same checks.
+    /// The rules' own plan for a sentence, without its page and without a model: `PlanModel.said` is what is shown.
     static func plan(_ ask: String) async -> Plan? {
         switch Describe.read(ask) {
         case .plan(let p): return Plan(chain: p.chain, usedModel: false, guessed: !p.sure, cannotDo: p.not)
         case .own(_, _, _, let p?): return Plan(chain: p.chain, usedModel: false, guessed: true, cannotDo: p.not)
-        case .ask, .own: return nil
-        case .none: return await byModel(ask).map { Plan(chain: $0.chain, usedModel: true, guessed: false, cannotDo: $0.not) }
+        case .ask, .own, .none: return nil
         }
-    }
-
-    /// What is shown for a sentence. A phone with a language model of its own reads what the rules couldn't; what it says is only a plan, and it
-    /// never keeps anyone waiting more than a few seconds.
-    static func said(_ ask: String) async -> Describe.Said {
-        let first = Describe.read(ask)
-        switch first {
-        case .none: break
-        case .plan(let p) where !p.sure: break
-        default: return first
-        }
-        let model = Task { await byModel(ask) }
-        let clock = Task { try? await Task.sleep(nanoseconds: 6_000_000_000); model.cancel() }
-        defer { clock.cancel() }
-        return await model.value.map { .plan($0) } ?? first
-    }
-
-    /// The phone's own language model reading a request the rules couldn't, where there is one. Known steps that fit together, starting from what was
-    /// named, and nothing that locks or loses something unless the words ask for it; otherwise nothing.
-    static func byModel(_ ask: String) async -> Describe.Plan? {
-        #if canImport(FoundationModels)
-        let s = PlannerWords.tidy(PlanReader.english(ask))
-        // Said the other way round ("take the password off"): the model's word isn't taken for it.
-        guard #available(iOS 26.0, *), !ask.isEmpty, PlanSaid.hear(s, raw: ask).missing.isEmpty, !PlanReader.outside(s), var c = await modelPlan(ask), !Task.isCancelled else { return nil }
-        c.steps = PlanProof.covering(s, c).steps.map { PlanComplete.filled(s, ask, $0) }
-        guard c.works, !PlanProof.otherThing(s, c), !PlanProof.missed(s, c), Set(PlanProof.unasked(s, c)).isDisjoint(with: PlanFill.losing),
-              !c.steps.contains(where: { $0.block == .pdfPages && ($0.settings["pages"] ?? "").isEmpty && c.combine != true }) else { return nil }
-        c = PlanFill.settings(ask, c); c.name = called(c)
-        let gaps = await MainActor.run { modelGaps }
-        return Describe.Plan(chain: c, sure: true, not: gaps)
-        #else
-        return nil
-        #endif
     }
 
     /// What "Describe it" answers: a tool to build (`chain`), what it can't do of what was asked (`cannot`), or the tool of Tenzy's own that does this
@@ -70,7 +29,7 @@ enum ChainPlanner {
     /// Every job the sentence names is in the tool, or said to be missing. A tool is only called what was asked when it does it. The same as Android's
     /// ChainPlanner.answer (24 Dec): change them together.
     static func answer(_ ask: String) -> Answer {
-        let whole = ask.trimmingCharacters(in: .whitespacesAndNewlines); if whole.isEmpty { return Answer(sure: false) }
+        let ask = PlanKeep.digits(ask), whole = ask.trimmingCharacters(in: .whitespacesAndNewlines); if whole.isEmpty { return Answer(sure: false) }
         let clean0 = PlannerWords.tidy(PlanReader.english(whole)), edge = CharacterSet(charactersIn: ",;. ")
         // Which way round each job goes is settled first: "take the password off" must never reach a rule as "password".
         let heard = PlanSaid.hear(clean0, raw: whole), turned = !heard.missing.isEmpty || heard.rest != clean0.trimmingCharacters(in: edge)
@@ -105,7 +64,7 @@ enum ChainPlanner {
         if g.chain.combine != true, g.chain.steps.contains(where: { $0.block == .pdfPages && ($0.settings["pages"] ?? "").trimmingCharacters(in: .whitespaces).isEmpty }) { return Answer(sure: true, cannot: extra, tool: PlanCheck.tool("pdfpages")) }
         let d = PlanComplete.finish(g.chain, ask: plain)
         // The bar: every step asked for by a word, and the thing named is the thing it starts from.
-        guard let stood = PlanProof.settle(s, d.chain) else { return Answer(sure: false, cannot: extra + (d.cannot.isEmpty ? [quote(whole)] : d.cannot)) }
+        guard let stood = PlanProof.settle(s, PlanKeep.starting(s, d.chain)) else { return Answer(sure: false, cannot: extra + (d.cannot.isEmpty ? [quote(whole)] : d.cannot)) }
         let done = PlanProof.counted(s, PlanProof.covering(s, stood)), clean = s.trimmingCharacters(in: .whitespaces)
         // Only a kind of thing was recognised ("a photo"), and the rest is beyond any step: nothing is built, and why is said.
         if !sure, !PlanComplete.beyond(s).isEmpty { return Answer(sure: false, cannot: extra + d.cannot) }
@@ -219,7 +178,8 @@ enum ChainPlanner {
         if let f = PlanReader.ending(clean) { return f }
         let s = " " + clean + " "
         func has(_ words: [String]) -> Bool { words.contains { s.contains($0) } }
-        if has(["email"]), !has(["email address", "emails", "email and phone", "find the email"]) { return ChainFinish(kind: .mail, to: "") }
+        // 24 Dec: the word alone was enough, so "rewrite this email" ended in "Email it".
+        if PlanKeep.mails.hit(s) { return ChainFinish(kind: .mail, to: "") }
         // "…provide an email address and it will receive my file": an address to send TO, not one to find.
         if has(["email address"]), has(["receive", "send it", "sent to", "send to", "email it", "emailed", "hit send", "mail it"]),
            !has(["find the email", "pull out", "extract"]) { return ChainFinish(kind: .mail, to: "") }
@@ -599,69 +559,6 @@ enum ChainPlanner {
         }
         return nil
     }
-
-    // MARK: on-device model
-
-    #if canImport(FoundationModels)
-    @available(iOS 26.0, *)
-    @Generable struct PlannedStep {
-        @Guide(description: "Exactly one block id from the list in the instructions") var block: String
-        @Guide(description: "Optional single setting value: megabytes for shrinkImage, sentence count for summarize, format for convertImage") var value: String?
-    }
-    @available(iOS 26.0, *)
-    @Generable struct PlannedChain {
-        @Guide(description: "A short name for the tool, under 30 characters") var name: String
-        @Guide(description: "The steps in order, at most 6", .count(1...6)) var steps: [PlannedStep]
-        @Guide(description: "How the result leaves the phone: share, mail, message, or none") var ending: String
-        @Guide(description: "Things the person asked for that no block can do, each in a few plain words; empty when everything is covered") var cannotDo: [String]
-    }
-
-    @available(iOS 26.0, *)
-    private static func modelPlan(_ ask: String) async -> Chain? {
-        guard case .available = SystemLanguageModel.default.availability else { return nil }
-        // 4 Dec (Manan: "a brain that knows what we can do"): every block with what it actually does, so the model maps the
-        // request to real capabilities, picks how it ends, and names honestly anything no block can do.
-        let list = Block.allCases.map { "\($0.rawValue): \($0.does) (takes \($0.takes.label), gives \($0.gives.label))" }.joined(separator: "\n")
-        let instructions = """
-        You design small tools for a phone app by chaining the app's built-in blocks. People describe what they want in \
-        everyday words, sometimes long, rambling or with speech-to-text mistakes: work out what they really mean. \
-        Use only these block ids; each step must accept what the previous step gives:
-        \(list)
-        Cover as much of the request as the blocks allow, in the fewest steps. Never invent a block id. If they want the \
-        result emailed or texted, set ending to mail or message. List in cannotDo anything they asked for that these \
-        blocks cannot do, in plain words.
-        """
-        // Cloud model first when switched on (better at long, rambling asks), then the phone's own model.
-        var planned: PlannedChain? = nil
-        for session in AIEngine.bestSessions(instructions: instructions) {
-            if let o = await AIEngine.ask(45, { try? await session.respond(to: ask, generating: PlannedChain.self).content }) { planned = o; break }
-        }
-        guard let out = planned else { return nil }
-        var steps: [ChainStep] = []
-        for p in out.steps {
-            guard let b = Block(rawValue: p.block) else { return nil }
-            var st = ChainStep(block: b, settings: Describe.defaults(b))
-            switch b {
-            case .shrinkImage: st.settings["mb"] = p.value.flatMap(Double.init).map { String($0) } ?? "2"
-            case .summarize: st.settings["sentences"] = p.value.flatMap(Int.init).map(String.init) ?? "3"
-            case .convertImage: st.settings["format"] = (p.value ?? "JPG").uppercased()
-            case .passportPhoto: st.settings["country"] = "us"
-            default: break
-            }
-            steps.append(st)
-        }
-        guard var c = validated(Chain(id: UUID().uuidString, name: String(out.name.prefix(34)), steps: steps)) else { return nil }
-        switch out.ending.lowercased() {
-        case "mail", "email": c.finish = ChainFinish(kind: .mail, to: "")
-        case "message", "text", "sms": c.finish = ChainFinish(kind: .message, to: "")
-        default: c.finish = ending(ask)
-        }
-        c.schedule = c.schedule ?? timing(ask)
-        let gaps = out.cannotDo.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
-        await MainActor.run { modelGaps = gaps }
-        return c
-    }
-    #endif
 }
 
 /// Makes sense of what was typed before the rules read it: fixes misspelt words it knows and expands short forms, so
@@ -732,7 +629,9 @@ enum PlannerWords {
         for ch in ask.lowercased() {
             if ch >= "a" && ch <= "z" { word.append(ch) } else { out += fix(word); word = ""; out.append(ch) }
         }
-        return out + fix(word)
+        out += fix(word)
+        // A film of the screen is a video, not a sound.
+        return out.contains("screen") ? out.replacingOccurrences(of: #"\bscreen ?recording(s?)\b"#, with: "video$1", options: .regularExpression) : out
     }
 
     /// The words of a sentence: runs of letters, lower case.

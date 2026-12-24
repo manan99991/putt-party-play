@@ -14,6 +14,10 @@ enum PlanProof {
     static func given(_ s0: String) -> String? {
         var s = " \(s0.lowercased()) "
         let any = "(?:\(PHOTO)|\(VIDEO)|\(AUDIO)|\(PDF)|\(ZIP))"
+        // A film of the screen is a video. "Sign this pdf", "my receipt pdf", "the photos in this pdf" are about the PDF, "sign" and "label" being orders.
+        s = Rx.of(#"\bscreen ?recordings?\b"#).replace(s, "video")
+        s = Rx.of(#"\b(?:sign|label|scan|snap|picture|film)\b(?= (?:this|my|the|these|it|a|an|all|every)\b)|\b(?:receipts?|menus?|posters?|flyers?|scans?|scanned|labels?|signs?|lectures?|photo|picture|image|recordings?|songs?)(?= pdfs?\b)"#).replace(s, " ")
+        s = Rx.of(#"\b(?:\#(PHOTO)|\#(AUDIO))(?: \w+)? (?:from|in|inside|out of|version of) (?=(?:this|my|the|these) (?:\w+ )?\#(PDF)\b)"#).replace(s, " ")
         s = Rx.of(#"\b(?:in)?to (?:(?:a|an|one|my|single|separate|the) )?(?:\w+ )?\#(any)\b|\bas (?:(?:a|an|one|single|separate) )?(?:\w+ )?\#(any)\b"#).replace(s, " ")
         s = Rx.of(#"\b(?:make|create|build|get|give|want|need|save|send|add)(?: me)? (?:a|an|one|some) (?:\w+ )?\#(any)\b"#).replace(s, " ")
         s = Rx.of(#"\b(?:and|then) (?:zip|pdf) (?:it|them)\b|\bin (?:a|one) (?:\#(PDF)|\#(ZIP)|\#(VIDEO))\b|\bon (?:my|the|a) \#(VIDEO) call\b"#).replace(s, " ")
@@ -98,6 +102,10 @@ enum PlanProof {
 ]
     private static let verbs: [String: Set<Block>] = { var m: [String: Set<Block>] = [:]; for (w, b) in verbList { for x in w.split(separator: " ") { m[String(x)] = b } }; return m }()
 
+    /// The steps an order's first word can lead to; nil for a word the list hasn't got.
+    static func does(_ verb: String) -> Set<Block>? { verbs[verb] }
+    /// An order for how things come, or a way out ("newest first", "except the last"): no step does it.
+    static func extra(_ s: String) -> Bool { Rx.of(#"\b(?:first|last|order|except|apart from|other than|all but|if|unless|when)\b"#).hit(s) }
     /// The order this part of a sentence gives is one that no step of `c` carries out.
     static func undone(_ part: String, _ c: Chain) -> Bool {
         guard let v = Rx.of(#"^(?:please |can you |could you |would you |i (?:want|need|would like|'d like) (?:you )?(?:to )?|help me |let me |just |also |then |now |to |and )*(\w+)(?= (?:my|the|this|these|that|those|a|an|it|them|all|every|each|our|his|her|their|some|out|up|down|one|\w+s)\b)"#).find(part.trimmingCharacters(in: .whitespaces))?[1], let can = verbs[v] else { return false }

@@ -308,7 +308,7 @@ struct MeetingNotesView: View {
         var result: MeetingDigest.Result?
         if AIEngine.isAvailable, Usage.hasRoom("ai", limit: Limits.freeAiPerDay) {
             progress = 0
-            result = await MeetingDigest.onDevice(text) { i, n in
+            result = await MeetingDigest.onDevice(text, cloud: true) { i, n in
                 Task { @MainActor in phase = "Writing the notes · part \(i) of \(n)…"; progress = Double(i - 1) / Double(max(1, n)) }
             }
             if result != nil { _ = Usage.use("ai", limit: Limits.freeAiPerDay) }

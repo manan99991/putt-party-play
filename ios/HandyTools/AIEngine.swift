@@ -77,9 +77,10 @@ enum AIEngine {
     /// `permissive`: for judging what someone received (a scam text that names an adult site, a threatening email) —
     /// Apple's permissive mode lets the model read sensitive input instead of stopping with "safety guardrails were
     /// triggered". Text answers only; the model still won't write harmful content.
-    /// `cloud: false` keeps the job on the phone: anything read from a person's own papers, receipts, photos or IDs,
-    /// and quick jobs that don't need the bigger model (they'd only use up the daily cloud allowance).
-    static func run(instructions: String, prompt: String, timeout: TimeInterval = 60, permissive: Bool = false, cloud: Bool = true) async throws -> String {
+    /// The words stay on the phone unless the caller says `cloud: true` (24 Dec: it was the other way round, so words read off a menu photo, or
+    /// off a scan inside a built tool, could go to Apple's servers). Only words someone typed or pasted and meeting notes ask for it: never
+    /// anything read from papers, receipts, photos or IDs. CloudTests holds the list.
+    static func run(instructions: String, prompt: String, timeout: TimeInterval = 60, permissive: Bool = false, cloud: Bool = false) async throws -> String {
         let trimmed = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw AIError.empty }
         #if canImport(FoundationModels)
@@ -112,25 +113,35 @@ enum AIEngine {
     /// and this person's daily allowance isn't used up; the phone's own model always follows as the fallback.
     /// Used by the Think box, Describe it and the general text tools. Receipts, scans and IDs stay on the phone.
     @available(iOS 26.0, *)
-    static func bestSessions(instructions: String, cloud: Bool = true) -> [LanguageModelSession] {
-        var out: [LanguageModelSession] = []
+    static func bestSessions(instructions: String, cloud: Bool = false) -> [LanguageModelSession] {
+        (cloud ? [cloudSession(instructions: instructions)].compactMap { $0 } : []) + [LanguageModelSession(instructions: instructions)]
+    }
+
+    /// The only door to Apple's Private Cloud Compute. nil when this build hasn't got it, the phone is older than iOS 27, the person turned it off in
+    /// Settings, Apple isn't ready, or today's allowance is used up: then the phone's own model answers. Never in the simulator or
+    /// a test build: asked without Apple's permission in the signature, it stops the app.
+    @available(iOS 26.0, *)
+    static func cloudSession(instructions: String) -> LanguageModelSession? {
         #if TENZY_PCC
-        if cloud, userAllowsCloud, #available(iOS 27.0, *) {
-            let cloud = PrivateCloudComputeLanguageModel()
-            if case .available = cloud.availability, !cloud.quotaUsage.isLimitReached {
-                out.append(LanguageModelSession(model: cloud, instructions: instructions))
-            }
-        }
+        #if targetEnvironment(simulator) || DEBUG
+        let here = false
+        #else
+        let here = true
         #endif
-        out.append(LanguageModelSession(instructions: instructions))
-        return out
+        guard here, userAllowsCloud, #available(iOS 27.0, *) else { return nil }
+        let cloud = PrivateCloudComputeLanguageModel()
+        guard case .available = cloud.availability, !cloud.quotaUsage.isLimitReached else { return nil }
+        return LanguageModelSession(model: cloud, instructions: instructions)
+        #else
+        return nil
+        #endif
     }
 
     /// A structured answer from the best model: the cloud one first (when switched on), then the phone's own.
     /// nil when neither could answer; callers keep their built-in fallback.
     @available(iOS 26.0, *)
     static func generate<T: Generable>(_ type: T.Type, instructions: String, prompt: String,
-                                       options: GenerationOptions = GenerationOptions(), cloud: Bool = true, seconds: Double = 60) async -> T? {
+                                       options: GenerationOptions = GenerationOptions(), cloud: Bool = false, seconds: Double = 60) async -> T? {
         await ask(seconds) {
             for session in bestSessions(instructions: instructions, cloud: cloud) {
                 if let r = try? await session.respond(to: prompt, generating: type, options: options) { return r.content }

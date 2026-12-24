@@ -196,6 +196,7 @@ enum PlanReader {
 
     /// "Pages 3 to 5", "pages 1, 4 and 6", as the step lists them; empty when no number was said.
     static func pages(_ s: String) -> String {
+        if let m = Rx.of(#"\bfirst (\d+) pages\b"#).find(s), let n = Int(m[1]), n > 1 { return "1-\(n)" }
         guard let m = Rx.of(#"\bpages? (\d+(?: ?(?:-|–|to|until|through|till|and|&|,) ?(?:and )?\d+)*)"#).find(s) else { return "" }
         return Rx.of(#" ?(?:,? ?\band\b|&|,) ?"#).replace(Rx.of(#" ?(?:–|\bto\b|\buntil\b|\bthrough\b|\btill\b) ?"#).replace(m[1], "-"), ", ")
     }

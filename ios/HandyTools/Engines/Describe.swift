@@ -5,7 +5,7 @@ import Foundation
 /// way, and when nothing fits the nearest tools are named. Pure, so the whole of it is tested without a screen.
 enum Describe {
     /// One short question; each answer is what its button says and the request it makes.
-    struct Ask { let question: String; let first: (String, String); let second: (String, String) }
+    struct Ask { let question: String; let first: (String, String); let second: (String, String); var plans: (Plan, Plan)? = nil }
     /// Steps to look over. `not`: parts left out. `elsewhere`: the tool that does the first of those. `near`: other tools it may have been. `more`: steps
     /// it could have as well, for what was left out.
     struct Plan { var chain: Chain; var sure: Bool; var not: [String] = []; var elsewhere: String? = nil; var unlocks = false; var near: [String] = []; var more: [PlanFill.More] = [] }
@@ -22,7 +22,8 @@ enum Describe {
     private static let ORIGINALS = "keep the original"
     private static func clean(_ ask: String) -> String { PlannerWords.tidy(PlanReader.english(ask)) }
 
-    static func read(_ ask: String) -> Said {
+    static func read(_ said: String) -> Said {
+        let ask = PlanKeep.digits(said)
         if let q = question(ask) { return q }
         var a = ChainPlanner.answer(ask); a.cannot.removeAll { $0.contains(ORIGINALS) }
         let near = NearTools.nearest(ask, 4)
@@ -32,10 +33,12 @@ enum Describe {
         if let c0 = a.chain {
             var c = PlanFill.settings(ask, yours(c0, ask)); c.name = ChainPlanner.called(c)
             if let d = doubt(ask, c) { return d }
-            let plan = Plan(chain: c, sure: a.sure, not: a.cannot, elsewhere: a.elsewhere?.id, unlocks: a.unlocks, near: Array(near.filter { $0 != a.elsewhere?.id }.prefix(2)), more: PlanFill.more(ask, c, a.cannot))
+            let first = Plan(chain: c, sure: a.sure, not: a.cannot, elsewhere: a.elsewhere?.id, unlocks: a.unlocks, near: Array(near.filter { $0 != a.elsewhere?.id }.prefix(2)), more: PlanFill.more(ask, c, a.cannot))
+            let plan = PlanKeep.right(ask, first); c = plan.chain
+            if PlanKeep.refuses(ask, c) { return none(ask, plan.not, near) }
             // The meaning search is a second opinion: when it's clear about another tool, that comes first and the steps are one tap away.
             // Steps that do every part of it are what was asked for.
-            if !a.sure || !a.cannot.isEmpty, let r = NearTools.rather(ask, c) { return .own(r, not: [], near: Array(near.filter { $0 != r }.prefix(2)), steps: plan) }
+            if !a.sure || !plan.not.isEmpty, let r = NearTools.rather(ask, c) { return .own(r, not: [], near: Array(near.filter { $0 != r }.prefix(2)), steps: plan) }
             return .plan(plan)
         }
         return none(ask, a.cannot, near)
@@ -43,7 +46,7 @@ enum Describe {
     /// Nothing was read from the words: the nearest tools, and the step whose own examples come closest. Never steps for something else altogether.
     private static func none(_ ask: String, _ cannot: [String], _ near: [String]) -> Said {
         let s = clean(ask), steps = PlanReader.outside(s) || !PlanSaid.hear(s, raw: ask).missing.isEmpty ? nil : PlanFill.closest(ask)
-        return .none(cannot: cannot, near: Array(near.prefix(3)), maybe: steps.map { Plan(chain: $0, sure: false, not: cannot, more: PlanFill.more(ask, $0, cannot)) })
+        return .none(cannot: cannot, near: Array(near.prefix(3)), maybe: steps.map { PlanKeep.right(ask, Plan(chain: $0, sure: false, not: cannot, more: PlanFill.more(ask, $0, cannot))) }.flatMap { PlanKeep.refuses(ask, $0.chain) ? nil : $0 })
     }
 
     /// Words nobody said aren't written on their picture: the plan asks for them. Both sides of a card go on one page as they are.
@@ -164,7 +167,8 @@ enum Describe {
         case .videoMute: base = L("Take the sound out of the video")
         case .videoAudio: base = L("Keep only the sound, without the picture")
         case .videoRotate: base = L(v["turn"] == "left" ? "Turn it to the left" : v["turn"] == "flip" ? "Turn it upside down" : "Turn it to the right")
-        case .videoSpeed: base = f("Change the speed: %@", L((ChainText.speeds.first { $0.id == v["speed"] } ?? ChainText.speeds[0]).name))
+        case .videoSpeed: base = f("Change the speed: %@", ChainText.speeds.first { $0.id == v["speed"] }.map { L($0.name) } ?? ChainPlanner.text(ChainText.speedRate(v["speed"])) + "×")
+        case .speechText: base = L(st.block.title); if let l = v["lang"], l != "auto", !l.isEmpty { base += " (" + ChainText.ownLanguageName(l) + ")" }
         case .videoLoop: base = L(v["style"] == "reverse" ? "Play it backwards, as a GIF" : "Play it forwards and back, as a GIF")
         case .artFilter: base = f("Change the look: %@", L(PixelArt.styles.first { $0.id == PixelArt.style(v["style"]) }?.name ?? ""))
         case .voiceChange: base = f("Change the voice: %@", L((ChainText.voices.first { $0.id == v["voice"] } ?? ChainText.voices[0]).name))

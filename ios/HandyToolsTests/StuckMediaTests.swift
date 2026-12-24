@@ -59,9 +59,9 @@ import AVFoundation
     func testAFileThatGivesNothingIsNamedAndLeft() async throws {
         let v = try await film("birthday-cake.mp4", seconds: 3, damaged: false); Deadline.hanging = [.export]; Deadline.scale = 0.03      // 60 s → 1.8 s
         for (name, job) in jobs(v) {
-            let t = Date(), said = Said(), ok = await job(), s = Date().timeIntervalSince(t), real = s / 0.03
+            StuckFile.clear(); let t = Date(), said = Said(), ok = await job(), s = Date().timeIntervalSince(t), real = s / 0.03
             print("AUDIT| silent \(name): \(ok ? "made" : "gave up") after \(String(format: "%.1f", s)) s (\(Int(real)) s on a phone), named \(said.names)")
-            XCTAssertLessThan(real, 200, "\(name) waits too long")
+            XCTAssertLessThan(real, 180, "\(name) waits too long")
             if !ok, name != "gif" { XCTAssertTrue(said.names.contains("birthday-cake.mp4"), "\(name) doesn't name the file: \(said.names)") }
         }
     }

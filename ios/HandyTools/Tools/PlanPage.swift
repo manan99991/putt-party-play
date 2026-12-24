@@ -77,8 +77,8 @@ struct PlanPage: View {
     @ViewBuilder private func which(_ q: Describe.Ask) -> some View {
         // "What should happen to page 3?" comes with its number already in it.
         head(L(q.question))
-        Button { pick(q.first.1) } label: { Text(L(q.first.0)).frame(maxWidth: .infinity) }.primaryButton().accessibilityIdentifier("which-first")
-        Button { pick(q.second.1) } label: { Text(L(q.second.0)).frame(maxWidth: .infinity) }.primaryButton().accessibilityIdentifier("which-second")
+        Button { if let p = q.plans { said = .plan(p.0) } else { pick(q.first.1) } } label: { Text(L(q.first.0)).frame(maxWidth: .infinity) }.primaryButton().accessibilityIdentifier("which-first")
+        Button { if let p = q.plans { said = .plan(p.1) } else { pick(q.second.1) } } label: { Text(L(q.second.0)).frame(maxWidth: .infinity) }.primaryButton().accessibilityIdentifier("which-second")
         back
     }
     private func pick(_ clearer: String) { words = clearer; said = Describe.read(clearer) }

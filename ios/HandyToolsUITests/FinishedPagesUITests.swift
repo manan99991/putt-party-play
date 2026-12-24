@@ -30,7 +30,7 @@ final class FinishedPagesUITests: XCTestCase {
     }
     func testAPlanMarksProStepsForAFreeAccount() {
         let app = start("home", ["-freeaccount"]), f = app.textFields["describe-field"].firstMatch; XCTAssertTrue(f.waitForExistence(timeout: 40)); f.tap(); if app.buttons["Continue"].waitForExistence(timeout: 1) { app.buttons["Continue"].tap() }
-        f.typeText("read the text in my photo and make it a pdf"); el(app, "describe-build").tap(); XCTAssertTrue(el(app, "plan-page").waitForExistence(timeout: 12)); keep("plan-free")
+        f.typeText("read the text in my photo and make it a pdf"); sleep(1); keep("plan-free-typed"); let go = el(app, "describe-build"); XCTAssertTrue(go.isHittable); go.tap(); keep("plan-free-reading"); XCTAssertTrue(el(app, "plan-page").waitForExistence(timeout: 12)); keep("plan-free")
         XCTAssertEqual(app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Pro step'")).count, 1, "one of the two steps needs Pro")
         let b = app.buttons["plan-build"].firstMatch; for _ in 0..<6 where !b.isHittable { app.swipeUp() }; b.tap(); sleep(3); keep("plan-free-build"); XCTAssertTrue(el(app, "plan-page").exists, "the plan is gone behind the Pro page")
     }

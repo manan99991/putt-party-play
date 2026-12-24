@@ -128,7 +128,8 @@ enum PlanComplete {
             }) { st.settings["country"] = spec.id }
         case .videoTrim: st.settings.merge(trim(s)) { old, new in s.range(of: #"\d+ ?-?(?:s\b|sec|minute|min\b)"#, options: .regularExpression) != nil ? new : old }
         case .speechText:
-            if let l = ChainText.languages.first(where: { s.range(of: "\\b(?:in|from|speaking|spoken) \($0.name.lowercased())\\b", options: .regularExpression) != nil }), !s.contains("translat") { st.settings["lang"] = l.code }
+            // What is spoken in it, only when that was said: "write it out in Spanish" is what it should become.
+            if let l = PlanKeep.from(s) { st.settings["lang"] = l }
         default: break
         }
         return st

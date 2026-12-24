@@ -1,4 +1,6 @@
 {
+"Working out the steps…": {"es": "Preparando los pasos…", "fr": "Je prépare les étapes…", "de": "Die Schritte werden zusammengestellt…", "it": "Sto preparando i passaggi…", "pt": "Preparando as etapas…", "hi": "चरण तैयार किए जा रहे हैं…", "ja": "手順を考えています…", "zh": "正在整理步骤…"},
+"Which of these do you mean?": {"es": "¿Cuál de estas opciones quieres?", "fr": "Laquelle de ces options voulez-vous ?", "de": "Was davon meinst du?", "it": "Quale di queste intendi?", "pt": "Qual destas opções você quer?", "hi": "आपका मतलब इनमें से क्या है?", "ja": "どちらのことですか？", "zh": "你指的是哪一个？"},
 "No tools match “%@”": {"es": "Ninguna herramienta coincide con “%@”", "fr": "Aucun outil pour « %@ »", "de": "Kein Werkzeug passt zu „%@“", "it": "Nessuno strumento per “%@”", "pt": "Nenhuma ferramenta para “%@”", "hi": "“%@” से कोई टूल नहीं मिला", "ja": "「%@」に合うツールはありません", "zh": "没有匹配“%@”的工具"},
 "%@ of %@ left today": {"es": "Quedan %@ de %@ hoy", "fr": "Encore %@ sur %@ aujourd'hui", "de": "Heute noch %@ von %@", "it": "Oggi ne restano %@ su %@", "pt": "Restam %@ de %@ hoje", "hi": "आज %@ बचे, कुल %@", "ja": "今日はあと%@（%@中）", "zh": "今天还剩 %@，共 %@"},
 "%@ of 5 granted": {"es": "%@ de 5 permitidos", "fr": "%@ sur 5 accordées", "de": "%@ von 5 erlaubt", "it": "%@ di 5 concessi", "pt": "%@ de 5 permitidas", "hi": "5 में से %@ मंज़ूर", "ja": "5件中%@件を許可", "zh": "已允许 %@/5"},

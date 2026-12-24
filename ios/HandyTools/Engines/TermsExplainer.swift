@@ -185,7 +185,7 @@ enum TermsExplainer {
     static var language: String { Locale.current.localizedString(forLanguageCode: Locale.current.language.languageCode?.identifier ?? "en") ?? "English" }
 
     /// The rules first, then the AI on top when this phone has it. Always returns an answer.
-    static func explain(_ text: String, previous: String? = nil) async -> Explanation {
+    static func explain(_ text: String, previous: String? = nil, cloud: Bool = false) async -> Explanation {
         let flags = flags(in: text)
         let notice = isJustANotice(text)
         let who = company(in: text)
@@ -204,7 +204,7 @@ enum TermsExplainer {
             \(clues.isEmpty ? "" : "Important clauses found:\n\(clues)\n\n")Text:
             \(excerpt(source))
             """
-            plain = await AIEngine.generate(Plain.self, instructions: instructions + " Write your answer in \(language).", prompt: prompt, options: GenerationOptions(temperature: 0.2))
+            plain = await AIEngine.generate(Plain.self, instructions: instructions + " Write your answer in \(language).", prompt: prompt, options: GenerationOptions(temperature: 0.2), cloud: cloud)
         }
         if let p = plain, !p.whatItIs.trimmingCharacters(in: .whitespaces).isEmpty {
             return Explanation(company: who, whatItIs: p.whatItIs, agreeing: p.agreeing, forYou: p.forYou, actions: p.actions,

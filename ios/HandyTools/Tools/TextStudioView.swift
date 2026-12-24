@@ -119,7 +119,7 @@ struct TextStudioView: View {
             defer { working = false }
             if AIEngine.isAvailable {
                 guard Usage.hasRoom("ai", limit: Limits.freeAiPerDay) else { if a.needsAI { errorText = "Out of free AI actions for today." ; return }; fallback(input, a); return }
-                do { output = try await AIEngine.run(instructions: instructions(a, t), prompt: input).trimmingCharacters(in: .whitespacesAndNewlines); _ = Usage.use("ai", limit: Limits.freeAiPerDay); HandyHaptics.success(); return }
+                do { output = try await AIEngine.run(instructions: instructions(a, t), prompt: input, cloud: true).trimmingCharacters(in: .whitespacesAndNewlines); _ = Usage.use("ai", limit: Limits.freeAiPerDay); HandyHaptics.success(); return }
                 catch {
                     // Only Apple Intelligence can do these; the phone has it, so "needs Apple Intelligence" would be wrong.
                     if a.needsAI { errorText = "Apple Intelligence couldn't do that just now. Your text is kept, so try again, or try a shorter piece."; return }

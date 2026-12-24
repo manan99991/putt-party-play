@@ -33,7 +33,7 @@ extension UIImage {
 enum AIEngine {
     static var isAvailable: Bool { false }
     // Same parameters as the app's AIEngine.run, so shared engines that pass `cloud: false` compile here too.
-    static func run(instructions: String, prompt: String, timeout: TimeInterval = 60, permissive: Bool = false, cloud: Bool = true) async throws -> String { "" }
+    static func run(instructions: String, prompt: String, timeout: TimeInterval = 60, permissive: Bool = false, cloud: Bool = false) async throws -> String { "" }
 }
 
 enum Reader {

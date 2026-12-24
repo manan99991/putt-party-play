@@ -95,7 +95,7 @@ enum PlanSaid {
         if Rx.of(#"\bspeed\w* (?:\w+ ){0,3}?up\b|\bfaster\b|\bspeed up\b"#).hit(s) { s = Rx.of(#"\bslow(?:ed)?(?:[- ]?mo(?:tion)?)? (?=video|clip|footage|movie)"#).replace(s, "") }
         if Rx.of(#"\bslow\w* (?:\w+ ){0,3}?down\b|\bslower\b"#).hit(s) { s = Rx.of(#"\b(?:fast|sped[- ]up) (?=video|clip|footage|movie)"#).replace(s, "") }
         // "Don't let anyone copy it" is a job, not something to leave alone.
-        if !Rx.of(#"\b(?:don'?t|do not) (?:let|allow|want)\b"#).hit(s) { s = leave.replace(s) { m in Rx.of(#"\bnot? (?:e-?mail|text|formal)"#).hit(m.value) ? m.value : " " } }
+        s = leave.replace(s) { m in Rx.of(#"\bnot? (?:text|formal)|\b(?:don'?t|do not) (?:let|allow|want)\b"#).hit(m.value) ? m.value : " " }
         // "Darker, not brighter"
         s = Rx.of(#"(?:,|\bbut| and)? ?\bnot (?:too )?\w+er\b"#).replace(s, " ")
         for w in ways {

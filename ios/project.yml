@@ -24,6 +24,11 @@ settings:
     TARGETED_DEVICE_FAMILY: "1,2"
     SWIFT_STRICT_CONCURRENCY: minimal
     OTHER_LDFLAGS: "-ObjC"                 # loads Objective-C categories from static libraries (set since before any ad SDK)
+  configs:
+    Debug:
+      # The upload lane builds with this once Apple's permission is in the signing profile (Fastfile, beta), so every test build compiles the
+      # same code. It never asks Apple's servers in a test build or the simulator: AIEngine.cloudSession.
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG TENZY_PCC"
 
 packages:
   SwiftOGG:
