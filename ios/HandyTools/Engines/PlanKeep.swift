@@ -65,6 +65,7 @@ enum PlanKeep {
     struct Refused { var blocks: Set<Block> = []; var odd: [String] = []; var send = false; var rest: String }
     private static let END = #"(?!and\b|then\b|but\b|so\b|just\b|only\b|also\b|please\b)"#
     private static let never = Rx.of(#"\b(?:but |and |so |please )?(?:don'?t|do not|never|no need to|not to) (?:bother (?:with )?)?(?!(?:let|allow|want|know|have|like|care|understand|think|mind|see|remember|ask|need|worry|forget|use)\b)((?:\#(END)[\w'/%-]+ ?){1,8})"#)
+    private static let letting = Rx.of(#"\b(?:don'?t|do not) (?:let|allow) (?!(?:\#(END)[\w'-]+ ){0,5}(?:cop|print|open|see|read|edit|chang|shar|access|get in|look|steal|use|know|forward|download))(?:\#(END)[\w'-]+ ?){2,8}"#)
     private static let without = Rx.of(#"\b(?:without|instead of|rather than|(?:but |and )?not) (?!(?:asking|needing|using|opening|typing|entering|knowing|coming|going|working|playing|loading|moving|having|being|getting|paying|signing up|needed|required|allowed)\b)((?:\w+ly )?\w{3,}(?:ing|ed)\b(?: \#(END)[\w'/%-]+){0,5})"#)
     private static let kept = Rx.of(#"(?:\b(?:but|and|while|still|,) ?|, ?)(?:please |to |still )?(?:keep|keeping|leave|leaving) (?!(?:only|just|it|them|pages?|the (?:first|last))\b)((?:\#(END)[\w'-]+ ?){1,5})"#)
     /// What spoils each thing a person may want left as it is.
@@ -89,6 +90,8 @@ enum PlanKeep {
         for (rx, keep) in [(never, false), (without, false), (kept, true)] {
             out.rest = rx.replace(out.rest) { m in found.append((m[1].trimmingCharacters(in: CharacterSet(charactersIn: " ,.;")), keep, m.value)); return " " }
         }
+        // "Don't let the ending go weird": about how it turns out, not about who may copy, print or open it.
+        out.rest = letting.replace(out.rest) { m in out.odd.append(m.value.trimmingCharacters(in: CharacterSet(charactersIn: " ,.;"))); return " " }
         guard !found.isEmpty else { return out }
         for (x, keep, whole) in found where !x.isEmpty {
             let words = x.split(separator: " ").map(String.init), verb = words.first { !$0.hasSuffix("ly") } ?? words[0]
@@ -102,7 +105,9 @@ enum PlanKeep {
             if roots.contains(where: { ["make", "mak"].contains($0) }), spoilers(x) != nil { continue }
             // A verb no step carries out ("don't print it") is kept to as it is.
             if let b = roots.compactMap({ PlanProof.does($0) }).first { out.blocks.formUnion(b); continue }
-            let read = Set(PlanReader.read(x + " " + thing).jobs.map(\.block))
+            // Only what the verb itself means: "jiggle the frame" isn't about taking a still because it says frame.
+            let does = ["make", "mak", "turn", "put", "putt", "give", "giv", "add", "set", "leave", "leav"].contains(where: roots.contains)
+            let read = Set(PlanReader.read((does ? x : roots[0] + " it") + " " + thing).jobs.map(\.block))
             if read.isEmpty { out.odd.append(whole) } else { out.blocks.formUnion(read) }
         }
         // Asked for as well as refused ("hide the names but don't hide the faces"): that's about which, not whether.

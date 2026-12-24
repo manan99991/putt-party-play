@@ -174,7 +174,7 @@ import XCTest
     func testALockedPDFObeysEveryWord() async throws {
         let page = CGRect(x: 0, y: 0, width: 612, height: 792), at: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 24)]
         let pdf = UIGraphicsPDFRenderer(bounds: page).pdfData { c in for i in 1...2 { c.beginPage(); ("Lease page \(i)" as NSString).draw(at: CGPoint(x: 40, y: 80), withAttributes: at) } }
-        let cases: [(String, Bool, Bool, String, Bool)] = [("protect my pdf, no copying", true, false, "", true), ("stop people printing my pdf", false, true, "", true), ("make my pdf so nobody can copy or print it and mark it confidential", false, false, "CONFIDENTIAL", true),
+        let cases: [(String, Bool, Bool, String, Bool)] = [("protect my pdf, no copying", true, false, "", true), ("mark my pdf draft and stop people printing it", false, true, "DRAFT", true), ("make my pdf so nobody can copy or print it and mark it confidential", false, false, "CONFIDENTIAL", true),
             ("lock my pdf with the password tiger22 and block printing", false, true, "", false), ("lock my pdf with the password “blue moon”", true, true, "", false), ("mark my pdf confidential", true, true, "CONFIDENTIAL", true)]
         for (s, prints, copies, mark, free) in cases {
             let c = try plan(s).chain; guard case .success(.file(let d, _)) = await ChainRunner.run(c, input: .file(pdf, ext: "pdf")) else { XCTFail("\(s): didn't run \(c.steps)"); continue }
