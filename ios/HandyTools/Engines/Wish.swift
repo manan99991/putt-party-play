@@ -33,7 +33,16 @@ extension Wish {
         /// "none" from the reader: Tenzy has nothing for it.
         var nothing = false
         var values: [(kind: String, range: Range<Int>)] = []
+        /// Up to three ways to do it, best first: step names in order (videoMute, pdfLock…), "tool-…" for a whole tool, send-mail, send-message, send-whatsapp.
+        var plans: [[String]] = []
+        /// How sure it is of the first plan as a whole. wantChance only says how sure it is of the kind of wish: nothing is ever started on that alone.
+        var planChance = 0.0
+        /// Every tool, sorted, for the search box.
+        var scores: [(id: String, chance: Double)] = []
     }
+    /// The one place where the rules and the trained reader are weighed. The reader never decides by itself. Until its own part is in (tenzy-own-reader),
+    /// what the rules say stands.
+    static func settle(_ rules: Wish, _ heard: Heard, offered: [String]) -> Wish { rules }
     /// The trained reader, once it's in the app.
     nonisolated(unsafe) static var reader: (any SentenceReader)?
 
@@ -54,11 +63,10 @@ extension Wish {
     static func read(_ raw: String, file a: WhatIsIt.Answer, kind: ChainKind, offered: [String], count: Int = 1) -> Wish {
         let words = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !words.isEmpty else { return Wish() }
-        if let h = reader?.read(words, held: held(a, count: count)), h.wantChance >= 0.8 {
-            if h.nothing { return Wish(want: .unclear, jobs: Array(offered.prefix(3)), cannot: [words]) }
-            let here = h.jobs.filter { offered.contains($0.id) && !h.mustNot.contains($0.id) }.sorted { $0.chance > $1.chance }
-            if h.want != .do || !here.isEmpty { return Wish(want: h.want, jobs: here.prefix(3).map(\.id), sure: (here.first?.chance ?? 0) >= 0.8) }
-        }
+        let rules = byRules(words, kind: kind, offered: offered)
+        return reader?.read(words, held: held(a, count: count)).map { settle(rules, $0, offered: offered) } ?? rules
+    }
+    private static func byRules(_ words: String, kind: ChainKind, offered: [String]) -> Wish {
         let said = PlannerWords.tidy(PlanReader.english(words)).lowercased()
         // Only looking: "open it", "view".
         if Rx.of(#"^\W*(?:please |just |can you |let me )*(?:open|view|show|see|look at|play|watch|preview)(?: me)?(?: it| this| that| the \w+| file)*\W*(?:please)?\W*$"#).hit(said) { return Wish(want: .open, sure: true) }
@@ -96,7 +104,10 @@ extension Wish {
     /// Home's box. `tools`: what the search finds for the words, best first, already sorted by meaning.
     static func read(_ raw: String, tools: [String]) -> Wish {
         let words = raw.trimmingCharacters(in: .whitespacesAndNewlines); guard !words.isEmpty else { return Wish() }
-        if let h = reader?.read(words, held: Held()), h.wantChance >= 0.8 { return Wish(want: h.want, jobs: h.jobs.sorted { $0.chance > $1.chance }.prefix(3).map(\.id), sure: true, cannot: h.nothing ? [words] : []) }
+        let rules = byRules(words, tools: tools)
+        return reader?.read(words, held: Held()).map { settle(rules, $0, offered: []) } ?? rules
+    }
+    private static func byRules(_ words: String, tools: [String]) -> Wish {
         let s = PlannerWords.tidy(PlanReader.english(words)).lowercased()
         if ReminderWords.isReminder(words) || standing(s) { return Wish(want: .build, sure: true) }
         if let q = QuickAnswer.answer(words) { return Wish(want: .ask, sure: true, answer: q.line) }

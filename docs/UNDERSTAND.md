@@ -151,13 +151,19 @@ WhatIsItPageTests fails when a job isn't a tool, can't take the thing, has no na
 
 ## 4. What they want
 
-One decision, `Wish.read`: do, open, build, find, ask, unclear. With a thing in hand, in this order: the trained reader (when it's in and 0.8 sure); "open it";
+One decision, `Wish.read`: do, open, build, find, ask, unclear. With a thing in hand, in this order: "open it";
 "every time…" (build); a small sum (answered); several steps the planner is sure of (run on this very thing); the job whose sentences are nearest. From 0.62 with a
 clear lead it starts; from 0.34 up to three are offered; under that Tenzy says it can't and shows the closest. "This" and "it" become the file's noun for the planner.
 Examples per job are in `Wish.said` and `NearTools.said`; add an example, never a rule. None may be a sentence of the test set.
 
-### The sentence reader (agreed 24 Dec, unchanged)
-`Wish.reader` is the plug: a `SentenceReader`.
+### The rules and the sentence reader (agreed 24 Dec)
+`Wish.read` is the only door for every box, on both phones. `Wish.reader` (a `SentenceReader`) gives its opinion there; it never decides by itself. One function,
+`Wish.settle(rules, heard, offered)`, weighs the two:
+- both say the same: do it
+- they differ: the reader's plan only when `planChance` is high, its steps fit together, it's among what this thing can go to (`offered`) and it doesn't clash with a "don't"; otherwise one question with both as choices
+- a language in which the reader is worse than the rules: the rules alone
+- a question about the thing ("is this ok to sign") never starts an action, whoever says so
+Nothing starts on `wantChance` alone. The plan's own checks come after it. For tools a phone doesn't have the reader stays silent.
 
 IN: the sentence, and marks of the thing in hand, never its contents. `kind`: photo, screenshot, video, audio, pdf, text, link, contact, sheet, word, zip, other, none.
 `count`: 1, 2-5, more. `shows`: the names above, several allowed; "unsure" alone or with the likeliest two; and vertical, long, screen-recording, speech, typed-pdf,
@@ -165,7 +171,8 @@ scanned-pdf, locked-pdf, same-kind, same-paper, mixed, handwriting. A name it do
 
 OUT: `want` (do, open, build, find, ask, unclear); `start` (what the steps begin from); for every step and tool a score, "wanted" or "must not happen", and an order; "none" for what
 Tenzy can't do; values as places in the sentence: size, seconds, time, language, pages, count, speed, words, dimensions, format, password, number, platform, person.
-Search uses the same scores, sorted.
+`plans`: up to three, best first, each a list of step names in order (the builder's ids, "tool-…" for whole tools, send-mail, send-message, send-whatsapp); `planChance`: how sure it is of the first plan as a whole.
+`scores`: every tool, sorted, for the search box.
 
 ## 5. Measuring
 
