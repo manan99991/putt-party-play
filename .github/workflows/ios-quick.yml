@@ -84,7 +84,13 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           mkdir -p shots; export TEST_RUNNER_SHOTS_DIR="$PWD/shots"
+          # The measuring test asks this Mac's own model through a folder: the simulator can't use it itself. Only when that test is on the list.
+          if grep -q DescribeMeasureTests ../.github/quick/tests.txt; then
+            BOX="$RUNNER_TEMP/model-box"; rm -rf "$BOX"; mkdir -p "$BOX"; export TEST_RUNNER_MODEL_BOX="$BOX"
+            xcrun swiftc -parse-as-library -module-cache-path "$RUNNER_TEMP/model-cache" -o "$RUNNER_TEMP/answerer" ../.github/tools/answerer.swift && { "$RUNNER_TEMP/answerer" "$BOX" & ANSWERER=$!; }
+          fi
           SPLIT_LIST=../.github/quick/tests.txt bash ../.github/split/run.sh quick 115 && r=0 || r=$?
+          [ -z "${ANSWERER:-}" ] || kill "$ANSWERER" 2>/dev/null || true; rm -rf "$RUNNER_TEMP/model-box" "$RUNNER_TEMP/model-cache" "$RUNNER_TEMP/answerer"
           [ -z "$(ls shots)" ] || (cd .. && bash .github/publish-log.sh ios-quick-shots "$PWD/ios/shots") || true
           exit $r
       # A page or two at normal and at the largest text, light and dark, for a person to look at: .github/quick/looks.txt names them.

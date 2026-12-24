@@ -38,7 +38,25 @@ import XCTest
         func note(_ who: String, _ set: String, _ v: Verdict, _ s: String) {
             switch v { case .right: right[who, default: [:]][set, default: 0] += 1; case .wrong(let w): print("AUDIT| MEASURE \(who) \(set) wrong: \(s) → \(w)"); case .asks: print("AUDIT| MEASURE \(who) \(set) asks: \(s)") }
         }
-        let model = AIEngine.isAvailable; print("AUDIT| MEASURE Apple's model on this Mac: \(model ? "ready" : "not there, so only the rules are scored")"); PlanModel.seconds = (30, 0); defer { PlanModel.seconds = (6, 8) }
+        // On the Mac mini the simulator's model never answers; the Mac's own does, through a folder (.github/tools/answerer.swift), with the app's instructions and form.
+        let box = ProcessInfo.processInfo.environment["MODEL_BOX"].map { URL(fileURLWithPath: $0) }; var asked = 0, inside: [Double] = []
+        if let box {
+            func leave(_ s: String, _ n: String) throws { try s.write(to: box.appendingPathComponent(n), atomically: true, encoding: .utf8) }
+            try leave(PlanModel.instructions, "instructions"); try leave(PlanModel.ids.joined(separator: "\n"), "ids"); try leave(PlanModel.starts.joined(separator: "\n"), "starts"); try leave("", "ready")
+            PlanModel.standIn = (phone: { ask in
+                let n = asked; asked += 1; try? leave(ask, "q-\(n)"); let a = box.appendingPathComponent("a-\(n)")
+                while !Task.isCancelled {
+                    if let d = try? Data(contentsOf: a), let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any] {
+                        inside.append(o["seconds"] as? Double ?? 0); PlanModel.lastProblem = o["problem"] as? String; guard let st = o["steps"] as? [[String]] else { return nil }
+                        return .init(start: o["start"] as? String ?? "", steps: st.map { .init(step: $0[0], value: $0[1]) }, missing: o["missing"] as? [String] ?? [], ending: o["ending"] as? String ?? "none")
+                    }
+                    try? await Task.sleep(nanoseconds: 5_000_000)
+                }
+                return nil
+            }, cloud: nil)
+        }
+        defer { PlanModel.standIn = nil; if let box { try? "".write(to: box.appendingPathComponent("done"), atomically: true, encoding: .utf8) } }
+        let model = box != nil || AIEngine.isAvailable; print("AUDIT| MEASURE Apple's model on this Mac: \(model ? "ready" : "not there, so only the rules are scored")"); PlanModel.seconds = (30, 0); defer { PlanModel.seconds = (6, 8) }
         for r in all {
             let set = r[0], ask = r[1], key = r[2], rules = Describe.read(ask); note("rules", set, judge(rules, key), ask)
             guard model, !(none >= 15 && none == times.count) else { continue }
@@ -52,6 +70,7 @@ import XCTest
         }
         for (w, n) in why.sorted(by: { $0.value > $1.value }).prefix(8) { print("AUDIT| MEASURE no answer \(n) times: \(w.replacingOccurrences(of: "\n", with: " "))") }
         for who in ["rules", "model", "together"] { let r = right[who] ?? [:]; print("AUDIT| MEASURE \(who): \(r.values.reduce(0, +)) of 360 right; by set \((1...9).map { "\($0): \(r[String($0)] ?? 0)" }.joined(separator: ", "))") }
-        if model { let t = times.sorted(); print("AUDIT| MEASURE time per answer: half within \(String(format: "%.1f", t[t.count / 2])) s, nine in ten within \(String(format: "%.1f", t[t.count * 9 / 10])) s, longest \(String(format: "%.1f", t.last ?? 0)) s, \(t.filter { $0 > 6 }.count) over 6 s; no answer \(none), stopped by the checks \(refused), asked about \(asks)") }
+        if box != nil { times = inside }      // the model's own time, without the folder
+        if model, !times.isEmpty { let t = times.sorted(); print("AUDIT| MEASURE time per answer: half within \(String(format: "%.1f", t[t.count / 2])) s, nine in ten within \(String(format: "%.1f", t[t.count * 9 / 10])) s, longest \(String(format: "%.1f", t.last ?? 0)) s, \(t.filter { $0 > 6 }.count) over 6 s; no answer \(none), stopped by the checks \(refused), asked about \(asks)") }
     }
 }
