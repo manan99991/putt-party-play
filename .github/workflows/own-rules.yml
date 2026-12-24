@@ -21,9 +21,9 @@ jobs:
       - uses: ./.github/actions/android-ffmpeg
       - run: |
           set -o pipefail; mkdir -p out; cp own/reader/rules/RulesOutTest.kt android/app/src/test/java/com/handytools/app/tools/builder/
-          cat own/reader/data/sets1-9.tsv own/reader/data/apart.tsv > all.tsv; export SENTENCES=$PWD/all.tsv RULES_OUT=$PWD/out/rules.tsv
+          cat own/reader/data/sets1-9.tsv own/reader/data/apart.tsv own/reader/data/canon.tsv > all.tsv; export SENTENCES=$PWD/all.tsv RULES_OUT=$PWD/out/rules.tsv
           (cd android; gradle --no-daemon testDebugUnitTest --tests '*RulesOutTest*' --info --warning-mode none 2>&1 | grep -E "^e: |rules:|FAILED|BUILD" ) | tee out/log.txt
-          pip install --quiet numpy; cd own/reader; { python3 rules_score.py ../../out/rules.tsv; python3 rules_score.py ../../out/rules.tsv data/apart.tsv; } | tee -a ../../out/log.txt
+          pip install --quiet numpy; cd own/reader; { python3 rules_score.py ../../out/rules.tsv; python3 rules_score.py ../../out/rules.tsv data/apart.tsv; python3 rules_score.py ../../out/rules.tsv data/canon.tsv; } | tee -a ../../out/log.txt
       - if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
         run: bash own/.github/publish-log.sh rules out

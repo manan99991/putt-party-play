@@ -1,0 +1,374 @@
+one-readText	readText		copy the text from the photo
+bare-readText	readText		copy the text from the photo
+one-pullReceipt	pullReceipt		read the receipt
+bare-pullReceipt	pullReceipt		read the receipt
+one-summarize	summarize		summarize the text in 3 sentences
+bare-summarize	summarize		summarize the text
+one-shrinkImage	shrinkImage		shrink the photo under 8 MB
+bare-shrinkImage	shrinkImage		shrink the photo
+one-stripLocation	stripLocation		remove the location from the photo
+bare-stripLocation	stripLocation		remove the location from the photo
+one-convertImage	convertImage		save the photo as png
+bare-convertImage	convertImage		save the photo as jpg
+one-businessCard	businessCard		save the business card to my contacts
+bare-businessCard	businessCard		save the business card to my contacts
+one-calendarEvent	calendarEvent		add the event to my calendar
+bare-calendarEvent	calendarEvent		add the event to my calendar
+one-actionItems	actionItems		make a to do list from the text
+bare-actionItems	actionItems		make a to do list from the text
+one-hideSensitive	hideSensitive		hide the faces in the photo
+bare-hideSensitive	hideSensitive		hide the faces in the photo
+one-cleanText	cleanText		remove extra spaces from the text
+bare-cleanText	cleanText		remove extra spaces from the text
+one-pullDetails	pullDetails		find the links and phone numbers in the text
+bare-pullDetails	pullDetails		find the links and phone numbers in the text
+one-makeTable	makeTable		turn the text into a table
+bare-makeTable	makeTable		turn the text into a table
+one-scamCheck	scamCheck		check if the message is a scam
+bare-scamCheck	scamCheck		check if the message is a scam
+one-cleanLinks	cleanLinks		remove the tracking from the link
+bare-cleanLinks	cleanLinks		remove the tracking from the link
+one-makeQr	makeQr		make a qr code from the link
+bare-makeQr	makeQr		make a qr code from the link
+one-photoPdf	photoPdf		turn the photo into a pdf
+bare-photoPdf	photoPdf		turn the photo into a pdf
+one-watermark	watermark		put a watermark saying SAMPLE on the photo
+bare-watermark	watermark		put a watermark on the photo
+one-resizePhoto	resizePhoto		resize the photo to 600x600
+bare-resizePhoto	resizePhoto		resize the photo to 1080x1080
+one-expenseRow	expenseRow		add the receipt to my expenses
+bare-expenseRow	expenseRow		add the receipt to my expenses
+one-addToList	addToList		add it to my running list
+bare-addToList	addToList		add it to my running list
+one-chatLink	chatLink		whatsapp a number without saving it
+bare-chatLink	chatLink		whatsapp a number without saving it
+one-contactQr	contactQr		make a qr code of my contact details
+bare-contactQr	contactQr		make a qr code of my contact details
+one-priceCompare	priceCompare		compare the prices
+bare-priceCompare	priceCompare		compare the prices
+one-describe	describe		describe the photo
+bare-describe	describe		describe the photo
+one-enhance	enhance		brighten the photo
+bare-enhance	enhance		brighten the photo
+one-passportPhoto	passportPhoto		make a passport photo
+bare-passportPhoto	passportPhoto		make a passport photo
+one-identify	identify		what is this
+bare-identify	identify		what is this
+one-cutout	cutout		remove the background from the photo
+bare-cutout	cutout		remove the background from the photo
+one-returnBy	returnBy		remind me before the return window closes
+bare-returnBy	returnBy		remind me before the return window closes
+one-wifiQr	wifiQr		make a qr code for my wifi
+bare-wifiQr	wifiQr		make a qr code for my wifi
+one-videoShrink	videoShrink		shrink the video under 8 MB
+bare-videoShrink	videoShrink		shrink the video
+one-videoStill	videoStill		take a still from the video
+bare-videoStill	videoStill		take a still from the video
+one-videoMute	videoMute		take the sound out of the video
+bare-videoMute	videoMute		take the sound out of the video
+one-videoAudio	videoAudio		save the sound of the video as mp3
+bare-videoAudio	videoAudio		save the sound of the video as mp3
+one-stamp	stamp		add my signature to the photo
+bare-stamp	stamp		add my signature to the photo
+one-videoTrim	videoTrim		keep only the first 20 seconds of the video
+bare-videoTrim	videoTrim		keep only the first 15 seconds of the video
+one-videoGif	videoGif		turn the video into a gif
+bare-videoGif	videoGif		turn the video into a gif
+one-videoRotate	videoRotate		rotate the video
+bare-videoRotate	videoRotate		rotate the video
+one-videoVertical	videoVertical		make the video vertical
+bare-videoVertical	videoVertical		make the video vertical
+one-videoCaptions	videoCaptions		add captions to the video
+bare-videoCaptions	videoCaptions		add captions to the video
+one-speechText	speechText		transcribe the recording
+bare-speechText	speechText		transcribe the recording
+one-readAloud	readAloud		read the text aloud
+bare-readAloud	readAloud		read the text aloud
+one-translate	translate		translate the text to French
+bare-translate	translate		translate the text
+one-rewrite	rewrite		rewrite the text more politely
+bare-rewrite	rewrite		rewrite the text more politely
+one-readCode	readCode		read the qr code
+bare-readCode	readCode		read the qr code
+one-pageText	pageText		get the text of the web page
+bare-pageText	pageText		get the text of the web page
+one-textPdf	textPdf		turn the text into a pdf
+bare-textPdf	textPdf		turn the text into a pdf
+one-pdfShrink	pdfShrink		shrink the pdf under 8 MB
+bare-pdfShrink	pdfShrink		shrink the pdf
+one-pdfLock	pdfLock		lock the pdf with a password 1234
+bare-pdfLock	pdfLock		lock the pdf with a password
+one-pdfPages	pdfPages		keep only pages 2-3 of the pdf
+bare-pdfPages	pdfPages		keep only pages 1 of the pdf
+one-pdfText	pdfText		get the text out of the pdf
+bare-pdfText	pdfText		get the text out of the pdf
+one-sticker	sticker		make a sticker from the photo
+bare-sticker	sticker		make a sticker from the photo
+one-emojiFaces	emojiFaces		put an emoji on every face
+bare-emojiFaces	emojiFaces		put an emoji on every face
+one-meme	meme		make a meme from the photo with the words SAMPLE
+bare-meme	meme		make a meme from the photo
+one-emojiMosaic	emojiMosaic		make an emoji mosaic from the photo
+bare-emojiMosaic	emojiMosaic		make an emoji mosaic from the photo
+one-videoSpeed	videoSpeed		change the speed of the video to 2x
+bare-videoSpeed	videoSpeed		change the speed of the video
+one-videoLoop	videoLoop		make a boomerang from the video
+bare-videoLoop	videoLoop		make a boomerang from the video
+one-artFilter	artFilter		turn the photo into a drawing
+bare-artFilter	artFilter		turn the photo into a drawing
+one-voiceChange	voiceChange		change the voice in the recording
+bare-voiceChange	voiceChange		change the voice in the recording
+one-videoCelebrate	videoCelebrate		add snow to the video
+bare-videoCelebrate	videoCelebrate		add snow to the video
+one-postTo	postTo		get the video ready for tiktok
+bare-postTo	postTo		get the video ready for instagram
+two-1	pageText+readAloud+>whatsapp		get the text of the web page, then read the text aloud, then send it on whatsapp
+two-2	resizePhoto+translate+>whatsapp		resize the photo to 600x600, then translate the text to French, then send it on whatsapp
+two-3	rewrite+pullDetails		rewrite the text more politely, then find the links and phone numbers in the text
+two-4	videoTrim+videoMute+>message		keep only the first 20 seconds of the video, then take the sound out of the video, then send it as a message
+two-5	makeQr+returnBy		make a qr code from the link, then remind me before the return window closes
+two-6	pullDetails+scamCheck		find the links and phone numbers in the text, then check if the message is a scam
+two-7	videoShrink+>email		shrink the video under 8 MB, then email it
+two-8	cleanLinks+translate+chatLink		remove the tracking from the link, then translate the text to French, then whatsapp a number without saving it
+two-9	speechText+calendarEvent		transcribe the recording, then add the event to my calendar
+two-10	cleanLinks+translate+makeQr		remove the tracking from the link, then translate the text to French, then make a qr code from the link
+two-11	cleanText+makeTable		remove extra spaces from the text, then turn the text into a table
+two-12	passportPhoto+returnBy		make a passport photo, then remind me before the return window closes
+two-13	speechText+translate		transcribe the recording, then translate the text to French
+two-14	speechText+rewrite		transcribe the recording, then rewrite the text more politely
+two-15	watermark+contactQr+summarize		put a watermark saying SAMPLE on the photo, then make a qr code of my contact details, then summarize the text in 3 sentences
+two-16	watermark+meme		put a watermark saying SAMPLE on the photo, then make a meme from the photo with the words SAMPLE
+two-17	voiceChange+>whatsapp		change the voice in the recording, then send it on whatsapp
+two-18	pdfText+makeTable		get the text out of the pdf, then turn the text into a table
+two-19	pullDetails+chatLink		find the links and phone numbers in the text, then whatsapp a number without saving it
+two-20	watermark+stripLocation+shrinkImage		put a watermark saying SAMPLE on the photo, then remove the location from the photo, then shrink the photo under 8 MB
+two-21	speechText+summarize+>email		transcribe the recording, then summarize the text in 3 sentences, then email it
+two-22	speechText+summarize		transcribe the recording, then summarize the text in 3 sentences
+two-23	emojiFaces+meme+>email		put an emoji on every face, then make a meme from the photo with the words SAMPLE, then email it
+two-24	videoMute+videoSpeed		take the sound out of the video, then change the speed of the video to 2x
+two-25	pdfText+readAloud		get the text out of the pdf, then read the text aloud
+two-26	pullReceipt+cleanText+>email		read the receipt, then remove extra spaces from the text, then email it
+two-27	videoRotate+videoTrim		rotate the video, then keep only the first 20 seconds of the video
+two-28	videoCaptions+videoGif+>message		add captions to the video, then turn the video into a gif, then send it as a message
+two-29	stripLocation+artFilter		remove the location from the photo, then turn the photo into a drawing
+two-30	pdfLock+contactQr+>message		lock the pdf with a password 1234, then make a qr code of my contact details, then send it as a message
+two-31	emojiMosaic+enhance		make an emoji mosaic from the photo, then brighten the photo
+two-32	cleanText+textPdf+pdfShrink		remove extra spaces from the text, then turn the text into a pdf, then shrink the pdf under 8 MB
+two-33	resizePhoto+shrinkImage		resize the photo to 600x600, then shrink the photo under 8 MB
+two-34	readCode+textPdf		read the qr code, then turn the text into a pdf
+two-35	videoVertical+videoCelebrate		make the video vertical, then add snow to the video
+two-36	speechText+rewrite+>whatsapp		transcribe the recording, then rewrite the text more politely, then send it on whatsapp
+two-37	cutout+describe		remove the background from the photo, then describe the photo
+two-38	speechText+translate+>message		transcribe the recording, then translate the text to French, then send it as a message
+two-39	artFilter+sticker+shrinkImage		turn the photo into a drawing, then make a sticker from the photo, then shrink the photo under 8 MB
+two-40	pdfText+cleanText+readAloud		get the text out of the pdf, then remove extra spaces from the text, then read the text aloud
+two-41	videoShrink+videoMute		shrink the video under 8 MB, then take the sound out of the video
+two-42	resizePhoto+readAloud		resize the photo to 600x600, then read the text aloud
+two-43	hideSensitive+pullReceipt		hide the faces in the photo, then read the receipt
+two-44	wifiQr+pullReceipt		make a qr code for my wifi, then read the receipt
+two-45	artFilter+shrinkImage+>email		turn the photo into a drawing, then shrink the photo under 8 MB, then email it
+two-46	enhance+passportPhoto+scamCheck		brighten the photo, then make a passport photo, then check if the message is a scam
+two-47	videoVertical+videoGif		make the video vertical, then turn the video into a gif
+two-48	summarize+contactQr		summarize the text in 3 sentences, then make a qr code of my contact details
+two-49	identify+chatLink+translate		what is this, then whatsapp a number without saving it, then translate the text to French
+two-50	actionItems+chatLink		make a to do list from the text, then whatsapp a number without saving it
+two-51	pageText+scamCheck		get the text of the web page, then check if the message is a scam
+two-52	readText+priceCompare		copy the text from the photo, then compare the prices
+two-53	convertImage+describe		save the photo as png, then describe the photo
+two-54	videoShrink+videoRotate+>whatsapp		shrink the video under 8 MB, then rotate the video, then send it on whatsapp
+two-55	videoStill+readAloud		take a still from the video, then read the text aloud
+two-56	pageText+textPdf		get the text of the web page, then turn the text into a pdf
+two-57	speechText+>email		transcribe the recording, then email it
+two-58	voiceChange+translate		change the voice in the recording, then translate the text to French
+two-59	addToList+>email		add it to my running list, then email it
+two-60	priceCompare+translate+calendarEvent		compare the prices, then translate the text to French, then add the event to my calendar
+two-61	photoPdf+>message		turn the photo into a pdf, then send it as a message
+two-62	wifiQr+stamp		make a qr code for my wifi, then add my signature to the photo
+two-63	videoShrink+videoAudio		shrink the video under 8 MB, then save the sound of the video as mp3
+two-64	enhance+cutout		brighten the photo, then remove the background from the photo
+two-65	summarize+translate		summarize the text in 3 sentences, then translate the text to French
+two-66	actionItems+makeTable		make a to do list from the text, then turn the text into a table
+two-67	pdfText+pullDetails		get the text out of the pdf, then find the links and phone numbers in the text
+two-68	priceCompare+translate+>whatsapp		compare the prices, then translate the text to French, then send it on whatsapp
+two-69	readText+actionItems		copy the text from the photo, then make a to do list from the text
+two-70	postTo+videoMute+>whatsapp		get the video ready for tiktok, then take the sound out of the video, then send it on whatsapp
+two-71	videoShrink+videoStill+watermark		shrink the video under 8 MB, then take a still from the video, then put a watermark saying SAMPLE on the photo
+two-72	pageText+summarize+translate		get the text of the web page, then summarize the text in 3 sentences, then translate the text to French
+two-73	textPdf+pullDetails+>whatsapp		turn the text into a pdf, then find the links and phone numbers in the text, then send it on whatsapp
+two-74	cleanLinks+rewrite+>message		remove the tracking from the link, then rewrite the text more politely, then send it as a message
+two-75	enhance+photoPdf		brighten the photo, then turn the photo into a pdf
+two-76	shrinkImage+>email		shrink the photo under 8 MB, then email it
+two-77	pageText+calendarEvent		get the text of the web page, then add the event to my calendar
+two-78	readText+scamCheck		copy the text from the photo, then check if the message is a scam
+two-79	resizePhoto+>whatsapp		resize the photo to 600x600, then send it on whatsapp
+two-80	contactQr+stripLocation		make a qr code of my contact details, then remove the location from the photo
+two-81	actionItems+pullDetails		make a to do list from the text, then find the links and phone numbers in the text
+two-82	cutout+summarize		remove the background from the photo, then summarize the text in 3 sentences
+two-83	videoSpeed+videoMute		change the speed of the video to 2x, then take the sound out of the video
+two-84	shrinkImage+>message		shrink the photo under 8 MB, then send it as a message
+two-85	describe+>message		describe the photo, then send it as a message
+two-86	cleanText+>email		remove extra spaces from the text, then email it
+two-87	meme+describe		make a meme from the photo with the words SAMPLE, then describe the photo
+two-88	enhance+stripLocation+emojiFaces		brighten the photo, then remove the location from the photo, then put an emoji on every face
+two-89	wifiQr+convertImage		make a qr code for my wifi, then save the photo as png
+two-90	contactQr+chatLink		make a qr code of my contact details, then whatsapp a number without saving it
+two-91	pdfText+textPdf		get the text out of the pdf, then turn the text into a pdf
+two-92	watermark+>message		put a watermark saying SAMPLE on the photo, then send it as a message
+two-93	makeQr+>message		make a qr code from the link, then send it as a message
+two-94	hideSensitive+scamCheck+>message		hide the faces in the photo, then check if the message is a scam, then send it as a message
+two-95	speechText+actionItems		transcribe the recording, then make a to do list from the text
+two-96	hideSensitive+>email		hide the faces in the photo, then email it
+two-97	wifiQr+artFilter+>whatsapp		make a qr code for my wifi, then turn the photo into a drawing, then send it on whatsapp
+two-98	photoPdf+pdfShrink		turn the photo into a pdf, then shrink the pdf under 8 MB
+two-99	meme+readAloud+>whatsapp		make a meme from the photo with the words SAMPLE, then read the text aloud, then send it on whatsapp
+two-100	artFilter+sticker		turn the photo into a drawing, then make a sticker from the photo
+two-101	emojiMosaic+convertImage+translate		make an emoji mosaic from the photo, then save the photo as png, then translate the text to French
+two-102	emojiFaces+translate+makeQr		put an emoji on every face, then translate the text to French, then make a qr code from the link
+two-103	artFilter+emojiFaces		turn the photo into a drawing, then put an emoji on every face
+two-104	videoAudio+calendarEvent		save the sound of the video as mp3, then add the event to my calendar
+two-105	stripLocation+pullDetails		remove the location from the photo, then find the links and phone numbers in the text
+two-106	passportPhoto+rewrite+cleanText		make a passport photo, then rewrite the text more politely, then remove extra spaces from the text
+two-107	emojiMosaic+makeQr		make an emoji mosaic from the photo, then make a qr code from the link
+two-108	identify+readAloud+actionItems		what is this, then read the text aloud, then make a to do list from the text
+two-109	videoCaptions+>whatsapp		add captions to the video, then send it on whatsapp
+two-110	watermark+photoPdf		put a watermark saying SAMPLE on the photo, then turn the photo into a pdf
+two-111	identify+actionItems+>whatsapp		what is this, then make a to do list from the text, then send it on whatsapp
+two-112	pullReceipt+textPdf		read the receipt, then turn the text into a pdf
+two-113	speechText+contactQr		transcribe the recording, then make a qr code of my contact details
+two-114	videoRotate+postTo		rotate the video, then get the video ready for tiktok
+two-115	summarize+>email		summarize the text in 3 sentences, then email it
+two-116	cleanText+rewrite		remove extra spaces from the text, then rewrite the text more politely
+two-117	pdfPages+>email		keep only pages 2-3 of the pdf, then email it
+two-118	priceCompare+textPdf		compare the prices, then turn the text into a pdf
+two-119	contactQr+readAloud		make a qr code of my contact details, then read the text aloud
+two-120	resizePhoto+businessCard		resize the photo to 600x600, then save the business card to my contacts
+two-121	resizePhoto+>message		resize the photo to 600x600, then send it as a message
+two-122	emojiMosaic+readAloud		make an emoji mosaic from the photo, then read the text aloud
+two-123	videoMute+postTo+>whatsapp		take the sound out of the video, then get the video ready for tiktok, then send it on whatsapp
+two-124	cutout+convertImage		remove the background from the photo, then save the photo as png
+two-125	sticker+chatLink		make a sticker from the photo, then whatsapp a number without saving it
+two-126	readCode+chatLink+pullDetails		read the qr code, then whatsapp a number without saving it, then find the links and phone numbers in the text
+two-127	pdfPages+pdfLock+actionItems		keep only pages 2-3 of the pdf, then lock the pdf with a password 1234, then make a to do list from the text
+two-128	meme+hideSensitive+>whatsapp		make a meme from the photo with the words SAMPLE, then hide the faces in the photo, then send it on whatsapp
+two-129	videoTrim+videoAudio		keep only the first 20 seconds of the video, then save the sound of the video as mp3
+two-130	passportPhoto+scamCheck		make a passport photo, then check if the message is a scam
+two-131	stripLocation+readAloud		remove the location from the photo, then read the text aloud
+two-132	cutout+sticker+>message		remove the background from the photo, then make a sticker from the photo, then send it as a message
+two-133	artFilter+>whatsapp		turn the photo into a drawing, then send it on whatsapp
+two-134	scamCheck+makeQr+>message		check if the message is a scam, then make a qr code from the link, then send it as a message
+two-135	videoTrim+videoGif		keep only the first 20 seconds of the video, then turn the video into a gif
+two-136	translate+readAloud		translate the text to French, then read the text aloud
+two-137	sticker+addToList		make a sticker from the photo, then add it to my running list
+two-138	passportPhoto+wifiQr+returnBy		make a passport photo, then make a qr code for my wifi, then remind me before the return window closes
+two-139	sticker+wifiQr+>whatsapp		make a sticker from the photo, then make a qr code for my wifi, then send it on whatsapp
+two-140	pdfPages+chatLink		keep only pages 2-3 of the pdf, then whatsapp a number without saving it
+two-141	stripLocation+resizePhoto		remove the location from the photo, then resize the photo to 600x600
+two-142	speechText+readAloud		transcribe the recording, then read the text aloud
+two-143	actionItems+makeQr		make a to do list from the text, then make a qr code from the link
+two-144	cleanLinks+cleanText		remove the tracking from the link, then remove extra spaces from the text
+two-145	cleanLinks+makeQr		remove the tracking from the link, then make a qr code from the link
+two-146	readText+calendarEvent		copy the text from the photo, then add the event to my calendar
+two-147	wifiQr+shrinkImage		make a qr code for my wifi, then shrink the photo under 8 MB
+two-148	videoCaptions+videoTrim		add captions to the video, then keep only the first 20 seconds of the video
+two-149	expenseRow+makeQr+returnBy		add the receipt to my expenses, then make a qr code from the link, then remind me before the return window closes
+two-150	stripLocation+artFilter+enhance		remove the location from the photo, then turn the photo into a drawing, then brighten the photo
+two-151	artFilter+summarize		turn the photo into a drawing, then summarize the text in 3 sentences
+two-152	videoTrim+>message		keep only the first 20 seconds of the video, then send it as a message
+two-153	pageText+translate		get the text of the web page, then translate the text to French
+two-154	videoCelebrate+videoAudio		add snow to the video, then save the sound of the video as mp3
+two-155	cleanLinks+contactQr		remove the tracking from the link, then make a qr code of my contact details
+two-156	watermark+makeTable		put a watermark saying SAMPLE on the photo, then turn the text into a table
+two-157	pdfText+calendarEvent		get the text out of the pdf, then add the event to my calendar
+two-158	rewrite+contactQr		rewrite the text more politely, then make a qr code of my contact details
+two-159	stripLocation+addToList		remove the location from the photo, then add it to my running list
+two-160	emojiFaces+cutout		put an emoji on every face, then remove the background from the photo
+two-161	videoSpeed+videoShrink		change the speed of the video to 2x, then shrink the video under 8 MB
+two-162	cleanLinks+makeTable		remove the tracking from the link, then turn the text into a table
+two-163	pullReceipt+pullDetails+>whatsapp		read the receipt, then find the links and phone numbers in the text, then send it on whatsapp
+two-164	speechText+pullDetails		transcribe the recording, then find the links and phone numbers in the text
+two-165	hideSensitive+stripLocation+photoPdf		hide the faces in the photo, then remove the location from the photo, then turn the photo into a pdf
+two-166	videoMute+videoCelebrate+>message		take the sound out of the video, then add snow to the video, then send it as a message
+two-167	makeQr+resizePhoto		make a qr code from the link, then resize the photo to 600x600
+two-168	identify+translate+scamCheck		what is this, then translate the text to French, then check if the message is a scam
+two-169	videoShrink+videoGif		shrink the video under 8 MB, then turn the video into a gif
+two-170	sticker+scamCheck+rewrite		make a sticker from the photo, then check if the message is a scam, then rewrite the text more politely
+two-171	emojiFaces+priceCompare		put an emoji on every face, then compare the prices
+two-172	speechText+translate+>email		transcribe the recording, then translate the text to French, then email it
+two-173	passportPhoto+>whatsapp		make a passport photo, then send it on whatsapp
+two-174	pageText+textPdf+>email		get the text of the web page, then turn the text into a pdf, then email it
+two-175	cleanText+makeQr		remove extra spaces from the text, then make a qr code from the link
+two-176	wifiQr+resizePhoto		make a qr code for my wifi, then resize the photo to 600x600
+two-177	identify+chatLink		what is this, then whatsapp a number without saving it
+two-178	pdfText+rewrite+>message		get the text out of the pdf, then rewrite the text more politely, then send it as a message
+two-179	scamCheck+calendarEvent+>message		check if the message is a scam, then add the event to my calendar, then send it as a message
+two-180	shrinkImage+stripLocation+>whatsapp		shrink the photo under 8 MB, then remove the location from the photo, then send it on whatsapp
+two-181	videoTrim+videoMute		keep only the first 20 seconds of the video, then take the sound out of the video
+two-182	shrinkImage+meme		shrink the photo under 8 MB, then make a meme from the photo with the words SAMPLE
+two-183	emojiFaces+calendarEvent		put an emoji on every face, then add the event to my calendar
+two-184	hideSensitive+shrinkImage		hide the faces in the photo, then shrink the photo under 8 MB
+two-185	emojiMosaic+calendarEvent+>message		make an emoji mosaic from the photo, then add the event to my calendar, then send it as a message
+two-186	rewrite+makeTable		rewrite the text more politely, then turn the text into a table
+two-187	textPdf+pdfLock		turn the text into a pdf, then lock the pdf with a password 1234
+two-188	voiceChange+rewrite		change the voice in the recording, then rewrite the text more politely
+two-189	pullDetails+rewrite		find the links and phone numbers in the text, then rewrite the text more politely
+two-190	summarize+chatLink+contactQr		summarize the text in 3 sentences, then whatsapp a number without saving it, then make a qr code of my contact details
+two-191	cleanText+pullDetails		remove extra spaces from the text, then find the links and phone numbers in the text
+two-192	photoPdf+>email		turn the photo into a pdf, then email it
+two-193	videoVertical+videoCaptions		make the video vertical, then add captions to the video
+two-194	speechText+actionItems+>message		transcribe the recording, then make a to do list from the text, then send it as a message
+two-195	videoMute+videoCaptions		take the sound out of the video, then add captions to the video
+two-196	meme+businessCard		make a meme from the photo with the words SAMPLE, then save the business card to my contacts
+two-197	wifiQr+addToList		make a qr code for my wifi, then add it to my running list
+two-198	emojiMosaic+emojiFaces		make an emoji mosaic from the photo, then put an emoji on every face
+two-199	cutout+emojiMosaic+meme		remove the background from the photo, then make an emoji mosaic from the photo, then make a meme from the photo with the words SAMPLE
+two-200	translate+calendarEvent+>whatsapp		translate the text to French, then add the event to my calendar, then send it on whatsapp
+two-201	readCode+pullDetails		read the qr code, then find the links and phone numbers in the text
+two-202	pullReceipt+readAloud+>message		read the receipt, then read the text aloud, then send it as a message
+two-203	chatLink+contactQr		whatsapp a number without saving it, then make a qr code of my contact details
+two-204	summarize+makeQr+>message		summarize the text in 3 sentences, then make a qr code from the link, then send it as a message
+two-205	scamCheck+pullDetails+actionItems		check if the message is a scam, then find the links and phone numbers in the text, then make a to do list from the text
+two-206	translate+makeTable		translate the text to French, then turn the text into a table
+two-207	emojiFaces+returnBy		put an emoji on every face, then remind me before the return window closes
+two-208	makeTable+addToList		turn the text into a table, then add it to my running list
+two-209	videoTrim+videoGif+>whatsapp		keep only the first 20 seconds of the video, then turn the video into a gif, then send it on whatsapp
+two-210	textPdf+pdfPages+actionItems		turn the text into a pdf, then keep only pages 2-3 of the pdf, then make a to do list from the text
+two-211	sticker+expenseRow		make a sticker from the photo, then add the receipt to my expenses
+two-212	summarize+calendarEvent		summarize the text in 3 sentences, then add the event to my calendar
+two-213	videoStill+cutout+priceCompare		take a still from the video, then remove the background from the photo, then compare the prices
+two-214	pageText+readAloud		get the text of the web page, then read the text aloud
+two-215	wifiQr+shrinkImage+>whatsapp		make a qr code for my wifi, then shrink the photo under 8 MB, then send it on whatsapp
+two-216	videoTrim+videoShrink		keep only the first 20 seconds of the video, then shrink the video under 8 MB
+two-217	convertImage+makeTable		save the photo as png, then turn the text into a table
+two-218	videoMute+postTo+videoStill		take the sound out of the video, then get the video ready for tiktok, then take a still from the video
+two-219	enhance+meme		brighten the photo, then make a meme from the photo with the words SAMPLE
+two-220	stripLocation+passportPhoto+>whatsapp		remove the location from the photo, then make a passport photo, then send it on whatsapp
+two-221	convertImage+chatLink		save the photo as png, then whatsapp a number without saving it
+two-222	hideSensitive+describe+>whatsapp		hide the faces in the photo, then describe the photo, then send it on whatsapp
+two-223	sticker+cutout+>message		make a sticker from the photo, then remove the background from the photo, then send it as a message
+two-224	cutout+>message		remove the background from the photo, then send it as a message
+two-225	contactQr+wifiQr		make a qr code of my contact details, then make a qr code for my wifi
+two-226	enhance+emojiFaces+resizePhoto		brighten the photo, then put an emoji on every face, then resize the photo to 600x600
+two-227	rewrite+actionItems+makeQr		rewrite the text more politely, then make a to do list from the text, then make a qr code from the link
+two-228	videoSpeed+postTo+videoGif		change the speed of the video to 2x, then get the video ready for tiktok, then turn the video into a gif
+two-229	identify+summarize+>email		what is this, then summarize the text in 3 sentences, then email it
+two-230	meme+expenseRow+scamCheck		make a meme from the photo with the words SAMPLE, then add the receipt to my expenses, then check if the message is a scam
+two-231	videoStill+wifiQr		take a still from the video, then make a qr code for my wifi
+two-232	emojiFaces+addToList		put an emoji on every face, then add it to my running list
+two-233	pdfPages+pdfText+makeTable		keep only pages 2-3 of the pdf, then get the text out of the pdf, then turn the text into a table
+two-234	meme+passportPhoto		make a meme from the photo with the words SAMPLE, then make a passport photo
+two-235	readText+translate		copy the text from the photo, then translate the text to French
+two-236	cleanText+chatLink+>message		remove extra spaces from the text, then whatsapp a number without saving it, then send it as a message
+two-237	sticker+wifiQr		make a sticker from the photo, then make a qr code for my wifi
+two-238	actionItems+>whatsapp		make a to do list from the text, then send it on whatsapp
+two-239	priceCompare+makeQr+cutout		compare the prices, then make a qr code from the link, then remove the background from the photo
+two-240	expenseRow+>email		add the receipt to my expenses, then email it
+two-241	chatLink+cleanText		whatsapp a number without saving it, then remove extra spaces from the text
+two-242	emojiFaces+>whatsapp		put an emoji on every face, then send it on whatsapp
+two-243	videoRotate+>whatsapp		rotate the video, then send it on whatsapp
+two-244	pullDetails+cleanText+>email		find the links and phone numbers in the text, then remove extra spaces from the text, then email it
+two-245	videoAudio+speechText		save the sound of the video as mp3, then transcribe the recording
+two-246	describe+makeQr+>whatsapp		describe the photo, then make a qr code from the link, then send it on whatsapp
+two-247	stripLocation+>message		remove the location from the photo, then send it as a message
+two-248	videoSpeed+videoMute+videoStill		change the speed of the video to 2x, then take the sound out of the video, then take a still from the video
+two-249	sticker+pullReceipt+textPdf		make a sticker from the photo, then read the receipt, then turn the text into a pdf
+two-250	contactQr+businessCard		make a qr code of my contact details, then save the business card to my contacts

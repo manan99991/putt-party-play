@@ -1,0 +1,66 @@
+# step<TAB>how the app's own planner is told: plain English it knows. [..] only when that value was said; {x} is the value as said.
+readText	copy the text from the photo
+pullReceipt	read the receipt
+summarize	summarize the text[ in {n} sentences]
+shrinkImage	shrink the photo[ under {size}]
+stripLocation	remove the location from the photo
+convertImage	save the photo as [{f}|jpg]
+businessCard	save the business card to my contacts
+calendarEvent	add the event to my calendar
+actionItems	make a to do list from the text
+hideSensitive	hide the faces in the photo
+cleanText	remove extra spaces from the text
+pullDetails	find the links and phone numbers in the text
+makeTable	turn the text into a table
+scamCheck	check if the message is a scam
+cleanLinks	remove the tracking from the link
+makeQr	make a qr code from the link
+photoPdf	turn the photo into a pdf
+watermark	put a watermark[ saying {w}] on the photo
+resizePhoto	resize the photo to [{dim}|1080x1080]
+expenseRow	add the receipt to my expenses
+addToList	add it to my running list
+chatLink	whatsapp a number without saving it
+contactQr	make a qr code of my contact details
+priceCompare	compare the prices
+describe	describe the photo
+enhance	brighten the photo
+passportPhoto	make a passport photo
+identify	what is this
+cutout	remove the background from the photo
+returnBy	remind me before the return window closes
+wifiQr	make a qr code for my wifi
+videoShrink	shrink the video[ under {size}]
+videoStill	take a still from the video
+videoMute	take the sound out of the video
+videoAudio	save the sound of the video as mp3
+stamp	add my signature to the photo
+videoTrim	keep only the first [{sec}|15 seconds] of the video
+videoGif	turn the video into a gif
+videoRotate	rotate the video
+videoVertical	make the video vertical
+videoCaptions	add captions to the video
+speechText	transcribe the recording
+readAloud	read the text aloud
+translate	translate the text[ to {lang}]
+rewrite	rewrite the text more politely
+readCode	read the qr code
+pageText	get the text of the web page
+textPdf	turn the text into a pdf
+pdfShrink	shrink the pdf[ under {size}]
+pdfLock	lock the pdf with a password[ {pw}]
+pdfPages	keep only page[s {pg}| {n}|s 1] of the pdf
+pdfText	get the text out of the pdf
+sticker	make a sticker from the photo
+emojiFaces	put an emoji on every face
+meme	make a meme from the photo[ with the words {w}]
+emojiMosaic	make an emoji mosaic from the photo
+videoSpeed	change the speed of the video[ to {spd}]
+videoLoop	make a boomerang from the video
+artFilter	turn the photo into a drawing
+voiceChange	change the voice in the recording
+videoCelebrate	add snow to the video
+postTo	get the video ready for [{plat}|instagram]
+>email	email it
+>message	send it as a message
+>whatsapp	send it on whatsapp
