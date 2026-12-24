@@ -249,7 +249,7 @@ enum Respeed {
             let steady = even ? 60 : min(60, max(1, fps.rounded())), thin = fixed == nil && own == nil && (even || fps * r > shown)
             let newer = fixed != nil || hdr != nil || kind.map { CMFormatDescriptionGetMediaSubType($0) != kCMVideoCodecType_H264 } ?? false
             // At least the original's own data for each picture, and never less than looks clean at this size.
-            let was = (own?.rate ?? Double((try? await v.load(.estimatedDataRate)) ?? 0)) / max(1, fps), pictures = thin ? steady : fps * r
+            let measured = Double((try? await v.load(.estimatedDataRate)) ?? 0), was = (own?.rate ?? measured) / max(1, fps), pictures = thin ? steady : fps * r
             let bits = fixed ?? max(was * 1.5, Double(side.0 * side.1) * (newer ? 0.14 : 0.24)) * max(10, pictures)
             var squeeze: [String: Any] = [AVVideoAverageBitRateKey: Int(min(bits, 160_000_000)), AVVideoExpectedSourceFrameRateKey: Int(max(1, pictures.rounded()))]
             if hdr != nil { squeeze[AVVideoProfileLevelKey] = kVTProfileLevel_HEVC_Main10_AutoLevel as String } else if !newer { squeeze[AVVideoProfileLevelKey] = AVVideoProfileLevelH264HighAutoLevel }
