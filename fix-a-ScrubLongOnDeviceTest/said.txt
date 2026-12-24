@@ -1,1 +1,2 @@
-NEWWORK| long clip took 1645 s
+NEWWORK| time left as shown: [About 57:29 left, About 64:05 left, About 70:42 left, About 77:18 left, About 83:54 left]
+NEWWORK| long clip took 1661 s; moments, ms waiting for frames, ms looking: (450, 210, 1531329)
