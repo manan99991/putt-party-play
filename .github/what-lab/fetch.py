@@ -4,7 +4,7 @@ import pyarrow.parquet as pq
 from huggingface_hub import HfFileSystem
 from PIL import Image
 out = sys.argv[1]; os.makedirs(out, exist_ok=True); fs = HfFileSystem(); by = collections.defaultdict(list)
-L = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/set/photos.json'))
+L = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/set/' + (sys.argv[2] if len(sys.argv) > 2 else 'photos') + '.json'))
 def save(b, d):
     im = Image.open(io.BytesIO(b)).convert('RGB'); im.thumbnail((1600, 1600)); im.save(f"{out}/{d['id']}.jpg", quality=88)
 def find(d): return [x for x in fs.find('datasets/' + d['set']) if x.endswith('/' + d['name'])][0]
