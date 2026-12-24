@@ -1,135 +1,47 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PaceOnDeviceTest:
-INSTRUMENTATION_STATUS: test=theSoundToolKeepsThePitch
+com.handytools.app.SpeedDamageOnDeviceTest:
+INSTRUMENTATION_STATUS: test=noGoodFilmIsRefused
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theSoundToolKeepsThePitch
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[trimmed-hidden-red.mp4: reads as 6.0 s, what the trim hid counted in, trimmed.mp4: reads as 5.4 s, what the trim hid counted in]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SpeedDamageOnDeviceTest.noGoodFilmIsRefused(SpeedDamageOnDeviceTest.kt:82)
+
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=withoutSound
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=withoutSound
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aRealSlowMotionClip
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aRealSlowMotionClip
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theFarEnds
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theFarEnds
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=joinedVideosAtASpeed
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=joinedVideosAtASpeed
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=thePagesShowEverySpeed
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=thePagesShowEverySpeed
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=hdrStaysHdr
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=hdrStaysHdr
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=sixtyPicturesUpright
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=sixtyPicturesUpright
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=thirtyPicturesSideways
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=thirtyPicturesSideways
-INSTRUMENTATION_STATUS_CODE: 0
+Error in noGoodFilmIsRefused(com.handytools.app.SpeedDamageOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[trimmed-hidden-red.mp4: reads as 6.0 s, what the trim hid counted in, trimmed.mp4: reads as 5.4 s, what the trim hid counted in]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SpeedDamageOnDeviceTest.noGoodFilmIsRefused(SpeedDamageOnDeviceTest.kt:82)
+
+INSTRUMENTATION_STATUS: test=noGoodFilmIsRefused
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 219.127
+Time: 848.053
+There was 1 failure:
+1) noGoodFilmIsRefused(com.handytools.app.SpeedDamageOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[trimmed-hidden-red.mp4: reads as 6.0 s, what the trim hid counted in, trimmed.mp4: reads as 5.4 s, what the trim hid counted in]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SpeedDamageOnDeviceTest.noGoodFilmIsRefused(SpeedDamageOnDeviceTest.kt:82)
 
-OK (9 tests)
+FAILURES!!!
+Tests run: 1,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
