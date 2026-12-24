@@ -117,8 +117,8 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
                     trigger: UNTimeIntervalNotificationTrigger(timeInterval: 12, repeats: false)))
             }
         }
-        // Top up dated medication alerts (they're scheduled two weeks ahead) every launch.
-        Task { @MainActor in MedStore.shared.reschedule() }
+        // The coming medicine alerts go in at every launch.
+        Task { @MainActor in MedStore.shared.wake() }
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
@@ -128,7 +128,8 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
             let medID = (content.userInfo["med"] as? String).flatMap(UUID.init(uuidString:))
             switch response.actionIdentifier {
             case MedSchedule.takenAction:
-                if let medID { Task { @MainActor in MedStore.shared.takenFromAlert(medID: medID) } }
+                let ids = (content.userInfo["meds"] as? [String])?.compactMap(UUID.init(uuidString:)) ?? [medID].compactMap { $0 }
+                Task { @MainActor in for id in ids { MedStore.shared.takenFromAlert(medID: id) } }
             case MedSchedule.snoozeAction:
                 MedSchedule.snooze(content)
             case MedCare.textAction:

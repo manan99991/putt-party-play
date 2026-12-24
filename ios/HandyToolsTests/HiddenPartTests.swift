@@ -222,7 +222,13 @@ final class HiddenPartTests: XCTestCase {
             for (what, step) in [("Turn it", ChainStep(block: .videoRotate)), ("Remove the sound", ChainStep(block: .videoMute)), ("shrink", ChainStep(block: .videoShrink)), ("tall", ChainStep(block: .videoVertical)), ("safe to share", ChainStep(block: .stripLocation))] {
                 switch await ChainRunner.apply(step, to: .video(f)) { case .success(.video(let u)): made.append((what, u)); case .success(.file(let d, let x)): let u = FileManager.default.temporaryDirectory.appendingPathComponent("p-\(UUID().uuidString).\(x)"); try d.write(to: u); made.append((what, u)); default: print("AUDIT| PLACE \(n).\(e) \(what): not offered for a video") }
             }
-            for (what, u) in made { guard let u else { XCTFail("\(n) \(what): nothing made"); continue }; let left = try holds(u); print("AUDIT| PLACE \(n).\(e) \(what): \(left.isEmpty ? "clean" : "STILL \(left)")"); XCTAssertTrue(left.isEmpty, "\(n).\(e) \(what) still has \(left)") }
+            if let sound { made.append(("voice changed", await VideoEngine.replaceAudio(video: f, with: sound))) }
+            made.append(("slow moment", await VideoJoin.ramp(f, moment: 0.4...0.9, rate: 0.5))); made.append(("under 5 MB", await SizeTarget.video(url: f, targetBytes: 5_000_000))); made.append(("under 60 KB", await SizeTarget.videoBestEffort(url: f, targetBytes: 60_000)?.url)); made.append(("made again", await VideoEngine.transcodeH264(AVURLAsset(url: f))))
+            made.append(("sent on whole", await SendOn.make(f, plan: SendOn.Plan(pieces: [0...1000], targetBytes: nil, lines: []), duration: 1000, progress: { _ in }).first)); made.append(("sent in parts", await SendOn.make(f, plan: SendOn.Plan(pieces: [0.2...1], targetBytes: nil, lines: []), duration: 6, progress: { _ in }).first))
+            made.append(("square", await VideoReframe.reframe(f, to: XCTUnwrap(VideoFormat.presets.first), fit: true)))
+            let before = try Data(contentsOf: f)
+            for (what, u) in made { guard let u else { XCTFail("\(n) \(what): nothing made"); continue }; let left = try holds(u); print("AUDIT| PLACE \(n).\(e) \(what): \(left.isEmpty ? "clean" : "STILL \(left)")"); XCTAssertTrue(left.isEmpty, "\(n).\(e) \(what) still has \(left)"); let secs = await VideoEngine.duration(u), open = what == "sound alone" ? true : await Respeed.whole(u); XCTAssertTrue(secs > 0.2 && open, "\(n).\(e) \(what) no longer opens") }
+            XCTAssertEqual(before, try Data(contentsOf: f), "the person's own film was changed")
         }
     }
 }

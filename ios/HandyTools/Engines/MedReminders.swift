@@ -1,5 +1,6 @@
 import Foundation
 import UserNotifications
+import Darwin
 
 /// Medication reminders — private, on device. Each medicine has a schedule (set times every day, set
 /// times on chosen weekdays, or every N hours within waking hours), an optional start and end date, and
@@ -7,8 +8,8 @@ import UserNotifications
 /// "Snooze 10 min" buttons; every dose is logged so the screen shows what's done today and this week.
 ///
 /// iPhone allows an app 64 scheduled alerts at once, so open-ended schedules use repeating alerts (one
-/// per time, or per time-and-weekday), and dated ones (start later / end on a date) are scheduled two
-/// weeks ahead and topped up every time Tenzy opens. A reminder tool — not medical advice.
+/// per time, or per time-and-weekday), and dated ones (start later / end on a date) are put in as far ahead as
+/// there's room: every medicine's next dose always, however far off. Topped up whenever Tenzy wakes. A reminder tool — not medical advice.
 struct TimeOfDay: Codable, Hashable, Comparable {
     var hour: Int
     var minute: Int
@@ -60,7 +61,7 @@ enum MedSchedule {
     static let snoozeAction = "MED_SNOOZE"
     /// Leave room under iPhone's 64 for Tenzy's other reminders.
     static let budget = 56
-    static let lookaheadDays = 14
+    static let lookaheadDays = 60
 
     /// The clock times a med is due on any day it's due.
     static func clockTimes(_ m: Med) -> [TimeOfDay] {
@@ -104,10 +105,12 @@ enum MedSchedule {
         let components: DateComponents
         let repeats: Bool
         let at: Date?         // for one-off alerts
+        /// More medicines at the same moment, said in the same alert.
+        var also: [UUID] = []
     }
 
     static func plans(_ meds: [Med], now: Date = Date(), cal: Calendar = .current) -> (plans: [Plan], dropped: Int) {
-        var all: [Plan] = []
+        var all: [Plan] = [], goesOn: Set<UUID> = []       // goesOn: doses beyond what is put in now
         for m in meds where !m.paused && !m.name.trimmingCharacters(in: .whitespaces).isEmpty {
             let title = LF("Time for %@", m.name)
             let body = [m.dose, m.note].filter { !$0.isEmpty }.joined(separator: " · ")
@@ -126,14 +129,20 @@ enum MedSchedule {
                     }
                 }
             } else {
-                for offset in 0..<lookaheadDays {
-                    guard let day = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: now)) else { continue }
-                    for at in doses(m, on: day, cal: cal) where at > now {
+                // Its next dose, however far off, and then as far ahead as there may be room for.
+                var found = 0, from = max(cal.startOfDay(for: now), cal.startOfDay(for: m.start))
+                let last = m.end ?? .distantFuture, far = cal.date(byAdding: .day, value: lookaheadDays, to: from) ?? from
+                while from <= last, found == 0 || (from < far && found < budget) {
+                    for at in doses(m, on: from, cal: cal) where at > now {
+                        found += 1
                         all.append(Plan(id: "med-\(m.id.uuidString)-o\(Int(at.timeIntervalSince1970))", medID: m.id, title: title,
                                         body: body, components: cal.dateComponents([.year, .month, .day, .hour, .minute], from: at),
                                         repeats: false, at: at))
                     }
+                    guard let next = cal.date(byAdding: .day, value: 1, to: from), next.timeIntervalSince(now) < 5 * 366 * 86_400 else { break }
+                    from = next
                 }
+                if nextDay(m, after: from, last, cal) { goesOn.insert(m.id) }
             }
             if let f = m.followUp, f > now {
                 let at = cal.date(bySettingHour: 10, minute: 0, second: 0, of: f) ?? f
@@ -142,11 +151,54 @@ enum MedSchedule {
                                 repeats: false, at: at))
             }
         }
-        // Soonest first: repeating alerts fire at least weekly, so they outrank far-off one-offs.
-        let soon = cal.date(byAdding: .day, value: 7, to: now) ?? now
-        all.sort { ($0.at ?? soon) < ($1.at ?? soon) }
-        let kept = Array(all.prefix(budget))
-        return (kept, all.count - kept.count)
+        // More than there's room for: medicines due at the same moment share one alert, that names them all.
+        if all.count > budget { all = together(all) }
+        // The ones iPhone repeats by itself go first, then every medicine's next dose, then the rest, soonest first.
+        let repeats = all.filter(\.repeats), once = all.filter { !$0.repeats }.sorted { ($0.at ?? now) < ($1.at ?? now) }
+        var had: Set<UUID> = [], next: [Plan] = [], rest: [Plan] = []
+        for p in once { if p.id.hasSuffix("-follow") || !Set([p.medID] + p.also).isSubset(of: had) { next.append(p); had.formUnion([p.medID] + p.also) } else { rest.append(p) } }
+        let line = repeats + next + rest
+        var kept = Array(line.prefix(line.count > budget || !goesOn.isEmpty ? budget - 1 : budget)); let out = Array(line.dropFirst(kept.count))
+        // Doses that aren't in yet: Tenzy puts them in whenever it wakes. If it never does, the last alert before the gap says so.
+        let missing = goesOn.union(out.flatMap { [$0.medID] + $0.also })
+        if let gap = missing.compactMap({ id in kept.filter { $0.medID == id || $0.also.contains(id) }.compactMap(\.at).max() }).min() {
+            let at = gap.addingTimeInterval(60)
+            kept.append(Plan(id: "med-more", medID: meds.first?.id ?? UUID(), title: L("Open Tenzy to keep your medicine reminders coming"), body: L("The next ones are put in when you open it."),
+                             components: cal.dateComponents([.year, .month, .day, .hour, .minute], from: at), repeats: false, at: at))
+        }
+        return (kept, out.count)
+    }
+    /// Is there a dose on `from` or later?
+    private static func nextDay(_ m: Med, after from: Date, _ last: Date, _ cal: Calendar) -> Bool {
+        for k in 0..<8 { guard let d = cal.date(byAdding: .day, value: k, to: from), d <= last else { return false }; if !doses(m, on: d, cal: cal).isEmpty { return true } }
+        return false
+    }
+    private static func together(_ all: [Plan]) -> [Plan] {
+        var order: [String] = [], groups: [String: [Plan]] = [:]
+        for p in all {
+            let c = p.components, key = p.id.hasSuffix("-follow") ? p.id : "\(p.repeats) \(c.year ?? 0) \(c.month ?? 0) \(c.day ?? 0) \(c.weekday ?? 0) \(c.hour ?? 0) \(c.minute ?? 0)"
+            if groups[key] == nil { order.append(key) }; groups[key, default: []].append(p)
+        }
+        return order.map { key in
+            let g = groups[key]!; guard g.count > 1, let f = g.first else { return g[0] }
+            let names = g.map { p in p.title.replacingOccurrences(of: LF("Time for %@", ""), with: "") + (p.body.isEmpty ? "" : " (\(p.body))") }
+            return Plan(id: f.id + "-all", medID: f.medID, title: LF("Time for %d medicines", g.count), body: names.joined(separator: ", "), components: f.components, repeats: f.repeats, at: f.at, also: g.dropFirst().map(\.medID))
+        }
+    }
+
+    // MARK: - A dose while the phone was off
+
+    /// When this phone was switched on.
+    static var switchedOn: Date {
+        var t = timeval(), n = MemoryLayout<timeval>.size, what = [CTL_KERN, KERN_BOOTTIME]
+        return sysctl(&what, 2, &t, &n, nil, 0) == 0 && t.tv_sec > 0 ? Date(timeIntervalSince1970: Double(t.tv_sec)) : .distantPast
+    }
+    /// iPhone doesn't give an alert whose time went by while it was off. The doses of the last day before it was switched on that aren't marked taken, since Tenzy last looked.
+    static func whileOff(_ meds: [Med], taken: (Med, Date) -> Bool, on: Date, lastLook: Date, now: Date = Date(), cal: Calendar = .current) -> [(med: Med, at: Date)] {
+        guard on > lastLook, on <= now else { return [] }
+        let from = max(lastLook, on.addingTimeInterval(-86_400))
+        return [-1, 0].compactMap { cal.date(byAdding: .day, value: $0, to: now) }.flatMap { d in meds.flatMap { m in doses(m, on: d, cal: cal).map { (m, $0) } } }
+            .filter { $0.1 > from && $0.1 < on && $0.0.counts($0.1) && !taken($0.0, $0.1) }.sorted { $0.1 < $1.1 }
     }
 
     // MARK: - Pill count
@@ -229,7 +281,8 @@ enum MedSchedule {
                 c.body = p.body
                 c.sound = .default
                 c.categoryIdentifier = category
-                c.userInfo = ["med": p.medID.uuidString]
+                c.userInfo = p.id == "med-more" ? ["open": "medreminder"] : ["med": p.medID.uuidString, "meds": ([p.medID] + p.also).map(\.uuidString)]
+                if p.id == "med-more" { c.categoryIdentifier = "" }
                 let trigger = UNCalendarNotificationTrigger(dateMatching: p.components, repeats: p.repeats)
                 center.add(UNNotificationRequest(identifier: p.id, content: c, trigger: trigger))
             }
@@ -371,6 +424,18 @@ final class MedStore: ObservableObject {
         MedCare.refresh(self)
     }
 
+    /// Whenever Tenzy wakes (opened, or for a background check): the coming doses go in, and one that fell while the phone was off is told about.
+    func wake(now: Date = Date()) {
+        reschedule()
+        guard !file.locked else { return }
+        let d = UserDefaults.standard, key = "meds.lastLook", last = d.object(forKey: key) as? Date ?? now; d.set(now, forKey: key)
+        let off = MedSchedule.whileOff(meds, taken: { isTaken($0, at: $1) }, on: MedSchedule.switchedOn, lastLook: last, now: now); guard !off.isEmpty else { return }
+        let c = UNMutableNotificationContent(); c.title = L("Medicine due while your phone was off")
+        c.body = off.map { "\($0.med.name) \($0.at.saidTime)" }.joined(separator: ", ") + ". " + L("Mark it if you took it. If not, ask your pharmacist or doctor what to do."); c.sound = .default; c.userInfo = ["open": "medreminder"]
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "medoff-\(Int(now.timeIntervalSince1970))", content: c, trigger: nil))
+    }
+    nonisolated static var any: Bool { UserDefaults.standard.bool(forKey: "meds.any") }
+
     /// The doses missed in the last 7 days, as "Metformin Tue 8 PM".
     func missedThisWeek(now: Date = Date()) -> [String] {
         let cal = Calendar.current
@@ -389,6 +454,7 @@ final class MedStore: ObservableObject {
 
     private func persist() {
         if file.locked { read() }
+        UserDefaults.standard.set(meds.contains { !$0.paused }, forKey: "meds.any")
         file.write(try? JSONEncoder().encode(Saved(meds: meds, log: log)))
     }
 }

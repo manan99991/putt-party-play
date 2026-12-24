@@ -130,7 +130,7 @@ final class AutoParkTests: XCTestCase {
         p.look(acts, since: .distantPast, now: now); XCTAssertEqual(lm.asked.count, 3, "the same drive again")
         // No answer from iPhone: ten seconds, then it stops all the same.
         let next: [(start: Date, motion: R.Motion)] = [(now.addingTimeInterval(-1000), .driving), (now.addingTimeInterval(-60), .walking)]
-        p.look(next, since: .distantPast, now: now); XCTAssertTrue(p.asking); try await Task.sleep(nanoseconds: 10_800_000_000); XCTAssertFalse(p.asking); XCTAssertEqual(lm.asked.last, "stop"); XCTAssertNotNil(ParkStore.movedAt)
+        FixLog.clear(); p.look(next, since: .distantPast, now: now); XCTAssertTrue(p.asking); try await Task.sleep(nanoseconds: 10_800_000_000); XCTAssertFalse(p.asking); XCTAssertEqual(lm.asked.last, "stop"); XCTAssertNotNil(ParkStore.movedAt)
         // Long ago: nothing is asked for at all.
         let old: [(start: Date, motion: R.Motion)] = [(now.addingTimeInterval(-900), .driving), (now.addingTimeInterval(-30), .walking)], n = lm.asked.count
         p.look(old, since: .distantPast, now: now.addingTimeInterval(3600)); XCTAssertEqual(lm.asked.count, n)

@@ -281,6 +281,8 @@ enum ExportGuard {
         else if !Task.isCancelled, ok == nil || StuckFile.unreadable(session.error) { StuckFile.say(StuckFile.source(session.asset, part: Double(session.progress))) }
         if ok == nil { session.cancelExport(); StuckFile.stalled(from) }
         if ok != true, let out = session.outputURL { try? FileManager.default.removeItem(at: out) }
+        // Nothing asked to be kept: then nothing the camera wrote is left. Otherwise at least not where and with what it was made.
+        if ok == true, let out = session.outputURL { FilmTrace.wipe(out, all: session.metadata?.isEmpty ?? true) }
         return ok ?? false
     }
 }

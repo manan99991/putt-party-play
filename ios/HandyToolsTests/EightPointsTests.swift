@@ -163,6 +163,7 @@ final class EightPointsTests: XCTestCase {
         }
         for s in ["cut the last minute of my video", "coupe la dernière minute de ma vidéo", "corta el último minuto de mi vídeo", "schneide die letzte Minute von meinem Video", "taglia l'ultimo minuto del mio video", "corta o último minuto do meu vídeo"] {
             let (p, t) = shown(s); print("AUDIT| THREE cut or keep, \(s): \(t.prefix(160))"); if let st = p?.chain.steps.first(where: { $0.block == .videoTrim }) { XCTAssertEqual(st.settings["side"], "last", "\(s): \(t)") }
+            if case .ask = Describe.read(s) {} else { XCTFail("\(s) isn't asked about: \(t)") }
         }
     }
     func testAnEventKeepsItsTime() throws {

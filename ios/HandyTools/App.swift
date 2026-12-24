@@ -98,6 +98,7 @@ struct TenzyApp: App {
                         if !stubborn.isEmpty { await MainActor.run { NotificationCenter.default.post(name: .contactCameBack, object: ContactDelete.cameBackNote(stubborn)) } }
                     }
                 }
+                if p == .active, !Launch.uitest { Task { @MainActor in MedStore.shared.wake() } }
                 // Every time Tenzy comes to the front: check the "tell me when…" alerts, and book the next background check.
                 if p == .active, !Launch.uitest { Task { await Launch.settled(); await SmartAlerts.checkAll(); await DailyBrief.refresh(); await PageWatcher.checkAll() }; SmartAlerts.scheduleBackground() }
                 if p == .active, !Launch.uitest { Task { @MainActor in await Launch.settled(); await SmartRunStore.shared.runDue(); SmartRunWorker.scheduleBackground() } }

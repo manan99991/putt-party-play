@@ -26,7 +26,7 @@ enum Describe {
 
     static func read(_ said: String) -> Said {
         let ask = PlanKeep.digits(said)
-        if let q = question(ask) { return q }
+        if let q = question(ask) ?? cutAway(said) { return q }
         var a = ChainPlanner.answer(ask); a.cannot.removeAll { $0.contains(ORIGINALS) }
         let near = NearTools.nearest(ask, 4)
         // "The closest there is" was a plan nobody asked for ("what is the capital of france" read a photo): the nearest tools are named, or nothing.
@@ -94,6 +94,15 @@ enum Describe {
         // "Take the text off this meme" must never write on it.
         if (b.contains { $0 == Block.meme || $0 == Block.watermark } && has("(?:take|get|remove|erase|delete|wipe|clean) .{0,24}(?:text|words?|writing|caption|watermark)")) { return .none(cannot: ["taking the writing off a photo"], near: ["studio", "meme"], maybe: nil) }
         return nil
+    }
+
+    /// "Coupe la dernière minute", "schneide die letzte Minute": cut can mean keep it or take it off, in the other languages too. Asked, like in English.
+    private static func cutAway(_ said: String) -> Said? {
+        let e = PlanKeep.ends(said); guard e != said, let m = Rx.of(#"\b(first|last) (\d+) seconds\b"#).find(e) else { return nil }
+        guard Rx.of(#"(?i)(?<!\p{L})(?:coupe\w*|corta\w*|recorta\w*|schneide\w*|taglia\w*)(?!\p{L})|काट|カット|切っ|切り|剪|裁"#).hit(said), Rx.of(#"(?i)v[ií]d[eé]o|film|clip|वीडियो|動画|ビデオ|视频|視頻|影片"#).hit(said),
+              !Rx.of(#"(?i)(?<!\p{L})(?:solo|sólo|solamente|seulement|juste|que|nur|só|somente|apenas|soltanto|garde\w*|behalt\w*|tieni|mantenha|quédate|jusqu\w*|auf|bis|hasta|fino|até|weg|heraus|raus|ab|quita\w*|enlève\w*|supprime\w*|elimina\w*)(?!\p{L})|सिर्फ|केवल|だけ|只|保留|残"#).hit(said) else { return nil }
+        let part = "\(m[1]) \(m[2]) seconds", start = m[1] == "first"
+        return .ask(Ask(question: "Which part do you want to keep?", first: (start ? "Keep only that start" : "Keep only that end", "keep only the \(part) of my video"), second: (start ? "Cut that start off" : "Cut that end off", "cut the \(part) off my video")))
     }
 
     /// What has to be asked first: words that name something to take away or lock without saying which way.
