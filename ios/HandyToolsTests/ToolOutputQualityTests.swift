@@ -420,7 +420,9 @@ final class ToolOutputQualityTests: XCTestCase {
                 var fails: [String] = []
                 if cg.width != 1080 || cg.height != 1080 { fails.append("not 1080 square") }
                 if abs(cx - 0.5) > 0.06 { fails.append("face off centre") }
-                if share < 0.4 || share > 0.72 { fails.append("head \(Int(share * 100))% of the height") }
+                // A photo taken so close that the head nearly fills its width can't be framed any wider than it is.
+                let own = PassportPhoto.analyze(img.normalizedUp().cgImage!).map { ($0.chin.y - $0.crown.y) / min(img.size.width * img.scale, img.size.height * img.scale) } ?? 0
+                if share < 0.4 || share > max(0.72, own + 0.03) { fails.append("head \(Int(share * 100))% of the height") }
                 if f.crown.y < CGFloat(cg.height) * 0.04 { fails.append("top of the head cut off") }
                 if fails.isEmpty { good += 1 }
                 lines.append("\(name)\t\(v)\t\(String(format: "%.2f", cx))\t\(String(format: "%.2f", share))\t| \(fails.joined(separator: "; "))")

@@ -86,15 +86,24 @@ enum Paper {
                         gist: medicine ? "The label's own words, grouped: directions, warnings, expiry." : "What it contains and how to use it, as printed.", text: text)
         }
 
+        // Boxes to tick down the side: a list, also when one of its lines names a day. (24 Dec: a to-do list was taken for an event poster.)
+        let boxes = lines.filter { $0.text.range(of: #"^\s*(?:\[ ?[xX✓✔]? ?\]|[☐☑☒□■])\s*\S"#, options: .regularExpression) != nil }
+        if only(.lists), boxes.count >= 3 {
+            let done = boxes.filter { $0.text.range(of: #"^\s*(?:\[ ?[xX✓✔] ?\]|[☑☒■])"#, options: .regularExpression) != nil }.count
+            return Read(kind: .lists, name: "A list of things to do", gist: "\(boxes.count) items" + (done > 0 ? ", \(done) ticked off" : "") + ".", text: text)
+        }
+
         // An event poster before a business card: a poster also lists a phone and an email, but it has a day and a time.
         let ev = DataGrab.event(text, heights: Dictionary(lines.map { ($0.text, $0.box.height) }, uniquingKeysWith: max), now: now)
         let posterWords = Set(["tickets", "ticket", "rsvp", "admission", "join us", "upcoming", "doors open", "venue", "where", "when", "event", "events", "dinner", "concert", "party", "festival"].filter { has("\\b" + $0 + "\\b") })
+        // An invitation in another language: two of its words and a day in figures. (24 Dec: a Spanish birthday invitation was taken for a business card.)
+        let invited = Set(["invitado", "invitada", "invitación", "cumpleaños", "fiesta", "concierto", "entradas", "salón", "confirmar", "invitation", "anniversaire", "fête", "soirée", "entrée", "einladung", "geburtstag", "konzert", "eintritt", "feier", "invito", "compleanno", "festa", "ingresso", "convite", "aniversário", "ingressos"].filter { has("(?<!\\p{L})" + $0 + "(?!\\p{L})") }).count >= 2 && has(#"(?<!\d)\d{1,2}(?:\.|º|er)? (?:de |d')?\p{L}{3,10}\b"#)
         let dated = has(#"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}\b|\b\d{1,2} (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b"#)
         let timed = has(#"\b\d{1,2}(:\d{2})? ?(am|pm)\b"#)
         // A letter or bill also carries a date: those words keep it out of the poster pile.
         let letter = lines.contains { $0.text.range(of: #"^\s*dear [^,]{1,40},\s*$"#, options: [.regularExpression, .caseInsensitive]) != nil }
         let billy = letter || has(#"\b(invoice|statement|account (no|number)|amount due|payment due|due date|pay by)\b"#)
-        if only(.poster), surely(.poster) || (!billy && lines.count <= 30 && ((ev.start != nil && !ev.title.isEmpty && (dated || timed)) || (posterWords.count >= 2 && (dated || timed)))) {
+        if only(.poster), surely(.poster) || (!billy && lines.count <= 30 && ((ev.start != nil && !ev.title.isEmpty && (dated || timed)) || (posterWords.count >= 2 && (dated || timed)) || invited)) {
             let title = ev.title.isEmpty ? (lines.max { $0.box.height < $1.box.height }?.text ?? lines[0].text) : ev.title
             let when = ev.start.map { s -> String in
                 let c = Calendar.current.dateComponents([.hour, .minute], from: s)

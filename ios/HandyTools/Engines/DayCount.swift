@@ -12,6 +12,18 @@ enum DayCount {
     private static let vague = Rx.of(#"(?i)(?<!\p{L})(?:(?:a )?(?:few|couple(?: of)?)|several|some|\d+ (?:working|business)|(?:two|three|five|ten) (?:working|business)) (?:day|week|month)s? (?:from|after|before) "#)
     private static let later = Rx.of(#"(?i)(?<!\p{L})(?:within \#(NUM) \#(UNIT)(?! of)|\#(NUM) \#(UNIT) later)\b"#)
 
+    /// The same said in the app's other languages isn't counted yet: then no day is taken from it, instead of the one it's counted from.
+    private static let elsewhere: [Rx] = {
+        let month = #"(?:ene|janv|jan|jän|gen|feb|f[eé]v|mar|mär|abr|avr|apr|may|mai|mag|jun|juin|giu|jul|juil|lug|ago|ao[uû]t|aug|sep|set|oct|okt|out|ott|nov|d[eé]c|dic|dez|जनवरी|फ़रवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|अक्तूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर)"#
+        let date = #"(?:\d{1,2}(?:\.|º|er)? ?(?:de )?"# + month + #"|"# + month + #"\p{L}* \d{1,2}|\d{1,2}[./]\d{1,2})"#, near = #"[^.,;:!?\n]{0,24}?"#
+        func before(_ unit: String, _ rel: String) -> Rx { Rx.of(#"(?i)[\p{L}\p{N}]+ (?:"# + unit + #")(?!\p{L}) "# + near + #"(?<!\p{L})(?:"# + rel + #")"# + near + #"(?<![\p{L}\d])"# + date) }
+        return [before("d[ií]as?|semanas?|mes(?:es)?|años?", "antes|despu[eé]s|desde|a partir|tras|siguientes?"), before("jours?|semaines?|mois|ans?|ann[eé]es?", "avant|apr[eè]s|[aà] partir|[aà] compter|depuis|suivant|d[eè]s"),
+                before("tage?n?|wochen?|monate?n?|jahre?n?", "vor|nach|ab|seit"), before("giorn[oi]|settiman[ae]|mes[ei]|ann[oi]", "prima|dopo|a partire"), Rx.of(#"(?i)\bentro [\p{L}\p{N}]+ (?:giorn[oi]|settiman[ae]|mes[ei]|ann[oi]) d[ae]l+[’'a]? ?"# + date), before("dias?|semanas?|m[eê]s|meses|anos?", "antes|depois|ap[oó]s|a partir|desde|a contar"),
+                Rx.of(#"(?:"# + date + #")\S*(?: से| के| की)? ?(?:ठीक )?[\p{L}\p{N}\p{M}]+ (?:दिन|दिनों|हफ़्ते|हफ्ते|सप्ताह|महीने|साल) (?:के )?(?:पहले|बाद|भीतर|अंदर)"#),
+                Rx.of(#"\d{1,2} ?月 ?\d{1,2} ?[日号號]? ?(?:の|から|より)?[^。、\n]{0,4}[\d一二三四五六七八九十]+ ?(?:日|週間|か月|ヶ月|カ月|年)(?:間)?(?:前|後|以内)"#),
+                Rx.of(#"\d{1,2} ?月 ?\d{1,2} ?[日号號]? ?(?:[的之以]?[前后後] ?[\d一二两三四五六七八九十]+ ?(?:天|日|周|週|个星期|星期|个月|年)|(?:的|之后|以后|起|算起|之後)*[^。，\n]{0,3}?[\d一二两三四五六七八九十]+ ?(?:天|日|周|週|个星期|星期|个月|年)(?:之?前|之?[后後]|以?[内內]))"#)]
+    }()
+
     /// `text` (one line) with every counted day put as a date. `year`: written with its year, for an event; a reminder reads "January 2".
     static func read(_ text: String, now: Date = Date(), year: Bool = true, calendar: Calendar = .current) -> Read {
         var out = Read(text: text)
@@ -26,6 +38,7 @@ enum DayCount {
             out.text = String(out.text[..<m.range.lowerBound]) + "on " + f.string(from: d) + String(out.text[end...]); out.counted = true
         }
         if vague.hit(out.text) || later.hit(out.text) && !dates(out.text).isEmpty { out.unclear = true }
+        if !out.counted, elsewhere.contains(where: { $0.hit(out.text) }) { out.unclear = true }
         return out
     }
     /// "One pill a day before breakfast", "the day after tomorrow" and "two weeks of holiday" don't count from a day.

@@ -33,6 +33,7 @@ import AVFoundation
             let opens = await Transcriber.opens(u), ready = await Transcriber.readableAudioURL(for: u); if opens, let f = SoundFile.open(ready) { _ = f.length; _ = f.framePosition; let p = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: 4_000)!; try? f.read(into: p); said.append("listen \(f.length > 0 ? "yes" : "no")") } else { said.append("listen no") }
             // As a step, the way a built tool and the Share sheet run it.
             let d = try Data(contentsOf: raw), ext = raw.pathExtension; if case .success(let p) = await ChainRunner.apply(ChainStep(block: .voiceChange, settings: ["voice": "deep"]), to: .file(d, ext: ext)) { said.append("step yes"); if case .file(let out, _) = p { XCTAssertGreaterThan(out.count, 100, name) } } else { said.append("step no") }
+            let heard = await AudioStream.plays(raw); if !heard { print("AUDIT| DOOR \(name) says: \(AudioStream.whyNot(raw))") }; if name.hasPrefix("memo") { XCTAssertTrue(heard, name) }
             print("AUDIT| DOOR \(name) (\(real ? String(format: "%.1f s", info?.duration ?? 0) : "nothing to hear")): \(said.joined(separator: ", "))")
             if name == "memo.m4a" || name == "memo as.mp3" { XCTAssertTrue(real); XCTAssertFalse(said.contains("step no"), name) }
         }

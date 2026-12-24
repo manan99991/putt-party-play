@@ -677,9 +677,9 @@ enum DataGrab {
         var day: Date?
         var dayLine: Int?
         for (i, l) in flat.enumerated() where !l.lowercased().contains("rsvp") && !l.lowercased().contains("deadline") && !guessed.contains(squash(l)) {
-            if let d = dateMatches(in: l).first?.date { day = d; dayLine = i; break }
+            if let d = dateMatches(in: l, daysFirst: true).first?.date { day = d; dayLine = i; break }
         }
-        if day == nil, let d = dateMatches(in: joined).first?.date { day = d }
+        if day == nil, let d = dateMatches(in: joined, daysFirst: true).first?.date { day = d }
         if day == nil, let d = monthDay(in: joined, now: now) { day = d }
         if var d = day {
             // "Saturday Oct 20" with no year is the next one, never one already gone.
@@ -741,7 +741,7 @@ enum DataGrab {
         let listed = text.split(separator: "\n").filter { $0.range(of: #"^\s*(?:[-–•*☐]|\[ ?\]|\d{1,2}[.)])\s+\S"#, options: .regularExpression) != nil }
         if listed.count >= 2, let i = dayLine, listed.contains(where: { squash(String($0)) == squash(flat[i]) }) {
             var t = flat[i].replacingOccurrences(of: #"^\s*(?:[-–•*☐]|\[ ?\]|\d{1,2}[.)])\s+"#, with: "", options: .regularExpression)
-            if counted { t = t.replacingOccurrences(of: #",? on [A-Z][a-z]+ \d{1,2}, \d{4}"#, with: "", options: .regularExpression) }
+            if counted { t = t.replacingOccurrences(of: #",?\s*on [A-Z][a-z]+ \d{1,2},? \d{4}"#, with: "", options: .regularExpression) }
             e.title = t.prefix(1).uppercased() + t.dropFirst(); if e.location != "", !squash(flat[i]).contains(squash(e.location)) { e.location = "" }
         }
         // Poster capitals read as a normal title ("Speed Dating DINNER" → "Speed Dating Dinner").
@@ -950,7 +950,13 @@ enum DataGrab {
         }
     }
 
-    private static func dateMatches(in text: String) -> [(date: Date, duration: TimeInterval)] {
+    /// `daysFirst`: what names a day comes before a bare time ("before 5pm Saturday" was read as 5 pm today).
+    private static func dateMatches(in text: String, daysFirst: Bool = false) -> [(date: Date, duration: TimeInterval)] {
+        if daysFirst, let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) {
+            let all = det.matches(in: text, range: NSRange(text.startIndex..., in: text)), bare = #"(?i)^\W*(?:at |um |à |alle |a las |às )?\d{1,2}(?:[:.h]\d{0,2})?\s*(?:[ap]\.?m\.?|uhr|h)?\W*$"#
+            let days = all.filter { m in Range(m.range, in: text).map { text[$0].range(of: bare, options: .regularExpression) == nil } ?? false }
+            if !days.isEmpty { return days.compactMap { m in m.date.map { ($0, m.duration) } } }
+        }
         guard let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) else { return [] }
         return det.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap { m in m.date.map { ($0, m.duration) } }
     }
