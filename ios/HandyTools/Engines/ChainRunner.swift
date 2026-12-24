@@ -640,6 +640,10 @@ enum ChainRunner {
     final class Hidden: @unchecked Sendable {
         private let lock = NSLock(); private var looked = 0, covered = 0
         func add(_ n: Int) { lock.lock(); looked += 1; covered += n; lock.unlock() }
+        private var notReady = false
+        /// A passport photo that isn't ready to hand in, however the tool goes on with it.
+        func unready() { lock.lock(); notReady = true; lock.unlock() }
+        var isUnready: Bool { lock.lock(); defer { lock.unlock() }; return notReady }
         var nothing: Bool { lock.lock(); defer { lock.unlock() }; return looked > 0 && covered == 0 }
     }
     @TaskLocal static var hidden: Hidden?
@@ -680,7 +684,7 @@ enum ChainRunner {
     struct RunReport {
         /// `notNeeded`: its "only if" didn't hold this time.
         /// `ranEmpty`: a hiding step that found nothing to hide. The copy is clean, but nobody may think something was covered.
-        enum Mark: Equatable { case ran, ranEmpty, skipped, notNeeded(StepRule), stopped(Failure) }
+        enum Mark: Equatable { case ran, ranEmpty, ranUnready, skipped, notNeeded(StepRule), stopped(Failure) }
         struct Line: Identifiable { let id = UUID(); let block: Block; let mark: Mark }
         var lines: [Line]
         var result: ChainPayload?      // the furthest useful payload (the final one if it completed)
@@ -690,7 +694,7 @@ enum ChainRunner {
         /// Set when it stopped (a step failed, or the person tapped Stop) after at least one step was done.
         var checkpoint: Checkpoint? = nil
         /// Said with the result, wherever it is shown.
-        var caution: String? { lines.contains { $0.mark == .ranEmpty } ? L("No faces or personal text were found, so nothing was covered. Check it before you share it.") : nil }
+        var caution: String? { lines.contains { $0.mark == .ranEmpty } ? L("No faces or personal text were found, so nothing was covered. Check it before you share it.") : lines.contains { $0.mark == .ranUnready } ? L("This passport photo isn't ready to hand in yet. Open Passport photo to see what to change.") : nil }
     }
     /// `runKeepingBest`, with what has to be said about the result.
     static func runTelling(_ chain: Chain, input: ChainPayload) async -> (Outcome, caution: String?) {
@@ -733,7 +737,7 @@ enum ChainRunner {
             switch outcome {
             case .success(let next):
                 value = next; best = next
-                lines.append(.init(block: step.block, mark: step.block == .hideSensitive && covered.nothing ? .ranEmpty : .ran))
+                lines.append(.init(block: step.block, mark: step.block == .hideSensitive && covered.nothing ? .ranEmpty : covered.isUnready ? .ranUnready : .ran))
             case .failure(.nothingFound) where !isLast && (step.block.takes == step.block.gives || step.each == true):
                 lines.append(.init(block: step.block, mark: .skipped))
             case .failure(let f):
@@ -1203,6 +1207,7 @@ enum ChainRunner {
         case (.passportPhoto, .image(let img)):
             // The same engine as Studio and the passport screen: measured to the country's rules, fixed, graded.
             guard let made = PassportPhoto.make(img, spec: PassportPhoto.spec(step.settings["country"])), let d = PassportPhoto.file(made) else { return .failure(.nothingFound(b)) }
+            if made.verdict != "Ready to use" { hidden?.unready() }
             return .success(.file(d, ext: "jpg"))
 
         default:

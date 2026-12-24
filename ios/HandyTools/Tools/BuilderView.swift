@@ -4506,7 +4506,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 HStack(alignment: .top, spacing: HandySpacing.s8) {
                     switch line.mark {
                     case .ran: Image(systemName: "checkmark.circle.fill").foregroundStyle(HandyColor.success)
-                    case .skipped, .notNeeded, .ranEmpty: Image(systemName: "minus.circle.fill").foregroundStyle(HandyColor.textSecondary)
+                    case .skipped, .notNeeded, .ranEmpty, .ranUnready: Image(systemName: "minus.circle.fill").foregroundStyle(HandyColor.textSecondary)
                     case .stopped: Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(HandyColor.amber)
                     }
                     VStack(alignment: .leading, spacing: 1) {
@@ -4515,6 +4515,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                             .font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary)
                         switch line.mark {
                         case .ran: EmptyView()
+                        case .ranUnready: Text(L("Not ready to hand in yet.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                         case .ranEmpty: Text(L("No faces or personal text found.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                         case .skipped: Text(L("Found nothing here, so it was skipped — the next steps still ran.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                         case .notNeeded(let r): Text("\(L("Not needed this time:")) \(r.label).").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)

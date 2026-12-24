@@ -80,6 +80,15 @@ enum Paper {
             return Read(kind: .menu, name: "A menu", gist: "\(n) dishes with prices — open it to read it in your language and check allergens.", text: text)
         }
 
+        // Courses as headings and a few bare numbers: a menu whose prices were hard to read. (24 Dec: an Italian menu, photographed crooked, was taken for a to-do list.)
+        let courses: Set<String> = ["antipasti", "primi", "secondi", "contorni", "dolci", "starters", "appetizers", "mains", "main courses", "desserts", "sides", "entrées", "entrees", "plats", "entrantes", "primeros", "segundos", "postres", "vorspeisen", "hauptgerichte", "nachspeisen", "entradas", "pratos principais", "sobremesas"]
+        let heads = lines.filter { courses.contains($0.text.lowercased().trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters))) }.count
+        let bare = lines.filter { $0.text.range(of: #"^\s*\d{1,3}([.,]\d{1,2})?\s*$"#, options: .regularExpression) != nil }.count
+        if only(.menu), heads >= 2, bare >= 2 {
+            let n = max(1, lines.filter { $0.text.filter(\.isLetter).count >= 3 }.count - heads - 1)
+            return Read(kind: .menu, name: "A menu", gist: "\(n) dishes with prices — open it to read it in your language and check allergens.", text: text)
+        }
+
         if only(.label), surely(.label) || LabelFirst.isLabel(text) {
             let medicine = has(#"\b(tablets?|capsules?|mg|dose|dosage|pharmacist|doctor)\b"#)
             return Read(kind: .label, name: medicine ? "A medicine label" : "A product label",

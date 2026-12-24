@@ -1,1 +1,1 @@
-HandyToolsTests/ToolOutputQualityTests HandyToolsTests/PassportPhotoTests
+HandyToolsTests/ToolOutputQualityTests HandyToolsTests/PassportPhotoTests HandyToolsTests/HiddenPartTests HandyToolsTests/SpeedTests HandyToolsTests/PaperTests

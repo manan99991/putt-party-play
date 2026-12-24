@@ -228,7 +228,15 @@ enum VideoEngine {
     static func trim(_ src: URL, start: Double, end: Double) async -> URL? {
         let range = CMTimeRange(start: CMTime(seconds: start, preferredTimescale: 600), end: CMTime(seconds: end, preferredTimescale: 600))
         if let fast = await export(src, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", range: range) { return fast }
-        return await export(src, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4", range: range)
+        return await afresh(AVURLAsset(url: src), range: range)
+    }
+
+    /// Every picture made again, in the same kind of video as the original (HDR stays HDR): nothing of what was cut off comes along.
+    private static func afresh(_ asset: AVAsset, range: CMTimeRange? = nil) async -> URL? {
+        let codec = ((try? await asset.loadTracks(withMediaType: .video).first?.load(.formatDescriptions)) ?? [])?.first.map { CMFormatDescriptionGetMediaSubType($0) }
+        if let codec, codec != kCMVideoCodecType_H264, let out = await export(asset, preset: AVAssetExportPresetHEVCHighestQuality, type: .mp4, ext: "mp4", range: range) { return out }
+        if Task.isCancelled { return nil }
+        return await export(asset, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4", range: range)
     }
 
     /// Video only — strip every audio track.
@@ -244,7 +252,7 @@ enum VideoEngine {
         // re-encode if this phone can't pass the picture straight through.
         if let fast = await export(comp, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4") { return fast }
         if let fast = await export(comp, preset: AVAssetExportPresetPassthrough, type: .mov, ext: "mov") { return fast }
-        return await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4")
+        return await afresh(comp)
     }
 
     /// The video with its sound swapped for `audio` (a changed voice, say): the picture is copied as it is, the new
@@ -279,7 +287,7 @@ enum VideoEngine {
               (try? ca.insertTimeRange(CMTimeRange(start: .zero, duration: CMTimeMinimum(vDur, aDur)), of: aTrack, at: .zero)) != nil else { return nil }
         cv.preferredTransform = (try? await vTrack.load(.preferredTransform)) ?? .identity
         if let fast = await export(comp, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4") { return fast }
-        return await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4")
+        return await afresh(comp)
     }
 
     /// Audio only, as M4A (AAC). iOS has no built-in MP3 encoder; M4A plays everywhere.
@@ -308,7 +316,10 @@ enum VideoEngine {
         if let range { session.timeRange = range }
         let whole = (try? await asset.load(.duration))?.seconds ?? 0
         let seconds = range?.duration.seconds ?? whole
-        return await run(session, seconds: seconds) ? out : nil
+        guard await run(session, seconds: seconds) else { return nil }
+        // A copy that carries the cut-off part along isn't handed over: the next way makes the pictures afresh.
+        if type != .m4a, await HiddenPart.inFile(out) { print("DIAG| \(preset) kept a cut-off part: made afresh"); try? FileManager.default.removeItem(at: out); return nil }
+        return out
     }
 
     /// Runs an export with a live percentage on the run screen and a ceiling that grows with the clip

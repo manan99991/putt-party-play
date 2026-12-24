@@ -49,6 +49,7 @@ enum Respeed {
         // (Encoders also start a file a picture or two "late" for reordering, with nothing hidden: then there are just as many pictures as its length needs.)
         var whole0 = late < 0.001
         if !whole0, late < 3.5 / max(1, fps), let length = pieces.first?.timeMapping.source.duration.seconds { whole0 = Double(count(asset, v)) < length * fps + 0.5 }
+        if whole0, await HiddenPart.inside(asset) { whole0 = false }
         let plain = kinds.count == 1 && pieces.count == 1 && whole0 && abs(pieces[0].timeMapping.target.start.seconds) < 0.001
             && abs(pieces[0].timeMapping.source.duration.seconds - pieces[0].timeMapping.target.duration.seconds) < 0.001
         let codecs: Set<FourCharCode> = [kCMVideoCodecType_H264, kCMVideoCodecType_HEVC, kCMVideoCodecType_DolbyVisionHEVC]

@@ -297,8 +297,10 @@ struct StudioView: View {
                 guard let img = await Task.detached(priority: .userInitiated) { ImageStudio.profile(src, background: pbg) }.value
                 else { if turn == runTurn { errorText = "No face found. Try a photo where your face is clear and facing the camera." }; return }
                 guard turn == runTurn else { return }
+                let close = await Task.detached(priority: .userInitiated) { ImageStudio.takenTooClose(src) }.value
+                guard turn == runTurn else { return }
                 preview = img
-                changed = ["Face centred with room above the head", "Square 1080 × 1080 — fits Instagram, LinkedIn, WhatsApp and Slack"] + (pbg == .blur ? ["Background softly blurred"] : pbg == .plain ? ["Background replaced with a plain colour"] : [])
+                changed = [close ? "This photo was taken very close, so there's little room around the face. Step back for more." : "Face centred with room above the head", "Square 1080 × 1080 — fits Instagram, LinkedIn, WhatsApp and Slack"] + (pbg == .blur ? ["Background softly blurred"] : pbg == .plain ? ["Background replaced with a plain colour"] : [])
                 if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value, turn == runTurn { output = .jpg(d) }
             case .fix:
                 guard let img = await Task.detached(priority: .userInitiated) { ImageStudio.enhance(src, upscale: up, look: lk) }.value
