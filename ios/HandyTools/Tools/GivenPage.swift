@@ -34,6 +34,9 @@ enum PageFont {
     }
 }
 
+/// Tests only: the page as it stands after a tap, for a picture of it.
+@MainActor enum PagePose { static var told: WhatIsIt.Subject?; static var asksTime = false }
+
 /// The page after anything is given, the same everywhere: what it is, Open, the jobs that fit exactly this thing, a box to say anything else, and
 /// one row to every tool for that type (docs/UNDERSTAND.md). It is usable from the first moment: the type is known at once, the subject arrives
 /// about a second later and only re-orders the jobs until one is touched.
@@ -53,6 +56,7 @@ enum PageFont {
         let s = await WhatIsItEyes.see(g)
         seen = s
         settled = g.count <= 3
+        if let t = PagePose.told { told = t }
         // The receipts row reads every photo itself; any other kind said of a pile needs all of them looked at first.
         if !settled, s.answer.sure, ![.receipt, .restaurantBill].contains(s.answer.subject) { let all = await WhatIsItEyes.every(g.all); if !Task.isCancelled { seen = all; settled = true } }
         print("DIAG| what is it: \(s.answer.type.rawValue) \(s.answer.subject?.rawValue ?? "-") sure \(s.answer.sure) \(Int(s.answer.chance * 100))")
@@ -216,7 +220,7 @@ struct LeadRow: View {
 struct FoundRow: View {
     let found: FoundInWords
     let text: String
-    @State private var asking = false
+    @State private var asking = PagePose.asksTime
     @State private var set: OwnReminder?
     @State private var blocked = false
     private static func day(_ d: Date) -> String { d.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).locale(Localizer.shared.locale)) }

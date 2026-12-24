@@ -178,7 +178,7 @@ import AVFoundation
             let m = w.safeAreaInsets; host.additionalSafeAreaInsets = UIEdgeInsets(top: 0, left: -m.left, bottom: 0, right: -m.right)
             print("SHOW|\(name)|phone \(Int(scene.screen.bounds.width)) x \(Int(scene.screen.bounds.height)), margins \(m)")
             try await Task.sleep(for: .milliseconds(350)); if name == "bill", !big { try save(w, out.appendingPathComponent(name + "-first.jpg")) }
-            try await Task.sleep(for: .seconds(name.contains("receipts") || name == "mixed" ? 60 : 14)); try save(w, out.appendingPathComponent(name + (big ? "-large" : "") + ".jpg"))
+            try await Task.sleep(for: .seconds(name.contains("receipts") || name == "mixed" ? 75 : 14)); try save(w, out.appendingPathComponent(name + (big ? "-large" : "") + ".jpg"))
             print("SHOW|\(name)|done"); w.isHidden = true; w.rootViewController = nil; Localizer.shared.use(was)
         }
         func files(_ names: String...) async -> Given? { let u = names.map { dir.appendingPathComponent($0) }; return u.allSatisfy { FileManager.default.fileExists(atPath: $0.path) } ? await Task.detached { FileLanding.given(for: u) }.value : nil }
@@ -193,12 +193,14 @@ import AVFoundation
         let message = "Hi Sam, are you coming on Saturday? We're meeting at Luigi's at 7:30. Let me know so I can book the table. Maria"
         let real = ((try? FileManager.default.contentsOfDirectory(at: dir.appendingPathComponent("receipts"), includingPropertiesForKeys: nil)) ?? []).filter { $0.pathExtension == "jpg" }.sorted { $0.path < $1.path }
         let film = await SampleAssets.movie(seconds: 185, size: CGSize(width: 320, height: 180), withSound: true); print("SHOW|film|\(film != nil)")
+        PagePose.told = .restaurantBill; try await shoot("bill-yes", await files("bill1.jpg")); PagePose.told = nil
+        PagePose.asksTime = true; try await shoot("message-time", Given.from(text: message)); PagePose.asksTime = false
+        try await shoot("mixed", await files("rec1.jpg", "rec2.jpg", "menu1.jpg", "bill1.jpg", "rec3.jpg"))
         for big in [false, true] {
             try await shoot("bill", await files("bill1.jpg"), big: big); try await shoot("contract", await Task.detached { FileLanding.given(for: [lease]) }.value, big: big)
             try await shoot("receipts", await files("rec1.jpg", "rec2.jpg", "rec3.jpg", "bill1.jpg", "bill2.jpg"), big: big); try await shoot("message", Given.from(text: message), big: big)
             try await shoot("video", await Task.detached { film.map { FileLanding.given(for: [$0]) } }.value, big: big)
         }
-        try await shoot("mixed", await files("rec1.jpg", "rec2.jpg", "menu1.jpg", "bill1.jpg", "rec3.jpg"))
         if real.count >= 5 { try await shoot("real-receipts", await Task.detached { FileLanding.given(for: Array(real.prefix(5))) }.value) }
         try await shoot("menu-de", await files("menu1.jpg"), language: "de"); try await shoot("form-ja", await files("form1.jpg"), language: "ja"); try await shoot("scam", await files("scam1.png"))
     }
