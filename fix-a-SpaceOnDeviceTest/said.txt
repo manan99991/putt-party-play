@@ -1,5 +1,5 @@
-NEWWORK| film1080.mp4 is 45682184
+NEWWORK| film1080.mp4 is 45569359
 NEWWORK| film1080.mp4: made smaller
-NEWWORK| film1080.mp4 now 20008482, 1920 x 1080
+NEWWORK| film1080.mp4 now 19999431, 1920 x 1080
 NEWWORK| 4K: left as it is, said so: true
 NEWWORK| counted 1 of 1 over 1 GB
