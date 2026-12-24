@@ -1,0 +1,44 @@
+ASKED
+LIST {Back} | Shrink big photos | Shrink big photos | Only photos: make the biggest ones smaller | 9 photos and videos · 51.2 MB in all | Pick none | 14.9 MB | Photo · motion.jpg | 14.7 MB | Photo · place.jpg | 14.7 MB | Photo · plain.jpg | 1.5 MB | Photo · IMG_2041.jpg | 1.4 MB | Photo · IMG_2042.jpg | 1.4 MB | Photo · IMG_2043.jpg | 1.1 MB | Photo · qr on the wall.jpg | 1.1 MB | Photo · scan bill.jpg
+PRESS Shrink 9
+RESULT 6 {Back} | Shrink big photos | You'll get back 24.9 MB. | 6 left as they are — smaller copies would have looked different or saved too little. | It's a motion photo. A smaller copy would lose the moving part. Left as it is: motion.jpg | 14.7 MB → 2.2 MB | 12.5 MB smaller · looks the same | Preview the new copy | Keep original | Keep new | 14.7 MB → 2.2 MB | 12.5 MB smaller · looks the same | Preview the new copy | Keep original | Keep new | {Keep 2 smaller copies} | Keep 2 smaller copies | The new copies go next to the originals with the same date. Android then asks to move the originals to the trash — they stay there 30 days. | {Start over} | Start over
+Keep 2 smaller copies
+SYSTEM Allow Tenzy to move 2 photos to trash? | {place.jpg} | {plain.jpg} | Deny | Allow
+        android.permission.ACCESS_MEDIA_LOCATION: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+-rw-rw---- 1 u0_a180 media_rw 14629122 2026-12-24 20:27 .trashed-1800737328-place.jpg
+-rw-rw---- 1 u0_a180 media_rw 14625916 2026-12-24 20:27 .trashed-1800737328-plain.jpg
+-rwxrwx--- 1 u0_a180 media_rw  2196764 2026-12-24 20:48 place (1).jpg
+-rwxrwx--- 1 u0_a180 media_rw  2197429 2026-12-24 20:48 plain (1).jpg
+-rw-rw---- 1 u0_a180 media_rw 31917694 2026-12-24 20:27 shore place.mov
+
+got place (1).jpg
+got plain (1).jpg
+LIST {Back} | Shrink big photos | Shrink big photos | Only photos: make the biggest ones smaller | 9 photos and videos · 51.2 MB in all | Pick none | 14.9 MB | Photo · motion.jpg | 14.7 MB | Photo · place.jpg | 14.7 MB | Photo · plain.jpg | 1.5 MB | Photo · IMG_2041.jpg | 1.4 MB | Photo · IMG_2042.jpg | 1.4 MB | Photo · IMG_2043.jpg | 1.1 MB | Photo · qr on the wall.jpg | 1.1 MB | Photo · scan bill.jpg
+PRESS Shrink 9
+RESULT 6 {Back} | Shrink big photos | You'll get back 24.9 MB. | 6 left as they are — smaller copies would have looked different or saved too little. | It's a motion photo. A smaller copy would lose the moving part. Left as it is: motion.jpg | 14.7 MB → 2.2 MB | 12.5 MB smaller · looks the same | Preview the new copy | Keep original | Keep new | 14.7 MB → 2.2 MB | 12.5 MB smaller · looks the same | Preview the new copy | Keep original | Keep new | {Keep 2 smaller copies} | Keep 2 smaller copies | The new copies go next to the originals with the same date. Android then asks to move the originals to the trash — they stay there 30 days. | {Start over} | Start over
+Keep 2 smaller copies
+SYSTEM Allow Tenzy to move 2 photos to trash? | {place.jpg} | {plain.jpg} | Deny | Allow
+        android.permission.ACCESS_MEDIA_LOCATION: granted=false, flags=[ USER_SET|USER_FIXED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+-rw-rw---- 1 u0_a180 media_rw 14629122 2026-12-24 20:27 .trashed-1800737328-place.jpg
+-rw-rw---- 1 u0_a180 media_rw 14625916 2026-12-24 20:27 .trashed-1800737328-plain.jpg
+-rw-rw---- 1 u0_a180 media_rw 14629122 2026-12-24 20:27 .trashed-1800737404-place.jpg
+-rw-rw---- 1 u0_a180 media_rw 14625916 2026-12-24 20:27 .trashed-1800737404-plain.jpg
+-rwxrwx--- 1 u0_a180 media_rw  2196764 2026-12-24 20:49 place (1).jpg
+-rwxrwx--- 1 u0_a180 media_rw  2197429 2026-12-24 20:49 plain (1).jpg
+-rw-rw---- 1 u0_a180 media_rw 31917694 2026-12-24 20:27 shore place.mov
+
+got place (1).jpg
+got plain (1).jpg
+LIST {Back} | Shrink big videos | Shrink big videos | Only videos: make the biggest ones smaller | Nothing big enough to shrink — your photos and videos are already small. | {Look again} | Look again
+PRESS None
+Traceback (most recent call last):
+  File "/home/runner/work/putt-party-play/putt-party-play/.github/hands/hands.py", line 152, in main
+    try: exec(open(f'{IN}/{f}').read(),G)
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 38, in <module>
+  File "<string>", line 16, in V
+TypeError: 'NoneType' object is not subscriptable
+
+[196 s]
