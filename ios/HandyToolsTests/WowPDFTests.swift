@@ -245,21 +245,20 @@ final class WowPDFTests: XCTestCase {
     }
 
     func testTheListOfContentsAndLinksBetweenPagesStay() throws {
-        let doc = try XCTUnwrap(PDFDocument(data: typed([{ _ in self.put("One", 60, 100) }, { _ in self.put("Two", 60, 100) }, { _ in self.put("Three", 60, 100) }])))
-        let root = PDFOutline(), ch = PDFOutline(); ch.label = "Chapter three"; ch.destination = PDFDestination(page: try XCTUnwrap(doc.page(at: 2)), at: CGPoint(x: 0, y: 792)); root.insertChild(ch, at: 0); doc.outlineRoot = root
-        let jump = PDFAnnotation(bounds: CGRect(x: 60, y: 600, width: 100, height: 20), forType: .link, withProperties: nil); jump.action = PDFActionGoTo(destination: PDFDestination(page: try XCTUnwrap(doc.page(at: 1)), at: .zero)); doc.page(at: 0)?.addAnnotation(jump)
-        let again = PDFDocument(data: try XCTUnwrap(doc.dataRepresentation())); print("PROOF| outline source \(String(describing: again?.outlineRoot?.child(at: 0)?.label)) wants \(String(describing: again.flatMap(PDFOverlay.contents)))")
-        for (name, late, title, dest) in [("early", false, true, 3 as Any), ("late", true, true, 3 as Any), ("late no root title", true, false, 3 as Any), ("late named", true, false, "p2" as Any)] {
-            let d = NSMutableData(); var box = CGRect(x: 0, y: 0, width: 300, height: 300); let c = CGContext(consumer: CGDataConsumer(data: d)!, mediaBox: &box, nil)!
-            var root: [String: Any] = [kCGPDFOutlineChildren as String: [[kCGPDFOutlineTitle as String: "Chapter", kCGPDFOutlineDestination as String: dest]]]; if title { root[kCGPDFOutlineTitle as String] = "" }
-            if !late { CGPDFContextSetOutline(c, root as CFDictionary) }
-            for i in 0..<3 { c.beginPDFPage(nil); c.addDestination("p\(i)" as CFString, at: .zero); c.fill(CGRect(x: 5, y: 5, width: 9, height: 9)); c.endPDFPage() }
-            if late { CGPDFContextSetOutline(c, root as CFDictionary) }; c.closePDF()
-            let r = PDFDocument(data: d as Data)?.outlineRoot; print("PROOF| outline \(name): in file \(String(decoding: d as Data, as: UTF8.self).contains("/Outlines")) root \(r != nil) \(r?.child(at: 0)?.label ?? "-") page \(String(describing: r?.child(at: 0)?.destination?.page?.label))")
+        // A file as other programs write it: three pages, a list of contents with a chapter in a chapter, and a link from page one to page two.
+        let d = NSMutableData(); var box = CGRect(x: 0, y: 0, width: 612, height: 792); let c = try XCTUnwrap(CGContext(consumer: try XCTUnwrap(CGDataConsumer(data: d)), mediaBox: &box, nil))
+        func entry(_ t: String, _ n: Int, _ kids: [[String: Any]] = []) -> [String: Any] { var e: [String: Any] = [kCGPDFOutlineTitle as String: t, kCGPDFOutlineDestination as String: n]; if !kids.isEmpty { e[kCGPDFOutlineChildren as String] = kids }; return e }
+        for i in 0..<3 {
+            c.beginPDFPage(nil); c.addDestination("p\(i)" as CFString, at: CGPoint(x: 0, y: 792)); UIGraphicsPushContext(c); c.saveGState(); c.translateBy(x: 0, y: 792); c.scaleBy(x: 1, y: -1); put(["One", "Two", "Three"][i], 60, 100); c.restoreGState(); UIGraphicsPopContext()
+            if i == 0 { c.setDestination("p1" as CFString, for: CGRect(x: 60, y: 600, width: 100, height: 20)) }; c.endPDFPage()
         }
-        let out = try XCTUnwrap(PDFOverlay.watermark(try XCTUnwrap(doc.dataRepresentation()), text: "DRAFT")), made = try XCTUnwrap(PDFDocument(data: out))
-        let c = try XCTUnwrap(made.outlineRoot?.child(at: 0)); XCTAssertEqual(c.label, "Chapter three")
-        XCTAssertEqual((c.destination ?? (c.action as? PDFActionGoTo)?.destination)?.page.map { made.index(for: $0) }, 2)
+        CGPDFContextSetOutline(c, [kCGPDFOutlineChildren as String: [entry("Chapter three", 3, [entry("Part two", 2)])]] as CFDictionary); c.closePDF()
+        let src = d as Data, doc = try XCTUnwrap(PDFDocument(data: src)); XCTAssertEqual(doc.outlineRoot?.child(at: 0)?.label, "Chapter three", "not in the test file, so it proves nothing"); XCTAssertNotNil(doc.page(at: 0)?.annotations.first { $0.type == "Link" })
+        print("PROOF| outline kept when PDFKit saves: \(PDFDocument(data: doc.dataRepresentation() ?? Data())?.outlineRoot?.child(at: 0)?.label ?? "no")")
+        let out = try XCTUnwrap(PDFOverlay.watermark(src, text: "DRAFT")), made = try XCTUnwrap(PDFDocument(data: out))
+        for (e, name, n) in [(made.outlineRoot?.child(at: 0), "Chapter three", 2), (made.outlineRoot?.child(at: 0)?.child(at: 0), "Part two", 1)] {
+            let e = try XCTUnwrap(e, name); XCTAssertEqual(e.label, name); XCTAssertEqual((e.destination ?? (e.action as? PDFActionGoTo)?.destination)?.page.map { made.index(for: $0) }, n, name)
+        }
         let l = try XCTUnwrap(made.page(at: 0)?.annotations.first { $0.type == "Link" })
         XCTAssertEqual((l.destination ?? (l.action as? PDFActionGoTo)?.destination)?.page.map { made.index(for: $0) }, 1)
     }
@@ -290,6 +289,13 @@ final class WowPDFTests: XCTestCase {
     }
 
     // MARK: Convert
+
+    func testEveryLetterIsWhereItStands() throws {
+        let src = typed([{ _ in for i in 0..<9 { self.put("Row \(i + 1) belongs to Quentin", 60, 80 + CGFloat(i) * 40) } }]), page = try XCTUnwrap(PDFDocument(data: src)?.page(at: 0)), s = try XCTUnwrap(page.string) as NSString
+        let at = PDFPlain.letters(page, s); XCTAssertEqual(at.count, s.length); XCTAssertEqual(PDFPlain.apart(at, s), 0)
+        let names = PDFRedactor.own(page).filter { $0.text == "Quentin" }; XCTAssertEqual(names.count, 9)
+        for (i, n) in names.enumerated() { XCTAssertEqual(n.box.midY * 792, 80 + CGFloat(i) * 40 + 10, accuracy: 14, "row \(i + 1)"); XCTAssertLessThan(n.box.height * 792, 40, "row \(i + 1)") }
+    }
 
     func testAPDFBecomesAWordDocumentThatHoldsTogether() throws {
         let long = "The tenant pays the rent on the first day of every month and keeps the flat in good order, and the landlord repairs what breaks within fourteen days."

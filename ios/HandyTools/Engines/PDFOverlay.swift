@@ -116,7 +116,8 @@ enum PDFOverlay {
             if depth < 6, o.numberOfChildren > 0 { d[kCGPDFOutlineChildren as String] = (0..<o.numberOfChildren).compactMap { o.child(at: $0) }.map { node($0, depth + 1) } }
             return d
         }
-        return node(root, 0)
+        // The top of the list has no name of its own. Given one, even an empty one, iOS writes no list at all (24 Dec).
+        return [kCGPDFOutlineChildren as String: (0..<root.numberOfChildren).compactMap { root.child(at: $0) }.map { node($0, 1) }]
     }
 
     /// The page and what's drawn on it as one JPEG picture (about 200 dpi), embedded as-is in the PDF.

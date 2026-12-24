@@ -8,7 +8,7 @@ enum AskText {
     struct Answer: Equatable { var words: String?; var lines: [Int] }
 
     private static let asking: Set<String> = ["what", "who", "when", "where", "why", "how", "which", "do", "does", "did", "is", "are", "was", "were", "can", "could", "will", "would", "should", "the", "a", "an", "of", "to", "in", "on",
-        "for", "and", "or", "we", "i", "you", "they", "he", "she", "it", "about", "say", "said", "tell", "me", "us", "there", "this", "that", "be", "have", "has", "with", "any", "much", "many", "long", "decide", "talk", "mention",
+        "for", "and", "or", "we", "i", "you", "they", "he", "she", "it", "about", "say", "said", "tell", "me", "us", "there", "this", "that", "be", "have", "has", "with", "any", "much", "many", "long", "decide", "talk", "mention", "get", "got", "give", "ever", "still", "if", "please", "my", "your", "our", "their",
         "que", "quien", "cuando", "como", "el", "la", "los", "las", "un", "una", "de", "en", "y", "wer", "was", "wann", "wo", "wie", "der", "die", "das", "und", "le", "les", "des", "et", "qui", "quand", "est", "il", "che", "chi", "o", "os", "as", "quem"]
     /// Words that mean the same in a contract or a meeting.
     private static let same: [Set<String>] = [["cancel", "terminate", "end", "stop", "close", "quit"], ["refund", "reimburse", "return", "repay"], ["price", "cost", "fee", "charge", "pay", "payment", "money", "budget", "bill", "expensive"],

@@ -78,7 +78,9 @@ enum PDFRedactor {
             if Task.isCancelled { return nil }
             let made: Bool = autoreleasepool {
                 guard let page = doc.page(at: i) else { return false }
-                let size = PDFOverlay.displaySize(page), mine = i < boxes.count ? boxes[i] : []
+                let size = PDFOverlay.displaySize(page), drawn = i < boxes.count ? boxes[i] : []
+                // A word that is mostly covered is covered whole: two boxes that nearly meet leave a thin line of it to be seen.
+                let mine = drawn.isEmpty ? [] : drawn + own(page).map(\.box).filter { share($0, under: drawn) > 0.6 }
                 var media = CGRect(origin: .zero, size: size)
                 ctx.beginPDFPage([kCGPDFContextMediaBox as String: NSData(bytes: &media, length: MemoryLayout<CGRect>.size)] as CFDictionary)
                 defer { ctx.endPDFPage() }
@@ -160,7 +162,7 @@ enum PDFRedactor {
     /// The page's own words, each with its place as the page is shown.
     static func own(_ page: PDFPage) -> [DocEngine.OCRLine] {
         guard let s = page.string as NSString? else { return [] }
-        let shown = PDFOverlay.displaySize(page), turn = page.transform(for: .mediaBox)
+        let shown = PDFOverlay.displaySize(page), at = PDFPlain.letters(page, s)
         var out: [DocEngine.OCRLine] = [], text = "", box = CGRect.null
         func end() {
             if !text.isEmpty, !box.isNull { out.append(.init(text: text, box: CGRect(x: box.minX / shown.width, y: 1 - box.maxY / shown.height, width: box.width / shown.width, height: box.height / shown.height))) }
@@ -169,7 +171,7 @@ enum PDFRedactor {
         for i in 0..<s.length {
             guard let u = UnicodeScalar(s.character(at: i)) else { text += (s.substring(with: s.rangeOfComposedCharacterSequence(at: i)) as String); continue }
             if CharacterSet.whitespacesAndNewlines.contains(u) { end(); continue }
-            let b = page.characterBounds(at: i).applying(turn); text.unicodeScalars.append(u); if b.width > 0, b.height > 0 { box = box.union(b) }
+            let b = at[i]; text.unicodeScalars.append(u); if b.width > 0, b.height > 0 { box = box.union(b) }
         }
         end()
         return out

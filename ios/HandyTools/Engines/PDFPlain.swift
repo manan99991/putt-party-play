@@ -11,6 +11,32 @@ enum PDFPlain {
         var d: CGPDFDictionaryRef?; return CGPDFDictionaryGetDictionary(c, "OCProperties", &d)
     }
 
+    /// Where each letter of `page.string` stands, as the page is shown (from the bottom). PDFKit's own answer doesn't count the line breaks that
+    /// are in the string, so asked plainly it slips by one letter with every line (seen 24 Dec: "two sets" came apart as "two s" and "ets").
+    /// Both ways of counting are tried and the one that keeps words together is taken, should a later iPhone count differently.
+    static func letters(_ page: PDFPage, _ s: NSString) -> [CGRect] {
+        let turn = page.transform(for: .mediaBox); var breaks = 0, plain: [CGRect] = [], skipped: [CGRect] = []
+        plain.reserveCapacity(s.length); skipped.reserveCapacity(s.length)
+        for i in 0..<s.length {
+            let c = s.character(at: i), cut = c == 10 || c == 13
+            plain.append(cut ? .zero : page.characterBounds(at: i).applying(turn))
+            if cut { breaks += 1; skipped.append(.zero) } else { skipped.append(breaks == 0 ? plain[i] : page.characterBounds(at: i - breaks).applying(turn)) }
+        }
+        guard breaks > 0 else { return plain }
+        return apart(plain, s) < apart(skipped, s) ? plain : skipped
+    }
+    /// How many letters have no place, or stand far from the letter before them in the same word.
+    static func apart(_ b: [CGRect], _ s: NSString) -> Int {
+        var n = 0, last: CGRect?
+        for i in 0..<s.length {
+            guard let u = UnicodeScalar(s.character(at: i)), !CharacterSet.whitespacesAndNewlines.contains(u) else { last = nil; continue }
+            let r = b[i]; guard r.width > 0, r.height > 0 else { n += 1; last = nil; continue }
+            if let l = last { let far = max(l.height, l.width, r.height, r.width); if abs(r.midY - l.midY) > far || abs(r.midX - l.midX) > far * 2 { n += 1 } }
+            last = r
+        }
+        return n
+    }
+
     static func page(_ page: PDFPage) -> Bool {
         guard let raw = page.pageRef, let d = raw.dictionary else { return false }
         let media = page.bounds(for: .mediaBox), crop = page.bounds(for: .cropBox)
@@ -100,13 +126,13 @@ enum PDFPlain {
         let w = cg.width, h = cg.height; var px = [UInt8](repeating: 0, count: w * h)
         guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return false }
         c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
-        let shown = PDFOverlay.displaySize(page), turn = page.transform(for: .mediaBox), kx = CGFloat(w) / shown.width, ky = CGFloat(h) / shown.height
+        let shown = PDFOverlay.displaySize(page), at = letters(page, s), kx = CGFloat(w) / shown.width, ky = CGFloat(h) / shown.height
         var word = CGRect.null, words: [CGRect] = []
         func end() { if !word.isNull { words.append(word) }; word = .null }
         for i in 0..<s.length {
             guard let u = UnicodeScalar(s.character(at: i)) else { return false }
             if CharacterSet.whitespacesAndNewlines.contains(u) || u.value == 0 { end(); continue }
-            let b = page.characterBounds(at: i).applying(turn)
+            let b = at[i]
             guard b.width > 0.1, b.height > 0.1 else { return false }
             let x0 = max(0, Int(b.minX * kx)), x1 = min(w - 1, Int(b.maxX * kx)), y0 = max(0, Int((shown.height - b.maxY) * ky)), y1 = min(h - 1, Int((shown.height - b.minY) * ky))
             guard x0 <= x1, y0 <= y1 else { return false }

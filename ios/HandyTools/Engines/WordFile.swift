@@ -55,7 +55,7 @@ enum WordFile {
     /// The pieces of each typed line that stand apart, for tables: a wide gap between two letters starts a new one.
     static func cells(_ page: PDFPage, _ shown: CGSize) -> [DocEngine.OCRLine] {
         guard let words = page.string as NSString?, words.length > 0, words.length < 20_000 else { return [] }
-        let turn = page.transform(for: .mediaBox)
+        let at = PDFPlain.letters(page, words)
         var out: [DocEngine.OCRLine] = [], text = "", box = CGRect.null
         func end() {
             let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -66,7 +66,7 @@ enum WordFile {
             guard let u = UnicodeScalar(words.character(at: i)) else { continue }
             if u == "\n" || u == "\r" { end(); continue }
             if u == " " || u == "\t" { if !text.isEmpty { text += " " }; continue }
-            let r = page.characterBounds(at: i).applying(turn)
+            let r = at[i]
             guard r.width > 0, r.height > 0 else { text.unicodeScalars.append(u); continue }
             if !box.isNull, r.minX - box.maxX > max(r.height, box.height) * 1.1 || abs(r.midY - box.midY) > box.height * 0.7 { end() }
             text.unicodeScalars.append(u); box = box.union(r)
