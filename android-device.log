@@ -1,23 +1,71 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.LockedManyOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ClicksOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.LockedManyOnDeviceTest:
-INSTRUMENTATION_STATUS: test=fifteenTimesWithoutTheTestTools
+com.handytools.app.ClicksOnDeviceTest:
+INSTRUMENTATION_STATUS: test=everyClickIsThereAtItsMoment
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LockedManyOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ClicksOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=fifteenTimesWithoutTheTestTools
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stack=java.lang.OutOfMemoryError: Failed to allocate a 55380616 byte allocation with 13904168 free bytes and 13MB until OOM, target footprint 201326592, growth limit 201326592
+	at java.util.Arrays.copyOf(Arrays.java:3136)
+	at java.util.Arrays.copyOf(Arrays.java:3106)
+	at java.util.ArrayList.grow(ArrayList.java:275)
+	at java.util.ArrayList.ensureExplicitCapacity(ArrayList.java:249)
+	at java.util.ArrayList.ensureCapacityInternal(ArrayList.java:241)
+	at java.util.ArrayList.add(ArrayList.java:467)
+	at com.handytools.app.ClicksOnDeviceTest.clicks$lambda$1(ClicksOnDeviceTest.kt:30)
+	at com.handytools.app.ClicksOnDeviceTest.$r8$lambda$cYUt8B1ZYCpeBwwkH7lczyGdNC8(Unknown Source:0)
+	at com.handytools.app.ClicksOnDeviceTest$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+	at com.handytools.app.tools.audio.AudioCore.decode(AudioCore.kt:151)
+	at com.handytools.app.tools.audio.AudioCore.decode$default(AudioCore.kt:79)
+	at com.handytools.app.ClicksOnDeviceTest.clicks(ClicksOnDeviceTest.kt:30)
+	at com.handytools.app.ClicksOnDeviceTest.everyClickIsThereAtItsMoment(ClicksOnDeviceTest.kt:40)
+
+INSTRUMENTATION_STATUS: stream=
+Error in everyClickIsThereAtItsMoment(com.handytools.app.ClicksOnDeviceTest):
+java.lang.OutOfMemoryError: Failed to allocate a 55380616 byte allocation with 13904168 free bytes and 13MB until OOM, target footprint 201326592, growth limit 201326592
+	at java.util.Arrays.copyOf(Arrays.java:3136)
+	at java.util.Arrays.copyOf(Arrays.java:3106)
+	at java.util.ArrayList.grow(ArrayList.java:275)
+	at java.util.ArrayList.ensureExplicitCapacity(ArrayList.java:249)
+	at java.util.ArrayList.ensureCapacityInternal(ArrayList.java:241)
+	at java.util.ArrayList.add(ArrayList.java:467)
+	at com.handytools.app.ClicksOnDeviceTest.clicks$lambda$1(ClicksOnDeviceTest.kt:30)
+	at com.handytools.app.ClicksOnDeviceTest.$r8$lambda$cYUt8B1ZYCpeBwwkH7lczyGdNC8(Unknown Source:0)
+	at com.handytools.app.ClicksOnDeviceTest$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+	at com.handytools.app.tools.audio.AudioCore.decode(AudioCore.kt:151)
+	at com.handytools.app.tools.audio.AudioCore.decode$default(AudioCore.kt:79)
+	at com.handytools.app.ClicksOnDeviceTest.clicks(ClicksOnDeviceTest.kt:30)
+	at com.handytools.app.ClicksOnDeviceTest.everyClickIsThereAtItsMoment(ClicksOnDeviceTest.kt:40)
+
+INSTRUMENTATION_STATUS: test=everyClickIsThereAtItsMoment
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 217.131
+Time: 308.598
+There was 1 failure:
+1) everyClickIsThereAtItsMoment(com.handytools.app.ClicksOnDeviceTest)
+java.lang.OutOfMemoryError: Failed to allocate a 55380616 byte allocation with 13904168 free bytes and 13MB until OOM, target footprint 201326592, growth limit 201326592
+	at java.util.Arrays.copyOf(Arrays.java:3136)
+	at java.util.Arrays.copyOf(Arrays.java:3106)
+	at java.util.ArrayList.grow(ArrayList.java:275)
+	at java.util.ArrayList.ensureExplicitCapacity(ArrayList.java:249)
+	at java.util.ArrayList.ensureCapacityInternal(ArrayList.java:241)
+	at java.util.ArrayList.add(ArrayList.java:467)
+	at com.handytools.app.ClicksOnDeviceTest.clicks$lambda$1(ClicksOnDeviceTest.kt:30)
+	at com.handytools.app.ClicksOnDeviceTest.$r8$lambda$cYUt8B1ZYCpeBwwkH7lczyGdNC8(Unknown Source:0)
+	at com.handytools.app.ClicksOnDeviceTest$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+	at com.handytools.app.tools.audio.AudioCore.decode(AudioCore.kt:151)
+	at com.handytools.app.tools.audio.AudioCore.decode$default(AudioCore.kt:79)
+	at com.handytools.app.ClicksOnDeviceTest.clicks(ClicksOnDeviceTest.kt:30)
+	at com.handytools.app.ClicksOnDeviceTest.everyClickIsThereAtItsMoment(ClicksOnDeviceTest.kt:40)
 
-OK (1 test)
+FAILURES!!!
+Tests run: 1,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
