@@ -38,7 +38,6 @@ import com.handytools.app.tools.power.MediaEngine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import kotlin.coroutines.resume
 import kotlin.math.abs
@@ -195,21 +194,23 @@ object Reels {
         return bmp
     }
 
-    /** Runs one export to the end, reporting 0…1 as it goes. False if the phone refuses it or it takes over 20 minutes. */
+    /** Runs one export to the end, reporting 0…1 as it goes. False if the phone refuses it or it stands still; a long one takes as long as it needs. */
     suspend fun export(ctx: Context, composition: Composition, out: File, progress: (Double) -> Unit): Boolean =
         com.handytools.app.tools.KeepGoing.during(ctx) {
             // A phone has only a few video decoders. If another app (or the video made a moment ago) still holds one, the first
             // try fails at once: wait a little and make it again, instead of telling the person it couldn't be made.
             var made = exportNow(ctx, composition, out, progress)
+            if (made == MADE) com.handytools.app.tools.Trouble.over()
             if (made == AGAIN) { out.delete(); kotlinx.coroutines.delay(1_500); progress(0.0); made = exportNow(ctx, composition, out, progress) }
             made == MADE
         }
     private const val MADE = 1
     private const val FAILED = 0
     private const val AGAIN = 2
+    private const val STUCK = 3
 
     private suspend fun exportNow(ctx: Context, composition: Composition, out: File, progress: (Double) -> Unit): Int = withContext(Dispatchers.Main) {
-        withTimeoutOrNull(20 * 60_000L) {
+        run {
             suspendCancellableCoroutine<Int> { cont ->
                 val ticker = Handler(Looper.getMainLooper())
                 val listener = object : Transformer.Listener {
@@ -226,15 +227,16 @@ object Reels {
                 } catch (_: Throwable) { cont.resume(FAILED); return@suspendCancellableCoroutine }
                 cont.invokeOnCancellation { ticker.removeCallbacksAndMessages(null); runCatching { t.cancel() } }
                 try { t.start(composition, out.absolutePath) } catch (_: Throwable) { if (cont.isActive) cont.resume(FAILED); return@suspendCancellableCoroutine }
-                val holder = ProgressHolder()
+                val holder = ProgressHolder(); val still = com.handytools.app.tools.StillMoving()
                 ticker.post(object : Runnable {
                     override fun run() {
                         if (!cont.isActive) return
                         if (t.getProgress(holder) == Transformer.PROGRESS_STATE_AVAILABLE) progress(holder.progress / 100.0)
+                        if (still.stuck(holder.progress to out.length())) { ticker.removeCallbacksAndMessages(null); runCatching { t.cancel() }; if (cont.isActive) cont.resume(STUCK); return }
                         ticker.postDelayed(this, 300)
                     }
                 })
             }
-        } ?: FAILED
+        }.let { if (it != STUCK) it else { withContext(Dispatchers.IO) { com.handytools.app.tools.Trouble.stood(ctx, com.handytools.app.tools.power.VideoJob.sources(composition)) }; FAILED } }
     }
 }

@@ -86,7 +86,7 @@ object ShrinkEngine {
         for ((n, bitrate) in tries.withIndex()) {
             val from = if (n == 0) 0f else 0.9f; val span = if (n == 0) 0.9f else 0.09f
             val made = com.handytools.app.tools.autoruns.HeavyVideos.encode(ctx, it.uri, bitrate, if (hevc) MimeTypes.VIDEO_H265 else MimeTypes.VIDEO_H264,
-                { p -> progress(from + span * p.toFloat()) }) ?: continue
+                { p -> progress(from + span * p.toFloat()) }) ?: if (com.handytools.app.tools.Trouble.now) break else continue
             val out = File(outDir(ctx), "tenzy-${System.nanoTime()}.mp4")
             if (!made.renameTo(out)) { made.copyTo(out, overwrite = true); made.delete() }
             // A phone whose encoder stops below this size hands back a smaller picture: that isn't the same video.
