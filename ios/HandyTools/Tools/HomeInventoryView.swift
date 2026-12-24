@@ -83,6 +83,7 @@ struct HomeInventoryView: View {
             HomeInventory.save(items); pdfURL = nil; editing = nil
         } }
         .onReceive(NotificationCenter.default.publisher(for: .appBinRestored)) { n in if n.object as? String == AppBin.Kind.belonging.rawValue { items = HomeInventory.load() } }
+        .handoffPhotos("inventory") { add($0) }
         .onChange(of: picks) { _, sel in
             guard !sel.isEmpty else { return }
             Task {

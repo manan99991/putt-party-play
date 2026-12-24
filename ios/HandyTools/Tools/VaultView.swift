@@ -34,6 +34,7 @@ struct VaultView: View {
     @State private var draftText = ""
     @State private var showDeleted = false
     @State private var shredding: VaultStore.Item?
+    @State private var given: [ChainPayload] = []
 
     var body: some View {
         ToolPage(title: "Vault", subtitle: "Notes, secrets, photos, videos and documents — encrypted, opened only by your face or passcode.") {
@@ -54,6 +55,9 @@ struct VaultView: View {
             if p == .background { viewing = nil; if let u = previewURL { try? FileManager.default.removeItem(at: u); previewURL = nil } }
         }
         .onChange(of: photoItems) { _, items in importMedia(items) }
+        // Something handed over from the file page waits for the face or passcode, then goes in.
+        .handoffAll("vault") { given = $0; putGiven() }
+        .onChange(of: vault.unlocked) { _, open in if open { putGiven() } }
         .fullScreenCover(isPresented: $showCamera) {
             VaultCamera { data, video in
                 showCamera = false
@@ -176,6 +180,28 @@ struct VaultView: View {
         }
     }
 
+    private func putGiven() {
+        guard !given.isEmpty else { return }
+        guard vault.unlocked else { toast = L("Open the Vault and it goes in."); return }
+        let when = Date().formatted(date: .abbreviated, time: .shortened), all = given; given = []; importing = (0, all.count)
+        Task {
+            var kept = 0
+            for (i, p) in all.enumerated() {
+                let item = await Task.detached(priority: .userInitiated) { () -> (Data, VaultStore.Item.Kind, String)? in
+                    switch p {
+                    case .image(let img): return img.jpegData(compressionQuality: 0.95).map { ($0, .photo, "jpg") }
+                    case .file(let d, let ext): return (d, ChainPayload.isPhoto(ext) ? .photo : .document, ext.isEmpty ? "bin" : ext)
+                    case .video(let u): return (try? Data(contentsOf: u, options: .mappedIfSafe)).map { ($0, .video, u.pathExtension) }
+                    case .text(let t): return (Data(t.utf8), .document, "txt")
+                    }
+                }.value
+                if let (d, kind, ext) = item, let id = vault.addBlob(d, kind: kind, title: "\(L(kind == .video ? "Video" : kind == .photo ? "Photo" : "Document")) · \(when)", ext: ext) { kept += 1; if kind == .photo { readExpiry(id, d) } }
+                importing = (i + 1, all.count)
+            }
+            importing = nil
+            if kept > 0 { HandyHaptics.success(); toast = String(format: L("Locked %@."), kept == 1 ? L("1 item") : String(format: L("%d items"), kept)) }
+        }
+    }
     private func addButton(_ k: VaultStore.Item.Kind, _ label: String, _ icon: String) -> some View {
         Button { adding = adding == k ? nil : k; title = ""; body_ = "" } label: { VStack(spacing: 4) { Image(systemName: icon); Text(L(label)).font(HandyFont.micro) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
     }

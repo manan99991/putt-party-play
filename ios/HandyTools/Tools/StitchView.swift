@@ -46,6 +46,7 @@ struct StitchView: View {
             .secondaryButton()
             .onAppear { if Launch.sample, shots.isEmpty { shots = SampleAssets.screenshots() } }
             .onChange(of: items) { _, new in load(new) }
+            .handoffPhotos("stitch") { result = nil; shots = Array($0.prefix(StitchExtras.most)); ordered = false }
             PickUpTo(StitchExtras.most)
 
             if shots.isEmpty && result == nil {

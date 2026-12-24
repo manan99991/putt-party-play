@@ -391,7 +391,7 @@ enum PhotoFinder {
 }
 
 /// Whether the scene classifier works on this phone right now: after two failures in a row it's left alone for ten minutes.
-private final class ClassifierState: @unchecked Sendable {
+final class ClassifierState: @unchecked Sendable {
     static let shared = ClassifierState()
     private let lock = NSLock(); private var fails = 0, until = Date.distantPast
     var usable: Bool { lock.lock(); defer { lock.unlock() }; return Date() >= until }

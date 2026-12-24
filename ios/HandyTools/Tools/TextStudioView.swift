@@ -98,6 +98,10 @@ struct TextStudioView: View {
             else if text.isEmpty, output.isEmpty, let l = Self.last { text = l.text; output = l.output; note = l.note }
             else if text.isEmpty, output.isEmpty { text = ToolDraft.shared.text(for: "textstudio") }   // pick up where you left off
         }
+        .handoff("textstudio") { p in
+            if case .text(let t) = p { text = t; output = ""; note = "" }
+            else if let img = ToolHandoff.image(p) { output = ""; note = ""; Task { text = await AIEngine.recognizeText(img) } }
+        }
         .onDisappear { Self.last = output.isEmpty ? nil : (text, output, note) }
         // Abandoned-tool nudge: a draft while there's text with no result yet; cleared once there's a result or it's emptied.
         .toolDraft(id: "textstudio", active: draftActive, summary: draftSummary, text: text)

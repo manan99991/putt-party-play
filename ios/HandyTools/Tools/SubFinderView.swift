@@ -22,6 +22,7 @@ struct SubFinderView: View {
                 "See every subscription, what it costs a year, and how to cancel.",
             ])
             PictureIn(title: subs == nil ? "Pick statement screenshots" : "Pick other screenshots", id: "subfinder") { read($0) }
+                .handoffPhotos("subfinder") { read($0) }
             if subs == nil && !busy { example }
             if busy { ToolProgressBar(value: progress, label: "Reading your statement…") }
             if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }

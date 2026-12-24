@@ -13,6 +13,8 @@ import UserNotifications
 struct MedRemindersView: View {
     @ObservedObject private var store = MedStore.shared
     @State private var editing: Med?
+    /// A medicine label handed over from the file page: the new medicine opens reading it.
+    @State private var label: UIImage?
     @State private var blocked = false
 
     var body: some View {
@@ -35,13 +37,15 @@ struct MedRemindersView: View {
             .padding(.vertical, HandySpacing.s12)
         }
         .sheet(item: $editing) { m in
-            MedEditor(med: m, isNew: !store.meds.contains { $0.id == m.id }) { saved in
+            MedEditor(med: m, isNew: !store.meds.contains { $0.id == m.id }, label: label) { saved in
                 store.save(saved); editing = nil; askPermission()
             } onDelete: { gone in
                 store.delete(gone); editing = nil
             } onCancel: { editing = nil }
         }
         .onChange(of: blocked) { _, off in resumeIfAllowed(off) }
+        .handoffEach("medreminder") { label = $0; editing = Med() }
+        .onChange(of: editing == nil) { _, closed in if closed { label = nil } }
         .onAppear {
             checkBlocked(); store.addSampleIfEmpty()
             // 29 Nov (reminder test: 0 alerts held): medicines on the list but notifications never asked for — a
@@ -165,9 +169,11 @@ struct MedEditor: View {
     @State private var readingLabel = false
     @State private var labelNote: String?
 
-    init(med: Med, isNew: Bool, onSave: @escaping (Med) -> Void, onDelete: @escaping (Med) -> Void, onCancel: @escaping () -> Void) {
+    /// The label's photo it was opened with, read once.
+    private let label: UIImage?
+    init(med: Med, isNew: Bool, label: UIImage? = nil, onSave: @escaping (Med) -> Void, onDelete: @escaping (Med) -> Void, onCancel: @escaping () -> Void) {
         _med = State(initialValue: med)
-        self.isNew = isNew; self.onSave = onSave; self.onDelete = onDelete; self.onCancel = onCancel
+        self.label = label; self.isNew = isNew; self.onSave = onSave; self.onDelete = onDelete; self.onCancel = onCancel
         _hasEnd = State(initialValue: med.end != nil)
         _hasFollowUp = State(initialValue: med.followUp != nil)
     }
@@ -302,7 +308,7 @@ struct MedEditor: View {
                 }
             }
             .navigationTitle(isNew ? L("Add medicine") : med.name)
-            .onAppear { if asIs == nil { asIs = med } }
+            .onAppear { if asIs == nil { asIs = med; if let label { Task { await readLabel(label) } } } }
             .asksBeforeLeaving(asIs != nil && asIs != med, change: med.name, with: leaving) { onCancel() }
             .navigationBarTitleDisplayMode(.inline)
             .onChange(of: labelPhoto) { _, item in

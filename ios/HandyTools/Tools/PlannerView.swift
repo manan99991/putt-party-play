@@ -42,6 +42,7 @@ struct PlannerView: View {
         .onChange(of: pick) { _, item in
             Task { if let d = await item?.loadData(), let img = BigPhoto.open(d) { reading = PhotoBox(image: img) } ; pick = nil }
         }
+        .handoffEach("planner") { reading = PhotoBox(image: $0) }
         .sheet(item: $reading) { box in
             NavigationStack {
                 ScrollView { BoardReview(photo: box.image).padding(HandySpacing.gutter) }

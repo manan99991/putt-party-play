@@ -122,6 +122,10 @@ struct TranslateView: View {
                 await readPhoto(img, id)
             }
         }
+        .handoff("translate") { p in
+            if case .text(let t) = p { input = t; translate(t, from: fromCode, to: toCode, speak: false) }
+            else if let img = ToolHandoff.image(p) { let id = beginJob("Reading the photo…"); Task { await readPhoto(img, id) } }
+        }
         .onAppear { if Launch.sample, input.isEmpty { input = "Where is the nearest pharmacy? My son has a fever." } }
         .onDisappear { speech.stop(); speaker.stop() }
         .sheet(item: $showPicker) { which in

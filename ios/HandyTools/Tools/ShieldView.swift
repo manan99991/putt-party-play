@@ -62,7 +62,9 @@ struct ShieldView: View {
             }
         }
         // A screenshot handed over from Home ("Check it before you reply") is read and checked straight away.
-        .handoffEach("shield") { img in busy = true; Task { await read(img) } }
+        .handoff("shield") { p in
+            if case .text(let t) = p { text = t; analyze() } else if let img = ToolHandoff.image(p) { busy = true; Task { await read(img) } }
+        }
     }
 
     /// The newest screenshot in Photos, read and checked.

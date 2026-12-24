@@ -114,6 +114,7 @@ private struct ComparePanel: View {
                 await scan(img)
             }
         }
+        .handoffEach("pricecheck") { img in busy = true; scanNote = nil; Task { await scan(img) } }
     }
 
     /// A shelf tag or screenshot, taken or picked: read the prices and sizes into the rows.
