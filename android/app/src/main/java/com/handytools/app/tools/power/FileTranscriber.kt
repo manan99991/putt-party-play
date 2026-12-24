@@ -110,10 +110,13 @@ object FileTranscriber {
         var sawInputEnd = false
         var sawOutputEnd = false
         try {
+            val still = com.handytools.app.tools.StillMoving(); var steps = 0L
             while (!sawOutputEnd) {
+                if (still.stuck(steps)) throw java.io.IOException("the recording stands still")
                 if (!sawInputEnd) {
                     val inIx = codec.dequeueInputBuffer(10_000)
                     if (inIx >= 0) {
+                        steps++
                         val buf = codec.getInputBuffer(inIx)!!
                         val size = extractor.readSampleData(buf, 0)
                         if (size < 0) {
@@ -127,6 +130,7 @@ object FileTranscriber {
                 }
                 var outIx = codec.dequeueOutputBuffer(info, 10_000)
                 while (outIx >= 0) {
+                    steps++
                     if (info.size > 0) {
                         val buf = codec.getOutputBuffer(outIx)!!
                         buf.position(info.offset); buf.limit(info.offset + info.size)

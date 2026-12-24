@@ -77,12 +77,12 @@ fun GifMakerScreen() {
     fun build(uri: Uri) {
         last = uri; busy = true; status = null; gif = null; preview = null
         page.long {
-            val out = withContext(Dispatchers.IO) {
+            val out = com.handytools.app.tools.Trouble.watch(ctx, listOf(uri)) { step ->
                 val mmr = MediaMetadataRetriever()
                 try {
                     mmr.setDataSource(ctx, uri)
                     val durMs = mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
-                    if (durMs <= 0L) return@withContext null
+                    if (durMs <= 0L) return@watch null
                     val spanMs = minOf(durMs, lenSel.ms)
                     val startMs = when (fromSel.where) { 1 -> ((durMs - spanMs) / 2).coerceAtLeast(0L); 2 -> (durMs - spanMs).coerceAtLeast(0L); else -> 0L }
                     val targetW = sizeSel.width
@@ -105,9 +105,9 @@ fun GifMakerScreen() {
                             if (scaled != raw) raw.recycle()
                             frames.add(scaled)
                         }
-                        t += stepMs
+                        t += stepMs; step()
                     }
-                    if (frames.isEmpty()) return@withContext null
+                    if (frames.isEmpty()) return@watch null
                     val delayCs = (stepMs / 10).toInt().coerceIn(4, 25)
                     // If memory capped the frame count, stretch the delay so the GIF still covers the chosen length.
                     val realDelay = if (frames.size > 1 && frames.size * stepMs < spanMs) ((spanMs / frames.size) / 10).toInt().coerceIn(4, 50) else delayCs
