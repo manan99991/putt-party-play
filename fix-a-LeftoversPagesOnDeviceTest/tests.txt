@@ -1,0 +1,237 @@
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.LeftoversPagesOnDeviceTest:
+INSTRUMENTATION_STATUS: test=backFromAReceiptStaysInTheTool
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: an unsaved receipt is gone without a word
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.handytools.app.LeftoversPagesOnDeviceTest.backFromAReceiptStaysInTheTool(LeftoversPagesOnDeviceTest.kt:76)
+
+INSTRUMENTATION_STATUS: stream=
+Error in backFromAReceiptStaysInTheTool(com.handytools.app.LeftoversPagesOnDeviceTest):
+java.lang.AssertionError: an unsaved receipt is gone without a word
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.handytools.app.LeftoversPagesOnDeviceTest.backFromAReceiptStaysInTheTool(LeftoversPagesOnDeviceTest.kt:76)
+
+INSTRUMENTATION_STATUS: test=backFromAReceiptStaysInTheTool
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTableIsShownBeforeItIsSaved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTableIsShownBeforeItIsSaved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=leavingARedactionAsksFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=leavingARedactionAsksFirst
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=todaysPlanIsThereAfterTenzyWasClosed
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=todaysPlanIsThereAfterTenzyWasClosed
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theKeyboardsTickSearches
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the tick searched
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPagesOnDeviceTest.theKeyboardsTickSearches(LeftoversPagesOnDeviceTest.kt:82)
+
+INSTRUMENTATION_STATUS: stream=
+Error in theKeyboardsTickSearches(com.handytools.app.LeftoversPagesOnDeviceTest):
+java.lang.AssertionError: the tick searched
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPagesOnDeviceTest.theKeyboardsTickSearches(LeftoversPagesOnDeviceTest.kt:82)
+
+INSTRUMENTATION_STATUS: test=theKeyboardsTickSearches
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aZipSaysItIsSaved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aZipSaysItIsSaved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=leavingANewPageOrderAsksFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=leavingANewPageOrderAsksFirst
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aFinishedPdfSaysSavedAndStartAgainStartsAgain
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Organize too
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPagesOnDeviceTest.aFinishedPdfSaysSavedAndStartAgainStartsAgain(LeftoversPagesOnDeviceTest.kt:59)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aFinishedPdfSaysSavedAndStartAgainStartsAgain(com.handytools.app.LeftoversPagesOnDeviceTest):
+java.lang.AssertionError: Organize too
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPagesOnDeviceTest.aFinishedPdfSaysSavedAndStartAgainStartsAgain(LeftoversPagesOnDeviceTest.kt:59)
+
+INSTRUMENTATION_STATUS: test=aFinishedPdfSaysSavedAndStartAgainStartsAgain
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=seeThemAllIsSolid
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.LeftoversPagesOnDeviceTest.seeThemAllIsSolid(LeftoversPagesOnDeviceTest.kt:66)
+
+INSTRUMENTATION_STATUS: stream=
+Error in seeThemAllIsSolid(com.handytools.app.LeftoversPagesOnDeviceTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.LeftoversPagesOnDeviceTest.seeThemAllIsSolid(LeftoversPagesOnDeviceTest.kt:66)
+
+INSTRUMENTATION_STATUS: test=seeThemAllIsSolid
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=protectStartsWithNothingOnAndSaysWhatIsMissing
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPagesOnDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: switched on: [Password to open]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPagesOnDeviceTest.protectStartsWithNothingOnAndSaysWhatIsMissing(LeftoversPagesOnDeviceTest.kt:62)
+
+INSTRUMENTATION_STATUS: stream=
+Error in protectStartsWithNothingOnAndSaysWhatIsMissing(com.handytools.app.LeftoversPagesOnDeviceTest):
+java.lang.AssertionError: switched on: [Password to open]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPagesOnDeviceTest.protectStartsWithNothingOnAndSaysWhatIsMissing(LeftoversPagesOnDeviceTest.kt:62)
+
+INSTRUMENTATION_STATUS: test=protectStartsWithNothingOnAndSaysWhatIsMissing
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 264.325
+There were 5 failures:
+1) backFromAReceiptStaysInTheTool(com.handytools.app.LeftoversPagesOnDeviceTest)
+java.lang.AssertionError: an unsaved receipt is gone without a word
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.handytools.app.LeftoversPagesOnDeviceTest.backFromAReceiptStaysInTheTool(LeftoversPagesOnDeviceTest.kt:76)
+2) theKeyboardsTickSearches(com.handytools.app.LeftoversPagesOnDeviceTest)
+java.lang.AssertionError: the tick searched
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPagesOnDeviceTest.theKeyboardsTickSearches(LeftoversPagesOnDeviceTest.kt:82)
+3) aFinishedPdfSaysSavedAndStartAgainStartsAgain(com.handytools.app.LeftoversPagesOnDeviceTest)
+java.lang.AssertionError: Organize too
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPagesOnDeviceTest.aFinishedPdfSaysSavedAndStartAgainStartsAgain(LeftoversPagesOnDeviceTest.kt:59)
+4) seeThemAllIsSolid(com.handytools.app.LeftoversPagesOnDeviceTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.LeftoversPagesOnDeviceTest.seeThemAllIsSolid(LeftoversPagesOnDeviceTest.kt:66)
+5) protectStartsWithNothingOnAndSaysWhatIsMissing(com.handytools.app.LeftoversPagesOnDeviceTest)
+java.lang.AssertionError: switched on: [Password to open]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversPagesOnDeviceTest.protectStartsWithNothingOnAndSaysWhatIsMissing(LeftoversPagesOnDeviceTest.kt:62)
+
+FAILURES!!!
+Tests run: 10,  Failures: 5
+
+
+INSTRUMENTATION_CODE: -1
