@@ -27,7 +27,7 @@ m = m.replace('enum ChainText {\n', 'enum ChainText {\n' + more, 1).replace('enu
 open(src + '/Model.swift', 'w').write(m)
 ms = read(E + 'MeaningSearch.swift'); app = read('ios/HandyTools/App.swift'); tools = re.findall(r'^\s+Tool\(id: "(\w+)",\s*name: "([^"]*)",\s*blurb: "([^"]*)"', app, re.M)
 open(src + '/Stubs.swift', 'w').write('import Foundation\nenum MeaningSearch { ' + block(ms, 'static func stem(') + ' }\nstruct Tool { let id, name, blurb: String }\nlet TOOLS: [Tool] = [' + ', '.join('Tool(id: "%s", name: "%s", blurb: "%s")' % t for t in tools) + ']\n'
-    'enum ToolHandoff { ' + block(read(E + 'ToolHandoff.swift'), 'static func tools(for kind') + ' }\nextension Chain { var unavailable: String? { nil } }\n'
+    'enum ToolHandoff { ' + block(read(E + 'ToolHandoff.swift'), 'static func tools(for kind') + ' }\nextension Chain { var unavailable: String? { nil }\n    var ends: ChainKind? { steps.isEmpty ? nil : steps.reduce(startsWith ?? .image) { k, s in s.gives(from: k) ?? s.block.gives } } }\n'
     'enum ReminderWords { ' + block(read(E + 'ReminderWords.swift'), 'static func isReminder(') + ' }\nenum Respeed { static func limited(_ r: Double) -> Double { r } }\nenum SpeedRows { static func words(_ r: Double) -> String { "\\(r)" } }\n' + '''
 enum Describe {
     struct Ask { let question: String; let first: (String, String); let second: (String, String) }
