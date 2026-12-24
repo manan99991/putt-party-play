@@ -390,3 +390,6 @@ Tenzy %@\n%@ %@ · Android %@
 %@ pictures of %@
 %@ ms of %@
 %@ ms of sound, not %@
+
+# tools/builder/PlanNumbers.kt, a request Tenzy reads itself
+%@, keep only the %@ %@ seconds of the video

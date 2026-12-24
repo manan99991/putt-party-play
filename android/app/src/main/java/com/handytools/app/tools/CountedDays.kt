@@ -81,7 +81,7 @@ object CountedDays {
 
     // The other eight languages: a count beside a date isn't worked out there, so it's asked about, and the date it counts from is never taken for the day.
     private val month by lazy { ("enero febrero marzo abril mayo junio julio agosto septiembre setiembre octubre noviembre diciembre janvier février fevrier mars avril mai juin juillet août aout septembre octobre novembre décembre decembre " +
-        "januar jänner februar märz april juni juli august september oktober november dezember gennaio febbraio aprile maggio giugno luglio settembre ottobre dicembre janeiro fevereiro março maio junho julho setembro outubro dezembro " +
+        "januar jänner februar märz april juni juli august september oktober november dezember gennaio febbraio aprile maggio giugno luglio settembre ottobre dicembre janeiro fevereiro março maio junho julho setembro outubro novembro dezembro " +
         "जनवरी फ़रवरी फरवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर सितम्बर अक्टूबर अक्तूबर नवंबर नवम्बर दिसंबर दिसम्बर").split(" ").joinToString("|") }
     private val dated by lazy { Regex("(?iu)(?<!\\d)\\d{1,2}(?:\\.|er|º|°)? ?(?:de |di |d')?(?:$month)(?![\\p{L}\\p{M}])|\\d{1,2} ?月 ?\\d{1,2} ?[日号號]|(?<![\\d.,/])\\d{1,2}[./]\\d{1,2}[./](?:\\d{2,4})?(?!\\d)") }
     private val amount by lazy { Regex("(?iu)(?<![\\p{L}\\d.,/])(?:\\d{1,3}|una?|une|einen?|eine[rm]?|um|uma|dos|tres|deux|trois|zwei|drei|due|tre|dois|duas|três|एक|दो|तीन) ?(?:d[ií]as?|jours?|tage?n?|giorn[oi]|semanas?|semaines?|wochen?|settiman[ae]|mes(?:es)?|mois|monate?n?|mes[ei]|m[eê]s|दिनों|दिन|हफ़्तों|हफ़्ते|हफ्ते|सप्ताह|महीनों|महीने|महीना)(?![\\p{L}\\p{M}])|(?:\\d{1,3}|[一二两兩三四五六七八九十]{1,3}) ?(?:日間|日(?=前|後|后|以内|以內|内|內|目)|天|個月|个月|か月|ヶ月|カ月|週間|周|星期)") }

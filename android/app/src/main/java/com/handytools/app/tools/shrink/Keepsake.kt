@@ -155,7 +155,9 @@ object Keepsake {
     }
     /** How long the sound goes on, from its first piece to its last; null without any. */
     private fun heard(ctx: Context, u: Uri): Long? { val x = MediaExtractor(); try { x.setDataSource(ctx, u, null); val t = (0 until x.trackCount).firstOrNull { x.getTrackFormat(it).getString(MediaFormat.KEY_MIME).orEmpty().startsWith("audio/") } ?: return null
-        x.selectTrack(t); val from = x.sampleTime; if (from < 0) return null; var to = from; while (x.sampleTrackIndex >= 0) { to = maxOf(to, x.sampleTime); if (!x.advance()) break }; return to - from } catch (_: Exception) { return null } finally { x.release() } }
+        x.selectTrack(t); if (x.sampleTrackIndex < 0) return null
+        // Most films start their sound a few hundredths before zero (what the encoder needs to get going): that's sound too.
+        val from = x.sampleTime.coerceAtLeast(0); var to = from; while (x.sampleTrackIndex >= 0) { to = maxOf(to, x.sampleTime); if (!x.advance()) break }; return to - from } catch (_: Exception) { return null } finally { x.release() } }
     /** Whether what the phone's gallery now holds is [f], byte for byte. When it isn't, it's taken away again. */
     fun arrived(ctx: Context, f: File, u: Uri): Boolean { val ok = runCatching { ctx.contentResolver.openInputStream(whole(ctx, u))!!.buffered(1 shl 16).use { a -> f.inputStream().buffered(1 shl 16).use { b -> val p = ByteArray(1 shl 16); val q = ByteArray(1 shl 16)
             fun fill(s: java.io.InputStream, z: ByteArray): Int { var n = 0; while (n < z.size) { val k = s.read(z, n, z.size - n); if (k < 0) break; n += k }; return n }
