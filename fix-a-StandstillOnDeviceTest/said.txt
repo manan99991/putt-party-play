@@ -1,23 +1,23 @@
-NEWWORK| ENDING long.mp4 x0.5: whole 117s, at 99 for 21s; longest standstill: number 21s, size 19s, pictures 19s; after the last picture 19s; 2156 written, 22755161 bytes ok
-NEWWORK| ENDING film30.mp4 x1.0: whole 295s, at 99 for 22s; longest standstill: number 22s, size 20s, pictures 20s; after the last picture 20s; 104517 written, 32797211 bytes ok
+NEWWORK| ENDING long.mp4 x0.5: whole 118s, at 99 for 21s; longest standstill: number 20s, size 19s, pictures 19s; after the last picture 19s; 2156 written, 22755161 bytes ok
+NEWWORK| ENDING film30.mp4 x1.0: whole 294s, at 99 for 22s; longest standstill: number 22s, size 20s, pictures 20s; after the last picture 20s; 104517 written, 32797211 bytes ok
 NEWWORK| post: 32s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
-NEWWORK| video: 32s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
-NEWWORK| scrubber: 153s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
-NEWWORK| fitit: 32s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
+NEWWORK| video: 31s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
+NEWWORK| scrubber: 149s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
+NEWWORK| fitit: 31s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
 NEWWORK| converter: 32s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
 NEWWORK| videofx: 33s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
-NEWWORK| funny: 36s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
+NEWWORK| funny: 38s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
 NEWWORK| beatreel: 32s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
-NEWWORK| a long job took 113 s with a limit of 30 s
+NEWWORK| a long job took 112 s with a limit of 30 s
 NEWWORK| mp4: 20s nothing “holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.
 NEWWORK| mute: 20s nothing “holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.
 NEWWORK| shrink: 20s nothing “holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.
 NEWWORK| join: 22s nothing “holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.
 NEWWORK| heavy: 20s nothing “holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.
 NEWWORK| tall: 20s nothing “holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.
-NEWWORK| gif: 2s (/data/user/0/com.tenzy.toolkit/cache/Tenzy-1798094049900.gif, android.graphics.Bitmap@bf3c3bc) null
-NEWWORK| sound: 0s 95852 null
-NEWWORK| beat: 0s 132096 null
+NEWWORK| gif: 1s (/data/user/0/com.tenzy.toolkit/cache/Tenzy-1798096275593.gif, android.graphics.Bitmap@db1dac) null
+NEWWORK| sound: 2s 95852 null
+NEWWORK| beat: 2s 132096 null
 NEWWORK| damaged at start: 40s, got to 0%, given up: “film-start.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.
 NEWWORK| damaged at middle: 40s, got to 42%, given up: “film-middle.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.
 NEWWORK| damaged at end: 40s, got to 81%, given up: “film-end.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.
