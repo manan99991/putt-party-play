@@ -1,125 +1,89 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SpeedDamageOnDeviceTest:
-INSTRUMENTATION_STATUS: test=damagedNeverComesOutFinished
+com.handytools.app.HiddenPartOnDeviceTest:
+INSTRUMENTATION_STATUS: test=asItWasUntilNow
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[hole-start.mp4 10x faster: took 604436 ms, hole-start.mp4 10x faster in a plan: took 604039 ms, hole-start.mp4 2x faster: took 606805 ms, hole-start.mp4 2x faster in a plan: took 606561 ms, hole-start.mp4 2x slower: took 607947 ms, hole-start.mp4 2x slower in a plan: took 608113 ms, hole-start.mp4 10x slower: took 616171 ms, hole-start.mp4 10x slower in a plan: took 616075 ms]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SpeedDamageOnDeviceTest.damagedNeverComesOutFinished(SpeedDamageOnDeviceTest.kt:63)
-
-INSTRUMENTATION_STATUS: stream=
-Error in damagedNeverComesOutFinished(com.handytools.app.SpeedDamageOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[hole-start.mp4 10x faster: took 604436 ms, hole-start.mp4 10x faster in a plan: took 604039 ms, hole-start.mp4 2x faster: took 606805 ms, hole-start.mp4 2x faster in a plan: took 606561 ms, hole-start.mp4 2x slower: took 607947 ms, hole-start.mp4 2x slower in a plan: took 608113 ms, hole-start.mp4 10x slower: took 616171 ms, hole-start.mp4 10x slower in a plan: took 616075 ms]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SpeedDamageOnDeviceTest.damagedNeverComesOutFinished(SpeedDamageOnDeviceTest.kt:63)
-
-INSTRUMENTATION_STATUS: test=damagedNeverComesOutFinished
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=asItWasUntilNow
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=damagedIsNotCopiedInstead
+INSTRUMENTATION_STATUS: test=whatOurTrimCutsIsGone
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=damagedIsNotCopiedInstead
+INSTRUMENTATION_STATUS: test=whatOurTrimCutsIsGone
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aGapInTheSoundStaysInItsPlace
+INSTRUMENTATION_STATUS: test=whatAnotherAppHidIsGone
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[empty-stretch.mp4 10x faster: not silent in the gap: 0.12261963, missing-stretch.mp4 10x faster: not silent in the gap: 0.12210083]>
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=whatAnotherAppHidIsGone
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theCheckItselfSeesTheHiddenPart
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<60> but was:<61>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
 	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SpeedDamageOnDeviceTest.aGapInTheSoundStaysInItsPlace(SpeedDamageOnDeviceTest.kt:95)
+	at com.handytools.app.HiddenPartOnDeviceTest.theCheckItselfSeesTheHiddenPart(HiddenPartOnDeviceTest.kt:66)
 
 INSTRUMENTATION_STATUS: stream=
-Error in aGapInTheSoundStaysInItsPlace(com.handytools.app.SpeedDamageOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[empty-stretch.mp4 10x faster: not silent in the gap: 0.12261963, missing-stretch.mp4 10x faster: not silent in the gap: 0.12210083]>
+Error in theCheckItselfSeesTheHiddenPart(com.handytools.app.HiddenPartOnDeviceTest):
+java.lang.AssertionError: expected:<60> but was:<61>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
 	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SpeedDamageOnDeviceTest.aGapInTheSoundStaysInItsPlace(SpeedDamageOnDeviceTest.kt:95)
+	at com.handytools.app.HiddenPartOnDeviceTest.theCheckItselfSeesTheHiddenPart(HiddenPartOnDeviceTest.kt:66)
 
-INSTRUMENTATION_STATUS: test=aGapInTheSoundStaysInItsPlace
+INSTRUMENTATION_STATUS: test=theCheckItselfSeesTheHiddenPart
 INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aGoodOneStillComesOutWhole
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aGoodOneStillComesOutWhole
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=nonsenseInsidePieces
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=nonsenseInsidePieces
-INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 5,149.867
-There were 2 failures:
-1) damagedNeverComesOutFinished(com.handytools.app.SpeedDamageOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[hole-start.mp4 10x faster: took 604436 ms, hole-start.mp4 10x faster in a plan: took 604039 ms, hole-start.mp4 2x faster: took 606805 ms, hole-start.mp4 2x faster in a plan: took 606561 ms, hole-start.mp4 2x slower: took 607947 ms, hole-start.mp4 2x slower in a plan: took 608113 ms, hole-start.mp4 10x slower: took 616171 ms, hole-start.mp4 10x slower in a plan: took 616075 ms]>
+Time: 233.74
+There was 1 failure:
+1) theCheckItselfSeesTheHiddenPart(com.handytools.app.HiddenPartOnDeviceTest)
+java.lang.AssertionError: expected:<60> but was:<61>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
 	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SpeedDamageOnDeviceTest.damagedNeverComesOutFinished(SpeedDamageOnDeviceTest.kt:63)
-2) aGapInTheSoundStaysInItsPlace(com.handytools.app.SpeedDamageOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[empty-stretch.mp4 10x faster: not silent in the gap: 0.12261963, missing-stretch.mp4 10x faster: not silent in the gap: 0.12210083]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SpeedDamageOnDeviceTest.aGapInTheSoundStaysInItsPlace(SpeedDamageOnDeviceTest.kt:95)
+	at com.handytools.app.HiddenPartOnDeviceTest.theCheckItselfSeesTheHiddenPart(HiddenPartOnDeviceTest.kt:66)
 
 FAILURES!!!
-Tests run: 5,  Failures: 2
+Tests run: 4,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
