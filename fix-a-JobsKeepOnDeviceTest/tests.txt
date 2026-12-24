@@ -43,7 +43,7 @@ INSTRUMENTATION_STATUS: test=aFinishedPhotoWaitsUntilItIsSaved
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 88.783
+Time: 80.773
 
 OK (3 tests)
 
