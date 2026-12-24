@@ -1,23 +1,710 @@
-Model name:                              Intel(R) Xeon(R) 6975P-C
-4
-pieces kept 55575 of 250001
-zero 17.761183 M numbers 55575 pieces
-WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+pieces kept 55518 of 250001
+zero 17.747618 M numbers 55518 pieces
 it can be written out
-half numbers True
-2 min, step 500, sentences 31904, loss 9.082
-3 min, step 1000, sentences 63824, loss 3.357
-5 min, step 1500, sentences 95760, loss 2.353
-6 min, step 2000, sentences 127664, loss 1.932
-8 min, step 2500, sentences 159568, loss nan
-9 min, step 3000, sentences 191488, loss nan
-11 min, step 3500, sentences 223392, loss nan
-12 min, step 4000, sentences 255328, loss nan
-14 min, step 4500, sentences 287232, loss nan
-16 min, step 5000, sentences 319152, loss nan
-17 min, step 5500, sentences 351072, loss nan
-19 min, step 6000, sentences 382976, loss nan
-20 min, step 6500, sentences 414896, loss nan
-22 min, step 7000, sentences 446800, loss nan
-23 min, step 7500, sentences 478720, loss nan
-25 min, step 8000, sentences 510624, loss nan
+half numbers False
+stops at 1 min, step 194, sentences 12384, loss 17.034
+reader.onnx 71.1 MB
+reader-int8.onnx 18.3 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360     34    28    298         0          34   9%
+en      282     34    22    226         0          34   12%
+es       20      0     0     20         0           0   0%
+de       19      0     2     17         0           0   0%
+fr       14      0     1     13         0           0   0%
+it        7      0     1      6         0           0   0%
+pt        6      0     0      6         0           0   0%
+ja        6      0     2      4         0           0   0%
+hi        3      0     0      3         0           0   0%
+zh        3      0     0      3         0           0   0%
+
+search words: first 6, in the first three 12, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64      1    11     52         0           1   2%
+en       59      1    11     47         0           1   2%
+ja        2      0     0      2         0           0   0%
+zh        2      0     0      2         0           0   0%
+hi        1      0     0      1         0           0   0%
+zero 17.747618 M numbers 55518 pieces
+goes on after 1.0 minutes
+half numbers False
+stops at 2 min, step 375, sentences 23936, loss 13.431
+reader.onnx 71.1 MB
+reader-int8.onnx 18.3 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360     50    48    262         1          50   14%
+en      282     48    37    197         1          48   17%
+es       20      0     1     19         0           0   0%
+de       19      1     3     15         0           1   5%
+fr       14      0     2     12         0           0   0%
+it        7      0     2      5         0           0   0%
+pt        6      1     0      5         0           1   17%
+ja        6      0     3      3         0           0   0%
+hi        3      0     0      3         0           0   0%
+zh        3      0     0      3         0           0   0%
+
+search words: first 11, in the first three 15, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     12    15     37         0          12   19%
+en       59     12    15     32         0          12   20%
+ja        2      0     0      2         0           0   0%
+zh        2      0     0      2         0           0   0%
+hi        1      0     0      1         0           0   0%
+zero 17.747618 M numbers 55518 pieces
+goes on after 2.0 minutes
+half numbers False
+nothing left to train
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360     50    48    262         1          50   14%
+en      282     48    37    197         1          48   17%
+es       20      0     1     19         0           0   0%
+de       19      1     3     15         0           1   5%
+fr       14      0     2     12         0           0   0%
+it        7      0     2      5         0           0   0%
+pt        6      1     0      5         0           1   17%
+ja        6      0     3      3         0           0   0%
+hi        3      0     0      3         0           0   0%
+zh        3      0     0      3         0           0   0%
+
+search words: first 11, in the first three 15, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     12    15     37         0          12   19%
+en       59     12    15     32         0          12   20%
+ja        2      0     0      2         0           0   0%
+zh        2      0     0      2         0           0   0%
+hi        1      0     0      1         0           0   0%
+zero 17.747618 M numbers 55518 pieces
+goes on after 2.0 minutes
+half numbers False
+nothing left to train
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360     50    48    262         1          50   14%
+en      282     48    37    197         1          48   17%
+es       20      0     1     19         0           0   0%
+de       19      1     3     15         0           1   5%
+fr       14      0     2     12         0           0   0%
+it        7      0     2      5         0           0   0%
+pt        6      1     0      5         0           1   17%
+ja        6      0     3      3         0           0   0%
+hi        3      0     0      3         0           0   0%
+zh        3      0     0      3         0           0   0%
+
+search words: first 11, in the first three 15, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     12    15     37         0          12   19%
+en       59     12    15     32         0          12   20%
+ja        2      0     0      2         0           0   0%
+zh        2      0     0      2         0           0   0%
+hi        1      0     0      1         0           0   0%
+zero 17.747618 M numbers 55518 pieces
+goes on after 2.0 minutes
+half numbers False
+nothing left to train
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360     50    48    262         1          50   14%
+en      282     48    37    197         1          48   17%
+es       20      0     1     19         0           0   0%
+de       19      1     3     15         0           1   5%
+fr       14      0     2     12         0           0   0%
+it        7      0     2      5         0           0   0%
+pt        6      1     0      5         0           1   17%
+ja        6      0     3      3         0           0   0%
+hi        3      0     0      3         0           0   0%
+zh        3      0     0      3         0           0   0%
+
+search words: first 11, in the first three 15, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     12    15     37         0          12   19%
+en       59     12    15     32         0          12   20%
+ja        2      0     0      2         0           0   0%
+zh        2      0     0      2         0           0   0%
+hi        1      0     0      1         0           0   0%
+zero 17.747618 M numbers 55518 pieces
+goes on after 2.0 minutes
+half numbers False
+nothing left to train
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360     50    48    262         1          50   14%
+en      282     48    37    197         1          48   17%
+es       20      0     1     19         0           0   0%
+de       19      1     3     15         0           1   5%
+fr       14      0     2     12         0           0   0%
+it        7      0     2      5         0           0   0%
+pt        6      1     0      5         0           1   17%
+ja        6      0     3      3         0           0   0%
+hi        3      0     0      3         0           0   0%
+zh        3      0     0      3         0           0   0%
+
+search words: first 11, in the first three 15, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     12    15     37         0          12   19%
+en       59     12    15     32         0          12   20%
+ja        2      0     0      2         0           0   0%
+zh        2      0     0      2         0           0   0%
+hi        1      0     0      1         0           0   0%
+zero 17.747618 M numbers 55518 pieces
+goes on after 2.0 minutes
+half numbers False
+nothing left to train
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360     50    48    262         1          50   14%
+en      282     48    37    197         1          48   17%
+es       20      0     1     19         0           0   0%
+de       19      1     3     15         0           1   5%
+fr       14      0     2     12         0           0   0%
+it        7      0     2      5         0           0   0%
+pt        6      1     0      5         0           1   17%
+ja        6      0     3      3         0           0   0%
+hi        3      0     0      3         0           0   0%
+zh        3      0     0      3         0           0   0%
+
+search words: first 11, in the first three 15, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     12    15     37         0          12   19%
+en       59     12    15     32         0          12   20%
+ja        2      0     0      2         0           0   0%
+zh        2      0     0      2         0           0   0%
+hi        1      0     0      1         0           0   0%
+zero 17.747618 M numbers 55518 pieces
+goes on after 2.0 minutes
+half numbers False
+nothing left to train
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360     50    48    262         1          50   14%
+en      282     48    37    197         1          48   17%
+es       20      0     1     19         0           0   0%
+de       19      1     3     15         0           1   5%
+fr       14      0     2     12         0           0   0%
+it        7      0     2      5         0           0   0%
+pt        6      1     0      5         0           1   17%
+ja        6      0     3      3         0           0   0%
+hi        3      0     0      3         0           0   0%
+zh        3      0     0      3         0           0   0%
+
+search words: first 11, in the first three 15, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     12    15     37         0          12   19%
+en       59     12    15     32         0          12   20%
+ja        2      0     0      2         0           0   0%
+zh        2      0     0      2         0           0   0%
+hi        1      0     0      1         0           0   0%
+
+== sets 1 to 9, reader.onnx
+         of  right   tap  wrong  opposite right+order
+all     360     50    48    262         1          50   14%
+en      282     48    37    197         1          48   17%
+es       20      0     1     19         0           0   0%
+de       19      1     3     15         0           1   5%
+fr       14      0     2     12         0           0   0%
+it        7      0     2      5         0           0   0%
+pt        6      1     0      5         0           1   17%
+ja        6      0     3      3         0           0   0%
+hi        3      0     0      3         0           0   0%
+zh        3      0     0      3         0           0   0%
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360     50    48    262         1          50   14%
+en      282     48    37    197         1          48   17%
+es       20      0     1     19         0           0   0%
+de       19      1     3     15         0           1   5%
+fr       14      0     2     12         0           0   0%
+it        7      0     2      5         0           0   0%
+pt        6      1     0      5         0           1   17%
+ja        6      0     3      3         0           0   0%
+hi        3      0     0      3         0           0   0%
+zh        3      0     0      3         0           0   0%
+
+search words: first 11, in the first three 15, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     12    15     37         0          12   19%
+en       59     12    15     32         0          12   20%
+ja        2      0     0      2         0           0   0%
+zh        2      0     0      2         0           0   0%
+hi        1      0     0      1         0           0   0%
+pasword on pdf: ['docs', 'pdfpages', 'pdfprotect']
+split bill: ['memory', 'thinking', 'fileviewer']
+wifi speed: ['memory', 'thinking', 'fileviewer']
+background eraser: ['memory', 'ask', 'thinking']
+voice to text: ['textstudio', 'safety', 'lens']
+duplicate pics: ['memory', 'ask', 'thinking']
+mp3 cutter: ['memory', 'video', 'thinking']
+karaoke: ['memory', 'thinking', 'fileviewer']
+loyalty cards: ['memory', 'thinking', 'network']
+how loud is it: ['memory', 'thinking', 'ask']
+magnifying glass: ['memory', 'thinking', 'ask']
+unzip: ['memory', 'thinking', 'fileviewer']
+docx: ['memory', 'thinking', 'ask']
+blur face: ['media', 'receipts', 'memory']
+resume to one file: ['memory', 'receipts', 'media']
+guitar tuner: ['memory', 'thinking', 'ask']
+plant: ['memory', 'thinking', 'fileviewer']
+allergy menu: ['memory', 'thinking', 'ask']
+tax receipts: ['memory', 'receipts', 'ask']
+car broken: ['memory', 'thinking', 'fileviewer']
+speedo: ['memory', 'thinking', 'fileviewer']
+morse: ['memory', 'thinking', 'fileviewer']
+hide pics: ['memory', 'thinking', 'ask']
+instagram size: ['memory', 'thinking', 'ask']
+remind me to pay: ['memory', 'thinking', 'ask']
+fake sms: ['memory', 'thinking', 'fileviewer']
+secret folder: ['memory', 'thinking', 'ask']
+collge: ['memory', 'thinking', 'fileviewer']
+stiker: ['memory', 'thinking', 'ask']
+slo mo: ['memory', 'thinking', 'fileviewer']
+heic: ['memory', 'thinking', 'fileviewer']
+handwriting: ['memory', 'thinking', 'fileviewer']
+netflix cancel: ['memory', 'thinking', 'ask']
+quote for customer: ['memory', 'thinking', 'ask']
+taschenlampe: ['memory', 'thinking', 'ask']
+rechnung teilen: ['memory', 'thinking', 'ask']
+hintergrund entfernen: ['memory', 'thinking', 'ask']
+klingelton: ['memory', 'thinking', 'network']
+parkschild: ['memory', 'thinking', 'ask']
+speicher voll: ['memory', 'thinking', 'ask']
+untertitel: ['memory', 'thinking', 'ask']
+dividir cuenta: ['memory', 'thinking', 'ask']
+traductor: ['memory', 'thinking', 'ask']
+quitar fondo: ['memory', 'thinking', 'ask']
+linterna: ['memory', 'thinking', 'ask']
+recibos: ['memory', 'thinking', 'fileviewer']
+enlever fond: ['memory', 'thinking', 'ask']
+lampe torche: ['memory', 'thinking', 'ask']
+carte de visite: ['memory', 'thinking', 'ask']
+scanner: ['memory', 'thinking', 'fileviewer']
+sonnerie: ['memory', 'thinking', 'ask']
+scontrini: ['memory', 'thinking', 'ask']
+bussola: ['memory', 'thinking', 'fileviewer']
+figurinha: ['memory', 'thinking', 'fileviewer']
+dividir conta: ['memory', 'thinking', 'ask']
+senha pdf: ['docs', 'pdfpages', 'pdfprotect']
+टॉर्च: ['memory', 'thinking', 'fileviewer']
+bill split: ['memory', 'thinking', 'fileviewer']
+फोटो छोटी: ['memory', 'thinking', 'ask']
+懐中電灯: ['memory', 'thinking', 'ask']
+割り勘: ['memory', 'thinking', 'ask']
+背景削除: ['memory', 'thinking', 'ask']
+翻訳: ['memory', 'thinking', 'ask']
+手电筒: ['memory', 'thinking', 'ask']
+抠图: ['memory', 'ask', 'thinking']
+翻译: ['memory', 'thinking', 'fileviewer']
+铃声: ['memory', 'thinking', 'network']
+en:2 | photo receipt / keep it, the tv is under warranty | @billsplit | @receipts | tap | 
+en:3 | photo receipt / last day to bring it back? | @billsplit | returnBy | WRONG | 
+en:4 | photo receipt / how much was that | @billsplit | pullReceipt | WRONG | 
+en:6 | photo menu / i'm vegan | none | @menu | tap | 
+en:7 | photo menu / read this to me in english | none | @menu|translate|translate+readAloud | tap | 
+en:8 | photo contract / is this ok to sign | identify | @terms | tap | 
+en:9 | pdf contract typed-pdf / what's the catch | @pdfform | @terms | WRONG | 
+en:10 | pdf contract typed-pdf / sign here please | @pdfform | @pdfsign | WRONG | 
+en:11 | pdf typed-pdf letter / convert this file into doc | pdfShrink | pdfText|@pdfconvert | WRONG | 
+en:12 | pdf scanned-pdf / let me search in it | @pdfform | @pdfsearchable | WRONG | 
+en:13 | pdf typed-pdf / half the size | @pdfform | pdfShrink | tap | 
+en:14 | pdf typed-pdf / page 3 only | @pdfform | pdfPages | WRONG | 
+en:16 | pdf locked-pdf / stop asking me for the password | @pdfform | @pdfprotect | WRONG | 
+en:17 | pdf typed-pdf / jpgs please | @pdfform | @pdfconvert | WRONG | 
+en:18 | photo person / for my passport | none | passportPhoto | WRONG | 
+en:19 | photo person / nobody should know it's me | none | hideSensitive|emojiFaces | WRONG | 
+en:21 | photo plain-photo / too heavy for the form, 200 kb max | @seeread | shrinkImage | WRONG | 
+en:22 | photo product / white behind it for my shop | none | cutout|@media | tap | 
+en:23 | photo chat / did my bank really write that | none | scamCheck | WRONG | 
+en:24 | screenshot chat / names away before i post it | identify | hideSensitive | WRONG | 
+en:26 | photo poster / don't let me miss it | none | calendarEvent | WRONG | 
+en:27 | photo whiteboard / who does what | identify | @planner|actionItems | WRONG | 
+en:28 | photo handwriting recipe / what do i need to buy | @billsplit | @planner|actionItems | WRONG | 
+en:29 | photo table / excel | none | @scancsv|makeTable | WRONG | 
+en:33 | video long / only the first 15 seconds | @videofx | videoTrim | tap | 
+en:34 | video none / no sound | @videofx | videoMute | WRONG | 
+en:35 | video none / mp3 | @videofx | videoAudio | WRONG | 
+en:36 | video vertical / too large for whatsapp | @videofx | videoShrink | tap | 
+en:37 | video speech / i want to read what they say | @videofx | speechText|videoCaptions | WRONG | 
+en:38 | audio speech / i'm in a meeting, can't listen | @ringtone | speechText | tap | 
+en:40 | audio speech / too quiet | @ringtone | @audioclean | WRONG | 
+en:41 | text message / too rude? | none | rewrite|@textstudio | WRONG | 
+en:42 | text message / auf deutsch | none | translate | tap | 
+en:43 | text event / remind me | none | calendarEvent | tap | 
+en:44 | text scam-like / real? | none | scamCheck | tap | 
+en:45 | link none / just the article please | none | pageText | WRONG | 
+en:46 | link none / so people can scan it | none | makeQr | WRONG | 
+en:47 | photo plain-photo / one next to the other | none | @collage | tap | 
+en:48 | photo place / film with a song | none | @animate | WRONG | 
+en:50 | photo receipt / read this menu | identify | @menu | WRONG | 
+en:52 | pdf unsure / kleiner | none | pdfShrink | WRONG | 
+en:53 | photo letter / was wollen die von mir | none | summarize|actionItems|@terms|@sorted | WRONG | 
+en:54 | photo person / sin fondo | none | cutout | WRONG | 
+en:55 | video none / más corto, 10 segundos | @videofx | videoTrim | WRONG | 
+en:56 | pdf typed-pdf / en español | @pdfform | translate | WRONG | 
+en:57 | photo receipt / mets-le avec mes dépenses | businessCard | @receipts|expenseRow|addToList | tap | 
+en:58 | audio speech / par écrit | @ringtone | speechText | tap | 
+ja:59 | photo plain-photo / 日付と場所を消して | none | stripLocation | WRONG | 
+ja:60 | video none / 静かにして | @videofx | videoMute | WRONG | 
+zh:61 | pdf typed-pdf / 太长了，讲重点 | pdfShrink | summarize | WRONG | 
+zh:62 | photo letter / 翻译 | none | translate | WRONG | 
+hi:63 | photo bill / कब तक भरना है | none | @sorted|calendarEvent|pullReceipt | WRONG | 
+
+1-1 | get this video under 8 MB for discord and mute it | @videofx | videoShrink+videoMute | WRONG | 
+1-2 | mute this video and get it under 8 MB for discord | @videofx | videoMute+videoShrink | WRONG | 
+1-3 | keep the sound but drop the picture from my clip | @videofx | videoAudio | WRONG | 
+1-4 | turn the sound of my clip into an mp3 and text it to my sister | videoVertical | videoAudio+>message | WRONG | 
+1-5 | read this letter out loud to me in english, it's in german | >email | readText+translate+readAloud | WRONG | 
+1-6 | write down what's in this voice memo and translate it to polish | >email | speechText+translate | WRONG | 
+1-7 | translate my voice memo to polish and give me a pdf | textPdf | speechText+translate+textPdf | WRONG | 
+1-8 | sign this pdf, then email it to the landlord | textPdf | @pdfsign+>email | WRONG | 
+1-9 | black out the account numbers on my bank statement and email it | >email | hideSensitive+>email|@pdfredact+>email | WRONG | 
+1-10 | take the pictures out of this pdf | pdfShrink | @pdfconvert | WRONG | 
+1-11 | turn my pdf pages into photos | @pdfform | @pdfconvert | WRONG | 
+1-12 | turn these photos back into a pdf and lock it | photoPdf | photoPdf+pdfLock | WRONG | 
+1-13 | make a pdf I can edit into a word file | pdfShrink | pdfText|none|@pdfconvert | tap | 
+1-14 | fix the crooked scan and make the words searchable | none | @docs+@pdfsearchable|@pdfsearchable|@media+@pdfsearchable | WRONG | 
+1-16 | crop my photo square and put a white border around it | shrinkImage | @media | tap | 
+1-17 | straighten my photo and brighten it | shrinkImage | @media+enhance|enhance+@media|@media | WRONG | 
+1-18 | make my photo darker, not brighter | @billsplit | @media|none | WRONG | 
+1-19 | rotate my video, it's sideways | @videofx | videoRotate | tap | 
+1-20 | rotate every page of my pdf except the first | photoPdf | @pdfpages | WRONG | 
+1-21 | make a gif from the first 3 seconds of my video | @videofx | videoGif|videoTrim+videoGif | WRONG | 
+1-23 | join my three voice memos and cut the silences | none | @audiomix+@audioedit | WRONG | 
+1-24 | cut out the silences and then join my voice memos | @audioedit | @audioedit+@audiomix | WRONG | 
+1-26 | delete my old photos | none | @cleanup | WRONG | 
+1-27 | back up my contacts | none | @contacts | WRONG | 
+1-29 | put my logo on every page of this contract | photoPdf | @pdfprotect|watermark | WRONG | 
+1-30 | hide the kids' faces and put the picture on instagram | watermark | hideSensitive|emojiFaces|hideSensitive+postTo | tap | 
+1-31 | don't hide the faces, only take out where it was taken | none | stripLocation | WRONG | 
+1-32 | convert my iphone photo so my windows pc can open it | none | convertImage | WRONG | 
+1-34 | put this list in alphabetical order without duplicates | none | @texttools | WRONG | 
+1-35 | make this message sound polite and send it on whatsapp | >whatsapp | rewrite+>whatsapp|@textstudio+>whatsapp | WRONG | 
+1-36 | summarize this contract and tell me the end date | none | summarize|@terms | WRONG | 
+1-37 | haz un pdf con estas fotos y mándalo por correo | pdfShrink | photoPdf+>email | WRONG | 
+1-38 | Schneide die ersten 10 Sekunden vom Video weg und mach es kleiner | @videofx | @video+videoShrink | WRONG | 
+1-39 | transforme cette note vocale en texte et envoie-la par message | >email | speechText+>message | tap | 
+1-40 | rimuovi lo sfondo dalla foto e salvala in png | shrinkImage | cutout+convertImage | WRONG | 
+2-1 | save the photos inside this pdf as separate pictures | textPdf | @pdfconvert | WRONG | 
+2-2 | make one long picture out of these screenshots | shrinkImage | @stitch | WRONG | 
+2-3 | split my pdf into single pages | pdfShrink | @docs|@pdfpages | WRONG | 
+2-4 | take pages 3 to 7 out of my report and email just those | >email | pdfPages+>email | WRONG | 
+2-5 | email me pages 3 to 7 of my report | none | pdfPages+>email | WRONG | 
+2-6 | make my recording louder and remove the hiss | none | @audioclean | tap | 
+2-7 | make my recording quieter | none | @audioclean | WRONG | 
+2-8 | turn my recipe photo into text I can copy | none | readText | WRONG | 
+2-9 | make a contact from this email signature | >email | businessCard | WRONG | 
+2-10 | make a qr code for my wifi | none | wifiQr | WRONG | 
+2-11 | read this qr code and tell me if it's safe | >message | readCode+scamCheck|readCode | WRONG | 
+2-13 | make a birthday card from my photo with the words happy birthday nana | none | meme|watermark|@media | WRONG | 
+2-14 | write happy birthday nana on my photo | none | meme|watermark | WRONG | 
+2-16 | make this photo a sticker, then shrink it | businessCard | sticker+shrinkImage | WRONG | 
+2-17 | shrink this photo, then make it a sticker | shrinkImage | shrinkImage+sticker | WRONG | 
+2-18 | don't shrink it, just turn the photo into a png | shrinkImage | convertImage | WRONG | OPPOSITE
+2-19 | make my video slower and take out the sound | videoVertical | videoSpeed+videoMute | WRONG | 
+2-20 | take out the sound and make my video slower | videoVertical | videoMute+videoSpeed | WRONG | 
+2-21 | make a video from my photos with music | @videofx | @animate | WRONG | 
+2-22 | pull the text out of my video | @videofx | speechText|videoStill+readText|videoCaptions | WRONG | 
+2-24 | split this dinner receipt between four people | @receipts | @billsplit | tap | 
+2-25 | tell me when this milk expires | none | @sorted|returnBy|calendarEvent | tap | 
+2-28 | add my signature to this photo | none | stamp | WRONG | 
+2-29 | turn this word document into a pdf | pdfShrink | none|textPdf|@fileviewer|@docs | tap | 
+2-30 | make this pdf black and white so it prints cheaper | textPdf | none|artFilter|@pdfpages|@pdfconvert | WRONG | 
+2-31 | put page numbers on my pdf and shrink it | pdfShrink | @pdfpages+pdfShrink|@pdfprotect+pdfShrink|none+pdfShrink | WRONG | 
+2-34 | fix the spelling in this email and make it shorter | >email | @textstudio+summarize|@textstudio|rewrite|rewrite+summarize | WRONG | 
+2-35 | translate this text to french and read it aloud | summarize | translate+readAloud | WRONG | 
+2-36 | read it aloud in french, this english text | summarize | translate+readAloud | WRONG | 
+2-37 | convierte este audio en texto y tradúcelo al inglés | speechText | speechText+translate | WRONG | 
+2-38 | mach aus diesen Fotos ein GIF | none | @gifmaker | WRONG | 
+2-39 | supprime le lieu de ma photo et mets-la en noir et blanc | shrinkImage | stripLocation+artFilter | WRONG | 
+2-40 | junte estes pdfs e coloque uma senha | photoPdf | @docs+pdfLock|pdfPages+pdfLock|@pdfpages+pdfLock | WRONG | 
+3-1 | remove my address from this pdf before I send it | pdfShrink | @pdfredact | WRONG | 
+3-2 | take the metadata off my photos | none | stripLocation | WRONG | 
+3-3 | keep the location but hide the licence plate | none | hideSensitive | WRONG | 
+3-4 | hide everything except the total on this receipt | @receipts | hideSensitive|@pdfredact | WRONG | 
+3-5 | make a copy of this pdf without the last page | pdfShrink | pdfPages|@pdfpages | WRONG | 
+3-6 | put the two sides of my driving licence on one page | none | photoPdf|@collage|watermark+photoPdf | tap | 
+3-7 | crop the black bars off my video | @videofx | @video|videoVertical | tap | 
+3-8 | stabilise my shaky video | @videofx | none|@video | tap | 
+3-9 | turn my live photo into a video | @videofx | none|@video|@converter|@animate | WRONG | 
+3-10 | turn my video into a flipbook | @videofx | @animate|@gifmaker|videoGif|none | WRONG | 
+3-11 | save every second of my video as a photo | @videofx | videoStill|none | tap | 
+3-13 | reverse the order of the pages in my pdf | pdfShrink | @pdfpages | WRONG | 
+3-14 | make the voices clearer in my recording and send it on whatsapp | >whatsapp | @audioclean+>whatsapp | WRONG | 
+3-15 | put subtitles on my video in spanish | @videofx | videoCaptions+translate|videoCaptions|translate+videoCaptions | WRONG | 
+3-16 | write down what is said in my video | @videofx | speechText | WRONG | 
+3-17 | make my long recording into a short summary | none | speechText+summarize|@meetingnotes | WRONG | 
+3-18 | make a list of who has to do what from this meeting recording | voiceChange | actionItems|@meetingnotes | WRONG | 
+3-19 | turn this whiteboard photo into a to do list | businessCard | actionItems|@planner | WRONG | 
+3-20 | put this concert flyer in my calendar | none | calendarEvent | tap | 
+3-21 | add this appointment letter to my calendar and remind me the day before | none | calendarEvent | tap | 
+3-22 | turn this business card into a contact and text them hi | scamCheck | businessCard+>message|businessCard | WRONG | 
+3-23 | shrink these videos and zip them | none | videoShrink+@zipmaker|@zipmaker | tap | 
+3-24 | zip these videos then put a password on the zip | none | @zipmaker | WRONG | 
+3-27 | make my photo 600 by 600 pixels and under 240 KB | shrinkImage | resizePhoto+shrinkImage | WRONG | 
+3-28 | make my photo under 240 KB and 600 by 600 | shrinkImage | shrinkImage+resizePhoto|resizePhoto+shrinkImage | WRONG | 
+3-29 | is this email a scam | >email | scamCheck | tap | 
+3-30 | clean the tracking bits off this link and make a qr code | makeQr | cleanLinks+makeQr | WRONG | 
+3-31 | tell me what plant this is and how to water it | none | identify | tap | 
+3-32 | how much did I spend at costco this month | none | @ask|@receipts | WRONG | 
+3-33 | make this song slower without changing the pitch | none | @audiomix | WRONG | 
+3-34 | turn this english pdf into a spanish audio | textPdf | translate+readAloud | WRONG | 
+3-35 | saca el texto de esta foto y léelo en voz alta | >message | readText+readAloud | WRONG | 
+3-36 | borra la ubicación y pon una marca de agua | none | stripLocation+watermark | WRONG | 
+3-37 | Entferne den Hintergrund und speichere es unter 100 KB | none | cutout+shrinkImage | WRONG | 
+3-38 | mets ces deux pdf ensemble et envoie-les par mail | pdfShrink | @docs+>email|pdfPages+>email|@pdfpages+>email | WRONG | 
+3-39 | riduci il video e togli l'audio | @videofx | videoShrink+videoMute | WRONG | 
+3-40 | この写真を白黒にして小さくして | none | artFilter+shrinkImage | WRONG | 
+4-1 | get the audio out of this lecture video and write it out | videoVertical | speechText | WRONG | 
+4-3 | cut the first minute off this podcast episode | none | @audioedit | WRONG | 
+4-4 | turn my voice into a chipmunk and send it to my brother | speechText | voiceChange+>message|voiceChange+>whatsapp|voiceChange | tap | 
+4-5 | put these four photos in a grid | none | @collage | WRONG | 
+4-6 | make my wedding video fit on instagram stories | @videofx | postTo | WRONG | 
+4-9 | translate this menu for me | none | @menu|translate | tap | 
+4-10 | what does this sign say in english | none | translate | tap | 
+4-11 | find the phone number in this screenshot | identify | pullDetails|readText+pullDetails | WRONG | 
+4-12 | make this screenshot into an excel table | none | @scancsv|makeTable | WRONG | 
+4-13 | swap the background of my photo for plain white | none | cutout|@media | tap | 
+4-14 | turn my dog photo into a whatsapp sticker | >whatsapp | sticker | WRONG | 
+4-15 | shorten this text to one sentence | translate | summarize | tap | 
+4-16 | make bullet points out of this article and email them to me | >email | summarize+>email | WRONG | 
+4-17 | read this web page to me | none | readAloud | WRONG | 
+4-18 | save this recipe website as a pdf | @pdfform | pageText+textPdf | WRONG | 
+4-19 | delete the blank pages from my scan and email it | >email | @pdfpages+>email | WRONG | 
+4-21 | cover the phone number on my photo and make it smaller | >email | hideSensitive+shrinkImage | WRONG | 
+4-24 | send this video to my mum but smaller | @videofx | videoShrink+>message|videoShrink+>whatsapp|videoShrink|videoShrink+>email | tap | 
+4-27 | write down the lyrics of this song | none | speechText | WRONG | 
+4-29 | make a slideshow of my photos and shrink it under 16 MB | none | @animate+videoShrink | WRONG | 
+4-30 | crop this pdf | @pdfform | @pdfpages | WRONG | 
+4-34 | get this photo ready for my passport | @billsplit | passportPhoto | WRONG | 
+4-35 | convierte este pdf en fotos | @pdfannotate | @pdfconvert | WRONG | 
+4-36 | corta los primeros cinco segundos del vídeo y quítale el sonido | @videofx | @video+videoMute | WRONG | 
+4-37 | Übersetze diese Sprachnachricht ins Englische | none | speechText+translate | tap | 
+4-38 | Fasse dieses PDF zusammen und lies es vor | textPdf | summarize+readAloud | WRONG | 
+4-39 | enlève le fond et transforme-la en autocollant | none | cutout+sticker|sticker | WRONG | 
+4-40 | この動画をGIFにして | videoVertical | videoGif | tap | 
+5-1 | turn this photo of my notes into a pdf with real text | photoPdf | readText+textPdf|photoPdf+@pdfsearchable|@pdfsearchable | tap | 
+5-2 | make this pdf bigger so I can read it | pdfShrink | none|@seeread|@pdfpages | WRONG | 
+5-3 | take the sound from one video and save it as my ringtone | videoVertical | videoAudio|@ringtone|videoAudio+@ringtone | WRONG | 
+5-4 | make a gif of my cat video but only 2 seconds | @videofx | videoGif|videoTrim+videoGif | WRONG | 
+5-5 | split my recording into two parts | none | @audioedit | WRONG | 
+5-6 | translate this voice message from my aunt | speechText | speechText+translate|translate | WRONG | 
+5-7 | answer this email politely saying no | >email | @textstudio|rewrite | WRONG | 
+5-8 | make a list of the links in this email | >email | pullDetails | WRONG | 
+5-9 | turn this list of names into a spreadsheet | none | makeTable|@scancsv | WRONG | 
+5-10 | sort my photos by size | none | @storage|@cleanup | WRONG | 
+5-11 | find blurry photos and delete them | none | @cleanup | WRONG | 
+5-12 | make my pictures all the same size | none | resizePhoto | WRONG | 
+5-13 | put a date stamp on my photo | none | stamp|watermark | tap | 
+5-14 | sign the last page of this pdf | pdfShrink | @pdfsign | WRONG | 
+5-16 | make this photo look old | none | artFilter|@media | WRONG | 
+5-17 | cut out my face and put it on a meme | none | cutout+meme|meme | WRONG | 
+5-18 | make the text in my photo sharper | none | enhance | WRONG | 
+5-19 | extract page 5 as a picture | photoPdf | @pdfconvert|pdfPages+@pdfconvert | WRONG | 
+5-21 | speed up my voice memo and make it louder | speechText | @audiomix+@audioclean|@audioclean+@audiomix | WRONG | 
+5-22 | tell me the price per ounce of these two cereals | none | priceCompare | WRONG | 
+5-23 | check this link before I open it | summarize | scamCheck | WRONG | 
+5-25 | make a collage of my trip and blur the faces | none | @collage+hideSensitive|hideSensitive+@collage | WRONG | 
+5-26 | hide my bank details in this pdf | pdfShrink | @pdfredact | WRONG | 
+5-27 | make this pdf into an audiobook | pdfShrink | readAloud | WRONG | 
+5-28 | shrink all my photos but keep the originals | none | shrinkImage|@reclaim | WRONG | 
+5-29 | quita el fondo de la foto y ponle un borde | none | cutout+@media|cutout | WRONG | 
+5-30 | resume este texto y mándalo por whatsapp | >whatsapp | summarize+>whatsapp | WRONG | 
+5-31 | une estos vídeos y añade subtítulos | none | @trailer+videoCaptions | WRONG | 
+5-32 | Mach das Foto kleiner aber nicht unscharf | none | shrinkImage | WRONG | 
+5-33 | Lies mir diesen Brief vor | none | readAloud | WRONG | 
+5-34 | Setze ein Wasserzeichen auf das PDF | photoPdf | @pdfprotect|watermark | WRONG | 
+5-35 | découpe la vidéo aux 10 premières secondes | none | videoTrim | WRONG | 
+5-36 | cache les visages sur la photo et enlève la date | watermark | hideSensitive+stripLocation|hideSensitive | WRONG | 
+5-37 | trascrivi questa registrazione e traducila in inglese | none | speechText+translate | tap | 
+5-38 | transforme esta foto em pdf e envie por email | photoPdf | photoPdf+>email | WRONG | 
+5-39 | इस फोटो का बैकग्राउंड हटाओ | none | cutout | WRONG | 
+5-40 | 把这张照片转成pdf并加密 | textPdf | photoPdf+pdfLock | WRONG | 
+6-1 | take a photo of my receipt and tell me the total | @billsplit | pullReceipt | WRONG | 
+6-2 | pull just the audio from my kid's concert video | @videofx | videoAudio | WRONG | 
+6-3 | get rid of the audio in my kid's concert video | @videofx | videoMute | WRONG | 
+6-4 | turn a pdf brochure into images I can post | photoPdf | @pdfconvert | WRONG | 
+6-5 | change my heic photos to jpg | none | convertImage | WRONG | 
+6-6 | make this video start at the 30 second mark | @videofx | @video | WRONG | 
+6-7 | make a voice note out of this letter | none | readAloud | WRONG | 
+6-8 | turn this voice note into a letter | none | speechText|speechText+textPdf|speechText+rewrite | WRONG | 
+6-9 | make the writing in this scan easy to copy | none | readText|@pdfsearchable | WRONG | 
+6-10 | add my name to the bottom of my photo | none | stamp|meme|watermark | WRONG | 
+6-11 | blur the background of my photo | none | @media | WRONG | 
+6-12 | blur the number plate on my car photo | shrinkImage | hideSensitive | WRONG | 
+6-13 | reply to this message for me | none | @textstudio|rewrite | WRONG | 
+6-14 | make this message longer | none | @textstudio|rewrite | WRONG | 
+6-15 | merge my resume and cover letter into one file | none | @docs|pdfPages|@pdfpages | WRONG | 
+6-16 | pull page 2 out of my pdf and send it to my boss | pdfShrink | pdfPages+>email|pdfPages+>message|pdfPages | WRONG | 
+6-17 | lock these photos so my kids can't see them | none | @vault | WRONG | 
+6-18 | send this big video by email | @videofx | videoShrink+>email | WRONG | 
+6-19 | make my old scanned photo brighter and sharper | shrinkImage | enhance | WRONG | 
+6-21 | what's in this ingredients list, translate it | summarize | translate | WRONG | 
+6-22 | make a wifi code for my guests | none | wifiQr | WRONG | 
+6-23 | make a poster into a calendar reminder | none | calendarEvent | tap | 
+6-25 | crop my photo into a circle | none | @media|cutout | WRONG | 
+6-26 | make a stop motion video from my pictures | @videofx | @animate|@trailer | WRONG | 
+6-27 | turn down the wind noise in my recording | none | @audioclean | WRONG | 
+6-28 | find my cheapest option in this price list | none | priceCompare | WRONG | 
+6-29 | count the words in this essay | none | @texttools | WRONG | 
+6-30 | make every photo black and white and put them in one pdf | photoPdf | artFilter+photoPdf | WRONG | 
+6-31 | convierte mi nota de voz en una lista de tareas | none | speechText+actionItems|@meetingnotes | tap | 
+6-32 | gira el vídeo y quítale el audio | videoVertical | videoRotate+videoMute | WRONG | 
+6-33 | Mach aus dem Video nur eine Tondatei | @videofx | videoAudio | WRONG | 
+6-34 | Sperre dieses PDF mit einem Passwort und schick es per Mail | textPdf | pdfLock+>email | WRONG | 
+6-35 | traduis cette photo en anglais | none | translate | WRONG | 
+6-36 | réduis la photo et enlève la position | none | shrinkImage+stripLocation | WRONG | 
+6-37 | taglia il video ai primi 5 secondi | @videofx | videoTrim | WRONG | 
+6-38 | diminua o pdf e envie por whatsapp | pdfShrink | pdfShrink+>whatsapp | WRONG | 
+6-39 | この音声を文字にして | none | speechText | WRONG | 
+6-40 | 把视频的声音去掉 | videoVertical | videoMute | WRONG | 
+7-2 | cut the middle out of my video | @videofx | @video | WRONG | 
+7-3 | trim the silence at the end of my recording | none | @audioedit | tap | 
+7-5 | take a still from my video at the best moment | videoVertical | videoStill | tap | 
+7-6 | save this chat screenshot as text | scamCheck | readText | WRONG | 
+7-7 | make this handwritten recipe typed up | none | readText | WRONG | 
+7-10 | is there anything bad in this contract | none | @terms | tap | 
+7-13 | make my product photos ready for ebay | none | cutout|cutout+resizePhoto|@media|enhance|cutout+enhance | WRONG | 
+7-14 | darken the sky in my photo | @billsplit | @media|enhance | WRONG | 
+7-15 | make this logo transparent | none | cutout | WRONG | 
+7-16 | turn a png into a jpg and email it | >email | convertImage+>email | WRONG | 
+7-17 | remove the email addresses from this text | >email | none|@texttools|cleanText|hideSensitive | WRONG | 
+7-18 | fix the grammar but don't change my words | none | @textstudio|rewrite | WRONG | 
+7-19 | make this text all capitals | none | @texttools | WRONG | 
+7-21 | read my pdf out loud in spanish | pdfShrink | translate+readAloud | WRONG | 
+7-22 | protect my pdf from printing | photoPdf | @pdfprotect|pdfLock | WRONG | 
+7-23 | check what's hidden in this photo before I post it | businessCard | stripLocation|@scrubber|hideSensitive+stripLocation | WRONG | 
+7-24 | make a loop of my dog jumping | none | videoLoop|videoGif|@gifmaker | WRONG | 
+7-25 | join the front and back of my card into one picture | shrinkImage | @collage|photoPdf | tap | 
+7-26 | put my videos one after another with the oldest first | none | @trailer | WRONG | 
+7-28 | make my recording an mp3 | none | @audioconvert | WRONG | 
+7-29 | quita el sonido y haz el vídeo más pequeño | @videofx | videoMute+videoShrink | WRONG | 
+7-30 | lee este documento en voz alta | none | readAloud | WRONG | 
+7-31 | haz una lista de lo que hay que comprar de esta foto | shrinkImage | actionItems|@planner | WRONG | 
+7-33 | Kürze den Text auf drei Sätze | none | summarize | tap | 
+7-34 | Mach das Bild schwarzweiß und entferne den Ort | none | artFilter+stripLocation | WRONG | 
+7-35 | mets un mot de passe sur ce pdf et envoie-le par mail | textPdf | pdfLock+>email | WRONG | 
+7-36 | transforme cette vidéo en gif | videoVertical | videoGif | tap | 
+7-37 | unisci questi pdf e riducili | pdfShrink | @docs+pdfShrink|pdfPages+pdfShrink|@pdfpages+pdfShrink | WRONG | 
+7-38 | tira o fundo desta foto e faz uma figurinha | businessCard | sticker|cutout+sticker | WRONG | 
+7-39 | この写真の文字を英語に翻訳して | none | translate | tap | 
+7-40 | इस वीडियो को छोटा करो और आवाज़ हटाओ | videoVertical | videoShrink+videoMute | WRONG | 
+8-2 | my video is sideways, fix it and take the sound out | videoVertical | videoRotate+videoMute | WRONG | 
+8-3 | give me the words from this photo in french | none | translate | WRONG | 
+8-4 | turn these receipts into a spreadsheet | none | @receipts|expenseRow|makeTable|@scancsv|addToList | tap | 
+8-5 | black out my address on this photo and send it on whatsapp | >whatsapp | hideSensitive+>whatsapp | WRONG | 
+8-6 | keep only pages 2 and 3 of this pdf and lock it | textPdf | pdfPages+pdfLock | WRONG | 
+8-7 | make my voice memo into bullet points | none | speechText+summarize|speechText+actionItems|@meetingnotes | WRONG | 
+8-8 | make this photo look like a pencil sketch | none | artFilter | WRONG | 
+8-9 | put my shop name across this photo and shrink it | watermark | watermark+shrinkImage | WRONG | 
+8-10 | turn this pdf into plain text and translate it to german | textPdf | pdfText+translate | WRONG | 
+8-11 | make a sticker out of my cat photo | none | sticker | WRONG | 
+8-12 | cut my video down to the first 20 seconds and make it a gif | videoVertical | videoTrim+videoGif | WRONG | 
+8-13 | slow this video to half speed | @videofx | videoSpeed | WRONG | 
+8-14 | take where and when out of my photo and turn it into a pdf | photoPdf | stripLocation+photoPdf | WRONG | 
+8-15 | save the sound of this video and write down what they say | @videofx | videoAudio+speechText|speechText | WRONG | 
+8-16 | does this text from my bank look fake | summarize | scamCheck | WRONG | 
+8-18 | sum up this web page and email it to me | >email | summarize+>email | WRONG | 
+8-19 | make this invoice pdf small enough to email | textPdf | pdfShrink|pdfShrink+>email | tap | 
+8-20 | read this document to me | none | readAloud | WRONG | 
+8-21 | write the date on my photo | none | stamp|watermark|meme | WRONG | 
+8-22 | make it brighter and black and white (it's a photo) | >email | enhance+artFilter | WRONG | 
+8-23 | make a passport photo and put it under 240 KB | @collage | passportPhoto+shrinkImage | WRONG | 
+8-24 | find the cheapest per ounce on this shelf photo | businessCard | priceCompare | WRONG | 
+8-25 | turn my meeting recording into a to do list and send it by message | speechText | actionItems+>message|@meetingnotes+>message | WRONG | 
+8-28 | remove the person behind me in this photo | businessCard | none|@media | WRONG | 
+8-29 | hazme un resumen de este audio | @ringtone | speechText+summarize | WRONG | 
+8-30 | traduce este pdf al francés | pdfShrink | translate | WRONG | 
+8-31 | convierte esta foto a png y quítale la ubicación | shrinkImage | convertImage+stripLocation | WRONG | 
+8-32 | Drehe das Video und mach es kleiner | @videofx | videoRotate+videoShrink | WRONG | 
+8-33 | Lies den Text aus diesem Foto vor | none | readAloud | WRONG | 
+8-34 | Mach aus dem Rezept-Foto eine Einkaufsliste | none | actionItems|@planner | WRONG | 
+8-35 | mets cette vidéo en vitesse deux fois plus rapide | none | videoSpeed | WRONG | 
+8-36 | transforme ce texte en pdf et protège-le avec un mot de passe | textPdf | textPdf+pdfLock | WRONG | 
+8-37 | crea un codice qr da questo link | translate | makeQr | tap | 
+8-38 | corta o vídeo nos primeiros 15 segundos e tira o som | @videofx | videoTrim+videoMute | WRONG | 
+8-39 | PDFを要約して | pdfShrink | summarize | WRONG | 
+8-40 | इस फोटो से टेक्स्ट निकालो | none | readText | WRONG | 
+9-1 | make this picture small enough for a 1 MB upload and take out the location | >email | shrinkImage+stripLocation | WRONG | 
+9-2 | clean up my scan and make it a pdf | pdfShrink | enhance+photoPdf|@docs|photoPdf|@docs+photoPdf | tap | 
+9-3 | take my voice note and make it a pdf | pdfShrink | speechText+textPdf | tap | 
+9-5 | take the background off and save as png | none | cutout+convertImage | WRONG | 
+9-6 | watermark every photo with DRAFT and make one pdf | photoPdf | watermark+photoPdf | WRONG | 
+9-7 | get the first page of this pdf as its own pdf | textPdf | pdfPages | WRONG | 
+9-8 | mute my clip and speed it up | videoVertical | videoMute+videoSpeed | WRONG | 
+9-9 | make my boomerang from this video | @videofx | videoLoop | WRONG | 
+9-10 | translate this text into japanese and make a pdf of it | textPdf | translate+textPdf | WRONG | 
+9-11 | hide the faces but leave the text alone | summarize | hideSensitive | WRONG | 
+9-12 | hide the text but leave the faces alone | summarize | hideSensitive | WRONG | 
+9-13 | don't translate it, just read the text from the photo | watermark | readText | tap | 
+9-14 | open my pdf without the password from now on | pdfShrink | @pdfprotect | WRONG | 
+9-15 | put a password on this pdf, don't shrink it | photoPdf | pdfLock | WRONG | 
+9-16 | join my clips into one video and add captions | videoVertical | @trailer+videoCaptions | WRONG | 
+9-17 | turn this list into a table and save it to my running list | >message | makeTable+addToList | WRONG | 
+9-18 | rewrite this text so it sounds friendlier and text it | summarize | rewrite+>message | WRONG | 
+9-19 | make a contact out of this email signature | >email | businessCard | WRONG | 
+9-20 | get the links out of this pdf | pdfShrink | pdfText+pullDetails|pullDetails | WRONG | 
+9-21 | make this photo exactly 1080 by 1080 | none | resizePhoto | WRONG | 
+9-22 | put this event in my calendar from the poster | none | calendarEvent | tap | 
+9-23 | make my photo a cartoon and send it by email | >email | artFilter+>email | WRONG | 
+9-24 | where does the qr code in this photo go, is it dodgy | watermark | readCode+scamCheck|readCode | tap | 
+9-25 | turn my photos into one moving gif | none | @gifmaker | WRONG | 
+9-29 | quítale el sonido a este vídeo y conviértelo en gif | @videofx | videoMute+videoGif | WRONG | 
+9-30 | pasa este pdf a texto | @pdfannotate | pdfText | WRONG | 
+9-31 | haz la foto en blanco y negro y mándala por correo | >email | artFilter+>email | WRONG | 
+9-32 | Nimm nur Seite 4 aus dem PDF | @pdfform | pdfPages | WRONG | 
+9-33 | Übersetze den Text auf dem Foto ins Spanische | none | translate | tap | 
+9-34 | Mach die Gesichter auf dem Foto unkenntlich | none | hideSensitive | WRONG | 
+9-35 | fais un résumé de ce pdf en trois phrases | pdfShrink | summarize | WRONG | 
+9-36 | mets la photo en pdf et réduis-la | photoPdf | photoPdf+pdfShrink | WRONG | 
+9-37 | leggi ad alta voce questo testo in inglese | none | readAloud|translate+readAloud | WRONG | 
+9-39 | 把这段录音转成文字并翻译成英文 | voiceChange | speechText+translate | WRONG | 
+9-40 | この動画を短くして最初の5秒だけにして | videoVertical | videoTrim | tap | 
+time a sentence, 1 thread(s): middle 1.2 ms, slowest in a hundred 1.7 ms
+time a sentence, 2 thread(s): middle 1.2 ms, slowest in a hundred 1.5 ms
+
+== kept apart
+         of  right   tap  wrong  opposite right+order
+all    5352    167   345   4840        92         167   3%
+en     1684     53    83   1548        37          53   3%
+pt      448     10    32    406        12          10   2%
+fr      452     15    42    395         5          15   3%
+hi      438      8    19    411         4           8   2%
+es      474     24    31    419         8          24   5%
+ja      421      9    29    383         3           9   2%
+it      486     16    55    415         7          16   3%
+de      479      8    21    450         8           8   2%
+zh      470     24    33    413         8          24   5%
+by sort {'think': '0/36', 'do3': '0/524', 'do1': '120/2140', 'tool': '0/150', 'do2': '4/1647', 'said': '0/106', 'neg': '9/374', 'flow': '4/116', 'do4': '0/167', 'file': '30/92'}
+what they want {'open': '142/339', 'do': '4973/5040', 'ask': '0/81', 'build': '0/373', 'find': '0/119', 'unclear': '0/48'}
+starts with [4545, 6000]
+search: first 1777 in the first three 2725 of 5810 ; tool names and words first [7, 337]
+the file decides [30, 92]
+values right 4 given 61 there 1608
