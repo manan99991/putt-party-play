@@ -34,7 +34,7 @@ jobs:
             m=[x for x in c if x["name"].startswith(want)]
             if m: print(m[0]["udid"], m[0]["name"].replace(" ","-")); break' "$1"; }
           ROUTES=$(grep -v '^#' ../.github/looks/routes.txt | tr '\n' ' ')
-          for want in "iPhone SE|iPhone 17e|iPhone 16e|iPhone 13 mini" "iPhone 17 Pro Max|iPhone 16 Pro Max"; do
+          for want in "iPhone SE|iPhone 17e|iPhone 16e|iPhone 13 mini" "iPhone 18 Pro Max|iPhone 17 Pro Max|iPhone 16 Pro Max"; do
             set -- $(pick "$want"); UDID=$1; NAME=$2; [ -n "$UDID" ] || { echo "LOOKS| no simulator for $want"; continue; }
             echo "LOOKS| on $NAME"
             echo "$UDID" >> looks-used.txt; xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID"; xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
