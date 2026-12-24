@@ -1,10 +1,25 @@
 NEWWORK|job sheet|Date,Merchant,Total,Tax,Currency / 2026-12-14,HARBOUR CAFE,8.93,0.68,
+NEWWORK|reading 1 files took 10.0 s, 10.0 s each
+NEWWORK|reading 1 files took 3.6 s, 3.6 s each
+NEWWORK|unlock|not the password
+NEWWORK|unlock|opened
+NEWWORK|unlock|not the password
+NEWWORK|unlock|opened
+NEWWORK|unlock|not the password
+NEWWORK|unlock|opened
+NEWWORK|unlock|not the password
+NEWWORK|unlock|opened
+NEWWORK|unlock|not the password
+NEWWORK|unlock|opened
+NEWWORK|off main|with Compose's test tool: 10511 looks, 0 times measuring off the main thread
 NEWWORK|cutout|cut out by Google
 NEWWORK|the letter|9 pieces of writing, page leaves 0, built step leaves 0
 NEWWORK|cutout|cut out by Google
 NEWWORK|reading 4 files took 48.1 s, 12.0 s each
 NEWWORK|cutout|cut out by Google
-NEWWORK|reading 4 files took 12.0 s, 3.0 s each
-NEWWORK|reading 4 files took 17.3 s, 4.3 s each
+NEWWORK|unlock|opened
+NEWWORK|reading 4 files took 12.1 s, 3.0 s each
+NEWWORK|reading 4 files took 14.7 s, 3.7 s each
 NEWWORK|thirty photos|542836 bytes in, 967142 bytes in the PDF
+NEWWORK|sizes kept|photo 0.05 35926/50000; photo 0.1 54009/100000; photo 0.2 158963/200000; photo 0.24 202576/240000; photo 0.5 412255/500000; photo 1 662003/1000000; photo page 426281/500000; pdf 0.5 451945/500000; pdf 1 451945/1000000; pdf 2 1966222/2000000; video 0.5 of 935030 269048/500000; video 0.3 of 935030 269048/300000; video page 269048/400000; fit photo 1883846/2000000; fit photo 980883/1000000; fit photo 468735/500000; fit photo 221720/240000; fit photo 186255/200000; fit photo 92952/100000; fit photo 48153/50000; fit pdf 1966222/2000000; fit pdf 451945/1000000; fit pdf 451945/500000; fit video 935030/1000000; tiktok from 275000000 17877396/270000000; x from 505000000 6264337/500000000; whatsapp from 21000000 13391774/16000000; 
 NEWWORK|shrinks|16058 > 16058; 16058 > 16058; 16058 > 16058; video page 16058 > 16058; photo 20208 > 19944; photo 19944 > 19925; photo 19925 > 19561; pdf 658 > null
