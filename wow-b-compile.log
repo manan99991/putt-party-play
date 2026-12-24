@@ -1,0 +1,28 @@
+::error::DocEngine.swift:462: error: cannot find 'PDFRedactor' in scope
+::error::? cannot find 'PDFRedactor' in scope
+::error::DocEngine.swift:523: error: cannot find 'PDFSearchable' in scope
+::error::? cannot find 'PDFSearchable' in scope
+::error::PDFAnnotateView.swift:29: error: '@State' can only be applied to a 'var' declaration with a simple name (from macro 'State ')
+::error::? '@State' can only be applied to a 'var' declaration with a simple name (from macro 'State ')
+::error::PDFAnnotateView.swift:29: error: accessor macro 'State()' can only apply to a single variable
+::error::? accessor macro 'State()' can only apply to a single variable
+::error::PhotoTranslate.swift:48: error: ambiguous use of 'split(maxSplits:omittingEmptySubsequences:whereSeparator:)'
+::error::? ambiguous use of 'split(maxSplits:omittingEmptySubsequences:whereSeparator:)'
+::error::error: The file “HandyTools.swiftmodule” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
+::error::error: The file “HandyTools.swiftdoc” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
+::error::error: The file “HandyTools.abi.json” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
+::error::error: The file “HandyTools.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
+::error::PDFAnnotateView.swift:176: error: cannot assign to property: 'self' is immutable
+::error::? cannot assign to property: 'self' is immutable
+::error::PDFAnnotateView.swift:180: error: cannot assign to property: 'self' is immutable
+::error::PDFRedactor.swift:232: error: cannot convert value of type 'CGPDFDictionaryRef' to expected argument type 'OpaquePointer'
+::error::? cannot convert value of type 'CGPDFDictionaryRef' to expected argument type 'OpaquePointer'
+::error::PDFRedactor.swift:247: error: cannot convert value of type 'CGPDFArrayRef' to expected argument type 'OpaquePointer'
+::error::? cannot convert value of type 'CGPDFArrayRef' to expected argument type 'OpaquePointer'
+::error::PDFRedactor.swift:252: error: cannot convert value of type 'CGPDFStreamRef' to expected argument type 'OpaquePointer'
+::error::? cannot convert value of type 'CGPDFStreamRef' to expected argument type 'OpaquePointer'
+::error::AccidentKitTests.swift:3: error: Unable to resolve module dependency: 'HandyTools' (in target 'HandyToolsTests' from project 'HandyTools')
+::error::error: The file “HandyToolsTests.swiftmodule” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
+::error::error: The file “HandyToolsTests.swiftdoc” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
+::error::error: The file “HandyToolsTests.abi.json” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
+::error::error: The file “HandyToolsTests.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
