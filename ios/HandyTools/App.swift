@@ -1075,7 +1075,7 @@ struct AllToolsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s24) {
-                Text(L("Every tool in one place — tap any to open it. It all runs on your phone."))
+                Text(L("Every tool in one place. Tap any to open it."))
                     .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, HandySpacing.gutter)

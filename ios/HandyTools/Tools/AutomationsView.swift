@@ -428,7 +428,7 @@ struct NewAutomationSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: HandySpacing.s16) {
-                    Text(L("Pick what Tenzy should look after. Everything runs on your phone."))
+                    Text(L("Pick what Tenzy should look after."))
                         .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
 
                     SectionLabel(text: L("When a count builds up"), icon: "chart.bar.fill")

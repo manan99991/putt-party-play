@@ -41,7 +41,7 @@ struct ToolImportSheet: View {
                     if let f = chain.finish { Label(f.label, systemImage: "checkmark.circle").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                 }.cardStyle(padding: HandySpacing.s12)
                 if let first = chain.steps.first {
-                    Text(String(format: L("It starts with %@. Everything runs on your phone, and nothing happens until you use it."), L(first.takes.label)))
+                    Text(String(format: L("It starts with %@. Nothing happens until you use it."), L(first.takes.label)))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 }
                 if !room {
