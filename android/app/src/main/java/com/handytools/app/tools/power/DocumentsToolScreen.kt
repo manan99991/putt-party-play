@@ -146,7 +146,7 @@ fun DocumentsToolScreen() {
     val sign = remember { DocSignState() }
     val merge = remember { DocMergeState() }
     val finder = remember { DocFinderState() }
-    PowerToolPage("documents", listOf("Scan", "Sign & fill", "Merge & split", "Word Finder"), tab, { tab = it }) {
+    PowerToolPage("documents", listOf("Scan", "Sign & fill", com.handytools.app.I18n.t("Merge & split"), com.handytools.app.I18n.t("Word Finder")), tab, { tab = it }) {
         when (tab) {
             0 -> DocScanPanel(scan)
             1 -> DocSignPanel(sign)
@@ -176,7 +176,7 @@ internal fun DocScanPanel(st: DocScanState) {
             val made = withContext(Dispatchers.Default) { bitmaps.map { b -> (if (cut) PaperEdges.flat(b) else null)?.let { DocScanPage(it, whole = b) } ?: DocScanPage(b) } }
             st.pages += made
             if (bitmaps.isNotEmpty()) st.current = st.pages.lastIndex
-            st.status = if (bitmaps.isEmpty()) "Couldn't read that image — try another." else "Page ${st.pages.size} added"
+            st.status = if (bitmaps.isEmpty()) "Couldn't read that image — try another." else com.handytools.app.I18n.f("Page %@ added", st.pages.size)
             st.working = false
         }
     }
@@ -336,11 +336,11 @@ internal fun DocScanPanel(st: DocScanState) {
         if (st.pages.size > 1) {
             HChip("◀ Move", false) {
                 val i = st.current
-                if (i in 1..st.pages.lastIndex) { val p = st.pages.removeAt(i); st.pages.add(i - 1, p); st.current = i - 1; st.status = "Page moved to ${i}" }
+                if (i in 1..st.pages.lastIndex) { val p = st.pages.removeAt(i); st.pages.add(i - 1, p); st.current = i - 1; st.status = com.handytools.app.I18n.f("Page moved to %@", i) }
             }
             HChip("Move ▶", false) {
                 val i = st.current
-                if (i in 0 until st.pages.lastIndex) { val p = st.pages.removeAt(i); st.pages.add(i + 1, p); st.current = i + 1; st.status = "Page moved to ${i + 2}" }
+                if (i in 0 until st.pages.lastIndex) { val p = st.pages.removeAt(i); st.pages.add(i + 1, p); st.current = i + 1; st.status = com.handytools.app.I18n.f("Page moved to %@", i + 2) }
             }
         }
         HChip("Remove page", false) {
@@ -390,9 +390,9 @@ internal fun DocScanPanel(st: DocScanState) {
     val n = st.pages.size
     HPrimaryButton(
         if (st.working) "Working…" else if (n == 0) "Export PDF (searchable)"
-        else if (st.splitOn) "Split & export ($n page${if (n > 1) "s" else ""})"
-        else if (st.sizeLimitOn) "Export under ${DocEngine.prettySize(st.sizeLimitBytes)} ($n page${if (n > 1) "s" else ""})"
-        else "Export PDF ($n page${if (n > 1) "s" else ""}, searchable)",
+        else if (st.splitOn) com.handytools.app.I18n.f("Split & export · pages: %@", n)
+        else if (st.sizeLimitOn) com.handytools.app.I18n.f("Export under %@ · pages: %@", DocEngine.prettySize(st.sizeLimitBytes), n)
+        else if (n == 1) com.handytools.app.I18n.t("Export PDF (1 page, searchable)") else com.handytools.app.I18n.f("Export PDF (%@ pages, searchable)", n),
         enabled = n > 0 && !st.working && hasRoom
     ) {
         st.working = true; st.status = "Recognizing text…"
@@ -403,8 +403,8 @@ internal fun DocScanPanel(st: DocScanState) {
                 if (r == null) { st.status = "Couldn't write the PDF. Try again, or remove a page."; return@launch }
                 val (file, fits) = r
                 Usage.use(ctx, "scan", Limits.FREE_SCAN_PAGES)
-                st.status = if (fits) "PDF exported · ${DocEngine.prettySize(file.length())} (under ${DocEngine.prettySize(st.sizeLimitBytes)})"
-                    else "Smallest we could make it · ${DocEngine.prettySize(file.length())}. To get under ${DocEngine.prettySize(st.sizeLimitBytes)}, split it or use fewer pages."
+                st.status = if (fits) com.handytools.app.I18n.f("PDF exported · %@ (under %@)", DocEngine.prettySize(file.length()), DocEngine.prettySize(st.sizeLimitBytes))
+                    else com.handytools.app.I18n.f("Smallest we could make it · %@. To get under %@, split it or use fewer pages.", DocEngine.prettySize(file.length()), DocEngine.prettySize(st.sizeLimitBytes))
                 HandyHaptics.success(ctx)
                 com.handytools.app.tools.LookFirst.show(file, "application/pdf")
                 return@launch
@@ -424,7 +424,7 @@ internal fun DocScanPanel(st: DocScanState) {
                 st.working = false
                 if (files.isNotEmpty()) {
                     Usage.use(ctx, "scan", Limits.FREE_SCAN_PAGES)
-                    st.status = "Split into ${files.size} PDF${if (files.size > 1) "s" else ""}"
+                    st.status = com.handytools.app.I18n.f("Split into PDFs: %@", files.size)
                     HandyHaptics.success(ctx)
                     com.handytools.app.tools.LookFirst.show(files, "application/pdf")
                 } else st.status = "Couldn't split the PDF. Try a different range."
@@ -576,7 +576,7 @@ internal fun DocSignPanel(st: DocSignState) {
                         val placed = p.copy(id = System.currentTimeMillis(), cx = o.x / size.width, cy = o.y / size.height)
                         st.items[st.pageIndex] = (st.items[st.pageIndex] ?: emptyList()) + placed
                         st.pending = null
-                        st.status = if (p.isSignature) "Signature placed — drag it to adjust." else "“${p.text}” placed — drag to adjust."
+                        st.status = if (p.isSignature) "Signature placed — drag it to adjust." else com.handytools.app.I18n.f("“%@” placed — drag to adjust.", p.text)
                         HandyHaptics.light(ctx)
                     }
                 }
@@ -705,7 +705,7 @@ internal fun DocSignPanel(st: DocSignState) {
             st.loading = false
             if (file != null) {
                 Usage.use(ctx, "sign", Limits.FREE_SIGN_PER_DAY)
-                st.status = "Signed PDF exported · ${DocEngine.prettySize(file.length())}"
+                st.status = com.handytools.app.I18n.f("Signed PDF exported · %@", DocEngine.prettySize(file.length()))
                 HandyHaptics.success(ctx)
                 com.handytools.app.tools.LookFirst.show(file, "application/pdf")
             } else st.status = "Couldn't save the PDF. Please try again."

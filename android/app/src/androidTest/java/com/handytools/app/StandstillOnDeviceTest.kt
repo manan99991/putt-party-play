@@ -97,4 +97,21 @@ class StandstillOnDeviceTest {
         val out = com.handytools.app.tools.power.VideoMake.speed(h.ctx, Uri.fromFile(f), 0.5) { last = it }; val took = System.currentTimeMillis() - t; log("a long job took ${took / 1000} s with a limit of 12 s")
         assertTrue("finished ($last)", out != null && out.length() > 100_000); assertTrue("it was a long one: $took", took > 36_000)
     }
+    /** How long each sign of life stands still, for films of several lengths: the number shown, the file's size, and the pictures written. */
+    @Test fun howLongTheEndingStandsStill() = runBlocking<Unit> {
+        val b = androidx.media3.transformer.ProgressHolder()
+        for ((name, rate) in listOf("long.mp4" to 0.5f, "film10.mp4" to 1f, "film10.mp4" to 0.5f, "film30.mp4" to 1f, "film30.mp4" to 0.5f)) {
+            val f = asset(name); val out = File(h.room, "end.mp4"); out.delete(); val done = java.util.concurrent.CountDownLatch(1); var bad: String? = null; var t: androidx.media3.transformer.Transformer? = null; val began = System.currentTimeMillis(); val w0 = com.handytools.app.tools.power.VideoJob.written.get()
+            inst.runOnMainSync { t = com.handytools.app.tools.power.VideoJob.builder(h.ctx).setVideoMimeType("video/avc").addListener(object : androidx.media3.transformer.Transformer.Listener {
+                override fun onCompleted(c: androidx.media3.transformer.Composition, r: androidx.media3.transformer.ExportResult) { done.countDown() }
+                override fun onError(c: androidx.media3.transformer.Composition, r: androidx.media3.transformer.ExportResult, e: androidx.media3.transformer.ExportException) { bad = e.message; done.countDown() } }).build()
+                val fx: List<androidx.media3.common.Effect> = if (rate == 1f) listOf(androidx.media3.effect.Presentation.createForHeight(178)) else listOf(androidx.media3.effect.SpeedChangeEffect(rate))
+                t!!.start(androidx.media3.transformer.EditedMediaItem.Builder(androidx.media3.common.MediaItem.fromUri(Uri.fromFile(f))).setRemoveAudio(rate != 1f).setEffects(androidx.media3.transformer.Effects(emptyList(), fx)).build(), out.path) }
+            val last = arrayOf<Any?>(null, null, null); val at = LongArray(3) { began }; val worst = LongArray(3); var to99 = 0L; var lastWrite = began
+            while (!done.await(250, java.util.concurrent.TimeUnit.MILLISECONDS)) { val now = System.currentTimeMillis(); if (now - began > 1_500_000) { bad = "over 25 minutes"; inst.runOnMainSync { t!!.cancel() }; break }
+                var p = 0; inst.runOnMainSync { t!!.getProgress(b); p = b.progress }; val marks = arrayOf<Any?>(p, out.length(), com.handytools.app.tools.power.VideoJob.written.get()); if (p >= 99 && to99 == 0L) to99 = now
+                for (i in 0..2) { if (marks[i] != last[i]) { last[i] = marks[i]; at[i] = now; if (i == 2) lastWrite = now } else worst[i] = maxOf(worst[i], now - at[i]) } }
+            val end = System.currentTimeMillis(); log("ENDING $name x$rate: whole ${(end - began) / 1000}s, at 99 for ${if (to99 == 0L) 0 else (end - to99) / 1000}s; longest standstill: number ${worst[0] / 1000}s, size ${worst[1] / 1000}s, pictures ${worst[2] / 1000}s; after the last picture ${(end - lastWrite) / 1000}s; ${com.handytools.app.tools.power.VideoJob.written.get() - w0} written, ${out.length()} bytes ${bad ?: "ok"}")
+        }
+    }
 }

@@ -122,8 +122,8 @@ class ReceiptsAndSharingOnDeviceTest {
         rule.setContent { HandyTheme { ReceiptsRun({}) } }
         fun rows() = rule.onAllNodesWithTag("receipt-row").fetchSemanticsNodes().size
         fun looking() = rule.onAllNodesWithTag("autorun-stop").fetchSemanticsNodes().isNotEmpty()
-        val ended = runCatching { rule.waitUntil(120_000) { rows() >= 2 && !looking() } }.isSuccess
-        if (!ended) fail("rows ${rows()}, still looking ${looking()}, missed ${rule.onAllNodesWithTag("receipts-missed").fetchSemanticsNodes().size}, none ${rule.onAllNodesWithTag("receipts-none").fetchSemanticsNodes().size}, waiting ${ReceiptsWaiting.load(ctx).waiting}")
+        val wait = runCatching { rule.waitUntil(120_000) { rows() >= 2 && !looking() } }
+        if (wait.isFailure) fail("${wait.exceptionOrNull()}; rows ${rows()}, still looking ${looking()}, missed ${rule.onAllNodesWithTag("receipts-missed").fetchSemanticsNodes().size}, none ${rule.onAllNodesWithTag("receipts-none").fetchSemanticsNodes().size}, waiting ${ReceiptsWaiting.load(ctx).waiting}")
         val w = ReceiptsWaiting.load(ctx).waiting
         log("waiting: ${w.map { listOf(it.merchant, it.total, it.tax, it.taxOdd, it.dated) }}")
         assertEquals("the one saved twice waits once", 2, w.size)

@@ -166,15 +166,15 @@ object ForYouAndroid {
         first?.let { out += it }
         // The invoice a customer is most overdue on (Business, 23 Nov) comes before the car.
         invoices.filter { it.overdue(now) }.minByOrNull { it.due ?: now }?.let { d ->
-            out += Card("invoice-${d.id}", if (d.who.isEmpty()) "${d.number} isn't paid yet" else "${d.who} hasn't paid yet",
+            out += Card("invoice-${d.id}", if (d.who.isEmpty()) com.handytools.app.I18n.f("%@ isn't paid yet", d.number) else com.handytools.app.I18n.f("%@ hasn't paid yet", d.who),
                 "${d.currency}${"%,.2f".format(d.total)} · ${d.number}", "See unpaid", "invoice", "invoice")
         }
         if (parkedAt != null && parkedAt > 0 && now - parkedAt < 48L * 3600_000) {
             val mins = ((now - parkedAt) / 60_000).toInt()
             val ago = when {
                 mins < 1 -> "Parked just now"
-                mins < 60 -> "Parked $mins min ago"
-                mins < 24 * 60 -> "Parked ${mins / 60} h ago"
+                mins < 60 -> com.handytools.app.I18n.f("Parked %@ min ago", mins)
+                mins < 24 * 60 -> com.handytools.app.I18n.f("Parked %@ h ago", mins / 60)
                 else -> "Parked yesterday"
             }
             out += Card("car-$parkedAt", "Your car is saved", ago, "Find it", "parked", "car")

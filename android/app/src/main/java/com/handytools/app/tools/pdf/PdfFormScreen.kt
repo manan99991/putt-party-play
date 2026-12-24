@@ -226,16 +226,16 @@ private fun FieldRow(f: FormField, value: String, multiPage: Boolean, onChange: 
     val label = f.name + if (multiPage) " · " + I18n.t("page") + " ${f.page + 1}" else ""
     Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         when (f.kind) {
-            FormField.Kind.TEXT -> OutlinedTextField(value, onChange, label = { Text(label) }, singleLine = !f.multiline,
+            FormField.Kind.TEXT -> OutlinedTextField(value, onChange, label = { Text(com.handytools.app.I18n.t(label)) }, singleLine = !f.multiline,
                 minLines = if (f.multiline) 2 else 1, modifier = Modifier.fillMaxWidth().testTag("form-" + f.id))
             FormField.Kind.CHECKBOX -> Row(Modifier.fillMaxWidth().clickable { onChange(if (value.isEmpty()) "1" else "") }, verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(value.isNotEmpty(), { onChange(if (it) "1" else "") })
-                Text(label, color = MaterialTheme.colorScheme.onBackground)
+                Text(com.handytools.app.I18n.t(label), color = MaterialTheme.colorScheme.onBackground)
             }
-            FormField.Kind.CHOICE -> if (f.options.isEmpty()) OutlinedTextField(value, onChange, label = { Text(label) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            FormField.Kind.CHOICE -> if (f.options.isEmpty()) OutlinedTextField(value, onChange, label = { Text(com.handytools.app.I18n.t(label)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
             else {
                 var open by remember { mutableStateOf(false) }
-                Text(label, fontSize = 12.sp, color = Handy.palette.textSecondary)
+                Text(com.handytools.app.I18n.t(label), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 Column {
                     HSecondaryButton(value.ifEmpty { I18n.t("Choose…") }) { open = true }
                     DropdownMenu(open, { open = false }) {

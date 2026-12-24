@@ -204,12 +204,12 @@ fun ColumnScope.CapturePanel() {
     }
 
     fun speak(text: String) {
-        val engine = tts.value ?: run { toast(ctx, "Read-aloud isn't available on this phone"); return }
+        val engine = tts.value ?: run { toast(ctx, com.handytools.app.I18n.t("Read-aloud isn't available on this phone")); return }
         if (speaking) { engine.stop(); speaking = false; return }
         engine.setLanguage(Locale.getDefault())
         engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "capture")
         speaking = true
-        toast(ctx, "Reading aloud")
+        toast(ctx, com.handytools.app.I18n.t("Reading aloud"))
     }
 
     fun savePdf() {
@@ -352,7 +352,7 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
                         com.handytools.app.tools.receipts.ReceiptVault.items(r.text), com.handytools.app.tools.receipts.ReceiptVault.guessReturnDays(r.text, day), id))
                     ReceiptStore.save(ctx, list)
                     HandyHaptics.success(ctx)
-                    toast(ctx, "Saved to Receipts · ${(if (r.check) "" else r.total).ifBlank { "no total" }} · ${r.merchant.ifBlank { "Receipt" }}")
+                    toast(ctx, com.handytools.app.I18n.f("Saved to Receipts · %@ · %@", (if (r.check) "" else r.total).ifBlank { "no total" }, r.merchant.ifBlank { "Receipt" }))
                 }
             }
             ActionButton("📅 Set return / warranty reminder", false) { reminderOpen = !reminderOpen }
@@ -367,14 +367,14 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
                     HChip(when (val w = warranty ?: 12) { 12 -> "1 year (warranty)"; else -> (if (w % 12 == 0) com.handytools.app.I18n.fmt("%d years", w / 12) else com.handytools.app.I18n.fmt("%d months", w)) + " · " + com.handytools.app.I18n.t("Warranty") }, forWarranty) { forWarranty = true }
                 }
                 Spacer(Modifier.height(HandyTokens.Space8))
-                HPrimaryButton("Set reminder · ${CaptureClassifier.dayFmt.format(Date(whenMs))}") {
+                HPrimaryButton(com.handytools.app.I18n.f("Set reminder · %@", CaptureClassifier.dayFmt.format(Date(whenMs)))) {
                     val title = (if (!forWarranty) "Return window ends: " else "Warranty ends: ") + r.merchant.ifBlank { "receipt" }
                     open(ctx, Intent(Intent.ACTION_INSERT).setData(CalendarContract.Events.CONTENT_URI)
                         .putExtra(CalendarContract.Events.TITLE, title)
                         .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, whenMs)
                         .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, whenMs + 3_600_000L)
                         .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, true)
-                        .putExtra(CalendarContract.Events.DESCRIPTION, "Total ${r.total.ifBlank { "—" }}. Scanned with Tenzy."), "No calendar app found — the date is ${CaptureClassifier.dayFmt.format(Date(whenMs))}.")
+                        .putExtra(CalendarContract.Events.DESCRIPTION, com.handytools.app.I18n.f("Total %@. Scanned with Tenzy.", r.total.ifBlank { "—" })), com.handytools.app.I18n.f("No calendar app found — the date is %@.", CaptureClassifier.dayFmt.format(Date(whenMs))))
                     reminderOpen = false
                 }
             }
@@ -395,15 +395,15 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
                     if (r.email.isNotBlank()) putExtra(ContactsContract.Intents.Insert.EMAIL, r.email)
                     if (r.company.isNotBlank()) putExtra(ContactsContract.Intents.Insert.COMPANY, r.company)
                     if (r.title.isNotBlank()) putExtra(ContactsContract.Intents.Insert.JOB_TITLE, r.title)
-                    putExtra(ContactsContract.Intents.Insert.NOTES, "Scanned with Tenzy")
-                }, com.handytools.app.I18n.t("No contacts app found — the card text is copied instead.")) { copy(ctx, r.text, "Copied the card text") }
+                    putExtra(ContactsContract.Intents.Insert.NOTES, com.handytools.app.I18n.t("Scanned with Tenzy"))
+                }, com.handytools.app.I18n.t("No contacts app found — the card text is copied instead.")) { copy(ctx, r.text, com.handytools.app.I18n.t("Copied the card text")) }
             }
             if (r.phone.isNotBlank()) ActionButton("📞 Call ${r.phone}", false) {
                 open(ctx, Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + r.phone.filter { it.isDigit() || it == '+' })), com.handytools.app.I18n.t("This device can't make calls — number copied.")) { copy(ctx, r.phone, "Copied ${r.phone}") }
-            } else ActionButton("📞 No phone number found — copy card text", false) { copy(ctx, r.text, "Copied the card text") }
+            } else ActionButton("📞 No phone number found — copy card text", false) { copy(ctx, r.text, com.handytools.app.I18n.t("Copied the card text")) }
             if (r.email.isNotBlank()) ActionButton("✉️ Email ${r.email}", false) {
                 open(ctx, Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + r.email)), com.handytools.app.I18n.t("No email app found — address copied.")) { copy(ctx, r.email, "Copied ${r.email}") }
-            } else ActionButton("✉️ No email found — copy card text", false) { copy(ctx, r.text, "Copied the card text") }
+            } else ActionButton("✉️ No email found — copy card text", false) { copy(ctx, r.text, com.handytools.app.I18n.t("Copied the card text")) }
             ActionButton(readLabel, false, onSpeak)
         }
         CaptureKind.FLYER -> {
@@ -418,7 +418,7 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
                     .putExtra(CalendarContract.Events.EVENT_LOCATION, r.venue)
                     .putExtra(CalendarContract.Events.DESCRIPTION, r.text), com.handytools.app.I18n.t("No calendar app found — event text copied.")) { copy(ctx, r.text, "Copied") }
             }
-            if (r.venue.isNotBlank()) ActionButton("🗺️ Open in Maps · ${r.venue.take(28)}", false) {
+            if (r.venue.isNotBlank()) ActionButton(com.handytools.app.I18n.f("🗺️ Open in Maps · %@", r.venue.take(28)), false) {
                 open(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(r.venue))), com.handytools.app.I18n.t("No maps app found — venue copied.")) { copy(ctx, r.venue, "Copied ${r.venue}") }
             } else ActionButton("🗺️ No venue found — search the flyer text in Maps", false) {
                 open(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(r.event.ifBlank { r.text.take(60) }))))
@@ -436,9 +436,9 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
                     .putExtra(CalendarContract.Events.TITLE, com.handytools.app.I18n.f("Pay %@", r.merchant.ifBlank { com.handytools.app.I18n.t("Bill").lowercase() }) + (if (r.total.isBlank()) "" else " · ${r.total}"))
                     .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, due + 9 * 3_600_000L).putExtra(CalendarContract.EXTRA_EVENT_END_TIME, due + 10 * 3_600_000L)
                     .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, true).putExtra(CalendarContract.Events.DESCRIPTION, r.fields.joinToString("\n") { "${it.first}: ${it.second}" }),
-                    "No calendar app found — the date is ${CaptureClassifier.dayFmt.format(Date(due))}.")
+                    com.handytools.app.I18n.f("No calendar app found — the date is %@.", CaptureClassifier.dayFmt.format(Date(due))))
             }
-            ActionButton("📋 Copy all text", !(r.bill && r.dueMs != null)) { copy(ctx, r.text, "Copied ${r.words} words") }
+            ActionButton("📋 Copy all text", !(r.bill && r.dueMs != null)) { copy(ctx, r.text, com.handytools.app.I18n.f("Copied %@ words", r.words)) }
             ActionButton("🌐 Translate this", false) { translateOpen = !translateOpen }
             if (translateOpen) InlineTranslate(r.text)
             ActionButton("📄 Save as PDF", false, onPdf)
@@ -486,7 +486,7 @@ private fun InlineTranslate(text: String) {
                     .addOnSuccessListener { out -> output = out; working = false; translator.close(); Usage.use(ctx, "translate", Limits.FREE_TRANSLATE_PER_DAY) }
                     .addOnFailureListener { error = "Couldn't translate that — text is copied so you can paste it anywhere."; working = false; translator.close(); copy(ctx, text) }
             }
-            .addOnFailureListener { error = "Couldn't download the $otherName pack (needs a connection once). Text copied for any translator."; working = false; translator.close(); copy(ctx, text) }
+            .addOnFailureListener { error = com.handytools.app.I18n.f("Couldn't download the %@ pack (needs a connection once). Text copied for any translator.", otherName); working = false; translator.close(); copy(ctx, text) }
     }
     error?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Danger, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = HandyTokens.Space8)) }
     if (output.isNotEmpty()) {
@@ -544,7 +544,7 @@ private object CaptureSamples {
     val all = listOf(
         CaptureSample("Receipt", listOf("WHOLE FOODS MARKET", "", "Organic bananas      3.49", "Oat milk             4.99", "Sourdough            6.50", "Coffee beans        14.99", "Greens               5.21", "", "TOTAL              $42.18", "VISA ****4821", "14 JUN 2026 10:42"), 0xFFF4F1EA.toInt(), 0xFF222222.toInt(), 460),
         CaptureSample("Business card", listOf("", "  Priya Natarajan", "  Head of Partnerships", "  Northwind Labs", "", "  priya@northwind.io", "  +1 (312) 555-0148", "  northwind.io"), 0xFF1F2A44.toInt(), 0xFFFFFFFF.toInt(), 360),
-        CaptureSample("Event flyer", listOf("", "   SUMMER BLOCK PARTY", "", "   Sat 18 Jul 2026 · 4–9 PM", "   Riverside Park, Naperville", "", "   Live music · Food trucks", "   Free entry"), 0xFF7A2CFF.toInt(), 0xFFFFFFFF.toInt(), 460),
+        CaptureSample(com.handytools.app.I18n.t("Event flyer"), listOf("", "   SUMMER BLOCK PARTY", "", "   Sat 18 Jul 2026 · 4–9 PM", "   Riverside Park, Naperville", "", "   Live music · Food trucks", "   Free entry"), 0xFF7A2CFF.toInt(), 0xFFFFFFFF.toInt(), 460),
         CaptureSample("Document", listOf("SERVICE AGREEMENT", "", "This agreement is made between", "Northwind Labs (\"Provider\") and", "the Client, effective 1 Aug 2026.", "", "1. Scope. Provider will deliver…", "2. Term. Twelve (12) months.", "3. Fees. As set out in Schedule A."), 0xFFFFFFFF.toInt(), 0xFF222222.toInt(), 460),
     )
 }

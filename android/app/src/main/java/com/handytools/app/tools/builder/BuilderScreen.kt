@@ -82,7 +82,7 @@ object ChainStore {
  * anywhere else. The person's own tools come first, and only tools this phone can run are listed.
  */
 @Composable
-fun ShareToToolScreen(uri: Uri?, mime: String? = "image/*", text: String? = null, otherWay: String = "Just open the file",
+fun ShareToToolScreen(uri: Uri?, mime: String? = "image/*", text: String? = null, otherWay: String = com.handytools.app.I18n.t("Just open the file"),
                       openFirst: (() -> Unit)? = null, openLine: String = "Read it here", head: (@Composable () -> Unit)? = null, lead: (@Composable () -> Unit)? = null, onOpenInstead: () -> Unit) {
     val openTool = com.handytools.app.LocalOpenTool.current
     val ctx = LocalContext.current
@@ -353,9 +353,9 @@ fun BuilderScreen() {
             mine.toList().forEach { c ->
                 ChainRow(c, onRun = { running = c }, onEdit = { editHint = null; described = false; editing = c }, onCopy = { copy(ctx, c); note = "Copied. Paste it into Tenzy on another phone." }, onLink = { linking = c }, onDelete = { com.handytools.app.tools.bin.AppBin.keep(ctx, "tool", c.name, java.io.File(ctx.filesDir, "builder-chains.json"), "id", c.id); mine.removeAll { it.id == c.id }; saveAll() },
                     onRename = { newName = c.name; renaming = c },
-                    onTop = if (mine.firstOrNull()?.id == c.id) null else ({ mine.removeAll { it.id == c.id }; mine.add(0, c); saveAll(); note = "${c.name} is now first." }),
-                    onPin = { note = if (pinToHome(ctx, c)) "Follow the phone's prompt to put ${c.name} on your Home screen." else com.handytools.app.I18n.t("This phone's Home screen doesn't take shortcuts from apps.") },
-                    onDuplicate = { if (BuilderLimits.canSave(mine.size, premium)) { val k = c.copy(id = java.util.UUID.randomUUID().toString(), name = c.name + " copy", schedule = null, auto = AutoRun.OFF); mine.add(k); saveAll(); note = "Duplicated as ${k.name}." } else proForSave() })
+                    onTop = if (mine.firstOrNull()?.id == c.id) null else ({ mine.removeAll { it.id == c.id }; mine.add(0, c); saveAll(); note = com.handytools.app.I18n.f("%@ is now first.", c.name) }),
+                    onPin = { note = if (pinToHome(ctx, c)) com.handytools.app.I18n.f("Follow the phone's prompt to put %@ on your Home screen.", c.name) else com.handytools.app.I18n.t("This phone's Home screen doesn't take shortcuts from apps.") },
+                    onDuplicate = { if (BuilderLimits.canSave(mine.size, premium)) { val k = c.copy(id = java.util.UUID.randomUUID().toString(), name = c.name + " copy", schedule = null, auto = AutoRun.OFF); mine.add(k); saveAll(); note = com.handytools.app.I18n.f("Duplicated as %@.", k.name) } else proForSave() })
             }
             val sheetCount = SheetStore.all(ctx).size
             if (sheetCount > 0) HCard(Modifier.fillMaxWidth(), onClick = { showSheets = true }) { Column(Modifier.padding(HandyTokens.Space12)) { Text(com.handytools.app.I18n.t("My sheets"), style = MaterialTheme.typography.titleSmall); Text(if (sheetCount == 1) com.handytools.app.I18n.t("1 sheet your tools add to") else com.handytools.app.I18n.f("%@ sheets your tools add to", sheetCount), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) } }
@@ -536,7 +536,7 @@ private fun TheseScreen(uris: List<Uri>, kind: Kind, ask: String, onAsk: (String
 private fun BuildObjectTile(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     HCard(modifier, onClick = onClick) {
         Column(Modifier.fillMaxWidth().padding(vertical = HandyTokens.Space16), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
-            Text(label, style = MaterialTheme.typography.titleSmall)
+            Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.titleSmall)
         }
     }
 }
@@ -649,7 +649,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, described: Boolean =
             else -> Payload.Pic(samplePhoto())
         }
         for ((i, s) in chain.steps.withIndex()) {
-            if (!v.kind.feeds(s.block.takes)) { previews[i] = Preview.Bad("Needs ${s.block.takes.label} from the step above."); continue }
+            if (!v.kind.feeds(s.block.takes)) { previews[i] = Preview.Bad(com.handytools.app.I18n.f("Needs %@ from the step above.", s.block.takes.label)); continue }
             val why = ExtraSteps.unavailable(ctx, s.block)
             if (why != null) { previews[i] = Preview.Bad("Not available on this phone. $why"); return@LaunchedEffect }
             if (s.block in ExtraSteps.NO_PREVIEW) {
@@ -670,7 +670,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, described: Boolean =
         ToolHeader("Build a tool", com.handytools.app.I18n.t("Each step is tried on a sample so you can see it work."))
         OutlinedTextField(chain.name, { chain = chain.copy(name = it) }, Modifier.fillMaxWidth(), label = { Text(com.handytools.app.I18n.t("Name your tool")) }, singleLine = true)
         if ((chain.name.isBlank() || chain.name.trim() == "My tool") && chain.steps.isNotEmpty())
-            Text("No name yet. It will be saved as \u201C${ChainPlanner.autoName(chain)}\u201D.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Text(com.handytools.app.I18n.f("No name yet. It will be saved as “%@”.", ChainPlanner.autoName(chain)), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         if (described && chain.steps.isNotEmpty()) Text(com.handytools.app.I18n.f("This will: %@.", ChainPlanner.does(chain)), Modifier.testTag("builder-does"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground)
         hint?.let { Text(com.handytools.app.I18n.t(it), Modifier.testTag("builder-hint"), style = MaterialTheme.typography.bodyLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary) }
         Text(if (chain.steps.isEmpty()) com.handytools.app.I18n.t("You give it a photo, text, a video, a recording or a PDF. The first step decides which.") else com.handytools.app.I18n.f("You give it %@", com.handytools.app.I18n.t(chain.start.label)), style = MaterialTheme.typography.titleSmall)
@@ -726,7 +726,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, described: Boolean =
             }
             if (!premium) Text(com.handytools.app.I18n.t("Free tools use the basic steps. The ones marked Pro unlock with Tenzy Pro."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             missing.firstOrNull()?.let { first ->
-                Text(if (missing.size == 1) "${first.title} is greyed out on this phone. ${ExtraSteps.unavailable(ctx, first)}" else "${missing.size} steps are greyed out because this phone can't run them. Everything else works.",
+                Text(if (missing.size == 1) com.handytools.app.I18n.f("%@ is greyed out on this phone. %@", first.title, ExtraSteps.unavailable(ctx, first)) else com.handytools.app.I18n.f("%@ steps are greyed out because this phone can't run them. Everything else works.", missing.size),
                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             }
         }
@@ -822,7 +822,7 @@ internal fun StepSettings(s: Step, onChange: (Step) -> Unit) {
         }
         Block.PASSPORT_PHOTO -> Column {
             PriceDeal.PASSPORT.forEach { (id, label, _) ->
-                TextButton({ set("country", id) }) { Text(if ((s.settings["country"] ?: "us") == id) "● $label" else label) }
+                TextButton({ set("country", id) }) { Text((if ((s.settings["country"] ?: "us") == id) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.VIDEO_SHRINK -> com.handytools.app.ui.ChipRow {
@@ -832,17 +832,17 @@ internal fun StepSettings(s: Step, onChange: (Step) -> Unit) {
         }
         Block.RETURN_BY -> Row {
             val days = TextTidy.returnDays(s.settings["days"])
-            TextTidy.RETURN_WINDOWS.forEach { d -> TextButton({ set("days", d.toString()) }) { Text(if (d == days) "● $d days" else "$d days") } }
+            TextTidy.RETURN_WINDOWS.forEach { d -> TextButton({ set("days", d.toString()) }) { Text((if (d == days) "● " else "") + com.handytools.app.I18n.f("%@ days", d)) } }
         }
         Block.RESIZE_PHOTO -> Column {
             TextTidy.SIZES.forEach { (label, value) ->
-                TextButton({ set("size", value) }) { Text(if ((s.settings["size"] ?: "413x531") == value) "● $label" else label) }
+                TextButton({ set("size", value) }) { Text((if ((s.settings["size"] ?: "413x531") == value) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.CLEAN_TEXT -> com.handytools.app.ui.ChipRow {
             val shape = s.settings["shape"] ?: "lines"
             listOf("lines" to "Keep lines", "paragraph" to "One paragraph").forEach { (id, label) ->
-                TextButton({ set("shape", id) }) { Text(if (id == shape) "● $label" else label) }
+                TextButton({ set("shape", id) }) { Text((if (id == shape) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.SUMMARIZE -> {
@@ -855,67 +855,67 @@ internal fun StepSettings(s: Step, onChange: (Step) -> Unit) {
             Row {
                 val fmt = s.settings["format"] ?: "paragraph"
                 listOf("paragraph" to "Paragraph", "bullets" to "Bullets").forEach { (id, label) ->
-                    TextButton({ set("format", id) }) { Text(if (id == fmt) "● $label" else label) }
+                    TextButton({ set("format", id) }) { Text((if (id == fmt) "● " else "") + com.handytools.app.I18n.t(label)) }
                 }
             }
         }
         Block.VIDEO_TRIM -> {
             Row {
                 listOf("first" to "The start", "last" to "The end").forEach { (id, label) ->
-                    TextButton({ set("side", id) }) { Text(if ((if (s.settings["side"] == "last") "last" else "first") == id) "● $label" else label) }
+                    TextButton({ set("side", id) }) { Text((if ((if (s.settings["side"] == "last") "last" else "first") == id) "● " else "") + com.handytools.app.I18n.t(label)) }
                 }
             }
             com.handytools.app.ui.ChipRow {
                 val secs = s.settings["secs"]?.toIntOrNull() ?: 30
-                TextTidy.TRIM_LENGTHS.forEach { n -> TextButton({ set("secs", n.toString()) }) { Text(if (n == secs) "● $n sec" else "$n sec") } }
+                TextTidy.TRIM_LENGTHS.forEach { n -> TextButton({ set("secs", n.toString()) }) { Text((if (n == secs) "● " else "") + com.handytools.app.I18n.f("%@ sec", n)) } }
             }
         }
         Block.VIDEO_ROTATE -> Row {
             listOf("right" to "Right", "left" to "Left", "flip" to "Upside down").forEach { (id, label) ->
-                TextButton({ set("turn", id) }) { Text(if ((s.settings["turn"] ?: "right") == id) "● $label" else label) }
+                TextButton({ set("turn", id) }) { Text((if ((s.settings["turn"] ?: "right") == id) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.TRANSLATE -> {
             var open by remember { mutableStateOf(false) }
             val to = TextTidy.languageCode(s.settings["to"])
-            OutlinedButton({ open = true }) { Text("Into ${TextTidy.languageName(to)}") }
+            OutlinedButton({ open = true }) { Text(com.handytools.app.I18n.f("Translate into %@", TextTidy.languageShown(to))) }
             DropdownMenu(open, { open = false }) {
-                TextTidy.LANGUAGES.forEach { (code, name) -> DropdownMenuItem(text = { Text(name) }, onClick = { open = false; set("to", code) }) }
+                TextTidy.LANGUAGES.forEach { (code, name) -> DropdownMenuItem(text = { Text(TextTidy.languageShown(code)) }, onClick = { open = false; set("to", code) }) }
             }
             Text(com.handytools.app.I18n.t("The first time you use a language, the phone downloads it and needs a connection."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         Block.PHOTO_PDF -> com.handytools.app.ui.ChipRow {
             val size = s.settings["pagesize"] ?: "auto"
-            listOf("auto" to "Fit photo", "a4" to "A4", "letter" to "US Letter").forEach { (id, label) ->
-                TextButton({ set("pagesize", id) }) { Text(if (id == size) "● $label" else label) }
+            listOf("auto" to com.handytools.app.I18n.t("Fit photo"), "a4" to "A4", "letter" to "US Letter").forEach { (id, label) ->
+                TextButton({ set("pagesize", id) }) { Text((if (id == size) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.READ_ALOUD -> com.handytools.app.ui.ChipRow {
             val speed = s.settings["speed"] ?: "normal"
             listOf("slow" to "Slow", "normal" to "Normal", "fast" to "Fast").forEach { (id, label) ->
-                TextButton({ set("speed", id) }) { Text(if (id == speed) "● $label" else label) }
+                TextButton({ set("speed", id) }) { Text((if (id == speed) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.MAKE_QR -> com.handytools.app.ui.ChipRow {
             val st = s.settings["sturdiness"] ?: "normal"
-            listOf("normal" to "Normal", "high" to "High (survives a logo)").forEach { (id, label) ->
-                TextButton({ set("sturdiness", id) }) { Text(if (id == st) "● $label" else label) }
+            listOf("normal" to "Normal", "high" to com.handytools.app.I18n.t("High (survives a logo)")).forEach { (id, label) ->
+                TextButton({ set("sturdiness", id) }) { Text((if (id == st) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.SPEECH_TEXT -> {
             var open by remember { mutableStateOf(false) }
             val lang = s.settings["lang"] ?: "auto"
-            val label = if (lang == "auto") "Auto (phone language)" else (TextTidy.LANGUAGES.firstOrNull { it.first == lang }?.second ?: lang)
-            OutlinedButton({ open = true }) { Text("Spoken: $label") }
+            val label = if (lang == "auto") com.handytools.app.I18n.t("Auto (phone language)") else TextTidy.languageShown(lang)
+            OutlinedButton({ open = true }) { Text(com.handytools.app.I18n.f("Spoken: %@", label)) }
             DropdownMenu(open, { open = false }) {
                 DropdownMenuItem(text = { Text(com.handytools.app.I18n.t("Auto (phone language)")) }, onClick = { open = false; set("lang", "auto") })
-                TextTidy.LANGUAGES.forEach { (code, name) -> DropdownMenuItem(text = { Text(name) }, onClick = { open = false; set("lang", code) }) }
+                TextTidy.LANGUAGES.forEach { (code, name) -> DropdownMenuItem(text = { Text(TextTidy.languageShown(code)) }, onClick = { open = false; set("lang", code) }) }
             }
             Text(com.handytools.app.I18n.t("Set this to the language spoken in the recording."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         Block.REWRITE -> com.handytools.app.ui.ChipRow {
             val style = TextTidy.rewriteStyle(s.settings["style"])
-            TextTidy.REWRITE_STYLES.forEach { (id, label) -> TextButton({ set("style", id) }) { Text(if (id == style) "● $label" else label) } }
+            TextTidy.REWRITE_STYLES.forEach { (id, label) -> TextButton({ set("style", id) }) { Text((if (id == style) "● " else "") + com.handytools.app.I18n.t(label)) } }
         }
         Block.PDF_SHRINK -> com.handytools.app.ui.ChipRow {
             val mb = TextTidy.pdfLimit(s.settings["mb"])
@@ -957,7 +957,7 @@ internal fun StepSettings(s: Step, onChange: (Step) -> Unit) {
         Block.VIDEO_CELEBRATE -> CelebrateStepSettings(s.settings["theme"] ?: "", s.settings["text"] ?: "", { set("theme", it) }) { set("text", it) }
         Block.VIDEO_LOOP -> Row {
             listOf("boomerang" to "Forwards and back", "reverse" to "Backwards").forEach { (id, label) ->
-                TextButton({ set("style", id) }) { Text(if ((if (s.settings["style"] == "reverse") "reverse" else "boomerang") == id) "● $label" else label) }
+                TextButton({ set("style", id) }) { Text((if ((if (s.settings["style"] == "reverse") "reverse" else "boomerang") == id) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.CONVERT -> Row {
@@ -1212,7 +1212,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 val one = withContext(Dispatchers.Default) { FunSteps.photosGif(pages) }
                 if (one != null) {
                     result = Payload.Doc(one, "gif"); keep(Payload.Doc(one, "gif")); joined = withContext(Dispatchers.Default) { keepSmall(pages) }; look = "normal"; batch = out.filter { it.note != null }
-                    if (skipped > 0) message = "$skipped of ${picked.size} couldn't be used and were left out."
+                    if (skipped > 0) message = com.handytools.app.I18n.f("%@ of %@ couldn't be used and were left out.", skipped, picked.size)
                     busy = false; progress = ""
                     return@work
                 }
@@ -1223,7 +1223,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 val one = withContext(Dispatchers.Default) { ChainRunner.collage(pages) }
                 if (one != null) {
                     result = Payload.Pic(one); joined = withContext(Dispatchers.Default) { keepSmall(pages) }; look = "grid"; batch = out.filter { it.note != null }
-                    if (skipped > 0) message = "$skipped of ${picked.size} couldn't be used and were left out."
+                    if (skipped > 0) message = com.handytools.app.I18n.f("%@ of %@ couldn't be used and were left out.", skipped, picked.size)
                     busy = false; progress = ""
                     return@work
                 }
@@ -1239,7 +1239,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 progress = com.handytools.app.I18n.t("Working…")
                 finished(Payload.Doc(withContext(Dispatchers.Default) { if (sheets.isNotEmpty()) JpegPdf.make(sheets, pdfSize) else ChainRunner.onePdf(pages, chain.onePage, pdfSize) }, "pdf"))?.let { result = it; keep(it) }
                 batch = out.filter { it.note != null }          // the one PDF is the result; its photos aren't listed again under it
-                if (skipped > 0 && result != null) message = "$skipped of ${picked.size} couldn't be used and were left out."
+                if (skipped > 0 && result != null) message = com.handytools.app.I18n.f("%@ of %@ couldn't be used and were left out.", skipped, picked.size)
                 busy = false; progress = ""
                 return@work
             }
@@ -1607,7 +1607,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 }
                 val mime = files.map { it.extension }.distinct().singleOrNull()?.let { mimeFor(it) } ?: "*/*"
                 if (!Share.sendTo(ctx, fin.kind, fin.recipients, chain.name, text, files, mime)) {
-                    message = "${Finish.title(fin.kind)} isn't available on this phone, so here is the share menu instead."
+                    message = com.handytools.app.I18n.f("%@ isn't available on this phone, so here is the share menu instead.", Finish.title(fin.kind))
                     if (files.isNotEmpty()) Share.files(ctx, files, mime) else if (text != null) Share.text(ctx, text)
                 }
             }
@@ -1621,7 +1621,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             val files = ok.mapNotNull { it.file }
             if (files.isNotEmpty() && !busy) {
                 val mime = files.map { it.extension }.distinct().singleOrNull()?.let { mimeFor(it) } ?: "*/*"
-                HPrimaryButton("Save or share all (${files.size})") { com.handytools.app.tools.LookFirst.show(files, mime) }
+                HPrimaryButton(com.handytools.app.I18n.f("Save or share all (%@)", files.size)) { com.handytools.app.tools.LookFirst.show(files, mime) }
             }
             val texts = ok.mapNotNull { b -> b.text?.let { "$noun ${b.n}\n$it" } }
             if (texts.isNotEmpty()) HSecondaryButton("Copy all text") {

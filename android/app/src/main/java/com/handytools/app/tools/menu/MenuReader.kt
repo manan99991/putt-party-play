@@ -63,7 +63,7 @@ object MenuReader {
         if (c.isNotEmpty()) return Verdict.Clash(c)
         val avoidAll = diets.flatMap { it.avoids }.toSet()
         val likely = item.usually.intersect(avoidAll)
-        if (likely.isNotEmpty()) return Verdict.Ask("Usually made with " + likely.map { it.title.lowercase() }.sorted().joinToString(" and ") + " — ask before ordering")
+        if (likely.isNotEmpty()) return Verdict.Ask(com.handytools.app.I18n.f("Usually made with %@ — ask before ordering", likely.map { com.handytools.app.I18n.t(it.title).lowercase() }.sorted().joinToString(", ")))
         val meatFree = diets.contains(Diet.VEGETARIAN) || diets.contains(Diet.VEGAN)
         val why = item.caution
         if (why != null && meatFree) return Verdict.Ask(why)

@@ -203,7 +203,7 @@ fun ScrubberToolScreen() {
             val why = r.why
             videoWorking = false; videoProgress = null
             if (why == null) { videoOut = out; videoStatus = if (r.found || (!hideFaces && !hideText)) "Watch it through before you share it." else "No faces or words were found to hide. The location and other hidden details are gone. Watch it before you share it." }
-            else videoStatus = com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't process this clip ($why). Try a shorter video.")
+            else videoStatus = com.handytools.app.tools.PhoneRoom.why(ctx, com.handytools.app.I18n.f("Couldn't process this clip (%@). Try a shorter video.", why))
         }
     }
 
@@ -284,7 +284,7 @@ fun ScrubberToolScreen() {
                             }
                         }
                 ) {
-                    Image(shown.asImageBitmap(), "Scrubbed preview", Modifier.matchParentSize())
+                    Image(shown.asImageBitmap(), com.handytools.app.I18n.t("Scrubbed preview"), Modifier.matchParentSize())
                     // Live feedback while dragging: translucent accent boxes the brush is laying down
                     // (the real pixelation is baked into the preview on drag end).
                     Canvas(Modifier.matchParentSize()) {

@@ -96,7 +96,7 @@ private fun Big(label: String, icon: ImageVector, active: Boolean = false, modif
     ) {
         Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
             Icon(icon, null, Modifier.height(32.dp), tint = if (active) HandyColors.OnAccent else HandyColors.Accent)
-            Text(label, style = MaterialTheme.typography.titleMedium, color = if (active) HandyColors.OnAccent else MaterialTheme.colorScheme.onSurface)
+            Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.titleMedium, color = if (active) HandyColors.OnAccent else MaterialTheme.colorScheme.onSurface)
         }
     }
 }

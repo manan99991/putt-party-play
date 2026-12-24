@@ -394,7 +394,7 @@ private fun BuyCard(p: List<V3>, metric: Boolean) {
 @Composable
 private fun Stepper(label: String, minus: () -> Unit, plus: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.weight(1f), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
+        Text(com.handytools.app.I18n.t(label), Modifier.weight(1f), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
         TextButton(minus) { Text("−", fontSize = 20.sp, color = HandyColors.Accent) }
         TextButton(plus) { Text("+", fontSize = 20.sp, color = HandyColors.Accent) }
     }

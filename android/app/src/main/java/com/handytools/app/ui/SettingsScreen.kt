@@ -119,7 +119,7 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(t.t("Tenzy Pro"), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
-                    Text(if (BuildConfig.INTERNAL_UNLOCK) "Testing build" else if (premium) t.t(com.handytools.app.I18n.t("Every helper, no limits"))
+                    Text(if (BuildConfig.INTERNAL_UNLOCK) com.handytools.app.I18n.t("Testing build") else if (premium) t.t(com.handytools.app.I18n.t("Every helper, no limits"))
                         else t.f("%@ a month", HandyApp.instance.billing.monthlyPriceShown),
                         fontSize = 13.sp, color = Handy.palette.textSecondary)
                 }
@@ -244,7 +244,7 @@ internal fun Row2(icon: ImageVector, hex: Long, title: String, sub: String? = nu
         Column(Modifier.weight(1f)) {
             Text(title, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onBackground)
             // Wraps rather than being cut: a line that ends in "…" says nothing.
-            if (sub != null) Text(sub, fontSize = 12.sp, lineHeight = 15.sp, color = Handy.palette.textSecondary)
+            if (sub != null) Text(com.handytools.app.I18n.t(sub), fontSize = 12.sp, lineHeight = 15.sp, color = Handy.palette.textSecondary)
             if (value != null && large) Text(value, fontSize = 15.sp, color = Handy.palette.textSecondary)
         }
         if (value != null && !large) Text(value, fontSize = 15.sp, color = Handy.palette.textSecondary, maxLines = 1)
@@ -380,7 +380,7 @@ private fun ThemePicker(premium: Boolean, onLockedTap: () -> Unit) {
                     .clickable { HandyHaptics.light(ctx); if (locked) onLockedTap() else ThemeStore.set(ctx, th) }
                     .semantics(mergeDescendants = true) {
                         contentDescription = th.title + " theme" +
-                            if (selected) ", selected" else if (locked) ", Pro — tap to unlock" else ", tap to apply"
+                            if (selected) ", selected" else if (locked) com.handytools.app.I18n.t(", Pro — tap to unlock") else ", tap to apply"
                     }
             ) {
                 Box(
@@ -423,7 +423,7 @@ private fun SettingsRow(icon: ImageVector, title: String, sub: String, onClick: 
         Spacer(Modifier.width(HandyTokens.Space16))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
-            Text(sub, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Text(com.handytools.app.I18n.t(sub), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
     }

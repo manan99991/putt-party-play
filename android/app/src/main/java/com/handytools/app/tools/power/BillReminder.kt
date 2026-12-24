@@ -143,8 +143,8 @@ object BillReminder {
 
     fun words(due: LocalDate, amount: String?): Pair<String, String> {
         val amt = if (amount.isNullOrBlank()) "" else " of $amount"
-        val title = "Bill due " + due.format(java.time.format.DateTimeFormatter.ofPattern("MMM d"))
-        val body = "A bill$amt is due ${due.format(java.time.format.DateTimeFormatter.ofPattern("EEEE, MMM d"))}. Tap to open your scans."
+        val title = com.handytools.app.I18n.f("Bill due %@", due.format(java.time.format.DateTimeFormatter.ofPattern("MMM d")))
+        val body = com.handytools.app.I18n.f("A bill%@ is due %@. Tap to open your scans.", amt, due.format(java.time.format.DateTimeFormatter.ofPattern("EEEE, MMM d")))
         return title to body
     }
 

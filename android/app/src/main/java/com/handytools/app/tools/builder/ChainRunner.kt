@@ -178,11 +178,11 @@ object ChainRunner {
     suspend fun apply(step: Step, raw: Payload, dryRun: Boolean = false): Outcome = withContext(Dispatchers.Default) {
         val b = step.block
         fun none() = Outcome.Stopped(
-            if (b.takes == Kind.TEXT) "${b.title} didn't find anything in that text." else "${b.title} didn't find anything in it. Try a clearer or closer picture.", empty = true)
-        fun fail() = Outcome.Stopped("${b.title} couldn't finish. Try again.")
+            if (b.takes == Kind.TEXT) com.handytools.app.I18n.f("%@ didn't find anything in that text.", b.title) else com.handytools.app.I18n.f("%@ didn't find anything in it. Try a clearer or closer picture.", b.title), empty = true)
+        fun fail() = Outcome.Stopped(com.handytools.app.I18n.f("%@ couldn't finish. Try again.", b.title))
 
         // A step this phone can't do says so plainly instead of failing halfway.
-        ExtraSteps.unavailable(com.handytools.app.HandyApp.instance, b)?.let { return@withContext Outcome.Stopped("${b.title} isn't available on this phone. $it") }
+        ExtraSteps.unavailable(com.handytools.app.HandyApp.instance, b)?.let { return@withContext Outcome.Stopped(com.handytools.app.I18n.f("%@ isn't available on this phone. %@", b.title, it)) }
 
         // A photo saved as bytes by an earlier step is opened again for the next one.
         val input = if (b.takes == Kind.IMAGE && raw is Payload.Doc && raw.kind == Kind.PHOTO_FILE)
@@ -276,7 +276,7 @@ object ChainRunner {
                     val due = TextTidy.returnDeadline(r.purchaseMs, days, System.currentTimeMillis())
                     when {
                         r.total.isBlank() && r.items.isEmpty() && r.purchaseMs == null -> none()
-                        due <= System.currentTimeMillis() -> Outcome.Stopped("The $days-day return window for this receipt has already ended.")
+                        due <= System.currentTimeMillis() -> Outcome.Stopped(com.handytools.app.I18n.f("The %@-day return window for this receipt has already ended.", days))
                         else -> Outcome.Done(Payload.Doc(ics(TextTidy.returnTitle(r.merchant) + if (r.purchaseMs == null) " · " + com.handytools.app.I18n.t("Check the date") else "", due, due + 1_800_000L, "").toByteArray(), "ics"))
                     }
                 }
@@ -412,7 +412,7 @@ object ChainRunner {
                     else Outcome.Done(Payload.Doc(ics(c.event.ifBlank { "Event" }, start, c.endMs, c.venue).toByteArray(), "ics"))
                 }
                 // The newer steps (recordings, PDFs, links, codes, translating, more video) live in ExtraSteps.
-                else -> ExtraSteps.apply(step, input, dryRun) ?: Outcome.Stopped("${b.title} can't use that input.")
+                else -> ExtraSteps.apply(step, input, dryRun) ?: Outcome.Stopped(com.handytools.app.I18n.f("%@ can't use that input.", b.title))
             }
         } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { fail() }
     }

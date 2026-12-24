@@ -168,6 +168,7 @@ fun ScanCsvScreen() {
                 if (busy) WorkProgress("Reading…")
                 Text(t("Receipt → rows, business card → contact, flyer → calendar event, printed table → Excel or CSV."), fontSize = 12.sp, color = Handy.palette.textSecondary)
             } else {
+                if (busy) WorkProgress("Reading…")          // the next of several, while the one before is still on the page
                 ChipRow { listOf(DataGrab.Kind.RECEIPT, DataGrab.Kind.CARD, DataGrab.Kind.EVENT, DataGrab.Kind.TABLE).forEach { k -> HChip(k.title, kind == k) { picked = k } } }
                 if (kind != auto && auto != DataGrab.Kind.TEXT) Text(I18n.fmt("Detected as %1\$@ — you switched to %2\$@.", t(auto.title).lowercase(), t(kind.title).lowercase()), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 when (kind) {
@@ -186,7 +187,7 @@ fun ScanCsvScreen() {
                         scope.launch {
                             val said = com.handytools.app.tools.ai.OnDeviceAI.ask("This text was read from a photo of a table and may be jumbled. Return only the table, one row per line, cells separated by a tab. Keep every word and number exactly.", text.take(5000), 40_000)?.trim()
                             busy = false
-                            if (said != null && DataGrab.faithful(text, said)) { DataGrabSession.text = said } else tidy = "It couldn't be tidied without changing something, so it's left as it was read."
+                            if (said != null && DataGrab.faithful(text, said)) { DataGrabSession.text = said } else tidy = com.handytools.app.I18n.t("It couldn't be tidied without changing something, so it's left as it was read.")
                         }
                     }
                     tidy?.let { Text(t(it), fontSize = 12.sp, color = Handy.palette.textSecondary) }
