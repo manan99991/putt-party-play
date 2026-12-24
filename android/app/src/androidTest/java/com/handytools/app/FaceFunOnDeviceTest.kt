@@ -214,6 +214,27 @@ class FaceFunOnDeviceTest {
         }
     }
 
+    /** How much of the middle of the nose's place turned clown red, that wasn't red before (0 to 1). */
+    private fun noseThere(plain: Bitmap, f: Bitmap, x: Float, y: Float, wide: Float): Double { val rad = wide * 0.3f; var all = 0; var red = 0
+        fun isRed(p: Int) = Color.red(p) > 120 && Color.red(p) > Color.green(p) * 1.7 && Color.red(p) > Color.blue(p) * 1.7
+        for (iy in (y - rad).toInt()..(y + rad).toInt()) for (ix in (x - rad).toInt()..(x + rad).toInt()) { if (ix !in 0 until f.width || iy !in 0 until f.height || kotlin.math.hypot(ix - x, iy - y) > rad) continue; all++; if (isRed(f.getPixel(ix, iy)) && !isRed(plain.getPixel(ix, iy))) red++ }
+        return if (all == 0) 0.0 else red / all.toDouble() }
+    private fun isNose(share: Double) = share > 0.5
+
+    /** The clown nose on a made-up face (made by a picture model, nobody real), which can be looked at: with it, and the same film with the effect off. */
+    @Test fun theClownNoseIsWhereItBelongs() {
+        val clip = File(ctx.cacheDir, "selfie.mp4").also { f -> InstrumentationRegistry.getInstrumentation().context.assets.open("store/selfie.mp4").use { i -> f.outputStream().use { i.copyTo(it) } } }
+        val found = runBlocking { People.find(ctx, Uri.fromFile(clip), 3.0, masks = true, faces = true, parts = true, fill = true) }!!; val shots = File(ctx.filesDir, "shots").also { it.mkdirs() }
+        fun make(funny: String) = runBlocking { VideoEffects.make(ctx, Uri.fromFile(clip), VideoEffects.Recipe(funny = funny, amount = 0.7f), given = found) }?.let { frame(it, 1.0) } ?: frame(clip, 1.0)
+        val plain = baseline(clip, found); val on = make("clown"); val off = make("none"); for ((n, b) in listOf("clown-on" to on, "clown-off" to off)) File(shots, "$n.jpg").outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 95, it) }
+        val tip = com.handytools.app.tools.studio.StickerOverlay(found, "clown", on.width, on.height).placed(1.0).first(); val nose = found.facesAt(1.0).first().nose!!
+        val there = noseThere(plain, on, tip.at.x, tip.at.y, tip.width); val without = noseThere(plain, off, tip.at.x, tip.at.y, tip.width); val near = kotlin.math.hypot(tip.at.x / on.width - nose.x, tip.at.y / on.height - nose.y)
+        println("FACEFUN|clown nose|made-up face|red where it belongs ${"%.2f".format(there)}|with the effect off ${"%.2f".format(without)}|from the face's own nose ${"%.3f".format(near)}")
+        assertTrue("a red nose where it belongs: $there", isNose(there)); assertTrue("on the nose: $near", near < 0.03)
+        // The same check on the same film with the effect off must fail.
+        val fails = runCatching { assertTrue("a red nose where it belongs: $without", isNose(without)) }.exceptionOrNull(); println("FACEFUN|clown nose|the check with the effect off: ${fails?.message ?: "passed"}"); assertTrue("the check fails with the effect off", fails is AssertionError)
+    }
+
     @Test fun everyFaceEffectOnRealFaces() {
         val ui = InstrumentationRegistry.getInstrumentation().uiAutomation
         val names = android.os.ParcelFileDescriptor.AutoCloseInputStream(ui.executeShellCommand("ls /data/local/tmp/real")).bufferedReader().readText()
@@ -272,7 +293,17 @@ class FaceFunOnDeviceTest {
                     }
                     spot?.eyes?.forEach { ey -> println("FACEFUN|diag|photo$tried|${e.id}|change at eye ${p(ey)} ${"%.1f".format(diff(plain, f, ey.x - 0.03f, ey.y - 0.03f, ey.x + 0.03f, ey.y + 0.03f))}") }
                 }
-                if (e.id != "longlegs" && head < 0.6) failures += "${e.id} did nothing to the face ($head)"
+                // The nose is small on a far-off face: it is looked for where it belongs, by its color, and the same look must not find one when the effect is off.
+                if (e.id == "clown") {
+                    val off = runBlocking { VideoEffects.make(ctx, Uri.fromFile(clip), VideoEffects.Recipe(funny = "none", look = "none", amount = 0.7f), given = found) }?.let { o -> frame(o, 1.0).also { o.delete() } } ?: plain
+                    val tip = com.handytools.app.tools.studio.StickerOverlay(found, "clown", f.width, f.height).placed(1.0).firstOrNull(); val nose = spot?.nose
+                    if (tip == null || nose == null) failures += "clown: no nose to look at" else {
+                        val near = kotlin.math.hypot(tip.at.x / f.width - nose.x, tip.at.y / f.height - nose.y); val on = noseThere(plain, f, tip.at.x, tip.at.y, tip.width); val without = noseThere(plain, off, tip.at.x, tip.at.y, tip.width); val beside = noseThere(plain, f, tip.at.x + tip.width * 1.6f, tip.at.y, tip.width)
+                        println("FACEFUN|clown nose|photo$tried|red where it belongs ${"%.2f".format(on)}|beside it ${"%.2f".format(beside)}|with the effect off ${"%.2f".format(without)}|from the face's own nose ${"%.3f".format(near)}")
+                        if (!isNose(on)) failures += "clown: no red nose where it belongs ($on)"; if (isNose(beside)) failures += "clown: red beside the nose ($beside)"; if (near > 0.03) failures += "clown: the nose is off its place ($near)"
+                        if (isNose(without)) failures += "clown: this check finds a nose with the effect off ($without), so it proves nothing"
+                    }
+                } else if (e.id != "longlegs" && head < 0.6) failures += "${e.id} did nothing to the face ($head)"
                 if (e.id !in FaceFun.wholePicture && far > 2.0) failures += "${e.id} changed the far corner ($far)"
                 out.delete()
             }
