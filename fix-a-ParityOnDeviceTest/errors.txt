@@ -1,1 +1,1 @@
-12-23 23:02:09.085 E/native  ( 4703): E0000 00:00:1798066929.085057    5165 proto_data_store.cc:36] Could not open file /data/user/0/com.tenzy.toolkit/files/com.google.mlkit.acceleration/com.google.perception.acceleration_analytics_storage_v2.: No such file or directory
+12-24 08:18:29.337 E/native  ( 5076): E0000 00:00:1798100309.337113    5503 proto_data_store.cc:36] Could not open file /data/user/0/com.tenzy.toolkit/files/com.google.mlkit.acceleration/com.google.perception.acceleration_analytics_storage_v2.: No such file or directory
