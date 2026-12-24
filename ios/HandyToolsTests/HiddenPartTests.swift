@@ -76,7 +76,7 @@ final class HiddenPartTests: XCTestCase {
             try await check(await VideoEngine.trim(cut, start: 0.2, end: 1.0), "\(n) cut, cut again", longer: 0.7...1.0)
             if case .success(.video(let u)) = await ChainRunner.apply(ChainStep(block: .videoRotate), to: .video(cut)) { try await check(u, "\(n) cut, turned", longer: 1.3...1.6) } else { XCTFail("\(n): not turned") }
             if case .success(let p) = await ChainRunner.apply(ChainStep(block: .stripLocation), to: .video(cut)) { if case .video(let u) = p { try await check(u, "\(n) cut, safe to share", longer: 1.3...1.6) } }
-            let sound = try XCTUnwrap(await VideoEngine.extractAudio(cut)), heard = try await look(try bare(sound)); XCTAssertLessThan(heard.loud, 0.15, "\(n): the sound alone holds \(heard.loud) s of the cut-off tone")
+            let alone = await VideoEngine.extractAudio(cut), sound = try XCTUnwrap(alone), heard = try await look(try bare(sound)); XCTAssertLessThan(heard.loud, 0.15, "\(n): the sound alone holds \(heard.loud) s of the cut-off tone")
             try await check(await VideoEngine.layAudio(sound, under: cut), "\(n) cut, other sound", longer: 1.3...1.6)
             try await check(await VideoEngine.replaceAudio(video: cut, with: sound), "\(n) cut, voice changed", longer: 1.3...1.6)
             if let small = await SizeTarget.video(url: cut, targetBytes: 5_000_000) { try await check(small, "\(n) cut, under 5 MB", hidden: small != cut) }
