@@ -66,7 +66,7 @@ struct PaperCard: View {
         case .receipt:
             ReceiptResult(receipt: DataGrab.receipt(words), photo: picture, refineFrom: words).id(paper + papers.count)
         case .poster:
-            let e = DataGrab.event(read.text)
+            let e = DataGrab.event(read.text, heights: DataGrab.heights(for: read.text))
             EventCard(event: ICSParse.Event(title: e.title, start: e.start, end: e.end, location: e.location, notes: e.notes, url: e.url.isEmpty ? nil : e.url), primary: true)
             textBox
         case .card, .bill:

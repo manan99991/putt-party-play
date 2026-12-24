@@ -51,7 +51,14 @@ import XCTest
         XCTAssertNil(try plan("shrink my pdf but don't email it").chain.finish); XCTAssertEqual(try plan("shrink my pdf and email it").chain.finish?.kind, .mail)
         // Nothing left but what was refused: nothing is built.
         if case .plan(let p) = Describe.read("don't shrink my photo") { XCTFail("built \(p.chain.steps.map(\.block))") }
-        XCTAssertEqual(PlanKeep.refused(" shrink my photo and don't stretch it like last time ").odd.count, 1, "what we can't be sure of is said")
+    }
+    /// A "don't" nobody can place: asked about, never built over, whoever read the sentence. One we can place, or that isn't a refusal, is never asked about.
+    func testAnUnclearDontIsAskedAboutAndNeverBuilt() async {
+        for s in ["shrink my photo and don't stretch it like last time", "mute my video but don't let the ending go weird, never jiggle the frame", "make my photo a png without tilting it"] {
+            with(form(s.contains("video") ? ["videoMute"] : s.contains("png") ? ["convertImage=png"] : ["shrinkImage"], start: s.contains("video") ? "video" : "photo"))
+            for r in [Describe.read(s), await PlanModel.said(s)] { guard case .ask(let q) = r, q.doubt != nil else { XCTFail("\(s): \(r)"); continue }; XCTAssertTrue(q.question.contains("You said"), q.question) }
+        }
+        for s in ["shrink my photo without losing quality", "shrink my photo without making it blurry", "make my photo a png but don't shrink it", "don't forget to mute my video", "shrink my photo without ruining it", "rotate my video, don't change anything else"] { if case .ask(let q) = Describe.read(s) { XCTFail("\(s) asks: \(q.question)") } }
     }
 
     // MARK: d) sizes, lengths, speeds, languages
@@ -88,7 +95,7 @@ import XCTest
     }
     /// No step carries a setting its line doesn't show.
     func testNothingRunsThatThePlanDoesntShow() {
-        let quiet: Set<String> = ["flatten", "cc", "days", "open", "mark", "list"]; var bad: Set<String> = []
+        let quiet: Set<String> = ["password", "flatten", "cc", "days", "open", "mark", "list"]; var bad: Set<String> = []
         for s in known() + ["write out my spanish voice memo", "play my video at 1.5x speed"] {
             guard case .plan(let p) = Describe.read(s) else { continue }
             for st in p.chain.steps { var usual = Describe.defaults(st.block); if st.block == .hideSensitive { usual["what"] = "numbers" }; for (k, v) in st.settings where !v.isEmpty && v != usual[k] && !quiet.contains(k) { var n = st; n.settings[k] = usual[k]; if Describe.say(n) == Describe.say(st) { bad.insert("\(st.block.rawValue).\(k)=\(v) (\(s))") } } }
@@ -140,6 +147,56 @@ import XCTest
         _ = await PlanModel.said("mute my video and get it under 8 MB"); XCTAssertEqual(asked.n, 0)
         PlanModel.standIn = ({ _ in nil }, { _ in asked.n += 1; return PlanModel.Form(start: "pdf", steps: [.init(step: "pdfLock")]) })
         let w = await PlanModel.said("sort out my pdf"); XCTAssertEqual(asked.n, 1); XCTAssertFalse(built(w).contains(.pdfLock), "the cloud's answer is judged too")
+    }
+
+    // MARK: a step does what its own tool does
+
+    func testStepsLeaveNothingOut() async throws {
+        // A long text goes to the writing model in pieces, and every word is in one of them.
+        let long = (1...900).map { "Sentence number \($0) says something." }.joined(separator: " ") + "\n\n" + (901...1_500).map { "Line \($0)." }.joined(separator: "\n\n"), p = ChainMedia.pieces(long, limit: 5_000)
+        XCTAssertGreaterThan(p.count, 5); XCTAssertTrue(p.allSatisfy { $0.count <= 5_000 }); XCTAssertEqual(p.joined(separator: " ").split(whereSeparator: \.isWhitespace), long.split(whereSeparator: \.isWhitespace)); XCTAssertEqual(ChainMedia.pieces("short", limit: 5_000), ["short"])
+        // The worse of the two opinions is what a scam check says.
+        let calm = ScamAnalyzer.analyze("see you at 5"), r = ChainText.scamReport(calm, second: (.likelyScam, "It asks for a gift card.")); XCTAssertTrue(r.hasPrefix(ScamAnalyzer.Verdict.likelyScam.rawValue)); XCTAssertTrue(r.contains("gift card")); XCTAssertTrue(ChainText.scamReport(calm).hasPrefix(calm.verdict.rawValue))
+        // Typed pages and scanned ones in one PDF, 25 of them: the step and the tool read every one the same.
+        let page = CGRect(x: 0, y: 0, width: 612, height: 792), at: [NSAttributedString.Key: Any] = [.font: UIFont.boldSystemFont(ofSize: 34)]
+        let pdf = UIGraphicsPDFRenderer(bounds: page).pdfData { c in
+            for i in 1...25 {
+                c.beginPage(); let words = "Page marker \(i) of the agreement" as NSString
+                if i % 5 != 0 { words.draw(at: CGPoint(x: 40, y: 120), withAttributes: at) } else { UIGraphicsImageRenderer(size: page.size).image { x in UIColor.white.setFill(); x.fill(page); words.draw(at: CGPoint(x: 40, y: 120), withAttributes: at) }.draw(in: page) }
+            }
+        }
+        guard case .success(.text(let read)) = await ChainRunner.apply(ChainStep(block: .pdfText), to: .file(pdf, ext: "pdf")) else { return XCTFail("nothing read") }
+        for i in [1, 5, 10, 20, 24, 25] { XCTAssertTrue(read.contains("marker \(i) of"), "page \(i) is missing") }
+        XCTAssertEqual(read, DocEngine.pdfText(pdf).trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
+    /// The sentence, the plan and the finished PDF, opened again: what was forbidden is, and the word is across it.
+    func testALockedPDFObeysEveryWord() async throws {
+        let page = CGRect(x: 0, y: 0, width: 612, height: 792), at: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 24)]
+        let pdf = UIGraphicsPDFRenderer(bounds: page).pdfData { c in for i in 1...2 { c.beginPage(); ("Lease page \(i)" as NSString).draw(at: CGPoint(x: 40, y: 80), withAttributes: at) } }
+        let cases: [(String, Bool, Bool, String, Bool)] = [("protect my pdf, no copying", true, false, "", true), ("stop people printing my pdf", false, true, "", true), ("make my pdf so nobody can copy or print it and mark it confidential", false, false, "CONFIDENTIAL", true),
+            ("lock my pdf with the password tiger22 and block printing", false, true, "", false), ("lock my pdf with the password “blue moon”", true, true, "", false), ("mark my pdf confidential", true, true, "CONFIDENTIAL", true)]
+        for (s, prints, copies, mark, free) in cases {
+            let c = try plan(s).chain; guard case .success(.file(let d, _)) = await ChainRunner.run(c, input: .file(pdf, ext: "pdf")) else { XCTFail("\(s): didn't run \(c.steps)"); continue }
+            let k = try XCTUnwrap(PDFSecure.check(d, password: s.contains("tiger22") ? "tiger22" : s.contains("blue moon") ? "blue moon" : "", watermark: mark), s)
+            XCTAssertEqual(k.printingAllowed, prints, "\(s): printing"); XCTAssertEqual(k.copyingAllowed, copies, "\(s): copying"); XCTAssertEqual(k.opensWithoutPassword, free, "\(s): opens freely"); XCTAssertTrue(k.passwordOpens, "\(s): the password doesn't open it")
+            if !mark.isEmpty { XCTAssertTrue(k.watermarkFound, "\(s): no \(mark) on it") }; XCTAssertEqual(k.pages, 2)
+        }
+        XCTAssertNil(PlanKeep.secret("lock my pdf with a password")); XCTAssertNil(PlanKeep.guards(" make a copy of my pdf and lock it ", "make a copy of my pdf and lock it")["nocopy"])
+    }
+    /// A table, a contact and an event off pictures: the finished file has everything the tool's own page has.
+    func testPicturesBecomeTheSameFilesAsInTheirOwnTools() async throws {
+        func made(_ img: UIImage, _ b: Block) async throws -> String { guard case .success(.file(let d, _)) = await ChainRunner.run(Chain(id: "x", name: "x", steps: [ChainStep(block: .readText), ChainStep(block: b)]), input: .image(img)) else { XCTFail("\(b): nothing made"); throw No() }; return String(decoding: d, as: UTF8.self) }
+        let table = try XCTUnwrap(UIImage(contentsOfFile: XCTUnwrap(Bundle(for: Self.self).url(forResource: "orders-table", withExtension: "png")).path)), csv = try await made(table, .makeTable)
+        XCTAssertEqual(csv, DataGrab.tableCSV(ChainText.documentText(table))); XCTAssertEqual(csv.split(whereSeparator: \.isNewline).count, 7); XCTAssertTrue(csv.contains("1041,Maria Gonzalez-Hernandez,Aurora,3")); XCTAssertTrue(csv.contains("1046"))
+        func picture(_ lines: [(String, CGFloat)], _ size: CGSize) -> UIImage { UIGraphicsImageRenderer(size: size).image { x in UIColor.white.setFill(); x.fill(CGRect(origin: .zero, size: size)); var y: CGFloat = 50; for (t, s) in lines { (t as NSString).draw(at: CGPoint(x: 60, y: y), withAttributes: [.font: UIFont.boldSystemFont(ofSize: s), .foregroundColor: UIColor.black]); y += s * 1.7 } } }
+        let card = picture([("Priya Raman", 58), ("Operations Manager", 34), ("Lakeview Plumbing", 34), ("Office 630-555-0142", 32), ("Mobile 630-555-0177", 32), ("Fax 630-555-0190", 32), ("priya@lakeviewplumbing.com", 32), ("jobs@lakeviewplumbing.com", 32)], CGSize(width: 1000, height: 640))
+        let vcf = try await made(card, .businessCard), digits = vcf.filter(\.isNumber), own = DataGrab.card(ChainText.documentText(card))
+        for n in ["6305550142", "6305550177", "6305550190"] { XCTAssertTrue(digits.contains(n), "\(n) is missing: \(vcf)") }; for e in ["priya@lakeviewplumbing.com", "jobs@lakeviewplumbing.com"] { XCTAssertTrue(vcf.lowercased().contains(e), "\(e) is missing") }
+        XCTAssertEqual(vcf.components(separatedBy: "TEL;").count - 1, own.phones.count); XCTAssertEqual(vcf.components(separatedBy: "EMAIL;").count - 1, own.emails.count)
+        let year = Calendar.current.component(.year, from: Date()) + 1, flyer = picture([("Riverside Autumn Concert", 72), ("Saturday, March 6, \(year)", 40), ("7:30 PM", 40), ("Naper Hall, 200 Main Street", 34), ("Tickets at the door", 26)], CGSize(width: 1200, height: 700))
+        let ics = ICSParse.parse(try await made(flyer, .calendarEvent)), (page, ocr) = ChainText.readPage(flyer), words = ChainText.documentText(ocr, on: page), tool = DataGrab.event(words, heights: Dictionary(ocr.map { ($0.text, $0.box.height) }, uniquingKeysWith: max))
+        XCTAssertEqual(ics.title, tool.title); XCTAssertEqual(ics.start, tool.start); XCTAssertEqual(ics.location, tool.location); XCTAssertTrue(ics.title.contains("Concert"), ics.title); XCTAssertEqual(ics.start.map { Calendar.current.dateComponents([.month, .day, .hour, .minute], from: $0) }, DateComponents(month: 3, day: 6, hour: 19, minute: 30))
     }
 
     // MARK: what may go to Apple's cloud

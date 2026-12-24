@@ -87,7 +87,7 @@ enum Paper {
         }
 
         // An event poster before a business card: a poster also lists a phone and an email, but it has a day and a time.
-        let ev = DataGrab.event(text, now: now)
+        let ev = DataGrab.event(text, heights: Dictionary(lines.map { ($0.text, $0.box.height) }, uniquingKeysWith: max), now: now)
         let posterWords = Set(["tickets", "ticket", "rsvp", "admission", "join us", "upcoming", "doors open", "venue", "where", "when", "event", "events", "dinner", "concert", "party", "festival"].filter { has("\\b" + $0 + "\\b") })
         let dated = has(#"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}\b|\b\d{1,2} (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b"#)
         let timed = has(#"\b\d{1,2}(:\d{2})? ?(am|pm)\b"#)

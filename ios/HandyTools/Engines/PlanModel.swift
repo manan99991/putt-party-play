@@ -54,7 +54,8 @@ enum PlanModel {
         let phone = await plan(ask, by: .phone), first = choose(ask, rules, phone)
         if case .settled(let x) = first { return x }
         // The hardest ones only: Apple's bigger model, when this build has it and the person allows it.
-        if let cloud = await plan(ask, by: .cloud), PlanKeep.faults(ask, cloud).isEmpty {
+        // A password in the words never leaves the phone.
+        if PlanKeep.secret(ask) == nil, let cloud = await plan(ask, by: .cloud), PlanKeep.faults(ask, cloud).isEmpty {
             if case .between(let r, let m) = first { if same(cloud, r) { return .plan(r) }; if same(cloud, m) { return .plan(m) } }
             else if case .settled(let x) = choose(ask, rules, cloud) { return x }
         }

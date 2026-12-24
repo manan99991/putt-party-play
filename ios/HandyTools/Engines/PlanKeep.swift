@@ -64,7 +64,7 @@ enum PlanKeep {
 
     struct Refused { var blocks: Set<Block> = []; var odd: [String] = []; var send = false; var rest: String }
     private static let END = #"(?!and\b|then\b|but\b|so\b|just\b|only\b|also\b|please\b)"#
-    private static let never = Rx.of(#"\b(?:but |and |so |please )?(?:don'?t|do not|never|no need to|not to) (?!(?:let|allow|want|know|have|like|care|understand|think|mind|see|remember|ask)\b)((?:\#(END)[\w'/%-]+ ?){1,8})"#)
+    private static let never = Rx.of(#"\b(?:but |and |so |please )?(?:don'?t|do not|never|no need to|not to) (?:bother (?:with )?)?(?!(?:let|allow|want|know|have|like|care|understand|think|mind|see|remember|ask|need|worry|forget|use)\b)((?:\#(END)[\w'/%-]+ ?){1,8})"#)
     private static let without = Rx.of(#"\b(?:without|instead of|rather than|(?:but |and )?not) (?!(?:asking|needing|using|opening|typing|entering|knowing|coming|going|working|playing|loading|moving|having|being|getting|paying|signing up|needed|required|allowed)\b)((?:\w+ly )?\w{3,}(?:ing|ed)\b(?: \#(END)[\w'/%-]+){0,5})"#)
     private static let kept = Rx.of(#"(?:\b(?:but|and|while|still|,) ?|, ?)(?:please |to |still )?(?:keep|keeping|leave|leaving) (?!(?:only|just|it|them|pages?|the (?:first|last))\b)((?:\#(END)[\w'-]+ ?){1,5})"#)
     /// What spoils each thing a person may want left as it is.
@@ -72,7 +72,7 @@ enum PlanKeep {
         (#"\b(?:sound|audio|music|voices?)\b"#, [.videoMute]), (#"\b(?:location|place|gps|metadata|where)\b"#, [.stripLocation]), (#"\bbackground\b"#, [.cutout, .sticker]),
         (#"\bcolou?rs?\b"#, [.artFilter]), (#"\bfaces?\b"#, [.emojiFaces]), (#"\b(?:size|dimensions|resolution|shape|proportions)\b"#, [.resizePhoto, .videoVertical, .shrinkImage, .videoShrink, .pdfShrink]),
         (#"\b(?:pages|all of it|whole)\b"#, [.pdfPages, .videoTrim]), (#"\b(?:length)\b"#, [.videoTrim]), (#"\b(?:format)\b"#, [.convertImage]), (#"\b(?:language|english|spanish|french|german|italian)\b"#, [.translate]),
-        (#"\b(?:quality|originals?|as (?:it|they) (?:is|are)|names?|numbers?|text|words|writing|date|links?|password)\b"#, [])]
+        (#"\b(?:quality|blurr\w*|pixelated|grainy|fuzzy|worse|ugly|bad|anything else|originals?|as (?:it|they) (?:is|are)|names?|numbers?|text|words|writing|date|links?|password)\b"#, [])]
     private static let sending = Rx.of(#"^(?:e-?mail|send|post|share|text|message|upload)\w*\b"#)
     private static func spoilers(_ x: String) -> Set<Block>? { let hit = spoils.filter { Rx.of($0.0).hit(x) }; return hit.isEmpty ? nil : hit.reduce(into: Set<Block>()) { $0.formUnion($1.1) } }
     /// "Shrinking", "cropped", "hiding" → the word a rule knows.
@@ -97,6 +97,9 @@ enum PlanKeep {
             let roots = root(verb)
             if roots.contains(where: { ["touch", "change", "lose", "ruin", "affect", "alter", "remove", "delete", "take", "drop", "strip", "get", "erase", "cut", "los"].contains($0) }), let b = spoilers(x) { out.blocks.formUnion(b); continue }
             if roots.contains(where: { ["hide", "blur", "cover", "censor", "pixelate"].contains($0) }) { out.blocks.formUnion(hides); continue }
+            // "Without ruining it": every step makes a good copy, and the original is left alone.
+            if roots.contains(where: { ["ruin", "damage", "harm", "hurt", "spoil", "mess"].contains($0) }) { continue }
+            if roots.contains(where: { ["make", "mak"].contains($0) }), spoilers(x) != nil { continue }
             // A verb no step carries out ("don't print it") is kept to as it is.
             if let b = roots.compactMap({ PlanProof.does($0) }).first { out.blocks.formUnion(b); continue }
             let read = Set(PlanReader.read(x + " " + thing).jobs.map(\.block))
@@ -143,6 +146,24 @@ enum PlanKeep {
         let back = Rx.of(#"\b(?:anti|counter)-? ?clockwise\b"#).hit(s)
         if let m = Rx.of(#"\b(\d{2,3}) ?(?:degrees?|°)"#).find(s) { switch Int(m[1]) { case 90: return back || Rx.of(#"\bleft\b"#).hit(s) ? "left" : "right"; case 180: return "flip"; case 270: return back ? "right" : "left"; default: return nil } }
         return back ? "left" : nil
+    }
+
+    private static let NEVER = #"\b(?:no|not|never|stop\w*|block\w*|prevent\w*|without|disable\w*|can'?t|cannot|nobody|no ?one|don'?t (?:let|allow)|do not (?:let|allow)|forbid\w*|ban|turn off|protect\w* (?:\w+ ){0,3}(?:from|against))\b[^.;]{0,40}\b"#
+    /// What a locked PDF must not allow, the word across it and its password, when they were said, whichever rule made the step.
+    static func guards(_ s: String, _ ask: String) -> [String: String] {
+        var set: [String: String] = [:]
+        if Rx.of(NEVER + #"(?<!\ba )(?<!\bone )cop(?:y|ies|ied|ying|yable)\b"#).hit(s) { set["nocopy"] = "1" }
+        if Rx.of(NEVER + #"print(?:s|ed|ing|able)?\b"#).hit(s) { set["noprint"] = "1" }
+        if Rx.of(#"\bconfidential\b"#).hit(s) { set["mark"] = "CONFIDENTIAL" } else if Rx.of(#"\bdraft\b"#).hit(s) { set["mark"] = "DRAFT" } else if let w = PlanFill.words(ask) { set["mark"] = w }
+        if let w = secret(ask) { set["password"] = w }
+        if !set.isEmpty, !Rx.of(#"\b(?:pass ?words?|pass ?codes?|encrypt\w*|lock\w*)\b"#).hit(s) { set["open"] = "0" }
+        return set
+    }
+    /// The password itself, when it was given: in quotes, or a word with a figure in it. Never sent anywhere: `PlanModel` keeps such a sentence on the phone.
+    static func secret(_ ask: String) -> String? {
+        guard let m = Rx.of(#"(?i)\b(?:pass ?word|pass ?code)(?: is| of| to|:| =)? (?:["“']([^"”']{1,60})["”']|((?=\S*\d)[^\s,;"“”]{3,60}))"#).find(ask) else { return nil }
+        let w = m[1].isEmpty ? m[2].trimmingCharacters(in: CharacterSet(charactersIn: ".!?")) : m[1]
+        return w.isEmpty ? nil : w
     }
 
     private static let TONGUES = "(" + ChainText.languages.map { $0.name.lowercased() }.joined(separator: "|") + ")"
@@ -224,6 +245,7 @@ enum PlanKeep {
             if c.steps.contains(where: { $0.block == .videoSpeed }) { c = c.with(.videoSpeed, ["speed": speed(r)]) }
             else if c.startsWith == .video, let n = PlanFill.put(c, ChainStep(block: .videoSpeed, settings: ["speed": speed(r)])) { c = n }
         }
+        if c.steps.contains(where: { $0.block == .pdfLock }) { c = c.with(.pdfLock, guards(s, ask)) }
         if let t = turn(no.rest) { c = c.with(.videoRotate, ["turn": t]) }
         let was = from(s); if let was, c.steps.contains(where: { $0.block == .speechText }) { c = c.with(.speechText, ["lang": was]) }
         if let to = into(no.rest).first {
@@ -274,6 +296,9 @@ enum PlanKeep {
         return PlanProof.undone(part, out) || PlanProof.missed(part, out) ? nil : out
     }
 
+    /// Something was refused that can't be placed against any step ("don't stretch it like last time"): in the person's own words. It's asked about, never
+    /// built over.
+    static func unclear(_ ask: String) -> String? { let s = clean(ask); return refused(s, thing: named(s).map(word) ?? "").odd.first }
     /// Nothing is left of it but what was refused.
     static func refuses(_ ask: String, _ c: Chain) -> Bool { !refused(clean(ask), thing: c.startsWith.map(word) ?? "").blocks.isDisjoint(with: c.steps.map(\.block)) }
 
@@ -283,6 +308,7 @@ enum PlanKeep {
     static func faults(_ ask: String, _ p: Describe.Plan) -> [String] {
         let s = clean(ask), c = p.chain, no = refused(s, thing: c.startsWith.map(word) ?? ""); var out: [String] = []
         if !c.works { return ["the steps don't fit together"] }
+        if let o = no.odd.first { out.append("can't tell about \(o)") }
         if wrongStart(s, c) { out.append("starts from something else") }
         let bad = c.steps.map(\.block).filter(no.blocks.contains); if !bad.isEmpty { out.append("does what was refused: \(bad.map(\.rawValue))") }
         if c.finish != nil, leaves(c, s, no) == nil { out.append("sends it unasked") }

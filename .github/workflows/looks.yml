@@ -15,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
+      - run: bash ../.github/tools/room.sh 9
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - run: bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools
       - name: Build
@@ -36,7 +37,7 @@ jobs:
           for want in "iPhone SE|iPhone 17e|iPhone 16e|iPhone 13 mini" "iPhone 17 Pro Max|iPhone 16 Pro Max"; do
             set -- $(pick "$want"); UDID=$1; NAME=$2; [ -n "$UDID" ] || { echo "LOOKS| no simulator for $want"; continue; }
             echo "LOOKS| on $NAME"
-            xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID"; xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
+            echo "$UDID" >> looks-used.txt; xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID"; xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
             for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
             xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
             bash ../.github/tools/settle.sh 300
@@ -45,5 +46,13 @@ jobs:
               -destination "id=$UDID" -only-testing:HandyToolsUITests/LooksTests -parallel-testing-enabled NO 2>&1 | tee looks.log | grep -aE "LOOKS\||error: |Test Case .*(passed|failed)" || true
             tail -c 6000 looks.log > "$D/end.txt"
             (cd .. && bash .github/publish-log.sh "ios-looks-$NAME" "$D") || true
-            xcrun simctl shutdown "$UDID" 2>/dev/null || true
+            xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true; rm -rf "$D"
           done
+      # Nothing of ours stays on the Mac, also after a failure: the simulated phones this job used are emptied and its own folder is cleared.
+      - name: Leave nothing behind
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE/ios" || exit 0
+          [ -f looks-used.txt ] && sort -u looks-used.txt | while read -r u; do xcrun simctl shutdown "$u" 2>/dev/null; xcrun simctl erase "$u" || true; done
+          for x in DD looks-* looks.log build.log *.xcresult; do [ -e "$x" ] && rm -rf "$x"; done
+          df -h . | tail -1 | awk '{print "ROOM " $4 " free at the end"}'

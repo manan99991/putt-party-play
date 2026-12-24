@@ -395,13 +395,17 @@ enum DocEngine {
     /// has one (fast and exact), otherwise OCR each rendered page so even a scanned PDF yields text.
     static func pdfText(_ data: Data, progress: ((Double) -> Void)? = nil) -> String {
         guard let doc = PDFDocument(data: data), doc.pageCount > 0 else { return "" }
-        if let s = doc.string?.trimmingCharacters(in: .whitespacesAndNewlines), s.count > 2 { return s }
+        // Page by page: a contract with typed pages and two scanned ones came back without the scanned ones (24 Dec). A page with next to nothing typed
+        // on it (a number, a stamp) is looked at as a picture too. Every page, however many: "Read the PDF's words" stopped at 20.
+        let typed = (0..<doc.pageCount).map { (doc.page(at: $0)?.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
+        if typed.allSatisfy({ $0.count >= 20 }), let s = doc.string?.trimmingCharacters(in: .whitespacesAndNewlines) { return s }
         var out: [String] = []
         for i in 0..<doc.pageCount {
             if Task.isCancelled { return "" }
+            if typed[i].count >= 20 { out.append(typed[i]); progress?(Double(i + 1) / Double(doc.pageCount)); continue }
             guard let page = doc.page(at: i) else { continue }
-            let img = renderPage(page, maxWidth: 1600)
-            let t = text(recognize(img))
+            let seen = autoreleasepool { TableGrid.bands(recognize(renderPage(page, maxWidth: 1600))).map { $0.map(\.text).joined(separator: "  ") }.joined(separator: "\n") }
+            let t = seen.count > typed[i].count ? seen : typed[i]
             if !t.isEmpty { out.append(t) }
             progress?(Double(i + 1) / Double(doc.pageCount))
         }
