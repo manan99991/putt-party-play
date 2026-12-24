@@ -22,7 +22,9 @@ internal object PlanSpeed {
 
     /** The first speed named in [s0], or null. */
     fun find(s0: String): Said? = all(s0).firstOrNull()
-    fun all(s0: String): List<Said> { val s = s0.lowercase()
+    fun all(s0: String): List<Said> {
+        // "My slow motion video" says what it is, not which way it goes.
+        val s = Regex("""(?<=\b(?:my|this|the|a) )(?:slow[ -]?mo(?:tion)?|slow|fast)(?= (?:videos?|clips?|recordings?|films?)\b)""").replace(s0.lowercase()) { " ".repeat(it.value.length) }
         val found = ArrayList<Said>()
         HALF.findAll(s).forEach { found += Said(0.5, it.value.trim(), it.range) }
         fun add(m: MatchResult, n: Double, alone: Boolean) { if (found.any { it.at.first <= m.range.last && m.range.first <= it.at.last }) return
@@ -34,6 +36,10 @@ internal object PlanSpeed {
             add(m, n, m.value.endsWith("x") || m.value.endsWith("×")) }
         DOUBLE.findAll(s).forEach { add(it, 2.0, false) }; TRIPLE.findAll(s).forEach { add(it, 3.0, false) }
         return found.sortedBy { it.at.first } }
+    /** "Play my video at 10x", with no word for fast or slow: a speed all the same, and said as one. */
+    fun plain(ask: String): String { val s = ask.lowercase(); if (FAST.containsMatchIn(s) || SLOW.containsMatchIn(s) || !Regex("""\b(?:videos?|clips?|films?|movies?|footage|vídeos?|vidéos?)\b|वीडियो|動画|ビデオ|视频|影片""").containsMatchIn(s)) return ask
+        val m = TIMES.find(s)?.takeIf { it.groupValues[3].isNotEmpty() && !BIGGER.containsMatchIn(s.substring(it.range.last + 1)) && s.length == ask.length } ?: return ask
+        return ask.substring(0, m.range.last + 1) + " speed" + ask.substring(m.range.last + 1) }
     private val BIGGER = Regex("""^ (?:as )?(?:big|large|small|zoom|loud|long|short)""")
     /** How far the nearest word like [p] is from [at]. */
     private fun near(s: String, at: IntRange, p: Regex): Int = p.findAll(s).minOfOrNull { m -> if (m.range.first > at.last) m.range.first - at.last - 1 else (at.first - m.range.last - 1).coerceAtLeast(0) } ?: Int.MAX_VALUE
