@@ -69,7 +69,7 @@ final class WowPDFTests: XCTestCase {
     /// Everything readable in a file, wherever it is.
     private func everything(_ d: Data) throws -> String {
         let i = try XCTUnwrap(PDFInside.read(d))
-        return i.strings.joined(separator: " ") + i.streams.map { String(decoding: $0, as: UTF8.self) }.joined(separator: " ") + String(decoding: d, as: UTF8.self) + (try words(d))
+        return i.strings.joined(separator: " ") + i.notes.joined(separator: " ") + i.streams.map { String(decoding: $0, as: UTF8.self) }.joined(separator: " ") + String(decoding: d, as: UTF8.self) + (try words(d))
     }
 
     // MARK: Redact
@@ -97,6 +97,10 @@ final class WowPDFTests: XCTestCase {
         XCTAssertEqual(inside.pictures.count, 2, "\(inside.pictures)")
         XCTAssertTrue(try words(out, 2).contains("Third page mentions nothing"))
         XCTAssertEqual(doc.page(at: 2)?.annotations.compactMap { $0.url?.absoluteString }, ["https://example.com/fine"])
+        // With a box over the printed value too, it's nowhere: not in the words, not in any opened part of the file. (Above it is still printed, and found.)
+        XCTAssertTrue(all.contains("SECRETVALUE"), "the value is printed outside the box and should still be found, or the next line proves nothing")
+        let more = CGRect(x: 0.05, y: 0.56, width: 0.6, height: 0.08), two = try XCTUnwrap(DocEngine.redact(Self.trap(), boxes: [[box, more], [], []]))
+        XCTAssertFalse(try everything(two).contains("SECRETVALUE"), "the form's value is still in the file")
         // What can still be seen on page 1 can still be found. (The drawing next to the box is visible, so its words are too.)
         let seen = try words(out, 0); XCTAssertTrue(seen.lowercased().contains("visible words"), seen)
         let v = PDFRedactor.verify(out, source: try XCTUnwrap(PageImages(Self.trap())), boxes: [[box], [], []])
@@ -109,6 +113,88 @@ final class WowPDFTests: XCTestCase {
         let fake = try XCTUnwrap(PDFOverlay.rewrite(src) { i, s, c in if i == 0 { c.setFillColor(UIColor.black.cgColor); c.fill(CGRect(x: box.minX * s.width, y: box.minY * s.height, width: box.width * s.width, height: box.height * s.height)) } })
         let v = PDFRedactor.verify(fake, source: try XCTUnwrap(PageImages(src)), boxes: [[box]])
         XCTAssertFalse(v.clean, "words under a black box went unnoticed: \(v)")
+    }
+
+    // MARK: what untouched pages can hide
+
+    /// A PDF written out by hand. `parts` begin at object 1, the catalogue.
+    static func file(_ parts: [String]) -> Data {
+        var out = "%PDF-1.6\n", at: [Int] = []
+        for (i, o) in parts.enumerated() { at.append(out.utf8.count); out += "\(i + 1) 0 obj\n\(o)\nendobj\n" }
+        let x = out.utf8.count
+        out += "xref\n0 \(parts.count + 1)\n0000000000 65535 f \n" + at.map { String(format: "%010d 00000 n \n", $0) }.joined() + "trailer\n<< /Size \(parts.count + 1) /Root 1 0 R >>\nstartxref\n\(x)\n%%EOF\n"
+        return Data(out.utf8)
+    }
+    static func stream(_ d: String, _ s: String) -> String { "<< \(d) /Length \(s.utf8.count) >>\nstream\n\(s)\nendstream" }
+    /// Page 1 shows the name; page 2 is `page` with `content` (and more objects from number 8 on); page 3 is plainly typed.
+    private func trapped(_ page: String, _ content: String, catalog: String = "", more: [String] = []) -> Data {
+        Self.file(["<< /Type /Catalog /Pages 2 0 R \(catalog) >>", "<< /Type /Pages /Kids [3 0 R 4 0 R 9 0 R] /Count 3 /MediaBox [0 0 600 800] >>",
+                   "<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 5 0 R >> >> /Contents 6 0 R >>", "<< /Type /Page /Parent 2 0 R /Contents 7 0 R \(page.contains("/Resources") ? "" : "/Resources << /Font << /F1 5 0 R >> >>") \(page) >>",
+                   "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>", Self.stream("", "BT /F1 24 Tf 60 700 Td (Tenant Margaret Holloway) Tj ET"), Self.stream("", content),
+                   Self.stream("", "BT /F1 24 Tf 60 700 Td (Third page is plain) Tj ET"), "<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 5 0 R >> >> /Contents 8 0 R >>"] + more)
+    }
+    func testAnUntouchedPageCannotSmuggleTheNameAlong() throws {
+        let plain = "BT /F1 24 Tf 60 600 Td (Page two is here) Tj ET"
+        let xmp = Self.stream("/Type /Metadata /Subtype /XML", "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\"><dc:creator>Margaret Holloway</dc:creator></x:xmpmeta>")
+        let traps: [(String, Data)] = [
+            ("a description of the page (XMP)", trapped("/Metadata 10 0 R", plain, more: [xmp])),
+            ("another program's notes", trapped("/PieceInfo << /App << /LastModified (D:20260101) /Private (Margaret Holloway) >> >>", plain)),
+            ("a layer that is off", trapped("/Resources << /Font << /F1 5 0 R >> /Properties << /MC0 10 0 R >> >>", plain + " /OC /MC0 BDC BT /F1 24 Tf 60 500 Td (Margaret Holloway) Tj ET EMC",
+                                            catalog: "/OCProperties << /OCGs [10 0 R] /D << /OFF [10 0 R] /Order [10 0 R] >> >>", more: ["<< /Type /OCG /Name (Hidden) >>"])),
+            ("invisible words", trapped("", plain + " BT 3 Tr /F1 24 Tf 60 500 Td (Margaret Holloway) Tj ET")),
+            ("white on white", trapped("", plain + " BT 1 g /F1 24 Tf 60 500 Td (Margaret Holloway) Tj ET")),
+            ("outside the cut", trapped("/CropBox [0 0 600 650]", plain + " BT /F1 24 Tf 60 720 Td (Margaret Holloway) Tj ET")),
+            ("outside the page", trapped("", plain + " BT /F1 24 Tf 60 900 Td (Margaret Holloway) Tj ET")),
+            ("under an old black box", trapped("", plain + " BT /F1 24 Tf 60 500 Td (Margaret Holloway) Tj ET 0 g 50 490 300 40 re f")),
+            ("written over", trapped("", plain + " BT /F1 24 Tf 60 500 Td (Margaret Holloway) Tj ET 1 g 50 490 300 40 re f BT 0 g /F1 24 Tf 60 500 Td (Somebody Else Here) Tj ET")),
+            ("words said instead", trapped("", "/Span << /ActualText (Margaret Holloway) >> BDC " + plain + " EMC")),
+            ("a drawing with a description", trapped("/Resources << /Font << /F1 5 0 R >> /XObject << /Fm 10 0 R >> >>", plain + " /Fm Do", more: [Self.stream("/Type /XObject /Subtype /Form /BBox [0 0 600 800] /Metadata 11 0 R", "0 0 10 10 re f"), xmp])),
+        ]
+        for (name, src) in traps {
+            XCTAssertTrue(try everything(src).contains("Margaret"), "\(name): not in the test file, so it proves nothing"); XCTAssertEqual(PDFDocument(data: src)?.pageCount, 3, name)
+            let box = CGRect(x: 0.05, y: 0.08, width: 0.9, height: 0.07), imgs = try XCTUnwrap(PageImages(src, maxWidth: 2000))
+            let made = try XCTUnwrap(PDFRedactor.proven(src, source: imgs, boxes: [[box], [], []], typed: ["Margaret Holloway"]), "\(name): no copy")
+            let all = try everything(made.data)
+            XCTAssertFalse(all.contains("Margaret"), "\(name): the name is still in the file"); XCTAssertFalse(all.contains("Holloway"), "\(name): half the name is still in the file")
+            XCTAssertFalse(made.bare, "\(name): had to be made without words"); XCTAssertTrue(made.verdict.clean, "\(name): \(made.verdict)")
+            XCTAssertTrue(try words(made.data, 1).lowercased().contains(name == "written over" || name == "under an old black box" ? "page two" : "page two is here"), "\(name): \(try words(made.data, 1))")
+            // The third page is plainly typed, so it goes over as it is, unless the file has layers.
+            XCTAssertEqual(try XCTUnwrap(PDFInside.read(made.data)).pictures.count, name.contains("layer") ? 3 : 2, name)
+        }
+    }
+
+    func testShortNamesCountAsWholeWords() throws {
+        XCTAssertTrue(PDFRedactor.holds("ann", in: "https://x.com/Ann?id=1")); XCTAssertFalse(PDFRedactor.holds("ann", in: "Annual report")); XCTAssertTrue(PDFRedactor.holds("950", in: "rent-950.pdf")); XCTAssertFalse(PDFRedactor.holds("950", in: "19501"))
+        let doc = try XCTUnwrap(PDFDocument(data: typed([{ _ in self.put("Rent for Ann Li is 950 a month", 60, 100, 20) }, { _ in self.put("The second page", 60, 100) }])))
+        for (i, u) in ["https://example.com/Ann", "https://example.com/Annual"].enumerated() { let a = PDFAnnotation(bounds: CGRect(x: 60, y: 600 - i * 40, width: 100, height: 20), forType: .link, withProperties: nil); a.url = URL(string: u); doc.page(at: 1)?.addAnnotation(a) }
+        let src = try XCTUnwrap(doc.dataRepresentation()), at = try ["Ann", "Li", "950"].flatMap { try XCTUnwrap(PDFRedactor.places(of: $0, in: src)[0]) }; XCTAssertGreaterThanOrEqual(at.count, 3)
+        let out = try XCTUnwrap(PDFRedactor.proven(src, source: try XCTUnwrap(PageImages(src, maxWidth: 2000)), boxes: [at, []], typed: ["Ann", "Li", "950"]))
+        XCTAssertEqual(PDFDocument(data: out.data)?.page(at: 1)?.annotations.compactMap { $0.url?.absoluteString }, ["https://example.com/Annual"]); XCTAssertTrue(out.verdict.clean, "\(out.verdict)")
+        for w in ["Ann", "950"] { XCTAssertFalse(try words(out.data, 0).components(separatedBy: CharacterSet.alphanumerics.inverted).contains(w), "\(w): \(try words(out.data, 0))") }
+    }
+
+    func testAWordHalfUnderABoxIsGoneWhole() throws {
+        let src = typed([{ _ in self.put("Keys go to Margaret on Monday", 60, 100, 24) }]), imgs = try XCTUnwrap(PageImages(src, maxWidth: 2000))
+        let w = try XCTUnwrap(PDFRedactor.places(of: "Margaret", in: src)[0]?.first)
+        // The right half of the word; then its two halves under two boxes; then a line cut lengthways by two boxes, each a little less than half.
+        let half = CGRect(x: w.midX, y: w.minY, width: w.width / 2, height: w.height), left = CGRect(x: w.minX, y: w.minY, width: w.width / 2, height: w.height)
+        let top = CGRect(x: w.minX, y: w.minY, width: w.width, height: w.height * 0.48), low = CGRect(x: w.minX, y: w.minY + w.height * 0.5, width: w.width, height: w.height * 0.5)
+        for (name, boxes) in [("half", [half]), ("two halves", [left, half]), ("above and below", [top, low])] {
+            let out = try XCTUnwrap(PDFRedactor.proven(src, source: imgs, boxes: [boxes])), t = try words(out.data)
+            XCTAssertFalse(try everything(out.data).contains("Margaret"), name); XCTAssertFalse(t.contains("Marg"), "\(name): \(t)"); XCTAssertFalse(t.contains("garet"), "\(name): \(t)")
+            XCTAssertTrue(t.contains("Keys go to") && t.contains("Monday"), "\(name): what can be seen should be found: \(t)"); XCTAssertTrue(out.verdict.clean)
+        }
+        XCTAssertEqual(PDFRedactor.share(CGRect(x: 0, y: 0, width: 1, height: 1), under: [CGRect(x: 0, y: 0, width: 0.5, height: 1), CGRect(x: 0.5, y: 0, width: 0.5, height: 1)]), 1, accuracy: 0.01)
+    }
+
+    /// The reader gives no answer at all: there is still a copy, only pictures, proven without reading.
+    func testWhenNothingCanBeReadThereIsStillACleanCopy() throws {
+        let src = Self.trap(), box = CGRect(x: 0.05, y: 0.08, width: 0.9, height: 0.07), imgs = try XCTUnwrap(PageImages(src, maxWidth: 1600))
+        Scrubber.silent = { _ in true }; defer { Scrubber.silent = nil }
+        let out = try XCTUnwrap(PDFRedactor.proven(src, source: imgs, boxes: [[box], [], []])); XCTAssertTrue(out.bare); XCTAssertGreaterThan(out.verdict.unread, 0)
+        XCTAssertEqual(PDFDocument(data: out.data)?.pageCount, 3); XCTAssertEqual(try words(out.data).trimmingCharacters(in: .whitespacesAndNewlines), ""); XCTAssertFalse(try everything(out.data).contains("SECRET")); XCTAssertEqual(try XCTUnwrap(PDFInside.read(out.data)).pictures.count, 3)
+        // And a file that isn't clean never passes for one.
+        XCTAssertFalse(PDFRedactor.isBare(src, boxes: [[box]])); XCTAssertFalse(PDFRedactor.isBare(out.data, boxes: [[CGRect(x: 0.1, y: 0.4, width: 0.5, height: 0.1)]]), "a box that isn't black went unnoticed")
     }
 
     func testATypedNameIsFoundOnEveryPageAndIsGoneAfterwards() throws {

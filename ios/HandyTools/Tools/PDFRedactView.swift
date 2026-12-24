@@ -19,6 +19,8 @@ struct PDFRedactView: View {
     @Kept("PDFRedactView.finding") private var finding = false
     @Kept("PDFRedactView.foundNote") private var foundNote: String?
     @Kept("PDFRedactView.verdict") private var verdict: PDFRedactor.Verdict?
+    /// The copy is only pictures of the pages, because the first one couldn't be proven.
+    @Kept("PDFRedactView.bare") private var bare = false
     @Kept("PDFRedactView.resultPages") private var resultPages = PageImages(images: [])
     @Kept("PDFRedactView.runTask") private var runTask: Task<Void, Never>?
     @Kept("PDFRedactView.progress") private var progress = 0.0
@@ -107,7 +109,7 @@ struct PDFRedactView: View {
     /// Always in reach: a finger on the page draws, so the page can't be scrolled by it to get to a button below.
     private var finish: some View {
         VStack(spacing: HandySpacing.s8) {
-            if working { ToolProgressBar(value: progress > 0 ? progress : nil, label: "Removing it for good…"); StopJob { stop() } }
+            if working { ToolProgressBar(value: progress > 0 ? progress : nil, label: progress > 0.7 ? "Checking the hidden words are really gone…" : "Removing it for good…"); StopJob { stop() } }
             else {
                 Button { runRedact() } label: {
                     Label(L("Redact & preview"), systemImage: "eye.slash.fill").frame(maxWidth: .infinity)
@@ -161,10 +163,11 @@ struct PDFRedactView: View {
 
     private func resultView(_ out: Data) -> some View {
         VStack(spacing: HandySpacing.s12) {
+            // This page only opens with a copy that has been checked (PDFRedactor.proven).
             Label(L("What was under the boxes is gone, not just covered. The author, dates and notes inside the file are gone too."),
                   systemImage: "checkmark.shield.fill")
                 .font(HandyFont.caption).foregroundStyle(HandyColor.success)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("redact-proven")
             if pages.count > 1 { pager }
             // The finished file's own page.
             let shown = resultPages.indices.contains(page) ? resultPages[page] : pages[page]
@@ -173,11 +176,8 @@ struct PDFRedactView: View {
                 .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
             if let v = verdict {
-                if !v.clean {
-                    line("exclamationmark.triangle.fill", HandyColor.danger, LF("Still readable in the file: %@. Don't send it yet: make those boxes bigger and redact again.", (v.under + v.inside).prefix(5).joined(separator: ", ")))
-                } else if v.unread > 0 {
-                    line("exclamationmark.triangle.fill", HandyColor.amber, L("The boxes are burned in, but Tenzy couldn't read the finished file just now to prove it. Look it over before you send it."))
-                    Button(L("Try again")) { prove(out) }.compactButton()
+                if bare {
+                    line("photo.fill", HandyColor.amber, L("To be safe, every page is a picture now. It looks the same, but its words can't be searched or copied.") + (v.unread > 0 ? " " + L("Tenzy couldn't read the pages, so look yourself whether the same name stands somewhere else.") : ""))
                 } else {
                     line("checkmark.seal.fill", HandyColor.success, v.checked == 0 ? L("Checked: nothing readable was under the boxes.") : LF("Checked in the finished file: none of the %d hidden words is left under the boxes or tucked away inside it.", v.checked))
                 }
@@ -188,8 +188,6 @@ struct PDFRedactView: View {
                     }
                 }
                 if v.elsewhere.count > 1 { Button(L("Hide all of these too")) { cover(v.elsewhere) }.secondaryButton() }
-            } else {
-                HStack(spacing: 6) { BusySpinner(); Text(L("Checking the hidden words are really gone…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             }
             KeepShare([.data(out, name: outName, ext: "pdf")], lead: .share, tool: "Redact a PDF")
             Button(L("Edit the redactions")) { result = nil }.textButton()
@@ -235,26 +233,15 @@ struct PDFRedactView: View {
         let tell: @Sendable (Double) -> Void = { p in Task { @MainActor in progress = p } }
         runTask = Task { @MainActor in
             let was = fileName
-            let (out, plain): (Data?, Bool) = await offMain {
-                let gone = RedactFinder.hiddenWords(pages: imgs, boxes: boxes) + words, name = RedactFinder.norm(was)
-                return (DocEngine.redact(data, boxes: boxes, hidden: gone, progress: tell), gone.map(RedactFinder.norm).contains { $0.count >= 3 && name.contains($0) })
+            let (out, plain): (PDFRedactor.Proven?, Bool) = await offMain {
+                let out = PDFRedactor.proven(data, source: imgs, boxes: boxes, typed: words, progress: tell), name = was.lowercased()
+                return (out, (out?.hidden ?? []).flatMap { $0.split(whereSeparator: \.isWhitespace) }.map { RedactFinder.norm(String($0)) }.contains { $0.count >= 2 && PDFRedactor.holds($0, in: name) })
             }
             if Task.isCancelled { return }
             working = false
-            guard let out, let made = PageImages(out, maxWidth: 2000), made.count == imgs.count else { foundNote = L("Couldn't make the redacted copy. Your boxes are still here, so try again."); return }
+            guard let out, let made = PageImages(out.data, maxWidth: 2000), made.count == imgs.count else { foundNote = L("Couldn't make a copy that is surely clean, so there is nothing to send yet. Your boxes are still here. Try again."); return }
             outName = plain ? L("Redacted PDF") : "\(was) (\(L("redacted")))"
-            resultPages = made; result = out; HandyHaptics.success()
-            prove(out)
-        }
-    }
-
-    /// The finished file, read again: nothing under the boxes, nothing tucked away inside, and the hidden names looked for on every other page.
-    private func prove(_ out: Data) {
-        let boxes = (0..<pages.count).map { boxesByPage[$0] ?? [] }, imgs = pages, words = typed
-        verdict = nil
-        runTask = Task { @MainActor in
-            let v = await offMain { PDFRedactor.verify(out, source: imgs, boxes: boxes, typed: words) }
-            if result == out { verdict = v }
+            resultPages = made; verdict = out.verdict; bare = out.bare; result = out.data; HandyHaptics.success()
         }
     }
 

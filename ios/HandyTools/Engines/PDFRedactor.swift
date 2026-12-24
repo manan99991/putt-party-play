@@ -7,31 +7,71 @@ import NaturalLanguage
 /// picture is all that goes into the new file: not the page's words, pictures, links, notes, form values or hidden text. Its words are read again
 /// from the blacked-out picture, so what can still be seen can still be searched.
 ///
-/// 24 Dec: the other pages used to become pictures as well. They now go over as they are, with these taken off: the file's own details (author,
-/// title, dates), its list of contents, notes, form values and attachments (none is ever copied), and links that name something hidden. A page
-/// that carries more than it shows (many programs let all pages share one bag of pictures, so a hidden page's picture would travel along on a
-/// page nobody touched) is made afresh too.
+/// 24 Dec: the other pages used to become pictures as well. Now a page that is plainly typed, with nothing on it that can't be seen (PDFPlain),
+/// goes over as it is; every other page is made afresh too. The file's own details (author, title, dates), its list of contents, notes, form
+/// values and attachments are never copied, and a link that names something hidden is left off.
 enum PDFRedactor {
     static func redact(_ data: Data, boxes: [[CGRect]], hidden: [String] = [], progress: ((Double) -> Void)? = nil) -> Data? {
         guard let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
-        let any = boxes.contains { !$0.isEmpty }
         // What is under the boxes in the page's own text, with whatever the caller knows of.
-        var words = Set(hidden.map(RedactFinder.norm).filter { $0.count >= 4 })
+        var words = Set(hidden.flatMap { $0.split(whereSeparator: \.isWhitespace).map { RedactFinder.norm(String($0)) } + [RedactFinder.norm($0)] }.filter { $0.count >= 2 })
         for i in 0..<min(boxes.count, doc.pageCount) where !boxes[i].isEmpty {
             guard let p = doc.page(at: i) else { continue }
-            for w in under(p, boxes[i]) where w.count >= 4 { words.insert(w) }
+            for w in own(p) where share(w.box, under: boxes[i]) > touched { words.insert(RedactFinder.norm(w.text)) }
         }
-        guard let first = make(doc, boxes: boxes, words: words, all: false, progress: progress) else { return nil }
+        words = words.filter { $0.count >= 2 }
+        guard let first = make(doc, boxes: boxes, words: words, all: false, text: true, progress: progress) else { return nil }
         // Read back: a hidden word in anything but a page's visible content means something came along that shouldn't. Then no page is trusted.
-        if any, let inside = PDFInside.read(first), inside.said.contains(where: { s in let n = RedactFinder.norm(s); return words.contains { n.contains($0) } }) {
+        if boxes.contains(where: { !$0.isEmpty }), let inside = PDFInside.read(first), !leaks(words, in: inside).isEmpty {
             print("UPG| redact: a hidden word came along inside the file; every page made afresh")
-            return make(doc, boxes: boxes, words: words, all: true, progress: progress)
+            return make(doc, boxes: boxes, words: words, all: true, text: true, progress: progress)
         }
         return first
     }
 
-    private static func make(_ doc: PDFDocument, boxes: [[CGRect]], words: Set<String>, all: Bool, progress: ((Double) -> Void)?) -> Data? {
-        let out = NSMutableData()
+    /// The finished copy, only once it has been checked. When the check finds something, or can't read the page, the copy is made again with every
+    /// page a picture and no words in it at all; that can be proven without reading. nil when even that doesn't hold: then there is nothing to send.
+    struct Proven { let data: Data; let verdict: Verdict; let bare: Bool; let hidden: [String] }
+    static func proven(_ data: Data, source: PageImages, boxes: [[CGRect]], typed: [String] = [], progress: ((Double) -> Void)? = nil) -> Proven? {
+        var hidden = Set(typed)
+        for (i, b) in boxes.enumerated() where !b.isEmpty && i < source.count { for l in read(source[i]) ?? [] { for w in l where share(w.box, under: b) > touched { hidden.insert(w.text) } } }
+        let known = hidden.sorted()
+        var v = Verdict()
+        if let out = redact(data, boxes: boxes, hidden: known, progress: { progress?($0 * 0.7) }) {
+            if Task.isCancelled { return nil }
+            v = verify(out, source: source, boxes: boxes, typed: typed) { progress?(0.7 + $0 * 0.2) }
+            if v.clean, v.unread == 0 { return Proven(data: out, verdict: v, bare: false, hidden: known) }
+        }
+        guard !Task.isCancelled, let doc = PDFDocument(data: data), !doc.isLocked, let out = make(doc, boxes: boxes, words: [], all: true, text: false, progress: { progress?(0.9 + $0 * 0.1) }), isBare(out, boxes: boxes) else { return nil }
+        v.under = []; v.inside = []
+        return Proven(data: out, verdict: v, bare: true, hidden: known)
+    }
+
+    /// Nothing but pictures of the pages, with black where the boxes are: no words, links, details or notes anywhere in the file.
+    static func isBare(_ d: Data, boxes: [[CGRect]]) -> Bool {
+        guard let doc = PDFDocument(data: d), let inside = PDFInside.read(d), inside.said.isEmpty, inside.notes.isEmpty, doc.outlineRoot == nil else { return false }
+        for i in 0..<doc.pageCount {
+            guard let p = doc.page(at: i), p.annotations.isEmpty, (p.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
+            guard i < boxes.count, !boxes[i].isEmpty else { continue }
+            let ok: Bool = autoreleasepool {
+                guard let cg = DocEngine.renderPage(p, maxWidth: 1000).cgImage else { return false }
+                return boxes[i].allSatisfy { b in
+                    [(0.5, 0.5), (0.15, 0.5), (0.85, 0.5), (0.5, 0.25), (0.5, 0.75)].allSatisfy { x, y in
+                        guard let one = cg.cropping(to: CGRect(x: ((b.minX + b.width * x) * CGFloat(cg.width)).rounded(.down), y: ((b.minY + b.height * y) * CGFloat(cg.height)).rounded(.down), width: 1, height: 1)) else { return false }
+                        var v: UInt8 = 255
+                        CGContext(data: &v, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 1, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)?.draw(one, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+                        return v < 60
+                    }
+                }
+            }
+            guard ok else { return false }
+        }
+        return true
+    }
+
+    /// `text`: the words that can still be seen are written back, invisibly, so the copy can be searched.
+    private static func make(_ doc: PDFDocument, boxes: [[CGRect]], words: Set<String>, all: Bool, text: Bool, progress: ((Double) -> Void)?) -> Data? {
+        let out = NSMutableData(), any = boxes.contains { !$0.isEmpty }, layers = any && PDFPlain.layers(doc)
         var box = CGRect(x: 0, y: 0, width: 612, height: 792)
         guard let consumer = CGDataConsumer(data: out as CFMutableData), let ctx = CGContext(consumer: consumer, mediaBox: &box, [kCGPDFContextCreator as String: "Tenzy"] as CFDictionary) else { return nil }
         for i in 0..<doc.pageCount {
@@ -42,30 +82,37 @@ enum PDFRedactor {
                 var media = CGRect(origin: .zero, size: size)
                 ctx.beginPDFPage([kCGPDFContextMediaBox as String: NSData(bytes: &media, length: MemoryLayout<CGRect>.size)] as CFDictionary)
                 defer { ctx.endPDFPage() }
-                if !all, mine.isEmpty, let raw = page.pageRef, !PDFInside.carriesMore(raw) {
-                    PDFOverlay.carryLinks(page, index: i, of: doc, size: size, to: ctx, drop: { a in let n = RedactFinder.norm(a); return words.contains { n.contains($0) } })
+                if !all, mine.isEmpty, !layers, let raw = page.pageRef, PDFPlain.page(page) {
+                    PDFOverlay.carryLinks(page, index: i, of: doc, size: size, to: ctx, drop: { a in words.contains { holds($0, in: a) } })
                     ctx.saveGState()
                     if page.rotation % 360 != 0 || page.bounds(for: .mediaBox).origin != .zero {
                         ctx.concatenate(raw.getDrawingTransform(.mediaBox, rect: media, rotate: 0, preserveAspectRatio: true))
                     }
                     ctx.drawPDFPage(raw)
-                    for a in page.annotations where a.shouldDisplay && a.type != "Popup" { a.draw(with: .mediaBox, in: ctx) }
                     ctx.restoreGState()
                     return true
                 }
                 // About 200 dots an inch: sharp on paper.
                 let clean = DocEngine.renderPage(page, maxWidth: min(3400, max(1600, size.width * 200 / 72)), maxScale: 6)
+                let k = CGSize(width: clean.size.width / size.width, height: clean.size.height / size.height)
+                // What other readers don't show, because it lies outside the page's cut, isn't shown here either.
+                let cut = page.bounds(for: .cropBox).intersection(page.bounds(for: .mediaBox)).applying(page.transform(for: .mediaBox))
                 let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1; fmt.opaque = true
                 let img = UIGraphicsImageRenderer(size: clean.size, format: fmt).image { c in
-                    clean.draw(at: .zero); UIColor.black.setFill()
+                    UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: clean.size))
+                    c.cgContext.saveGState()
+                    if !cut.isNull, !cut.isEmpty { c.cgContext.clip(to: CGRect(x: cut.minX * k.width, y: (size.height - cut.maxY) * k.height, width: cut.width * k.width, height: cut.height * k.height)) }
+                    clean.draw(at: .zero)
+                    c.cgContext.restoreGState()
+                    UIColor.black.setFill()
                     for b in mine { c.fill(CGRect(x: b.minX * clean.size.width, y: b.minY * clean.size.height, width: b.width * clean.size.width, height: b.height * clean.size.height).integral) }
                 }
                 guard let jpeg = img.jpegData(compressionQuality: 0.88), let src = CGDataProvider(data: jpeg as CFData),
                       let pic = CGImage(jpegDataProviderSource: src, decode: nil, shouldInterpolate: true, intent: .defaultIntent) else { return false }
                 ctx.draw(pic, in: media)
+                guard text else { return true }
                 ctx.saveGState(); ctx.translateBy(x: 0, y: size.height); ctx.scaleBy(x: 1, y: -1)
-                // Nothing that stands under a box is written down, whatever the reader thinks it saw at its edge.
-                DocEngine.drawInvisible(DocEngine.recognize(img).filter { l in !mine.contains { RedactFinder.covered(l.box, by: $0) > 0.5 } }, in: media, on: ctx)
+                DocEngine.drawInvisible((read(img) ?? []).flatMap { left($0, boxes: mine, words: words) }, in: media, on: ctx)
                 ctx.restoreGState()
                 return true
             }
@@ -76,13 +123,93 @@ enum PDFRedactor {
         return out as Data
     }
 
-    /// The words of the page's own text under the boxes, plain (see RedactFinder.norm).
+    /// A word a fifth or more of which is under black counts as hidden, whole: half a name gives the name away.
+    static let touched: CGFloat = 0.2
+
+    /// What of a line read from the finished picture may be written down: not a word that touches black, nor a hidden word the reader made up
+    /// from what sticks out beside it.
+    static func left(_ line: [DocEngine.OCRLine], boxes: [CGRect], words: Set<String>) -> [DocEngine.OCRLine] {
+        var out: [DocEngine.OCRLine] = [], run: [DocEngine.OCRLine] = []
+        func end() { if !run.isEmpty { out.append(.init(text: run.map(\.text).joined(separator: " "), box: run.dropFirst().reduce(run[0].box) { $0.union($1.box) })) }; run = [] }
+        for w in line {
+            let n = RedactFinder.norm(w.text), near = boxes.contains { $0.insetBy(dx: -w.box.height * 1.5, dy: -w.box.height * 0.5).intersects(w.box) }
+            if share(w.box, under: boxes) > 0.02 || words.contains(where: { h in h.count >= 4 ? n.contains(h) : near && n == h }) || (near && n.count >= 2 && words.contains { $0.count > n.count && ($0.hasPrefix(n) || $0.hasSuffix(n)) }) { end() } else { run.append(w) }
+        }
+        end()
+        return out
+    }
+
+    /// How much of `a` lies under the boxes together: two boxes that each cover half of it cover all of it.
+    static func share(_ a: CGRect, under boxes: [CGRect]) -> CGFloat {
+        let near = boxes.filter { $0.intersects(a) }; guard !near.isEmpty, a.width > 0, a.height > 0 else { return 0 }
+        var hit = 0
+        for x in 0..<20 { for y in 0..<6 { let p = CGPoint(x: a.minX + a.width * (CGFloat(x) + 0.5) / 20, y: a.minY + a.height * (CGFloat(y) + 0.5) / 6); if near.contains(where: { $0.contains(p) }) { hit += 1 } } }
+        return CGFloat(hit) / 120
+    }
+
+    /// Four letters or more: anywhere. Two or three ("Ann", "Li", "950"): as a word of its own, or "Annual" would count.
+    static func holds(_ word: String, in s: String) -> Bool {
+        if word.count >= 4 { return RedactFinder.norm(s).contains(word) }
+        return s.lowercased().split { !$0.isLetter && !$0.isNumber }.contains { $0 == word }
+    }
+    static func leaks(_ words: Set<String>, in all: PDFInside.All) -> [String] {
+        let said = all.said + all.notes
+        return words.filter { w in w.count >= 2 && said.contains { holds(w, in: $0) } }.sorted()
+    }
+
+    /// The page's own words, each with its place as the page is shown.
+    static func own(_ page: PDFPage) -> [DocEngine.OCRLine] {
+        guard let s = page.string as NSString? else { return [] }
+        let shown = PDFOverlay.displaySize(page), turn = page.transform(for: .mediaBox)
+        var out: [DocEngine.OCRLine] = [], text = "", box = CGRect.null
+        func end() {
+            if !text.isEmpty, !box.isNull { out.append(.init(text: text, box: CGRect(x: box.minX / shown.width, y: 1 - box.maxY / shown.height, width: box.width / shown.width, height: box.height / shown.height))) }
+            text = ""; box = .null
+        }
+        for i in 0..<s.length {
+            guard let u = UnicodeScalar(s.character(at: i)) else { text += (s.substring(with: s.rangeOfComposedCharacterSequence(at: i)) as String); continue }
+            if CharacterSet.whitespacesAndNewlines.contains(u) { end(); continue }
+            let b = page.characterBounds(at: i).applying(turn); text.unicodeScalars.append(u); if b.width > 0, b.height > 0 { box = box.union(b) }
+        }
+        end()
+        return out
+    }
+
+    /// The lines on a picture, word by word with each word's place. nil: there is writing, and no answer.
+    static func read(_ img: UIImage) -> [[DocEngine.OCRLine]]? {
+        if Scrubber.silent?(VNRecognizeTextRequest()) != true, let cg = img.normalizedUp().cgImage {
+            let req = VNRecognizeTextRequest()
+            req.recognitionLevel = .accurate; req.usesLanguageCorrection = false; req.automaticallyDetectsLanguage = true; req.minimumTextHeight = 0.006
+            if (try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([req])) != nil, let read = req.results, !read.isEmpty {
+                return read.compactMap { l -> [DocEngine.OCRLine]? in
+                    guard let top = l.topCandidates(1).first else { return nil }
+                    return pieces(top.string) { r in (try? top.boundingBox(for: r))?.boundingBox ?? nil }.map { t, b -> DocEngine.OCRLine in
+                        let v = b ?? l.boundingBox; return .init(text: t, box: CGRect(x: v.minX, y: 1 - v.maxY, width: v.width, height: v.height))
+                    }
+                }
+            }
+        }
+        // The other ways of reading give whole lines: each word gets its share of the line by its letters.
+        return RedactFinder.read(img)?.map { l -> [DocEngine.OCRLine] in
+            let n = CGFloat(max(1, l.text.count))
+            return pieces(l.text) { r -> CGRect? in
+                let from = CGFloat(l.text.distance(from: l.text.startIndex, to: r.lowerBound)), len = CGFloat(l.text.distance(from: r.lowerBound, to: r.upperBound))
+                return CGRect(x: l.box.minX + l.box.width * from / n, y: l.box.minY, width: l.box.width * len / n, height: l.box.height)
+            }.map { t, b -> DocEngine.OCRLine in .init(text: t, box: b ?? l.box) }
+        }
+    }
+    private static func pieces(_ s: String, _ place: (Range<String.Index>) -> CGRect?) -> [(String, CGRect?)] {
+        s.split(whereSeparator: \.isWhitespace).map { (String($0), place($0.startIndex..<$0.endIndex)) }
+    }
+
+    /// The words of the finished page's own text under the boxes, plain (see RedactFinder.norm).
     static func under(_ page: PDFPage, _ boxes: [CGRect]) -> [String] {
         let shown = PDFOverlay.displaySize(page), back = page.transform(for: .mediaBox).inverted()
-        return boxes.flatMap { b -> [String] in
+        let picked = boxes.flatMap { b -> [String] in
             let r = CGRect(x: b.minX * shown.width, y: (1 - b.maxY) * shown.height, width: b.width * shown.width, height: b.height * shown.height).applying(back)
-            return (page.selection(for: r)?.string ?? "").split(whereSeparator: \.isWhitespace).map { RedactFinder.norm(String($0)) }.filter { !$0.isEmpty }
+            return (page.selection(for: r)?.string ?? "").split(whereSeparator: \.isWhitespace).map { RedactFinder.norm(String($0)) }
         }
+        return Array(Set((picked + own(page).filter { share($0.box, under: boxes) > 0.3 }.map { RedactFinder.norm($0.text) }).filter { !$0.isEmpty })).sorted()
     }
 
     // MARK: a word everywhere
@@ -176,17 +303,16 @@ enum PDFRedactor {
         guard let doc = PDFDocument(data: out) else { v.under = ["?"]; return v }
         var hidden = Set<String>(), telling = typed
         for (i, b) in boxes.enumerated() where !b.isEmpty && i < source.count {
-            guard let lines = RedactFinder.read(source[i]) else { v.unread += 1; continue }
-            let under = lines.filter { l in b.contains { RedactFinder.covered(l.box, by: $0) > 0.5 } }.map(\.text)
-            for l in under { l.split(whereSeparator: \.isWhitespace).map { RedactFinder.norm(String($0)) }.filter { $0.count >= 3 }.forEach { hidden.insert($0) } }
+            // Read before and after: the finished page has to give an answer too.
+            guard let lines = read(source[i]) else { v.unread += 1; continue }
+            let under = lines.map { $0.filter { share($0.box, under: b) > touched }.map(\.text).joined(separator: " ") }.filter { !$0.isEmpty }
+            for l in under { l.split(whereSeparator: \.isWhitespace).map { RedactFinder.norm(String($0)) }.filter { $0.count >= 2 }.forEach { hidden.insert($0) } }
             telling += names(in: under)
             if let p = doc.page(at: i) { v.under += Self.under(p, b.map { $0.insetBy(dx: $0.width * 0.04, dy: $0.height * 0.15) }) }
         }
         v.checked = hidden.count
-        if let inside = PDFInside.read(out) {
-            let all = inside.said.map(RedactFinder.norm)
-            v.inside = hidden.filter { w in w.count >= 4 && all.contains { $0.contains(w) } }.sorted()
-        }
+        for t in typed { t.split(whereSeparator: \.isWhitespace).map { RedactFinder.norm(String($0)) }.filter { $0.count >= 2 }.forEach { hidden.insert($0) } }
+        if let inside = PDFInside.read(out) { v.inside = leaks(hidden, in: inside) } else { v.unread += 1 }
         var seen = Set<String>()
         let ask = telling.filter { seen.insert(RedactFinder.norm($0)).inserted }.prefix(12)
         for (n, t) in ask.enumerated() {
@@ -221,8 +347,10 @@ enum PDFRedactor {
 enum PDFInside {
     struct All {
         var strings: [String] = []; var streams: [Data] = []; var pictures: [CGSize] = []
+        /// What stands in the file beside its pages: descriptions (XMP) of the file, a page, a picture or a font, and attached files.
+        var notes: [String] = []
         /// Without the words every PDF writer puts in for itself.
-        var said: [String] { strings.filter { s in !["Adobe", "Identity", "UCS", "Tenzy"].contains(s) && !s.hasPrefix("tenzy-page-") && !s.contains("Quartz PDFContext") } }
+        var said: [String] { strings.filter { s in !["Adobe", "Identity", "UCS", "Tenzy"].contains(s) && !s.hasPrefix("tenzy-page-") && !s.contains("Quartz PDFContext") && s.range(of: #"^D:\d{14}"#, options: .regularExpression) == nil } }
     }
 
     static func read(_ data: Data) -> All? {
@@ -254,7 +382,13 @@ enum PDFInside {
                 if name(d, "Subtype") == "Image" {
                     var w: CGPDFInteger = 0, h: CGPDFInteger = 0
                     CGPDFDictionaryGetInteger(d, "Width", &w); CGPDFDictionaryGetInteger(d, "Height", &h); out.pictures.append(CGSize(width: w, height: h))
-                } else { var f = CGPDFDataFormat.raw; if let x = CGPDFStreamCopyData(st, &f) { out.streams.append(x as Data) } }
+                } else { var f = CGPDFDataFormat.raw; if let x = CGPDFStreamCopyData(st, &f) {
+                    let bytes = x as Data; out.streams.append(bytes)
+                    if ["Metadata", "EmbeddedFile"].contains(name(d, "Type") ?? "") || name(d, "Subtype") == "XML" {
+                        let wide = bytes.starts(with: [0xFE, 0xFF]) || bytes.starts(with: [0xFF, 0xFE])
+                        out.notes.append(wide ? String(data: bytes, encoding: .utf16) ?? "" : String(decoding: bytes, as: UTF8.self))
+                    }
+                } }
             default: break
             }
         }
@@ -264,45 +398,5 @@ enum PDFInside {
     private static func name(_ d: CGPDFDictionaryRef, _ key: String) -> String? {
         var n: UnsafePointer<CChar>?
         return CGPDFDictionaryGetName(d, key, &n) ? n.map { String(cString: $0) } : nil
-    }
-    private static func dict(_ d: CGPDFDictionaryRef, _ key: String) -> CGPDFDictionaryRef? {
-        var x: CGPDFDictionaryRef?; return CGPDFDictionaryGetDictionary(d, key, &x) ? x : nil
-    }
-
-    /// Does this page bring along pictures or drawings that it doesn't show itself?
-    static func carriesMore(_ page: CGPDFPage) -> Bool {
-        guard var d = page.dictionary else { return true }
-        var bag = dict(d, "Resources"), up = 0
-        while bag == nil, up < 20, let p = dict(d, "Parent") { d = p; bag = dict(d, "Resources"); up += 1 }
-        guard let bag else { return false }
-        let content = CGPDFContentStreamCreateWithPage(page)
-        defer { CGPDFContentStreamRelease(content) }
-        return more(content, bag, 0)
-    }
-
-    private final class Used { var names = Set<String>() }
-    private static func more(_ content: CGPDFContentStreamRef, _ bag: CGPDFDictionaryRef, _ depth: Int) -> Bool {
-        guard depth < 8 else { return true }
-        guard let have = dict(bag, "XObject") else { return false }
-        var all: [String: CGPDFStreamRef] = [:]
-        CGPDFDictionaryApplyBlock(have, { k, o, _ in var s: CGPDFStreamRef?; if CGPDFObjectGetValue(o, .stream, &s), let s { all[String(cString: k)] = s }; return true }, nil)
-        guard !all.isEmpty else { return false }
-        guard let table = CGPDFOperatorTableCreate() else { return true }
-        defer { CGPDFOperatorTableRelease(table) }
-        CGPDFOperatorTableSetCallback(table, "Do") { scan, info in
-            var n: UnsafePointer<CChar>?
-            if CGPDFScannerPopName(scan, &n), let n, let info { Unmanaged<Used>.fromOpaque(info).takeUnretainedValue().names.insert(String(cString: n)) }
-        }
-        let used = Used()
-        let scan = CGPDFScannerCreate(content, table, Unmanaged.passUnretained(used).toOpaque())
-        defer { CGPDFScannerRelease(scan) }
-        guard withExtendedLifetime(used, { CGPDFScannerScan(scan) }), Set(all.keys).isSubset(of: used.names) else { return true }
-        for (_, s) in all {
-            guard let d = CGPDFStreamGetDictionary(s), name(d, "Subtype") == "Form", let own = dict(d, "Resources") else { continue }
-            let inner = CGPDFContentStreamCreateWithStream(s, own, content)
-            defer { CGPDFContentStreamRelease(inner) }
-            if more(inner, own, depth + 1) { return true }
-        }
-        return false
     }
 }

@@ -329,6 +329,7 @@ targets:
       - HandyTools/Engines/SignSpots.swift
       - HandyTools/Engines/PDFOverlay.swift
       - HandyTools/Engines/PDFRedactor.swift
+      - HandyTools/Engines/PDFPlain.swift
       - HandyTools/Engines/PDFSearchable.swift
       - HandyTools/Engines/RedactFinder.swift
       - HandyTools/Localizer.swift
