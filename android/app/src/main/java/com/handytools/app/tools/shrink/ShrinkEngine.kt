@@ -202,7 +202,7 @@ object ShrinkEngine {
         val v = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, name)
             put(MediaStore.MediaColumns.MIME_TYPE, if (videos) "video/mp4" else "image/jpeg")
-            if (m.item.taken > 0) put("datetaken", m.item.taken)
+            val day = Keepsake.day(ctx, m.item.uri, m.item.taken); if (day > 0) put("datetaken", day)
             if (Build.VERSION.SDK_INT >= 29) {
                 put(MediaStore.MediaColumns.RELATIVE_PATH, m.item.folder ?: (if (videos) Environment.DIRECTORY_MOVIES else Environment.DIRECTORY_PICTURES))
                 put(MediaStore.MediaColumns.IS_PENDING, 1)
@@ -213,7 +213,7 @@ object ShrinkEngine {
         val ok = runCatching { ctx.contentResolver.openOutputStream(uri)?.use { o -> m.file.inputStream().use { it.copyTo(o) } } != null }.getOrDefault(false)
         if (!ok) { runCatching { ctx.contentResolver.delete(uri, null, null) }; return null }
         if (Build.VERSION.SDK_INT >= 29) runCatching { ctx.contentResolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null) }
-        Keepsake.dayRight(ctx, uri, m.item.taken)
+        Keepsake.dayRight(ctx, uri, Keepsake.day(ctx, m.item.uri, m.item.taken))
         return uri
     }
 

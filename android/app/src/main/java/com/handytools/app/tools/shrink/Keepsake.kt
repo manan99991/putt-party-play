@@ -116,7 +116,7 @@ object Keepsake {
     fun carry(ctx: Context, original: Uri, made: File, taken: Long): Boolean {
         val u = whole(ctx, original); val at = place(ctx, u); val mine = Uri.fromFile(made)
         if (at != null && place(ctx, mine) == null) { val m = Regex("""([+-]\d+(?:\.\d+)?)([+-]\d+(?:\.\d+)?)""").find(at) ?: return false; if (!placed(made, m.groupValues[1].toFloat(), m.groupValues[2].toFloat()) || place(ctx, mine) == null) return false }
-        val when0 = runCatching { ctx.contentResolver.openFileDescriptor(u, "r")?.use { d -> java.io.FileInputStream(d.fileDescriptor).channel.use { c -> born(c) } } }.getOrNull()?.takeIf { it > 0 } ?: if (taken > 0) taken / 1000 + EPOCH else 0
+        val when0 = runCatching { ctx.contentResolver.openFileDescriptor(u, "r")?.use { d -> java.io.FileInputStream(d.fileDescriptor).channel.use { c -> born(c) } } }.getOrNull()?.takeIf { it > 0 } ?: day(ctx, original, taken).let { if (it > 0) it / 1000 + EPOCH else 0 }
         return when0 == 0L || runCatching { RandomAccessFile(made, "rw").use { f -> dated(f, when0) } }.getOrDefault(false)
     }
     /** Seconds between 1904, where films count from, and 1970. */
@@ -154,6 +154,8 @@ object Keepsake {
     fun listed(ctx: Context, u: Uri): Listed = runCatching {
         val want = listOfNotNull("volume_name".takeIf { Build.VERSION.SDK_INT >= 29 }, "is_favorite".takeIf { Build.VERSION.SDK_INT >= 30 }); if (want.isEmpty()) return Listed(null, false)
         ctx.contentResolver.query(u, want.toTypedArray(), null, null, null)?.use { c -> if (!c.moveToFirst()) null else Listed(c.getString(0), want.size > 1 && c.getInt(1) == 1) } }.getOrNull() ?: Listed(null, false)
+    /** The day an original stands under in the gallery: its own, or the file's when it has none. */
+    fun day(ctx: Context, u: Uri, taken: Long): Long = if (taken > 0) taken else runCatching { ctx.contentResolver.query(u, arrayOf(MediaStore.MediaColumns.DATE_MODIFIED), null, null, null)?.use { if (it.moveToFirst()) it.getLong(0) * 1000 else 0L } }.getOrNull() ?: 0L
     /** The day in the phone's list, once the file has been looked at; put right when the phone read another. */
     fun dayRight(ctx: Context, u: Uri, taken: Long) { if (taken <= 0) return; runCatching { val now = ctx.contentResolver.query(u, arrayOf("datetaken"), null, null, null)?.use { if (it.moveToFirst()) it.getLong(0) else 0L } ?: 0L
         if (kotlin.math.abs(now - taken) > 1000) ctx.contentResolver.update(u, ContentValues().apply { put("datetaken", taken) }, null, null) } }
