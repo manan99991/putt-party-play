@@ -1,79 +1,156 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PlanPagesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=addPutsTheMissingPartIn
+com.handytools.app.PaceOnDeviceTest:
+INSTRUMENTATION_STATUS: test=theSoundToolKeepsThePitch
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=addPutsTheMissingPartIn
+INSTRUMENTATION_STATUS: test=theSoundToolKeepsThePitch
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=nothingFitsShowsWhatCanBeDone
+INSTRUMENTATION_STATUS: test=withoutSound
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=nothingFitsShowsWhatCanBeDone
+INSTRUMENTATION_STATUS: test=withoutSound
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=noOpensTheStepsAndTheTools
+INSTRUMENTATION_STATUS: test=aRealSlowMotionClip
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=noOpensTheStepsAndTheTools
+INSTRUMENTATION_STATUS: test=aRealSlowMotionClip
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aLongTextKeepsItsButtonsInSight
+INSTRUMENTATION_STATUS: test=theFarEnds
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aLongTextKeepsItsButtonsInSight
+INSTRUMENTATION_STATUS: test=theFarEnds
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=thePlanPages
+INSTRUMENTATION_STATUS: test=joinedVideosAtASpeed
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PlanPagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=thePlanPages
+INSTRUMENTATION_STATUS: test=joinedVideosAtASpeed
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=thePagesShowEverySpeed
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.PaceOnDeviceTest.thePagesShowEverySpeed(PaceOnDeviceTest.kt:103)
+
+INSTRUMENTATION_STATUS: stream=
+Error in thePagesShowEverySpeed(com.handytools.app.PaceOnDeviceTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.PaceOnDeviceTest.thePagesShowEverySpeed(PaceOnDeviceTest.kt:103)
+
+INSTRUMENTATION_STATUS: test=thePagesShowEverySpeed
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=hdrStaysHdr
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=hdrStaysHdr
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=sixtyPicturesUpright
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=sixtyPicturesUpright
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=thirtyPicturesSideways
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.PaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=thirtyPicturesSideways
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 390.896
+Time: 499.248
+There was 1 failure:
+1) thePagesShowEverySpeed(com.handytools.app.PaceOnDeviceTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.PaceOnDeviceTest.thePagesShowEverySpeed(PaceOnDeviceTest.kt:103)
 
-OK (5 tests)
+FAILURES!!!
+Tests run: 9,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
