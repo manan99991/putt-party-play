@@ -1,0 +1,47 @@
+video/mp4 shared: 0
+OFFERED {Back} | What to do with this video | Pick a job. Your file is already in it. | {File 1} | cut away.mov | MOV video · 127 KB | Open | Play it here | Tools for a video | Trim or shrink it | Cut it, mute it, or make it small enough to send | Add effects to a video | Funny faces, backgrounds, music, looks | Post to social apps | One video, ready for every app you post on | Make a reel to the beat | Your clips and photos, in time with a song | Make a movie trailer | Your clips as an epic trailer | Add a funny moment
+video/mp4 shared: 0
+## c-hide {Back} | Hide faces and location | {Pick photos} | Pick photos | {Camera} | Camera | {Video} | Video | Faces, number plates, names, addresses and account numbers are painted out. The copy also forgets where it was taken. | WHAT TO HIDE | Hide faces | {Hide faces} [x] | Hide text (plates, names, numbers) | {Hide text (plates, names, numbers)} [x] | Video ready to scrub | Tenzy looks through the whole clip, covers the faces and words it finds and follows them as they move, and leaves out the location and other hidden details. A long clip takes a while. Watch it before you share it. | {Scrub video} | Scrub video
+END 8  plates, names, addresses and account numbers are painted out. The copy also forgets where it was taken. | WHAT TO HIDE | Hide faces | {Hide faces} [x] | Hide text (plates, names, numbers) | {Hide text (plates, names, numbers)} [x] | Video ready to scrub | Tenzy looks through the whole clip, covers the faces and words it finds and follows them as they move, and leaves out the location and other hidden details. A long clip takes a while. Watch it before you share it. | {Scrub video} | Scrub video
+FILES 
+[]
+video/mp4 shared: 0
+## c-conv {Back} | Change a file's format | {Choose a file} | Choose a file | {Choose several photos or videos} | Choose several photos or videos | Photos, PDFs, sound and video. Everything stays on your phone. | cut away.mov | MOV video · 127 KB | WHAT'S IT FOR? | {A website, Windows or Android won't open it, selected} | {Keep the see-through background} | {Smallest file} | {Print or a document} | {Just the sound} | CONVERT TO | {MP4 video, selected} | {Muted MP4} | {Audio only · M4A} | RESOLUTION (H.264) | {480p} | {720p, selected} | {1080p} | {Original} | {Convert} | Convert
+END 8 e several photos or videos} | Choose several photos or videos | Photos, PDFs, sound and video. Everything stays on your phone. | cut away.mov | MOV video · 127 KB | WHAT'S IT FOR? | {A website, Windows or Android won't open it, selected} | {Keep the see-through background} | {Smallest file} | {Print or a document} | {Just the sound} | CONVERT TO | {MP4 video, selected} | {Muted MP4} | {Audio only · M4A} | RESOLUTION (H.264) | {480p} | {720p, selected} | {1080p} | {Original} | {Convert} | Convert
+FILES 
+[]
+
+##### c-turn | rotate my video to the right
+PLAN {Back} | Is this what you meant? | You asked: rotate my video to the right | This will: | 1. Turn it to the right | {Build it} | Build it | {No, something else} | No, something else
+NAME Turn it
+video/mp4 shared: 0
+TOOK 10
+RESULT {Back} | Turn it | Turn it | Your video is ready · 127 KB | {Save or share} | Save or share | {Choose videos} | Choose videos
+FILES ./cache/video-steps/tenzy-1798145206129.mp4
+./files/builder-chains.json
+
+mp4 ['./cache/video-steps/tenzy-1798145206129.mp4']
+pulled c-turn.mp4 126900
+
+##### c-loop | make my video loop back and forth
+PLAN {Back} | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | make my video loop back and forth | {Build it for me} | Build it for me | Paste | Show it once | Give Tenzy one thing before and after. It works out the steps, so the next one takes a tap. | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | No steps do this: “make my video loop back and for
+CRASH LOG: 00000000  r13 000079d8cab65aa0  r14 000079d908b6ace8  r15 000079d958b73248
+F/DEBUG   (  349):     rdi 0000000000000000  rsi 00000000000000c0
+F/DEBUG   (  349):     rbp 0000000000000000  rsp 000079d8cab65800  rip 000079db6a0df594
+F/DEBUG   (  349): 11 total frames
+F/DEBUG   (  349): backtrace:
+F/DEBUG   (  349):       #00 pc 0000000000058594  /vendor/lib64/libcodec2_vndk.so (C2Block2D::handle() const+4) (BuildId: 63977ef83c8875ce12cf2ebb0ac580d4)
+F/DEBUG   (  349):       #01 pc 00000000000261d1  /vendor/lib64/libcodec2_goldfish_common.so (getClientUsage(std::__1::shared_ptr<C2BlockPool> const&) (.cfi)+81) (BuildId: e771c370572c9b01341addfa796814e6)
+F/DEBUG   (  349):       #02 pc 00000000000353c5  /vendor/lib64/libcodec2_goldfish_avcdec.so (android::C2GoldfishAvcDec::process(std::__1::unique_ptr<C2Work, std::__1::default_delete<C2Work> > const&, std::__1::shared_ptr<C2BlockPool> const&)+757) (BuildId: 9c7487ea7e9ef022477aee382f4a715c)
+F/DEBUG   (  349):       #03 pc 000000000000fba8  /vendor/lib64/libcodec2_goldfish_common.so (android::SimpleC2Component::processQueue()+2888) (BuildId: e771c370572c9b01341addfa796814e6)
+F/DEBUG   (  349):       #04 pc 000000000000ebc4  /vendor/lib64/libcodec2_goldfish_common.so (android::SimpleC2Component::WorkHandler::onMessageReceived(android::sp<android::AMessage> const&)+180) (BuildId: e771c370572c9b01341addfa796814e6)
+F/DEBUG   (  349):       #05 pc 00000000000188cd  /apex/com.android.vndk.v34/lib64/libstagefright_foundation.so (android::AHandler::deliverMessage(android::sp<android::AMessage> const&)+109) (BuildId: 8549e4639a5f4230904927b6768a38d4)
+F/DEBUG   (  349):       #06 pc 000000000001cba9  /apex/com.android.vndk.v34/lib64/libstagefright_foundation.so (android::AMessage::deliver()+105) (BuildId: 8549e4639a5f4230904927b6768a38d4)
+F/DEBUG   (  349):       #07 pc 0000000000019532  /apex/com.android.vndk.v34/lib64/libstagefright_foundation.so (android::ALooper::loop()+690) (BuildId: 8549e4639a5f4230904927b6768a38d4)
+F/DEBUG   (  349):       #08 pc 00000000000105b2  /apex/com.android.vndk.v34/lib64/libutils.so (android::Thread::_threadLoop(void*)+210) (BuildId: 507fbd4774e51fbcc417742ea65624f4)
+F/DEBUG   (  349):       #09 pc 00000000000cd06a  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+58) (BuildId: fa337969c798946280caa45e2d71a2e7)
+F/DEBUG   (  349):       #10 pc 0000000000062d88  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+56) (BuildId: fa337969c798946280caa45e2d71a2e7)
+
+None
+
+[293 s]
