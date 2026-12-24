@@ -70,7 +70,7 @@ fun SpeedRows(rate: Double, seconds: Double, fps: Double = 0.0, most: Double = S
             HChip("× faster", own.isNotEmpty() && !ownSlower) { ownSlower = false; take(own, false) }
             HChip("× slower", own.isNotEmpty() && ownSlower) { ownSlower = true; take(own, true) }
         }
-        Text(TextTidy.speedWords(rate) + if (seconds > 0) " · ${AudioMath.clock(seconds)} → ${AudioMath.clock(seconds / rate)}" else "", Modifier.testTag("speed-length"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+        Text(TextTidy.speedWords(rate) + if (seconds > 0) " · ${AudioMath.clock(seconds)} → ${(seconds / rate).let { if (it < 0.95) AudioMath.clockTenths(it) else AudioMath.clock(it) }}" else "", Modifier.testTag("speed-length"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
         val typed = own.replace(',', '.').toDoubleOrNull()
         val note = when {
             typed != null && typed > (if (ownSlower) 1 / Speeds.LEAST else most) -> I18n.f("From 10× slower to %@× faster.", Speeds.number(most))

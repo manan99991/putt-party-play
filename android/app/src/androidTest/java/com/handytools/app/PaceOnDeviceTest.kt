@@ -98,7 +98,7 @@ class PaceOnDeviceTest {
         assertEquals(emptyList<String>(), wrong) }
 
     @Test fun thePagesShowEverySpeed() { val h = Hands(); try { inst.runOnMainSync { for (r in listOf("video", "audiomix")) KeptPages.drop(KeptPages.of(h.ctx, r)) }
-        h.offer = listOf(asset("pace-30.mp4")); h.open("video"); h.tap("Choose a video"); Thread.sleep(3000); h.tap("Speed"); Thread.sleep(800); h.tap("10×"); assertTrue("the new length", h.until(5, "10x faster · 0:04 → 0:00")); h.shot("speed-video")
+        h.offer = listOf(asset("pace-30.mp4")); h.open("video"); h.tap("Choose a video"); Thread.sleep(3000); h.tap("Speed"); Thread.sleep(800); h.tap("10×"); assertTrue("the new length", h.until(5, "10x faster · 0:04 → 0:00.4")); h.shot("speed-video")
         for (w in listOf("Faster", "Slower", "Your own number", "× faster", "× slower")) assertTrue(w, h.find(w) != null)
         h.ui.findObjects(androidx.test.uiautomator.By.desc("10x slower")).first().click(); assertTrue(h.until(5, "10x slower · 0:04 → 0:40")); assertTrue(h.says("This will look choppy: 3 pictures a second are left.")); h.shot("speed-video-choppy")
         h.type(0, "7"); h.tap("× faster"); assertTrue(h.until(5, "7x faster · 0:04 → 0:01")); h.type(0, "50"); assertTrue("it says there's no sound", h.until(5, "At this speed the clip plays without sound.")); h.shot("speed-video-own"); assertFalse("nothing made yet", h.says("Use this as the source"))
