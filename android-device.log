@@ -1,119 +1,75 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SafeOriginalsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.KeepsakeOnDeviceTest:
-INSTRUMENTATION_STATUS: test=aCopyCutOffHalfWayNeverReplacesTheOriginal
+com.handytools.app.SafeOriginalsOnDeviceTest:
+INSTRUMENTATION_STATUS: test=oneOfFourIsNotSaved
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SafeOriginalsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: a whole one matches
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.KeepsakeOnDeviceTest.aCopyCutOffHalfWayNeverReplacesTheOriginal(KeepsakeOnDeviceTest.kt:104)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aCopyCutOffHalfWayNeverReplacesTheOriginal(com.handytools.app.KeepsakeOnDeviceTest):
-java.lang.AssertionError: a whole one matches
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.KeepsakeOnDeviceTest.aCopyCutOffHalfWayNeverReplacesTheOriginal(KeepsakeOnDeviceTest.kt:104)
-
-INSTRUMENTATION_STATUS: test=aCopyCutOffHalfWayNeverReplacesTheOriginal
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=oneOfFourIsNotSaved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.SafeOriginalsOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone
+INSTRUMENTATION_STATUS: test=aHalfWrittenVaultItem
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SafeOriginalsOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[placed: The copy didn't come out whole, so your original stays., placed: The copy didn't come out whole, so your original stays.]>
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[878684e8-9719-4f95-9294-181f754d9ac6.item, 878684e8-9719-4f95-9294-181f754d9ac6.blob]> but was:<[.key, 878684e8-9719-4f95-9294-181f754d9ac6.blob, 878684e8-9719-4f95-9294-181f754d9ac6.item]>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
 	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:93)
+	at com.handytools.app.SafeOriginalsOnDeviceTest.aHalfWrittenVaultItem(SafeOriginalsOnDeviceTest.kt:66)
 
 INSTRUMENTATION_STATUS: stream=
-Error in aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(com.handytools.app.KeepsakeOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[placed: The copy didn't come out whole, so your original stays., placed: The copy didn't come out whole, so your original stays.]>
+Error in aHalfWrittenVaultItem(com.handytools.app.SafeOriginalsOnDeviceTest):
+java.lang.AssertionError: expected:<[878684e8-9719-4f95-9294-181f754d9ac6.item, 878684e8-9719-4f95-9294-181f754d9ac6.blob]> but was:<[.key, 878684e8-9719-4f95-9294-181f754d9ac6.blob, 878684e8-9719-4f95-9294-181f754d9ac6.item]>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
 	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:93)
+	at com.handytools.app.SafeOriginalsOnDeviceTest.aHalfWrittenVaultItem(SafeOriginalsOnDeviceTest.kt:66)
 
-INSTRUMENTATION_STATUS: test=aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone
+INSTRUMENTATION_STATUS: test=aHalfWrittenVaultItem
 INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SafeOriginalsOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aPhotoKeepsEveryDetailOrIsLeftAlone
+INSTRUMENTATION_STATUS: test=turnedAndLeftWhileItSaves
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SafeOriginalsOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aPhotoKeepsEveryDetailOrIsLeftAlone
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aHiddenPlaceIsNoticed
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aHiddenPlaceIsNoticed
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission
+INSTRUMENTATION_STATUS: test=turnedAndLeftWhileItSaves
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 77.538
-There were 2 failures:
-1) aCopyCutOffHalfWayNeverReplacesTheOriginal(com.handytools.app.KeepsakeOnDeviceTest)
-java.lang.AssertionError: a whole one matches
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.KeepsakeOnDeviceTest.aCopyCutOffHalfWayNeverReplacesTheOriginal(KeepsakeOnDeviceTest.kt:104)
-2) aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(com.handytools.app.KeepsakeOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[placed: The copy didn't come out whole, so your original stays., placed: The copy didn't come out whole, so your original stays.]>
+Time: 45.424
+There was 1 failure:
+1) aHalfWrittenVaultItem(com.handytools.app.SafeOriginalsOnDeviceTest)
+java.lang.AssertionError: expected:<[878684e8-9719-4f95-9294-181f754d9ac6.item, 878684e8-9719-4f95-9294-181f754d9ac6.blob]> but was:<[.key, 878684e8-9719-4f95-9294-181f754d9ac6.blob, 878684e8-9719-4f95-9294-181f754d9ac6.item]>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
 	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:93)
+	at com.handytools.app.SafeOriginalsOnDeviceTest.aHalfWrittenVaultItem(SafeOriginalsOnDeviceTest.kt:66)
 
 FAILURES!!!
-Tests run: 5,  Failures: 2
+Tests run: 3,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
