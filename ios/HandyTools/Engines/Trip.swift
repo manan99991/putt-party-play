@@ -10,11 +10,13 @@ struct TripTracker {
     private(set) var samples = 0
     private var last: (coord: CLLocationCoordinate2D, time: Date)?
     var running = true
+    /// The road so far, for a kept trip.
+    private(set) var road: [SavedDrive.Spot] = []
 
     var averageSpeed: Double { movingSeconds > 0 ? distance / movingSeconds : 0 }
 
     /// Accept a fix: ignore poor accuracy, teleports and timestamps out of order.
-    mutating func add(coordinate: CLLocationCoordinate2D, speed: Double, horizontalAccuracy: Double, timestamp: Date) {
+    mutating func add(coordinate: CLLocationCoordinate2D, speed: Double, horizontalAccuracy: Double, timestamp: Date, altitude: Double? = nil) {
         guard running, horizontalAccuracy >= 0, horizontalAccuracy <= 50 else { return }
         samples += 1
         if speed > maxSpeed, speed < 140 { maxSpeed = speed }   // 140 m/s ≈ 500 km/h — anything above is a glitch
@@ -25,6 +27,9 @@ struct TripTracker {
             let impliedSpeed = d / dt
             if impliedSpeed < 140, d > max(2, horizontalAccuracy * 0.5) {
                 distance += d
+                if road.isEmpty { road.append(.init(la: l.coord.latitude, lo: l.coord.longitude, al: altitude, t: l.time)) }
+                road.append(.init(la: coordinate.latitude, lo: coordinate.longitude, al: altitude, t: timestamp))
+                if road.count > 20_000 { road = SavedDrive.thinned(road, most: 10_000) }
                 movingSeconds += dt
             } else if speed > 0.5 {
                 movingSeconds += dt
@@ -33,6 +38,11 @@ struct TripTracker {
         last = (coordinate, timestamp)
     }
 
+    /// The trip as it's kept, or nil when it was too short to be one.
+    func saved() -> SavedDrive? {
+        guard distance >= TripLog.least, let a = road.first, let b = road.last else { return nil }
+        return SavedDrive(start: a.t, end: b.t, metres: distance, moving: movingSeconds, top: maxSpeed, climb: SavedDrive.climb(road.compactMap(\.al)), road: SavedDrive.thinned(road))
+    }
     mutating func reset() { self = TripTracker(running: running) }
     init(running: Bool = true) { self.running = running }
 }

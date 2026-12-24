@@ -10,7 +10,7 @@ enum AppBin {
     static let days = 30
 
     enum Kind: String, Codable, CaseIterable {
-        case tool, result, voiceNote, receipt, letter, trip, priceItem, invoice, nightClip, sheet, measure, medicine, clip, plan, belonging, watch, reminder
+        case tool, result, voiceNote, receipt, letter, trip, priceItem, invoice, nightClip, gpsTrip, sheet, measure, medicine, clip, plan, belonging, watch, reminder
 
         var label: String {
             switch self {
@@ -23,6 +23,7 @@ enum AppBin {
             case .priceItem: return "Price list item"
             case .invoice: return "Invoice"
             case .nightClip: return "Night sound"
+            case .gpsTrip: return "Trip"
             case .sheet: return "Sheet"
             case .measure: return "Measurement"
             case .medicine: return "Medicine"
@@ -44,6 +45,7 @@ enum AppBin {
             case .priceItem: return "tag.fill"
             case .invoice: return "doc.plaintext.fill"
             case .nightClip: return "moon.zzz.fill"
+            case .gpsTrip: return "point.topleft.down.to.point.bottomright.curvepath"
             case .sheet: return "tablecells"
             case .measure: return "ruler.fill"
             case .medicine: return "pills.fill"
@@ -160,6 +162,9 @@ enum AppBin {
         case .invoice:
             guard let d = item(e, as: Invoice.Doc.self) else { return false }
             InvoiceStore.shared.restore(d); ok = true
+        case .gpsTrip:
+            guard let d = item(e, as: SavedDrive.self) else { return false }
+            ok = TripLog.save(d)
         case .nightClip:
             guard let c = item(e, as: NightRecorder.Event.self) else { return false }
             NightRecorder.restore(c); ok = true

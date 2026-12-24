@@ -14,6 +14,7 @@ struct FileViewerView: View {
     /// What was opened last, kept on this page under the page's sheet so closing it never leaves a blank screen.
     @State private var last: [URL] = []
     @State private var preparing = false
+    @State private var recent: [RecentFiles.Item] = []
 
     var body: some View {
         ToolPage(title: "File Opener", subtitle: "Open almost any file — PDFs, Office & iWork docs, images, text, code, archives and more. You pick it, it opens; nothing leaves your phone.") {
@@ -28,6 +29,27 @@ struct FileViewerView: View {
 
             if preparing { ToolProgressBar(label: L("Opening…"), showsTime: false) }
 
+            if !recent.isEmpty, !preparing {
+                VStack(alignment: .leading, spacing: HandySpacing.s8) {
+                    Text(L("Opened lately")).font(HandyFont.bodyStrong)
+                    ForEach(recent) { f in
+                        HStack(spacing: HandySpacing.s12) {
+                            Button { land([f.url]) } label: {
+                                HStack(spacing: HandySpacing.s12) {
+                                    Image(systemName: FileKind.of(ext: f.url.pathExtension).icon).font(.nunito(size: 20)).foregroundStyle(HandyColor.accent).frame(width: 30)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(f.name).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary).lineLimit(1).truncationMode(.middle)
+                                        Text("\(SizeTarget.format(f.bytes)) · \(f.date.formatted(.relative(presentation: .named)))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                                    }
+                                    Spacer(minLength: 0)
+                                }.frame(minHeight: 44).contentShape(Rectangle())
+                            }.buttonStyle(.plain).accessibilityIdentifier("fileviewer-recent")
+                            Button { recent = RecentFiles.forget(f) } label: { Image(systemName: "xmark").frame(width: 40, height: 40) }.buttonStyle(.plain).foregroundStyle(HandyColor.textSecondary).accessibilityLabel(L("Take it off the list"))
+                        }
+                    }
+                    Text(L("Tenzy's own copies, on this phone only. Your files stay where they are.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                }.cardStyle(padding: HandySpacing.s12)
+            }
             if last.isEmpty && !preparing {
                 Text(L("Works offline and on files other apps choke on — if something can't preview, you still get its details and a way to share it, never a dead end."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -49,6 +71,7 @@ struct FileViewerView: View {
         }
         .sheet(item: $landed) { g in GuideView(given: g, mine: ChainStore.load()) }
         .onAppear { takeWaiting() }
+        .task { recent = await Task.detached { RecentFiles.load() }.value }
         .handoff("fileviewer") { p in if let u = ToolHandoff.fileURL(p) { land([u]) } }
         .onReceive(NotificationCenter.default.publisher(for: .openTool)) { n in
             if (n.object as? String) == "fileviewer" { takeWaiting() }
@@ -71,6 +94,8 @@ struct FileViewerView: View {
             let g = await Task.detached(priority: .userInitiated) { FileLanding.given(for: open) }.value
             last = g.files.count > 1 ? g.files : (g.source.map { [$0] } ?? urls)
             preparing = false
+            // Only as it came: one that was unlocked with a password stays out of the list.
+            if open == urls { recent = await Task.detached(priority: .utility) { var l = RecentFiles.load(); for u in urls.prefix(RecentFiles.most).reversed() { l = RecentFiles.add(u) }; return l }.value }
             // A sheet that was already up closes first; the new one opens once it has gone.
             if wasOpen { try? await Task.sleep(nanoseconds: 450_000_000) }
             landed = g
