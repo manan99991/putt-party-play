@@ -131,4 +131,26 @@ class PdfMarksTest {
         assertEquals(7L, WorkClock.counted(10, 3_400)); assertNull("a guess that ran out", WorkClock.counted(10, 11_000))
         assertNull("too early to say", WorkClock.soonLeft(50, 10_000, 9_000)); assertEquals(990L, WorkClock.soonLeft(100, 10_000, 10_000)); assertEquals(45L, WorkClock.soonLeft(1, 10, 5000))
     }
+
+    /** A film looked through for [look] s and written for [write] s: what is shown as left, against what is. */
+    private fun shown(look: Double, write: Double, film: Double, pace: Float): Pair<List<Pair<Long, Long>>, Float?> {
+        var now = 1_000L; val c = com.handytools.app.ui.TwoParts(film, pace) { now }; val out = ArrayList<Pair<Long, Long>>(); val all = look + write
+        fun note(t: Double, p: Float) { WorkClock.soonLeft((p * 10_000).toInt(), 10_000, (t * 1000).toLong())?.let { out += it to (all - t).toLong() } }
+        for (i in 1..200) { val t = look * i / 200; now = 1_000 + (t * 1000).toLong(); note(t, c.looked(i / 200f)) }
+        // The ending stands still.
+        val moving = (write - 20).coerceAtLeast(write * 0.6); for (i in 0..99) { val t = look + moving * i / 100; now = 1_000 + (t * 1000).toLong(); note(t, c.written(i / 100f)) }
+        now = 1_000 + (all * 1000).toLong(); return out to c.learned()
+    }
+    @Test fun theTimeLeftForHidingFacesIsCloseAndNotTooShort() {
+        for ((n, x) in listOf("the emulator" to shown(1531.0, 130.0, 90.0, com.handytools.app.ui.TwoParts.UNKNOWN), "a quick phone" to shown(60.0, 50.0, 90.0, com.handytools.app.ui.TwoParts.UNKNOWN), "a quick phone, second time" to shown(60.0, 50.0, 90.0, 0.56f))) {
+            assertTrue(n, x.first.size > 250); assertTrue("$n: too short ${x.first.filter { it.first < it.second - 1 }.take(5)}", x.first.all { it.first >= it.second - 1 })
+        }
+        assertTrue("the emulator: near from the start", shown(1531.0, 130.0, 90.0, com.handytools.app.ui.TwoParts.UNKNOWN).first.take(200).all { it.first <= it.second * 1.15 })
+        // A phone slower than any tried is known after one film.
+        val slow = shown(300.0, 400.0, 90.0, com.handytools.app.ui.TwoParts.UNKNOWN); assertTrue(shown(300.0, 400.0, 90.0, slow.second!!).first.all { it.first >= it.second - 1 })
+    }
+    @Test fun damagedStretchesAreToldInAFewWords() {
+        assertEquals(listOf(0L to 3_000L), com.handytools.app.tools.Hollow.few(listOf(0L to 1_000L, 1_500L to 3_000L)))
+        val many = com.handytools.app.tools.Hollow.few((0 until 9).map { it * 10_000L to it * 10_000L + 2_000 }); assertEquals(4, many.size); assertEquals(0L, many[0].first); assertEquals(82_000L, many.last().second)
+    }
 }

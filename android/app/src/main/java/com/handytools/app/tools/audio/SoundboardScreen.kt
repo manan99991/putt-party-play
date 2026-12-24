@@ -122,7 +122,7 @@ fun SoundboardScreen() {
         AudioJobs.start(ctx, "soundboard", t("Changing the voice…"), "Change a Voice") { report, cancelled ->
             val out = AudioCore.outFile(ctx, f.second + " (" + name + ")", "m4a")
             VoiceRender.render(ctx, f.first, id, out, cancelled, report)
-            AudioJobs.Result(listOf(out), "audio/mp4", "Your new voice is ready — play it, then save or share.", listOf(t(name)))
+            AudioJobs.Result(listOf(out), "audio/mp4", "Your new voice is ready — play it, then save or share.", listOf(t(name)), used = listOf(AudioCore.Piece(f.first, 0.0, VoiceRender.MAX_SECONDS)))
         }
     }
 

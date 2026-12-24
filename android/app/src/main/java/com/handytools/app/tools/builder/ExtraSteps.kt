@@ -186,7 +186,7 @@ object ExtraSteps {
                         val raw = FileTranscriber.transcribe(ctx, f, VoiceAudio.durationMs(f), lang)
                         val text = raw?.trim().orEmpty()
                         when {
-                            text.isNotEmpty() -> Outcome.Done(Payload.Words(text))
+                            text.isNotEmpty() -> Outcome.Done(Payload.Words(text), damaged = withContext(Dispatchers.IO) { com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(android.net.Uri.fromFile(f))), sound = true) })
                             raw == null -> stop(com.handytools.app.I18n.f("%@ couldn't run on-device dictation on this phone — your recording is fine. Make sure the language's offline speech is downloaded (Settings › System › Languages & input › On-device speech), then try again.", b.title))
                             else -> stop(com.handytools.app.I18n.f("%@ didn't find any speech in that recording. If it has talking in it, check the language's offline speech is installed and try again.", b.title))
                         }
@@ -236,7 +236,7 @@ object ExtraSteps {
                     if (made == null) fail() else {
                         val bytes = made.first.readBytes()
                         made.first.delete()
-                        Outcome.Done(Payload.Doc(bytes, "gif"))
+                        Outcome.Done(Payload.Doc(bytes, "gif"), damaged = withContext(Dispatchers.IO) { com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(input.uri, 0, look.spanMs)), sound = false) })
                     }
                 }
 

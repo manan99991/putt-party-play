@@ -1171,7 +1171,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                             else -> joinable = false
                         }
                         val had = weight(ctx, given); val got = weight(ctx, r.value)
-                        out.add(BatchItem.of(i + 1, r.value, dir, name, if (had > 0 && got > 0 && perPage.steps.isNotEmpty() && perPage.steps.all { it.block in SHRINKS }) shrunk(had, got, perPage.steps[0]) else null))
+                        out.add(BatchItem.of(i + 1, r.value, dir, name, if (had > 0 && got > 0 && perPage.steps.isNotEmpty() && perPage.steps.all { it.block in SHRINKS }) shrunk(had, got, perPage.steps[0]) else r.damaged))
                     }
                     is Outcome.Stopped -> out.add(BatchItem(i + 1, note = r.why, name = name))
                 }

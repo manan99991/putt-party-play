@@ -88,7 +88,7 @@ fun MeetingNotesScreen() {
         AudioJobs.start(ctx, "meetingnotes", t("Writing out the meeting…"), "Meeting Notes") { report, _ ->
             val name = if (AudioMath.looksMachineMade(f.second) || f.second == t("My recording")) t("our meeting") else f.second
             val out = meetingNotes(ctx, f.first, name, com.handytools.app.tools.SpokenLanguage.of(ctx, "meetingnotes"), report)
-            AudioJobs.Result(emptyList(), "text/plain", out.digest.headline, extra = out)
+            AudioJobs.Result(emptyList(), "text/plain", out.digest.headline, extra = out, used = listOf(AudioCore.Piece(f.first)))
         }
     }
 
@@ -99,7 +99,7 @@ fun MeetingNotesScreen() {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val out = job.result?.extra as? MeetingOut
             when {
-                out != null -> MeetingResult(out) { job.clear() }
+                out != null -> { job.result?.damaged?.let { DamagedPart(it) }; MeetingResult(out) { job.clear() } }
                 job.running -> ProgressCard(job)
                 else -> {
                     SoundPickCard("Record the meeting here, or choose a recorded meeting, call or interview. Tenzy turns it into notes — on your phone.",

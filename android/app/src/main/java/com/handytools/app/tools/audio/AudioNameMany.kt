@@ -66,7 +66,7 @@ fun AudioNameMany(files: List<Pair<Uri, String>>, again: () -> Unit) {
                 catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { not += r.was }
             }
             if (made.isEmpty()) throw AudioCore.Failure(AudioCore.CANT_WRITE)
-            AudioJobs.Result(made, mimeFor(made[0]), "Saved into the files. Play them, then keep or share them.", if (not.isEmpty()) emptyList() else listOf(t("Couldn't save") + ": " + not.joinToString(", ")))
+            AudioJobs.Result(made, mimeFor(made[0]), "Saved into the files. Play them, then keep or share them.", if (not.isEmpty()) emptyList() else listOf(t("Couldn't save") + ": " + not.joinToString(", ")), used = todo.map { AudioCore.Piece(it.first.uri) })
         }
     }
     if (hear.running) ProgressCard(hear)

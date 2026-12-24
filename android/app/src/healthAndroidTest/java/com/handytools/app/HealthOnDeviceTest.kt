@@ -107,6 +107,16 @@ class HealthOnDeviceTest {
         assertEquals("medreminder", HealthTools.running(ctx)!!.route)
     }
 
+    /** The notice of a test run can't be taken for a real dose: it says Test, and answering it logs nothing. */
+    @Test fun aTestRunIsMarkedAsATest() {
+        MedStore.save(ctx, listOf(med), emptyList()); open("medreminder"); assertTrue(see("Testamol"))
+        val screen = ui; for (k in 0 until 12) { if (screen.hasObject(By.text("Test run"))) break; screen.swipe(14, screen.displayHeight * 3 / 4, 14, screen.displayHeight / 3, 20); Thread.sleep(500) }
+        assertNotNull("the button", screen.findObject(By.text("Test run"))); screen.findObject(By.text("Test run")).click()
+        assertTrue("the notice comes", until(15_000) { nm.activeNotifications.any { "Testamol" in it.notification.extras.getCharSequence("android.title").toString() } })
+        val n = nm.activeNotifications.first { "Testamol" in it.notification.extras.getCharSequence("android.title").toString() }.notification
+        assertEquals("Test · Time for Testamol", n.extras.getCharSequence("android.title").toString())
+    }
+
     @Test fun someoneWhoWasToldTheyStoppedGetsThemBack() {
         MedStore.save(ctx, listOf(med), emptyList()); DiaryStore.setReminder(ctx, true, 20, 0); Bedtime.set(ctx, true, 22, 0)
         val before = File(ctx.filesDir, "tenzy-meds.json").readBytes(); val doses = alarms(MedAlarms.ACTION_DOSE); assertTrue(doses > 0)

@@ -82,7 +82,7 @@ fun AudioCompressScreen() {
                     val saved = if (srcBytes > 0) 100 - (out.length() * 100 / srcBytes).toInt() else 0
                     val head = if (saved > 0) AudioMath.size(srcBytes) + " → " + AudioMath.size(out.length()) + " · $saved% " + t("smaller")
                                else t("Done") + " — " + AudioMath.size(out.length()) + ". " + t("It was already well compressed.")
-                    return@start AudioJobs.Result(listOf(out), "audio/mp4", head, listOf(t(l.title) + " · " + t(l.detail)))
+                    return@start AudioJobs.Result(listOf(out), "audio/mp4", head, listOf(t(l.title) + " · " + t(l.detail)), used = listOf(AudioCore.Piece(f.first)))
                 } catch (e: AudioCore.Failure) { last = e; if (e.userMessage != AudioCore.CANT_WRITE) throw e }
             }
             if (refused) throw AudioCore.Failure("This sound is already as small as it gets without spoiling it. Your original is unchanged.")

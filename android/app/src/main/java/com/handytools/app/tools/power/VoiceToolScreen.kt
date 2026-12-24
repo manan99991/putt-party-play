@@ -358,7 +358,7 @@ fun VoiceToolScreen() {
                 val txt = FileTranscriber.transcribe(ctx, f, d, com.handytools.app.tools.SpokenLanguage.of(ctx, "voice"))
                 if (current == f) {
                     transcript = txt?.trim().orEmpty()
-                    transcriptNote = if (transcript.isNotEmpty()) null else FileTranscriber.whyNot("No speech recognized in this file.")
+                    transcriptNote = if (transcript.isNotEmpty()) withContext(Dispatchers.IO) { com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(Uri.fromFile(f))), sound = true) } else FileTranscriber.whyNot("No speech recognized in this file.")
                 }
             }
         }

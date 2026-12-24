@@ -65,7 +65,7 @@ object FunSteps {
                 try {
                     val voice = step.settings["voice"] ?: "chipmunk"
                     val wav = withContext(Dispatchers.Default) { revoiceIn(src, voice) ?: revoice(src, TextTidy.voiceRate(voice)) }
-                    if (wav == null) stop(com.handytools.app.I18n.t("Change the voice couldn't read that recording. Try another one.")) else Outcome.Done(Payload.Doc(wav, "wav"))
+                    if (wav == null) stop(com.handytools.app.I18n.t("Change the voice couldn't read that recording. Try another one.")) else Outcome.Done(Payload.Doc(wav, "wav"), damaged = withContext(Dispatchers.IO) { com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(android.net.Uri.fromFile(src))), sound = true) })
                 } finally { src.delete() }
             }
 

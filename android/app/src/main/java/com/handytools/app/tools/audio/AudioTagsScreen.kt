@@ -238,7 +238,7 @@ fun AudioTagsScreen() {
         AudioJobs.start(ctx, "audiotags", t("Saving the name into the file…"), "Name My Audio") { report, _ ->
             val isVideo = AudioCore.info(ctx, f.first)?.isVideo == true
             val out = AudioNamer.write(ctx, f.first, tags, isVideo, report)
-            AudioJobs.Result(listOf(out), mimeFor(out), "Saved into the file. Play it, then keep or share it.", listOfNotNull(tags.title, tags.artist.ifBlank { null }))
+            AudioJobs.Result(listOf(out), mimeFor(out), "Saved into the file. Play it, then keep or share it.", listOfNotNull(tags.title, tags.artist.ifBlank { null }), used = listOf(AudioCore.Piece(f.first)))
         }
     }
 

@@ -160,9 +160,9 @@ fun VideoHubScreen(initialUri: Uri? = null) {
                     VMode.SPEED -> VideoMake.speed(ctx, v, rate, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
                     VMode.AUDIO -> VideoSteps.audio(ctx, v)?.let {
                         val out = File(ctx.cacheDir, "Tenzy-audio-${System.currentTimeMillis()}.m4a"); out.writeBytes(it)
-                        VResult(out, "audio/mp4", MediaEngine.Kind.AUDIO)
+                        VResult(out, "audio/mp4", MediaEngine.Kind.AUDIO, note = com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(v)), sound = true))
                     }
-                    VMode.GIF -> com.handytools.app.tools.Trouble.watch(ctx, listOf(v)) { step -> MediaEngine.videoToGif(ctx, v, gifWidths[gifWidthIdx].first, maxSpanMs = (gifSecs * 1000).toLong(), speed = gifSpeed.toDouble(), fromMs = (gifFrom * 1000).toLong(), step = step) }?.let { (f, b) -> VResult(f, "image/gif", MediaEngine.Kind.IMAGE, gif = b) }
+                    VMode.GIF -> com.handytools.app.tools.Trouble.watch(ctx, listOf(v)) { step -> MediaEngine.videoToGif(ctx, v, gifWidths[gifWidthIdx].first, maxSpanMs = (gifSecs * 1000).toLong(), speed = gifSpeed.toDouble(), fromMs = (gifFrom * 1000).toLong(), step = step) }?.let { (f, b) -> VResult(f, "image/gif", MediaEngine.Kind.IMAGE, gif = b, note = com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(v, (gifFrom * 1000).toLong(), ((gifFrom + gifSecs) * 1000).toLong())), sound = false)) }
                     VMode.SOCIAL -> { val fmt = SOCIAL_FORMATS[socialIdx].first; VideoMake.reframe(ctx, v, fmt.first, fmt.second, !socialFill, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) } }
                 }
             }

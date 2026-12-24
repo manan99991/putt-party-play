@@ -477,11 +477,12 @@ fun MediaToolScreen() {
                 job = page.long {
                     val out = com.handytools.app.tools.Trouble.watch(ctx, listOf(v)) { MediaEngine.videoToGif(ctx, v, 320, step = it) }
                     if (out == null) { working = false; fail("Couldn't read frames from that video. Try a short MP4."); return@long }
+                    val missing = withContext(Dispatchers.IO) { com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(v, 0, 4_000)), sound = false) }
                     working = false
                     result = out.second; resultTransparent = false; resultBytes = out.first.length(); resultDims = "${out.second.width}×${out.second.height}"
                     ready += Ready(out.first, "image/gif", MediaEngine.Kind.IMAGE)
                     Usage.use(ctx, "media_vid", Limits.FREE_VIDEO_PER_DAY)
-                    info("GIF ready · ${MediaEngine.human(out.first.length())}"); HandyHaptics.success(ctx)
+                    info(listOfNotNull("GIF ready · ${MediaEngine.human(out.first.length())}", missing).joinToString("\n")); HandyHaptics.success(ctx)
                 }
             }
             else -> {
@@ -491,11 +492,12 @@ fun MediaToolScreen() {
                     val out = File(ctx.cacheDir, "Tenzy-audio-${System.currentTimeMillis()}.m4a")
                     val ok = withContext(Dispatchers.IO) { runCatching { MediaEngine.extractAudio(ctx, v, out) }.isSuccess && out.length() > 0 }
                     if (ok) {
+                        val missing = withContext(Dispatchers.IO) { com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(v)), sound = true) }
                         working = false
                         resultBytes = out.length(); resultDims = "audio only"
                         ready += Ready(out, "audio/mp4", MediaEngine.Kind.AUDIO)
                         Usage.use(ctx, "media_vid", Limits.FREE_VIDEO_PER_DAY)
-                        info("Done · ${MediaEngine.human(out.length())}"); HandyHaptics.success(ctx)
+                        info(listOfNotNull("Done · ${MediaEngine.human(out.length())}", missing).joinToString("\n")); HandyHaptics.success(ctx)
                     } else {
                         // Not AAC (e.g. WebM/Opus) — re-encode the sound to AAC with the transcoder instead.
                         val edited = EditedMediaItem.Builder(MediaItem.fromUri(v)).setRemoveVideo(true).build()
