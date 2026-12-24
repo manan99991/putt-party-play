@@ -1,0 +1,13 @@
+text/plain shared: 0
+SHARED {Back} | What to do with this | Pick a job. Your file is already in it. | Sentence 1 says that the garden gate number 1 was painted blue on a wet Tuesday, and nobody really minded it at all. Sentence 2 says that the garden gate number 2 was painted red on a wet Tuesday, and | {File 1} | long.txt | TXT text · 31 KB | Open | Read it here | Quick jobs, done in one tap | Sum up long text in 3 sentences | Summarize | Pull out links, emails and phone numbers | Find links, emails, phones | Tidy up pasted text | Tidy text | Turn text or a link into a QR code | Make a QR code | Read it aloud, listen later | Read it aloud | Tidy and rewrite a message more clearly
+Etc/UTC
+
+image/jpeg shared: 0
+COPY A TABLE {Back} | Copy a table | Copy a table | A photo of a table into a spreadsheet | {Take a photo} | Take a photo | {Choose a photo or screenshot} | Choose a photo or screenshot | {Paste} | Paste | Reading… | 0:17 | Receipt → rows, business card → contact, flyer → calendar event, printed table → Excel or CSV.
+NOT FOUND Save as Excel
+xlsx []
+text/plain shared: 0
+SHARED {Back} | What to do with this | Pick a job. Your file is already in it. | Sentence 1 says that the garden gate number 1 was painted blue on a wet Tuesday, and nobody really minded it at all. Sentence 2 says that the garden gate number 2 was painted red on a wet Tuesday, and | {File 1} | long.txt | TXT text · 31 KB | Open | Read it here | Quick jobs, done in one tap | Sum up long text in 3 sentences | Summarize | Pull out links, emails and phone numbers | Find links, emails, phones | Tidy up pasted text | Tidy text | Turn text or a link into a QR code | Make a QR code | Read it aloud, listen later | Read it aloud | Tidy and rewrite a message more clearly
+Sentence 1 says that the garden gate number 1 was painted blue on a wet Tuesday, and nobody really minded it at all. Sentence 2 says that the garden gate number 2 was painted red on a wet Tuesday, and | {File 1} | long.txt | TXT text · 31 KB | Open | Read it here | Quick jobs, done in one tap | Sum up long text in 3 sentences | Summarize | Pull out links, emails and phone numbers | Find links, emails, phones | Tidy up pasted text | Tidy text | Turn text or a link into a QR code | Make a QR code | Read it aloud, listen later | Read it aloud | Tidy and rewrite a message more clearly | Tidy text  ›  Rewrite it | Turn an email signature into a contact | Tidy text  ›  Make a contact | {Open with another app} | Open with another app
+
+[133 s]
