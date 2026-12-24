@@ -161,6 +161,9 @@ fun PdfPicker(line: String, mime: String = "application/pdf", unlocks: Boolean =
     var called by remember { mutableStateOf("") }
     var note by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
+    // Handed to the tool, which still has to draw it: until its page is there this says so. "Choose a PDF" came back for that while, as if nothing had been picked.
+    var handed by remember { mutableStateOf(0) }
+    androidx.compose.runtime.LaunchedEffect(handed) { if (handed > 0) { kotlinx.coroutines.delay(30_000); handed = 0 } }
     fun open(uri: Uri) {
         if (!unlocks) { onPicked(uri); return }
         locked = null; note = null; busy = true
@@ -172,19 +175,19 @@ fun PdfPicker(line: String, mime: String = "application/pdf", unlocks: Boolean =
             when {
                 lock -> { locked = f; called = PdfCore.name(ctx, uri) }
                 pages == 0 -> { f?.delete(); note = "That PDF can't be opened. It may be damaged, or not really a PDF. Your file wasn't changed." }
-                else -> { f?.delete(); onPicked(uri) }
+                else -> { f?.delete(); handed++; onPicked(uri) }
             }
         }
     }
     val pick = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF), busy = { busy }) { it?.let(::open) }
     val f = locked
     if (f != null) {
-        PdfPassword(f, called, "This PDF is locked. Type its password to go on. What you make from it opens without one.") { locked = null; onPicked(it) }
+        PdfPassword(f, called, "This PDF is locked. Type its password to go on. What you make from it opens without one.") { locked = null; handed++; onPicked(it) }
         Spacer(Modifier.size(8.dp))
         HSecondaryButton("Choose a different PDF", modifier = Modifier.testTag("pdf-pick")) { pick.launch(arrayOf(mime)) }
         return
     }
-    HPrimaryButton(if (busy) "Opening…" else "Choose a PDF", enabled = !busy, modifier = Modifier.testTag("pdf-pick")) { pick.launch(arrayOf(mime)) }
+    HPrimaryButton(if (busy || handed > 0) "Opening…" else "Choose a PDF", enabled = !busy && handed == 0, modifier = Modifier.testTag("pdf-pick")) { pick.launch(arrayOf(mime)) }
     note?.let { Text(I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 8.dp).testTag("pdf-pick-note")) }
 }
 

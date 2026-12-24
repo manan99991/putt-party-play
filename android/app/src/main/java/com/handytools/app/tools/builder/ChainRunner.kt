@@ -427,14 +427,16 @@ object ChainRunner {
 
     private fun ics(title: String, start: Long, end: Long?, where: String): String {
         val f = SimpleDateFormat("yyyyMMdd'T'HHmmss'Z'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }
+        // Commas, semicolons and line ends have a meaning of their own in a calendar file.
+        fun plain(s: String) = s.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;").replace(Regex("\r?\n"), "\\n")
         return buildString {
             append("BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Tenzy//EN\nBEGIN:VEVENT\n")
             append("UID:").append(start).append("@tenzy\n")
             append("DTSTAMP:").append(f.format(Date())).append('\n')
             append("DTSTART:").append(f.format(Date(start))).append('\n')
             append("DTEND:").append(f.format(Date(end ?: (start + 3_600_000L)))).append('\n')
-            append("SUMMARY:").append(title).append('\n')
-            if (where.isNotBlank()) append("LOCATION:").append(where).append('\n')
+            append("SUMMARY:").append(plain(title)).append('\n')
+            if (where.isNotBlank()) append("LOCATION:").append(plain(where)).append('\n')
             append("END:VEVENT\nEND:VCALENDAR\n")
         }
     }
