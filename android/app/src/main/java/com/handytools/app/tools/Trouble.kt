@@ -35,14 +35,23 @@ object Trouble {
     fun stood(ctx: Context, from: List<Uri>) {
         // Pieces Tenzy made on the way have names nobody knows.
         val theirs = from.distinct().filter { u -> u.scheme != "file" || !u.path.orEmpty().startsWith(ctx.cacheDir.path) }
-        val which = if (theirs.size == 1) theirs[0] else theirs.firstOrNull { DamagedFile.why(ctx, it, runCatching { com.handytools.app.tools.power.MediaEngine.mimeOf(ctx, it) }.getOrDefault(""), "") != null || !shows(ctx, it) }
+        val ask = theirs.ifEmpty { picked }
+        val which = if (ask.size == 1) ask[0] else ask.firstOrNull { broken(ctx, it) }
         words = if (which != null) I18n.f("“%@” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.", com.handytools.app.tools.power.MediaEngine.displayName(ctx, which))
+            else if (ask.isEmpty()) I18n.t("This file looks damaged: Tenzy got stuck part of the way through it. Try another one.")
             else I18n.t("One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.")
         at = System.currentTimeMillis(); android.util.Log.w("Trouble", "given up: $words")
     }
-    /** Pictures come out of it all along. */
-    private fun shows(ctx: Context, u: Uri): Boolean = runCatching { android.media.MediaMetadataRetriever().run { try { setDataSource(ctx, u); val ms = extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: return@run true
-        listOf(0.2, 0.5, 0.8).all { getFrameAtTime((ms * it * 1000).toLong(), android.media.MediaMetadataRetriever.OPTION_CLOSEST) != null } } finally { release() } } }.getOrDefault(true)
+    /** What the person last gave a tool, for the pages that work on a copy of it. */
+    @Volatile var picked: List<Uri> = emptyList()
+
+    /** Which of several it was: pieces in it that hold nothing, or a list of pieces that ends too soon. */
+    internal fun broken(ctx: Context, u: Uri): Boolean = runCatching { android.media.MediaExtractor().run { try {
+        setDataSource(ctx, u, null); val t = (0 until trackCount).firstOrNull { getTrackFormat(it).getString(android.media.MediaFormat.KEY_MIME).orEmpty().startsWith("video/") } ?: return@run false
+        val long = getTrackFormat(t).let { if (it.containsKey(android.media.MediaFormat.KEY_DURATION)) it.getLong(android.media.MediaFormat.KEY_DURATION) else 0L }
+        selectTrack(t); val room = java.nio.ByteBuffer.allocate(8_000_000); var last = 0L; var seen = 0; var hollow = 0
+        while (seen < 50_000) { val n = readSampleData(room, 0); if (n < 0) break; seen++; last = maxOf(last, sampleTime); if ((4 until minOf(n, 68)).none { room.get(it) != 0.toByte() && (it > 4 || room.get(it) != 1.toByte()) }) hollow++; if (!advance()) break }
+        hollow > 0 || long > 1_000_000 && last < long * 9 / 10 } finally { release() } } }.getOrDefault(true)
 
     /** One is waiting to be said: another try at the same thing would only stand still again. */
     val now: Boolean get() = words != null && System.currentTimeMillis() - at < 600_000

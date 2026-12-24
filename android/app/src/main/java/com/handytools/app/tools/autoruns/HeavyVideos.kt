@@ -123,7 +123,7 @@ object HeavyVideos {
                 .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate)
                     .apply { if (constant) setBitrateMode(android.media.MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR) }.build())
                 .setEnableFallback(true).build()
-            Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS).setVideoMimeType(mime).setEncoderFactory(enc).addListener(l).build().also { it.start(EditedMediaItem.Builder(MediaItem.fromUri(uri)).build(), out.absolutePath) }
+            com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(mime).setEncoderFactory(enc).addListener(l).build().also { it.start(EditedMediaItem.Builder(MediaItem.fromUri(uri)).build(), out.absolutePath) }
         } == null
         return if (ok && out.length() > 0) out else { out.delete(); null }
     }

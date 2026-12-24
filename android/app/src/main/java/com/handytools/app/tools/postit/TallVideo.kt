@@ -36,7 +36,7 @@ object TallVideo {
         var done = false
         try {
             val why = KeepGoing.during(ctx) { VideoJob.run(ctx, listOf(uri), out, progress) { said ->
-                Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(VideoJob.PATIENCE_MS).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(said).build().also { it.start(item, out.absolutePath) } } }
+                com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(said).build().also { it.start(item, out.absolutePath) } } }
             if (why != null) android.util.Log.w("TallVideo", why)
             done = why == null && out.length() > 0
             return if (done) out else null

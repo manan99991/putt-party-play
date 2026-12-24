@@ -223,7 +223,7 @@ object Reels {
                     }
                 }
                 val t = try {
-                    Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS).setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC).addListener(listener).build()
+                    com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC).addListener(listener).build()
                 } catch (_: Throwable) { cont.resume(FAILED); return@suspendCancellableCoroutine }
                 cont.invokeOnCancellation { ticker.removeCallbacksAndMessages(null); runCatching { t.cancel() } }
                 try { t.start(composition, out.absolutePath) } catch (_: Throwable) { if (cont.isActive) cont.resume(FAILED); return@suspendCancellableCoroutine }
@@ -232,7 +232,7 @@ object Reels {
                     override fun run() {
                         if (!cont.isActive) return
                         if (t.getProgress(holder) == Transformer.PROGRESS_STATE_AVAILABLE) progress(holder.progress / 100.0)
-                        if (still.stuck(holder.progress to out.length())) { ticker.removeCallbacksAndMessages(null); runCatching { t.cancel() }; if (cont.isActive) cont.resume(STUCK); return }
+                        if (still.stuck(Triple(holder.progress, out.length(), com.handytools.app.tools.power.VideoJob.written.get()))) { ticker.removeCallbacksAndMessages(null); runCatching { t.cancel() }; if (cont.isActive) cont.resume(STUCK); return }
                         ticker.postDelayed(this, 300)
                     }
                 })

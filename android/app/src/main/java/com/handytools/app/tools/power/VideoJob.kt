@@ -22,6 +22,19 @@ object VideoJob {
      *  working. It is told to wait longer than [com.handytools.app.tools.StillMoving] does, so that one rule decides, and can say which file it was. */
     const val PATIENCE_MS = 600_000L
     const val STUCK = "it stopped part of the way"
+    /** Pictures and pieces of sound written by any export so far: a number that grows is a job that moves, also when the file or the per cent doesn't show it. */
+    internal val written = java.util.concurrent.atomic.AtomicLong()
+    private class Counted(private val m: androidx.media3.muxer.Muxer) : androidx.media3.muxer.Muxer by m {
+        override fun writeSampleData(trackToken: androidx.media3.muxer.Muxer.TrackToken, byteBuffer: java.nio.ByteBuffer, bufferInfo: android.media.MediaCodec.BufferInfo) { written.incrementAndGet(); m.writeSampleData(trackToken, byteBuffer, bufferInfo) }
+    }
+    private class Counts : androidx.media3.muxer.Muxer.Factory {
+        private val f = androidx.media3.transformer.DefaultMuxer.Factory()
+        override fun create(path: String): androidx.media3.muxer.Muxer = Counted(f.create(path))
+        override fun getSupportedSampleMimeTypes(trackType: Int) = f.getSupportedSampleMimeTypes(trackType)
+    }
+    /** Every export starts from this one. */
+    fun builder(ctx: android.content.Context): Transformer.Builder = Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(PATIENCE_MS).setMuxerFactory(Counts())
+
     /** The films and sounds an export reads. */
     fun sources(c: Composition): List<android.net.Uri> = c.sequences.flatMap { q -> q.editedMediaItems }.mapNotNull { it.mediaItem.localConfiguration?.uri }
 
@@ -35,7 +48,7 @@ object VideoJob {
                 while (true) { delay(300); t?.let {
                     if (it.getProgress(h) == Transformer.PROGRESS_STATE_AVAILABLE) progress(h.progress / 100f)
                     // Never by how long it takes: a long film on a slow phone goes on as long as it gets anywhere.
-                    if (still.stuck(h.progress to out.length())) { runCatching { it.cancel() }; giveUp?.invoke() }
+                    if (still.stuck(Triple(h.progress, out.length(), written.get()))) { runCatching { it.cancel() }; giveUp?.invoke() }
                 } }
             }
             val why = suspendCancellableCoroutine<String?> { cont ->
