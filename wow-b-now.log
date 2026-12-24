@@ -1,0 +1,125 @@
+SPLIT 19:13:49 run 1 of 7, 79 min left, load { 278.52 327.36 239.84 }
+Test Case '-[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EngineTests.swift:3563: error: -[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat] : XCTAssertEqual failed: ("JANE R.") is not equal to ("JANE")
+Test Case '-[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat]' failed (1.132 seconds).
+Test Suite 'EngineTests' failed at 2026-12-24 19:16:56.720.
+	 Executed 1 test, with 1 failure (0 unexpected) in 1.132 (1.142) seconds
+Test Case '-[HandyToolsTests.ParkSignTests testNoParkingDuringItsHours]' started.
+Test Case '-[HandyToolsTests.ParkSignTests testNoParkingDuringItsHours]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.ParkSignTests testNoSignWordsSaySo]' started.
+Test Case '-[HandyToolsTests.ParkSignTests testNoSignWordsSaySo]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ParkSignTests testOvernightBanReachesIntoTheMorning]' started.
+Test Case '-[HandyToolsTests.ParkSignTests testOvernightBanReachesIntoTheMorning]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.ParkSignTests testPermitAndLoading]' started.
+Test Case '-[HandyToolsTests.ParkSignTests testPermitAndLoading]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ParkSignTests testStackedSignsTheStrictestWins]' started.
+Test Case '-[HandyToolsTests.ParkSignTests testStackedSignsTheStrictestWins]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.ParkSignTests testStreetCleaningOnItsDayOnly]' started.
+Test Case '-[HandyToolsTests.ParkSignTests testStreetCleaningOnItsDayOnly]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.ParkSignTests testTimeLimitGivesUntil]' started.
+Test Case '-[HandyToolsTests.ParkSignTests testTimeLimitGivesUntil]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ParkSignTests testTimesAndDaysAreRead]' started.
+Test Case '-[HandyToolsTests.ParkSignTests testTimesAndDaysAreRead]' passed (0.006 seconds).
+Test Suite 'ParkSignTests' passed at 2026-12-24 19:16:56.774.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.043 (0.053) seconds
+Test Case '-[HandyToolsTests.SubFinderTests testAmountOnTheNextLine]' started.
+Test Case '-[HandyToolsTests.SubFinderTests testAmountOnTheNextLine]' passed (0.050 seconds).
+Test Case '-[HandyToolsTests.SubFinderTests testAmountsReadTheWayStatementsPrintThem]' started.
+Test Case '-[HandyToolsTests.SubFinderTests testAmountsReadTheWayStatementsPrintThem]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.SubFinderTests testAppleSubscriptionsOpenApplesOwnPage]' started.
+Test Case '-[HandyToolsTests.SubFinderTests testAppleSubscriptionsOpenApplesOwnPage]' passed (0.049 seconds).
+Test Case '-[HandyToolsTests.SubFinderTests testAReminderIsStillSetWhenItRenewsSoon]' started.
+Test Case '-[HandyToolsTests.SubFinderTests testAReminderIsStillSetWhenItRenewsSoon]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.SubFinderTests testKnownServicesAndRepeatChargesAreFound]' started.
+Test Case '-[HandyToolsTests.SubFinderTests testKnownServicesAndRepeatChargesAreFound]' passed (0.018 seconds).
+Test Case '-[HandyToolsTests.SubFinderTests testNetflixIsCountedOnceWithItsLatestCharge]' started.
+Test Case '-[HandyToolsTests.SubFinderTests testNetflixIsCountedOnceWithItsLatestCharge]' passed (0.024 seconds).
+Test Suite 'SubFinderTests' passed at 2026-12-24 19:16:56.932.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.149 (0.157) seconds
+Test Case '-[HandyToolsTests.ThinkNumbersTests testCheckedFixesADecision]' started.
+Test Case '-[HandyToolsTests.ThinkNumbersTests testCheckedFixesADecision]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.ThinkNumbersTests testKeepsCurrencyAndSkipsLoans]' started.
+Test Case '-[HandyToolsTests.ThinkNumbersTests testKeepsCurrencyAndSkipsLoans]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ThinkNumbersTests testMilesAreNotMoney]' started.
+Test Case '-[HandyToolsTests.ThinkNumbersTests testMilesAreNotMoney]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ThinkNumbersTests testWorksOutTheCivicNumbers]' started.
+Test Case '-[HandyToolsTests.ThinkNumbersTests testWorksOutTheCivicNumbers]' passed (0.002 seconds).
+Test Suite 'ThinkNumbersTests' passed at 2026-12-24 19:16:56.954.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.019 (0.022) seconds
+Test Case '-[HandyToolsTests.WowEverydayTests testABillThatComesBackPutsTheNextOneInTheList]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testABillThatComesBackPutsTheNextOneInTheList]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testAFactLeftOutIsPointedOut]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testAFactLeftOutIsPointedOut]' passed (0.094 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testAFolderGoesInAsAFolderAndPhotosKeepTheirKind]' started.
+2026-12-24 19:16:57.099281+0000 HandyTools[35866:102057] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105353d40> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105353d40> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+Test Case '-[HandyToolsTests.WowEverydayTests testAFolderGoesInAsAFolderAndPhotosKeepTheirKind]' passed (0.149 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testAsNeededIsCountedAgainstThePersonsOwnLimits]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testAsNeededIsCountedAgainstThePersonsOwnLimits]' passed (0.045 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testAVideosPlaceIsTakenOutAndTheFilmStaysAsItIs]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testAVideosPlaceIsTakenOutAndTheFilmStaysAsItIs]' passed (1.909 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testDosesAreKeptAsTheyWereTakenSkippedOrLeftOpen]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testDosesAreKeptAsTheyWereTakenSkippedOrLeftOpen]' passed (0.085 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testMoneyIsReadTheWayItsPrinted]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testMoneyIsReadTheWayItsPrinted]' passed (0.200 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testNamesNumbersAndAddressesAreTidied]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testNamesNumbersAndAddressesAreTidied]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testSeveralPDFsGetTheSameLock]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testSeveralPDFsGetTheSameLock]' passed (0.138 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testSlipsAnEverydaySpellCheckMisses]' started.
+2026-12-24 19:16:59.846902+0000 HandyTools[35866:102029] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053086e0> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053086e0> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-24 19:16:59.890473+0000 HandyTools[35866:102029] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105308780> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105308780> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-24 19:16:59.976470+0000 HandyTools[35866:102029] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105308b40> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105308b40> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+Test Case '-[HandyToolsTests.WowEverydayTests testSlipsAnEverydaySpellCheckMisses]' passed (1.568 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTheDoctorsPDFSaysWhatWasTaken]' started.
+2026-12-24 19:17:01.197551+0000 HandyTools[35866:102029] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10530a3a0> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10530a3a0> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-24 19:17:01.322863+0000 HandyTools[35866:102025] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10530a580> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10530a580> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+Test Case '-[HandyToolsTests.WowEverydayTests testTheDoctorsPDFSaysWhatWasTaken]' passed (0.174 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTheLetterItselfIsKept]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTheLetterItselfIsKept]' passed (0.057 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTheMergedCardIsShownAsItWillBe]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTheMergedCardIsShownAsItWillBe]' passed (0.018 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testThePlaceIsTakenOutAndThePicturesOwnBytesStay]' started.
+unrecognised property keyTest Case '-[HandyToolsTests.WowEverydayTests testThePlaceIsTakenOutAndThePicturesOwnBytesStay]' passed (0.535 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTickingARepeatingBill]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTickingARepeatingBill]' passed (0.100 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTidyingARealContactAndPuttingItBack]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTidyingARealContactAndPuttingItBack]' passed (0.778 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTooBigForEmailBecomesSeveralZipsWithEveryFile]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTooBigForEmailBecomesSeveralZipsWithEveryFile]' passed (0.266 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testWhatFixChangedIsShownAndCanBePutBack]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testWhatFixChangedIsShownAndCanBePutBack]' passed (0.006 seconds).
+Test Suite 'WowEverydayTests' passed at 2026-12-24 19:17:03.719.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 6.139 (6.764) seconds
+Test Case '-[HandyToolsTests.WowLifeTests testADayKeepsItsShadeWordsAndDoings]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testADayKeepsItsShadeWordsAndDoings]' passed (0.073 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testHowLongTheCarCanStay]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testHowLongTheCarCanStay]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testMoreEnglishWording]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testMoreEnglishWording]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testOnlyAClearPatternIsSaid]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testOnlyAClearPatternIsSaid]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testPricesGoUpAndComeBackRounded]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testPricesGoUpAndComeBackRounded]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testRhythmCurrencyAndARiseAreRead]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testRhythmCurrencyAndARiseAreRead]' passed (0.030 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testRhythms]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testRhythms]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testSignsInOtherLanguages]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testSignsInOtherLanguages]' passed (0.228 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTermsQuestionsAreAnsweredFromTheirOwnLines]' started.
+2026-12-24 19:17:04.099156+0000 HandyTools[35866:102057] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-24 19:17:04.198323+0000 HandyTools[35866:102029] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-24 19:17:04.207460+0000 HandyTools[35866:102029] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowLifeTests.swift:60: error: -[HandyToolsTests.WowLifeTests testTermsQuestionsAreAnsweredFromTheirOwnLines] : XCTAssertTrue failed - Can I get a refund?: []
+Test Case '-[HandyToolsTests.WowLifeTests testTermsQuestionsAreAnsweredFromTheirOwnLines]' failed (0.162 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheNewCodesAndTheStepsAreKept]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTheNewCodesAndTheStepsAreKept]' passed (0.026 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testThePDFShowsTheGroups]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testThePDFShowsTheGroups]' passed (0.045 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheReportHasEveryCarTheDamageAndTheSketch]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTheReportHasEveryCarTheDamageAndTheSketch]' passed (0.133 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheRightLetterToTheRightAddress]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTheRightLetterToTheRightAddress]' passed (0.020 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheSpreadsheetGoesOutAndComesBackTheSame]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTheSpreadsheetGoesOutAndComesBackTheSame]' passed (0.005 seconds).
+Test Case '-[HandyToolsTest
