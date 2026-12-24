@@ -24,7 +24,7 @@ jobs:
           {
             K="$HOME/Documents/zzzwarm/zz-store-kit.tgz"; [ "$(shasum -a 256 "$K" | cut -d' ' -f1)" = "$KIT" ] || { echo "kit is not the expected one"; exit 1; }
             tar -xzf "$K" -C "$W/kit"; cd "$W/kit"; export APP_STORE_CONNECT_PRIVATE_KEY="$(printf '%s' "$KEY_B64" | base64 -d)"; [ "$MODE" = dry ] && D=--dry-run || D=
-            echo "=== products"; node tools/app-ci/asc-products.mjs $D --only zz_gems_20,zz_gems_110,zz_gems_240,zz_gems_520,zz_gems_1400; echo "exit $?"
+            sed -i '' 's/^| Alcohol, tobacco or drug use or references | None |/| Alcohol, tobacco or drug use or references | **Infrequent** |/' docs/store/privacy-answers.md; grep -c 'references | \*\*Infrequent' docs/store/privacy-answers.md; echo "=== page"; python3 tools/app-ci/asc-listing.py $D; echo "exit $?"
           } > "$W/log/out.txt" 2>&1
           grep -viE 'BEGIN|PRIVATE KEY' "$W/log/out.txt" > "$W/log/clean.txt"; T=$(mktemp -d); git -C "$T" init -q -b zz-store-log; cp "$W/log/clean.txt" "$T/out.txt"
           git -C "$T" -c user.name=hub-bot -c user.email=bot@example.com add -A; git -C "$T" -c user.name=hub-bot -c user.email=bot@example.com commit -qm "store $MODE"
