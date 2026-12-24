@@ -7,7 +7,7 @@ SCORE|newwish|w6|do|word|true||||do photo-to-pdf,scan,photo-words|make this a do
 SCORE|newwish|w7|do|tool-scan,chain-whiteboard-email,tool-zipmaker|true||||do photo-to-pdf,scan|send as pdf
 SCORE|newwish|w8|do|tool-scan|true||||do photo-to-pdf,scan|turn it into a pdf
 SCORE|newwish|w9|do|tool-translate,tool-menu|true|readText+translate|||do translate,photo-translate|translate this into spanish
-SCORE|newwish|w10|do|tool-translate,tool-terms|true|readText+translate|||do translate,photo-translate|what does it say in english
+SCORE|newwish|w10|do|tool-translate|true||||do translate,photo-translate|what does it say in english
 SCORE|newwish|w11|do|tool-menu|true||||do menu|what can I eat without nuts
 SCORE|newwish|w12|do|chain-photo-listen,tool-menu|true|readText+translate+readAloud|||do menu,translate,photo-translate|read it to me in french
 SCORE|newwish|w13|do|tool-cards,tool-scan|true|readText+businessCard|||do cards,card-to-contact|save her to my contacts
@@ -23,7 +23,7 @@ SCORE|newwish|w22|do|tool-parksign|true||||do parksign|can I park here now
 SCORE|newwish|w23|do|tool-medreminder|true||||do medreminder|remind me to take it
 SCORE|newwish|w24|do|tool-medreminder|true||||do medreminder|set up my doses
 SCORE|newwish|w25|do|tool-shield|true||||do shield|is this real
-SCORE|newwish|w26|do||true|readText+scamCheck|||do shield|should I trust this
+SCORE|newwish|w26|unclear|tool-shield,chain-photo-words,tool-scrub|false|||should I trust this|do shield|should I trust this
 SCORE|newwish|w27|do|tool-studio|true||||do studio,cutout-photo,photo-cutout,sticker|remove the background
 SCORE|newwish|w28|do|tool-studio,chain-passport-photo|true||||do studio,passport-photo|make a passport picture
 SCORE|newwish|w29|do|tool-scrub,chain-hide-sensitive,tool-faceemoji|true||||do scrub,emoji-faces,faceemoji|hide her face
@@ -101,12 +101,12 @@ SCORE|newwish|w100|unclear|tool-billsplit,chain-receipt-run,tool-warranty|false|
 SCORE|withfile|f0|do|tool-billsplit,chain-receipt-run|true||||@billsplit|we were 4, who pays what
 SCORE|withfile|f1|do|tool-billsplit,tool-scan|false||||@billsplit|how much each for 4
 SCORE|withfile|f2|do|tool-warranty|true||||@receipts|keep it, the tv is under warranty
-SCORE|withfile|f3|do|chain-return-by|true||||returnBy|last day to bring it back?
+SCORE|withfile|f3|do|chain-return-by|false||||returnBy|last day to bring it back?
 SCORE|withfile|f4|unclear|chain-receipt-run,tool-warranty,chain-return-by|false|||how much was that|pullReceipt|how much was that
 SCORE|withfile|f5|unclear|chain-receipt-run,tool-warranty,chain-return-by|false|||total please|@receipts|pullReceipt|total please
 SCORE|withfile|f6|do|tool-scenes,tool-thinking|false||||@menu|i'm vegan
-SCORE|withfile|f7|do|tool-menu,chain-photo-listen|true|readText+translate+readAloud|||@menu|translate|translate+readAloud|read this to me in english
-SCORE|withfile|f8|do|tool-pdfsign|true||||@terms|is this ok to sign
+SCORE|withfile|f7|do|tool-translate,tool-menu|true|readText+translate+readAloud|||@menu|translate|translate+readAloud|read this to me in english
+SCORE|withfile|f8|do|tool-pdfsign|false||||@terms|is this ok to sign
 SCORE|withfile|f9|do|tool-terms|true||||@terms|what's the catch
 SCORE|withfile|f10|do|tool-pdfsign|true||||@pdfsign|sign here please
 SCORE|withfile|f11|do|word|true||||pdfText|@pdfconvert|convert this file into doc
@@ -126,18 +126,18 @@ SCORE|withfile|f24|do|tool-scrub,tool-identify,tool-vault|false||||hideSensitive
 SCORE|withfile|f25|do|tool-cards,chain-card-to-contact|true|readText+businessCard|||businessCard|new contact
 SCORE|withfile|f26|do|tool-vault|false||||calendarEvent|don't let me miss it
 SCORE|withfile|f27|do|tool-translate,tool-sorted,tool-terms|false||||@planner|actionItems|who does what
-SCORE|withfile|f28|do|tool-planner|true||||@planner|actionItems|what do i need to buy
+SCORE|withfile|f28|do|tool-planner|false||||@planner|actionItems|what do i need to buy
 SCORE|withfile|f29|do|tool-datagrab,tool-warranty|true|readText+makeTable|||@scancsv|makeTable|excel
 SCORE|withfile|f30|do|chain-photo-under-2mb|false||||@parksign|2 hours ok?
-SCORE|withfile|f31|do|tool-shield,tool-scrub|true|readText+scamCheck|||readCode+scamCheck|readCode|scamCheck|is this one safe
+SCORE|withfile|f31|do|tool-shield,tool-scrub,chain-safe-to-share|true||||readCode+scamCheck|readCode|scamCheck|is this one safe
 SCORE|withfile|f32|do|chain-photo-listen|false||||@seeread|can't read the tiny letters
-SCORE|withfile|f33|do|tool-audioconvert,tool-video|false||||videoTrim|only the first 15 seconds
+SCORE|withfile|f33|do|tool-video,tool-audioedit,tool-audioconvert|true||||videoTrim|only the first 15 seconds
 SCORE|withfile|f34|do|tool-video,tool-celebrate,tool-audioconvert|false||||videoMute|no sound
 SCORE|withfile|f35|do|tool-audioconvert|true||||videoAudio|mp3
 SCORE|withfile|f36|do|tool-post,tool-fitit,tool-audiocompress|true||||videoShrink|too large for whatsapp
 SCORE|withfile|f37|do|tool-meetingnotes|true||||speechText|videoCaptions|i want to read what they say
 SCORE|withfile|f38|do|tool-meetingnotes,tool-audioclean|true||||speechText|i'm in a meeting, can't listen
-SCORE|withfile|f39|do|tool-ringtone,tool-meetingnotes|true||||@ringtone|when somebody calls me
+SCORE|withfile|f39|do|tool-ringtone,tool-meetingnotes|false||||@ringtone|when somebody calls me
 SCORE|withfile|f40|do|tool-audiocompress|false||||@audioclean|too quiet
 SCORE|withfile|f41|do|tool-untangle|false||||rewrite|@textstudio|too rude?
 SCORE|withfile|f42|unclear|tool-textstudio,tool-translate,chain-tidy-text|false|||auf deutsch|translate|auf deutsch
