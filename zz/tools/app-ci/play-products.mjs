@@ -77,8 +77,13 @@ const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1) + '…');
 /* ------------------------------------------------------------------------------------------------ one-time products */
 async function oneTime(p) {
   const have = await api('GET', `/onetimeproducts/${p.productId}`);
-  if (!have.notFound) { console.log(`= ${p.productId} exists (left as it is)`); return 'kept'; }
-  const c = await convert(p.price), opt = 'buy';
+  const opt = 'buy', on = () => api('POST', `/oneTimeProducts/${p.productId}/purchaseOptions:batchUpdateStates`, { requests: [{ activatePurchaseOptionRequest: { packageName: PKG, productId: p.productId, purchaseOptionId: opt } }] });   // Google spells this path with a capital T (24 Dec: 404 otherwise)
+  if (!have.notFound) {
+    const o = (have.purchaseOptions || []).find(x => x.purchaseOptionId === opt);
+    if (o && o.state === 'DRAFT') { await on(); console.log(`= ${p.productId} exists, now active`); return 'activated'; }
+    console.log(`= ${p.productId} exists (${o ? o.state : 'no buy option'}, left as it is)`); return 'kept';
+  }
+  const c = await convert(p.price);
   const body = {
     packageName: PKG, productId: p.productId,
     listings: [{ languageCode: LANG, title: clip(p.name, 55), description: clip(p.desc, 200) }],
@@ -89,7 +94,7 @@ async function oneTime(p) {
     }],
   };
   await api('PATCH', `/onetimeproducts/${p.productId}?allowMissing=true&updateMask=listings,purchaseOptions&${q(c.version)}`, body);
-  await api('POST', `/onetimeproducts/${p.productId}/purchaseOptions:batchUpdateStates`, { requests: [{ activatePurchaseOptionRequest: { packageName: PKG, productId: p.productId, purchaseOptionId: opt } }] });
+  await on();
   console.log(`+ ${p.productId} created + active ($${p.price}, ${c.regions.length} countries)`); return 'created';
 }
 
@@ -124,6 +129,7 @@ async function sub(s) {
       phases: [{ recurrenceCount: 1, duration: 'P1W', regionalConfigs: regions.map(regionCode => ({ regionCode, free: {} })), otherRegionsConfig: { free: {} } }],
       targeting: { acquisitionRule: { scope: { thisSubscription: {} } } },
       regionalConfigs: regions.map(regionCode => ({ regionCode, newSubscriberAvailability: true })),
+      otherRegionsConfig: { otherRegionsNewSubscriberAvailability: true },
     });
     console.log(`  7-day free trial offer created`); offState = 'DRAFT';
   }
