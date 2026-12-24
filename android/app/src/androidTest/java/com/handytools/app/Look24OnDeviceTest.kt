@@ -27,9 +27,9 @@ class Look24OnDeviceTest {
 
     @Test fun thePlace() {
         val room = File(ctx.cacheDir, "look").apply { mkdirs() }
-        for (n in listOf("located.mp4", "located-plain.mov", "located-mdta.mov")) {
+        for (n in listOf("located.mp4", "located-plain.mov", "located-ordinary.mp4", "located-face.mp4", "located-face.mov")) {
             val f = File(room, n).also { o -> inst.context.assets.open("look/$n").use { i -> o.outputStream().use { i.copyTo(it) } } }; val u = Uri.fromFile(f)
-            val jobs = listOf<Pair<String, suspend () -> File?>>("To MP4" to { VideoSteps.toMp4(ctx, u) }, "Mute" to { VideoSteps.mute(ctx, u) }, "Turn" to { VideoSteps.rotate(ctx, u, 90) }, "Trim" to { VideoSteps.trim(ctx, u, 0, 2_000) }, "2x" to { VideoSteps.speed(ctx, u, 2.0) },
+            val jobs = listOf<Pair<String, suspend () -> File?>>("To MP4" to { VideoSteps.toMp4(ctx, u) }, "Mute" to { VideoSteps.mute(ctx, u) }, "Turn" to { VideoSteps.rotate(ctx, u, 90) }, "Trim" to { VideoSteps.trim(ctx, u, 0, 2_000) }, "Hide faces and location" to { File(room, "h-${System.nanoTime()}.mp4").also { o -> com.handytools.app.tools.power.ScrubberEngine.scrubVideo(ctx, u, o, true, true) } }, "2x" to { VideoSteps.speed(ctx, u, 2.0) },
                 "Convert, page" to { export(u, File(room, "c.mp4"), false) }, "Mute, page" to { export(u, File(room, "m.mp4"), true) })
             for ((name, make) in jobs) { val o = runBlocking { runCatching { make() }.getOrNull() }
                 val p = o?.let { x -> MediaMetadataRetriever().run { try { setDataSource(x.path); extractMetadata(MediaMetadataRetriever.METADATA_KEY_LOCATION) } finally { release() } } }
