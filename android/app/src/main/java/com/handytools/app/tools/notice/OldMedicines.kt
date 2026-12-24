@@ -89,7 +89,7 @@ object OldMedicines {
         val am = ctx.getSystemService(AlarmManager::class.java); val nm = ctx.getSystemService(NotificationManager::class.java)
         if (!prefs(ctx).getBoolean(SETTLED, false)) {
             val armed = ctx.getSharedPreferences("medalarms", 0).getStringSet("armed", emptySet()).orEmpty()
-            val doses = armed.mapNotNull { k -> k.split("|").takeIf { it.size == 3 }?.let { Triple("${P}meds.MedReceiver", it[0], (it[0] + it[1] + it[2]).hashCode()) } }
+            val doses = armed.flatMap { k -> k.split("|").takeIf { it.size == 3 }?.let { l -> listOf("", "idle").map { Triple("${P}meds.MedReceiver", l[0], (l[0] + l[1] + l[2] + it).hashCode()) } }.orEmpty() }
             (doses + fixedAlarms()).forEach { (c, a, n) ->
                 runCatching { oldAlarm(ctx, c, a, n)?.let { am?.cancel(it); it.cancel() } }
             }

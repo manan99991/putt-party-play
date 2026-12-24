@@ -17,9 +17,13 @@ import java.io.File
 /** The things only versions from 1.0.14 on could save. */
 @RunWith(AndroidJUnit4::class)
 class SeedLaterVersion {
+    /** One due while the update is being put on: "-e gap 14:05". */
+    private fun gap(): List<Med> = InstrumentationRegistry.getArguments().getString("gap")?.split(":")?.let { (h, m) ->
+        com.handytools.app.tools.meds.MedCodec.meds(org.json.JSONArray("""[{"id":"gap-med","name":"Gap Pill","dose":"1","times":[{"hour":${h.toInt()},"minute":${m.toInt()}}]}]""")) }.orEmpty()
+
     @Test fun save() {
         val ctx: Context = InstrumentationRegistry.getInstrumentation().targetContext
-        MedStore.save(ctx, listOf(Med(id = "upgrade-med", name = "Upgrade Vitamin", dose = "1 tablet")), emptyList())
+        MedStore.save(ctx, listOf(Med(id = "upgrade-med", name = "Upgrade Vitamin", dose = "1 tablet")) + gap(), emptyList())
         ChainStore.save(ctx, listOf(ChainTemplates.all.first().copy(id = "upgrade-tool", name = "Upgrade tool")))
         InvoiceStore.add(ctx, InvoiceLogic.Doc(kind = InvoiceLogic.Kind.INVOICE, number = "INV-0042", date = 1_760_000_000_000, due = null, from = "Me", to = "Upgrade Customer",
             lines = listOf(InvoiceLogic.Line("Work", 2.0, 50.0)), taxPercent = 0.0, notes = "", currency = "$"))
