@@ -310,3 +310,60 @@ Test Suite 'WowPDFTests' passed at 2026-12-24 19:28:23.871.
 ** TEST EXECUTE SUCCEEDED **
 ROOM least free while it ran: 34 GB
 SPLIT 19:28:34 run 4 of 7, 65 min left, load { 167.77 279.79 297.79 }
+Test Case '-[HandyToolsTests.PDFPageTruthTests testRedactingATurnedPageHidesWhatWasUnderTheBox]' started.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+2026-12-24 19:33:01.285828+0000 HandyTools[58469:157780] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure, NSLocalizedFailureReason=timeout}
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+Test Case '-[HandyToolsTests.PDFPageTruthTests testRedactingATurnedPageHidesWhatWasUnderTheBox]' passed (34.083 seconds).
+Test Suite 'PDFPageTruthTests' passed at 2026-12-24 19:33:05.304.
+	 Executed 1 test, with 0 failures (0 unexpected) in 34.083 (34.104) seconds
+Test Case '-[HandyToolsTests.RedactProofTests testFindsTheAccountNumberAndProvesItIsGone]' started.
+Test Case '-[HandyToolsTests.RedactProofTests testFindsTheAccountNumberAndProvesItIsGone]' passed (15.150 seconds).
+Test Suite 'RedactProofTests' passed at 2026-12-24 19:33:20.459.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.150 (15.152) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 49.233 (49.260) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 49.233 (49.262) seconds
+** TEST EXECUTE SUCCEEDED **
+ROOM least free while it ran: 34 GB
+SPLIT 19:33:24 run 5 of 7, 60 min left, load { 271.25 298.57 300.94 }
+Test Case '-[HandyToolsTests.WowPDFTests testAPDFBecomesAWordDocumentThatHoldsTogether]' started.
+PROOF| word cells ["Rental agreement@61,79,221x24", "The tenant@68,127,56x9", "pays the rent on the first day of every@136,128,218x12", "month@370,127,26x9", "and@408,127,14x9", "keeps the flat i@434,128,88x11", "n@60,145,7x9", "good order, and the landlord repairs what breaks within fourteen day@75,144,407x12", "s.@61,228,3x2", "• Keys: t@78,228,42x8", "wo s@131,228,24x7", "ets@61,252,17x9", "• Deposit & fees <@86,253,110x11", "500@71,328,20x8", "Month@97,327,149x9", "Rent@381,327,23x9", "Paid@66,356,29x7", "January 9@101,356,299x11", "50 yes@61,383,40x9", "February@107,384,287x11", "950 no@71,411,156x9", "March 975 yes@235,412,164x11"] grid -1 string Rental agreement⏎The tenant pays the rent on the first day of every month and keeps the flat in⏎good order, and the landlord repairs what breaks within fourteen days.⏎• Keys: two sets⏎• Deposit & fees < 500⏎Month Rent Paid⏎January 950 yes⏎
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPDFTests.swift:313: error: -[HandyToolsTests.WowPDFTests testAPDFBecomesAWordDocumentThatHoldsTogether] : XCTAssertEqual failed: ("0") is not equal to ("4") - the table's rows
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPDFTests.swift:313: error: -[HandyToolsTests.WowPDFTests testAPDFBecomesAWordDocumentThatHoldsTogether] : XCTAssertEqual failed: ("0") is not equal to ("12")
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+Test Case '-[HandyToolsTests.WowPDFTests testAPDFBecomesAWordDocumentThatHoldsTogether]' failed (32.795 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testMakingSearchableLeavesThePagesAlone]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testMakingSearchableLeavesThePagesAlone]' passed (17.704 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testMarksGoInAndThePageStaysAsSharpAsItWas]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testMarksGoInAndThePageStaysAsSharpAsItWas]' passed (4.948 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testTheListOfContentsAndLinksBetweenPagesStay]' started.
+PROOF| outline source nil wants nil
+PROOF| outline early: in file false root false - page nil
+PROOF| outline late: in file false root false - page nil
+PROOF| outline late no root title: in file true root true Chapter page nil
+<unknown>:0: error: -[HandyToolsTests.WowPDFTests testTheListOfContentsAndLinksBetweenPagesStay] : *** -[__NSDictionaryM __setObject:forKey:]: object cannot be nil (key: /First) (NSInvalidArgumentException)
+Test Case '-[HandyToolsTests.WowPDFTests testTheListOfContentsAndLinksBetweenPagesStay]' failed (0.223 seconds).
+Test Suite 'WowPDFTests' failed at 2026-12-24 19:34:57.007.
+	 Executed 4 tests, with 3 failures (1 unexpected) in 55.670 (55.693) seconds
+	 Executed 4 tests, with 3 failures (1 unexpected) in 55.670 (55.694) seconds
+	 Executed 4 tests, with 3 failures (1 unexpected) in 55.670 (55.696) seconds
+** TEST EXECUTE FAILED **
+ROOM least free while it ran: 34 GB
+SPLIT 19:36:06 run 6 of 7, 57 min left, load { 155.43 236.33 274.61 }
