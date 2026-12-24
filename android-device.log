@@ -1,23 +1,61 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.LastPictureOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: numtests=2
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.LastPictureOnDeviceTest:
-INSTRUMENTATION_STATUS: test=nothingIsLostAtTheEnd
+com.handytools.app.KeepsakeOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LastPictureOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[placed: couldn't]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:88)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(com.handytools.app.KeepsakeOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[placed: couldn't]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:88)
+
+INSTRUMENTATION_STATUS: test=aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPhotoKeepsEveryDetailOrIsLeftAlone
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=nothingIsLostAtTheEnd
+INSTRUMENTATION_STATUS: test=aPhotoKeepsEveryDetailOrIsLeftAlone
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 149.535
+Time: 29.438
+There was 1 failure:
+1) aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(com.handytools.app.KeepsakeOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[placed: couldn't]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:88)
 
-OK (1 test)
+FAILURES!!!
+Tests run: 2,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
