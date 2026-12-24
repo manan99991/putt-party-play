@@ -10,7 +10,7 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=3
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[placed: couldn't]>
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[day in the list 1798115803000, not 0]>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
@@ -19,7 +19,7 @@ INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[
 
 INSTRUMENTATION_STATUS: stream=
 Error in aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(com.handytools.app.KeepsakeOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[placed: couldn't]>
+java.lang.AssertionError: expected:<[]> but was:<[day in the list 1798115803000, not 0]>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
@@ -71,10 +71,10 @@ INSTRUMENTATION_STATUS: test=aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThe
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 64.866
+Time: 39.575
 There were 2 failures:
 1) aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(com.handytools.app.KeepsakeOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[placed: couldn't]>
+java.lang.AssertionError: expected:<[]> but was:<[day in the list 1798115803000, not 0]>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
