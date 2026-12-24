@@ -8,15 +8,18 @@ INSTRUMENTATION_STATUS: test=everyPageGivesUpAndNamesTheFile
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aLongSlowJobIsNeverCutOff
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: finished (0.99)
-Error in aLongSlowJobIsNeverCutOff(com.handytools.app.StandstillOnDeviceTest):
-java.lang.AssertionError: finished (0.99)
 INSTRUMENTATION_STATUS: test=aLongSlowJobIsNeverCutOff
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=everyEngineGivesUp
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=everyEngineGivesUp
 INSTRUMENTATION_STATUS_CODE: 0
-java.lang.AssertionError: finished (0.99)
-FAILURES!!!
-Tests run: 4,  Failures: 1
+INSTRUMENTATION_STATUS: test=damagedAnywhereItEnds
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=damagedAnywhereItEnds
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=stopWorksWhileItStandsStill
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=stopWorksWhileItStandsStill
+INSTRUMENTATION_STATUS_CODE: 0
+OK (6 tests)
