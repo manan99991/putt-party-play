@@ -169,7 +169,17 @@ struct PDFPagesView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(L("Page")) \(pos + 1)").font(HandyFont.bodyStrong).lineLimit(1).fixedSize()
+                // Any place in one go: page 40 to the front was thirty-nine taps.
+                Menu {
+                    Section(L("Move this page to")) {
+                        ForEach(items.indices.filter { $0 != pos }, id: \.self) { to in Button("\(L("Page")) \(to + 1)") { let one = items.remove(at: pos); items.insert(one, at: to) } }
+                    }
+                } label: {
+                    HStack(spacing: 4) {
+                        Text("\(L("Page")) \(pos + 1)").font(HandyFont.bodyStrong).lineLimit(1).fixedSize()
+                        if items.count > 2 { Image(systemName: "chevron.up.chevron.down").font(.nunito(size: 11)).foregroundStyle(HandyColor.accent) }
+                    }.foregroundStyle(HandyColor.textPrimary).frame(minHeight: 32)
+                }.disabled(items.count < 3).accessibilityHint(L("Move this page to")).accessibilityIdentifier("page-place-\(pos)")
                 if item.index != pos || item.rotation != 0 {
                     Text(item.rotation == 0 ? "\(L("was page")) \(item.index + 1)"
                                             : "\(L("was page")) \(item.index + 1) · \(item.rotation)°")

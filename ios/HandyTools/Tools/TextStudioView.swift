@@ -23,6 +23,8 @@ struct TextStudioView: View {
     @State private var working = false
     @State private var errorText: String?
     @FocusState private var focused: Bool
+    /// The finished text, still here after Back while the app is open: it was gone, and the words that made it too.
+    private static var last: (text: String, output: String, note: String)?
 
     private var overQuota: Bool { !Usage.hasRoom("ai", limit: Limits.freeAiPerDay) }
     private var stats: TextTools.Stats { TextTools.stats(text) }
@@ -93,8 +95,10 @@ struct TextStudioView: View {
         }
         .onAppear {
             if Launch.sample, text.isEmpty { text = sampleText }
+            else if text.isEmpty, output.isEmpty, let l = Self.last { text = l.text; output = l.output; note = l.note }
             else if text.isEmpty, output.isEmpty { text = ToolDraft.shared.text(for: "textstudio") }   // pick up where you left off
         }
+        .onDisappear { Self.last = output.isEmpty ? nil : (text, output, note) }
         // Abandoned-tool nudge: a draft while there's text with no result yet; cleared once there's a result or it's emptied.
         .toolDraft(id: "textstudio", active: draftActive, summary: draftSummary, text: text)
     }

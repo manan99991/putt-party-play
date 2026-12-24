@@ -96,6 +96,8 @@ struct PDFProtectView: View {
             Button { run() } label: {
                 Label(actionTitle, systemImage: mode == .unlock ? "lock.open.fill" : "checkmark.shield.fill").frame(maxWidth: .infinity)
             }.primaryButton().disabled(!ready || working).accessibilityIdentifier("protect-run")
+            // A grey button says what it's waiting for.
+            if !working, let why = missing { Text(L(why)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("protect-missing") }
             if working { ToolProgressBar(value: progress > 0 ? progress : nil, label: "Protecting every page…"); StopJob { stop() } }
             Button(L("Choose a different PDF")) { reset() }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
         }
@@ -279,6 +281,15 @@ struct PDFProtectView: View {
         mode == .unlock ? L("Remove password") : L("Protect PDF")
     }
 
+    private var missing: String? {
+        switch mode {
+        case .unlock: return password.isEmpty ? "Type the PDF's password first." : nil
+        case .protect:
+            if useLock, password.count < 4 { return "Type a password of at least 4 characters." }
+            if useLock, password != confirm { return "Type the same password in both boxes." }
+            return plan.isEmpty ? "Choose at least one way to protect it." : nil
+        }
+    }
     private var ready: Bool {
         switch mode {
         case .unlock: return !password.isEmpty

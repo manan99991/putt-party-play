@@ -59,12 +59,12 @@ struct StitchView: View {
                             VStack(spacing: 4) {
                                 Image(uiImage: img).resizable().scaledToFit().frame(height: 120)
                                     .clipShape(RoundedRectangle(cornerRadius: HandyRadius.small, style: .continuous))
-                                HStack(spacing: 10) {
-                                    Button { move(i, by: -1) } label: { Image(systemName: "chevron.left") }.disabled(i == 0).accessibilityLabel(L("Move earlier"))
+                                HStack(spacing: 0) {
+                                    Button { move(i, by: -1) } label: { Image(systemName: "chevron.left").frame(width: 40, height: 44).contentShape(Rectangle()) }.disabled(i == 0).accessibilityLabel(L("Move earlier"))
                                     Text("\(i + 1)").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
-                                    Button { move(i, by: 1) } label: { Image(systemName: "chevron.right") }.disabled(i == shots.count - 1).accessibilityLabel(L("Move later"))
-                                    Button { shots.remove(at: i) } label: { Image(systemName: "xmark.circle.fill") }.foregroundStyle(HandyColor.textSecondary).accessibilityLabel(L("Leave this one out"))
-                                }.font(.nunito(size: 13)).buttonStyle(.plain).foregroundStyle(HandyColor.accent)
+                                    Button { move(i, by: 1) } label: { Image(systemName: "chevron.right").frame(width: 40, height: 44).contentShape(Rectangle()) }.disabled(i == shots.count - 1).accessibilityLabel(L("Move later"))
+                                    Button { shots.remove(at: i) } label: { Image(systemName: "xmark.circle.fill").frame(width: 40, height: 44).contentShape(Rectangle()) }.foregroundStyle(HandyColor.textSecondary).accessibilityLabel(L("Leave this one out"))
+                                }.font(.nunito(size: 17)).buttonStyle(.plain).foregroundStyle(HandyColor.accent)
                             }
                         }
                     }
