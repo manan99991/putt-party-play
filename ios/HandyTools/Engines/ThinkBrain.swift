@@ -351,8 +351,10 @@ enum ThinkBrain {
                             "If you're in immediate danger, call your local emergency number."])],
                           support: support(region: region))
         }
+        if let a = ThinkExact.answer(text, now: now) { return a }
         if let plan = starterPlan(text) { return plan }
         let k = kind(of: text)
+        if let a = ThinkExact.ready(text, kind: k) { return a }
         switch k {
         case .worry:
             let found = themesIn(text)
@@ -746,6 +748,8 @@ enum ThinkBrain {
             guard !t.isEmpty else { return }
             defer { keep() }
             if ThinkBrain.needsSupport(t) { turns.append(Turn(asked: t, answer: ThinkBrain.builtIn(t))); return }
+            // One right answer: worked out, never guessed.
+            if let a = ThinkExact.answer(t) { turns.append(Turn(asked: t, answer: a)); return }
             whyNoModel = nil; Self.lastFailure = nil
             let all = (turns.map(\.asked) + [t]).joined(separator: ", ")
             if let a = await askModel(t) { turns.append(Turn(asked: t, answer: ThinkBrain.checked(a, asked: all))); return }

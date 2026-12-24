@@ -148,7 +148,7 @@ enum HomeShelves {
         "video": "Shrink or trim a video", "celebrate": "Add effects to a video", "post": "Size a video for social", "funny": "Add a funny moment", "beatreel": "Make a reel to the beat", "trailer": "Make a movie trailer",
         "animate": "Turn photos into a video", "fitit": "Fit under a size limit",
         "pdfsign": "Sign a PDF", "pdfredact": "Black out text", "pdfform": "Fill in a form", "pdfannotate": "Mark up a PDF",
-        "pdfpages": "Reorder PDF pages", "pdfconvert": "PDF to photos or text", "pdfprotect": "Lock a PDF",
+        "pdfpages": "Reorder PDF pages", "pdfconvert": "PDF to Word or photos", "pdfprotect": "Lock a PDF",
         "zipmaker": "Zip files together", "fileviewer": "Open any file", "pdfsearchable": "Make a PDF searchable",
         "audiostudio": "Edit a recording", "audioedit": "Trim a recording", "ringtone": "Make a ringtone",
         "audiomix": "Join clips or change speed", "audioclean": "Clean up a recording", "audiocompress": "Shrink a recording",

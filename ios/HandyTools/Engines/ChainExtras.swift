@@ -96,7 +96,7 @@ enum ChainExtras {
 
         case (.pdfText, .file(let d, _)):
             guard let doc = PDFDocument(data: d), doc.pageCount > 0, !doc.isLocked else { return .failure(.invalid(cantOpen(b))) }
-            // The same reader as "PDF to photos or text": every page, typed or scanned.
+            // The same reader as "PDF to Word or photos": every page, typed or scanned.
             let words = DocEngine.pdfText(d).trimmingCharacters(in: .whitespacesAndNewlines)
             return words.isEmpty ? .failure(.invalid("Read the PDF's words found no words in that PDF.")) : .success(.text(words))
 
