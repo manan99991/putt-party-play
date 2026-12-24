@@ -1,0 +1,30 @@
+WHOLE 3d69951161e8836924161b83ab579378  /sdcard/DCIM/Camera/place.jpg
+
+AS TENZY md5sum: /sdcard/DCIM/Camera/place.jpg: Permission denied
+
+OPS ACCESS_MEDIA_LOCATION: ignore
+WRITE_MEDIA_AUDIO: deny; rejectTime=+33m10s786ms ago
+READ_MEDIA_VIDEO: allow; time=+3m0s165ms ago
+WRITE_MEDIA_VIDEO: deny; rejectTime=+58s678ms ago
+READ_MEDIA_IMAGES: allow; time=+1m6s524ms ago
+WRITE_MEDIA_IMAGES: deny; rejectTime=+58s678ms ago
+ACCESS_MEDIA_LOCATION: allow; time=+9m0s562ms ago
+MANAGE_EXTERNAL_STORAGE: default; rejectTime=+58s678ms ago
+NO_ISOLATED_STORAGE: deny; rejectTime=+33m10s786ms ago
+MANAGE_MEDIA: default; rejectTime=+1m23s733ms ago
+READ_MEDIA_VISUAL_USER_SELECTED: allow; time=+58s678ms ago; rejectTime=+26m16s321ms ago
+
+ASK Allow Tenzy to access photos and videos on this device? | Select photos and videos | Allow all | Don’t allow
+PICK Select photos and videos you allow this app to access | Recent | {Photo taken on Dec 24, 2026, 1:58:14 PM} | {Photo taken on Dec 24, 2026, 1:58:14 PM} | {Photo taken on Dec 24, 2026, 1:58:14 PM} | {Photo taken on Dec 24, 2026, 1:58:14 PM} | {Photo taken on Dec 24, 2026, 1:58:14 PM} | {Photo taken on Dec 24, 2026, 1:58:14 PM} | {Photo taken on Dec 24, 2026, 1:58:14 PM} | {Photo taken on Dec 24, 2026, 1:58:14 PM} | {Photo taken on Dec 24, 2026, 1:58:14 PM} | {Photo taken on Dec 24, 2026, 1:58:14 PM} | {Photo taken on Dec 24, 2026, 1:58:14 PM} | {Photo taken on Dec 24, 2026, 1:58:14 PM} | {Photo taken on Dec 24, 2026, 1:58:14 PM} | {Photo taken on Dec 24, 2026, 1:58:14 PM} | {Photo taken on Dec 24, 2026, 1:58:14 PM} | {Cancel} | {Photos} | Photos | {Albums} | Albums
+LIST {Back} | Shrink big photos | Shrink big photos | Only photos: make the biggest ones smaller | 4 photos and videos · 31.3 MB in all | Pick none | 14.7 MB | Photo · place.jpg | 14.7 MB | Photo · plain.jpg | 1.1 MB | Photo · qr on the wall.jpg | 1.1 MB | Photo · scan bill.jpg | {Shrink 4} | Shrink 4
+      android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK: granted=true
+        android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_MEDIA_IMAGES: granted=true, flags=[ REVOKED_COMPAT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|ONE_TIME]
+        android.permission.READ_MEDIA_VIDEO: granted=true, flags=[ REVOKED_COMPAT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|ONE_TIME]
+        android.permission.ACCESS_MEDIA_LOCATION: granted=true, flags=[ REVOKED_COMPAT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|ONE_TIME]
+
+AS TENZY md5sum: /sdcard/DCIM/Camera/place.jpg: Permission denied
+
+RESULT {Back} | Shrink big photos | You'll get back 24.9 MB. | 2 left as they are — smaller copies would have looked different or saved too little. | 14.7 MB → 2.2 MB | 12.5 MB smaller · looks the same | Preview the new copy | Keep original | Keep new | 14.7 MB → 2.2 MB | 12.5 MB smaller · looks the same | Preview the new copy | Keep original | Keep new | {Keep 2 smaller copies} | Keep 2 smaller copies | The new copies go next to the originals with the same date. Android then asks to move the originals to the trash — they stay there 30 days. | {Start over} | Start over
+
+[75 s]
