@@ -130,73 +130,120 @@ enum FunnyMoment {
 
     // MARK: making it
 
-    /// The video with the moment in, sound kept and the effect's sound on top. nil if the phone couldn't make it.
-    /// `clip`: only a few seconds around the moment (5 before, 3 after) — a joke lands in a short clip, not a whole recording.
+    /// One joke in a video: what happens, when, and the words on the frozen picture.
+    struct Joke: Equatable { var kind: String; var at: Double; var words: String? = nil }
+    static let most = 5
+
+    /// The video with one moment in it. `clip`: only a few seconds around it.
     static func make(_ source: URL, kind kindID: String, at chosen: Double?, words: String?, clip: Bool = false, progress: ((Double) -> Void)? = nil) async -> URL? {
-        let k = kind(kindID)
+        var at = chosen
+        if at == nil {
+            let d = await VideoEngine.duration(source)
+            at = moment(loudness: await loudness(source), hop: 0.05, duration: d, kind: kindID)
+        }
+        return await make(source, jokes: [Joke(kind: kindID, at: at ?? 0, words: words)], clip: clip, progress: progress)
+    }
+
+    /// Where another joke would land: the loudest moment at least 1.5 seconds from the others, or the middle of the widest gap when it's quiet.
+    /// nil when there's no room left.
+    static func another(loudness: [Double], hop: Double, duration: Double, taken: [Double]) -> Double? {
+        let from = duration * 0.05, to = duration * 0.95, gap = 1.5
+        func free(_ t: Double) -> Bool { taken.allSatisfy { abs($0 - t) >= gap } }
+        var best: (t: Double, v: Double)?
+        for i in loudness.indices {
+            let t = Double(i) * hop; guard t >= from, t <= to, free(t) else { continue }
+            let w = loudness[max(0, i - 2)...min(loudness.count - 1, i + 2)], v = w.reduce(0, +) / Double(w.count)
+            if v > (best?.v ?? 0.01) { best = (t, v) }
+        }
+        if let best { return best.t }
+        let edges = ([from] + taken.sorted() + [to]), gaps = zip(edges, edges.dropFirst()).map { ($0 + $1) / 2 }
+        return zip(gaps, zip(edges, edges.dropFirst()).map { $1 - $0 }).filter { free($0.0) }.max { $0.1 < $1.1 }?.0
+    }
+
+    /// When each joke lands in the finished video, and how long that is: every freeze pushes the rest back. Pure. Jokes in time order.
+    static func times(_ jokes: [Joke], start: Double, end: Double) -> (at: [Double], total: Double) {
+        var out: [Double] = [], more = 0.0
+        for j in jokes { out.append(j.at - start + more); more += kind(j.kind).freeze }
+        let last = jokes.last.map { $0.kind == "rimshot" ? $0.at : end } ?? end
+        return (out, last - start + more)
+    }
+
+    /// The video with every joke in, sound kept and each joke's sound on top, saved once. nil if the phone couldn't make it.
+    /// `clip`: only from 5 seconds before the first to 3 after the last, so a joke lands in a short clip and not in a whole recording.
+    static func make(_ source: URL, jokes chosen: [Joke], clip: Bool = false, progress: ((Double) -> Void)? = nil) async -> URL? {
         let asset = AVURLAsset(url: source)
-        guard let vTrack = try? await asset.loadTracks(withMediaType: .video).first else { return nil }
+        guard !chosen.isEmpty, let vTrack = try? await asset.loadTracks(withMediaType: .video).first else { return nil }
         let aTrack = try? await asset.loadTracks(withMediaType: .audio).first
         let duration = (try? await asset.load(.duration).seconds) ?? 0
         guard duration > 0.5 else { return nil }
         let fps = Double((try? await vTrack.load(.nominalFrameRate)) ?? 30)
         let frame = 1 / max(1, min(60, fps))
-        let loud = chosen == nil ? await loudness(source) : []
-        let t = min(max(0, chosen ?? moment(loudness: loud, hop: 0.05, duration: duration, kind: kindID)), duration - frame)
+        // In time order. Ba-dum-tss is the end, whatever else there is.
+        let jokes = chosen.map { j in var j = j; j.at = min(max(0, j.kind == "rimshot" ? duration : j.at), duration - frame); return j }.sorted { ($0.at, $0.kind == "rimshot" ? 1 : 0) < ($1.at, $1.kind == "rimshot" ? 1 : 0) }
+        let start = clip ? max(0, jokes[0].at - 5) : 0, end = clip ? min(duration, jokes[jokes.count - 1].at + 3) : duration
+        let lands = times(jokes, start: start, end: end).at
 
-        // The part kept: the whole video, or a few seconds around the moment. `tc` is the moment's time in the result.
-        let start = clip ? max(0, t - 5) : 0, end = clip ? min(duration, t + 3) : duration
-        let tc = t - start
-        // The edit: everything up to the moment, the stopped frame, the rest.
+        // The edit: everything up to a joke, its stopped frame, and on.
         let comp = AVMutableComposition()
         guard let cv = comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid) else { return nil }
         cv.preferredTransform = (try? await vTrack.load(.preferredTransform)) ?? .identity
         let ca = aTrack != nil ? comp.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) : nil
         let ts: (Double) -> CMTime = { CMTime(seconds: $0, preferredTimescale: 600) }
         do {
-            if tc > 0 {
-                try cv.insertTimeRange(CMTimeRange(start: ts(start), duration: ts(tc)), of: vTrack, at: .zero)
-                if let aTrack, let ca { try ca.insertTimeRange(CMTimeRange(start: ts(start), duration: ts(tc)), of: aTrack, at: .zero) }
+            var from = start, at = 0.0
+            func play(to: Double) throws {
+                guard to - from > 1.0 / 600 else { return }
+                let r = CMTimeRange(start: ts(from), end: ts(to))
+                try cv.insertTimeRange(r, of: vTrack, at: ts(at))
+                if let aTrack, let ca { try ca.insertTimeRange(r, of: aTrack, at: ts(at)) }
+                at += to - from; from = to
             }
-            if k.freeze > 0 {
-                try cv.insertTimeRange(CMTimeRange(start: ts(t), duration: ts(frame)), of: vTrack, at: ts(tc))
-                cv.scaleTimeRange(CMTimeRange(start: ts(tc), duration: ts(frame)), toDuration: ts(k.freeze))
-                ca?.insertEmptyTimeRange(CMTimeRange(start: ts(tc), duration: ts(k.freeze)))
+            for j in jokes {
+                try play(to: j.at)
+                let hold = kind(j.kind).freeze
+                guard hold > 0 else { continue }
+                try cv.insertTimeRange(CMTimeRange(start: ts(j.at), duration: ts(frame)), of: vTrack, at: ts(at))
+                cv.scaleTimeRange(CMTimeRange(start: ts(at), duration: ts(frame)), toDuration: ts(hold))
+                ca?.insertEmptyTimeRange(CMTimeRange(start: ts(at), duration: ts(hold)))
+                at += hold
             }
-            let after = tc + k.freeze
-            if kindID != "rimshot", end - t > frame {
-                try cv.insertTimeRange(CMTimeRange(start: ts(t), end: ts(end)), of: vTrack, at: ts(after))
-                if let aTrack, let ca { try ca.insertTimeRange(CMTimeRange(start: ts(t), end: ts(end)), of: aTrack, at: ts(after)) }
-            }
+            if jokes.last?.kind != "rimshot", end - from > frame { try play(to: end) }
         } catch { return nil }
-        // The effect's own sound, on its own track, at the moment.
+        // Each joke's own sound, on its own track, at its moment.
         // The sound's asset is kept until it's in (a track doesn't hold on to its asset), and a track that couldn't be
         // filled is taken out: an empty sound track stops the whole export (Beat Reel, 26 Nov).
-        if let sfxURL = Synth.file(Synth.effect(k.sound), name: "sfx") {
+        for (j, t) in zip(jokes, lands) {
+            guard let sfxURL = Synth.file(Synth.effect(kind(j.kind).sound), name: "sfx") else { continue }
             let sfx = AVURLAsset(url: sfxURL)
             if let sfxTrack = try? await sfx.loadTracks(withMediaType: .audio).first,
                let cs = comp.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) {
                 let len = (try? await sfx.load(.duration)) ?? ts(1)
-                if (try? cs.insertTimeRange(CMTimeRange(start: .zero, duration: len), of: sfxTrack, at: ts(tc))) == nil { comp.removeTrack(cs) }
+                if (try? cs.insertTimeRange(CMTimeRange(start: .zero, duration: len), of: sfxTrack, at: ts(t))) == nil { comp.removeTrack(cs) }
             }
             withExtendedLifetime(sfx) {}
         }
 
-        // The picture: the look of each moment, from its time after the cut.
-        let freeze = k.freeze
-        let focus = await faceFocus(source, at: t)
-        let wordsText = freeze > 0 ? (words ?? k.words).trimmingCharacters(in: .whitespaces) : ""
+        // The picture: each frame gets the look of the joke that landed last before it.
+        struct Shown: Sendable { let at: Double, kind: String, freeze: Double, focus: CGPoint, words: String }
+        var list: [Shown] = []
+        for (j, t) in zip(jokes, lands) {
+            if Task.isCancelled { return nil }
+            let k = kind(j.kind)
+            list.append(Shown(at: t, kind: j.kind, freeze: k.freeze, focus: await faceFocus(source, at: j.at), words: k.freeze > 0 ? (j.words ?? k.words).trimmingCharacters(in: .whitespaces) : ""))
+        }
+        let shown = list
         let orient = orientation((try? await vTrack.load(.preferredTransform)) ?? .identity)
         let cache = WordsCache()
         guard let vc = try? await AVMutableVideoComposition.videoComposition(with: comp, applyingCIFiltersWithHandler: { request in
-            let render = request.renderSize
+            let render = request.renderSize, t = request.compositionTime.seconds
             var src = request.sourceImage
             if abs(src.extent.width - render.width) > 2 || abs(src.extent.height - render.height) > 2, orient != .up { src = src.oriented(orient) }
             if src.extent.origin != .zero { src = src.transformed(by: CGAffineTransform(translationX: -src.extent.minX, y: -src.extent.minY)) }
-            let l = look(kindID, dt: request.compositionTime.seconds - tc, freeze: freeze)
+            let j = shown.last { $0.at <= t + 0.0005 } ?? shown[0]
+            let l = look(j.kind, dt: t - j.at, freeze: j.freeze)
             var words: CIImage?
-            if l.words > 0, !wordsText.isEmpty { words = cache.image(wordsText, size: render) }
-            request.finish(with: apply(l, to: src, size: render, focus: focus, words: words), context: nil)
+            if l.words > 0, !j.words.isEmpty { words = cache.image(j.words, size: render) }
+            request.finish(with: apply(l, to: src, size: render, focus: j.focus, words: words), context: nil)
         }) else { return nil }
         vc.inStandardColor()
 

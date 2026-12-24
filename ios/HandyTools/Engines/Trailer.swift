@@ -29,10 +29,16 @@ enum Trailer {
     }
 
     /// The shape every trailer follows (12 bars, about half a minute). Pure, so the timings are tested.
-    static func parts() -> [Part] {
+    /// `short`: the same story in about 16 seconds, with one line before the title.
+    static func parts(short: Bool = false) -> [Part] {
         var out: [Part] = [], at = 0.0
         func add(_ k: Part.Kind, bars: Double, cut: Double = 0, line: Int? = nil, extra: Double = 0) {
             out.append(Part(kind: k, start: at, length: bars * bar + extra, cut: cut, line: line)); at += bars * bar + extra
+        }
+        if short {
+            add(.card, bars: 1, line: 0); add(.slow, bars: 1, cut: bar); add(.shots, bars: 1, cut: beat * 2); add(.montage, bars: 1, cut: beat)
+            add(.title, bars: 1); add(.end, bars: 1, extra: ringOut)
+            return out
         }
         add(.card, bars: 1, line: 0)
         add(.slow, bars: 2, cut: bar)            // slow motion under the first line
@@ -244,7 +250,7 @@ enum Trailer {
             let key = "\(text)|\(style)|\(Int(size.width))"
             lock.lock(); defer { lock.unlock() }
             if let m = made[key] { return m }
-            guard let ui = Trailer.card(text, style: style, width: size.width), let cg = ui.cgImage else { return nil }
+            guard let ui = Trailer.card(text, style: style, width: size.width, height: size.height), let cg = ui.cgImage else { return nil }
             let img = CIImage(cgImage: cg)
             let placed = img.transformed(by: CGAffineTransform(translationX: (size.width - img.extent.width) / 2, y: (size.height - img.extent.height) / 2))
             made[key] = placed
@@ -252,10 +258,18 @@ enum Trailer {
         }
     }
 
-    static func card(_ text: String, style: CardStyle, width: CGFloat) -> UIImage? {
+    static func card(_ text: String, style: CardStyle, width: CGFloat, height: CGFloat = .greatestFiniteMagnitude) -> UIImage? {
         let words = text.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         guard !words.isEmpty, width > 0 else { return nil }
-        let size = width * (style == .title ? 0.12 : style == .end ? 0.06 : 0.062)
+        // Letters by the width of a tall frame, a little bigger in a wide one, and smaller until the words fit.
+        let fit = min(width, height * 1.25)
+        for k in stride(from: 1.0, through: 0.4, by: -0.12) {
+            guard let img = card(words, style: style, width: width, letters: fit * k * (style == .title ? 0.12 : style == .end ? 0.06 : 0.062)) else { return nil }
+            if img.size.height <= height * 0.86 || k < 0.5 { return img }
+        }
+        return nil
+    }
+    private static func card(_ words: String, style: CardStyle, width: CGFloat, letters size: CGFloat) -> UIImage? {
         let font = UIFont(name: "Didot-Bold", size: size) ?? UIFont(name: "Georgia-Bold", size: size) ?? .boldSystemFont(ofSize: size)
         let para = NSMutableParagraphStyle(); para.alignment = .center; para.lineBreakMode = .byWordWrapping; para.lineSpacing = size * 0.25
         let glow = NSShadow(); glow.shadowColor = UIColor(red: 1, green: 0.85, blue: 0.55, alpha: style == .title ? 0.75 : 0.45)
@@ -296,34 +310,36 @@ enum Trailer {
     /// Which part of the making is running — shown on the page in UI tests only, so a slow run says where it is.
     nonisolated(unsafe) static var stage = ""
 
-    static func make(_ sources: [URL], title: String, lines: [String], progress: ((Double) -> Void)? = nil) async -> URL? {
+    static func make(_ sources: [URL], title: String, lines: [String], shape: ReelShape = .tall, short: Bool = false, progress: ((Double) -> Void)? = nil) async -> URL? {
         stage = "loading clips"
         let srcs = await BeatReel.load(sources)
         guard !srcs.isEmpty else { return nil }
-        let ps = parts()
+        let ps = parts(short: short)
         let cuts = cuts(ps, lengths: srcs.map(\.length))
         let name = title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? L("The Adventure") : title.trimmingCharacters(in: .whitespacesAndNewlines)
         var said = (0..<3).map { i in i < lines.count && !lines[i].trimmingCharacters(in: .whitespaces).isEmpty ? lines[i] : defaultLines[i] }
         said += [name, L("Coming soon")]
         let spoken = said
         progress?(0.02)
+        let spots = cues(ps)
 
         // The sound: the score, with the narrator on top.
         var sound = score(ps)
         var voiceWorks = true
-        for (i, c) in cues(ps).enumerated() {
-            stage = "narrator \(i + 1)/5"
+        for (i, c) in spots.enumerated() {
+            if Task.isCancelled { return nil }
+            stage = "narrator \(i + 1)/\(spots.count)"
             // A line the phone's voice won't make in 30 s is left silent rather than holding the whole trailer (9 Dec),
             // and once the voice has hung, the rest go silent too instead of waiting 30 s each.
             let text = spoken[c.line]
             if voiceWorks, let v = await Deadline.run(30, { await narrate(text) }) { mixVoice(v, into: &sound, at: c.at) }
             else { voiceWorks = false }
-            progress?(0.02 + 0.08 * Double(i + 1) / 5)
+            progress?(0.02 + 0.08 * Double(i + 1) / Double(spots.count))
         }
         sound = VoiceFX.level(sound)
 
         stage = "cutting"
-        guard let cut = await BeatReel.assemble(srcs, cuts: cuts, hold: 0, audio: sound, progress: { p in progress?(0.1 + 0.4 * p) }) else { return nil }
+        guard let cut = await BeatReel.assemble(srcs, cuts: cuts, hold: 0, audio: sound, size: shape.size, progress: { p in progress?(0.1 + 0.4 * p) }) else { return nil }
         progress?(0.5)
 
         // The picture: the cards drawn over their moments, the cinema look on the shots, a flash and a punch on hits.

@@ -25,9 +25,14 @@ enum BeatReel {
     /// How the reel is cut, from the clips' lengths and the style. Pure, so it's tested: whole bars, cuts on beats,
     /// every clip used, each clip's pieces spread through it, one slow-motion moment where the music drops.
     static func plan(lengths: [Double], style: Synth.Style, seconds: Double? = nil) -> (cuts: [Cut], total: Double) {
+        plan(lengths: lengths, beat: 60 / style.bpm, beatsPerCut: style.beatsPerCut, seconds: seconds)
+    }
+    /// For the person's own song: a cut every two beats, or four when the song is fast.
+    static func perCut(beat: Double) -> Int { beat * 2 >= 0.75 ? 2 : 4 }
+    static func plan(lengths: [Double], beat: Double, beatsPerCut: Int, seconds: Double? = nil) -> (cuts: [Cut], total: Double) {
         let usable = lengths.filter { $0 > 0.2 }
         guard !usable.isEmpty else { return ([], 0) }
-        let beat = 60 / style.bpm, bar = beat * 4, cutLen = beat * Double(style.beatsPerCut)
+        let bar = beat * 4, cutLen = beat * Double(beatsPerCut)
         // Long enough to show everything without dragging: 60% of what was given, 12–60 s, whole bars.
         let want = seconds ?? min(60, max(12, lengths.reduce(0, +) * 0.6))
         let bars = max(2, Int((want / bar).rounded()))
@@ -55,7 +60,7 @@ enum BeatReel {
     }
 
     /// The clip's frames turned upright and scaled to fill the tall reel, centred.
-    static func fill(natural: CGSize, transform: CGAffineTransform) -> CGAffineTransform {
+    static func fill(natural: CGSize, transform: CGAffineTransform, size: CGSize = size) -> CGAffineTransform {
         let r = CGRect(origin: .zero, size: natural).applying(transform)
         guard r.width > 0, r.height > 0 else { return transform }
         let k = max(size.width / r.width, size.height / r.height)
@@ -92,7 +97,7 @@ enum BeatReel {
     /// The edit itself, shared by reels and trailers: every cut in turn on one tall track (each clip upright and filling
     /// the frame, stretched where a cut lasts longer than its piece), the last frame held `hold` seconds, and `audio`
     /// (samples at Synth.rate) underneath from the start. Saved once at full quality; `progress` runs 0…1.
-    static func assemble(_ srcs: [Source], cuts: [Cut], hold: Double, audio: [Float], progress: ((Double) -> Void)?) async -> (url: URL, seconds: Double)? {
+    static func assemble(_ srcs: [Source], cuts: [Cut], hold: Double, audio: [Float], size: CGSize = size, progress: ((Double) -> Void)?) async -> (url: URL, seconds: Double)? {
         let comp = AVMutableComposition()
         guard let cv = comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid) else { return nil }
         let ts: (Double) -> CMTime = { CMTime(seconds: $0, preferredTimescale: 6000) }
@@ -114,7 +119,7 @@ enum BeatReel {
                 placed = ts(lasts)
                 cv.scaleTimeRange(CMTimeRange(start: cursor, duration: piece), toDuration: placed)
             }
-            shapes.append((cursor, fill(natural: src.natural, transform: src.transform)))
+            shapes.append((cursor, fill(natural: src.natural, transform: src.transform, size: size)))
             // Carry on from where the track really ends now, not from a sum: if a stretch lands a hair off, the next
             // piece still goes exactly at the end instead of splitting the one before.
             cursor = CMTimeAdd(cv.timeRange.start, cv.timeRange.duration)
@@ -153,15 +158,18 @@ enum BeatReel {
     }
 
     /// The reel from `sources` (videos; photos become short clips first). nil if the phone couldn't make it.
-    static func make(_ sources: [URL], style styleID: String, seconds: Double? = nil, progress: ((Double) -> Void)? = nil) async -> URL? {
+    static func make(_ sources: [URL], style styleID: String, seconds: Double? = nil, shape: ReelShape = .tall, song: MusicTrack.Pick? = nil, progress: ((Double) -> Void)? = nil) async -> URL? {
         let st = Synth.style(styleID)
         lastProblem = nil
         let srcs = await load(sources)
         guard !srcs.isEmpty else { problem("none of the \(sources.count) clips loaded"); return nil }
-        let (cuts, total) = plan(lengths: srcs.map(\.length), style: st, seconds: seconds)
+        // Their own song: the cuts land on its beats. Without a steady beat, one a second.
+        let size = shape.size, beat = song.map { $0.beat ?? 0.5 } ?? 60 / st.bpm
+        let (cuts, total) = plan(lengths: srcs.map(\.length), beat: beat, beatsPerCut: song == nil ? st.beatsPerCut : perCut(beat: beat), seconds: seconds)
         guard !cuts.isEmpty else { problem("no cuts for \(srcs.count) clips"); return nil }
         progress?(0.05)
-        let track = Synth.track(st.id, seconds: total)
+        let own = Synth.track(st.id, seconds: song == nil ? total : 1)
+        let beats = song == nil ? own.beats : song?.beat == nil ? [] : Array(stride(from: 0, to: total, by: beat))
 
         // The edit: every cut in turn on one track (the slow moment stretched, the last shot slowing into the ring).
         let comp = AVMutableComposition()
@@ -180,7 +188,12 @@ enum BeatReel {
         }
         let length = cursor.seconds
         guard length > 0 else { problem("nothing could be cut from \(srcs.count) clips"); return nil }
-        if let why = await addSound(track.samples, name: "reel-music", to: comp, seconds: length) { problem(why) }
+        if let song {
+            // A reel without the song they chose would be the wrong reel: then there is none, and it says so.
+            guard let f = await Task.detached(priority: .userInitiated, operation: { MusicTrack.soundtrack(song, length: length) }).value else { problem("the song couldn't be read"); return nil }
+            defer { try? FileManager.default.removeItem(at: f) }
+            if let why = await addSound(file: f, to: comp, seconds: length) { problem(why); return nil }
+        } else if let why = await addSound(own.samples, name: "reel-music", to: comp, seconds: length) { problem(why) }
         do { try cv.validateSegments(cv.segments) } catch { print("REEL| the cuts don't line up: \(error.localizedDescription)") }
 
         // The picture, frame by frame (the same way Funny Moments and the trailer make theirs): each clip upright and
@@ -189,7 +202,6 @@ enum BeatReel {
         var r = VideoFX.Recipe(look: st.look, light: st.light, motion: "pulse", texture: st.id == "epic" ? "bars" : "none")
         r.amount = 0.55
         let kit = VideoFX.Kit(r)
-        let beats = track.beats
         let turns = srcs.map { FunnyMoment.orientation($0.transform) }
         let starts = marks
         let rect = CGRect(origin: .zero, size: size)
@@ -238,11 +250,14 @@ enum BeatReel {
     /// a sound track that couldn't be filled is taken out again rather than left empty.
     static func addSound(_ samples: [Float], name: String, to comp: AVMutableComposition, seconds: Double) async -> String? {
         guard let url = Synth.file(samples, name: name) else { return "the music couldn't be written" }
+        return await addSound(file: url, to: comp, seconds: min(seconds, Double(samples.count) / Synth.rate))
+    }
+    static func addSound(file url: URL, to comp: AVMutableComposition, seconds: Double) async -> String? {
         let asset = AVURLAsset(url: url)
         defer { withExtendedLifetime(asset) {} }
         guard let mt = try? await asset.loadTracks(withMediaType: .audio).first else { return "the music file has no sound" }
         guard let ca = comp.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) else { return "no room for the music" }
-        let len = min(seconds, Double(samples.count) / Synth.rate)
+        let len = min(seconds, (try? await mt.load(.timeRange).duration.seconds) ?? seconds)
         do { try ca.insertTimeRange(CMTimeRange(start: .zero, duration: CMTime(seconds: len, preferredTimescale: 6000)), of: mt, at: .zero) }
         catch { comp.removeTrack(ca); return "the music couldn't be laid in: \(error.localizedDescription)" }
         return nil

@@ -8,6 +8,11 @@ struct TrailerView: View {
     @State private var pieces: [ClipPiece] = []
     @State private var title = ""
     @State private var lines = Trailer.defaultLines
+    @State private var shape: ReelShape?
+    @State private var short = false
+    @State private var made = ReelShape.tall
+    /// What they chose, or the shape most of the clips have.
+    private var form: ReelShape { shape ?? ReelShape.fitting(pieces.compactMap { $0.thumb?.size }) }
     @State private var working = false
     @State private var progress = 0.0
     @State private var result: URL?
@@ -18,7 +23,7 @@ struct TrailerView: View {
     var body: some View {
         ToolPage(title: "Movie Trailer", subtitle: "Your clips as a trailer, with a narrator and a score.", working: working) {
             if let result {
-                VideoPlayer(player: player).aspectRatio(9.0 / 16.0, contentMode: .fit).frame(maxHeight: 480).frame(maxWidth: .infinity)
+                VideoPlayer(player: player).aspectRatio(made.size.width / made.size.height, contentMode: .fit).frame(maxHeight: 480).frame(maxWidth: .infinity)
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous)).accessibilityIdentifier("trailer-result")
                     .onAppear { player.replaceCurrentItem(with: AVPlayerItem(url: result)); player.play() }
                 KeepShare([.file(result)], lead: .share, tool: "Movie Trailer")
@@ -42,9 +47,20 @@ struct TrailerView: View {
                                 Button(L("Reset")) { lines = Trailer.defaultLines }.textButton().font(HandyFont.caption)
                             }
                         }
-                        ForEach(lines.indices, id: \.self) { i in
+                        ForEach(short ? 0..<1 : lines.indices, id: \.self) { i in
                             TextField(Trailer.defaultLines[i], text: $lines[i]).textFieldStyle(.handy).accessibilityIdentifier("trailer-line-\(i + 1)")
                         }
+                    }
+                    HStack(spacing: 6) {
+                        Text(L("Shape")).font(HandyFont.bodyStrong)
+                        Spacer()
+                        ForEach([ReelShape.tall, .wide]) { s in HChip(text: L(s.title), selected: form == s) { shape = s }.accessibilityIdentifier("trailer-shape-\(s.rawValue)") }
+                    }
+                    HStack(spacing: 6) {
+                        Text(L("Length")).font(HandyFont.bodyStrong)
+                        Spacer()
+                        HChip(text: String(format: L("%d s"), 31), selected: !short) { short = false }.accessibilityIdentifier("trailer-long")
+                        HChip(text: String(format: L("%d s"), 16), selected: short) { short = true }.accessibilityIdentifier("trailer-short")
                     }
                     Button { make() } label: { Label(L("Make my trailer"), systemImage: "film.stack").frame(maxWidth: .infinity) }
                         .primaryButton().disabled(working).accessibilityIdentifier("trailer-make")
@@ -76,9 +92,9 @@ struct TrailerView: View {
 
     private func make() {
         working = true; progress = 0; errorText = nil
-        let urls = pieces.map(\.url), name = title, said = lines
+        let urls = pieces.map(\.url), name = title, said = lines, how = form, quick = short
         runTask = Task {
-            let out = await Trailer.make(urls, title: name, lines: said) { p in Task { @MainActor in progress = p } }
+            let out = await Trailer.make(urls, title: name, lines: said, shape: how, short: quick) { p in Task { @MainActor in progress = p } }
             await MainActor.run {
                 working = false
                 if Task.isCancelled { errorText = "Stopped."; return }
@@ -87,7 +103,7 @@ struct TrailerView: View {
                     if Launch.uitest, let why = BeatReel.lastProblem { errorText = (errorText ?? "") + " [\(why)]" }   // for the test's report
                     return
                 }
-                result = out; HandyHaptics.success()
+                made = how; result = out; HandyHaptics.success()
             }
         }
     }

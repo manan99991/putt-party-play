@@ -2,7 +2,7 @@ import SwiftUI
 import PhotosUI
 import ImagePlayground
 
-/// Comic Strip — pick 1 to 4 photos; each becomes an inked comic panel with a speech bubble you type,
+/// Comic Strip — pick 1 to 6 photos; each becomes an inked comic panel with a speech bubble you type,
 /// framed like a newspaper strip, with an optional title. Square, Portrait or Story sized. On device.
 struct ComicStripView: View {
     @State private var picks: [PhotosPickerItem] = []
@@ -30,6 +30,10 @@ struct ComicStripView: View {
     @State private var title = ""
     @State private var format: VideoFormat.Spec = VideoFormat.preset("portrait") ?? VideoFormat.presets[0]
     @State private var preview: UIImage?
+    /// The face in each panel, so bubbles keep off it and point at the mouth, and the bubbles that were moved by hand.
+    @State private var faces: [CGRect?] = []
+    @State private var moved: [Int: CGPoint] = [:]
+    @State private var dragging: (panel: Int, from: CGPoint)?
     @State private var inking = false
     @State private var job: Task<Void, Never>?
     @State private var working = false
@@ -56,15 +60,15 @@ struct ComicStripView: View {
         .imagePlaygroundSheet(isPresented: $showSheet, concepts: sheetConcepts, sourceImage: sheetPhoto.map { Image(uiImage: $0) },
                               onCompletion: { url in drewInSheet(url) }, onCancellation: { sheetPanel = nil })
         .imagePlaygroundGenerationStyle(look == .illustration ? .illustration : .animation, in: [.animation, .illustration])
-        .handoffPhotos("comicstrip") { imgs in ink(imgs.prefix(4).map { $0.resized(maxDimension: 1400).normalizedUp() }); if imgs.count > 4 { errorText = String(format: L("The first %d of %d photos are here."), 4, imgs.count) } }
+        .handoffPhotos("comicstrip") { imgs in ink(imgs.prefix(ComicStrip.most).map { $0.resized(maxDimension: 1400).normalizedUp() }); if imgs.count > ComicStrip.most { errorText = String(format: L("The first %d of %d photos are here."), ComicStrip.most, imgs.count) } }
     }
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
             Text("💥").font(.nunito(size: 52))
-            Text(L("Pick 1 to 4 photos. They become a comic, and you add what everyone's saying."))
+            Text(L("Pick 1 to 6 photos. They become a comic, and you add what everyone's saying."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
-            SmartPhotoButton(kind: .photo, max: 4, picked: { imgs in ink(imgs.prefix(4).map { $0.resized(maxDimension: 1400).normalizedUp() }) }) {
+            SmartPhotoButton(kind: .photo, max: ComicStrip.most, picked: { imgs in ink(imgs.prefix(ComicStrip.most).map { $0.resized(maxDimension: 1400).normalizedUp() }) }) {
                 Label(L("Choose photos"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
             }.primaryButton()
             if inking { ToolProgressBar(value: drawn, label: drawing.isEmpty ? "Drawing your comic…" : drawing) }
@@ -80,6 +84,7 @@ struct ComicStripView: View {
                 RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).fill(Color.white)
                 if let p = preview { Image(uiImage: p).resizable().scaledToFit().opensFullSize(p) }
             }
+            .overlay { bubbleHandles }
             .aspectRatio(format.size.width / format.size.height, contentMode: .fit)
             .frame(maxWidth: .infinity, maxHeight: 420)
             if inking { ToolProgressBar(value: drawn, label: drawing.isEmpty ? "Drawing your comic…" : drawing) }
@@ -116,6 +121,13 @@ struct ComicStripView: View {
                 ForEach(formats) { f in HChip(text: "\(f.name) · \(f.ratio)", selected: format == f) { format = f } }
             }
             TextField(L("Title (optional)"), text: $title).textFieldStyle(.handy)
+            if words.contains(where: { !$0.trimmingCharacters(in: .whitespaces).isEmpty }) {
+                HStack {
+                    Text(L("Drag a bubble to move it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Spacer()
+                    if !moved.isEmpty { Button(L("Put them back")) { moved = [:]; refresh() }.textButton().font(HandyFont.caption).accessibilityIdentifier("comic-bubbles-reset") }
+                }
+            }
             ForEach(words.indices, id: \.self) { i in
                 TextField("\(L("Panel")) \(i + 1) — \(L("what are they saying?"))",
                           text: Binding(get: { words[i] }, set: { words[i] = String($0.prefix(90)) }))
@@ -128,7 +140,7 @@ struct ComicStripView: View {
                 Button { make() } label: { Label(L("Make comic"), systemImage: "checkmark").frame(maxWidth: .infinity) }
                     .primaryButton().disabled(working)
             }
-            SmartPhotoButton(kind: .photo, max: 4, picked: { imgs in ink(imgs.prefix(4).map { $0.resized(maxDimension: 1400).normalizedUp() }) }) { Label(L("Choose different photos"), systemImage: "photo") }
+            SmartPhotoButton(kind: .photo, max: ComicStrip.most, picked: { imgs in ink(imgs.prefix(ComicStrip.most).map { $0.resized(maxDimension: 1400).normalizedUp() }) }) { Label(L("Choose different photos"), systemImage: "photo") }
                 .textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
         }
         .onChange(of: words) { _, _ in refresh() }
@@ -136,12 +148,31 @@ struct ComicStripView: View {
         .onChange(of: format) { _, _ in refresh() }
     }
 
+    /// Each bubble can be dragged on the comic itself; it stays inside its panel.
+    private var bubbleHandles: some View {
+        GeometryReader { g in
+            let at = ComicStrip.frames(count: panels.count, title: title, canvas: g.size).panels
+            ForEach(ComicStrip.bubbles(panels: at, pictures: panels.map(\.size), words: words, faces: faces, moved: moved), id: \.panel) { b in
+                Color.clear.contentShape(Rectangle()).frame(width: max(44, b.box.width), height: max(44, b.box.height)).position(x: b.box.midX, y: b.box.midY)
+                    .gesture(DragGesture(minimumDistance: 3).onChanged { d in
+                        let p = at[b.panel]
+                        if dragging?.panel != b.panel { dragging = (b.panel, CGPoint(x: b.box.midX, y: b.box.midY)) }
+                        guard let from = dragging?.from else { return }
+                        moved[b.panel] = CGPoint(x: min(1, max(0, (from.x + d.translation.width - p.minX) / p.width)), y: min(1, max(0, (from.y + d.translation.height - p.minY) / p.height)))
+                        refresh()
+                    }.onEnded { _ in dragging = nil })
+                    .accessibilityLabel(b.text).accessibilityIdentifier("comic-bubble-\(b.panel)")
+            }
+        }
+        .allowsHitTesting(!inking && !working)
+    }
+
     private func load(_ items: [PhotosPickerItem]) {
         guard !items.isEmpty else { return }
         inking = true; errorText = nil; resultURL = nil
         Task {
             var raw: [UIImage] = []
-            for item in items.prefix(4) {
+            for item in items.prefix(ComicStrip.most) {
                 if let d = await item.loadData(), let img = BigPhoto.open(d) { raw.append(img.resized(maxDimension: 1400).normalizedUp()) }
             }
             await MainActor.run { ink(raw) }
@@ -176,11 +207,16 @@ struct ComicStripView: View {
             }
             if Task.isCancelled { return }
             let written = s, finished = strip
+            // Ink hides a face from the phone sometimes; the photo under it has the same face in the same place.
+            var found: [CGRect?] = []
+            if let made = finished { let look = made.cartoon ? made.panels : shots; found = await Task.detached(priority: .userInitiated) { look.map { p in autoreleasepool { ComicStrip.face(in: p) } } }.value }
+            let seen = found
+            if Task.isCancelled { return }
             await MainActor.run {
                 inking = false; drawing = ""
                 guard let strip = finished else { errorText = "Couldn't open those photos — try others."; return }
                 fellBack = artist != nil && !strip.cartoon
-                panels = strip.panels
+                panels = strip.panels; faces = seen; moved = [:]
                 if let s = written { story = s; words = s.panels.prefix(panels.count).map(\.line); title = s.title }
                 else { story = nil; if words.count != panels.count { words = Array(repeating: "", count: panels.count) } }
                 waiting = usesSheet && chosen != .ink && canCartoon ? Array(panels.indices) : []
@@ -204,7 +240,7 @@ struct ComicStripView: View {
         guard let i = sheetPanel else { return }
         let img = (try? Data(contentsOf: url)).flatMap(UIImage.init(data:))
         sheetPanel = nil
-        if let img, panels.indices.contains(i) { panels[i] = img; refresh() }
+        if let img, panels.indices.contains(i) { panels[i] = img; if faces.indices.contains(i) { faces[i] = ComicStrip.face(in: img) }; refresh() }
         waiting.removeAll { $0 == i }
     }
 
@@ -212,15 +248,15 @@ struct ComicStripView: View {
         resultURL = nil
         guard !panels.isEmpty else { return }
         preview = ComicStrip.render(panels: panels, words: words, title: title,
-                                    canvas: CGSize(width: format.size.width / 2, height: format.size.height / 2))
+                                    canvas: CGSize(width: format.size.width / 2, height: format.size.height / 2), faces: faces, moved: moved)
     }
 
     private func make() {
         working = true
-        let p = panels, w = words, t = title, size = format.size
+        let p = panels, w = words, t = title, size = format.size, f = faces, m = moved
         Task {
             let url: URL? = await Task.detached(priority: .userInitiated) {
-                let img = ComicStrip.render(panels: p, words: w, title: t, canvas: size)
+                let img = ComicStrip.render(panels: p, words: w, title: t, canvas: size, faces: f, moved: m)
                 guard let d = img.jpegData(compressionQuality: 0.92) else { return nil }
                 let u = FileManager.default.temporaryDirectory.appendingPathComponent("Tenzy comic.jpg")
                 try? FileManager.default.removeItem(at: u)

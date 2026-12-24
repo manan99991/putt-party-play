@@ -48,6 +48,8 @@ struct SceneSwapView: View {
     @State private var photo: UIImage?
     @State private var scene: Situation?
     @State private var look: CartoonMaker.Look = .cartoon
+    @State private var own = ""
+    @State private var ownProblem: String?
     @State private var result: UIImage?
     @State private var resultURL: URL?
     @State private var working = false
@@ -66,6 +68,13 @@ struct SceneSwapView: View {
                 photoRow
                 if notReady == nil, let place = CartoonMaker.whereDrawn() { Text(L(place)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("drawn-where") }
                 if photo != nil {
+                    Text(L("Your own scene")).font(HandyFont.bodyStrong)
+                    HStack(spacing: HandySpacing.s8) {
+                        TextField(L("Riding a giant snail through Rome"), text: Binding(get: { own }, set: { own = String($0.prefix(SceneWords.most)); ownProblem = nil })).textFieldStyle(.handy)
+                            .submitLabel(.go).onSubmit { drawOwn() }.accessibilityIdentifier("scene-own")
+                        Button(L("Draw")) { drawOwn() }.compactButton().disabled(working || own.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityIdentifier("scene-own-draw")
+                    }
+                    if let ownProblem { SayText(ownProblem).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                     ForEach(Self.groups) { g in
                         Text(L(g.title)).font(HandyFont.bodyStrong).padding(.top, 2)
                         HandyFlow(spacing: 8) {
@@ -134,6 +143,13 @@ struct SceneSwapView: View {
         .cardStyle(padding: HandySpacing.s12)
     }
 
+    /// Their own words, looked at first so Apple's window doesn't open just to say no.
+    private func drawOwn() {
+        if let why = SceneWords.problem(own) { ownProblem = why; return }
+        let t = SceneWords.clean(own)
+        ownProblem = nil; scene = Situation(id: "own", emoji: "✍️", name: t, prompt: t); draw()
+    }
+
     private func take(_ img: UIImage) {
         photo = img.resized(maxDimension: 1400).normalizedUp(); result = nil; resultURL = nil; errorText = nil
         if scene != nil { draw() }
@@ -160,7 +176,7 @@ struct SceneSwapView: View {
     static func keep(_ img: UIImage, name: String) -> URL? {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("scene-\(UUID().uuidString)", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let u = dir.appendingPathComponent("Tenzy \(name).png")
+        let u = dir.appendingPathComponent("Tenzy \(String(name.map { "/:\\".contains($0) ? " " : $0 }.prefix(40)).trimmingCharacters(in: .whitespaces)).png")
         return (img.pngData().flatMap { try? $0.write(to: u) }) != nil ? u : nil
     }
 
