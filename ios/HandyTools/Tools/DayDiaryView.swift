@@ -42,7 +42,7 @@ struct DayDiaryView: View {
                     Label { Text(L(t)).font(HandyFont.body) } icon: { Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.green) }
                         .cardStyle(padding: HandySpacing.s12).transition(.opacity)
                 } else if let d = today {
-                    Text("\(L("Today so far:")) \(d.mood == .good ? L("a good day") : L("a hard day"))\(d.notes.isEmpty ? "" : " · \(d.notes.count) \(L("voice note(s)"))")")
+                    Text("\(L("Today so far:")) \(d.mood == .good ? L("a good day") : L("a hard day"))\(d.notes.allSatisfy { $0.audio == nil } ? "" : " · \(d.notes.filter { $0.audio != nil }.count) \(L("voice note(s)"))")")
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }
                 if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
@@ -136,7 +136,7 @@ struct DayDiaryView: View {
     /// The day is done: what was saved, and the one optional thing left — another message.
     private func finishedCard(_ mood: DayDiary.Mood) -> some View {
         let good = mood == .good
-        let notes = today?.notes.count ?? 0
+        let notes = today?.notes.filter { $0.audio != nil }.count ?? 0
         return VStack(spacing: HandySpacing.s12) {
             Circle().fill(good ? Color(hex: 0x2FBF71) : Color(hex: 0xFF5A5F)).frame(width: 84, height: 84)
                 .overlay(Image(systemName: "checkmark").font(.nunito(size: 34, weight: .bold)).foregroundStyle(.white))
