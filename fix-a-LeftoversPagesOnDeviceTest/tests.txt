@@ -141,7 +141,7 @@ INSTRUMENTATION_STATUS: test=protectStartsWithNothingOnAndSaysWhatIsMissing
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 279.428
+Time: 316.776
 
 OK (10 tests)
 
