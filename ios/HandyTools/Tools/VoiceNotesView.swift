@@ -209,9 +209,18 @@ struct VoiceNote: Identifiable, Codable {
         put(n); return n.id
     }
     func delete(_ n: VoiceNote) { AppBin.keep(.voiceNote, title: n.title, item: n, files: n.sound.map { [SoundKeeper.url($0)] } ?? []); items.removeAll { $0.id == n.id }; persist() }
+    /// How much room the kept sound takes.
+    var soundBytes: Int64 { items.compactMap(\.sound).reduce(0) { $0 + (((try? FileManager.default.attributesOfItem(atPath: SoundKeeper.url($1).path))?[.size] as? Int64) ?? 0) } }
+    /// All the sound goes to Recently deleted; every word stays.
+    func clearSound() {
+        for i in items.indices { if let s = items[i].sound { AppBin.keep(.voiceNote, title: items[i].title, item: items[i], files: [SoundKeeper.url(s)]); items[i].sound = nil } }
+        persist()
+    }
     /// From Recently deleted.
     func restore(_ n: VoiceNote) {
         let onDisk = Self.load(); if onDisk.count != items.count { items = onDisk }
+        // Only its sound had been cleared: it goes back to its note.
+        if let i = items.firstIndex(where: { $0.id == n.id }), items[i].sound == nil, n.sound != nil { items[i].sound = n.sound; persist(); return }
         if !items.contains(where: { $0.id == n.id }) { items.append(n); items.sort { $0.date > $1.date }; persist() }
     }
 }

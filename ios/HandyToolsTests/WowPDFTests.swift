@@ -263,3 +263,41 @@ final class WowPDFTests: XCTestCase {
     }
     private func XCTUnwrapAsync<T>(_ v: T?) async throws -> T { try XCTUnwrap(v) }
 }
+
+/// The share sheet's small memory: what may run there stays small, and anything longer goes to the app. (24 Dec)
+final class WowShareMemoryTests: XCTestCase {
+    private func footprint() -> Double {
+        var i = task_vm_info_data_t(), n = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+        let r = withUnsafeMutablePointer(to: &i) { $0.withMemoryRebound(to: integer_t.self, capacity: Int(n)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &n) } }
+        return r == KERN_SUCCESS ? Double(i.phys_footprint) / 1_048_576 : 0
+    }
+    /// Scanned pages: each a full picture of 1654 x 2339 dots with grain, so nothing compresses away.
+    private func scan(_ pages: Int) throws -> URL {
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent("scan-\(UUID().uuidString).pdf"), box = CGRect(x: 0, y: 0, width: 595, height: 842)
+        try UIGraphicsPDFRenderer(bounds: box).writePDF(to: u) { c in
+            for n in 0..<pages {
+                autoreleasepool {
+                    c.beginPage(); let f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = true
+                    let img = UIGraphicsImageRenderer(size: CGSize(width: 1654, height: 2339), format: f).image { g in
+                        UIColor.white.setFill(); g.fill(CGRect(x: 0, y: 0, width: 1654, height: 2339))
+                        var seed = UInt32(n + 1); for _ in 0..<4000 { seed = seed &* 1664525 &+ 1013904223; UIColor(white: CGFloat(seed % 90 + 160) / 255, alpha: 1).setFill(); g.fill(CGRect(x: Int(seed >> 8) % 1654, y: Int(seed >> 12) % 2339, width: 6, height: 6)) }
+                        for l in 0..<24 { ("Page \(n + 1) line \(l + 1) paid to Margaret Holloway" as NSString).draw(at: CGPoint(x: 150, y: 180 + l * 80), withAttributes: [.font: UIFont.systemFont(ofSize: 40), .foregroundColor: UIColor.black]) }
+                    }
+                    if let j = img.jpegData(compressionQuality: 0.8), let small = UIImage(data: j) { small.draw(in: box) }
+                }
+            }
+        }
+        return u
+    }
+    func testLongPapersGoToTheAppAndTheLongestAllowedStaysSmall() async throws {
+        let long = try scan(100), most = try scan(40); defer { try? FileManager.default.removeItem(at: long); try? FileManager.default.removeItem(at: most) }
+        XCTAssertTrue(DocEngine.needsTheApp(long), "100 scanned pages are handed to Tenzy"); XCTAssertFalse(DocEngine.needsTheApp(most))
+        let d = try Data(contentsOf: most), before = footprint(); let boxes = [[CGRect]](repeating: [CGRect(x: 0.1, y: 0.05, width: 0.6, height: 0.04)], count: 40)
+        nonisolated(unsafe) var top = before, going = true
+        let watch = Task.detached { while going { top = max(top, self.footprint()); try? await Task.sleep(for: .milliseconds(20)) } }
+        let out = await Task.detached { DocEngine.redact(d, boxes: boxes) }.value; going = false; await watch.value
+        XCTAssertEqual(out.flatMap { PDFDocument(data: $0) }?.pageCount, 40)
+        print("PROOF| redacting 40 scanned pages (\(d.count / 1_048_576) MB) took \(Int(top - before)) MB more memory at its highest")
+        XCTAssertLessThan(top - before, 90, "a share sheet is closed by iPhone at about 120 MB in all")
+    }
+}

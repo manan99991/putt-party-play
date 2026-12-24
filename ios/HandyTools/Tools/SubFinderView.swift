@@ -142,7 +142,12 @@ struct SubFinderView: View {
 /// One subscription, typed in or put right.
 private struct SubEditPage: View {
     let sub: SubFinder.Sub?
-    @State private var name = "", price = "", every = PayEvery.monthly, currency = Invoice.localCurrency, next = Date(), known = false
+    @State private var name = ""
+    @State private var price = ""
+    @State private var every = PayEvery.monthly
+    @State private var currency = Invoice.localCurrency
+    @State private var next = Date()
+    @State private var known = false
     @Environment(\.dismiss) private var dismiss
     private var amount: Double { Amount.parse(price) ?? 0 }
     var body: some View {

@@ -346,6 +346,7 @@ targets:
       - HandyTools/Engines/Scrubber.swift
       - HandyTools/Engines/SplitNumbers.swift
       - HandyTools/Engines/ScamAnalyzer.swift
+      - HandyTools/Engines/ScamSender.swift
       - HandyTools/Engines/LinkCleaner.swift
       - HandyTools/Engines/PriceBrain.swift
       - HandyTools/Engines/Identifier.swift

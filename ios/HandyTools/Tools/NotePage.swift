@@ -10,6 +10,7 @@ struct SavedNotesList: View {
     @State private var find = ""
     @State private var open: VoiceNote?
     @State private var all = false
+    @State private var room: Int64 = 0
 
     private var mine: [VoiceNote] { store.items.filter { kind == nil || ($0.kind ?? .voice) == kind } }
     private var shown: [VoiceNote] {
@@ -41,9 +42,17 @@ struct SavedNotesList: View {
                     }.cardStyle(padding: HandySpacing.s12)
                 }
                 if !all, find.isEmpty, mine.count > shown.count { Button(L("Show all")) { all = true }.textButton() }
+                if room > 0 {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(LF("The sound stays on this phone and takes %@.", ByteCountFormatter.string(fromByteCount: room, countStyle: .file))).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 4)
+                        Button(L("Clear the sound")) { store.clearSound(); CopyToast.shared.notice(L("The words stay. The sound is in Recently deleted; its room is free after 30 days.")) }.textButton().accessibilityIdentifier("notes-clear-sound")
+                    }
+                }
                 if !find.isEmpty, shown.isEmpty { Text(L("Not found in your notes.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             }
             .sheet(item: $open) { NotePage(note: $0) }
+            .task(id: store.items.map(\.sound)) { room = store.soundBytes }
         }
     }
 }

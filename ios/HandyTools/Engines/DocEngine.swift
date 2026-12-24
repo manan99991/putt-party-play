@@ -456,6 +456,12 @@ enum DocEngine {
         return out
     }
 
+    /// Too long or too heavy for the share sheet's small memory: over 40 pages or 40 MB.
+    static func needsTheApp(_ u: URL) -> Bool {
+        let bytes = (try? u.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
+        return bytes > 40_000_000 || (PDFDocument(url: u)?.pageCount ?? 0) > 40
+    }
+
     /// True redaction (see PDFRedactor). `boxes[i]` are the regions to hide on page i, normalized top-left (0...1). nil only if the
     /// PDF can't be read, or Stop was tapped.
     static func redact(_ data: Data, boxes: [[CGRect]], hidden: [String] = [], progress: ((Double) -> Void)? = nil) -> Data? {
