@@ -202,9 +202,9 @@ final class WowPhotoTests: XCTestCase {
         return u
     }
     func testASmallerVideoIsTheSameVideo() async throws {
-        let u = try await movie(hdr: false, codec: .h264), before = try XCTUnwrap(SizeTarget.fileSize(u)), was = await VideoSaver.facts(AVURLAsset(url: u)); var last = Int.max
+        let u = try await movie(hdr: false, codec: .h264), before = try XCTUnwrap(SizeTarget.fileSize(u)), was = await SmallerVideo.facts(AVURLAsset(url: u)); var last = Int.max
         for how in VideoStrength.allCases {
-            var p = 0.0; let out = await VideoSaver.make(u, how) { p = max(p, $0) }, made = try XCTUnwrap(out, how.rawValue), a = AVURLAsset(url: made), got = await VideoSaver.facts(a), f = try XCTUnwrap(got), size = try XCTUnwrap(SizeTarget.fileSize(made))
+            var p = 0.0; let out = await SmallerVideo.make(u, how) { p = max(p, $0) }, made = try XCTUnwrap(out, how.rawValue), a = AVURLAsset(url: made), got = await SmallerVideo.facts(a), f = try XCTUnwrap(got), size = try XCTUnwrap(SizeTarget.fileSize(made))
             let match = await SmartVideos.worstMatch(AVURLAsset(url: u), a, seconds: 4)
             print("DIAG|save \(how) \(before) -> \(size), \(f.size), \(f.fps) fps, hevc \(f.hevc), \(match) dB")
             XCTAssertTrue(f.hevc); XCTAssertEqual(f.size, was?.size); XCTAssertEqual(f.fps, 30, accuracy: 0.2); XCTAssertEqual(f.seconds, 4, accuracy: 0.05); XCTAssertEqual(p, 1)
@@ -212,13 +212,13 @@ final class WowPhotoTests: XCTestCase {
         }
     }
     func testAnHDRVideoStaysHDR() async throws {
-        let u = try await movie(hdr: true, codec: .hevc); let was = await VideoSaver.facts(AVURLAsset(url: u)); try XCTSkipUnless(was?.hdr == true, "no HDR writing here")
-        let out = await VideoSaver.make(u, .same), f = await VideoSaver.facts(AVURLAsset(url: try XCTUnwrap(out))); XCTAssertEqual(f?.hdr, true, "the HDR is gone")
+        let u = try await movie(hdr: true, codec: .hevc); let was = await SmallerVideo.facts(AVURLAsset(url: u)); try XCTSkipUnless(was?.hdr == true, "no HDR writing here")
+        let out = await SmallerVideo.make(u, .same), f = await SmallerVideo.facts(AVURLAsset(url: try XCTUnwrap(out))); XCTAssertEqual(f?.hdr, true, "the HDR is gone")
     }
     func testTheSoundIsCopiedAsItIs() async throws {
         let clip = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "clip", withExtension: "mov")), was = AVURLAsset(url: clip)
         guard let a = try await was.loadTracks(withMediaType: .audio).first else { throw XCTSkip("the clip has no sound") }
-        let out = await VideoSaver.make(clip, .same), b = try await AVURLAsset(url: try XCTUnwrap(out)).loadTracks(withMediaType: .audio).first, t = try XCTUnwrap(b)
+        let out = await SmallerVideo.make(clip, .same), b = try await AVURLAsset(url: try XCTUnwrap(out)).loadTracks(withMediaType: .audio).first, t = try XCTUnwrap(b)
         let (x, y) = (try await a.load(.formatDescriptions).first!, try await t.load(.formatDescriptions).first!); XCTAssertEqual(CMFormatDescriptionGetMediaSubType(x), CMFormatDescriptionGetMediaSubType(y))
         let (d1, d2) = (try await a.load(.timeRange).duration.seconds, try await t.load(.timeRange).duration.seconds); XCTAssertEqual(d1, d2, accuracy: 0.1)
     }
@@ -230,6 +230,6 @@ final class WowPhotoTests: XCTestCase {
         for _ in 0..<2 { try c.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid)?.insertTimeRange(all, of: a, at: .zero) }
         let two = VideoEngine.tempURL("mov"), s = try XCTUnwrap(AVAssetExportSession(asset: c, presetName: AVAssetExportPresetPassthrough)); try await s.export(to: two, as: .mov)
         let sounds = try await AVURLAsset(url: two).loadTracks(withMediaType: .audio).count; try XCTSkipUnless(sounds == 2, "the two sounds became one here")
-        let made = await VideoSaver.make(two, .same); XCTAssertNil(made)
+        let made = await SmallerVideo.make(two, .same); XCTAssertNil(made)
     }
 }

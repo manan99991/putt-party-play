@@ -12,7 +12,7 @@ struct FunnyMomentView: View {
     @State private var pick: PhotosPickerItem?
     @State private var loading: Double?
     /// One joke on the page: `moment` is where it was put by hand, `auto` where Tenzy found it.
-    struct Draft: Identifiable, Equatable { let id = UUID(); var kind = "scratch"; var moment: Double?; var auto: Double?; var words = "" }
+    struct Draft: Identifiable, Hashable { let id = UUID(); var kind = "scratch"; var moment: Double?; var auto: Double?; var words = "" }
     @State private var jokes = [Draft()]
     @State private var on = 0
     @State private var loud: [Double] = []

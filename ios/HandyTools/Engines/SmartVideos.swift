@@ -58,7 +58,7 @@ enum SmartVideos {
         fcc == FourCharCode(0x68766331) /* hvc1 */ || fcc == FourCharCode(0x68657631) /* hev1 */
     }
 
-    /// Re-save one video smaller to free real space: HEVC with less data (VideoSaver), then compared with the original and shown
+    /// Re-save one video smaller to free real space: HEVC with less data (SmallerVideo), then compared with the original and shown
     /// before and after. nil when it can't be made meaningfully smaller, or when its slow motion, focus or 3D would be lost.
     static func shrink(_ found: SmartRuns.Found, _ asset: PHAsset, strength: VideoStrength = .same, progress: ((Double) -> Void)? = nil) async -> Result? {
         // Coming down from iCloud is the first fifth of the bar; a video that's on the phone goes straight past it.
@@ -67,7 +67,7 @@ enum SmartVideos {
         guard before > 0 else { note("size unknown"); return nil }
         guard let url = (src as? AVURLAsset)?.url else { note("no readable file for this video"); return nil }
         guard !PhotoPlace.special(asset) else { note("slow motion, cinematic or 3D: left as it is"); return nil }
-        guard let made = await VideoSaver.make(url, strength, progress: { p in progress?(0.2 + 0.8 * p) }) else {
+        guard let made = await SmallerVideo.make(url, strength, progress: { p in progress?(0.2 + 0.8 * p) }) else {
             note("couldn't shrink this video"); return nil
         }
         // Stage the result in our own folder (the Result's file lives there).

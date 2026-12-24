@@ -17,36 +17,19 @@ jobs:
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - run: xcodebuild -downloadComponent MetalToolchain || true
       - run: bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools -derivedDataPath DD
-      - name: Build
-        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: |
-          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CLANG_ENABLE_CODE_COVERAGE=NO GCC_GENERATE_DEBUGGING_SYMBOLS=NO -enableCodeCoverage NO -skipPackagePluginValidation -skipMacroValidation -IDEBuildingContinueBuildingAfterErrors=YES > build.log 2>&1 || true
-          python3 ../.github/tools/compile-errors.py build.log > errors.txt || true
-          grep -q "TEST BUILD SUCCEEDED" build.log && echo "BUILD OK" >> errors.txt || echo "BUILD FAILED" >> errors.txt
-          cat errors.txt; (cd .. && bash .github/publish-log.sh ios-wow-a-build ios/errors.txt) || true
-          grep -q "BUILD OK" errors.txt
       - name: Simulator
         run: |
-          grep -qE '^[A-Za-z]' ../.github/wow-a/tests.txt || { echo "compile only"; exit 0; }
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json,sys
           d=json.load(sys.stdin)["devices"]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
           c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
           echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
-          xcrun simctl erase "$UDID" || true; xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl erase "$UDID" || true; xcrun simctl boot "$UDID" || true
+          (sleep 60; for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done) &
+          xcrun simctl bootstatus "$UDID" -b
           for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
-          bash ../.github/tools/settle.sh 240
-      - name: Tests
-        if: env.SIM_UDID != ''
-        timeout-minutes: 100
-        run: |
-          mkdir -p shots; export TEST_RUNNER_SHOTS_DIR="$PWD/shots" TEST_RUNNER_LOOKS_DIR="$PWD/shots"
-          SPLIT_LIST=../.github/wow-a/tests.txt bash ../.github/split/run.sh wowa 95 2>&1 | tee report.txt; exit ${PIPESTATUS[0]}
-      - name: Send what was found
-        if: always() && env.SIM_UDID != ''
+      - name: Build, test, take the next fix
+        timeout-minutes: 155
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: |
-          mkdir -p out; cp split-wowa.log report.txt out/ 2>/dev/null || true; cp shots/* out/ 2>/dev/null || true
-          (cd .. && bash .github/publish-log.sh ios-wow-a "$PWD/ios/out") || true
+        run: bash ../.github/wow-a-loop.sh 145

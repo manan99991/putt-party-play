@@ -75,7 +75,7 @@ enum VideoStrength: String, CaseIterable, Identifiable, Sendable { case same, sm
 
 /// A video written again in HEVC: same frame size (unless "Smallest"), every frame at its own moment, HDR as HDR, the sound copied as it is,
 /// its date and place kept. (24 Dec: it was written as H.264, which turned HDR into ordinary colour.)
-enum VideoSaver {
+enum SmallerVideo {
     struct Facts { var size = CGSize.zero, bps = 0.0, fps = 30.0, hevc = false, hdr = false, dolby = false, seconds = 0.0 }
     static func facts(_ a: AVAsset) async -> Facts? {
         guard let t = try? await a.loadTracks(withMediaType: .video).first, let n = try? await t.load(.naturalSize), let f = try? await t.load(.formatDescriptions).first else { return nil }
