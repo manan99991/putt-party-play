@@ -85,7 +85,7 @@ INSTRUMENTATION_STATUS: test=someoneWhoWasToldTheyStoppedGetsThemBack
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 71.171
+Time: 69.815
 
 OK (6 tests)
 
