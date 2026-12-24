@@ -1,0 +1,9 @@
+Building for debugging...
+[3/11] Compiling lab MRZ.swift
+[4/11] Compiling lab WhatIsIt.swift
+[5/12] Compiling lab main.swift
+[7/12] Compiling lab WhatIsItJobs.swift
+[8/12] Compiling lab WhatIsItModel.swift
+[9/12] Compiling lab WhatIsItType.swift
+/tmp/lab/Sources/lab/WhatIsItType.swift:185:40: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |                                        `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
