@@ -1,0 +1,13 @@
+video/mp4 shared: 0
+42  Joining… 10%  /  About 6:18 left 
+82  Joining… 28%  /  About 3:24 left 
+121  Joining… 49%  /  About 2:08 left 
+160  Joining… 79%  /  About 0:44 left 
+165  Joining… 82%  /  About 0:37 left 
+RESULT 195 {Back} | Join into one video | One after another, with their own sound | Your video is ready · 31.2 MB | {Save or share} | Save or share | {File 1} | VID_beach.mp4 | {File 2} | VID_upright.mov | {Done} | Done
+['./cache/video-steps/in-7300595415566.mp4', './cache/video-steps/in-7300771508129.mp4', './cache/video-steps/tenzy-1798127946234.mp4', './files/history/f2003c7d-b444-4935-996c-6199cb8681c8/tenzy-1798127946234.mp4']
+pulled join.mp4 31138228
+CRASH LOG: none
+None
+
+[220 s]
