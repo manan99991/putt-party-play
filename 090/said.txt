@@ -1,0 +1,15 @@
+SYSTEM Allow Tenzy to move 2 photos to trash? | {place.jpg} | {plain.jpg} | Deny | Allow
+AFTER {Back} | Shrink big photos | Shrink big photos | Only photos: make the biggest ones smaller | Done — 24.9 MB reclaimed. | The originals are in the phone's trash for 30 days, so you can get them back. | {Free up more} | Free up more | They're in the phone's trash for 30 days — you can get them back from the Gallery or Files app. | Don't show this for a month | OK
+got place (1).jpg
+got plain (1).jpg
+Row: 0 _display_name=IMG_2041.jpg, _size=1425360, owner_package_name=com.android.shell
+Row: 54 _display_name=place (1).jpg, _size=2196764, owner_package_name=com.tenzy.toolkit
+Row: 55 _display_name=plain (1).jpg, _size=2197429, owner_package_name=com.tenzy.toolkit
+
+14
+    versionName=14-10541443
+Uid mode: ACCESS_MEDIA_LOCATION: ignore
+ACCESS_MEDIA_LOCATION: allow; time=+10m55s625ms ago; rejectTime=+1m4s338ms ago
+
+
+[17 s]
