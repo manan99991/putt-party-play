@@ -1,0 +1,22 @@
+name: Smooth slow motion, tried out
+# Apple's frame-rate conversion on two real clips, on the Mac mini itself (no simulator). Stills and a side-by-side go to ci-logs.
+on:
+  push:
+    branches: [tenzy-smooth-slow]
+    paths: ['.github/smooth/**']
+permissions: { contents: write }
+concurrency: { group: smooth-slow, cancel-in-progress: false }
+jobs:
+  look:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, sparse-checkout: .github }
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          T="$RUNNER_TEMP/smooth"; rm -rf "$T"; mkdir -p "$T/out"
+          xcrun swiftc -O -parse-as-library -module-cache-path "$T/cache" -o "$T/smooth" .github/smooth/smooth.swift && "$T/smooth" .github/smooth "$T/out" && r=0 || r=$?
+          bash .github/publish-log.sh ios-smooth-slow "$T/out" || true
+          rm -rf "$T"; exit $r
