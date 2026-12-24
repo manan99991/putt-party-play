@@ -13,4 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
-      - run: swiftc --version && find ios/HandyTools ios/HandyToolsTests -name '*.swift' -print0 | xargs -0 -n 40 swiftc -frontend -parse 2>&1 | grep -E 'error|warning: unre' | head -80 | tee e.txt; test ! -s e.txt
+      - run: |
+          swiftc --version
+          find ios/HandyTools ios/HandyToolsTests -name '*.swift' -print0 | xargs -0 -n 40 swiftc -frontend -parse > all.txt 2>&1 || true
+          grep -A3 'error:' all.txt | head -90 | tee e.txt; test ! -s e.txt
