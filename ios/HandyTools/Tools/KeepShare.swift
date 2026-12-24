@@ -80,6 +80,8 @@ struct KeepShare: View {
     @State private var exporting = false
     @State private var working = false
     @State private var originalGone = false
+    /// Whether this result can take the original's place; nil until it has been looked at.
+    @State private var whole: Bool?
     enum Where { case photos, files }
 
     init(_ items: [KeepItem], lead: Lead = .save, tool: String = "", original: String? = nil, originalBytes: Int = 0, record: Bool = true) {
@@ -99,7 +101,10 @@ struct KeepShare: View {
                 if lead == .share { share.primaryButton(); save.secondaryButton() }
                 else { save.primaryButton(); share.secondaryButton() }
             }
-            if let o = original, !o.isEmpty, toPhotos, !originalGone, originalBytes > 0 {
+            if let o = original, !o.isEmpty, toPhotos, !originalGone, originalBytes > 0, whole == false {
+                Text(L("Your original stays in Photos: it has more in it than this copy, such as HDR, depth or a Live Photo.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("keep-original-stays")
+            }
+            if let o = original, !o.isEmpty, toPhotos, !originalGone, originalBytes > 0, whole == true {
                 Button { Task { await saveAndDeleteOriginal() } } label: {
                     Label("\(L("Save and delete the big original")) · \(L("frees")) \(SizeTarget.format(max(0, originalBytes - totalBytes)))", systemImage: "trash.slash")
                         .font(HandyFont.caption).frame(maxWidth: .infinity)
@@ -137,6 +142,11 @@ struct KeepShare: View {
                 .accessibilityIdentifier("keep-kept")
             }
             if !urls.isEmpty { NotRight(tool: tool) }
+        }
+        .task(id: original ?? "") {
+            guard let o = original, !o.isEmpty else { return }
+            let may = PHPhotoLibrary.authorizationStatus(for: .readWrite)
+            whole = may == .authorized || may == .limited ? await Shrinker.canReplace(o) : true
         }
         .task(id: urls.map(\.path).joined()) {
             if record, !urls.isEmpty, KeepFiles.firstSighting(urls) {
@@ -194,8 +204,15 @@ struct KeepShare: View {
 
     /// The small copy goes into Photos first; only then is the original deleted, and iOS asks the person to confirm.
     @MainActor private func saveAndDeleteOriginal() async {
-        if saved != .photos { await saveToPhotos() }
-        guard saved == .photos, let id = original else { return }
+        guard let id = original else { return }
+        // Asked first: without it Tenzy can't look at the original, and it is never deleted unseen.
+        let may = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
+        if may == .authorized || may == .limited, PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).count > 0, !(await Shrinker.canReplace(id)) { whole = false; if saved != .photos { await saveToPhotos() }; return }
+        // As the original was: its date, place, favourite and albums.
+        if saved != .photos {
+            guard may == .authorized || may == .limited, await Shrinker.copyIn(urls.map { (id, $0) }) != nil else { await saveToPhotos(); return }
+            saved = .photos; note = nil
+        }
         working = true; defer { working = false }
         let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
         let found = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil)

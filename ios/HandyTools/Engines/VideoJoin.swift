@@ -34,6 +34,12 @@ enum VideoJoin {
         let r = Respeed.limited(rate)
         // One clip needs no joining: its own pictures at new times, nothing lost.
         if sources.count == 1, r != 1 { if let one = await Respeed.make(sources[0], rate: r, progress: progress) { return one }; if Task.isCancelled { return nil } }
+        // Much faster: joined first as they are, then sped up, so the sound stays in step (see Respeed.squeezed) and the last picture is kept.
+        if r > 2.05, sources.count > 1 {
+            guard let whole = await join(sources, rate: 1, progress: { p in progress?(p * 0.6) }) else { return nil }
+            defer { try? FileManager.default.removeItem(at: whole) }
+            return await Respeed.make(whole, rate: r) { p in progress?(0.6 + p * 0.4) }
+        }
         let comp = AVMutableComposition()
         guard let vt = comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid),
               let at = comp.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) else { return nil }
@@ -87,6 +93,7 @@ enum VideoJoin {
         let out = VideoEngine.tempURL("mp4")
         session.outputURL = out; session.outputFileType = .mp4; session.videoComposition = vc; session.metadata = []
         session.audioTimePitchAlgorithm = .spectral
+        session.timeRange = CMTimeRange(start: .zero, duration: CMTimeMultiplyByFloat64(total, multiplier: 1 / r))      // stretched sound may run a little over
         let ok = await ExportGuard.run(session, progress: progress)
         return ok ? out : nil
     }

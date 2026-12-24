@@ -701,7 +701,8 @@ enum DataGrab {
         } else if let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.address.rawValue),
                   let l = flat.first(where: { !reach($0) && det.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }) {
             e.location = l
-        } else if let l = flat.first(where: { !reach($0) && $0.range(of: venueWords, options: [.regularExpression, .caseInsensitive]) != nil && dateMatches(in: $0).isEmpty }) {
+        } else if let l = flat.first(where: { v in !reach(v) && v.range(of: venueWords, options: [.regularExpression, .caseInsensitive]) != nil && dateMatches(in: v).isEmpty
+                    && flat.contains { $0 != v && !reach($0) && dateMatches(in: $0).isEmpty } }) {      // "Book Club" and nothing else but the day: that's what it is, not where
             e.location = l
         }
         if e.location == e.location.uppercased() { e.location = e.location.capitalized }

@@ -72,7 +72,8 @@ enum SmartTidy {
         var extra: [PhotoCleaner.Item] = []
         for g in dup.groups where g.allSatisfy({ $0.asset.mediaType == .image }) {
             let keep = keeper(g.map { (id: $0.id, fav: $0.asset.isFavorite, bytes: $0.bytes, created: $0.asset.creationDate ?? .distantPast) })
-            extra += g.filter { $0.id != keep && !$0.asset.isFavorite }
+            let kept = g.first { $0.id == keep }?.asset
+            extra += g.filter { x in x.id != keep && !x.asset.isFavorite && !(kept.map { Shrinker.isMore(x.asset, than: $0) } ?? true) }
         }
         if !extra.isEmpty { out.append(Group(id: "duplicates", ids: extra.map(\.id), bytes: extra.reduce(0) { $0 + $1.bytes }, kept: dup.groups.count)) }
         if Task.isCancelled { return out }

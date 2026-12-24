@@ -21,7 +21,7 @@ final class EightPointsTests: XCTestCase {
             ("make my photo 800 by 600", "800"), ("cut the last 20 seconds off my video", "20"), ("translate this text and keep it under 50 words", "50"), ("make 3 stickers from my photo", "3"), ("keep the first 2 minutes of my recording", "2")]
         for (s, n) in said {
             let (p, t) = shown(s); print("AUDIT| EIGHT 1 \(s): \(t)")
-            guard let p else { if t.hasPrefix("OWN") || t.hasPrefix("ASK") { continue }; XCTFail("\(s): \(t)"); continue }
+            guard let p else { if t.hasPrefix("OWN") || t.hasPrefix("ASK") || t.contains("“\(s)”") && !t.contains("NEAR []") { continue }; XCTFail("\(s): \(t)"); continue }      // said back whole, with what can be done, loses nothing
             let v = Double(n.prefix { $0 != "-" }) ?? 0, all = t + " " + p.chain.steps.flatMap { $0.settings.values }.joined(separator: " ")
             XCTAssertTrue(all.contains(n) || all.contains(ChainPlanner.text(v * 60)) || all.contains(ChainPlanner.text(v / 1000)), "\(s): \(n) is lost in \(t)")
         }
@@ -75,13 +75,32 @@ final class EightPointsTests: XCTestCase {
         XCTAssertTrue(DataGrab.event("Choir Concert\nFriday 9 October 2026, 7 pm\nTown Hall, 12 Mill Lane\nCall 415 555 0142").location.contains("Town Hall"))
     }
 
+    // read aloud: all of it, or nothing and the reason
+    @MainActor func testReadAloudIsWholeOrRefused() async throws {
+        let text = (1...12).map { "This is sentence number \($0) of the letter." }.joined(separator: " ") + " * * *"
+        defer { Reader.silentTries = 0; Deadline.scale = 1 }
+        let r = Reader(); r.load(text); let n = r.sentences.count; XCTAssertGreaterThanOrEqual(n, 12)
+        let first = await r.exportAudio(); guard let u = first else { throw XCTSkip("this simulator has no voice") }
+        let all = ChainMedia.seconds(u); print("AUDIT| ALOUD \(n) sentences, \(all) s"); XCTAssertGreaterThan(all, 12)
+        Reader.silentTries = 2; Deadline.scale = 0.3; let second = await r.exportAudio(); Deadline.scale = 1; XCTAssertEqual(ChainMedia.seconds(try XCTUnwrap(second)), all, accuracy: all * 0.1, "a voice that went quiet lost part of it")
+        Reader.silentTries = 99; Deadline.scale = 0.05; let third = await r.exportAudio(); XCTAssertNil(third, "a part was handed over as if it were all of it")
+        Reader.silentTries = 99; let step = await ChainRunner.apply(ChainStep(block: .readAloud), to: .text(text)); if case .success = step { XCTFail("the step says it's done") }
+    }
+    @MainActor func testALongTextIsReadToItsEnd() async throws {
+        let text = (1...120).map { "This is sentence number \($0) of a rather long report about the garden." }.joined(separator: " "), r = Reader(); r.load(text)
+        let made = await r.exportAudio(); guard let u = made else { throw XCTSkip("this simulator has no voice that lasts") }
+        let s = ChainMedia.seconds(u); print("AUDIT| ALOUD long: \(r.sentences.count) sentences, \(s) s"); XCTAssertGreaterThan(s, 200)
+    }
+
     // 8. a recording of over half an hour, in a voice
     func testALongRecordingInAVoice() async throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("long-\(UUID().uuidString).wav"), rate = 8_000.0, secs = 1_900; defer { try? FileManager.default.removeItem(at: url) }
+        do {      // closed at the end of this, or it has no length yet
         let f = try AVAudioFile(forWriting: url, settings: [AVFormatIDKey: kAudioFormatLinearPCM, AVSampleRateKey: rate, AVNumberOfChannelsKey: 1, AVLinearPCMBitDepthKey: 16, AVLinearPCMIsFloatKey: false])
         // Speech-like bursts with a breath each second; the last ten seconds higher, to know the end is there.
         let b = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: 8_000)); b.frameLength = 8_000
         for s in 0..<secs { let hz: Float = s >= secs - 10 ? 440 : 220; for i in 0..<8_000 { b.floatChannelData![0][i] = i < 6_400 ? 0.3 * sinf(Float(i) * 2 * .pi * hz / 8_000) : 0 }; try f.write(from: b) }
+        }
         let made = await ChainRunner.apply(ChainStep(block: .voiceChange, settings: ["voice": "deep"]), to: .file(try Data(contentsOf: url), ext: "wav"))
         guard case .success(.file(let d, let ext)) = made else { return XCTFail("a long recording was refused: \(made)") }
         XCTAssertEqual(ext, "m4a"); let out = FileManager.default.temporaryDirectory.appendingPathComponent("long-made-\(UUID().uuidString).m4a"); try d.write(to: out); defer { try? FileManager.default.removeItem(at: out) }
