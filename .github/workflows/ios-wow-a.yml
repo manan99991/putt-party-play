@@ -26,10 +26,17 @@ jobs:
           c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
           echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl erase "$UDID" || true
-      - name: Build, test, take the next fix
-        timeout-minutes: 155
+      - name: Compile
+        timeout-minutes: 40
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: bash ../.github/wow-a-loop.sh 145
+        run: bash ../.github/wow-a-loop.sh build
+      - name: Start the simulator
+        timeout-minutes: 25
+        run: bash ../.github/wow-a-loop.sh boot
+      - name: Tests, and the next fix
+        timeout-minutes: 110
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash ../.github/wow-a-loop.sh loop 100 1
       - name: What was there at the end
         if: always()
         timeout-minutes: 4
