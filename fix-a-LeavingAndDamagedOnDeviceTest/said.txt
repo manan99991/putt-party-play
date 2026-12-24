@@ -1,4 +1,4 @@
 NEWWORK| asks before leaving: [mileage, pricelist, thinking, trailer]
 NEWWORK| asks before leaving: [receipts, capture, sorted, cards, planner, billsplit]
-NEWWORK| asks before leaving: [scrubber, media, collage, comicstrip, meme, faceemoji]
+NEWWORK| asks before leaving: [scrubber, media, collage, comicstrip, meme, faceemoji, stitch]
 NEWWORK| asks before leaving: [zip, pdfpages]

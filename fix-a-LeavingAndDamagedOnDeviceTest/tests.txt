@@ -1,7 +1,7 @@
 INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=10
 INSTRUMENTATION_STATUS: stream=
 com.handytools.app.LeavingAndDamagedOnDeviceTest:
 INSTRUMENTATION_STATUS: test=typedWorkAsksFirst
@@ -9,154 +9,141 @@ INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=10
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=typedWorkAsksFirst
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=10
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=papersReadInAskFirst
+INSTRUMENTATION_STATUS: test=aVideoThatNeverFinishesIsGivenUp
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aVideoThatNeverFinishesIsGivenUp
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=papersReadInAskFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=papersReadInAskFirst
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=10
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=picturesWorkedOnAskFirst
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[stitch: Back didn't ask]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.LeavingAndDamagedOnDeviceTest.done(LeavingAndDamagedOnDeviceTest.kt:59)
-	at com.handytools.app.LeavingAndDamagedOnDeviceTest.picturesWorkedOnAskFirst(LeavingAndDamagedOnDeviceTest.kt:84)
-
-INSTRUMENTATION_STATUS: stream=
-Error in picturesWorkedOnAskFirst(com.handytools.app.LeavingAndDamagedOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[stitch: Back didn't ask]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.LeavingAndDamagedOnDeviceTest.done(LeavingAndDamagedOnDeviceTest.kt:59)
-	at com.handytools.app.LeavingAndDamagedOnDeviceTest.picturesWorkedOnAskFirst(LeavingAndDamagedOnDeviceTest.kt:84)
-
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=picturesWorkedOnAskFirst
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aDamagedFileOfAnyKindIsSaidAndOffersNoTools
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aDamagedFileOfAnyKindIsSaidAndOffersNoTools
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=10
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aFinishedFileAsksUntilItIsSaved
+INSTRUMENTATION_STATUS: test=aDamagedFileOfAnyKindIsSaidAndOffersNoTools
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aDamagedFileOfAnyKindIsSaidAndOffersNoTools
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aFinishedFileAsksUntilItIsSaved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aFinishedFileAsksUntilItIsSaved
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=10
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aGoodFileIsNotCalledDamaged
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=10
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aGoodFileIsNotCalledDamaged
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=10
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=startAgainStartsAgainEverywhere
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=10
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=startAgainStartsAgainEverywhere
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aPileSwipedAwayAsksFirst
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aPileSwipedAwayAsksFirst
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPileSwipedAwayAsksFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPileSwipedAwayAsksFirst
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=oneDamagedAmongSeveralIsLeftOut
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.LeavingAndDamagedOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: numtests=10
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=oneDamagedAmongSeveralIsLeftOut
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,299.652
-There was 1 failure:
-1) picturesWorkedOnAskFirst(com.handytools.app.LeavingAndDamagedOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[stitch: Back didn't ask]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.LeavingAndDamagedOnDeviceTest.done(LeavingAndDamagedOnDeviceTest.kt:59)
-	at com.handytools.app.LeavingAndDamagedOnDeviceTest.picturesWorkedOnAskFirst(LeavingAndDamagedOnDeviceTest.kt:84)
+Time: 1,735.345
 
-FAILURES!!!
-Tests run: 9,  Failures: 1
+OK (10 tests)
 
 
 INSTRUMENTATION_CODE: -1
