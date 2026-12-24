@@ -69,6 +69,9 @@ class StoreShotsTest {
     private fun who() { val was = Thread.getDefaultUncaughtExceptionHandler(); android.util.Log.i("NEWWORK", "NEWWORK|who|the test itself runs on ${Thread.currentThread().name}, id ${Thread.currentThread().id}")
         Thread.setDefaultUncaughtExceptionHandler { t, e -> val id = Regex("previousThreadId=(\\d+)").find(e.message.orEmpty())?.groupValues?.get(1)?.toLong(); val o = Thread.getAllStackTraces().entries.firstOrNull { it.key.id == id }
             android.util.Log.i("NEWWORK", "NEWWORK|who|crash on ${t.name}; the other is id $id, ${o?.key?.name}"); o?.value?.forEach { android.util.Log.i("NEWWORK", "NEWWORK|who|  $it") }; Thread.sleep(500); was?.uncaughtException(t, e) } }
+    @Before fun names() { who(); android.util.Log.i("NEWWORK", "NEWWORK|who|threads now: " + Thread.getAllStackTraces().keys.sortedBy { it.id }.joinToString { "${it.id} ${it.name}" }.take(3000)) }
+    /** As in the run that crashed: the pages before it first. */
+    @Test fun zAllAgainAndAgain() { for (i in 1..12) for ((n, t) in listOf<Pair<String, () -> Unit>>("found" to { s1FourReceiptsToExcel() }, "scan" to { s5CleanScan() }, "sign" to { s6SignedPdf() }, "built" to { s7BuiltTool() })) { t(); runCatching { open?.close() }; android.util.Log.i("NEWWORK", "NEWWORK|who|round $i $n fine") } }
     @Test fun zSignAgainAndAgain() { who(); for (i in 1..40) { s6SignedPdf(); repeat(10) { wholeRows(null) }; android.util.Log.i("NEWWORK", "NEWWORK|who|round $i fine"); runCatching { open?.close() } } }
     @After fun away() { runCatching { open?.close() }; LookFirst.files = emptyList(); put.forEach { runCatching { ctx.contentResolver.delete(it, null, null) } }; ui.executeShellCommand("am broadcast -a com.android.systemui.demo -e command exit") }
 
