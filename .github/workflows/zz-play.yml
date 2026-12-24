@@ -18,7 +18,7 @@ jobs:
         run: |
           W="$HOME/.local/dl/zz-play"; rm -rf "$W"; mkdir -p "$W"; LOG="$W/upload.log"
           export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
-          AAB=$(ls -t "$HOME/Documents/zzzwarm"/Zzzwarm-1.0-29968751.aab | head -1)
+          AAB=$(ls -t "$HOME/Documents/zzzwarm"/Zzzwarm-1.0-29968873.aab | head -1)
           umask 077; printf '%s' "$SA_JSON" > "$W/key.json"
           {
             echo "aab: $(basename "$AAB") ($(du -h "$AAB" | cut -f1))"
