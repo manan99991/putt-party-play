@@ -1,0 +1,30 @@
+audio/mp4 shared: 0
+{Back} | What to do with this recording | Pick a job. Your file is already in it. | {File 1} | forty minutes.m4a | M4A audio · 12.7 MB | Open | Play it here | Tools for a recording | Notes from a meeting | What was said, and who does what | Clean up a recording | Less noise, clearer voices | Trim a recording | Cut the silences and fade the ends | Shrink a recording | Small enough to email | Join or speed up | Join clips, change the speed | Name a recording | Names a song or recording and gives it a cover
+VOICE {Back} | Change your voice | forty minutes | Change | Tap a voice to hear your clip in it. | {Chipmunk. Tiny, quick and squeaky} | 🐿️ | Chipmunk | {Helium. Like you breathed in a balloon} | 🎈 | Helium | {Deep. Low and calm, like a bear} | 🐻 | Deep | {Giant. Huge, slow and booming} | 🗿 | Giant | {Robot. Metal, buzzing, beep-boop} | 🤖 | Robot | {Alien. Warbly, from another planet} | 👽 | Alien | {Monster. Growly and scary} | 👹 | Monster | {Walkie-talkie. Crackly radio, over and out} | 📻 | Walkie | {Echo cave. Echoing in a giant cave} | 🦇 | Cave | {Ghost. Floaty, spooky and far away} | 👻 | Ghost | {Baby. Little and wobbly, goo-goo} | 👶 | Baby | {Old man. Shaky and creaky, back in my day} | 👴 | Old man | {Underwater. Glub glub — talking from the bottom of the sea} | 🐠 | Underwater | {Megaphone. Loud, tinny, coach on the field} | 📣 | Megaphone | {Villain. Dark, low and menacing} | 🦹 | Villain 
+{Back} | Change your voice | forty minutes | Change | Changing the voice… | 0% | 0.0 | Working · 0:05 | You can leave this page. It keeps going and tells you when it's done. | {Stop} | Stop | {Chipmunk. Tiny, quick and squeaky} | 🐿️ | Chipmunk | {Helium. Like you breathed in a balloon} | 🎈 | Helium | {Deep. Low and calm, like a bear} | 🐻 | Deep | {Giant. Huge, slow and booming} | 🗿 | Giant | {Robot. Metal, buzzing, beep-boop} | 🤖 | Robot | {Alien. Warbly, from another planet} | 👽 | Alien | {Monster. Growly and scary} | 👹 | Monster | {Walkie-talkie. Crackly radio, over and out} | 📻 | Walkie | {Echo cave. Echoing in a giant cave} | 🦇 | Cave | {Ghost. Floaty, spooky and far away} | 👻 | Ghost | 
+0  0%  /  Working · 0:06 
+4  9%  /  About 1:38 left 
+25  22%  /  About 1:47 left 
+29  25%  /  About 1:41 left 
+50  40%  /  About 1:24 left 
+54  41%  /  About 1:26 left 
+75  59%  /  About 0:56 left 
+80  64%  /  About 0:49 left 
+101  80%  /  About 0:27 left 
+105  86%  /  About 0:18 left 
+DONE AT 118 {Back} | Change your voice | forty minutes | Change | Your new voice is ready — play it, then save or share. | Robot | {Play preview} | Play preview | 0.0 | {Save} | Save | {Share} | Share | Tap another voice below to try it | {Chipmunk. Tiny, quick and squeaky} | 🐿️ | Chipmunk | {Helium. Like you breathed in a balloon} | 🎈 | Helium | {Deep. Low and calm, like a bear} | 🐻 | Deep | {Giant. Huge, slow and booming} | 🗿 | Giant | {Robot. Metal, buzzing, beep-boop} | 🤖 | Robot | {Alien. Warbly, from another planet} | 👽 | Alien | {Monster. Growly and scary} | 👹 | Monster | {Walkie-talkie. Crackly radio, over and out} | 📻 | Walkie | {Echo cave. Echoing in a giant cave} | 🦇 | Cave | {Ghost. Floaty, spooky and far away} | 👻 | Ghost | {Baby. Little and wobbly, goo-goo} | 👶 | Baby | {Old man. Shaky and creaky, back in my day} | 👴 | Old man | {Underwater. Glub glub — talking from the bottom of the sea} | 🐠 | Underwater | {Megaphone. Loud, tinny, coach on the field} | 📣 | Megaphone | {Villain. Dark
+FILES ./cache/Read it aloud, listen later.m4a
+./cache/audio-in/in-3579829323733.m4a
+./cache/audio-out/forty minutes (Robot).m4a
+
+m4a ['./cache/Read it aloud, listen later.m4a', './cache/audio-in/in-3579829323733.m4a', './cache/audio-out/forty minutes (Robot).m4a']
+pulled voice.m4a 21832107
+mp3 []
+wav []
+CRASH LOG: none
+None
+m4a ['./cache/Read it aloud, listen later.m4a', './cache/audio-in/in-3579829323733.m4a', './cache/audio-out/forty minutes (Robot).m4a']
+pulled voice.m4a 21832107
+wav []
+
+[167 s]
