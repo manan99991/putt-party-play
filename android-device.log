@@ -1,117 +1,121 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.StandstillOnDeviceTest:
-INSTRUMENTATION_STATUS: test=howLongTheEndingStandsStill
+com.handytools.app.StoreShotsTest:
+INSTRUMENTATION_STATUS: test=s7BuiltTool
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=howLongTheEndingStandsStill
+INSTRUMENTATION_STATUS: test=s7BuiltTool
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=everyPageGivesUpAndNamesTheFile
+INSTRUMENTATION_STATUS: test=s5CleanScan
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[video: nothing said in 319 s]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.StandstillOnDeviceTest.everyPageGivesUpAndNamesTheFile(StandstillOnDeviceTest.kt:75)
-
-INSTRUMENTATION_STATUS: stream=
-Error in everyPageGivesUpAndNamesTheFile(com.handytools.app.StandstillOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[video: nothing said in 319 s]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.StandstillOnDeviceTest.everyPageGivesUpAndNamesTheFile(StandstillOnDeviceTest.kt:75)
-
-INSTRUMENTATION_STATUS: test=everyPageGivesUpAndNamesTheFile
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=s5CleanScan
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aLongSlowJobIsNeverCutOff
+INSTRUMENTATION_STATUS: test=s3SpaceFreed
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aLongSlowJobIsNeverCutOff
+INSTRUMENTATION_STATUS: test=s3SpaceFreed
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=everyEngineGivesUp
+INSTRUMENTATION_STATUS: test=s4Scam
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyEngineGivesUp
+INSTRUMENTATION_STATUS: test=s4Scam
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=damagedAnywhereItEnds
+INSTRUMENTATION_STATUS: test=s1FourReceiptsToExcel
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=damagedAnywhereItEnds
+INSTRUMENTATION_STATUS: test=s1FourReceiptsToExcel
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=stopWorksWhileItStandsStill
+INSTRUMENTATION_STATUS: test=s2FaceEffect
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StandstillOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=stopWorksWhileItStandsStill
+INSTRUMENTATION_STATUS: test=s2FaceEffect
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=s8HidePrivate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=s8HidePrivate
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=s6SignedPdf
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=s6SignedPdf
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 2,820.252
-There was 1 failure:
-1) everyPageGivesUpAndNamesTheFile(com.handytools.app.StandstillOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[video: nothing said in 319 s]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.StandstillOnDeviceTest.everyPageGivesUpAndNamesTheFile(StandstillOnDeviceTest.kt:75)
+Time: 139.664
 
-FAILURES!!!
-Tests run: 6,  Failures: 1
+OK (8 tests)
 
 
 INSTRUMENTATION_CODE: -1
