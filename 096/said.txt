@@ -1,0 +1,15 @@
+TOOL {Back} | Join videos | One after another, with their own sound | {Choose videos} | Choose videos | Long videos take a little while. You can use other apps meanwhile. | {Done} | Done
+video/mp4 shared: 0
+TOP {Back} | 2 videos | Pick a job. It's done on all of them. | {File 1} | VID_beach.mp4 | {In use. Tap to leave it out.} | {File 2} | VID_upright.mov | {In use. Tap to leave it out.} | Join into one video | One after another, with their own sound | Make them smaller | Each one under 25 MB, easy to send | Keep only the sound | A sound file from each video | Shrink a video | Smaller, ready to send | Change a file's format | Photos, PDFs, sound and video as another kind of file | Make a reel to the beat | Your clips and photos, in time with a song | Make a movie trailer | Your clips as an epic trailer
+MINE My stuff | Your helpers, autoruns, results and sheets, all in one place. | 1 | helper | 0 | running | 0 | results kept | 0 | sheets | Ask your stuff | What did the drill cost? | Build a helper | Start from one of ours or say what you need | Set an autorun | Jobs Tenzy does for you each day, or a nudge at a time | Recently deleted | Build your own reminder | Say what and when — it reminds you, and can open the tool you need. | e.g. remind me to call Mom every Sunday at 6pm | {Set reminder} | Set 
+NOT FOUND Join videos
+OPENED Start from one of ours or say what you need | Jobs Tenzy does for you each day, or a nudge at a time | Recently deleted | Build your own reminder | Say what and when — it reminds you, and can open the tool you need. | e.g. remind me to call Mom every Sunday at 6pm | {Set reminder} | Set reminder | Notifications are off for Tenzy | Nothing below can reach you until they're on. | {Turn on notifications} | Turn on notifications | Set and running | Nothing is set yet. Switch one on above — each take
+NOT FOUND Choose videos
+COULD NOT TAP Add
+COULD NOT TAP Done
+RESULT 421 Start from one of ours or say what you need | Jobs Tenzy does for you each day, or a nudge at a time | Recently deleted | Build your own reminder | Say what and when — it reminds you, and can open the tool you need. | e.g. remind me to call Mom every Sunday at 6pm | {Set reminder} | Set reminder | Notifications are off for Tenzy | Nothing below can reach you until they're on. | {Turn on notifications} | Turn on notifications | Set and running | Nothing is set yet. Switch one on above — each takes a minute and has a Test run. | Reminders come from your phone itself, so they arrive even when Tenzy is closed. | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+[]
+CRASH LOG: none
+None
+
+[653 s]
