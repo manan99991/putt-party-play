@@ -147,7 +147,7 @@ object TextTidy {
     }
 
     /** The watermark line: the tool's words (or a safe default) plus the day it was made. */
-    fun watermarkLine(words: String, day: java.util.Date): String =
+    fun watermarkLine(words: String, day: java.util.Date, dated: Boolean = true): String = if (!dated && words.isNotBlank()) words.trim() else
         (words.trim().ifEmpty { "For verification only" }) + " · " + java.text.SimpleDateFormat("d MMM yyyy", java.util.Locale.US).format(day)
 
     // MARK: file names for results (same rules as iOS ChainName)
@@ -244,7 +244,7 @@ object TextTidy {
 
     /** Size limits a video tool can pick, in megabytes: chat apps, email, and upload forms. */
     val VIDEO_LIMITS = listOf(10, 16, 25, 50, 100)
-    fun videoLimit(setting: String?): Int = (setting?.toDoubleOrNull()?.toInt() ?: 25).coerceIn(1, 2000)
+    fun videoLimit(setting: String?): Double = (setting?.toDoubleOrNull() ?: 25.0).let { if (it <= 0) 1.0 else it }.coerceIn(0.1, 2000.0)
 
     /** The video bitrate that lands a clip of this length under the limit, leaving room for sound and the file's own overhead. */
     fun videoBitrate(targetBytes: Long, durationMs: Long): Int =
@@ -345,7 +345,7 @@ object TextTidy {
 
     /** Size limits a PDF tool can pick, in megabytes. */
     val PDF_LIMITS = listOf(1, 2, 5, 10, 20)
-    fun pdfLimit(setting: String?): Int = (setting?.toDoubleOrNull()?.toInt() ?: 5).coerceIn(1, 200)
+    fun pdfLimit(setting: String?): Double = (setting?.toDoubleOrNull() ?: 5.0).let { if (it <= 0) 1.0 else it }.coerceIn(0.05, 200.0)
 
     /**
      * "1-3, 5" as page positions counted from zero, in the order written, without repeats, only pages that exist.
@@ -436,7 +436,7 @@ object TextTidy {
         "sharp" -> VideoGifLook(6000, 60, 1.0, 720)
         else -> VideoGifLook(6000, 48, 1.0, 480)
     }
-    val HIDE_WHAT = listOf("all" to "Faces and all writing", "numbers" to "Faces and numbers", "faces" to "Only faces")
+    val HIDE_WHAT = listOf("all" to "Faces and all writing", "numbers" to "Faces and numbers", "faces" to "Only faces", "words" to "Only the writing")
     val HIDE_STYLES = listOf("block" to "Black bars", "pixelate" to "Pixelate", "emoji" to "Emoji")
     val BACKDROPS = listOf("white" to "White", "grey" to "Soft gray", "studio" to "Studio fade", "shadow" to "White with shadow")
     val TALL_FITS = listOf("crop" to "Fill the screen", "blur" to "Whole video, blurred edges")

@@ -97,7 +97,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     var gifFrom by page.keep("gifFrom") { mutableStateOf(0f) }
     var gifSpeed by page.keep("gifSpeed") { mutableStateOf(1f) }
     var rate by page.keep("rate") { mutableStateOf(2.0) }
-    val limit = com.handytools.app.tools.Amount.parse(own)?.takeIf { it > 0.0 }?.let { (it * 1_048_576).toLong() } ?: (SIZE_PRESETS[page.keep("sizeIdx") { mutableStateOf(1) }.value].first * 1_048_576L)
+    val limit = com.handytools.app.tools.Amount.parse(own)?.takeIf { it > 0.0 }?.let { com.handytools.app.tools.Bytes.of(it) } ?: (SIZE_PRESETS[page.keep("sizeIdx") { mutableStateOf(1) }.value].first * 1_000_000L)
     var began by page.keep("began") { mutableStateOf(0L) }
     var strip by page.keep("strip") { mutableStateOf<List<Bitmap>>(emptyList()) }
     var finding by page.keep("finding") { mutableStateOf(false) }
@@ -127,7 +127,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             strip = BestPart.strip(ctx, uri)
         }
         // The limit starts below the size it has now: 25 MB for a 15 MB clip made it bigger.
-        MediaEngine.sizeOf(ctx, uri).let { now -> if (now > 0 && limit >= now) SIZE_PRESETS.indices.firstOrNull { SIZE_PRESETS[it].first * 1_048_576L < now * 0.9 }.let { i -> if (i != null) { sizeIdx = i; own = "" } else own = (now * 0.6 / 1_048_576).let { mb -> String.format(java.util.Locale.US, if (mb < 1) "%.2f" else "%.1f", maxOf(0.01, mb)) } } }
+        MediaEngine.sizeOf(ctx, uri).let { now -> if (now > 0 && limit >= now) SIZE_PRESETS.indices.firstOrNull { SIZE_PRESETS[it].first * 1_000_000L < now * 0.9 }.let { i -> if (i != null) { sizeIdx = i; own = "" } else own = (now * 0.6 / 1_000_000).let { mb -> String.format(java.util.Locale.US, if (mb < 1) "%.2f" else "%.1f", maxOf(0.01, mb)) } } }
     }
 
     LaunchedEffect(initialUri) { if (initialUri != null && !page.busy && source != initialUri) load(initialUri) }
@@ -310,7 +310,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
                 com.handytools.app.ui.HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("video-stop")) { job?.cancel(); job = null; working = false }
             }
         } else {
-            HPrimaryButton(I18n.t(actionLabel(mode, if (own.isBlank()) SIZE_PRESETS[sizeIdx].second else com.handytools.app.tools.Amount.typed(com.handytools.app.tools.Amount.parse(own) ?: (limit / 1_048_576.0)) + " MB")), Modifier.fillMaxWidth().testTag("video-run"), enabled = hasRoom && canRun(mode, trimStart, trimEnd, durationMs)) { run() }
+            HPrimaryButton(I18n.t(actionLabel(mode, if (own.isBlank()) SIZE_PRESETS[sizeIdx].second else com.handytools.app.tools.Amount.typed(com.handytools.app.tools.Amount.parse(own) ?: (limit / 1_000_000.0)) + " MB")), Modifier.fillMaxWidth().testTag("video-run"), enabled = hasRoom && canRun(mode, trimStart, trimEnd, durationMs)) { run() }
             Spacer(Modifier.size(8.dp))
             HSecondaryButton(I18n.t("Choose a different video")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
         }

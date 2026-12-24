@@ -37,7 +37,7 @@ object SpaceCleanerEngine {
         return try { pool.invokeAll(items.map { x -> Callable { f(x) } }).map { it.get() } } finally { pool.shutdown() }
     }
 
-    private const val LARGE = 20L * 1024 * 1024 // 20 MB
+    private const val LARGE = 20_000_000L // 20 MB
 
     fun scan(ctx: Context): CleanReport {
         val cr = ctx.contentResolver
@@ -202,10 +202,5 @@ object SpaceCleanerEngine {
         return n
     }
 
-    fun humanSize(bytes: Long): String {
-        if (bytes < 1024) return "$bytes B"
-        val kb = bytes / 1024.0; if (kb < 1024) return "%.0f KB".format(kb)
-        val mb = kb / 1024.0; if (mb < 1024) return "%.1f MB".format(mb)
-        return "%.2f GB".format(mb / 1024.0)
-    }
+    fun humanSize(bytes: Long): String = com.handytools.app.tools.Bytes.said(bytes)
 }

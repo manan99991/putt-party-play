@@ -51,14 +51,7 @@ object FileViewer {
         return try { ctx.contentResolver.openFileDescriptor(uri, "r")?.use { it.statSize } ?: -1L } catch (_: Exception) { -1L }
     }
 
-    fun humanSize(bytes: Long): String {
-        if (bytes < 0) return "unknown size"
-        if (bytes < 1024) return "$bytes B"
-        val u = arrayOf("KB", "MB", "GB", "TB")
-        var v = bytes.toDouble(); var i = -1
-        while (v >= 1024 && i < u.size - 1) { v /= 1024; i++ }
-        return String.format("%.1f %s", v, u[i])
-    }
+    fun humanSize(bytes: Long): String = if (bytes < 0) "unknown size" else com.handytools.app.tools.Bytes.said(bytes)
 
     private fun header(ctx: Context, uri: Uri, n: Int = 64): ByteArray =
         try {

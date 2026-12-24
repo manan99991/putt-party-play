@@ -102,11 +102,11 @@ object NearTools {
 
     private val plain = setOf("a", "an", "the", "to", "of", "and", "or", "for", "with", "into", "in", "on", "my", "me", "i", "it", "this", "that", "is", "be", "can", "do", "please", "want", "need", "some", "make", "get", "so", "just", "am", "are", "you", "your", "we", "our", "his", "her", "their", "its", "have", "has", "at", "by", "as", "from", "but", "then", "one", "these", "those", "them", "how", "what", "why", "who", "which", "when", "will", "should", "going", "tell", "s", "there", "up", "all", "out", "off")
     /** Words that mean the same here. */
-    private val same: Map<String, String> = listOf("photo picture pic image selfie snap", "video clip movie film footage", "recording audio sound memo podcast voicemail", "shrink smaller compress reduce lighten", "join merge combine together", "remove delete erase take", "bigger enlarge larger upscale magnify", "text word writing wording",
+    private val same: Map<String, String> = listOf("photo picture pic image selfie snap", "video clip movie film footage", "recording audio sound memo podcast voicemail", "shrink smaller compress reduce", "join merge combine together", "remove delete erase take", "bigger enlarge larger upscale magnify", "text word writing wording",
         "message email mail letter", "contract agreement lease", "cut trim chop", "slow slower", "fast faster speed", "hide cover blur censor", "aloud loud", "resume cv", "essay article", "song music tune", "kid child", "sort order arrange", "capital uppercase cap", "pay spend spent owe", "phone mobile", "car vehicle", "put place", "transparent see-through", "write type")
         .flatMap { g -> g.split(" ").let { w -> w.map { it to w[0] } } }.toMap()
 
-    private fun words(s: String): List<String> = s.lowercase().replace("’", "'").replace("'s", "").split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() && it !in plain }.map { com.handytools.app.ui.MeaningSearch.stem(it) }.map { same[it] ?: it }
+    internal fun words(s: String): List<String> = s.lowercase().replace("’", "'").replace("'s", "").split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() && it !in plain }.map { com.handytools.app.ui.MeaningSearch.stem(it) }.map { same[it] ?: it }
 
     private class Line(val route: String, val words: Set<String>, val pairs: Set<String>)
     private val lines: List<Line> by lazy { said.flatMap { (r, l) -> l.map { s -> words(s).let { w -> Line(r, w.toSet(), w.zipWithNext { a, b -> "$a $b" }.toSet()) } } } }

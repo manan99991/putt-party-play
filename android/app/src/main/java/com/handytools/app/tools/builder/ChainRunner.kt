@@ -204,7 +204,7 @@ object ChainRunner {
                     TextTidy.chatLink(input.text, step.settings["cc"] ?: TextTidy.callingCode(java.util.Locale.getDefault().country))?.let { Outcome.Done(Payload.Words(it)) } ?: none()
                 b == Block.VIDEO_SHRINK && input is Payload.Clip ->
                     // Re-encoded to fit the limit. The new file carries no location or camera details from the original.
-                    VideoSteps.shrink(com.handytools.app.HandyApp.instance, input.uri, TextTidy.videoLimit(step.settings["mb"]))?.let { Outcome.Done(Payload.Clip(android.net.Uri.fromFile(it))) } ?: fail()
+                    VideoSteps.shrink(com.handytools.app.HandyApp.instance, input.uri, com.handytools.app.tools.Bytes.of(TextTidy.videoLimit(step.settings["mb"])))?.let { Outcome.Done(Payload.Clip(android.net.Uri.fromFile(it))) } ?: fail()
                 b == Block.VIDEO_MUTE && input is Payload.Clip ->
                     VideoSteps.mute(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Clip(android.net.Uri.fromFile(it))) } ?: fail()
                 b == Block.VIDEO_STILL && input is Payload.Clip ->
@@ -338,7 +338,7 @@ object ChainRunner {
                     TextTidy.tableCsv(input.text).let { if (it.isEmpty()) none() else Outcome.Done(Payload.Doc(it.toByteArray(), "csv")) }
                 b == Block.SHRINK && input is Payload.Pic -> {
                     val mb = step.settings["mb"]?.toDoubleOrNull() ?: 2.0
-                    val e = com.handytools.app.tools.power.Smaller.photo(input.bmp, (mb.coerceAtLeast(0.01) * 1_048_576).toLong(), input.size)
+                    val e = com.handytools.app.tools.power.Smaller.photo(input.bmp, com.handytools.app.tools.Bytes.of(mb.coerceAtLeast(0.01)), input.size)
                     Outcome.Done(Payload.Doc(e.bytes, "jpg"))
                 }
                 b == Block.STAMP && input is Payload.Pic -> {
@@ -357,7 +357,7 @@ object ChainRunner {
                 b == Block.WATERMARK && input is Payload.Pic -> {
                     // Repeats the line diagonally across the whole picture, see-through, so it can't be cropped away.
                     // The date is stamped at run time, so a copy made today can't be passed off later.
-                    val line = TextTidy.watermarkLine(step.settings["text"] ?: "", java.util.Date())
+                    val line = TextTidy.watermarkLine(step.settings["text"] ?: "", java.util.Date(), step.settings["date"] != "no")
                     val out = input.bmp.copy(android.graphics.Bitmap.Config.ARGB_8888, true)
                     val c = android.graphics.Canvas(out)
                     val size = maxOf(14f, minOf(out.width, out.height) / 20f)
@@ -392,8 +392,8 @@ object ChainRunner {
                     else Outcome.Done(Payload.Doc(MediaEngine.jpeg(input.bmp, 90), "jpg"))
                 b == Block.HIDE_SENSITIVE && input is Payload.Pic -> {
                     // The same finder as the Hide faces and location page, so the same letter comes out the same both ways.
-                    val rects = ArrayList<Rect>(ScrubberEngine.detectFaces(input.bmp))
-                    when (step.covers) { "all" -> rects.addAll(ScrubberEngine.detectText(input.bmp)); "numbers" -> rects.addAll(personalText(input.bmp)); else -> {} }
+                    val rects = ArrayList<Rect>(if (step.covers == "words") emptyList() else ScrubberEngine.detectFaces(input.bmp))
+                    when (step.covers) { "all", "words" -> rects.addAll(ScrubberEngine.detectText(input.bmp)); "numbers" -> rects.addAll(personalText(input.bmp)); else -> {} }
                     val style = when (step.settings["style"]) { "pixelate" -> ScrubberEngine.HideStyle.PIXELATE; "emoji" -> ScrubberEngine.HideStyle.EMOJI; else -> ScrubberEngine.HideStyle.BLOCK }
                     val out = if (rects.isEmpty()) input.bmp else ScrubberEngine.scrub(input.bmp, rects, style)
                     Outcome.Done(Payload.Doc(MediaEngine.jpeg(out, 92), "jpg"), bare = rects.isEmpty())

@@ -119,7 +119,7 @@ data class Step(val block: Block, val settings: Map<String, String> = emptyMap()
     fun gives(k: Kind): Kind? = if (onPages && k == Kind.PDF) Kind.PDF else if (k.feeds(block.takes)) block.gives else null
     /** What it does, with when and how often: "Shrink to size (only if it's over 2 MB)". */
     /** What the step is called, in English: what is covered says how much of the photo is. */
-    val plain: String get() = if (block != Block.HIDE_SENSITIVE) block.title else when (covers) { "faces" -> "Hide faces"; "numbers" -> "Hide faces and numbers"; else -> block.title }
+    val plain: String get() = if (block != Block.HIDE_SENSITIVE) block.title else when (covers) { "faces" -> "Hide faces"; "numbers" -> "Hide faces and numbers"; "words" -> "Hide the writing"; else -> block.title }
     /** What hiding covers: "all" is what the Hide faces and location page covers; page by page in a PDF only the personal numbers, or nothing would be left to read. */
     val covers: String get() = settings["what"]?.takeIf { w -> TextTidy.HIDE_WHAT.any { it.first == w } } ?: if (each) "numbers" else "all"
     val title: String get() = com.handytools.app.I18n.t(plain) + (if (each) " " + com.handytools.app.I18n.t(if (takes == Kind.PDF) "on every page" else "line by line") else "") + (only?.takeIf { !it.isBlank }?.let { " (" + it.label + ")" } ?: "")
@@ -780,7 +780,7 @@ object ChainPlanner {
             // "Shrink a PDF and email it" isn't the name of one that is only shrunk.
             (t.finish?.kind == chain.finish?.kind || t.finish == null || !Regex("(?i)mail|send|text|message").containsMatchIn(t.name)) }
         fun differ(t: Chain) = t.steps.zip(chain.steps).flatMap { (a, b) -> a.settings.keys.filter { k -> b.settings[k] != null && b.settings[k] != a.settings[k] } }
-        alike.firstOrNull { differ(it).isEmpty() }?.let { return it.name }
+        alike.firstOrNull { t -> differ(t).isEmpty() && t.steps.zip(chain.steps).all { (a, b) -> a.block != Block.HIDE_SENSITIVE || a.covers == b.covers } }?.let { return it.name }
         fun language(c: Chain) = c.steps.firstNotNullOfOrNull { it.settings["to"] }?.let { java.util.Locale.forLanguageTag(it).getDisplayLanguage(java.util.Locale.ENGLISH) }.orEmpty()
         alike.firstOrNull { t -> differ(t) == listOf("to") && language(t).isNotEmpty() && t.name.contains(language(t)) && language(chain).isNotEmpty() }
             ?.let { return it.name.replace(language(it), language(chain)) }
@@ -788,10 +788,20 @@ object ChainPlanner {
             blocks[i] == Block.ART_FILTER -> when (chain.steps[i].settings["style"]) { "noir" -> "Black and white photo"; "comic" -> "Photo as a comic"; "pop" -> "Pop art photo"; "sketch" -> "Pencil sketch of a photo"; "film" -> "Photo with an old film look"; "oil" -> "Photo as an oil painting"; "watercolor" -> "Photo as a watercolor"; else -> blocks[i].title }
             blocks[i] == Block.PDF_PAGES && chain.combine && chain.steps[i].settings["pages"].isNullOrEmpty() -> "Join PDFs"
             blocks[i] == Block.VIDEO_SPEED -> if (chain.steps[i].settings["speed"] == "slow") "Slow it down" else "Speed it up"
+            // Two tools for two sizes, languages or lengths are told apart by name.
+            blocks[i] == Block.SHRINK -> "Shrink to " + TextTidy.limitLabel(chain.steps[i].settings["mb"]?.toDoubleOrNull() ?: 2.0)
+            blocks[i] == Block.VIDEO_SHRINK -> "Shrink a video to " + TextTidy.limitLabel(TextTidy.videoLimit(chain.steps[i].settings["mb"]))
+            blocks[i] == Block.PDF_SHRINK -> "Shrink a PDF to " + TextTidy.limitLabel(TextTidy.pdfLimit(chain.steps[i].settings["mb"]))
+            blocks[i] == Block.TRANSLATE -> "Translate into " + TextTidy.languageName(TextTidy.languageCode(chain.steps[i].settings["to"]))
+            blocks[i] == Block.PDF_PAGES && !chain.steps[i].settings["pages"].isNullOrBlank() -> "Keep pages " + chain.steps[i].settings["pages"]
+            blocks[i] == Block.VIDEO_TRIM -> "Keep the " + (if (chain.steps[i].settings["side"] == "last") "last " else "first ") + (chain.steps[i].settings["secs"] ?: "30") + " seconds"
+            blocks[i] == Block.WATERMARK && !chain.steps[i].settings["text"].isNullOrBlank() -> "Write “" + chain.steps[i].settings["text"]!!.take(20) + "” on it"
             else -> chain.steps[i].plain
         }
-        return when (blocks.size) { 1 -> title(0); 2 -> title(0) + " + " + title(1); else -> title(0) + " + ${blocks.size - 1} more" }
+        return when (blocks.size) { 1 -> title(0); 2 -> title(0) + " + " + title(1); else -> blocks.indices.joinToString(" + ") { title(it) }.takeIf { it.length <= 48 } ?: (title(0) + " + ${blocks.size - 1} more") }
     }
+    /** [autoName] with how it ends. */
+    fun named(c: Chain): String = withEnding(autoName(c), c.finish)
     /** Everything a tool does, in order, from its steps: "Hide faces, then Shrink to size, then Open email". */
     fun does(c: Chain): String { val t = com.handytools.app.I18n.t("then"); return (c.steps.map { it.title } + listOfNotNull(c.finish?.takeIf { it.kind != "share" }?.let { com.handytools.app.I18n.t(it.label) })).joinToString(", $t ") }
     /** The name "Describe it" gives a tool: the request itself when it is short enough to read as a name, otherwise [autoName]. */

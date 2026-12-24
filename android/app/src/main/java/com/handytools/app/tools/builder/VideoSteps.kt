@@ -53,8 +53,8 @@ object VideoSteps {
         } ?: false
     }
 
-    /** The video under [limitMb], and never bigger than it was: see [com.handytools.app.tools.power.Smaller]. Null only when it can't be read at all. */
-    suspend fun shrink(ctx: Context, uri: Uri, limitMb: Int): File? = com.handytools.app.tools.power.Smaller.video(ctx, uri, limitMb.toLong() * 1_048_576L) { _, h, rate ->
+    /** The video under [limit] bytes, and never bigger than it was: see [com.handytools.app.tools.power.Smaller]. Null only when it can't be read at all. */
+    suspend fun shrink(ctx: Context, uri: Uri, limit: Long): File? = com.handytools.app.tools.power.Smaller.video(ctx, uri, limit) { _, h, rate ->
         val out = outFile(ctx, "mp4")
         val ok = export(ctx, EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), if (h > 0) listOf(Presentation.createForHeight(h)) else emptyList())).build(), out, rate)
         if (ok && out.length() > 0L) out else { out.delete(); null }

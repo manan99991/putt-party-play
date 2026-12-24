@@ -173,7 +173,7 @@ object PostIt {
             val limit = plan.underBytes
             if (limit != null && (cur.path?.let { File(it).length() } ?: 0L) > limit) {
                 progress("Making it small enough…")
-                cur = Uri.fromFile(VideoSteps.shrink(ctx, cur, (limit / 1_000_000L).toInt().coerceAtLeast(1)) ?: return emptyList())
+                cur = Uri.fromFile(VideoSteps.shrink(ctx, cur, limit) ?: return emptyList())
             }
             out += File(cur.path ?: return emptyList())
         }
