@@ -1,4 +1,6 @@
 {
+"We collect nothing: no account and no analytics.": {"es": "No recopilamos nada: ni cuenta ni analíticas.", "fr": "Nous ne collectons rien : ni compte ni statistiques.", "de": "Wir sammeln nichts: kein Konto und keine Analyse.", "it": "Non raccogliamo nulla: nessun account e nessuna analisi.", "pt": "Não coletamos nada: sem conta e sem análises.", "hi": "हम कुछ भी इकट्ठा नहीं करते: न खाता, न एनालिटिक्स।", "ja": "何も収集しません。アカウントも分析もありません。", "zh": "我们不收集任何信息:无需账号,也没有数据分析。"},
+"something went wrong on its side": {"es": "algo falló por su parte", "fr": "un problème est survenu de son côté", "de": "bei ihr ist etwas schiefgelaufen", "it": "qualcosa è andato storto da parte sua", "pt": "algo deu errado do lado dela", "hi": "उसकी ओर कुछ गड़बड़ हुई", "ja": "Apple側で問題が起きました", "zh": "它那边出了点问题"},
 "Your own number": {"es": "Tu propio número", "fr": "Votre propre nombre", "de": "Eigene Zahl", "it": "Il tuo numero", "pt": "Seu próprio número", "hi": "आपका अपना नंबर", "ja": "好きな数字", "zh": "自定义数字"},
 "× faster": {"es": "× más rápido", "fr": "× plus rapide", "de": "× schneller", "it": "× più veloce", "pt": "× mais rápido", "hi": "× तेज़", "ja": "× 速く", "zh": "× 更快"},
 "× slower": {"es": "× más lento", "fr": "× plus lent", "de": "× langsamer", "it": "× più lento", "pt": "× mais lento", "hi": "× धीमा", "ja": "× 遅く", "zh": "× 更慢"},

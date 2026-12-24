@@ -69,7 +69,7 @@ struct SetupView: View {
                     SetupRow(icon: "photo.badge.plus", title: "Save to Photos", why: "Lets Pro Camera and long exposures save into your library. Picking photos never needs this.", unlocks: "Pro Camera", granted: photos) {
                         Task { _ = await PHPhotoLibrary.requestAuthorization(for: .addOnly); await refresh() }
                     }
-                    Text(L("Everything stays on your iPhone. No account, no cloud, no analytics."))
+                    Text(L("We collect nothing: no account and no analytics."))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }
                 .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s16)

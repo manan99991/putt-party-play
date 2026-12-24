@@ -320,10 +320,10 @@ struct FindPhoneView: View {
 
     private var settingsCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            Toggle(isOn: $find.whistle) { Label(L("Whistle to ring it"), systemImage: "music.note").font(HandyFont.bodyStrong) }
+            Toggle(isOn: $find.whistle) { Label { Text(L("Whistle to ring it")) } icon: { Image(systemName: "music.note").frame(width: 24) }.font(HandyFont.bodyStrong) }
             Divider()
-            Toggle(isOn: $find.guardPickup) { Label(L("Alarm if someone picks it up"), systemImage: "hand.raised.fill").font(HandyFont.bodyStrong) }
-            Toggle(isOn: $find.guardUnplug) { Label(L("Alarm if someone unplugs it"), systemImage: "powerplug.fill").font(HandyFont.bodyStrong) }
+            Toggle(isOn: $find.guardPickup) { Label { Text(L("Alarm if someone picks it up")) } icon: { Image(systemName: "hand.raised.fill").frame(width: 24) }.font(HandyFont.bodyStrong) }
+            Toggle(isOn: $find.guardUnplug) { Label { Text(L("Alarm if someone unplugs it")) } icon: { Image(systemName: "powerplug.fill").frame(width: 24) }.font(HandyFont.bodyStrong) }
             if find.guardPickup || find.guardUnplug {
                 Text(L("For a café, a library or charging at the airport. Only your Face ID or passcode stops the alarm."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
