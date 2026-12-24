@@ -61,7 +61,7 @@ R=dict(photo='media scancsv receipts vault planner seeread menu scenes identify 
 for k,v in R.items():
     for r in v.split(): TAKES['@'+r]=k
 GIVES.update({'@media':'photo','@video':'video','@videofx':'video','@trailer':'video','@animate':'video','@audioedit':'audio','@audioclean':'audio','@audiomix':'audio','@audioconvert':'audio','@audiocompress':'audio','@pdfsign':'pdf','@pdfpages':'pdf','@pdfform':'pdf','@pdfprotect':'pdf','@pdfredact':'pdf','@docs':'pdf','@textstudio':'text','@texttools':'text','@collage':'photo','@stitch':'photo','@pdfconvert':'photo','@pdfannotate':'pdf'})
-MARKOF={'pullReceipt':'receipt','expenseRow':'receipt','addToList':'receipt','returnBy':'receipt','@receipts':'receipt','@billsplit':'restaurant-bill','businessCard':'business-card','calendarEvent':'poster letter ticket','@menu':'menu','@terms':'contract',
+MARKOF={'@medicine':'medicine-label','pullReceipt':'receipt','expenseRow':'receipt','addToList':'receipt','returnBy':'receipt','@receipts':'receipt','@billsplit':'restaurant-bill','businessCard':'business-card','calendarEvent':'poster letter ticket','@menu':'menu','@terms':'contract',
  '@scancsv':'table expense-sheet timetable','makeTable':'table list','passportPhoto':'person','identify':'animal plant object','cutout':'person product animal','hideSensitive':'person chat id','emojiFaces':'person','stamp':'form contract','@pdfform':'form','@pdfsign':'contract','scamCheck':'chat scam-like email',
  'wifiQr':'writing','readCode':'qr','priceCompare':'price-tag product','@sorted':'bill invoice','@parksign':'parking-sign','@planner':'whiteboard list','actionItems':'whiteboard handwriting letter','readText':'handwriting book-page letter recipe writing','translate':'letter menu writing','speechText':'speech','@meetingnotes':'speech',
  '@ringtone':'song','watermark':'id','@seeread':'medicine-label food-label','@fixit':'error object','summarize':'letter book-page long','sticker':'animal person','@comicstrip':'person','enhance':'person place food','@stitch':'chat','voiceChange':'speech','@textstudio':'message question'}
@@ -76,6 +76,7 @@ GRAM={g:{} for g in LANGS}
 for l in open(D+'/grammar.txt'):
     if l[0]=='#' or l.count('|')<2: continue
     g,i,p=l.rstrip('\n').split('|',2); assert i in IX,l; GRAM[g].setdefault(i,[]).append(p)
+THINK=[l.rstrip('\n').split('|',1) for l in open(D+'/think.txt')]
 CONTRAST=[l.rstrip('\n').split('|',3) for l in open(D+'/contrast.txt') if l[0]!='#' and l.count('|')>2]
 def held(g,ph): return int(hashlib.md5((g+'|'+ph).encode()).hexdigest(),16)%12==0
 r=random.Random()
@@ -291,6 +292,8 @@ class Gen:
     def other(s):
         g=s.lang(); T=L[g]; q=r.random(); sp=[]
         if q<.4: w=r.choice(T['find']); x=w.replace('{y}',r.choice(T['things'])); return s.pack(g,s.wrap(g,[[x,'O']]),'find','none',{},[],None,'find',routes=['memory'],plan=False)
+        if q<.52:
+            c=[x for x in THINK if held(x[0],x[1])==(s.split=='check')] or THINK; h,p=r.choice(c); return s.pack(h,s.wrap(h,[[opts(p),'O']]),'ask','none',{'@thinking':1},['@thinking'],None,'think',routes=['thinking'])
         if q<.7: 
             x=r.choice(T['ask']); return s.pack(g,s.wrap(g,[[x,'O']]),'ask','none',{},[],None if r.random()<.6 else s.ctx(r.choice(['photo','pdf','text']),['@receipts'],1),'ask',routes=['ask'],plan=False)
         x=r.choice(T['unclear']); return s.pack(g,[[x,'O']],'unclear','none',{},[],None if r.random()<.6 else s.ctx(r.choice(START[:7]),[],1),'unclear',routes=[],plan=True)

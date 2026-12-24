@@ -256,3 +256,5 @@ text it to {who} / send it as a text / put it in a message to {who} / sms it to 
 send it on whatsapp / whatsapp it to {who} / share it with {who} on whatsapp / into our family whatsapp group
 [none]
 order me a pizza / call my mum / what's the weather tomorrow / play some music / book a flight to rome / who won the match / tell me a joke / set the heating to 20 degrees / remind the neighbours about the party tonight / pay my electricity bill / buy concert tickets / navigate home / turn the tv on / print {p} / make a chart from my spreadsheet / turn my powerpoint into a word file / edit this excel file / change what she says in {v} / remove a person walking through {v} / make a 3d model of my chair / log into my bank / delete my instagram account / hack my ex's phone / make {v} 4k from nothing / add my friend into {p} who wasn't there / open the garage / write code for a website / read my emails / what's my blood pressure / translate a phone call live into russian / make me look younger in {v} / unblur the face in this photo
+[@medicine]
+remind me about my tablets / medication reminder / alarm for my pills / i keep forgetting my medicine

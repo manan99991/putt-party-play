@@ -827,3 +827,23 @@ zh|@gifmaker|(把|){pp}(做成|变成)动图
 zh|@collage|(把|){pp}(拼成一张|做成拼图)
 zh|voiceChange|(把|)(我的声音|{a}的声音)(变低沉|变成机器人|变一下)
 zh|>message|(用|通过)(短信|信息)发(给{who}|出去)
+fr|@billsplit|(partager|diviser|partage) l'addition( à {n}| en {n}|)
+de|@billsplit|(rechnung|bon) (teilen|aufteilen)
+it|@billsplit|dividere il conto
+es|@billsplit|dividir la cuenta
+pt|@billsplit|(dividir|rachar) a conta
+hi|@billsplit|(बिल|bill) (बाँटो|split karo|baanto)
+ja|@billsplit|(割り勘|お会計を分けて)
+zh|@billsplit|(平摊|分摊|aa)账单
+en|hideSensitive|nobody should (know it's me|see who that is|recognise them)
+en|shrinkImage|(half the size|a quarter of the size|fewer megabytes)
+en|@medicine|(remind me to take|when do i have to take|tell me when to take) (it|this|my pills|my medicine|this medicine)
+en|@medicine|(medicine|pill|tablet) reminder( twice a day| every morning|)
+de|@medicine|(erinner|erinnere) mich an (die tabletten|meine medizin|das medikament)
+es|@medicine|recuérdame tomar (la pastilla|mi medicina|esto)
+fr|@medicine|rappelle-moi de prendre (mon médicament|mes comprimés|ça)
+it|@medicine|ricordami di prendere (la pillola|la medicina|questa)
+pt|@medicine|me lembra de tomar (o remédio|o comprimido|isso)
+hi|@medicine|(दवाई लेने की याद दिलाओ|dawai yaad dilao)
+ja|@medicine|(薬を飲む時間を知らせて|薬のリマインダー)
+zh|@medicine|(提醒我吃药|吃药提醒)
