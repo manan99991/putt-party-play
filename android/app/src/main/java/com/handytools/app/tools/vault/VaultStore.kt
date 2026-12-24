@@ -53,6 +53,8 @@ object VaultStore {
     }
 
     @Volatile private var dataKey: SecretKey? = null
+    /** For the tests: as after Tenzy was closed, the key is read from its file again. */
+    internal fun forget() { dataKey = null }
 
     /** The data key that seals each item (fast for big videos), itself kept only wrapped by the Keystore key. */
     private fun key(ctx: Context): SecretKey {
@@ -110,11 +112,14 @@ object VaultStore {
     fun add(ctx: Context, kind: Kind, title: String, text: String = "", data: ByteArray? = null, ext: String = ""): Item {
         val id = UUID.randomUUID().toString()
         if (data != null) blob(ctx, id).writeBytes(seal(ctx, data))
+        if (full) throw java.io.IOException("a test's full phone")
         return Item(id, kind, title, text, ext = ext, bytes = data?.size?.toLong() ?: text.length.toLong()).also { save(ctx, it) }
     }
 
     fun data(ctx: Context, item: Item): ByteArray? = blob(ctx, item.id).takeIf { it.exists() }?.let { open(ctx, it.readBytes()) }
 
+    /** For the tests: the phone is full once the first half of an item is written. */
+    @Volatile internal var full = false
     /** For the tests: done to an item's file right after it was written. */
     @Volatile internal var spoil: ((File) -> Unit)? = null
     /** [data] locked in, and opened again before it counts: the one in the gallery may go after this. Null when it didn't get in whole, and then nothing of it stays. */
