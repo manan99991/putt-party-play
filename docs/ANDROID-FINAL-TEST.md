@@ -88,7 +88,33 @@ Faults as found on f051058d8. 4, 10 and 14 are fixed as sentences (P042, P047). 
 - Make a PDF searchable: 34 words found, really in the saved file (P040). Sign a PDF: the name is on page 1 of the saved file, all 40 pages are there (P041).
 - No crash in the app's crash log in my steps. The owner found one after f051058d8 (joining photos into one PDF closes the app on 2f634092a and b5fb5921b) and says it's fixed; I haven't tried that yet.
 
-## Newest: d7df3d36d (24 Dec)
+## Newest: 1e370ca88 (24 Dec, sentence sets 12 and 13, long inputs)
+
+Phones: [51543492313](https://github.com/manan99991/putt-party-play/actions/runs/51543492313) (steps 064-074) and [51543496370](https://github.com/manan99991/putt-party-play/actions/runs/51543496370) (006-009). Answers were written and sealed before any run. The sentences stay out of this file until the iPhone is scored too.
+
+| Set | App | Right | Right after one tap | Wrong, but shown in the plan | Plan and result differ | Refused though it can | First two | Asked one question that leads to the right plan |
+|---|---|---|---|---|---|---|---|---|
+| 12 | Android | 16 | 6 | 7 | 0 | 11 | **22 of 40** | 0 (one question asked, neither answer helped) |
+| 13 | Android | 17 | 12 | 6 | 0 | 5 | **29 of 40** | 1 (also counted under one tap) |
+
+**The bar (38 of 40) isn't met.** English: 32 of 54. Other languages: 19 of 26.
+
+The 29 misses by cause: 12 everyday words not understood, so nothing or a far-off tool is offered; 8 a step missing or the wrong step, and not said; 5 a number or setting changed or dropped, and not said; 4 joining several files refused or left out.
+
+20 built tools were tried on real files and I found no plan that differed from its result. I opened 14 of the finished files (one, read aloud, only for its length). The rest I saw only on the page, or they stopped with a plain reason. Two more tools couldn't be tried as described: their plan translates a PDF or a menu photo without reading it first, so the tool isn't offered when that PDF or photo is shared.
+
+| # | What happens | Step | Who has it |
+|---|---|---|---|
+| 32 | **A printed table photographed slightly crooked gives a wrong spreadsheet.** 1 degree: rows split in two, a 6 read as 9. 2.2 degrees: 17 rows by 3 columns, prices and totals twice. Only "3 cells may be misread" is said. The same photo straight is right in Copy a table; in the ready-made tool one price is left blank and "Oak" is "0ak" | P064, P067-068, P074 | tables (fix-a). Open |
+| 33 | **Read it aloud, as a step, reads about 3,900 of 30,000 letters** and says nothing | Pro phone | ExtraSteps.kt (sent). Open |
+| 34 | **Change your voice: a 40-minute recording comes back as 10 minutes**, "Your new voice is ready". The limit is only on the empty page | Pro phone | SoundboardScreen.kt (sent). Open |
+| 35 | Fix or rewrite text with 30,000 letters: the style buttons weren't reached in 60 swipes, nor Copy in 90 more. In a built tool Run is 31 swipes down | P071, P074 | text page (af3446). Open |
+| 36 | A contact from a card with "..., DDS" gets the family name "DDS" | Pro phone | contacts (fix-a). Open |
+| 37 | A calendar event from a to-do list puts a phone-call line in as the place | B008 | events (fix-a). Open |
+
+Right: a rewrite of all 30,000 letters, an event with commas in it (also in Chicago time), a locked PDF of 40 pages, three scanned pages into one locked PDF. No crash in the logs.
+
+## Before that: d7df3d36d (24 Dec)
 
 Build 51506904069 is green. Phones: [51509945662](https://github.com/manan99991/putt-party-play/actions/runs/51509945662) (Pro, every fault again, P059-063), [51509951638](https://github.com/manan99991/putt-party-play/actions/runs/51509951638) (free, F034), [51512809662](https://github.com/manan99991/putt-party-play/actions/runs/51512809662) (sentence sets 10 and 11 and real files, B003-005).
 
