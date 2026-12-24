@@ -159,7 +159,7 @@ enum OwnPlan {
 
 extension Wish {
     // Chosen on sets 1 to 9 and the apart sentences, before any sealed set.
-    private static let limit = 0.6, limitRulesSure = 0.9, low = 0.3
+    private static let limit = 0.7, limitRulesSure = 0.9, low = 0.3
     private static let fetched: Set<String> = ["readText", "pdfText", "speechText", "videoAudio", "pageText", "cleanText"]
     private static func core(_ s: [String]) -> Set<String> { let c = s.filter { !fetched.contains($0) && $0 != "none" }; return Set(c.isEmpty ? Array(s.suffix(1)) : c) }
 

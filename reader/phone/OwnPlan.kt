@@ -98,7 +98,7 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
 
     companion object {
         // Chosen on sets 1 to 9 and the apart sentences, before any sealed set.
-        const val LIMIT = .6; const val LIMIT_RULES_SURE = .9; const val LOW = .3
+        const val LIMIT = .7; const val LIMIT_RULES_SURE = .9; const val LOW = .3
         private val SLOT = Regex("""\{(\w+)}"""); private val NONE = listOf("none"); private val TEXTLIKE = setOf("text", "link", "photo")
         private val FETCH = setOf("readText", "pdfText", "speechText", "videoAudio", "pageText", "cleanText", "@fileviewer")
         private val PARTS = listOf(Regex("(?i)(?:one|a) and a half|eineinhalb|anderthalb|1分半") to 1.5, Regex("(?i)\\bhalf|\\bhalb|\\bmedi[oa]\\b|\\bdemi|\\bmezzo|\\bmeio|\\baadha|आधा|半") to .5, Regex("(?i)twice|double|doppel|doble|dobro|doppio|deux fois|do guna|दोगुना|倍速") to 2.0)

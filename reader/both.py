@@ -59,7 +59,7 @@ def run(B,R,rows,L):
 def show(name,t):
     print('\n==',name); print('%-5s %4s %6s %7s %18s %6s %9s'%('','of','right','asked','right one offered','wrong','opposite'))
     for g,c in t.items(): print('%-5s %4d %6d %7d %18d %6d %9d'%(g,c['n'],c['right'],c['asked'],c['both'],c['wrong'],c['opp']))
-LIMITS=(.6,.9,.3)
+LIMITS=(.7,.9,.3)
 if __name__=='__main__':
     B=Both(sys.argv[1]); R=rules(sys.argv[2]); load=lambda f:[l.rstrip('\n').split('\t') for l in open(f) if l.count('\t')==3]
     if len(sys.argv)>3: show('rules and reader together',run(B,R,load(sys.argv[3]),LIMITS)[0]); sys.exit()
