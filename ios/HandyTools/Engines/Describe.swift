@@ -31,6 +31,11 @@ enum Describe {
         let near = NearTools.nearest(ask, 4)
         // "The closest there is" was a plan nobody asked for ("what is the capital of france" read a photo): the nearest tools are named, or nothing.
         if a.cannot.contains(where: { $0.contains("this is the closest") }) { return none(ask, [], near) }
+        // A tool that leaves part of it out, when steps do every part: the steps are the plan, and the tool is one tap away.
+        if let t = a.tool, !a.cannot.isEmpty, PlanKeep.unclear(ask) == nil, let g = ChainPlanner.guess(ask), g.sure {
+            var p = PlanKeep.right(ask, Plan(chain: PlanFill.settings(ask, yours(g.chain, ask)), sure: true)); p.near = [t.id]
+            if p.not.isEmpty, PlanKeep.faults(ask, p).isEmpty { p.chain.name = ChainPlanner.called(p.chain); return .plan(p) }
+        }
         if let t = a.tool { return .own(t.id, not: a.cannot, near: Array(near.filter { $0 != t.id }.prefix(2)), steps: nil) }
         if let c0 = a.chain {
             var c = PlanFill.settings(ask, yours(c0, ask)); c.name = ChainPlanner.called(c)
