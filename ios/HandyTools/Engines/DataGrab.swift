@@ -21,13 +21,20 @@ enum DataGrab {
         static func == (a: Receipt, b: Receipt) -> Bool { a.merchant == b.merchant && a.total == b.total && a.items.map(\.0) == b.items.map(\.0) }
     }
     struct Card: Equatable { var name = ""; var title = ""; var company = ""; var phones: [String] = []; var emails: [String] = []; var website = ""; var address = "" }
-    struct Event: Equatable { var title = ""; var start: Date?; var end: Date?; var location = ""; var notes = ""; var url = "" }
+    struct Event: Equatable { var unsure = false; var title = ""; var start: Date?; var end: Date?; var location = ""; var notes = ""; var url = "" }
 
     // MARK: detect
 
     static func detect(_ given: String) -> Kind {
         let text = ReceiptWords.prepared(given)
         let lower = text.lowercased()
+        // "14 days from Nov 28" is 12 December. A line whose day isn't certain gives none: never the day it's counted from.
+        var guessed: Set<String> = [], counted = false
+        let text = text.split(separator: "\n", omittingEmptySubsequences: false).map { l -> String in
+            let r = DayCount.read(String(l), now: now); counted = counted || r.counted
+            if r.unclear { guessed.insert(squash(r.text)) }
+            return r.text
+        }.joined(separator: "\n")
         let lines = text.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
         let moneyLines = lines.filter { $0.range(of: moneyPattern, options: .regularExpression) != nil }.count
         if headedTable(lines) { return .table }
@@ -633,6 +640,7 @@ enum DataGrab {
     private static let timeRange = #"(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?\s*(?:-|–|—|to|until|till)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)"#
     private static let oneTime = #"\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)"#
 
+    private static func squash(_ s: String) -> String { s.lowercased().filter { $0.isLetter || $0.isNumber } }
     /// An event from a poster, flyer or invite. `heights` (each piece of text → its printed height, from the
     /// photo) lets the biggest words become the title, the way a person reads a poster.
     static func event(_ text: String, heights: [String: CGFloat] = [:], now: Date = Date()) -> Event {
@@ -654,7 +662,8 @@ enum DataGrab {
             return (hh, mm)
         }
         var startHM: (Int, Int)?, endHM: (Int, Int)?
-        let joined = flat.joined(separator: "\n")
+        let certain = guessed.isEmpty ? flat : flat.filter { !guessed.contains(squash($0)) }; e.unsure = !guessed.isEmpty
+        let joined = certain.joined(separator: "\n")
         if let re = try? NSRegularExpression(pattern: timeRange, options: .caseInsensitive),
            let m = re.firstMatch(in: joined, range: NSRange(joined.startIndex..., in: joined)) {
             func g(_ i: Int) -> String? { Range(m.range(at: i), in: joined).map { String(joined[$0]) } }
@@ -667,7 +676,7 @@ enum DataGrab {
         }
         var day: Date?
         var dayLine: Int?
-        for (i, l) in flat.enumerated() where !l.lowercased().contains("rsvp") && !l.lowercased().contains("deadline") {
+        for (i, l) in flat.enumerated() where !l.lowercased().contains("rsvp") && !l.lowercased().contains("deadline") && !guessed.contains(squash(l)) {
             if let d = dateMatches(in: l).first?.date { day = d; dayLine = i; break }
         }
         if day == nil, let d = dateMatches(in: joined).first?.date { day = d }
@@ -727,6 +736,13 @@ enum DataGrab {
         } else {
             e.title = flat.indices.filter(plain).first { flat[$0].range(of: eventWords, options: [.regularExpression, .caseInsensitive]) != nil }.map { flat[$0] }
                 ?? flat.indices.first(where: plain).map { flat[$0] } ?? lines.first ?? "Event"
+        }
+        // A list of things to do isn't one event: it's the line the day came from, never one line's name with another's day.
+        let listed = text.split(separator: "\n").filter { $0.range(of: #"^\s*(?:[-–•*☐]|\[ ?\]|\d{1,2}[.)])\s+\S"#, options: .regularExpression) != nil }
+        if listed.count >= 2, let i = dayLine, listed.contains(where: { squash(String($0)) == squash(flat[i]) }) {
+            var t = flat[i].replacingOccurrences(of: #"^\s*(?:[-–•*☐]|\[ ?\]|\d{1,2}[.)])\s+"#, with: "", options: .regularExpression)
+            if counted { t = t.replacingOccurrences(of: #",? on [A-Z][a-z]+ \d{1,2}, \d{4}"#, with: "", options: .regularExpression) }
+            e.title = t.prefix(1).uppercased() + t.dropFirst(); if e.location != "", !squash(flat[i]).contains(squash(e.location)) { e.location = "" }
         }
         // Poster capitals read as a normal title ("Speed Dating DINNER" → "Speed Dating Dinner").
         e.title = e.title.split(separator: " ").map { w in w.count > 3 && w == w.uppercased() ? w.capitalized : String(w) }.joined(separator: " ")

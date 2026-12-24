@@ -385,7 +385,7 @@ enum ChainMedia {
         let out = VideoEngine.tempURL("m4a"); var file: AVAudioFile?, at = 0.0, tail: [Float] = []
         while at < whole - 0.02 {
             if Task.isCancelled { file = nil; try? FileManager.default.removeItem(at: out); return nil }
-            let end = at + part >= whole - part / 20 ? whole : quiet(url, near: at + part)
+            let end = at + part >= whole - part / 20 ? whole : max(at + part / 2, quiet(url, near: at + part))      // always onwards
             let ok: Bool = autoreleasepool {
                 guard let made = shaped(url, c, voice: voice ?? "", from: at, count: end - at) else { return false }
                 var x = made.0; let rate = made.1

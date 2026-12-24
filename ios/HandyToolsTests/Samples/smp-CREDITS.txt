@@ -1,0 +1,10 @@
+What the output tests are run on. Nothing here is a private photo.
+face-1, face-2: made by an image model, not real people (the app's own sample pictures).
+face-3: NASA portrait of Eileen Collins, public domain.
+receipt-*, menu-*, poster-*, todo-*, schedule-*, calendar-*: drawn by us, all names and places invented.
+speech-*.wav: made with the flite speech synthesizer. The words:
+  one: The quarterly numbers look good. We will send the report to the whole team on Monday morning.
+  two: Please remember to water the plants in the kitchen, and close the back window before you leave.
+  three: The train to the coast leaves at a quarter past nine from platform four, so we should meet at eight thirty.
+  four: I spoke to the plumber today. He can come on Thursday between ten and twelve, and it will cost ninety dollars.
+pdf-*: made by us.

@@ -963,6 +963,7 @@ enum ChainRunner {
 
         case (.calendarEvent, .text(let t)):
             let e = DataGrab.event(t, heights: DataGrab.heights(for: t))
+            if e.start == nil, e.unsure { return .failure(.invalid("It isn't clear which day is meant. Write the date itself, like “12 December”, and try again.")) }
             guard e.start != nil, let d = DataGrab.ics(e).data(using: .utf8) else { return .failure(.nothingFound(b)) }
             return .success(.file(d, ext: "ics"))
 

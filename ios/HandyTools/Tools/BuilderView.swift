@@ -2017,6 +2017,7 @@ struct BuilderView: View {
     private func buildFromAsk() {
         if askVoice.running { askVoice.stop() }   // submitting is "done talking" — release the mic so the recording dot clears
         note = nil; setReminder = nil; reminderBlocked = false
+        if ReminderWords.isUnclear(ask) { note = L("It isn't clear which day is meant. Write the date itself, like “12 December”, and try again."); return }
         // "Remind me to call Mum at 6": set it now — one tap — and show exactly what was set, with Undo.
         if let r = ReminderWords.parse(ask) {
             var all = OwnReminders.load(); all.append(r)

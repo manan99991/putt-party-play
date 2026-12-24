@@ -5,14 +5,14 @@ import AVFoundation
 import ImageIO
 @testable import HandyTools
 
-/// What each photo tool actually hands the user, checked on real photos (runs in the QA lab; skipped elsewhere).
+/// What each photo tool actually hands the user, checked on our own pictures, papers and recordings (HandyToolsTests/Samples, all free or made by us;
+/// 24 Dec: they ran only in the QA lab, on private photos, and were skipped everywhere else without anyone noticing). No input is a failure, never a skip.
 /// Every check measures the OUTPUT again, independently of what the tool says about itself.
 ///  • Passport: the head and eye line in the finished photo, re-measured, must sit inside each country's limits,
 ///    the background must be plain, and the file the right size — on a close selfie and on bad versions of it.
 ///  • Fit It: every real photo lands under the size asked for, still opens, and keeps a usable size.
 ///  • Cut-out (stickers): a person is lifted cleanly — background see-through, the person solid.
 final class ToolOutputQualityTests: XCTestCase {
-    private var root: URL? { ProcessInfo.processInfo.environment["REAL_PHOTOS"].map { URL(fileURLWithPath: $0) } }
     private var reportURL: URL { URL(fileURLWithPath: ProcessInfo.processInfo.environment["ACCURACY_REPORT"] ?? NSTemporaryDirectory() + "accuracy.txt") }
     /// Keep a tool's finished picture so it can be looked at (the QA lab encrypts these before upload).
     static func keep(_ img: UIImage, as name: String) {
@@ -30,14 +30,20 @@ final class ToolOutputQualityTests: XCTestCase {
     }
     private func report(_ lines: [String]) { RealPhotoAccuracyTests.append(lines, to: reportURL); lines.forEach { print("ACC| " + $0) } }
 
-    private func privatePhotos(_ prefix: String? = nil) throws -> [(String, UIImage)] {
-        guard let root else { throw XCTSkip("runs in the QA lab") }
-        let dir = root.appendingPathComponent("private")
-        let names = ((try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? []).sorted()
-            .filter { prefix == nil || $0.hasPrefix(prefix!) }
-        let out = names.compactMap { n in UIImage(contentsOfFile: dir.appendingPathComponent(n).path).map { (n, $0) } }
-        guard !out.isEmpty else { throw XCTSkip("private photos not decrypted") }
+    struct NoInput: Error, CustomStringConvertible { let what: String; var description: String { "no input for this test: \(what)" } }
+    /// Our own files, by the start of their names: "face-", "receipt-", "pdf-", "speech-".
+    static func samples(_ prefix: String, _ exts: Set<String>) throws -> [(String, URL)] {
+        let b = Bundle(for: ToolOutputQualityTests.self), all = exts.flatMap { (b.urls(forResourcesWithExtension: $0, subdirectory: nil) ?? []) + (b.urls(forResourcesWithExtension: $0, subdirectory: "Samples") ?? []) }
+        let out = all.compactMap { u -> (String, URL)? in let n = u.deletingPathExtension().lastPathComponent; return n.hasPrefix("smp-" + prefix) ? (String(n.dropFirst(4)), u) : nil }.sorted { $0.0 < $1.0 }
+        guard !out.isEmpty else { throw NoInput(what: "smp-" + prefix) }
         return out
+    }
+    private func photos(_ prefix: String = "") throws -> [(String, UIImage)] {
+        let all = try Self.samples(prefix, ["jpg", "png"]); return try all.map { n, u in guard let i = UIImage(contentsOfFile: u.path) else { throw NoInput(what: n) }; return (n, i) }
+    }
+    /// The same bar for all: every case is right. Which ones aren't stands in the failure.
+    private func passed(_ good: Double, _ n: Double, _ lines: [String], least: Double, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertGreaterThanOrEqual(n, least, "too few cases ran", file: file, line: line); XCTAssertEqual(good, n, lines.filter { l in l.range(of: #"\| *\S"#, options: .regularExpression) != nil && !l.hasSuffix("| ok") }.dropFirst().prefix(12).joined(separator: " ## "), file: file, line: line)
     }
 
     /// A smaller head in a bigger, busier frame — the usual phone selfie taken at arm's length.
@@ -56,7 +62,6 @@ final class ToolOutputQualityTests: XCTestCase {
     /// A contact sheet of every animation style — five frames across its first transition, one row per style — so the
     /// motion can be looked at, not just measured. Synthetic pictures only (no one's photos).
     func testAnimationStylesContactSheet() throws {
-        guard ProcessInfo.processInfo.environment["QA_OUT"] != nil else { throw XCTSkip("runs in the QA lab") }
         func pic(_ hue: CGFloat, _ label: String) -> UIImage {
             let size = CGSize(width: 900, height: 1200)
             let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1
@@ -83,9 +88,11 @@ final class ToolOutputQualityTests: XCTestCase {
                 let tl = Animate.timeline(count: Animate.playCount(photos.count, settings: s), settings: s)
                 (style.title as NSString).draw(at: CGPoint(x: 8, y: CGFloat(row) * cell.height + 8),
                                                withAttributes: [.font: UIFont.boldSystemFont(ofSize: 20), .foregroundColor: UIColor.white])
+                var seen = Set<Int>(); defer { XCTAssertGreaterThan(seen.count, 1, "\(style.title) doesn't move") }
                 for col in 0..<5 {
                     let t = tl.hold + tl.trans * Double(col) / 4 - (col == 0 ? tl.hold * 0.5 : 0)
-                    guard let f = Animate.still(photos, settings: s, at: min(0.999, t / tl.seconds), scale: 0.2) else { continue }
+                    guard let f = Animate.still(photos, settings: s, at: min(0.999, t / tl.seconds), scale: 0.2) else { XCTFail("\(style.title): no picture at \(col)"); continue }
+                    if let d = f.pngData() { seen.insert(d.hashValue) }
                     f.draw(in: CGRect(x: label + CGFloat(col) * cell.width, y: CGFloat(row) * cell.height, width: cell.width - 4, height: cell.height - 4))
                 }
             }
@@ -96,7 +103,7 @@ final class ToolOutputQualityTests: XCTestCase {
     // MARK: passport
 
     func testPassportPhotosMeetEachCountrysRules() throws {
-        let faces = try privatePhotos("face-")
+        let faces = try photos("face-")
         var lines = ["PASSPORT\tphoto\tcountry\tvariant\thead mm (limits)\teyes mm (limits)\tbackground\tsize\tscore\t| what failed"]
         var good = 0.0, n = 0.0
         for (name, face) in faces {
@@ -144,6 +151,7 @@ final class ToolOutputQualityTests: XCTestCase {
         }
         lines.insert(String(format: "SCORE passport n=%.0f %.3f", n, good / max(1, n)), at: 0)
         report(lines)
+        passed(good, n, lines, least: 15)
     }
 
     /// Mean of R, G, B at each point (top-left origin).
@@ -172,7 +180,7 @@ final class ToolOutputQualityTests: XCTestCase {
     // MARK: Fit It
 
     func testFitItLandsUnderTheLimitAndKeepsThePhotoUsable() async throws {
-        let photos = try privatePhotos()
+        let photos = try self.photos()
         var lines = ["FIT IT\tphoto\ttarget\tgot\tlong side\t| problem"]
         var good = 0.0, n = 0.0
         for (name, img) in photos {
@@ -193,6 +201,7 @@ final class ToolOutputQualityTests: XCTestCase {
         }
         lines.insert(String(format: "SCORE fitit n=%.0f %.3f", n, good / max(1, n)), at: 0)
         report(lines)
+        passed(good, n, lines, least: 10)
     }
 
     // MARK: cut-out (stickers, Studio)
@@ -205,7 +214,7 @@ final class ToolOutputQualityTests: XCTestCase {
         report(["SCORE cutout n=0 phone-only", "CUT-OUT\tsubject lifting doesn't run in the simulator — checked on a phone"])
         return
         #else
-        let faces = try privatePhotos("face-")
+        let faces = try photos("face-")
         var lines = ["CUT-OUT\tphoto\tvariant\tbackground clear\tperson solid\t| problem"]
         var good = 0.0, n = 0.0
         for (name, face) in faces {
@@ -232,18 +241,15 @@ final class ToolOutputQualityTests: XCTestCase {
     // MARK: PDF tools on real-world PDFs (PDF.js test corpus: odd fonts, scans, forms, rotations)
 
     func testPDFToolsKeepEveryPageAndDoWhatTheySay() async throws {
-        guard let root else { throw XCTSkip("runs in the QA lab") }
-        let dir = root.appendingPathComponent("pdfs")
-        let files = ((try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? []).filter { $0.lowercased().hasSuffix(".pdf") }.sorted()
-        guard !files.isEmpty else { throw XCTSkip("PDF corpus not downloaded") }
+        let files = try Self.samples("pdf-", ["pdf"])
         var lines = ["PDF TOOLS\tfile\tpages\treorder\tlock\tshrink\tsearchable\t| problem"]
         var good = 0.0, n = 0.0
         var ocrDone = 0
         func text(_ d: Data?, _ i: Int) -> String {
             (d.flatMap { PDFDocument(data: $0)?.page(at: i)?.string } ?? "").filter { $0.isLetter || $0.isNumber }
         }
-        for f in files {
-            guard let data = try? Data(contentsOf: dir.appendingPathComponent(f)), let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { continue }
+        for (f, u) in files {
+            guard let data = try? Data(contentsOf: u), let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { XCTFail("\(f) won't open"); continue }
             let pages = doc.pageCount
             var fails: [String] = []
             // Organize Pages: reversed, every page kept, text still there and in the new order.
@@ -287,6 +293,7 @@ final class ToolOutputQualityTests: XCTestCase {
         }
         lines.insert(String(format: "SCORE pdf-tools n=%.0f %.3f", n, good / max(1, n)), at: 0)
         report(lines)
+        passed(good, n, lines, least: 5)
     }
 
     // MARK: audio tools on real recordings (LibriSpeech read-aloud speech)
@@ -297,16 +304,12 @@ final class ToolOutputQualityTests: XCTestCase {
     }
 
     func testAudioToolsGiveTheRightLengthAndFormat() async throws {
-        guard let root else { throw XCTSkip("runs in the QA lab") }
-        let dir = root.appendingPathComponent("speech")
-        let clips = ((try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? []).filter { $0.hasSuffix(".wav") }.sorted()
-            .map { dir.appendingPathComponent($0) }
-        guard clips.count >= 2 else { throw XCTSkip("speech recordings not downloaded") }
+        let clips = try Self.samples("speech-", ["wav"]).map(\.1); guard clips.count >= 2 else { throw NoInput(what: "two recordings") }
         var lines = ["AUDIO TOOLS\tclip\tlength\tconvert\tcompress\tringtone\ttrim+fade\t2× speed\t| problem"]
         var good = 0.0, n = 0.0
         func near(_ a: Double?, _ b: Double, _ tol: Double) -> Bool { a.map { abs($0 - b) <= tol } ?? false }
         for (i, clip) in clips.prefix(10).enumerated() {
-            guard let len = await Self.seconds(clip), len > 3 else { continue }
+            guard let len = await Self.seconds(clip), len > 3 else { XCTFail("\(clip.lastPathComponent) is too short"); continue }
             var fails: [String] = []
             var conv = true
             for f in [AudioConvert.Format.m4a, .aiff] {
@@ -351,12 +354,13 @@ final class ToolOutputQualityTests: XCTestCase {
         }
         lines.insert(String(format: "SCORE audio-tools n=%.0f %.3f", n, good / max(1, n)), at: 0)
         report(lines)
+        passed(good, n, lines, least: 5)
     }
 
     // MARK: whole flows on real photos (the same chains the Builder, Guide and Share sheet run)
 
     func testPhotoFlowsDeliverWhatTheySay() async throws {
-        let photos = try privatePhotos()
+        let photos = try self.photos()
         var lines = ["PHOTO FLOWS\tflow\tphoto\t| result"]
         var good = 0.0, n = 0.0
         func chain(_ id: String) -> Chain? { ChainTemplates.all.first { $0.id == id } }
@@ -382,7 +386,7 @@ final class ToolOutputQualityTests: XCTestCase {
             }
         }
         // Hide faces: every face found before is gone after.
-        for (name, face) in try privatePhotos("face-") {
+        for (name, face) in try photos("face-") {
             for (v, img) in [("as taken", face), ("farther away", Self.farther(face))] {
                 guard let c = chain("share-shield") else { continue }
                 n += 1
@@ -397,12 +401,13 @@ final class ToolOutputQualityTests: XCTestCase {
         }
         lines.insert(String(format: "SCORE photo-flows n=%.0f %.3f", n, good / max(1, n)), at: 0)
         report(lines)
+        passed(good, n, lines, least: 20)
     }
 
     // MARK: Studio profile picture on a real face
 
     func testProfilePictureCentresTheFace() throws {
-        let faces = try privatePhotos("face-")
+        let faces = try photos("face-")
         var lines = ["PROFILE PICTURE\tphoto\tvariant\tface centre x\thead share\t| problem"]
         var good = 0.0, n = 0.0
         for (name, face) in faces {
@@ -423,6 +428,7 @@ final class ToolOutputQualityTests: XCTestCase {
         }
         lines.insert(String(format: "SCORE profile-picture n=%.0f %.3f", n, good / max(1, n)), at: 0)
         report(lines)
+        passed(good, n, lines, least: 9)
     }
 
     // MARK: what is this? — written things
@@ -430,7 +436,7 @@ final class ToolOutputQualityTests: XCTestCase {
     /// Every private photo through "What is this?": a written thing must be named as the kind it is (a schedule
     /// board, a receipt, a menu, a poster…), and a schedule must come back with its people by day. A face is not paper.
     func testIdentifyNamesWrittenThingsByKind() async throws {
-        let photos = try privatePhotos()
+        let photos = try self.photos()
         func expected(_ n: String) -> [Paper.Kind?]? {
             if n.hasPrefix("face-") { return [nil] }
             if n.hasPrefix("receipt-") { return [.receipt] }
@@ -461,5 +467,6 @@ final class ToolOutputQualityTests: XCTestCase {
         }
         lines.insert(String(format: "SCORE identify-written n=%.0f %.3f", n, good / max(1, n)), at: 0)
         report(lines)
+        passed(good, n, lines, least: 10)
     }
 }
