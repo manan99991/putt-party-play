@@ -1,12 +1,11 @@
-Model name:                              AMD EPYC 9V45 96-Core Processor
+Model name:                              AMD EPYC 7763 64-Core Processor
 4
-pieces kept 55559 of 250001
+pieces kept 55575 of 250001
 Some weights of the model checkpoint at /home/runner/work/_temp/m were not used when initializing BertModel: ['pooler.dense.bias', 'pooler.dense.weight']
 - This IS expected if you are initializing BertModel from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
 - This IS NOT expected if you are initializing BertModel from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
-e5 43.485343 M numbers 55559 pieces
+e5 43.491487 M numbers 55575 pieces
 WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
 it can be written out
-half numbers True
-4 min, step 500, sentences 31920, loss 6.046
-7 min, step 1000, sentences 63824, loss 2.325
+half numbers False
+15 min, step 500, sentences 31904, loss 6.149
