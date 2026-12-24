@@ -1,47 +1,125 @@
 INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
 com.handytools.app.SpeedDamageOnDeviceTest:
-INSTRUMENTATION_STATUS: test=noGoodFilmIsRefused
+INSTRUMENTATION_STATUS: test=damagedNeverComesOutFinished
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[trimmed-hidden-red.mp4: reads as 6.0 s, what the trim hid counted in, trimmed.mp4: reads as 5.4 s, what the trim hid counted in]>
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[hole-start.mp4 10x faster: took 604436 ms, hole-start.mp4 10x faster in a plan: took 604039 ms, hole-start.mp4 2x faster: took 606805 ms, hole-start.mp4 2x faster in a plan: took 606561 ms, hole-start.mp4 2x slower: took 607947 ms, hole-start.mp4 2x slower in a plan: took 608113 ms, hole-start.mp4 10x slower: took 616171 ms, hole-start.mp4 10x slower in a plan: took 616075 ms]>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
 	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SpeedDamageOnDeviceTest.noGoodFilmIsRefused(SpeedDamageOnDeviceTest.kt:82)
+	at com.handytools.app.SpeedDamageOnDeviceTest.damagedNeverComesOutFinished(SpeedDamageOnDeviceTest.kt:63)
 
 INSTRUMENTATION_STATUS: stream=
-Error in noGoodFilmIsRefused(com.handytools.app.SpeedDamageOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[trimmed-hidden-red.mp4: reads as 6.0 s, what the trim hid counted in, trimmed.mp4: reads as 5.4 s, what the trim hid counted in]>
+Error in damagedNeverComesOutFinished(com.handytools.app.SpeedDamageOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[hole-start.mp4 10x faster: took 604436 ms, hole-start.mp4 10x faster in a plan: took 604039 ms, hole-start.mp4 2x faster: took 606805 ms, hole-start.mp4 2x faster in a plan: took 606561 ms, hole-start.mp4 2x slower: took 607947 ms, hole-start.mp4 2x slower in a plan: took 608113 ms, hole-start.mp4 10x slower: took 616171 ms, hole-start.mp4 10x slower in a plan: took 616075 ms]>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
 	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SpeedDamageOnDeviceTest.noGoodFilmIsRefused(SpeedDamageOnDeviceTest.kt:82)
+	at com.handytools.app.SpeedDamageOnDeviceTest.damagedNeverComesOutFinished(SpeedDamageOnDeviceTest.kt:63)
 
-INSTRUMENTATION_STATUS: test=noGoodFilmIsRefused
+INSTRUMENTATION_STATUS: test=damagedNeverComesOutFinished
 INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=damagedIsNotCopiedInstead
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=damagedIsNotCopiedInstead
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aGapInTheSoundStaysInItsPlace
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[empty-stretch.mp4 10x faster: not silent in the gap: 0.12261963, missing-stretch.mp4 10x faster: not silent in the gap: 0.12210083]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SpeedDamageOnDeviceTest.aGapInTheSoundStaysInItsPlace(SpeedDamageOnDeviceTest.kt:95)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aGapInTheSoundStaysInItsPlace(com.handytools.app.SpeedDamageOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[empty-stretch.mp4 10x faster: not silent in the gap: 0.12261963, missing-stretch.mp4 10x faster: not silent in the gap: 0.12210083]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SpeedDamageOnDeviceTest.aGapInTheSoundStaysInItsPlace(SpeedDamageOnDeviceTest.kt:95)
+
+INSTRUMENTATION_STATUS: test=aGapInTheSoundStaysInItsPlace
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aGoodOneStillComesOutWhole
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aGoodOneStillComesOutWhole
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=nonsenseInsidePieces
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=nonsenseInsidePieces
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 848.053
-There was 1 failure:
-1) noGoodFilmIsRefused(com.handytools.app.SpeedDamageOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[trimmed-hidden-red.mp4: reads as 6.0 s, what the trim hid counted in, trimmed.mp4: reads as 5.4 s, what the trim hid counted in]>
+Time: 5,149.867
+There were 2 failures:
+1) damagedNeverComesOutFinished(com.handytools.app.SpeedDamageOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[hole-start.mp4 10x faster: took 604436 ms, hole-start.mp4 10x faster in a plan: took 604039 ms, hole-start.mp4 2x faster: took 606805 ms, hole-start.mp4 2x faster in a plan: took 606561 ms, hole-start.mp4 2x slower: took 607947 ms, hole-start.mp4 2x slower in a plan: took 608113 ms, hole-start.mp4 10x slower: took 616171 ms, hole-start.mp4 10x slower in a plan: took 616075 ms]>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
 	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SpeedDamageOnDeviceTest.noGoodFilmIsRefused(SpeedDamageOnDeviceTest.kt:82)
+	at com.handytools.app.SpeedDamageOnDeviceTest.damagedNeverComesOutFinished(SpeedDamageOnDeviceTest.kt:63)
+2) aGapInTheSoundStaysInItsPlace(com.handytools.app.SpeedDamageOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[empty-stretch.mp4 10x faster: not silent in the gap: 0.12261963, missing-stretch.mp4 10x faster: not silent in the gap: 0.12210083]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SpeedDamageOnDeviceTest.aGapInTheSoundStaysInItsPlace(SpeedDamageOnDeviceTest.kt:95)
 
 FAILURES!!!
-Tests run: 1,  Failures: 1
+Tests run: 5,  Failures: 2
 
 
 INSTRUMENTATION_CODE: -1
