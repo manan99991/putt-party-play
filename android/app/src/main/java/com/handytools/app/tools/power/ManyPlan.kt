@@ -12,7 +12,7 @@ import com.handytools.app.ui.HomeShelves
 import com.handytools.app.ui.several
 
 /** What the pictures in a pile are, once read. */
-enum class PileKind { RECEIPT, CARD, PRIVATE, PAGE, OTHER, /** The reader didn't answer: never called "not a receipt". */ UNREAD }
+enum class PileKind { RECEIPT, CARD, PRIVATE, TABLE, PAGE, OTHER, /** The reader didn't answer: never called "not a receipt". */ UNREAD }
 
 /**
  * What the page for several files offers, and in what order: the job for what the files ARE first, then every tool that
@@ -27,10 +27,11 @@ object ManyPlan {
     private val CARD_NUMBER = Regex("(?<!\\d)(\\d{4}[ -]?){3}\\d{4}(?!\\d)")
 
     /** What one picture is, from its words. [receipt] and [card] come from the readers that know them. */
-    fun kindOf(text: String, receipt: Boolean, card: Boolean): PileKind = when {
+    fun kindOf(text: String, receipt: Boolean, card: Boolean, table: Boolean = false): PileKind = when {
         receipt -> PileKind.RECEIPT
         card -> PileKind.CARD
         PRIVATE.containsMatchIn(text) || CARD_NUMBER.containsMatchIn(text) -> PileKind.PRIVATE
+        table -> PileKind.TABLE
         text.split(Regex("\\s+")).count { w -> w.count { it.isLetter() } > 1 } >= 40 -> PileKind.PAGE
         else -> PileKind.OTHER
     }

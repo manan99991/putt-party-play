@@ -155,7 +155,7 @@ object ScamAnalyzer {
             """\bdear (customer|user|member|account holder)\b""",
         ))
         if (brands.isNotEmpty() && (urgency.isNotEmpty() || creds.isNotEmpty() || railHit || jobScam)) f.add(Finding(
-            "Claims to be a well-known organisation",
+            "Claims to be a well-known organization",
             "Impersonating a bank, delivery firm, tax office, retailer or tech company is the standard opener. A real employer or company reaches you through official channels — go to their own website or app, never a number or keyword in the message.",
             if (jobScam) 3 else 2,
         ))
@@ -176,7 +176,7 @@ object ScamAnalyzer {
         val callbackScam = fakeCharge.isNotEmpty() && phoneNumber && callUs.isNotEmpty()
         if (callbackScam) f.add(Finding(
             "A charge you didn't make, and a number to call",
-            "This is a callback scam. A real Apple, Google, bank or shop alert never asks you to phone a number in the message — the charge shows in your own app. The person who answers wants your card, a code or remote access to \"refund\" you.",
+            com.handytools.app.I18n.t("This is a callback scam. A real Apple, Google, bank or shop alert never asks you to phone a number in the message — the charge shows in your own app. The person who answers wants your card, a code or remote access to \"refund\" you."),
             4,
         ))
         val lossThreat = hit(lower, listOf(
@@ -196,8 +196,8 @@ object ScamAnalyzer {
             "Naming an adult or gambling site makes you rush to cancel it without telling anyone — exactly what the scammer wants.",
             3,
         ))
-        if (callbackScam && brands.isNotEmpty() && f.none { it.title == "Claims to be a well-known organisation" }) f.add(Finding(
-            "Claims to be a well-known organisation",
+        if (callbackScam && brands.isNotEmpty() && f.none { it.title == "Claims to be a well-known organization" }) f.add(Finding(
+            "Claims to be a well-known organization",
             "Impersonating a bank, delivery firm, tax office, retailer or tech company is the standard opener. A real employer or company reaches you through official channels — go to their own website or app, never a number or keyword in the message.",
             3,
         ))
@@ -267,7 +267,7 @@ object ScamAnalyzer {
             4,
         )) else if (newNumber && familyCall) f.add(Finding(
             "\"It's me, new number\" — check before you reply",
-            "\"Hi Mum, I lost my phone\" is how family-emergency scams begin; the money request comes next. Call or text the number you already have for them first.",
+            "\"Hi Mom, I lost my phone\" is how family-emergency scams begin; the money request comes next. Call or text the number you already have for them first.",
             3,
         ))
 
@@ -457,8 +457,8 @@ object ScamAnalyzer {
             val registrable = labels.takeLast(2).joinToString(".")
             val legit = registrable in legitDomains
             val issues = ArrayList<String>()
-            if (scheme == "http://") issues.add("Not encrypted (http://).")
-            if (host.startsWith("xn--") || host.contains(".xn--")) issues.add("Uses look-alike (punycode) characters in the address.")
+            if (scheme == "http://") issues.add(com.handytools.app.I18n.t("Not encrypted (http://)."))
+            if (host.startsWith("xn--") || host.contains(".xn--")) issues.add(com.handytools.app.I18n.t("Uses look-alike (punycode) characters in the address."))
             if (registrable in shorteners) issues.add("A shortened link hides where it really goes.")
             if (Regex("""^\d{1,3}(\.\d{1,3}){3}${'$'}""").containsMatchIn(host)) issues.add("Points at a bare IP address, not a company domain.")
             if (!legit) {
@@ -491,11 +491,11 @@ object ScamAnalyzer {
             a.add("Don't call that number. Check the charge in your own Wallet, bank or card app — if it isn't there, it never happened.")
             a.add("If you already called: hang up, don't install anything, and call your bank on the number on the back of your card.")
         }
-        if (r.findings.any { it.title.contains("code, password") }) a.add("Never read a code aloud or type it into a link. If you already did, change that password now and turn on two-factor.")
-        if (r.findings.any { it.title.contains("untraceable") }) a.add("Stop before paying. If a payment was made, call the card issuer or app immediately — minutes matter.")
-        if (r.findings.any { it.title.contains("well-known") || it.title.contains("faked") }) a.add("Contact the organisation using the number on your card, statement or official app — not from this message.")
-        if (r.links.isNotEmpty()) a.add("Don't tap the link. Open the site by typing its address yourself.")
-        if (r.verdict == Verdict.LOW_RISK) a.add("Nothing obviously wrong, but if it asks for money or details later, run it through here again.")
+        if (r.findings.any { it.title.contains("code, password") }) a.add(com.handytools.app.I18n.t("Never read a code aloud or type it into a link. If you already did, change that password now and turn on two-factor."))
+        if (r.findings.any { it.title.contains("untraceable") }) a.add(com.handytools.app.I18n.t("Stop before paying. If a payment was made, call the card issuer or app immediately — minutes matter."))
+        if (r.findings.any { it.title.contains("well-known") || it.title.contains("faked") }) a.add(com.handytools.app.I18n.t("Contact the organization using the number on your card, statement or official app — not from this message."))
+        if (r.links.isNotEmpty()) a.add(com.handytools.app.I18n.t("Don't tap the link. Open the site by typing its address yourself."))
+        if (r.verdict == Verdict.LOW_RISK) a.add(com.handytools.app.I18n.t("Nothing obviously wrong, but if it asks for money or details later, run it through here again."))
         a.add("Reply nothing. Block and report the sender.")
         return if (r.verdict == Verdict.LOW_RISK) a.take(1) else a
     }

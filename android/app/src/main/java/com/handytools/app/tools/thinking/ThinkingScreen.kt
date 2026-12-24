@@ -93,14 +93,14 @@ fun ThinkingScreen() {
     }
 
     PowerToolPage("thinking", compactHeader = answer != null) {
-        com.handytools.app.tools.AskForWork(answer?.let { listOf(it, board, broken) })
+        com.handytools.app.tools.AskForWork(answer?.let { listOf(it, board, broken) } ?: input.trim().ifEmpty { null })
         val a = answer
         if (a == null) {
             OutlinedTextField(
                 value = input,
                 onValueChange = { input = it },
                 label = { Text(I18n.t("What's on your mind?")) },
-                placeholder = { Text(I18n.t("\"money, debts, overwhelmed\", \"should I take the new job?\", \"call mum, pay rent, book dentist\"")) },
+                placeholder = { Text(I18n.t("\"money, debts, overwhelmed\", \"should I take the new job?\", \"call mom, pay rent, book dentist\"")) },
                 minLines = 5,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 150.dp).testTag("think-input")
             )

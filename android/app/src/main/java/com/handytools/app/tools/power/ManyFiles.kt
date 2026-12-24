@@ -217,7 +217,7 @@ class PileLook {
 
     internal fun take(u: Uri, s: PaperFinds.Seen) {
         s.card?.let { cards[u] = it }
-        kinds[u] = if (s.words == null) PileKind.UNREAD else ManyPlan.kindOf(s.words, s.receipts.isNotEmpty(), s.card != null)
+        kinds[u] = if (s.words == null) PileKind.UNREAD else ManyPlan.kindOf(s.words, s.receipts.isNotEmpty(), s.card != null, s.table)
         s.receipts.forEachIndexed { i, r ->
             fun row(x: PaperFinds.Receipt) = ExpenseCheck.Row(if (x.dated) x.dateMs?.let { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it)) }.orEmpty() else "", x.merchant, x.total.toDoubleOrNull(), x.tax.toDoubleOrNull())
             if (slips.any { o -> o.from != u && (ExpenseCheck.alike(o.receipt.looks, r.looks) && o.receipt.total == r.total || ExpenseCheck.same(row(o.receipt), row(r))) }) twice += u
@@ -454,6 +454,10 @@ internal fun ManyFiles(all: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Un
                 led += "scrubber"
                 LeadCard(I18n.t("Hide private details"), I18n.t("These look like IDs or cards. Names, numbers and faces are covered before you send them."), "Hide them", "lead-private") { go(ManyPlan.Job("scrubber", "", "", route = "scrubber"), photos) }
             }
+            lead == PileKind.TABLE && photos.isNotEmpty() -> {
+                led += "scancsv"
+                LeadCard(I18n.t("Copy the table"), I18n.t("Into a spreadsheet, each value under its own heading."), "Copy it", "lead-table") { go(ManyPlan.Job("scancsv", "", "", route = "scancsv"), photos) }
+            }
             lead == PileKind.PAGE && photos.size > 1 -> {
                 led += "onepdf"
                 LeadCard(I18n.t("Make one PDF"), I18n.t("These look like pages. They go into one PDF, in this order."), "Make the PDF", "lead-pdf") { running = named(ManyPlan.ONE_PDF, photos) to photos }
@@ -489,7 +493,7 @@ internal fun ManyFiles(all: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Un
 }
 
 @Composable
-private fun LeadCard(title: String, line: String, button: String, tag: String, onClick: () -> Unit) {
+internal fun LeadCard(title: String, line: String, button: String, tag: String, onClick: () -> Unit) {
     HCard(Modifier.fillMaxWidth().testTag(tag)) {
         Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
             Text(title, style = MaterialTheme.typography.titleLarge)

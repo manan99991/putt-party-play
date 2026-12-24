@@ -108,7 +108,7 @@ private val PHOTO_JOBS = listOf(
     Triple("Change its format", "A JPG that opens anywhere", 5),
 )
 private val SHRINK_TARGETS = listOf("Under 500 KB", "Under 1 MB", "Under 2 MB", "Under 5 MB", "1080p", "720p")
-private val SHRINK_KB = listOf(500L, 1024L, 2048L, 5120L, 0L, 0L)
+private val SHRINK_KB = listOf(500L, 1000L, 2000L, 5000L, 0L, 0L)
 private val SHRINK_PX = listOf(0, 0, 0, 0, 1080, 720)
 // Video shrink targets. Like iOS: offer true file-size budgets (we hit them by computing a
 // bitrate from the clip's duration) as well as plain resolution caps. Triple = (label, max height
@@ -116,9 +116,9 @@ private val SHRINK_PX = listOf(0, 0, 0, 0, 1080, 720)
 // "Try 480p" fallback can point at it by index.
 private val VIDEO_TARGETS = listOf(
     Triple("Keep 4K / original", 0, 0L),   // height 0 = no downscale, keep full resolution
-    Triple("Under 10 MB", 1080, 10L * 1024 * 1024),
-    Triple("Under 25 MB", 1080, 25L * 1024 * 1024),
-    Triple("Under 50 MB", 1080, 50L * 1024 * 1024),
+    Triple("Under 10 MB", 1080, 10_000_000L),
+    Triple("Under 25 MB", 1080, 25_000_000L),
+    Triple("Under 50 MB", 1080, 50_000_000L),
     Triple("1080p", 1080, 0L),
     Triple("720p", 720, 0L),
     Triple("480p", 480, 0L),
@@ -288,11 +288,11 @@ fun MediaToolScreen() {
             b.setVideoMimeType(MimeTypes.VIDEO_H264).setEncoderFactory(DefaultEncoderFactory.Builder(ctx)
                 .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(Smaller.rate(budget, had, durMs, attempt)).build()).build())
         }
-        val tag = if (budget > 0L) "${budget / (1024 * 1024)}MB" else if (targetH > 0) "${targetH}p" else "4K"
+        val tag = if (budget > 0L) "${budget / 1_000_000}MB" else if (targetH > 0) "${targetH}p" else "4K"
         for (attempt in 0 until 3) {
             var bigger = false
-            val ok = export(edited, configure(attempt), "Tenzy-$tag-${System.currentTimeMillis()}.mp4", "video/mp4", MediaEngine.Kind.VIDEO, keep = { f -> (had <= 0L || f.length() < had).also { bigger = !it } }) { why -> fail(com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't shrink this video ($why).")) }
-            if (ok) return true
+            val ok = export(edited, configure(attempt), "Tenzy-$tag-${System.currentTimeMillis()}.mp4", "video/mp4", MediaEngine.Kind.VIDEO, keep = { f -> ((had <= 0L || f.length() < had) && (budget <= 0L || f.length() <= budget || attempt == 2)).also { bigger = !it } }) { why -> fail(com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't shrink this video ($why).")) }
+            if (ok) { if (budget in 1 until resultBytes) info(com.handytools.app.I18n.f("%@ is as small as it gets. That's over the %@ you asked for.", MediaEngine.human(resultBytes), MediaEngine.human(budget))); return true }
             if (!bigger) return false
         }
         info("This video is already as small as it gets without spoiling it. Your original is unchanged.")
@@ -306,13 +306,13 @@ fun MediaToolScreen() {
             job = page.long {
                 val enc = withContext(Dispatchers.IO) {
                     if (SHRINK_PX[shrinkSel] > 0) MediaEngine.shrinkToPx(p.bitmap, SHRINK_PX[shrinkSel]).let { e -> if (p.bytes > 0 && e.bytes.size >= p.bytes) Smaller.photo(p.bitmap, p.bytes, p.bytes) else e }
-                    else Smaller.photo(p.bitmap, SHRINK_KB[shrinkSel] * 1024, p.bytes)
+                    else Smaller.photo(p.bitmap, SHRINK_KB[shrinkSel] * 1000, p.bytes)
                 }
                 val preview = withContext(Dispatchers.IO) { android.graphics.BitmapFactory.decodeByteArray(enc.bytes, 0, enc.bytes.size) } ?: p.bitmap
-                val hit = SHRINK_KB[shrinkSel] == 0L || enc.bytes.size <= SHRINK_KB[shrinkSel] * 1024
+                val hit = SHRINK_KB[shrinkSel] == 0L || enc.bytes.size <= SHRINK_KB[shrinkSel] * 1000
                 finishImage(enc.bytes, "${MediaEngine.baseName(p.name)}-small.jpg", "image/jpeg", preview, "${enc.width}×${enc.height}", false, "media_img", Limits.FREE_CONVERT_PER_DAY)
-                if (!hit) info("Got it to ${MediaEngine.human(enc.bytes.size.toLong())} — as small as it goes without wrecking it.")
-                else if (SHRINK_KB[shrinkSel] > 0 && p.bytes in 1..SHRINK_KB[shrinkSel] * 1024) info(com.handytools.app.I18n.f("Already small enough: %@", MediaEngine.human(p.bytes)))
+                if (!hit) info(com.handytools.app.I18n.f("%@ is as small as it gets. That's over the %@ you asked for.", MediaEngine.human(enc.bytes.size.toLong()), MediaEngine.human(SHRINK_KB[shrinkSel] * 1000)))
+                else if (SHRINK_KB[shrinkSel] > 0 && p.bytes in 1..SHRINK_KB[shrinkSel] * 1000) info(com.handytools.app.I18n.f("Already small enough: %@", MediaEngine.human(p.bytes)))
             }
             return
         }
@@ -392,7 +392,7 @@ fun MediaToolScreen() {
             }
             working = false
             if (found == null) fail("Couldn't read text in this photo — drag boxes by hand instead.")
-            else { boxes.addAll(found); info(if (found.isEmpty()) "No numbers or emails spotted — drag to black out anything else." else "Boxed ${found.size} number${if (found.size == 1) "" else "s"}/emails · drag more, or tap Black it out") }
+            else { boxes.addAll(found); info(if (found.isEmpty()) com.handytools.app.I18n.t("No numbers or emails spotted — drag to black out anything else.") else "Boxed ${found.size} number${if (found.size == 1) "" else "s"}/emails · drag more, or tap Black it out") }
         }
     }
 
@@ -667,7 +667,7 @@ fun MediaToolScreen() {
                     Spacer(Modifier.height(10.dp))
                     HSecondaryButton(if (working) "Building…" else "Make print sheet", enabled = !working && imgRoom) { printSheet() }
                 }
-                NoteText(com.handytools.app.I18n.t("Centres the face and crops to the exact ratio at 300 dpi; prints 4 or 6 on a 4×6 sheet. Always check your authority's exact rules before printing."))
+                NoteText(com.handytools.app.I18n.t("Centers the face and crops to the exact ratio at 300 dpi; prints 4 or 6 on a 4×6 sheet. Always check your authority's exact rules before printing."))
                 if (hasVideo) NoteText(com.handytools.app.I18n.t("Passport photos come from photos — choose a photo above."))
             }
             4 -> {

@@ -87,7 +87,7 @@ object ExtraSteps {
                     val codes = BarcodeScanning.getClient().process(InputImage.fromBitmap(input.bmp, 0)).await()
                     // A QR code wins when the picture holds both.
                     val hit = codes.firstOrNull { it.format == Barcode.FORMAT_QR_CODE && !it.rawValue.isNullOrEmpty() } ?: codes.firstOrNull { !it.rawValue.isNullOrEmpty() }
-                    hit?.rawValue?.let { Outcome.Done(Payload.Words(it)) } ?: stop("Read a QR or barcode didn't find a code in it. Fill the frame with the code and try again.")
+                    hit?.rawValue?.let { Outcome.Done(Payload.Words(it)) } ?: stop(com.handytools.app.I18n.t("Read a QR or barcode didn't find a code in it. Fill the frame with the code and try again."))
                 }
 
                 b == Block.PAGE_TEXT && input is Payload.Words -> {
@@ -95,14 +95,14 @@ object ExtraSteps {
                     when {
                         // No link in it (an email, notes, a message): the words given are the page's words, so "… to PDF" still
                         // makes the PDF of exactly this text instead of stopping (the iPhone's 21 Dec fix).
-                        link == null -> if (input.text.isBlank()) stop("Read the page at a link didn't find anything in that text.") else Outcome.Done(Payload.Words(input.text.trim()))
+                        link == null -> if (input.text.isBlank()) stop(com.handytools.app.I18n.t("Read the page at a link didn't find anything in that text.")) else Outcome.Done(Payload.Words(input.text.trim()))
                         dryRun -> Outcome.Done(Payload.Words(SAMPLE_PAGE))
                         else -> {
                             val html = withContext(Dispatchers.IO) { fetch(link) }
                             val words = html?.let { TextTidy.article(it) }
                             when {
                                 words == null -> stop("Read the page at a link couldn't open ${runCatching { URL(link).host }.getOrDefault("that link")}. Check the connection and try again.")
-                                words.isEmpty() -> stop("Read the page at a link opened the page but found no words to read on it.")
+                                words.isEmpty() -> stop(com.handytools.app.I18n.t("Read the page at a link opened the page but found no words to read on it."))
                                 else -> Outcome.Done(Payload.Words(words))
                             }
                         }
@@ -111,7 +111,7 @@ object ExtraSteps {
 
                 // Rewrite: the phone's own AI where it has one (Gemini Nano); Tenzy's built-in rules everywhere else, never a dead end.
                 b == Block.REWRITE && input is Payload.Words -> {
-                    if (input.text.isBlank()) stop("Rewrite it didn't find anything in that text.") else {
+                    if (input.text.isBlank()) stop(com.handytools.app.I18n.t("Rewrite it didn't find anything in that text.")) else {
                         val tone = when (TextTidy.rewriteStyle(step.settings["style"])) { "short" -> "short"; "friendly" -> "Friendlier"; "formal" -> "More formal"; else -> "Clearer" }
                         val ai = if (dryRun) null else com.handytools.app.tools.ai.OnDeviceAI.ask(
                             if (tone == "short") com.handytools.app.tools.textstudio.TextWork.instructions(com.handytools.app.tools.textstudio.TextWork.Action.SHORTEN, tone, "")
@@ -121,19 +121,19 @@ object ExtraSteps {
                 }
 
                 b == Block.TEXT_PDF && input is Payload.Words ->
-                    if (input.text.isBlank()) stop("Text to PDF didn't find anything in that text.") else Outcome.Done(Payload.Doc(textPdf(input.text.trim()), "pdf"))
+                    if (input.text.isBlank()) stop(com.handytools.app.I18n.t("Text to PDF didn't find anything in that text.")) else Outcome.Done(Payload.Doc(textPdf(input.text.trim()), "pdf"))
 
                 b == Block.PDF_SHRINK && input is Payload.Doc -> {
                     val src = temp(ctx, input.bytes, "pdf")
                     try {
                         when {
                             pageCount(src) <= 0 -> stop(cantOpen(b))
-                            input.bytes.size <= TextTidy.pdfLimit(step.settings["mb"]) * 1_048_576L -> Outcome.Done(input)     // already fits
+                            input.bytes.size <= com.handytools.app.tools.Bytes.of(TextTidy.pdfLimit(step.settings["mb"])) -> Outcome.Done(input)     // already fits
                             else -> {
                                 // Under the size that was asked for, its words kept; when even the smallest is over, as small as it goes.
                                 val fit = File(ctx.cacheDir, "pdf-step-${System.nanoTime()}.pdf")
                                 val small = withContext(Dispatchers.IO) {
-                                    if (com.handytools.app.tools.fitit.PdfShrink.fit(ctx, src, TextTidy.pdfLimit(step.settings["mb"]) * 1_000_000L, fit) != null) fit else DocEngine.compress(ctx, Uri.fromFile(src))
+                                    if (com.handytools.app.tools.fitit.PdfShrink.fit(ctx, src, com.handytools.app.tools.Bytes.of(TextTidy.pdfLimit(step.settings["mb"])), fit) != null) fit else DocEngine.compress(ctx, Uri.fromFile(src))
                                 }
                                 val bytes = small?.takeIf { it.length() in 1 until input.bytes.size.toLong() }?.readBytes()
                                 small?.delete()
@@ -145,7 +145,7 @@ object ExtraSteps {
 
                 b == Block.PDF_LOCK && input is Payload.Doc -> {
                     val password = step.settings["password"].orEmpty().trim()
-                    if (password.isEmpty()) stop("Lock with a password needs a password. Edit the tool and type one in.")
+                    if (password.isEmpty()) stop(com.handytools.app.I18n.t("Lock with a password needs a password. Edit the tool and type one in."))
                     else withContext(Dispatchers.IO) {
                         pdfbox(ctx)
                         val doc = try { PDDocument.load(input.bytes) } catch (_: Throwable) { null }
@@ -187,7 +187,7 @@ object ExtraSteps {
                             else -> {
                                 // A scan has no words of its own, so read its pages as pictures (the first 20).
                                 val read = scanWords(ctx, src)
-                                if (read.isEmpty()) stop("Read the PDF's words found no words in that PDF.") else Outcome.Done(Payload.Words(read))
+                                if (read.isEmpty()) stop(com.handytools.app.I18n.t("Read the PDF's words found no words in that PDF.")) else Outcome.Done(Payload.Words(read))
                             }
                         }
                     } finally { src.delete() }
@@ -213,9 +213,9 @@ object ExtraSteps {
 
                 b == Block.READ_ALOUD && input is Payload.Words -> {
                     val words = input.text.trim().take((runCatching { TextToSpeech.getMaxSpeechInputLength() }.getOrDefault(4000) - 100).coerceAtLeast(500))
-                    if (words.isEmpty()) stop("Read it aloud didn't find anything in that text.")
+                    if (words.isEmpty()) stop(com.handytools.app.I18n.t("Read it aloud didn't find anything in that text."))
                     else speak(ctx, words, ttsRate(step.settings["speed"]))?.let { Outcome.Done(Payload.Doc(it, "wav")) }
-                        ?: stop("Read it aloud couldn't make the audio on this phone. Check that a voice is installed in Settings, under Text-to-speech.")
+                        ?: stop(com.handytools.app.I18n.t("Read it aloud couldn't make the audio on this phone. Check that a voice is installed in Settings, under Text-to-speech."))
                 }
 
                 b == Block.TRANSLATE && input is Payload.Words -> {
@@ -224,7 +224,7 @@ object ExtraSteps {
                     val guess = runCatching { LanguageIdentification.getClient().identifyLanguage(words.take(2000)).await() }.getOrDefault("und")
                     val from = if (guess == "und") "en" else guess.substringBefore('-')
                     when {
-                        words.isEmpty() -> stop("Translate didn't find anything in that text.")
+                        words.isEmpty() -> stop(com.handytools.app.I18n.t("Translate didn't find anything in that text."))
                         from == to -> Outcome.Done(Payload.Words(words))       // already in that language
                         else -> try { Outcome.Done(Payload.Words(TranslateEngine.translate(from, to, words))) } catch (_: Throwable) {
                             stop("Translate couldn't finish. The first time, it downloads ${TextTidy.languageName(to)} and needs a connection. After that it works with none.")

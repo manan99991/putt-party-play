@@ -89,11 +89,14 @@ internal fun rowsText(vt: com.google.mlkit.vision.text.Text): String {
     return rows.joinToString("\n") { r -> r.sortedBy { it.left }.joinToString("\t") { it.text } }
 }
 
+/** The table in what was read, by where the words stand; null when they don't stand in columns. */
+internal fun sheetOf(seen: com.google.mlkit.vision.text.Text): TablePlaces.Sheet? = TablePlaces.sheet(seen.textBlocks.flatMap { it.lines }.mapNotNull { l -> l.boundingBox?.let { r -> TablePlaces.Cell(l.text, r.left, r.top, r.right, r.bottom, l.elements.mapNotNull { e -> e.boundingBox?.let { TablePlaces.Word(e.text, it.left, it.right) } }) } })
+
 /** A photo's words, in the order its kind needs: a table by its columns, a receipt by its rows, anything else line by line. Waits; not on the main thread. */
 internal fun photoText(bmp: android.graphics.Bitmap): String {
     val seen = com.handytools.app.tools.receipts.ReceiptEyes.read(bmp); val slip = com.handytools.app.tools.receipts.ReceiptRows.text(seen)
     if (DataGrab.detect(slip) == DataGrab.Kind.RECEIPT) return slip
-    val sheet = TablePlaces.sheet(seen.textBlocks.flatMap { it.lines }.mapNotNull { l -> l.boundingBox?.let { r -> TablePlaces.Cell(l.text, r.left, r.top, r.right, r.bottom, l.elements.mapNotNull { e -> e.boundingBox?.let { TablePlaces.Word(e.text, it.left, it.right) } }) } }) ?: return rowsText(seen)
+    val sheet = sheetOf(seen) ?: return rowsText(seen)
     val blanks = TablePlaces.blanks(sheet).take(24); if (blanks.isEmpty()) return sheet.text()
     val rows = sheet.rows.map { it.toMutableList() }; val eye = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
     try { for ((r, c) in blanks) runCatching { again(bmp, sheet.columns[c], sheet.lines[r], eye) }.getOrNull()?.let { rows[r][c] = it } } finally { eye.close() }

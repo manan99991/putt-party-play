@@ -159,7 +159,7 @@ internal object MediaEngine {
         var work = src
         var bytes = jpeg(work, q)
         var n = 0
-        while (bytes.size > limitBytes && n < 14) {
+        while (bytes.size > limitBytes && n < 34 && minOf(work.width, work.height) > 32) {
             if (q > 50) q -= 8 else {
                 scale *= 0.85f
                 val w = (src.width * scale).roundToInt().coerceAtLeast(16)
@@ -528,12 +528,5 @@ internal object MediaEngine {
         return f
     }
 
-    fun human(bytes: Long): String {
-        if (bytes <= 0) return "—"
-        val kb = bytes / 1024.0
-        if (kb < 1024) return "%.0f KB".format(kb)
-        val mb = kb / 1024.0
-        if (mb < 1024) return "%.1f MB".format(mb)
-        return "%.2f GB".format(mb / 1024.0)
-    }
+    fun human(bytes: Long): String = if (bytes <= 0) "—" else com.handytools.app.tools.Bytes.said(bytes)
 }

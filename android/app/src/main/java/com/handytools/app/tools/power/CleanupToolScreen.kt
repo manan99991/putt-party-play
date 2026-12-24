@@ -276,7 +276,7 @@ fun CleanupToolScreen() {
             val r = runCatching { withContext(Dispatchers.IO) { ContactsEngine.scan(ctx) } }.getOrNull()
             cSources = if (r == null) emptyMap() else withContext(Dispatchers.IO) { r.duplicateGroups.associate { g -> groupKey(g) to CleanupEngine.sources(ctx, g) } }
             cReport = r; cBusy = false
-            if (r == null) cNote = "Couldn't read contacts."
+            if (r == null) cNote = com.handytools.app.I18n.t("Couldn't read contacts.")
         }
     }
     LaunchedEffect(contactsGranted, tab) { if (tab == 1 && contactsGranted && cReport == null && !cBusy) scanContacts() }
@@ -365,8 +365,8 @@ private fun SpaceTab(
     onFreeBiggest: () -> Unit = {}, onQuickSort: () -> Unit = {}, videosSeen: Boolean = true, onVideos: () -> Unit = {},
 ) {
     if (!granted) {
-        if (denied) PermissionCard("Photos & videos", "Tenzy needs to see your photos and videos to find what you can free up.", false, settingsIntent, "Open settings", "Scanned on this phone only — nothing is uploaded.")
-        else AskCard("Photos & videos", "Tenzy needs to see your photos and videos to find what you can free up.", "Scanned on this phone only — nothing is uploaded.", onAsk)
+        if (denied) PermissionCard("Photos & videos", com.handytools.app.I18n.t("Tenzy needs to see your photos and videos to find what you can free up."), false, settingsIntent, "Open settings", com.handytools.app.I18n.t("Scanned on this phone only — nothing is uploaded."))
+        else AskCard("Photos & videos", com.handytools.app.I18n.t("Tenzy needs to see your photos and videos to find what you can free up."), com.handytools.app.I18n.t("Scanned on this phone only — nothing is uploaded."), onAsk)
     }
     if (cat == null) {
         val reclaim = scan?.categories?.sumOf { it.bytes } ?: 0L
@@ -393,7 +393,7 @@ private fun SpaceTab(
                 Spacer(Modifier.height(8.dp))
             }
             val cats = scan.categories
-            if (tick >= 0 && cats.all { it.items.isEmpty() }) EmptyState(Icons.Outlined.Photo, "Nothing to clean — your photos are tidy.")
+            if (tick >= 0 && cats.all { it.items.isEmpty() }) EmptyState(Icons.Outlined.Photo, com.handytools.app.I18n.t("Nothing to clean — your photos are tidy."))
             cats.forEach { c ->
                 if (c.items.isEmpty()) return@forEach
                 HCard(Modifier.fillMaxWidth().padding(top = 10.dp)) {
@@ -627,8 +627,8 @@ private fun ContactsTab(
     onMerge: (List<ContactRec>) -> Unit, onKeep: (List<ContactRec>) -> Unit, onRemoveEmpty: () -> Unit, onRescan: () -> Unit,
 ) {
     if (!granted) {
-        if (denied) PermissionCard("Contacts", "Tenzy needs your contacts to find duplicates and merge them.", false, settingsIntent, "Open settings", "Read and merged on this phone only.")
-        else AskCard("Contacts", "Tenzy needs your contacts to find duplicates and merge them.", "Read and merged on this phone only.", onAsk)
+        if (denied) PermissionCard("Contacts", com.handytools.app.I18n.t("Tenzy needs your contacts to find duplicates and merge them."), false, settingsIntent, "Open settings", com.handytools.app.I18n.t("Read and merged on this phone only."))
+        else AskCard("Contacts", com.handytools.app.I18n.t("Tenzy needs your contacts to find duplicates and merge them."), com.handytools.app.I18n.t("Read and merged on this phone only."), onAsk)
         return
     }
     Spacer(Modifier.height(8.dp))
@@ -692,7 +692,7 @@ private fun ContactsTab(
 private fun TrashTab(items: List<CleanItem>, modern: Boolean, status: String?, onRestore: () -> Unit, onPurge: () -> Unit) {
     Spacer(Modifier.height(8.dp))
     if (items.isEmpty()) {
-        EmptyState(Icons.Outlined.Delete, "Trash is empty.", "Anything you move here can be restored.")
+        EmptyState(Icons.Outlined.Delete, com.handytools.app.I18n.t("Trash is empty."), com.handytools.app.I18n.t("Anything you move here can be restored."))
         status?.let { NoteText(it) }
         return
     }

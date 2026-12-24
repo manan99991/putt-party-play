@@ -97,7 +97,7 @@ object SeeLogic {
         val scene = p.labels.firstOrNull { it.first !in generic }?.first
         if (scene != null) parts.add("Looks like ${article(scene)} $scene.")
         else p.labels.firstOrNull()?.first?.let { parts.add("I see $it.") }
-        if (p.people == 1) parts.add("One person in view.") else if (p.people > 1) parts.add("${p.people} people in view.")
+        if (p.people == 1) parts.add(com.handytools.app.I18n.t("One person in view.")) else if (p.people > 1) parts.add("${p.people} people in view.")
         if (p.animals.isNotEmpty()) {
             val counts = p.animals.groupBy { it }.mapValues { it.value.size }.map { (k, n) -> if (n == 1) "a $k" else "$n ${k}s" }
             parts.add("Also " + counts.joinToString(" and ") + ".")
@@ -105,7 +105,7 @@ object SeeLogic {
         val others = p.labels.drop(1).map { it.first }.filter { it !in generic && it != scene }.take(3)
         if (others.isNotEmpty()) parts.add("Nearby: " + others.joinToString(", ") + ".")
         if (p.text.isNotEmpty()) parts.add("Text reads: ${p.text.take(4).joinToString(", ")}.")
-        if (parts.isEmpty()) return "Nothing I can name — try pointing at something with more light."
+        if (parts.isEmpty()) return com.handytools.app.I18n.t("Nothing I can name — try pointing at something with more light.")
         return parts.joinToString(" ")
     }
 

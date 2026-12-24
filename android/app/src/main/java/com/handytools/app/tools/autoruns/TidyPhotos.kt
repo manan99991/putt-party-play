@@ -90,6 +90,6 @@ object TidyPhotos {
     /** What the notification says. */
     fun notice(groups: List<Group>): String {
         val n = groups.sumOf { it.remove.size }
-        return com.handytools.app.I18n.fmt("%d photos could go to the bin and free %@ — you choose.", n, HeavyVideos.human(groups.sumOf { it.bytes }))
+        return com.handytools.app.I18n.fmt("%d photos could go to the trash and free %@ — you choose.", n, HeavyVideos.human(groups.sumOf { it.bytes }))
     }
 }

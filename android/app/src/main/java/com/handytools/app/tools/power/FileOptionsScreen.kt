@@ -236,6 +236,7 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
     wrong?.takeIf { it != com.handytools.app.tools.DamagedFile.LOCKED }?.let { why ->
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
             FileHead(u, m); WrongNote(why, u)
+            if (why == com.handytools.app.tools.DamagedFile.CUT) OpenFirstRow(line) { onOpen(u) }
             Text(I18n.t("It may not have downloaded all the way: get it or have it sent again."), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground)
             OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
             OptionRow(Icons.Outlined.Share, "Share or save", "Send it on, or keep a copy", Modifier.testTag("file-share")) { shareAll(ctx, listOf(u)) }
@@ -255,7 +256,10 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
             lead = if (kind != Kind.IMAGE) null else ({
                 val one = remember(u) { listOf(u) }
                 val look = rememberPileLook(one, remember(u) { mapOf(u to Kind.IMAGE) })
-                if (look.slips.isNotEmpty()) ReceiptsCard(one, look) else if (look.unread(one).isNotEmpty() && !look.stopped) UnreadCard(one, 1, look)
+                val openTool = com.handytools.app.LocalOpenTool.current
+                if (look.slips.isNotEmpty()) ReceiptsCard(one, look)
+                else if (look.kinds[u] == PileKind.TABLE) LeadCard(I18n.t("Copy the table"), I18n.t("Into a spreadsheet, each value under its own heading."), "Copy it", "lead-table") { com.handytools.app.tools.ToolInbox.give(ctx, "scancsv", one); openTool?.invoke("scancsv") }
+                else if (look.unread(one).isNotEmpty() && !look.stopped) UnreadCard(one, 1, look)
             }))
         return
     }

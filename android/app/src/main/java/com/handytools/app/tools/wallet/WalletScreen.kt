@@ -91,7 +91,7 @@ fun WalletScreen() {
         if (atLimit) Text(com.handytools.app.I18n.f("Free keeps %@ cards. Go Pro for unlimited.", Limits.FREE_WALLET_CARDS),
             style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(vertical = 8.dp))
         HPrimaryButton("Add a card", enabled = !atLimit, modifier = Modifier.fillMaxWidth()) { adding = true }
-        if (cards.isEmpty()) com.handytools.app.ui.ExampleCard("Photograph the barcode once, or type its number. At the till, tap the card and its barcode fills the screen.") {
+        if (cards.isEmpty()) com.handytools.app.ui.ExampleCard("Photograph the barcode once, or type its number. At the checkout, tap the card and its barcode fills the screen.") {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.CreditCard, null, tint = HandyColors.Accent)
                 Spacer(Modifier.size(12.dp))

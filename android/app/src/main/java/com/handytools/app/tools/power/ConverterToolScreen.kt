@@ -151,7 +151,7 @@ fun ConverterToolScreen() {
                 val ok = withContext(Dispatchers.IO) {
                     runCatching { ctx.contentResolver.openOutputStream(dest)?.use { out -> file.inputStream().use { it.copyTo(out) } } }.isSuccess
                 }
-                if (ok) page.saved(); savedNote = if (ok) "Saved to the location you chose." else "Couldn't write there — try Share instead."
+                if (ok) page.saved(); savedNote = if (ok) com.handytools.app.I18n.t("Saved to the location you chose.") else "Couldn't write there — try Share instead."
             }
         }
     }

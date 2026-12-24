@@ -97,7 +97,7 @@ private val TRANSLATE_LANGS = listOf(
 private fun toast(ctx: Context, msg: String) = Toast.makeText(ctx, msg, Toast.LENGTH_SHORT).show()
 
 /** Starts the intent; on failure shows [fallback] and runs [onFail] (e.g. copy the data instead). */
-private fun open(ctx: Context, intent: Intent, fallback: String = "No app on this phone can do that.", onFail: () -> Unit = {}) {
+private fun open(ctx: Context, intent: Intent, fallback: String = com.handytools.app.I18n.t("No app on this phone can do that."), onFail: () -> Unit = {}) {
     try { ctx.startActivity(intent); com.handytools.app.tools.Handed.over() } catch (_: Exception) { toast(ctx, fallback); onFail() }
 }
 
@@ -218,7 +218,7 @@ fun ColumnScope.CapturePanel() {
             val f = withContext(Dispatchers.IO) {
                 runCatching { CaptureImages.toPdf(bmp, File(ctx.cacheDir, (result?.let { CaptureClassifier.fileStem(it) } ?: "capture") + ".pdf")) }.getOrNull()
             }
-            if (f == null) toast(ctx, "Couldn't make the PDF — try again.") else com.handytools.app.tools.LookFirst.show(f, "application/pdf")
+            if (f == null) toast(ctx, com.handytools.app.I18n.t("Couldn't make the PDF — try again.")) else com.handytools.app.tools.LookFirst.show(f, "application/pdf")
         }
     }
 
@@ -226,7 +226,7 @@ fun ColumnScope.CapturePanel() {
         val bmp = bitmap ?: return
         scope.launch {
             val f = withContext(Dispatchers.IO) { runCatching { CaptureImages.saveJpeg(bmp, File(ctx.cacheDir, "capture_share.jpg")) }.getOrNull() }
-            if (f == null) toast(ctx, "Couldn't share that photo.") else Share.file(ctx, f, "image/jpeg")
+            if (f == null) toast(ctx, com.handytools.app.I18n.t("Couldn't share that photo.")) else Share.file(ctx, f, "image/jpeg")
         }
     }
 
@@ -382,7 +382,7 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
                 val f = File(ctx.cacheDir, CaptureClassifier.fileStem(r) + ".csv")
                 runCatching { f.writeText(CaptureClassifier.csv(r)) }
                     .onSuccess { com.handytools.app.tools.LookFirst.show(f, "text/csv") }
-                    .onFailure { toast(ctx, "Couldn't write the CSV — try again.") }
+                    .onFailure { toast(ctx, com.handytools.app.I18n.t("Couldn't write the CSV — try again.")) }
             }
             ActionButton(readLabel, false, onSpeak)
         }
@@ -396,13 +396,13 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
                     if (r.company.isNotBlank()) putExtra(ContactsContract.Intents.Insert.COMPANY, r.company)
                     if (r.title.isNotBlank()) putExtra(ContactsContract.Intents.Insert.JOB_TITLE, r.title)
                     putExtra(ContactsContract.Intents.Insert.NOTES, "Scanned with Tenzy")
-                }, "No contacts app found — the card text is copied instead.") { copy(ctx, r.text, "Copied the card text") }
+                }, com.handytools.app.I18n.t("No contacts app found — the card text is copied instead.")) { copy(ctx, r.text, "Copied the card text") }
             }
             if (r.phone.isNotBlank()) ActionButton("📞 Call ${r.phone}", false) {
-                open(ctx, Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + r.phone.filter { it.isDigit() || it == '+' })), "This device can't make calls — number copied.") { copy(ctx, r.phone, "Copied ${r.phone}") }
+                open(ctx, Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + r.phone.filter { it.isDigit() || it == '+' })), com.handytools.app.I18n.t("This device can't make calls — number copied.")) { copy(ctx, r.phone, "Copied ${r.phone}") }
             } else ActionButton("📞 No phone number found — copy card text", false) { copy(ctx, r.text, "Copied the card text") }
             if (r.email.isNotBlank()) ActionButton("✉️ Email ${r.email}", false) {
-                open(ctx, Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + r.email)), "No email app found — address copied.") { copy(ctx, r.email, "Copied ${r.email}") }
+                open(ctx, Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + r.email)), com.handytools.app.I18n.t("No email app found — address copied.")) { copy(ctx, r.email, "Copied ${r.email}") }
             } else ActionButton("✉️ No email found — copy card text", false) { copy(ctx, r.text, "Copied the card text") }
             ActionButton(readLabel, false, onSpeak)
         }
@@ -416,10 +416,10 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
                     .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, end)
                     .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, r.startMs != null && r.endMs != null && r.endMs - r.startMs == 24 * 3_600_000L)
                     .putExtra(CalendarContract.Events.EVENT_LOCATION, r.venue)
-                    .putExtra(CalendarContract.Events.DESCRIPTION, r.text), "No calendar app found — event text copied.") { copy(ctx, r.text, "Copied") }
+                    .putExtra(CalendarContract.Events.DESCRIPTION, r.text), com.handytools.app.I18n.t("No calendar app found — event text copied.")) { copy(ctx, r.text, "Copied") }
             }
             if (r.venue.isNotBlank()) ActionButton("🗺️ Open in Maps · ${r.venue.take(28)}", false) {
-                open(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(r.venue))), "No maps app found — venue copied.") { copy(ctx, r.venue, "Copied ${r.venue}") }
+                open(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(r.venue))), com.handytools.app.I18n.t("No maps app found — venue copied.")) { copy(ctx, r.venue, "Copied ${r.venue}") }
             } else ActionButton("🗺️ No venue found — search the flyer text in Maps", false) {
                 open(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(r.event.ifBlank { r.text.take(60) }))))
             }

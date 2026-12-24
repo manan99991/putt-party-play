@@ -459,7 +459,7 @@ fun VoiceToolScreen() {
         }
         Spacer(Modifier.height(HandyTokens.Space12))
 
-        PermissionCard("Microphone", "Needed to record and transcribe. Audio stays on your phone.", granted = !micDenied, intent = settingsIntent, buttonText = "Open settings")
+        PermissionCard("Microphone", com.handytools.app.I18n.t("Needed to record and transcribe. Audio stays on your phone."), granted = !micDenied, intent = settingsIntent, buttonText = "Open settings")
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             HPrimaryButton(

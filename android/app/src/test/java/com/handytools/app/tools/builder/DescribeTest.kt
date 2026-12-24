@@ -19,7 +19,7 @@ class DescribeTest {
     @Test fun oneSizeIsOneShrink() = assertEquals(listOf("Cover the faces and leave the writing", "Make a PDF", "Make the PDF smaller than 2 MB"), said("hide the faces in my photo, make it smaller than 2 MB and turn it into a pdf"))
 
     @Test fun wordsNobodySaidAreAskedFor() {
-        val c = plan("add a watermark to my photo").chain; assertTrue(c.steps.any { Describe.waits(it) }); assertEquals("Write your words and today's date across it", Describe.say(c.steps[0]))
+        val c = plan("add a watermark to my photo").chain; assertTrue(c.steps.any { Describe.waits(it) }); assertEquals("no date unless it was asked for", "Write your words across it", Describe.say(c.steps[0]))
         assertFalse("said, so not asked", plan("add a watermark saying SOLD to my photo").chain.steps.any { Describe.waits(it) })
         assertTrue("a password is asked for", plan("lock my pdf with a password").chain.steps.any { Describe.waits(it) })
         assertTrue("no watermark on a card nobody asked one for", plan("put the two sides of my driving licence on one page").chain.steps.none { it.block == Block.WATERMARK })
@@ -55,6 +55,29 @@ class DescribeTest {
     @Test fun nothingCloseOffersNothing() {
         for (q in listOf("order me a pizza", "what is the capital of france", "tell me a joke", "book a flight to london", "is it going to rain tomorrow", "who won the game last night")) (Describe.read(q) as? Describe.Said.None ?: throw AssertionError("not for Tenzy: $q")).let { assertEquals(q, emptyList<String>(), it.near) }
         assertEquals("a photo goes to the tool for photos", "scenes", (Describe.read("remove the background and put me on a beach") as Describe.Said.Own).route)
+    }
+
+    /** The settings that were said are the step's, in any language and for any rule that made the step. */
+    @Test fun whatWasSaidAboutAStepIsOnTheStep() {
+        assertEquals("Make the PDF smaller than 500 KB", said("shrink this pdf to 500 kb").last()); assertEquals("Make the photo smaller than 200 KB", said("make my photo black and white and shrink it to 200 KB").last())
+        val cut = Chain("x", "", listOf(Step(Block.VIDEO_TRIM, mapOf("side" to "first", "secs" to "30"))))
+        for (q in listOf("最初の5秒だけ残して", "die ersten 5 Sekunden behalten", "solo los primeros 5 segundos", "पहले 5 सेकंड")) assertEquals(q, "5", PlanFill.settings(q, cut).steps[0].settings["secs"])
+        assertEquals(listOf("Cover all writing and leave the faces"), said("hide the text but leave the faces alone")); assertEquals(listOf("Cover the faces and leave the writing"), said("blur the faces but keep the names readable"))
+        assertEquals("Write “DRAFT” across it", said("write DRAFT across my photo")[0]); assertEquals("it", PlanFill.tongue("traduci in italiano")); assertEquals("en", PlanFill.tongue("la foto in inglese")); assertEquals("ja", PlanFill.tongue("turn it into Japanese")); assertNull(PlanFill.tongue("a menu in italian"))
+        assertEquals("Add it to your list in My sheets", said("add what this photo says to my running list").last())
+    }
+
+    /** A part that was left out and a step does is one tap away, and lands where it fits. */
+    @Test fun aPartLeftOutCanBeAdded() {
+        val p = plan("take where and when out of my photo and turn it into a pdf"); assertEquals(listOf(Block.STRIP_LOCATION), p.more.map { it.step.block }); assertEquals(listOf(Block.STRIP_LOCATION, Block.PHOTO_PDF), p.more[0].chain.steps.map { it.block })
+        val q = plan("transforme ce texte en pdf et protège-le avec un mot de passe"); assertTrue(q.chain.steps.any { it.block == Block.PDF_LOCK } || q.more.any { it.step.block == Block.PDF_LOCK && it.chain.steps.last().block == Block.PDF_LOCK })
+        assertTrue("nothing no step does is offered as one", plan("put page numbers on my pdf and shrink it").more.none { it.step.block == Block.PDF_PAGES })
+        assertEquals("what comes closest is there to look at", "Put today's date on it", (Describe.read("put the date on my photo") as Describe.Said.None).maybe!!.let { Describe.say(it.chain.steps.single()) })
+    }
+
+    @Test fun toolsAreToldApartByName() {
+        fun name(b: Block, vararg s: Pair<String, String>) = ChainPlanner.named(Chain("x", "", listOf(Step(b, s.toMap()))))
+        assertEquals("Shrink to 200 KB", name(Block.SHRINK, "mb" to "0.2")); assertEquals("Shrink to 300 KB", name(Block.SHRINK, "mb" to "0.3")); assertTrue(name(Block.HIDE_SENSITIVE, "what" to "faces").let { "writing" !in it }); assertEquals("Translate into Japanese", name(Block.TRANSLATE, "to" to "ja"))
     }
 
     /** Words that say the reverse, in ways no rule knew (my own sentences, 23 Dec). */

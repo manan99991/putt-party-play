@@ -253,13 +253,53 @@ class JoinedFaultsOnDeviceTest {
     /** A shrink never hands back a bigger file, however often it is asked and however loose the limit. */
     @Test fun aShrinkNeverGrowsAFile() = kotlinx.coroutines.runBlocking<Unit> {
         var v = file("files/clip.mov"); val said = StringBuilder()
-        for (i in 1..3) { val out = com.handytools.app.tools.builder.VideoSteps.shrink(ctx, android.net.Uri.fromFile(v), 50)!!; said.append("${v.length()} > ${out.length()}; "); assertTrue(said.toString(), out.length() <= v.length()); v = out }
+        for (i in 1..3) { val out = com.handytools.app.tools.builder.VideoSteps.shrink(ctx, android.net.Uri.fromFile(v), 50_000_000L)!!; said.append("${v.length()} > ${out.length()}; "); assertTrue(said.toString(), out.length() <= v.length()); v = out }
         val made = com.handytools.app.tools.power.VideoMake.shrink(ctx, android.net.Uri.fromFile(v), 50_000_000L) { }!!; said.append("video page ${v.length()} > ${made.file.length()}; "); assertTrue(said.toString(), made.file.length() <= v.length())
         var p = file("receipts/harbour-cafe.jpg")
         for (i in 1..3) { val b = com.handytools.app.tools.power.MediaEngine.loadImage(ctx, android.net.Uri.fromFile(p))!!; val e = com.handytools.app.tools.power.Smaller.photo(b.bitmap, 2L * 1_048_576, p.length()).bytes
             said.append("photo ${p.length()} > ${e.size}; "); assertTrue(said.toString(), e.size <= p.length()); p = File(p.parentFile, "again-$i.jpg").also { it.writeBytes(e) } }
         val pdf = file("files/letter.pdf"); val small = com.handytools.app.tools.power.DocEngine.compress(ctx, android.net.Uri.fromFile(pdf)); said.append("pdf ${pdf.length()} > ${small?.length()}"); assertTrue(said.toString(), small == null || small.length() < pdf.length())
         android.util.Log.i("NEWWORK", "NEWWORK|shrinks|$said")
+    }
+
+    /** "Under 200 KB" is 200,000 bytes and never one more, wherever a size is promised; what can't get there says so. */
+    @Test fun aPromisedSizeIsKeptToTheByte() = kotlinx.coroutines.runBlocking<Unit> {
+        val r = java.util.Random(7); val said = StringBuilder(); fun ok(what: String, bytes: Long, limit: Long) { said.append("$what $bytes/$limit; "); assertTrue(said.toString(), bytes in 1..limit) }
+        // As grainy as a photo in poor light: hard to make small.
+        val noisy = Bitmap.createBitmap(2400, 1800, Bitmap.Config.ARGB_8888).also { b -> val row = IntArray(2400); for (y in 0 until 1800) { for (x in row.indices) row[x] = android.graphics.Color.rgb(90 + x / 24 + r.nextInt(50), 80 + y / 18 + r.nextInt(50), 120 + r.nextInt(50)); b.setPixels(row, 0, 2400, 0, y, 2400, 1) } }
+        val B = com.handytools.app.tools.builder.ChainRunner
+        fun bytes(o: com.handytools.app.tools.builder.Outcome) = ((o as com.handytools.app.tools.builder.Outcome.Done).value as com.handytools.app.tools.builder.Payload.Doc).bytes.size.toLong()
+        for (mb in listOf("0.05", "0.1", "0.2", "0.24", "0.5", "1")) ok("photo $mb", bytes(B.run(Chain("s", "s", listOf(Step(Block.ART_FILTER, mapOf("style" to "noir")), Step(Block.SHRINK, mapOf("mb" to mb)))), com.handytools.app.tools.builder.Payload.Pic(noisy))), com.handytools.app.tools.Bytes.of(mb.toDouble()))
+        ok("photo page", com.handytools.app.tools.power.Smaller.photo(noisy, 500_000L, 0L).bytes.size.toLong(), 500_000L)
+        val pdf = com.handytools.app.tools.builder.JpegPdf.make((1..4).map { com.handytools.app.tools.builder.JpegPdf.page(noisy) }); assertTrue("something to shrink: ${pdf.size}", pdf.size > 2_000_000)
+        for (mb in listOf("0.5", "1", "2")) ok("pdf $mb", bytes(B.run(Chain("p", "p", listOf(Step(Block.PDF_SHRINK, mapOf("mb" to mb)))), com.handytools.app.tools.builder.Payload.Doc(pdf, "pdf"))), com.handytools.app.tools.Bytes.of(mb.toDouble()))
+        val clip = com.handytools.app.tools.builder.VideoSteps.trim(ctx, android.net.Uri.fromFile(file("tools-a/long.mp4")), 0, 20_000L)!!
+        for (mb in listOf("0.5", "0.3")) { val o = B.run(Chain("v", "v", listOf(Step(Block.VIDEO_SHRINK, mapOf("mb" to mb)))), com.handytools.app.tools.builder.Payload.Clip(android.net.Uri.fromFile(clip))) as com.handytools.app.tools.builder.Outcome.Done
+            ok("video $mb of ${clip.length()}", com.handytools.app.tools.power.MediaEngine.sizeOf(ctx, (o.value as com.handytools.app.tools.builder.Payload.Clip).uri), com.handytools.app.tools.Bytes.of(mb.toDouble())) }
+        ok("video page", com.handytools.app.tools.power.VideoMake.shrink(ctx, android.net.Uri.fromFile(clip), 400_000L) { }!!.file.length(), 400_000L)
+        // Fit, for each limit it offers a photo, and a PDF and a video at theirs.
+        for (t in listOf(2_000_000L, 1_000_000L, 500_000L, 240_000L, 200_000L, 100_000L, 50_000L)) ok("fit photo", com.handytools.app.tools.fitit.FitEngine.photo(noisy, t)!!.bytes.size.toLong(), t)
+        val heavy = File(File(ctx.cacheDir, "joined"), "heavy.pdf").also { it.writeBytes(pdf) }; for (t in listOf(2_000_000L, 1_000_000L, 500_000L)) { val o = File(heavy.parentFile, "fit-$t.pdf"); assertTrue("$said pdf $t", com.handytools.app.tools.fitit.PdfShrink.fit(ctx, heavy, t, o) != null); ok("fit pdf", o.length(), t) }
+        ok("fit video", com.handytools.app.tools.fitit.FitEngine.video(ctx, android.net.Uri.fromFile(clip), 1_000_000L) { }!!.file.length(), 1_000_000L)
+        // The apps with a stated size: the clip is made to weigh more than each takes, by padding that a player skips.
+        for (p in com.handytools.app.tools.postit.PostIt.platforms.filter { it.maxBytes != null }) {
+            val over = File(heavy.parentFile, "over-${p.id}.mp4"); clip.copyTo(over, true)
+            java.io.RandomAccessFile(over, "rw").use { f -> val pad = p.maxBytes!! + 5_000_000L - f.length(); f.seek(f.length()); f.writeInt(pad.toInt()); f.write("free".toByteArray()); f.setLength(f.length() + pad - 8) }
+            val made = com.handytools.app.tools.postit.PostIt.prepare(ctx, android.net.Uri.fromFile(over), p); assertTrue("${p.id}: something came out", made.isNotEmpty()); made.forEach { ok(p.id + " from ${over.length()}", it.length(), p.maxBytes!!) }; over.delete()
+        }
+        android.util.Log.i("NEWWORK", "NEWWORK|sizes kept|$said")
+    }
+
+    /** A photo of a table leads with the table; a photo of a cat doesn't. */
+    @Test fun aSharedTableLeadsWithCopyingIt() {
+        send(file("receipts/table.png"), type = "image/png"); until(90_000) { tag("lead-table") }; Shots.save("joined-lead-table"); rule.onNode(hasTestTag("lead-table-go")).performScrollTo().performClick(); until(90_000) { says("Save as Excel") }
+        open?.close(); send(file("tools-b/cat.jpg"), type = "image/jpeg"); until { says("Tools for a photo") }; until(60_000) { !tag("pile-reading") }; Thread.sleep(6_000); rule.waitForIdle(); assertFalse(tag("lead-table"))
+    }
+
+    /** What was left out and a step does is one tap away, before anything is built. */
+    @Test fun aPartLeftOutIsAddedWithOneTap() {
+        inst.runOnMainSync { BuilderHandoff.ask = "take where and when out of my photo and turn it into a pdf" }; page("builder"); until { tag("plan-page") && tag("plan-add-0") }; Shots.save("joined-plan-add")
+        rule.onNode(hasTestTag("plan-add-0")).performScrollTo().performClick(); until { !tag("plan-add-0") && says("1. Take out where and when it was taken") && says("2. Make a PDF") }
     }
 
     /** A tool is named for its steps and says in one line what it will do; when nothing can be built, the nearest tools are there to tap. */
@@ -343,7 +383,7 @@ class JoinedFaultsOnDeviceTest {
         try {
             send(file("tools-b/cat.jpg"), type = "image/jpeg"); until { says("Tools for a photo") }; until { marks() > 3 }; Shots.save("joined-pro-marks")
             open?.close(); page("alltools"); until { tag("allhelpers-search") }; rule.onNode(hasTestTag("allhelpers-search")).performTextInput("collage"); until { marks() >= 1 }
-            open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "make my photo black and white and shrink it" }; page("builder"); until { tag("plan-page") && marks() == 1 }; Shots.save("joined-plan-pro")
+            open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "make my photo black and white and shrink it" }; page("builder"); until { tag("plan-page") && marks() == 2 }; Shots.save("joined-plan-pro")
             b.setPreviewPremium(true); until { marks() == 0 }
         } finally { b.setPreviewPremium(was) }
     }

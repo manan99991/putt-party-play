@@ -592,9 +592,5 @@ internal object DocEngine {
         return out.toList()
     }
 
-    fun prettySize(bytes: Long): String {
-        if (bytes <= 0) return ""
-        val kb = bytes / 1024.0
-        return if (kb < 1024) "%.0f KB".format(kb) else "%.2f MB".format(kb / 1024)
-    }
+    fun prettySize(bytes: Long): String = if (bytes <= 0) "" else com.handytools.app.tools.Bytes.said(bytes)
 }

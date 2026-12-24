@@ -114,24 +114,25 @@ object PaperFinds {
         receipts to dedupedCards(cards).map { it.copy(already = existing(ctx, it)) }
     }
     /** What one photo turned out to be: its words, the receipts in it (two can lie side by side), or a card. [words] null: the reader didn't answer. */
-    class Seen(val words: String?, val receipts: List<Receipt> = emptyList(), val texts: List<String> = emptyList(), val card: Card? = null)
+    class Seen(val words: String?, val receipts: List<Receipt> = emptyList(), val texts: List<String> = emptyList(), val card: Card? = null, /** Its words stand in columns. */ val table: Boolean = false)
     /** Reads [uris] (true: a PDF, its first page) and says what each is the moment it's read. The whole picture is read, never a part cut out of it. */
     /** With someone watching, a slow phone's reader is given all the time it needs: they see how far it is and can stop it. Only one that has
      *  said nothing at all for this long is taken for stuck, and then it's said, with a way to try again. */
     internal var patience = 180_000L
     /** A stand-in for the phone's reader, for the tests. */
     internal var standIn: ((Bitmap) -> String?)? = null
+    private const val TABLE = "\u000B"          // before the words when they stand in columns
     suspend fun readThese(ctx: Context, uris: Map<Uri, Boolean>, progress: (Int, Int) -> Unit, seen: (Uri, Seen) -> Unit) = withContext(Dispatchers.Default) {
         val now = System.currentTimeMillis(); val told = java.util.Collections.synchronizedSet(HashSet<Uri>())
         val shots = uris.keys.mapIndexed { i, u -> Shot(u.toString(), taken(ctx, u) ?: now, now - i) {
             (if (uris[u] == true) com.handytools.app.tools.power.DocEngine.loadPage(ctx, u, true, 0) else PhotoDays.small(ctx, u, 2400))?.let(::sized) } }
-        fun read(b: Bitmap): String? = standIn?.let { return it(b) } ?: com.handytools.app.tools.receipts.ReceiptRows.parts(com.handytools.app.tools.receipts.ReceiptEyes.read(b)).joinToString("\u000C")
+        fun read(b: Bitmap): String? = standIn?.let { return it(b) } ?: com.handytools.app.tools.receipts.ReceiptEyes.read(b).let { v -> (if (com.handytools.app.tools.scancsv.sheetOf(v) != null) TABLE else "") + com.handytools.app.tools.receipts.ReceiptRows.parts(v).joinToString("\u000C") }
         run {
             if (standIn == null) wake(patience)
-            sweep(shots, Limits(open = 30_000, read = patience), words = ::read, progress = progress) { s, text, b ->
-                val u = Uri.parse(s.id); told += u; val parts = text.split("\u000C"); val looks = if (parts.size == 1) look(b) else 0L
+            sweep(shots, Limits(open = 30_000, read = patience), words = ::read, progress = progress) { s, all, b ->
+                val u = Uri.parse(s.id); told += u; val table = all.startsWith(TABLE); val text = all.removePrefix(TABLE); val parts = text.split("\u000C"); val looks = if (parts.size == 1) look(b) else 0L
                 val found = parts.mapIndexedNotNull { i, t -> receipt(if (i == 0) s.id else "${s.id}#$i", s.created, 0L, t, looks)?.let { it to t } }
-                seen(u, Seen(text, found.map { it.first }, found.map { it.second }, if (found.isEmpty()) card(s, text) else null))
+                seen(u, Seen(text, found.map { it.first }, found.map { it.second }, if (found.isEmpty()) card(s, text) else null, table))
             }
         }
         uris.keys.filter { it !in told }.forEach { seen(it, Seen(null)) }

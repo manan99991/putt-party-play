@@ -72,12 +72,5 @@ object StorageEngine {
         return StorageReport(total, free, used, photoCount, photoBytes, videoCount, videoBytes, folders, largest)
     }
 
-    fun human(bytes: Long): String {
-        if (bytes <= 0) return "0 MB"
-        val kb = bytes / 1024.0
-        if (kb < 1024) return "%.0f KB".format(kb)
-        val mb = kb / 1024.0
-        if (mb < 1024) return "%.1f MB".format(mb)
-        return "%.2f GB".format(mb / 1024.0)
-    }
+    fun human(bytes: Long): String = if (bytes <= 0) "0 MB" else com.handytools.app.tools.Bytes.said(bytes)
 }

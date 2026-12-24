@@ -158,9 +158,9 @@ private fun ScanTab() {
     } else {
         Spacer(Modifier.height(HandyTokens.Space12))
         if (camDenied) {
-            com.handytools.app.ui.PermissionCard("Camera", "Tenzy needs the camera to scan codes live. You can still scan a code from a picture below.", false,
+            com.handytools.app.ui.PermissionCard("Camera", com.handytools.app.I18n.t("Tenzy needs the camera to scan codes live. You can still scan a code from a picture below."), false,
                 android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:${ctx.packageName}")),
-                "Open settings", "The camera is only used while you scan — nothing is recorded or uploaded.")
+                "Open settings", com.handytools.app.I18n.t("The camera is only used while you scan — nothing is recorded or uploaded."))
         } else {
             HPrimaryButton("Allow camera") { permLauncher.launch(Manifest.permission.CAMERA) }
             NoteText(com.handytools.app.I18n.t("Camera access lets you scan live. You can also scan a picture from your gallery without it."))

@@ -21,6 +21,8 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -73,11 +75,11 @@ class StoreShotsTest {
     /** Pages are drawn while the test lets them, so it keeps nudging. */
     private fun live(ms: Long) { val t = System.currentTimeMillis() + ms; while (System.currentTimeMillis() < t) { runCatching { rule.waitForIdle() }; Thread.sleep(150) } }
     /** Full size: Google wants at least 1080 across. */
-    private fun shoot(name: String) { runCatching { ui.pressBackIfKeyboard() }; live(1_500); val b = inst.uiAutomation.takeScreenshot()
+    private fun shoot(name: String, /** The page's last line in the picture. */ last: String? = null) { runCatching { ui.pressBackIfKeyboard() }; live(1_500); val b = inst.uiAutomation.takeScreenshot()
         File(File(ctx.filesDir, "shots").also { it.mkdirs() }, "store-$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        wholeRows()?.let { File(File(ctx.filesDir, "shots"), "store-$name.txt").writeText(it) } }
+        wholeRows(last)?.let { File(File(ctx.filesDir, "shots"), "store-$name.txt").writeText(it) } }
     /** Where the last whole row ends and the phone's bar begins, so the finished picture never stops in the middle of one: "2010 2274". */
-    private fun wholeRows(): String? = runCatching {
+    private fun wholeRows(last: String?): String? = runCatching {
         val root = rule.onAllNodes(androidx.compose.ui.test.isRoot(), useUnmergedTree = true).fetchSemanticsNodes().first(); val h = root.size.height
         val bar = androidx.core.view.ViewCompat.getRootWindowInsets((root.root as androidx.compose.ui.platform.ViewRootForTest).view)!!.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars()).bottom; val end = h - bar
         val rows = ArrayList<Pair<Int, Int>>()
@@ -86,6 +88,7 @@ class StoreShotsTest {
         walk(root)
         // Up from the bar until no row is crossed; a tappable row is kept or left out whole.
         var cut = end; while (true) { val crossed = rows.filter { it.first < cut - 2 && it.second > cut + 2 }; if (crossed.isEmpty()) break; cut = crossed.minOf { it.first } - 8 }
+        last?.let { t -> rule.onAllNodes(hasText(t, substring = true), useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()?.let { cut = minOf(cut, (it.positionInRoot.y + it.size.height).toInt() + 24) } }
         if (cut < h * 0.6) null else "$cut $end"
     }.getOrNull()
     private fun UiDevice.pressBackIfKeyboard() { if (executeShellCommand("dumpsys input_method").contains("mInputShown=true")) pressBack() }
@@ -106,10 +109,11 @@ class StoreShotsTest {
         ctx.contentResolver.openOutputStream(u)!!.use { b.compress(Bitmap.CompressFormat.JPEG, 100, it) }; put += u }
 
     @Test fun s1FourReceiptsToExcel() {
-        val u = ArrayList(listOf("harbour-cafe.jpg", "pine-hardware.png", "lakeside-books.webp", "corner-market.webp").map { Share.address(ctx, asset("receipts/$it")) })
+        val u = ArrayList(listOf("store/harbor-cafe.jpg", "receipts/pine-hardware.png", "receipts/lakeside-books.webp", "receipts/corner-market.webp").map { Share.address(ctx, asset(it)) })
         open = ActivityScenario.launch<MainActivity>(Intent(Intent.ACTION_SEND_MULTIPLE).setClass(ctx, MainActivity::class.java).setType("image/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK).putParcelableArrayListExtra(Intent.EXTRA_STREAM, u))
-        until(120_000) { (0..3).all { there("receipt-row-$it") } && !there("pile-reading") }; shoot("1-found"); tap("receipts-to-excel"); until { there("table-view") && says("HARBOUR CAFE") }; shoot("1-receipts")
+        until(120_000) { (0..3).all { there("receipt-row-$it") } && !there("pile-reading") }; shoot("1-found"); tap("receipts-to-excel"); until { there("table-view") && says("HARBOR CAFE") }; shoot("1-receipts")
     }
+    /** The face is AI-made (Hugging Face Space Z-Image Turbo), nobody real. */
     @Test fun s2FaceEffect() {
         page("videofx", asset("store/selfie.mp4")); until { there("fx-preview-make") }; tap("fx-tab-faces"); tap("fx-funny-sunglasses"); tap("fx-preview-make"); live(3_000)
         until(180_000) { there("fx-preview") }; live(3_000)
@@ -119,10 +123,12 @@ class StoreShotsTest {
         for (i in 0 until 4) landscape(i).let { gallery(it, "IMG_20260${i + 5}14_1${i}3205.jpg"); it.recycle() }
         page("shrinkphotos"); tap("shrink-find"); until(60_000) { there("shrink-run") }; tap("shrink-run"); until(240_000) { says("You'll get back") }; shoot("3-space")
     }
-    @Test fun s4Scam() {
+    /** Everything a little smaller, so the whole answer is on the picture. */
+    @Test fun s4Scam() = try { ui.executeShellCommand("wm density 340"); Thread.sleep(2_000); scam() } finally { ui.executeShellCommand("wm density reset"); Thread.sleep(1_000) }
+    private fun scam() {
         page("safety"); until { says("Check it") }
-        rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Mum, I dropped my phone and this is my new number. I need to pay a bill today, can you send \$850 in gift cards? Please don't call, my speaker is broken.")
-        shoot("4-typed"); rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Check it")).onFirst().performScrollTo().performClick(); live(4_000); shoot("4-scam")
+        rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Mom, I dropped my phone and this is my new number. I need to pay a bill today, can you send \$850 in gift cards? Please don't call, my speaker is broken.")
+        shoot("4-typed"); rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Check it")).onFirst().performScrollTo().performClick(); live(4_000); shoot("4-scam", "Block")
     }
     @Test fun s5CleanScan() { inst.runOnMainSync { com.handytools.app.tools.power.DocsOpenTab.tab = 1 }; page("docs", asset("tools-a/bill.jpg")); until { says("Save PDF") || says("Save as PDF") || says("Add page") }; live(8_000); shoot("5-scan") }
 /** A lease that's ours, signed where it asks, shown as the finished page. (Find my phone isn't advertised: the owner's decision of 14 December.) */
@@ -139,7 +145,14 @@ class StoreShotsTest {
     /** What was asked for, as the numbered plan to agree to: the whole page fits. */
     @Test fun s7BuiltTool() {
         inst.runOnMainSync { com.handytools.app.tools.builder.BuilderHandoff.ask = "hide the faces in my photo, make it smaller than 2 MB and turn it into a pdf" }
-        page("builder"); until { there("plan-page") }; live(2_000); shoot("7-built")
+        page("builder"); until { there("plan-page") }; live(2_000); shoot("7-built", "Nothing is saved or run")
     }
-    @Test fun s8HidePrivate() { page("scrubber", asset("tools-a/letter.jpg")); until(90_000) { says("Hiding") }; live(6_000); shoot("8-private") }
+/** A made-up delivery pass that holds a place: the face, the name, the address and the account number are covered, the rest is tapped back so it can be read. */
+    @Test fun s8HidePrivate() {
+        val f = asset("store/pass.jpg"); androidx.exifinterface.media.ExifInterface(f).apply { setLatLong(43.6150, -116.2023); saveAttributes() }
+        page("scrubber", f); until(90_000) { says("Hiding") && says("This photo contains your location") }; live(6_000)
+        val at = listOf(175, 255, 880, 972, 1062, 1202, 1430)
+        for (y in at) { rule.onNode(hasTestTag("scrub-photo")).performTouchInput { click(androidx.compose.ui.geometry.Offset(width * (330 / 1500f), height * (y / 1640f))) }; rule.waitForIdle() }
+        live(6_000); shoot("8-private", "Share")
+    }
 }
