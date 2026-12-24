@@ -119,7 +119,7 @@ final class ToolOutputQualityTests: XCTestCase {
                     }
                     // Re-measure the finished photo ourselves.
                     var fails: [String] = []
-                    Self.keep(made.image, as: "passport-\(spec.id)-\(v)")
+                    Self.keep(made.image, as: "passport-\(spec.id)-\(v)"); Self.shot(made.image, "pass-\(name)-\(spec.id)-\(v)")
                     let sizeOK = abs(CGFloat(cg.width) - spec.px.width) <= 1 && abs(CGFloat(cg.height) - spec.px.height) <= 1
                     if !sizeOK { fails.append("file is \(cg.width)×\(cg.height), should be \(Int(spec.px.width))×\(Int(spec.px.height))") }
                     var headText = "—", eyeText = "—"
@@ -137,13 +137,15 @@ final class ToolOutputQualityTests: XCTestCase {
                     } else { fails.append("no face found in the finished photo") }
                     // Background: the top corners must be plain and close to the country's colour (unless the
                     // country asks for unaltered photos, where the background is left as it was).
-                    var bgText = "kept"
+                    var bgText = "kept"; let seen = PassportPhoto.backdrop(cg), said = made.checks.first { $0.id == "background" }
+                    print("AUDIT| PASS \(name) \(spec.id) \(v): backdrop light \(String(format: "%.2f tint %.2f uneven %.2f", seen?.light ?? -1, seen?.tint ?? -1, seen?.uneven ?? -1)), \(made.fixes.contains { $0.icon == "rectangle.portrait" } ? "cut out" : "NOT CUT OUT"), page says \(said.map { "\($0.state)" } ?? "?") \(said?.detail ?? ""), \(made.score) \(made.verdict)")
                     if made.options.background {
                         let px = Self.pixels(cg, at: [CGPoint(x: 6, y: 6), CGPoint(x: cg.width - 7, y: 6)])
                         let want = spec.background == .white ? 255.0 : 235.0
                         let off = px.map { abs($0 - want) }.max() ?? 255
                         bgText = off < 18 ? "plain" : "off by \(Int(off))"
-                        if off >= 18 { fails.append("background not plain") }
+                        // Where the phone's cut-out gives nothing, the background can't be made plain: then the page has to say so and may not call it ready.
+                        if off >= 18 { if said?.state == .pass || made.score >= 90 { fails.append("background not plain and called \(made.verdict)") } else { bgText += ", said" } }
                     }
                     if fails.isEmpty { good += 1 }
                     lines.append("\(name)\t\(spec.id)\t\(v)\t\(headText)\t\(eyeText)\t\(bgText)\t\(sizeOK ? "ok" : "wrong")\t\(made.score)\t| \(fails.joined(separator: "; "))")
@@ -153,6 +155,47 @@ final class ToolOutputQualityTests: XCTestCase {
         lines.insert(String(format: "SCORE passport n=%.0f %.3f", n, good / max(1, n)), at: 0)
         report(lines)
         passed(good, n, lines, least: 15)
+    }
+
+    /// The cut-out gives nothing at all: said on the page, and never ready, whatever else is right. A photo that is on a plain background already is fine without it.
+    func testAPassportPhotoWithoutACutOutIsNeverCalledReady() throws {
+        PassportPhoto.cutoutOff = true; defer { PassportPhoto.cutoutOff = false }
+        for (name, face) in try photos("face-") { for spec in PassportPhoto.specs where !spec.unaltered {
+            guard let made = PassportPhoto.make(face, spec: spec) else { XCTFail("\(name) \(spec.id): nothing made"); continue }
+            let c = try XCTUnwrap(made.checks.first { $0.id == "background" }); print("AUDIT| PASS no cut-out, \(name) \(spec.id): \(c.state) \(c.detail), \(made.score) \(made.verdict)")
+            if c.state != .pass { XCTAssertEqual(c.detail, "Couldn't make the background plain"); XCTAssertLessThan(made.score, 90); XCTAssertNotEqual(made.verdict, "Ready to use") }
+            if spec.background == .white { XCTAssertNotEqual(c.state, .pass, "\(name) \(spec.id): this photo isn't on white") }
+        } }
+    }
+    /// The cut-out left out of it: photos on a plain background already. Size, head height, eye line and file, for every country and every way of taking it; the top of the
+    /// head is found again by its colour in the finished picture, not by the tool's own reading.
+    func testPassportSizesOnAPlainBackground() throws {
+        PassportPhoto.cutoutOff = true; defer { PassportPhoto.cutoutOff = false }
+        var good = 0.0, n = 0.0, lines = ["x"]
+        for (name, face) in try photos("plainface-") {
+            func far(_ i: UIImage) -> UIImage { let f = UIGraphicsImageRendererFormat(); f.scale = 1; let s = i.size; return UIGraphicsImageRenderer(size: CGSize(width: s.width * 1.6, height: s.height * 1.3), format: f).image { c in UIColor(white: 0.97, alpha: 1).setFill(); c.fill(CGRect(origin: .zero, size: CGSize(width: s.width * 1.6, height: s.height * 1.3))); i.draw(in: CGRect(x: s.width * 0.3, y: s.height * 0.3, width: s.width, height: s.height)) } }
+            for spec in PassportPhoto.specs { for (v, img) in [("as taken", face), ("tilted", ToughPhotoTests.trouble(face, .tilt)), ("dim", ToughPhotoTests.trouble(face, .dim)), ("low-res", ToughPhotoTests.trouble(face, .lowres)), ("farther away", far(face))] {
+                n += 1; guard let made = PassportPhoto.make(img, spec: spec), let cg = made.image.cgImage else { lines.append("\(name) \(spec.id) \(v)\t| nothing made"); continue }
+                var fails: [String] = []; Self.shot(made.image, "pass-\(name)-\(spec.id)-\(v)")
+                if CGFloat(cg.width) != spec.px.width || CGFloat(cg.height) != spec.px.height { fails.append("size \(cg.width)×\(cg.height)") }
+                let f = PassportPhoto.measure(cg), top = Self.crown(cg), mm = f.map { Double($0.chin.y - CGFloat(top)) / spec.pxPerMM } ?? -1
+                if f == nil { fails.append("no face") } else if mm < spec.head.lowerBound - 1 || mm > spec.head.upperBound + 1 { fails.append(String(format: "head %.1f mm of %.1f to %.1f", mm, spec.head.lowerBound, spec.head.upperBound)) }
+                if let e = spec.eyes, let f { let y = Double(spec.px.height - f.eyeY) / spec.pxPerMM; if y < e.lowerBound - 1 || y > e.upperBound + 1 { fails.append(String(format: "eyes %.1f mm", y)) } }
+                let d = PassportPhoto.file(made)?.count ?? 0; if d < 10_000 || d > 5_000_000 || spec.id == "ca-online" && d < 200_000 { fails.append("file \(d) bytes") }
+                if fails.isEmpty { good += 1 }
+                print("AUDIT| PASS plain \(name) \(spec.id) \(v): head \(String(format: "%.1f", mm)) mm (page \(String(format: "%.1f", made.headMM))), \(d / 1000) KB, \(made.score) \(made.verdict) \(fails.joined(separator: "; "))"); lines.append("\(name) \(spec.id) \(v)\t| \(fails.joined(separator: "; "))")
+            } }
+        }
+        passed(good, n, lines, least: 90)
+    }
+    /// Kept with the run's pictures, so it can be looked at.
+    static func shot(_ i: UIImage, _ name: String) { if let d = ProcessInfo.processInfo.environment["SHOTS_DIR"] { try? i.jpegData(compressionQuality: 0.7)?.write(to: URL(fileURLWithPath: d).appendingPathComponent(name.replacingOccurrences(of: " ", with: "-") + ".jpg")) } }
+    /// The first row from the top, in the middle of the picture, that isn't background.
+    static func crown(_ cg: CGImage) -> Int {
+        let w = cg.width, h = cg.height; var px = [UInt8](repeating: 0, count: w * h); guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0) else { return 0 }
+        c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h)); let ground = Int(px[3 * w + w / 2])
+        for y in 4..<h { var off = 0; for x in (w * 3 / 10)..<(w * 7 / 10) where abs(Int(px[y * w + x]) - ground) > 45 { off += 1 }; if off > w / 25 { return y } }
+        return 0
     }
 
     /// Mean of R, G, B at each point (top-left origin).
@@ -395,7 +438,7 @@ final class ToolOutputQualityTests: XCTestCase {
                 let r = await ChainRunner.run(c, input: .image(img))
                 if case .success(let p) = r, let d = data(p), let out = UIImage(data: d) {
                     let after = Scrubber.faces(in: out).count
-                    if before > 0 && after == 0 && d.count <= 2_000_000 { good += 1 }
+                    if before > 0 && after == 0 && d.count <= 2_000_000 { good += 1 } else { Self.shot(out, "hide-\(name)-\(v)"); print("AUDIT| PASS hide \(name) \(v): before \(Scrubber.faces(in: img)) after \(Scrubber.faces(in: out)) of \(out.size)") }
                     lines.append("hide faces\t\(name) \(v)\t| \(before) face(s) before, \(after) after, \(d.count / 1000) KB")
                 } else { lines.append("hide faces\t\(name) \(v)\t| FAILED") }
             }
@@ -465,7 +508,7 @@ final class ToolOutputQualityTests: XCTestCase {
                 if people < 12 { ok = false }
                 lines.append("\(name)\tpeople read: \(people)")
             }
-            if ok { good += 1 }
+            if ok { good += 1 } else { print("AUDIT| PASS read \(name): \(DocEngine.recognize(img.normalizedUp()).map(\.text).joined(separator: " / ").prefix(600))") }
             lines.append("\(name)\t\(got?.rawValue ?? "not paper (\(o.guesses.first?.label ?? "-"))")\t\(o.paper?.gist ?? "")\t| \(ok ? "ok" : "WRONG, wanted \(want.map { $0?.rawValue ?? "not paper" })")")
         }
         lines.insert(String(format: "SCORE identify-written n=%.0f %.3f", n, good / max(1, n)), at: 0)

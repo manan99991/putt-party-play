@@ -324,12 +324,13 @@ enum PassportPhoto {
                 even && bright ? "Even" : (bright ? "One side darker" : "Face is dark"),
                 "Face a window or a lamp so light falls evenly on both sides.", 5)
         }
-        if let outCG, let bg = PassportCheck.borderStats(outCG) {
-            let ok = bg.mean > 0.78 && bg.spread < 0.08
-            add("background", "Background \(spec.background.name)", ok ? .pass : (bg.mean > 0.65 ? .warn : .fail),
-                ok ? "Plain" : (bg.mean > 0.65 ? "Not quite plain" : "Too dark or busy"),
-                opts.background ? "Stand in front of a plain light wall and try again." : "Turn on \"Plain background\", or stand in front of a plain light wall.", 10)
-        }
+        // Looked at in the finished photo, in the colour the country asks for: a beige wall isn't white. And when the cut-out gave nothing, it's said. (24 Dec: a photo
+        // whose background was left as it was could still be called ready.)
+        let bg = outCG.flatMap(backdrop), plainState = bg.map { fits($0, spec.background) } ?? .fail
+        let left = opts.background && mask == nil
+        add("background", "Background \(spec.background.name)", plainState,
+            plainState == .pass ? "Plain" : left ? "Couldn't make the background plain" : (plainState == .warn ? "Not quite plain" : "Too dark or busy"),
+            opts.background ? "Stand in front of a plain light wall and try again." : "Turn on \"Plain background\", or stand in front of a plain light wall.", 10)
         add("detail", "Enough detail to print", s <= 1.6 ? .pass : (s <= 2.6 ? .warn : .fail),
             s <= 1.6 ? "Plenty" : "Your face is small in the original — this was enlarged \(String(format: "%.1f", Double(s)))×",
             "Step closer or use the back camera so your face fills more of the frame.", 5)
@@ -344,6 +345,10 @@ enum PassportPhoto {
         // Never call a photo nearly ready when the head size — the rule offices reject on most — is far off.
         if headFar { score = min(score, 60) }
 
+        // Nor when the background isn't what the country asks for, or anything else on the list is wrong.
+        if plainState != .pass { score = min(score, plainState == .fail ? 65 : 85) }
+        if checks.contains(where: { $0.state == .fail }) { score = min(score, 85) }
+
         let ppmOut = ppm
         let chinOut = placed.chin.y
         let guides = Guides(crownY: placed.crown.y, chinY: chinOut, eyeY: placed.eyeY,
@@ -351,6 +356,23 @@ enum PassportPhoto {
                             eyeBand: spec.eyes.map { (outH - CGFloat($0.upperBound) * ppmOut)...(outH - CGFloat($0.lowerBound) * ppmOut) },
                             centreX: placed.centreX)
         return Made(image: out, spec: spec, options: opts, checks: checks, fixes: fixes, guides: guides, headMM: headMM, eyesMM: eyesMM, score: score)
+    }
+
+    /// The two top corners of the finished photo, where there's only background: how light, how coloured and how uneven (0…1).
+    struct Backdrop { var light = 0.0, tint = 0.0, uneven = 0.0 }
+    static func backdrop(_ cg: CGImage) -> Backdrop? {
+        let w = 60, h = 60; var px = [UInt8](repeating: 0, count: w * h * 4)
+        guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        c.interpolationQuality = .medium; c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        var all: [[Double]] = []; for y in 1..<14 { for x in Array(1..<8) + Array(52..<59) { let o = (y * w + x) * 4; all.append((0..<3).map { Double(px[o + $0]) / 255 }) } }
+        let mean = (0..<3).map { k in all.reduce(0) { $0 + $1[k] } / Double(all.count) }, grey = all.map { ($0[0] + $0[1] + $0[2]) / 3 }, m = grey.reduce(0, +) / Double(grey.count)
+        return Backdrop(light: mean.min()!, tint: mean.max()! - mean.min()!, uneven: (grey.map { ($0 - m) * ($0 - m) }.reduce(0, +) / Double(grey.count)).squareRoot())
+    }
+    /// White, or for the UK cream or light grey: a lit white wall in a photo is a little grey, a beige one isn't white.
+    static func fits(_ b: Backdrop, _ want: Background) -> State {
+        let (light, tint) = want == .white ? (0.80, 0.07) : (0.74, 0.14)
+        if b.light >= light, b.tint <= tint, b.uneven < 0.05 { return .pass }
+        return b.light >= light - 0.14 && b.tint <= tint + 0.08 && b.uneven < 0.10 ? .warn : .fail
     }
 
     // MARK: files
@@ -469,7 +491,10 @@ enum PassportPhoto {
     }
 
     /// Person outline (hair and shoulders included), as an 8-bit mask.
+    /// Tests only: the phone's cut-out gives nothing.
+    nonisolated(unsafe) static var cutoutOff = false
     static func personMask(_ cg: CGImage) -> CVPixelBuffer? {
+        if cutoutOff { return nil }
         let req = VNGeneratePersonSegmentationRequest()
         req.qualityLevel = .accurate
         req.outputPixelFormat = kCVPixelFormatType_OneComponent8

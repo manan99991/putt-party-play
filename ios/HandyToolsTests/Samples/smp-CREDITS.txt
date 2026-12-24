@@ -1,5 +1,6 @@
 What the output tests are run on. Nothing here is a private photo.
 face-1, face-2: made by an image model, not real people (the app's own sample pictures).
+plainface-1 to -3: made by an image model on a plain white background, not real people.
 face-3: NASA portrait of Eileen Collins, public domain.
 receipt-*, menu-*, poster-*, todo-*, schedule-*, calendar-*: drawn by us, all names and places invented.
 speech-*.wav: made with the flite speech synthesizer. The words:
