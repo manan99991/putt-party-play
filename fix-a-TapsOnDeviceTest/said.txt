@@ -1,5 +1,5 @@
 NEWWORK| asks before leaving: [procam, measure, videofx]
 NEWWORK| asks before leaving: [vault]
 NEWWORK| asks before leaving: [voice, audiomix, audioedit, audiotags, meetingnotes]
-NEWWORK|reading 2 files took 15.5 s, 7.7 s each
+NEWWORK|reading 2 files took 13.8 s, 6.9 s each
 NEWWORK| asks before leaving: [pricecheck, pricewatch, wallet, claimpack, shared receipts]

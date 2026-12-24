@@ -1,2 +1,1 @@
-12-24 09:51:28.548 E/native  ( 5076): E0000 00:00:1798105888.548359    5507 proto_data_store.cc:36] Could not open file /data/user/0/com.tenzy.toolkit/files/com.google.mlkit.acceleration/com.google.perception.acceleration_analytics_storage_v2.: No such file or directory
-12-24 10:09:09.821 E/FileSource( 5076): Failed to open file 'content://com.tenzy.toolkit.fileprovider/files/hands/film30.mp4'. (No such file or directory)
+12-24 10:40:22.231 E/native  ( 5173): E0000 00:00:1798108822.231493    5226 proto_data_store.cc:36] Could not open file /data/user/0/com.tenzy.toolkit/files/com.google.mlkit.acceleration/com.google.perception.acceleration_analytics_storage_v2.: No such file or directory

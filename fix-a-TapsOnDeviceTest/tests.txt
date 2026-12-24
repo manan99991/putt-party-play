@@ -122,32 +122,14 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=9
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Stop never came
-	at com.handytools.app.TapsOnDeviceTest.quick(TapsOnDeviceTest.kt:61)
-	at com.handytools.app.TapsOnDeviceTest.quick$default(TapsOnDeviceTest.kt:61)
-	at com.handytools.app.TapsOnDeviceTest.stopWhilePuttingOnACover(TapsOnDeviceTest.kt:82)
-
-INSTRUMENTATION_STATUS: stream=
-Error in stopWhilePuttingOnACover(com.handytools.app.TapsOnDeviceTest):
-java.lang.AssertionError: Stop never came
-	at com.handytools.app.TapsOnDeviceTest.quick(TapsOnDeviceTest.kt:61)
-	at com.handytools.app.TapsOnDeviceTest.quick$default(TapsOnDeviceTest.kt:61)
-	at com.handytools.app.TapsOnDeviceTest.stopWhilePuttingOnACover(TapsOnDeviceTest.kt:82)
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=stopWhilePuttingOnACover
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,196.027
-There was 1 failure:
-1) stopWhilePuttingOnACover(com.handytools.app.TapsOnDeviceTest)
-java.lang.AssertionError: Stop never came
-	at com.handytools.app.TapsOnDeviceTest.quick(TapsOnDeviceTest.kt:61)
-	at com.handytools.app.TapsOnDeviceTest.quick$default(TapsOnDeviceTest.kt:61)
-	at com.handytools.app.TapsOnDeviceTest.stopWhilePuttingOnACover(TapsOnDeviceTest.kt:82)
+Time: 1,132.124
 
-FAILURES!!!
-Tests run: 9,  Failures: 1
+OK (9 tests)
 
 
 INSTRUMENTATION_CODE: -1
