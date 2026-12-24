@@ -58,7 +58,7 @@ Papers, clips and photos are made up (android/qa/audit/make_fixtures.py). The sc
 Total: 135 bugs (8 blocks the job, 38 wrong result, 71 annoying, 18 small), 17 gaps against the iPhone, 39 looks.
 
 Fixed so far: 135 of 135 bugs; still open: 0 blocks the job, 0 wrong result, 0 annoying, 0 small. 
-Of the 135: 132 tested (something that ran would fail if the bug came back), 1 tested by hand, 0 read only, 1 not testable on an emulator, 1 about a tool no longer in the app. The tests found 6 still there after they had been called fixed; those are repaired on 24 Dec.
+Of the 135: 133 tested (something that ran would fail if the bug came back), 1 tested by hand, 0 read only, 1 not testable on an emulator, 0 about a tool no longer in the app. The tests found 6 still there after they had been called fixed; those are repaired on 24 Dec.
 
 ## Bugs, worst first
 
@@ -196,7 +196,7 @@ Of the 135: 132 tested (something that ran would fail if the bug came back), 1 t
 | 130 | tested · LeftoversPagesOnDeviceTest | small | Data Grabber | "Save as Excel" and "Save CSV" don't save: they open the share sheet, with no look at the file first. | CODE | ScanCsvScreen.kt:180, :304-308 | Show it, then Save and Share. | fix-a f592b111 |
 | 131 | tested · LeftoversPagesOnDeviceTest | small | Annotate | "Save to my files" never says it saved, and says nothing if it fails. All PDF tools. | CODE | tools/pdf/PdfCore.kt:110-112 | "Saved", or why not. | fix-a 6e74f2a |
 | 132 | tested · LeftoversPhotosOnDeviceTest | small | Search My Photos | Each result's picture is opened on the main thread, so a long list will stutter. | CODE | tools/memory/MemoryScreen.kt | Load them in the background. | fix-a f592b111 |
-| 133 | not in the app any more: Medicine Reminders is left out of the store build | small | Medicine Reminders | The test notice isn't marked as a test. | SEEN | tools/health | Add "Test". | fix-a 4a4deac |
+| 133 | tested · HealthOnDeviceTest#aTestRunIsMarkedAsATest | small | Medicine Reminders | The test notice isn't marked as a test. | SEEN | tools/health | Add "Test". | fix-a 4a4deac |
 | 134 | tested · LeftoversPagesOnDeviceTest | small | Make a Zip | After Save nothing says it saved. | SEEN | tools/zip/ZipScreen.kt | "Saved". | fix-a 6e74f2a |
 | 135 | tested · LeftoversVideosOnDeviceTest · FAULT FOUND: the time left climbed; repaired 24 Dec | small | Animate | While it works there is a thin line and Stop: no words, no time left. | SEEN | tools/animate | WorkProgress. | fix-a 4a4deac |
 
@@ -569,7 +569,7 @@ Kept after a restart; the notice has Taken and Snooze.
 | Finding | Kind | How bad | Evidence | Where | Good fix | Fixed in | Fix |
 |---|---|---|---|---|---|---|---|
 | A medicine added at 11:51 for 8:00 is at once "Missed?" in red and counts as 0 of 1. | BUG | annoying | SEEN | tools/health | Start counting from the next time. | fix-a 4a4deac · MedLogicTest | tested · MedLogicTest |
-| The test notice isn't marked as a test. | BUG | small | SEEN | tools/health | Add "Test". | fix-a 4a4deac | not in the app any more: Medicine Reminders is left out of the store build |
+| The test notice isn't marked as a test. | BUG | small | SEEN | tools/health | Add "Test". | fix-a 4a4deac | tested · HealthOnDeviceTest#aTestRunIsMarkedAsATest |
 | At the largest text the two lines of the name run into each other and the bar shows only "Medicine". | LOOKS | small | SEEN | ui/PowerTool.kt:101, :114 | A line height that follows the size. | port e60f8244 (read, not tested here) |  |
 
 ### Price Watch (`pricewatch`)

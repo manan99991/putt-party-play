@@ -34,11 +34,10 @@ PROOF.update({'The switch "Strip location': F, 'On the shared-file page, tapping
  'Progress and Stop are under': V, 'A ready-made job gives its result the name': F, 'A damaged photo opens as an empty': F, "The finished GIF can't be watched": F, 'The size box cuts': F, 'A damaged photo in a pair': F, "A photo that can't be opened is dropped": F, '"Style" is shown for a video': F,
  'The result lands below the fold': V, 'A damaged photo is called "Sky': F, 'Share & Connect tells Android': F, '"The older ones are already selected"': F, '"Save as Excel" and "Save CSV"': G, '"Save to my files" never says': G, 'After Save nothing says it saved': G, 'While it works there is a thin line': V})
 # What a phone can't show here, and why.
-CANT = {'"Remove bg" and "Passport" need a part': "can't be tested: the emulator has no Google Play to fetch the part from; the words for each ending are tested with a stand-in (CutoutOnDeviceTest)",
-
- "The test notice isn't marked": "not in the app any more: Medicine Reminders is left out of the store build"}
+CANT = {'"Remove bg" and "Passport" need a part': "can't be tested: the emulator has no Google Play to fetch the part from; the words for each ending are tested with a stand-in (CutoutOnDeviceTest)"}
 FOUND = {"The finished GIF can't be watched": 'was still there; repaired 24 Dec', 'Back from a receipt leaves': 'an unsaved receipt was still lost; repaired 24 Dec', "That page doesn't show what was shared": 'a damaged photo was still not said; repaired 24 Dec', '"Start again" on the finished page': 'Organize Pages was missed; repaired 24 Dec', 'One video at a time, and after it fails': 'a damaged one could wait for ever; repaired 24 Dec', 'While it works there is a thin line': 'the time left climbed; repaired 24 Dec'}
 READ = ()   # a test is named, but it doesn't look at this
+PROOF.update({"The test notice isn't marked": 'HealthOnDeviceTest#aTestRunIsMarkedAsATest'})
 HAND = ('A full phone:',)                             # tried by a tester by hand, no test holds it
 def proof(f):
     t = f[4]
