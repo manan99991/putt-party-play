@@ -1,0 +1,18 @@
+NEWWORK| post: 32s 'One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.'
+NEWWORK| video: 31s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
+NEWWORK| scrubber: 148s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
+NEWWORK| fitit: 241s ''
+NEWWORK| converter: 240s ''
+NEWWORK| videofx: 31s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
+NEWWORK| funny: 36s 'One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.'
+NEWWORK| beatreel: 31s '“holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.'
+NEWWORK| a long job took 77 s with a limit of 12 s
+NEWWORK| mp4: 20s nothing “holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.
+NEWWORK| mute: 20s nothing “holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.
+NEWWORK| shrink: 20s nothing “holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.
+NEWWORK| join: 22s nothing One of these files looks damaged: Tenzy got stuck part of the way through it. Your originals haven't been changed.
+NEWWORK| heavy: 20s nothing “holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.
+NEWWORK| tall: 20s nothing “holes.mp4” looks damaged: Tenzy got stuck part of the way through it. Your original hasn't been changed. Try another copy of it.
+NEWWORK| gif: 1s (/data/user/0/com.tenzy.toolkit/cache/Tenzy-1798084462199.gif, android.graphics.Bitmap@374d154) null
+NEWWORK| sound: 2s 95852 null
+NEWWORK| beat: 2s 132096 null
