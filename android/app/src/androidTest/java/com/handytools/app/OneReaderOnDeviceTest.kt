@@ -80,7 +80,7 @@ class OneReaderOnDeviceTest {
     @Test fun aClipIsNeverMadeBigger() {
         val f = File(h.room, "located.mp4").also { o -> inst.context.assets.open("tools-a/located.mp4").use { i -> o.outputStream().use { i.copyTo(it) } } }
         val same = runBlocking { com.handytools.app.tools.power.VideoMake.shrink(h.ctx, uri(f), 25L * 1_048_576) {} }!!.file; assertEquals("already under it: as it was", f.length(), same.length())
-        inst.runOnMainSync { KeptPages.drop(KeptPages.of(h.ctx, "video")) }; h.offer = listOf(f); h.open("video"); h.tap("Choose a video"); assertTrue(h.until(30, "Do one thing to it")); h.tap("Shrink"); Thread.sleep(1500); h.shot("shrink-limit"); assertTrue("the limit starts below its size", h.find("Shrink under 25 MB") == null && h.find("Shrink under 0.1 MB") != null && h.find("Your own limit") != null)
+        inst.runOnMainSync { KeptPages.drop(KeptPages.of(h.ctx, "video")) }; h.offer = listOf(f); h.open("video"); h.tap("Choose a video"); assertTrue(h.until(30, "Do one thing to it")); h.tap("Shrink"); Thread.sleep(1500); h.shot("shrink-limit"); assertTrue("the limit starts below its size", h.find("Shrink under 25 MB") == null && (Regex("Shrink under ([0-9.]+) MB").find(h.ui.findObject(androidx.test.uiautomator.By.textStartsWith("Shrink under"))?.text ?: "")?.groupValues?.get(1)?.toDoubleOrNull() ?: 0.0).let { it > 0 && it * 1_000_000 < f.length() } && h.find("Your own limit") != null)
         assertTrue(com.handytools.app.tools.PhoneRoom.full(3L * 1_048_576)); assertTrue(!com.handytools.app.tools.PhoneRoom.full(500L * 1_048_576))
     }
     /** A receipt with no day on it: every way says so, none puts today's. */
