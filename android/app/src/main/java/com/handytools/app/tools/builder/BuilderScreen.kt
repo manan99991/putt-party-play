@@ -42,6 +42,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -143,6 +144,7 @@ fun BuilderScreen() {
     var remindOffer by remember { mutableStateOf<ReminderWords.Said?>(null) }   // "call mum at 6": no tool, but a reminder it could be
     var offerNot by remember { mutableStateOf<String?>(null) }   // a part the offered tool doesn't do
     var described by remember { mutableStateOf(false) }      // it came from a sentence: what it will do is said in one line
+    var nothing by remember { mutableStateOf(false) }; val wordsAt = remember { androidx.compose.ui.focus.FocusRequester() }
     var near by remember { mutableStateOf<List<String>>(emptyList()) }   // nothing could be built: the nearest there is
     var plan by remember { mutableStateOf<Describe.Said.Plan?>(null) }   // what a described tool will do, to agree to before it's built
     var planHint by remember { mutableStateOf<String?>(null) }
@@ -214,6 +216,7 @@ fun BuilderScreen() {
 
     /** What was understood, on the page: a question, a plan to agree to, a tool that does it, or the nearest there is. Nothing is built here. */
     fun show(said: Describe.Said) {
+        nothing = said is Describe.Said.None
         when (said) {
             is Describe.Said.Ask -> { note = null; question = said }
             is Describe.Said.Own -> { note = null; offer = PlanCheck.BuiltIn(said.route); orSteps = said.steps; alsoNear = here(said.near); offerNot = if (said.not.isEmpty()) null else com.handytools.app.I18n.fmt("Not included: %@.", said.not.joinToString(", ") { com.handytools.app.I18n.t(it) }) }
@@ -230,7 +233,7 @@ fun BuilderScreen() {
             }
             is Describe.Said.None -> {
                 near = here(said.near); maybe = said.maybe
-                note = if (near.isEmpty() && maybe == null) "Tenzy can't do that. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it."
+                note = if (near.isEmpty() && maybe == null) "No steps do that yet. This is what Tenzy can do with what you have:"
                     else if (said.cannot.isNotEmpty()) com.handytools.app.I18n.fmt("No steps do this: %@. These tools come closest.", said.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) }) else "These tools come closest."
             }
         }
@@ -421,7 +424,7 @@ fun BuilderScreen() {
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 Text(com.handytools.app.I18n.t("Describe it"), style = MaterialTheme.typography.titleMedium)
-                OutlinedTextField(ask, { ask = it; notYet = null; remindOffer = null; near = emptyList(); maybe = null }, Modifier.fillMaxWidth().testTag("describe-field"), placeholder = { Text(com.handytools.app.I18n.t("e.g. shrink a photo under 1 MB and hide where it was taken")) }, minLines = 1, maxLines = 2)
+                OutlinedTextField(ask, { ask = it; notYet = null; remindOffer = null; near = emptyList(); maybe = null; nothing = false }, Modifier.fillMaxWidth().focusRequester(wordsAt).testTag("describe-field"), placeholder = { Text(com.handytools.app.I18n.t("e.g. shrink a photo under 1 MB and hide where it was taken")) }, minLines = 1, maxLines = 2)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     HPrimaryButton("Build it for me", Modifier.weight(1f), enabled = ask.isNotBlank()) { describe() }
                     // A request someone sent, a link, or a screenshot of either: its words go in the box.
@@ -472,6 +475,8 @@ fun BuilderScreen() {
             maybe?.let { p -> HPrimaryButton(Describe.lines(p.chain).joinToString(" › ") { it.text }, Modifier.testTag("builder-maybe")) { note = null; near = emptyList(); maybe = null; planHint = null; plan = p } }
             NearestTools(near, "Open one of these:") { openWith(it) }
         }
+        if (note != null && nothing) { WhatYouHave(ask) { openWith(it) }
+            HSecondaryButton("Say it another way", Modifier.testTag("builder-again")) { note = null; nothing = false; near = emptyList(); maybe = null; runCatching { wordsAt.requestFocus() } } }
         notYet?.let { (n, words) -> com.handytools.app.tools.health.NotYetCard(n, words) }
         remindOffer?.let { said ->
             HCard(Modifier.fillMaxWidth().testTag("builder-remind-offer")) {
@@ -1171,7 +1176,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                             else -> joinable = false
                         }
                         val had = weight(ctx, given); val got = weight(ctx, r.value)
-                        out.add(BatchItem.of(i + 1, r.value, dir, name, if (had > 0 && got > 0 && perPage.steps.isNotEmpty() && perPage.steps.all { it.block in SHRINKS }) shrunk(had, got, perPage.steps[0]) else r.damaged))
+                        out.add(BatchItem.of(i + 1, r.value, dir, name, r.doubt ?: if (had > 0 && got > 0 && perPage.steps.isNotEmpty() && perPage.steps.all { it.block in SHRINKS }) shrunk(had, got, perPage.steps[0]) else r.damaged))
                     }
                     is Outcome.Stopped -> out.add(BatchItem(i + 1, note = r.why, name = name))
                 }
@@ -1262,6 +1267,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
     fun take(uris: List<Uri>, kind: Kind) {
         if (uris.isEmpty()) return
         // One photo can't be a collage, a flipbook or a before and after: ask for the rest instead of handing it back with bars.
+        if (chain.onlyJoins && uris.size == 1) { message = "This needs two videos or more. Pick them together."; return }
         if (uris.size == 1 && kind == Kind.IMAGE && (chain.collage || chain.gif || chain.versus || chain.flipbook)) {
             message = if (chain.versus) "Pick two photos: the before, then the after." else "This needs two photos or more. Pick them together."; return
         }

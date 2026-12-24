@@ -85,7 +85,9 @@ object Pace {
             val end = (v.seconds * 1e6 / rate).toLong()
             if (copies) join(ctx, uri, rate, sound, (v.soundAt / rate).toLong(), end, v) { progress(part + it * (1 - part)) }?.let { return it }
             currentCoroutineContext().ensureActive()
-            val from = part; val pictures = pictures(ctx, uri, v, rate) { progress(from + it * (0.97f - from)) } ?: return null
+            val from = part; val pictures = pictures(ctx, uri, v, rate) { progress(from + it * (0.97f - from)) }
+            // A phone that can't make them again keeps them all, at the new speed: more than it can show, and nothing lost.
+            if (pictures == null) { currentCoroutineContext().ensureActive(); return if (v.plain && !copies) join(ctx, uri, rate, sound, (v.soundAt / rate).toLong(), end, v) {} else null }
             try { return join(ctx, Uri.fromFile(pictures), 1.0, sound, (v.soundAt / rate).toLong(), end, null) {} } finally { pictures.delete() }
         } finally { sound?.delete() }
     }

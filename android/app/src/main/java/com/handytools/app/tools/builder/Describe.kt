@@ -24,21 +24,26 @@ object Describe {
 
     /** [answered]: this is what somebody picked on a question, so nothing more is asked: the plan comes next, with what has no place in it said there. */
     fun read(ask0: String, answered: Boolean = false, without: String? = null): Said {
-        val ask = PlanSpeed.plain(ask0)
+        val ask = PlanSpeed.plain(PlanNumbers.digits(ask0))
         if (without != null) return when (val r = read(ask, answered = true)) {
             is Said.Plan -> Said.Plan(r.chain, r.sure, (r.not + "“$without”").distinct(), r.elsewhere, r.unlocks, r.near, r.more); is Said.Own -> Said.Own(r.route, (r.not + "“$without”").distinct(), r.near, r.steps); else -> r }
         if (!answered) question(ask)?.let { return it }
         val a = ChainPlanner.answer(ask).let { r -> if (r.cannot.none { ORIGINALS in it }) r else ChainPlanner.Answer(r.chain, r.sure, r.cannot.filter { ORIGINALS !in it }, r.tool, r.elsewhere, r.unlocks) }; val plain = PlannerWords.tidy(PlanReader.english(ask)); val near = NearTools.nearest(ask, 4)
         // "The closest there is" was a plan nobody asked for ("what is the capital of france" read a photo): the nearest tools are named, or nothing.
         if (a.cannot.any { "this is the closest" in it }) return none(ask, emptyList(), near)
+        // Several things made one: the join there is, not a refusal.
+        if (a.chain == null) { PlanMend.videos(plain, null)?.let { c -> if (a.cannot.isEmpty() || a.cannot.all { it.startsWith("“") }) { val rest = PlanNumbers.missing(ask, c, emptyList()).map { "“$it”" }; return Said.Plan(c, rest.isEmpty() && PlanSaid.clauses(ask).size <= 1, rest, null, false, near.take(2)) } }
+            if (a.tool == null) PlanMend.page(plain, ask)?.let { r -> return Said.Own(r, emptyList(), near.filter { it != r }.take(2)) } }
         a.tool?.let { t -> return Said.Own(t.route, a.cannot, near.filter { it != t.route }.take(2)) }
         a.chain?.let { PlanFill.settings(ask, yours(it, ask)) }?.let { made ->
             // Never English in place of a language there is no translation for.
             val strange = PlanNamed.unknown(plain).takeIf { PlanFill.tongues(ask).into == null }; val fit = if (strange == null) made else made.copy(steps = made.steps.filter { it.block != Block.TRANSLATE })
             if (strange != null && (fit.steps.isEmpty() || fit.problem() != null)) return none(ask, listOf("“$strange”"), near)
-            val c = PlanNamed.with(plain, ask, fit).let { it.copy(name = ChainPlanner.named(it)) }
+            val c = PlanNumbers.settle(ask, PlanMend.fit(PlanNamed.with(plain, ask, fit), PlanProof.given(plain))).let { PlanMend.videos(plain, it) ?: it }.let { it.copy(name = ChainPlanner.named(it)) }
             // Named exactly and not in it: said, unless a part of the sentence that holds it is said already.
-            val named = (listOfNotNull(strange) + PlanNamed.missing(plain, c)).filter { w -> a.cannot.none { w in it.lowercase() } }; val cannot = a.cannot + named.map { "“$it”" }
+            val named = (listOfNotNull(strange) + PlanNamed.missing(plain, c)).filter { w -> a.cannot.none { w in it.lowercase() } }; val told = a.cannot + named.map { "“$it”" }; val cannot = told + PlanNumbers.missing(ask, c, told).map { "“$it”" }
+            // Steps that don't hand each other what they need are never a plan.
+            if (c.problem() != null) return none(ask, cannot, near)
             doubt(ask, c)?.let { if (!answered || it !is Said.Ask) return it }
             // Nothing is built past a "don't" that has no place, or on a size that couldn't be read.
             var dont = PlanDont.settle(ask, c, cannot); dont.ask?.let { if (!answered) return PlanDont.question(ask, it); dont = PlanDont.Settled(null, (dont.not + "“$it”").distinct()) }
@@ -54,7 +59,9 @@ object Describe {
         return none(ask, a.cannot, near)
     }
     private fun bySize(ask: String): Chain? {
-        val plain = PlannerWords.tidy(PlanReader.english(ask)); if (plain == PlannerWords.tidy(ask) || PlanFill.sizes(ask).isEmpty() || PlanSaid.clauses(ask).size > 2) return null
+        val plain = PlannerWords.tidy(PlanReader.english(ask)); if (plain == PlannerWords.tidy(ask) || PlanSaid.clauses(ask).size > 2) return null
+        // The same for a length ("recorta mi video a un minuto").
+        if (PlanFill.sizes(ask).isEmpty()) return if (PlanProof.given(plain) != "video") null else PlanNumbers.settle(ask, Chain(java.util.UUID.randomUUID().toString(), "", listOf(Step(Block.VIDEO_TRIM, mapOf("side" to "first", "secs" to "0"))))).takeIf { it.steps[0].settings["secs"] != "0" && PlanNumbers.missing(ask, it, emptyList()).isEmpty() }?.let { it.copy(name = ChainPlanner.named(it)) }
         val b = when (PlanProof.given(plain)) { "photo" -> Block.SHRINK; "video" -> Block.VIDEO_SHRINK; "pdf" -> Block.PDF_SHRINK; else -> return null }
         return PlanFill.settings(ask, Chain(java.util.UUID.randomUUID().toString(), "", listOf(Step(b, defaults(b))))).let { it.copy(name = ChainPlanner.named(it)) }
     }
@@ -192,7 +199,7 @@ object Describe {
     /** What happens to all of them together, if anything. */
     private fun together(c: Chain): String? = when {
         c.steps.isEmpty() -> t("Join the videos one after another"); c.collage -> t("Put them all into one picture"); c.gif -> t("Play them all as one GIF"); c.versus -> t("Put before and after side by side")
-        c.flipbook -> t("Turn them into a flipbook video"); c.onePage -> t("Put them all on one page"); c.combine -> t("Join them into one PDF, in this order"); else -> null
+        c.combine && c.start == Kind.VIDEO -> t("Join the videos one after another"); c.flipbook -> t("Turn them into a flipbook video"); c.onePage -> t("Put them all on one page"); c.combine -> t("Join them into one PDF, in this order"); else -> null
     }
 
     fun lines(c: Chain): List<Line> {

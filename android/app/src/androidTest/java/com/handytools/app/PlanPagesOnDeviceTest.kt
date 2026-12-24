@@ -49,4 +49,20 @@ class PlanPagesOnDeviceTest {
         ask("speed my video up 1.5 times"); assertTrue(h.until(10, "1.5x faster")); assertTrue(h.says("Here's the plan")); h.shot("plan-speed")
         ask("make my video 3 times slower"); assertTrue(h.until(10, "Change the speed: 3x slower")); h.shot("plan-speed-slower")
     }
+    /** Nothing fits: what there is to do with what they have, as Home has it, and another go. Never a bare no. */
+    @Test fun nothingFitsShowsWhatCanBeDone() {
+        ask("fix my printer"); assertTrue(h.until(10, "What do you have?")); for (w in listOf("A photo", "A video", "A PDF", "A recording", "Some text", "Say it another way")) assertTrue(w, h.find(w) != null); h.shot("plan-nothing")
+        h.tap("A PDF"); assertTrue("its jobs", h.until(5, toolName("pdfsign"))); h.shot("plan-nothing-pdf"); h.tap("Say it another way"); assertTrue("the words are there", h.ui.findObjects(By.clazz("android.widget.EditText")).any { "printer" in it.text }); assertTrue(!h.says("What do you have?"))
+        ask("join my videos together"); assertTrue(h.until(10, "Join the videos one after another")); assertTrue(h.says("Here's the plan")); h.shot("plan-join")
+        ask("trim my video to one minute"); assertTrue(h.until(10, "60 seconds")); assertTrue(!h.says("Not included")); ask("summarise my pdf in 120 words"); assertTrue(h.until(10, "Not included")); assertTrue(h.says("120 words")); h.shot("plan-number")
+    }
+    private fun toolName(r: String) = com.handytools.app.ui.HomeShelves.jobName(r) ?: r
+    /** 30,000 letters: the styles, the button and Copy are on the page without hunting for them. */
+    @Test fun aLongTextKeepsItsButtonsInSight() { val long = "The meeting moved to thursday and i think we should tell every one about it before lunch. ".repeat(340); assertTrue(long.length > 30_000)
+        h.open("textstudio"); Thread.sleep(1500); h.type(0, long); Thread.sleep(2500); val seen = h.ui.displayHeight; h.shot("long-text")
+        for (w in listOf("Rewrite", "Shorten")) assertTrue("$w without a swipe", h.ui.findObjects(By.textContains(w)).any { it.visibleBounds.bottom in 1 until seen })
+        h.tap("Shorten"); val go = h.ui.findObjects(By.textContains("Shorten")).last(); go.click(); var swipes = 0; val end = System.currentTimeMillis() + 90_000
+        while (h.ui.findObjects(By.text("Copy")).isEmpty() && System.currentTimeMillis() < end) { Thread.sleep(3000); if (h.ui.findObjects(By.text("Copy")).isEmpty() && swipes < 4) { h.swipe(true); swipes++ } }
+        h.shot("long-text-result"); android.util.Log.i("NEWWORK", "NEWWORK|long|Copy after $swipes swipes"); assertTrue("Copy after $swipes swipes", h.ui.findObjects(By.text("Copy")).isNotEmpty() && swipes <= 2)
+    }
 }

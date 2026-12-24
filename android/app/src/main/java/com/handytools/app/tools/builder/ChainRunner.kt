@@ -42,7 +42,8 @@ sealed class Payload {
 
 sealed class Outcome {
     /** [bare]: a hiding step that found nothing to hide. The copy is clean, but nobody may think something was covered. */
-    class Done(val value: Payload, val bare: Boolean = false, /** Said with the result: what is missing from a damaged recording or clip. */ val damaged: String? = null) : Outcome()
+    /** [doubt]: what has to be looked at again in a result that was read off a picture. */
+    class Done(val value: Payload, val bare: Boolean = false, val doubt: String? = null, /** Said with the result: what is missing from a damaged recording or clip, or what was left out. */ val damaged: String? = null) : Outcome()
     /** [empty]: there was nothing in it to find, which isn't the same as going wrong. */
     class Stopped(val why: String, val empty: Boolean = false) : Outcome()
 }
@@ -116,11 +117,12 @@ object ChainRunner {
     /** @param dryRun true while the builder previews on sample data, so a step that keeps something (a running list) doesn't save it. */
     suspend fun run(chain: Chain, input: Payload, dryRun: Boolean = false): Outcome {
         val r = report(chain, input, dryRun = dryRun)
-        return r.result?.takeIf { r.completed }?.let { Outcome.Done(it, damaged = r.damaged) } ?: Outcome.Stopped(r.why ?: "Stopped.")
+        return r.result?.takeIf { r.completed }?.let { v -> Outcome.Done(v, doubt = r.lines.firstNotNullOfOrNull { (it.mark as? Mark.Doubt)?.why }, damaged = r.damaged) } ?: Outcome.Stopped(r.why ?: "Stopped.")
     }
 
     /** What happened to each step, for the person to see. */
     sealed class Mark {
+        /** Done, with something in it to look at again. */ class Doubt(val why: String) : Mark()
         object Ran : Mark(); object Bare : Mark(); object Skipped : Mark()
         /** Its "only if" didn't hold this time. */ class NotNeeded(val rule: StepRule) : Mark()
         class Stopped(val why: String) : Mark()
@@ -130,7 +132,7 @@ object ChainRunner {
     class Checkpoint(val next: Int, val value: Payload, val lines: List<Line>, val size: Long, val damaged: String? = null)
     class Report(val lines: List<Line>, val result: Payload?, val completed: Boolean, val why: String? = null, val checkpoint: Checkpoint? = null, val damaged: String? = null) {
         /** Said with the result, wherever it's shown. */
-        val caution: String? get() = damaged ?: if (lines.any { it.mark is Mark.Bare }) "No faces or personal text were found, so nothing was covered. Check it before you share it." else null
+        val caution: String? get() = damaged ?: if (lines.any { it.mark is Mark.Bare }) "No faces or personal text were found, so nothing was covered. Check it before you share it." else lines.firstNotNullOfOrNull { (it.mark as? Mark.Doubt)?.why }
     }
 
     /**
@@ -150,7 +152,7 @@ object ChainRunner {
             val rule = s.only?.takeIf { !it.isBlank }
             if (rule != null && !StepChecks.holds(rule, v, if (v === input) size else 0)) lines += Line(s.block, Mark.NotNeeded(rule))
             else when (val r = perform(s, v, dryRun)) {
-                is Outcome.Done -> { v = r.value; damaged = damaged ?: r.damaged; lines += Line(s.block, if (r.bare) Mark.Bare else Mark.Ran) }
+                is Outcome.Done -> { v = r.value; damaged = damaged ?: r.damaged; lines += Line(s.block, if (r.doubt != null) Mark.Doubt(r.doubt) else if (r.bare) Mark.Bare else Mark.Ran) }
                 is Outcome.Stopped -> {
                     val why = com.handytools.app.tools.Trouble.take() ?: r.why
                     kotlin.coroutines.coroutineContext.ensureActive()
@@ -334,7 +336,8 @@ object ChainRunner {
                 b == Block.PULL_DETAILS && input is Payload.Words ->
                     TextTidy.details(input.text).let { if (it.isEmpty()) none() else Outcome.Done(Payload.Words(it.text)) }
                 b == Block.MAKE_TABLE && input is Payload.Words ->
-                    StepReading.sheet(input.text).let { if (it.isEmpty()) none() else Outcome.Done(Payload.Doc(it.toByteArray(), "csv")) }
+                    StepReading.sheet(input.text).let { if (it.isEmpty()) none() else { val d = com.handytools.app.tools.scancsv.DataGrab.doubts(com.handytools.app.tools.scancsv.DataGrab.tableRows(input.text).first, true)
+                        Outcome.Done(Payload.Doc(it.toByteArray(), "csv"), doubt = if (d.isEmpty()) null else com.handytools.app.I18n.f("Look at these cells again before you use the sheet: %@.", d.joinToString(", "))) } }
                 b == Block.SHRINK && input is Payload.Pic -> {
                     val mb = step.settings["mb"]?.toDoubleOrNull() ?: 2.0
                     val e = com.handytools.app.tools.power.Smaller.photo(input.bmp, com.handytools.app.tools.Bytes.of(mb.coerceAtLeast(0.01)), input.size)

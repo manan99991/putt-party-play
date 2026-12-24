@@ -26,6 +26,18 @@ internal fun NearestTools(routes: List<String>, title: String, open: (String) ->
     routes.forEachIndexed { i, r -> HSecondaryButton(toolLabel(r), Modifier.testTag("builder-near-$i")) { open(r) } }
 }
 
+/** What there is to start with: tapped, it shows the jobs Home has for it. Open already on what the words named. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun WhatYouHave(ask: String, open: (String) -> Unit) {
+    val kinds = listOf("photos" to "A photo", "video" to "A video", "pdf" to "A PDF", "audio" to "A recording", "words" to "Some text")
+    val named = remember(ask) { when (PlanProof.given(PlannerWords.tidy(PlanReader.english(ask)))) { "photo" -> "photos"; "video" -> "video"; "pdf" -> "pdf"; "audio" -> "audio"; else -> null } }
+    var on by remember(ask) { mutableStateOf(named) }
+    Text(I18n.t("What do you have?"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+    FlowRow(Modifier.testTag("what-you-have"), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) { kinds.forEach { (id, name) -> HChip(name, on == id) { on = if (on == id) null else id } } }
+    on?.let { id -> Column(Modifier.testTag("what-you-can-do"), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) { here(HomeShelves.all.firstOrNull { it.id == id }?.tools.orEmpty()).forEach { r -> HSecondaryButton(toolLabel(r)) { open(r) } } } }
+}
+
 /** One short question before anything is planned: which way round. */
 @Composable
 internal fun WhichWay(q: Describe.Said.Ask, said: String, onPick: (String, String?) -> Unit, onBack: () -> Unit) {

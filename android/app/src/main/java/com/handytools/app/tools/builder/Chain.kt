@@ -294,8 +294,10 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
                  val versus: Boolean = false,
                  /** Several photos flip like the pages of a book: a page-riffle video (the iPhone's flipbook). */
                  val flipbook: Boolean = false) {
-    val start: Kind get() = steps.firstOrNull()?.takes ?: Kind.IMAGE
-    val end: Kind? get() = if (steps.isEmpty()) null else given(steps.size)
+    /** Several videos joined and nothing else: a tool with no step of its own. */
+    val onlyJoins: Boolean get() = steps.isEmpty() && combine
+    val start: Kind get() = steps.firstOrNull()?.takes ?: if (onlyJoins) Kind.VIDEO else Kind.IMAGE
+    val end: Kind? get() = if (onlyJoins) Kind.VIDEO else if (steps.isEmpty()) null else given(steps.size)
     /** What step [i] is given when every step before it runs. */
     fun given(i: Int): Kind = steps.take(i).fold(start) { k, s -> s.gives(k) ?: s.block.gives }
 
@@ -305,7 +307,7 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
         return when {
             collage -> t("All of them in one picture"); gif -> t("One moving picture"); versus -> t("One picture that wipes from before to after"); onePage -> t("Both on one page")
             id == "where-i-am" -> t("Your place as a map link, in a message")
-            steps.isEmpty() -> t("One after another, with their own sound")
+            steps.isEmpty() -> t("One after another, with their own sound"); combine && start == Kind.VIDEO -> steps.joinToString("  ›  ") { t(it.title) } + "  ›  " + t("Join videos")
             combine && steps.first().block == Block.PDF_PAGES -> t("All in one PDF, in this order"); combine && steps.last().block == Block.PHOTO_PDF -> t("Each photo a page, in this order")
             else -> steps.joinToString("  ›  ") { t(it.title) }
         }
@@ -326,6 +328,7 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
 
     /** null when the steps fit together, otherwise a plain-words reason. */
     fun problem(starting: Kind = start): String? {
+        if (onlyJoins && starting == Kind.VIDEO) return null
         if (steps.isEmpty()) return com.handytools.app.I18n.t("Add at least one step.")
         // Everything the step above might hand over: a step with "only if" may be left out, and then what it was given goes on.
         var kinds = listOf(starting); var maybe: Int? = null
@@ -454,7 +457,7 @@ fun unsupportedNote(mime: String?, name: String?): String {
 object ChainOffers {
     fun forKind(kind: Kind, mine: List<Chain>, last: String?, text: String? = null): List<Chain> {
         val all = (mine + ChainTemplates.listed).filter {
-            it.steps.isNotEmpty() && it.start == kind && it.problem(kind) == null &&
+            (it.steps.isNotEmpty() || it.onlyJoins) && it.start == kind && it.problem(kind) == null &&
                 (kind != Kind.TEXT || text == null || fitsText(it, text))
         }.toMutableList()
         val i = all.indexOfFirst { it.id == last }

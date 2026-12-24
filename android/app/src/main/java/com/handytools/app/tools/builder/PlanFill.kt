@@ -61,7 +61,7 @@ object PlanFill {
         val t = raw.map { ch -> if (ch.isDigit() && ch !in '0'..'9') ('0' + Character.digit(ch, 10)) else ch }.joinToString("")
         return written.replace(t) { m -> val w = m.groupValues[1].lowercase(); "${figures[w]} ${m.groupValues[2]}" }
     }
-    private val figures: Map<String, String> by lazy { val m = LinkedHashMap<String, String>()
+    internal val figures: Map<String, String> by lazy { val m = LinkedHashMap<String, String>()
         fun put(n: String, w: String) = w.split(" ").forEach { m[it] = n }
         put("0.5", "half medio media demi halbes halben halbe mezzo mezza meio meia आधा आधे 半"); put("1", "one un uno una une ein eine einem um uma एक 一"); put("2", "two dos deux zwei due dois duas दो 二 两"); put("3", "three tres trois drei tre três तीन 三"); put("4", "four cuatro quatre vier quattro quatro चार 四")
         put("5", "five cinco cinq fünf fuenf cinque पांच पाँच 五"); put("6", "six seis sechs sei छह छः 六"); put("7", "seven siete sept sieben sette sete सात 七"); put("8", "eight ocho huit acht otto oito आठ 八"); put("9", "nine nueve neuf neun nove नौ 九"); put("10", "ten diez dix zehn dieci dez दस 十")
