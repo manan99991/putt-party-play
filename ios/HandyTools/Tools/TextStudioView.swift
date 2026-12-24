@@ -49,7 +49,7 @@ struct TextStudioView: View {
                     PasteTextButton { text = $0 }
                     if !text.isEmpty { Button(L("Clear")) { text = ""; output = "" }.textButton() }
                     Spacer()
-                    if !text.isEmpty { Text("\(stats.words) words · \(stats.readingSeconds)s read · grade \(String(format: "%.0f", stats.grade))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+                    if !text.isEmpty { Text(L("\(stats.words) words · \(stats.readingSeconds)s read · grade \(String(format: "%.0f", stats.grade))")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
                 }
             }
 

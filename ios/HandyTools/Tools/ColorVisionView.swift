@@ -208,7 +208,7 @@ struct ColorVisionView: View {
                 }
                 Spacer()
             }
-            Text("Only \(highlight.title.lowercased()) things keep their colour — everything else goes grey. Ripe fruit, warning lights, chart lines, cables.").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            Text(L("Only \(highlight.title.lowercased()) things keep their colour — everything else goes grey. Ripe fruit, warning lights, chart lines, cables.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
     }
 

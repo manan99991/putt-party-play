@@ -70,7 +70,7 @@ struct StickerMakerView: View {
     @State private var gifShare: Data?
 
     var body: some View {
-        ToolPage(title: "Sticker Maker", subtitle: "Turn photos into designed stickers for Messages, WhatsApp and more.", working: cutting || working) {
+        ToolPage(title: "Sticker Maker", subtitle: "Turn photos into designed stickers for Messages, WhatsApp and more.", working: cutting || working, holds: !subjects.isEmpty) {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 if subjects.isEmpty { pickCard } else { studio }
             }

@@ -41,7 +41,7 @@ struct QRWifiView: View {
     @State private var styleNote: String?
 
     var body: some View {
-        ToolPage(title: "QR & Wi‑Fi", subtitle: "Scan any code and act on it, make your own, or print a Wi‑Fi card for guests.") {
+        ToolPage(title: "QR & Wi‑Fi", subtitle: "Scan any code and act on it, make your own, or print a Wi‑Fi card for guests.", holds: qrImage != nil || !batchImages.isEmpty) {
             HowTo("qrwifi", [
                 "Scan reads any QR code with the camera.",
                 "Make builds a code — a link, your Wi-Fi, a contact, or a batch.",
@@ -134,7 +134,7 @@ struct QRWifiView: View {
                 CodeFinishCard(image: qrImage)
             }
             if !batchImages.isEmpty {
-                Text("\(batchImages.count) codes made").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Text(L("\(batchImages.count) codes made")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 HandyFlow(spacing: HandySpacing.s8) { ForEach(Array(batchImages.enumerated()), id: \.offset) { _, im in Image(uiImage: im).interpolation(.none).resizable().frame(width: 96, height: 96).background(.white) } }
                 if let batchSheet {
                     Text(L("One page to print, twelve codes on each, with the words under every code.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -256,7 +256,7 @@ struct QRResultCard: View {
                     Spacer()
                     Button(L(revealPassword ? "Hide" : "Show")) { revealPassword.toggle() }.textButton().font(HandyFont.caption)
                 }.font(HandyFont.body)
-                Text("To join: Settings › Wi‑Fi › \(n), then paste the password.").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Text(L("To join: Settings › Wi‑Fi › \(n), then paste the password.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 HStack { Button { Copier.copy(p, note: "Password copied") } label: { Label(L("Copy password"), systemImage: "doc.on.doc") }.compactButton(); Spacer() }
             case .url(let u):
                 LinkSafetyPanel(url: u)

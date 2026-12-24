@@ -49,7 +49,7 @@ struct SetupView: View {
                 VStack(alignment: .leading, spacing: HandySpacing.s12) {
                     Text(L("Set up once")).font(HandyFont.display)
                     Text(L("Grant what you'll use; skip the rest. Any tool will ask again the first time it needs something.")).font(.nunito(size: 15)).foregroundStyle(HandyColor.textSecondary)
-                    Text("\(done) of 5 granted").font(HandyFont.micro).foregroundStyle(HandyColor.accent)
+                    Text(L("\(done) of 5 granted")).font(HandyFont.micro).foregroundStyle(HandyColor.accent)
                     SetupRow(icon: "camera", title: "Camera", why: "Scan, Capture, Color Vision, Magnifier+, Pro Camera, Measure and the light meter. Frames are processed on the phone.", unlocks: "Camera tools", granted: camera) {
                         Permission.camera { _ in Task { @MainActor in await refresh() } }
                     }
@@ -477,7 +477,7 @@ struct AboutView: View {
                 }.padding(.top, HandySpacing.s32)
 
                 Text(L("Tenzy")).font(.nunito(size: 30, weight: .bold))
-                Text("Version \(version)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Text(L("Version \(version)")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
 
                 Text(L(AIEngine.cloudOn ? "Your personal assistant: medicines, bills, birthdays, paperwork, prices and your phone itself — set it once and it's handled. Nothing is collected or stored." : "Your personal assistant: medicines, bills, birthdays, paperwork, prices and your phone itself — set it once and it's handled. Everything runs on your phone; nothing is uploaded."))
                     .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
@@ -599,7 +599,7 @@ struct PrivacyView: View {
                 Block("Open-source credits", check: false, [
                     "Old videos (DVD, WMV, Flash and more) are played with FFmpeg (ffmpeg.org), licensed under the LGPL 2.1. The exact build Tenzy uses, with its source and licences: github.com/superuser404notfound/FFmpegBuild (version 4.1.1).",
                 ], note: nil)
-                Text("Questions: \(SUPPORT_EMAIL) · Last updated December 22, 2026").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).padding(.bottom, HandySpacing.s32)
+                Text(L("Questions: \(SUPPORT_EMAIL) · Last updated December 22, 2026")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).padding(.bottom, HandySpacing.s32)
             }
             .padding(.horizontal, HandySpacing.gutter)
         }

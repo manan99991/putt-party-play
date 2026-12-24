@@ -243,7 +243,7 @@ struct GPSDashboardView: View {
                     let d = CLLocation(latitude: p.latitude, longitude: p.longitude).distance(from: CLLocation(latitude: here.latitude, longitude: here.longitude))
                     HStack(spacing: 6) {
                         Image(systemName: "car.fill").font(.nunito(size: 13)).foregroundStyle(HandyColor.accent)
-                        Text("Your car is \(GeoFormat.distance(d, metric: metric)) away").font(HandyFont.bodyStrong)
+                        Text(L("Your car is \(GeoFormat.distance(d, metric: metric)) away")).font(HandyFont.bodyStrong)
                         Spacer()
                     }
                 }

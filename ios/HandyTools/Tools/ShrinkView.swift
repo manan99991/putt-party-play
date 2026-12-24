@@ -9,6 +9,7 @@ struct ShrinkView: View {
     let media: Shrinker.Media
 
     enum Stage { case start, picking, working, results, done }
+    @Environment(\.startAgain) private var startAgain
     @State private var stage: Stage = .start
     @State private var found: [Shrinker.Candidate] = []
     @State private var picked = Set<String>()
@@ -173,7 +174,7 @@ struct ShrinkView: View {
                 Text(L("The new copies go into Photos with the same date and place. iPhone then asks to delete the originals — they wait in Recently Deleted for 30 days."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
-            Button(L("Start over")) { reset() }.compactButton()
+            Button(L("Start over")) { reset(); startAgain?() }.compactButton()
         }
         .cardStyle()
     }

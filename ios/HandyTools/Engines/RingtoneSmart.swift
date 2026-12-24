@@ -22,7 +22,7 @@ enum RingtoneSmart {
         let per = max(1, total / buckets)
         var sums = [Double](repeating: 0, count: buckets), counts = [Int](repeating: 0, count: buckets)
         var index = 0
-        while let sb = out.copyNextSampleBuffer() {
+        while let sb = out.next(of: asset) {
             guard let block = CMSampleBufferGetDataBuffer(sb) else { continue }
             let n = CMBlockBufferGetDataLength(block) / 2
             guard n > 0 else { continue }

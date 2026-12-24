@@ -54,7 +54,7 @@ enum AudioStream {
         var scratch = [Float]()
         var running = -1
         var stopped = false
-        while reader.status == .reading, let sb = out.copyNextSampleBuffer() {
+        while reader.status == .reading, let sb = out.next(of: asset) {
             defer { CMSampleBufferInvalidate(sb) }
             if Task.isCancelled { reader.cancelReading(); return false }
             guard let bb = CMSampleBufferGetDataBuffer(sb) else { continue }

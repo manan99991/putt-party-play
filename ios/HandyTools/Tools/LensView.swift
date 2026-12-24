@@ -130,7 +130,7 @@ struct LensView: View {
                 Button { reader.load(text); reader.play() } label: { Label(L("Read it aloud"), systemImage: "play.fill").frame(maxWidth: .infinity) }.primaryButton()
             } else {
                 ProgressView(value: reader.progress).tint(HandyColor.accent)
-                HStack { Text("\(reader.index + 1) / \(reader.sentences.count)").font(HandyFont.caption).monospacedDigit(); Spacer(); Text("~\(reader.remainingMinutes) min left").font(HandyFont.caption) }.foregroundStyle(HandyColor.textSecondary)
+                HStack { Text("\(reader.index + 1) / \(reader.sentences.count)").font(HandyFont.caption).monospacedDigit(); Spacer(); Text(L("~\(reader.remainingMinutes) min left")).font(HandyFont.caption) }.foregroundStyle(HandyColor.textSecondary)
                 HStack(spacing: HandySpacing.s16) {
                     Button { reader.previous() } label: { Image(systemName: "backward.fill").font(.nunito(size: 22)) }.buttonStyle(.plain).accessibilityLabel(L("Previous sentence"))
                     Button { reader.playing ? reader.pause() : reader.play() } label: {
@@ -185,7 +185,7 @@ struct LensView: View {
                     ForEach(terms) { t in
                         VStack(alignment: .leading, spacing: 2) {
                             HStack { Text(t.term.capitalized).font(HandyFont.bodyStrong); Text(t.domain).font(HandyFont.micro).foregroundStyle(HandyColor.accent).padding(.horizontal, 6).padding(.vertical, 2).background(HandyColor.accentSoft, in: Capsule()) }
-                            Text(t.meaning).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                            Text(L(t.meaning)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                         }
                     }
                 }.cardStyle()

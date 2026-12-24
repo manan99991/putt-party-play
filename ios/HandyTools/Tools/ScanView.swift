@@ -237,7 +237,7 @@ struct ScanView: View {
                     .textButton().accessibilityIdentifier("scan-undelete")
             }
             Button { applyFilterToAll() } label: { Label(L("Apply this look to every page"), systemImage: "square.on.square") }.textButton()
-            Text("Page \(selected + 1) of \(pages.count). Enhance fixes shadows and uneven lighting; Black & white makes the smallest, crispest forms.")
+            Text(L("Page \(selected + 1) of \(pages.count). Enhance fixes shadows and uneven lighting; Black & white makes the smallest, crispest forms."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
     }

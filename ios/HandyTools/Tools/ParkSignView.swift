@@ -14,7 +14,7 @@ struct ParkSignView: View {
     @FocusState private var editing: Bool
 
     var body: some View {
-        ToolPage(title: "Can I Park Here?", subtitle: "Snap the parking sign. Get yes, no, or until when.", working: busy) {
+        ToolPage(title: "Can I Park Here?", subtitle: "Snap the parking sign. Get yes, no, or until when.", working: busy, holds: answer != nil) {
             HowTo("parksign", [
                 "Photograph the sign, or the whole stack of signs on the pole.",
                 "See yes, no, or yes until a time, for right now.",

@@ -38,7 +38,7 @@ enum VideoEngine {
         let gen = AVAssetImageGenerator(asset: AVURLAsset(url: url))
         gen.appliesPreferredTrackTransform = true
         gen.maximumSize = CGSize(width: maxDim, height: maxDim)
-        guard let cg = try? gen.copyCGImage(at: CMTime(seconds: seconds, preferredTimescale: 600), actualTime: nil) else { return nil }
+        guard let cg = gen.grab(seconds) else { return nil }
         return UIImage(cgImage: cg)
     }
 
@@ -61,7 +61,7 @@ enum VideoEngine {
         var bestTime = dur * 0.5
         for i in 0..<n {
             let t = n == 1 ? dur * 0.5 : lo + (hi - lo) * Double(i) / Double(n - 1)
-            guard let cg = try? gen.copyCGImage(at: CMTime(seconds: t, preferredTimescale: 600), actualTime: nil) else { continue }
+            guard let cg = gen.grab(t) else { continue }
             let s = sharpnessScore(cg)
             if s > bestScore { bestScore = s; bestTime = t }
         }
@@ -217,6 +217,7 @@ enum VideoEngine {
                 }
                 return writer.status == .completed
         } ?? false
+        if !finished, !Task.isCancelled { StuckFile.say(StuckFile.source(asset, part: 0)) } else if finished { StuckFile.clear() }
         if !finished { reader.cancelReading(); if writer.status == .writing { writer.cancelWriting() } }
         if finished { progress?(1); return out }
         try? FileManager.default.removeItem(at: out)
@@ -344,7 +345,7 @@ func tenzyGIFFromVideo(url: URL, start: Double, duration: Double, fps: Double, s
     for i in 0..<count {
         if Task.isCancelled { return nil }
         let t = start + (Double(i) / Double(count)) * total
-        if let cg = try? gen.copyCGImage(at: CMTime(seconds: t, preferredTimescale: 600), actualTime: nil) { frames.append(cg) }
+        if let cg = gen.grab(t) { frames.append(cg) }
     }
     guard !frames.isEmpty else { return nil }
     if let order {
@@ -408,6 +409,7 @@ struct MovieImport: Transferable {
         FileRepresentation(contentType: .movie) { SentTransferredFile($0.url) } importing: { received in
             let copy = VideoEngine.tempURL("mov")
             try? FileManager.default.removeItem(at: copy)
+            StuckFile.remember(copy, as: received.file.lastPathComponent)
             try FileManager.default.copyItem(at: received.file, to: copy)
             return MovieImport(url: copy)
         }

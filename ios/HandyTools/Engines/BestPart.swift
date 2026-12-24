@@ -86,7 +86,7 @@ enum BestPart {
         var sums = [Double](repeating: 0, count: slices), counts = [Int](repeating: 0, count: slices)
         var index = 0
         let per = rate * step
-        while let buf = out.copyNextSampleBuffer(), let block = CMSampleBufferGetDataBuffer(buf) {
+        while let buf = out.next(of: asset), let block = CMSampleBufferGetDataBuffer(buf) {
             var len = 0; var ptr: UnsafeMutablePointer<CChar>?
             guard CMBlockBufferGetDataPointer(block, atOffset: 0, lengthAtOffsetOut: nil, totalLengthOut: &len, dataPointerOut: &ptr) == noErr, let p = ptr else { continue }
             p.withMemoryRebound(to: Int16.self, capacity: len / 2) { s in

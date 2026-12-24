@@ -57,4 +57,16 @@ final class LanguageTests: XCTestCase {
             XCTAssertNotNil(table["Phone language"]?[c.code], c.code)
         }
     }
+
+    /// A name or a number in the middle of a sentence no longer keeps the whole of it English.
+    func testSentencesWithValuesAreTranslated() throws {
+        let u = try XCTUnwrap(Bundle.main.url(forResource: "translations", withExtension: "json")), all = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: u)) as? [String: [String: String]])
+        func say(_ s: String, _ l: String) -> String? { Localizer.filled(s, l, all.compactMapValues { $0[l] }) }
+        XCTAssertEqual(say("Free keeps 2 of your own tools. Go Pro to save as many as you like.", "de"), "Kostenlos bleiben 2 eigene Werkzeuge. Mit Pro speicherst du beliebig viele.")
+        XCTAssertEqual(say("You've used today's 5 free video jobs.", "es"), "Ya usaste las 5 gratis de hoy (trabajos de video).")
+        XCTAssertEqual(say("“clip (1).mov” stopped partway and couldn't be finished. It may be damaged. Try another copy of it.", "it")?.hasPrefix("“clip (1).mov”"), true)
+        XCTAssertNil(say("Dinner with Priya on Friday", "fr")); XCTAssertNil(say("Milk 2% 4.29", "de"))
+        // Every sentence with a gap has as many in each language, in the same order of kinds.
+        let bad = all.filter { k, v in v.values.contains { $0.components(separatedBy: "%@").count != k.components(separatedBy: "%@").count } }.map(\.key).sorted(); XCTAssertEqual(bad, [])
+    }
 }

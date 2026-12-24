@@ -57,7 +57,7 @@ struct SceneSwapView: View {
     @State private var errorText: String?
 
     var body: some View {
-        ToolPage(title: "Put Me In…", subtitle: "Put anyone in a funny scene — a plane, jail, a bull chase.", working: working) {
+        ToolPage(title: "Put Me In…", subtitle: "Put anyone in a funny scene — a plane, jail, a bull chase.", working: working, holds: photo != nil) {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 if let why = notReady {
                     Text(L(why))

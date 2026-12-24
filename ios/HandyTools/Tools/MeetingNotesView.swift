@@ -36,7 +36,7 @@ struct MeetingNotesView: View {
     var body: some View {
         ToolPage(title: "Meeting Notes",
                  subtitle: "Pick a meeting recording — get the turns, a summary, the to-dos and a follow-up email.",
-                 working: working) {
+                 working: working, holds: digest != nil) {
             HowTo("meetingnotes", [
                 "Pick a meeting recording — an audio file, or a video (its sound is used).",
                 "Tenzy transcribes it on your phone the moment you pick it; the recording is never uploaded.",

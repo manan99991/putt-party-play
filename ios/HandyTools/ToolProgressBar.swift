@@ -304,7 +304,7 @@ private struct OutputThumb: View {
             let gen = AVAssetImageGenerator(asset: AVURLAsset(url: url))
             gen.appliesPreferredTrackTransform = true
             gen.maximumSize = CGSize(width: 200, height: 200)
-            guard let cg = try? gen.copyCGImage(at: CMTime(seconds: 0.1, preferredTimescale: 600), actualTime: nil) else { return nil }
+            guard let cg = gen.grab(0.1) else { return nil }
             return UIImage(cgImage: cg)
         }.value
     }

@@ -97,7 +97,7 @@ enum AudioMix {
 
     /// Export a composition as M4A with pitch-preserving time stretching, reporting progress and never
     /// hanging (a hard timeout cancels it).
-    private static func export(_ asset: AVAsset, timeout: Double = 120,
+    private static func export(_ asset: AVAsset, timeout: Double = 60,
                                progress: ((Double) -> Void)?) async -> Result<URL, Failure> {
         guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetAppleM4A) else {
             return .failure(.cannotWrite)

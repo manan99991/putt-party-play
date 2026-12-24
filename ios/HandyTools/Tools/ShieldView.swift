@@ -177,7 +177,7 @@ struct ScamVerdictCard: View {
             ForEach(r.findings) { f in
                 HStack(alignment: .top, spacing: HandySpacing.s8) {
                     Image(systemName: f.weight >= 3 ? "exclamationmark.triangle.fill" : "exclamationmark.circle").foregroundStyle(f.weight >= 3 ? HandyColor.danger : HandyColor.accent).frame(width: 20)
-                    VStack(alignment: .leading, spacing: 2) { Text(f.title).font(HandyFont.bodyStrong); Text(f.detail).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                    VStack(alignment: .leading, spacing: 2) { Text(L(f.title)).font(HandyFont.bodyStrong); Text(L(f.detail)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                 }
             }
             if !r.links.isEmpty {

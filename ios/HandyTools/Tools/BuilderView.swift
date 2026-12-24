@@ -2864,7 +2864,7 @@ struct StepSettings: View {
             }.pickerStyle(.menu).font(HandyFont.caption)
         case .returnBy:
             Segments(L("Return window"), selection: Binding(get: { ChainText.returnDays(step.settings["days"]) }, set: { step.settings["days"] = String($0) })) {
-                ForEach(ChainText.returnWindows, id: \.self) { Text("\($0) days").tag($0) }
+                ForEach(ChainText.returnWindows, id: \.self) { Text(L("\($0) days")).tag($0) }
             }
         case .videoTrim:
             Segments(L("Which part"), selection: Binding(get: { step.settings["side"] == "last" ? "last" : "first" }, set: { step.settings["side"] = $0 })) {
@@ -2872,7 +2872,7 @@ struct StepSettings: View {
             }
             let secs = Int(step.settings["secs"] ?? "") ?? 30
             Segments(L("How long"), selection: Binding(get: { secs }, set: { step.settings["secs"] = String($0) })) {
-                ForEach(ChainText.trimLengths.contains(secs) ? ChainText.trimLengths : (ChainText.trimLengths + [secs]).sorted(), id: \.self) { Text("\($0) sec").tag($0) }
+                ForEach(ChainText.trimLengths.contains(secs) ? ChainText.trimLengths : (ChainText.trimLengths + [secs]).sorted(), id: \.self) { Text(L("\($0) sec")).tag($0) }
             }
         case .videoRotate:
             Segments(L("Turn"), selection: Binding(get: { step.settings["turn"] ?? "right" }, set: { step.settings["turn"] = $0 })) {
@@ -3203,10 +3203,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 hero
+                StuckNote()
                 VStack(spacing: HandySpacing.s12) {
                     ZStack { Circle().fill(HandyColor.accentSoft).frame(width: 72, height: 72); Image(systemName: "lock.fill").font(.nunito(size: 30)).foregroundStyle(HandyColor.accent) }
                     Text(L("A Pro tool")).font(.nunito(size: 22, weight: .bold))
-                    Text("This tool uses \(chain.proSteps.count == 1 ? "a Pro step" : "Pro steps") (\(chain.proSteps.map(\.title).joined(separator: ", "))). Go Pro to run it — plus every Pro step, every tool, and no daily limits.")
+                    Text(L("This tool uses \(chain.proSteps.count == 1 ? "a Pro step" : "Pro steps") (\(chain.proSteps.map(\.title).joined(separator: ", "))). Go Pro to run it — plus every Pro step, every tool, and no daily limits."))
                         .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
                     Button { showPro = true } label: { Label(store.showsFreeTrial ? String(format: L("Try Pro free for %@"), store.trialLengthWords) : L("See Pro plans"), systemImage: "crown.fill").frame(maxWidth: .infinity) }.primaryButton()
                 }.frame(maxWidth: .infinity).padding(.top, HandySpacing.s24)
@@ -3224,6 +3225,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 // Tell the person what this flow does, the steps it runs and what good input looks like, the moment
                 // it opens — on the tool's own card, instead of a bare title over file buttons.
                 hero
+                StuckNote()
                 stampSetup
                 watermarkSetup
                 if hasMeme {
@@ -3249,7 +3251,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                         // and tapping again after editing the words re-draws, with no need to pick again.
                         Button { makeMeme() } label: { Label(L("Make meme"), systemImage: "wand.and.stars").frame(maxWidth: .infinity) }
                             .primaryButton().disabled(busy || (memeTop.isEmpty && memeBottom.isEmpty)).accessibilityIdentifier("run-meme-make")
-                        Text("\(memePhotos.count) photo\(memePhotos.count == 1 ? "" : "s") ready. Change the words above and tap Make meme again any time.").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                        Text(L("\(memePhotos.count) photo\(memePhotos.count == 1 ? "" : "s") ready. Change the words above and tap Make meme again any time.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     }
                 }
                 if let why = chain.unavailable {
@@ -3350,7 +3352,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                         .cardStyle(padding: HandySpacing.s8)
                         .accessibilityIdentifier("in-text")
                     if text.count > 400 {
-                        Text("\(text.count) characters — scroll inside the box to read it all.").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                        Text(L("\(text.count) characters — scroll inside the box to read it all.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                     }
                     // One step: the button says what it does ("Make a QR code"), not a bare "Run" (10 Dec, Manan's iPhone).
                     Button(chain.steps.count == 1 ? L(chain.steps[0].block.title) : L("Run")) { go(.text(text)) }.primaryButton().disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
@@ -4078,7 +4080,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         let ok = batch.filter { $0.note == nil }
         let urls = ok.compactMap(\.url)
         let texts = ok.compactMap { b in b.text.map { "\(noun) \(b.n)\n\($0)" } }
-        Text("\(ok.count) of \(batch.count) done").font(HandyFont.cardTitle)
+        Text(L("\(ok.count) of \(batch.count) done")).font(HandyFont.cardTitle)
         // Posters read into events: show every event in full, each with its own Add, and Add all.
         let events = urls.filter { $0.pathExtension.lowercased() == "ics" }.compactMap { (try? String(contentsOf: $0, encoding: .utf8)).map(ICSParse.parse) }
         if !events.isEmpty, events.count == urls.count { EventsBatchResult(events: events) }
@@ -4113,10 +4115,10 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 SectionLabel(text: "How to save them", icon: "doc.on.doc")
                 Segments("", selection: Binding(get: { merging }, set: { mergePDFs = $0 })) {
                     Text(L("One PDF")).tag(true)
-                    Text("\(urls.count) separate PDFs").tag(false)
+                    Text(L("\(urls.count) separate PDFs")).tag(false)
                 }.accessibilityIdentifier("batch-merge")
                 if merging, let m = mergedPDF {
-                    Label("\(PDFMerge.pageCount(m)) pages in one PDF · \(SizeTarget.fileSize(m).map(SizeTarget.format) ?? "")", systemImage: "doc.richtext")
+                    Label(L("\(PDFMerge.pageCount(m)) pages in one PDF · \(SizeTarget.fileSize(m).map(SizeTarget.format) ?? "")"), systemImage: "doc.richtext")
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     ResultPreview(kind: .pdfData((try? Data(contentsOf: m)) ?? Data()), maxHeight: 220)
                 } else if merging {

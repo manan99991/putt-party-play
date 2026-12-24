@@ -59,9 +59,9 @@ struct ContactsTransferView: View {
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { dismiss() } } }
         .task { accounts = ContactsTransfer.accounts() }
         .confirmationDialog(L("Move contacts?"), isPresented: $confirmMove, titleVisibility: .visible) {
-            Button("Move \(fromAcc?.count ?? 0) contacts", role: .destructive) { run() }
+            Button(L("Move \(fromAcc?.count ?? 0) contacts"), role: .destructive) { run() }
             Button(L("Cancel"), role: .cancel) {}
-        } message: { Text("They are copied into \(toAcc?.title ?? "the new account") first, then removed from \(fromAcc?.title ?? "the old one"). Removing can't be undone. A backup file is saved first.") }
+        } message: { Text(L("They are copied into \(toAcc?.title ?? "the new account") first, then removed from \(fromAcc?.title ?? "the old one"). Removing can't be undone. A backup file is saved first.")) }
         .fileImporter(isPresented: $pickFile, allowedContentTypes: [UTType(filenameExtension: "vcf") ?? .data, .vCard]) { r in
             guard case .success(let url) = r, let to else { return }
             busy = true; outcome = nil
@@ -83,7 +83,7 @@ struct ContactsTransferView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(a.name.isEmpty ? a.kind : a.name).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                    Text("\(a.count) contacts · \(a.kind)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Text(L("\(a.count) contacts · \(a.kind)")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }
                 Spacer()
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle").foregroundStyle(selected ? HandyColor.accent : HandyColor.textSecondary)
@@ -92,10 +92,10 @@ struct ContactsTransferView: View {
     }
 
     @ViewBuilder private func result(_ o: ContactsTransfer.Outcome) -> some View {
-        Text("\(o.copied) added").font(HandyFont.bodyStrong)
-        if o.alreadyThere > 0 { Text("\(o.alreadyThere) already there, so skipped").font(HandyFont.caption) }
-        if o.failed > 0 { Text("\(o.failed) couldn't be added (the account may be read-only). They were left where they are.").font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
-        if o.removed > 0 { Text("\(o.removed) removed from the old account").font(HandyFont.caption) }
+        Text(L("\(o.copied) added")).font(HandyFont.bodyStrong)
+        if o.alreadyThere > 0 { Text(L("\(o.alreadyThere) already there, so skipped")).font(HandyFont.caption) }
+        if o.failed > 0 { Text(L("\(o.failed) couldn't be added (the account may be read-only). They were left where they are.")).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+        if o.removed > 0 { Text(L("\(o.removed) removed from the old account")).font(HandyFont.caption) }
         if o.kept > 0 { Text(String(format: L("%d stayed in the old account: they hold a number or email the other card doesn't have."), o.kept)).font(HandyFont.caption) }
         if let backup { ShareButton(item: backup) { Label(L("Save the backup file"), systemImage: "square.and.arrow.up") }.shareTarget() }
     }

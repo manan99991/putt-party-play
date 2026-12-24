@@ -38,7 +38,7 @@ struct ShareReadyView: View {
     private var overQuota: Bool { !Usage.hasRoom("shareready", limit: Limits.freeFitPerDay) }
 
     var body: some View {
-        ToolPage(title: "Share‑Ready", subtitle: "Pick what you're sending and where. It converts, strips metadata, and fits the size — in one tap.", working: working) {
+        ToolPage(title: "Share‑Ready", subtitle: "Pick what you're sending and where. It converts, strips metadata, and fits the size — in one tap.", working: working, holds: !outputs.isEmpty) {
             HowTo("shareready", [
                 "Pick the photos you want to post.",
                 "Choose a size or platform preset so they upload fast and look right.",
@@ -51,8 +51,8 @@ struct ShareReadyView: View {
                         HStack(spacing: HandySpacing.s12) {
                             Image(systemName: recipe == r ? "largecircle.fill.circle" : "circle").foregroundStyle(recipe == r ? HandyColor.accent : HandyColor.textSecondary)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(r.name).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                                Text(r.hint).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                                Text(L(r.name)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                                Text(L(r.hint)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                             }
                             Spacer()
                         }
@@ -82,7 +82,7 @@ struct ShareReadyView: View {
             PickUpTo(store.isPremium ? 0 : 10)
 
             if !queue.isEmpty {
-                Text("\(queue.count) file\(queue.count == 1 ? "" : "s") ready · metadata will be stripped from all").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Text(L("\(queue.count) file\(queue.count == 1 ? "" : "s") ready · metadata will be stripped from all")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 if !store.isPremium { QuotaChip(name: "shareready", limit: Limits.freeFitPerDay).environmentObject(store) }
                 if overQuota { LimitReachedBanner(message: "You've prepared today's \(Limits.freeFitPerDay) free batches.") }
                 Button { run() } label: {
@@ -94,12 +94,12 @@ struct ShareReadyView: View {
             }
 
             if !outputs.isEmpty {
-                Label("\(outputs.count) ready for \(recipe.name.lowercased())", systemImage: "checkmark.seal.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success)
+                Label(L("\(outputs.count) ready for \(recipe.name.lowercased())"), systemImage: "checkmark.seal.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success)
                 OutputPreviewStrip(urls: outputs)   // review before sharing
                 ShareButton(items: outputs) { Label(L("Share them"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
             }
             if !skipped.isEmpty {
-                Text("Couldn't fit: \(skipped.joined(separator: ", ")). Try a looser recipe for those.").font(HandyFont.caption).foregroundStyle(HandyColor.danger)
+                Text(L("Couldn't fit: \(skipped.joined(separator: ", ")). Try a looser recipe for those.")).font(HandyFont.caption).foregroundStyle(HandyColor.danger)
             }
             ForEach(notes, id: \.self) { n in
                 Label(n, systemImage: "info.circle").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)

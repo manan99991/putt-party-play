@@ -27,7 +27,7 @@ struct PaperCard: View {
                     Label(L("What this is"), systemImage: icon).font(HandyFont.micro).foregroundStyle(HandyColor.accent)
                     Text(L(read.name)).font(HandyFont.title).fixedSize(horizontal: false, vertical: true)
                     if !read.gist.isEmpty {
-                        Text(read.gist).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                        Text(L(read.gist)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 Spacer(minLength: 0)

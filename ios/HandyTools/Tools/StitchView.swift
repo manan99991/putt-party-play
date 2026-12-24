@@ -69,7 +69,7 @@ struct StitchView: View {
                         }
                     }
                 HStack {
-                    Text("\(shots.count) screenshot\(shots.count == 1 ? "" : "s"), in this order").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Text(L("\(shots.count) screenshot\(shots.count == 1 ? "" : "s"), in this order")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     Spacer()
                     Button(L("Reverse order")) { shots.reverse(); ordered = true }.textButton().font(HandyFont.caption)
                 }

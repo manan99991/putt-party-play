@@ -54,6 +54,7 @@ struct CelebrateView: View {
         }
     }
 
+    @Environment(\.startAgain) private var startAgain
     @State private var source: URL?
     @State private var aspect: CGFloat = 9.0 / 16.0
     @State private var pick: PhotosPickerItem?
@@ -239,7 +240,7 @@ struct CelebrateView: View {
                 ToolProgressBar(value: prog.fraction ?? 0, label: "Putting the effects on every frame…")
                 Button(L("Stop")) { runTask?.cancel() }.textButton().frame(maxWidth: .infinity)
             }
-            Button(L("Choose another video or photo")) { reset() }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
+            Button(L("Choose another video or photo")) { reset(); startAgain?() }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
         }
     }
 
