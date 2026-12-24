@@ -96,8 +96,8 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:processDebugJavaRes
-> Task :app:bundleDebugClassesToCompileJar
 > Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
 > Task :app:kspDebugUnitTestKotlin
 
 > Task :app:compileDebugUnitTestKotlin
@@ -110,9 +110,9 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/test
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798093093447.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798094015488.json
 
-BUILD SUCCESSFUL in 3m 53s
+BUILD SUCCESSFUL in 4m 32s
 26 actionable tasks: 26 executed
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -141,18 +141,19 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeDebugAssets
 > Task :app:desugarDebugFileDependencies
 > Task :app:compressDebugAssets
-> Task :app:checkDebugDuplicateClasses
 > Task :app:mergeDebugJniLibFolders
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugNativeLibs
 > Task :app:kspDebugKotlin
 > Task :app:mergeExtDexDebug
 > Task :app:mergeLibDexDebug
-> Task :app:mergeDebugNativeLibs
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
+
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
 
 > Task :app:compileDebugKotlin
 w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/SettingsScreen.kt:163:37 'val Icons.Outlined.HelpOutline: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.HelpOutline.
@@ -166,9 +167,9 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798093327808.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798094286983.json
 
-BUILD SUCCESSFUL in 2m 5s
+BUILD SUCCESSFUL in 2m 23s
 38 actionable tasks: 23 executed, 15 up-to-date
 === keystore sanity ===
 upload.jks bytes: 2694 (expect ~2694)
@@ -213,19 +214,19 @@ Daemon will be stopped at the end of the build
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseResources
 > Task :app:writeReleaseAppMetadata
 > Task :app:collectReleaseDependencies
 > Task :app:configureReleaseDependencies
 > Task :app:validateSigningRelease
 > Task :app:parseReleaseIntegrityConfig
-> Task :app:mergeReleaseResources
 > Task :app:mergeReleaseNativeLibs
+> Task :app:processReleaseResources
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
 
 > Task :app:extractReleaseNativeSymbolTables
-> Task :app:processReleaseResources
 > Task :app:kspReleaseKotlin
 > Task :app:compileReleaseKotlin
 w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/I18n.kt:31:84 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
@@ -320,9 +321,9 @@ WARNING: R8: An error occurred when parsing kotlin metadata. This normally happe
 > Task :app:produceReleaseBundleIdeListingFile
 > Task :app:createReleaseBundleListingFileRedirect
 > Task :app:bundleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798093453846.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798094431128.json
 
-BUILD SUCCESSFUL in 7m 26s
+BUILD SUCCESSFUL in 7m 55s
 50 actionable tasks: 50 executed
 == release permissions
    android.permission.ACCESS_COARSE_LOCATION
@@ -357,6 +358,6 @@ BUILD SUCCESSFUL in 7m 26s
 OK: no ads, no advertising ID, nothing undeclared
 OK: Medicine Reminders, Mood Diary and Sleep Sounds are in the bundle (2 code files) and its manifest, and the store text, privacy page and console guide say the same
   public static final boolean DEBUG = false;
-  public static final int VERSION_CODE = 611;
+  public static final int VERSION_CODE = 612;
   public static final boolean INTERNAL_UNLOCK = true;
 OK: Pro opens with a subscription, or on one phone for 14 days with the reviewers' code
