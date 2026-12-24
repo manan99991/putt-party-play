@@ -1,0 +1,25 @@
+application/pdf shared: 0
+LOCK [('Watermark every page', False)] {Back} | Lock a PDF | Lease agreement.pdf | {Page 1 as it will look} | Watermark every page | {Watermark every page} | Password to open | {Password to open} [x] | Password | Type it again | Type a password, or switch it off. | {Make a strong one for me} | Make a strong one for me | Anyone opening th
+image/jpeg shared: 0
+0 Looking for receipts…  / Reading photo 1 of 4 
+123 Looking for receipts…  / Reading photo 2 of 4  / About 6:19 left
+128 Looking for receipts…  / Reading photo 2 of 4  / About 6:40 left
+133 Looking for receipts…  / Reading photo 2 of 4  / About 6:55 left
+138 Looking for receipts…  / Reading photo 2 of 4  / About 7:11 left
+144 Looking for receipts…  / Reading photo 2 of 4  / About 7:27 left
+149 Looking for receipts…  / Reading photo 2 of 4  / About 7:44 left
+154 Looking for receipts…  / Reading photo 2 of 4  / About 7:56 left
+159 Looking for receipts…  / Reading photo 2 of 4  / About 8:12 left
+164 Looking for receipts…  / Reading photo 2 of 4  / About 8:26 left
+169 Looking for receipts…  / Reading photo 2 of 4  / About 8:40 left
+173 Looking for receipts…  / Reading photo 2 of 4  / About 8:56 left
+179 Looking for receipts…  / Reading photo 2 of 4  / About 9:09 left
+184 Looking for receipts…  / Reading photo 2 of 4  / About 9:25 left
+188 Looking for receipts…  / Reading photo 2 of 4  / About 9:40 left
+193 Looking for receipts…  / Reading photo 2 of 4  / About 9:54 left
+198 Looking for receipts…  / Reading photo 2 of 4  / About 10:08 left
+202 Read 4 receipts  / Reading photo 3 of 4  / About 3:28 left
+206 Read 4 receipts  / Reading photo 4 of 4  / About 1:11 left
+{Back} | 4 photos | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | {File 3} | {In use. Tap to leave it out.} | {File 4} | {In use. Tap to leave it out.} | Read 4 receipts | Check them, then add to your expense sheet or send as Excel | Reading photo 4 of 4 | 0.75 | About 1:13 left | {Stop} | Stop | GREENFIELD HARDWARE | 28 Nov 2026 · Tax 13.41 | 186.38 | {Leave this one out} | Bäckerei Löwenherz GmbH | 3 Dec 2026 · Tax 1.48 | 16.55 | {Leave this one out} | ANNAPURNA SWEETS & SAVOURIES | 5 Dec 2026 · Tax 50.76 | 1065.76 | {Leave this one out} | {Add 3 to my expense sheet} | Add 3 to my expense sheet | {Send 3 as Excel} | Send 3 as Excel
+
+[280 s]
