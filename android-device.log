@@ -1,65 +1,51 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafeOriginalsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SafeOriginalsOnDeviceTest:
-INSTRUMENTATION_STATUS: test=oneOfFourIsNotSaved
+com.handytools.app.SpeedDamageOnDeviceTest:
+INSTRUMENTATION_STATUS: test=thePageSaysItOrShowsTheFilm
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafeOriginalsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=oneOfFourIsNotSaved
+INSTRUMENTATION_STATUS: test=thePageSaysItOrShowsTheFilm
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafeOriginalsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aHalfWrittenVaultItem
+INSTRUMENTATION_STATUS: test=whatLookingCosts
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafeOriginalsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aHalfWrittenVaultItem
+INSTRUMENTATION_STATUS: test=whatLookingCosts
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafeOriginalsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=turnedAndLeftWhileItSaves
+INSTRUMENTATION_STATUS: test=whatATrimHidStaysHidden
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafeOriginalsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=turnedAndLeftWhileItSaves
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafeOriginalsOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aFailedItemNeverCostsTheOthers
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafeOriginalsOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aFailedItemNeverCostsTheOthers
+INSTRUMENTATION_STATUS: test=whatATrimHidStaysHidden
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 54.355
+Time: 185.193
 
-OK (4 tests)
+OK (3 tests)
 
 
 INSTRUMENTATION_CODE: -1
