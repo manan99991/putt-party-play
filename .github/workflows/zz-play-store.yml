@@ -1,0 +1,30 @@
+# Zzzwarm: fills the Google Play store page and creates the in-app products. Never releases anything.
+name: Zzzwarm Play store page
+on:
+  push:
+    branches: [zz-play-store]
+permissions: { contents: write }
+jobs:
+  store:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 30
+    steps:
+      - name: Store page and products, then post the result
+        env:
+          SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          GH_TOKEN_RUN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash {0}
+        run: |
+          W="$HOME/.local/dl/zz-play-store"; rm -rf "$W"; mkdir -p "$W"; LOG="$W/out.log"
+          export PATH="$HOME/.local/node-v22.12.0-darwin-arm64/bin:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+          umask 077; printf '%s' "$SA_JSON" > "$W/key.json"; URL="https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git"
+          {
+            git clone -q --depth 1 -b zz-play-store "$URL" "$W/src" && echo "kit ok"
+            python3 -m venv "$W/venv" && "$W/venv/bin/pip" -q install google-api-python-client google-auth >/dev/null 2>&1
+            echo "=== page"; "$W/venv/bin/python" -W ignore "$W/src/zz/listing.py" "$W/key.json" "$W/src/zz"; echo "exit $?"
+            echo "=== products"; PLAY_SA_JSON="$W/key.json" node "$W/src/zz/tools/app-ci/play-products.mjs"; echo "exit $?"
+          } > "$LOG" 2>&1
+          rm -f "$W/key.json"
+          T=$(mktemp -d); git -C "$T" init -q -b zz-play-store-log; grep -viE 'private.key|BEGIN|x-access-token' "$LOG" > "$T/out.txt"
+          git -C "$T" -c user.name=hub-bot -c user.email=bot@example.com add -A; git -C "$T" -c user.name=hub-bot -c user.email=bot@example.com commit -qm result
+          git -C "$T" push -q -f "$URL" zz-play-store-log; rm -rf "$T" "$W/src"
