@@ -1,0 +1,2 @@
+NEWWORK| 12.5 minutes in a robot's voice: 750.208 s, made in 73 s
+NEWWORK| loudness at 10 minutes 0.46780409103064086, at the end 0.4956707718856262

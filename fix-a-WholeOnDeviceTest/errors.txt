@@ -1,0 +1,13 @@
+12-24 08:56:13.214 E/AndroidRuntime( 5031): FATAL EXCEPTION: main
+12-24 08:56:13.214 E/AndroidRuntime( 5031): Process: com.tenzy.toolkit, PID: 5031
+12-24 08:56:13.214 E/AndroidRuntime( 5031): java.lang.NoSuchMethodError: No interface method onSegmentResults(Landroid/os/Bundle;)V in class Landroid/speech/RecognitionListener; or its super classes (declaration of 'android.speech.RecognitionListener' appears in /system/framework/framework.jar!classes2.dex)
+12-24 08:56:13.214 E/AndroidRuntime( 5031): 	at com.handytools.app.WholeOnDeviceTest$wordsThatStopEarlyAreSaidToBeAPart$1.invokeSuspend$lambda$2$lambda$1(WholeOnDeviceTest.kt:94)
+12-24 08:56:13.214 E/AndroidRuntime( 5031): 	at com.handytools.app.WholeOnDeviceTest$wordsThatStopEarlyAreSaidToBeAPart$1.$r8$lambda$4VbGTpVW_5vl59xOERwHfHdg06w(Unknown Source:0)
+12-24 08:56:13.214 E/AndroidRuntime( 5031): 	at com.handytools.app.WholeOnDeviceTest$wordsThatStopEarlyAreSaidToBeAPart$1$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-24 08:56:13.214 E/AndroidRuntime( 5031): 	at android.os.Handler.handleCallback(Handler.java:938)
+12-24 08:56:13.214 E/AndroidRuntime( 5031): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-24 08:56:13.214 E/AndroidRuntime( 5031): 	at android.os.Looper.loop(Looper.java:223)
+12-24 08:56:13.214 E/AndroidRuntime( 5031): 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-24 08:56:13.214 E/AndroidRuntime( 5031): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 08:56:13.214 E/AndroidRuntime( 5031): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-24 08:56:13.214 E/AndroidRuntime( 5031): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)

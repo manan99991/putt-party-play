@@ -1,0 +1,13 @@
+INSTRUMENTATION_STATUS: test=aVoiceIsChangedToItsEnd
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: its own end is there
+Error in aVoiceIsChangedToItsEnd(com.handytools.app.WholeOnDeviceTest):
+java.lang.AssertionError: its own end is there
+INSTRUMENTATION_STATUS: test=aVoiceIsChangedToItsEnd
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=wordsThatStopEarlyAreSaidToBeAPart
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.NoSuchMethodError: No interface method onSegmentResults(Landroid/os/Bundle;)V in class Landroid/speech/RecognitionListener; or its super classes (declaration of 'android.speech.RecognitionListener' appears in /system/framework/framework.jar!classes2.dex)
+java.lang.NoSuchMethodError: No interface method onSegmentResults(Landroid/os/Bundle;)V in class Landroid/speech/RecognitionListener; or its super classes (declaration of 'android.speech.RecognitionListener' appears in /system/framework/framework.jar!classes2.dex)
+INSTRUMENTATION_STATUS: test=wordsThatStopEarlyAreSaidToBeAPart
+INSTRUMENTATION_STATUS_CODE: -2
