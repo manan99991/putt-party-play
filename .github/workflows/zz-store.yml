@@ -1,0 +1,31 @@
+# Zzzwarm: fill in the App Store page (text, categories, age rating, pictures, price Free) and create its in-app purchases, in Apple's draft area.
+# Never submits anything for review. MODE dry = only reads and prints the plan. Needs the kit zz-store-kit.tgz in Documents/zzzwarm on the Mac (checked by its fingerprint).
+name: Zzzwarm store pages
+on:
+  push:
+    branches: [zz-store]
+concurrency: { group: zz-store, cancel-in-progress: false }
+permissions: { contents: write }
+env: { MODE: dry, KIT: a117c91376cdb5c7f7b558c1f3dfbfba09fc12bdd5b6090eadadce54bb17ec8e }
+jobs:
+  store:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 60
+    steps:
+      - name: Store pages
+        env:
+          APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.ASC_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          KEY_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+          GH_TOKEN_RUN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash {0}
+        run: |
+          W="$HOME/.local/dl/zz-store"; rm -rf "$W"; mkdir -p "$W/log" "$W/kit"; export PATH="$HOME/.local/node-v22.12.0-darwin-arm64/bin:$HOME/.local/bin:/opt/homebrew/bin:$PATH"
+          {
+            K="$HOME/Documents/zzzwarm/zz-store-kit.tgz"; [ "$(shasum -a 256 "$K" | cut -d' ' -f1)" = "$KIT" ] || { echo "kit is not the expected one"; exit 1; }
+            tar -xzf "$K" -C "$W/kit"; cd "$W/kit"; export APP_STORE_CONNECT_PRIVATE_KEY="$(printf '%s' "$KEY_B64" | base64 -d)"; [ "$MODE" = dry ] && D=--dry-run || D=
+            echo "=== page"; python3 tools/app-ci/asc-listing.py $D; echo "exit $?"; echo "=== products"; node tools/app-ci/asc-products.mjs $D; echo "exit $?"
+          } > "$W/log/out.txt" 2>&1
+          grep -viE 'BEGIN|PRIVATE KEY' "$W/log/out.txt" > "$W/log/clean.txt"; T=$(mktemp -d); git -C "$T" init -q -b zz-store-log; cp "$W/log/clean.txt" "$T/out.txt"
+          git -C "$T" -c user.name=hub-bot -c user.email=bot@example.com add -A; git -C "$T" -c user.name=hub-bot -c user.email=bot@example.com commit -qm "store $MODE"
+          git -C "$T" push -q -f "https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git" zz-store-log; rm -rf "$T" "$W"
