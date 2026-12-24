@@ -1,0 +1,157 @@
+Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | Most loved | All helpers | {Add effects to a video} | Add effects to a video | Funny faces, music | {Find a lost phone} | Find a lost phone | Whistle, even on silent | {Free up space} | Free up space | Duplicates, big videos | Try something new | Sleep sounds | Rain, waves or a fan | Try it | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+
+## 1 shrink this photo so it's under 300 KB
+PLAN This will: | You asked: shrink this photo so it's under 300 KB | 1. Make the photo smaller than 300 KB | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Fit under a size limit} | Fit under a size limit | {Shrink or cut out} | Shrink or cut out | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Shrink to size | Shrink to size | {Choose photos} | Choose photos | {Scan a document} | Scan a document | {Choose a PDF} | Choose a PDF | Pick one, or 
+
+## 2 my video is sideways, fix it and take the sound out
+PLAN This will: | You asked: my video is sideways, fix it and take the sound out | 1. Turn it to the right | 2. Take the sound out of the video | Not included: “fix it”. | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Edit a video} | Edit a video | {Fix a problem} | Fix a problem | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Turn it + Remove the sound | Turn it  ›  Remove the sound | {Choose videos} | Choose videos | Long videos take a little while. You can use other apps m
+
+## 3 give me the words from this photo in french
+PAGE Tenzy has a tool for this | Make a meme | Funny captions for your photo | {Open it} | Open it | {See the steps instead} | See the steps instead | Not what you meant? Open one of these: | {Trim a recording} | Trim a recording | {Not now} | Not now
+
+## 4 turn these receipts into a spreadsheet
+PLAN This will: | You asked: turn these receipts into a spreadsheet | 1. Read the words in the photo | 2. Make one row for each receipt: day, shop, total, tax | 3. Add the rows to your expense sheet | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Copy a table} | Copy a table | {Keep receipts} | Keep receipts || p, total, tax} | Change | {Remove: Make one row for each receipt: day, shop, total, tax} | Remove | 3. Add the rows to your expense sheet | {Change: Add the rows to your expense sheet} | Change | {Remove: Add the rows to your expense sheet} | Remove | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Copy a table} | Copy a table | {Keep receipts} | Keep receipts | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Read a receipt into your expenses | Read text  ›  Receipt to one expense row  ›  Add to a running list | {Choose photos} | Choose photos | {Scan a docu
+
+## 5 black out my address on this photo and send it on whatsapp
+PLAN This will: | You asked: black out my address on this photo and send it on whatsapp | 1. Cover faces and all writing | 2. Send on WhatsApp | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Shrink or cut out} | Shrink or cut out | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Hide faces and writing in a photo | Hide faces and writing | {Choose photos} | Choose photos | {Scan a document} | Scan a document | {Choose a PDF} | C
+
+## 6 keep only pages 2 and 3 of this pdf and lock it
+PLAN This will: | You asked: keep only pages 2 and 3 of this pdf and lock it | 1. Keep only these pages: 2, 3 | 2. Lock it: the PDF asks for a password | Password | Kept on this phone with the tool. It is left out when you copy the tool to share. | Do something else instead | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Reorder PDF pages} | Reorder PDF pages || Lock it: the PDF asks for a password} | Change | {Remove: Lock it: the PDF asks for a password} | Remove | Password | Kept on this phone with the tool. It is left out when you copy the tool to share. | Do something else instead | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Reorder PDF pages} | Reorder PDF pages | {Hide private photos} | Hide private photos | {Say it another way} | Say it another way
+BUILT ['1. Keep only these pages: 2, 3', '2. Lock it: the PDF asks for a password'] [] {Back} | This will: | You asked: keep only pages 2 and 3 of this pdf and lock it | 1. Keep only these pages: 2, 3 | {Change: Keep only these pages: 2, 3} | Chan
+
+## 7 make my voice memo into bullet points
+PLAN This will: | You asked: make my voice memo into bullet points | 1. Write out what is said | 2. Sum it up in 3 sentences | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Record and transcribe} | Record and transcribe | {Join or speed up} | Join or speed up | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Write out what is said + Summarize | Write out what is said  ›  Summarize | {Choose recordings} | Choose recordings | Pick one recording or several. Th
+
+## 8 make this photo look like a pencil sketch
+PLAN This will: | You asked: make this photo look like a pencil sketch | 1. Change the look: Pencil sketch | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Shrink or cut out} | Shrink or cut out | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Turn a photo into a pencil sketch | Sketch, comic or pop art | {Choose photos} | Choose photos | {Scan a document} | Scan a document | {Choose a PDF} |
+
+## 9 put my shop name across this photo and shrink it
+PLAN This will: | You asked: put my shop name across this photo and shrink it | 1. Write your words and today's date across it | Words to write across it | Today's date is added each time it runs. | Do something else instead | 2. Make the photo smaller than 2 MB | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Shrink big photos} | Shrink big photos || te across it | Today's date is added each time it runs. | Do something else instead | 2. Make the photo smaller than 2 MB | {Change: Make the photo smaller than 2 MB} | Change | {Remove: Make the photo smaller than 2 MB} | Remove | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Shrink big photos} | Shrink big photos | {Photo to checklist} | Photo to checklist | {Say it another way} | Say it another way
+BUILT ["1. Write your words and today's date across it", '2. Make the photo smaller than 2 MB'] [] {Back} | This will: | You asked: put my shop name across this photo and shrink it | 1. Write your words and today's date across it | {Change: Write your words a
+
+## 10 turn this pdf into plain text and translate it to german
+PLAN This will: | You asked: turn this pdf into plain text and translate it to german | 1. Read the PDF's words | 2. Translate it into German | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Translate anything} | Translate anything | {PDF to photos or text} | PDF to photos or text | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Translate a PDF into German | Read the PDF's words  ›  Translate | {Choose PDFs} | Choose PDFs | Pick one, or several at once. Each one gets the same s
+
+## 11 make a sticker out of my cat photo
+PLAN This will: | You asked: make a sticker out of my cat photo | 1. Make a sticker | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Make a sticker} | Make a sticker | {Add effects to a video} | Add effects to a video | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Turn a photo into a sticker | Make a sticker | {Choose photos} | Choose photos | {Scan a document} | Scan a document | {Choose a PDF} | Choose a PDF | 
+
+## 12 cut my video down to the first 20 seconds and make it a gif
+PLAN This will: | You asked: cut my video down to the first 20 seconds and make it a gif | 1. Keep only the first 20 seconds | 2. Make a GIF | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Edit a video} | Edit a video | {Make a GIF} | Make a GIF | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Keep the start or the end + Make a GIF | Keep the start or the end  ›  Make a GIF | {Choose videos} | Choose videos | Long videos take a little while. 
+
+## 13 slow this video to half speed
+PLAN This will: | You asked: slow this video to half speed | 1. Change the speed: Slow motion | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Edit a video} | Edit a video | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Slow-motion video | Slow it down or speed it up | {Choose videos} | Choose videos | Long videos take a little while. You can use other apps meanwhile. 
+
+## 14 take where and when out of my photo and turn it into a pdf
+PLAN This will: | You asked: take where and when out of my photo and turn it into a pdf | 1. Make a PDF | Not included: “take where”. | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {PDF to photos or text} | PDF to photos or text | {Find a photo} | Find a photo | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Turn a photo into a PDF | Make a PDF | {Choose photos} | Choose photos | {Scan a document} | Scan a document | {Choose a PDF} | Choose a PDF | Pick one
+
+## 15 save the sound of this video and write down what they say
+PLAN This will: | You asked: save the sound of this video and write down what they say | 1. Keep only the sound, without the picture | 2. Write out what is said | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Record and transcribe} | Record and transcribe | {Edit a video} | Edit a video | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Write out what was said in a video | Keep only the sound  ›  Write out what is said | {Choose videos} | Choose videos | Long videos take a little while
+
+## 16 does this text from my bank look fake
+PLAN This will: | You asked: does this text from my bank look fake | 1. Check for scams | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Check if a message is a scam | Check for scams | Paste | Speak | Contact | PDF | Location | Your text | {Run} | Run | {Done} | Done
+
+## 17 put my phone number into a qr code
+PLAN This will: | You asked: put my phone number into a qr code | 1. Contact as a QR code | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Scan a QR code} | Scan a QR code | {Is this a scam?} | Is this a scam? | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Share my contact as a QR code | Contact as a QR code | Paste | Speak | Contact | PDF | Location | Your text | {Run} | Run | {Done} | Done
+
+## 18 sum up this web page and email it to me
+PAGE Tenzy has a tool for this | Reorder PDF pages | Turn pages, or take some out | {Open it} | Open it | {See the steps instead} | See the steps instead | {Not now} | Not now
+
+## 19 make this invoice pdf small enough to email
+PLAN This will: | You asked: make this invoice pdf small enough to email | 1. Make the PDF smaller than 5 MB | 2. Email it | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {See, read or magnify} | See, read or magnify | {Invoices & Quotes} | Invoices & Quotes | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Shrink a PDF under 5 MB and email it | Shrink the PDF | {Choose PDFs} | Choose PDFs | Pick one, or several at once. Each one gets the same steps. | {Do
+
+## 20 read this document to me
+PLAN This will: | You asked: read this document to me | 1. Read the words in the photo | 2. Read it aloud | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Scan a document} | Scan a document | {Read it aloud} | Read it aloud | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Hear the words in a photo | Read text  ›  Read it aloud | {Choose photos} | Choose photos | {Scan a document} | Scan a document | {Choose a PDF} | Choo
+
+## 21 write the date on my photo
+PAGE  No steps do this: “write the date on my photo”. These tools come closest. | Open one of these: | {Make a meme} | Make a meme | {Hide faces and location} | Hide faces and location
+
+## 22 make it brighter and black and white (it's a photo)
+PLAN This will: | You asked: make it brighter and black and white (it's a photo) | 1. Enhance | 2. Change the look: Black and white | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Add effects to a video} | Add effects to a video | {Shrink or cut out} | Shrink or cut out | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Enhance + Black and white photo | Enhance  ›  Sketch, comic or pop art | {Choose photos} | Choose photos | {Scan a document} | Scan a document | {Choos
+
+## 23 make a passport photo and put it under 240 KB
+PLAN This will: | You asked: make a passport photo and put it under 240 KB | 1. Passport photo | Not included: “put it under 240 kb”. | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Shrink or cut out} | Shrink or cut out | {Fit under a size limit} | Fit under a size limit | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Make a passport photo | Passport photo | {Choose photos} | Choose photos | {Scan a document} | Scan a document | {Choose a PDF} | Choose a PDF | Pick o
+
+## 24 find the cheapest per ounce on this shelf photo
+PLAN This will: | You asked: find the cheapest per ounce on this shelf photo | 1. Read the words in the photo | 2. Find the best deal | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Compare prices} | Compare prices | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Find the best deal on a shelf photo | Read text  ›  Find the best deal | {Choose photos} | Choose photos | {Scan a document} | Scan a document | {Choos
+
+## 25 turn my meeting recording into a to do list and send it by message
+PLAN This will: | You asked: turn my meeting recording into a to do list and send it by message | 1. Write out what is said | 2. Find tasks | 3. Message it | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Notes from a meeting} | Notes from a meeting | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Turn a meeting recording into tasks, then message it | Write out what is said  ›  Find tasks | {Choose recordings} | Choose recordings | Pick one recor
+
+## 26 teach my dog to sit
+PAGE  Tenzy can't do that. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it. | My tools · 20 | Templates | Guide
+
+## 27 book me a table for two
+PAGE  Tenzy can't do that. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it. | My tools · 20 | Templates | Guide
+
+## 28 remove the person behind me in this photo
+PAGE  No steps do this: removing a person or an object. These tools come closest. | Open one of these: | {Shrink or cut out} | Shrink or cut out | My tools · 20 | Templates | Guide
+
+## 29 hazme un resumen de este audio
+PLAN This will: | You asked: hazme un resumen de este audio | 1. Write out what is said | 2. Sum it up in 3 sentences | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Explain the fine print} | Explain the fine print | {Notes from a meeting} | Notes from a meeting | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Write out what is said + Summarize | Write out what is said  ›  Summarize | {Choose recordings} | Choose recordings | Pick one recording or several. Th
+
+## 30 traduce este pdf al francés
+PLAN This will: | You asked: traduce este pdf al francés | 1. Read the PDF's words | 2. Translate it into French | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Translate anything} | Translate anything | {PDF to photos or text} | PDF to photos or text | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Translate a PDF into French | Read the PDF's words  ›  Translate | {Choose PDFs} | Choose PDFs | Pick one, or several at once. Each one gets the same s
+
+## 31 convierte esta foto a png y quítale la ubicación
+PLAN This will: | You asked: convierte esta foto a png y quítale la ubicación | 1. Take out where and when it was taken | 2. Save it as PNG | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Hide faces and location} | Hide faces and location | {Change a file's format} | Change a file's format | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Strip location + Convert format | Strip location  ›  Convert format | {Choose photos} | Choose photos | {Scan a document} | Scan a document | {Choose a
+
+## 32 Drehe das Video und mach es kleiner
+PLAN This will: | You asked: Drehe das Video und mach es kleiner | 1. Turn it to the right | 2. Make the video smaller than 25 MB | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Edit a video} | Edit a video | {Shrink big videos} | Shrink big videos | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Turn it + Shrink video to size | Turn it  ›  Shrink video to size | {Choose videos} | Choose videos | Long videos take a little while. You can use othe
+
+## 33 Lies den Text aus diesem Foto vor
+PLAN This will: | You asked: Lies den Text aus diesem Foto vor | 1. Read the words in the photo | 2. Read it aloud | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Read it aloud} | Read it aloud | {Level and compass} | Level and compass | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Hear the words in a photo | Read text  ›  Read it aloud | {Choose photos} | Choose photos | {Scan a document} | Scan a document | {Choose a PDF} | Choo
+
+## 34 Mach aus dem Rezept-Foto eine Einkaufsliste
+PAGE  No steps do this: “Mach aus dem Rezept-Foto eine Einkaufsliste”. These tools come closest. | Open one of these: | {Shrink or cut out} | Shrink or cut out | My tools · 25 | Templates | Guide
+
+## 35 mets cette vidéo en vitesse deux fois plus rapide
+PLAN This will: | You asked: mets cette vidéo en vitesse deux fois plus rapide | 1. Change the speed: 2x faster | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Edit a video} | Edit a video | {Test my internet} | Test my internet | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Change video speed | Slow it down or speed it up | {Choose videos} | Choose videos | Long videos take a little while. You can use other apps meanwhile.
+
+## 36 transforme ce texte en pdf et protège-le avec un mot de passe
+PLAN This will: | You asked: transforme ce texte en pdf et protège-le avec un mot de passe | 1. Text to PDF | Not included: “le avec un password”, “protège-le avec un mot de passe”. | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Lock a PDF} | Lock a PDF | {PDF to photos or text} | PDF to photos or text | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Text to PDF | Text to PDF | Paste | Speak | Contact | PDF | Location | Your text | {Run} | Run | {Done} | Done
+
+## 37 crea un codice qr da questo link
+PLAN This will: | You asked: crea un codice qr da questo link | 1. Make a QR code | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Scan a QR code} | Scan a QR code | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Turn text or a link into a QR code | Make a QR code | Paste | Speak | Contact | PDF | Location | Your text | {Run} | Run | {Done} | Done
+
+## 38 corta o vídeo nos primeiros 15 segundos e tira o som
+PLAN This will: | You asked: corta o vídeo nos primeiros 15 segundos e tira o som | 1. Keep only the first 15 seconds | 2. Take the sound out of the video | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Edit a video} | Edit a video | {Trim a recording} | Trim a recording | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Keep the start or the end + Remove the sound | Keep the start or the end  ›  Remove the sound | {Choose videos} | Choose videos | Long videos take a li
+
+## 39 PDFを要約して
+PLAN This will: | You asked: PDFを要約して | 1. Sum it up in 3 sentences | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | {Say it another way} | Say it another way
+BUILT [] [] {Back} | Sum up long text in 3 sentences | Summarize | Paste | Speak | Contact | PDF | Location | Your text | {Run} | Run | {Done} | Done
+
+## 40 इस फोटो से टेक्स्ट निकालो
+PAGE  No steps do this: “इस फोटो से टेक्स्ट निकालो”. These tools come closest. | Open one of these: | {Make a meme} | Make a meme | My tools · 30 | Templates | Guide
+CRASH LOG: none
+None
+
+[1279 s]
