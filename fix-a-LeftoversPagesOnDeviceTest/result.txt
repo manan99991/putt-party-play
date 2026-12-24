@@ -33,15 +33,11 @@ INSTRUMENTATION_STATUS: test=aFinishedPdfSaysSavedAndStartAgainStartsAgain
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=seeThemAllIsSolid
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-Error in seeThemAllIsSolid(com.handytools.app.LeftoversPagesOnDeviceTest):
-java.lang.AssertionError
 INSTRUMENTATION_STATUS: test=seeThemAllIsSolid
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=protectStartsWithNothingOnAndSaysWhatIsMissing
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=protectStartsWithNothingOnAndSaysWhatIsMissing
 INSTRUMENTATION_STATUS_CODE: 0
-java.lang.AssertionError
 FAILURES!!!
-Tests run: 10,  Failures: 2
+Tests run: 10,  Failures: 1
