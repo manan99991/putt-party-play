@@ -14,7 +14,7 @@ INFO         |   Checking: hasSufficientSystem
 INFO         |      Ok: System requirements to run avd: `dev` are met
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
 WARNING      | FeatureControl is requesting a non existing feature.
-INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2348
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2833
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
 INFO         | 
@@ -149,14 +149,14 @@ INFO         |   qemu.skin=1080x2400
 INFO         |   qemu.uirenderer=skiagl
 INFO         |   qemu.virtiowifi=1
 INFO         |   qemu.vsync=60
-WARNING: cannnot unmap ptr 0x7f5d9e201000 as it is in the protected range from 0x7f5d1e200000 to 0x7f5d9e400000
+WARNING: cannnot unmap ptr 0x7f67ff201000 as it is in the protected range from 0x7f677f200000 to 0x7f67ff400000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2348/jwks/cbe41ab7-bff8-4907-9c57-aa652d1a90ae/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2348/jwks/cbe41ab7-bff8-4907-9c57-aa652d1a90ae for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2833/jwks/e8a1cd86-d2c4-4e01-ac56-d4f831b68229/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2833/jwks/e8a1cd86-d2c4-4e01-ac56-d4f831b68229 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2348.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2833.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
@@ -164,29 +164,29 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 26802 ms
+INFO         | Boot completed in 32734 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 dlopen "libcuda.so" failed!
 dlopen "libcuda.so" failed!
 dlopen "libcuda.so" failed!
 Failed to call cuInit, cannot use nvidia cuvid decoder for h264 stream
-[h264 @ 0x55e9e74b1180] no frame!
-[h264 @ 0x55e9e74b1180] no frame!
-[h264 @ 0x55e9e74b1180] error while decoding MB 39 19, bytestream -39
-[h264 @ 0x55e9e74b1180] concealing 2090 DC, 2090 AC, 2090 MV errors in I frame
-[h264 @ 0x55e9ffd10400] no frame!
-[h264 @ 0x55e9ffd10400] no frame!
-[h264 @ 0x55e9ffd10400] no frame!
-[h264 @ 0x55e9ffd10400] no frame!
-[h264 @ 0x55e9ffd10400] no frame!
-[h264 @ 0x55e9ffd10400] no frame!
-[h264 @ 0x55e9ffd10400] no frame!
-[h264 @ 0x55e9ffd10400] no frame!
-[h264 @ 0x55e9ecf9ed80] no frame!
-[h264 @ 0x55e9ecf9ed80] no frame!
-[h264 @ 0x55e9ecf9ed80] no frame!
-[h264 @ 0x55e9ecf9ed80] no frame!
-[h264 @ 0x55e9fb17a480] no frame!
-[h264 @ 0x55e9fb17a480] no frame!
-[h264 @ 0x55e9ecf9ed80] no frame!
-[h264 @ 0x55e9ecf9ed80] no frame!
+[h264 @ 0x55ae32658480] no frame!
+[h264 @ 0x55ae32658480] no frame!
+[h264 @ 0x55ae32658480] error while decoding MB 39 19, bytestream -39
+[h264 @ 0x55ae32658480] concealing 2090 DC, 2090 AC, 2090 MV errors in I frame
+[h264 @ 0x55ae1cd70880] no frame!
+[h264 @ 0x55ae1cd70880] no frame!
+[h264 @ 0x55ae1cd70880] no frame!
+[h264 @ 0x55ae1cd70880] no frame!
+[h264 @ 0x55ae32b42400] no frame!
+[h264 @ 0x55ae32b42400] no frame!
+[h264 @ 0x55ae32b42400] no frame!
+[h264 @ 0x55ae32b42400] no frame!
+[h264 @ 0x55ae32b1d600] no frame!
+[h264 @ 0x55ae32b1d600] no frame!
+[h264 @ 0x55ae2f5fb680] no frame!
+[h264 @ 0x55ae2f5fb680] no frame!
+[h264 @ 0x55ae32b1d600] no frame!
+[h264 @ 0x55ae32b1d600] no frame!
+[h264 @ 0x55ae2f5fb680] no frame!
+[h264 @ 0x55ae2f5fb680] no frame!
