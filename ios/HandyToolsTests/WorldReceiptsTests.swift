@@ -181,6 +181,9 @@ import Vision
         let e = try XCTUnwrap(m.entries.first); XCTAssertEqual(e.total ?? 0, 12.96, accuracy: 0.001); XCTAssertNil(e.date); XCTAssertTrue(e.unsure.contains("date"))
         XCTAssertEqual(ManyReceipts.table([e]).last?.first, "", "a day nobody read is in the Excel file"); XCTAssertEqual(ManyReceipts.table([e]).last?[2], "12.96")
         let kept = await ReceiptScan.read(img); XCTAssertNil(kept.date); XCTAssertNil(DataGrab.receipt(kept.rawText).date)
+        let filed = Receipt(imageFile: "x.jpg", store: "PRAIRIE DINER", purchaseDate: nil, total: "12.96", rawText: ""); var names = Set<String>()
+        XCTAssertEqual(PaperworkExport.receiptRows([filed], photoNames: [:]).last?.first, "", "the paperwork list says the day it was saved")
+        XCTAssertEqual(PaperworkExport.photoName(filed, taken: &names), "PRAIRIE DINER.jpg")
         XCTAssertTrue(DataGrab.expenseRow(DataGrab.receipt(kept.rawText)).components(separatedBy: "\n").last?.hasPrefix(",") ?? false)
     }
 

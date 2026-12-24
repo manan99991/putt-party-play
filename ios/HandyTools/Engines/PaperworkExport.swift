@@ -18,7 +18,7 @@ enum PaperworkExport {
     /// "2026-03-14 Costco.jpg" — sortable, readable, safe on Windows and Mac. Repeats get " 2", " 3".
     static func photoName(_ r: Receipt, taken: inout Set<String>) -> String {
         let store = r.store.components(separatedBy: CharacterSet(charactersIn: "/\\:?*\"<>|")).joined(separator: "-").trimmingCharacters(in: .whitespaces)
-        let base = "\(day(r.purchaseDate ?? r.addedAt)) \(store.isEmpty ? "Receipt" : String(store.prefix(40)))"
+        let base = "\(r.purchaseDate.map { day($0) + " " } ?? "")\(store.isEmpty ? "Receipt" : String(store.prefix(40)))"
         var name = base + ".jpg", n = 2
         while taken.contains(name.lowercased()) { name = "\(base) \(n).jpg"; n += 1 }
         taken.insert(name.lowercased())
@@ -28,7 +28,7 @@ enum PaperworkExport {
     static func receiptRows(_ rs: [Receipt], photoNames: [UUID: String]) -> [[String]] {
         [["Date", "Store", "Total", "Items", "Warranty ends", "Return by", "Note", "Photo"]] +
         rs.sorted { ($0.purchaseDate ?? $0.addedAt) < ($1.purchaseDate ?? $1.addedAt) }.map { r in
-            [day(r.purchaseDate ?? r.addedAt), r.store, r.total, r.items.joined(separator: "; "), day(r.warrantyEnds), day(r.returnBy), r.note,
+            [day(r.purchaseDate), r.store, r.total, r.items.joined(separator: "; "), day(r.warrantyEnds), day(r.returnBy), r.note,
              photoNames[r.id].map { "Receipt photos/" + $0 } ?? ""]
         }
     }

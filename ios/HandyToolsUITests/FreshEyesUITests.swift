@@ -26,6 +26,24 @@ final class FreshEyesUITests: XCTestCase {
     }
     func testOpenWithAPasswordPDF() throws { try unlock(via: "openin") }
     func testShareAPasswordPDF() throws { try unlock(via: "share") }
+    /// A receipt with no date on it: its card and Warranty both ask for the date, neither puts today there.
+    func testAReceiptWithoutADateIsAsked() throws {
+        let app = try open("prairie-diner.png"), read = app.buttons["receipts-read"].firstMatch
+        XCTAssertTrue(read.waitForExistence(timeout: 90), "the receipt wasn't offered"); read.tap()
+        let ask = app.buttons["receipt-date-check"].firstMatch
+        if !ask.waitForExistence(timeout: 60) { keep("date not asked"); XCTFail("the card doesn't ask for the date") }
+        keep("date asked on the card"); XCTAssertFalse(app.datePickers.firstMatch.exists)
+        for _ in 0..<6 where !ask.isHittable { app.swipeUp() }
+        ask.tap(); XCTAssertTrue(app.datePickers["receipt-date"].firstMatch.waitForExistence(timeout: 10)); sleep(1); keep("date being picked")
+    }
+    func testWarrantyAsksForAMissingDate() throws {
+        let b = Bundle(for: Self.self), u = try XCTUnwrap(b.url(forResource: "prairie-diner", withExtension: "png") ?? b.url(forResource: "prairie-diner", withExtension: "png", subdirectory: "Fixtures"))
+        let app = XCUIApplication.tenzy(); app.launchArguments = ["-route", "warranty", "-uitest", "-draftphoto", u.path]; app.launch()
+        let ask = app.buttons["receipt-date-check"].firstMatch
+        if !ask.waitForExistence(timeout: 90) { keep("warranty date not asked"); XCTFail("Warranty doesn't ask for the date") }
+        keep("warranty asks for the date"); XCTAssertFalse(app.buttons["Save"].firstMatch.isEnabled, "a return day was counted from a day nobody read")
+        ask.tap(); sleep(1); keep("warranty date picked"); XCTAssertTrue(app.buttons["Save"].firstMatch.isEnabled)
+    }
     func testAnEmptyFileSaysItsEmpty() throws {
         let app = try open("empty-note.pdf")
         XCTAssertTrue(app.descendants(matching: .any)["file-empty"].firstMatch.waitForExistence(timeout: 60), "nothing says the file is empty"); keep("empty file")
