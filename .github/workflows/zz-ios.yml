@@ -39,7 +39,7 @@ jobs:
           export PATH="$HOME/.local/pyenv/bin:$HOME/.local/node-v22.12.0-darwin-arm64/bin:$HOME/.local/bin:/usr/local/bin:/opt/homebrew/bin:$PATH"
           export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
           step "machine"; sw_vers; xcodebuild -version; node -v; df -h ~ | tail -1
-          FREE=$(df -g ~ | tail -1 | awk '{print $4}'); [ "$FREE" -ge 25 ] || fail "only ${FREE} GB free on the Mac"
+          FREE=$(df -g ~ | tail -1 | awk '{print $4}'); [ "$FREE" -ge 12 ] || fail "only ${FREE} GB free on the Mac"
           [ "$SECRET_TEAM" = "$TEAM" ] && echo "signing team matches the saved key's team: yes" || echo "signing team matches: NO (key team differs)"
           step "source (game files built by Claude from zzzwarm main, all checks green)"
           PKG="$HOME/Documents/zzzwarm/zz-app.tgz"; [ -f "$PKG" ] || fail "missing $PKG"
