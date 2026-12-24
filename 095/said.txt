@@ -1,0 +1,36 @@
+video/mp4 shared: 0
+PAGE {Back} | Edit a video | {Your video} | Your video | 0:14 · 16 MB · 1920×1080 | Do one thing to it | {Shrink} | {Trim} | {To MP4} | {Mute} | {Audio only} | {GIF} | {For social} | {Speed, selected} | Faster | {1.5x faster} | 1.5× | {2x faster} | 2× | {3x faster} | 3× | {4x faster} | 4× | {5x faster} | 5× | {10x faster} | 10× | Slower | {1.5x slower} | 1.5× | {2x slower} | 2× | {3x slower} | 3× | {4x slower} | 4× | {5x slower} | 5× | {10x slower} | 10× | Your own number | {Your own number} | 7 | {× faster} | {× slower} | 2x faster · 0:14 → 0:07 | {Change speed} | Change speed | {Choose a different video} | Choose a different video | Made on your phone — nothing is uploaded.
+CHOSEN [' 10x faster · 0:14 → 0:01 ']
+f10 64 r} | 10× | Slower | {1.5x slower} | 1.5× | {2x slower} | 2× | {3x slower} | 3× | {4x slower} | 4× | {5x slower} | 5× | {10x slower} | 10× | Your own number | {Your own number} | 7 | {× faster} | {× slower} | 10x faster · 0:14 → 0:01 | {Change speed} | Change speed | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share | {Use this as the source (e.g. trim, then shrink)} | Use this as the source (e.g. trim, then shrink) | Made on your phone — nothing is uploaded.
+['./cache/audio-in/in-5225436955375.mp4', './cache/video-made/tenzy-5457539122125.mp4']
+pulled f10.mp4 4256649
+video/mp4 shared: 0
+CHOSEN [' 3x slower · 0:14 → 0:42 ']
+s3 301 | {5x slower} | 5× | {10x slower} | 10× | Your own number | {Your own number} | 7 | {× faster} | {× slower} | 3x slower · 0:14 → 0:42 | This will look choppy: 10 pictures a second are left. A clip filmed in slow motion stays smooth. | {Change speed} | Change speed | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share | {Use this as the source (e.g. trim, then shrink)} | Use this as the source (e.g. trim, then shrink) | Made on your phone — nothing is uploaded.
+[]
+
+##### join | join two videos into one
+PLAN {Back} | Here's the plan | You asked: join two videos into one | This will: | 1. Join the videos one after another | {Build it} | Build it | {No, something else} | No, something else
+NAME Join videos
+video/mp4 shared: 0
+NOT FOUND Join videos
+TOOK 401
+RESULT Make a reel to the beat | Your clips and photos, in time with a song | Make a movie trailer | Your clips as an epic trailer | Hide private videos | In the Vault, opened only with your screen lock | Zip files together | Many files, sent as one | Join or speed up | Join clips, change the speed | Change audio format | For when it won't play somewhere | Name a recording | Names a song or recording and gives it a cover | Tools that take them one after another | Open | See each one here | Share or save them all | Send them on together | Each file
+FILES 
+mp4 []
+
+##### ev | turn this text into a calendar event
+PLAN {Back} | Here's the plan | You asked: turn this text into a calendar event | This will: | 1. Make a calendar event | {Build it} | Build it | {No, something else} | No, something else
+NAME Make a calendar event
+text/plain shared: 0
+TOOK 9
+RESULT {Back} | Make a calendar event | Make a calendar event | Paste | Speak | Contact | PDF | Location | Things for the weekend / - pick up dry cleaning before 5pm Saturday / - call Dr. Alvarez's office (630) 555-0188 / - return the drill, 14 days from Nov 28 / - mum's birthday dinner Sunday 7pm at Olive & Thyme, 22 Main St / Wifi at cabin: PineTree_Guest / moose-4417 /  | Your text | {Run} | Run | 218 B · ICS | {Save or share} | Save or share | Make a calendar event.ics | ICS text · 218 B | {↗  Open with} | {⇪  Share}
+FILES ./cache/Make a calendar event.ics
+./files/builder-chains.json
+
+ics ['./cache/Make a calendar event.ics']
+pulled ev.ics 218
+CRASH LOG: none
+None
+
+[1211 s]
