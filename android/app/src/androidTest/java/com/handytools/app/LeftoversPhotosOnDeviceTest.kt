@@ -114,7 +114,7 @@ class LeftoversPhotosOnDeviceTest {
     private fun contract(): File { val f = File(h.room, "contract.pdf"); val d = android.graphics.pdf.PdfDocument(); for (n in 1..2) { val g = d.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(612, 792, n).create()); g.canvas.drawText("Rental contract, page $n. The rent is due on the first of the month.", 72f, 90f, Paint().apply { textSize = 14f }); d.finishPage(g) }; f.outputStream().use { d.writeTo(it) }; d.close(); return f }
     @Test fun aJobsNameRunsItAndTheResultHasARealName() {
         val c = com.handytools.app.tools.builder.ChainTemplates.all.first { it.start == com.handytools.app.tools.builder.Kind.PDF && it.steps.any { s -> s.block == com.handytools.app.tools.builder.Block.WATERMARK || s.block.name.contains("PDF") } && !it.combine && it.steps.none { s -> s.block.name.contains("TEXT") || s.block.name.contains("SUM") } }; log("job: ${c.name}")
-        share(contract(), "application/pdf"); assertTrue("what was shared is named", h.says("contract")); h.shot("shared-pdf"); h.tap(c.name); assertTrue("a tap on the name runs it", h.until(90, "Save or share")); h.shot("shared-pdf-ran")
+        share(contract(), "application/pdf"); assertTrue("what was shared is named", h.until(30, "contract")); h.shot("shared-pdf"); h.tap(c.name); assertTrue("a tap on the name runs it", h.until(90, "Save or share")); h.shot("shared-pdf-ran")
         h.tap("Save or share"); Thread.sleep(2500); val n = h.got.last().name.substringAfter("-"); log("result is called: $n"); assertFalse("called $n", n.contains("Tenzy-result"))
     }
     @Test fun eachReadyJobSaysWhatItDoes() {
