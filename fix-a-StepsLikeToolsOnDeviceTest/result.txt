@@ -2,6 +2,13 @@ INSTRUMENTATION_STATUS: test=aVideoPlaysAtTheSpeedThatWasNamed
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=aVideoPlaysAtTheSpeedThatWasNamed
 INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=upToFiveDegreesCrookedIsTheSameTable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.io.FileNotFoundException: materials-straight.jpg
+Error in upToFiveDegreesCrookedIsTheSameTable(com.handytools.app.StepsLikeToolsOnDeviceTest):
+java.io.FileNotFoundException: materials-straight.jpg
+INSTRUMENTATION_STATUS: test=upToFiveDegreesCrookedIsTheSameTable
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=whatALockShouldStopIsStopped
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=whatALockShouldStopIsStopped
@@ -30,4 +37,6 @@ INSTRUMENTATION_STATUS: test=aCrookedTableIsReadStraight
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=aCrookedTableIsReadStraight
 INSTRUMENTATION_STATUS_CODE: 0
-OK (8 tests)
+java.io.FileNotFoundException: materials-straight.jpg
+FAILURES!!!
+Tests run: 9,  Failures: 1
