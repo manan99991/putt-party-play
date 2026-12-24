@@ -1,6 +1,8 @@
 import AVFoundation
 import XCTest
 @testable import HandyTools
+/// AudioToolbox has a MusicTrack of its own.
+import enum HandyTools.MusicTrack
 
 /// Batch 4 (24 Dec): Beat Reel, Movie Trailer, Funny Moments, Comic Strip, Put Me In, Pro Camera. The finished files are looked into and listened to.
 final class WowShowTests: XCTestCase {

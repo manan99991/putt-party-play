@@ -38,7 +38,7 @@ final class WowDailyTests: XCTestCase {
         let r = NightRow.rows([(d(20, 23), 60, true), (d(21, 3), 30, false), (d(21, 22), 10, false), (d(22, 13), 5, true)], cal: c)
         XCTAssertEqual(r.map(\.count), [2, 2]); XCTAssertEqual(r.map(\.seconds), [90, 15]); XCTAssertEqual(r.map(\.snoring), [60, 5]); XCTAssertEqual(r.map(\.night), [d(20, 0), d(21, 0)])
     }
-    func testOwnMixesAreKeptOnceAndOldClipsStillOpen() throws {
+    @MainActor func testOwnMixesAreKeptOnceAndOldClipsStillOpen() throws {
         let d = try XCTUnwrap(UserDefaults(suiteName: "mix-\(UUID().uuidString)")), code = "4:0.80,11:0.55", m = try XCTUnwrap(OwnMix.adding(code, to: [])); OwnMix.save(m, d); XCTAssertEqual(OwnMix.load(d), m)
         XCTAssertNil(OwnMix.adding(code, to: m)); XCTAssertNil(OwnMix.adding("", to: [])); XCTAssertEqual(NoisePlayer.decode(m[0].code).count, 2)
         let old = #"{"id":"6F9619FF-8B86-D011-B42D-00CF4FC964FF","date":1000,"seconds":4,"peakDB":60,"file":"a.m4a"}"#

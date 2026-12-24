@@ -31,7 +31,8 @@ final class WowVideoTests: XCTestCase {
     func testTheCutIsStillForAStillFaceAndSmoothForAMovingOne() {
         XCTAssertEqual(Reframe.path([(0, nil), (1, nil)]).map(\.x), [0.5, 0.5])
         XCTAssertEqual(Set(Reframe.path([(0, 0.61), (1, 0.63), (2, nil), (3, 0.6)]).map(\.x)).count, 1, "a face that hardly moves makes the picture shake")
-        let walk = Reframe.path((0..<20).map { (Double($0) * 0.5, $0 % 5 == 2 ? nil : 0.2 + 0.03 * Double($0)) }), steps = zip(walk, walk.dropFirst()).map { $1.x - $0.x }
+        let seen: [(t: Double, x: Double?)] = (0..<20).map { (i: Int) -> (t: Double, x: Double?) in let t = Double(i) * 0.5, x: Double? = i % 5 == 2 ? nil : 0.2 + 0.03 * Double(i); return (t, x) }
+        let walk = Reframe.path(seen), steps = zip(walk, walk.dropFirst()).map { $1.x - $0.x }
         XCTAssertTrue(steps.allSatisfy { $0 >= 0 && $0 < 0.05 }, "\(steps)"); XCTAssertEqual(Reframe.at(0.25, in: [(0, 0.2), (0.5, 0.4)]), 0.3, accuracy: 0.001)
         for x in [0.0, 0.3, 1] { let c = Reframe.cut(CGSize(width: 1920, height: 1080), x: x); XCTAssertEqual(c.width / c.height, 9.0 / 16, accuracy: 0.001); XCTAssertGreaterThanOrEqual(c.minX, 0); XCTAssertLessThanOrEqual(c.maxX, 1920) }
     }
@@ -89,7 +90,7 @@ final class WowVideoTests: XCTestCase {
     func testWordsAreOnTheirOwnPhotoOnly() async throws {
         var s = Animate.Settings(); s.style = .crossfade; s.secondsEach = 2; s.words = ["", "Grandma's garden", ""]
         let made = await Animate.render([plain(.darkGray), plain(.brown), plain(.blue)], settings: s, scale: 0.5, fps: 20), u = try XCTUnwrap(made)
-        func white(_ t: Double) async throws -> Int { let i = try XCTUnwrap(await VideoEngine.thumbnail(u, at: t)); var n = 0; for y in 0..<30 { for x in 0..<50 { let p = pixel(i, 0.1 + Double(x) * 0.016, 0.66 + Double(y) * 0.005); if p.prefix(3).min()! > 215 { n += 1 } } }; return n }
+        func white(_ t: Double) async throws -> Int { let shot = await VideoEngine.thumbnail(u, at: t), i = try XCTUnwrap(shot); var n = 0; for y in 0..<30 { for x in 0..<50 { let p = pixel(i, 0.1 + Double(x) * 0.016, 0.66 + Double(y) * 0.005); if p.prefix(3).min()! > 215 { n += 1 } } }; return n }
         let (a, b, c) = (try await white(0.8), try await white(2.7), try await white(4.8)); XCTAssertEqual(a, 0); XCTAssertGreaterThan(b, 20, "no words on the second photo"); XCTAssertEqual(c, 0)
         let long = Animate.wordsImage(String(repeating: "long words here ", count: 12), size: CGSize(width: 1080, height: 1920)); XCTAssertEqual(long.size, CGSize(width: 1080, height: 1920))
     }
