@@ -103,7 +103,7 @@ final class ShrinkKeepsTests: XCTestCase {
         XCTAssertEqual(Self.albums(a), [name])
         let shrunk = await Shrinker.photo(Shrinker.Candidate(asset: a, bytes: Shrinker.bytes(a))), m = try XCTUnwrap(shrunk, "nothing was made")
         let before = PHAsset.fetchAssets(with: .image, options: nil).count, started = Date()
-        Task { @MainActor in _ = await Shrinker.keep([m], media: .photos) }
+        Task { @MainActor in _ = await Shrinker.keep([m]) }
         var new: PHAsset?
         for _ in 0..<60 {
             try await Task.sleep(nanoseconds: 500_000_000)
