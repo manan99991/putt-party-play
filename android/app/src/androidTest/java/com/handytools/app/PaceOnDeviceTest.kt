@@ -16,7 +16,7 @@ import com.handytools.app.tools.builder.ChainRunner
 import com.handytools.app.tools.builder.Outcome
 import com.handytools.app.tools.builder.Payload
 import com.handytools.app.tools.builder.Step
-import com.handytools.app.tools.power.KeptPages
+import com.handytools.app.tools.KeptPages
 import com.handytools.app.tools.power.Pace
 import com.handytools.app.tools.power.Speeds
 import kotlinx.coroutines.runBlocking

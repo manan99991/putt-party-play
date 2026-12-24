@@ -120,8 +120,8 @@ object VideoSteps {
     }
 
     /** The same video played [rate] times as fast (0.5 is slow motion), as the Video page makes it: see [com.handytools.app.tools.power.Pace]. */
-    suspend fun speed(ctx: Context, uri: Uri, rate: Double, quiet: Boolean = false, progress: (Float) -> Unit = {}): File? =
-        com.handytools.app.tools.KeepGoing.during(ctx) { com.handytools.app.tools.power.Pace.make(ctx, uri, rate, quiet, progress) }
+    suspend fun speed(ctx: Context, uri: Uri, rate: Double, progress: (Float) -> Unit = {}): File? =
+        com.handytools.app.tools.KeepGoing.during(ctx) { com.handytools.app.tools.power.Pace.make(ctx, uri, rate, progress) }
 
     /** Just the sound, as the bytes of an .m4a file. Null when the video has no sound. */
     suspend fun audio(ctx: Context, uri: Uri): ByteArray? = withContext(Dispatchers.IO) {

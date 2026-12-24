@@ -97,7 +97,6 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     var gifFrom by page.keep("gifFrom") { mutableStateOf(0f) }
     var gifSpeed by page.keep("gifSpeed") { mutableStateOf(1f) }
     var rate by page.keep("rate") { mutableStateOf(2.0) }
-    var quiet by page.keep("quiet") { mutableStateOf(false) }
     var look by page.keep("look") { mutableStateOf<Pace.Look?>(null) }
     val limit = com.handytools.app.tools.Amount.parse(own)?.takeIf { it > 0.0 }?.let { com.handytools.app.tools.Bytes.of(it) } ?: (SIZE_PRESETS[page.keep("sizeIdx") { mutableStateOf(1) }.value].first * 1_000_000L)
     var began by page.keep("began") { mutableStateOf(0L) }
@@ -160,7 +159,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
                     VMode.TRIM -> VideoMake.trim(ctx, v, (trimStart * 1000).toLong(), (trimEnd * 1000).toLong(), tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
                     VMode.CONVERT -> VideoMake.mp4(ctx, v, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
                     VMode.MUTE -> VideoMake.mute(ctx, v, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
-                    VMode.SPEED -> VideoMake.speed(ctx, v, rate, quiet, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
+                    VMode.SPEED -> VideoMake.speed(ctx, v, rate, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
                     VMode.AUDIO -> VideoSteps.audio(ctx, v)?.let {
                         val out = File(ctx.cacheDir, "Tenzy-audio-${System.currentTimeMillis()}.m4a"); out.writeBytes(it)
                         VResult(out, "audio/mp4", MediaEngine.Kind.AUDIO, note = com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(v)), sound = true))
@@ -287,9 +286,6 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             }
             VMode.SPEED -> {
                 SpeedRows(rate, durationMs / 1000.0, look?.fps ?: 0.0) { rate = it }
-                if (look?.sound == true && rate <= Speeds.SOUND) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    HChip("Keep the sound", !quiet) { quiet = false }; HChip("No sound", quiet) { quiet = true } }
-                if (look?.sound == true && !quiet && rate <= Speeds.SOUND) note("Voices keep their natural pitch.")
             }
             VMode.SOCIAL -> {
                 Text(I18n.t("Where will you post it?"), color = Handy.palette.textSecondary, fontSize = 13.sp)
