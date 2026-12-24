@@ -1,1 +1,15 @@
-BUILD OK
+::error::SpaceSaver.swift:78: error: invalid redeclaration of 'VideoSaver'
+::error::? invalid redeclaration of 'VideoSaver'
+::error::FunnyMomentView.swift:125: error: referencing instance method 'asksBeforeLeaving(_:change:with:close:)' on 'Array' requires that 'FunnyMomentView.Draft' conform to 'Hashable'
+::error::? referencing instance method 'asksBeforeLeaving(_:change:with:close:)' on 'Array' requires that 'FunnyMomentView.Draft' conform to 'Hashable'
+::error::VideoFinish.swift:313: error: invalid redeclaration of 'VideoSaver'
+::error::error: The file “HandyTools.swiftmodule” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
+::error::error: The file “HandyTools.swiftdoc” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
+::error::error: The file “HandyTools.abi.json” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
+::error::error: The file “HandyTools.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
+::error::AccidentKitTests.swift:3: error: Unable to resolve module dependency: 'HandyTools' (in target 'HandyToolsTests' from project 'HandyTools')
+::error::error: The file “HandyToolsTests.swiftmodule” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
+::error::error: The file “HandyToolsTests.swiftdoc” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
+::error::error: The file “HandyToolsTests.abi.json” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
+::error::error: The file “HandyToolsTests.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
+BUILD FAILED
