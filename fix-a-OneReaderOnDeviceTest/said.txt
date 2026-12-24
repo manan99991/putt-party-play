@@ -2,6 +2,6 @@ NEWWORK| blurry.jpg {copy a table=null 86.38 ?, one shared photo=null 86.38 ?, s
 NEWWORK| ft_2042.jpg {copy a table=2026-12-03 16.55, one shared photo=2026-12-03 16.55, several photos=2026-12-03 16.55, autoruns=2026-12-03 16.55, a built tool=2026-12-03 16.55, scan a document=2026-12-03 16.55}
 NEWWORK| ft_2041.jpg {copy a table=2026-11-28 186.38, one shared photo=2026-11-28 186.38, several photos=2026-11-28 186.38, autoruns=2026-11-28 186.38, a built tool=2026-11-28 186.38, scan a document=2026-11-28 186.38}
 NEWWORK| ft_2043.jpg {copy a table=2026-12-05 1065.76, one shared photo=2026-12-05 1065.76, several photos=2026-12-05 1065.76, autoruns=2026-12-05 1065.76, a built tool=2026-12-05 1065.76, scan a document=2026-12-05 1065.76}
-NEWWORK|reading 2 files took 21.9 s, 11.0 s each
+NEWWORK|reading 2 files took 17.9 s, 9.0 s each
 NEWWORK| excel [[Date, Merchant, Total, Tax, Currency], [2026-12-05, ANNAPURNA SWEETS &amp; SAVOURIES, 1065.76, 50.76, INR], [Check the date, Bäckerei Löwenherz GmbH, 16.55, 1.48, EUR], [2026-11-28, GREENFIELD HARDWARE, 186.38, 13.41, USD]]
 NEWWORK| nodate.jpg {copy a table=null 16.55, one shared photo=null 16.55, several photos=null 16.55, autoruns=null 16.55, a built tool=null 16.55, scan a document=null 16.55}
