@@ -65,7 +65,7 @@ class StandstillOnDeviceTest {
             } catch (e: Throwable) { h.shot("still-broke-$name"); out += "$name: ${e.message}" }
         }
         page("post") { h.ctx.getSharedPreferences("post", 0).edit().clear().commit(); h.open("post"); h.tap("Choose a video") }
-        page("video") { h.open("video"); h.tap("Choose a video"); Thread.sleep(4000); h.tap("Speed"); h.tap("2×"); h.tap("Change the speed") }
+        page("video") { h.open("video"); h.tap("Choose a video"); Thread.sleep(4000); h.tap("Speed"); h.tap("10×"); h.tap("Change speed") }
         page("scrubber") { h.open("scrubber"); h.tap("Video"); Thread.sleep(3000); h.tap("Scrub video") }
         page("fitit") { h.open("fitit"); h.tap("From Photos"); Thread.sleep(4000); h.tap("KB"); h.type(0, "60"); h.shot("still-fit-limit"); h.tap("Fit under 60 KB||Fit under") }
         page("converter") { h.open("converter"); h.tap("Choose several photos or videos"); Thread.sleep(4000); h.tap("Convert") }
@@ -94,7 +94,7 @@ class StandstillOnDeviceTest {
     /** Ninety seconds of film take far longer than the limit set here, and go on to the end. */
     @Test fun aLongSlowJobIsNeverCutOff() = runBlocking<Unit> {
         com.handytools.app.tools.StillMoving.LIMIT = 30_000L; val f = asset("film10.mp4"); val t = System.currentTimeMillis(); var last = 0f
-        val out = com.handytools.app.tools.power.VideoMake.speed(h.ctx, Uri.fromFile(f), 0.5) { last = it }; val took = System.currentTimeMillis() - t; log("a long job took ${took / 1000} s with a limit of 30 s")
+        val out = com.handytools.app.tools.power.VideoMake.reframe(h.ctx, Uri.fromFile(f), 1, 1, true) { last = it }; val took = System.currentTimeMillis() - t; log("a long job took ${took / 1000} s with a limit of 30 s")
         assertTrue("finished ($last)", out != null && out.length() > 100_000); assertTrue("it was a long one: $took", took > 60_000)
     }
     /** How long each sign of life stands still, for films of several lengths: the number shown, the file's size, and the pictures written. */
@@ -131,7 +131,7 @@ class StandstillOnDeviceTest {
         fun page(name: String, ready: String, go: () -> Unit) { inst.runOnMainSync { com.handytools.app.tools.PickLine.clear() }; h.offer = listOf(holes("located.mp4", "holes.mp4")); fresh(name)
             try { go(); Thread.sleep(9000); if (h.find("Stop") == null) { h.shot("nostop-$name"); out += "$name: no Stop"; return }; h.tap("Stop"); Thread.sleep(3000); h.shot("stopped-$name"); if (h.ui.findObjects(By.text("Stop")).isNotEmpty()) out += "$name: still at work"; if (ready.split("||").none { h.find(it) != null }) out += "$name: '$ready' isn't back" else ok += name } catch (e: Throwable) { h.shot("stop-broke-$name"); out += "$name: ${e.message}" } }
         page("post", "Choose a video") { h.ctx.getSharedPreferences("post", 0).edit().clear().commit(); h.open("post"); h.tap("Choose a video") }
-        page("video", "Change the speed") { h.open("video"); h.tap("Choose a video"); Thread.sleep(4000); h.tap("Speed"); h.tap("2×"); h.tap("Change the speed") }
+        page("video", "Change speed") { h.open("video"); h.tap("Choose a video"); Thread.sleep(4000); h.tap("Speed"); h.tap("10×"); h.tap("Change speed") }
         page("scrubber", "Scrub video") { h.open("scrubber"); h.tap("Video"); Thread.sleep(3000); h.tap("Scrub video") }
         page("fitit", "Fit under") { h.open("fitit"); h.tap("From Photos"); Thread.sleep(4000); h.tap("KB"); h.type(0, "60"); h.tap("Fit under 60 KB||Fit under") }
         page("converter", "Convert") { h.open("converter"); h.tap("Choose several photos or videos"); Thread.sleep(4000); h.tap("Convert") }

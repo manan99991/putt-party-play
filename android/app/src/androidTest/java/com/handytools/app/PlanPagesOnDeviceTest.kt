@@ -46,6 +46,7 @@ class PlanPagesOnDeviceTest {
     @Test fun addPutsTheMissingPartIn() {
         ask("make a gif from my video that is 3 seconds long"); assertTrue(h.until(10, "Not included")); assertTrue(h.says("3 seconds")); h.shot("plan-add-before")
         h.tap("Add: Keep only the first 3 seconds"); Thread.sleep(800); assertTrue("it's the plan's own step now", h.until(5, "1. Keep only the first 3 seconds") && h.says("2. Make a GIF")); assertTrue("and not missing", !h.says("Not included") && !h.says("Add:")); h.shot("plan-add-after")
-        ask("speed my video up 1.5 times"); assertTrue(h.until(10, "1.5x faster")); assertTrue("it says the sound goes", h.says("without sound")); h.shot("plan-speed")
+        ask("speed my video up 1.5 times"); assertTrue(h.until(10, "1.5x faster")); assertTrue(h.says("Here's the plan")); h.shot("plan-speed")
+        ask("make my video 3 times slower"); assertTrue(h.until(10, "Change the speed: 3x slower")); h.shot("plan-speed-slower")
     }
 }

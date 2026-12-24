@@ -54,7 +54,7 @@ object PlanProof {
         Block.VIDEO_ROTATE to """\b(?:rotat\w*|turn\w*|sideways|upside|flip\w*|right way|wrong way|straight\w*|tilt\w*)\b""",
         Block.VIDEO_VERTICAL to """\b(?:vertical\w*|portrait|tall|9:16|stor(?:y|ies)|reels?|tiktok|shorts?|status|phone|upright|crop\w*)\b""",
         Block.VIDEO_CAPTIONS to """\b(?:caption\w*|sub-?titles?|subbed|words|text|what .{0,20}sa(?:id|y\w*))\b""",
-        Block.VIDEO_SPEED to """\b(?:slow\w*|speed\w*|sped|fast\w*|quick\w*|time ?-?lapse|half|double|[24]x)\b""",
+        Block.VIDEO_SPEED to """\b(?:slow\w*|speed\w*|sped|fast\w*|quick\w*|time ?-?lapse|half|double|\d+(?:[.,]\d+)? ?x)\b""",
         Block.VIDEO_CELEBRATE to """\b(?:celebrat\w*|birthday|christmas|new year|diwali|eid|holi|wedding|anniversary|easter|halloween|valentine\w*|snow|fireworks|confetti|greeting|hanukkah|thanksgiving|party|decorat\w*|congrat\w*|graduat\w*|festival|merry|happy)\b""",
         Block.POST_TO to """\b(?:post\w*|upload\w*|publish\w*|share\w*|tiktok|reels?|instagram|insta|youtube|shorts|facebook|snapchat|twitter|status|stor(?:y|ies)|social|ready)\b""",
         Block.VOICE_CHANGE to """\b(?:voice|sound\w*|chipmunk|robot|deep\w*|giant|squeaky|funny|scary|monster|alien|radio|high|low)\b""",

@@ -97,6 +97,8 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     var gifFrom by page.keep("gifFrom") { mutableStateOf(0f) }
     var gifSpeed by page.keep("gifSpeed") { mutableStateOf(1f) }
     var rate by page.keep("rate") { mutableStateOf(2.0) }
+    var quiet by page.keep("quiet") { mutableStateOf(false) }
+    var look by page.keep("look") { mutableStateOf<Pace.Look?>(null) }
     val limit = com.handytools.app.tools.Amount.parse(own)?.takeIf { it > 0.0 }?.let { com.handytools.app.tools.Bytes.of(it) } ?: (SIZE_PRESETS[page.keep("sizeIdx") { mutableStateOf(1) }.value].first * 1_000_000L)
     var began by page.keep("began") { mutableStateOf(0L) }
     var strip by page.keep("strip") { mutableStateOf<List<Bitmap>>(emptyList()) }
@@ -117,13 +119,14 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     var socialFill by page.keep("socialFill") { mutableStateOf(true) }
 
     fun load(uri: Uri) {
-        source = uri; result = null; status = null; kept = null; strip = emptyList()
+        source = uri; look = null; result = null; status = null; kept = null; strip = emptyList()
         scope.launch {
             val d = withContext(Dispatchers.IO) { MediaEngine.videoDurationMs(ctx, uri) }
             val t = withContext(Dispatchers.IO) { MediaEngine.videoFrame(ctx, uri) }
             durationMs = d; sourceBytes = MediaEngine.sizeOf(ctx, uri); dims = withContext(Dispatchers.IO) { MediaEngine.videoDims(ctx, uri) }
             thumb = t; trimStart = 0f; trimEnd = (d / 1000f)
             gifSecs = minOf(3f, maxOf(0.5f, d / 1000f)); gifFrom = 0f
+            look = withContext(Dispatchers.IO) { runCatching { Pace.look(ctx, uri) }.getOrNull() }
             strip = BestPart.strip(ctx, uri)
         }
         // The limit starts below the size it has now: 25 MB for a 15 MB clip made it bigger.
@@ -157,7 +160,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
                     VMode.TRIM -> VideoMake.trim(ctx, v, (trimStart * 1000).toLong(), (trimEnd * 1000).toLong(), tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
                     VMode.CONVERT -> VideoMake.mp4(ctx, v, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
                     VMode.MUTE -> VideoMake.mute(ctx, v, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
-                    VMode.SPEED -> VideoMake.speed(ctx, v, rate, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
+                    VMode.SPEED -> VideoMake.speed(ctx, v, rate, quiet, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
                     VMode.AUDIO -> VideoSteps.audio(ctx, v)?.let {
                         val out = File(ctx.cacheDir, "Tenzy-audio-${System.currentTimeMillis()}.m4a"); out.writeBytes(it)
                         VResult(out, "audio/mp4", MediaEngine.Kind.AUDIO, note = com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(v)), sound = true))
@@ -283,10 +286,10 @@ fun VideoHubScreen(initialUri: Uri? = null) {
                 }
             }
             VMode.SPEED -> {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(0.25, 0.5, 0.75, 1.5, 2.0, 4.0).forEach { x -> HChip(times(x), rate == x) { rate = x } }
-                }
-                note("It plays without sound at another speed.")
+                SpeedRows(rate, durationMs / 1000.0, look?.fps ?: 0.0) { rate = it }
+                if (look?.sound == true && rate <= Speeds.SOUND) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    HChip("Keep the sound", !quiet) { quiet = false }; HChip("No sound", quiet) { quiet = true } }
+                if (look?.sound == true && !quiet && rate <= Speeds.SOUND) note("Voices keep their natural pitch.")
             }
             VMode.SOCIAL -> {
                 Text(I18n.t("Where will you post it?"), color = Handy.palette.textSecondary, fontSize = 13.sp)
@@ -363,7 +366,7 @@ private fun actionLabel(mode: VMode, sizeLbl: String): String = when (mode) {
     VMode.AUDIO -> "Save the audio"
     VMode.GIF -> "Make a GIF"
     VMode.SOCIAL -> "Reshape it"
-    VMode.SPEED -> "Change the speed"
+    VMode.SPEED -> "Change speed"
 }
 
 private fun failText(mode: VMode): String = when (mode) {

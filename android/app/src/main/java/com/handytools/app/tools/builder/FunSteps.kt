@@ -72,7 +72,10 @@ object FunSteps {
             b == Block.EMOJI_MOSAIC && input is Payload.Pic -> mosaic(input.bmp, step.settings["style"])?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
 
             b == Block.VIDEO_SPEED && input is Payload.Clip ->
-                VideoSteps.speed(ctx, input.uri, TextTidy.speedRate(step.settings["speed"]))?.let { Outcome.Done(Payload.Clip(Uri.fromFile(it))) } ?: fail()
+                if (dryRun) Outcome.Done(input) else {
+                    RunProgress.begin()
+                    try { VideoSteps.speed(ctx, input.uri, TextTidy.speedRate(step.settings["speed"]), step.settings["sound"] == "off") { RunProgress.set(it.toDouble()) } } finally { RunProgress.end() }?.let { Outcome.Done(Payload.Clip(Uri.fromFile(it))) } ?: fail()
+                }
 
             // The same decorations and words as the iPhone's Celebrate; an empty choice means the next festival coming up.
             b == Block.VIDEO_CELEBRATE && input is Payload.Clip -> {

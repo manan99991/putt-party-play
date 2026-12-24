@@ -71,7 +71,7 @@ object PlanDont {
     private class Of(val id: String, words: String, scripts: String, val by: Set<Block>, val itself: Set<Block> = by, val added: Boolean = false) {
         private val rx = Regex("""(?<!\p{L})(?:$words)(?!\p{L})|$scripts"""); fun named(s: String) = rx.containsMatchIn(s) }
     private val kinds: List<Of> = listOf(
-        Of("sound", "sounds?|audio|music|voices?|sonido|musique|música|musica|son|ton|musik|suono|som|áudio", "आवाज़|आवाज|संगीत|音楽|音声|音を|音は|声音|音乐", setOf(Block.VIDEO_MUTE, Block.VIDEO_SPEED, Block.VIDEO_GIF, Block.VIDEO_LOOP, Block.VIDEO_STILL), setOf(Block.VIDEO_MUTE)),
+        Of("sound", "sounds?|audio|music|voices?|sonido|musique|música|musica|son|ton|musik|suono|som|áudio", "आवाज़|आवाज|संगीत|音楽|音声|音を|音は|声音|音乐", setOf(Block.VIDEO_MUTE, Block.VIDEO_GIF, Block.VIDEO_LOOP, Block.VIDEO_STILL), setOf(Block.VIDEO_MUTE)),
         Of("place", "locations?|gps|metadata|exif|ubicación|localisation|lieu|standort|posizione|localização", "स्थान|位置|場所", setOf(Block.STRIP_LOCATION, Block.SHRINK, Block.CONVERT, Block.VIDEO_SHRINK, Block.WATERMARK, Block.RESIZE_PHOTO, Block.HIDE_SENSITIVE, Block.ENHANCE, Block.ART_FILTER), setOf(Block.STRIP_LOCATION)),
         Of("back", "background|fondo|fond|arrière-plan|hintergrund|sfondo|fundo", "背景|पृष्ठभूमि|बैकग्राउंड", setOf(Block.CUTOUT, Block.STICKER, Block.PASSPORT_PHOTO)), Of("color", "colou?rs?|colores|couleurs?|farben?|colori|cores", "रंग|色|颜色", setOf(Block.ART_FILTER)),
         Of("look", "quality|resolution|sharpness|blurry|blurred|calidad|qualité|qualität|qualità|qualidade", "画質|质量|画质|क्वालिटी", setOf(Block.SHRINK, Block.PDF_SHRINK, Block.VIDEO_SHRINK), emptySet()),

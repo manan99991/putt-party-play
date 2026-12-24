@@ -230,7 +230,7 @@ object MeetingDigest {
     }
 
     private val decisionWords = Regex("(?i)\\b(we (agreed|decided|'?re going with|will go with)|let'?s go with|decision is|we'?ll go with|agreed to|final(ly)? decided)\\b")
-    fun decisions(sents: List<String>): List<String> = dedupeLines(sents.filter { decisionWords.containsMatchIn(it) }.map { shorten(it) }, 4)
+    fun decisions(sents: List<String>): List<String> = dedupeLines(sents.filter { decisionWords.containsMatchIn(it) }.map { shorten(it) }, 20)
 
     private val actionVerbs = setOf("do", "send", "share", "email", "call", "review", "update", "schedule", "book", "set", "fix", "finish", "prepare", "draft", "write", "create", "build", "test", "check", "confirm", "follow", "start", "deliver", "submit", "file", "order", "buy", "pay", "invite", "ask", "talk", "meet", "look", "add", "remove", "change", "move", "plan", "organize", "organise", "get", "put", "make", "sort", "finalize", "finalise", "approve", "sign", "publish", "deploy", "release", "ship", "upload", "document", "rebase", "merge", "push", "investigate", "find", "reach", "loop", "circle", "contact", "arrange", "complete", "cancel", "clean", "post", "print", "renew", "register", "install", "configure", "migrate", "present", "demo", "run", "work")
     private const val LEAD = "(?:^|[,;:] |\\b(?i:so|and|then|but|now|okay|yeah) )"

@@ -117,22 +117,22 @@ fun AudioMixScreen() {
     }
 
     fun runSpeed() {
-        val list = clips.filter { it.readable }.toList(); val r = rate; val together = alsoJoin && list.size > 1
+        val list = clips.filter { it.readable }.toList(); val r = rate; val shown = com.handytools.app.tools.builder.TextTidy.speedWords(r.toDouble()); val together = alsoJoin && list.size > 1
         job.clear()
         AudioJobs.start(ctx, "audiomix", t("Changing the speed…"), "Join & Speed") { report, cancelled ->
             if (list.isEmpty()) throw AudioCore.Failure(AudioCore.NO_AUDIO)
             val made = ArrayList<File>()
             if (together) {
-                val out = AudioCore.outFile(ctx, list[0].name + " (${r}x)", "m4a")
+                val out = AudioCore.outFile(ctx, list[0].name + " ($shown)", "m4a")
                 AudioCore.render(ctx, list.map { AudioCore.Piece(it.uri) }, out, AudioMath.Format.M4A, channels = 2, rate = 44_100,
                     shaper = SpeedShaper(r), cancelled = cancelled, progress = report)
                 made += out
             } else for ((i, c) in list.withIndex()) {
-                val out = AudioCore.outFile(ctx, c.name + " (${r}x)", "m4a")
+                val out = AudioCore.outFile(ctx, c.name + " ($shown)", "m4a")
                 AudioCore.render(ctx, listOf(AudioCore.Piece(c.uri)), out, AudioMath.Format.M4A, shaper = SpeedShaper(r), cancelled = cancelled) { p -> report((i + p) / list.size) }
                 made += out
             }
-            AudioJobs.Result(made, "audio/mp4", "${made.size} " + t(if (made.size == 1) "file" else "files") + " " + t("at") + " ${r}×",
+            AudioJobs.Result(made, "audio/mp4", "${made.size} " + t(if (made.size == 1) "file" else "files") + " " + " · $shown",
                 listOf(t("new length") + " " + AudioMath.clock(list.sumOf { it.seconds } / r), t("Voices keep their natural pitch.")), used = list.map { AudioCore.Piece(it.uri) })
         }
     }
@@ -186,13 +186,8 @@ fun AudioMixScreen() {
                             FixRow("Same loudness", t("Quiet clips come up and loud ones down, so they match."), even) { even = it; job.clear() }
                             Text(t("Total") + " " + AudioMath.clock(total), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                         } else {
-                            Caption(t("Speed"))
-                            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                listOf(0.5f, 0.75f, 1.25f, 1.5f, 2f).forEach { r -> HChip("${if (r % 1f == 0f) r.toInt().toString() else r.toString()}×", rate == r) { rate = r; job.clear() } }
-                            }
-                            val secs = clips.sumOf { it.seconds }
-                            Caption((if (rate > 1) t("Faster") else t("Slower")) + " — " + (if (clips.size == 1) t("new length") else t("all together")) + " " +
-                                AudioMath.clock(secs / rate) + ". " + t("Voices keep their natural pitch."))
+                            com.handytools.app.tools.power.SpeedRows(rate.toDouble(), clips.sumOf { it.seconds }, most = com.handytools.app.tools.power.Speeds.SOUND, video = false) { rate = it.toFloat(); job.clear() }
+                            Caption(t("Voices keep their natural pitch."))
                             if (clips.size > 1) FixRow("Also join them into one file", t("One file instead of one for each."), alsoJoin) { alsoJoin = it; job.clear() }
                         }
                     }

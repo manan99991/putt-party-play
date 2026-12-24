@@ -23,7 +23,8 @@ object Describe {
     private const val ORIGINALS = "keep the original"
 
     /** [answered]: this is what somebody picked on a question, so nothing more is asked: the plan comes next, with what has no place in it said there. */
-    fun read(ask: String, answered: Boolean = false, without: String? = null): Said {
+    fun read(ask0: String, answered: Boolean = false, without: String? = null): Said {
+        val ask = PlanSpeed.plain(ask0)
         if (without != null) return when (val r = read(ask, answered = true)) {
             is Said.Plan -> Said.Plan(r.chain, r.sure, (r.not + "“$without”").distinct(), r.elsewhere, r.unlocks, r.near, r.more); is Said.Own -> Said.Own(r.route, (r.not + "“$without”").distinct(), r.near, r.steps); else -> r }
         if (!answered) question(ask)?.let { return it }

@@ -65,8 +65,8 @@ internal fun PlanPage(plan: Describe.Said.Plan, said: String, files: String?, hi
     }
     // One page for every plan: what was asked, the steps, what's not in it, and two ways on.
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter).testTag("plan-page"), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader(I18n.t(if (plan.sure) "This will:" else "Is this what you meant?"), I18n.f("You asked: %@", said))
-        if (!plan.sure) Text(I18n.t("This will:"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+        ToolHeader(I18n.t(if (plan.sure) "Here's the plan" else "Is this what you meant?"), I18n.f("You asked: %@", said))
+        Text(I18n.t("This will:"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
         files?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary) }
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.fillMaxWidth().padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
@@ -100,7 +100,6 @@ internal fun PlanPage(plan: Describe.Said.Plan, said: String, files: String?, hi
         // What was left out and a step does: one tap puts it in.
         plan.more.filter { m -> c.steps.none { it.block == m.step.block } }.forEachIndexed { k, m -> PlanFill.put(c, m.chain.steps.firstOrNull { it.block == m.step.block } ?: m.step)?.let { with ->
             HSecondaryButton(I18n.f("Add: %@", Describe.say(m.step)), Modifier.testTag("plan-add-$k")) { c = with; open = with.steps.indexOfFirst { Describe.waits(it) } } } }
-        if (c.steps.any { it.block == Block.VIDEO_SPEED }) Text(I18n.t("It plays without sound at another speed."), Modifier.testTag("plan-no-sound"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground)
         hint?.let { Text(I18n.t(it), Modifier.testTag("plan-hint"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground) }
         problem?.let { Text(it, Modifier.testTag("plan-problem"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error) }
         HPrimaryButton("Build it", Modifier.testTag("plan-build"), enabled = !nothing && problem == null && !waits) { onBuild(if (c == plan.chain) c else c.copy(name = ChainPlanner.named(c))) }
