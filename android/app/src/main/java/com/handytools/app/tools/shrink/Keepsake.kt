@@ -38,7 +38,7 @@ object Keepsake {
     const val TRACKS = "It has more than one sound track. A smaller copy would keep only the first."
     const val DATE = "Its date or place couldn't be carried over to a smaller copy."
 
-    const val BROKEN = "The copy didn't come out whole, so your original stays."
+    const val BROKEN = "The copy didn't come out whole, so your original was kept."
 
     /** The original with nothing hidden: Android takes the place out of what other apps read unless they ask for it. */
     fun whole(ctx: Context, u: Uri): Uri = if (Build.VERSION.SDK_INT >= 29 && u.authority == MediaStore.AUTHORITY && allowed(ctx)) runCatching { MediaStore.setRequireOriginal(u) }.getOrDefault(u) else u
@@ -142,6 +142,8 @@ object Keepsake {
     /** For the tests: done to a finished copy after everything has been carried over. */
     @Volatile internal var spoil: ((File) -> Unit)? = null
 
+    /** Why the last one didn't match, for the log and the tests. */
+    @Volatile internal var unlike = ""
     /** Whether [made], as it will be kept, is all of [original]: every picture, as long, its sound as long, and it opens. An original only goes after this. */
     suspend fun matches(ctx: Context, original: Uri, made: File): Boolean {
         val mine = Uri.fromFile(made); val a = Pace.through(ctx, original); val b = Pace.through(ctx, mine)
@@ -149,7 +151,7 @@ object Keepsake {
         val (sa, sb) = withContext(Dispatchers.IO) { heard(ctx, original) to heard(ctx, mine) }
         val why = a.why ?: b.why ?: if (abs(a.times.size - b.times.size) > 2) "${b.times.size} pictures of ${a.times.size}" else if (abs(span(a) - span(b)) > 150_000 || abs(a.us - b.us) > 500_000) "${b.us / 1000} ms of ${a.us / 1000}"
             else if ((sa == null) != (sb == null) || sa != null && sb != null && abs(sa - sb) > 300_000) "${sb?.div(1000)} ms of sound, not ${sa?.div(1000)}" else Pace.faulty(ctx, mine, b)
-        if (why != null) android.util.Log.w("Keepsake", "the copy isn't whole: $why"); return why == null
+        unlike = why.orEmpty(); if (why != null) android.util.Log.w("Keepsake", "the copy isn't whole: $why"); return why == null
     }
     /** How long the sound goes on, from its first piece to its last; null without any. */
     private fun heard(ctx: Context, u: Uri): Long? { val x = MediaExtractor(); try { x.setDataSource(ctx, u, null); val t = (0 until x.trackCount).firstOrNull { x.getTrackFormat(it).getString(MediaFormat.KEY_MIME).orEmpty().startsWith("audio/") } ?: return null

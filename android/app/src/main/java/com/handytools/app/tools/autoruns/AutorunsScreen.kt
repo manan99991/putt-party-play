@@ -34,6 +34,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -81,7 +82,7 @@ import java.util.Locale
 fun AutorunsScreen() {
     val ctx = LocalContext.current
     var open by remember { mutableStateOf<SmartRuns.Kind?>(null) }
-    var running by remember { mutableStateOf<SmartRuns.Kind?>(null) }
+    var running by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<SmartRuns.Kind?>(null) }
     val tapped = Autoruns.pending
     LaunchedEffect(tapped) { tapped?.let { id -> SmartRuns.Kind.of(id)?.let { running = it }; Autoruns.pending = null } }
     val r = running
@@ -177,59 +178,34 @@ private fun canReadVideos(ctx: Context): Boolean = ContextCompat.checkSelfPermis
 @Composable
 private fun HeavyVideosRun(onClose: () -> Unit) {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val k = SmartRuns.Kind.HEAVY_VIDEOS
     var allowed by remember { mutableStateOf(canReadVideos(ctx)) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
-    var stage by remember { mutableStateOf("") }
-    var progress by remember { mutableStateOf(0.0) }
-    var finished by remember { mutableStateOf(false) }
-    val ready = remember { mutableStateListOf<HeavyVideos.Smaller>() }
-    val left = remember { mutableStateListOf<Pair<HeavyVideos.Item, String>>() }
-    val savedUris = remember { mutableStateListOf<android.net.Uri>() }
-    /** Those whose copy is really in the gallery: only their originals may go. */
-    val safe = remember { mutableStateListOf<HeavyVideos.Smaller>() }
-    var saving by remember { mutableStateOf(false) }
-    var done by remember { mutableStateOf<String?>(null) }
-    var job by remember { mutableStateOf<Job?>(null) }
+    val run = SmallerRun; val ready = run.ready; val safe = run.safe; val left = run.left
     val delete = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
-        done = if (res.resultCode == android.app.Activity.RESULT_OK) I18n.t("The originals are in the phone's trash for 30 days.") else I18n.t("The originals were kept.")
+        run.answered(res.resultCode == android.app.Activity.RESULT_OK)
     }
 
     LaunchedEffect(allowed) {
         if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_VIDEO else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
-        job = scope.launch {
-            val now = System.currentTimeMillis()
-            val window = Autoruns.windowFor(ctx, k, now)
-            stage = I18n.t("Looking at your new videos…")
-            val found = HeavyVideos.find(ctx, window)
-            found.forEachIndexed { i, item ->
-                stage = "${I18n.t("Making it smaller")} · ${i + 1} / ${found.size}"
-                var why = ""
-                val s = HeavyVideos.prepare(ctx, item, { p -> progress = (i + p) / found.size }) { why = it }
-                if (s != null) ready += s else left += item to why
-            }
-            Autoruns.markRun(ctx, k, now); Autoruns.clearReady(ctx, k)
-            finished = true
-        }
+        run.begin(ctx)
     }
+    DisposableEffect(Unit) { onDispose { if (com.handytools.app.tools.hostActivity(ctx)?.isChangingConfigurations != true) run.leave() } }
 
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
+        HTextButton(I18n.t("‹ Back")) { onClose() }
         Text(I18n.t("Smaller videos"), style = MaterialTheme.typography.headlineMedium)
         if (!allowed) { Text(I18n.t("Tenzy needs to see your videos to find the heavy ones."), color = Handy.palette.textSecondary); return@Column }
-        if (!finished) {
-            Text(stage, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            RunBar(progress) { job?.cancel(); onClose() }
+        if (!run.finished) {
+            Text(run.stage, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            RunBar(run.progress) { onClose() }
             return@Column
         }
         if (ready.isNotEmpty()) {
             Text("${I18n.t("Saves")} ${HeavyVideos.human(ready.sumOf { it.saving })} — ${I18n.t("same picture size, same frame rate, checked frame by frame.")}",
                 style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("smartvideos-total"))
         }
-        done?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
-        if (ready.isEmpty() && left.isEmpty()) Text(I18n.t("Nothing heavy — every new video is already a sensible size."), color = Handy.palette.textSecondary)
+        if (ready.isEmpty() && left.isEmpty() && run.answer == null) Text(I18n.t("Nothing heavy — every new video is already a sensible size."), color = Handy.palette.textSecondary)
         ready.forEach { s ->
             HCard(Modifier.fillMaxWidth().testTag("smartvideo-row")) {
                 Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -248,21 +224,17 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
         left.forEach { (item, why) ->
             Text("${item.name}: ${I18n.t(why)}", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        if (ready.isNotEmpty() && (saving || savedUris.isEmpty())) {
-            HPrimaryButton("${I18n.t("Save")} ${ready.size} ${I18n.t(if (ready.size == 1) "smaller copy" else "smaller copies")}", Modifier.fillMaxWidth().testTag("smartvideos-save")) {
-                if (saving) return@HPrimaryButton
-                saving = true
-                scope.launch {
-                    for (s in ready.toList()) withContext(Dispatchers.IO) { HeavyVideos.save(ctx, s) }?.let { safe += s; savedUris += it }
-                    saving = false
-                    done = "${savedUris.size} ${I18n.t(if (savedUris.size == 1) "smaller copy saved to your videos, with its original date." else "smaller copies saved to your videos, with their original dates.")}"
-                }
-            }
-        }
-        if (safe.isNotEmpty() && !saving && Build.VERSION.SDK_INT >= 30) {
+        if (safe.isNotEmpty() && !run.saving) Text("${safe.size} ${I18n.t(if (safe.size == 1) "smaller copy saved to your videos, with its original date." else "smaller copies saved to your videos, with their original dates.")}",
+            style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("smartvideos-saved"))
+        run.missed.forEach { s -> Text(I18n.f("Couldn't save the smaller copy of “%@”. The original was kept.", s.item.name), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("smartvideos-missed")) }
+        run.answer?.let { Text(it, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
+        val rest = ready.size - safe.size
+        if (rest > 0) HPrimaryButton(if (run.saving) I18n.t("Saving…") else if (run.missed.isNotEmpty()) I18n.t("Try again") else "${I18n.t("Save")} $rest ${I18n.t(if (rest == 1) "smaller copy" else "smaller copies")}",
+            Modifier.fillMaxWidth().testTag("smartvideos-save"), enabled = !run.saving) { run.save(ctx) }
+        if (safe.isNotEmpty() && !run.saving && run.answer == null && Build.VERSION.SDK_INT >= 30) {
             HSecondaryButton("${I18n.t("Delete the")} ${safe.size} ${I18n.t(if (safe.size == 1) "original" else "originals")} · ${I18n.t("frees")} ${HeavyVideos.human(safe.sumOf { it.saving })}",
                 Modifier.fillMaxWidth().testTag("smartvideos-delete")) {
-                runCatching { MediaStore.createTrashRequest(ctx.contentResolver, safe.map { it.item.uri }, true) }.getOrNull()?.let { pi ->
+                runCatching { MediaStore.createTrashRequest(ctx.contentResolver, run.originals(), true) }.getOrNull()?.let { pi ->
                     delete.launch(IntentSenderRequest.Builder(pi.intentSender).build())
                 }
             }

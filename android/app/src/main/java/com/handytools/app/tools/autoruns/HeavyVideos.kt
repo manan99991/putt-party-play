@@ -164,6 +164,9 @@ object HeavyVideos {
         return Smaller(item, made.file, made.after, made.worstDb)
     }
 
+    /** For the tests: a gallery that doesn't take this one. */
+    @Volatile internal var refuse: (Smaller) -> Boolean = { false }
+
     /** Saves the smaller copy beside the original in the phone's videos, with the original's date. The saved copy's uri. */
-    fun save(ctx: Context, s: Smaller): Uri? = ReadyToPost.saveVideo(ctx, s.file, s.item.name.substringBeforeLast('.') + " (smaller).mp4", s.item.created)?.takeIf { com.handytools.app.tools.shrink.Keepsake.arrived(ctx, s.file, it) }
+    fun save(ctx: Context, s: Smaller): Uri? = if (refuse(s)) null else ReadyToPost.saveVideo(ctx, s.file, s.item.name.substringBeforeLast('.') + " (smaller).mp4", s.item.created)?.takeIf { com.handytools.app.tools.shrink.Keepsake.arrived(ctx, s.file, it) }
 }
