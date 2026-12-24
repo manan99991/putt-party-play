@@ -82,16 +82,21 @@ class HiddenPartOnDeviceTest {
     /** Another app hid both ends: no job of ours brings them back or carries them along. */
     @Test fun whatAnotherAppHidIsGone() { val wrong = ArrayList<String>(); val src = film("hidden-both-ends.mp4"); val was = src.readBytes()
         for ((name, secs, make) in jobs(Uri.fromFile(src))) { val o = runBlocking { runCatching { make() }.getOrNull() }; if (o == null) { wrong += "$name: nothing made"; log("$name: nothing made"); continue }; val i = inside(o); log("$name: $i"); val turned = "speed" in name || "faster" in name || "slower" in name
-            // A few hundredths of a second at an end is what every encoder leaves.
-            if (i.red > 2 || i.blue > 2 || !turned && (i.deep > 1 || i.high > 1)) wrong += "$name: $i"; if (abs(i.seconds - secs) > 0.2 + secs * 0.02) wrong += "$name: plays ${i.seconds} s, not $secs" }
+            // Not one picture: a single one can show a face or a number.
+            if (i.red > 0 || i.blue > 0 || !turned && (i.deep > 1 || i.high > 1)) wrong += "$name: $i"; if (abs(i.seconds - secs) > 0.2 + secs * 0.02) wrong += "$name: plays ${i.seconds} s, not $secs" }
         assertEquals(emptyList<String>(), wrong); assertEquals("the original is as it was", true, was.contentEquals(src.readBytes())) }
 
     /** The person cuts something out with our own Trim: it's gone from the file. */
     @Test fun whatOurTrimCutsIsGone() { val wrong = ArrayList<String>(); val u = Uri.fromFile(film("three-parts.mp4"))
         for ((name, from, to) in listOf(Triple("the middle", 2_100L, 5_900L), Triple("from the start", 0L, 1_900L), Triple("the end", 6_100L, 8_000L), Triple("a part of the middle", 2_350L, 4_600L))) for ((where, make) in listOf<Pair<String, suspend () -> File?>>("page" to { VideoMake.trim(ctx, u, from, to) {} }, "step" to { VideoSteps.trim(ctx, u, from, to) })) {
             val o = runBlocking { make() }; if (o == null) { wrong += "$name, $where: nothing made"; continue }; val i = inside(o); log("our trim, $name, $where: $i"); val mid = "middle" in name
-            val stray = if (mid) maxOf(i.red, i.blue) else if (from == 0L) i.green + i.blue else i.red + i.green; val heard = if (mid) maxOf(i.deep, i.high) else if (from == 0L) i.middle + i.high else i.deep + i.middle; if (stray > 2 || heard > 1 || i.listed > (to - from) * 30 / 1000 + 4) wrong += "$name, $where: $i"; if (abs(i.seconds - (to - from) / 1000.0) > 0.2) wrong += "$name, $where: ${i.seconds} s" }
+            val stray = if (mid) maxOf(i.red, i.blue) else if (from == 0L) i.green + i.blue else i.red + i.green; val heard = if (mid) maxOf(i.deep, i.high) else if (from == 0L) i.middle + i.high else i.deep + i.middle; if (stray > 0 || heard > 1 || i.listed > (to - from) * 30 / 1000 + 4) wrong += "$name, $where: $i"; if (abs(i.seconds - (to - from) / 1000.0) > 0.2) wrong += "$name, $where: ${i.seconds} s" }
         val o = File(room, "voice.m4a"); VoiceAudio.trim(ctx, u, 2_100, 5_900, o); val i = inside(o); log("our trim of a recording: $i"); if (i.deep > 1 || i.high > 1 || i.middle < 30) wrong += "a recording: $i"
+        assertEquals(emptyList<String>(), wrong) }
+
+    /** Where it was filmed is in none of the files that are made to be shared. Only a smaller copy that takes the original's place in the gallery gets it, elsewhere. */
+    @Test fun wherItWasFilmedStaysOut() { val f = File(room, "located.mp4").also { o -> inst.context.assets.open("tools-a/located.mp4").use { i -> o.outputStream().use { i.copyTo(it) } } }; fun place(x: File) = MediaMetadataRetriever().run { try { setDataSource(x.path); extractMetadata(MediaMetadataRetriever.METADATA_KEY_LOCATION) } finally { release() } }
+        assertNotNull("the original has one", place(f)); val wrong = ArrayList<String>(); for ((name, _, make) in jobs(Uri.fromFile(f)).filter { "Shrink" !in it.first }) { val o = runBlocking { runCatching { make() }.getOrNull() }; val p = o?.let(::place); val raw = o?.readBytes()?.let { String(it, Charsets.ISO_8859_1) }.orEmpty(); log("place, $name: ${p ?: "none"}"); if (o == null) wrong += "$name: nothing made" else if (p != null || "\u00A9xyz" in raw || "+41.78" in raw) wrong += "$name carries $p" }
         assertEquals(emptyList<String>(), wrong) }
 
     /** Written down only: the same jobs as they were made up to 1.0.24. */

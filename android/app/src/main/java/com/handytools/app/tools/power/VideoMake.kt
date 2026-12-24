@@ -41,23 +41,23 @@ object VideoMake {
         } finally { if (!ok) out.delete() }
         return out.takeIf { ok }
     }
-    private fun item(uri: Uri, effects: List<Effect> = emptyList()) = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), effects))
+    private fun item(ctx: Context, uri: Uri, effects: List<Effect> = emptyList()) = EditedMediaItem.Builder(Hidden.film(ctx, uri)).setEffects(Effects(emptyList(), effects))
 
     /** Under [target] bytes, or as near as this phone gets, and never bigger than it was. */
     suspend fun shrink(ctx: Context, uri: Uri, target: Long, progress: (Float) -> Unit): Smaller.Video? = Smaller.video(ctx, uri, target) { n, h, rate ->
-        export(ctx, item(uri, if (h > 0) listOf(Presentation.createForHeight(h)) else emptyList()).build(), { progress(if (n == 0) it * 0.9f else 0.9f + 0.05f * (n - 1 + it)) }, rate)
+        export(ctx, item(ctx, uri, if (h > 0) listOf(Presentation.createForHeight(h)) else emptyList()).build(), { progress(if (n == 0) it * 0.9f else 0.9f + 0.05f * (n - 1 + it)) }, rate)
     }
-    suspend fun mp4(ctx: Context, uri: Uri, progress: (Float) -> Unit) = export(ctx, item(uri).build(), progress)
-    suspend fun mute(ctx: Context, uri: Uri, progress: (Float) -> Unit) = export(ctx, item(uri).setRemoveAudio(true).build(), progress)
+    suspend fun mp4(ctx: Context, uri: Uri, progress: (Float) -> Unit) = export(ctx, item(ctx, uri).build(), progress)
+    suspend fun mute(ctx: Context, uri: Uri, progress: (Float) -> Unit) = export(ctx, item(ctx, uri).setRemoveAudio(true).build(), progress)
     suspend fun trim(ctx: Context, uri: Uri, from: Long, to: Long, progress: (Float) -> Unit): File? {
-        val clip = MediaItem.Builder().setUri(uri).setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(from).setEndPositionMs(to).build()).build()
+        val clip = MediaItem.Builder().setUri(uri).setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(from).setEndPositionMs(Hidden.end(ctx, uri, to)).build()).build()
         return export(ctx, EditedMediaItem.Builder(clip).build(), progress)
     }
     /** [rate] times as fast (0.5 is slow motion): see [Pace]. */
     suspend fun speed(ctx: Context, uri: Uri, rate: Double, progress: (Float) -> Unit) = Pace.make(ctx, uri, rate, progress)
     /** Cut to [w]:[h], or the whole picture over a blurred copy of itself. */
     suspend fun reframe(ctx: Context, uri: Uri, w: Int, h: Int, whole: Boolean, progress: (Float) -> Unit) =
-        export(ctx, item(uri, listOf(if (whole) { val (a, b) = size(w, h); WholeFrame(a, b) } else Presentation.createForAspectRatio(w.toFloat() / h, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))).build(), progress)
+        export(ctx, item(ctx, uri, listOf(if (whole) { val (a, b) = size(w, h); WholeFrame(a, b) } else Presentation.createForAspectRatio(w.toFloat() / h, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))).build(), progress)
 
     /** 1080 on the short side, even numbers. */
     fun size(w: Int, h: Int): Pair<Int, Int> = if (w <= h) 1080 to 1080 * h / w / 2 * 2 else 1080 * w / h / 2 * 2 to 1080

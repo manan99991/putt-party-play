@@ -183,7 +183,7 @@ object ConverterEngine {
      */
     @UnstableApi
     fun startAudioExport(ctx: Context, uri: Uri, out: File, listener: Transformer.Listener, bitrate: Int = 0): Transformer {
-        val edited = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setRemoveVideo(true).build()
+        val edited = EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setRemoveVideo(true).build()
         val b = com.handytools.app.tools.power.VideoJob.builder(ctx).setAudioMimeType(MimeTypes.AUDIO_AAC).addListener(listener)
         // 0 = the encoder's own default; otherwise ask for a specific AAC bitrate (bits per second).
         if (bitrate > 0) b.setEncoderFactory(
@@ -204,7 +204,7 @@ object ConverterEngine {
     fun startVideoExport(ctx: Context, uri: Uri, height: Int?, out: File, listener: Transformer.Listener, removeAudio: Boolean = false): Transformer {
         val effects = if (height != null && height > 0) Effects(emptyList(), listOf(Presentation.createForHeight(height)))
         else Effects(emptyList(), emptyList())
-        val edited = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(effects).setRemoveAudio(removeAudio).build()
+        val edited = EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setEffects(effects).setRemoveAudio(removeAudio).build()
         val transformer = com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(listener).build()
         transformer.start(edited, out.absolutePath)
         return transformer

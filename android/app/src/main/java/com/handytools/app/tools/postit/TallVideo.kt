@@ -32,7 +32,7 @@ object TallVideo {
 
     private suspend fun export(ctx: Context, uri: Uri, effects: List<Effect>, progress: (Float) -> Unit): File? {
         val out = File(File(ctx.cacheDir, "post").also { it.mkdirs() }, "tall-${System.nanoTime()}.mp4")
-        val item = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), effects)).build()
+        val item = EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setEffects(Effects(emptyList(), effects)).build()
         var done = false
         try {
             val why = KeepGoing.during(ctx) { VideoJob.run(ctx, listOf(uri), out, progress) { said ->

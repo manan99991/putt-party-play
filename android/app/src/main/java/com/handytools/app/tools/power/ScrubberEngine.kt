@@ -373,7 +373,7 @@ internal object ScrubberEngine {
             com.handytools.app.tools.Trouble.watch(ctx, listOf(src)) { step -> look(ctx, src, info, faces, text) { step(); progress(clock.looked(it)) } } ?: return Scrubbed("it couldn't be looked through", false)
         val effects = ArrayList<Effect>()
         if (seen.found) effects.add(OverlayEffect(ImmutableList.of<TextureOverlay>(Cover(seen, info.width, info.height))))
-        val edited = EditedMediaItem.Builder(MediaItem.fromUri(src)).setEffects(Effects(emptyList(), effects)).build()
+        val edited = EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, src)).setEffects(Effects(emptyList(), effects)).build()
         val why = VideoJob.run(ctx, listOf(src), out, { progress(clock.written(it)) }) { l -> com.handytools.app.tools.power.VideoJob.builder(ctx).addListener(l).build().also { it.start(edited, out.absolutePath) } }
         if (why != null) out.delete() else clock.learned()?.let { kept.edit().putFloat("writes", it).apply() }
         return Scrubbed(why, seen.found)

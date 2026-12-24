@@ -308,7 +308,7 @@ object Pace {
         try {
             val made = v.fps * rate / n
             val fx = listOfNotNull(SpeedChangeEffect(rate.toFloat()), Evenly(n, ((span - 1500) / rate).toLong()).takeIf { n > 1 })
-            val item = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), fx)).setRemoveAudio(true).build()
+            val item = EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setEffects(Effects(emptyList(), fx)).setRemoveAudio(true).build()
             val whole = Composition.Builder(EditedMediaItemSequence(item)).setHdrMode(if (!v.hdr || way.hdr) Composition.HDR_MODE_KEEP_HDR else Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL).build()
             val number = object : Transformer.Listener { override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) { code = exportException.errorCode } }
             val why = VideoJob.run(ctx, listOf(uri), out, progress) { l ->

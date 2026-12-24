@@ -18,6 +18,12 @@ object Hidden {
         if (uri.scheme == "file") java.io.FileInputStream(uri.path!!).use { read(it.channel) } else ctx.contentResolver.openFileDescriptor(uri, "r")?.use { d -> java.io.FileInputStream(d.fileDescriptor).use { read(it.channel) } }
     }.getOrElse { android.util.Log.w("Hidden", "not looked at: ${it.message}"); null }
 
+    /** A film as an export reads it: only what it shows, up to the last picture before the cut. */
+    fun film(ctx: Context, uri: Uri): androidx.media3.common.MediaItem { val h = if (VideoJob.asBefore) null else of(ctx, uri)
+        return if (h == null) androidx.media3.common.MediaItem.fromUri(uri) else androidx.media3.common.MediaItem.Builder().setUri(uri).setClippingConfiguration(androidx.media3.common.MediaItem.ClippingConfiguration.Builder().setEndPositionMs((h.us / 1000 - 5).coerceAtLeast(1)).build()).build() }
+    /** Where a cut to [to] ms ends: never behind what is shown. */
+    fun end(ctx: Context, uri: Uri, to: Long): Long = (if (VideoJob.asBefore) null else of(ctx, uri))?.let { minOf(to, it.us / 1000 - 5) } ?: to
+
     private const val HEAD = 60_000L; private const val TAIL = 120_000L
     private class Box(val name: String, val from: Long, val to: Long)
     private fun bytes(c: FileChannel, at: Long, n: Int): ByteBuffer { val b = ByteBuffer.allocate(n); var p = at; while (b.hasRemaining()) { val k = c.read(b, p); if (k < 0) break; p += k }; b.flip(); return b }

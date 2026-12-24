@@ -205,7 +205,7 @@ object CelebrateVideo {
             }
         }
         val video = listOf<Effect>(Presentation.createForWidthAndHeight(w, h, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP), OverlayEffect(ImmutableList.copyOf(layers)))
-        val edited = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), video)).build()
+        val edited = EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setEffects(Effects(emptyList(), video)).build()
         val out = File(File(ctx.cacheDir, "celebrate").also { it.mkdirs() }, "Tenzy celebration ${System.currentTimeMillis()}.mp4")
         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
         return if (ok && out.length() > 0) out else { out.delete(); null }

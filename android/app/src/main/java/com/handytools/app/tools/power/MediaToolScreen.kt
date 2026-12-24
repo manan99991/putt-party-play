@@ -277,7 +277,7 @@ fun MediaToolScreen() {
         val srcH = MediaEngine.videoHeightPx(ctx, v)
         val videoEffects: List<Effect> =
             if (targetH > 0 && (srcH == 0 || srcH > targetH)) listOf(Presentation.createForHeight(targetH)) else emptyList()
-        val edited = EditedMediaItem.Builder(MediaItem.fromUri(v)).setEffects(Effects(emptyList(), videoEffects)).build()
+        val edited = EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, v)).setEffects(Effects(emptyList(), videoEffects)).build()
         // For a file-size target, aim the encoder at a bitrate that lands under the budget:
         // bits = budget × 8, kept to ~88% so the container + audio track still fit, divided by the
         // clip's length in seconds. Clamp so a very short clip doesn't balloon and a long one stays
@@ -468,7 +468,7 @@ fun MediaToolScreen() {
             }
             2 -> {
                 if (v == null) { fail("Pick a video for this one."); return }
-                val edited = EditedMediaItem.Builder(MediaItem.fromUri(v)).build()
+                val edited = EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, v)).build()
                 runVideo(edited, { it }, "Tenzy-${System.currentTimeMillis()}.mp4", "video/mp4", MediaEngine.Kind.VIDEO) { why -> fail(com.handytools.app.tools.PhoneRoom.why(ctx, com.handytools.app.I18n.f("Couldn't convert this clip (%@). Try Shrink at 720p instead — that always re-encodes.", why))) }
             }
             3 -> {
@@ -500,7 +500,7 @@ fun MediaToolScreen() {
                         info(listOfNotNull("Done · ${MediaEngine.human(out.length())}", missing).joinToString("\n")); HandyHaptics.success(ctx)
                     } else {
                         // Not AAC (e.g. WebM/Opus) — re-encode the sound to AAC with the transcoder instead.
-                        val edited = EditedMediaItem.Builder(MediaItem.fromUri(v)).setRemoveVideo(true).build()
+                        val edited = EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, v)).setRemoveVideo(true).build()
                         export(edited, { it.setAudioMimeType(MimeTypes.AUDIO_AAC) }, "Tenzy-audio-${System.currentTimeMillis()}.m4a", "audio/mp4", MediaEngine.Kind.AUDIO) { why -> fail(com.handytools.app.I18n.f("Couldn't pull the audio out (%@).", why)) }
                     }
                 }
