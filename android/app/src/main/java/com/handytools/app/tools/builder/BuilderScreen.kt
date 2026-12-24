@@ -1117,7 +1117,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         val clips = made.mapNotNull { it.file }.map { Uri.fromFile(it) }
         progress = com.handytools.app.I18n.t("Joining…"); RunProgress.begin()
         val one = try { VideoSteps.join(ctx, clips) { RunProgress.set(it) } } finally { RunProgress.end() }
-        if (one == null) { message = "These videos couldn't be joined on this phone."; return false }
+        if (one == null) { message = com.handytools.app.tools.PhoneRoom.why(ctx, "These videos couldn't be joined on this phone."); return false }
         result = Payload.Clip(Uri.fromFile(one)); keep(Payload.Clip(Uri.fromFile(one)))
         batch = made.filter { it.note != null }
         if (clips.size < n) message = com.handytools.app.I18n.fmt("%d of %d couldn't be used and were left out.", n - clips.size, n)

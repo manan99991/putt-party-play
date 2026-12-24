@@ -101,12 +101,16 @@ object AudioCore {
             var inEnd = false; var outEnd = false
             var any = false
             var stalls = 0
+            val still = com.handytools.app.tools.StillMoving(); var steps = 0L
             var buf = FloatArray(0)
             while (!outEnd) {
                 if (cancelled()) return any
+                // A decoder that takes nothing and gives nothing: a damaged file. Slow is fine.
+                if (still.stuck(steps)) { com.handytools.app.tools.Trouble.stood(ctx, listOf(piece.uri)); return false }
                 if (!inEnd) {
                     val ix = c.dequeueInputBuffer(10_000)
                     if (ix >= 0) {
+                        steps++
                         val ib = c.getInputBuffer(ix)!!
                         val n = ex.readSampleData(ib, 0)
                         // An open end is Long.MAX_VALUE, and MAX_VALUE + anything wraps negative: only a real end stops early.
@@ -124,7 +128,7 @@ object AudioCore {
                             of.getInteger(MediaFormat.KEY_PCM_ENCODING) == AudioFormat.ENCODING_PCM_FLOAT
                     }
                     ox >= 0 -> {
-                        stalls = 0
+                        stalls = 0; steps++
                         if (info.size > 0) {
                             if (!told) { onFormat(rate, ch); told = true }
                             val ob = c.getOutputBuffer(ox)!!
@@ -151,7 +155,7 @@ object AudioCore {
                         c.releaseOutputBuffer(ox, false)
                         if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) outEnd = true
                     }
-                    ox == MediaCodec.INFO_TRY_AGAIN_LATER -> { if (inEnd && ++stalls > 300) outEnd = true }   // a decoder that never says "done"
+                    ox == MediaCodec.INFO_TRY_AGAIN_LATER -> { if (inEnd && ++stalls > 3_000) outEnd = true }   // a decoder that never says "done"
                 }
             }
             return any
@@ -269,7 +273,7 @@ object AudioCore {
                         codec.releaseOutputBuffer(ox, false)
                         if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) return
                     }
-                    else -> { if (!end) return; if (++idle > 300) return }
+                    else -> { if (!end) return; if (++idle > 3_000) return }
                 }
             }
         }
@@ -279,8 +283,8 @@ object AudioCore {
             var waits = 0
             while (off < n) {
                 val ix = codec.dequeueInputBuffer(10_000)
-                // An encoder that stops taking sound for 10 s is stuck: fail with a message instead of hanging forever.
-                if (ix < 0) { drain(false); if (++waits > 1000) throw AudioCore.Failure(AudioCore.CANT_WRITE); continue }
+                // An encoder that stops taking sound for three minutes is stuck: fail with a message instead of hanging forever.
+                if (ix < 0) { drain(false); if (++waits > 18_000) throw AudioCore.Failure(AudioCore.CANT_WRITE); continue }
                 waits = 0
                 val ib = codec.getInputBuffer(ix)!!
                 ib.clear(); ib.order(ByteOrder.LITTLE_ENDIAN)
@@ -349,7 +353,7 @@ object AudioCore {
                         codec.releaseOutputBuffer(ox, false)
                         if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) return
                     }
-                    else -> { if (!end) return; if (++idle > 300) return }
+                    else -> { if (!end) return; if (++idle > 3_000) return }
                 }
             }
         }
@@ -357,7 +361,7 @@ object AudioCore {
             var off = 0; var waits = 0
             while (off < n) {
                 val ix = codec.dequeueInputBuffer(10_000)
-                if (ix < 0) { drain(false); if (++waits > 1000) throw Failure(CANT_WRITE); continue }
+                if (ix < 0) { drain(false); if (++waits > 18_000) throw Failure(CANT_WRITE); continue }
                 waits = 0
                 val ib = codec.getInputBuffer(ix)!!; ib.clear(); ib.order(ByteOrder.LITTLE_ENDIAN)
                 val take = min(ib.capacity() / 2 / channels * channels, n - off)

@@ -77,10 +77,10 @@ object AudioJobs {
             }
             withContext(Dispatchers.Main) {
                 s.running = false
-                outcome.onSuccess { s.result = it; s.progress = 1f; notifyIfAway(app, route, title, it.headline) }
+                outcome.onSuccess { com.handytools.app.tools.Trouble.over(); s.result = it; s.progress = 1f; notifyIfAway(app, route, title, it.headline) }
                 outcome.onFailure { e ->
                     if (e is kotlinx.coroutines.CancellationException) { s.progress = 0f; return@onFailure }
-                    s.error = (e as? AudioCore.Failure)?.userMessage ?: AudioCore.CANT_WRITE
+                    s.error = com.handytools.app.tools.Trouble.take() ?: (e as? AudioCore.Failure)?.userMessage ?: AudioCore.CANT_WRITE
                     s.progress = 0f
                     notifyIfAway(app, route, title, I18n.t("Didn't finish. Open it to see why."))
                 }
