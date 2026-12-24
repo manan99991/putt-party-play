@@ -1,7 +1,7 @@
 INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
 com.handytools.app.KeepsakeOnDeviceTest:
 INSTRUMENTATION_STATUS: test=aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone
@@ -9,86 +9,116 @@ INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[day in the list 1798115803000, not 0]>
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the film has a place
 	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:90)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:84)
 
 INSTRUMENTATION_STATUS: stream=
 Error in aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(com.handytools.app.KeepsakeOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[day in the list 1798115803000, not 0]>
+java.lang.AssertionError: the film has a place
 	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:90)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:84)
 
 INSTRUMENTATION_STATUS: test=aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aPhotoKeepsEveryDetailOrIsLeftAlone
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aPhotoKeepsEveryDetailOrIsLeftAlone
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission
+INSTRUMENTATION_STATUS: test=aHiddenPlaceIsNoticed
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: refused: it says it may be there expected:<null> but was:<true>
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<It may hold the place where it was taken, and Tenzy isn't allowed to read that, so a copy could lose it.> but was:<null>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.KeepsakeOnDeviceTest.aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission(KeepsakeOnDeviceTest.kt:101)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.KeepsakeOnDeviceTest.aHiddenPlaceIsNoticed(KeepsakeOnDeviceTest.kt:98)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aHiddenPlaceIsNoticed(com.handytools.app.KeepsakeOnDeviceTest):
+java.lang.AssertionError: expected:<It may hold the place where it was taken, and Tenzy isn't allowed to read that, so a copy could lose it.> but was:<null>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.KeepsakeOnDeviceTest.aHiddenPlaceIsNoticed(KeepsakeOnDeviceTest.kt:98)
+
+INSTRUMENTATION_STATUS: test=aHiddenPlaceIsNoticed
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: refused: it says it may be there expected:<null> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.KeepsakeOnDeviceTest.aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission(KeepsakeOnDeviceTest.kt:113)
 
 INSTRUMENTATION_STATUS: stream=
 Error in aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission(com.handytools.app.KeepsakeOnDeviceTest):
-java.lang.AssertionError: refused: it says it may be there expected:<null> but was:<true>
+java.lang.AssertionError: refused: it says it may be there expected:<null> but was:<false>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.KeepsakeOnDeviceTest.aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission(KeepsakeOnDeviceTest.kt:101)
+	at com.handytools.app.KeepsakeOnDeviceTest.aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission(KeepsakeOnDeviceTest.kt:113)
 
 INSTRUMENTATION_STATUS: test=aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 39.575
-There were 2 failures:
+Time: 28.551
+There were 3 failures:
 1) aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(com.handytools.app.KeepsakeOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[day in the list 1798115803000, not 0]>
+java.lang.AssertionError: the film has a place
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:84)
+2) aHiddenPlaceIsNoticed(com.handytools.app.KeepsakeOnDeviceTest)
+java.lang.AssertionError: expected:<It may hold the place where it was taken, and Tenzy isn't allowed to read that, so a copy could lose it.> but was:<null>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
 	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:90)
-2) aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission(com.handytools.app.KeepsakeOnDeviceTest)
-java.lang.AssertionError: refused: it says it may be there expected:<null> but was:<true>
+	at com.handytools.app.KeepsakeOnDeviceTest.aHiddenPlaceIsNoticed(KeepsakeOnDeviceTest.kt:98)
+3) aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission(com.handytools.app.KeepsakeOnDeviceTest)
+java.lang.AssertionError: refused: it says it may be there expected:<null> but was:<false>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.KeepsakeOnDeviceTest.aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission(KeepsakeOnDeviceTest.kt:101)
+	at com.handytools.app.KeepsakeOnDeviceTest.aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission(KeepsakeOnDeviceTest.kt:113)
 
 FAILURES!!!
-Tests run: 3,  Failures: 2
+Tests run: 4,  Failures: 3
 
 
 INSTRUMENTATION_CODE: -1
