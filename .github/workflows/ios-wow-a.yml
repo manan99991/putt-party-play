@@ -17,7 +17,7 @@ jobs:
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - run: xcodebuild -downloadComponent MetalToolchain || true
       - run: bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools -derivedDataPath DD
-      - name: Simulator
+      - name: Which simulator
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json,sys
@@ -25,10 +25,7 @@ jobs:
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
           c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
           echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
-          xcrun simctl erase "$UDID" || true; xcrun simctl boot "$UDID" || true
-          (sleep 60; for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done) &
-          xcrun simctl bootstatus "$UDID" -b
-          for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          xcrun simctl erase "$UDID" || true
       - name: Build, test, take the next fix
         timeout-minutes: 155
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }

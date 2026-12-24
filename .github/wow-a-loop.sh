@@ -3,16 +3,27 @@
 # A Mac took up to an hour to get on 24 Dec; the job keeps the one it has while there is work, and gives it back when there isn't.
 END=$(( $(date +%s) + ${1:-150} * 60 )); IDLE=600; ok=1
 KEEP="error: |Test Case .*(started|passed|failed|skipped)|Executed .* test|TEST EXECUTE|DIAG\||AUDIT\||PROOF\||Restarting after|Fatal|crash"
-pub(){ (cd .. && bash .github/publish-log.sh "$1" "$PWD/ios/$2") > pub.txt 2>&1 || tail -3 pub.txt; }
+# A publish that hangs may not stop the work: 4 minutes, then it's let go.
+pub(){ perl -e 'alarm 240; exec @ARGV' bash -c 'cd .. && bash .github/publish-log.sh "$0" "$PWD/ios/$1"' "$1" "$2" > pub.txt 2>&1 < /dev/null || { echo "PUBLISH failed"; tail -3 pub.txt; }; }
 while :; do
   sha=$(git rev-parse HEAD); echo "LOOP $(date -u +%T) $(git log -1 --format='%h %s')"
+  # Never a simulator beside the build: its first start swamped the Mac and neither got anywhere (24 Dec).
+  xcrun simctl shutdown all 2>/dev/null; b0=$(date +%s)
   bash ../.github/tools/xcodegen.sh generate > gen.txt 2>&1 || tail -5 gen.txt
   xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
-    CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CLANG_ENABLE_CODE_COVERAGE=NO GCC_GENERATE_DEBUGGING_SYMBOLS=NO -enableCodeCoverage NO -skipPackagePluginValidation -skipMacroValidation -IDEBuildingContinueBuildingAfterErrors=YES > build.log 2>&1 < /dev/null
+    CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CLANG_ENABLE_CODE_COVERAGE=NO GCC_GENERATE_DEBUGGING_SYMBOLS=NO -enableCodeCoverage NO -skipPackagePluginValidation -skipMacroValidation -IDEBuildingContinueBuildingAfterErrors=YES > build.log 2>&1 < /dev/null &
+  X=$!; b0=$(date +%s); k=0
+  while kill -0 $X 2>/dev/null; do
+    sleep 10; k=$((k + 1)); [ $(date +%s) -gt $((b0 + 2700)) ] && { echo "error: build killed after 45 min" >> build.log; kill -9 $X; break; }
+    [ $((k % 18)) = 0 ] && { { echo "BUILDING $(( $(date +%s) - b0 )) s $sha, load $(sysctl -n vm.loadavg), $(df -g . | tail -1 | awk '{print $4}') GB free"; tail -2 build.log | cut -c1-200; } > beat.txt; pub ios-wow-a-build beat.txt; }
+  done
   python3 ../.github/tools/compile-errors.py build.log > errors.txt
   if grep -q "TEST BUILD SUCCEEDED" build.log; then ok=0; echo "BUILD OK $sha" >> errors.txt; else ok=1; echo "BUILD FAILED $sha" >> errors.txt; fi
   cat errors.txt; pub ios-wow-a-build errors.txt
   if [ $ok = 0 ]; then
+    xcrun simctl boot "$SIM_UDID" 2>/dev/null; perl -e 'alarm 600; exec @ARGV' xcrun simctl bootstatus "$SIM_UDID" -b > boot.txt 2>&1
+    for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$SIM_UDID" grant $p com.tenzy.toolkit 2>/dev/null; done
+    bash ../.github/tools/settle.sh 240 > settle.txt 2>&1; { echo "BUILD OK $sha"; echo "SIMULATOR ready $(( $(date +%s) - b0 )) s after the start, load $(sysctl -n vm.loadavg)"; tail -2 settle.txt; } > beat.txt; pub ios-wow-a-build beat.txt
     grep -v '^\s*#' ../.github/wow-a/tests.txt | grep -v '^\s*$' > lines.txt; mkdir -p shots out; rm -rf shots/* out/*
     n=0; while read -r line <&4; do
       left=$(( END - $(date +%s) )); [ $left -gt 300 ] || { echo "no time left for: $line" | tee -a out/all.log; break; }
