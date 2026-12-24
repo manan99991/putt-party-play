@@ -86,7 +86,7 @@ fun PostItScreen() {
         if (working || i == cover) return
         if (i == null) { made = plain; cover = null; return }
         working = true; step = com.handytools.app.I18n.t("Putting the cover on…"); problem = null
-        page.long {
+        job = page.long {
             val done = HashMap<File, File?>()                       // versions shared by several apps are made once
             val next = HashMap<String, List<File>>()
             for ((id, parts) in plain) {
@@ -94,7 +94,7 @@ fun PostItScreen() {
                 if (first !in done) done[first] = PostIt.withCover(ctx, first, i)
                 next[id] = listOf(done[first] ?: first) + parts.drop(1)
             }
-            working = false
+            working = false; job = null
             if (done.values.all { it == null }) problem = "The cover couldn't be put on. The video is still ready to post." else { made = next; cover = i }
         }
     }

@@ -93,14 +93,14 @@ class StandstillOnDeviceTest {
     }
     /** Ninety seconds of film take far longer than the limit set here, and go on to the end. */
     @Test fun aLongSlowJobIsNeverCutOff() = runBlocking<Unit> {
-        com.handytools.app.tools.StillMoving.LIMIT = 12_000L; val f = asset("long.mp4"); val t = System.currentTimeMillis(); var last = 0f
-        val out = com.handytools.app.tools.power.VideoMake.speed(h.ctx, Uri.fromFile(f), 0.5) { last = it }; val took = System.currentTimeMillis() - t; log("a long job took ${took / 1000} s with a limit of 12 s")
-        assertTrue("finished ($last)", out != null && out.length() > 100_000); assertTrue("it was a long one: $took", took > 36_000)
+        com.handytools.app.tools.StillMoving.LIMIT = 30_000L; val f = asset("film10.mp4")   // an ending stands still for 20 s, whatever the length; val t = System.currentTimeMillis(); var last = 0f
+        val out = com.handytools.app.tools.power.VideoMake.speed(h.ctx, Uri.fromFile(f), 0.5) { last = it }; val took = System.currentTimeMillis() - t; log("a long job took ${took / 1000} s with a limit of 30 s")
+        assertTrue("finished ($last)", out != null && out.length() > 100_000); assertTrue("it was a long one: $took", took > 60_000)
     }
     /** How long each sign of life stands still, for films of several lengths: the number shown, the file's size, and the pictures written. */
     @Test fun howLongTheEndingStandsStill() = runBlocking<Unit> {
         val b = androidx.media3.transformer.ProgressHolder()
-        for ((name, rate) in listOf("long.mp4" to 0.5f, "film10.mp4" to 1f, "film10.mp4" to 0.5f, "film30.mp4" to 1f, "film30.mp4" to 0.5f)) {
+        for ((name, rate) in listOf("long.mp4" to 0.5f, "film30.mp4" to 1f)) {
             val f = asset(name); val out = File(h.room, "end.mp4"); out.delete(); val done = java.util.concurrent.CountDownLatch(1); var bad: String? = null; var t: androidx.media3.transformer.Transformer? = null; val began = System.currentTimeMillis(); val w0 = com.handytools.app.tools.power.VideoJob.written.get()
             inst.runOnMainSync { t = com.handytools.app.tools.power.VideoJob.builder(h.ctx).setVideoMimeType("video/avc").addListener(object : androidx.media3.transformer.Transformer.Listener {
                 override fun onCompleted(c: androidx.media3.transformer.Composition, r: androidx.media3.transformer.ExportResult) { done.countDown() }
@@ -113,5 +113,33 @@ class StandstillOnDeviceTest {
                 for (i in 0..2) { if (marks[i] != last[i]) { last[i] = marks[i]; at[i] = now; if (i == 2) lastWrite = now } else worst[i] = maxOf(worst[i], now - at[i]) } }
             val end = System.currentTimeMillis(); log("ENDING $name x$rate: whole ${(end - began) / 1000}s, at 99 for ${if (to99 == 0L) 0 else (end - to99) / 1000}s; longest standstill: number ${worst[0] / 1000}s, size ${worst[1] / 1000}s, pictures ${worst[2] / 1000}s; after the last picture ${(end - lastWrite) / 1000}s; ${com.handytools.app.tools.power.VideoJob.written.get() - w0} written, ${out.length()} bytes ${bad ?: "ok"}")
         }
+    }
+    /** Damaged at its start, in its middle or near its end: every one of them ends, and a good film of the same length comes out whole. */
+    @Test fun damagedAnywhereItEnds() = runBlocking<Unit> {
+        com.handytools.app.tools.StillMoving.LIMIT = 40_000L; val wrong = ArrayList<String>(); val b = asset("long.mp4").readBytes(); val from = 26_300; val all = b.size - from
+        for ((where, part) in listOf("start" to (0.0 to 0.15), "middle" to (0.45 to 0.65), "end" to (0.85 to 0.99), "none" to (0.0 to 0.0))) {
+            val f = File(h.room, "film-$where.mp4"); val x = b.copyOf(); for (i in from + (all * part.first).toInt() until from + (all * part.second).toInt()) x[i] = 0; f.writeBytes(x); val was = sum(f); com.handytools.app.tools.Trouble.over(); var last = 0f; val t = System.currentTimeMillis(); var ended = false
+            val out = kotlinx.coroutines.withTimeoutOrNull(900_000) { com.handytools.app.tools.power.VideoMake.mp4(h.ctx, Uri.fromFile(f)) { last = it }.also { ended = true } }; val said = com.handytools.app.tools.Trouble.take()
+            log("damaged at $where: ${(System.currentTimeMillis() - t) / 1000}s, got to ${(last * 100).toInt()}%, ${if (!ended) "NEVER ENDED" else if (out != null) "made ${out.length()} bytes" else "given up"}: $said")
+            if (!ended) wrong += "$where never ended"; if (where == "none" && (out == null || said != null)) wrong += "the good film was cut off"; if (ended && out == null && said?.contains("film-$where.mp4") != true) wrong += "$where: not named ($said)"; if (sum(f) != was) wrong += "$where: the original changed"
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+    /** While it stands still, with the real ten minutes ahead, Stop is there and the page can be used again at once. */
+    @Test fun stopWorksWhileItStandsStill() {
+        val out = ArrayList<String>(); val ok = ArrayList<String>()
+        fun page(name: String, ready: String, go: () -> Unit) { inst.runOnMainSync { com.handytools.app.tools.PickLine.clear() }; h.offer = listOf(holes("located.mp4", "holes.mp4")); fresh(name)
+            try { go(); Thread.sleep(9000); if (h.find("Stop") == null) { h.shot("nostop-$name"); out += "$name: no Stop"; return }; h.tap("Stop"); Thread.sleep(3000); h.shot("stopped-$name"); if (h.ui.findObjects(By.text("Stop")).isNotEmpty()) out += "$name: still at work"; if (ready.split("||").none { h.find(it) != null }) out += "$name: '$ready' isn't back" else ok += name } catch (e: Throwable) { h.shot("stop-broke-$name"); out += "$name: ${e.message}" } }
+        page("post", "Choose a video") { h.ctx.getSharedPreferences("post", 0).edit().clear().commit(); h.open("post"); h.tap("Choose a video") }
+        page("video", "Change the speed") { h.open("video"); h.tap("Choose a video"); Thread.sleep(4000); h.tap("Speed"); h.tap("2×"); h.tap("Change the speed") }
+        page("scrubber", "Scrub video") { h.open("scrubber"); h.tap("Video"); Thread.sleep(3000); h.tap("Scrub video") }
+        page("fitit", "Fit under") { h.open("fitit"); h.tap("From Photos"); Thread.sleep(4000); h.tap("KB"); h.type(0, "60"); h.tap("Fit under 60 KB||Fit under") }
+        page("converter", "Convert") { h.open("converter"); h.tap("Choose several photos or videos"); Thread.sleep(4000); h.tap("Convert") }
+        page("media", "Shrink") { h.open("media"); h.tap("Video"); Thread.sleep(4000); h.tap("Convert"); h.tap("MOV → MP4"); Thread.sleep(700); h.ui.findObjects(By.text("Convert")).maxBy { it.visibleBounds.top }.click() }
+        page("videofx", "Save the video") { h.open("videofx"); h.tap("Choose a video or photo"); Thread.sleep(5000); h.tap("Golden hour"); h.tap("Save the video") }
+        page("funny", "Make it") { h.open("funny"); h.tap("Choose a video"); Thread.sleep(8000); h.tap("Make it") }
+        page("beatreel", "Make my reel") { h.open("beatreel"); h.tap("Choose"); Thread.sleep(7000); h.tap("15 s"); h.tap("Make my reel") }
+        page("trailer", "Make my trailer") { h.open("trailer"); h.tap("Choose"); Thread.sleep(7000); h.tap("Make my trailer") }
+        log("Stop works on: $ok"); assertEquals(emptyList<String>(), out)
     }
 }

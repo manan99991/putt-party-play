@@ -166,6 +166,7 @@ fun VideoEffectsScreen() {
             }
             if (working != null) {
                 com.handytools.app.ui.ThinBar(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("fx-tall-stop")) { working?.cancel(); working = null }
             }
             HTextButton(I18n.t("Change the video"), Modifier.fillMaxWidth()) { saved = null; tall = null; keptAt = null }
             error?.let { Text(I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }

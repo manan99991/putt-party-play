@@ -22,8 +22,11 @@ class StillMoving(private val limit: Long = LIMIT, private val clock: () -> Long
         return quiet >= limit
     }
     companion object {
-        /** Three minutes without a single step. The tests make it shorter. */
-        @Volatile var LIMIT = 180_000L
+        /**
+         * Ten minutes without a single step. An export stands still for some 20 seconds while it is finished off, the same for 90 seconds of film as for
+         * 30 minutes (measured 24 Dec), so nothing that works comes near it. The tests make it shorter.
+         */
+        @Volatile var LIMIT = 600_000L
     }
 }
 
