@@ -1,0 +1,493 @@
+zero 17.747618 M numbers 55518 pieces
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+it can be written out
+half numbers True
+3 min, step 500, sentences 31904, loss 9.309
+5 min, step 1000, sentences 63824, loss 3.586
+8 min, step 1500, sentences 95744, loss 2.481
+10 min, step 2000, sentences 127664, loss 2.020
+13 min, step 2500, sentences 159584, loss 1.728
+15 min, step 3000, sentences 191488, loss 1.587
+18 min, step 3500, sentences 223408, loss 1.315
+20 min, step 4000, sentences 255312, loss 1.279
+stops at 20 min, step 4087, sentences 260880, loss 1.190
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+reader.onnx 71.1 MB
+reader-int8.onnx 18.3 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    293    37     30         1         288   81%
+en      282    225    29     28         1         221   80%
+es       20     16     3      1         0          16   80%
+de       19     16     3      0         0          16   84%
+fr       14     13     1      0         0          12   93%
+it        7      7     0      0         0           7   100%
+pt        6      4     1      1         0           4   67%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 65, in the first three 70, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     54     3      7         0          54   84%
+en       59     50     2      7         0          50   85%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      0     1      0         0           0   0%
+zero 17.747618 M numbers 55518 pieces
+goes on after 20.0 minutes
+half numbers True
+22 min, step 4500, sentences 287248, loss 1.128
+25 min, step 5000, sentences 319152, loss 1.090
+27 min, step 5500, sentences 351072, loss 0.990
+30 min, step 6000, sentences 382976, loss 0.973
+34 min, step 6500, sentences 414896, loss 0.926
+36 min, step 7000, sentences 446816, loss 0.887
+39 min, step 7500, sentences 478720, loss 0.818
+stops at 40 min, step 7759, sentences 495264, loss 0.792
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+reader.onnx 71.1 MB
+reader-int8.onnx 18.3 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    314    26     20         2         313   87%
+en      282    241    24     17         2         240   85%
+es       20     17     1      2         0          17   85%
+de       19     18     0      1         0          18   95%
+fr       14     13     1      0         0          13   93%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 69, in the first three 74, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     53     4      7         1          53   83%
+en       59     50     3      6         1          50   85%
+ja        2      1     1      0         0           1   50%
+zh        2      2     0      0         0           2   100%
+hi        1      0     0      1         0           0   0%
+zero 17.747618 M numbers 55518 pieces
+goes on after 40.0 minutes
+half numbers True
+41 min, step 8000, sentences 510656, loss 0.778
+44 min, step 8500, sentences 542560, loss 0.744
+46 min, step 9000, sentences 574464, loss 0.730
+49 min, step 9500, sentences 606384, loss 0.713
+51 min, step 10000, sentences 638304, loss 0.688
+54 min, step 10500, sentences 670224, loss 0.689
+57 min, step 11000, sentences 702144, loss 0.623
+59 min, step 11500, sentences 734048, loss 0.614
+stops at 60 min, step 11702, sentences 746944, loss 0.634
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+reader.onnx 71.1 MB
+reader-int8.onnx 18.3 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    318    22     20         2         317   88%
+en      282    242    21     19         2         241   86%
+es       20     18     1      1         0          18   90%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 67, in the first three 72, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     55     4      5         0          55   86%
+en       59     51     4      4         0          51   86%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      0     0      1         0           0   0%
+zero 17.747618 M numbers 55518 pieces
+goes on after 60.0 minutes
+half numbers True
+62 min, step 12000, sentences 765968, loss 0.579
+64 min, step 12500, sentences 797872, loss 0.596
+67 min, step 13000, sentences 829792, loss 0.572
+70 min, step 13500, sentences 861712, loss 0.543
+74 min, step 14000, sentences 893632, loss 0.558
+77 min, step 14500, sentences 925536, loss 0.557
+stops at 80 min, step 14907, sentences 951520, loss 0.524
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+reader.onnx 71.1 MB
+reader-int8.onnx 18.3 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    317    26     17         0         316   88%
+en      282    242    23     17         0         241   86%
+es       20     19     1      0         0          19   95%
+de       19     18     1      0         0          18   95%
+fr       14     13     1      0         0          13   93%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 67, in the first three 72, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     55     1      8         1          55   86%
+en       59     51     1      7         1          51   86%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      0     0      1         0           0   0%
+zero 17.747618 M numbers 55518 pieces
+goes on after 80.0 minutes
+half numbers True
+81 min, step 15000, sentences 957456, loss 0.787
+84 min, step 15500, sentences 989376, loss 0.616
+86 min, step 16000, sentences 1021280, loss 0.595
+89 min, step 16500, sentences 1053200, loss 0.508
+91 min, step 17000, sentences 1085104, loss 0.518
+93 min, step 17500, sentences 1117024, loss 0.497
+96 min, step 18000, sentences 1148944, loss 0.486
+98 min, step 18500, sentences 1180848, loss 0.488
+stops at 100 min, step 18860, sentences 1203840, loss 0.453
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+reader.onnx 71.1 MB
+reader-int8.onnx 18.3 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    331    14     15         0         331   92%
+en      282    256    11     15         0         256   91%
+es       20     19     1      0         0          19   95%
+de       19     17     2      0         0          17   89%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 67, in the first three 74, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     53     5      6         1          53   83%
+en       59     48     5      6         1          48   81%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+zero 17.747618 M numbers 55518 pieces
+goes on after 100.0 minutes
+half numbers True
+101 min, step 19000, sentences 1212768, loss 0.463
+104 min, step 19500, sentences 1244688, loss 0.440
+107 min, step 20000, sentences 1276608, loss 0.431
+109 min, step 20500, sentences 1308528, loss 0.425
+112 min, step 21000, sentences 1340432, loss 0.440
+114 min, step 21500, sentences 1372352, loss 0.425
+117 min, step 22000, sentences 1404272, loss 0.441
+120 min, step 22500, sentences 1436176, loss 0.405
+stops at 120 min, step 22581, sentences 1441344, loss 0.410
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+reader.onnx 71.1 MB
+reader-int8.onnx 18.3 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    323    22     15         0         322   90%
+en      282    246    21     15         0         246   87%
+es       20     19     1      0         0          18   95%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 69, in the first three 76, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     55     3      6         1          55   86%
+en       59     51     2      6         1          51   86%
+ja        2      1     1      0         0           1   50%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+zero 17.747618 M numbers 55518 pieces
+goes on after 120.0 minutes
+half numbers True
+122 min, step 23000, sentences 1468096, loss 0.428
+125 min, step 23500, sentences 1500000, loss 0.419
+128 min, step 24000, sentences 1531920, loss 0.387
+130 min, step 24500, sentences 1563840, loss 0.396
+132 min, step 25000, sentences 1595744, loss 0.361
+135 min, step 25500, sentences 1627648, loss 0.386
+138 min, step 26000, sentences 1659584, loss 0.360
+stops at 140 min, step 26441, sentences 1687712, loss 0.378
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+reader.onnx 71.1 MB
+reader-int8.onnx 18.3 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    328    21     11         1         328   91%
+en      282    251    20     11         1         251   89%
+es       20     20     0      0         0          20   100%
+de       19     18     1      0         0          18   95%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 67, in the first three 74, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     51     6      7         2          51   80%
+en       59     47     5      7         1          47   80%
+ja        2      1     1      0         1           1   50%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+zero 17.747618 M numbers 55518 pieces
+goes on after 140.0 minutes
+half numbers True
+140 min, step 26500, sentences 1691488, loss 0.359
+143 min, step 27000, sentences 1723392, loss 0.368
+145 min, step 27500, sentences 1755312, loss 0.361
+148 min, step 28000, sentences 1787232, loss 0.354
+151 min, step 28500, sentences 1819136, loss 0.334
+154 min, step 29000, sentences 1851040, loss 0.334
+157 min, step 29500, sentences 1882960, loss 0.351
+160 min, step 30000, sentences 1914880, loss 0.336
+stops at 160 min, step 30017, sentences 1915968, loss 0.338
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+reader.onnx 71.1 MB
+reader-int8.onnx 18.3 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    330    22      8         0         329   92%
+en      282    252    22      8         0         251   89%
+es       20     20     0      0         0          20   100%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 69, in the first three 74, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     58     3      3         1          58   91%
+en       59     53     3      3         1          53   90%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+zero 17.747618 M numbers 55518 pieces
+goes on after 160.0 minutes
+half numbers True
+163 min, step 30500, sentences 1946800, loss 0.321
+165 min, step 31000, sentences 1978704, loss 0.344
+168 min, step 31500, sentences 2010624, loss 0.333
+170 min, step 32000, sentences 2042544, loss 0.323
+173 min, step 32500, sentences 2074448, loss 0.318
+175 min, step 33000, sentences 2106368, loss 0.313
+178 min, step 33500, sentences 2138288, loss 0.299
+stops at 180 min, step 33813, sentences 2158272, loss 0.313
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+reader.onnx 71.1 MB
+reader-int8.onnx 18.3 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    335    15     10         0         335   93%
+en      282    257    15     10         0         257   91%
+es       20     20     0      0         0          20   100%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 67, in the first three 74, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     58     1      5         1          58   91%
+en       59     53     1      5         1          53   90%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+zero 17.747618 M numbers 55518 pieces
+goes on after 180.0 minutes
+half numbers True
+181 min, step 34000, sentences 2170208, loss 0.322
+184 min, step 34500, sentences 2202112, loss 0.317
+186 min, step 35000, sentences 2234048, loss 0.316
+188 min, step 35500, sentences 2265952, loss 0.301
+190 min, step 36000, sentences 2297872, loss 0.301
+193 min, step 36500, sentences 2329792, loss 0.267
+195 min, step 37000, sentences 2361712, loss 0.274
+197 min, step 37500, sentences 2393616, loss 0.295
+200 min, step 38000, sentences 2425520, loss 0.284
+stops at 200 min, step 38119, sentences 2433120, loss 0.268
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+reader.onnx 71.1 MB
+reader-int8.onnx 18.3 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    334    16     10         0         334   93%
+en      282    256    16     10         0         256   91%
+es       20     20     0      0         0          20   100%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 70, in the first three 75, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     57     3      4         1          57   89%
+en       59     52     3      4         1          52   88%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+zero 17.747618 M numbers 55518 pieces
+goes on after 200.0 minutes
+half numbers True
+202 min, step 38500, sentences 2457440, loss 0.297
+204 min, step 39000, sentences 2489360, loss 0.255
+206 min, step 39500, sentences 2521264, loss 0.299
+208 min, step 40000, sentences 2553168, loss 0.275
+210 min, step 40500, sentences 2585104, loss 0.260
+212 min, step 41000, sentences 2617008, loss 0.270
+214 min, step 41500, sentences 2648928, loss 0.264
+217 min, step 42000, sentences 2680848, loss 0.250
+220 min, step 42500, sentences 2712768, loss 0.251
+stops at 220 min, step 42600, sentences 2719136, loss 0.257
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+reader.onnx 71.1 MB
+reader-int8.onnx 18.3 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    338    12     10         0         338   94%
+en      282    261    11     10         0         261   93%
+es       20     20     0      0         0          20   100%
+de       19     19     0      0         0          19   100%
+fr       14     13     1      0         0          13   93%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 72, in the first three 74, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     57     4      3         1          57   89%
+en       59     53     3      3         1          53   90%
+ja        2      1     1      0         0           1   50%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+zero 17.747618 M numbers 55518 pieces
+goes on after 220.0 minutes
+half numbers True
+222 min, step 43000, sentences 2744672, loss 0.259
+225 min, step 43500, sentences 2776576, loss 0.266
+227 min, step 44000, sentences 2808496, loss 0.262
+229 min, step 44500, sentences 2840416, loss 0.241
+232 min, step 45000, sentences 2872336, loss 0.255
+234 min, step 45500, sentences 2904240, loss 0.239
+237 min, step 46000, sentences 2936160, loss 0.259
+239 min, step 46500, sentences 2968080, loss 0.233
+stops at 240 min, step 46647, sentences 2977456, loss 0.246
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+reader.onnx 71.1 MB
+reader-int8.onnx 18.3 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    336    16      8         0         336   93%
+en      282    258    16      8         0         258   91%
+es       20     20     0      0         0          20   100%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 70, in the first three 74, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     56     5      3         1          56   88%
+en       59     52     4      3         1          52   88%
+ja        2      1     1      0         0           1   50%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
+zero 17.747618 M numbers 55518 pieces
+goes on after 240.0 minutes
+half numbers True
+nothing left to train
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    336    16      8         0         336   93%
+en      282    258    16      8         0         258   91%
+es       20     20     0      0         0          20   100%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 70, in the first three 74, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     56     5      3         1          56   88%
+en       59     52     4      3         1          52   88%
+ja        2      1     1      0         0           1   50%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
