@@ -82,6 +82,7 @@ final class HowToFilmTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["What would you like to do?"].waitForExistence(timeout: 90))
         sleep(2); mark("FILM-START"); sleep(5)
         // "Send it" (smaller, private, the right format) works on any photo; Privacy Scrubber is its first way.
+        let every = app.buttons["all-tools"]; (every.exists ? every : any["all-tools"].firstMatch).tap(); sleep(2)
         let send = app.buttons["goal-share"]
         (send.exists ? send : any["goal-share"].firstMatch).tap()
         sleep(3)
