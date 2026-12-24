@@ -1,2 +1,5 @@
-NEWWORK| 12.5 minutes in a robot's voice: 750.208 s, made in 73 s
-NEWWORK| loudness at 10 minutes 0.46780409103064086, at the end 0.4956707718856262
+NEWWORK| 12.5 minutes in a robot's voice: 750.208 s, made in 78 s
+NEWWORK| loudness just before the loud part 0.04285995688723479, at the end 0.494824728392977
+NEWWORK| the step: 635.563 s of m4a
+NEWWORK| only the beginning / The phone's speech reader stopped before the end, so only the first part was written out.
+NEWWORK| 179 pages, 24 of them scanned: 179 read in 94 s
