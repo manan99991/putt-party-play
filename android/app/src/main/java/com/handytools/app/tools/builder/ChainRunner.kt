@@ -152,7 +152,7 @@ object ChainRunner {
             else when (val r = perform(s, v, dryRun)) {
                 is Outcome.Done -> { v = r.value; lines += Line(s.block, if (r.bare) Mark.Bare else Mark.Ran) }
                 is Outcome.Stopped -> {
-                    val why = Trouble.take() ?: r.why
+                    val why = com.handytools.app.tools.Trouble.take() ?: r.why
                     kotlin.coroutines.coroutineContext.ensureActive()
                     if (r.empty && i < chain.steps.size - 1 && (s.block.takes == s.block.gives || s.each)) lines += Line(s.block, Mark.Skipped)
                     else {

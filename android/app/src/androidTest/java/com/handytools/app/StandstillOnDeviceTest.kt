@@ -93,7 +93,7 @@ class StandstillOnDeviceTest {
     /** Ninety seconds of film take far longer than the limit set here, and go on to the end. */
     @Test fun aLongSlowJobIsNeverCutOff() = runBlocking<Unit> {
         com.handytools.app.tools.StillMoving.LIMIT = 12_000L; val f = asset("long.mp4"); val t = System.currentTimeMillis(); var last = 0f
-        val out = com.handytools.app.tools.power.VideoMake.speed(h.ctx, Uri.fromFile(f), 0.5f) { last = it }; val took = System.currentTimeMillis() - t; log("a long job took ${took / 1000} s with a limit of 12 s")
+        val out = com.handytools.app.tools.power.VideoMake.speed(h.ctx, Uri.fromFile(f), 0.5) { last = it }; val took = System.currentTimeMillis() - t; log("a long job took ${took / 1000} s with a limit of 12 s")
         assertTrue("finished ($last)", out != null && out.length() > 100_000); assertTrue("it was a long one: $took", took > 36_000)
     }
 }

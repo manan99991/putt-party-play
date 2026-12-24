@@ -27,7 +27,7 @@ object TallVideo {
         // The same frame the ready-to-post autorun uses: always 1080 × 1920, whatever the clip's own size.
         val blurred = listOf<Effect>(com.handytools.app.tools.autoruns.ReadyToPost.TallFrame())
         val plain = listOf<Effect>(Presentation.createForWidthAndHeight(W, H, Presentation.LAYOUT_SCALE_TO_FIT))
-        return export(ctx, uri, blurred, progress) ?: if (Trouble.now) null else export(ctx, uri, plain, progress)
+        return export(ctx, uri, blurred, progress) ?: if (com.handytools.app.tools.Trouble.now) null else export(ctx, uri, plain, progress)
     }
 
     private suspend fun export(ctx: Context, uri: Uri, effects: List<Effect>, progress: (Float) -> Unit): File? {
