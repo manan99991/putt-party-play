@@ -5,33 +5,72 @@ judged the finished file or answer. Nothing here has been on a phone. State: `pl
 
 | # | Tool | People use instead | Where ours is thinner today | What it gets | Proof | Phone must check | State |
 |---|---|---|---|---|---|---|---|
-| 1 | Translate | Apple Translate, Google Translate | Fixed list of 20 languages; you must say which language it is; a photo's translation is a block of text, not on the photo; nothing is kept | The phone's own full list; works out the language; the translation drawn on the photo, to save or send; earlier translations kept | WowPaperTests | the translation itself, live | planned |
-| 2 | Convert (PDF) | Adobe, iLovePDF | No Word file; page choice ignored for text; one picture a page only | Word document with headings, paragraphs and pages; pages chosen count for text and Word; all pages as one long picture | WowPDFTests: the .docx is opened and read back | opens in Word, Pages | planned |
-| 3 | Annotate | iPhone Markup, Adobe | **Quality lost:** every page became a picture. Two kinds of mark, one thickness, no zoom | Page stays as it was (sharp, exact words, links). Underline, strike out, arrow, box, words; three thicknesses; highlight sits on the line; pinch to zoom; undo and redo | WowPDFTests | finger drawing, pinch | planned |
-| 4 | Organize Pages | Files app, iLovePDF | One page at a time; no blank page, photos or page numbers; split only one by one | Tick many, then turn, move, copy, remove or save as their own PDF; blank page; photos as pages; page numbers; split every so many pages; undo | WowPDFTests | dragging | planned |
-| 5 | Redact | Adobe Pro (paid) | **Quality lost:** every page became a picture without words. A name had to be boxed on each page by hand; whole lines were covered | Type a word or a name: gone on every page, just that word. Only pages with a box are redrawn, and stay searchable. Offers the same words elsewhere. Pinch to zoom | WowPDFTests: words looked for in the file | finger drawing | planned |
-| 6 | Make Searchable | Adobe Scan | **Quality lost:** pages redrawn at 2000 px, typed pages too | Pages untouched, words laid on top; pages that have words are left alone and counted | WowPDFTests | - | planned |
-| 7 | Contacts | Apple Contacts, Cleaner apps | No look at the merged card before merging; names in capitals and numbers without a country are fixed one by one | See the merged card first; tidy names and numbers in one go, with a list of what changes | to write | real address book | planned |
-| 8 | Text Studio | Apple Writing Tools, Grammarly | You can't see what was changed; one try back; no wish of your own | Changes marked, each can be put back; every version kept; "Tell it how"; translate | to write | Apple Intelligence | planned |
-| 9 | Medicine Reminders | Apple Health, Medisafe | No history to show a doctor; "as needed" medicines can't be logged; a dose can't be skipped or logged at the real time | As-needed log with the last time taken; skip; real time; month history; a PDF for the doctor | to write | alerts | planned |
-| 10 | Receipts & Bills | Notes, bill apps | Repeating bills entered every time; only $ £ € ₹; the letter's picture isn't kept | Repeats by itself; every currency; the page kept with it; monthly total by currency | to write | camera | planned |
-| 11 | Make a Zip | Files app | **Quality lost:** taking out the place re-saved each photo. No folders; too big for email had no answer | Place taken out without touching the picture; folders; split into zips that fit an email | to write | - | planned |
-| 12 | Protect (PDF) | Adobe, Files app | One file at a time; links lost | Several files, one password; links kept | to write | - | planned |
-| 13 | Voice → Notes | Voice Memos, Otter | The recording isn't kept with the words; no way to jump to a moment | To see when read in full | to write | microphone | planned |
-| 14 | Meeting Notes | Otter, Granola | Turns can't be named; no way to ask about the meeting; past meetings aren't kept | Name the turns; find any word and hear it; past meetings | to write | real meeting | planned |
-| 15 | Notes from Speech | - | Leads to 13 and 14 | Shows the latest notes from both | to write | - | planned |
-| 16 | Scam Check | Bitdefender Scamio, Truecaller | One screenshot at a time | Several screenshots as one talk; phone numbers and emails checked too; what to do if you already paid | to write | - | planned |
-| 17 | Photo to Checklist | Reminders, Google Keep | Nothing can be typed in or changed after reading | Add, change, date, order; repeat; share as a list | to write | camera | planned |
-| 18 | Plan My Day | Structured, Tiimo | Lengths can't be set; breaks between fixed times | Length for each step, drag to order, to the calendar | to write | - | planned |
-| 19 | Think it through | ChatGPT, Goblin Tools | Without Apple Intelligence some answers are general | More real questions answered in full on every phone, scored on real answers | to write | Apple Intelligence | planned |
-| 20 | Subscriptions | Rocket Money | No PDF statement, no entry by hand, dollars only, monthly or yearly only | PDF statements; add by hand; own currency; weekly, quarterly; price rises pointed out | to write | - | planned |
-| 21 | Menu Assistant | Google Lens | Allergies are a filter only; nothing to hand the waiter | A card for the waiter in their language with your order and what you can't eat | to write | translation | planned |
-| 22 | Mood Diary | Daylio | Only good or bad; no typed words; no way to take it out | Five moods, words, what you did; what goes with good days; export | to write | microphone | planned |
-| 23 | Fix It | Google Lens, YouTube | Steps can't be ticked; past fixes gone | Steps to tick, tools needed, kept; more codes and lights | to write | camera | planned |
-| 24 | What Am I Agreeing To? | ChatGPT, ToS;DR | No question of your own; opt-out needs writing yourself | Ask about these terms, answered with the line it comes from; opt-out letter written | to write | - | planned |
-| 25 | Can I Park Here? | SpotAngels | Only now; English signs | Any day and time; more wording; meter alarm for the end | to write | real signs | planned |
-| 26 | Car Accident Kit | Insurer apps | One other car; no drawing; no witness details by hand-over | Several cars, a sketch, damage spots | to write | camera, licence | planned |
-| 27 | Price List | Square, Excel | No groups, no pictures, no spreadsheet | Groups, spreadsheet in and out, raise all prices by a percentage | to write | - | planned |
+| 1 | Translate | Apple Translate, Google Translate | Fixed list of 20 languages; you must say which language it is; a photo's translation is a block of text, not on the photo; nothing is kept | The phone's own full list; works out the language; the translation drawn on the photo, to save or send; earlier translations kept | WowPaperTests | the translation itself, live | written |
+| 2 | Convert (PDF) | Adobe, iLovePDF | No Word file; page choice ignored for text; one picture a page only | Word document with headings, paragraphs and pages; pages chosen count for text and Word; all pages as one long picture | WowPDFTests: the .docx is opened and read back | opens in Word, Pages | written |
+| 3 | Annotate | iPhone Markup, Adobe | **Quality lost:** every page became a picture. Two kinds of mark, one thickness, no zoom | Page stays as it was (sharp, exact words, links). Underline, strike out, arrow, box, words; three thicknesses; highlight sits on the line; pinch to zoom; undo and redo | WowPDFTests | finger drawing, pinch | written |
+| 4 | Organize Pages | Files app, iLovePDF | One page at a time; no blank page, photos or page numbers; split only one by one | Tick many, then turn, move, copy, remove or save as their own PDF; blank page; photos as pages; page numbers; split every so many pages; undo | WowPDFTests | dragging | written |
+| 5 | Redact | Adobe Pro (paid) | **Quality lost:** every page became a picture without words. A name had to be boxed on each page by hand | Type a word or a name: gone on every page, just that word. Only pages with a box are redrawn, and stay searchable. Offers the same words elsewhere. Pinch to zoom | WowPDFTests: words looked for in the file | finger drawing | written |
+| 6 | Make Searchable | Adobe Scan | **Quality lost:** pages redrawn at 2000 px, typed pages too | Pages untouched, words laid on top; pages that have words are left alone and counted | WowPDFTests | - | written |
+| 7 | Contacts | Apple Contacts, Cleaner apps | No look at the merged card before merging; names in capitals and numbers without a country are fixed one by one | See the merged card first; tidy names and numbers in one go, with a list of what changes | WowEverydayTests | real address book | written |
+| 8 | Text Studio | Apple Writing Tools, Grammarly | You can't see what was changed; one try back; no wish of your own | Changes marked, each can be put back; every version kept; "Tell it how"; translate | WowEverydayTests | Apple Intelligence | written |
+| 9 | Medicine Reminders | Apple Health, Medisafe | No history to show a doctor; "as needed" medicines can't be logged; a dose can't be skipped or logged at the real time | As-needed log with the last time taken; skip; real time; month history; a PDF for the doctor | WowEverydayTests | alerts | written |
+| 10 | Receipts & Bills | Notes, bill apps | Repeating bills entered every time; only $ £ € ₹; the letter's picture isn't kept | Repeats by itself; every currency; the page kept with it; monthly total by currency | WowEverydayTests | camera | written |
+| 11 | Make a Zip | Files app | **Quality lost:** taking out the place re-saved each photo. No folders; too big for email had no answer | Place taken out without touching the picture; folders; split into zips that fit an email | WowEverydayTests | - | written |
+| 12 | Protect (PDF) | Adobe, Files app | One file at a time; links lost | Several files, one password; links kept | WowEverydayTests | - | written |
+| 13 | Voice → Notes | Voice Memos, Otter | The recording isn't kept with the words; no way to jump to a moment | The sound kept with the words; open a note, tap a line to hear it, find a word, change the words, ask about it | WowTalkTests | microphone | written |
+| 14 | Meeting Notes | Otter, Granola | Turns can't be named; no way to ask about the meeting; past meetings aren't kept | Name the turns; find any word and hear it; ask about it; past meetings kept with their sound | WowTalkTests | real meeting | written |
+| 15 | Notes from Speech | - | Leads to 13 and 14 | Shows the latest notes from both | WowTalkTests | - | written |
+| 16 | Scam Check | Bitdefender Scamio, Truecaller | One screenshot at a time | Several screenshots as one talk; phone numbers and emails checked too; what to do if you already paid | WowTalkTests | - | written |
+| 17 | Photo to Checklist | Reminders, Google Keep | Nothing can be typed in or changed after reading | Type things in, change, date, time, alert, order; repeat; share as a list | WowTalkTests | camera | written |
+| 18 | Plan My Day | Structured, Tiimo | Lengths can't be set; breaks between fixed times | Length for each step, drag to order, free time shown, to the calendar, kept until the day is over | WowTalkTests | - | written |
+| 19 | Think it through | ChatGPT, Goblin Tools | Without Apple Intelligence some answers are general | Dates, loans, saving, rent or buy and sums worked out exactly; messages, preparations and time estimates answered on every phone | WowThinkTests | Apple Intelligence | written |
+| 20 | Subscriptions | Rocket Money | No entry by hand, dollars only, monthly or yearly only | Add and change by hand; currency as printed; weekly, 3 and 6 months; price rises pointed out; share the list | WowLifeTests | - | written |
+| 21 | Menu Assistant | Google Lens | Allergies are a filter only; nothing to hand the waiter | A card for the waiter in their language with your order and what you can't eat | WowLifeTests | translation | written |
+| 22 | Mood Diary | Daylio | Only good or bad; no typed words; no way to take it out | Four shades (one tap stays), typed words, what you did; what went with good days; export | WowLifeTests | microphone | written |
+| 23 | Fix It | Google Lens, YouTube | Steps can't be ticked; past fixes gone | Steps to tick, kept; Whirlpool and Miele codes, two more car lights | WowLifeTests | camera | written |
+| 24 | What Am I Agreeing To? | ChatGPT, ToS;DR | No question of your own; opt-out needs writing yourself | Ask about these terms, answered with the line it comes from; opt-out, cancel and delete letters written; a reminder before the deadline | WowLifeTests | - | written |
+| 25 | Can I Park Here? | SpotAngels | Only now; English signs | Any day and time, and how long you can stay; signs in five more languages; pay, disabled, bus, taxi | WowLifeTests | real signs | written |
+| 26 | Car Accident Kit | Insurer apps | One other car; no drawing; no witness details by hand-over | Several cars, a sketch, damage spots, your own details kept | WowLifeTests | camera, licence | written |
+| 27 | Price List | Square, Excel | No groups, no pictures, no spreadsheet | Groups, spreadsheet in and out, raise all prices by a percentage, undo | WowLifeTests | - | written |
 
 ## Built, for Android to match
 
+Words in quotes are the English on screen; the other eight languages are in `ios/HandyTools/translations.json` under the same English.
+
+- **Translate**: languages from the phone's own list. The language is worked out from the text; when unsure it asks. A photo's translation is drawn on the photo, each line on its own patch in the
+  background's colour, letters as large as the original and smaller only until they fit. History: last 200, starred ones stay on top; deleted ones go to Recently deleted.
+- **Convert (PDF)**: Word file with headings, paragraphs, bullets, tables and a page break for each page; scans are read first. One long picture: up to 16,000 dots high, then a next one. The page
+  choice counts for every kind of result.
+- **Annotate**: highlight, underline, strike out, draw, arrow, box, words; thin, middle, thick; undo and redo; pinch to zoom. The page stays as it was, never a picture.
+- **Organize Pages**: tick many; rotate, move, copy, delete, save as their own PDF; blank page; photos as pages; page numbers; split every so many pages.
+- **Redact**: type a word: it is hidden on every page, whole words only. Only pages with a box become a picture (about 200 dpi) with the rest of the words laid back in. Details, outline, notes, form
+  values and attachments are removed. The finished file is read back; if a hidden word is found, every page is made afresh. If the file's name holds the word, the result is called "Redacted PDF".
+- **Make Searchable**: pages untouched; a page with 200 letters or more is left alone and counted, unless every page is asked for.
+- **Protect**: several PDFs at once, one password.
+- **Make a Zip**: folders; "in several zips for email" at 18 MB each; the place is removed by changing the file's details only (JPEG, HEIC, PNG, WebP, TIFF, RAW, MOV, MP4), picture bytes identical.
+- **Text Studio**: changes marked, each can be put back; every version kept; "Your way" (own wish); a warning when a number, date or name got lost, with a second try that keeps them; Translate.
+- **Contacts**: the merged card is shown before merging; tidy names and numbers in one go with a list of old and new.
+- **Medicine Reminders**: as needed (gap in hours, most a day, "too early" said with the reason), skip, taken at another time, month history, PDF for the doctor over 30, 90 or 365 days. Log kept 400
+  days. "Tenzy reminds you, your doctor or pharmacist advises."
+- **Receipts & Bills**: type one in; repeats weekly, monthly, every 3 months, yearly; currency as printed; total for each currency; the page is kept.
+- **Voice → Notes**: "Keep the sound with the words" (on). AAC, written as it's spoken; a next stretch goes behind the first. A note opens: play, 10 seconds back and forward, 1, 1.5 and 2 times; tap a
+  line's time to hear it; "Find a word"; "Who?"; "Change the words"; "Ask about it"; share the words or the sound (.m4a). Nothing understood in 3 seconds or more: the sound is kept all the same.
+- **Meeting Notes**: "Past meetings", kept by itself with its sound (a video: only the sound). Turns split at pauses over 1.2 seconds; names are put by the person, never guessed.
+- **Ask about it** (notes, meetings, terms): the lines it comes from are always shown; at least 45 % of what was asked must be in a line, else "I didn't find that in here."
+- **Notes from Speech**: the latest 5 from both.
+- **Scam Check**: up to 10 screenshots read as one talk, repeated lines once. Free mail address speaking for a company, look-alike domains, +1 900 and Caribbean numbers, numbers from another country.
+  "Did something happen already?": Gave my card, Sent money, Bought gift cards, Sent crypto, Gave a code or password, Gave my ID details, Installed an app, Only tapped the link.
+- **Photo to Checklist**: a line for each thing, with day, time and "every Sunday / every day / weekdays / monthly / yearly" read from the words. A tick on a repeating one moves it on; a 31st goes to the
+  last day of a short month and back. Alerts: the 20 soonest.
+- **Plan My Day**: "45 min", "2 hours", "half an hour" in a line set its length; 5 minutes less or more (15 above an hour), from 5 minutes to 12 hours; "Free: …" for gaps of 10 minutes or more.
+- **Think it through**: worked out, not asked of a model: days between dates, a date so many days on, a loan's monthly payment, what to save a month or week, renting or buying, sums and units.
+  Ten kinds of message in Short, Warm and Firm; eight preparations; nine time estimates.
+- **Subscriptions**: every week, month, 3 months, 6 months, year, from the dates of the charges; "Went up from …"; add, change, delete; a new statement never undoes what was typed.
+- **Menu**: + on a dish; total in both currencies; "Card for the waiter" in 10 languages (en es fr de it pt ja zh ko hi), sentences fixed, never machine-translated.
+- **Mood Diary**: Good/Great or Hard/Very hard after the one tap; 12 things to tick; typed words; "What went with your good days" from 10 days on, 4 days with and without, 20 points apart.
+- **Fix It**: steps can be ticked and are kept (30 fixes); Whirlpool F8E1, F9E1, F5E2, Sud, LC; Miele F11, F12, F13, F33, F70; AdBlue/DEF and reduced power lights.
+- **What Am I Agreeing To?**: letters to opt out, cancel or have data deleted, only where the terms fit; the address found in the terms; reminder 3 days before the deadline.
+- **Can I Park Here?**: another day or time; stay 1, 2, 4, 8, 12 or 24 hours; Spanish, French, German, Italian, Portuguese signs; 24-hour clocks. Mended: "TOW-AWAY ZONE" below a ban with hours used to
+  forbid parking all day.
+- **Car Accident Kit**: more cars; nine damage spots; sketch with cars that turn by 45 degrees, on its own page of the report; your details kept for next time.
+- **Price List**: groups as headings in the PDF; all prices by a percentage, to the cent, 0.50, whole numbers or .99, with undo; CSV in and out (comma, semicolon or tab).
