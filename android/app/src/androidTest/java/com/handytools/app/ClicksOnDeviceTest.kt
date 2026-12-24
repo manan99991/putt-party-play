@@ -27,9 +27,11 @@ class ClicksOnDeviceTest {
     private val inst = InstrumentationRegistry.getInstrumentation(); private val ctx get() = inst.targetContext
     /** When each loud part begins, and how long all of it is. */
     private fun clicks(f: File, apart: Double): Pair<List<Double>, Double> {
-        val all = ArrayList<Float>(); var hz = 44_100; AudioCore.decode(ctx, AudioCore.Piece(Uri.fromFile(f)), onFormat = { r, _ -> hz = r }) { x, n, _ -> for (i in 0 until n) all += x[i]; true }
-        val w = hz / 500; val loud = (0 until all.size / w).map { k -> var m = 0f; for (i in k * w until (k + 1) * w) m = maxOf(m, abs(all[i])); m }; val top = loud.max(); val out = ArrayList<Double>(); var last = -1.0
-        loud.forEachIndexed { k, v -> if (v > top * 0.35) { val t = k / 500.0; if (last < 0 || t - last > apart) out += t; last = t } }; return out to all.size / hz.toDouble() }
+        // Every two thousandths of a second as it comes by: ten minutes of sound don't fit in a test's memory.
+        val loud = ArrayList<Float>(); var hz = 44_100; var ch = 1; var n0 = 0L; var m = 0f; var c = 0
+        AudioCore.decode(ctx, AudioCore.Piece(Uri.fromFile(f)), onFormat = { r, k -> hz = r; ch = k }) { x, n, _ -> val w = hz / 500 * ch; for (i in 0 until n) { m = maxOf(m, abs(x[i])); if (++c == w) { loud += m; m = 0f; c = 0 } }; n0 += n; true }
+        val top = loud.max(); val out = ArrayList<Double>(); var last = -1.0
+        loud.forEachIndexed { k, v -> if (v > top * 0.35) { val t = k / 500.0; if (last < 0 || t - last > apart) out += t; last = t } }; return out to n0 / ch / hz.toDouble() }
     @Test fun everyClickIsThereAtItsMoment() { val film = File(ctx.cacheDir, "clicks.mp4").also { f -> inst.context.assets.open("tools-a/clicks-60.mp4").use { i -> f.outputStream().use { i.copyTo(it) } } }
         val sound = File(ctx.cacheDir, "clicks.m4a"); AudioCore.render(ctx, listOf(AudioCore.Piece(Uri.fromFile(film))), sound, AudioMath.Format.M4A); val wrong = ArrayList<String>()
         for (r in listOf(0.1, 0.5, 2.0, 4.0, 5.0, 10.0, 30.0)) for (way in listOf("sound tool", "video page", "build step")) {
