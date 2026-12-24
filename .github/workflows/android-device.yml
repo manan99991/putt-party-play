@@ -128,7 +128,7 @@ jobs:
           if [ "${{ matrix.code }}" -ge 280 ]; then
             wait_for some_set; wait_for untold; echo "after it (every kind as before, none fewer):"; old | tee after.log
             while read -r n tag; do have=$(grep -F "$tag" after.log | awk '{print $1}'); [ "${have:-0}" -ge "$n" ] || { echo "::error::fewer: $tag $n, now ${have:-0}"; exit 1; }; done < before.log
-            gap_told() { titles | grep -q "Gap Pill"; }; for k in 1 2 3 4 5; do gap_told && break; wait_for gap_told && break || true; done; gap_told || { adb shell dumpsys notification --noredact | grep -A70 "NotificationRecord.*com.tenzy" | head -90; exit 1; } echo "the dose at $GAP was told of by $(adb shell date +%T):"; titles
+            gap_told() { titles | grep -q "Gap Pill"; }; for k in 1 2 3 4 5; do gap_told && break; wait_for gap_told && break || true; done; gap_told || { adb shell dumpsys notification --noredact | grep -A70 "NotificationRecord.*com.tenzy" | head -90; exit 1; }; echo "the dose at $GAP was told of by $(adb shell date +%T):"; titles
           else sleep 20; none_left; untold; fi
           adb logcat -c
           adb shell am instrument -w -e from ${{ matrix.code }} -e class com.handytools.app.UpgradeOnDeviceTest com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner | tee up.log

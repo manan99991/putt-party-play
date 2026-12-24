@@ -52,8 +52,10 @@ internal object PlanNumbers {
     /** "Coupe la dernière minute", "corta el último minuto": kept, or cut off? The verb means both, so it's asked, as in English. */
     fun whichEnd(ask: String): Describe.Said.Ask? { if (!CUTS.containsMatchIn(ask) || STAYS.containsMatchIn(ask)) return null
         val m = SIDE_SAID.find(" " + digits(ask) + " ") ?: return null; val (side, n, unit) = m.destructured; val start = side == "first"
-        val rest = PlanSaid.clauses(ask).filterNot { SIDE_SAID.containsMatchIn(" " + digits("$it video") + " ") }.joinToString("") { ", " + it.trim() }
-        return Describe.Said.Ask("Which part do you want to keep?", (if (start) "Keep only that start" else "Keep only that end") to "keep only the $side $n $unit of my video$rest", (if (start) "Cut that start off" else "Cut that end off") to "cut the $side $n $unit off my video$rest") }
+        if (PlanSaid.clauses(ask).size > 1) return null
+        return Describe.Said.Ask("Which part do you want to keep?", (if (start) "Keep only that start" else "Keep only that end") to "keep only the $side $n $unit of my video", (if (start) "Cut that start off" else "Cut that end off") to "cut the $side $n $unit off my video") }
+    /** The side of the film that was said, for a plan that starts with the other one. */
+    fun side(ask: String) = SIDE_SAID.find(" " + digits(ask) + " ")?.groupValues?.get(1) ?: "first"
     private val ABOUT_FILM = Regex("""(?i)videos?|vídeos?|vidéos?|clips?|films?|movies?|reels?|recordings?|grabaci|enregistr|aufnahm|registraz|grava[cç]|वीडियो|動画|ビデオ|视频|影片""")
     /** Lengths people say without a figure ("the first minute"), in two parts ("1 minute 30") or as a clock ("the first 1:30"). */
     private fun lengths(t0: String): String { if (!ABOUT_FILM.containsMatchIn(t0) && !Regex("""(?i)\bminut|मिनट""").containsMatchIn(t0)) return t0

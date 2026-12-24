@@ -64,7 +64,7 @@ object Describe {
     private fun bySize(ask: String): Chain? {
         val plain = PlannerWords.tidy(PlanReader.english(ask)); if (plain == PlannerWords.tidy(ask) || PlanSaid.clauses(ask).size > 2) return null
         // The same for a length ("recorta mi video a un minuto").
-        if (PlanFill.sizes(ask).isEmpty()) return if (PlanProof.given(plain) != "video") null else PlanNumbers.settle(ask, Chain(java.util.UUID.randomUUID().toString(), "", listOf(Step(Block.VIDEO_TRIM, mapOf("side" to "first", "secs" to "0"))))).takeIf { it.steps[0].settings["secs"] != "0" && PlanNumbers.missing(ask, it, emptyList()).isEmpty() }?.let { it.copy(name = ChainPlanner.named(it)) }
+        if (PlanFill.sizes(ask).isEmpty()) return if (PlanProof.given(plain) != "video") null else PlanNumbers.settle(ask, Chain(java.util.UUID.randomUUID().toString(), "", listOf(Step(Block.VIDEO_TRIM, mapOf("side" to PlanNumbers.side(ask), "secs" to "0"))))).takeIf { it.steps[0].settings["secs"] != "0" && PlanNumbers.missing(ask, it, emptyList()).isEmpty() }?.let { it.copy(name = ChainPlanner.named(it)) }
         val b = when (PlanProof.given(plain)) { "photo" -> Block.SHRINK; "video" -> Block.VIDEO_SHRINK; "pdf" -> Block.PDF_SHRINK; else -> return null }
         return PlanFill.settings(ask, Chain(java.util.UUID.randomUUID().toString(), "", listOf(Step(b, defaults(b))))).let { it.copy(name = ChainPlanner.named(it)) }
     }

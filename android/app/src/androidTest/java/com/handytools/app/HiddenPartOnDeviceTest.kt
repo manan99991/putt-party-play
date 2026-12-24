@@ -94,10 +94,17 @@ class HiddenPartOnDeviceTest {
         val o = File(room, "voice.m4a"); VoiceAudio.trim(ctx, u, 2_100, 5_900, o); val i = inside(o); log("our trim of a recording: $i"); if (i.deep > 1 || i.high > 1 || i.middle < 30) wrong += "a recording: $i"
         assertEquals(emptyList<String>(), wrong) }
 
+    /** Every job, with a size each film can be made to, a real change of format, and faces really looked for. */
+    private fun placed(u: Uri): List<Triple<String, Double, suspend () -> File?>> { val size = File(u.path!!).length(); fun out(n: String) = File(room, "$n-${System.nanoTime()}.mp4")
+        return jobs(u).filter { "10x slower" !in it.first && "Shrink" !in it.first } + listOfNotNull<Triple<String, Double, suspend () -> File?>>(
+            if (size < 1_000_000) null else Triple("Shrink, page", 0.0) { VideoMake.shrink(ctx, u, size * 6 / 10) {}?.file },
+            Triple("Change format, 480p", 0.0) { out("c480").let { o -> if (VideoJob.run(ctx, listOf(u), o, {}) { l -> ConverterEngine.startVideoExport(ctx, u, 480, o, l) } == null) o else null } },
+            Triple("Hide faces and words", 0.0) { out("faces").let { o -> val r = ScrubberEngine.scrubVideo(ctx, u, o, true, true); log("hide, ${u.lastPathSegment}: $r"); o.takeIf { it.length() > 0 } } }) }
+
     /** Where it was filmed is in none of the files that are made to be shared. Only a smaller copy that takes the original's place in the gallery gets it, elsewhere. */
     @Test fun whereItWasFilmedStaysOut() { val wrong = ArrayList<String>(); fun place(x: File) = MediaMetadataRetriever().run { try { setDataSource(x.path); extractMetadata(MediaMetadataRetriever.METADATA_KEY_LOCATION) } finally { release() } }
-        for (n in listOf("tools-a/located.mp4", "hidden/located-plain.mov", "hidden/located-mdta.mov")) { val f = File(room, n.substringAfterLast('/')).also { o -> inst.context.assets.open(n).use { i -> o.outputStream().use { i.copyTo(it) } } }; log("place, ${f.name} itself: ${place(f)}")
-            for ((name, _, make) in jobs(Uri.fromFile(f)).filter { "10x slower" !in it.first }) { val o = runBlocking { runCatching { make() }.getOrNull() }; val p = o?.let(::place); val raw = o?.readBytes()?.let { String(it, Charsets.ISO_8859_1) }.orEmpty(); val left = listOf("\u00A9xyz", "+41.78", "+52.50", "ISO6709", "Tenzy test").filter { it in raw }; log("place, ${f.name}, $name: ${p ?: "none"} $left"); if (o == null) wrong += "${f.name}, $name: nothing made" else if (p != null || left.isNotEmpty()) wrong += "${f.name}, $name carries $p $left" } }
+        for (n in listOf("tools-a/located.mp4", "hidden/located-plain.mov", "hidden/located-mdta.mov", "hidden/located-ordinary.mp4", "hidden/located-face.mp4", "hidden/located-face.mov")) { val f = File(room, n.substringAfterLast('/')).also { o -> inst.context.assets.open(n).use { i -> o.outputStream().use { i.copyTo(it) } } }; log("place, ${f.name} itself: ${place(f)}")
+            for ((name, _, make) in placed(Uri.fromFile(f))) { val o = runBlocking { runCatching { make() }.getOrNull() }; val p = o?.let(::place); val raw = o?.readBytes()?.let { String(it, Charsets.ISO_8859_1) }.orEmpty(); val left = listOf("\u00A9xyz", "+41.78", "+52.50", "ISO6709", "Tenzy test").filter { it in raw }; log("place, ${f.name}, $name: ${p ?: "none"} $left"); if (o == null) wrong += "${f.name}, $name: nothing made" else if (p != null || left.isNotEmpty()) wrong += "${f.name}, $name carries $p $left" } }
         assertEquals(emptyList<String>(), wrong) }
 
     /** Written down only: the same jobs as they were made up to 1.0.24. */
