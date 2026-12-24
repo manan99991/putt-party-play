@@ -9,6 +9,9 @@ object WorkClock {
         return Math.round(per * (total - done) / 1000.0).coerceAtLeast(1)
     }
 
+    /** [secondsLeft], once there is enough behind it to go by: a hundredth of a long job. */
+    fun soonLeft(done: Int, total: Int, elapsedMs: Long): Long? = if (total > 100 && done.toLong() * 100 < total) null else secondsLeft(done, total, elapsedMs)
+
     /** "1:05" style clock for an elapsed or remaining time. */
     fun clock(seconds: Long): String = "%d:%02d".format(seconds / 60, seconds % 60)
 }

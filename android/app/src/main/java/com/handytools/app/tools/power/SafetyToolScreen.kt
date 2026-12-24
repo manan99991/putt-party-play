@@ -172,7 +172,7 @@ fun SafetyToolScreen() {
             if (pair == null) { qrStatus = "Couldn't open that image. Try another one."; return@launch }
             qrImage = pair.first
             val code = pair.second
-            if (code.isNullOrBlank()) qrStatus = "No QR code found in that image — try a clearer, closer shot."
+            if (code.isNullOrBlank()) qrStatus = com.handytools.app.I18n.t("No QR code found in that image — try a clearer, closer shot.")
             else onQrPayload(code)
         }
     }
@@ -299,7 +299,7 @@ fun SafetyToolScreen() {
                 qrStatus?.let { Spacer(Modifier.height(HandyTokens.Space12)); Pill(it, HandyColors.Amber) }
             }
             else -> {
-                if (history.isEmpty()) EmptyState(Icons.Outlined.Shield, "Checks you run appear here.", "Message, link, phone and QR checks — last 20 are kept on this phone.")
+                if (history.isEmpty()) EmptyState(Icons.Outlined.Shield, com.handytools.app.I18n.t("Checks you run appear here."), com.handytools.app.I18n.t("Message, link, phone and QR checks — last 20 are kept on this phone."))
                 else {
                     history.forEach { h ->
                         HistoryRow(h) { show(SafetyEngine.rerun(h), h.kind.label.lowercase()) }

@@ -157,11 +157,11 @@ object VideoSteps {
      * stretch. [progress] goes 0…1. Null when the video has no sound or nothing was heard; the step says which.
      */
     suspend fun captions(ctx: Context, uri: Uri, lang: String?, progress: (Double) -> Unit = {}): Pair<File?, String?> {
-        val sound = audio(ctx, uri) ?: return null to "Add captions didn't find any sound in that video."
+        val sound = audio(ctx, uri) ?: return null to com.handytools.app.I18n.t("Add captions didn't find any sound in that video.")
         val m4a = outFile(ctx, "m4a").also { it.writeBytes(sound) }
         val decoded = withContext(Dispatchers.IO) { com.handytools.app.tools.power.FileTranscriber.monoPcm(m4a) }
         m4a.delete()
-        val (pcm, rate) = decoded ?: return null to "Add captions couldn't read the sound in that video."
+        val (pcm, rate) = decoded ?: return null to com.handytools.app.I18n.t("Add captions couldn't read the sound in that video.")
         try {
             val bytes = withContext(Dispatchers.IO) { pcm.readBytes() }
             val samples = ShortArray(bytes.size / 2) { i -> ((bytes[2 * i].toInt() and 255) or (bytes[2 * i + 1].toInt() shl 8)).toShort() }
@@ -175,7 +175,7 @@ object VideoSteps {
                 progress(0.6 * (i + 1) / windows.size)
             }
             val cues = CaptionPlan.cues(windows, texts)
-            if (cues.isEmpty()) return null to "Add captions didn't hear anyone speaking in that video."
+            if (cues.isEmpty()) return null to com.handytools.app.I18n.t("Add captions didn't hear anyone speaking in that video.")
             val (w, h) = com.handytools.app.tools.studio.VideoEffects.size(ctx, uri, 1920)
             val pics = withContext(Dispatchers.Default) { cues.map { captionPicture(it.text, w) } }
             val overlay = com.handytools.app.tools.studio.TimedOverlay({ t ->

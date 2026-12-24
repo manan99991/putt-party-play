@@ -47,14 +47,14 @@ object FunSteps {
 
             b == Block.EMOJI_FACES && input is Payload.Pic -> {
                 val faces = ScrubberEngine.detectFaces(input.bmp)
-                if (faces.isEmpty()) stop("Emoji over faces didn't find a face in that photo. Try one where the face is clear and turned to the camera.")
+                if (faces.isEmpty()) stop(com.handytools.app.I18n.t("Emoji over faces didn't find a face in that photo. Try one where the face is clear and turned to the camera."))
                 else Outcome.Done(Payload.Pic(emojiOver(input.bmp, faces, TextTidy.faceEmoji(step.settings["emoji"]))))
             }
 
             b == Block.MEME && input is Payload.Pic -> {
                 var top = TextTidy.memeText(step.settings["top"].orEmpty()); var bottom = TextTidy.memeText(step.settings["bottom"].orEmpty())
                 if (dryRun && top.isEmpty() && bottom.isEmpty()) { top = "TOP LINE"; bottom = "BOTTOM LINE" }
-                if (top.isEmpty() && bottom.isEmpty()) stop("Add meme text needs some words. Type a top or a bottom line, then run it again.")
+                if (top.isEmpty() && bottom.isEmpty()) stop(com.handytools.app.I18n.t("Add meme text needs some words. Type a top or a bottom line, then run it again."))
                 else Outcome.Done(Payload.Pic(meme(input.bmp, top, bottom, step.settings["style"])))
             }
 
@@ -65,7 +65,7 @@ object FunSteps {
                 try {
                     val voice = step.settings["voice"] ?: "chipmunk"
                     val wav = withContext(Dispatchers.Default) { revoiceIn(src, voice) ?: revoice(src, TextTidy.voiceRate(voice)) }
-                    if (wav == null) stop("Change the voice couldn't read that recording. Try another one.") else Outcome.Done(Payload.Doc(wav, "wav"))
+                    if (wav == null) stop(com.handytools.app.I18n.t("Change the voice couldn't read that recording. Try another one.")) else Outcome.Done(Payload.Doc(wav, "wav"))
                 } finally { src.delete() }
             }
 

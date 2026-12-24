@@ -139,8 +139,8 @@ internal fun AltitudePanel() {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         if (denied) {
             PermissionCard(
-                "Location", "Needed to read altitude from GPS.", granted, instrAppSettingsIntent(ctx),
-                "Open settings", privacy = "Used only on this screen. Nothing is stored or uploaded."
+                "Location", com.handytools.app.I18n.t("Needed to read altitude from GPS."), granted, instrAppSettingsIntent(ctx),
+                "Open settings", privacy = com.handytools.app.I18n.t("Used only on this screen. Nothing is stored or uploaded.")
             )
         }
         InstrBigReadout(if (best != null) "${best.roundToInt()} m" else "—")
@@ -359,7 +359,7 @@ internal fun RulerPanel() {
         }
         val spanCm = if (widthPx > 0) widthPx / pxPerCm else 0f
         NoteText(
-            (if (factor == 1f) "Calibrated to this screen's pixel density." else "Calibrated with a card (${(factor * 100).roundToInt()}% of the screen's stated density).") +
+            (if (factor == 1f) com.handytools.app.I18n.t("Calibrated to this screen's pixel density.") else "Calibrated with a card (${(factor * 100).roundToInt()}% of the screen's stated density).") +
                 if (spanCm > 0f) " The ruler spans %.1f cm (%.2f in) edge to edge.".format(spanCm, spanCm / 2.54f) else ""
         )
     }
@@ -411,7 +411,7 @@ internal fun MagnifierPanel() {
 
     Column(Modifier.fillMaxWidth()) {
         if (denied) {
-            PermissionCard("Camera", "Needed to magnify what the camera sees.", granted, instrAppSettingsIntent(ctx), "Open settings", privacy = "Frames stay on your phone unless you tap Save.")
+            PermissionCard("Camera", com.handytools.app.I18n.t("Needed to magnify what the camera sees."), granted, instrAppSettingsIntent(ctx), "Open settings", privacy = com.handytools.app.I18n.t("Frames stay on your phone unless you tap Save."))
         }
         if (!started) {
             PreviewBox(minHeight = 240.dp) {

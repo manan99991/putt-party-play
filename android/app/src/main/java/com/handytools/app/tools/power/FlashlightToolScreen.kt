@@ -349,7 +349,7 @@ private fun MirrorView() {
 
     Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
         if (denied) {
-            PermissionCard("Camera", "Needed for the mirror.", granted, instrAppSettingsIntent(ctx), "Open settings", privacy = "The preview is never saved.")
+            PermissionCard("Camera", com.handytools.app.I18n.t("Needed for the mirror."), granted, instrAppSettingsIntent(ctx), "Open settings", privacy = com.handytools.app.I18n.t("The preview is never saved."))
         }
         Box(Modifier.fillMaxWidth().aspectRatio(3f / 4f).clip(RoundedCornerShape(16.dp)).background(Color.Black)) {
             AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())

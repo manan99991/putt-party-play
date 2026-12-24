@@ -107,6 +107,7 @@ fun FaceEmojiScreen() {
     }
 
     PowerToolPage("faceemoji", compactHeader = photo != null) {
+        com.handytools.app.tools.AskForWork(covers.ifEmpty { null })
         val img = photo
         if (img == null) {
             HCard(Modifier.fillMaxWidth()) {

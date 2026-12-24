@@ -211,7 +211,7 @@ object ChainRunner {
                     MediaEngine.videoFrame(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
                 b == Block.VIDEO_AUDIO && input is Payload.Clip ->
                     VideoSteps.audio(com.handytools.app.HandyApp.instance, input.uri)?.let { Outcome.Done(Payload.Doc(it, "m4a")) }
-                        ?: Outcome.Stopped("Keep only the sound didn't find any sound in that video.")
+                        ?: Outcome.Stopped(com.handytools.app.I18n.t("Keep only the sound didn't find any sound in that video."))
                 b == Block.PRICE_COMPARE && input is Payload.Words ->
                     PriceDeal.bestDeal(input.text)?.let { Outcome.Done(Payload.Words(it)) } ?: none()
                 b == Block.DESCRIBE && input is Payload.Pic -> {
@@ -287,7 +287,7 @@ object ChainRunner {
                 b == Block.CONTACT_QR && input is Payload.Words -> {
                     // Only what is in the text goes into the code, so you choose what the other person gets.
                     val c = CaptureClassifier.classify(input.text)
-                    if (c.phone.isBlank() && c.email.isBlank()) Outcome.Stopped("Contact as a QR code needs a phone number or an email, and didn't find one.")
+                    if (c.phone.isBlank() && c.email.isBlank()) Outcome.Stopped(com.handytools.app.I18n.t("Contact as a QR code needs a phone number or an email, and didn't find one."))
                     else com.handytools.app.tools.power.CodesEngine.qrStyled(vcard(c.name, c.title, c.company, c.phone, c.email), step.settings["style"])?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
                 }
                 b == Block.EXPENSE_ROW && input is Payload.Words -> {
@@ -326,7 +326,7 @@ object ChainRunner {
                 b == Block.MAKE_QR && input is Payload.Words ->
                     if (input.text.isBlank()) none()
                     else com.handytools.app.tools.power.CodesEngine.qrStyled(input.text.trim(), step.settings["style"], correction = TextTidy.qrCorrection(step.settings["sturdiness"]))?.let { Outcome.Done(Payload.Pic(it)) }
-                        ?: Outcome.Stopped("Make a QR code couldn't fit that much text into one code. Try something shorter.")
+                        ?: Outcome.Stopped(com.handytools.app.I18n.t("Make a QR code couldn't fit that much text into one code. Try something shorter."))
                 b == Block.PHOTO_PDF && input is Payload.Pic -> {
                     Outcome.Done(Payload.Doc(onePdf(listOf(input.bmp), pageSize = step.settings["pagesize"] ?: "auto"), "pdf"))
                 }
@@ -348,9 +348,9 @@ object ChainRunner {
                     val sig = if (spots.any { it.mark == StampPlan.SIG }) StampBook.signature(ctx) else null
                     val name = StampBook.name(ctx).trim()
                     when {
-                        spots.isEmpty() -> Outcome.Stopped("Sign and stamp has nothing to place. Turn on the signature, your name or the date.")
-                        spots.any { it.mark == StampPlan.SIG } && sig == null -> Outcome.Stopped("Sign and stamp needs your signature. Edit the tool and draw it.")
-                        spots.any { it.mark == StampPlan.NAME } && name.isEmpty() -> Outcome.Stopped("Sign and stamp needs your name. Edit the tool and type it in.")
+                        spots.isEmpty() -> Outcome.Stopped(com.handytools.app.I18n.t("Sign and stamp has nothing to place. Turn on the signature, your name or the date."))
+                        spots.any { it.mark == StampPlan.SIG } && sig == null -> Outcome.Stopped(com.handytools.app.I18n.t("Sign and stamp needs your signature. Edit the tool and draw it."))
+                        spots.any { it.mark == StampPlan.NAME } && name.isEmpty() -> Outcome.Stopped(com.handytools.app.I18n.t("Sign and stamp needs your name. Edit the tool and type it in."))
                         else -> Outcome.Done(Payload.Pic(StampBook.render(input.bmp, spots, sig, name, java.util.Date())))
                     }
                 }
@@ -375,7 +375,7 @@ object ChainRunner {
                     Outcome.Done(Payload.Pic(out))
                 }
                 b == Block.RESIZE_PHOTO && input is Payload.Pic -> {
-                    val px = TextTidy.pixels(step.settings["size"] ?: "") ?: return@withContext Outcome.Stopped("Exact pixel size needs a size like 600x600.")
+                    val px = TextTidy.pixels(step.settings["size"] ?: "") ?: return@withContext Outcome.Stopped(com.handytools.app.I18n.t("Exact pixel size needs a size like 600x600."))
                     // Scale to cover the exact size and trim the overflow evenly, so nothing is stretched.
                     val (w, h) = px
                     // A cut-out (see-through around the item) sits whole on a backdrop, as the iPhone; any other photo fills the size.
@@ -401,7 +401,7 @@ object ChainRunner {
                 b == Block.BUSINESS_CARD && input is Payload.Words -> {
                     val c = CaptureClassifier.classify(input.text)
                     // A contact with only a name can't be saved or sent by most apps, so it needs a way to reach the person.
-                    if (c.phone.isBlank() && c.email.isBlank()) Outcome.Stopped("Make a contact needs a phone number or an email, and didn't find one. Try a business card or a signature.")
+                    if (c.phone.isBlank() && c.email.isBlank()) Outcome.Stopped(com.handytools.app.I18n.t("Make a contact needs a phone number or an email, and didn't find one. Try a business card or a signature."))
                     else Outcome.Done(Payload.Doc(vcard(c.name, c.title, c.company, c.phone, c.email).toByteArray(), "vcf"))
                 }
                 b == Block.CALENDAR_EVENT && input is Payload.Words -> {

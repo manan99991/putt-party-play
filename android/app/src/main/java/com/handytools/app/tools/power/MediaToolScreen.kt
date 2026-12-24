@@ -392,7 +392,7 @@ fun MediaToolScreen() {
             }
             working = false
             if (found == null) fail("Couldn't read text in this photo — drag boxes by hand instead.")
-            else { boxes.addAll(found); info(if (found.isEmpty()) "No numbers or emails spotted — drag to black out anything else." else "Boxed ${found.size} number${if (found.size == 1) "" else "s"}/emails · drag more, or tap Black it out") }
+            else { boxes.addAll(found); info(if (found.isEmpty()) com.handytools.app.I18n.t("No numbers or emails spotted — drag to black out anything else.") else "Boxed ${found.size} number${if (found.size == 1) "" else "s"}/emails · drag more, or tap Black it out") }
         }
     }
 
@@ -521,6 +521,7 @@ fun MediaToolScreen() {
     // The question comes first, as on the iPhone; the row of jobs only once there is an answer (or a video, which has jobs of its own).
     val choosing = photo != null && !asked
     PowerToolPage("media", tabs = if (asked && photo != null || video != null) TABS else emptyList(), selected = tab, compactHeader = photo != null || video != null, onTab = { if (it != tab && !working) { clearResult(); stripped = false }; tab = it }, accent = tabTints.getOrNull(tab)) {
+        com.handytools.app.tools.AskForWork(if (boxes.isEmpty() || ready.isNotEmpty()) null else boxes.toList())
         val shown = result ?: photo?.bitmap
         val vid = video
         if (shown != null) {
@@ -666,7 +667,7 @@ fun MediaToolScreen() {
                     Spacer(Modifier.height(10.dp))
                     HSecondaryButton(if (working) "Building…" else "Make print sheet", enabled = !working && imgRoom) { printSheet() }
                 }
-                NoteText(com.handytools.app.I18n.t("Centres the face and crops to the exact ratio at 300 dpi; prints 4 or 6 on a 4×6 sheet. Always check your authority's exact rules before printing."))
+                NoteText(com.handytools.app.I18n.t("Centers the face and crops to the exact ratio at 300 dpi; prints 4 or 6 on a 4×6 sheet. Always check your authority's exact rules before printing."))
                 if (hasVideo) NoteText(com.handytools.app.I18n.t("Passport photos come from photos — choose a photo above."))
             }
             4 -> {
@@ -744,7 +745,7 @@ fun MediaToolScreen() {
 @Composable
 private fun Going(words: String, part: Float?, onStop: () -> Unit) {
     val began = remember { System.currentTimeMillis() }
-    com.handytools.app.ui.WorkProgress(words, ((part ?: 0f) * 100).toInt(), if ((part ?: 0f) > 0f) 100 else 0, began)
+    com.handytools.app.ui.WorkProgress(words, ((part ?: 0f) * 10_000).toInt(), if ((part ?: 0f) > 0f) 10_000 else 0, began)
     com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Stop"), Modifier.fillMaxWidth().testTag("media-stop")) { onStop() }
 }
 

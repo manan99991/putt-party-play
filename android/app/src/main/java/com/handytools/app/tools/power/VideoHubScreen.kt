@@ -181,7 +181,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     }
     // Save, then bin the original: only after the new one is safely kept, and Android asks before it moves anything.
     val bin = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
-        if (res.resultCode == android.app.Activity.RESULT_OK) { kept = "Saved. The original is in your phone's bin for 30 days."; source = null; com.handytools.app.tools.bin.DeletedNotice.show(ctx, com.handytools.app.tools.bin.DeletedNotice.PHOTOS) }
+        if (res.resultCode == android.app.Activity.RESULT_OK) { kept = "Saved. The original is in your phone's trash for 30 days."; source = null; com.handytools.app.tools.bin.DeletedNotice.show(ctx, com.handytools.app.tools.bin.DeletedNotice.PHOTOS) }
         else kept = "Saved. The original wasn't touched."
     }
     fun saveAndBin() {
@@ -305,7 +305,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
         Spacer(Modifier.size(16.dp))
         if (working) {
             Column(Modifier.testTag("video-progress").comeIntoView(began, 120)) {
-                com.handytools.app.ui.WorkProgress("Working…", (part * 100).toInt(), if (part > 0f) 100 else 0, began)
+                com.handytools.app.ui.WorkProgress("Working…", (part * 10_000).toInt(), if (part > 0f) 10_000 else 0, began)
                 Text(I18n.t("you can leave, it keeps going").replaceFirstChar { it.uppercase() }, color = Handy.palette.textSecondary, fontSize = 12.sp)
                 com.handytools.app.ui.HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("video-stop")) { job?.cancel(); job = null; working = false }
             }
@@ -333,7 +333,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             }
             if (kept == null && android.os.Build.VERSION.SDK_INT >= 30 && mode in listOf(VMode.SHRINK, VMode.TRIM, VMode.CONVERT, VMode.MUTE)) {
                 Spacer(Modifier.size(8.dp))
-                HSecondaryButton(I18n.t("Save and bin the original"), Modifier.fillMaxWidth().testTag("video-save-bin")) {
+                HSecondaryButton(I18n.t("Save and trash the original"), Modifier.fillMaxWidth().testTag("video-save-bin")) {
                     askLibrary.launch(if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_VIDEO else android.Manifest.permission.READ_EXTERNAL_STORAGE)
                 }
             }

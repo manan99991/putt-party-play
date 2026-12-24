@@ -20,9 +20,9 @@ class LongVideoOnDeviceTest {
         h.offer = listOf(f); h.open("post"); h.tap("Choose a video")
         val start = System.currentTimeMillis(); var last = ""; var since = start; val told = StringBuilder(); var done = false
         while (!done && System.currentTimeMillis() - start < 70 * 60_000L) {
-            Thread.sleep(5_000); done = h.says("Caption (copied")
+            Thread.sleep(5_000); done = h.says("Ready for")   // the words over the finished video; the caption box is further down the page
             // What's on the page, and how much has been written: either moving counts.
-            val page = h.ui.findObjects(androidx.test.uiautomator.By.text(java.util.regex.Pattern.compile(".*\\d+ ?%.*"))).firstOrNull()?.text.orEmpty()
+            val page = h.ui.findObjects(androidx.test.uiautomator.By.text(java.util.regex.Pattern.compile("(?s).*(\\d+ ?%|left|so far).*"))).firstOrNull()?.text.orEmpty()
             val now = page + "/" + h.ctx.cacheDir.walkTopDown().filter { it.extension == "mp4" }.sumOf { it.length() }
             if (now != last) { last = now; since = System.currentTimeMillis() }
             val at = (System.currentTimeMillis() - start) / 1000

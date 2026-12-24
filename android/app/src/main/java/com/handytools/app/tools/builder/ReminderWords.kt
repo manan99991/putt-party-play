@@ -53,7 +53,7 @@ object ReminderWords {
 
     fun parse(text: String, now: ZonedDateTime = ZonedDateTime.now()): Said? {
         if (!isReminder(text)) return null
-        // Matched in lower case; what to be reminded of keeps the person's own capitals ("Call Mum").
+        // Matched in lower case; what to be reminded of keeps the person's own capitals ("Call Mom").
         var said = " " + text.replace("’", "'") + " "
         said = said.replace(Regex("[!?,;]"), " ").replace(Regex("\\.(?!\\d)"), " ")      // "7.30" keeps its dot
         said = said.replace(Regex("(\\d)(st|nd|rd|th)\\b", RegexOption.IGNORE_CASE), "$1")

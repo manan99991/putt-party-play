@@ -188,7 +188,7 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
     var done by remember { mutableStateOf<String?>(null) }
     var job by remember { mutableStateOf<Job?>(null) }
     val delete = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
-        done = if (res.resultCode == android.app.Activity.RESULT_OK) I18n.t("The originals are in the phone's bin for 30 days.") else I18n.t("The originals were kept.")
+        done = if (res.resultCode == android.app.Activity.RESULT_OK) I18n.t("The originals are in the phone's trash for 30 days.") else I18n.t("The originals were kept.")
     }
 
     LaunchedEffect(allowed) {
@@ -256,7 +256,7 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
                     delete.launch(IntentSenderRequest.Builder(pi.intentSender).build())
                 }
             }
-            Text(I18n.t("Your phone asks first. Originals stay in its bin for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+            Text(I18n.t("Your phone asks first. Originals stay in its trash for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         }
         Spacer(Modifier.height(HandyTokens.Space24))
     }
@@ -667,7 +667,7 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
     var job by remember { mutableStateOf<Job?>(null) }
     val bin = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
         if (res.resultCode == android.app.Activity.RESULT_OK) {
-            done = I18n.t("Moved to the bin — you can bring them back from there for 30 days.")
+            done = I18n.t("Moved to the trash — you can bring them back from there for 30 days.")
             groups = groups?.filterNot { it.id in picked }; picked.clear()
         }
     }
@@ -709,15 +709,15 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
         val chosen = g.filter { it.id in picked }
         if (chosen.isNotEmpty()) {
             val uris = chosen.flatMap { it.remove }
-            val label = I18n.fmt("Move %d to the bin · frees %@", uris.size, HeavyVideos.human(chosen.sumOf { it.bytes }))
+            val label = I18n.fmt("Move %d to the trash · frees %@", uris.size, HeavyVideos.human(chosen.sumOf { it.bytes }))
             HPrimaryButton(label, Modifier.fillMaxWidth().testTag("tidy-delete")) {
                 val sender = com.handytools.app.tools.spaceclean.SpaceCleanerEngine.trashRequest(ctx, uris)
                 if (sender != null) bin.launch(IntentSenderRequest.Builder(sender).build())
                 else if (!sure) sure = true
                 else { com.handytools.app.tools.spaceclean.SpaceCleanerEngine.deleteLegacy(ctx, uris); done = I18n.t("Deleted."); groups = g.filterNot { it.id in picked }; picked.clear(); sure = false }
             }
-            if (sure) Text(I18n.t("This phone has no bin: tap again to delete them for good."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-            Text(I18n.t("Your phone asks first. Originals stay in its bin for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+            if (sure) Text(I18n.t("This phone has no trash: tap again to delete them for good."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            Text(I18n.t("Your phone asks first. Originals stay in its trash for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         }
         Spacer(Modifier.height(HandyTokens.Space24))
     }

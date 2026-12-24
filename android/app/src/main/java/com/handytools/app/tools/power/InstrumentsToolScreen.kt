@@ -393,8 +393,8 @@ private fun SoundPanel() {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         if (denied) {
             PermissionCard(
-                "Microphone", "Needed to measure how loud it is around you.", granted, instrAppSettingsIntent(ctx),
-                "Open settings", privacy = "Audio is measured live and never recorded or saved."
+                "Microphone", com.handytools.app.I18n.t("Needed to measure how loud it is around you."), granted, instrAppSettingsIntent(ctx),
+                "Open settings", privacy = com.handytools.app.I18n.t("Audio is measured live and never recorded or saved.")
             )
         }
         InstrBigReadout(if (running || n > 0) "$db" else "—", color)
@@ -456,7 +456,7 @@ private fun LightPanel() {
         }
         if (present) InstrBar((kotlin.math.log10((lux.coerceAtLeast(1f)).toDouble()).toFloat() / 5f))
         if (!present) {
-            InstrSubLine("This phone has no ambient light sensor, so there's no live reading — use the table to judge by eye.", HandyColors.Amber)
+            InstrSubLine(com.handytools.app.I18n.t("This phone has no ambient light sensor, so there's no live reading — use the table to judge by eye."), HandyColors.Amber)
         }
         InstrRefTable(
             listOf(

@@ -139,7 +139,7 @@ object DayPlan {
         }.toMutableList()
         if (HealthTools.ON && sit.unwell) {
             steps.add(0, Step(title = "Rest, water and something light to eat", kind = Kind.CARE, minutes = if (energy == Energy.LOW) 20 else 15,
-                why = "Your body's asking for it — everything after goes easier on a little fuel.", feel = "A bit steadier, and ready for the next small thing.",
+                why = com.handytools.app.I18n.t("Your body's asking for it — everything after goes easier on a little fuel."), feel = "A bit steadier, and ready for the next small thing.",
                 substeps = listOf("A full glass of water", "Something light — toast, fruit, soup", "Sit or lie down for a few minutes")))
             if (steps.none { it.kind == Kind.PHARMACY }) {
                 val g = steps.indexOfFirst { it.kind == Kind.GROCERIES || it.kind == Kind.ERRAND }
@@ -281,7 +281,7 @@ object DayPlan {
         Kind.HYGIENE -> "Fresh and more like yourself — this one lifts the whole day."
         Kind.FOOD -> "Fuelled. Focus comes back after you eat."
         Kind.GROCERIES -> "Fridge stocked — one less thing on your mind all week."
-        Kind.PHARMACY -> if (HealthTools.ON) "You've got what you need to feel better." else "Done and off the list."
+        Kind.PHARMACY -> if (HealthTools.ON) com.handytools.app.I18n.t("You've got what you need to feel better.") else "Done and off the list."
         Kind.ERRAND -> "Done and off the list."
         Kind.WORK -> "The work weight is lighter, and you can stop thinking about it."
         Kind.CHORES -> "A calmer space — you'll notice it every time you walk in."
@@ -319,7 +319,7 @@ object DayPlan {
     }
 
     fun encouragement(s: Situation, energy: Energy, count: Int): String = when {
-        HealthTools.ON && s.unwell -> "You don't have to do it all at full speed today. Small steps, rest in between — doing it gently still gets it done."
+        HealthTools.ON && s.unwell -> com.handytools.app.I18n.t("You don't have to do it all at full speed today. Small steps, rest in between — doing it gently still gets it done.")
         s.stuckInBed -> "Just the two-minute start. Nothing else yet. Once you're up, the next step is waiting and it's small."
         energy == Energy.LOW -> "Low days count too. $count small steps, one at a time — you only ever have to do the next one."
         s.shortOnTime -> "Tight on time, so it's ordered for speed — the must-dos first."

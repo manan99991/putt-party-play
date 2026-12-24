@@ -183,7 +183,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
         when (stage) {
             "start" -> {
                 Text(I18n.t(when (kind) {
-                    ShrinkKind.BOTH -> "You see every before and after first. The originals stay in the bin for 30 days."
+                    ShrinkKind.BOTH -> "You see every before and after first. The originals stay in the trash for 30 days."
                     ShrinkKind.VIDEOS -> "About half the size, checked frame by frame. You see each one before you keep it."
                     ShrinkKind.PHOTOS -> "Smaller copies that look the same, with their date and place kept. You see each one before you keep it."
                 }),
@@ -267,7 +267,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                 if (s.made.any { it.first.keepNew }) {
                     Spacer(Modifier.height(12.dp))
                     HPrimaryButton(s.made.count { it.first.keepNew }.let { n -> if (n == 1) I18n.t("Keep the smaller copy") else "${I18n.t("Keep")} $n ${I18n.t("smaller copies")}" }, Modifier.fillMaxWidth().testTag("${kind.tag}-keep-all")) { keep() }
-                    Text(I18n.t("The new copies go next to the originals with the same date. Android then asks to move the originals to the bin — they stay there 30 days."),
+                    Text(I18n.t("The new copies go next to the originals with the same date. Android then asks to move the originals to the trash — they stay there 30 days."),
                          style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 }
                 Spacer(Modifier.height(10.dp))
@@ -276,7 +276,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
             "done" -> {
                 if (reclaimed > 0) {
                     Text(I18n.t("Done — %@ reclaimed.").replace("%@", Reclaim.human(reclaimed)), style = MaterialTheme.typography.titleMedium, color = HandyColors.Accent)
-                    Text(I18n.t("The originals are in the phone's bin for 30 days, so you can get them back."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    Text(I18n.t("The originals are in the phone's trash for 30 days, so you can get them back."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 }
                 Spacer(Modifier.height(10.dp))
                 HSecondaryButton(I18n.t("Free up more")) { s.reset(); scan() }

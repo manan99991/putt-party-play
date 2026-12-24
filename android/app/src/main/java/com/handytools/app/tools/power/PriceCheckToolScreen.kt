@@ -112,6 +112,7 @@ private fun ComparePanel() {
     var busy by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf<String?>(null) }
     var troyManual by remember { mutableStateOf<Boolean?>(null) }
+    com.handytools.app.tools.AskForWork(rows.map { listOf(it.name, it.price, it.size) }.filter { it[1].isNotBlank() }.takeIf { it.size > 1 })
     val troy = troyManual ?: PriceMath.looksPrecious(rows.map { it.name })
     val usesOz = rows.any { it.size.lowercase().contains("oz") }
     val ranked = PriceMath.rank(rows.map { PriceMath.Entry(it.id, it.name, PriceDeal.price(it.price) ?: 0.0, it.size) }, troy)

@@ -148,7 +148,7 @@ fun NetworkToolScreen() {
             }
             testing = false
             if (result != null) { mbps = result.first; latencyMs = result.second }
-            else speedError = "Couldn't reach the test server. Check your connection and try again."
+            else speedError = com.handytools.app.I18n.t("Couldn't reach the test server. Check your connection and try again.")
         }
     }
 

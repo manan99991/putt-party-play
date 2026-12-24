@@ -326,7 +326,7 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
 
     /** null when the steps fit together, otherwise a plain-words reason. */
     fun problem(starting: Kind = start): String? {
-        if (steps.isEmpty()) return "Add at least one step."
+        if (steps.isEmpty()) return com.handytools.app.I18n.t("Add at least one step.")
         // Everything the step above might hand over: a step with "only if" may be left out, and then what it was given goes on.
         var kinds = listOf(starting); var maybe: Int? = null
         steps.forEachIndexed { i, s ->

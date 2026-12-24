@@ -203,8 +203,8 @@ internal fun DocScanPanel(st: DocScanState) {
         }
     }
     val askNotif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
-        if (ok) st.billFound?.let { f -> BillReminder.schedule(ctx, f.date, f.amount); st.billSet = true; st.billStatus = "Reminder set — we'll nudge you the day before." }
-        else st.billStatus = "Turn on notifications for Tenzy in Settings to get the reminder."
+        if (ok) st.billFound?.let { f -> BillReminder.schedule(ctx, f.date, f.amount); st.billSet = true; st.billStatus = com.handytools.app.I18n.t("Reminder set — we'll nudge you the day before.") }
+        else st.billStatus = com.handytools.app.I18n.t("Turn on notifications for Tenzy in Settings to get the reminder.")
     }
 
     fun scan() {
@@ -466,7 +466,7 @@ internal fun DocScanPanel(st: DocScanState) {
                         scope.launch {
                             val f = withContext(Dispatchers.Default) { BillDue.scan(ctx, st.pages.toList(), st.filter) }
                             st.billBusy = false; st.billFound = f
-                            st.billStatus = if (f == null) "No due date found on these pages." else null
+                            st.billStatus = if (f == null) com.handytools.app.I18n.t("No due date found on these pages.") else null
                         }
                     }
                 } else {
@@ -475,7 +475,7 @@ internal fun DocScanPanel(st: DocScanState) {
                         style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("scan-bill-due"))
                     if (!st.billSet) HPrimaryButton("Remind me the day before", Modifier.fillMaxWidth().testTag("scan-bill-set")) {
                         if (Build.VERSION.SDK_INT >= 33 && !Permissions.canPostNotifications(ctx)) askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
-                        else { BillReminder.schedule(ctx, found.date, found.amount); st.billSet = true; st.billStatus = "Reminder set — we'll nudge you the day before."; HandyHaptics.success(ctx) }
+                        else { BillReminder.schedule(ctx, found.date, found.amount); st.billSet = true; st.billStatus = com.handytools.app.I18n.t("Reminder set — we'll nudge you the day before."); HandyHaptics.success(ctx) }
                     }
                     HSecondaryButton("Test run", Modifier.fillMaxWidth().testTag("scan-bill-test")) {
                         val (title, body) = BillReminder.words(found.date, found.amount)

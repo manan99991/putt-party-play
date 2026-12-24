@@ -99,7 +99,7 @@ fun SheetsScreen(onBack: () -> Unit) {
     fun reload() { sheets = SheetStore.all(ctx) }
 
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader("My sheets", "Each sheet opens in Excel or Google Sheets. They stay on this phone until you send one.")
+        ToolHeader("My sheets", com.handytools.app.I18n.t("Each sheet opens in Excel or Google Sheets. They stay on this phone until you send one."))
         note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
         if (sheets.isEmpty()) Text(com.handytools.app.I18n.t("No sheets yet. Run \"Read a receipt into your expenses\" and it appears here."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
         sheets.forEach { s ->

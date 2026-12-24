@@ -177,7 +177,7 @@ fun VaultScreen() {
     }
 
     val trash = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { r ->
-        toast = if (r.resultCode == android.app.Activity.RESULT_OK) I18n.t("Locked in the Vault and moved out of your gallery to its bin — recoverable there for 30 days.")
+        toast = if (r.resultCode == android.app.Activity.RESULT_OK) I18n.t("Locked in the Vault and moved out of your gallery to its trash — recoverable there for 30 days.")
         else I18n.t("Locked in the Vault. Still in your gallery — the move wasn't confirmed.")
         if (r.resultCode == android.app.Activity.RESULT_OK) com.handytools.app.tools.bin.DeletedNotice.show(ctx, com.handytools.app.tools.bin.DeletedNotice.PHOTOS)
         pendingTrash = emptyList()
@@ -245,6 +245,7 @@ fun VaultScreen() {
     }
 
     PowerToolPage("vault") {
+        com.handytools.app.tools.AskForWork(if (adding != null && (title.isNotBlank() || body.isNotBlank())) listOf(title, body) else editing?.takeIf { draftTitle.isNotBlank() || draftText.isNotBlank() }?.let { listOf(draftTitle, draftText) })
         if (!unlocked) {
             val secure = km?.isDeviceSecure == true
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -283,7 +284,7 @@ fun VaultScreen() {
         Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(I18n.t("Take it out of the gallery"), fontSize = 14.sp, color = MaterialTheme.colorScheme.onBackground)
-                Text(I18n.t(if (moveOut) "Only the Vault keeps it. Android asks you to confirm; it goes to the gallery's bin." else "Off: a copy stays visible in your gallery."),
+                Text(I18n.t(if (moveOut) "Only the Vault keeps it. Android asks you to confirm; it goes to the gallery's trash." else "Off: a copy stays visible in your gallery."),
                     fontSize = 12.sp, color = Handy.palette.textSecondary)
             }
             Switch(moveOut, { moveOut = it; prefs.edit().putBoolean("moveOriginal", it).apply() })
@@ -293,7 +294,7 @@ fun VaultScreen() {
         if (kind != null) HCard(Modifier.fillMaxWidth().padding(top = 8.dp)) {
             Column(Modifier.padding(12.dp)) {
                 OutlinedTextField(title, { title = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                    label = { Text(I18n.t(if (kind == VaultStore.Kind.SECRET) "What is it? (Wi-Fi at mum's, garage code…)" else "Title")) })
+                    label = { Text(I18n.t(if (kind == VaultStore.Kind.SECRET) "What is it? (Wi-Fi at mom's, garage code…)" else "Title")) })
                 OutlinedTextField(body, { body = it }, singleLine = kind == VaultStore.Kind.SECRET, minLines = if (kind == VaultStore.Kind.NOTE) 4 else 1,
                     modifier = Modifier.fillMaxWidth().testTag("vault-body"), label = { Text(I18n.t(if (kind == VaultStore.Kind.SECRET) "The secret itself" else "Note")) })
                 Spacer(Modifier.height(8.dp))

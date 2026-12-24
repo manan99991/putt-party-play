@@ -157,7 +157,7 @@ fun ResultPlayer(file: File, tag: String) {
 fun MakingVideo(label: String, progress: Double, onStop: () -> Unit) {
     val began = remember { System.currentTimeMillis() }
     Column(Modifier.fillMaxWidth().comeIntoView(began, 120).testTag("making-video")) {
-        com.handytools.app.ui.WorkProgress(label, done = (progress.coerceIn(0.0, 1.0) * 100).toInt(), total = 100, startedAt = began)
+        com.handytools.app.ui.WorkProgress(label, done = (progress.coerceIn(0.0, 1.0) * 10_000).toInt(), total = 10_000, startedAt = began)
         com.handytools.app.ui.HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth()) { onStop() }
     }
 }

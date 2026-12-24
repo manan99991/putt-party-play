@@ -64,8 +64,15 @@ class ScrubLongOnDeviceTest {
     @Test fun aLongClipIsCoveredToTheEnd() {
         val f = asset("long.mp4"); val times = (0..44).map { 0.6 + it * 2.0 }
         val before = frames(f, times) { faces(it) to digits(it) }; assertTrue("faces in the test's clip", before.count { it.second.first > 0 } >= 30); assertTrue("numbers in it", before.count { it.second.second >= 7 } >= 15)
-        h.offer = listOf(f); h.open("scrubber"); h.tap("Video"); Thread.sleep(2000); val began = System.currentTimeMillis(); h.tap("Scrub video"); assertTrue("says how far it is", h.until(30, "left||Scrubbing video")); h.shot("long-working")
-        assertTrue("finished", ends(3000)); android.util.Log.i("NEWWORK", "NEWWORK| long clip took ${(System.currentTimeMillis() - began) / 1000} s"); h.shot("long-done"); h.tap("Share"); Thread.sleep(3000)
+        h.offer = listOf(f); h.open("scrubber"); h.tap("Video"); Thread.sleep(2000); assertTrue("said before it starts", h.find("A long clip takes a while") != null); val began = System.currentTimeMillis(); h.tap("Scrub video"); assertTrue("says how far it is", h.until(30, "left||Scrubbing video")); h.shot("long-working")
+        // The time left is there, and it changes as the work goes on.
+        fun left() = h.ui.findObject(androidx.test.uiautomator.By.textStartsWith("About "))?.text
+        val told = LinkedHashSet<String>()
+        val until = System.currentTimeMillis() + 180_000; while (told.size < 5 && System.currentTimeMillis() < until && h.says("Stop")) { left()?.let { told += it }; Thread.sleep(4000) }
+        android.util.Log.i("NEWWORK", "NEWWORK| time left as shown: $told"); assertTrue("the time left moves: $told", told.size >= 3); h.shot("long-left")
+        val said = told.map { it.removePrefix("About ").substringBefore(" ").split(":").let { p -> p[0].toLong() * 60 + p[1].toLong() } }; val at = (System.currentTimeMillis() - began) / 1000
+        assertTrue("finished", ends(3000)); val took = (System.currentTimeMillis() - began) / 1000; android.util.Log.i("NEWWORK", "NEWWORK| long clip took $took s; after $at s it said ${said.last()} s left")
+        assertTrue("it said ${said.last()} s left when ${took - at} were", said.last() < (took - at) * 2 && said.last() > (took - at) / 2); h.shot("long-done"); h.tap("Share"); Thread.sleep(3000)
         val out = h.got.last(); val len = MediaMetadataRetriever().run { setDataSource(out.path); extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)!!.toLong().also { release() } }; assertTrue("all of it is there: $len", len > 89_000)
         val left = frames(out, times) { b -> if (b.width > 0) faces(b) to digits(b) else 0 to 0 }.filter { it.second.first > 0 || it.second.second >= 4 }
         assertTrue("still to be seen at $left", left.isEmpty())

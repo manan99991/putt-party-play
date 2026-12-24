@@ -184,9 +184,9 @@ fun TranslateToolScreen() {
                 HandyHaptics.light(ctx)
             } catch (e: kotlinx.coroutines.CancellationException) { throw e
             } catch (e: java.util.concurrent.TimeoutException) {
-                textError = "Translating is taking too long. Your text is kept — tap Translate to try again."
+                textError = com.handytools.app.I18n.t("Translating is taking too long. Your text is kept — tap Translate to try again.")
             } catch (e: Exception) {
-                textError = if (packReady == true) "Couldn't translate that. Try shorter text."
+                textError = if (packReady == true) com.handytools.app.I18n.t("Couldn't translate that. Try shorter text.")
                 else "Couldn't download the ${TranslateEngine.name(if (to == "en") from else to)} pack. Connect once to fetch it, then it works offline."
             }
             downloading = false; working = false
@@ -201,7 +201,7 @@ fun TranslateToolScreen() {
         downloading = true; textError = null
         scope.launch {
             try { TranslateEngine.download(from, to); packReady = true; HandyHaptics.success(ctx) }
-            catch (e: Exception) { textError = "Couldn't download the pack. Check your connection and try again." }
+            catch (e: Exception) { textError = com.handytools.app.I18n.t("Couldn't download the pack. Check your connection and try again.") }
             downloading = false
         }
     }
@@ -214,7 +214,7 @@ fun TranslateToolScreen() {
             // for 45 seconds at most and carry on either way.
             val opening = async(Dispatchers.IO) { TranslateEngine.loadBitmap(ctx, uri, 2400) }
             val bmp = withTimeoutOrNull(45_000L) { opening.await() }
-            if (bmp == null) { camBusy = false; camStatus = "Couldn't open that photo. If it's in the cloud, give it a moment and try again."; return@launch }
+            if (bmp == null) { camBusy = false; camStatus = com.handytools.app.I18n.t("Couldn't open that photo. If it's in the cloud, give it a moment and try again."); return@launch }
             camBitmap = bmp
             if (from == to) { camBusy = false; camStatus = "Pick two different languages to translate."; return@launch }
             if (!hasRoom()) { camBusy = false; camStatus = quotaLine; return@launch }
@@ -225,7 +225,7 @@ fun TranslateToolScreen() {
                 if (lines.isNotEmpty() && done.from == to) { camStatus = com.handytools.app.I18n.t("This is already in %@.").replace("%@", TranslateEngine.name(to)); camBusy = false; return@launch }
                 // The words say what language they are in: a menu in Italian isn't read as English because that was set.
                 if (lines.isNotEmpty() && done.from != from) { camStatus = com.handytools.app.I18n.t("Translated from %@.").replace("%@", TranslateEngine.name(done.from)); from = done.from }
-                if (lines.isEmpty()) { camStatus = "No readable text found — try a sharper, closer photo." }
+                if (lines.isEmpty()) { camStatus = com.handytools.app.I18n.t("No readable text found — try a sharper, closer photo.") }
                 else {
                     camBitmap = painted
                     camLines.addAll(lines)
@@ -236,10 +236,10 @@ fun TranslateToolScreen() {
             } catch (e: kotlinx.coroutines.CancellationException) { throw e
             } catch (e: java.util.concurrent.TimeoutException) {
                 downloading = false
-                camStatus = "This is taking too long. Try a closer, brighter photo, or one page at a time."
+                camStatus = com.handytools.app.I18n.t("This is taking too long. Try a closer, brighter photo, or one page at a time.")
             } catch (e: Exception) {
                 downloading = false
-                camStatus = "Couldn't translate the photo. The language pack may still need a one-time download."
+                camStatus = com.handytools.app.I18n.t("Couldn't translate the photo. The language pack may still need a one-time download.")
             }
             camBusy = false
         }
@@ -253,7 +253,7 @@ fun TranslateToolScreen() {
         val f = File(ctx.cacheDir, "translate_shot_${System.currentTimeMillis()}.jpg")
         shotFile = f
         val uri = FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", f)
-        try { takePicture.launch(uri) } catch (e: Exception) { camStatus = "No camera app found — use Library instead." }
+        try { takePicture.launch(uri) } catch (e: Exception) { camStatus = com.handytools.app.I18n.t("No camera app found — use Library instead.") }
     }
     val camPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         camDenied = !granted
@@ -277,14 +277,14 @@ fun TranslateToolScreen() {
                 speak(res, tgt)
             } catch (e: Exception) {
                 downloading = false
-                convStatus = "Couldn't translate that — the language pack may still need a one-time download."
+                convStatus = com.handytools.app.I18n.t("Couldn't translate that — the language pack may still need a one-time download.")
             }
         }
     }
 
     fun listen(code: String, who: String) {
         val rec = recognizer
-        if (rec == null) { convStatus = "This phone can't turn speech into words by itself, and Tenzy never sends your voice away to do it. Type it in the Text tab instead."; return }
+        if (rec == null) { convStatus = com.handytools.app.I18n.t("This phone can't turn speech into words by itself, and Tenzy never sends your voice away to do it. Type it in the Text tab instead."); return }
         if (!hasRoom()) { convStatus = quotaLine; return }
         convStatus = null; pendingWho = who
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
@@ -306,18 +306,18 @@ fun TranslateToolScreen() {
                 com.handytools.app.tools.Mic.done(rec)
                 // 12 = ERROR_LANGUAGE_NOT_SUPPORTED, 13 = ERROR_LANGUAGE_UNAVAILABLE (API 31+): the phone has no pack for it. Never retried online.
                 if (err == 12 || err == 13) { convStatus = "This phone can't listen in ${TranslateEngine.name(code)} by itself yet. Add its speech pack in Settings, or type it in the Text tab."; return }
-                convStatus = if (err == SpeechRecognizer.ERROR_NO_MATCH || err == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) "Didn't catch that — tap the mic and try again."
+                convStatus = if (err == SpeechRecognizer.ERROR_NO_MATCH || err == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) com.handytools.app.I18n.t("Didn't catch that — tap the mic and try again.")
                 else "The phone can't listen in ${TranslateEngine.name(code)} right now — type it in the Text tab instead."
             }
             override fun onResults(b: Bundle) {
                 com.handytools.app.tools.Mic.done(rec)
                 listeningLang = null
                 val text = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
-                if (text.isNullOrBlank()) { convStatus = "Didn't catch that — tap the mic and try again."; return }
+                if (text.isNullOrBlank()) { convStatus = com.handytools.app.I18n.t("Didn't catch that — tap the mic and try again."); return }
                 finishTurn(text, who)
             }
         })
-        try { rec.startListening(intent); listeningLang = code; com.handytools.app.tools.Mic.using(rec) { runCatching { rec.cancel() }; listeningLang = null } } catch (e: Exception) { convStatus = "Couldn't start listening. Try again." }
+        try { rec.startListening(intent); listeningLang = code; com.handytools.app.tools.Mic.using(rec) { runCatching { rec.cancel() }; listeningLang = null } } catch (e: Exception) { convStatus = com.handytools.app.I18n.t("Couldn't start listening. Try again.") }
     }
 
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -337,6 +337,7 @@ fun TranslateToolScreen() {
         speaking = if (listeningLang != null) pendingWho else null, problem = convStatus, onTalk = { tapMic(it) }) { faceToFace = false }
 
     PowerToolPage(route = "translate", compactHeader = tab == 1 && camBitmap != null || tab == 0 && output.isNotEmpty(), tabs = listOf("Text", "Camera", "Conversation"), selected = tab, onTab = { tab = it }) {
+        com.handytools.app.tools.AskForWork(log.toList().ifEmpty { null })
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             LangPicker("From", from, Modifier.weight(1f)) { from = it }
             IconButton(onClick = { val t = from; from = to; to = t; if (output.isNotEmpty()) { input = output; output = "" } }) {
@@ -400,7 +401,7 @@ fun TranslateToolScreen() {
                 if (bmp == null) PreviewBox(minHeight = 200.dp) { Text(com.handytools.app.I18n.t("Point at a menu, sign or label."), color = Handy.palette.textSecondary) }
                 else Image(bmp.asImageBitmap(), "Photo with translation", Modifier.fillMaxWidth().heightIn(max = 440.dp).clip(RoundedCornerShape(16.dp)), contentScale = ContentScale.Fit)
                 Spacer(Modifier.height(HandyTokens.Space12))
-                PermissionCard("Camera", "Needed to photograph text to translate. Photos stay on your phone.", granted = !camDenied, intent = settingsIntent, buttonText = "Open settings")
+                PermissionCard("Camera", com.handytools.app.I18n.t("Needed to photograph text to translate. Photos stay on your phone."), granted = !camDenied, intent = settingsIntent, buttonText = "Open settings")
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     HPrimaryButton(if (camBusy) "Reading…" else "Take photo", modifier = Modifier.weight(1f), enabled = !camBusy) {
                         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) launchCamera()
@@ -437,7 +438,7 @@ fun TranslateToolScreen() {
                                         o
                                     } catch (e: Exception) { null }
                                 }
-                                if (f != null) Share.file(ctx, f, "image/jpeg") else camStatus = "Couldn't save the image."
+                                if (f != null) Share.file(ctx, f, "image/jpeg") else camStatus = com.handytools.app.I18n.t("Couldn't save the image.")
                             }
                         }
                     }
@@ -462,7 +463,7 @@ fun TranslateToolScreen() {
                     }
                 }
                 Spacer(Modifier.height(HandyTokens.Space12))
-                PermissionCard("Microphone", "Needed to hear each side of the conversation. Audio stays on your phone.", granted = !micDenied, intent = settingsIntent, buttonText = "Open settings")
+                PermissionCard("Microphone", com.handytools.app.I18n.t("Needed to hear each side of the conversation. Audio stays on your phone."), granted = !micDenied, intent = settingsIntent, buttonText = "Open settings")
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     HPrimaryButton(TranslateEngine.name(from), modifier = Modifier.weight(1f), enabled = listeningLang == null, icon = Icons.Outlined.Mic) { tapMic("You") }
                     HSecondaryButton(TranslateEngine.name(to), modifier = Modifier.weight(1f), enabled = listeningLang == null) { tapMic("Them") }
@@ -481,7 +482,7 @@ fun TranslateToolScreen() {
                         HSecondaryButton("Clear", modifier = Modifier.weight(1f)) { log.clear() }
                     }
                 }
-                Text(com.handytools.app.I18n.t("Each side speaks in their language; the phone translates and reads it aloud in the other one. Uses the phone's speech recogniser — offline when its language pack is installed."),
+                Text(com.handytools.app.I18n.t("Each side speaks in their language; the phone translates and reads it aloud in the other one. Uses the phone's speech recognizer — offline when its language pack is installed."),
                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 10.dp))
             }
         }

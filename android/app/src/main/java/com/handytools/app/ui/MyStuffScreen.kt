@@ -182,7 +182,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
             Text(I18n.t("Say what and when — it reminds you, and can open the tool you need."), color = Color.White.copy(alpha = 0.9f),
                 style = MaterialTheme.typography.bodySmall)
             OutlinedTextField(said, { said = it; note = null; notYet = null }, Modifier.fillMaxWidth().testTag("reminder-input"),
-                placeholder = { Text(I18n.t("e.g. remind me to call Mum every Sunday at 6pm")) }, singleLine = true,
+                placeholder = { Text(I18n.t("e.g. remind me to call Mom every Sunday at 6pm")) }, singleLine = true,
                 colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = MaterialTheme.colorScheme.surface, unfocusedContainerColor = MaterialTheme.colorScheme.surface))
             HPrimaryButton("Set reminder", Modifier.fillMaxWidth().testTag("reminder-set-button"), enabled = said.isNotBlank()) {

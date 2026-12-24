@@ -152,6 +152,7 @@ fun CollageScreen() {
     }
 
     PowerToolPage("collage") {
+        com.handytools.app.tools.AskForWork(if (photos.isEmpty()) null else listOf(photos.size, caption, layout, format, bg, gap, corner))
         if (photos.isEmpty()) {
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {

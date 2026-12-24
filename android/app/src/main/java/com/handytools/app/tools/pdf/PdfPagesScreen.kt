@@ -155,7 +155,7 @@ fun PdfPagesScreen() {
         val r = result
         when {
             r != null -> ResultCard(r, "application/pdf", remember(r) { PdfCore.render(r, 0, 900) },
-                "${items.size} " + I18n.t(if (items.size == 1) "page" else "pages") + " · " + r.name) { result = null }
+                "${items.size} " + I18n.t(if (items.size == 1) "page" else "pages") + " · " + r.name) { result = null; sources = emptyList(); thumbs = emptyMap(); items = emptyList(); note = null }
             sources.isEmpty() -> PdfPicker("Choose a PDF, then move, turn or remove its pages.") { add(it, true) }
             else -> {
                 val original = remember(thumbs) { PdfPages.original(thumbs.keys) }

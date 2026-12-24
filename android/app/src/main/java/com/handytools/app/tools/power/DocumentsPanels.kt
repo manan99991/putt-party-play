@@ -300,7 +300,7 @@ internal fun DocFinderPanel(st: DocFinderState) {
     Spacer(Modifier.height(6.dp))
     val hits = remember(st.query, st.docs) { WordFinder.search(st.docs, st.query) }
     if (st.sources.isEmpty()) {
-        EmptyState(Icons.Outlined.FolderOpen, "Nothing indexed yet.", "Add a folder or a few files — Tenzy reads them on the phone, nothing is uploaded.")
+        EmptyState(Icons.Outlined.FolderOpen, com.handytools.app.I18n.t("Nothing indexed yet."), com.handytools.app.I18n.t("Add a folder or a few files — Tenzy reads them on the phone, nothing is uploaded."))
         Spacer(Modifier.height(HandyTokens.Space16))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             HPrimaryButton("Add folder", Modifier.weight(1f)) { folderPicker.launch(null) }

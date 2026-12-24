@@ -253,7 +253,7 @@ object ContactBook {
         return when (kind) {
             PlanKind.CALL -> {
                 phone?.let { lines += "Number: $it" }
-                "Time to call ${p.name}" to (if (lines.isEmpty()) "Tap to call." else lines.joinToString(" · "))
+                "Time to call ${p.name}" to (if (lines.isEmpty()) com.handytools.app.I18n.t("Tap to call.") else lines.joinToString(" · "))
             }
             PlanKind.VISIT, PlanKind.MEETING -> {
                 addr?.let { lines += it }; phone?.let { lines += it }

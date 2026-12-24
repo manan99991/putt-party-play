@@ -411,6 +411,7 @@ fun VoiceToolScreen() {
     val liveText = (finalText + " " + partial).trim()
 
     PowerToolPage(route = "voice") {
+        com.handytools.app.tools.AskForWork(if (recording) "recording" else if (savedId == null) current else null)
         // Preview: waveform + timer + live transcript / player
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp)) {
@@ -458,7 +459,7 @@ fun VoiceToolScreen() {
         }
         Spacer(Modifier.height(HandyTokens.Space12))
 
-        PermissionCard("Microphone", "Needed to record and transcribe. Audio stays on your phone.", granted = !micDenied, intent = settingsIntent, buttonText = "Open settings")
+        PermissionCard("Microphone", com.handytools.app.I18n.t("Needed to record and transcribe. Audio stays on your phone."), granted = !micDenied, intent = settingsIntent, buttonText = "Open settings")
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             HPrimaryButton(
