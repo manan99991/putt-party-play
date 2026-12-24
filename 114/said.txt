@@ -1,0 +1,19 @@
+-rw-rw---- 1 u0_a177 media_rw 30647169 2026-12-24 23:15 heavy place.mov
+-rw-rw---- 1 u0_a177 media_rw   262611 2026-12-24 23:15 holiday 01.jpg
+-rw-rw---- 1 u0_a177 media_rw   257572 2026-12-24 23:15 holiday 02.jpg
+
+image/jpeg shared: 0
+NOT FOUND Lock it away
+NOT FOUND Hide private photos
+V1 Make a before-and-after reveal | One picture that wipes from before to after | Turn photos into a flipbook | Strip location | Get a product photo ready to sell online | Cut out subject  ›  Enhance  ›  Exact pixel size  ›  Strip location | Read a foreign letter out loud in English | Read text  ›  Translate  ›  Read it aloud | Sign a form and make it a PDF under 1 MB | Sign and stamp  ›  Make a PDF  ›  Shrink the PDF | Scan a document to a PDF under 1 MB | Make a PDF  ›  Shrink the PDF | Watermark my ID and shrink it for upload | Add a watermark  ›  Strip location  ›  Shrink to size | Email the 
+COULD NOT TAP Unlock
+V2 Make a before-and-after reveal | One picture that wipes from before to after | Turn photos into a flipbook | Strip location | Get a product photo ready to sell online | Cut out subject  ›  Enhance  ›  Exact pixel size  ›  Strip location | Read a foreign letter out loud in English | Read text  ›  Translate  ›  Read it aloud | Sign a form and make it a PDF under 1 MB | Sign and stamp  ›  Make a PDF  ›  Shrink the PDF | Scan a document to a PDF under 1 MB | Make a PDF  ›  Shrink the PDF | Watermark
+V3 Make a before-and-after reveal | One picture that wipes from before to after | Turn photos into a flipbook | Strip location | Get a product photo ready to sell online | Cut out subject  ›  Enhance  ›  Exact pixel size  ›  Strip location | Read a foreign letter out loud in English | Read text  ›  Translate  ›  Read it aloud | Sign a form and make it a PDF under 1 MB | Sign and stamp  ›  Make a PDF  ›  Shrink the PDF | Scan a document to a PDF under 1 MB | Make a PDF  ›  Shrink the PDF | Watermark my ID and shrink it for upload | Add a watermark  ›  Strip location  ›  Shrink to size | Email the tasks on a whiteboard | Read text  ›  Find tasks | Copy the words from a photo | Read text | Hear the words in a photo | Read text  ›  Read it aloud | {Open with another app} | Open with another app
+-rw-rw---- 1 u0_a177 media_rw   262611 2026-12-24 23:15 holiday 01.jpg
+
+
+## vault
+{Back} | Hide private photos | Hide private photos | Lock away private photos and files | Locked | Everything in here is sealed with a key kept in this phone's secure hardware, opened only with your screen lock. | {Unlock} | Unlock | Example | Passport | Expires 12 Mar 2031 | Wi-Fi at home | •••••••••• | Door codes | Garage 4471, side gate 2… | Your passport photo, Wi-Fi password and door code — locked, with a reminder before the passport runs out.
+V5 {Back} | Hide private photos | Hide private photos | Lock away private photos and files | {Note} | Note | {Secret} | Secret | {Camera} | Camera | {Photo or video} | Photo or video | {File} | File | Take it out of the gallery | Only the Vault keeps it. Android asks you to confirm; it goes to the gallery's trash. | Nothing here yet. Add a note, a secret, a photo straight from the camera, or a file. | 0 items | {Lock now} | Lock now | Camera photos never touch the gallery. Copied secrets leave the clipboard after 30 s. Deleted items wait 30 days in My stuff › Recently deleted. Forget your screen lock and the Vault can't be opened — by design.
+
+[746 s]
