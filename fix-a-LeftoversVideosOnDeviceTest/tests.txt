@@ -1,0 +1,182 @@
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversVideosOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.LeftoversVideosOnDeviceTest:
+INSTRUMENTATION_STATUS: test=afterAVideoThatFailsAnotherCanBeChosen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversVideosOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: it says it failed
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversVideosOnDeviceTest.afterAVideoThatFailsAnotherCanBeChosen(LeftoversVideosOnDeviceTest.kt:66)
+
+INSTRUMENTATION_STATUS: stream=
+Error in afterAVideoThatFailsAnotherCanBeChosen(com.handytools.app.LeftoversVideosOnDeviceTest):
+java.lang.AssertionError: it says it failed
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversVideosOnDeviceTest.afterAVideoThatFailsAnotherCanBeChosen(LeftoversVideosOnDeviceTest.kt:66)
+
+INSTRUMENTATION_STATUS: test=afterAVideoThatFailsAnotherCanBeChosen
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversVideosOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theTrailerIsInSightWhileMadeAndCanBeSaved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversVideosOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: it says so
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversVideosOnDeviceTest.savedByHand(LeftoversVideosOnDeviceTest.kt:52)
+	at com.handytools.app.LeftoversVideosOnDeviceTest.theTrailerIsInSightWhileMadeAndCanBeSaved(LeftoversVideosOnDeviceTest.kt:54)
+
+INSTRUMENTATION_STATUS: stream=
+Error in theTrailerIsInSightWhileMadeAndCanBeSaved(com.handytools.app.LeftoversVideosOnDeviceTest):
+java.lang.AssertionError: it says so
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversVideosOnDeviceTest.savedByHand(LeftoversVideosOnDeviceTest.kt:52)
+	at com.handytools.app.LeftoversVideosOnDeviceTest.theTrailerIsInSightWhileMadeAndCanBeSaved(LeftoversVideosOnDeviceTest.kt:54)
+
+INSTRUMENTATION_STATUS: test=theTrailerIsInSightWhileMadeAndCanBeSaved
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversVideosOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aVideoIsShownWithItsLengthAndItsResultInSight
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversVideosOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aVideoIsShownWithItsLengthAndItsResultInSight
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversVideosOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theFunnyVideoCanBeSaved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversVideosOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theFunnyVideoCanBeSaved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversVideosOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=animateSaysWhatItDoesAndHowLong
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversVideosOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.LeftoversVideosOnDeviceTest.animateSaysWhatItDoesAndHowLong(LeftoversVideosOnDeviceTest.kt:56)
+
+INSTRUMENTATION_STATUS: stream=
+Error in animateSaysWhatItDoesAndHowLong(com.handytools.app.LeftoversVideosOnDeviceTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.LeftoversVideosOnDeviceTest.animateSaysWhatItDoesAndHowLong(LeftoversVideosOnDeviceTest.kt:56)
+
+INSTRUMENTATION_STATUS: test=animateSaysWhatItDoesAndHowLong
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversVideosOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theReelIsInSightWhileMadeAndCanBeSaved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversVideosOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.LeftoversVideosOnDeviceTest.theReelIsInSightWhileMadeAndCanBeSaved(LeftoversVideosOnDeviceTest.kt:53)
+
+INSTRUMENTATION_STATUS: stream=
+Error in theReelIsInSightWhileMadeAndCanBeSaved(com.handytools.app.LeftoversVideosOnDeviceTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.LeftoversVideosOnDeviceTest.theReelIsInSightWhileMadeAndCanBeSaved(LeftoversVideosOnDeviceTest.kt:53)
+
+INSTRUMENTATION_STATUS: test=theReelIsInSightWhileMadeAndCanBeSaved
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversVideosOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=videoStudioShowsTheChosenVideo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversVideosOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=videoStudioShowsTheChosenVideo
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1,973.958
+There were 4 failures:
+1) afterAVideoThatFailsAnotherCanBeChosen(com.handytools.app.LeftoversVideosOnDeviceTest)
+java.lang.AssertionError: it says it failed
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversVideosOnDeviceTest.afterAVideoThatFailsAnotherCanBeChosen(LeftoversVideosOnDeviceTest.kt:66)
+2) theTrailerIsInSightWhileMadeAndCanBeSaved(com.handytools.app.LeftoversVideosOnDeviceTest)
+java.lang.AssertionError: it says so
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.LeftoversVideosOnDeviceTest.savedByHand(LeftoversVideosOnDeviceTest.kt:52)
+	at com.handytools.app.LeftoversVideosOnDeviceTest.theTrailerIsInSightWhileMadeAndCanBeSaved(LeftoversVideosOnDeviceTest.kt:54)
+3) animateSaysWhatItDoesAndHowLong(com.handytools.app.LeftoversVideosOnDeviceTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.LeftoversVideosOnDeviceTest.animateSaysWhatItDoesAndHowLong(LeftoversVideosOnDeviceTest.kt:56)
+4) theReelIsInSightWhileMadeAndCanBeSaved(com.handytools.app.LeftoversVideosOnDeviceTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.LeftoversVideosOnDeviceTest.theReelIsInSightWhileMadeAndCanBeSaved(LeftoversVideosOnDeviceTest.kt:53)
+
+FAILURES!!!
+Tests run: 7,  Failures: 4
+
+
+INSTRUMENTATION_CODE: -1
