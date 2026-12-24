@@ -2,9 +2,9 @@ NEWWORK| report pages 6 photo pages 2
 NEWWORK| report sentences not read []
 NEWWORK| scrub readable at []
 NEWWORK| face video 1 of 6: 414 MB in all, Java 8 MB, native 161 MB, graphics 0 KB
-NEWWORK| face video 2 of 6: 410 MB in all, Java 8 MB, native 157 MB, graphics 0 KB
-NEWWORK| face video 3 of 6: 418 MB in all, Java 8 MB, native 165 MB, graphics 0 KB
-NEWWORK| face video 4 of 6: 407 MB in all, Java 8 MB, native 154 MB, graphics 0 KB
-NEWWORK| face video 5 of 6: 397 MB in all, Java 8 MB, native 143 MB, graphics 0 KB
-NEWWORK| face video 6 of 6: 418 MB in all, Java 8 MB, native 165 MB, graphics 0 KB
+NEWWORK| face video 2 of 6: 400 MB in all, Java 8 MB, native 147 MB, graphics 0 KB
+NEWWORK| face video 3 of 6: 414 MB in all, Java 8 MB, native 161 MB, graphics 0 KB
+NEWWORK| face video 4 of 6: 404 MB in all, Java 8 MB, native 150 MB, graphics 0 KB
+NEWWORK| face video 5 of 6: 412 MB in all, Java 8 MB, native 157 MB, graphics 0 KB
+NEWWORK| face video 6 of 6: 408 MB in all, Java 8 MB, native 154 MB, graphics 0 KB
 NEWWORK| faces left at []
