@@ -1,32 +1,30 @@
-HandyTools-2026-12-24-155219.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGABRT'} None None
-   libsystem_kernel.dylib __pthread_kill  
-   libsystem_pthread.dylib pthread_kill  
-   libsystem_c.dylib abort  
-   libc++abi.dylib __abort_message  
-   libc++abi.dylib demangling_terminate_handler()  
-   libobjc.A.dylib _objc_terminate()  
-   XCTestCore _XCTTerminateHandler()  
-   libc++abi.dylib std::__terminate(void (*)())  
-   libc++abi.dylib __cxxabiv1::failed_throw(__cxxabiv1::__cxa_exception*)  
-   libc++abi.dylib __cxa_throw  
-   libobjc.A.dylib objc_exception_throw  
-   CoreFoundation +[NSException raise:format:]  
-   AVFAudio _AVAE_CheckNoErr(char const*, int, char const*, char const*, int, NSError* __autoreleasing*)  
-   AVFAudio -[AVAudioFile framePosition]  
-   SoundAnalysis None  
-   SoundAnalysis None  
-   SoundAnalysis None  
-   HandyTools.debug.dylib closure #1 in closure #1 in static WhatIsItEyes.listen(_:) WhatIsItSeen.swift 90
-   HandyTools.debug.dylib closure #1 in closure #1 in closure #1 in static OffPool.run<A>(_:) Deadline.swift 222
-   HandyTools.debug.dylib partial apply for closure #1 in closure #1 in closure #1 in static OffPool.run<A>(_:) /<compiler-generated> 
-   HandyTools.debug.dylib autoreleasepool<A, B>(invoking:) /<compiler-generated> 
-   HandyTools.debug.dylib closure #1 in closure #1 in static OffPool.run<A>(_:) Deadline.swift 222
-   HandyTools.debug.dylib thunk for @escaping @callee_guaranteed @Sendable () -> () /<compiler-generated> 
-   libdispatch.dylib _dispatch_call_block_and_release  
-   libdispatch.dylib _dispatch_client_callout  
-   libdispatch.dylib _dispatch_continuation_pop  
-   libdispatch.dylib _dispatch_async_redirect_invoke  
-   libdispatch.dylib _dispatch_root_queue_drain  
-   libdispatch.dylib _dispatch_worker_thread2  
-   libsystem_pthread.dylib _pthread_wqthread  
-   libsystem_pthread.dylib start_wqthread  
+intelligencetasksd-2026-12-24-173935.ips {'codes': '0x0000000000000001, 0x00000001c16bb914', 'rawCodes': [1, 7540029716], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 37682} None
+   libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
+   libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
+   libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
+   libswiftXPC.dylib static XPCPeerRequirement.hasEntitlement(_:)  
+   IntelligenceTasksEngine None  
+   IntelligenceTasksEngine None  
+   IntelligenceTasksEngine None  
+   IntelligenceTasksEngine None  
+   libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
+intelligencetasksd-2026-12-24-173957.ips {'codes': '0x0000000000000001, 0x00000001c16bb914', 'rawCodes': [1, 7540029716], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 38597} None
+   libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
+   libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
+   libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
+   libswiftXPC.dylib static XPCPeerRequirement.hasEntitlement(_:)  
+   IntelligenceTasksEngine None  
+   IntelligenceTasksEngine None  
+   IntelligenceTasksEngine None  
+   IntelligenceTasksEngine None  
+   libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
+intelligencetasksd-2026-12-24-174036.ips {'codes': '0x0000000000000001, 0x00000001c16bb914', 'rawCodes': [1, 7540029716], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 41132} None
+   libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
+   libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
+   libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
+   libswiftXPC.dylib static XPCPeerRequirement.hasEntitlement(_:)  
+   IntelligenceTasksEngine None  
+   IntelligenceTasksEngine None  
+   IntelligenceTasksEngine None  
+   IntelligenceTasksEngine None  
+   libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
