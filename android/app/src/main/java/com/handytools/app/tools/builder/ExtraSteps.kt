@@ -232,7 +232,7 @@ object ExtraSteps {
                     VideoSteps.vertical(ctx, input.uri, blurredEdges = step.settings["fit"] == "blur")?.let { clip(it) } ?: fail()
                 b == Block.VIDEO_GIF && input is Payload.Clip -> {
                     val look = TextTidy.videoGifLook(step.settings["look"])
-                    val made = withContext(Dispatchers.IO) { MediaEngine.videoToGif(ctx, input.uri, look.width, look.spanMs, look.frames, look.speed) }
+                    val made = com.handytools.app.tools.Trouble.watch(ctx, listOf(input.uri)) { MediaEngine.videoToGif(ctx, input.uri, look.width, look.spanMs, look.frames, look.speed, step = it) }
                     if (made == null) fail() else {
                         val bytes = made.first.readBytes()
                         made.first.delete()

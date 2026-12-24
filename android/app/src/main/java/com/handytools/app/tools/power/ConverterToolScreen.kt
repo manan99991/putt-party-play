@@ -48,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.transformer.Transformer
+import com.handytools.app.tools.comeIntoView
 import com.handytools.app.tools.Share
 import com.handytools.app.ui.ChipRow
 import com.handytools.app.ui.Handy
@@ -216,13 +217,13 @@ fun ConverterToolScreen() {
         }
     }
 
-    fun runMedia(out: File, mime: String, start: (Transformer.Listener) -> Transformer) {
+    fun runMedia(from: Uri, out: File, mime: String, start: (Transformer.Listener) -> Transformer) {
         working = true; progress = 0f; reset()
         job = page.long {
-            val why = VideoJob.run({ progress = it }, start)
+            val why = VideoJob.run(ctx, listOf(from), out, { progress = it }, start)
             working = false; progress = null
             if (why == null) { results = listOf(out); resultMime = mime; resultSummary = "Done · ${ConverterEngine.humanSize(out.length())}" }
-            else error = com.handytools.app.I18n.f("Couldn't convert this (%@).", why)
+            else error = com.handytools.app.tools.PhoneRoom.why(ctx, com.handytools.app.I18n.f("Couldn't convert this (%@).", why))
         }
     }
 
@@ -253,13 +254,13 @@ fun ConverterToolScreen() {
             for (u in vids) {
                 val (f, _) = mediaOut(withContext(Dispatchers.IO) { MediaEngine.displayName(ctx, u) })
                 val base = done
-                if (VideoJob.run({ p -> progress = (base + p) / total }) { l -> startVideo(u, f, l) } == null && f.length() > 0) out += f
+                if (VideoJob.run(ctx, listOf(u), f, { p -> progress = (base + p) / total }) { l -> startVideo(u, f, l) } == null && f.length() > 0) out += f
                 done++; progress = done / total.toFloat()
             }
             showImages(out, if (out.map { mimeOf(it, "*/*") }.distinct().size == 1) mimeOf(out[0], "*/*") else "*/*")
             val wanted = vids.size + if (imgTarget == PDF_TARGET) minOf(1, pics.size) else pics.size
             val failed = wanted - out.size
-            if (out.isNotEmpty() && failed > 0) error = com.handytools.app.I18n.f("%@ of %@ couldn't be converted and were left out.", failed, wanted)
+            if (out.isNotEmpty() && failed > 0) error = com.handytools.app.tools.Trouble.take() ?: com.handytools.app.I18n.f("%@ of %@ couldn't be converted and were left out.", failed, wanted)
         }
     }
 
@@ -272,11 +273,11 @@ fun ConverterToolScreen() {
             s != null && s.category == ConverterEngine.Category.PDF -> convertPdf(s)
             s != null && s.category == ConverterEngine.Category.AUDIO -> {
                 val out = ConverterEngine.fresh(ctx, ConverterEngine.baseName(s.name), "m4a")
-                runMedia(out, "audio/mp4") { l -> ConverterEngine.startAudioExport(ctx, s.uri, out, l, AUDIO_BITRATES[audioSel].second) }
+                runMedia(s.uri, out, "audio/mp4") { l -> ConverterEngine.startAudioExport(ctx, s.uri, out, l, AUDIO_BITRATES[audioSel].second) }
             }
             s != null && s.category == ConverterEngine.Category.VIDEO -> {
                 val (out, mime) = mediaOut(s.name)
-                runMedia(out, mime) { l -> startVideo(s.uri, out, l) }
+                runMedia(s.uri, out, mime) { l -> startVideo(s.uri, out, l) }
             }
         }
     }
@@ -406,7 +407,7 @@ fun ConverterToolScreen() {
 
         // ---- error ----
         error?.let {
-            Spacer(Modifier.height(HandyTokens.Space12))
+            Spacer(Modifier.fillMaxWidth().comeIntoView(it, 90).height(HandyTokens.Space12))
             Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, color = HandyColors.Danger)
         }
 

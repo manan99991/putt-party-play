@@ -210,6 +210,8 @@ fun AnimateScreen() {
             Spacer(Modifier.size(8.dp))
             val g = gif
             if (g != null && g.exists()) {
+                com.handytools.app.tools.builder.GifView(remember(g.path) { g.readBytes() }, Modifier.fillMaxWidth().heightIn(max = 300.dp).testTag("animate-gif-moving"))
+                Spacer(Modifier.size(8.dp))
                 HSecondaryButton(I18n.t("Share the GIF"), Modifier.testTag("animate-gif-share")) { Share.file(ctx, g, "image/gif") }
             } else {
                 HSecondaryButton(I18n.t(if (makingGif) "Making GIF…" else "Also make a GIF (for chats)"), Modifier.testTag("animate-gif"), enabled = !makingGif) {

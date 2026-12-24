@@ -252,9 +252,9 @@ fun MediaToolScreen() {
     suspend fun export(edited: EditedMediaItem, configure: (Transformer.Builder) -> Transformer.Builder, outName: String, mime: String, kind: MediaEngine.Kind, /** Looks at what was made before it counts; false throws it away. */ keep: (File) -> Boolean = { true }, onFail: (String) -> Unit): Boolean {
         val out = File(ctx.cacheDir, outName)
         working = true; progress = 0f; status = null; statusIsError = false; kept = null
-        val why = VideoJob.run({ progress = it }) { l -> configure(Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS)).addListener(l).build().also { it.start(edited, out.absolutePath) } }
+        val why = VideoJob.run(ctx, listOfNotNull(edited.mediaItem.localConfiguration?.uri), out, { progress = it }) { l -> configure(com.handytools.app.tools.power.VideoJob.builder(ctx)).addListener(l).build().also { it.start(edited, out.absolutePath) } }
         working = false; progress = null
-        if (why != null) { onFail(why); return false }
+        if (why != null) { val stuck = com.handytools.app.tools.Trouble.take(); if (stuck != null) fail(stuck) else onFail(why); return false }
         if (!keep(out)) { out.delete(); return false }
         resultBytes = out.length(); resultDims = withContext(Dispatchers.IO) { if (kind == MediaEngine.Kind.VIDEO) MediaEngine.videoDims(ctx, Uri.fromFile(out)) else "audio" }
         ready += Ready(out, mime, kind)
@@ -475,7 +475,7 @@ fun MediaToolScreen() {
                 if (v == null) { fail("Pick a video for this one."); return }
                 working = true; status = null; ready.clear(); kept = null
                 job = page.long {
-                    val out = withContext(Dispatchers.IO) { MediaEngine.videoToGif(ctx, v, 320) }
+                    val out = com.handytools.app.tools.Trouble.watch(ctx, listOf(v)) { MediaEngine.videoToGif(ctx, v, 320, step = it) }
                     if (out == null) { working = false; fail("Couldn't read frames from that video. Try a short MP4."); return@long }
                     working = false
                     result = out.second; resultTransparent = false; resultBytes = out.first.length(); resultDims = "${out.second.width}×${out.second.height}"
@@ -524,7 +524,10 @@ fun MediaToolScreen() {
         com.handytools.app.tools.AskForWork(if (boxes.isEmpty() || ready.isNotEmpty()) null else boxes.toList())
         val shown = result ?: photo?.bitmap
         val vid = video
-        if (shown != null) {
+        // A finished GIF moves here, as it will where it's sent; the first frame alone says nothing about it.
+        val moving = ready.singleOrNull()?.takeIf { it.mime == "image/gif" && result != null && !working }
+        if (moving != null) com.handytools.app.tools.builder.GifView(remember(moving.file.path) { moving.file.readBytes() }, Modifier.fillMaxWidth().heightIn(max = 320.dp).clip(RoundedCornerShape(16.dp)).testTag("media-gif"))
+        else if (shown != null) {
             PhotoCanvas(shown, transparent = resultTransparent, redact = !choosing && tab == 2 && result == null, guide = !choosing && tab == 3 && passportResult == null, boxes = boxes)
         } else if (vid != null) {
             key(vid) {

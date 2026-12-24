@@ -58,7 +58,7 @@ class SafetyFixesOnDeviceTest {
         val item = EditedMediaItem.Builder(MediaItem.Builder().setUri(Uri.fromFile(png)).setImageDurationMs(12_000).build()).setFrameRate(30)
             .setEffects(Effects(emptyList(), listOf(OverlayEffect(ImmutableList.of<TextureOverlay>(over))))).build()
         val out = File(ctx.cacheDir, "number-${System.nanoTime()}.mp4")
-        val why = VideoJob.run({}) { l -> Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(VideoJob.PATIENCE_MS).addListener(l).build().also { it.start(Composition.Builder(listOf(EditedMediaItemSequence(listOf(item)))).build(), out.absolutePath) } }
+        val why = VideoJob.run(ctx, emptyList(), out, {}) { l -> Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(VideoJob.PATIENCE_MS).addListener(l).build().also { it.start(Composition.Builder(listOf(EditedMediaItemSequence(listOf(item)))).build(), out.absolutePath) } }
         assertNull(why); out
     }
 
@@ -89,7 +89,7 @@ class SafetyFixesOnDeviceTest {
         val made = File(ctx.cacheDir, "face-${System.nanoTime()}.mp4"); val out = File(ctx.cacheDir, "face-clean-${System.nanoTime()}.mp4")
         val times = (0..18).map { 0.05 + it * 0.31 }
         runBlocking {
-            assertNull(VideoJob.run({}) { l -> Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(VideoJob.PATIENCE_MS).addListener(l).build().also { it.start(Composition.Builder(listOf(EditedMediaItemSequence(listOf(item)))).build(), made.absolutePath) } })
+            assertNull(VideoJob.run(ctx, emptyList(), made, {}) { l -> Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(VideoJob.PATIENCE_MS).addListener(l).build().also { it.start(Composition.Builder(listOf(EditedMediaItemSequence(listOf(item)))).build(), made.absolutePath) } })
         }
         assertTrue("the test's own video has to show a face", times.count { faces(frame(made, it)) > 0 } >= 14)
         // Six times over in one go, with the memory watched: the process once died here (24 Dec), in the phone's own memory cleaner.
@@ -111,7 +111,7 @@ class SafetyFixesOnDeviceTest {
         val plain = File(ctx.cacheDir, "sky-${System.nanoTime()}.mp4"); val out = File(ctx.cacheDir, "sky-clean-${System.nanoTime()}.mp4")
         runBlocking {
             val item = EditedMediaItem.Builder(MediaItem.Builder().setUri(Uri.fromFile(png)).setImageDurationMs(2_000).build()).setFrameRate(30).build()
-            assertNull(VideoJob.run({}) { l -> Transformer.Builder(ctx).addListener(l).build().also { it.start(Composition.Builder(listOf(EditedMediaItemSequence(listOf(item)))).build(), plain.absolutePath) } })
+            assertNull(VideoJob.run(ctx, emptyList(), plain, {}) { l -> Transformer.Builder(ctx).addListener(l).build().also { it.start(Composition.Builder(listOf(EditedMediaItemSequence(listOf(item)))).build(), plain.absolutePath) } })
             val r = ScrubberEngine.scrubVideo(ctx, Uri.fromFile(plain), out, faces = true, text = true)
             assertNull(r.why, r.why); assertFalse(r.found); assertTrue(out.length() > 0)
         }

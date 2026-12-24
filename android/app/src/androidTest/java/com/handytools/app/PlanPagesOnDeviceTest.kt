@@ -18,7 +18,7 @@ class PlanPagesOnDeviceTest {
     private fun sh(c: String) = ParcelFileDescriptor.AutoCloseInputStream(inst.uiAutomation.executeShellCommand(c)).use { String(it.readBytes()) }
     @Before fun up() { h = Hands() }
     @After fun down() { sh("settings put system font_scale 1.0"); I18n.choose(h.ctx, ""); h.close() }
-    private fun ask(s: String) { inst.runOnMainSync { BuilderHandoff.ask = s }; h.open("builder"); Thread.sleep(1500) }
+    private fun ask(s: String) { h.open("builder"); inst.runOnMainSync { BuilderHandoff.ask = s }; Thread.sleep(1800) }
     /** The words on each button: this page's tags aren't seen from outside. */
     private fun w(tag: String) = I18n.t(mapOf("plan-no" to "No, something else", "plan-else-change" to "Change the steps", "plan-else-say" to "Say it another way", "which-first" to "Leave that part out")[tag]!!)
     private fun press(tag: String) { h.tap(w(tag)); Thread.sleep(1200) }

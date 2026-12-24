@@ -17,7 +17,6 @@ import com.handytools.app.tools.power.MediaEngine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import kotlin.coroutines.resume
 
@@ -34,24 +33,11 @@ object VideoSteps {
     private suspend fun export(ctx: Context, item: EditedMediaItem, out: File, bitrate: Int?): Boolean =
         com.handytools.app.tools.KeepGoing.during(ctx) { exportNow(ctx, item, out, bitrate) }
 
-    private suspend fun exportNow(ctx: Context, item: EditedMediaItem, out: File, bitrate: Int?): Boolean = withContext(Dispatchers.Main) {
-        withTimeoutOrNull(15 * 60_000L) {
-            suspendCancellableCoroutine<Boolean> { cont ->
-                val listener = object : Transformer.Listener {
-                    override fun onCompleted(composition: Composition, exportResult: ExportResult) { if (cont.isActive) cont.resume(true) }
-                    override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) { if (cont.isActive) cont.resume(false) }
-                }
-                try {
-                    val b = Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(listener)
-                    if (bitrate != null) b.setEncoderFactory(
-                        DefaultEncoderFactory.Builder(ctx).setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate).build()).build())
-                    val t = b.build()
-                    cont.invokeOnCancellation { runCatching { t.cancel() } }
-                    t.start(item, out.absolutePath)
-                } catch (_: Throwable) { if (cont.isActive) cont.resume(false) }
-            }
-        } ?: false
-    }
+    private suspend fun exportNow(ctx: Context, item: EditedMediaItem, out: File, bitrate: Int?): Boolean = com.handytools.app.tools.power.VideoJob.run(ctx, listOfNotNull(item.mediaItem.localConfiguration?.uri), out, {}) { l ->
+        val b = com.handytools.app.tools.power.VideoJob.builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(l)
+        if (bitrate != null) b.setEncoderFactory(DefaultEncoderFactory.Builder(ctx).setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate).build()).build())
+        b.build().also { it.start(item, out.absolutePath) }
+    } == null
 
     /** The video under [limit] bytes, and never bigger than it was: see [com.handytools.app.tools.power.Smaller]. Null only when it can't be read at all. */
     suspend fun shrink(ctx: Context, uri: Uri, limit: Long): File? = com.handytools.app.tools.power.Smaller.video(ctx, uri, limit) { _, h, rate ->
