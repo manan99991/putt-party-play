@@ -1,5 +1,5 @@
-    rules: 14.44862293037037 ms a sentence
-BUILD SUCCESSFUL in 5m 7s
+    rules: 16.652833389211136 ms a sentence
+BUILD SUCCESSFUL in 5m 58s
 
 == today's rules
          of  right   tap  wrong  opposite right+order
@@ -950,3 +950,151 @@ es:107 | fuegos artificiales en esto y también cambia el fondo de esto y luego 
 es:108 | rápido, qué pone en esta página web, prfa | none | pageText|@lens | WRONG | 
 it:110 | un fotogramma di questo video del matrimonio + converti questo in webp nn togliere laudio | none | videoStill+convertImage|videoStill+@converter|@video+convertImage|@video+@converter | WRONG | 
 es:110 | cambia el fondo de esto y después esto en gif | @gifmaker+stripLocation | @videofx+videoGif|@videofx+@gifmaker | WRONG | 
+
+== today's rules
+         of  right   tap  wrong  opposite right+order
+all     374    231     5    138         1         215   62%
+en      374    231     5    138         1         215   62%
+one-expenseRow | add the receipt to my expenses | readText+expenseRow+addToList | expenseRow | WRONG | 
+bare-expenseRow | add the receipt to my expenses | readText+expenseRow+addToList | expenseRow | WRONG | 
+one-chatLink | whatsapp a number without saving it | ? | chatLink | tap | 
+bare-chatLink | whatsapp a number without saving it | ? | chatLink | tap | 
+one-returnBy | remind me before the return window closes | none | returnBy | WRONG | 
+bare-returnBy | remind me before the return window closes | none | returnBy | WRONG | 
+bare-videoSpeed | change the speed of the video | none | videoSpeed | WRONG | 
+two-2 | resize the photo to 600x600, then translate the text to French, then send it on whatsapp | readText+translate+>whatsapp | resizePhoto+translate+>whatsapp | WRONG | 
+two-4 | keep only the first 20 seconds of the video, then take the sound out of the video, then send it as a message | videoTrim+videoAudio+>message | videoTrim+videoMute+>message | WRONG | OPPOSITE
+two-5 | make a qr code from the link, then remind me before the return window closes | makeQr | makeQr+returnBy | WRONG | 
+two-8 | remove the tracking from the link, then translate the text to French, then whatsapp a number without saving it | ? | cleanLinks+translate+chatLink | WRONG | 
+two-12 | make a passport photo, then remind me before the return window closes | passportPhoto | passportPhoto+returnBy | WRONG | 
+two-15 | put a watermark saying SAMPLE on the photo, then make a qr code of my contact details, then summarize the text in 3 sentences | readText+contactQr | watermark+contactQr+summarize | WRONG | 
+two-18 | get the text out of the pdf, then turn the text into a table | pdfText | pdfText+makeTable | WRONG | 
+two-19 | find the links and phone numbers in the text, then whatsapp a number without saving it | ? | pullDetails+chatLink | WRONG | 
+two-23 | put an emoji on every face, then make a meme from the photo with the words SAMPLE, then email it | meme+>email | emojiFaces+meme+>email | WRONG | 
+two-29 | remove the location from the photo, then turn the photo into a drawing | stripLocation | stripLocation+artFilter | WRONG | 
+two-30 | lock the pdf with a password 1234, then make a qr code of my contact details, then send it as a message | pdfText+contactQr+>message | pdfLock+contactQr+>message | WRONG | 
+two-32 | remove extra spaces from the text, then turn the text into a pdf, then shrink the pdf under 8 MB | pdfText+cleanText+textPdf | cleanText+textPdf+pdfShrink | WRONG | 
+two-34 | read the qr code, then turn the text into a pdf | makeQr | readCode+textPdf | WRONG | 
+two-37 | remove the background from the photo, then describe the photo | describe | cutout+describe | WRONG | 
+two-39 | turn the photo into a drawing, then make a sticker from the photo, then shrink the photo under 8 MB | shrinkImage+sticker | artFilter+sticker+shrinkImage | WRONG | 
+two-42 | resize the photo to 600x600, then read the text aloud | readText+readAloud | resizePhoto+readAloud | WRONG | 
+two-43 | hide the faces in the photo, then read the receipt | hideSensitive | hideSensitive+pullReceipt | WRONG | 
+two-44 | make a qr code for my wifi, then read the receipt | readText+wifiQr | wifiQr+pullReceipt | WRONG | 
+two-45 | turn the photo into a drawing, then shrink the photo under 8 MB, then email it | shrinkImage+>email | artFilter+shrinkImage+>email | WRONG | 
+two-46 | brighten the photo, then make a passport photo, then check if the message is a scam | readText+scamCheck | enhance+passportPhoto+scamCheck | WRONG | 
+two-48 | summarize the text in 3 sentences, then make a qr code of my contact details | contactQr | summarize+contactQr | WRONG | 
+two-49 | what is this, then whatsapp a number without saving it, then translate the text to French | ? | identify+chatLink+translate | WRONG | 
+two-50 | make a to do list from the text, then whatsapp a number without saving it | ? | actionItems+chatLink | WRONG | 
+two-52 | copy the text from the photo, then compare the prices | readText | readText+priceCompare | tap | 
+two-53 | save the photo as png, then describe the photo | describe | convertImage+describe | WRONG | 
+two-55 | take a still from the video, then read the text aloud | videoStill | videoStill+readAloud | WRONG | 
+two-58 | change the voice in the recording, then translate the text to French | voiceChange | voiceChange+translate | WRONG | 
+two-60 | compare the prices, then translate the text to French, then add the event to my calendar | calendarEvent | priceCompare+translate+calendarEvent | WRONG | 
+two-62 | make a qr code for my wifi, then add my signature to the photo | readText+wifiQr | wifiQr+stamp | WRONG | 
+two-63 | shrink the video under 8 MB, then save the sound of the video as mp3 | videoAudio | videoShrink+videoAudio | WRONG | 
+two-66 | make a to do list from the text, then turn the text into a table | @lens | actionItems+makeTable | WRONG | 
+two-68 | compare the prices, then translate the text to French, then send it on whatsapp | translate+>whatsapp | priceCompare+translate+>whatsapp | WRONG | 
+two-70 | get the video ready for tiktok, then take the sound out of the video, then send it on whatsapp | postTo+>whatsapp | postTo+videoMute+>whatsapp | WRONG | 
+two-71 | shrink the video under 8 MB, then take a still from the video, then put a watermark saying SAMPLE on the photo | videoStill | videoShrink+videoStill+watermark | WRONG | 
+two-80 | make a qr code of my contact details, then remove the location from the photo | readText+contactQr | contactQr+stripLocation | WRONG | 
+two-82 | remove the background from the photo, then summarize the text in 3 sentences | readText+summarize | cutout+summarize | WRONG | 
+two-87 | make a meme from the photo with the words SAMPLE, then describe the photo | meme | meme+describe | WRONG | 
+two-88 | brighten the photo, then remove the location from the photo, then put an emoji on every face | enhance+stripLocation | enhance+stripLocation+emojiFaces | WRONG | 
+two-89 | make a qr code for my wifi, then save the photo as png | readText+wifiQr | wifiQr+convertImage | WRONG | 
+two-90 | make a qr code of my contact details, then whatsapp a number without saving it | ? | contactQr+chatLink | WRONG | 
+two-96 | hide the faces in the photo, then email it | hideSensitive+shrinkImage+>email | hideSensitive+>email | WRONG | 
+two-97 | make a qr code for my wifi, then turn the photo into a drawing, then send it on whatsapp | readText+wifiQr+>whatsapp | wifiQr+artFilter+>whatsapp | WRONG | 
+two-98 | turn the photo into a pdf, then shrink the pdf under 8 MB | none | photoPdf+pdfShrink | WRONG | 
+two-99 | make a meme from the photo with the words SAMPLE, then read the text aloud, then send it on whatsapp | meme+>whatsapp | meme+readAloud+>whatsapp | WRONG | 
+two-100 | turn the photo into a drawing, then make a sticker from the photo | sticker | artFilter+sticker | WRONG | 
+two-101 | make an emoji mosaic from the photo, then save the photo as png, then translate the text to French | convertImage+emojiMosaic | emojiMosaic+convertImage+translate | WRONG | 
+two-102 | put an emoji on every face, then translate the text to French, then make a qr code from the link | translate+makeQr | emojiFaces+translate+makeQr | WRONG | 
+two-103 | turn the photo into a drawing, then put an emoji on every face | emojiFaces | artFilter+emojiFaces | WRONG | 
+two-104 | save the sound of the video as mp3, then add the event to my calendar | videoAudio | videoAudio+calendarEvent | WRONG | 
+two-105 | remove the location from the photo, then find the links and phone numbers in the text | readText+pullDetails | stripLocation+pullDetails | WRONG | 
+two-106 | make a passport photo, then rewrite the text more politely, then remove extra spaces from the text | readText+cleanText+rewrite | passportPhoto+rewrite+cleanText | WRONG | 
+two-107 | make an emoji mosaic from the photo, then make a qr code from the link | emojiMosaic | emojiMosaic+makeQr | WRONG | 
+two-108 | what is this, then read the text aloud, then make a to do list from the text | actionItems+readAloud | identify+readAloud+actionItems | WRONG | 
+two-111 | what is this, then make a to do list from the text, then send it on whatsapp | actionItems+>whatsapp | identify+actionItems+>whatsapp | WRONG | 
+two-112 | read the receipt, then turn the text into a pdf | photoPdf | pullReceipt+textPdf | WRONG | 
+two-117 | keep only pages 2-3 of the pdf, then email it | pdfPages+pdfShrink+>email | pdfPages+>email | WRONG | 
+two-118 | compare the prices, then turn the text into a pdf | textPdf | priceCompare+textPdf | WRONG | 
+two-119 | make a qr code of my contact details, then read the text aloud | contactQr | contactQr+readAloud | WRONG | 
+two-120 | resize the photo to 600x600, then save the business card to my contacts | readText+businessCard | resizePhoto+businessCard | WRONG | 
+two-122 | make an emoji mosaic from the photo, then read the text aloud | emojiMosaic | emojiMosaic+readAloud | WRONG | 
+two-123 | take the sound out of the video, then get the video ready for tiktok, then send it on whatsapp | postTo+>whatsapp | videoMute+postTo+>whatsapp | WRONG | 
+two-125 | make a sticker from the photo, then whatsapp a number without saving it | ? | sticker+chatLink | WRONG | 
+two-126 | read the qr code, then whatsapp a number without saving it, then find the links and phone numbers in the text | ? | readCode+chatLink+pullDetails | WRONG | 
+two-127 | keep only pages 2-3 of the pdf, then lock the pdf with a password 1234, then make a to do list from the text | pdfPages+pdfText+actionItems | pdfPages+pdfLock+actionItems | WRONG | 
+two-130 | make a passport photo, then check if the message is a scam | readText+scamCheck | passportPhoto+scamCheck | WRONG | 
+two-131 | remove the location from the photo, then read the text aloud | readText+readAloud | stripLocation+readAloud | WRONG | 
+two-134 | check if the message is a scam, then make a qr code from the link, then send it as a message | makeQr+>message | scamCheck+makeQr+>message | WRONG | 
+two-137 | make a sticker from the photo, then add it to my running list | sticker | sticker+addToList | WRONG | 
+two-138 | make a passport photo, then make a qr code for my wifi, then remind me before the return window closes | readText+wifiQr | passportPhoto+wifiQr+returnBy | WRONG | 
+two-139 | make a sticker from the photo, then make a qr code for my wifi, then send it on whatsapp | readText+wifiQr+>whatsapp | sticker+wifiQr+>whatsapp | WRONG | 
+two-140 | keep only pages 2-3 of the pdf, then whatsapp a number without saving it | none | pdfPages+chatLink | WRONG | 
+two-142 | transcribe the recording, then read the text aloud | speechText | speechText+readAloud | tap | 
+two-147 | make a qr code for my wifi, then shrink the photo under 8 MB | readText+wifiQr | wifiQr+shrinkImage | WRONG | 
+two-149 | add the receipt to my expenses, then make a qr code from the link, then remind me before the return window closes | readText+returnBy | expenseRow+makeQr+returnBy | WRONG | 
+two-150 | remove the location from the photo, then turn the photo into a drawing, then brighten the photo | enhance+stripLocation | stripLocation+artFilter+enhance | WRONG | 
+two-151 | turn the photo into a drawing, then summarize the text in 3 sentences | readText+summarize | artFilter+summarize | WRONG | 
+two-152 | keep only the first 20 seconds of the video, then send it as a message | videoTrim+videoShrink+>message | videoTrim+>message | WRONG | 
+two-155 | remove the tracking from the link, then make a qr code of my contact details | contactQr | cleanLinks+contactQr | WRONG | 
+two-156 | put a watermark saying SAMPLE on the photo, then turn the text into a table | watermark | watermark+makeTable | WRONG | 
+two-158 | rewrite the text more politely, then make a qr code of my contact details | contactQr | rewrite+contactQr | WRONG | 
+two-159 | remove the location from the photo, then add it to my running list | stripLocation | stripLocation+addToList | WRONG | 
+two-160 | put an emoji on every face, then remove the background from the photo | cutout | emojiFaces+cutout | WRONG | 
+two-162 | remove the tracking from the link, then turn the text into a table | cleanLinks | cleanLinks+makeTable | WRONG | 
+two-163 | read the receipt, then find the links and phone numbers in the text, then send it on whatsapp | readText+pullDetails+>whatsapp | pullReceipt+pullDetails+>whatsapp | WRONG | 
+two-166 | take the sound out of the video, then add snow to the video, then send it as a message | videoCelebrate+>message | videoMute+videoCelebrate+>message | WRONG | 
+two-167 | make a qr code from the link, then resize the photo to 600x600 | readText+makeQr | makeQr+resizePhoto | WRONG | 
+two-168 | what is this, then translate the text to French, then check if the message is a scam | scamCheck+translate | identify+translate+scamCheck | WRONG | 
+two-169 | shrink the video under 8 MB, then turn the video into a gif | videoGif | videoShrink+videoGif | WRONG | 
+two-170 | make a sticker from the photo, then check if the message is a scam, then rewrite the text more politely | readText+scamCheck+rewrite | sticker+scamCheck+rewrite | WRONG | 
+two-171 | put an emoji on every face, then compare the prices | @pricecheck | emojiFaces+priceCompare | WRONG | 
+two-176 | make a qr code for my wifi, then resize the photo to 600x600 | readText+wifiQr | wifiQr+resizePhoto | WRONG | 
+two-177 | what is this, then whatsapp a number without saving it | ? | identify+chatLink | WRONG | 
+two-179 | check if the message is a scam, then add the event to my calendar, then send it as a message | calendarEvent+>message | scamCheck+calendarEvent+>message | WRONG | 
+two-183 | put an emoji on every face, then add the event to my calendar | calendarEvent | emojiFaces+calendarEvent | WRONG | 
+two-185 | make an emoji mosaic from the photo, then add the event to my calendar, then send it as a message | emojiMosaic+>message | emojiMosaic+calendarEvent+>message | WRONG | 
+two-186 | rewrite the text more politely, then turn the text into a table | rewrite | rewrite+makeTable | WRONG | 
+two-187 | turn the text into a pdf, then lock the pdf with a password 1234 | pdfLock | textPdf+pdfLock | WRONG | 
+two-188 | change the voice in the recording, then rewrite the text more politely | voiceChange | voiceChange+rewrite | WRONG | 
+two-190 | summarize the text in 3 sentences, then whatsapp a number without saving it, then make a qr code of my contact details | ? | summarize+chatLink+contactQr | WRONG | 
+two-196 | make a meme from the photo with the words SAMPLE, then save the business card to my contacts | meme | meme+businessCard | WRONG | 
+two-197 | make a qr code for my wifi, then add it to my running list | wifiQr | wifiQr+addToList | WRONG | 
+two-198 | make an emoji mosaic from the photo, then put an emoji on every face | emojiMosaic | emojiMosaic+emojiFaces | WRONG | 
+two-199 | remove the background from the photo, then make an emoji mosaic from the photo, then make a meme from the photo with the words SAMPLE | cutout+meme | cutout+emojiMosaic+meme | WRONG | 
+two-200 | translate the text to French, then add the event to my calendar, then send it on whatsapp | calendarEvent+>whatsapp | translate+calendarEvent+>whatsapp | WRONG | 
+two-201 | read the qr code, then find the links and phone numbers in the text | readCode | readCode+pullDetails | WRONG | 
+two-202 | read the receipt, then read the text aloud, then send it as a message | readText+readAloud+>message | pullReceipt+readAloud+>message | WRONG | 
+two-203 | whatsapp a number without saving it, then make a qr code of my contact details | ? | chatLink+contactQr | WRONG | 
+two-206 | translate the text to French, then turn the text into a table | translate | translate+makeTable | WRONG | 
+two-207 | put an emoji on every face, then remind me before the return window closes | emojiFaces | emojiFaces+returnBy | WRONG | 
+two-208 | turn the text into a table, then add it to my running list | addToList | makeTable+addToList | WRONG | 
+two-211 | make a sticker from the photo, then add the receipt to my expenses | readText+expenseRow+addToList | sticker+expenseRow | WRONG | 
+two-212 | summarize the text in 3 sentences, then add the event to my calendar | calendarEvent | summarize+calendarEvent | WRONG | 
+two-213 | take a still from the video, then remove the background from the photo, then compare the prices | videoStill | videoStill+cutout+priceCompare | WRONG | 
+two-215 | make a qr code for my wifi, then shrink the photo under 8 MB, then send it on whatsapp | readText+wifiQr+>whatsapp | wifiQr+shrinkImage+>whatsapp | WRONG | 
+two-217 | save the photo as png, then turn the text into a table | convertImage | convertImage+makeTable | WRONG | 
+two-218 | take the sound out of the video, then get the video ready for tiktok, then take a still from the video | videoMute+videoStill | videoMute+postTo+videoStill | WRONG | 
+two-221 | save the photo as png, then whatsapp a number without saving it | ? | convertImage+chatLink | WRONG | 
+two-222 | hide the faces in the photo, then describe the photo, then send it on whatsapp | @scrubber | hideSensitive+describe+>whatsapp | WRONG | 
+two-225 | make a qr code of my contact details, then make a qr code for my wifi | wifiQr | contactQr+wifiQr | WRONG | 
+two-226 | brighten the photo, then put an emoji on every face, then resize the photo to 600x600 | enhance+resizePhoto | enhance+emojiFaces+resizePhoto | WRONG | 
+two-228 | change the speed of the video to 2x, then get the video ready for tiktok, then turn the video into a gif | postTo | videoSpeed+postTo+videoGif | WRONG | 
+two-229 | what is this, then summarize the text in 3 sentences, then email it | summarize+>email | identify+summarize+>email | WRONG | 
+two-230 | make a meme from the photo with the words SAMPLE, then add the receipt to my expenses, then check if the message is a scam | meme | meme+expenseRow+scamCheck | WRONG | 
+two-231 | take a still from the video, then make a qr code for my wifi | videoAudio+speechText+wifiQr | videoStill+wifiQr | WRONG | 
+two-232 | put an emoji on every face, then add it to my running list | emojiFaces | emojiFaces+addToList | WRONG | 
+two-233 | keep only pages 2-3 of the pdf, then get the text out of the pdf, then turn the text into a table | pdfPages+pdfText | pdfPages+pdfText+makeTable | WRONG | 
+two-234 | make a meme from the photo with the words SAMPLE, then make a passport photo | meme | meme+passportPhoto | WRONG | 
+two-236 | remove extra spaces from the text, then whatsapp a number without saving it, then send it as a message | ? | cleanText+chatLink+>message | WRONG | 
+two-237 | make a sticker from the photo, then make a qr code for my wifi | readText+wifiQr | sticker+wifiQr | WRONG | 
+two-239 | compare the prices, then make a qr code from the link, then remove the background from the photo | readText+makeQr | priceCompare+makeQr+cutout | WRONG | 
+two-240 | add the receipt to my expenses, then email it | readText+expenseRow+addToList+>email | expenseRow+>email | WRONG | 
+two-241 | whatsapp a number without saving it, then remove extra spaces from the text | ? | chatLink+cleanText | tap | 
+two-243 | rotate the video, then send it on whatsapp | videoRotate+videoShrink+>whatsapp | videoRotate+>whatsapp | WRONG | 
+two-246 | describe the photo, then make a qr code from the link, then send it on whatsapp | readText+makeQr+>whatsapp | describe+makeQr+>whatsapp | WRONG | 
+two-249 | make a sticker from the photo, then read the receipt, then turn the text into a pdf | sticker+photoPdf | sticker+pullReceipt+textPdf | WRONG | 
+two-250 | make a qr code of my contact details, then save the business card to my contacts | readText+contactQr | contactQr+businessCard | WRONG | 
