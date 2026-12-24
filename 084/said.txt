@@ -1,0 +1,11 @@
+LIST {Back} | Shrink big videos | Shrink big videos | Only videos: make the biggest ones smaller | Nothing big enough to shrink — your photos and videos are already small. | {Look again} | Look again
+PRESS None
+Traceback (most recent call last):
+  File "/home/runner/work/putt-party-play/putt-party-play/.github/hands/hands.py", line 152, in main
+    try: exec(open(f'{IN}/{f}').read(),G)
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 24, in <module>
+  File "<string>", line 16, in V
+TypeError: 'NoneType' object is not subscriptable
+
+[44 s]
