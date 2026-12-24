@@ -64,7 +64,7 @@ class LeftoversPagesOnDeviceTest {
     }
     @Test fun seeThemAllIsSolid() {
         open("pdfconvert", pdf("three.pdf", 3), "3 pages"); h.tap("Turn into photos"); assertTrue(h.until(60, "3 photos")); h.tap("See them all"); assertTrue(h.until(15, "3 files")); val said = ocr(); h.shot("see-all"); assertTrue(said, said.contains("3 files")); for (w in listOf("Turn into", "one per page", "See them all")) assertFalse("'$w' shows through: $said", said.contains(w)); h.ui.pressBack()
-        fresh("converter"); h.offer = listOf(asset("person.jpg"), asset("letter.jpg"), asset("receipt1.jpg")); h.open("converter"); h.tap("Choose a file"); Thread.sleep(3000); h.shot("format-chosen"); h.tap("JPG||PNG"); h.tap("Convert||Convert 3||Convert all"); assertTrue(h.until(60, "See them all")); h.tap("See them all"); assertTrue(h.until(15, "3 files")); val two = ocr(); h.shot("format-see-all"); for (w in listOf("See them all", "Choose a file")) assertFalse("'$w' shows through: $two", two.contains(w))
+        fresh("converter"); h.offer = listOf(asset("person.jpg"), asset("letter.jpg"), asset("receipt1.jpg")); h.open("converter"); h.tap("Choose several photos or videos"); Thread.sleep(4000); h.shot("format-chosen"); h.tap("PNG"); h.tap("Convert||Convert 3||Convert all"); assertTrue(h.until(60, "See them all")); h.tap("See them all"); assertTrue(h.until(15, "3 files")); val two = ocr(); h.shot("format-see-all"); for (w in listOf("See them all", "Choose a file")) assertFalse("'$w' shows through: $two", two.contains(w))
     }
     @Test fun aTableIsShownBeforeItIsSaved() {
         h.offer = listOf(asset("table.jpg")); fresh("scancsv"); h.open("scancsv"); h.tap("Choose a photo or screenshot"); assertTrue(h.until(60, "Save as Excel") || h.find("Save as Excel") != null)

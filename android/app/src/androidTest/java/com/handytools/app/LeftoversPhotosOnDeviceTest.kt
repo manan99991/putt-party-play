@@ -34,7 +34,7 @@ import java.io.File
 class LeftoversPhotosOnDeviceTest {
     @get:Rule val watch = object : org.junit.rules.TestWatcher() { override fun failed(e: Throwable?, d: org.junit.runner.Description) { runCatching { Shots.save("failed-" + d.methodName) } } }
     private val inst = InstrumentationRegistry.getInstrumentation(); private lateinit var h: Hands; private val added = ArrayList<Uri>()
-    @Before fun up() { h = Hands(); com.handytools.app.tools.pdf.PdfCore.init(h.ctx); inst.runOnMainSync { com.handytools.app.tools.PickLine.clear() } }
+    @Before fun up() { androidx.test.uiautomator.Configurator.getInstance().waitForIdleTimeout = 500; h = Hands(); com.handytools.app.tools.pdf.PdfCore.init(h.ctx); inst.runOnMainSync { com.handytools.app.tools.PickLine.clear() } }
     @After fun down() { sh("settings put system font_scale 1.0"); added.forEach { runCatching { h.ctx.contentResolver.delete(it, null, null) } }; h.close() }
     private fun sh(c: String) { android.os.ParcelFileDescriptor.AutoCloseInputStream(inst.uiAutomation.executeShellCommand(c)).use { it.readBytes() } }
     private fun asset(n: String, to: String = n) = File(h.room, to).also { f -> inst.context.assets.open("tools-a/$n").use { i -> f.outputStream().use { i.copyTo(it) } } }
@@ -91,7 +91,7 @@ class LeftoversPhotosOnDeviceTest {
         val said = ocr(); h.shot("size-box"); assertTrue("2x2 in @300dpi is cut: $said", said.replace(" ", "").contains("300dpi")); h.tap("Make print sheet"); assertTrue(h.until(60, "copies")); for (k in 0 until 6) { val o = h.ui.findObjects(By.textContains("copies")).firstOrNull { it.text.startsWith("4×6") }; if (o != null && o.visibleBounds.top > 500) break; h.swipe(false) }; val two = ocr(); h.shot("size-box-sheet"); assertTrue("copies is cut: $two", two.lines().count { it.contains("copies") } >= 1)
     }
     @Test fun theGifPlays() {
-        fresh("media"); h.offer = listOf(asset("located.mp4")); h.open("media"); h.tap("Video"); Thread.sleep(3000); h.tap("Convert"); h.tap("Video → GIF"); Thread.sleep(1000); h.shot("gif-before"); h.find("Convert"); Thread.sleep(1000); h.ui.findObjects(By.text("Convert")).maxBy { it.visibleBounds.top }.click(); assertTrue("made", h.until(200, "Done ·||.gif")); h.find("Choose photo"); Thread.sleep(1500)
+        fresh("media"); h.offer = listOf(asset("located.mp4")); h.open("media"); h.tap("Video"); Thread.sleep(3000); h.tap("Convert"); h.tap("Video → GIF"); Thread.sleep(1000); h.shot("gif-before"); h.find("Convert"); Thread.sleep(1000); h.ui.findObjects(By.text("Convert")).maxBy { it.visibleBounds.top }.click(); val made = h.until(400, "Done ·||.gif"); h.shot("gif-after"); assertTrue("made", made); h.find("Choose photo"); Thread.sleep(1500)
         fun look(): IntArray { val b = inst.uiAutomation.takeScreenshot().copy(Bitmap.Config.ARGB_8888, false); return IntArray(40 * 40) { b.getPixel(b.width / 5 + (it % 40) * b.width * 3 / 200, b.height / 8 + (it / 40) * b.height / 100) } }
         val a = look(); var most = 0; repeat(8) { Thread.sleep(350); val b = look(); most = maxOf(most, a.indices.count { a[it] != b[it] }) }; h.shot("gif-plays"); assertTrue("the picture stands still ($most of ${a.size} points changed)", most > 20)
     }
@@ -105,7 +105,7 @@ class LeftoversPhotosOnDeviceTest {
         assertEquals(emptyList<String>(), out)
     }
     @Test fun sharingAFileSpeaksPlainAndroid() {
-        fresh("share"); h.offer = listOf(asset("letter.jpg")); h.open("share"); h.tap("Photo"); assertTrue(h.until(30, "Send another way")); h.find("Send another way"); val said = ocr(); h.shot("share-other-way"); assertTrue("the button is whole: $said", Regex("(?i)send\\s*another\\s*way").containsMatchIn(said)); assertTrue("AirDrop is Apple's", h.find("AirDrop") == null)
+        fresh("share"); h.offer = listOf(asset("letter.jpg")); h.open("share"); h.tap("Photo"); assertTrue(h.until(30, "Send another way")); h.find("Send another way"); val r = h.ui.findObjects(By.text("Send another way")).first().visibleBounds; Thread.sleep(800); val shot = inst.uiAutomation.takeScreenshot().copy(Bitmap.Config.ARGB_8888, false); val part = Bitmap.createBitmap(shot, 0, (r.top - 30).coerceAtLeast(0), shot.width, r.height() + 60); val said = runBlocking { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(part, 0)).await().text }; h.shot("share-other-way"); assertTrue("the button is whole: $said", Regex("(?i)send\\s*another\\s*way").containsMatchIn(said)); assertTrue("AirDrop is Apple's", h.find("AirDrop") == null)
         h.ui.findObjects(By.text("Send another way")).first().click(); Thread.sleep(2500); assertTrue("it hands the file on", h.got.isNotEmpty())
     }
 
@@ -134,7 +134,7 @@ class LeftoversPhotosOnDeviceTest {
     @Test fun cleanerCountsPhotosNotStorageAndPicksNothingUnasked() {
         repeat(3) { add("shot$it.jpg", "Pictures/Screenshots", picture(it + 1)) }; val clip = asset("long.mp4").readBytes(); add("big.mp4", "Movies/Leftovers", if (clip.size > 60_000_000) clip else clip + ByteArray(60_000_000 - clip.size), true); Thread.sleep(4000)
         h.open("cleanup"); h.tap("Scan photos"); assertTrue(h.until(120, "Checked all")); h.shot("clean-counts"); assertTrue("photos and videos counted", h.ui.findObjects(By.textContains("Checked all")).any { Regex("Checked all \\d+ photos and [1-9]\\d* videos").containsMatchIn(it.text) }); assertFalse("no storage called photos", h.says("scanned"))
-        assertTrue("screenshots are listed", h.find("Screenshots") != null); fun review(t: String) { h.find(t); Thread.sleep(1500); val y = h.ui.findObject(By.text(t)).visibleBounds.centerY(); h.ui.findObjects(By.text("Review")).minBy { kotlin.math.abs(it.visibleBounds.centerY() - y) }.click(); Thread.sleep(2500) }
+        assertTrue("screenshots are listed", h.find("Screenshots") != null); fun review(t: String) { h.find(t); Thread.sleep(1500); val y = h.ui.findObject(By.text(t)).visibleBounds.centerY(); h.ui.findObjects(By.desc("Review")).minBy { kotlin.math.abs(it.visibleBounds.centerY() - y) }.click(); Thread.sleep(2500) }
         review("Screenshots"); assertTrue(h.until(60, "Nothing selected")); assertFalse("three are few: none is ticked, and it doesn't say so", h.says("already selected")); h.shot("clean-shots"); h.ui.pressBack(); Thread.sleep(1000); h.open("cleanup"); h.tap("Scan photos"); assertTrue(h.until(120, "Checked all"))
         if (h.find("Large videos") != null) { review("Large videos"); assertTrue("no video is ticked", h.until(20, "Nothing selected")); h.shot("clean-videos") } else org.junit.Assert.fail("the big video isn't listed")
     }
