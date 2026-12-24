@@ -1,0 +1,29 @@
+name: Mac tidy
+# Clears 7 leftover simulated phones on the owner's Mac mini, named one by one and approved by him on 23 Dec 2026.
+# Refuses any that holds an app other than Tenzy's own test build. The sizes at the end are only read.
+on:
+  push:
+    branches: [mac-tidy-24dec]
+permissions: { contents: read }
+jobs:
+  tidy:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 20
+    steps:
+      - run: |
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          B="$HOME/Library/Developer/CoreSimulator/Devices"
+          echo "TIDY| before: $(df -h / | tail -1 | awk '{print $4}') free"
+          for short in 5377CBEE 6CF32CC0 7975DF09 AC3F7836 CBCF44CB E4BC18A0 EDA16D22; do
+            id="$(cd "$B" && ls -d ${short}-* )"
+            [ "$(echo "$id" | wc -l | tr -d ' ')" = 1 ] || { echo "TIDY| $short: not exactly one, left alone"; continue; }
+            others="$(ls -d "$B/$id"/data/Containers/Bundle/Application/*/*.app 2>/dev/null | xargs -I{} basename "{}" | grep -vE '^HandyTools(UITests-Runner|Tests-Runner)?\.app$' || true)"
+            [ -z "$others" ] || { echo "TIDY| $short holds $others, left alone"; continue; }
+            xcrun simctl list devices | grep "$id" | grep -q Booted && { echo "TIDY| $short is running, left alone"; continue; }
+            if xcrun simctl erase "$id"; then echo "TIDY| $short cleared"; else echo "TIDY| $short could not be cleared"; fi
+          done
+          sleep 20
+          echo "TIDY| after: $(df -h / | tail -1 | awk '{print $4}') free"
+          xcrun simctl runtime list -v 2>/dev/null | grep -iE "iOS|Size|Last Used|State" | sed 's/^/SIZE| /' || true
+          du -sh /Applications/Xcode*.app "$HOME/Library/Caches" "$HOME/Library/Developer" /Library/Developer 2>/dev/null | sed 's/^/SIZE| /' || true
+          du -xh -d1 "$HOME/Library/Caches" 2>/dev/null | sort -h | tail -8 | sed 's/^/SIZE| /' || true
