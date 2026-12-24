@@ -31,14 +31,20 @@ class CountedDaysTest {
         for (s in listOf("dentist on Dec 5 at 3", "remind me in 3 days to call", "2 weeks of holiday in May", "one pill a day before breakfast", "the day after tomorrow", "call mum at 6", "a 14 day trip", "days like these")) CountedDays.find(s, thu)?.let { wrong += "$s: taken for counting (${it.day})" }
         assertEquals(emptyList<String>(), wrong) }
 
-    @Test fun aReminderOnACountedDay() { val now = ZonedDateTime.of(2026, 12, 24, 10, 0, 0, 0, ZoneId.of("America/Chicago")); fun r(s: String) = ReminderWords.parse(s, now)!!; val wrong = ArrayList<String>()
+    @Test fun aReminderOnACountedDay() { val now = ZonedDateTime.of(2026, 12, 24, 10, 0, 0, 0, ZoneId.of("America/Chicago"))
+        fun r(s: String) = ReminderWords.parse(s, now)!!
+        val wrong = ArrayList<String>()
         for ((s, w) in listOf("remind me 3 days before Jan 5 to pack" to "2027-01-02 9 Pack", "remind me two weeks from Friday at 5 pm to pay rent" to "2027-01-08 17 Pay rent", "Remind me to return the drill 14 days from Dec 20 at 8 am" to "2027-01-03 8 Return the drill", "remind me to call Mum a week from tomorrow at 6" to "2027-01-01 18 Call Mum", "remind me a month after January 31 to renew the pass" to "2027-02-28 9 Renew the pass", "remind me the day before Dec 31 to buy ice" to "2026-12-30 9 Buy ice")) { val x = r(s); val got = "${x.onceAt?.toLocalDate()} ${x.hour} ${x.text}"; if (x.unsure || got != w) wrong += "$s: $got, unsure ${x.unsure}" }
         for (s in listOf("remind me 2 days before my flight to pack", "remind me 14 days from Nov 28 to return the drill", "remind me a few days after Dec 26 to call")) { val x = r(s); if (!x.unsure || x.onceAt != null) wrong += "$s: set for ${x.onceAt}" }
         assertEquals("what it's about stays whole", "My flight to pack", r("remind me 2 days before my flight to pack").text)
         for ((s, w) in listOf("remind me tomorrow at 9 to water the plants" to "2026-12-25 9", "remind me in 3 days to check the oven" to "2026-12-27 9", "remind me the day after tomorrow to call" to "2026-12-26 9", "remind me on January 5 to stop eating 2 days before surgery" to "2027-01-05 9")) { val x = r(s); val got = "${x.onceAt?.toLocalDate()} ${x.hour}"; if (x.unsure || got != w) wrong += "$s: $got, unsure ${x.unsure}" }
         assertEquals(emptyList<String>(), wrong) }
 
-    @Test fun anEventOnACountedDay() { fun at(ms: Long?) = ms?.let { java.time.Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDate() }; val t = LocalDate.now(); fun name(d: LocalDate) = d.format(java.time.format.DateTimeFormatter.ofPattern("MMM d, yyyy", java.util.Locale.US)); val a = t.minusDays(20)
+    @Test fun anEventOnACountedDay() {
+        fun at(ms: Long?) = ms?.let { java.time.Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDate() }
+        val t = LocalDate.now()
+        fun name(d: LocalDate) = d.format(java.time.format.DateTimeFormatter.ofPattern("MMM d, yyyy", java.util.Locale.US))
+        val a = t.minusDays(20)
         val list = CaptureClassifier.asEvent("To do\n- buy milk\n- return the drill, 14 days from ${name(a)}\n- call Ann"); assertEquals("not the day it was borrowed", a.plusDays(14), at(list.startMs)); assertEquals("return the drill", list.event)
         assertEquals(t.plusDays(27), at(CaptureClassifier.asEvent("Spring party\n3 days before ${name(t.plusDays(30))} at 7 pm").startMs)); assertEquals("a day named outright is the event's", t.plusDays(30), at(CaptureClassifier.asEvent("Spring party ${name(t.plusDays(30))}\nRSVP 3 days before ${name(t.plusDays(30))}").startMs))
         val unsure = CaptureClassifier.asEvent("- borrowed the drill ${name(a)}, return within 14 days\n- buy milk"); assertEquals("never the day it was borrowed", null, unsure.startMs); assertTrue(unsure.unsureDay)
