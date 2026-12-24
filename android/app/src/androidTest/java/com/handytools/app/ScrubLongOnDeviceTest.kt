@@ -66,7 +66,8 @@ class ScrubLongOnDeviceTest {
         val before = frames(f, times) { faces(it) to digits(it) }; assertTrue("faces in the test's clip", before.count { it.second.first > 0 } >= 30); assertTrue("numbers in it", before.count { it.second.second >= 7 } >= 15)
         h.offer = listOf(f); h.open("scrubber"); h.tap("Video"); Thread.sleep(2000); assertTrue("said before it starts", h.find("A long clip takes a while") != null); val began = System.currentTimeMillis(); h.tap("Scrub video"); assertTrue("says how far it is", h.until(30, "left||Scrubbing video")); h.shot("long-working")
         // The time left is there, and it changes as the work goes on.
-        fun left() = h.ui.findObject(androidx.test.uiautomator.By.textStartsWith("About "))?.text; val told = LinkedHashSet<String>()
+        fun left() = h.ui.findObject(androidx.test.uiautomator.By.textStartsWith("About "))?.text
+        val told = LinkedHashSet<String>()
         val until = System.currentTimeMillis() + 180_000; while (told.size < 5 && System.currentTimeMillis() < until && h.says("Stop")) { left()?.let { told += it }; Thread.sleep(4000) }
         android.util.Log.i("NEWWORK", "NEWWORK| time left as shown: $told"); assertTrue("the time left moves: $told", told.size >= 3); h.shot("long-left")
         assertTrue("finished", ends(3000)); android.util.Log.i("NEWWORK", "NEWWORK| long clip took ${(System.currentTimeMillis() - began) / 1000} s; moments, ms waiting for frames, ms looking: ${com.handytools.app.tools.power.ScrubberEngine.lastTimes}"); h.shot("long-done"); h.tap("Share"); Thread.sleep(3000)
