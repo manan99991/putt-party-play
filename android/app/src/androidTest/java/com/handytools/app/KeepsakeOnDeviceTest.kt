@@ -110,7 +110,7 @@ class KeepsakeOnDeviceTest {
         try { val said = Keepsake.photoPlace(ctx, item.uri); var why: String? = null; val made = runBlocking { ShrinkEngine.photo(ctx, item) { why = it } }; var film2: String? = null; val made2 = runBlocking { ShrinkEngine.video(ctx, film.copy(bytes = 12_000_000), {}, { film2 = it }) { } }
             log("refused: the photo's place is ${said ?: "kept from us"}; photo made ${made != null}, $why; film made ${made2 != null}, $film2")
             // Where the switch took: nothing is made of what is hidden. Where Android showed it all the same, nothing was lost either.
-            val shown = ctx.contentResolver.openInputStream(item.uri)!!.use { ExifInterface(it).latLong != null }; if (!shown) { assertEquals("refused: it says it may be there", null, said); assertEquals(null, made); assertEquals(Keepsake.PLACE, why) } else log("the switch didn't take here"); if (made2 != null) assertTrue("a film made keeps its place", Keepsake.place(ctx, Uri.fromFile(made2.file)) != null)
+            val shown = ctx.contentResolver.openInputStream(item.uri)!!.use { ExifInterface(it).latLong != null }; if (!shown) { assertEquals("refused: it says it may be there", null, said); assertEquals(null, made); assertEquals(Keepsake.PLACE, why) } else log("the switch didn't take here"); val filmShown = Keepsake.place(ctx, film.uri) != null; log("the film's place shown: $filmShown"); if (made2 != null) assertTrue("a film made keeps its place", Keepsake.place(ctx, Uri.fromFile(made2.file)) != null); if (!filmShown) assertEquals(Keepsake.PLACE, film2)
         } finally { sh("appops set --uid ${ctx.packageName} ACCESS_MEDIA_LOCATION allow") }
     }
 }

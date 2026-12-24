@@ -84,8 +84,17 @@ object Keepsake {
             else -> null
         }
     }
-    /** The place's own part of the details is there and empty: taken out by Android on the way to us. */
-    private fun hiddenPlace(b: ByteArray): Boolean = runCatching { ExifInterface(b.inputStream()).let { it.latLong == null && it.hasAttribute("GPSInfoIFDPointer") } }.getOrDefault(false)
+    /**
+     * The details name a place, and there's nothing in it: Android wrote over it on the way to us. It leaves the names standing, so they are looked up in the
+     * file itself: the list of details (IFD0) points to the list about the place, which names a latitude (2) or a longitude (4).
+     */
+    private fun hiddenPlace(b: ByteArray): Boolean = runCatching { ExifInterface(b.inputStream()).latLong == null && namesPlace(b) }.getOrDefault(false)
+    private fun namesPlace(b: ByteArray): Boolean {
+        val e = pieces(b).firstOrNull { it.kind == 0xE1 && has(b, "Exif\u0000\u0000", it.from + 4, it.from + 10) } ?: return false
+        val t = ByteBuffer.wrap(b, e.from + 10, e.to - e.from - 10).slice(); t.order(if (t.get(0) == 'I'.code.toByte()) java.nio.ByteOrder.LITTLE_ENDIAN else java.nio.ByteOrder.BIG_ENDIAN)
+        fun names(at: Int): Map<Int, Int> { if (at <= 0 || at + 2 > t.limit()) return emptyMap(); val n = t.getShort(at).toInt() and 0xFFFF; return (0 until n).map { at + 2 + it * 12 }.filter { it + 12 <= t.limit() }.associate { (t.getShort(it).toInt() and 0xFFFF) to t.getInt(it + 8) } }
+        val about = names(names(t.getInt(4))[0x8825] ?: return false); return 2 in about || 4 in about
+    }
 
     /** [made] with every detail piece of [from] exactly as it was: the camera's, the place, the words, the rating. */
     fun withDetails(made: ByteArray, from: ByteArray): ByteArray {
