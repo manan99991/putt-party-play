@@ -24,7 +24,10 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
             val block = Block.entries.firstOrNull { it.id == s } ?: return null; val line = say[s] ?: return null
             // The first value of each sort goes to the first step that takes one.
             val v = HashMap<String, String>(); for (m in SLOT.findAll(line)) { val k = m.groupValues[1]; if (k in v) continue; val i = if (k == "lang") into(words, left) else left.indexOfFirst { it.first == k }; if (i >= 0) v[k] = left.removeAt(i).second.trim('"', '“', '”', '「', '」', '«', '»') }
-            for (f in fetch(kind, block.takes)) { out += Step(f, defaults(f)); kind = f.gives }
+            val first = fetch(kind, block.takes)
+            // Sound that was taken out can't be listened to afterwards.
+            if (Block.VIDEO_AUDIO in first && out.any { it.block == Block.VIDEO_MUTE }) return null
+            for (f in first) { out += Step(f, defaults(f)); kind = f.gives }
             if (kind != null && !kind.feeds(block.takes)) return null
             given += out.size to (settings(block, v, words) ?: return null)
             out += Step(block, defaults(block)); kind = block.gives

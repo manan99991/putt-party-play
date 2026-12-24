@@ -1,25 +1,25 @@
-# my name, then the iPhone's job for it; - means the iPhone has none, so the reader stays silent there
+# my name, then the iPhone's job for it; several: the first one the thing in hand can go to; - means the iPhone has none, so the reader stays silent there
 readText	chain-photo-words
 pullReceipt	chain-receipt-to-row
-summarize	chain-short-summary
+summarize	chain-pdf-summary|chain-short-summary|chain-lecture-summary
 shrinkImage	tool-fitit
 stripLocation	tool-scrub
 convertImage	tool-formatfix
 businessCard	tool-cards
-calendarEvent	chain-poster-to-event
-actionItems	chain-whiteboard-to-tasks
+calendarEvent	chain-poster-to-event|chain-own-text-event|tool-sorted
+actionItems	tool-planner|chain-whiteboard-email|tool-untangle
 hideSensitive	tool-scrub
 cleanText	chain-tidy-text
 pullDetails	chain-links-and-numbers
-makeTable	chain-own-text-table
+makeTable	tool-datagrab|chain-own-text-table
 scamCheck	tool-shield
 cleanLinks	chain-clean-link
 makeQr	chain-text-to-qr
 photoPdf	tool-scan
-watermark	chain-id-copy-watermarked
+watermark	tool-pdfprotect|tool-meme
 resizePhoto	tool-studio
-expenseRow	chain-receipt-run
-addToList	chain-receipt-run
+expenseRow	chain-receipt-run|chain-own-text-expense
+addToList	chain-receipt-run|chain-own-text-expense
 chatLink	chain-whatsapp-no-save
 contactQr	chain-contact-qr
 priceCompare	tool-pricecheck
@@ -34,14 +34,14 @@ videoShrink	tool-fitit
 videoStill	chain-video-still
 videoMute	chain-video-quiet
 videoAudio	tool-audioconvert
-stamp	chain-sign-and-send
+stamp	tool-pdfsign
 videoTrim	tool-video
 videoGif	chain-video-gif
 videoRotate	tool-video
 videoVertical	tool-post
 videoCaptions	chain-reel-captions
-speechText	chain-memo-to-notes
-readAloud	chain-listen-later
+speechText	tool-meetingnotes|chain-memo-to-notes
+readAloud	chain-photo-listen|chain-pdf-listen|chain-listen-later
 translate	tool-translate
 rewrite	tool-textstudio
 readCode	tool-qrwifi
@@ -50,7 +50,7 @@ textPdf	tool-scan
 pdfShrink	tool-fitit
 pdfLock	tool-pdfprotect
 pdfPages	tool-pdfpages
-pdfText	tool-pdfconvert
+pdfText	tool-pdfconvert|word
 sticker	tool-sticker
 emojiFaces	tool-faceemoji
 meme	tool-meme
@@ -58,7 +58,7 @@ emojiMosaic	-
 videoSpeed	chain-video-fast
 videoLoop	chain-video-boomerang
 artFilter	chain-photo-sketch
-voiceChange	tool-soundboard
+voiceChange	voices|tool-soundboard
 videoCelebrate	tool-celebrate
 postTo	tool-post
 @pdfsign	tool-pdfsign
@@ -122,7 +122,7 @@ postTo	tool-post
 @fixit	tool-fixit
 @scenes	tool-scenes
 @comicstrip	tool-comicstrip
-@ask	-
+@ask	tool-askstuff
 @share	-
 >email	send-mail
 >message	send-message
@@ -135,7 +135,7 @@ none	none
 @hearing	-
 @myphone	-
 @quick	-
-@parked	-
+@parked	tool-gpsdash
 @gpsdash	tool-gpsdash
 @accident	tool-accident
 @colorvision	tool-colorvision

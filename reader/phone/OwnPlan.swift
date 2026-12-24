@@ -11,7 +11,9 @@ struct OwnReaderPlug: SentenceReader {
         guard let r = OwnReader(folder: bundle), let f = bundle.url(forResource: "names-iphone", withExtension: "txt").flatMap({ try? String(contentsOf: $0, encoding: .utf8) }) else { return nil }
         reader = r; names = Dictionary(f.split(separator: "\n").filter { !$0.hasPrefix("#") }.compactMap { let p = $0.split(separator: "\t"); return p.count == 2 ? (String(p[0]), String(p[1])) : nil }, uniquingKeysWith: { a, _ in a })
     }
+    /// Several names ("a|b") stay together: Wish.settle takes the first the thing in hand can go to.
     private func id(_ s: String) -> String? { names[s].flatMap { $0 == "-" ? nil : $0 } }
+    private func one(_ s: String) -> String? { id(s)?.split(separator: "|").first.map(String.init) }
 
     func read(_ words: String, held: Wish.Held) -> Wish.Heard? {
         let low = words.lowercased(); let h = reader.read(low.utf16.count == words.utf16.count ? low : words, kind: held.kind == "none" ? nil : held.kind, count: held.count, shows: held.shows)
@@ -19,11 +21,11 @@ struct OwnReaderPlug: SentenceReader {
         var o = Wish.Heard(want: Wish.Want(rawValue: h.want) ?? .unclear); o.wantChance = Double(h.wantChance); o.start = h.start; o.mustNot = h.mustNot
         o.nothing = first == ["none"]; o.values = h.values
         // A plan with a step the iPhone doesn't have isn't one.
-        o.plans = h.steps.filter { $0.allSatisfy { $0 == "none" || $0.hasPrefix(">") || id($0) != nil } }.map { $0.map { $0.hasPrefix("@") || $0.hasPrefix(">") ? id($0) ?? $0 : $0 } }
+        o.plans = h.steps.filter { $0.allSatisfy { $0 == "none" || $0.hasPrefix(">") || id($0) != nil } }.map { $0.map { $0.hasPrefix("@") || $0.hasPrefix(">") ? one($0) ?? $0 : $0 } }
         // Words that speak against a step that would do the reverse: such a plan is offered, never started.
         o.planChance = h.steps.first.map { $0.allSatisfy { $0 == "none" || $0.hasPrefix(">") || id($0) != nil } } == true && !OwnPlan.against(words, first) && reader.fits(first) ? h.chance : 0
         o.jobs = first.filter { $0 != "none" && !$0.hasPrefix(">") }.enumerated().compactMap { i, s in id(s).map { ($0, h.chances[s] ?? 0, i) } }
-        o.scores = h.scores.compactMap { s in id("@" + s.id).map { ($0, 1 / (1 + exp(-Double(s.score)))) } }
+        o.scores = h.scores.compactMap { s in one("@" + s.id).map { ($0, 1 / (1 + exp(-Double(s.score)))) } }
         let u = Array(words.utf16); let said = h.values.map { ($0.kind, String(decoding: u[$0.range.clamped(to: 0..<u.count)], as: UTF16.self)) }
         o.chains = h.steps.filter { $0.allSatisfy { $0 == "none" || $0.hasPrefix(">") || id($0) != nil } }.map { OwnPlan.chain(words, $0, said: said, start: h.start) }
         return o
@@ -44,7 +46,10 @@ enum OwnPlan {
             var v: [String: String] = [:]
             for k in takes[s] ?? [] { let i = k == "lang" ? into(words, left) : left.firstIndex { $0.0 == k }; if let i { v[k] = left.remove(at: i).1.trimmingCharacters(in: CharacterSet(charactersIn: "\"“”「」«» ")) } }
             guard let own = settings(b, v, words) else { return nil }
-            for f in fetch(kind, b.takes) { out.append(ChainStep(block: f, settings: Describe.defaults(f))); kind = f.gives }
+            let first = fetch(kind, b.takes)
+            // Sound that was taken out can't be listened to afterwards.
+            if first.contains(.videoAudio), out.contains(where: { $0.block == .videoMute }) { return nil }
+            for f in first { out.append(ChainStep(block: f, settings: Describe.defaults(f))); kind = f.gives }
             if let kind, !kind.feeds(b.takes) { return nil }
             var st = PlanComplete.settle(ChainStep(block: b, settings: Describe.defaults(b)), ask: words, clean: PlannerWords.tidy(PlanReader.english(words)).lowercased())
             st.settings.merge(own) { $1 }; out.append(st); kind = b.gives
@@ -165,7 +170,9 @@ extension Wish {
         if rules.answer != nil || rules.sure && rules.want == .open { return rules }
         guard let a = heard.plans.first, !heard.nothing || heard.planChance >= limit else { return rules }
         if a == ["none"] { return rules.sure ? rules : Wish(want: .unclear, jobs: Array(offered.prefix(3)), cannot: rules.cannot) }
-        let chain = heard.chains.first ?? nil, jobs = heard.jobs.sorted { $0.order < $1.order }.map(\.id)
+        let chain = heard.chains.first ?? nil, jobs = heard.jobs.sorted { $0.order < $1.order }.map { j in
+            // The same job under several names: the first one this thing can go to.
+            let l = j.id.split(separator: "|").map(String.init); return l.first(where: offered.contains) ?? l[0] }
         let ours = rules.plan.map { p in p.steps.map(\.block.rawValue) + (p.finish.map { [$0.kind == .mail ? "send-mail" : $0.kind == .message ? "send-message" : ""] } ?? []).filter { !$0.isEmpty } }
         let same = ours.map { core($0) == core(a) } ?? (jobs.count == 1 && rules.jobs.first == jobs[0])
         let allowed = offered.isEmpty || jobs.allSatisfy(offered.contains) || jobs.count > 1 && chain != nil
