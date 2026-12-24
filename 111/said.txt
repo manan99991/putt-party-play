@@ -1,0 +1,11 @@
+ASKED
+LIST {Back} | Shrink big videos | Shrink big videos | Only videos: make the biggest ones smaller | 1 photo or video · 30.6 MB in all | Pick none | 30.7 MB | Video · heavy place.mov | {Shrink 1} | Shrink 1
+PRESS Shrink 1
+RESULT 154 {Back} | Shrink big videos | Nothing was made smaller. | 1 left as they are — this phone couldn't make or check a smaller copy. | {Start over} | Start over
+None
+Row: 7 _display_name=heavy place.mov, _size=30647169, datetaken=1718704800000
+
+-rw-rw---- 1 u0_a177 media_rw 30647169 2026-12-24 23:15 heavy place.mov
+
+
+[205 s]
