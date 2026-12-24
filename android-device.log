@@ -10,50 +10,14 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: still waiting; the last look said false; on the page: Open any file | Open any file | Word, Excel, PDF, zip and more | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | locked5.pdf | PDF document · 1.5 KB | ↗  Open with | ⇪  Share | locked5.pdf | This PDF is locked. Type its password to read it. The file itself stays locked. | Its password | Open it
-	at com.handytools.app.JoinedFaultsOnDeviceTest.until(JoinedFaultsOnDeviceTest.kt:63)
-	at com.handytools.app.JoinedFaultsOnDeviceTest.until$default(JoinedFaultsOnDeviceTest.kt:61)
-	at com.handytools.app.JoinedFaultsOnDeviceTest.aLockedPdfAsksForItsPasswordAndOpens(JoinedFaultsOnDeviceTest.kt:208)
-	... 54 trimmed
-Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 40000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.JoinedFaultsOnDeviceTest.until(JoinedFaultsOnDeviceTest.kt:61)
-	... 57 more
-
-INSTRUMENTATION_STATUS: stream=
-Error in aLockedPdfAsksForItsPasswordAndOpens(com.handytools.app.JoinedFaultsOnDeviceTest):
-java.lang.AssertionError: still waiting; the last look said false; on the page: Open any file | Open any file | Word, Excel, PDF, zip and more | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | locked5.pdf | PDF document · 1.5 KB | ↗  Open with | ⇪  Share | locked5.pdf | This PDF is locked. Type its password to read it. The file itself stays locked. | Its password | Open it
-	at com.handytools.app.JoinedFaultsOnDeviceTest.until(JoinedFaultsOnDeviceTest.kt:63)
-	at com.handytools.app.JoinedFaultsOnDeviceTest.until$default(JoinedFaultsOnDeviceTest.kt:61)
-	at com.handytools.app.JoinedFaultsOnDeviceTest.aLockedPdfAsksForItsPasswordAndOpens(JoinedFaultsOnDeviceTest.kt:208)
-	... 54 trimmed
-Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 40000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.JoinedFaultsOnDeviceTest.until(JoinedFaultsOnDeviceTest.kt:61)
-	... 57 more
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aLockedPdfAsksForItsPasswordAndOpens
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 70.697
-There was 1 failure:
-1) aLockedPdfAsksForItsPasswordAndOpens(com.handytools.app.JoinedFaultsOnDeviceTest)
-java.lang.AssertionError: still waiting; the last look said false; on the page: Open any file | Open any file | Word, Excel, PDF, zip and more | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | locked5.pdf | PDF document · 1.5 KB | ↗  Open with | ⇪  Share | locked5.pdf | This PDF is locked. Type its password to read it. The file itself stays locked. | Its password | Open it
-	at com.handytools.app.JoinedFaultsOnDeviceTest.until(JoinedFaultsOnDeviceTest.kt:63)
-	at com.handytools.app.JoinedFaultsOnDeviceTest.until$default(JoinedFaultsOnDeviceTest.kt:61)
-	at com.handytools.app.JoinedFaultsOnDeviceTest.aLockedPdfAsksForItsPasswordAndOpens(JoinedFaultsOnDeviceTest.kt:208)
-	... 54 trimmed
-Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 40000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.JoinedFaultsOnDeviceTest.until(JoinedFaultsOnDeviceTest.kt:61)
-	... 57 more
+Time: 53.715
 
-FAILURES!!!
-Tests run: 1,  Failures: 1
+OK (1 test)
 
 
 INSTRUMENTATION_CODE: -1
