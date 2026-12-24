@@ -1,0 +1,3 @@
+BUILD SUCCESSFUL in 7m 11s
+68 actionable tasks: 68 executed
+15f6077 A damaged video that never finishes is given up after three minutes without a step; shots put in order aren't lost without a question [skip ci]
