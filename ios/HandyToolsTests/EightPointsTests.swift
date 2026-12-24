@@ -75,6 +75,23 @@ final class EightPointsTests: XCTestCase {
         XCTAssertTrue(DataGrab.event("Choir Concert\nFriday 9 October 2026, 7 pm\nTown Hall, 12 Mill Lane\nCall 415 555 0142").location.contains("Town Hall"))
     }
 
+    // read aloud: all of it, or nothing and the reason
+    @MainActor func testReadAloudIsWholeOrRefused() async throws {
+        let text = (1...12).map { "This is sentence number \($0) of the letter." }.joined(separator: " ") + " * * *"
+        defer { Reader.silentTries = 0; Deadline.scale = 1 }
+        let r = Reader(); r.load(text); let n = r.sentences.count; XCTAssertGreaterThanOrEqual(n, 12)
+        let first = await r.exportAudio(); guard let u = first else { throw XCTSkip("this simulator has no voice") }
+        let all = ChainMedia.seconds(u); print("AUDIT| ALOUD \(n) sentences, \(all) s"); XCTAssertGreaterThan(all, 12)
+        Reader.silentTries = 2; Deadline.scale = 0.3; let second = await r.exportAudio(); Deadline.scale = 1; XCTAssertEqual(ChainMedia.seconds(try XCTUnwrap(second)), all, accuracy: all * 0.1, "a voice that went quiet lost part of it")
+        Reader.silentTries = 99; Deadline.scale = 0.05; let third = await r.exportAudio(); XCTAssertNil(third, "a part was handed over as if it were all of it")
+        Reader.silentTries = 99; let step = await ChainRunner.apply(ChainStep(block: .readAloud), to: .text(text)); if case .success = step { XCTFail("the step says it's done") }
+    }
+    @MainActor func testALongTextIsReadToItsEnd() async throws {
+        let text = (1...120).map { "This is sentence number \($0) of a rather long report about the garden." }.joined(separator: " "), r = Reader(); r.load(text)
+        let made = await r.exportAudio(); guard let u = made else { throw XCTSkip("this simulator has no voice that lasts") }
+        let s = ChainMedia.seconds(u); print("AUDIT| ALOUD long: \(r.sentences.count) sentences, \(s) s"); XCTAssertGreaterThan(s, 200)
+    }
+
     // 8. a recording of over half an hour, in a voice
     func testALongRecordingInAVoice() async throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("long-\(UUID().uuidString).wav"), rate = 8_000.0, secs = 1_900; defer { try? FileManager.default.removeItem(at: url) }

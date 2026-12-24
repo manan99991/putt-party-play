@@ -828,7 +828,8 @@ enum Transcriber {
         var also: SFSpeechRecognizer? = nil
         let asked = Once<SFSpeechRecognizerAuthorizationStatus>()
         Permission.speech { asked.finish($0) }
-        let status = await withCheckedContinuation { asked.wait($0) }  // waits: a person
+        // The phone's own question is on the screen for as long as a person needs. It can't be shown while Tenzy works in the background: then it ends here with the reason.
+        let status = await Deadline.run(120 * Deadline.scale) { await withCheckedContinuation { asked.wait($0) } }  // waits: a person
         guard status == .authorized else { return .failure(.denied) }
         var locale = locale
         // A language chosen by name is that language or nothing: never someone's Vietnamese forced through English.
