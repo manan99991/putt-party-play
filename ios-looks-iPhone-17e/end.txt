@@ -1,0 +1,96 @@
+g appearance mode to Light
+    t =  6414.91s     Wait for com.apple.springboard to idle
+    t =  6414.91s Checking existence of `Alert (First Match)`
+    t =  6414.94s Open com.tenzy.toolkit
+    t =  6414.94s     Launch com.tenzy.toolkit
+2026-12-24 04:09:59.919 xcodebuild[81860:4379936] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 04:09:59.919 xcodebuild[81860:4379936] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  6415.15s         Setting up automation session
+    t =  6417.21s         Wait for com.tenzy.toolkit to idle
+    t =  6419.40s Wait for com.tenzy.toolkit to become Running Foreground
+    t =  6421.90s Checking existence of `"Allow" Button`
+    t =  6421.93s Checking existence of `"OK" Button`
+    t =  6421.94s Checking existence of `"Allow Full Access" Button`
+    t =  6421.95s Checking existence of `"Allow While Using App" Button`
+    t =  6422.08s Find the Target Application 'com.tenzy.toolkit'
+    t =  6422.15s Setting appearance mode to Dark
+    t =  6424.17s     Wait for com.tenzy.toolkit to idle
+    t =  6425.22s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  6425.22s     Wait for com.tenzy.toolkit to idle
+    t =  6425.22s     Find the Target Application 'com.tenzy.toolkit'
+    t =  6425.23s     Check for interrupting elements affecting "Tenzy" Application
+    t =  6425.25s     Synthesize event
+    t =  6425.64s     Wait for com.tenzy.toolkit to idle
+    t =  6426.14s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  6426.15s     Wait for com.tenzy.toolkit to idle
+    t =  6426.15s     Find the Target Application 'com.tenzy.toolkit'
+    t =  6426.17s     Check for interrupting elements affecting "Tenzy" Application
+    t =  6426.19s     Synthesize event
+    t =  6426.59s     Wait for com.tenzy.toolkit to idle
+    t =  6427.09s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  6427.09s     Wait for com.tenzy.toolkit to idle
+    t =  6427.10s     Find the Target Application 'com.tenzy.toolkit'
+    t =  6427.12s     Check for interrupting elements affecting "Tenzy" Application
+    t =  6427.14s     Synthesize event
+    t =  6427.53s     Wait for com.tenzy.toolkit to idle
+    t =  6428.03s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  6428.03s     Wait for com.tenzy.toolkit to idle
+    t =  6428.03s     Find the Target Application 'com.tenzy.toolkit'
+    t =  6428.06s     Check for interrupting elements affecting "Tenzy" Application
+    t =  6428.08s     Synthesize event
+    t =  6428.46s     Wait for com.tenzy.toolkit to idle
+    t =  6428.98s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  6428.98s     Wait for com.tenzy.toolkit to idle
+    t =  6428.98s     Find the Target Application 'com.tenzy.toolkit'
+    t =  6429.00s     Check for interrupting elements affecting "Tenzy" Application
+    t =  6429.02s     Synthesize event
+    t =  6429.41s     Wait for com.tenzy.toolkit to idle
+    t =  6429.91s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  6429.91s     Wait for com.tenzy.toolkit to idle
+    t =  6429.92s     Find the Target Application 'com.tenzy.toolkit'
+    t =  6429.94s     Check for interrupting elements affecting "Tenzy" Application
+    t =  6429.96s     Synthesize event
+    t =  6430.34s     Wait for com.tenzy.toolkit to idle
+    t =  6430.84s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  6430.84s     Wait for com.tenzy.toolkit to idle
+    t =  6430.85s     Find the Target Application 'com.tenzy.toolkit'
+    t =  6430.87s     Check for interrupting elements affecting "Tenzy" Application
+    t =  6430.88s     Synthesize event
+    t =  6431.27s     Wait for com.tenzy.toolkit to idle
+    t =  6431.78s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  6431.78s     Wait for com.tenzy.toolkit to idle
+    t =  6431.78s     Find the Target Application 'com.tenzy.toolkit'
+    t =  6431.81s     Check for interrupting elements affecting "Tenzy" Application
+    t =  6431.82s     Synthesize event
+    t =  6432.21s     Wait for com.tenzy.toolkit to idle
+    t =  6432.73s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  6432.73s     Wait for com.tenzy.toolkit to idle
+    t =  6432.73s     Find the Target Application 'com.tenzy.toolkit'
+    t =  6432.76s     Check for interrupting elements affecting "Tenzy" Application
+    t =  6432.78s     Synthesize event
+    t =  6433.17s     Wait for com.tenzy.toolkit to idle
+    t =  6434.52s Find the Target Application 'com.tenzy.toolkit'
+    t =  6434.55s Setting appearance mode to Light
+    t =  6436.56s     Wait for com.tenzy.toolkit to idle
+    t =  6437.62s Terminate com.tenzy.toolkit:14174
+LOOKS| 133 of 133 terms
+    t =  6438.90s Setting appearance mode to Light
+    t =  6438.91s     Wait for com.apple.springboard to idle
+    t =  6439.56s Tear Down
+Test Case '-[HandyToolsUITests.LooksTests testHowEveryPageLooks]' passed (6469.697 seconds).
+Test Suite 'LooksTests' passed at 2026-12-24 04:10:54.689.
+	 Executed 1 test, with 0 failures (0 unexpected) in 6469.697 (6469.716) seconds
+Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-24 04:10:54.699.
+	 Executed 1 test, with 0 failures (0 unexpected) in 6469.697 (6469.726) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 04:10:54.700.
+	 Executed 1 test, with 0 failures (0 unexpected) in 6469.697 (6469.726) seconds
+2026-12-24 04:11:37.230 xcodebuild[81860:4379936] [MT] IDETestOperationsObserverDebug: 6523.382 elapsed -- Testing started completed.
+2026-12-24 04:11:37.230 xcodebuild[81860:4379936] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 04:11:37.230 xcodebuild[81860:4379936] [MT] IDETestOperationsObserverDebug: 6523.382 sec, +6523.382 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/mananshah/Library/Developer/Xcode/DerivedData/HandyTools-bokrhstuxrnencbojsvodipifeae/Logs/Test/Test-HandyTools-2026.12.24_02-22-53--0600.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

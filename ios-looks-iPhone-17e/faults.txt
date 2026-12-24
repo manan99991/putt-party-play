@@ -1,0 +1,1831 @@
+home|normal|top|small target 196x28: See it work in 10 seconds
+home|normal|top|small target 8x8: Not now
+home|normal|top|small target 40x40: Speak
+home|normal|top|small target 87x34: Paste
+home|normal|top|small target 83x36: All helpers
+home|normal|top|cut-off words: What you pay for each month, and how to cancel
+home|normal|end|small target 196x28: See it work in 10 seconds
+home|normal|end|small target 8x8: Not now
+home|normal|end|small target 40x40: Speak
+home|normal|end|small target 87x34: Paste
+home|normal|end|small target 83x36: All helpers
+home|largest|top|small target 196x28: See it work in 10 seconds
+home|largest|top|small target 8x8: Not now
+home|largest|top|small target 40x40: Speak
+home|largest|top|small target 87x34: Paste
+home|largest|top|small target 83x36: All helpers
+home|largest|end|small target 196x28: See it work in 10 seconds
+home|largest|end|small target 8x8: Not now
+home|largest|end|small target 40x40: Speak
+home|largest|end|small target 87x34: Paste
+home|largest|end|small target 83x36: All helpers
+mystuff|normal|top|overlap: Run one of my tools on a schedule / Settings
+mystuff|largest|top|overlap: Run one of my tools on a schedule / Settings
+settingstab|normal|top|overlap: Privacy / Home
+settingstab|normal|top|cut-off words: On for testing · tap to see the plans
+settingstab|largest|top|overlap: Privacy / Home
+allhelpers|normal|top|small target 93x41: Camera · 7
+allhelpers|normal|top|small target 97x41: Photos · 16
+allhelpers|normal|top|small target 89x41: Video · 14
+allhelpers|normal|top|cut-off words: 
+allhelpers|normal|end|small target 93x41: Camera · 7
+allhelpers|normal|end|small target 97x41: Photos · 16
+allhelpers|normal|end|small target 89x41: Video · 14
+allhelpers|normal|end|small target 116x41: Documents · 9
+allhelpers|normal|end|small target 95x41: Words · 18
+allhelpers|normal|end|small target 103x41: Everyday · 3
+allhelpers|normal|end|small target 84x41: Phone · 5
+allhelpers|largest|top|small target 93x41: Camera · 7
+allhelpers|largest|top|small target 97x41: Photos · 16
+allhelpers|largest|top|small target 89x41: Video · 14
+allhelpers|largest|end|small target 93x41: Camera · 7
+allhelpers|largest|end|small target 97x41: Photos · 16
+allhelpers|largest|end|small target 89x41: Video · 14
+allhelpers|largest|end|small target 116x41: Documents · 9
+allhelpers|largest|end|small target 95x41: Words · 18
+allhelpers|largest|end|small target 103x41: Everyday · 3
+allhelpers|largest|end|small target 84x41: Phone · 5
+builder|normal|top|small target 196x28: See it work in 10 seconds
+builder|normal|top|small target 8x8: Not now
+builder|normal|top|small target 40x40: Speak
+builder|normal|top|small target 87x34: Paste
+builder|normal|top|small target 83x36: All helpers
+builder|normal|top|cut-off words: What you pay for each month, and how to cancel
+builder|normal|top|cut-off words: Whistle to find your phone
+builder|normal|end|small target 196x28: See it work in 10 seconds
+builder|normal|end|small target 8x8: Not now
+builder|normal|end|small target 40x40: Speak
+builder|normal|end|small target 87x34: Paste
+builder|normal|end|small target 83x36: All helpers
+builder|largest|top|small target 196x28: See it work in 10 seconds
+builder|largest|top|small target 8x8: Not now
+builder|largest|top|small target 40x40: Speak
+builder|largest|top|small target 87x34: Paste
+builder|largest|top|small target 83x36: All helpers
+builder|largest|end|small target 196x28: See it work in 10 seconds
+builder|largest|end|small target 8x8: Not now
+builder|largest|end|small target 40x40: Speak
+builder|largest|end|small target 87x34: Paste
+builder|largest|end|small target 83x36: All helpers
+builderdemo|normal|top|small target 72x36: Cancel
+builderdemo|normal|top|small target 59x36: Save
+builderdemo|normal|top|small target 207x22: Try it on your own photo
+builderdemo|normal|top|small target 164x37: Faces and all writing
+builderdemo|normal|top|small target 155x37: Faces and numbers
+builderdemo|normal|top|small target 99x36: Only faces
+builderdemo|normal|top|small target 135x36: Only the writing
+builderdemo|normal|top|small target 111x32: Always runs
+builderdemo|normal|top|small target 111x32: 
+builderdemo|normal|top|cut-off words: 
+builderdemo|normal|end|small target 72x36: Cancel
+builderdemo|normal|end|small target 59x36: Save
+builderdemo|normal|end|small target 111x32: Always runs
+builderdemo|normal|end|small target 111x32: 
+builderdemo|normal|end|small target 105x34: Share
+builderdemo|normal|end|small target 105x34: Email
+builderdemo|normal|end|small target 105x34: Message
+builderdemo|normal|end|out of line by 2: Remind me to run this
+builderdemo|largest|top|small target 82x36: Cancel
+builderdemo|largest|top|small target 65x36: Save
+builderdemo|largest|top|small target 207x22: Try it on your own photo
+builderdemo|largest|top|small target 164x37: Faces and all writing
+builderdemo|largest|top|small target 155x37: Faces and numbers
+builderdemo|largest|top|small target 99x36: Only faces
+builderdemo|largest|top|small target 135x36: Only the writing
+builderdemo|largest|top|small target 111x32: Always runs
+builderdemo|largest|top|small target 111x32: 
+builderdemo|largest|end|small target 82x36: Cancel
+builderdemo|largest|end|small target 65x36: Save
+builderdemo|largest|end|small target 111x32: Always runs
+builderdemo|largest|end|small target 111x32: 
+builderdemo|largest|end|small target 105x34: Share
+builderdemo|largest|end|small target 105x34: Email
+builderdemo|largest|end|small target 105x34: Message
+builderdemo|largest|end|out of line by 2: Remind me to run this
+mytools|normal|top|small target 196x28: See it work in 10 seconds
+mytools|normal|top|small target 8x8: Not now
+mytools|normal|top|small target 40x40: Speak
+mytools|normal|top|small target 87x34: Paste
+mytools|normal|top|small target 83x36: All helpers
+mytools|normal|top|cut-off words: What you pay for each month, and how to cancel
+mytools|normal|end|small target 196x28: See it work in 10 seconds
+mytools|normal|end|small target 8x8: Not now
+mytools|normal|end|small target 40x40: Speak
+mytools|normal|end|small target 87x34: Paste
+mytools|normal|end|small target 83x36: All helpers
+mytools|largest|top|small target 196x28: See it work in 10 seconds
+mytools|largest|top|small target 8x8: Not now
+mytools|largest|top|small target 40x40: Speak
+mytools|largest|top|small target 87x34: Paste
+mytools|largest|top|small target 83x36: All helpers
+mytools|largest|end|small target 196x28: See it work in 10 seconds
+mytools|largest|end|small target 8x8: Not now
+mytools|largest|end|small target 40x40: Speak
+mytools|largest|end|small target 87x34: Paste
+mytools|largest|end|small target 83x36: All helpers
+readymade|normal|top|small target 62x36: Done
+readymade|normal|top|small target 55x18: Blank
+readymade|normal|top|small target 87x34: Paste
+readymade|normal|top|small target 55x33: All
+readymade|normal|top|small target 55x33: Photo
+readymade|normal|top|small target 55x33: Text
+readymade|normal|top|small target 55x33: Video
+readymade|normal|top|small target 55x33: Sound
+readymade|normal|top|small target 55x33: PDF
+readymade|normal|end|small target 62x36: Done
+readymade|normal|end|small target 49x16: Edit copy
+readymade|normal|end|overlap: Ready-made tools / Use
+readymade|largest|top|small target 69x36: Done
+readymade|largest|top|small target 55x18: Blank
+readymade|largest|top|small target 55x34: All
+readymade|largest|top|small target 55x34: Photo
+readymade|largest|top|small target 55x34: Text
+readymade|largest|top|small target 55x34: Video
+readymade|largest|top|small target 55x34: Sound
+readymade|largest|top|small target 55x34: PDF
+readymade|largest|end|small target 69x36: Done
+readymade|largest|end|small target 49x16: Edit copy
+readymade|largest|end|overlap: Ready-made tools / Use
+myreminders|normal|top|small target 141x37: Take out the bins
+myreminders|normal|top|small target 140x37: Water the plants
+myreminders|normal|top|small target 94x37: Call Mum
+myreminders|normal|top|small target 109x37: Pay the rent
+myreminders|normal|top|small target 142x37: Take my vitamins
+myreminders|normal|top|small target 153x37: Back up my photos
+myreminders|normal|top|small target 105x34: Once
+myreminders|normal|top|small target 105x34: Every day
+myreminders|normal|top|small target 105x34: Some days
+myreminders|normal|top|small target 86x36: Time Picker
+myreminders|normal|top|small target 236x34: Tool, Nothing — just remind me
+myreminders|normal|end|small target 141x37: Take out the bins
+myreminders|normal|end|small target 140x37: Water the plants
+myreminders|normal|end|small target 94x37: Call Mum
+myreminders|normal|end|small target 109x37: Pay the rent
+myreminders|normal|end|small target 142x37: Take my vitamins
+myreminders|normal|end|small target 153x37: Back up my photos
+myreminders|normal|end|small target 105x34: Once
+myreminders|normal|end|small target 105x34: Every day
+myreminders|normal|end|small target 105x34: Some days
+myreminders|normal|end|small target 86x38: Time Picker
+myreminders|normal|end|small target 236x34: Tool, Nothing — just remind me
+myreminders|largest|top|small target 141x37: Take out the bins
+myreminders|largest|top|small target 140x37: Water the plants
+myreminders|largest|top|small target 94x37: Call Mum
+myreminders|largest|top|small target 109x37: Pay the rent
+myreminders|largest|top|small target 142x37: Take my vitamins
+myreminders|largest|top|small target 153x37: Back up my photos
+myreminders|largest|top|small target 105x34: Once
+myreminders|largest|top|small target 105x34: Every day
+myreminders|largest|top|small target 105x34: Some days
+myreminders|largest|top|small target 93x38: Time Picker
+myreminders|largest|top|small target 259x37: Tool, Nothing — just remind me
+myreminders|largest|end|small target 141x37: Take out the bins
+myreminders|largest|end|small target 140x37: Water the plants
+myreminders|largest|end|small target 94x37: Call Mum
+myreminders|largest|end|small target 109x37: Pay the rent
+myreminders|largest|end|small target 142x37: Take my vitamins
+myreminders|largest|end|small target 153x37: Back up my photos
+myreminders|largest|end|small target 105x34: Once
+myreminders|largest|end|small target 105x34: Every day
+myreminders|largest|end|small target 105x34: Some days
+myreminders|largest|end|small target 93x38: Time Picker
+myreminders|largest|end|small target 259x37: Tool, Nothing — just remind me
+results|normal|top|small target 62x36: Done
+results|normal|end|small target 62x36: Done
+results|largest|top|small target 65x36: Done
+results|largest|end|small target 65x36: Done
+sheets|normal|top|small target 62x36: Done
+sheets|normal|top|small target 102x34: Start a new sheet, Monthly
+sheets|normal|end|small target 62x36: Done
+sheets|normal|end|small target 102x34: Start a new sheet, Monthly
+sheets|largest|top|small target 65x36: Done
+sheets|largest|top|small target 110x37: Start a new sheet, Monthly
+sheets|largest|end|small target 65x36: Done
+sheets|largest|end|small target 110x37: Start a new sheet, Monthly
+askstuff|normal|top|small target 208x22: Receipts from last month
+askstuff|normal|top|small target 139x22: Unpaid invoices
+askstuff|normal|top|small target 297x22: How many miles did I drive this year?
+askstuff|normal|end|small target 208x22: Receipts from last month
+askstuff|normal|end|small target 139x22: Unpaid invoices
+askstuff|normal|end|small target 297x22: How many miles did I drive this year?
+askstuff|largest|top|small target 208x22: Receipts from last month
+askstuff|largest|top|small target 139x22: Unpaid invoices
+askstuff|largest|top|small target 297x22: How many miles did I drive this year?
+askstuff|largest|end|small target 208x22: Receipts from last month
+askstuff|largest|end|small target 139x22: Unpaid invoices
+askstuff|largest|end|small target 297x22: How many miles did I drive this year?
+smartruns|normal|top|small target 55x22: Back
+smartruns|normal|top|small target 251x22: Also read PDFs from a folder…
+smartruns|normal|top|out of line by 2: Also read PDFs from a folder…
+smartruns|largest|top|small target 55x22: Back
+smartruns|largest|top|small target 251x22: Also read PDFs from a folder…
+smartruns|largest|top|out of line by 2: Also read PDFs from a folder…
+smartreceipts|normal|top|small target 55x22: Back
+smartreceipts|normal|end|small target 55x22: Back
+smartreceipts|largest|top|small target 55x22: Back
+smartreceipts|largest|end|small target 55x22: Back
+smartdrives|normal|top|small target 55x22: Back
+smartdrives|normal|end|small target 55x22: Back
+smartdrives|largest|top|small target 55x22: Back
+smartdrives|largest|end|small target 55x22: Back
+smartvideos|normal|top|small target 55x22: Back
+smartvideos|normal|end|small target 55x22: Back
+smartvideos|largest|top|small target 55x22: Back
+smartvideos|largest|end|small target 55x22: Back
+smartposts|normal|top|small target 55x22: Back
+smartposts|normal|end|small target 55x22: Back
+smartposts|largest|top|small target 55x22: Back
+smartposts|largest|end|small target 55x22: Back
+smartcollage|normal|top|small target 55x22: Back
+smartcollage|normal|end|small target 55x22: Back
+smartcollage|largest|top|small target 55x22: Back
+smartcollage|largest|end|small target 55x22: Back
+smartcards|normal|top|small target 55x22: Back
+smartcards|normal|end|small target 55x22: Back
+smartcards|largest|top|small target 55x22: Back
+smartcards|largest|end|small target 55x22: Back
+smartpapers|normal|top|small target 55x22: Back
+smartpapers|normal|end|small target 55x22: Back
+smartpapers|largest|top|small target 55x22: Back
+smartpapers|largest|end|small target 55x22: Back
+smartweek|normal|top|small target 55x22: Back
+smartweek|normal|end|small target 55x22: Back
+smartweek|largest|top|small target 55x22: Back
+smartweek|largest|end|small target 55x22: Back
+smartcontacts|normal|top|small target 55x22: Back
+smartcontacts|normal|end|small target 55x22: Back
+smartcontacts|largest|top|small target 55x22: Back
+smartcontacts|largest|end|small target 55x22: Back
+smartmemos|normal|top|small target 55x22: Back
+smartmemos|normal|end|small target 55x22: Back
+smartmemos|largest|top|small target 55x22: Back
+smartmemos|largest|end|small target 55x22: Back
+smartinvoices|normal|top|small target 55x22: Back
+smartinvoices|normal|end|small target 55x22: Back
+smartinvoices|largest|top|small target 55x22: Back
+smartinvoices|largest|end|small target 55x22: Back
+smarttidy|normal|top|small target 55x22: Back
+smarttidy|normal|end|small target 55x22: Back
+smarttidy|largest|top|small target 55x22: Back
+smarttidy|largest|end|small target 55x22: Back
+settings|normal|top|cut-off words: On for testing · tap to see the plans
+paywall|normal|top|small target 100x24: Sheet Grabber
+paywall|normal|top|out of line by -1: Yearly, Save 16%, 7 days free, then $29.99 a year,
+paywall|normal|end|small target 100x24: Sheet Grabber
+paywall|normal|end|small target 134x22: Restore purchases
+paywall|normal|end|small target 62x22: Not now
+paywall|normal|end|small target 76x18: Terms of Use
+paywall|normal|end|small target 80x18: Privacy Policy
+paywall|normal|end|out of line by -1: Yearly, Save 16%, 7 days free, then $29.99 a year,
+paywall|largest|top|small target 100x24: Sheet Grabber
+paywall|largest|end|small target 100x24: Sheet Grabber
+paywall|largest|end|small target 134x22: Restore purchases
+paywall|largest|end|small target 62x22: Not now
+paywall|largest|end|small target 76x18: Terms of Use
+paywall|largest|end|small target 80x18: Privacy Policy
+paywall|largest|end|out of line by -1: Yearly, Save 16%, 7 days free, then $29.99 a year,
+onboarding1|normal|top|small target 196x28: See it work in 10 seconds
+onboarding1|normal|top|small target 8x8: Not now
+onboarding1|normal|top|small target 40x40: Speak
+onboarding1|normal|top|small target 87x34: Paste
+onboarding1|normal|top|small target 83x36: All helpers
+onboarding1|normal|top|small target 143x34: Phone language
+onboarding1|normal|top|small target 143x34: 
+onboarding1|normal|top|small target 31x22: Skip
+onboarding1|normal|top|overlap: Tenzy / Phone language
+onboarding1|normal|top|overlap: Photo / Everyday jobs, done on your phone
+onboarding1|normal|top|overlap: Video / Everyday jobs, done on your phone
+onboarding1|normal|top|overlap: PDF / Everyday jobs, done on your phone
+onboarding1|normal|top|overlap: Audio / Everyday jobs, done on your phone
+onboarding1|normal|top|overlap: File / Everyday jobs, done on your phone
+onboarding1|normal|top|overlap: Today for you / Everyday jobs, done on your phone
+onboarding1|normal|top|overlap: Find my car / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|normal|top|overlap: Save where you parked / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|normal|top|overlap: Medicines / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|normal|top|overlap: Never miss a dose / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|normal|top|overlap: Most loved / What do you want help with? (optional)
+onboarding1|normal|top|overlap: Funny faces, music / Contacts and phone
+onboarding1|normal|top|overlap: Whistle to find your phone / Daily life and health
+onboarding1|normal|top|overlap: Whistle to find your phone / Car and travel
+onboarding1|normal|top|overlap: Duplicates, big videos / Words and messages
+onboarding1|normal|top|overlap: Find your subscriptions / Running a small business
+onboarding1|normal|top|overlap: What you pay for each month, and how to cancel / Running a small business
+onboarding1|normal|top|out of line by 4: Start
+onboarding1|normal|top|cut-off words: What you pay for each month, and how to cancel
+onboarding1|normal|end|small target 196x28: See it work in 10 seconds
+onboarding1|normal|end|small target 8x8: Not now
+onboarding1|normal|end|small target 40x40: Speak
+onboarding1|normal|end|small target 87x34: Paste
+onboarding1|normal|end|small target 83x36: All helpers
+onboarding1|normal|end|small target 143x34: Phone language
+onboarding1|normal|end|small target 143x34: 
+onboarding1|normal|end|small target 31x22: Skip
+onboarding1|normal|end|under the tab bar at the end: Start
+onboarding1|normal|end|overlap: Tenzy / Phone language
+onboarding1|normal|end|overlap: Photo / Everyday jobs, done on your phone
+onboarding1|normal|end|overlap: Video / Everyday jobs, done on your phone
+onboarding1|normal|end|overlap: PDF / Everyday jobs, done on your phone
+onboarding1|normal|end|overlap: Audio / Everyday jobs, done on your phone
+onboarding1|normal|end|overlap: File / Everyday jobs, done on your phone
+onboarding1|normal|end|overlap: Today for you / Everyday jobs, done on your phone
+onboarding1|normal|end|overlap: Find my car / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|normal|end|overlap: Save where you parked / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|normal|end|overlap: Medicines / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|normal|end|overlap: Never miss a dose / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|normal|end|overlap: Most loved / What do you want help with? (optional)
+onboarding1|normal|end|overlap: Funny faces, music / Contacts and phone
+onboarding1|normal|end|overlap: Whistle to find your phone / Daily life and health
+onboarding1|normal|end|overlap: Whistle to find your phone / Car and travel
+onboarding1|normal|end|overlap: Duplicates, big videos / Words and messages
+onboarding1|normal|end|overlap: Find your subscriptions / Running a small business
+onboarding1|normal|end|overlap: What you pay for each month, and how to cancel / Running a small business
+onboarding1|normal|end|out of line by 4: Start
+onboarding1|largest|top|small target 196x28: See it work in 10 seconds
+onboarding1|largest|top|small target 8x8: Not now
+onboarding1|largest|top|small target 40x40: Speak
+onboarding1|largest|top|small target 87x34: Paste
+onboarding1|largest|top|small target 83x36: All helpers
+onboarding1|largest|top|small target 143x34: Phone language
+onboarding1|largest|top|small target 143x34: 
+onboarding1|largest|top|small target 31x22: Skip
+onboarding1|largest|top|overlap: Tenzy / Phone language
+onboarding1|largest|top|overlap: Photo / Everyday jobs, done on your phone
+onboarding1|largest|top|overlap: Video / Everyday jobs, done on your phone
+onboarding1|largest|top|overlap: PDF / Everyday jobs, done on your phone
+onboarding1|largest|top|overlap: Audio / Everyday jobs, done on your phone
+onboarding1|largest|top|overlap: File / Everyday jobs, done on your phone
+onboarding1|largest|top|overlap: Today for you / Everyday jobs, done on your phone
+onboarding1|largest|top|overlap: Find my car / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|largest|top|overlap: Save where you parked / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|largest|top|overlap: Medicines / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|largest|top|overlap: Never miss a dose / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|largest|top|overlap: Most loved / What do you want help with? (optional)
+onboarding1|largest|top|overlap: Funny faces, music / Contacts and phone
+onboarding1|largest|top|overlap: Whistle to find your phone / Daily life and health
+onboarding1|largest|top|overlap: Whistle to find your phone / Car and travel
+onboarding1|largest|top|overlap: Duplicates, big videos / Words and messages
+onboarding1|largest|top|overlap: Find your subscriptions / Running a small business
+onboarding1|largest|top|overlap: What you pay for each month, and how to cancel / Running a small business
+onboarding1|largest|top|out of line by 4: Start
+onboarding1|largest|end|small target 196x28: See it work in 10 seconds
+onboarding1|largest|end|small target 8x8: Not now
+onboarding1|largest|end|small target 40x40: Speak
+onboarding1|largest|end|small target 87x34: Paste
+onboarding1|largest|end|small target 83x36: All helpers
+onboarding1|largest|end|small target 143x34: Phone language
+onboarding1|largest|end|small target 143x34: 
+onboarding1|largest|end|small target 31x22: Skip
+onboarding1|largest|end|under the tab bar at the end: Start
+onboarding1|largest|end|overlap: Tenzy / Phone language
+onboarding1|largest|end|overlap: Photo / Everyday jobs, done on your phone
+onboarding1|largest|end|overlap: Video / Everyday jobs, done on your phone
+onboarding1|largest|end|overlap: PDF / Everyday jobs, done on your phone
+onboarding1|largest|end|overlap: Audio / Everyday jobs, done on your phone
+onboarding1|largest|end|overlap: File / Everyday jobs, done on your phone
+onboarding1|largest|end|overlap: Today for you / Everyday jobs, done on your phone
+onboarding1|largest|end|overlap: Find my car / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|largest|end|overlap: Save where you parked / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|largest|end|overlap: Medicines / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|largest|end|overlap: Never miss a dose / Sign a PDF, shrink a video, find your car, remembe
+onboarding1|largest|end|overlap: Most loved / What do you want help with? (optional)
+onboarding1|largest|end|overlap: Funny faces, music / Contacts and phone
+onboarding1|largest|end|overlap: Whistle to find your phone / Daily life and health
+onboarding1|largest|end|overlap: Whistle to find your phone / Car and travel
+onboarding1|largest|end|overlap: Duplicates, big videos / Words and messages
+onboarding1|largest|end|overlap: Find your subscriptions / Running a small business
+onboarding1|largest|end|overlap: What you pay for each month, and how to cancel / Running a small business
+onboarding1|largest|end|out of line by 4: Start
+category-camera|normal|top|cut-off words: Reads the printed text, then turns a date into a calendar ev
+category-camera|normal|top|cut-off words: Reads the printed text, then pulls out the to-dos.
+category-day|normal|top|cut-off words: Reads the printed text, then pulls the items and total off a
+category-day|normal|top|cut-off words: Reads the printed text, makes one expense row, then adds it 
+category-phone|normal|top|cut-off words: Find your phone, contacts, flashlight, free up space, a spee
+category-phone|normal|top|cut-off words: Reads the printed text, then turns a card into a saveable co
+studio|normal|top|small target 326x21: What it does
+studio|normal|end|small target 137x22: Another photo
+studio|normal|end|small target 143x22: Take a new one
+studio|normal|end|small target 96x22: Start over
+studio|largest|top|small target 326x21: What it does
+studio|largest|end|small target 137x22: Another photo
+studio|largest|end|small target 143x22: Take a new one
+studio|largest|end|small target 96x22: Start over
+studio|largest|end|overlap: Fix a photo / What's it for?
+procam|normal|top|small target 326x21: How to use
+procam|normal|top|small target 171x34: Photo
+procam|normal|top|small target 171x34: Video
+procam|normal|top|small target 336x35: Guided shots: rental car, moving in, selling, dama
+procam|normal|end|small target 171x34: Photo
+procam|normal|end|small target 171x34: Video
+procam|normal|end|small target 336x35: Guided shots: rental car, moving in, selling, dama
+procam|normal|end|small target 350x28: Manual
+procam|normal|end|overlap: Take better photos / Photo
+procam|largest|top|small target 326x21: How to use
+procam|largest|top|small target 171x34: Photo
+procam|largest|top|small target 171x34: Video
+procam|largest|top|small target 336x35: Guided shots: rental car, moving in, selling, dama
+procam|largest|end|small target 326x22: How to use
+procam|largest|end|small target 171x34: Photo
+procam|largest|end|small target 171x34: Video
+procam|largest|end|small target 336x35: Guided shots: rental car, moving in, selling, dama
+procam|largest|end|small target 350x28: Manual
+procam|largest|end|overlap: Take better photos / Photo
+procam|largest|end|overlap: Take better photos / Video
+video|normal|top|small target 326x21: How to use
+video|normal|top|small target 133x37: WhatsApp chat
+video|normal|top|small target 68x37: Email
+video|normal|top|small target 81x37: Discord
+video|normal|top|small target 92x37: iMessage
+video|normal|top|small target 73x37: Shrink
+video|normal|top|small target 60x37: Trim
+video|normal|top|small target 81x37: To MP4
+video|normal|top|small target 65x37: Mute
+video|normal|top|small target 101x37: Audio only
+video|normal|top|small target 54x37: GIF
+video|normal|top|small target 93x37: For social
+video|normal|end|small target 133x37: WhatsApp chat
+video|normal|end|small target 68x37: Email
+video|normal|end|small target 81x37: Discord
+video|normal|end|small target 92x37: iMessage
+video|normal|end|small target 73x37: Shrink
+video|normal|end|small target 60x37: Trim
+video|normal|end|small target 81x37: To MP4
+video|normal|end|small target 65x37: Mute
+video|normal|end|small target 101x37: Audio only
+video|normal|end|small target 54x37: GIF
+video|normal|end|small target 93x37: For social
+video|normal|end|small target 83x37: 100 MB
+video|normal|end|small target 75x37: 25 MB
+video|normal|end|small target 74x37: 16 MB
+video|normal|end|small target 75x37: 10 MB
+video|normal|end|small target 66x37: 8 MB
+video|normal|end|small target 66x37: 5 MB
+video|normal|end|small target 67x37: 2 MB
+video|normal|end|small target 56x34: MB
+video|normal|end|small target 56x34: KB
+video|normal|end|small target 206x22: Choose a different video
+video|normal|end|small target 96x22: Start over
+video|normal|end|overlap: Shrink or trim a video / Where are you sending it?
+video|largest|top|small target 326x21: How to use
+video|largest|top|small target 133x37: WhatsApp chat
+video|largest|top|small target 68x37: Email
+video|largest|top|small target 81x37: Discord
+video|largest|top|small target 92x37: iMessage
+video|largest|top|small target 73x37: Shrink
+video|largest|top|small target 60x37: Trim
+video|largest|top|small target 81x37: To MP4
+video|largest|top|small target 65x37: Mute
+video|largest|top|small target 101x37: Audio only
+video|largest|top|small target 54x37: GIF
+video|largest|top|small target 93x37: For social
+video|largest|top|small target 83x37: 100 MB
+video|largest|top|small target 75x37: 25 MB
+video|largest|top|small target 74x37: 16 MB
+video|largest|top|small target 75x37: 10 MB
+video|largest|top|small target 66x37: 8 MB
+video|largest|top|small target 66x37: 5 MB
+video|largest|top|small target 67x37: 2 MB
+video|largest|end|small target 133x37: WhatsApp chat
+video|largest|end|small target 68x37: Email
+video|largest|end|small target 81x37: Discord
+video|largest|end|small target 92x37: iMessage
+video|largest|end|small target 73x37: Shrink
+video|largest|end|small target 60x37: Trim
+video|largest|end|small target 81x37: To MP4
+video|largest|end|small target 65x37: Mute
+video|largest|end|small target 101x37: Audio only
+video|largest|end|small target 54x37: GIF
+video|largest|end|small target 93x37: For social
+video|largest|end|small target 83x37: 100 MB
+video|largest|end|small target 75x37: 25 MB
+video|largest|end|small target 74x37: 16 MB
+video|largest|end|small target 75x37: 10 MB
+video|largest|end|small target 66x37: 8 MB
+video|largest|end|small target 66x37: 5 MB
+video|largest|end|small target 67x37: 2 MB
+video|largest|end|small target 56x34: MB
+video|largest|end|small target 56x34: KB
+video|largest|end|small target 206x22: Choose a different video
+video|largest|end|small target 96x22: Start over
+video|largest|end|overlap: Shrink or trim a video / Where are you sending it?
+formatfix|normal|top|small target 326x21: How to use
+formatfix|normal|top|small target 310x32: A website, Windows or Android won't open it
+formatfix|normal|top|small target 243x33: Keep the see-through background
+formatfix|normal|top|small target 117x33: Smallest file
+formatfix|normal|top|small target 161x33: Print or a document
+formatfix|normal|top|small target 122x33: Make it a GIF
+formatfix|normal|top|small target 128x33: Just the sound
+formatfix|normal|top|small target 57x30: JPG
+formatfix|normal|top|small target 57x30: 
+formatfix|normal|end|small target 326x22: How to use
+formatfix|normal|end|small target 310x32: A website, Windows or Android won't open it
+formatfix|normal|end|small target 243x33: Keep the see-through background
+formatfix|normal|end|small target 117x33: Smallest file
+formatfix|normal|end|small target 161x33: Print or a document
+formatfix|normal|end|small target 122x33: Make it a GIF
+formatfix|normal|end|small target 128x33: Just the sound
+formatfix|normal|end|small target 57x30: JPG
+formatfix|normal|end|small target 57x30: 
+formatfix|normal|end|small target 96x22: Start over
+formatfix|normal|end|overlap: Fix files that won't open / How to use
+formatfix|largest|top|small target 326x21: How to use
+formatfix|largest|top|small target 310x32: A website, Windows or Android won't open it
+formatfix|largest|top|small target 243x33: Keep the see-through background
+formatfix|largest|top|small target 117x33: Smallest file
+formatfix|largest|top|small target 161x33: Print or a document
+formatfix|largest|top|small target 122x33: Make it a GIF
+formatfix|largest|top|small target 128x33: Just the sound
+formatfix|largest|top|small target 57x30: JPG
+formatfix|largest|top|small target 57x30: 
+formatfix|largest|top|small target 96x22: Start over
+formatfix|largest|end|small target 326x22: How to use
+formatfix|largest|end|small target 310x32: A website, Windows or Android won't open it
+formatfix|largest|end|small target 243x33: Keep the see-through background
+formatfix|largest|end|small target 117x33: Smallest file
+formatfix|largest|end|small target 161x33: Print or a document
+formatfix|largest|end|small target 122x33: Make it a GIF
+formatfix|largest|end|small target 128x33: Just the sound
+formatfix|largest|end|small target 57x30: JPG
+formatfix|largest|end|small target 57x30: 
+formatfix|largest|end|small target 96x22: Start over
+fitit|normal|top|small target 326x21: How to use
+fitit|normal|top|small target 260x33: Email (Gmail, iCloud, Yahoo) · 25 MB
+fitit|normal|top|small target 178x33: Outlook email · 20 MB
+fitit|normal|top|small target 193x33: WhatsApp video · 16 MB
+fitit|normal|top|small target 143x33: Discord · 10 MB
+fitit|normal|top|small target 174x33: Job application · 5 MB
+fitit|normal|top|small target 200x33: Most website forms · 2 MB
+fitit|normal|top|small target 237x33: US visa photo (DS-160) · 240 KB
+fitit|normal|top|small target 215x33: Small photo upload · 100 KB
+fitit|normal|end|small target 260x33: Email (Gmail, iCloud, Yahoo) · 25 MB
+fitit|normal|end|small target 178x33: Outlook email · 20 MB
+fitit|normal|end|small target 193x33: WhatsApp video · 16 MB
+fitit|normal|end|small target 143x33: Discord · 10 MB
+fitit|normal|end|small target 174x33: Job application · 5 MB
+fitit|normal|end|small target 200x33: Most website forms · 2 MB
+fitit|normal|end|small target 237x33: US visa photo (DS-160) · 240 KB
+fitit|normal|end|small target 215x33: Small photo upload · 100 KB
+fitit|normal|end|small target 197x33: Signature upload · 50 KB
+fitit|normal|end|small target 75x37: 10 MB
+fitit|normal|end|small target 66x37: 5 MB
+fitit|normal|end|small target 66x37: 2 MB
+fitit|normal|end|small target 66x37: 1 MB
+fitit|normal|end|small target 80x37: 500 KB
+fitit|normal|end|small target 80x37: 200 KB
+fitit|normal|end|small target 71x37: 50 KB
+fitit|normal|end|small target 56x34: MB
+fitit|normal|end|small target 56x34: KB
+fitit|normal|end|small target 183x22: Different photo/video
+fitit|normal|end|small target 104x22: From Files
+fitit|normal|end|small target 96x22: Start over
+fitit|normal|end|overlap: Fit under a size limit / Now 129 KB
+fitit|largest|top|small target 326x21: How to use
+fitit|largest|top|small target 260x33: Email (Gmail, iCloud, Yahoo) · 25 MB
+fitit|largest|top|small target 178x33: Outlook email · 20 MB
+fitit|largest|top|small target 193x33: WhatsApp video · 16 MB
+fitit|largest|top|small target 143x33: Discord · 10 MB
+fitit|largest|top|small target 174x33: Job application · 5 MB
+fitit|largest|top|small target 200x33: Most website forms · 2 MB
+fitit|largest|top|small target 237x33: US visa photo (DS-160) · 240 KB
+fitit|largest|top|small target 215x33: Small photo upload · 100 KB
+fitit|largest|top|small target 197x33: Signature upload · 50 KB
+fitit|largest|top|small target 75x37: 10 MB
+fitit|largest|top|small target 66x37: 5 MB
+fitit|largest|top|small target 66x37: 2 MB
+fitit|largest|top|small target 66x37: 1 MB
+fitit|largest|end|small target 260x33: Email (Gmail, iCloud, Yahoo) · 25 MB
+fitit|largest|end|small target 178x33: Outlook email · 20 MB
+fitit|largest|end|small target 193x33: WhatsApp video · 16 MB
+fitit|largest|end|small target 143x33: Discord · 10 MB
+fitit|largest|end|small target 174x33: Job application · 5 MB
+fitit|largest|end|small target 200x33: Most website forms · 2 MB
+fitit|largest|end|small target 237x33: US visa photo (DS-160) · 240 KB
+fitit|largest|end|small target 215x33: Small photo upload · 100 KB
+fitit|largest|end|small target 197x33: Signature upload · 50 KB
+fitit|largest|end|small target 75x37: 10 MB
+fitit|largest|end|small target 66x37: 5 MB
+fitit|largest|end|small target 66x37: 2 MB
+fitit|largest|end|small target 66x37: 1 MB
+fitit|largest|end|small target 80x37: 500 KB
+fitit|largest|end|small target 80x37: 200 KB
+fitit|largest|end|small target 71x37: 50 KB
+fitit|largest|end|small target 56x34: MB
+fitit|largest|end|small target 56x34: KB
+fitit|largest|end|small target 183x22: Different photo/video
+fitit|largest|end|small target 104x22: From Files
+fitit|largest|end|small target 96x22: Start over
+fitit|largest|end|overlap: Fit under a size limit / Now 129 KB
+scrub|normal|top|small target 326x21: How to use
+scrub|normal|end|small target 326x21: How to use
+scrub|largest|top|small target 326x21: How to use
+scrub|largest|top|small target 90x37: Faces (0)
+scrub|largest|top|small target 82x37: Text (2)
+scrub|largest|top|small target 113x34: Block
+scrub|largest|top|small target 113x34: Pixelate
+scrub|largest|top|small target 113x34: Emoji
+scrub|largest|end|small target 326x21: How to use
+scrub|largest|end|small target 90x37: Faces (0)
+scrub|largest|end|small target 82x37: Text (2)
+scrub|largest|end|small target 113x34: Block
+scrub|largest|end|small target 113x34: Pixelate
+scrub|largest|end|small target 113x34: Emoji
+identify|normal|top|small target 326x22: How to use
+identify|normal|end|small target 96x22: Start over
+identify|largest|top|small target 326x21: How to use
+identify|largest|end|small target 326x22: How to use
+identify|largest|end|small target 96x22: Start over
+stitch|normal|top|small target 326x22: How to use
+stitch|normal|top|small target 6x11: Move earlier
+stitch|normal|top|small target 6x11: Move later
+stitch|normal|top|small target 13x13: Leave this one out
+stitch|normal|top|small target 101x22: Reverse order
+stitch|normal|end|small target 326x22: How to use
+stitch|normal|end|small target 6x11: Move earlier
+stitch|normal|end|small target 6x11: Move later
+stitch|normal|end|small target 13x13: Leave this one out
+stitch|normal|end|small target 101x22: Reverse order
+stitch|normal|end|overlap: Join screenshots / Join screenshots, Take screenshots as you scroll, 
+stitch|largest|top|small target 326x22: How to use
+stitch|largest|top|small target 6x11: Move earlier
+stitch|largest|top|small target 6x11: Move later
+stitch|largest|top|small target 13x13: Leave this one out
+stitch|largest|top|small target 101x22: Reverse order
+stitch|largest|end|small target 326x22: How to use
+stitch|largest|end|small target 6x11: Move earlier
+stitch|largest|end|small target 6x11: Move later
+stitch|largest|end|small target 13x13: Leave this one out
+stitch|largest|end|small target 101x22: Reverse order
+qrwifi|normal|top|small target 326x21: How to use
+qrwifi|normal|top|small target 64x37: Scan
+qrwifi|normal|top|small target 67x37: Make
+qrwifi|normal|top|small target 100x37: Wi‑Fi card
+qrwifi|normal|end|small target 326x21: How to use
+qrwifi|normal|end|small target 64x37: Scan
+qrwifi|normal|end|small target 67x37: Make
+qrwifi|normal|end|small target 100x37: Wi‑Fi card
+qrwifi|largest|top|small target 326x21: How to use
+qrwifi|largest|top|small target 64x37: Scan
+qrwifi|largest|top|small target 67x37: Make
+qrwifi|largest|top|small target 100x37: Wi‑Fi card
+qrwifi|largest|end|small target 326x21: How to use
+qrwifi|largest|end|small target 64x37: Scan
+qrwifi|largest|end|small target 67x37: Make
+qrwifi|largest|end|small target 100x37: Wi‑Fi card
+cleaner|normal|top|small target 326x21: How to use
+cleaner|normal|top|small target 350x30: Notify me when it's time to clean up
+cleaner|normal|top|small target 113x34: Screenshots
+cleaner|normal|top|small target 113x34: Large videos
+cleaner|normal|top|small target 113x34: Duplicates
+cleaner|normal|top|cut-off words: How much space you can free, biggest wins first — one tap cl
+cleaner|normal|end|small target 326x22: How to use
+cleaner|normal|end|small target 350x30: Notify me when it's time to clean up
+cleaner|normal|end|small target 113x34: Screenshots
+cleaner|normal|end|small target 113x34: Large videos
+cleaner|normal|end|small target 113x34: Duplicates
+cleaner|largest|top|small target 326x21: How to use
+cleaner|largest|top|small target 350x30: Notify me when it's time to clean up
+cleaner|largest|top|small target 113x34: Screenshots
+cleaner|largest|top|small target 113x34: Large videos
+cleaner|largest|top|small target 113x34: Duplicates
+cleaner|largest|end|small target 326x22: How to use
+cleaner|largest|end|small target 350x30: Notify me when it's time to clean up
+cleaner|largest|end|small target 113x34: Screenshots
+cleaner|largest|end|small target 113x34: Large videos
+cleaner|largest|end|small target 113x34: Duplicates
+reclaim|normal|top|small target 326x21: How to use
+reclaim|normal|end|small target 326x21: How to use
+reclaim|largest|top|small target 326x21: How to use
+reclaim|largest|end|small target 326x21: How to use
+shrinkvideos|normal|top|small target 326x21: How to use
+shrinkvideos|normal|top|out of line by -2: When I have lots of videos over 1 GB
+shrinkvideos|normal|top|out of line by -4: How to use
+shrinkvideos|normal|end|small target 326x21: How to use
+shrinkvideos|normal|end|out of line by -4: How to use
+shrinkvideos|normal|end|out of line by -2: When I have lots of videos over 1 GB
+shrinkvideos|largest|top|small target 326x21: How to use
+shrinkvideos|largest|top|out of line by -2: When I have lots of videos over 1 GB
+shrinkvideos|largest|top|out of line by -4: How to use
+shrinkvideos|largest|end|small target 326x21: How to use
+shrinkvideos|largest|end|out of line by -4: How to use
+shrinkvideos|largest|end|out of line by -2: When I have lots of videos over 1 GB
+shrinkphotos|normal|top|small target 326x21: How to use
+shrinkphotos|normal|top|out of line by -4: How to use
+shrinkphotos|normal|end|small target 326x21: How to use
+shrinkphotos|normal|end|out of line by -4: How to use
+shrinkphotos|largest|top|small target 326x21: How to use
+shrinkphotos|largest|top|out of line by -4: How to use
+shrinkphotos|largest|end|small target 326x21: How to use
+shrinkphotos|largest|end|out of line by -4: How to use
+scan|normal|top|small target 326x21: How to use
+scan|normal|end|small target 89x37: Clean up
+scan|normal|end|small target 94x37: Sign & fill
+scan|normal|end|small target 60x37: Text
+scan|normal|end|small target 75x37: Export
+scan|normal|end|small target 83x36: Original
+scan|normal|end|small target 87x37: Enhance
+scan|normal|end|small target 95x36: Grayscale
+scan|normal|end|small target 120x37: Black & white
+scan|normal|end|small target 241x22: Apply this look to every page
+scan|normal|end|overlap: Scan a document / 2
+scan|largest|top|small target 326x21: How to use
+scan|largest|top|small target 89x37: Clean up
+scan|largest|top|small target 94x37: Sign & fill
+scan|largest|top|small target 60x37: Text
+scan|largest|top|small target 75x37: Export
+scan|largest|top|small target 83x37: Original
+scan|largest|top|small target 87x37: Enhance
+scan|largest|top|small target 95x37: Grayscale
+scan|largest|top|small target 120x37: Black & white
+scan|largest|end|small target 89x37: Clean up
+scan|largest|end|small target 94x37: Sign & fill
+scan|largest|end|small target 60x37: Text
+scan|largest|end|small target 75x37: Export
+scan|largest|end|small target 83x36: Original
+scan|largest|end|small target 87x37: Enhance
+scan|largest|end|small target 95x36: Grayscale
+scan|largest|end|small target 120x37: Black & white
+scan|largest|end|small target 241x22: Apply this look to every page
+scan|largest|end|overlap: Scan a document / Photos
+datagrab|normal|top|small target 326x21: How to use
+datagrab|normal|top|small target 80x37: Receipt
+datagrab|normal|top|small target 120x37: Business card
+datagrab|normal|top|small target 68x37: Event
+datagrab|normal|top|small target 68x37: Table
+datagrab|normal|end|small target 80x37: Receipt
+datagrab|normal|end|small target 120x37: Business card
+datagrab|normal|end|small target 68x37: Event
+datagrab|normal|end|small target 68x37: Table
+datagrab|normal|end|small target 350x26: Text that was read
+datagrab|normal|end|small target 140x22: Different photo
+datagrab|normal|end|small target 96x22: Start over
+datagrab|largest|top|small target 326x21: How to use
+datagrab|largest|top|small target 80x37: Receipt
+datagrab|largest|top|small target 120x37: Business card
+datagrab|largest|top|small target 68x37: Event
+datagrab|largest|top|small target 68x37: Table
+datagrab|largest|top|small target 350x26: Text that was read
+datagrab|largest|end|small target 326x22: How to use
+datagrab|largest|end|small target 80x37: Receipt
+datagrab|largest|end|small target 120x37: Business card
+datagrab|largest|end|small target 68x37: Event
+datagrab|largest|end|small target 68x37: Table
+datagrab|largest|end|small target 350x26: Text that was read
+datagrab|largest|end|small target 140x22: Different photo
+datagrab|largest|end|small target 96x22: Start over
+datagrab|largest|end|overlap: Copy a table / Copy a table, Receipt → rows, business card → cont
+pdfredact|normal|top|small target 326x21: What it does
+pdfredact|normal|end|small target 326x21: What it does
+pdfredact|largest|top|small target 326x21: What it does
+pdfredact|largest|top|overlap: Find personal details for me / Redact & preview
+pdfredact|largest|end|small target 326x21: What it does
+pdfredact|largest|end|overlap: Find personal details for me / Redact & preview
+sorted|normal|top|small target 326x22: How to use
+sorted|normal|top|small target 87x34: Paste
+sorted|normal|top|cut-off words: Snap a bill, appointment card, form or notice — get what it 
+sorted|normal|end|small target 326x22: How to use
+sorted|normal|end|small target 87x34: Paste
+sorted|normal|end|small target 39x22: Clear
+sorted|normal|end|overlap: Track a bill / Warranties and receipts
+sorted|largest|top|small target 326x22: How to use
+sorted|largest|top|small target 94x37: Paste
+sorted|largest|top|small target 39x22: Clear
+sorted|largest|end|small target 326x22: How to use
+sorted|largest|end|small target 94x37: Paste
+sorted|largest|end|small target 39x22: Clear
+memory|normal|top|small target 326x21: How to use
+memory|normal|top|small target 27x22: Ask
+memory|normal|top|cut-off words: Ask your own photos and videos anything — by what they say (
+memory|normal|end|small target 326x21: How to use
+memory|normal|end|small target 27x22: Ask
+memory|largest|top|small target 326x21: How to use
+memory|largest|top|small target 27x22: Ask
+memory|largest|end|small target 326x21: How to use
+memory|largest|end|small target 27x22: Ask
+warranty|normal|top|small target 72x36: Cancel
+warranty|normal|top|small target 59x36: Save
+warranty|normal|top|small target 124x34: Date Picker
+warranty|normal|top|small target 112x37: No warranty
+warranty|normal|top|small target 72x37: 1 year
+warranty|normal|top|small target 79x37: 2 years
+warranty|normal|top|small target 79x37: 3 years
+warranty|normal|top|small target 111x37: Not tracking
+warranty|normal|top|small target 83x37: 14 days
+warranty|normal|top|small target 82x37: 30 days
+warranty|normal|top|small target 83x37: 60 days
+warranty|normal|top|small target 83x37: 90 days
+warranty|normal|top|cut-off words: 
+warranty|normal|end|small target 72x36: Cancel
+warranty|normal|end|small target 59x36: Save
+warranty|normal|end|small target 124x34: Date Picker
+warranty|normal|end|small target 112x37: No warranty
+warranty|normal|end|small target 72x37: 1 year
+warranty|normal|end|small target 79x37: 2 years
+warranty|normal|end|small target 79x37: 3 years
+warranty|normal|end|small target 111x37: Not tracking
+warranty|normal|end|small target 83x37: 14 days
+warranty|normal|end|small target 82x37: 30 days
+warranty|normal|end|small target 83x37: 60 days
+warranty|normal|end|small target 83x37: 90 days
+warranty|largest|top|small target 82x36: Cancel
+warranty|largest|top|small target 65x36: Save
+warranty|largest|top|small target 112x37: No warranty
+warranty|largest|top|small target 72x37: 1 year
+warranty|largest|top|small target 79x37: 2 years
+warranty|largest|end|small target 82x36: Cancel
+warranty|largest|end|small target 65x36: Save
+warranty|largest|end|small target 112x37: No warranty
+warranty|largest|end|small target 72x37: 1 year
+warranty|largest|end|small target 79x37: 2 years
+warranty|largest|end|small target 79x37: 3 years
+warranty|largest|end|small target 111x37: Not tracking
+warranty|largest|end|small target 83x37: 14 days
+warranty|largest|end|small target 82x37: 30 days
+warranty|largest|end|small target 83x37: 60 days
+warranty|largest|end|small target 83x37: 90 days
+textstudio|normal|top|small target 326x21: How to use
+textstudio|normal|top|small target 87x34: Paste
+textstudio|normal|top|small target 39x22: Clear
+textstudio|normal|top|small target 52x37: Fix
+textstudio|normal|top|small target 82x37: Rewrite
+textstudio|normal|top|small target 83x37: Shorten
+textstudio|normal|top|small target 80x37: Expand
+textstudio|normal|top|small target 78x37: Bullets
+textstudio|normal|top|small target 103x37: Summarize
+textstudio|normal|top|small target 69x37: Reply
+textstudio|normal|top|small target 107x37: Subject line
+textstudio|normal|end|small target 326x22: How to use
+textstudio|normal|end|small target 87x34: Paste
+textstudio|normal|end|small target 39x22: Clear
+textstudio|normal|end|small target 52x37: Fix
+textstudio|normal|end|small target 82x37: Rewrite
+textstudio|normal|end|small target 83x37: Shorten
+textstudio|normal|end|small target 80x37: Expand
+textstudio|normal|end|small target 78x37: Bullets
+textstudio|normal|end|small target 103x37: Summarize
+textstudio|normal|end|small target 69x37: Reply
+textstudio|normal|end|small target 107x37: Subject line
+textstudio|largest|top|small target 326x21: How to use
+textstudio|largest|top|small target 94x36: Paste
+textstudio|largest|top|small target 39x22: Clear
+textstudio|largest|top|small target 52x37: Fix
+textstudio|largest|top|small target 82x37: Rewrite
+textstudio|largest|top|small target 83x37: Shorten
+textstudio|largest|top|small target 80x37: Expand
+textstudio|largest|top|small target 78x37: Bullets
+textstudio|largest|top|small target 103x37: Summarize
+textstudio|largest|top|small target 69x37: Reply
+textstudio|largest|top|small target 107x37: Subject line
+textstudio|largest|end|small target 326x21: How to use
+textstudio|largest|end|small target 94x36: Paste
+textstudio|largest|end|small target 39x22: Clear
+textstudio|largest|end|small target 52x37: Fix
+textstudio|largest|end|small target 82x37: Rewrite
+textstudio|largest|end|small target 83x37: Shorten
+textstudio|largest|end|small target 80x37: Expand
+textstudio|largest|end|small target 78x37: Bullets
+textstudio|largest|end|small target 103x37: Summarize
+textstudio|largest|end|small target 69x37: Reply
+textstudio|largest|end|small target 107x37: Subject line
+thinking|normal|top|small target 34x22: New
+thinking|normal|end|small target 35x35: Ask
+thinking|normal|end|overlap: Think it through / Add these to Reminders
+thinking|largest|top|small target 34x22: New
+thinking|largest|end|small target 35x35: Ask
+thinking|largest|end|overlap: Think it through / Add these to Reminders
+medreminder|normal|top|small target 326x22: What it does
+medreminder|normal|top|small target 70x32: Add
+medreminder|normal|top|small target 286x30: Family & caregiver
+medreminder|normal|end|small target 326x22: What it does
+medreminder|normal|end|small target 70x32: Add
+medreminder|normal|end|small target 286x30: Family & caregiver
+medreminder|normal|end|overlap: Medicine reminders / Medicine reminders, Reminders for every medicine, 
+medreminder|largest|top|small target 326x22: What it does
+medreminder|largest|top|small target 70x32: Add
+medreminder|largest|top|small target 286x30: Family & caregiver
+medreminder|largest|end|small target 326x22: What it does
+medreminder|largest|end|small target 70x32: Add
+medreminder|largest|end|small target 286x30: Family & caregiver
+medreminder|largest|end|overlap: Medicine reminders / Medicine reminders, Reminders for every medicine, 
+pricewatch|normal|top|small target 326x21: How to use
+pricewatch|normal|top|cut-off words: Tell me when a price on a web page drops — or any number on 
+pricewatch|normal|end|small target 326x22: How to use
+pricewatch|normal|end|overlap: Watch a price / Watch a price, Tell me when a price on a web page 
+pricewatch|largest|top|small target 326x21: How to use
+pricewatch|largest|end|small target 326x21: How to use
+planner|normal|top|small target 326x21: What it does
+planner|normal|top|cut-off words: Snap a whiteboard, wall calendar, list or schedule. It becom
+planner|normal|end|small target 326x21: What it does
+planner|largest|top|small target 326x21: What it does
+planner|largest|end|small target 326x21: What it does
+brief|normal|top|small target 326x21: How to use
+brief|normal|top|cut-off words: 💊 2 doses: Vitamin D 8:00 AM, Magnesium 9:00 PM
+brief|normal|end|small target 326x22: How to use
+brief|normal|end|overlap: Morning summary / Morning summary, One short note each morning with 
+brief|largest|top|small target 326x21: How to use
+brief|largest|end|small target 326x21: How to use
+daydiary|normal|top|small target 326x21: What it does
+daydiary|normal|top|out of line by -8: What it does
+daydiary|normal|end|small target 326x22: What it does
+daydiary|normal|end|overlap: Mood diary / Tap Good or Bad once a day, and add a voice note i
+daydiary|largest|top|small target 326x21: What it does
+daydiary|largest|end|small target 326x22: What it does
+daydiary|largest|end|overlap: Mood diary / How did today go? One tap saves it — then say why 
+untangle|normal|top|small target 326x22: What it does
+untangle|normal|top|small target 87x34: Paste
+untangle|normal|end|small target 326x22: What it does
+untangle|normal|end|small target 87x34: Paste
+untangle|largest|top|small target 326x22: What it does
+untangle|largest|top|small target 94x37: Paste
+untangle|largest|end|small target 326x22: What it does
+untangle|largest|end|small target 94x37: Paste
+menu|normal|top|small target 326x21: What it does
+menu|normal|top|small target 101x37: Vegetarian
+menu|normal|top|small target 73x37: Vegan
+menu|normal|top|small target 83x37: No pork
+menu|normal|top|small target 83x37: No beef
+menu|normal|top|small target 108x37: No shellfish
+menu|normal|top|small target 82x37: No nuts
+menu|normal|top|small target 106x36: Gluten-free
+menu|normal|top|small target 97x36: Dairy-free
+menu|normal|end|small target 326x22: What it does
+menu|normal|end|small target 101x37: Vegetarian
+menu|normal|end|small target 73x37: Vegan
+menu|normal|end|small target 83x37: No pork
+menu|normal|end|small target 83x37: No beef
+menu|normal|end|small target 108x37: No shellfish
+menu|normal|end|small target 82x37: No nuts
+menu|normal|end|small target 106x37: Gluten-free
+menu|normal|end|small target 97x37: Dairy-free
+menu|normal|end|overlap: Read a menu / Snap a menu — dishes, prices in your money, what's
+menu|largest|top|small target 326x21: What it does
+menu|largest|top|small target 101x37: Vegetarian
+menu|largest|top|small target 73x37: Vegan
+menu|largest|top|small target 83x37: No pork
+menu|largest|top|small target 83x37: No beef
+menu|largest|top|small target 108x37: No shellfish
+menu|largest|top|small target 82x37: No nuts
+menu|largest|top|small target 106x37: Gluten-free
+menu|largest|top|small target 97x37: Dairy-free
+menu|largest|end|small target 326x22: What it does
+menu|largest|end|small target 101x37: Vegetarian
+menu|largest|end|small target 73x37: Vegan
+menu|largest|end|small target 83x37: No pork
+menu|largest|end|small target 83x37: No beef
+menu|largest|end|small target 108x37: No shellfish
+menu|largest|end|small target 82x37: No nuts
+menu|largest|end|small target 106x37: Gluten-free
+menu|largest|end|small target 97x37: Dairy-free
+cards|normal|top|small target 326x21: What it does
+cards|normal|end|small target 326x21: What it does
+cards|largest|top|small target 326x21: What it does
+cards|largest|end|small target 326x21: What it does
+pdfannotate|normal|top|small target 326x21: What it does
+pdfannotate|normal|top|small target 151x34: Highlight
+pdfannotate|normal|top|small target 151x34: Draw
+pdfannotate|normal|end|small target 326x21: What it does
+pdfannotate|normal|end|small target 151x34: Highlight
+pdfannotate|normal|end|small target 151x34: Draw
+pdfannotate|largest|top|small target 326x21: What it does
+pdfannotate|largest|top|small target 151x34: Highlight
+pdfannotate|largest|top|small target 151x34: Draw
+pdfannotate|largest|end|small target 326x21: What it does
+pdfannotate|largest|end|small target 151x34: Highlight
+pdfannotate|largest|end|small target 151x34: Draw
+pdfconvert|normal|top|small target 286x22: How to use
+pdfconvert|normal|top|small target 151x34: Images
+pdfconvert|normal|top|small target 151x34: Text
+pdfconvert|normal|top|cut-off words: Turn a PDF into pictures — all pages or just the ones you ne
+pdfconvert|normal|end|small target 151x34: Images
+pdfconvert|normal|end|small target 151x34: Text
+pdfconvert|normal|end|small target 132x37: Small, for email
+pdfconvert|normal|end|small target 145x37: Sharp, for sharing
+pdfconvert|normal|end|small target 168x37: For printing (300 dpi)
+pdfconvert|normal|end|small target 169x22: Choose a different PDF
+pdfconvert|normal|end|small target 96x22: Start over
+pdfconvert|largest|top|small target 286x22: How to use
+pdfconvert|largest|top|small target 151x34: Images
+pdfconvert|largest|top|small target 151x34: Text
+pdfconvert|largest|top|small target 132x37: Small, for email
+pdfconvert|largest|top|small target 145x37: Sharp, for sharing
+pdfconvert|largest|top|small target 168x37: For printing (300 dpi)
+pdfconvert|largest|end|small target 286x22: How to use
+pdfconvert|largest|end|small target 151x34: Images
+pdfconvert|largest|end|small target 151x34: Text
+pdfconvert|largest|end|small target 132x37: Small, for email
+pdfconvert|largest|end|small target 145x37: Sharp, for sharing
+pdfconvert|largest|end|small target 168x37: For printing (300 dpi)
+pdfconvert|largest|end|small target 169x22: Choose a different PDF
+pdfconvert|largest|end|small target 96x22: Start over
+pdfpages|normal|top|small target 286x22: How to use
+pdfpages|normal|top|small target 36x44: Move up
+pdfpages|normal|top|small target 36x44: Move down
+pdfpages|normal|top|small target 36x44: Rotate
+pdfpages|normal|top|small target 36x44: Remove page
+pdfpages|normal|top|cut-off words: Reorder, rotate or remove pages, add another PDF, drop blank
+pdfpages|normal|end|small target 36x44: Move up
+pdfpages|normal|end|small target 36x44: Move down
+pdfpages|normal|end|small target 36x44: Rotate
+pdfpages|normal|end|small target 36x44: Remove page
+pdfpages|normal|end|small target 169x22: Choose a different PDF
+pdfpages|normal|end|small target 96x22: Start over
+pdfpages|normal|end|overlap: Reorder PDF pages / Add another PDF
+pdfpages|largest|top|small target 286x22: How to use
+pdfpages|largest|top|small target 36x44: Move up
+pdfpages|largest|top|small target 36x44: Move down
+pdfpages|largest|top|small target 36x44: Rotate
+pdfpages|largest|top|small target 36x44: Remove page
+pdfpages|largest|end|small target 36x44: Move up
+pdfpages|largest|end|small target 36x44: Move down
+pdfpages|largest|end|small target 36x44: Rotate
+pdfpages|largest|end|small target 36x44: Remove page
+pdfpages|largest|end|small target 169x22: Choose a different PDF
+pdfpages|largest|end|small target 96x22: Start over
+pdfpages|largest|end|overlap: Reorder PDF pages / Add another PDF
+pdfsign|normal|top|small target 326x21: What it does
+pdfsign|normal|end|small target 136x22: Redo my signature
+pdfsign|normal|end|small target 169x22: Choose a different PDF
+pdfsign|normal|end|small target 96x22: Start over
+pdfsign|largest|top|small target 326x21: What it does
+pdfsign|largest|end|small target 136x22: Redo my signature
+pdfsign|largest|end|small target 169x22: Choose a different PDF
+pdfsign|largest|end|small target 96x22: Start over
+pdfprotect|normal|top|small target 326x22: What it does
+pdfprotect|normal|top|small target 21x13: Show password
+pdfprotect|normal|end|small target 21x13: Show password
+pdfprotect|normal|end|small target 169x22: Choose a different PDF
+pdfprotect|normal|end|overlap: Lock a PDF / Watermark every page
+pdfprotect|normal|end|out of line by 2: Password to open
+pdfprotect|normal|end|out of line by 1: Watermark every page
+pdfprotect|largest|top|small target 326x22: What it does
+pdfprotect|largest|top|small target 21x13: Show password
+pdfprotect|largest|end|small target 21x13: Show password
+pdfprotect|largest|end|small target 169x22: Choose a different PDF
+pdfprotect|largest|end|overlap: Lock a PDF / Watermark every page
+pdfprotect|largest|end|out of line by 1: Watermark every page
+pdfprotect|largest|end|out of line by 2: Password to open
+pdfsearchable|normal|top|small target 326x22: What it does
+pdfsearchable|normal|top|small target 169x22: Choose a different PDF
+pdfsearchable|normal|end|small target 326x22: What it does
+pdfsearchable|normal|end|small target 169x22: Choose a different PDF
+pdfsearchable|normal|end|overlap: Make a PDF searchable / Make a PDF searchable, Turn a scanned PDF into one
+pdfsearchable|largest|top|small target 326x22: What it does
+pdfsearchable|largest|top|small target 169x22: Choose a different PDF
+pdfsearchable|largest|end|small target 326x22: What it does
+pdfsearchable|largest|end|small target 169x22: Choose a different PDF
+pdfform|normal|top|small target 326x22: What it does
+pdfform|normal|top|small target 115x22: Pick any file
+pdfform|normal|end|small target 326x22: What it does
+pdfform|normal|end|small target 115x22: Pick any file
+pdfform|largest|top|small target 326x22: What it does
+pdfform|largest|top|small target 115x22: Pick any file
+pdfform|largest|end|small target 326x22: What it does
+pdfform|largest|end|small target 115x22: Pick any file
+zipmaker|normal|top|small target 326x22: What it does
+zipmaker|normal|end|small target 326x22: What it does
+zipmaker|largest|top|small target 326x22: What it does
+zipmaker|largest|end|small target 326x22: What it does
+celebrate|normal|top|small target 40x39: Sound off
+celebrate|normal|top|small target 117x31: Remove Cinematic
+celebrate|normal|top|small target 109x31: Remove Vignette
+celebrate|normal|top|small target 123x31: Remove Slow zoom
+celebrate|normal|top|small target 131x31: Remove Cinema bars
+celebrate|normal|top|small target 50x18: Clear all
+celebrate|normal|top|small target 326x22: What it does
+celebrate|normal|top|small target 81x34: Vibes
+celebrate|normal|top|small target 92x34: Scenes
+celebrate|normal|top|small target 130x34: Time Machine
+celebrate|normal|top|small target 80x34: Faces
+celebrate|normal|top|small target 121x34: Background
+celebrate|normal|top|small target 77x34: Music
+celebrate|normal|top|small target 77x34: Look
+celebrate|normal|top|cut-off words: 🎬
+celebrate|normal|top|cut-off words: 🔍
+celebrate|normal|top|cut-off words: 🔦
+celebrate|normal|top|cut-off words: 🎬
+celebrate|normal|end|small target 40x39: Sound off
+celebrate|normal|end|small target 117x31: Remove Cinematic
+celebrate|normal|end|small target 109x31: Remove Vignette
+celebrate|normal|end|small target 123x31: Remove Slow zoom
+celebrate|normal|end|small target 131x31: Remove Cinema bars
+celebrate|normal|end|small target 50x18: Clear all
+celebrate|normal|end|small target 79x34: Light
+celebrate|normal|end|small target 89x34: Motion
+celebrate|normal|end|small target 95x34: Texture
+celebrate|normal|end|small target 94x34: Sparkle
+celebrate|normal|end|small target 91x34: Words
+celebrate|normal|end|small target 109x35: Celebrate
+celebrate|normal|end|small target 224x22: Choose another video or photo
+celebrate|largest|top|small target 40x39: Sound off
+celebrate|largest|top|small target 122x31: Remove Cinematic
+celebrate|largest|top|small target 114x31: Remove Vignette
+celebrate|largest|top|small target 129x31: Remove Slow zoom
+celebrate|largest|top|small target 137x31: Remove Cinema bars
+celebrate|largest|top|small target 50x18: Clear all
+celebrate|largest|top|small target 326x22: What it does
+celebrate|largest|top|small target 81x34: Vibes
+celebrate|largest|top|small target 92x34: Scenes
+celebrate|largest|top|small target 130x34: Time Machine
+celebrate|largest|top|small target 80x34: Faces
+celebrate|largest|top|small target 121x34: Background
+celebrate|largest|top|small target 77x34: Music
+celebrate|largest|top|small target 77x34: Look
+celebrate|largest|top|small target 79x34: Light
+celebrate|largest|top|small target 89x34: Motion
+celebrate|largest|top|small target 95x34: Texture
+celebrate|largest|top|small target 94x34: Sparkle
+celebrate|largest|top|small target 91x34: Words
+celebrate|largest|top|small target 109x35: Celebrate
+celebrate|largest|end|small target 40x39: Sound off
+celebrate|largest|end|small target 122x31: Remove Cinematic
+celebrate|largest|end|small target 114x31: Remove Vignette
+celebrate|largest|end|small target 129x31: Remove Slow zoom
+celebrate|largest|end|small target 137x31: Remove Cinema bars
+celebrate|largest|end|small target 50x18: Clear all
+celebrate|largest|end|small target 79x34: Light
+celebrate|largest|end|small target 89x34: Motion
+celebrate|largest|end|small target 95x34: Texture
+celebrate|largest|end|small target 94x34: Sparkle
+celebrate|largest|end|small target 91x34: Words
+celebrate|largest|end|small target 109x35: Celebrate
+celebrate|largest|end|small target 224x22: Choose another video or photo
+animate|normal|top|small target 326x21: What it does
+animate|normal|end|small target 326x21: What it does
+animate|largest|top|small target 326x21: What it does
+animate|largest|end|small target 326x21: What it does
+collage|normal|top|small target 326x22: What it does
+collage|normal|end|small target 326x22: What it does
+collage|largest|top|small target 326x22: What it does
+collage|largest|end|small target 326x22: What it does
+faceemoji|normal|top|small target 326x22: What it does
+faceemoji|normal|top|cut-off words: 🙈
+faceemoji|normal|end|small target 326x22: What it does
+faceemoji|largest|top|small target 326x22: What it does
+faceemoji|largest|end|small target 326x22: What it does
+comicstrip|normal|top|small target 326x22: What it does
+comicstrip|normal|top|cut-off words: 💥
+comicstrip|normal|end|small target 326x22: What it does
+comicstrip|largest|top|small target 326x22: What it does
+comicstrip|largest|end|small target 326x22: What it does
+sticker|normal|top|small target 326x22: What it does
+sticker|normal|top|cut-off words: ✂️
+sticker|normal|end|small target 326x22: What it does
+sticker|largest|top|small target 326x22: What it does
+sticker|largest|end|small target 326x22: What it does
+audioconvert|normal|top|small target 286x22: How to use
+audioconvert|normal|top|small target 115x22: Pick any file
+audioconvert|normal|top|out of line by -4: How to use
+audioconvert|normal|end|small target 286x22: How to use
+audioconvert|normal|end|small target 115x22: Pick any file
+audioconvert|normal|end|out of line by -4: How to use
+audioconvert|largest|top|small target 286x22: How to use
+audioconvert|largest|top|small target 115x22: Pick any file
+audioconvert|largest|top|out of line by -4: How to use
+audioconvert|largest|end|small target 286x22: How to use
+audioconvert|largest|end|small target 115x22: Pick any file
+audioconvert|largest|end|out of line by -4: How to use
+audiocompress|normal|top|small target 326x22: What it does
+audiocompress|normal|top|small target 115x22: Pick any file
+audiocompress|normal|end|small target 326x22: What it does
+audiocompress|normal|end|small target 115x22: Pick any file
+audiocompress|normal|end|overlap: Shrink a recording / Shrink a recording, Make a recording small enough 
+audiocompress|largest|top|small target 326x22: What it does
+audiocompress|largest|top|small target 115x22: Pick any file
+audiocompress|largest|end|small target 326x22: What it does
+audiocompress|largest|end|small target 115x22: Pick any file
+ringtone|normal|top|small target 326x22: What it does
+ringtone|normal|top|small target 115x22: Pick any file
+ringtone|normal|end|small target 326x22: What it does
+ringtone|normal|end|small target 115x22: Pick any file
+ringtone|largest|top|small target 326x22: What it does
+ringtone|largest|top|small target 115x22: Pick any file
+ringtone|largest|end|small target 326x22: What it does
+ringtone|largest|end|small target 115x22: Pick any file
+audioedit|normal|top|small target 326x22: What it does
+audioedit|normal|top|small target 115x22: Pick any file
+audioedit|normal|end|small target 326x22: What it does
+audioedit|normal|end|small target 115x22: Pick any file
+audioedit|normal|end|overlap: Trim a recording / Keep the part you want, cut the long pauses, make 
+audioedit|largest|top|small target 326x22: What it does
+audioedit|largest|top|small target 115x22: Pick any file
+audioedit|largest|end|small target 326x22: What it does
+audioedit|largest|end|small target 115x22: Pick any file
+audiomix|normal|top|small target 326x22: What it does
+audiomix|normal|top|small target 151x34: Join clips
+audiomix|normal|top|small target 151x34: Change speed
+audiomix|normal|end|small target 326x22: What it does
+audiomix|normal|end|small target 151x34: Join clips
+audiomix|normal|end|small target 151x34: Change speed
+audiomix|largest|top|small target 326x22: What it does
+audiomix|largest|top|small target 151x34: Join clips
+audiomix|largest|top|small target 151x34: Change speed
+audiomix|largest|end|small target 326x22: What it does
+audiomix|largest|end|small target 151x34: Join clips
+audiomix|largest|end|small target 151x34: Change speed
+audiotags|normal|top|small target 326x22: What it does
+audiotags|normal|top|small target 115x22: Pick any file
+audiotags|normal|end|small target 326x22: What it does
+audiotags|normal|end|small target 115x22: Pick any file
+audiotags|largest|top|small target 326x22: What it does
+audiotags|largest|top|small target 115x22: Pick any file
+audiotags|largest|end|small target 326x22: What it does
+audiotags|largest|end|small target 115x22: Pick any file
+audioclean|normal|top|small target 326x22: What it does
+audioclean|normal|top|small target 115x22: Pick any file
+audioclean|normal|end|small target 326x22: What it does
+audioclean|normal|end|small target 115x22: Pick any file
+audioclean|normal|end|overlap: Clean up a recording / Cut noise and even out the volume — on your phone.
+audioclean|largest|top|small target 326x22: What it does
+audioclean|largest|top|small target 115x22: Pick any file
+audioclean|largest|end|small target 326x22: What it does
+audioclean|largest|end|small target 115x22: Pick any file
+meetingnotes|normal|top|small target 326x21: How to use
+meetingnotes|normal|top|small target 115x22: Pick any file
+meetingnotes|normal|top|small target 176x34: Spoken language, Work it out for me
+meetingnotes|normal|end|small target 326x22: How to use
+meetingnotes|normal|end|small target 115x22: Pick any file
+meetingnotes|normal|end|small target 176x34: Spoken language, Work it out for me
+meetingnotes|normal|end|overlap: Notes from a meeting / Pick a meeting recording — get the turns, a summar
+meetingnotes|largest|top|small target 326x21: How to use
+meetingnotes|largest|top|small target 115x22: Pick any file
+meetingnotes|largest|top|small target 192x37: Spoken language, Work it out for me
+meetingnotes|largest|end|small target 326x21: How to use
+meetingnotes|largest|end|small target 115x22: Pick any file
+meetingnotes|largest|end|small target 192x37: Spoken language, Work it out for me
+soundboard|normal|top|small target 326x21: What it does
+soundboard|normal|top|small target 115x22: Pick any file
+soundboard|normal|end|small target 326x22: What it does
+soundboard|normal|end|small target 115x22: Pick any file
+soundboard|largest|top|small target 326x21: What it does
+soundboard|largest|top|small target 115x22: Pick any file
+soundboard|largest|end|small target 326x21: What it does
+soundboard|largest|end|small target 115x22: Pick any file
+translate|normal|top|small target 326x21: How to use
+translate|normal|top|small target 60x37: Text
+translate|normal|top|small target 59x37: Talk
+translate|normal|top|small target 70x37: Photo
+translate|normal|top|small target 72x37: Travel
+translate|normal|top|small target 87x34: Paste
+translate|normal|end|small target 326x21: How to use
+translate|normal|end|small target 60x37: Text
+translate|normal|end|small target 59x37: Talk
+translate|normal|end|small target 70x37: Photo
+translate|normal|end|small target 72x37: Travel
+translate|normal|end|small target 87x34: Paste
+translate|largest|top|small target 326x21: How to use
+translate|largest|top|small target 60x37: Text
+translate|largest|top|small target 59x37: Talk
+translate|largest|top|small target 70x37: Photo
+translate|largest|top|small target 72x37: Travel
+translate|largest|top|small target 94x37: Paste
+translate|largest|end|small target 326x22: How to use
+translate|largest|end|small target 60x37: Text
+translate|largest|end|small target 59x37: Talk
+translate|largest|end|small target 70x37: Photo
+translate|largest|end|small target 72x37: Travel
+translate|largest|end|small target 94x37: Paste
+translate|largest|end|overlap: Translate anything / Translate anything, Type, talk, or photograph — on
+voicenotes|normal|top|small target 326x21: How to use
+voicenotes|normal|end|small target 326x21: How to use
+voicenotes|largest|top|small target 326x21: How to use
+voicenotes|largest|end|small target 326x21: How to use
+shield|normal|top|small target 326x21: How to use
+shield|normal|top|small target 87x34: Paste
+shield|normal|top|small target 39x22: Clear
+shield|normal|end|small target 250x22: Share this check with someone
+shield|normal|end|overlap: Is this a scam? / What to do
+shield|normal|end|out of line by 6: Share this check with someone
+shield|largest|top|small target 326x21: How to use
+shield|largest|top|small target 94x37: Paste
+shield|largest|top|small target 39x22: Clear
+shield|largest|end|small target 250x22: Share this check with someone
+shield|largest|end|overlap: Is this a scam? / What to do
+shield|largest|end|out of line by 6: Share this check with someone
+contacts|normal|top|small target 326x21: How to use
+contacts|normal|top|cut-off words: Find anyone by what they have or what's missing, then send, 
+contacts|normal|end|small target 76x22: Rescan
+contacts|normal|end|small target 53x37: Off
+contacts|normal|end|small target 80x37: Weekly
+contacts|normal|end|small target 85x37: Monthly
+contacts|normal|end|small target 93x37: Quarterly
+contacts|normal|end|small target 71x37: Yearly
+contacts|largest|top|small target 326x21: How to use
+contacts|largest|end|small target 76x22: Rescan
+contacts|largest|end|small target 53x37: Off
+contacts|largest|end|small target 80x37: Weekly
+contacts|largest|end|small target 85x37: Monthly
+contacts|largest|end|small target 93x37: Quarterly
+contacts|largest|end|small target 71x37: Yearly
+light|normal|top|small target 326x21: How to use
+light|normal|top|cut-off words: Patterns, SOS and Morse on the LED, an emergency light with 
+light|normal|end|small target 65x37: Slow
+light|normal|end|small target 80x37: Normal
+light|normal|end|small target 59x37: Fast
+light|largest|top|small target 326x21: How to use
+light|largest|top|small target 71x37: Never
+light|largest|top|small target 68x37: 5 min
+light|largest|top|small target 77x37: 15 min
+light|largest|top|small target 77x37: 60 min
+light|largest|end|small target 65x37: Slow
+light|largest|end|small target 80x37: Normal
+light|largest|end|small target 59x37: Fast
+measure|normal|top|small target 326x21: What it does
+measure|normal|end|small target 326x21: What it does
+measure|largest|top|small target 326x21: What it does
+measure|largest|end|small target 326x21: What it does
+gpsdash|normal|top|small target 326x21: How to use
+gpsdash|normal|top|out of line by -4: How to use
+gpsdash|normal|end|small target 71x34: mph
+gpsdash|normal|end|small target 71x34: km/h
+gpsdash|normal|end|small target 53x37: Off
+gpsdash|normal|end|small target 49x37: 25
+gpsdash|normal|end|small target 50x37: 35
+gpsdash|normal|end|small target 50x37: 45
+gpsdash|normal|end|small target 50x37: 55
+gpsdash|normal|end|small target 50x37: 65
+gpsdash|normal|end|small target 50x37: 75
+gpsdash|largest|top|small target 326x21: How to use
+gpsdash|largest|top|out of line by -4: How to use
+gpsdash|largest|end|small target 71x34: mph
+gpsdash|largest|end|small target 71x34: km/h
+gpsdash|largest|end|small target 53x37: Off
+gpsdash|largest|end|small target 49x37: 25
+gpsdash|largest|end|small target 50x37: 35
+gpsdash|largest|end|small target 50x37: 45
+gpsdash|largest|end|small target 50x37: 55
+gpsdash|largest|end|small target 50x37: 65
+gpsdash|largest|end|small target 50x37: 75
+gpsdash|largest|end|overlap: Find my car / 0
+audiolab|normal|top|small target 326x21: How to use
+audiolab|normal|top|small target 69x37: Tuner
+audiolab|normal|top|small target 64x37: Tone
+audiolab|normal|top|small target 112x37: Speaker test
+audiolab|normal|top|small target 104x37: Eject water
+audiolab|normal|top|small target 98x37: Chromatic
+audiolab|normal|top|small target 72x37: Guitar
+audiolab|normal|top|small target 78x37: Drop D
+audiolab|normal|top|small target 130x37: Half step down
+audiolab|normal|top|small target 81x37: Open G
+audiolab|normal|top|small target 95x37: DADGAD
+audiolab|normal|top|small target 63x37: Bass
+audiolab|normal|top|small target 81x37: Ukulele
+audiolab|normal|top|small target 70x37: Violin
+audiolab|normal|top|small target 92x37: Mandolin
+audiolab|normal|top|small target 66x37: Viola
+audiolab|normal|top|small target 65x37: Cello
+audiolab|normal|top|small target 69x37: Banjo
+audiolab|normal|end|small target 326x22: How to use
+audiolab|normal|end|small target 69x37: Tuner
+audiolab|normal|end|small target 64x37: Tone
+audiolab|normal|end|small target 112x37: Speaker test
+audiolab|normal|end|small target 104x37: Eject water
+audiolab|normal|end|small target 98x37: Chromatic
+audiolab|normal|end|small target 72x37: Guitar
+audiolab|normal|end|small target 78x37: Drop D
+audiolab|normal|end|small target 130x37: Half step down
+audiolab|normal|end|small target 81x37: Open G
+audiolab|normal|end|small target 95x37: DADGAD
+audiolab|normal|end|small target 63x37: Bass
+audiolab|normal|end|small target 81x37: Ukulele
+audiolab|normal|end|small target 70x37: Violin
+audiolab|normal|end|small target 92x37: Mandolin
+audiolab|normal|end|small target 66x36: Viola
+audiolab|normal|end|small target 65x36: Cello
+audiolab|normal|end|small target 69x36: Banjo
+audiolab|normal|end|small target 46x32: Decrement
+audiolab|normal|end|small target 46x32: Increment
+audiolab|normal|end|overlap: Tune an instrument / Tune an instrument, Tune an instrument, generate a
+audiolab|largest|top|small target 326x21: How to use
+audiolab|largest|top|small target 69x37: Tuner
+audiolab|largest|top|small target 64x37: Tone
+audiolab|largest|top|small target 112x37: Speaker test
+audiolab|largest|top|small target 104x37: Eject water
+audiolab|largest|top|small target 98x37: Chromatic
+audiolab|largest|top|small target 72x37: Guitar
+audiolab|largest|top|small target 78x37: Drop D
+audiolab|largest|top|small target 130x37: Half step down
+audiolab|largest|top|small target 81x37: Open G
+audiolab|largest|top|small target 95x37: DADGAD
+audiolab|largest|top|small target 63x37: Bass
+audiolab|largest|top|small target 81x37: Ukulele
+audiolab|largest|top|small target 70x37: Violin
+audiolab|largest|top|small target 92x37: Mandolin
+audiolab|largest|top|small target 66x37: Viola
+audiolab|largest|top|small target 65x37: Cello
+audiolab|largest|top|small target 69x37: Banjo
+audiolab|largest|top|small target 46x32: Decrement
+audiolab|largest|top|small target 46x32: Increment
+audiolab|largest|end|small target 326x22: How to use
+audiolab|largest|end|small target 69x37: Tuner
+audiolab|largest|end|small target 64x37: Tone
+audiolab|largest|end|small target 112x37: Speaker test
+audiolab|largest|end|small target 104x37: Eject water
+audiolab|largest|end|small target 98x37: Chromatic
+audiolab|largest|end|small target 72x37: Guitar
+audiolab|largest|end|small target 78x37: Drop D
+audiolab|largest|end|small target 130x37: Half step down
+audiolab|largest|end|small target 81x37: Open G
+audiolab|largest|end|small target 95x37: DADGAD
+audiolab|largest|end|small target 63x37: Bass
+audiolab|largest|end|small target 81x37: Ukulele
+audiolab|largest|end|small target 70x37: Violin
+audiolab|largest|end|small target 92x37: Mandolin
+audiolab|largest|end|small target 66x36: Viola
+audiolab|largest|end|small target 65x36: Cello
+audiolab|largest|end|small target 69x36: Banjo
+audiolab|largest|end|small target 46x32: Decrement
+audiolab|largest|end|small target 46x32: Increment
+rest|normal|top|small target 326x21: How to use
+rest|normal|top|small target 171x34: Sounds
+rest|normal|top|small target 171x34: Night recorder
+rest|normal|top|small target 48x36: Off
+rest|normal|top|small target 48x36: 15 min
+rest|normal|top|small target 48x36: 30 min
+rest|normal|top|small target 48x36: 45 min
+rest|normal|top|small target 48x36: 60 min
+rest|normal|top|small target 48x36: 90 min
+rest|normal|top|cut-off words: Rich sleep sounds you can mix — rain, waves, fire, birdsong,
+rest|normal|end|small target 96x38: Time Picker
+rest|largest|top|small target 326x21: How to use
+rest|largest|top|small target 171x34: Sounds
+rest|largest|top|small target 171x34: Night recorder
+rest|largest|top|small target 47x36: Off
+rest|largest|top|small target 48x36: 15 min
+rest|largest|top|small target 48x36: 30 min
+rest|largest|top|small target 48x36: 45 min
+rest|largest|top|small target 48x36: 60 min
+rest|largest|top|small target 48x36: 90 min
+rest|largest|end|small target 105x38: Time Picker
+seeread|normal|top|small target 326x21: What it does
+seeread|normal|top|small target 94x37: Read text
+seeread|normal|top|small target 128x37: Describe scene
+seeread|normal|top|small target 84x37: Magnify
+seeread|normal|top|small target 326x22: How to use
+seeread|normal|top|small target 87x34: Paste
+seeread|normal|top|small target 39x22: Clear
+seeread|normal|top|cut-off words: Read any text, hear what the camera sees, or magnify small p
+seeread|normal|end|small target 94x37: Read text
+seeread|normal|end|small target 128x37: Describe scene
+seeread|normal|end|small target 84x37: Magnify
+seeread|normal|end|small target 326x22: How to use
+seeread|normal|end|small target 87x34: Paste
+seeread|normal|end|small target 39x22: Clear
+seeread|normal|end|small target 71x37: Listen
+seeread|normal|end|small target 115x37: Plain English
+seeread|normal|end|small target 58x37: Gist
+seeread|normal|end|overlap: Magnify and read aloud / Don't rely on it for medicine doses or for crossin
+seeread|largest|top|small target 326x21: What it does
+seeread|largest|top|small target 94x37: Read text
+seeread|largest|top|small target 128x37: Describe scene
+seeread|largest|top|small target 84x37: Magnify
+seeread|largest|top|small target 326x22: How to use
+seeread|largest|end|small target 94x37: Paste
+seeread|largest|end|small target 39x22: Clear
+seeread|largest|end|small target 71x37: Listen
+seeread|largest|end|small target 115x37: Plain English
+seeread|largest|end|small target 58x37: Gist
+colorvision|normal|top|small target 326x21: How to use
+colorvision|normal|top|cut-off words: Live correction for colour-blind eyes, a one-colour highligh
+colorvision|normal|end|small target 79x37: Correct
+colorvision|normal|end|small target 92x37: Highlight
+colorvision|normal|end|small target 82x37: Name it
+colorvision|normal|end|small target 89x37: Simulate
+colorvision|normal|end|small target 97x37: Red-weak
+colorvision|normal|end|small target 111x37: Green-weak
+colorvision|normal|end|small target 102x37: Blue-weak
+colorvision|largest|top|small target 326x21: How to use
+colorvision|largest|top|small target 79x37: Correct
+colorvision|largest|top|small target 92x37: Highlight
+colorvision|largest|top|small target 82x37: Name it
+colorvision|largest|top|small target 89x37: Simulate
+colorvision|largest|top|small target 97x37: Red-weak
+colorvision|largest|top|small target 111x37: Green-weak
+colorvision|largest|top|small target 102x37: Blue-weak
+colorvision|largest|end|small target 326x22: How to use
+colorvision|largest|end|small target 79x37: Correct
+colorvision|largest|end|small target 92x37: Highlight
+colorvision|largest|end|small target 82x37: Name it
+colorvision|largest|end|small target 89x37: Simulate
+colorvision|largest|end|small target 97x37: Red-weak
+colorvision|largest|end|small target 111x37: Green-weak
+colorvision|largest|end|small target 102x37: Blue-weak
+fileviewer|normal|top|small target 326x21: How to use
+fileviewer|normal|top|cut-off words: Open almost any file — PDFs, Office & iWork docs, images, te
+fileviewer|normal|end|small target 326x21: How to use
+fileviewer|largest|top|small target 326x21: How to use
+fileviewer|largest|end|small target 326x21: How to use
+pricecheck|normal|top|small target 326x21: How to use
+pricecheck|normal|top|small target 93x37: Best deal
+pricecheck|normal|top|small target 126x37: Cart vs budget
+pricecheck|normal|top|small target 94x37: Sale price
+pricecheck|normal|top|small target 110x37: Split the bill
+pricecheck|normal|top|small target 116x37: Decode label
+pricecheck|normal|top|cut-off words: 
+pricecheck|normal|end|small target 93x37: Best deal
+pricecheck|normal|end|small target 126x37: Cart vs budget
+pricecheck|normal|end|small target 94x37: Sale price
+pricecheck|normal|end|small target 110x37: Split the bill
+pricecheck|normal|end|small target 116x37: Decode label
+pricecheck|normal|end|small target 90x22: Add item
+pricecheck|largest|top|small target 326x21: How to use
+pricecheck|largest|top|small target 93x37: Best deal
+pricecheck|largest|top|small target 126x37: Cart vs budget
+pricecheck|largest|top|small target 94x37: Sale price
+pricecheck|largest|top|small target 110x37: Split the bill
+pricecheck|largest|top|small target 116x37: Decode label
+pricecheck|largest|top|small target 90x22: Add item
+pricecheck|largest|end|small target 326x22: How to use
+pricecheck|largest|end|small target 93x37: Best deal
+pricecheck|largest|end|small target 126x37: Cart vs budget
+pricecheck|largest|end|small target 94x37: Sale price
+pricecheck|largest|end|small target 110x37: Split the bill
+pricecheck|largest|end|small target 116x37: Decode label
+pricecheck|largest|end|small target 90x22: Add item
+vault|normal|top|small target 326x21: How to use
+vault|normal|end|small target 326x21: How to use
+vault|largest|top|small target 326x21: How to use
+vault|largest|end|small target 326x21: How to use
+audiostudio|normal|end|overlap: Edit a recording / What would you like to do?
+audiostudio|largest|end|overlap: Edit a recording / What would you like to do?
+post|normal|end|small target 286x40: Kept in My stuff · Results
+post|normal|end|small target 83x18: This isn't right
+post|normal|end|small target 169x22: Post it somewhere else
+post|largest|top|small target 326x22: What it does
+post|largest|end|small target 286x40: Kept in My stuff · Results
+post|largest|end|small target 83x18: This isn't right
+post|largest|end|small target 169x22: Post it somewhere else
+invoice|normal|top|small target 326x22: How to use
+invoice|normal|top|small target 77x37: Invoice
+invoice|normal|top|small target 72x37: Quote
+invoice|normal|top|small target 16x16: Remove line
+invoice|normal|end|small target 16x16: Remove line
+invoice|normal|end|small target 97x22: Add a line
+invoice|normal|end|small target 96x22: Start over
+invoice|largest|top|small target 326x22: How to use
+invoice|largest|top|small target 77x37: Invoice
+invoice|largest|top|small target 72x37: Quote
+invoice|largest|top|small target 17x17: Remove line
+invoice|largest|top|small target 97x22: Add a line
+invoice|largest|end|small target 17x17: Remove line
+invoice|largest|end|small target 97x22: Add a line
+invoice|largest|end|small target 96x22: Start over
+mileage|normal|top|small target 326x21: How to use
+mileage|normal|top|small target 61x34: miles
+mileage|normal|top|small target 61x34: km
+mileage|normal|top|overlap: 0.0, miles this month / miles this month
+mileage|normal|top|overlap: 0.0, miles in 2026 / miles in 2026
+mileage|normal|top|cut-off words: 
+mileage|normal|end|small target 61x33: miles
+mileage|normal|end|small target 61x33: km
+mileage|normal|end|small target 90x37: Business
+mileage|normal|end|small target 82x37: Medical
+mileage|normal|end|small target 79x37: Charity
+mileage|normal|end|small target 127x34: Date Picker
+mileage|normal|end|overlap: Business Miles / 0.0, miles this month
+mileage|normal|end|overlap: 0.0, miles this month / 0.0
+mileage|normal|end|overlap: 0.0, miles this month / miles this month
+mileage|normal|end|overlap: 0.0, miles in 2026 / 0.0
+mileage|normal|end|overlap: 0.0, miles in 2026 / miles in 2026
+mileage|largest|top|small target 326x21: How to use
+mileage|largest|top|small target 61x34: miles
+mileage|largest|top|small target 61x34: km
+mileage|largest|top|overlap: 0.0, miles in 2026 / miles in 2026
+mileage|largest|end|small target 61x34: miles
+mileage|largest|end|small target 61x34: km
+mileage|largest|end|small target 90x37: Business
+mileage|largest|end|small target 82x37: Medical
+mileage|largest|end|small target 79x37: Charity
+mileage|largest|end|small target 139x37: Date Picker
+mileage|largest|end|overlap: Business Miles / 0.0, miles this month
+mileage|largest|end|overlap: 0.0, miles in 2026 / miles in 2026
+pricelist|normal|top|small target 326x21: How to use
+pricelist|normal|end|overlap: Faucet repair (each), $120.00 / $120.00
+pricelist|largest|top|small target 326x21: How to use
+pricelist|largest|top|overlap: Faucet repair (each), $120.00 / $120.00
+pricelist|largest|end|overlap: Faucet repair (each), $120.00 / $120.00
+funny|normal|top|small target 326x22: What it does
+funny|normal|top|cut-off words: 💿
+funny|normal|top|cut-off words: 🪀
+funny|normal|top|cut-off words: 😱
+funny|normal|top|cut-off words: 🦗
+funny|normal|top|cut-off words: 🥁
+funny|normal|top|cut-off words: 📯
+funny|normal|end|small target 159x22: Choose another video
+funny|normal|end|overlap: Add a funny moment / 📯
+funny|largest|top|small target 326x22: What it does
+funny|largest|end|small target 159x22: Choose another video
+funny|largest|end|overlap: Add a funny moment / 📯
+beatreel|normal|top|small target 326x22: What it does
+beatreel|normal|top|small target 20x20: Remove
+beatreel|normal|top|small target 64x37: Auto
+beatreel|normal|top|small target 60x37: 15 s
+beatreel|normal|top|small target 60x37: 30 s
+beatreel|normal|top|small target 60x37: 60 s
+beatreel|normal|top|cut-off words: ☀️
+beatreel|normal|top|cut-off words: 🪩
+beatreel|normal|top|cut-off words: ⚡️
+beatreel|normal|top|cut-off words: 🌙
+beatreel|normal|end|small target 326x22: What it does
+beatreel|normal|end|small target 20x20: Remove
+beatreel|normal|end|small target 64x37: Auto
+beatreel|normal|end|small target 60x37: 15 s
+beatreel|normal|end|small target 60x37: 30 s
+beatreel|normal|end|small target 60x37: 60 s
+beatreel|normal|end|small target 96x22: Start over
+beatreel|normal|end|overlap: Make a reel to the beat / What it does
+beatreel|largest|top|small target 326x22: What it does
+beatreel|largest|top|small target 20x20: Remove
+beatreel|largest|top|small target 64x37: Auto
+beatreel|largest|top|small target 60x37: 15 s
+beatreel|largest|top|small target 60x37: 30 s
+beatreel|largest|top|small target 60x37: 60 s
+beatreel|largest|end|small target 326x21: What it does
+beatreel|largest|end|small target 20x20: Remove
+beatreel|largest|end|small target 64x37: Auto
+beatreel|largest|end|small target 60x37: 15 s
+beatreel|largest|end|small target 60x37: 30 s
+beatreel|largest|end|small target 60x37: 60 s
+beatreel|largest|end|small target 96x22: Start over
+beatreel|largest|end|overlap: Make a reel to the beat / Your clips, cut to the beat of a song made for the
+trailer|normal|top|small target 326x22: What it does
+trailer|normal|top|small target 20x20: Remove
+trailer|normal|end|small target 326x22: What it does
+trailer|normal|end|small target 20x20: Remove
+trailer|normal|end|small target 96x22: Start over
+trailer|normal|end|overlap: Make a movie trailer / Pick a few clips and get a film trailer with a nar
+trailer|largest|top|small target 326x22: What it does
+trailer|largest|top|small target 20x20: Remove
+trailer|largest|end|small target 326x22: What it does
+trailer|largest|end|small target 20x20: Remove
+trailer|largest|end|small target 96x22: Start over
+trailer|largest|end|overlap: Make a movie trailer / What it does
+magnify|normal|top|small target 361x21: How to use
+magnify|normal|end|small target 361x22: How to use
+magnify|normal|end|small target 81x37: Natural
+magnify|normal|end|small target 118x37: High contrast
+magnify|normal|end|small target 85x37: Inverted
+magnify|normal|end|small target 132x37: Yellow on black
+magnify|normal|end|small target 123x37: White on blue
+magnify|normal|end|small target 95x37: Grayscale
+magnify|normal|end|overlap: Magnifier+ / Tap to freeze a sharp frame, then study it.
+magnify|largest|top|small target 363x21: How to use
+magnify|largest|top|small target 81x37: Natural
+magnify|largest|top|small target 118x37: High contrast
+magnify|largest|top|small target 85x37: Inverted
+magnify|largest|top|small target 132x37: Yellow on black
+magnify|largest|top|small target 123x37: White on blue
+magnify|largest|top|small target 95x37: Grayscale
+magnify|largest|end|small target 363x22: How to use
+magnify|largest|end|small target 81x37: Natural
+magnify|largest|end|small target 118x37: High contrast
+magnify|largest|end|small target 85x37: Inverted
+magnify|largest|end|small target 132x37: Yellow on black
+magnify|largest|end|small target 123x37: White on blue
+magnify|largest|end|small target 95x37: Grayscale
+magnify|largest|end|overlap: Magnifier+ / Magnifier+, Zoom past the Camera app, freeze and z
+shareready|normal|top|small target 326x21: How to use
+shareready|normal|top|out of line by -1: Web form / portal, JPG · PDF · MP4, each under 2 M
+shareready|normal|end|small target 326x22: How to use
+shareready|normal|end|overlap: Share‑Ready / Pick what you're sending and where. It converts, s
+shareready|normal|end|out of line by -1: Web form / portal, JPG · PDF · MP4, each under 2 M
+shareready|largest|top|small target 326x21: How to use
+shareready|largest|top|out of line by -1: Web form / portal, JPG · PDF · MP4, each under 2 M
+shareready|largest|end|small target 326x22: How to use
+shareready|largest|end|out of line by -1: Web form / portal, JPG · PDF · MP4, each under 2 M
+lens|normal|top|small target 326x21: How to use
+lens|normal|top|small target 87x34: Paste
+lens|normal|top|small target 39x22: Clear
+lens|normal|top|small target 71x37: Listen
+lens|normal|top|small target 115x37: Plain English
+lens|normal|top|small target 58x37: Gist
+lens|normal|end|small target 326x21: How to use
+lens|normal|end|small target 87x34: Paste
+lens|normal|end|small target 39x22: Clear
+lens|normal|end|small target 71x37: Listen
+lens|normal|end|small target 115x37: Plain English
+lens|normal|end|small target 58x37: Gist
+lens|largest|top|small target 326x21: How to use
+lens|largest|end|small target 94x37: Paste
+lens|largest|end|small target 39x22: Clear
+lens|largest|end|small target 71x37: Listen
+lens|largest|end|small target 115x37: Plain English
+lens|largest|end|small target 58x37: Gist
+livecaptions|normal|top|small target 339x21: How to use
+livecaptions|normal|top|small target 68x40: Text size
+livecaptions|normal|top|small target 68x40: 
+livecaptions|normal|end|small target 339x22: How to use
+livecaptions|normal|end|small target 68x40: Text size
+livecaptions|normal|end|small target 68x40: 
+livecaptions|normal|end|overlap: Live Captions / How to use
+livecaptions|largest|top|small target 339x21: How to use
+livecaptions|largest|top|small target 68x40: Text size
+livecaptions|largest|top|small target 68x40: 
+livecaptions|largest|end|small target 339x22: How to use
+livecaptions|largest|end|small target 68x40: Text size
+livecaptions|largest|end|small target 68x40: 
+describe|normal|top|small target 326x21: How to use
+describe|normal|end|small target 326x22: How to use
+describe|largest|top|small target 326x21: How to use
+describe|largest|end|small target 326x22: How to use
+describe|largest|end|overlap: Scene Describer / Tap to hear what's in front of the camera, or let 
+meme|normal|top|small target 326x22: What it does
+meme|normal|top|cut-off words: 😂
+meme|normal|end|small target 326x22: What it does
+meme|largest|top|small target 326x22: What it does
+meme|largest|end|small target 326x22: What it does
+scenes|normal|top|small target 326x22: What it does
+scenes|normal|end|small target 326x22: What it does
+scenes|largest|top|small target 326x22: What it does
+scenes|largest|end|small target 326x22: What it does
+findphone|normal|top|small target 326x22: How to use
+findphone|normal|top|out of line by -2: Turn on
+findphone|normal|top|out of line by 2: Alarm if someone picks it up
+findphone|normal|top|out of line by -6: How to use
+findphone|normal|end|small target 62x34: 1 hour
+findphone|normal|end|small target 68x34: 4 hours
+findphone|normal|end|small target 68x34: 8 hours
+findphone|normal|end|small target 100x34: Until I stop it
+findphone|normal|end|overlap: Whistle to find it / Whistle to ring it
+findphone|normal|end|out of line by -2: Turn on
+findphone|normal|end|out of line by -2: Test run
+findphone|normal|end|out of line by 2: Alarm if someone picks it up
+findphone|largest|top|small target 326x22: How to use
+findphone|largest|top|small target 62x34: 1 hour
+findphone|largest|top|small target 68x34: 4 hours
+findphone|largest|top|small target 68x34: 8 hours
+findphone|largest|top|small target 100x34: Until I stop it
+findphone|largest|top|out of line by -2: Turn on
+findphone|largest|top|out of line by -6: How to use
+findphone|largest|top|out of line by 2: Alarm if someone picks it up
+findphone|largest|end|small target 62x34: 1 hour
+findphone|largest|end|small target 68x34: 4 hours
+findphone|largest|end|small target 68x34: 8 hours
+findphone|largest|end|small target 100x34: Until I stop it
+findphone|largest|end|overlap: Whistle to find it / Whistle to ring it
+findphone|largest|end|out of line by -2: Turn on
+findphone|largest|end|out of line by -2: Test run
+findphone|largest|end|out of line by 2: Alarm if someone picks it up
+fixit|normal|top|small target 326x22: How to use
+fixit|normal|end|small target 326x22: How to use
+fixit|largest|top|small target 326x22: How to use
+fixit|largest|end|small target 326x22: How to use
+subfinder|normal|top|small target 326x22: How to use
+subfinder|normal|end|small target 326x22: How to use
+subfinder|largest|top|small target 326x22: How to use
+subfinder|largest|end|small target 326x22: How to use
+parksign|normal|top|small target 326x22: How to use
+parksign|normal|top|small target 233x22: Type what the sign says instead
+parksign|normal|end|small target 326x22: How to use
+parksign|normal|end|small target 233x22: Type what the sign says instead
+parksign|largest|top|small target 326x22: How to use
+parksign|largest|top|small target 233x22: Type what the sign says instead
+parksign|largest|end|small target 326x22: How to use
+parksign|largest|end|small target 233x22: Type what the sign says instead
+billsplit|normal|top|small target 326x22: How to use
+billsplit|normal|end|small target 326x22: How to use
+billsplit|largest|top|small target 326x22: How to use
+billsplit|largest|end|small target 326x22: How to use
+accident|normal|top|small target 326x22: How to use
+accident|normal|top|out of line by -5: How to use
+accident|normal|top|out of line by -1: Call 911
+accident|normal|top|out of line by -1: Someone is hurt
+accident|normal|end|small target 18x18: Use my location
+accident|largest|top|small target 326x22: How to use
+accident|largest|top|out of line by -5: How to use
+accident|largest|top|out of line by -1: Call 911
+accident|largest|top|out of line by -1: Someone is hurt
+accident|largest|end|small target 20x19: Use my location
+inventory|normal|top|small target 326x22: How to use
+inventory|normal|top|small target 93x34: Living room
+inventory|normal|top|small target 68x34: Kitchen
+inventory|normal|top|small target 78x34: Bedroom
+inventory|normal|top|small target 59x34: Office
+inventory|normal|top|small target 83x34: Bathroom
+inventory|normal|top|small target 67x34: Garage
+inventory|normal|top|small target 58x34: Other
+inventory|normal|end|small target 326x22: How to use
+inventory|normal|end|small target 93x34: Living room
+inventory|normal|end|small target 68x34: Kitchen
+inventory|normal|end|small target 78x34: Bedroom
+inventory|normal|end|small target 59x34: Office
+inventory|normal|end|small target 83x34: Bathroom
+inventory|normal|end|small target 67x34: Garage
+inventory|normal|end|small target 58x34: Other
+inventory|largest|top|small target 326x22: How to use
+inventory|largest|top|small target 93x34: Living room
+inventory|largest|top|small target 68x34: Kitchen
+inventory|largest|top|small target 78x34: Bedroom
+inventory|largest|top|small target 59x34: Office
+inventory|largest|top|small target 83x34: Bathroom
+inventory|largest|top|small target 67x34: Garage
+inventory|largest|top|small target 58x34: Other
+inventory|largest|end|small target 326x22: How to use
+inventory|largest|end|small target 93x34: Living room
+inventory|largest|end|small target 68x34: Kitchen
+inventory|largest|end|small target 78x34: Bedroom
+inventory|largest|end|small target 59x34: Office
+inventory|largest|end|small target 83x34: Bathroom
+inventory|largest|end|small target 67x34: Garage
+inventory|largest|end|small target 58x34: Other
+terms|normal|top|small target 326x22: How to use
+terms|normal|end|small target 326x22: How to use
+terms|largest|top|small target 326x22: How to use
+terms|largest|end|small target 326x22: How to use
