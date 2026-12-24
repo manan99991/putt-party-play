@@ -1,5 +1,5 @@
-    rules: 10.386714694444445 ms a sentence
-BUILD SUCCESSFUL in 3m 36s
+    rules: 14.44862293037037 ms a sentence
+BUILD SUCCESSFUL in 5m 7s
 
 == today's rules
          of  right   tap  wrong  opposite right+order
@@ -86,3 +86,867 @@ zh        3      3     0      0         0           3   100%
 9-25 | turn my photos into one moving gif | @gifmaker+stripLocation | @gifmaker | tap | 
 9-32 | Nimm nur Seite 4 aus dem PDF | none | pdfPages | WRONG | 
 9-38 | converte este áudio em texto e faz um pdf | speechText | speechText+textPdf | WRONG | 
+
+== today's rules
+         of  right   tap  wrong  opposite right+order
+all     990    139   109    742        17         131   14%
+hi      110     15     5     90         3          15   14%
+zh      110     12    12     86         1          11   11%
+en      110     27    17     66         0          27   25%
+es      110     13    11     86         0          11   12%
+pt      110     10    16     84         0          10   9%
+ja      110      5    13     92         2           5   5%
+fr      110     37     8     65         0          34   34%
+de      110      7    13     90         9           6   6%
+it      110     13    14     83         2          12   12%
+hi:1 | मेरे पासपोर्ट की फोटो ढूंढो | none | @memory | WRONG | 
+zh:1 | 给相片加水印，再用信息发给wang@example.com | watermark | watermark+>message|@meme+>message | WRONG | 
+en:1 | sign here for me, then tell me the date and total from the receipt and at the end open a chat with +91 98765 43210 | @pdfsign | stamp+pullReceipt+chatLink|stamp+pullReceipt+@contacts|stamp+@receipts+chatLink|stamp+@receipts+@contacts|@pdfsign+pullReceipt+chatLink|@pdfsign+pullReceipt+@contacts|@pdfsign+@receipts+chatLink|@pdfsign+@receipts+@contacts | WRONG | 
+es:1 | organiza mi día :) | none | @untangle | WRONG | 
+en:2 | what i wrote sounds rude, make it nicer & open a chat with 07700 900123, after that make it into bullet points | @fileviewer | rewrite+chatLink+summarize|rewrite+chatLink+@textstudio|rewrite+@contacts+summarize|rewrite+@contacts+@textstudio|@textstudio+chatLink+summarize|@textstudio+chatLink+@textstudio|@textstudio+@contacts+summarize|@textstudio+@contacts+@textstudio | WRONG | 
+en:3 | speed the voicemail up then delete the boring middle of this and it is too quiet, then read my emails | speechText | @audiomix+@audioedit+@audioclean+none | WRONG | 
+pt:1 | compara os preços de essa mensagem e quero ouvir esse parágrafo | none | priceCompare+readAloud|priceCompare+@lens|@pricecheck+readAloud|@pricecheck+@lens | WRONG | 
+es:2 | organiza mi día | none | @untangle | WRONG | 
+zh:2 | 在截图上写出售 搞笑的 不要水印 :) | ? | meme|@meme | WRONG | 
+ja:2 | お願い、子供の動画のいい場面を画像にして、上司にwhatsappで | none | videoStill+>whatsapp|@video+>whatsapp | WRONG | 
+es:3 | este mensaje es falso y abrir chat con un número desconocido y al final más corto y simpático | none | scamCheck+chatLink+rewrite|scamCheck+chatLink+@textstudio|scamCheck+@contacts+rewrite|scamCheck+@contacts+@textstudio|@safety+chatLink+rewrite|@safety+chatLink+@textstudio|@safety+@contacts+rewrite|@safety+@contacts+@textstudio | WRONG | 
+pt:2 | por favor o whatsapp não aceita isso, muito pesado, depois o melhor momento de isso em imagem, por último traduz isso para italiano, depois manda pra ana no whatsapp | ? | videoShrink+videoStill+translate+>whatsapp|videoShrink+videoStill+@translate+>whatsapp|videoShrink+@video+translate+>whatsapp|videoShrink+@video+@translate+>whatsapp|@fitit+videoStill+translate+>whatsapp|@fitit+videoStill+@translate+>whatsapp|@fitit+@video+translate+>whatsapp|@fitit+@video+@translate+>whatsapp|@video+videoStill+translate+>whatsapp|@video+videoStill+@translate+>whatsapp|@video+@video+translate+>whatsapp|@video+@video+@translate+>whatsapp | WRONG | 
+de:1 | kurzfassung bitte? | none | summarize|@textstudio | WRONG | 
+de:2 | erst ich versteh das nicht, mach englisch draus. dann andere sollen meine nummer scannen konnen schnell :) | none | translate+contactQr|translate+@codes|@translate+contactQr|@translate+@codes | WRONG | 
+hi:2 | हर बार जब मैं फोटो लूँ: मेरा दिन प्लान करो | none | @untangle | WRONG | 
+en:7 | evrry word of this in japanese, no summary | ? | translate|@translate | tap | 
+en:8 | quickly read this holiday image in japanese. | readText+translate | readText+translate+readAloud|readText+translate+@lens|readText+@translate+readAloud|readText+@translate+@lens|@docs+translate+readAloud|@docs+translate+@lens|@docs+@translate+readAloud|@docs+@translate+@lens|@lens+translate+readAloud|@lens+translate+@lens|@lens+@translate+readAloud|@lens+@translate+@lens | WRONG | 
+fr:2 | s'il te plaît fais une liste de choses à faire avec l'article, puis passe ce message en espagnol... | pageText | actionItems+translate|actionItems+@translate|@planner+translate|@planner+@translate | WRONG | 
+en:9 | save this as a tool: first this pdf is too big to email & sign and date this and also share it with mum on whatsapp | pdfShrink+>whatsapp | pdfShrink+@pdfsign+>whatsapp|@fitit+@pdfsign+>whatsapp | WRONG | 
+en:10 | every friday turn the attached photo of the router label into a join code then what am i supposed to do now, it's all in it | readText+actionItems | wifiQr+actionItems|wifiQr+@planner|@codes+actionItems|@codes+@planner|@share+actionItems|@share+@planner | WRONG | 
+pt:3 | quando vence esse boleto. depois manda pra joão no whatsapp?? | none | @sorted+>whatsapp | WRONG | 
+de:3 | bitte was steht in diesem qr code, danac schreib meine notizen besesr, dann per whatsapp schicken | makeQr | readCode+rewrite+>whatsapp|readCode+@textstudio+>whatsapp|@codes+rewrite+>whatsapp|@codes+@textstudio+>whatsapp | WRONG | 
+en:12 | don't send it, spirit level | none | @instruments | WRONG | 
+de:4 | erst nur die seiten 2, 5 und 8 von ein pdf, dann andere sollen meine nummer scannen können... | none | pdfPages+contactQr|pdfPages+@codes|@pdfpages+contactQr|@pdfpages+@codes | WRONG | 
+hi:3 | तस्वीर के बारे में बताओ :) | none | describe|@identify|@seeread | WRONG | 
+es:5 | me gustaría quita el fondo de la imagen y luego tapa las caras en esto, por último abrir chat con un número desconocido | cutout+hideSensitive | cutout+hideSensitive+chatLink|cutout+hideSensitive+@contacts|cutout+@scrubber+chatLink|cutout+@scrubber+@contacts|@media+hideSensitive+chatLink|@media+hideSensitive+@contacts|@media+@scrubber+chatLink|@media+@scrubber+@contacts | WRONG | 
+de:5 | ich versteh das nicht, mach hindi draus | none | translate|@translate | WRONG | 
+de:6 | kundenkarten aufs handy | none | @wallet | WRONG | 
+pt:4 | quase não me ouvm em a música? | none | @audioclean | WRONG | 
+es:6 | abrir chat con un número desconocido | none | chatLink|@contacts | WRONG | 
+zh:4 | 我要把这条短信里的任务列出来 | none | actionItems|@planner | WRONG | 
+hi:4 | zara pehle सबके चेहरे ब्लर करो और फिर ise में क्या लिखा है जापानी में बताओ background mat hatao | cutout | hideSensitive+translate|hideSensitive+@translate|@scrubber+translate|@scrubber+@translate | WRONG | OPPOSITE
+en:13 | first play it 1.5x faster and after that grab a frame from it and at the end stick it on the list with the others | none | videoSpeed+videoStill+addToList|videoSpeed+videoStill+@receipts|videoSpeed+@video+addToList|videoSpeed+@video+@receipts|@video+videoStill+addToList|@video+videoStill+@receipts|@video+@video+addToList|@video+@video+@receipts | WRONG | 
+it:1 | prima solo il testo di il link, dopo questo messaggio è falso. | none | pageText+scamCheck|pageText+@safety|@lens+scamCheck|@lens+@safety | WRONG | 
+ja:3 | もらったpdfを画像にさらに招待状がこれにある 日付を登録して. | none | @pdfconvert+calendarEvent|@pdfconvert+@sorted | WRONG | 
+en:14 | read my photo out loud in mandarin | readText+readAloud | readText+translate+readAloud|readText+translate+@lens|readText+@translate+readAloud|readText+@translate+@lens|@docs+translate+readAloud|@docs+translate+@lens|@docs+@translate+readAloud|@docs+@translate+@lens|@lens+translate+readAloud|@lens+translate+@lens|@lens+@translate+readAloud|@lens+@translate+@lens | WRONG | 
+de:7 | schtze das imt passwort sonne22, vorher aber passwort von das entfernen | pdfLock | @pdfprotect+pdfLock|@pdfprotect+@pdfprotect | tap | 
+de:8 | was ist auf das foto zu sehen | none | describe|@identify|@seeread | WRONG | 
+es:7 | todos los viernes: desbloquea el contrato en pdf. luego llévame a casa | actionItems+textPdf | @pdfprotect+none | WRONG | 
+hi:5 | मेरे पासपोर्ट की फोटो ढूंढो चेहरे मत छुपाओ | none | @memory | WRONG | 
+hi:6 | plz bina delete kiye jagah banao | none | @reclaim | WRONG | 
+ja:4 | 机の長さを測ってくれる？?? | none | @measure | WRONG | 
+en:15 | photos that change with the song, no music | none | @beatreel | WRONG | 
+en:16 | crop the attached photo exactly 35x45 mm. then what kind of bug is in that and open a chat with 555 0142 :) | @media | resizePhoto+identify+chatLink|resizePhoto+identify+@contacts|resizePhoto+@identify+chatLink|resizePhoto+@identify+@contacts|@media+identify+chatLink|@media+identify+@contacts|@media+@identify+chatLink|@media+@identify+@contacts | WRONG | 
+en:17 | put a song behind the clip | none | @videofx | tap | 
+hi:7 | ज़रा is photo को स्केच बनाओ | none | artFilter|@media | tap | 
+ja:5 | 背景は消さないで招待状がこれにある日付を登録して | ? | calendarEvent|@sorted | WRONG | 
+ja:6 | メリットとデメリット | none | @thinking | WRONG | 
+zh:5 | 先这首歌放慢点然后这个里说了什么，写出来，保留原文吧 | ? | @audiomix+speechText|@audiomix+@voice | WRONG | 
+zh:6 | 这个pdf读出来，还要把我的笔记里的任务列出来，保留原文? | ? | readAloud+actionItems|readAloud+@planner|@lens+actionItems|@lens+@planner | WRONG | 
+zh:7 | 给我个简短版 保留原文? | none | summarize|@textstudio | WRONG | 
+en:19 | how can i what kind of bug is in that pic then it as an excel sheet | readText+makeTable | identify+makeTable|identify+@scancsv|@identify+makeTable|@identify+@scancsv | WRONG | 
+ja:7 | 動画をブーメランに 音楽はいらない | none | videoLoop|@gifmaker | WRONG | 
+en:20 | this recording is too quiet and then what am i supposed to do now, it's all in it | speechText+actionItems | @audioclean+actionItems|@audioclean+@planner | WRONG | 
+zh:8 | 帮我这张照片去背景变成贴纸吧 | sticker | cutout+sticker|cutout+@sticker|@media+sticker|@media+@sticker | WRONG | 
+zh:9 | 给我个简短版，不过之前先看不懂，换成日语 | none | translate+summarize|translate+@textstudio|@translate+summarize|@translate+@textstudio | WRONG | 
+de:10 | das in mp3 umwandeln, vorher aber den ansstz als audio, in der originalsprache lassen?? | none | readAloud+@audioconvert|@lens+@audioconvert | WRONG | 
+hi:8 | मेरा दिन प्लान करो | none | @untangle | WRONG | 
+pt:6 | tenho que primeiro cobre os rostos em isso e também foto pro visto pfv | none | hideSensitive+passportPhoto|hideSensitive+@media|@scrubber+passportPhoto|@scrubber+@media | WRONG | 
+zh:10 | 它最后一页签名，不过之前先这些照片放到一个pdf里麻烦了 | ? | photoPdf+@pdfsign|@docs+@pdfsign | WRONG | 
+hi:9 | ek tool banao jo ye kare: पहले mera video aadha mb se kam और sab clips ki ek film | none | videoShrink+@trailer|@fitit+@trailer|@video+@trailer | WRONG | 
+hi:10 | किसी को पता न चले ye photo कहाँ ली | none | stripLocation|@scrubber | WRONG | 
+en:22 | mail me pages the last page of my lease | none | pdfPages+>email|@pdfpages+>email | WRONG | 
+en:23 | let me turn a photo of the router label into a join code. | none | wifiQr|@codes|@share | tap | 
+de:11 | bitte zuerst diesen text laut lesen und außerdem das in mp3 umwandeln | readAloud | readAloud+@audioconvert|@lens+@audioconvert | WRONG | 
+hi:11 | har hafte: pehle abhi sun nahi sakta, ye audio mein kya bola hai aur ye message zor se padho | none | speechText+readAloud|speechText+@lens|@voice+readAloud|@voice+@lens | WRONG | 
+en:24 | first grab a frame from a video from my phone then write a description of this no watermark thanks | videoStill | videoStill+describe|videoStill+@identify|videoStill+@seeread|@video+describe|@video+@identify|@video+@seeread | WRONG | 
+zh:12 | 怎么把这段文字读给我听急... | none | readAloud|@lens | WRONG | 
+hi:12 | मेरा दिन प्लान करो, yaar?? | none | @untangle | WRONG | 
+it:2 | aiutami a in l'immagine nn si deve riconoscere nessuno e dopo rimpicciolisci questo | shrinkImage | hideSensitive+shrinkImage|hideSensitive+@fitit|hideSensitive+@shrinkphotos|@scrubber+shrinkImage|@scrubber+@fitit|@scrubber+@shrinkphotos | WRONG | 
+ja:8 | これのいい場面を画像に | none | videoStill|@video | WRONG | 
+en:25 | i'd like to don't send it, what color is this, please | none | @colorvision | WRONG | 
+en:26 | first savr page 5 on its own, then it sounds rude, make it nicer | @pdfpages | pdfPages+rewrite|pdfPages+@textstudio|@pdfpages+rewrite|@pdfpages+@textstudio | WRONG | 
+es:8 | porfa qué pone en esta página web | none | pageText|@lens | WRONG | 
+es:9 | prga añade a la persona de esta tarjeta | none | businessCard|@cards | WRONG | 
+pt:7 | uma foto com 1000 por 600 exatos e marca esse compromisso | none | resizePhoto+calendarEvent|resizePhoto+@sorted|@media+calendarEvent|@media+@sorted | WRONG | 
+ja:9 | ねえ、まず撮った写真を絵画みたいに、あとリストをエクセルにください | none | artFilter+makeTable|artFilter+@scancsv|@media+makeTable|@media+@scancsv | WRONG | 
+en:29 | so basically mail the school pages the last page of my ticket pdf | @pdfpages | pdfPages+>email|@pdfpages+>email | WRONG | 
+hi:13 | पहले is video sau kb se kam aur phir sab clips ki ek film | none | videoShrink+@trailer|@fitit+@trailer|@video+@trailer | WRONG | 
+hi:14 | bhai abhi sun nahi sakta mera voice note mein kya bola hai उसके बाद मेरे नोट्स को gujarati में बदलो उसके बाद is email zor se padho | none | speechText+translate+readAloud|speechText+translate+@lens|speechText+@translate+readAloud|speechText+@translate+@lens|@voice+translate+readAloud|@voice+translate+@lens|@voice+@translate+readAloud|@voice+@translate+@lens | WRONG | 
+de:12 | passwort von dieses pdf entfernen | pdfLock | @pdfprotect | tap | OPPOSITE
+ja:10 | 犬だけにして、庭はいらない、さらにリストをエクセルに... | none | cutout+makeTable|cutout+@scancsv|@media+makeTable|@media+@scancsv | WRONG | 
+en:30 | cut out the shoes for my shop, and share it with dad on whatsapp, no filters | ? | cutout+>whatsapp|@media+>whatsapp | tap | 
+it:3 | potresti tieni l'audio e togli l'immagine | videoMute | videoAudio|@audioconvert|@video | tap | OPPOSITE
+hi:15 | सुनो मेरी तस्वीर में क्या लिखा है urdu में बताओ na | none | translate|@translate | WRONG | 
+ja:11 | えっと、えっと、パソコンでheicが開けない、pngに変えて、透かしなしで... | ? | convertImage|@converter | WRONG | 
+en:31 | mail me page 3 from this pdf. | ? | pdfPages+>email|@pdfpages+>email | WRONG | 
+es:10 | más corto y simpático paar e trabajo | none | rewrite|@textstudio | WRONG | 
+ja:12 | リンクが長すぎる、余計なの取って。それと花子さんにwhatsappで急いでる? | none | cleanLinks+>whatsapp|@safety+>whatsapp | WRONG | 
+pt:8 | por favor isso em pé enchendo a tela e o whatsapp não aceita isso muito pesado por último o melhor momento de isso em imagem + manda pra ana@example.com no whatsapp | ? | videoVertical+videoShrink+videoStill+>whatsapp|videoVertical+videoShrink+@video+>whatsapp|videoVertical+@fitit+videoStill+>whatsapp|videoVertical+@fitit+@video+>whatsapp|videoVertical+@video+videoStill+>whatsapp|videoVertical+@video+@video+>whatsapp|@post+videoShrink+videoStill+>whatsapp|@post+videoShrink+@video+>whatsapp|@post+@fitit+videoStill+>whatsapp|@post+@fitit+@video+>whatsapp|@post+@video+videoStill+>whatsapp|@post+@video+@video+>whatsapp|@video+videoShrink+videoStill+>whatsapp|@video+videoShrink+@video+>whatsapp|@video+@fitit+videoStill+>whatsapp|@video+@fitit+@video+>whatsapp|@video+@video+videoStill+>whatsapp|@video+@video+@video+>whatsapp | WRONG | 
+en:33 | start with this: move the last page to the front then cover the address in it | none | @pdfpages+@pdfredact | WRONG | 
+ja:13 | tenzy、まず絵文字モザイク、そのあと犬だけにして、庭はいらない、次に学校にwhatsappで | none | emojiMosaic+cutout+>whatsapp|emojiMosaic+@media+>whatsapp|@media+cutout+>whatsapp|@media+@media+>whatsapp | WRONG | 
+zh:13 | 帮我把所有照片视频一次压小，再用信息发给小王... | none | @reclaim+>message | WRONG | 
+en:34 | email me pages 3, 12 and 14 of this contract pdf | ? | pdfPages+>email|@pdfpages+>email | WRONG | 
+zh:15 | 麻烦在相片上写谢谢奶奶，搞笑的，接着这是什么 | none | meme+identify|meme+@identify|@meme+identify|@meme+@identify | WRONG | 
+it:4 | un fotogramma di la clip delle vacanze, per favore. | none | videoStill|@video | tap | 
+pt:9 | vc pode o melhor momento de esse vídeo em imagem | none | videoStill|@video | tap | 
+en:35 | merge my pdfs into one but first this pdf is too big to email thanks | pdfPages+pdfShrink+>email | pdfShrink+@docs|@fitit+@docs | WRONG | 
+en:36 | make sure my picture doesn't give away where i live and open a chat with +91 98765 43210 | none | stripLocation+chatLink|stripLocation+@contacts|@scrubber+chatLink|@scrubber+@contacts | WRONG | 
+en:37 | this audio file is too quiet, after that it sounds rude, make it nicer | @audioclean | @audioclean+rewrite|@audioclean+@textstudio | WRONG | 
+fr:6 | je fais ça chaque semaine : compresse la photo de mon chien puis floute larrière-plan enfin passe ça en jpeg | hideSensitive+convertImage+shrinkImage | shrinkImage+@media+convertImage|shrinkImage+@media+@converter|@fitit+@media+convertImage|@fitit+@media+@converter|@shrinkphotos+@media+convertImage|@shrinkphotos+@media+@converter | WRONG | 
+hi:17 | इस ईमेल को punjabi में करो और फिर calendar mein daal do | readText+calendarEvent | translate+calendarEvent|translate+@sorted|@translate+calendarEvent|@translate+@sorted | WRONG | 
+ja:14 | すみません、机の長さを測って?? | none | @measure | WRONG | 
+en:38 | one document from these photos :) | none | photoPdf|@docs | tap | 
+en:39 | just please first merge my pdfs into one, then this is too big to email if that's possible | pdfPages+pdfShrink+>email | @docs+pdfShrink|@docs+@fitit | WRONG | 
+hi:18 | mujhe मेरा दिन प्लान करो प्लीज़ | none | @untangle | WRONG | 
+en:40 | every friday sign and date this | stamp+>email | @pdfsign | tap | 
+pt:10 | achar meu celular assobiando, em seuida manda pra ana no whatsapp pra im | none | @findphone+>whatsapp | WRONG | 
+en:41 | what hidden info in my selfie | none | stripLocation|@scrubber | WRONG | 
+de:14 | bitte das kleiner machen für mich | shrinkImage | videoShrink|@fitit|@video | WRONG | 
+en:42 | open a chat with 555 0142. also in a nutshell what does it say, and finally it as an excel sheet? | makeTable | chatLink+summarize+makeTable|chatLink+summarize+@scancsv|chatLink+@textstudio+makeTable|chatLink+@textstudio+@scancsv|@contacts+summarize+makeTable|@contacts+summarize+@scancsv|@contacts+@textstudio+makeTable|@contacts+@textstudio+@scancsv | WRONG | 
+ja:15 | ちょっとパリにいる写真にして顔は隠さないで | none | @scenes | WRONG | 
+de:15 | zuerst es soll nicht verraten wo ich wohne. dann was ich geschrieben habe als csv | ? | stripLocation+makeTable|stripLocation+@scancsv|@scrubber+makeTable|@scrubber+@scancsv | WRONG | 
+ja:16 | できれば位置情報は残して、犬だけにして、庭はいらない | stripLocation | cutout|@media | WRONG | OPPOSITE
+en:43 | delete a scene from a video | none | @video | tap | 
+ja:17 | 変な声が入ってるから音を全部なくして。それとピザを注文して | none | videoMute+none|@video+none | WRONG | 
+hi:19 | मेरा दिन प्लान करो :) | none | @untangle | WRONG | 
+pt:11 | tira os espaços sobrando e aí manda pra papai no whatsapp, com a duração toda | none | cleanText+>whatsapp|@texttools+>whatsapp | WRONG | 
+hi:20 | tenzy यह फोटो के बारे में बताओ aur phir ye message zor se padho प्लीज़ धन्यवाद | none | describe+readAloud|describe+@lens|@identify+readAloud|@identify+@lens|@seeread+readAloud|@seeread+@lens | WRONG | 
+es:12 | cres un botón para esto: la pizarra en taeas | none | @planner | WRONG | 
+en:44 | i'd like to start with this: this is too quiet then speed this up and at the end nobody should recognise my voice, then share it with my brother on whatsapp | @audioclean | @audioclean+@audiomix+voiceChange+>whatsapp|@audioclean+@audiomix+@soundboard+>whatsapp | WRONG | 
+hi:21 | meri photo को स्केच बनाओ yaar | none | artFilter|@media | tap | 
+ja:18 | tenzy、写真をまっすぐにして... | none | @media | tap | 
+es:13 | todos los viernes: desbloques el pdf y también más corto y simpático, por último abrir chat con un número desconocido | pdfText+actionItems | @pdfprotect+rewrite+chatLink|@pdfprotect+rewrite+@contacts|@pdfprotect+@textstudio+chatLink|@pdfprotect+@textstudio+@contacts | WRONG | 
+ja:19 | ツールとして保存：訳さないで、メモを読み上げて | ? | readAloud|@lens | tap | 
+en:46 | first sign and date a pdf + it is too big to email and after that merge my pdfs into one | none | @pdfsign+pdfShrink+@docs|@pdfsign+@fitit+@docs | WRONG | 
+en:47 | is there a way to summarise the meeting recording | speechText+summarize | @meetingnotes | tap | 
+fr:7 | combien j'ai paye et quand d'apres le ticket mais avant floute les visages sur ma photo | hideSensitive | hideSensitive+pullReceipt|hideSensitive+@receipts|@scrubber+pullReceipt|@scrubber+@receipts | WRONG | 
+it:6 | prima leva l'ultima pagina da il pdf e poi metti una password a questo per lavoro? | pdfLock | @pdfpages+pdfLock|@pdfpages+@pdfprotect | WRONG | 
+en:48 | hey tenzy make this a a jpg and then so nobody steals that, put my name on it and at the end open a chat with 07700 900123 | watermark+convertImage | convertImage+watermark+chatLink|convertImage+watermark+@contacts|convertImage+@meme+chatLink|convertImage+@meme+@contacts|@converter+watermark+chatLink|@converter+watermark+@contacts|@converter+@meme+chatLink|@converter+@meme+@contacts | WRONG | 
+zh:17 | 不要剪短，把咳嗽那段剪掉! | none | @audioedit | WRONG | 
+it:7 | lo faccio ogni settimana: due foto affiancate | none | @collage | WRONG | 
+pt:12 | arruma as cores de uma foto, em seguida manda pra o proprietário no whatsapp | none | enhance+>whatsapp|@media+>whatsapp | WRONG | 
+ja:20 | 録音をつなげて? | none | @audiomix | WRONG | 
+en:51 | please spirit level dont send it | none | @instruments | WRONG | 
+de:16 | dieses pdf unterschreiben und passwort von es entfernen und fass das hier zusammen lg | pdfText+summarize | @pdfsign+@pdfprotect+summarize|@pdfsign+@pdfprotect+@textstudio | WRONG | 
+de:17 | dieses pdf unterschreiben und dann schreib diesen text besser | none | @pdfsign+rewrite|@pdfsign+@textstudio | WRONG | 
+ja:21 | これの傾きを直して それからパソコンでheicが開けない pngに変えて 次に絵文字モザイク あと上司にwhatsappで | none | @media+convertImage+emojiMosaic+>whatsapp|@media+convertImage+@media+>whatsapp|@media+@converter+emojiMosaic+>whatsapp|@media+@converter+@media+>whatsapp | WRONG | 
+it:9 | allora, prima trova i link in questa lettera e questo messaggio è falso, per favore | none | pullDetails+scamCheck|pullDetails+@safety|@texttools+scamCheck|@texttools+@safety | WRONG | 
+es:14 | como puedo anade a la persona de esta tarjeta y llevame a casa | none | businessCard+none|@cards+none | WRONG | 
+de:18 | zuerrst fug die screenshots zusammen, danach schreib was ich geschrieben habe besser gesichter sollen sichtbar blriben | readText+summarize | @stitch+rewrite|@stitch+@textstudio | WRONG | 
+de:19 | schneid die ersten eine halbe minute vom video weg und mache es kleiner | videoTrim+videoShrink | @video+videoShrink|@video+@fitit|@video+@video | tap | 
+de:20 | ersy das nur mit passwort zu öfffnen + leere seiten rraus | none | pdfLock+@pdfpages|@pdfprotect+@pdfpages | WRONG | 
+zh:18 | 帮我它小于一兆，不要字幕 | ? | videoShrink|@fitit|@video | WRONG | 
+en:52 | find someone in my contacts | readText+businessCard | @contacts | tap | 
+en:53 | stamp a few pictures with 2026 and make one pdf | stamp+photoPdf | watermark+photoPdf|watermark+@docs|@meme+photoPdf|@meme+@docs | WRONG | 
+ja:22 | この曲を着信音に | none | @ringtone | WRONG | 
+fr:10 | mets un emoji sur les visages et combien j'ai payé et quand d'après le ticket... | emojiFaces | emojiFaces+pullReceipt|emojiFaces+@receipts|@faceemoji+pullReceipt|@faceemoji+@receipts | WRONG | 
+fr:11 | écris ce que j dis dans la vidéo du mach... | none | videoCaptions|@video | tap | 
+it:10 | due foto affiancate e anche questo fatta di emoji dai | emojiFaces | @collage+emojiMosaic|@collage+@media | WRONG | 
+it:11 | metti insieme questi pdf e comprimili | pdfPages+pdfShrink | @docs+pdfShrink|@docs+@fitit | WRONG | 
+it:12 | questo video è di lato, giralo, dopo questo 0,5x più veloce e poi un fotogramma di questo | videoRotate+videoSpeed | videoRotate+videoSpeed+videoStill|videoRotate+videoSpeed+@video|videoRotate+@video+videoStill|videoRotate+@video+@video|@video+videoSpeed+videoStill|@video+videoSpeed+@video|@video+@video+videoStill|@video+@video+@video | tap | 
+it:13 | una suoneria da questa canzone, non cambiare le mie parole per lavoro | none | @ringtone | WRONG | 
+en:55 | first what a i supposed to do now, it's all in the article, then open a chat with 555 0142, if that's possible | pageText+actionItems | actionItems+chatLink|actionItems+@contacts|@planner+chatLink|@planner+@contacts | WRONG | 
+zh:19 | 帮我这是什么，之后把我写的东西里的任务列出来? | none | identify+actionItems|identify+@planner|@identify+actionItems|@identify+@planner | WRONG | 
+en:56 | how can i scan a document | none | @docs | tap | 
+de:21 | die audiodatei in mp3 umwandeln. dann per whatsapp schicken, keine untertitel danke | speechText | @audioconvert+>whatsapp | WRONG | 
+ja:23 | 何枚かの写真をgifに | @gifmaker+stripLocation | @gifmaker | tap | 
+hi:22 | पहले is video aadha mb se kam aur phir sab clips ki ek film | none | videoShrink+@trailer|@fitit+@trailer|@video+@trailer | WRONG | 
+hi:24 | मुझे पहले clip का साइज़ घटाओ और sab clips ki ek film jaldi | none | videoShrink+@trailer|@fitit+@trailer|@video+@trailer | WRONG | 
+hi:25 | पहले तस्वीर के बारे में बताओ, फिर इसे कैलेंडर में डालो | readText+calendarEvent | describe+calendarEvent|describe+@sorted|@identify+calendarEvent|@identify+@sorted|@seeread+calendarEvent|@seeread+@sorted | WRONG | 
+en:58 | so basically reduce the clip so i can email it | videoShrink+>email | videoShrink|@fitit|@video | tap | 
+it:14 | ogni venerdì: non ogliere il luogo prima due foto affiancate e dopo questo stile fumetto, poi ritaglia questo | ? | @collage+artFilter+@media|@collage+@media+@media | WRONG | 
+pt:13 | diminui todas as fotos e vídeos de uma vez | videoShrink | @reclaim | tap | 
+pt:14 | bússola | none | @instruments | WRONG | 
+fr:12 | je fais ça chaque semaine : trannscris la chansson, laisse dans la langue d'origine | none | speechText|@voice | WRONG | 
+pt:16 | entao a data de devolucao na agenda nao ccobre os orstos | ? | returnBy|@receipts | WRONG | 
+ja:24 | まずリンクが長すぎる、余計なの取って、そのあとリストをエクセルに | none | cleanLinks+makeTable|cleanLinks+@scancsv|@safety+makeTable|@safety+@scancsv | WRONG | 
+fr:13 | bon, mesurer la piece | none | @measure | WRONG | 
+es:15 | que la foto no diga el sitio donde se hizo | none | stripLocation|@scrubber | WRONG | 
+en:61 | bill for a cilent! | none | @invoice | WRONG | 
+en:62 | no sound on this clip from the wedding please and then translate a phone call live into russian | videoMute+videoCelebrate | videoMute+none|@video+none | WRONG | 
+es:16 | tapa las caras en mi foto luego que no pase de 25 megas | hideSensitive | hideSensitive+shrinkImage|hideSensitive+@fitit|hideSensitive+@shrinkphotos|@scrubber+shrinkImage|@scrubber+@fitit|@scrubber+@shrinkphotos | WRONG | 
+ja:25 | 切り取らないで、パソコンでheicが開けない、jpegに変えて、あとリストをエクセルに. | none | convertImage+makeTable|convertImage+@scancsv|@converter+makeTable|@converter+@scancsv | WRONG | 
+ja:26 | このpdfを画像に、次に長すぎる、大事なとこだけ、次にhttps://shopexamplecom/autm_source=xのqrコード作って | readText+makeQr | @pdfconvert+summarize+makeQr|@pdfconvert+summarize+@codes|@pdfconvert+@textstudio+makeQr|@pdfconvert+@textstudio+@codes | WRONG | 
+es:17 | qué suscripciones tengo es urgente | none | @subfinder | WRONG | 
+hi:27 | please मेरे पासपोर्ट की फोटो ढूंढो अभी काम के लिए | none | @memory | WRONG | 
+pt:17 | primeiro tradux a fotto de ontem para hindi, depois marca esse compromisso, os rostos têm que aparecer | none | translate+calendarEvent|translate+@sorted|@translate+calendarEvent|@translate+@sorted | WRONG | 
+pt:18 | como eu faço pra não tira o lugar, a data de devolução na agenda?? | readText+calendarEvent | returnBy|@receipts | WRONG | 
+en:64 | what color is this?? | none | @colorvision | tap | 
+zh:21 | 给图片加水印并且在这个上写"出售"，搞笑的，最后它里的人都打上马赛克，之后用信息发给妈妈 | watermark | watermark+meme+hideSensitive+>message|watermark+meme+@scrubber+>message|watermark+@meme+hideSensitive+>message|watermark+@meme+@scrubber+>message|@meme+meme+hideSensitive+>message|@meme+meme+@scrubber+>message|@meme+@meme+hideSensitive+>message|@meme+@meme+@scrubber+>message | WRONG | 
+it:15 | tutto in uno zip | none | @zipmaker | tap | 
+en:66 | i'd like to mae my car image webp btu keep the size | none | convertImage|@converter | WRONG | 
+hi:28 | abhi sun nahi sakta, ऑडियो mein kya bola hai aur phir ise में क्या लिखा है फ्रेंच में बताओ | none | speechText+translate|speechText+@translate|@voice+translate|@voice+@translate | WRONG | 
+en:69 | giv me this without sound but before that prepare the car video for reels | ? | postTo+videoMute|postTo+@video|@post+videoMute|@post+@video | WRONG | 
+en:70 | i ened to stick i on the list with the others :) | none | addToList|@receipts | WRONG | 
+hi:29 | mujhe abhi sun nahi sakta, यह रिकॉर्डिंग mein kya bola hai, फिर यह मैसेज zor se padho | none | speechText+readAloud|speechText+@lens|@voice+readAloud|@voice+@lens | WRONG | 
+hi:30 | speed mat badlo sab clips ki ek film | none | @trailer | WRONG | 
+pt:19 | então, marca esse compromisso | none | calendarEvent|@sorted | WRONG | 
+ja:27 | 録音をつなげてほしい | none | @audiomix | WRONG | 
+hi:31 | ye photo के बारे में बताओ, पीडीएफ नहीं | ? | describe|@identify|@seeread | WRONG | 
+zh:22 | 先这条短信读出来然后当闹钟声音 | readAloud | readAloud+@ringtone|@lens+@ringtone | WRONG | 
+hi:32 | bina delete kiye jagah banao | none | @reclaim | WRONG | 
+en:72 | how can i mail anna pages two and three of this pdf file... | @pdfpages | pdfPages+>email|@pdfpages+>email | WRONG | 
+ja:28 | すみません、変な声が入ってるから音を全部なくして | none | videoMute|@video | WRONG | 
+en:74 | build a tool to crop that the same size | none | resizePhoto|@media | tap | 
+hi:33 | पीडीएफ नहीं इसे के बारे में बताओ | none | describe|@identify|@seeread | WRONG | 
+en:75 | create a button that will am i better off with the six pack, after that it as an excel sheet + put it to dropbox | makeTable | priceCompare+makeTable+none|priceCompare+@scancsv+none|@pricecheck+makeTable+none|@pricecheck+@scancsv+none | WRONG | 
+es:18 | oye tenzy elimina el gps no tapes las caras | ? | stripLocation|@scrubber | tap | 
+en:76 | it as an excel sheet but before that black and white version of the picture pls | readText+makeTable | artFilter+makeTable|artFilter+@scancsv|@media+makeTable|@media+@scancsv | WRONG | 
+pt:20 | toda sexta: compara os precos de isso | none | priceCompare|@pricecheck | WRONG | 
+en:77 | i want the audio of a bideo, not tthe picture | none | videoAudio|@audioconvert|@video | WRONG | 
+de:23 | das umbenennen nicht verschicken | none | @audiotags | WRONG | 
+en:78 | speed the audio up, and voice message as words please | speechText | @audiomix+speechText|@audiomix+@voice | tap | 
+fr:15 | enlever une tache de vin | none | @fixit | WRONG | 
+de:24 | bon zu meiner ausgabenliste | none | addToList|@receipts | WRONG | 
+ja:29 | 犬だけにして、庭はいらない、あとリンクのqrコード作って、それから妹にwhatsappで | makeQr | cutout+makeQr+>whatsapp|cutout+@codes+>whatsapp|@media+makeQr+>whatsapp|@media+@codes+>whatsapp | WRONG | 
+en:79 | translate all of the page to swedish dont shorten it | ? | translate|@translate | WRONG | 
+en:80 | no email wanted poster with my face and translate a phone call live into russian | readText+translate | @scenes+none | WRONG | 
+it:17 | veloce metti insieme questi pdf e comprimili dai | pdfPages+pdfShrink | @docs+pdfShrink|@docs+@fitit | WRONG | 
+en:81 | photos that change with the song! | none | @beatreel | WRONG | 
+ja:30 | ツールとして保存：リンクが長すぎる、余計なの取って、翻訳はいらない | translate | cleanLinks|@safety | WRONG | OPPOSITE
+es:19 | cuánto paga cada uno! | none | @billsplit | WRONG | 
+hi:34 | sab clips ki ek film | none | @trailer | WRONG | 
+en:82 | make a shortcut: what am i supposed to do now its all in my notes then open a chat with +91 98765 43210 and then it as an excel sheet | makeTable | actionItems+chatLink+makeTable|actionItems+chatLink+@scancsv|actionItems+@contacts+makeTable|actionItems+@contacts+@scancsv|@planner+chatLink+makeTable|@planner+chatLink+@scancsv|@planner+@contacts+makeTable|@planner+@contacts+@scancsv | WRONG | 
+en:83 | so basically photos that change with the song. | none | @beatreel | WRONG | 
+it:18 | nn iniarlo, tutto in uno zip | none | @zipmaker | tap | 
+de:25 | nicht kürzen, den absatz als audio, für die arbeit! | @audioedit | readAloud|@lens | WRONG | 
+it:19 | allora, non togliere l'audio, prima sistema questo meessaggio, dopo questo messaggio è falso, dopo togli i doppioni dalla lista | none | cleanText+scamCheck+@texttools|cleanText+@safety+@texttools|@texttools+scamCheck+@texttools|@texttools+@safety+@texttools | WRONG | 
+en:85 | save page four on its own and after that it sounds rude, make it nicer + what am i supposed to do now, it's all in it :) | actionItems | pdfPages+rewrite+actionItems|pdfPages+rewrite+@planner|pdfPages+@textstudio+actionItems|pdfPages+@textstudio+@planner|@pdfpages+rewrite+actionItems|@pdfpages+rewrite+@planner|@pdfpages+@textstudio+actionItems|@pdfpages+@textstudio+@planner | WRONG | 
+fr:16 | une vidéo en format portrait + envoie-le par sms à l'école | videoVertical+videoShrink+>message | videoVertical+>message|@post+>message|@video+>message | WRONG | 
+fr:17 | faudrait fais une liste de choses à faire avec cette lettre, puis compte les mots vite | none | actionItems+@texttools|@planner+@texttools | WRONG | 
+de:26 | erst ist des betrug, und das datum vom flyer in den kalender | readText+calendarEvent | scamCheck+calendarEvent|scamCheck+@sorted|@safety+calendarEvent|@safety+@sorted | WRONG | 
+hi:35 | abhi sun nahi sakta, गाना mein kya bola hai, uske baad ye message zor se padho, uske baad इसे कैलेंडर में डालो | calendarEvent | speechText+readAloud+calendarEvent|speechText+readAloud+@sorted|speechText+@lens+calendarEvent|speechText+@lens+@sorted|@voice+readAloud+calendarEvent|@voice+readAloud+@sorted|@voice+@lens+calendarEvent|@voice+@lens+@sorted | WRONG | 
+en:87 | i have to it as an excel sheet after you open a chat with 555 0142 don't remove the gps... | makeTable | chatLink+makeTable|chatLink+@scancsv|@contacts+makeTable|@contacts+@scancsv | WRONG | 
+en:88 | start with this: freeze one frame of the food video and save it and also write a description of this, and finally ten bullet points out of it but don't remove the background | videoStill | videoStill+describe+summarize|videoStill+describe+@textstudio|videoStill+@identify+summarize|videoStill+@identify+@textstudio|videoStill+@seeread+summarize|videoStill+@seeread+@textstudio|@video+describe+summarize|@video+describe+@textstudio|@video+@identify+summarize|@video+@identify+@textstudio|@video+@seeread+summarize|@video+@seeread+@textstudio | WRONG | 
+ja:31 | 撮った動画が横向きになってる、回して、そのあとこれを繰り返しさせて | none | videoRotate+videoLoop|videoRotate+@gifmaker|@video+videoLoop|@video+@gifmaker | WRONG | 
+es:21 | une las capturas en una larga | none | @stitch | WRONG | 
+en:89 | what kkind of bug is in a photo thakns | none | identify|@identify | WRONG | 
+en:90 | all my bonus cards in one place... | none | @wallet | WRONG | 
+ja:32 | 余白を切って | none | @media | WRONG | 
+pt:21 | acelera esse vídeo, pra mom | none | videoSpeed|@video | tap | 
+pt:22 | eu qria meu vídeo pra frente e pra trás | none | videoLoop|@gifmaker | WRONG | 
+pt:23 | dá pra achar meu celular assobiando :) | none | @findphone | WRONG | 
+es:22 | que ha dicho en esto, escribemelo. | none | speechText|@voice | WRONG | 
+pt:24 | comprime a imagem. depois salva esse cartão de visita nos contatos?? | readText+businessCard | shrinkImage+businessCard|shrinkImage+@cards|@fitit+businessCard|@fitit+@cards|@shrinkphotos+businessCard|@shrinkphotos+@cards | WRONG | 
+en:92 | cut this lease up so each page is its own file. then it sounds rude, make it nicer, keep the full length for me | none | @docs+rewrite|@docs+@textstudio | WRONG | 
+en:93 | help me spirit level | none | @instruments | WRONG | 
+en:94 | woudl you stmp several photos witth 2026 and make one pdf and also send it by text so i can send it | photoPdf+>message | watermark+photoPdf+>message|watermark+@docs+>message|@meme+photoPdf+>message|@meme+@docs+>message | WRONG | 
+en:95 | read the totl of this receipt, hten too long didn't read | readText+pullReceipt | pullReceipt+summarize|pullReceipt+@textstudio|@receipts+summarize|@receipts+@textstudio | WRONG | 
+es:23 | este pdf a menos de 1,5 mb y también este mensaje es falso, sin traducir?? | ? | pdfShrink+scamCheck|pdfShrink+@safety|@fitit+scamCheck|@fitit+@safety | WRONG | 
+ja:33 | 写真を絵画みたいに、それからリストをエクセルに... | none | artFilter+makeTable|artFilter+@scancsv|@media+makeTable|@media+@scancsv | WRONG | 
+en:96 | delete a scene from my travel video, adn prepare it for youtube, then put this to google drive, lol | postTo | @video+postTo+none|@video+@post+none | WRONG | 
+en:97 | nobody should recognise my voice and also it sounds rude, make it nicer, and finally it as an excel sheet?? | makeTable | voiceChange+rewrite+makeTable|voiceChange+rewrite+@scancsv|voiceChange+@textstudio+makeTable|voiceChange+@textstudio+@scancsv|@soundboard+rewrite+makeTable|@soundboard+rewrite+@scancsv|@soundboard+@textstudio+makeTable|@soundboard+@textstudio+@scancsv | WRONG | 
+pt:25 | o print com 300 por 1080 exatos. depois salva esse cartão de visita nos contatos | readText+businessCard | resizePhoto+businessCard|resizePhoto+@cards|@media+businessCard|@media+@cards | WRONG | 
+ja:34 | 契約書のpdfのパスワードを外して。そしてこれを画像に、さらにこのワードを編集して! | none | @pdfprotect+@pdfconvert+none | WRONG | 
+en:98 | make me a tool that does this: freeze one frame of this recording of the match and save it | none | videoStill|@video | WRONG | 
+zh:23 | 把咳嗽那段剪掉?? | none | @audioedit | WRONG | 
+pt:26 | tenho qie minha foto das crianças com 1200 x 600 exatos. depois maiss formal por favor | readText+rewrite | resizePhoto+rewrite|resizePhoto+@textstudio|@media+rewrite|@media+@textstudio | WRONG | 
+en:99 | is there a way to email me pages 6 and 15 of my pdf? | ? | pdfPages+>email|@pdfpages+>email | WRONG | 
+en:100 | can you am i better off with the six pack. also 5 bullet points out of it | summarize | priceCompare+summarize|priceCompare+@textstudio|@pricecheck+summarize|@pricecheck+@textstudio | WRONG | 
+de:27 | kontakte exportieren... | none | @contacts | WRONG | 
+pt:27 | extrai as paginas 9 e 17 de o pdf e ai isso abaixo de 20 mb e depois copia as palavras de isso | pdfShrink | pdfPages+pdfShrink+pdfText|pdfPages+pdfShrink+@pdfconvert|pdfPages+@fitit+pdfText|pdfPages+@fitit+@pdfconvert|@pdfpages+pdfShrink+pdfText|@pdfpages+pdfShrink+@pdfconvert|@pdfpages+@fitit+pdfText|@pdfpages+@fitit+@pdfconvert | WRONG | 
+ja:35 | まず契約書のpdfのパスワードを外してして、これを画像に、さらに名刺もらったから登録して | readText+businessCard | @pdfprotect+@pdfconvert+businessCard|@pdfprotect+@pdfconvert+@cards | WRONG | 
+de:28 | dieses video ist zu groß zum verschicken | none | videoShrink|@fitit|@video | tap | 
+zh:24 | 它左右翻转并且读一下发票信息 | none | @media+pullReceipt|@media+@receipts | WRONG | 
+pt:28 | deixa o clipe do carro nos primeiros um minuto e tira o som? | videoMute | videoTrim+videoMute|videoTrim+@video|@video+videoMute|@video+@video | tap | 
+en:102 | set up something so i can always it as an excel sheet after you in a nutshell what does this paragraph say without translating | makeTable | summarize+makeTable|summarize+@scancsv|@textstudio+makeTable|@textstudio+@scancsv | WRONG | 
+fr:19 | j'ai besoin de passe mon selfie en jpeg et combien j'ai payé et quand d'après le ticket, garde le fond! | convertImage | convertImage+pullReceipt|convertImage+@receipts|@converter+pullReceipt|@converter+@receipts | WRONG | 
+it:20 | unisci i miei video :) | none | @trailer | WRONG | 
+hi:37 | मेरे पासपोर्ट की फोटो ढूंढो? | none | @memory | WRONG | 
+it:21 | famim uno trumento per questo: telefon pieno | none | @cleanup | WRONG | 
+ja:36 | まずこのurlのqrコード作ってして、目が疲れた、読んで | makeQr | makeQr+readAloud|makeQr+@lens|@codes+readAloud|@codes+@lens | WRONG | 
+it:22 | in questa foto nn si deve riconoscere nessuno + questo fatta di emoji e alla fine ruota questo è urgente | emojiFaces | hideSensitive+emojiMosaic+@media|hideSensitive+@media+@media|@scrubber+emojiMosaic+@media|@scrubber+@media+@media | WRONG | 
+en:103 | i want the ipcture without the sound real quick | none | videoMute|@video | WRONG | 
+pt:29 | como eu faço pra comprime minha foto e aí foto pro visto | shrinkImage | shrinkImage+passportPhoto|shrinkImage+@media|@fitit+passportPhoto|@fitit+@media|@shrinkphotos+passportPhoto|@shrinkphotos+@media | WRONG | 
+en:104 | give me it without noise, then keep the voice out of this and after that share it with bob@example.com on whatsapp | @audioclean | videoMute+videoAudio+>whatsapp|videoMute+@audioconvert+>whatsapp|videoMute+@video+>whatsapp|@video+videoAudio+>whatsapp|@video+@audioconvert+>whatsapp|@video+@video+>whatsapp | WRONG | 
+en:106 | please i had a crash | none | @accident | tap | 
+ja:37 | 机の長さを測って :) | none | @measure | WRONG | 
+en:107 | first i need this without any sound & freeze one frame of this and save it | none | videoMute+videoStill|videoMute+@video|@video+videoStill|@video+@video | WRONG | 
+en:108 | how do i bill for a client | none | @invoice | tap | 
+zh:25 | 能不能旋转短片，之后用信息发给妈妈. | none | videoRotate+>message|@video+>message | WRONG | 
+ja:38 | パリにいる写真にして | none | @scenes | WRONG | 
+de:29 | zuerst ist das betrug und außerdem diese nachricht als pdf, danach das unterschreiben! | readText+scamCheck+textPdf | scamCheck+textPdf+@pdfsign|scamCheck+@docs+@pdfsign|@safety+textPdf+@pdfsign|@safety+@docs+@pdfsign | WRONG | 
+hi:38 | मैं चाहता हूँ कि pehle मेरा वीडियो do mb mein aa jaye phir sab clips ki ek film | none | videoShrink+@trailer|@fitit+@trailer|@video+@trailer | WRONG | 
+en:109 | i need to first cover the faces in the beach image and then it sounds rude, make it nicer? | hideSensitive | hideSensitive+rewrite|hideSensitive+@textstudio|@scrubber+rewrite|@scrubber+@textstudio | WRONG | 
+ja:39 | 動画をスローにして。それとこれが横向きになってる、回して | videoSpeed | videoSpeed+videoRotate|videoSpeed+@video|@video+videoRotate|@video+@video | tap | 
+it:23 | sistema questo testo e dopo questo messaggio è falso | none | cleanText+scamCheck|cleanText+@safety|@texttools+scamCheck|@texttools+@safety | WRONG | 
+pt:30 | sm núsica roa isso! | none | videoRotate|@video | WRONG | 
+hi:40 | पहले is photo के बारे में बताओ, उसके बाद is letter को bengali में बदलो | none | describe+translate|describe+@translate|@identify+translate|@identify+@translate|@seeread+translate|@seeread+@translate | WRONG | 
+en:110 | what kind of bug is in my selfie, keep it wide | @video | identify|@identify | tap | 
+hi:41 | pehle यह मैसेज zor se padho phir abhi sun nahi sakta, यह रिकॉर्डिंग mein kya bola hai aur last mein इसे कैलेंडर में डालो, काम के लिए | speechText+calendarEvent | readAloud+speechText+calendarEvent|readAloud+speechText+@sorted|readAloud+@voice+calendarEvent|readAloud+@voice+@sorted|@lens+speechText+calendarEvent|@lens+speechText+@sorted|@lens+@voice+calendarEvent|@lens+@voice+@sorted | WRONG | 
+hi:42 | किसी को पता न चले इस फोटो कहाँ ली | none | stripLocation|@scrubber | WRONG | 
+zh:26 | 我要帮我不要音乐，视频从第12秒开始可以吗 | videoTrim | @video | tap | 
+ja:40 | このリンクのqrコード作ってして、ふちをつけてして、パソコンでheicが開けない、jpgに変えて、あと花子さんにwhatsappで急いでる | makeQr | makeQr+@media+convertImage+>whatsapp|makeQr+@media+@converter+>whatsapp|@codes+@media+convertImage+>whatsapp|@codes+@media+@converter+>whatsapp | WRONG | 
+es:24 | oculta datos del banco en el documento | hideSensitive | @pdfredact | WRONG | 
+es:26 | primero abrir chat con un número desconocido y después en voz alta por favor y quita los silencios de esto | readAloud | chatLink+readAloud+@audioedit|chatLink+@lens+@audioedit|@contacts+readAloud+@audioedit|@contacts+@lens+@audioedit | WRONG | 
+ja:41 | ボタンを作って：この動画が横向きになってる、回して、そのあと母にwhatsappで | none | videoRotate+>whatsapp|@video+>whatsapp | WRONG | 
+zh:27 | 图片里的人都打上马赛克然后给它加水印，最后在这个上写"出售"，搞笑的，位置信息留着 | watermark+stripLocation | hideSensitive+watermark+meme|hideSensitive+watermark+@meme|hideSensitive+@meme+meme|hideSensitive+@meme+@meme|@scrubber+watermark+meme|@scrubber+watermark+@meme|@scrubber+@meme+meme|@scrubber+@meme+@meme | WRONG | OPPOSITE
+pt:31 | o melhor momento de meu video em miagem, dexa o som | none | videoStill|@video | tap | 
+de:31 | ich möchte vergleich die preise suf dieses foto | none | priceCompare|@pricecheck | WRONG | 
+hi:43 | इसके लिए टूल बनाओ: meri photo के लोगों को पहचान में न आने दो | none | hideSensitive|@scrubber | WRONG | 
+hi:44 | जल्दी से abhi sun nahi sakta, mera voice note mein kya bola hai | none | speechText|@voice | WRONG | 
+ja:42 | 急ぎで、ねえ、パリにいる写真にしてください | none | @scenes | WRONG | 
+es:27 | desbloquea este pdf y cambia el orden de las páginas | none | @pdfprotect+@pdfpages | WRONG | 
+ja:44 | 急ぎで容量がいっぱい! | none | @cleanup | WRONG | 
+it:24 | converti questa foto in webp, non tagliare niente | none | convertImage|@converter | WRONG | 
+fr:22 | je veux d'abord allège le clip à 1,5 mo, ensuite un boomerang de ça et ensuite achète des places! | videoLoop | videoShrink+videoLoop+none|videoShrink+@gifmaker+none|@fitit+videoLoop+none|@fitit+@gifmaker+none|@video+videoLoop+none|@video+@gifmaker+none | WRONG | 
+hi:45 | mujhe is photo के बारे में बताओ phir is letter zor se padho aur last mein abhi sun nahi sakta, ye audio mein kya bola hai | none | describe+readAloud+speechText|describe+readAloud+@voice|describe+@lens+speechText|describe+@lens+@voice|@identify+readAloud+speechText|@identify+readAloud+@voice|@identify+@lens+speechText|@identify+@lens+@voice|@seeread+readAloud+speechText|@seeread+readAloud+@voice|@seeread+@lens+speechText|@seeread+@lens+@voice | WRONG | 
+hi:46 | please mujhe pehle is video का साइज़ घटाओ और फिर sab clips ki ek film | none | videoShrink+@trailer|@fitit+@trailer|@video+@trailer | WRONG | 
+zh:28 | 先合同pdf最后一页签名然后把它念出来然后当闹钟声音并且用信息发给房东 | readText+readAloud | @pdfsign+readAloud+@ringtone+>message|@pdfsign+@lens+@ringtone+>message | WRONG | 
+fr:23 | il me faut la capture en webp + mets un emoji sur les visages, enfin fais une liste de choses à faire avecc l'aticle | emojiFaces | convertImage+emojiFaces+actionItems|convertImage+emojiFaces+@planner|convertImage+@faceemoji+actionItems|convertImage+@faceemoji+@planner|@converter+emojiFaces+actionItems|@converter+emojiFaces+@planner|@converter+@faceemoji+actionItems|@converter+@faceemoji+@planner | WRONG | 
+it:26 | come faccio a la foto di ieri fatta di emoji | emojiFaces | emojiMosaic|@media | WRONG | 
+it:27 | ritaglia la foto di ieri è urgente | none | @media | tap | 
+hi:47 | कृपया ye photo के बारे में बताओ? | none | describe|@identify|@seeread | WRONG | 
+hi:49 | har hafte: pehle किसी को पता न चले इस फोटो कहाँ ली, uske baad इसे को स्केच बनाओ | none | stripLocation+artFilter|stripLocation+@media|@scrubber+artFilter|@scrubber+@media | WRONG | 
+ja:45 | 透かしなしで、犬だけにして、庭はいらない、あと名刺もらったから登録して?? | readText+businessCard | cutout+businessCard|cutout+@cards|@media+businessCard|@media+@cards | WRONG | 
+zh:29 | 能不能把这封信读给我听，再把咳嗽那段剪掉 | none | readAloud+@audioedit|@lens+@audioedit | WRONG | 
+fr:24 | mesurer la pièce et envoie-le par sms à anne@example.com | none | @measure+>message | WRONG | 
+ja:46 | できればまず録音をつなげて、それからリストをエクセルに... | none | @audiomix+makeTable|@audiomix+@scancsv | WRONG | 
+pt:33 | bússola, em seguida manda pra minha irmã no whatsapp, é urgente | none | @instruments+>whatsapp | WRONG | 
+hi:50 | please इस फोटो के बारे में बताओ | none | describe|@identify|@seeread | WRONG | 
+ja:47 | まず写真を絵画みたいに、そのあと短くて感じよく | none | artFilter+rewrite|artFilter+@textstudio|@media+rewrite|@media+@textstudio | WRONG | 
+it:28 | una suoneria da questa canzone | none | @ringtone | WRONG | 
+ja:48 | ブレた写真を整理、あと父にwhatsappでできる？ | none | @cleanup+>whatsapp | WRONG | 
+zh:30 | 读一下发票信息，再用信息发给妈妈 | none | pullReceipt+>message|@receipts+>message | WRONG | 
+hi:51 | kya tum मेरा दिन प्लान करो | none | @untangle | WRONG | 
+es:29 | necesito que no pase de cien kb para el trabajo | none | shrinkImage|@fitit|@shrinkphotos | WRONG | 
+es:30 | convierte esto en un archivo de audio pero antes cambia el fondo de este video. | none | @videofx+videoAudio|@videofx+@audioconvert|@videofx+@video | tap | 
+de:33 | kannst du nur die seiten die erste seite von ein pdf | none | pdfPages|@pdfpages | tap | 
+ja:49 | 絵文字モザイク :) | none | emojiMosaic|@media | WRONG | 
+zh:31 | 别去掉声音，旋转视频急 | ? | videoRotate|@video | tap | 
+hi:52 | इसे के बारे में बताओ? | none | describe|@identify|@seeread | WRONG | 
+pt:34 | tenho que quando vence esse boleto pro trabahlo | none | @sorted | WRONG | 
+ja:50 | tenzy、音楽なしで、動画が横向きになってる、回して | none | videoRotate|@video | tap | 
+ja:51 | 机の長さを測ってして、太郎にwhatsappで | none | @measure+>whatsapp | WRONG | 
+ja:52 | お願い、子供の動画が横向きになってる、回して、それからhanako@example.comにwhatsappでお願い | none | videoRotate+>whatsapp|@video+>whatsapp | WRONG | 
+pt:35 | eu queria n qro q vejam minha cara em a foto de ontem depois salva esse cartão de visita nos contatos | readText+businessCard | hideSensitive+businessCard|hideSensitive+@cards|@scrubber+businessCard|@scrubber+@cards | WRONG | 
+hi:53 | यह टेक्स्ट zor se padho लेकिन उससे पहले meri pdf ke words copy karne hain | pdfText | pdfText+readAloud|pdfText+@lens|@pdfconvert+readAloud|@pdfconvert+@lens | WRONG | 
+hi:54 | ek tool banao jo ye kare: pehle ye photo के लोगों को पहचान में न आने दो aur phir calendar mein daal do | readText+calendarEvent | hideSensitive+calendarEvent|hideSensitive+@sorted|@scrubber+calendarEvent|@scrubber+@sorted | WRONG | 
+hi:55 | हर शुक्रवार: मेरा दिन प्लान करो | none | @untangle | WRONG | 
+es:31 | el documento a menos d 1,5 mb y también en voz alta por favor. | readText+readAloud | pdfShrink+readAloud|pdfShrink+@lens|@fitit+readAloud|@fitit+@lens | WRONG | 
+pt:36 | rápido, diminui todas as fotos e vídeos de uma vez e depois manda pra minha irmã no whatsapp?? | ? | @reclaim+>whatsapp | WRONG | 
+ja:53 | お願い背景をぼかして | cutout+hideSensitive | @media | tap | 
+fr:25 | pas de sous-titres, coupe ma video a deux minutes, svp | ? | videoTrim|@video | tap | 
+es:32 | que la foto de ayer no diga el sitio donde se hizo y después añade a la persona de esta tarjeta! | none | stripLocation+businessCard|stripLocation+@cards|@scrubber+businessCard|@scrubber+@cards | WRONG | 
+de:34 | nicht verkleinern, leere seiten raus, danach ich versteh das nicht, mach portugiesisch draus | ? | @pdfpages+translate|@pdfpages+@translate | WRONG | 
+es:33 | primero convierte la grabación del partido en un archivo de audio y luego abrir chat con un número desconocido, luego este mensaje es falso, x favor | none | videoAudio+chatLink+scamCheck|videoAudio+chatLink+@safety|videoAudio+@contacts+scamCheck|videoAudio+@contacts+@safety|@audioconvert+chatLink+scamCheck|@audioconvert+chatLink+@safety|@audioconvert+@contacts+scamCheck|@audioconvert+@contacts+@safety|@video+chatLink+scamCheck|@video+chatLink+@safety|@video+@contacts+scamCheck|@video+@contacts+@safety | WRONG | 
+pt:37 | o whatsapp não aceita esse vídeo, muito pesado + acelera isso e aí me leva pra casa não envia | ? | videoShrink+videoSpeed+none|videoShrink+@video+none|@fitit+videoSpeed+none|@fitit+@video+none|@video+videoSpeed+none|@video+@video+none | WRONG | 
+ja:54 | メモを短く書き直して次に招待状がこれにある 日付を登録して. | none | rewrite+calendarEvent|rewrite+@sorted|@textstudio+calendarEvent|@textstudio+@sorted | WRONG | 
+de:35 | bitte füg die screenshots zu einem langen bild, dann was ist auf das zu sehen wäre super! | none | @stitch+describe|@stitch+@identify|@stitch+@seeread | WRONG | 
+ja:55 | tenzy、犬だけにして、庭はいらないして、このリンクのqrコード作って | makeQr | cutout+makeQr|cutout+@codes|@media+makeQr|@media+@codes | WRONG | 
+hi:56 | पहले abhi sun nahi sakta, ऑडियो mein kya bola hai, उसके बाद इसे में क्या लिखा है spanish में बताओ | none | speechText+translate|speechText+@translate|@voice+translate|@voice+@translate | WRONG | 
+it:29 | vorrei telefono pieno | none | @cleanup | WRONG | 
+de:36 | jeden freitag: leere seiten raus, dann druck das aus | none | @pdfpages+none | WRONG | 
+zh:32 | 我想把它变成素描，不过之前先在这个上写“禁止复制”，搞笑的 | ? | meme+artFilter|meme+@media|@meme+artFilter|@meme+@media | WRONG | 
+pt:38 | cobre os rostos em a foto sem cortr | none | hideSensitive|@scrubber | tap | 
+fr:26 | fais une liste de choses à faire avec ce mail et compte les mots merci | none | actionItems+@texttools|@planner+@texttools | WRONG | 
+ja:56 | ブレた写真を整理、送らないで | none | @cleanup | WRONG | 
+ja:57 | この動画のいい場面を画像に | none | videoStill|@video | tap | 
+pt:39 | dá pra quase não me ouvem em o áudio + marca esse compromisso pfv | none | @audioclean+calendarEvent|@audioclean+@sorted | WRONG | 
+hi:57 | इसे ke words copy karne hain | none | pdfText|@pdfconvert | tap | 
+ja:58 | パソコンでheicが開けない、webpに変えて、それから名刺もらったから登録してください | readText+businessCard | convertImage+businessCard|convertImage+@cards|@converter+businessCard|@converter+@cards | WRONG | 
+fr:27 | d'abord retire la derniere page de ce pdf + ca sent l'arnaque, garde la taille. | @pdfpages | @pdfpages+scamCheck|@pdfpages+@safety | WRONG | 
+it:30 | solo il souno di il mi video, non l'immagine | none | videoAudio|@audioconvert|@video | tap | 
+zh:33 | 怎么文件读给我听，还要这个放慢点 | videoSpeed | readAloud+@audiomix|@lens+@audiomix | WRONG | 
+es:34 | podrías que no pase de un mega | none | shrinkImage|@fitit|@shrinkphotos | WRONG | 
+de:37 | das unterschreiben, vorher aber schütze mein pdf mit einem passwort, kein pdf für die arbeit | none | pdfLock+@pdfsign|@pdfprotect+@pdfsign | WRONG | 
+ja:59 | これのパスワードを外して。そしてこれを画像に | @pdfprotect | @pdfprotect+@pdfconvert | WRONG | 
+es:35 | léeme este párrafo pero antes desbloquea esto! | readAloud | @pdfprotect+readAloud|@pdfprotect+@lens | WRONG | 
+it:31 | una suoneria da questa canzone, veloce | none | @ringtone | WRONG | 
+zh:34 | 音频放慢点，还要看不懂，换成德语，背景留着 | ? | @audiomix+translate|@audiomix+@translate | WRONG | 
+ja:60 | パソコンでheicが開けないjpgに変えてサイズはそのまま? | none | convertImage|@converter | WRONG | 
+ja:61 | できれば書類のパスワードを外して。それと花子さんにwhatsappでください | none | @pdfprotect+>whatsapp | WRONG | 
+zh:35 | 做个按钮：把它读给我听还要这个里说了什么写出来 | none | readAloud+speechText|readAloud+@voice|@lens+speechText|@lens+@voice | WRONG | 
+pt:40 | copia as palavras de esse pdf | none | pdfText|@pdfconvert | tap | 
+ja:62 | これが横向きになってる、回して... | none | videoRotate|@video | WRONG | 
+de:38 | nict verschicken, kundenkarten aufs handy für die arbeit | none | @wallet | WRONG | 
+hi:58 | bhai ise के बारे में बताओ, uske baad ise में क्या लिखा है मराठी में बताओ, वॉटरमार्क नहीं. | ? | describe+translate|describe+@translate|@identify+translate|@identify+@translate|@seeread+translate|@seeread+@translate | WRONG | 
+fr:30 | trnscriis la chanson stp | none | speechText|@voice | WRONG | 
+ja:63 | このリンクのqrコード作って それからこれのふちをつけてそれからこれを短くしてくれる？ | makeQr | makeQr+@media+rewrite|makeQr+@media+@textstudio|@codes+@media+rewrite|@codes+@media+@textstudio | WRONG | 
+zh:38 | 怎么孩子的视频从第12秒开始，接着用信息发给爸爸，不要水印谢谢 | none | @video+>message | WRONG | 
+hi:59 | mujhe यह फोटो को स्केच बनाओ please | none | artFilter|@media | tap | 
+hi:60 | zara mera video एक एमबी mein aa jaye, poora video rakho | none | videoShrink|@fitit|@video | tap | 
+de:39 | schreib den artikel besser dann diese mail laut lesen am ende was ich geschrieben habe als csv | pageText+makeTable | rewrite+readAloud+makeTable|rewrite+readAloud+@scancsv|rewrite+@lens+makeTable|rewrite+@lens+@scancsv|@textstudio+readAloud+makeTable|@textstudio+readAloud+@scancsv|@textstudio+@lens+makeTable|@textstudio+@lens+@scancsv | WRONG | 
+de:40 | wie kann ich nicht verschicken zuerst halbe geschwindigkeit und das liegt auf der seite, dreh es, danach das für whatsapp status fertig machen | ? | videoSpeed+videoRotate+postTo|videoSpeed+videoRotate+@post|videoSpeed+@video+postTo|videoSpeed+@video+@post|@video+videoRotate+postTo|@video+videoRotate+@post|@video+@video+postTo|@video+@video+@post | WRONG | 
+pt:41 | me ajuda a n qro q vejam minha cara em a foto e aí apaga minha conta do insta | none | hideSensitive+none|@scrubber+none | WRONG | 
+zh:39 | 我要一个工具来先看不懂 换成英文 然后给我个简短版 | ? | translate+summarize|translate+@textstudio|@translate+summarize|@translate+@textstudio | WRONG | 
+zh:40 | 旋转短片，脸不要遮好吗 | none | videoRotate|@video | WRONG | 
+pt:42 | eu queria o clipe do casamento em pé enchendo a tela e aí isso pra frente e pra trás | none | videoVertical+videoLoop|videoVertical+@gifmaker|@post+videoLoop|@post+@gifmaker|@video+videoLoop|@video+@gifmaker | WRONG | 
+de:41 | was steht in diesem qr code und dann andere sollen meine nummer scannen können, und bis wann kann ich das zurückgeben, und druck es aus | readText+makeQr | readCode+contactQr+returnBy+none|readCode+contactQr+@receipts+none|readCode+@codes+returnBy+none|readCode+@codes+@receipts+none|@codes+contactQr+returnBy+none|@codes+contactQr+@receipts+none|@codes+@codes+returnBy+none|@codes+@codes+@receipts+none | WRONG | 
+hi:62 | इसे ke words copy karne hain aur ye message का bengali में बदलो please | none | pdfText+translate|pdfText+@translate|@pdfconvert+translate|@pdfconvert+@translate | WRONG | 
+fr:31 | dessine sur le document | none | @pdfannotate | WRONG | 
+it:32 | puoi togli l'audio da questo video delle vacanze e un fotogramma di questo | videoMute | videoMute+videoStill|videoMute+@video|@video+videoStill|@video+@video | tap | 
+pt:43 | tenho que quase não me ouvem em a música | none | @audioclean | WRONG | 
+ja:64 | 机の長さを測ってできる？... | none | @measure | WRONG | 
+es:36 | cambia el fondo de mi video de las vacaciones? | none | @videofx | tap | 
+hi:63 | pehle यह मैसेज zor se padho और फिर abhi sun nahi sakta ye audio mein kya bola hai | none | readAloud+speechText|readAloud+@voice|@lens+speechText|@lens+@voice | WRONG | 
+hi:64 | सुनो visiting card ko contacts mein daalo लेकिन उससे पहले mere kutte ki photo को स्केच बनाओ | readText+businessCard | artFilter+businessCard|artFilter+@cards|@media+businessCard|@media+@cards | WRONG | 
+ja:65 | ちょっとえっと、パソコンでheicが開けない、jpegに変えて、あと絵文字モザイク! | none | convertImage+emojiMosaic|convertImage+@media|@converter+emojiMosaic|@converter+@media | WRONG | 
+fr:33 | ecris ce que je dis dans ma viifeo | none | videoCaptions|@video | WRONG | 
+de:42 | passwort von mein pdf enyfernen | pdfLock | @pdfprotect | tap | OPPOSITE
+zh:41 | 帮我我家狗的照片压到2mb，不要滤镜急 | ? | shrinkImage|@fitit|@shrinkphotos | tap | 
+de:43 | ich hätte gern erts schreob waas ich geschrieben habe besser dann fass diesen text zusammen | summarize | rewrite+summarize|rewrite+@textstudio|@textstudio+summarize|@textstudio+@textstudio | WRONG | 
+zh:42 | 视频小于一兆之后旋转它 | videoRotate | videoShrink+videoRotate|videoShrink+@video|@fitit+videoRotate|@fitit+@video|@video+videoRotate|@video+@video | WRONG | 
+es:37 | oye tenzy primero más corto y simpático + abrir chat con un número desconocido! | none | rewrite+chatLink|rewrite+@contacts|@textstudio+chatLink|@textstudio+@contacts | WRONG | 
+hi:65 | हर बार जब मैं फोटो लूँ: पहले sab clips ki ek film, उसके बाद इसे का साइज़ घटाओ | none | @trailer+videoShrink|@trailer+@fitit|@trailer+@video | WRONG | 
+de:44 | den clip für facebook fertig machen, nicht verschicken? | ? | postTo|@post | tap | 
+ja:66 | まず動画を速くして。それとこれのいい場面を画像に 最後にリンクのqrコード作ってできる？ | videoAudio+speechText+makeQr | videoSpeed+videoStill+makeQr|videoSpeed+videoStill+@codes|videoSpeed+@video+makeQr|videoSpeed+@video+@codes|@video+videoStill+makeQr|@video+videoStill+@codes|@video+@video+makeQr|@video+@video+@codes | WRONG | 
+zh:43 | 这是什么 | none | identify|@identify | WRONG | 
+hi:66 | इसके लिए टूल बनाओ: मेरा वीडियो का साइज़ घटाओ aur sab clips ki ek film | none | videoShrink+@trailer|@fitit+@trailer|@video+@trailer | WRONG | 
+de:45 | ist das betrug und dann das hier als csv + per whatsapp schicken wäre super | makeTable | scamCheck+makeTable+>whatsapp|scamCheck+@scancsv+>whatsapp|@safety+makeTable+>whatsapp|@safety+@scancsv+>whatsapp | WRONG | 
+pt:44 | da prra nao tira o lugar, extrai as paginas a ultima de isso. depois copia as palavras de isso + manda pra papai no whatsapp | ? | pdfPages+pdfText+>whatsapp|pdfPages+@pdfconvert+>whatsapp|@pdfpages+pdfText+>whatsapp|@pdfpages+@pdfconvert+>whatsapp | WRONG | 
+ja:67 | パソコンでheicが開けない、webpに変えて。それと電気をつけて :) | none | convertImage+none|@converter+none | WRONG | 
+it:33 | prima converti questo in jpg. poi questo fatta di emoji se si può | convertImage | convertImage+emojiMosaic|convertImage+@media|@converter+emojiMosaic|@converter+@media | WRONG | 
+hi:67 | please कई फोटो से कॉमिक बनाओ, प्लीज़? | none | @comicstrip | WRONG | 
+ja:68 | すみません、ワインのシミの落とし方、pdfじゃなくてくれる？ | none | @fixit | WRONG | 
+ja:69 | この写真を絵画みたいに、切り取らないでくれる？ | none | artFilter|@media | tap | 
+it:34 | metti una password a questo pdf, dopo leva l'ultima pagina da questo, infine questo messaggio e falso e urgente | pdfLock | pdfLock+@pdfpages+scamCheck|pdfLock+@pdfpages+@safety|@pdfprotect+@pdfpages+scamCheck|@pdfprotect+@pdfpages+@safety | WRONG | 
+zh:44 | 请给我个简短版，接着看不懂，换成法语好吗 | none | summarize+translate|summarize+@translate|@textstudio+translate|@textstudio+@translate | WRONG | 
+ja:70 | 写真を順番に動くgifで. | none | @gifmaker | WRONG | 
+pt:45 | extrai as páginas 5, 6 e 9 de o documento | none | pdfPages|@pdfpages | WRONG | 
+pt:46 | achar meu celular assobiando e depois manda pra ana@example.com no whatsapp, sem cortar | none | @findphone+>whatsapp | WRONG | 
+de:46 | hilf mir hilf mir den screenshot soll nicht verraten wo ich wohne, die größe soll bleiben, geht das. | none | stripLocation|@scrubber | WRONG | 
+hi:68 | abhi sun nahi sakta, गाना mein kya bola hai, उसके बाद is letter को punjabi में करो और ye message zor se padho... | none | speechText+translate+readAloud|speechText+translate+@lens|speechText+@translate+readAloud|speechText+@translate+@lens|@voice+translate+readAloud|@voice+translate+@lens|@voice+@translate+readAloud|@voice+@translate+@lens | WRONG | 
+hi:69 | जल्दी से इस फोटो के बारे में बताओ | none | describe|@identify|@seeread | WRONG | 
+it:35 | per favore prima presentazione di foto con musica e dopo questo è di lato, giralo | none | @animate+videoRotate|@animate+@video | WRONG | 
+it:36 | questa foto fatta di emoji | emojiFaces | emojiMosaic|@media | WRONG | 
+pt:47 | acelera o vídeo do jogo + junta meus vídeos e aí me leva pra casa... | videoSpeed | videoSpeed+@trailer+none|@video+@trailer+none | WRONG | 
+it:37 | prima solo il testo di https://shop.example.com/a?utm_source=x + trova i link in quello che ho scritto, infine sistema questo paragrafo | cleanLinks | pageText+pullDetails+cleanText|pageText+pullDetails+@texttools|pageText+@texttools+cleanText|pageText+@texttools+@texttools|@lens+pullDetails+cleanText|@lens+pullDetails+@texttools|@lens+@texttools+cleanText|@lens+@texttools+@texttools | WRONG | 
+hi:70 | मेरी तस्वीर का बैकग्राउंड हटाकर स्टिकर बनाओ | sticker | cutout+sticker|cutout+@sticker|@media+sticker|@media+@sticker | WRONG | 
+zh:45 | 这段录音里说了什么，写出来 | none | speechText|@voice | WRONG | 
+es:40 | cuándo vence esta factura :) | none | @sorted | WRONG | 
+it:38 | togli i doppioni dalla lista, niente riassunto | summarize | @texttools | WRONG | OPPOSITE
+de:47 | ich möchte zwei fotos nebeneinander, nicht verscchicken | none | @collage | WRONG | 
+hi:71 | mujhe pehle तस्वीर को स्केच बनाओ, फिर calendar mein daal do, पूरा टेक्स्ट चाहिए, सार नहीं | ? | artFilter+calendarEvent|artFilter+@sorted|@media+calendarEvent|@media+@sorted | WRONG | 
+hi:72 | tenzy, pehle sab clips ki ek film, uske baad ise का साइज़ घटाओ | none | @trailer+videoShrink|@trailer+@fitit|@trailer+@video | WRONG | 
+ja:72 | 犬だけにして庭はいらない。それと名刺もらったから登録して 次にこのワードを編集して音楽はいらないできる？... | readText+businessCard | cutout+businessCard+none|cutout+@cards+none|@media+businessCard+none|@media+@cards+none | WRONG | 
+it:39 | il sito dice che ua foto è troppo grande | none | shrinkImage|@fitit|@shrinkphotos | WRONG | 
+ja:73 | ちょっと絵文字モザイク、そのあとこれを絵画みたいに、そのあとパソコンでheicが開けない、jpgに変えて、顔は見えるように | none | emojiMosaic+artFilter+convertImage|emojiMosaic+artFilter+@converter|emojiMosaic+@media+convertImage|emojiMosaic+@media+@converter|@media+artFilter+convertImage|@media+artFilter+@converter|@media+@media+convertImage|@media+@media+@converter | WRONG | 
+hi:74 | ज़रा ye photos से कॉमिक बनाओ | none | @comicstrip | WRONG | 
+pt:48 | preciso traduz a imagem do casamento para inglês e aí faz um pdf das minhas anotações, por último isso abaixo de 8 megas não tira o fundo | none | translate+textPdf+pdfShrink|translate+textPdf+@fitit|translate+@docs+pdfShrink|translate+@docs+@fitit|@translate+textPdf+pdfShrink|@translate+textPdf+@fitit|@translate+@docs+pdfShrink|@translate+@docs+@fitit | WRONG | 
+ja:74 | まず子供の動画のいい場面を画像に、それから犬だけにして、庭はいらない | none | videoStill+cutout|videoStill+@media|@video+cutout|@video+@media | WRONG | 
+de:48 | jeden freitag: ist das betrug, dann mach ein diagramm aus der tabelle | scamCheck | scamCheck+none|@safety+none | WRONG | 
+pt:49 | salva isso como ferramenta: passa para texto o que está em isso não recorta | none | readText|@docs|@lens | WRONG | 
+ja:75 | ねえ、パソコンでheicが開けない、jpegに変えて、切り取らないでありがとう | none | convertImage|@converter | WRONG | 
+it:40 | prima togli i doppioni dalla lista e anche questo messaggio è falso se si può. | none | @texttools+scamCheck|@texttools+@safety | WRONG | 
+pt:50 | vc pode diminui todas as fots e vídeos de uma vez | videoShrink | @reclaim | tap | 
+de:49 | kannst du mal eben zuerst leere seiten raus danach passwort von es entfernen am ende das unterschreiben und außerdem per whatsapp schicken | stamp+photoPdf+pdfLock | @pdfpages+@pdfprotect+@pdfsign+>whatsapp | WRONG | OPPOSITE
+hi:75 | mujhe sab clips ki ek film aur phir ise का साइज़ घटाओ | none | @trailer+videoShrink|@trailer+@fitit|@trailer+@video | WRONG | 
+zh:46 | 看不懂，换成印地语 | none | translate|@translate | WRONG | 
+fr:35 | crée un bouton pour ça : ne change pas mes mots qu'est-ce que je peux manger ici sans gluten | none | @menu | WRONG | 
+pt:51 | você pode foto pro visto, em seguida o que está escrito em isso, quero copiar valeu | none | passportPhoto+readText|passportPhoto+@docs|passportPhoto+@lens|@media+readText|@media+@docs|@media+@lens | tap | 
+hi:76 | bhai पहले sab clips ki ek film aur phir इसे do mb se kam पीडीएफ नहीं?? | none | @trailer+videoShrink|@trailer+@fitit|@trailer+@video | WRONG | 
+it:41 | lo faccio ogni settimana: la foto del mio cane fatta di emoji e trova i link in i miei appunti e alla fine sistema questo messaggio | emojiFaces | emojiMosaic+pullDetails+cleanText|emojiMosaic+pullDetails+@texttools|emojiMosaic+@texttools+cleanText|emojiMosaic+@texttools+@texttools|@media+pullDetails+cleanText|@media+pullDetails+@texttools|@media+@texttools+cleanText|@media+@texttools+@texttools | WRONG | 
+de:50 | könntest du nicht zuschneiden, dieses bild von den kindern soll nicht verraten wo ich wohne | none | stripLocation|@scrubber | WRONG | 
+zh:47 | 加密相册急 | none | @vault | WRONG | 
+fr:38 | pourrais-tu transcris mon memo vocal + passe ce texte en italien et puis commande-moi une pizza | speechText | speechText+translate+none|speechText+@translate+none|@voice+translate+none|@voice+@translate+none | WRONG | 
+hi:77 | सबके चेहरे छुपा दो | none | hideSensitive|@scrubber | WRONG | 
+es:41 | cambia el fondo de este video. luego fuegos artificiales en esto :) | none | @videofx+videoCelebrate|@videofx+@videofx | tap | 
+ja:76 | 位置情報は残して名刺もらったから登録して | none | businessCard|@cards | tap | 
+ja:77 | 動画のいい場面を画像に、それから上司にwhatsappで | none | videoStill+>whatsapp|@video+>whatsapp | WRONG | 
+ja:78 | 録音をつなげて、次にこの曲を着信音にお願いします | none | @audiomix+@ringtone | WRONG | 
+fr:39 | écris ce que je dis dans la vidéo du match et puis envoie-le par sms à paul | videoShrink+>message | videoCaptions+>message|@video+>message | WRONG | 
+ja:79 | 急ぎで長さはそのまま子供の動画を0.5倍にして | none | videoSpeed|@video | tap | 
+ja:80 | 写真を絵画みたいに、それからパソコンでheicが開けない、webpに変えて、あと記事を読み上げて、次にピザを注文して | readText+readAloud | artFilter+convertImage+readAloud+none|artFilter+convertImage+@lens+none|artFilter+@converter+readAloud+none|artFilter+@converter+@lens+none|@media+convertImage+readAloud+none|@media+convertImage+@lens+none|@media+@converter+readAloud+none|@media+@converter+@lens+none | WRONG | 
+zh:48 | 把所有照片视频一次压小 | none | @reclaim | WRONG | 
+hi:78 | जल्दी से यह टेक्स्ट zor se padho लेकिन उससे पहले इस पीडीएफ ke words copy karne hain | pdfText | pdfText+readAloud|pdfText+@lens|@pdfconvert+readAloud|@pdfconvert+@lens | WRONG | 
+hi:79 | please इसे को स्केच बनाओ | none | artFilter|@media | WRONG | 
+ja:81 | 机の長さを測って | none | @measure | WRONG | 
+ja:82 | このリンクのqrコード作って、次にこの文章を丁寧に書き直して | makeQr | makeQr+rewrite|makeQr+@textstudio|@codes+rewrite|@codes+@textstudio | WRONG | 
+ja:83 | 急ぎで音楽はいらないビデオのいい場面を画像にありがとう | none | videoStill|@video | tap | 
+ja:84 | パリにいる写真にして、色は変えないで | none | @scenes | WRONG | 
+de:51 | ich iwl den absatz laut lesen? | none | readAloud|@lens | WRONG | 
+fr:40 | réduis une vidéo sous cent ko et un boomerang de ça | videoLoop | videoShrink+videoLoop|videoShrink+@gifmaker|@fitit+videoLoop|@fitit+@gifmaker|@video+videoLoop|@video+@gifmaker | WRONG | 
+hi:80 | pehle ye video 16 mb mein aa jaye aur sab clips ki ek film? | videoShrink | videoShrink+@trailer|@fitit+@trailer|@video+@trailer | WRONG | 
+hi:81 | इस पीडीएफ ke words copy karne hain, फिर ise में क्या लिखा है punjabi में बताओ thanks | pdfText | pdfText+translate|pdfText+@translate|@pdfconvert+translate|@pdfconvert+@translate | WRONG | 
+pt:54 | faz uma ferramenta pra isso: tira os espaços sobrando | none | cleanText|@texttools | WRONG | 
+de:52 | das mach ich jede woche: bon zu meiner ausgabenliste und dann per whatsapp schicken | none | addToList+>whatsapp|@receipts+>whatsapp | WRONG | 
+ja:85 | これを絵画みたいに | none | artFilter|@media | WRONG | 
+ja:86 | お願い、動画を繰り返しにしてほしい. | none | videoLoop|@gifmaker | WRONG | 
+es:42 | podrías mete todo en un zip, no lo envíes gracias... | none | @zipmaker | tap | 
+de:53 | passwort von es entfernen und außerdem leere seiten raus, am ende nur die seiten 8, 16 und 20 von das lg | none | @pdfprotect+@pdfpages+pdfPages|@pdfprotect+@pdfpages+@pdfpages | WRONG | 
+hi:82 | यह फोटो के लोगों को पहचान में न आने दो size mat badlo | none | hideSensitive|@scrubber | WRONG | 
+es:43 | tengo que cuándo vence esta factura es urgente | none | @sorted | WRONG | 
+fr:41 | j veux d'abord mets un filigrane sur la photo d'hier. ensuite regroupe les photos des vacances dans un pdf et ensuite fais une liste de choses à faire avec ce mail pour moi. | watermark+photoPdf | watermark+photoPdf+actionItems|watermark+photoPdf+@planner|watermark+@docs+actionItems|watermark+@docs+@planner|@meme+photoPdf+actionItems|@meme+photoPdf+@planner|@meme+@docs+actionItems|@meme+@docs+@planner | WRONG | 
+zh:49 | 快点这个放慢点然后把咳嗽那段剪掉，最后当闹钟声音，不要发送 | ? | @audiomix+@audioedit+@ringtone | WRONG | 
+ja:87 | 速さはそのまま、変な声が入ってるから音を全部なくして。それと学校にwhatsappで | none | videoMute+>whatsapp|@video+>whatsapp | WRONG | 
+pt:55 | preciso bussola! | none | @instruments | WRONG | 
+hi:83 | abhi sun nahi sakta, is audio mein kya bola hai na thanks | none | speechText|@voice | WRONG | 
+fr:42 | ca sent larnaque ensuite envoie-le par sms a maman si possible :) | none | scamCheck+>message|@safety+>message | WRONG | 
+it:43 | per favore una suoneria da questa canzone nn inviarlo | none | @ringtone | WRONG | 
+ja:88 | 招待状が写メにある、日付を登録して? | none | calendarEvent|@sorted | WRONG | 
+ja:89 | 容量がいっぱい... | none | @cleanup | WRONG | 
+hi:84 | मेरा दिन प्लान करो, काटना मत | none | @untangle | WRONG | 
+hi:85 | मेरा दिन प्लान करो yaar | none | @untangle | WRONG | 
+it:44 | come faccio a prma taglia la fine di il mio vocale e una suoneria da questa canzone, per lavoro | none | @audioedit+@ringtone | WRONG | 
+it:45 | aiutami a crea un collage con varie immagini e poi converti questo in jpg, per favore | @collage | @collage+convertImage|@collage+@converter | WRONG | 
+it:47 | crea un pulsante per questo: prima presentazione di foto con musica + metti i sottotitoli a questo | none | @animate+videoCaptions|@animate+@video | WRONG | 
+pt:56 | preciso primeiro roda esse vídeo + balões de aniversário em isso | none | videoRotate+videoCelebrate|videoRotate+@videofx|@video+videoCelebrate|@video+@videofx | WRONG | 
+ja:90 | 絵文字モザイク、でもその前にこれのふちをつけて、さらに母にwhatsappでほしい | none | @media+emojiMosaic+>whatsapp|@media+@media+>whatsapp | WRONG | 
+es:44 | necesito desbloquea este pdf y luego escribir en esto no lo envíes | none | @pdfprotect+@pdfform | WRONG | 
+ja:91 | 背景をぼかして | cutout+hideSensitive | @media | tap | 
+hi:86 | pehle clip ek mb se kam uske baad sab clips ki ek film | none | videoShrink+@trailer|@fitit+@trailer|@video+@trailer | WRONG | 
+de:54 | meine fotos hintereinander als gif, ohne wasserzeichen. | ? | @gifmaker | WRONG | 
+ja:92 | この曲を着信音にください | none | @ringtone | WRONG | 
+es:45 | brújula | none | @instruments | WRONG | 
+ja:93 | できれば画像を絵画みたいにして、ピザを注文して :) | none | artFilter+none|@media+none | WRONG | 
+zh:50 | 读一下发票信息接着给我个简短版 | none | pullReceipt+summarize|pullReceipt+@textstudio|@receipts+summarize|@receipts+@textstudio | WRONG | 
+pt:58 | diminui todas as footos e vídeos de uma vez é urrgente | videoShrink | @reclaim | tap | 
+ja:95 | これのパスワードを外して、そのあと短くて感じよく | none | @pdfprotect+rewrite|@pdfprotect+@textstudio | WRONG | 
+ja:96 | パソコンでheicが開けない jpegに変えて | none | convertImage|@converter | WRONG | 
+pt:59 | mais formal porr favor e depois traduz isso para espanhol em seguida manda pra a escola no whatsapp :) | ? | rewrite+translate+>whatsapp|rewrite+@translate+>whatsapp|@textstudio+translate+>whatsapp|@textstudio+@translate+>whatsapp | WRONG | 
+zh:51 | 视频从0:30开始 | none | @video | tap | 
+zh:52 | 五张照片放到一个pdf里? | none | photoPdf|@docs | WRONG | 
+ja:97 | これをする道具を作って：クリップをループにして | none | videoLoop|@gifmaker | WRONG | 
+hi:87 | pehle is pdf ke words copy karne hain, फिर जो मैंने लिखा zor se padho aur abhi sun nahi sakta, is audio mein kya bola hai, भेजना मत | ? | pdfText+readAloud+speechText|pdfText+readAloud+@voice|pdfText+@lens+speechText|pdfText+@lens+@voice|@pdfconvert+readAloud+speechText|@pdfconvert+readAloud+@voice|@pdfconvert+@lens+speechText|@pdfconvert+@lens+@voice | WRONG | 
+ja:98 | 犬だけにして 庭はいらない あと招待状がこれにある日付を登録して | none | cutout+calendarEvent|cutout+@sorted|@media+calendarEvent|@media+@sorted | WRONG | 
+ja:99 | 急ぎで、目が疲れた、読んで、それから録音をつなげて | none | readAloud+@audiomix|@lens+@audiomix | WRONG | 
+pt:60 | me ajuda  faz um pdf das minhas anotações em seguida isso abaixo de cem kb por último marca essr comrpomisso | pdfShrink | textPdf+pdfShrink+calendarEvent|textPdf+pdfShrink+@sorted|textPdf+@fitit+calendarEvent|textPdf+@fitit+@sorted|@docs+pdfShrink+calendarEvent|@docs+pdfShrink+@sorted|@docs+@fitit+calendarEvent|@docs+@fitit+@sorted | WRONG | 
+hi:89 | ज़रा तस्वीर के लोगों को पहचान में न आने दो, background mat hatao | cutout | hideSensitive|@scrubber | WRONG | OPPOSITE
+pt:61 | roda o vídeo do jogo | none | videoRotate|@video | tap | 
+pt:62 | vc pode oi tenzy lista de compras escrita à mão pra ir marcando pro trabalho?? | none | @planner | WRONG | 
+ja:100 | これをする道具を作って：招待状がこれにある 日付を登録して | none | calendarEvent|@sorted | WRONG | 
+ja:101 | お願い、机の長さを測って | none | @measure | WRONG | 
+ja:102 | 送らないで、机の長さを測って | none | @measure | WRONG | 
+de:55 | zuerst leere seiten raus, und nur die seiten 5 und 10 von das | none | @pdfpages+pdfPages|@pdfpages+@pdfpages | WRONG | 
+es:46 | convierte un video en un archivo de audio, sin cambiar la velocidad | none | videoAudio|@audioconvert|@video | tap | 
+es:47 | guarda esto como herramienta: más corto y simpático | none | rewrite|@textstudio | WRONG | 
+it:48 | solo il suono di il video della partita, non l'immagine | ? | videoAudio|@audioconvert|@video | tap | 
+ja:103 | 変な声が入ってるから音を全部なくして。それとこれのいい場面を画像に最後に犬だけにして庭はいらない... | none | videoMute+videoStill+cutout|videoMute+videoStill+@media|videoMute+@video+cutout|videoMute+@video+@media|@video+videoStill+cutout|@video+videoStill+@media|@video+@video+cutout|@video+@video+@media | WRONG | 
+de:56 | ich will erst leere seiten raus, danach den artikel als audio | none | @pdfpages+readAloud|@pdfpages+@lens | WRONG | 
+hi:93 | ye photos से कॉमिक बनाओ. | none | @comicstrip | WRONG | 
+de:57 | nicht zuschneiden zuerst das in mp3 umwandeln, und das umbenennen | none | @audioconvert+@audiotags | WRONG | 
+fr:43 | je veux mesurer la pièce. | none | @measure | WRONG | 
+pt:63 | os rostos têm que aparecer, passa para texto o que está em o print, em seguida marca esse compromisso, em seguida manda pra ana no whatsapp rápido | none | readText+calendarEvent+>whatsapp|readText+@sorted+>whatsapp|@docs+calendarEvent+>whatsapp|@docs+@sorted+>whatsapp|@lens+calendarEvent+>whatsapp|@lens+@sorted+>whatsapp | WRONG | 
+pt:64 | primeiro cobre os rostos em a foto. depois mais formal por favor e no final marca esse compromisso | ? | hideSensitive+rewrite+calendarEvent|hideSensitive+rewrite+@sorted|hideSensitive+@textstudio+calendarEvent|hideSensitive+@textstudio+@sorted|@scrubber+rewrite+calendarEvent|@scrubber+rewrite+@sorted|@scrubber+@textstudio+calendarEvent|@scrubber+@textstudio+@sorted | WRONG | 
+zh:53 | 那个，我的视频小于五兆，然后用信息发给我姐? | none | videoShrink+>message|@fitit+>message|@video+>message | WRONG | 
+hi:94 | इस फोटो को स्केच बनाओ aur calendar mein daal do | readText+calendarEvent | artFilter+calendarEvent|artFilter+@sorted|@media+calendarEvent|@media+@sorted | WRONG | 
+hi:95 | मेरे पासपोर्ट की फोटो ढूंढो?? | none | @memory | WRONG | 
+es:48 | haz este video en un mega, no lo cortes | ? | videoShrink|@fitit|@video | tap | 
+de:58 | nur die seiten die erste seite von dieses pdf, danach sperre das, dann per whatsapp schicken | none | pdfPages+pdfLock+>whatsapp|pdfPages+@pdfprotect+>whatsapp|@pdfpages+pdfLock+>whatsapp|@pdfpages+@pdfprotect+>whatsapp | WRONG | 
+ja:104 | これをする道具を作って：リストをエクセルに | none | makeTable|@scancsv | WRONG | 
+zh:54 | 把昨天拍的照片变成素描之后用信息发给老板 | artFilter | artFilter+>message|@media+>message | WRONG | 
+fr:44 | j'aimerais écris ce k je dis dans la vidéo du match | none | videoCaptions|@video | tap | 
+hi:96 | सबके चेहरे धुंधले कर दो, वॉटरमार्क नहीं | ? | hideSensitive|@scrubber | WRONG | 
+it:49 | organizza la mia giornata | none | @untangle | WRONG | 
+pt:65 | preciso tira os espaços sobrando pro trabalho | none | cleanText|@texttools | WRONG | 
+hi:97 | यह फोटो को स्केच बनाओ aur phir किसी को पता न चले ise कहाँ ली background mat hatao | cutout | artFilter+stripLocation|artFilter+@scrubber|@media+stripLocation|@media+@scrubber | WRONG | OPPOSITE
+es:49 | puedes a ver, desbloquea esto gracias | none | @pdfprotect | WRONG | 
+hi:98 | इसके लिए टूल बनाओ: मेरी फोटो के लोगों को पहचान में न आने दो | none | hideSensitive|@scrubber | WRONG | 
+ja:105 | お願いこれが横向きになってる回して :) | none | videoRotate|@video | WRONG | 
+de:59 | jedes mal wenn ich eins wähle: screenshots zu einem langen bild | none | @stitch | tap | 
+zh:55 | 怎么截图里的人都打上马赛克，别去背景给我 | ? | hideSensitive|@scrubber | WRONG | 
+hi:99 | मेरे पासपोर्ट की फोटो ढूंढो :) | none | @memory | WRONG | 
+es:50 | necesito guarda esta foto en jpeg y que no pase de cinco megas, x último cuánto pagué según el ticket | convertImage | convertImage+shrinkImage+pullReceipt|convertImage+shrinkImage+@receipts|convertImage+@fitit+pullReceipt|convertImage+@fitit+@receipts|convertImage+@shrinkphotos+pullReceipt|convertImage+@shrinkphotos+@receipts|@converter+shrinkImage+pullReceipt|@converter+shrinkImage+@receipts|@converter+@fitit+pullReceipt|@converter+@fitit+@receipts|@converter+@shrinkphotos+pullReceipt|@converter+@shrinkphotos+@receipts | WRONG | 
+es:51 | podrías que no pase de 15 megas, sin trraducir | none | shrinkImage|@fitit|@shrinkphotos | WRONG | 
+de:60 | chat aus mehreren screenshots zusammensetzen, dann was steht in diesem qr code? | readText+makeQr | @stitch+readCode|@stitch+@codes | WRONG | 
+es:52 | esto lo hago cada semana: este mensaje es falso pero antes convierte mi nota de voz en palabras | none | speechText+scamCheck|speechText+@safety|@voice+scamCheck|@voice+@safety | WRONG | 
+zh:56 | 文件最后一页签名 | none | @pdfsign | WRONG | 
+hi:100 | यह बिल कब भरना है | none | @sorted | WRONG | 
+hi:101 | pehle किसी को पता न चले ye photo कहाँ ली aur visiting card ko contacts mein daalo | readText+businessCard | stripLocation+businessCard|stripLocation+@cards|@scrubber+businessCard|@scrubber+@cards | WRONG | 
+ja:106 | ねえ、画像の傾きを直して | none | @media | tap | 
+de:61 | bis wann kann ich das zurückgeben, ohne filter für die arbeit | none | returnBy|@receipts | WRONG | 
+it:50 | vorrei metti insieme questi pdf e riducili. | pdfPages+pdfShrink | @docs+pdfShrink|@docs+@fitit | WRONG | 
+pt:66 | tira os espaços sobrando mas antes passa para texto o que está em o print | none | readText+cleanText|readText+@texttools|@docs+cleanText|@docs+@texttools|@lens+cleanText|@lens+@texttools | WRONG | 
+zh:57 | 看不懂 换成日文 之后给我个简短版 | none | translate+summarize|translate+@textstudio|@translate+summarize|@translate+@textstudio | WRONG | 
+fr:45 | floute l'arrire-plan et aussi passe ce que j'ai ecrit en allemadn et envoie-le par sms a le proprietaire | hideSensitive+>message | @media+translate+>message|@media+@translate+>message | WRONG | 
+hi:102 | पहले तस्वीर को स्केच बनाओ और ise के लोगों को पहचान में न आने दो | none | artFilter+hideSensitive|artFilter+@scrubber|@media+hideSensitive|@media+@scrubber | WRONG | 
+zh:58 | 可以帮我这个压到300kb行不行? | none | shrinkImage|@fitit|@shrinkphotos | WRONG | 
+ja:107 | tenzy、まずもらったpdfのパスワードを外してして、これを画像に、最後に絵文字モザイク、次に花子さんにwhatsappで! | none | @pdfprotect+@pdfconvert+emojiMosaic+>whatsapp|@pdfprotect+@pdfconvert+@media+>whatsapp | WRONG | 
+ja:108 | 急ぎで、まずこのpdfを画像にして、目が疲れた、読んで :) | none | @pdfconvert+readAloud|@pdfconvert+@lens | WRONG | 
+it:51 | come faccio a togli l'audio da questo ma prima presentazione di foto con musica? | none | @animate+videoMute|@animate+@video | WRONG | 
+de:62 | kannst du erst vier fotos in ein bild und außerdem datum laden betrag in einer zeile für mich | none | @collage+expenseRow|@collage+@receipts | WRONG | 
+ja:110 | 容量がいっぱい | none | @cleanup | WRONG | 
+de:63 | halbe geschwindigkeit, dann per whatsapp schicken | videoSpeed | videoSpeed+>whatsapp|@video+>whatsapp | WRONG | 
+fr:46 | j'aimerais coupe ça à 3 sec, puis envoie-le par sms à paul vite | none | videoTrim+>message|@video+>message | WRONG | 
+de:64 | ohne text drauf, des video für facebook fertig machen | ? | postTo|@post | tap | 
+hi:103 | कृपया मेरे पासपोर्ट की फोटो ढूंढो | none | @memory | WRONG | 
+es:53 | esto lo hago cada semana: qué suscripciones tengo | none | @subfinder | WRONG | 
+pt:67 | foto pro visto valeu | none | passportPhoto|@media | WRONG | 
+pt:68 | faz um pdf das minhas anotações e aí manda pra papai no whatsapp pro trabalho | none | textPdf+>whatsapp|@docs+>whatsapp | WRONG | 
+de:65 | den brief als csv, ohne umforrmulieren :) | ? | makeTable|@scancsv | tap | 
+hi:104 | abhi sun nahi sakta, गाना mein kya bola hai | none | speechText|@voice | WRONG | 
+pt:69 | primeiro foto pro visto. depois traduz isso para italiano, não muda as cores rápido? | readText+translate | passportPhoto+translate|passportPhoto+@translate|@media+translate|@media+@translate | WRONG | 
+zh:60 | 这个视频从第12秒开始速度别变 | ? | @video | WRONG | 
+fr:47 | il me faut la capture des vacances en jpeg, ensuite combien j'ai payé et quand d'après le ticket | convertImage | convertImage+pullReceipt|convertImage+@receipts|@converter+pullReceipt|@converter+@receipts | WRONG | 
+pt:70 | qro mua fetramenta q faça isso: meu pdf abaixo de 100 kb e me leva pra cssa | pdfShrink | pdfShrink+none|@fitit+none | WRONG | 
+pt:71 | por favor foto pto visto, em seguida comprime isso e também marca esse compromisso | shrinkImage | passportPhoto+shrinkImage+calendarEvent|passportPhoto+shrinkImage+@sorted|passportPhoto+@fitit+calendarEvent|passportPhoto+@fitit+@sorted|passportPhoto+@shrinkphotos+calendarEvent|passportPhoto+@shrinkphotos+@sorted|@media+shrinkImage+calendarEvent|@media+shrinkImage+@sorted|@media+@fitit+calendarEvent|@media+@fitit+@sorted|@media+@shrinkphotos+calendarEvent|@media+@shrinkphotos+@sorted | WRONG | 
+it:53 | trova i link in questo testo ma prima metti una password a il contratto in pdf | none | pdfLock+pullDetails|pdfLock+@texttools|@pdfprotect+pullDetails|@pdfprotect+@texttools | WRONG | 
+es:55 | todos los viernes: cuanto pague segun el ticket y despues mas corto u simpatico | readText+actionItems | pullReceipt+rewrite|pullReceipt+@textstudio|@receipts+rewrite|@receipts+@textstudio | WRONG | 
+es:56 | puedes oye tenzy no lo envíes el pdf a menos de medio mega y luego desbloquea esto es urgente :) | pdfShrink | pdfShrink+@pdfprotect|@fitit+@pdfprotect | WRONG | 
+es:57 | primero abrir chat con un número desconocido y después más crto y simpático rápido. | none | chatLink+rewrite|chatLink+@textstudio|@contacts+rewrite|@contacts+@textstudio | WRONG | 
+fr:48 | tu peux dessine sur ça et ensuite passe mes notes en hindi | none | @pdfannotate+translate|@pdfannotate+@translate | WRONG | 
+it:54 | questa immagine fatta di emoji e anche converti questo in jpeg | @faceemoji | emojiMosaic+convertImage|emojiMosaic+@converter|@media+convertImage|@media+@converter | WRONG | 
+hi:105 | इस फोटो के लोगों को पहचान में न आने दो aur visiting card ko contacts mein daalo? | readText+businessCard | hideSensitive+businessCard|hideSensitive+@cards|@scrubber+businessCard|@scrubber+@cards | WRONG | 
+zh:62 | 我的录音里说了什么，写出来，再把我的笔记里的任务列出来，还要把文章读给我听，接着用信息发给学校 | speechText | speechText+actionItems+readAloud+>message|speechText+actionItems+@lens+>message|speechText+@planner+readAloud+>message|speechText+@planner+@lens+>message|@voice+actionItems+readAloud+>message|@voice+actionItems+@lens+>message|@voice+@planner+readAloud+>message|@voice+@planner+@lens+>message | WRONG | 
+es:58 | sin recortar, más corto y simpático y después abrir chat con un número desconocido rápido. | none | rewrite+chatLink|rewrite+@contacts|@textstudio+chatLink|@textstudio+@contacts | WRONG | 
+hi:106 | यह टेक्स्ट zor se padho | none | readAloud|@lens | WRONG | 
+de:67 | zuerst passwort von die pdf datei entfernen, dann schreib was ich geschrieben habe besser :) | pdfLock | @pdfprotect+rewrite|@pdfprotect+@textstudio | WRONG | OPPOSITE
+de:68 | kannst du kundenkarten aufs handy und per whatsapp schicken | none | @wallet+>whatsapp | WRONG | 
+fr:49 | j veux un boomerang de ça mais avant écris ce que j dis dans ça, ne touche pas au fond | videoLoop | videoCaptions+videoLoop|videoCaptions+@gifmaker|@video+videoLoop|@video+@gifmaker | WRONG | 
+de:69 | zuerst das foto von meinem hund als ein jpg datei und dann meine notizen als csv | readText+makeTable | convertImage+makeTable|convertImage+@scancsv|@converter+makeTable|@converter+@scancsv | WRONG | 
+es:59 | tnego que une las capyuras en una larga | none | @stitch | WRONG | 
+it:55 | presentazione di foto con musica per me | none | @animate | WRONG | 
+it:56 | alloora tutto in uno zip per favore | none | @zipmaker | tap | 
+fr:51 | comment je peux compresse la photo et floute les visages sur ça et puis ça sent l'arnaque | hideSensitive+shrinkImage | shrinkImage+hideSensitive+scamCheck|shrinkImage+hideSensitive+@safety|shrinkImage+@scrubber+scamCheck|shrinkImage+@scrubber+@safety|@fitit+hideSensitive+scamCheck|@fitit+hideSensitive+@safety|@fitit+@scrubber+scamCheck|@fitit+@scrubber+@safety|@shrinkphotos+hideSensitive+scamCheck|@shrinkphotos+hideSensitive+@safety|@shrinkphotos+@scrubber+scamCheck|@shrinkphotos+@scrubber+@safety | WRONG | 
+pt:72 | tenho que primeiro roda isso e depois acelera isso | videoSpeed | videoRotate+videoSpeed|videoRotate+@video|@video+videoSpeed|@video+@video | WRONG | 
+es:60 | hazme una herramienta para esto: organiza mi día | none | @untangle | WRONG | 
+fr:52 | tous les vendredis : compte les mots mais avant fais une liste de choses à faire avec ce message | none | actionItems+@texttools|@planner+@texttools | WRONG | 
+fr:53 | vte, ça sent l'aarnaque et fais une liste de choses à faire avec ça | none | scamCheck+actionItems|scamCheck+@planner|@safety+actionItems|@safety+@planner | WRONG | 
+fr:54 | tu peux d'abord mets un filigrane sur une photo et fais une liste de choses a faire avec l'article :) | watermark | watermark+actionItems|watermark+@planner|@meme+actionItems|@meme+@planner | WRONG | 
+it:57 | ehi tenzy ruota questo, senza filigrana, per favore | ? | @media | WRONG | 
+hi:108 | ise tool ki tarah save karo: ise के लोगों को पहचान में न आने दो | none | hideSensitive|@scrubber | WRONG | 
+es:61 | me gustaria nivel de burbuja | none | @instruments | WRONG | 
+es:62 | tengo que quita el fondo de mi selfie y despues leeme este mensaje y despues haz una transferencia! | readText+readAloud | cutout+readAloud+none|cutout+@lens+none|@media+readAloud+none|@media+@lens+none | WRONG | 
+de:70 | hey tenzy meine fotos hintereinander als gif | @gifmaker+stripLocation | @gifmaker | tap | 
+fr:55 | stp qu'est-ce que je peux manger ici sans gluten? | none | @menu | WRONG | 
+it:58 | la foto stile fumetto e oscura nomi e numeri nello screenshot grazie | @stitch | artFilter+hideSensitive|artFilter+@scrubber|@media+hideSensitive|@media+@scrubber | WRONG | 
+fr:56 | ça sent l'arnaque et ensuite compte les mots et fais une liste de choses à faire avec ce paragraphe?? | none | scamCheck+@texttools+actionItems|scamCheck+@texttools+@planner|@safety+@texttools+actionItems|@safety+@texttools+@planner | WRONG | 
+zh:63 | 把咳嗽那段剪掉然后当闹钟声音，别去背景谢谢 | ? | @audioedit+@ringtone | WRONG | 
+pt:73 | vc pode meu video pra frente e pra trás | none | videoLoop|@gifmaker | WRONG | 
+zh:64 | 我想语音留言放慢点，还要用信息发给房东可以吗 | none | @audiomix+>message | WRONG | 
+pt:74 | quero primeiro foto pro visto e também passa parra texto o que está em isso | none | passportPhoto+readText|passportPhoto+@docs|passportPhoto+@lens|@media+readText|@media+@docs|@media+@lens | tap | 
+zh:65 | 裁剪相片 | none | @media | WRONG | 
+zh:66 | 看不懂 换成西班牙语 不要改我的话 | none | translate|@translate | WRONG | 
+es:63 | necesito cuánto paga cada uno, sin filtros. | none | @billsplit | WRONG | 
+it:61 | prima un fotogramma di la clip + converti questo in webp + rimpicciolisci questo senza filigrana | none | videoStill+convertImage+shrinkImage|videoStill+convertImage+@fitit|videoStill+convertImage+@shrinkphotos|videoStill+@converter+shrinkImage|videoStill+@converter+@fitit|videoStill+@converter+@shrinkphotos|@video+convertImage+shrinkImage|@video+convertImage+@fitit|@video+convertImage+@shrinkphotos|@video+@converter+shrinkImage|@video+@converter+@fitit|@video+@converter+@shrinkphotos | WRONG | 
+es:64 | primero que esto no diga el sitio donde se hizo, luego cuánto pagué y cuándo según el ticket, si se puede | ? | stripLocation+pullReceipt|stripLocation+@receipts|@scrubber+pullReceipt|@scrubber+@receipts | WRONG | 
+pt:75 | entao baloes de aniversario em meu video e depois apaga minha conta do insta | postTo | videoCelebrate+none|@videofx+none | WRONG | 
+it:62 | devo una suoneria da questa canzone | none | @ringtone | WRONG | 
+zh:67 | 先旋转孩子的视频，再这个从0:30开始急... | videoRotate | videoRotate+@video|@video+@video | WRONG | 
+fr:58 | j fais ça chaque semaine : mesurer la pièce | none | @measure | WRONG | 
+fr:59 | mets un emoji sur les visages et puis regroupe les photos des vacances dans un pdf | emojiFaces | emojiFaces+photoPdf|emojiFaces+@docs|@faceemoji+photoPdf|@faceemoji+@docs | WRONG | 
+de:71 | zuerst diese amil als pdf und passwort von das entfernen und dann druck es aus dringend | none | textPdf+@pdfprotect+none|@docs+@pdfprotect+none | WRONG | 
+zh:68 | 孩子的视频小于300kb，不要缩短? | ? | videoShrink|@fitit|@video | tap | 
+it:63 | puoi togli l'audio da il video della partita e anche unisci i miei video | videoMute | videoMute+@trailer|@video+@trailer | WRONG | 
+zh:69 | 可以帮我我的视频弄成过年的感觉 | none | videoCelebrate|@videofx | tap | 
+pt:76 | bussola, nao envia | none | @instruments | WRONG | 
+es:65 | que on pas ed medio mega | none | shrinkImage|@fitit|@shrinkphotos | WRONG | 
+zh:70 | 这首歌放慢点然后这个里说了什么写出来。然后看不懂换成日文 | ? | @audiomix+speechText+translate|@audiomix+speechText+@translate|@audiomix+@voice+translate|@audiomix+@voice+@translate | WRONG | 
+pt:77 | achar meu celular assobiando. | none | @findphone | WRONG | 
+pt:78 | esse vídeo em pé enchendo a tela deixa o som | none | videoVertical|@post|@video | tap | 
+fr:60 | allègee la photo de mon chien et enlèev la position? | stripLocation | shrinkImage+stripLocation|shrinkImage+@scrubber|@fitit+stripLocation|@fitit+@scrubber|@shrinkphotos+stripLocation|@shrinkphotos+@scrubber | WRONG | 
+fr:61 | il me faut ça en jpeg. ensuite regroupe cinq photos de la voiture dans un pdf et à la fin fais une liste de choses à faire avec mes notes et envoie-le par sms à le propriétaire | convertImage+photoPdf+>message | convertImage+photoPdf+actionItems+>message|convertImage+photoPdf+@planner+>message|convertImage+@docs+actionItems+>message|convertImage+@docs+@planner+>message|@converter+photoPdf+actionItems+>message|@converter+photoPdf+@planner+>message|@converter+@docs+actionItems+>message|@converter+@docs+@planner+>message | WRONG | 
+fr:62 | jaimerais dabord combien jai payé et quand daprès le ticket et ensuite passe ce mail en portugais enfin ça sent larnaque ensuite envoie-le par sms à l'école pouur moi | readText+pullReceipt+>message | pullReceipt+translate+scamCheck+>message|pullReceipt+translate+@safety+>message|pullReceipt+@translate+scamCheck+>message|pullReceipt+@translate+@safety+>message|@receipts+translate+scamCheck+>message|@receipts+translate+@safety+>message|@receipts+@translate+scamCheck+>message|@receipts+@translate+@safety+>message | WRONG | 
+es:66 | cuándo vence esta factura para el trabajo | none | @sorted | WRONG | 
+zh:71 | 我要这个放慢点别加音乐可以吗 | videoSpeed | @audiomix | tap | 
+fr:63 | fusionne plusieurs pdf. ensuite allège ça, enfin passe ce message en néerlandais, laisse la position | pdfPages | @docs+pdfShrink+translate|@docs+pdfShrink+@translate|@docs+@fitit+translate|@docs+@fitit+@translate | WRONG | 
+es:67 | abrir chat con un número desconocido, gracias. | none | chatLink|@contacts | WRONG | 
+de:72 | zuerst das foto als png datei + kurzfassung bitte, hintergrund behalten wäre super | cutout+convertImage | convertImage+summarize|convertImage+@textstudio|@converter+summarize|@converter+@textstudio | WRONG | OPPOSITE
+es:68 | no lo envíes, nivel de burbuja gracias | none | @instruments | WRONG | 
+pt:79 | converte esse áudio em texto e faz um pdf e aí manda pra papai no whatsapp | ? | speechText+textPdf+>whatsapp|speechText+@docs+>whatsapp|@voice+textPdf+>whatsapp|@voice+@docs+>whatsapp | WRONG | 
+de:73 | das in mp3 umwandeln. dann per whatsapp schicken | none | @audioconvert+>whatsapp | WRONG | 
+zh:72 | 这是什么，再用信息发给我姐吧 | none | identify+>message|@identify+>message | WRONG | 
+fr:64 | combien j'ai paye et quand d'apres le ticket. ensuite fais une liste de choses a faire avec ce texte | readText+pullReceipt | pullReceipt+actionItems|pullReceipt+@planner|@receipts+actionItems|@receipts+@planner | WRONG | 
+it:65 | solo il suono di questo video, non l'immagine dai | ? | videoAudio|@audioconvert|@video | tap | 
+es:69 | qué suscripciones tengo?? | none | @subfinder | WRONG | 
+pt:81 | posso estacionar aqui, obrigado | none | @parksign | WRONG | 
+de:74 | das pdf nur mit passwort zu öffnen, dann mach n diagramm aus der tabelle | pdfLock | pdfLock+none|@pdfprotect+none | WRONG | 
+fr:66 | crée un bouton pour ça : ne change pas mes mots passe l'article en anglais | ? | translate|@translate | WRONG | 
+zh:73 | 在图片上写出售，搞笑的，还要把这个变成素描麻烦了... | artFilter | meme+artFilter|meme+@media|@meme+artFilter|@meme+@media | WRONG | 
+it:66 | solo il testo di il mio link per me | none | pageText|@lens | WRONG | 
+de:75 | zeitlupe, keine musik? | none | videoSpeed|@video | WRONG | 
+es:70 | cambia el fondo de ell vídeo, sin cambiar la velocidad para mí | none | @videofx | tap | 
+zh:74 | 快点保留原文，读一下发票信息 | none | pullReceipt|@receipts | WRONG | 
+pt:82 | então, copia as palavras de isso + marca esse compromisso, rápido | none | pdfText+calendarEvent|pdfText+@sorted|@pdfconvert+calendarEvent|@pdfconvert+@sorted | WRONG | 
+pt:83 | o whatsapp não aceita meu video, muito pesado | ? | videoShrink|@fitit|@video | WRONG | 
+pt:84 | passa o áudio em texto e faz um pdf, depois manda pra meu chefe no whatsapp? | ? | speechText+textPdf+>whatsapp|speechText+@docs+>whatsapp|@voice+textPdf+>whatsapp|@voice+@docs+>whatsapp | WRONG | 
+fr:68 | retire la dernière page de ça | none | @pdfpages | tap | 
+es:71 | no le pongas música, convierte este video en un archivo de audio. | none | videoAudio|@audioconvert|@video | tap | 
+fr:69 | whatsapp refuse ma vido, trop grosse | none | videoShrink|@fitit|@video | WRONG | 
+pt:85 | quero quero ouvir o artigo r também trauz isso para alemão. depois mais fomal por favor e aí manda pra joão no whatsapp, sem mudar a velocidade pra mim | ? | readAloud+translate+rewrite+>whatsapp|readAloud+translate+@textstudio+>whatsapp|readAloud+@translate+rewrite+>whatsapp|readAloud+@translate+@textstudio+>whatsapp|@lens+translate+rewrite+>whatsapp|@lens+translate+@textstudio+>whatsapp|@lens+@translate+rewrite+>whatsapp|@lens+@translate+@textstudio+>whatsapp | WRONG | 
+it:67 | ehi tenxy posso parcheggire qui sr si può | none | @parksign | WRONG | 
+de:76 | kurzfassung bitte dringend | none | summarize|@textstudio | WRONG | 
+de:77 | also, passwort von mein pdf entfernen | pdfLock | @pdfprotect | tap | OPPOSITE
+de:78 | ich hätte gern vergleich die preise auf das bild und dann sag mir was auf das steht, auf hindi, nicht verschicken | none | priceCompare+translate|priceCompare+@translate|@pricecheck+translate|@pricecheck+@translate | WRONG | 
+es:72 | guarda esto como herramienta: cuánto paga cada uno | none | @billsplit | WRONG | 
+fr:70 | stp ça sent l'arnaque. ensuite envoie-le par sms à l'école | none | scamCheck+>message|@safety+>message | WRONG | 
+it:69 | prima il mio selfie fatta di emoji poi il sito dice che questo è troppo grande | emojiFaces | emojiMosaic+shrinkImage|emojiMosaic+@fitit|emojiMosaic+@shrinkphotos|@media+shrinkImage|@media+@fitit|@media+@shrinkphotos | WRONG | 
+fr:71 | floute les visages sur l'image et pases ce que j'ai écrit en anglais et à la fin ça sent l'arnaque, sans filigrane | hideSensitive+readText+translate | hideSensitive+translate+scamCheck|hideSensitive+translate+@safety|hideSensitive+@translate+scamCheck|hideSensitive+@translate+@safety|@scrubber+translate+scamCheck|@scrubber+translate+@safety|@scrubber+@translate+scamCheck|@scrubber+@translate+@safety | WRONG | 
+it:70 | ehi tenzy metti una password a questo pdf + leva l'ultima pagina da questo, niente musica | ? | pdfLock+@pdfpages|@pdfprotect+@pdfpages | WRONG | 
+it:71 | questo messaggio è falso | none | scamCheck|@safety | WRONG | 
+pt:86 | lista de compras escrita à mão pra ir marcando! | none | @planner | WRONG | 
+pt:87 | qro ouvir esse email | none | readAloud|@lens | WRONG | 
+zh:75 | 看不懂，换成英文吧 | none | translate|@translate | WRONG | 
+de:79 | erstt es unterschreiben und leere seiten raus, und per whatsapp schicken | stamp+>email | @pdfsign+@pdfpages+>whatsapp | WRONG | 
+es:73 | porf nivel de burbuja | none | @instruments | WRONG | 
+fr:73 | bon, compte rendu de la réunion enregistrée | none | @meetingnotes | WRONG | 
+it:72 | metti una password a il mio pdf, dopo questo messaggio è falso e alla fine trova i link in questo paragrafo è urgente | pdfLock | pdfLock+scamCheck+pullDetails|pdfLock+scamCheck+@texttools|pdfLock+@safety+pullDetails|pdfLock+@safety+@texttools|@pdfprotect+scamCheck+pullDetails|@pdfprotect+scamCheck+@texttools|@pdfprotect+@safety+pullDetails|@pdfprotect+@safety+@texttools | WRONG | 
+de:80 | andere sollen meine nummer scannen können, meine worte nicht ändern schnell | none | contactQr|@codes | WRONG | 
+it:73 | solo il testo di questo link | none | pageText|@lens | WRONG | 
+zh:76 | 每次我选照片就这是什么 | none | identify|@identify | WRONG | 
+de:81 | zeitlupe und dann dreh es richtig rum für mich | videoSpeed | videoSpeed+videoRotate|videoSpeed+@video|@video+videoRotate|@video+@video | WRONG | 
+zh:77 | 帮我给我个简短版，不要翻译 | ? | summarize|@textstudio | WRONG | 
+it:74 | voce da robot ee anche una suoneria da questa canzone, senza musica | ? | voiceChange+@ringtone|@soundboard+@ringtone | WRONG | 
+fr:77 | comeny je peux ne change pas mes mots, fais une liste de choses à faire avec cette lttre pour le travail | none | actionItems|@planner | WRONG | 
+fr:79 | aide-moi à dessine sur ça et fusionne plusieurs pdf pas en pdf | none | @pdfannotate+@docs | WRONG | 
+de:82 | erst diese mail als audio + das umbenennen | none | readAloud+@audiotags|@lens+@audiotags | WRONG | 
+fr:80 | floute larrière-plan et ensuite fais une liste de choses à faire avec ce que jai écrit | hideSensitive | @media+actionItems|@media+@planner | WRONG | 
+it:75 | devo prima un fotogramma di un video delle vacanze e poi ritaglia questo | none | videoStill+@media|@video+@media | WRONG | 
+es:74 | escrobe lo que dice el mensaje de voz | none | speechText|@voice | tap | 
+it:76 | fammi uno strumento per questo: organizza la mia giornata | none | @untangle | WRONG | 
+de:83 | mein video fur instagram fertig machen und druckk das aus | postTo | postTo+none|@post+none | WRONG | 
+de:84 | nich kürzen, den clip liegt auf der seite, dreh es! | @textstudio | videoRotate|@video | tap | 
+pt:88 | queto primeiro o whatsapp não aceita isso, muito pesado  depois balões de aniversário em isso e depois acelera isso | ? | videoShrink+videoCelebrate+videoSpeed|videoShrink+videoCelebrate+@video|videoShrink+@videofx+videoSpeed|videoShrink+@videofx+@video|@fitit+videoCelebrate+videoSpeed|@fitit+videoCelebrate+@video|@fitit+@videofx+videoSpeed|@fitit+@videofx+@video|@video+videoCelebrate+videoSpeed|@video+videoCelebrate+@video|@video+@videofx+videoSpeed|@video+@videofx+@video | WRONG | 
+fr:81 | s'il te plaît écris ce que je dis dans une vidéo + ça en format portrait et à la fin réduis ça à 8mo | videoVertical+videoShrink | videoCaptions+videoVertical+videoShrink|videoCaptions+videoVertical+@fitit|videoCaptions+videoVertical+@video|videoCaptions+@post+videoShrink|videoCaptions+@post+@fitit|videoCaptions+@post+@video|videoCaptions+@video+videoShrink|videoCaptions+@video+@fitit|videoCaptions+@video+@video|@video+videoVertical+videoShrink|@video+videoVertical+@fitit|@video+videoVertical+@video|@video+@post+videoShrink|@video+@post+@fitit|@video+@post+@video|@video+@video+videoShrink|@video+@video+@fitit|@video+@video+@video | tap | 
+zh:78 | 我想这些照片放到一个pdf里，再改写我写的东西，还要看不懂，换成法语 | none | photoPdf+rewrite+translate|photoPdf+rewrite+@translate|photoPdf+@textstudio+translate|photoPdf+@textstudio+@translate|@docs+rewrite+translate|@docs+rewrite+@translate|@docs+@textstudio+translate|@docs+@textstudio+@translate | WRONG | 
+de:85 | ich hätte gern füge die screenshots zusammen, dann es soll nicht verraten wo ich wohne dringend | ? | @stitch+stripLocation|@stitch+@scrubber | WRONG | 
+de:86 | hey tenzy leere seiten raus, dann es unterschreiben | stamp+>email | @pdfpages+@pdfsign | WRONG | 
+it:77 | organizza la mia giornata per me?? | none | @untangle | WRONG | 
+fr:82 | ne change pas mes mots, passe ça en russe | none | translate|@translate | WRONG | 
+zh:79 | 能不能昨天拍的照片压到五兆 | none | shrinkImage|@fitit|@shrinkphotos | WRONG | 
+it:78 | poss parcheggoarre qui | none | @parksign | WRONG | 
+pt:89 | primeiro fica só com os primeiros dois minutos, em seguida balões de aniversário em isso, se der | none | videoTrim+videoCelebrate|videoTrim+@videofx|@video+videoCelebrate|@video+@videofx | WRONG | 
+pt:90 | vc pode posso estacionar aqui?? | none | @parksign | WRONG | 
+es:75 | cuánto paga cada uno | none | @billsplit | WRONG | 
+de:87 | könntest du sag mir was auf es steht, auf russisch, dann andere sollen meine nummer scannen können... | none | translate+contactQr|translate+@codes|@translate+contactQr|@translate+@codes | WRONG | 
+zh:80 | 我要一个工具来把这段文字里的任务列出来 | none | actionItems|@planner | WRONG | 
+it:79 | togli i doppioni dalla lista e trova i link in i miei appunti | none | @texttools+pullDetails|@texttools+@texttools | WRONG | 
+zh:81 | 我的照片里的人都打上马赛克然后把它变成素描。然后用信息发给妈妈，别去背景 | artFilter | hideSensitive+artFilter+>message|hideSensitive+@media+>message|@scrubber+artFilter+>message|@scrubber+@media+>message | WRONG | 
+it:80 | per favore quanto fanno i miei scontrini insieme se si può | readText+pullReceipt | @receipts | WRONG | 
+pt:91 | meu vídeo sem som r também deixa só os útimos quinze segundos, em segiida o melhor momento de isso em imagem :) | ? | videoMute+videoTrim+videoStill|videoMute+videoTrim+@video|videoMute+@video+videoStill|videoMute+@video+@video|@video+videoTrim+videoStill|@video+videoTrim+@video|@video+@video+videoStill|@video+@video+@video | WRONG | 
+pt:92 | vc pode achar meu celular assobiando | none | @findphone | WRONG | 
+es:76 | no l envíes, brújula | none | @instruments | WRONG | 
+zh:82 | 不要pdf，裁剪我家狗的照片，之后给这个加水印，最后这个压到1兆急 :) | watermark | @media+watermark+shrinkImage|@media+watermark+@fitit|@media+watermark+@shrinkphotos|@media+@meme+shrinkImage|@media+@meme+@fitit|@media+@meme+@shrinkphotos | WRONG | 
+es:77 | oculta datos del banco en el documento y también esto a menos de cien kb. | hideSensitive | @pdfredact+pdfShrink|@pdfredact+@fitit | WRONG | 
+es:78 | archivs todas las facturas | none | @receipts | WRONG | 
+es:79 | cuando vence esta factura | none | @sorted | WRONG | 
+pt:93 | por favor dá pra o vídeo pra frente e pra trás | none | videoLoop|@gifmaker | WRONG | 
+pt:94 | primeiro compara os preços de esse parágrafo e mais formal por favor | rewrite | priceCompare+rewrite|priceCompare+@textstudio|@pricecheck+rewrite|@pricecheck+@textstudio | WRONG | 
+pt:95 | roda o clipe | none | videoRotate|@video | WRONG | 
+pt:96 | quero salva esse cartao de visita nos contatos | none | businessCard|@cards | WRONG | 
+de:89 | also, halbe geschwindigkeit, danach das kllleiner machen, am ende hab quer gefilmt, richtig rum bitte | videoSpeed | videoSpeed+videoShrink+videoRotate|videoSpeed+videoShrink+@video|videoSpeed+@fitit+videoRotate|videoSpeed+@fitit+@video|videoSpeed+@video+videoRotate|videoSpeed+@video+@video|@video+videoShrink+videoRotate|@video+videoShrink+@video|@video+@fitit+videoRotate|@video+@fitit+@video|@video+@video+videoRotate|@video+@video+@video | WRONG | 
+es:82 | ptimero oculta datos del banco en un pdf y después más corto y simpático y en voz alta por favor, rápido | pdfText+readAloud | @pdfredact+rewrite+readAloud|@pdfredact+rewrite+@lens|@pdfredact+@textstudio+readAloud|@pdfredact+@textstudio+@lens | WRONG | 
+de:90 | hab quer gefilmt, richtig rum bitte, dann das für snapchat fertig machen | none | videoRotate+postTo|videoRotate+@post|@video+postTo|@video+@post | WRONG | 
+de:91 | vergleich die preise auf das bild von gestern, ohne text drauf | none | priceCompare|@pricecheck | WRONG | 
+zh:83 | 视频弄成过年的感觉，不要音乐! | none | videoCelebrate|@videofx | tap | 
+de:92 | ich will erst den absatz lautt lesen, danach des ni mp3 umwandeln, nich kürzen | summarize | readAloud+@audioconvert|@lens+@audioconvert | WRONG | OPPOSITE
+es:83 | ayúdame a primero tapa las caras en esto, luego elimina el gps + haz una transferencia | hideSensitive+stripLocation | hideSensitive+stripLocation+none|hideSensitive+@scrubber+none|@scrubber+stripLocation+none|@scrubber+@scrubber+none | WRONG | 
+de:93 | kontakte exportieren? | none | @contacts | WRONG | 
+de:94 | kundenkarten aufs handy, nicht verschicken | none | @wallet | WRONG | 
+it:82 | unisci i miei video | none | @trailer | WRONG | 
+zh:84 | 读一下发票信息，不要水印?? | ? | pullReceipt|@receipts | WRONG | 
+fr:84 | dabord ça en format portrait et puis écris ce que je dis dans ça + whatsapp refuse ça trop grosse :) | convertImage | videoVertical+videoCaptions+videoShrink|videoVertical+videoCaptions+@fitit|videoVertical+videoCaptions+@video|videoVertical+@video+videoShrink|videoVertical+@video+@fitit|videoVertical+@video+@video|@post+videoCaptions+videoShrink|@post+videoCaptions+@fitit|@post+videoCaptions+@video|@post+@video+videoShrink|@post+@video+@fitit|@post+@video+@video|@video+videoCaptions+videoShrink|@video+videoCaptions+@fitit|@video+videoCaptions+@video|@video+@video+videoShrink|@video+@video+@fitit|@video+@video+@video | WRONG | 
+it:83 | voce da robot. poi taglia la fine di questo | voiceChange | voiceChange+@audioedit|@soundboard+@audioedit | WRONG | 
+pt:97 | passa minha gravação em texto e faz um pdf depois envia por e-mail pro trabalho | speechText+>email | speechText+textPdf+>email|speechText+@docs+>email|@voice+textPdf+>email|@voice+@docs+>email | WRONG | 
+es:84 | primero cuánto gasté según el ticket, después este mensaje es falso para el trabajo | readText+pullReceipt | pullReceipt+scamCheck|pullReceipt+@safety|@receipts+scamCheck|@receipts+@safety | WRONG | 
+de:95 | schnell die größe soll bleiben, vergleich die preise auf das foto... | none | priceCompare|@pricecheck | WRONG | 
+de:96 | den absatz laut lesen schnell | none | readAloud|@lens | WRONG | 
+fr:90 | aide-moi à passe ce texte en allemand :) | none | translate|@translate | WRONG | 
+de:97 | dass df unterscchreiben | none | @pdfsign | WRONG | 
+zh:85 | 读一下发票信息谢谢 | none | pullReceipt|@receipts | WRONG | 
+pt:98 | ei qieria não envia, diminui todas as fotos e vídeos de uma vrz | videoShrink | @reclaim | tap | 
+fr:91 | je veux combien j'ai paye et quand d'apres le ticket, ensuite ca sent l'arnaque stp | readText+pullReceipt | pullReceipt+scamCheck|pullReceipt+@safety|@receipts+scamCheck|@receipts+@safety | WRONG | 
+pt:99 | por favor deixa só os primeiros 3 minutos de isso e isso pra frente e pra trás sem resumo | ? | videoTrim+videoLoop|videoTrim+@gifmaker|@video+videoLoop|@video+@gifmaker | WRONG | 
+pt:100 | me ajuda a fica só com os primeiros 5s pra mim :) | none | videoTrim|@video | WRONG | 
+es:86 | primero qué ha dicho en la canción, escríbemelo y tambiém léemr mis apuntes ed urgente | none | speechText+readAloud|speechText+@lens|@voice+readAloud|@voice+@lens | WRONG | 
+pt:101 | copia as palavras de o pdf e também marca esse compromisso e aí manda pra papai no whatsapp | none | pdfText+calendarEvent+>whatsapp|pdfText+@sorted+>whatsapp|@pdfconvert+calendarEvent+>whatsapp|@pdfconvert+@sorted+>whatsapp | WRONG | 
+it:84 | allora, voce da robot, dopo questo messaggio è falso, lascialo nella sua lingua... | voiceChange | voiceChange+scamCheck|voiceChange+@safety|@soundboard+scamCheck|@soundboard+@safety | WRONG | 
+it:85 | vorrei tieni laudio e togli limmagine | none | videoAudio|@audioconvert|@video | WRONG | 
+de:98 | mein bild hat zu viele megabyte, speck es ab | none | shrinkImage|@fitit|@shrinkphotos | WRONG | 
+it:86 | vorrei cancella il mio indirizzo da questo ma prima ritaglia la foto del mio cane | none | @media+hideSensitive|@media+@scrubber | WRONG | 
+es:87 | guarda esto en jpeg y despues cuanto pague y cuando segun el ticket | @receipts | convertImage+pullReceipt|convertImage+@receipts|@converter+pullReceipt|@converter+@receipts | WRONG | 
+it:87 | ogni volta che ne scelgo una: tutto in uno zip | none | @zipmaker | tap | 
+fr:92 | s'il te plait dessine sur ca | none | @pdfannotate | WRONG | 
+es:88 | cada vez que elija una: más corto y simpático pero antes léeme este párrafo | readAloud | readAloud+rewrite|readAloud+@textstudio|@lens+rewrite|@lens+@textstudio | WRONG | 
+fr:93 | j'aimerais dessine sur le pdf et puis envoie-le par sms à papa, sans filigrane | none | @pdfannotate+>message | WRONG | 
+de:99 | leere seiten raus und das unterschreiben und außerdem per whatsapp schicken | stamp | @pdfpages+@pdfsign+>whatsapp | WRONG | 
+de:100 | also, erst was ist auf es zu sehen und andere sollen meine nummer scannen können und schreib den brief besser und dann per whatsapp schicken | @textstudio | describe+contactQr+rewrite+>whatsapp|describe+contactQr+@textstudio+>whatsapp|describe+@codes+rewrite+>whatsapp|describe+@codes+@textstudio+>whatsapp|@identify+contactQr+rewrite+>whatsapp|@identify+contactQr+@textstudio+>whatsapp|@identify+@codes+rewrite+>whatsapp|@identify+@codes+@textstudio+>whatsapp|@seeread+contactQr+rewrite+>whatsapp|@seeread+contactQr+@textstudio+>whatsapp|@seeread+@codes+rewrite+>whatsapp|@seeread+@codes+@textstudio+>whatsapp | WRONG | 
+es:89 | rápido, archiva todas las facturas?? | none | @receipts | WRONG | 
+de:101 | zuerst passwort von den vertrag als pdf entfernen. dann was ich geschrieben habe laut lesen + per whatsapp schicken für die arbeit | pdfLock | @pdfprotect+readAloud+>whatsapp|@pdfprotect+@lens+>whatsapp | WRONG | OPPOSITE
+zh:86 | 麻烦我的录音里说了什么，写出来 | none | speechText|@voice | WRONG | 
+de:102 | bitte es für snapchat fertig machen | none | postTo|@post | WRONG | 
+zh:87 | 那个，把所有照片视频一次压小 | none | @reclaim | tap | 
+fr:94 | combien j'ai payé et quand d'après le ticket, puos compte les mots... | readText+pullReceipt | pullReceipt+@texttools|@receipts+@texttools | WRONG | 
+zh:88 | 用这些照片做个漫画 | artFilter | @comicstrip | WRONG | 
+pt:103 | como eu faço pra põe legenda em o vídeo do jogo e aí manda pra meu chefe no whatsapp! | ? | videoCaptions+>whatsapp|@video+>whatsapp | WRONG | 
+de:103 | kundenkarten aufs handy, der ton soll bleiben! | videoMute | @wallet | WRONG | OPPOSITE
+pt:104 | entao, extrai as paginas dois e tres de o pdf, nao cobre os rostos | none | pdfPages|@pdfpages | tap | 
+fr:96 | j'aimerais enlever une tache de vin | none | @fixit | WRONG | 
+zh:89 | 读一下发票信息，然后把我的笔记读出来，不要水印 | readAloud | pullReceipt+readAloud|pullReceipt+@lens|@receipts+readAloud|@receipts+@lens | WRONG | 
+es:91 | en voz alta por favor, luego quita los silencios de esto | none | readAloud+@audioedit|@lens+@audioedit | WRONG | 
+es:92 | primero elimina el gps, luego cuánto pagué y cuándo según el ticket, sin subtítulos | stripLocation | stripLocation+pullReceipt|stripLocation+@receipts|@scrubber+pullReceipt|@scrubber+@receipts | WRONG | 
+fr:97 | pourrais-tu écris ce que je dis dans une vidéo | none | videoCaptions|@video | tap | 
+de:104 | wie kann ich zuerst leere seiten raus + passwort von das entfernen. dann per whatsapp schicken | none | @pdfpages+@pdfprotect+>whatsapp | WRONG | 
+pt:105 | o rpint com 35x45 mm exatos, sem cortar | ? | resizePhoto|@media | tap | 
+es:93 | añade a la persona de esta tarjeta | none | businessCard|@cards | WRONG | 
+pt:106 | quase nao me ouvem em minha nota de voz. depois marca esse compromisso | none | @audioclean+calendarEvent|@audioclean+@sorted | WRONG | 
+de:105 | andere sollen meine nummer scannen können danach diese mail als audio | none | contactQr+readAloud|contactQr+@lens|@codes+readAloud|@codes+@lens | WRONG | 
+de:106 | was ist auf den screenshot zu sehen und außerdem meine notizen laut lesen, am ende das umbenennen, danach per whatsapp schicken schnell! | readText+readAloud | describe+readAloud+@audiotags+>whatsapp|describe+@lens+@audiotags+>whatsapp|@identify+readAloud+@audiotags+>whatsapp|@identify+@lens+@audiotags+>whatsapp|@seeread+readAloud+@audiotags+>whatsapp|@seeread+@lens+@audiotags+>whatsapp | WRONG | 
+it:88 | metti una password a questo | none | pdfLock|@pdfprotect | WRONG | 
+de:107 | kannst du das bild soll nicht verraten wo ich wohne. | none | stripLocation|@scrubber | WRONG | 
+de:108 | sag mir was auf das foto steht, auf griechisch keine untertitel | none | translate|@translate | WRONG | 
+de:109 | ich versteh das nicht, mach griechisch draus. dann den brief als pdf! | ? | translate+textPdf|translate+@docs|@translate+textPdf|@translate+@docs | WRONG | 
+zh:91 | 把咳嗽那段剪掉，接着当闹钟声音，接着用信息发给我姐... | none | @audioedit+@ringtone+>message | WRONG | 
+zh:92 | 可以帮我可以帮我在这个上写“样本”，搞笑的，保留全长 | none | meme|@meme | WRONG | 
+pt:109 | tradzu a foto do meu cachorro para hindi, quero o texto inteiro | none | translate|@translate | WRONG | 
+zh:93 | 它从第12秒开始不过之前先我的视频小于100kb | videoShrink | videoShrink+@video|@fitit+@video|@video+@video | tap | 
+pt:110 | vc pode arruma as cores de isso depois manda pra mamãe no whatsapp | none | enhance+>whatsapp|@media+>whatsapp | WRONG | 
+it:89 | fammi uno strumento per questo: fai un collage con queste foto | @collage+stripLocation | @collage | tap | 
+zh:94 | 我要pdf最后一页签名! | none | @pdfsign | WRONG | 
+es:94 | quiero abrir chat con un número desconocido y más corto y simpático y al final léeme esto | readAloud | chatLink+rewrite+readAloud|chatLink+rewrite+@lens|chatLink+@textstudio+readAloud|chatLink+@textstudio+@lens|@contacts+rewrite+readAloud|@contacts+rewrite+@lens|@contacts+@textstudio+readAloud|@contacts+@textstudio+@lens | WRONG | 
+zh:95 | 这些照片放到一个pdf里，不过之前先给相片加水印，之后用信息发给小王 | ? | watermark+photoPdf+>message|watermark+@docs+>message|@meme+photoPdf+>message|@meme+@docs+>message | WRONG | 
+de:110 | erst dreh es richtig rum. dann das für facebook fertig machen?? | stripLocation | videoRotate+postTo|videoRotate+@post|@video+postTo|@video+@post | WRONG | 
+it:90 | ogni venerdì: al rallentatore + metti i sottotitoli a questo e alla fine unisci i miei video | videoSpeed+videoCaptions | videoSpeed+videoCaptions+@trailer|videoSpeed+@video+@trailer|@video+videoCaptions+@trailer|@video+@video+@trailer | WRONG | 
+it:91 | non togliere il luogo, quanto fanno i miei scontrini insieme | ? | @receipts | WRONG | 
+zh:97 | 先这段视频小于800k，然后旋转这个，然后它弄成过年的感觉! | none | videoShrink+videoRotate+videoCelebrate|videoShrink+videoRotate+@videofx|videoShrink+@video+videoCelebrate|videoShrink+@video+@videofx|@fitit+videoRotate+videoCelebrate|@fitit+videoRotate+@videofx|@fitit+@video+videoCelebrate|@fitit+@video+@videofx|@video+videoRotate+videoCelebrate|@video+videoRotate+@videofx|@video+@video+videoCelebrate|@video+@video+@videofx | WRONG | 
+zh:98 | 我家狗的照片里的人都打上马赛克，再这个左右翻转 | none | hideSensitive+@media|@scrubber+@media | WRONG | 
+fr:98 | mesuerr la pièce?? | none | @measure | WRONG | 
+zh:99 | 这张图里的人都打上马赛克，接着给我个简短版谢谢 | none | hideSensitive+summarize|hideSensitive+@textstudio|@scrubber+summarize|@scrubber+@textstudio | WRONG | 
+fr:99 | comment je peux ça sent l'arnaque et aussi passe mes nnotes en anglais | translate | scamCheck+translate|scamCheck+@translate|@safety+translate|@safety+@translate | WRONG | 
+fr:101 | mesurer la pièce stp | none | @measure | WRONG | 
+fr:102 | d'abord mets un emoji sur les visages et puis ca sent l'arnaque. ensuite compte les mots | emojiFaces | emojiFaces+scamCheck+@texttools|emojiFaces+@safety+@texttools|@faceemoji+scamCheck+@texttools|@faceemoji+@safety+@texttools | WRONG | 
+es:95 | ayudame a cambia el orden de las paginas, no quites el lugar | ? | @pdfpages | WRONG | 
+fr:103 | ca en format portrait | convertImage | videoVertical|@post|@video | WRONG | 
+zh:100 | 这个里的人都打上马赛克 | none | hideSensitive|@scrubber | WRONG | 
+it:92 | leva l'ultima pagina da questo ma prima metti una password a questo | none | pdfLock+@pdfpages|@pdfprotect+@pdfpages | WRONG | 
+zh:101 | 旋转这个，声音留着 | none | videoRotate|@video | WRONG | 
+it:93 | il sito dice ke la foto è troppo grande | none | shrinkImage|@fitit|@shrinkphotos | WRONG | 
+zh:102 | 我的录音放慢点 | none | @audiomix | tap | 
+it:94 | voglio uno strumento che faccia così: la clip deve andare il doppio più svelto. poi un fotogramma di questo, non togliere il luogo | none | videoSpeed+videoStill|videoSpeed+@video|@video+videoStill|@video+@video | WRONG | 
+zh:103 | 把这封信里的任务列出来还要用信息发给wang@example.com给我 | none | actionItems+>message|@planner+>message | WRONG | 
+zh:104 | 我要读一下发票信息，不要发送 | none | pullReceipt|@receipts | WRONG | 
+it:96 | voglio puoi ruota l'immagine dei bambini, non rimpicciolirla, grazie | none | @media | WRONG | 
+it:97 | togli l'audio da la clip. poi un fotogramma di questo. | videoMute | videoMute+videoStill|videoMute+@video|@video+videoStill|@video+@video | tap | 
+es:96 | pudes np lo vortes fuegos artificiales en esto | none | videoCelebrate|@videofx | WRONG | 
+it:98 | ehi tenzy posso parcheggiare qui | none | @parksign | WRONG | 
+es:97 | nivel de burbuja | none | @instruments | WRONG | 
+es:98 | guarda esto como herramienta: cuando vence esta factura | none | @sorted | WRONG | 
+zh:105 | 帮我这个里说了什么 写出来 还要把文章读给我听 | pageText | speechText+readAloud|speechText+@lens|@voice+readAloud|@voice+@lens | tap | 
+it:99 | quanto fanno i miei scontrini insieme, non tagiare niente | ? | @receipts | WRONG | 
+it:100 | vorri fai un collage con le foto delle vacanze | @collage+stripLocation | @collage | WRONG | 
+it:101 | puoi unisci i miei video, poi metti i sottotitoli a questo? | videoCaptions | @trailer+videoCaptions|@trailer+@video | WRONG | 
+fr:107 | fusionne plusieurs pdf, garde la taille :) | pdfPages | @docs | tap | 
+es:99 | esto lo hago cada semana: une las capturas en una larga, luego cuánto pagué y cuándo según el ticket | readText+pullReceipt | @stitch+pullReceipt|@stitch+@receipts | WRONG | 
+it:102 | metti una password a il documento e trova i link in questa mail non tagliare niente | photoPdf+pdfLock | pdfLock+pullDetails|pdfLock+@texttools|@pdfprotect+pullDetails|@pdfprotect+@texttools | WRONG | 
+fr:108 | s'il te plaît combien j'ai payé et quand d'après le ticket et aussi passe mes notes en allemand, puis envoie-le par sms à maman! | readText+pullReceipt+>message | pullReceipt+translate+>message|pullReceipt+@translate+>message|@receipts+translate+>message|@receipts+@translate+>message | WRONG | 
+zh:106 | 把这段文字读给我听并且给我个简短版并且把这封信里的任务列出来并且用信息发给我姐 | none | readAloud+summarize+actionItems+>message|readAloud+summarize+@planner+>message|readAloud+@textstudio+actionItems+>message|readAloud+@textstudio+@planner+>message|@lens+summarize+actionItems+>message|@lens+summarize+@planner+>message|@lens+@textstudio+actionItems+>message|@lens+@textstudio+@planner+>message | WRONG | 
+zh:107 | 这是什么。然后把这条短信读给我听，再用信息发给我姐行不行 | none | identify+readAloud+>message|identify+@lens+>message|@identify+readAloud+>message|@identify+@lens+>message | WRONG | 
+es:100 | primero une las capturas en una larga y cuánto gasté según el ticket gracisa | readText+pullReceipt | @stitch+pullReceipt|@stitch+@receipts | WRONG | 
+zh:109 | 麻烦给我个简短版 | none | summarize|@textstudio | WRONG | 
+fr:109 | bon, mets un filigrane sur cette photo + floute les visages sur ça + envoie-le par sms à papa, pas de résumé | ? | watermark+hideSensitive+>message|watermark+@scrubber+>message|@meme+hideSensitive+>message|@meme+@scrubber+>message | tap | 
+it:103 | ogni venerdì: fai un collage con varie immagini, dopo questo stile fumetto e poi il sito dice che questo è troppo grande | artFilter | @collage+artFilter+shrinkImage|@collage+artFilter+@fitit|@collage+artFilter+@shrinkphotos|@collage+@media+shrinkImage|@collage+@media+@fitit|@collage+@media+@shrinkphotos | WRONG | 
+zh:110 | 不要改我的话，把这段文字读给我听 | none | readAloud|@lens | WRONG | 
+es:101 | organiza mi da | none | @untangle | WRONG | 
+it:104 | vorrei solo il testo di https://shopexamplecom/autm_source=x | none | pageText|@lens | WRONG | 
+es:102 | limpia el enlace, después más corto y simpático y al final en voz alta por favor + llévame a casa, si se puede | readText+readAloud | cleanLinks+rewrite+readAloud+none|cleanLinks+rewrite+@lens+none|cleanLinks+@textstudio+readAloud+none|cleanLinks+@textstudio+@lens+none|@safety+rewrite+readAloud+none|@safety+rewrite+@lens+none|@safety+@textstudio+readAloud+none|@safety+@textstudio+@lens+none | WRONG | 
+es:103 | brújula porfa | none | @instruments | WRONG | 
+es:104 | primero une las capturas en una larga, luego cuánto pagué y cuándo según el ticket | readText+pullReceipt | @stitch+pullReceipt|@stitch+@receipts | WRONG | 
+it:105 | voglio tutto il testo, trova i link inn questo testo, veloce :) | cleanLinks | pullDetails|@texttools | WRONG | 
+it:106 | telefono piemo | none | @cleanup | WRONG | 
+it:107 | ogni volta che nr scelgo una: qianto fanon i miei scontrini insieme | readText+pullReceipt | @receipts | WRONG | 
+it:108 | presentazione di foto con musica e dopo togli l'audio da questo, x favore | none | @animate+videoMute|@animate+@video | WRONG | 
+es:105 | convierte el clip en un archivo de audio | none | videoAudio|@audioconvert|@video | tap | 
+it:109 | ehi tenzu questo messaggio è falso | none | scamCheck|@safety | WRONG | 
+es:106 | ocupa mucho esto, después esto en gif rápido | @gifmaker+stripLocation | videoShrink+videoGif|videoShrink+@gifmaker|@fitit+videoGif|@fitit+@gifmaker|@video+videoGif|@video+@gifmaker | WRONG | 
+es:107 | fuegos artificiales en esto y también cambia el fondo de esto y luego esto en gif | @gifmaker+stripLocation | videoCelebrate+@videofx+videoGif|videoCelebrate+@videofx+@gifmaker|@videofx+@videofx+videoGif|@videofx+@videofx+@gifmaker | WRONG | 
+es:108 | rápido, qué pone en esta página web, prfa | none | pageText|@lens | WRONG | 
+it:110 | un fotogramma di questo video del matrimonio + converti questo in webp nn togliere laudio | none | videoStill+convertImage|videoStill+@converter|@video+convertImage|@video+@converter | WRONG | 
+es:110 | cambia el fondo de esto y después esto en gif | @gifmaker+stripLocation | @videofx+videoGif|@videofx+@gifmaker | WRONG | 
