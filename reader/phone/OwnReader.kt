@@ -19,7 +19,7 @@ class OwnReader(numbers: InputStream, pieces: InputStream, labels: InputStream) 
 
     private val t = HashMap<String, Table>()
     private val piece = HashMap<String, Int>(80_000); private val score: FloatArray; private var longest = 1; private val unknown: Float
-    private val names: Map<String, List<String>>; private val twins: List<Pair<Int, Int>>
+    private val names: Map<String, List<String>>; private val twins: List<Triple<Int, Int, Int>>
     private val family: List<Map<String, String>>; private val takes = HashMap<String, String>(); private val gives = HashMap<String, String>()
     private val d: Int; private val layers: Int
     private val items get() = names.getValue("item")
@@ -36,7 +36,7 @@ class OwnReader(numbers: InputStream, pieces: InputStream, labels: InputStream) 
         pieces.bufferedReader().forEachLine { l -> val i = l.lastIndexOf('\t'); val p = l.substring(0, i); piece[p] = sc.size; sc += l.substring(i + 1).toFloat(); longest = maxOf(longest, p.length) }
         score = sc.toFloatArray(); unknown = score.min() - 10
         val g = HashMap<String, MutableList<String>>(); labels.bufferedReader().forEachLine { l -> val i = l.indexOf('\t'); g.getOrPut(l.substring(0, i)) { ArrayList() } += l.substring(i + 1) }
-        names = g; twins = g["twin"].orEmpty().map { x -> x.split(" ").let { g.getValue("item").indexOf(it[0]) to g.getValue("item").indexOf(it[1]) } }
+        names = g; twins = g["twin"].orEmpty().map { x -> x.split(" ").let { Triple(g.getValue("item").indexOf(it[0]), g.getValue("item").indexOf(it[1]), it[2].toInt()) } }
         family = g["family"].orEmpty().map { x -> x.split(" ").associate { it.substringBefore('=') to it.substringAfter('=') } }; g["hands"].orEmpty().forEach { val p = it.split(" "); takes[p[0]] = p[1]; gives[p[0]] = p[2] }
         d = t.getValue("q").cols; layers = (0..99).first { "L$it.output.dense.weight" !in t }
     }
@@ -108,7 +108,7 @@ class OwnReader(numbers: InputStream, pieces: InputStream, labels: InputStream) 
     /** The likeliest plans, best first: the steps over the line, then the same with the least sure ones turned round. */
     private fun plans(on0: FloatArray, off: FloatArray, order: FloatArray): List<List<String>> {
         val on = FloatArray(on0.size) { if (off[it] > 0) -9f else on0[it] }
-        for ((i, j) in twins) if (on[i] > 0 && on[j] > 0) { val k = if (on[i] < on[j]) i else j; if (on[k] < 3) on[k] = -minOf(on[k], 1f) }
+        for ((i, j, top) in twins) if (on[i] > 0 && on[j] > 0) { val k = if (on[i] < on[j]) i else j; if (on[k] < top) on[k] = -minOf(on[k], 1f) }
         val near = on.indices.sortedBy { abs(on[it]) }.take(6); val out = ArrayList<Pair<Float, List<String>>>(); val base = on.indices.filter { on[it] > 0 }.toSet()
         fun add(turn: List<Int>) { val b = base.toMutableSet(); for (x in turn) if (!b.remove(x)) b.add(x); if (b.isNotEmpty()) out += turn.map { abs(on[it]) }.sum() to b.sortedBy { order[it] }.map { items[it] } }
         add(emptyList()); for (x in near) add(listOf(x)); for (a in near.indices) for (b in a + 1 until near.size) add(listOf(near[a], near[b]))

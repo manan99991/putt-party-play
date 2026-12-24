@@ -20,5 +20,6 @@ if __name__=='__main__':
             for x in l: f.write(k+'\t'+x+'\n')
         for x in score.FAMILY: f.write('family\t'+' '.join(a+'='+b for a,b in x.items())+'\n')
         for x in gen.ITEMS: f.write('hands\t'+x+' '+gen.TAKES.get(x,'none')+' '+gen.GIVES.get(x,'none')+'\n')
-        for a,b in score.TWINS: f.write('twin\t'+a+' '+b+'\n')
+        for l,n in((score.TWINS,3),(score.EITHER,6)):
+            for a,b in l: f.write(f'twin\t{a} {b} {n}\n')
     import os; print('reader.bin',round(os.path.getsize(D+'/reader.bin')/1e6,1),'MB')

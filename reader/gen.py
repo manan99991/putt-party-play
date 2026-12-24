@@ -192,7 +192,7 @@ class Gen:
         t=t.lower() if len(t.lower())==len(t) else ''.join(c.lower() if len(c.lower())==1 else c for c in t)
         if routes is None: routes=[x for i,v in items.items() if v>0 for x in homes(i)]
         return dict(t=t,sp=sp,want=want,start=start,it=items,ord=order,ctx=ctx,g=g,src=src,rt=[x for x in routes if x in RX],plan=plan)
-    def lang(s): return 'en' if r.random()<.28 else r.choice(LANGS[1:])
+    def lang(s): return 'en' if r.random()<.26 else r.choices(LANGS[1:],[1.1,1,1,2,1,2,1,1.1])[0]
     def steps(s,g,n):
         """n steps that follow on from one another."""
         B=s.B[g]; c=[i for i in B if i!='none' and i[0]!='>']; i=r.choice(c)

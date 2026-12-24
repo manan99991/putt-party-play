@@ -16,7 +16,7 @@ final class OwnReader: @unchecked Sendable {
     private static let fetch: Set<String> = ["readText", "pdfText", "speechText", "videoAudio", "pageText", "cleanText", "@fileviewer"]
     private var t: [String: Table] = [:]
     private var piece: [[UInt32]: Int] = [:], score: [Float] = [], longest = 1, unknown: Float = 0
-    private var names: [String: [String]] = [:], twins: [(Int, Int)] = [], family: [[String: String]] = [], takes: [String: String] = [:], gives: [String: String] = [:], d = 0, layers = 0
+    private var names: [String: [String]] = [:], twins: [(Int, Int, Float)] = [], family: [[String: String]] = [], takes: [String: String] = [:], gives: [String: String] = [:], d = 0, layers = 0
     private var items: [String] { names["item"] ?? [] }
 
     init?(numbers: Data, pieces: String, labels: String) {
@@ -40,7 +40,7 @@ final class OwnReader: @unchecked Sendable {
         unknown = (score.min() ?? 0) - 10
         for l in labels.split(separator: "\n") { let p = l.split(separator: "\t", maxSplits: 1); if p.count == 2 { names[String(p[0]), default: []].append(String(p[1])) } }
         let it = names["item"] ?? []
-        twins = (names["twin"] ?? []).compactMap { let p = $0.split(separator: " "); guard p.count == 2, let a = it.firstIndex(of: String(p[0])), let b = it.firstIndex(of: String(p[1])) else { return nil }; return (a, b) }
+        twins = (names["twin"] ?? []).compactMap { let p = $0.split(separator: " "); guard p.count == 3, let top = Float(p[2]), let a = it.firstIndex(of: String(p[0])), let b = it.firstIndex(of: String(p[1])) else { return nil }; return (a, b, top) }
         family = (names["family"] ?? []).map { Dictionary(uniqueKeysWithValues: $0.split(separator: " ").compactMap { let p = $0.split(separator: "="); return p.count == 2 ? (String(p[0]), String(p[1])) : nil }) }
         for l in names["hands"] ?? [] { let p = l.split(separator: " ").map(String.init); if p.count == 3 { takes[p[0]] = p[1]; gives[p[0]] = p[2] } }
         guard let q = t["q"], q.rows == it.count else { return nil }
@@ -130,7 +130,7 @@ final class OwnReader: @unchecked Sendable {
     /// The likeliest plans, best first: the steps over the line, then the same with the least sure ones turned round.
     private func plans(_ on0: [Float], _ off: [Float], _ order: [Float]) -> [[String]] {
         var on = on0; for i in on.indices where off[i] > 0 { on[i] = -9 }
-        for (i, j) in twins where on[i] > 0 && on[j] > 0 { let k = on[i] < on[j] ? i : j; if on[k] < 3 { on[k] = -min(on[k], 1) } }
+        for (i, j, top) in twins where on[i] > 0 && on[j] > 0 { let k = on[i] < on[j] ? i : j; if on[k] < top { on[k] = -min(on[k], 1) } }
         let near = Array(on.indices.sorted { abs(on[$0]) < abs(on[$1]) }.prefix(6)), base = Set(on.indices.filter { on[$0] > 0 }); var out: [(Float, [String])] = []
         func add(_ turn: [Int]) { let b = base.symmetricDifference(turn); if !b.isEmpty { out.append((turn.reduce(0) { $0 + abs(on[$1]) }, b.sorted { order[$0] < order[$1] }.map { items[$0] })) } }
         add([]); for x in near { add([x]) }; for a in near.indices { for b in near.indices where b > a { add([near[a], near[b]]) } }

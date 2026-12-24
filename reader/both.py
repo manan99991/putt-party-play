@@ -49,11 +49,13 @@ def run(show=False):
                 h=any(score.right(p,k) for p in ps); c['asked']+=1; c['both']+=h
                 if z=='all' and not h: miss.append((i,s,'ask','+'.join(ps[0])+' / '+'+'.join(ps[1]),k,''))
     return t,miss
+def show(name,t):
+    print('\n==',name); print('%-5s %4s %6s %7s %18s %6s %9s'%('','of','right','asked','right one offered','wrong','opposite'))
+    for g,c in t.items(): print('%-5s %4d %6d %7d %18d %6d %9d'%(g,c['n'],c['right'],c['asked'],c['both'],c['wrong'],c['opp']))
+LINE,LINE2,LINE3,LOW=.8,.6,.98,.2                        # chosen on sets 1 to 9, before any sealed set
 if __name__=='__main__':
-    best=None
-    for LINE,LINE2,LINE3,LOW in ((.5,.4,.9,.15),(.6,.5,.95,.15),(.7,.5,.95,.2),(.7,.6,.98,.1),(.8,.6,.98,.2),(.9,.7,.99,.1)):
-        t,m=run(); c=t['all']; print((LINE,LINE2,LINE3,LOW),'right at once',c['right'],'asked',c['asked'],'(the answer among the two:',c['both'],') wrong',c['wrong'],'opposite',c['opp'],'of',c['n'])
+    t,m=run(); show('rules and reader together',t)
     if len(sys.argv)<4:
-        LINE,LINE2,LINE3,LOW=(.7,.5,.95,.2); t,m=run()
-        for g,c in t.items(): print(g,c)
         for x in m: print(' | '.join(x))
+        for LINE,LINE2,LINE3,LOW in ((.5,.4,.9,.15),(.6,.5,.95,.15),(.7,.5,.95,.2),(.7,.6,.98,.1),(.8,.6,.98,.2),(.9,.7,.99,.1)):
+            c=run()[0]['all']; print((LINE,LINE2,LINE3,LOW),c)
