@@ -121,7 +121,7 @@ fun ShareToolScreen() {
     val openTool = com.handytools.app.LocalOpenTool.current
     val wifi = remember { ShareWifiState() }
     DisposableEffect(Unit) { onDispose { send.server[0]?.stop(); send.server[0] = null } }
-    PowerToolPage("share", listOf("Send a file", "Wi-Fi"), tab, { tab = it }) {
+    PowerToolPage("share", listOf(com.handytools.app.I18n.t("Send a file"), "Wi-Fi"), tab, { tab = it }) {
         when (tab) {
             0 -> ShareSendPanel(send)
             // Making and reading codes is QR & Wi-Fi's job; it was here a second time.
@@ -179,8 +179,8 @@ private fun ShareSendPanel(st: ShareSendState) {
         }
     }
 
-    val filePicker = com.handytools.app.tools.rememberLineFiles() { uri -> if (uri != null) start(uri) }
-    val photoPicker = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO)) { uri -> if (uri != null) start(uri) }
+    val filePicker = com.handytools.app.tools.rememberLineFiles(busy = { st.busy }) { uri -> if (uri != null) start(uri) }
+    val photoPicker = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO), busy = { st.busy }) { uri -> if (uri != null) start(uri) }
 
     // Preview-first: the file being sent.
     val uri = st.uri
@@ -218,7 +218,7 @@ private fun ShareSendPanel(st: ShareSendState) {
     if (link != null) {
         Spacer(Modifier.height(16.dp))
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            st.qr?.let { Box(Modifier.background(Color.White, RoundedCornerShape(12.dp)).padding(10.dp)) { Image(it.asImageBitmap(), "Scan to download", Modifier.size(190.dp)) } }
+            st.qr?.let { Box(Modifier.background(Color.White, RoundedCornerShape(12.dp)).padding(10.dp)) { Image(it.asImageBitmap(), com.handytools.app.I18n.t("Scan to download"), Modifier.size(190.dp)) } }
             Spacer(Modifier.height(10.dp))
             Text(com.handytools.app.I18n.t("Scan on the other device, or open"), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall)
             SelectionContainer { Text(link, fontFamily = FontFamily.Monospace, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
@@ -230,7 +230,7 @@ private fun ShareSendPanel(st: ShareSendState) {
                 when (st.phase) {
                     1 -> com.handytools.app.I18n.t("Waiting for the other device…")
                     2 -> com.handytools.app.I18n.t("Other device connected — tap Download there")
-                    3 -> if (st.size > 0) "Sending… ${(frac * 100).toInt()}% · ${LocalFileServer.prettySize(st.sent)} of ${LocalFileServer.prettySize(st.size)}" else "Sending… ${LocalFileServer.prettySize(st.sent)}"
+                    3 -> if (st.size > 0) com.handytools.app.I18n.f("Sending… %@%% · %@ of %@", (frac * 100).toInt(), LocalFileServer.prettySize(st.sent), LocalFileServer.prettySize(st.size)) else "Sending… ${LocalFileServer.prettySize(st.sent)}"
                     4 -> "✓ Delivered"
                     else -> ""
                 },
@@ -295,9 +295,9 @@ private fun ShareWifiPanel(st: ShareWifiState, onShareQr: (String) -> Unit) {
         }
     } else {
         val rows = ArrayList<Pair<String, String>>()
-        rows += "Network" to (info.ssid ?: if (info.wifi) "Connected · name hidden" else "Mobile data")
+        rows += "Network" to (info.ssid ?: if (info.wifi) com.handytools.app.I18n.t("Connected · name hidden") else com.handytools.app.I18n.t("Mobile data"))
         info.rssi?.let { rows += "Signal" to "$it dBm · ${ShareEngine.signalLabel(it)}" }
-        info.linkSpeed?.let { rows += "Link speed" to "$it Mbps" }
+        info.linkSpeed?.let { rows += com.handytools.app.I18n.t("Link speed") to "$it Mbps" }
         rows += "Your IP" to (info.ip ?: "—")
         rows += "Router" to (info.gateway ?: "—")
         rows += "DNS" to (info.dns ?: "—")

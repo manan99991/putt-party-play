@@ -123,9 +123,9 @@ object ColorTools {
         val top = count.maxWith(compareBy({ it.value }, { -it.key.ordinal }))
         val tied = count.values.count { it == top.value } > 1
         return if (tied || missed.size >= 5)
-            top.key to "Several colors were hard to tell apart. Try ${top.key.short} first, and compare with the others."
+            top.key to com.handytools.app.I18n.f("Several colors were hard to tell apart. Try %@ first, and compare with the others.", top.key.short)
         else
-            top.key to "The pairs you missed are the ones ${top.key.short.lowercase()} eyes mix up. Tap Use this to set Color Vision to ${top.key.short}."
+            top.key to com.handytools.app.I18n.f("The pairs you missed are the ones %@ eyes mix up. Tap Use this to set Color Vision to %@.", top.key.short.lowercase(), top.key.short)
     }
 
     // --- Do these match? ---

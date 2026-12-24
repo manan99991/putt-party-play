@@ -195,6 +195,18 @@ class JoinedFaultsOnDeviceTest {
         rule.onNode(hasTestTag("pile-try")).performScrollTo().performClick(); until(150_000) { (0..3).all { tag("receipt-row-$it") } }
     }
 
+    /** The crash of 24 Dec ("performMeasureAndLayout called during measure layout"): one thread draws the page while another measures it. Which one that is, is said here. */
+    @org.junit.Before fun whoElseWasMeasuring() {
+        val before = Thread.getDefaultUncaughtExceptionHandler(); if (before is Tell) return
+        Thread.setDefaultUncaughtExceptionHandler(Tell(before))
+    }
+    private class Tell(val then: Thread.UncaughtExceptionHandler?) : Thread.UncaughtExceptionHandler {
+        override fun uncaughtException(t: Thread, e: Throwable) {
+            Thread.getAllStackTraces().filter { (_, s) -> s.any { "easureAndLayout" in it.methodName || "androidx.compose.ui.test" in it.className } }
+                .forEach { (at, s) -> android.util.Log.i("NEWWORK", "NEWWORK|crash on ${t.name}|also busy: ${at.name}: " + s.filter { "compose" in it.className }.take(14).joinToString(" < ") { it.className.substringAfterLast('.') + "." + it.methodName }) }
+            then?.uncaughtException(t, e)
+        }
+    }
     @Test fun aLockedPdfAsksForItsPasswordAndOpens() {
         // Five times over: it came and went, as the keyboard was up in time or not.
         for (go in 1..5) {

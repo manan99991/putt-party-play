@@ -143,7 +143,7 @@ fun SheetsScreen(onBack: () -> Unit) {
                         TextButton({ SheetStore.workbook(ctx, s)?.let { Share.file(ctx, it, SheetStore.XLSX) } ?: Share.file(ctx, s.file, "text/csv") }, Modifier.testTag("sheet-send")) { Text(com.handytools.app.I18n.t("Send")) }
                         TextButton({ Share.file(ctx, s.file, "text/csv") }, Modifier.testTag("sheet-send-csv")) { Text("CSV") }
                         TextButton({ newName = s.name; renaming = key }) { Text(com.handytools.app.I18n.t("Rename")) }
-                        if (s.rows > 0) TextButton({ if (SheetStore.removeLastRow(s)) { note = "Removed the last entry from ${s.name}."; reload() } }) { Text(com.handytools.app.I18n.t("Undo last")) }
+                        if (s.rows > 0) TextButton({ if (SheetStore.removeLastRow(s)) { note = com.handytools.app.I18n.f("Removed the last entry from %@.", s.name); reload() } }) { Text(com.handytools.app.I18n.t("Undo last")) }
                         TextButton({ deleting = key }) { Text(com.handytools.app.I18n.t("Delete")) }
                     }
                 }

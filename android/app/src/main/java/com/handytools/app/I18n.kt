@@ -51,7 +51,11 @@ object I18n {
         }
     }
 
+    /** For the tests: everything that comes through here is put between ‹ and ›, so what is still plain on a page never came through. */
+    internal var marked = false
+
     fun t(english: String): String {
+        if (marked) return if (english.startsWith("‹")) english else "‹$english›"
         if (lang == "en") return english
         return table[english]?.get(lang) ?: english
     }
@@ -66,8 +70,9 @@ object I18n {
             .getOrElse { String.format(Locale.getDefault(), javaPlaceholders(english), *args) }
 
     /** A translated phrase with its %@ / %d filled in order, written the way the iPhone app writes them ("%%" is a %). */
-    fun f(english: String, vararg args: Any): String {
+    fun f(english: String, vararg args: Any?): String {
         var s = t(english)
+        if (s.contains("%1\$@")) { args.forEachIndexed { i, a -> s = s.replace("%${i + 1}\$@", a.toString()) }; return s.replace("%%", "%") }
         for (a in args) { val m = Regex("%[@d]").find(s) ?: break; s = s.replaceRange(m.range, a.toString()) }
         return s.replace("%%", "%")
     }

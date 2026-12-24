@@ -64,15 +64,15 @@ object ThinkNumbers {
         }
         val months = price / m
         val years = months / 12
-        val yearsText = if (years < 1) "" else String.format(Locale.getDefault(), " (about %.1f years)", years)
+        val yearsText = if (years < 1) "" else String.format(Locale.getDefault(), com.handytools.app.I18n.t(" (about %.1f years)"), years)
         val lines = ArrayList<String>()
-        lines.add("${money(m)} a month adds up to ${money(price)} after about ${Math.round(months)} months$yearsText.")
-        lines.add("Over 3 years ${money(m)} a month is ${money(m * 36)}; over 5 years, ${money(m * 60)}.")
-        lines.add("${money(price)} is paid up front; ${money(m)} a month starts smaller and keeps going.")
+        lines.add(com.handytools.app.I18n.f("%@ a month adds up to %@ after about %@ months.", money(m), money(price), Math.round(months)).dropLast(1) + yearsText + (if (com.handytools.app.I18n.lang in setOf("ja", "zh")) "。" else if (com.handytools.app.I18n.lang == "hi") "।" else "."))
+        lines.add(com.handytools.app.I18n.f("Over 3 years %@ a month is %@; over 5 years, %@.", money(m), money(m * 36), money(m * 60)))
+        lines.add(com.handytools.app.I18n.f("%@ is paid up front; %@ a month starts smaller and keeps going.", money(price), money(m)))
         val miles = yearlyMiles(text)
         if (miles != null && miles > 12000 && hasRe(text, """\blease""")) {
             val f = NumberFormat.getNumberInstance(Locale.getDefault())
-            lines.add("Many leases allow 10,000–12,000 miles a year; at ${f.format(miles.toLong())} you'd likely pay for extra miles — ask for the cap before signing.")
+            lines.add(com.handytools.app.I18n.f("Many leases allow 10,000–12,000 miles a year; at %@ you'd likely pay for extra miles — ask for the cap before signing.", f.format(miles.toLong())))
         }
         return lines
     }

@@ -176,9 +176,9 @@ private fun LevelPanel() {
         !present -> "No motion sensor on this phone"
         !got -> "Lay the phone on the surface"
         level -> "✓ Level"
-        mode == 1 -> if (bar > 0) "Tilted left" else "Tilted right"
-        abs(pitch) > abs(roll) -> if (pitch > 0) "Tilted toward you" else "Tilted away"
-        else -> if (roll > 0) "Tilted left" else "Tilted right"
+        mode == 1 -> if (bar > 0) com.handytools.app.I18n.t("Tilted left") else "Tilted right"
+        abs(pitch) > abs(roll) -> if (pitch > 0) com.handytools.app.I18n.t("Tilted toward you") else com.handytools.app.I18n.t("Tilted away")
+        else -> if (roll > 0) com.handytools.app.I18n.t("Tilted left") else "Tilted right"
     }
     val border = Handy.palette.border
     val dotColor = if (level) HandyColors.Success else HandyColors.Accent
@@ -353,7 +353,7 @@ private fun CompassPanel() {
         }
         if (present && declination != null) {
             Spacer(Modifier.height(8.dp))
-            BigToggle("True north (adjusts ${"%+.1f".format(declination)}°)", trueNorth) { trueNorth = it }
+            BigToggle(com.handytools.app.I18n.f("True north (adjusts %@°)", "%+.1f".format(declination)), trueNorth) { trueNorth = it }
         }
         NoteText(
             if (!present) "Without a magnetometer the compass can't read a heading. The Level tab still works."
@@ -412,10 +412,10 @@ private fun SoundPanel() {
         }
         InstrRefTable(
             listOf(
-                InstrRef("Quiet room", "30–40"),
+                InstrRef(com.handytools.app.I18n.t("Quiet room"), "30–40"),
                 InstrRef("Conversation", "60"),
                 InstrRef("Traffic", "80"),
-                InstrRef("Harmful over time", "85+", HandyColors.Danger),
+                InstrRef(com.handytools.app.I18n.t("Harmful over time"), "85+", HandyColors.Danger),
             )
         )
         Spacer(Modifier.height(16.dp))
@@ -461,11 +461,11 @@ private fun LightPanel() {
         InstrRefTable(
             listOf(
                 InstrRef("Moonlight", "<1"),
-                InstrRef("Dim hallway", "50"),
-                InstrRef("Reading light", "300–500"),
+                InstrRef(com.handytools.app.I18n.t("Dim hallway"), "50"),
+                InstrRef(com.handytools.app.I18n.t("Reading light"), "300–500"),
                 InstrRef("Office", "500"),
-                InstrRef("Overcast day", "1,000"),
-                InstrRef("Direct sunlight", "30,000+"),
+                InstrRef(com.handytools.app.I18n.t("Overcast day"), "1,000"),
+                InstrRef(com.handytools.app.I18n.t("Direct sunlight"), "30,000+"),
             )
         )
         NoteText(com.handytools.app.I18n.t("The sensor sits near the front camera — don't cover the top of the phone."))
@@ -481,6 +481,6 @@ internal fun InstrTile(modifier: Modifier, label: String, value: String, sub: St
     ) {
         Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(top = 4.dp))
-        Text(sub, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.t(sub), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
     }
 }

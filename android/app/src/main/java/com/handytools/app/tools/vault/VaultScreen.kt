@@ -408,7 +408,7 @@ fun VaultScreen() {
 private fun ExampleRow(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, sub: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp)); Spacer(Modifier.width(8.dp))
-        Column { Text(I18n.t(title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground); Text(sub, fontSize = 12.sp, color = Handy.palette.textSecondary) }
+        Column { Text(I18n.t(title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground); Text(com.handytools.app.I18n.t(sub), fontSize = 12.sp, color = Handy.palette.textSecondary) }
     }
 }
 

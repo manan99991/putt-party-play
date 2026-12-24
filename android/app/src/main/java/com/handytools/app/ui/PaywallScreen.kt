@@ -79,7 +79,7 @@ fun PaywallContent(onBack: () -> Unit) {
         Text(com.handytools.app.I18n.t("Every helper and every builder step, no limits."), style = MaterialTheme.typography.bodyLarge, color = Handy.palette.textSecondary)
         Spacer(Modifier.height(HandyTokens.Space24))
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-            listOf("Unlock every tool", "Every Build-your-own step, unlimited saved tools", "Every theme", "No daily limits — build and run freely").forEach {
+            listOf("Unlock every tool", com.handytools.app.I18n.t("Every Build-your-own step, unlimited saved tools"), com.handytools.app.I18n.t("Every theme"), "No daily limits — build and run freely").forEach {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Outlined.CheckCircle, null, Modifier.size(22.dp), tint = HandyColors.Accent)
                     Spacer(Modifier.width(HandyTokens.Space12))

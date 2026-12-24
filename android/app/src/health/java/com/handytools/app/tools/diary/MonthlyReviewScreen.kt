@@ -278,7 +278,7 @@ private fun StatTile(value: String, label: String, tint: Color, modifier: Modifi
     HCard(modifier) {
         Column(Modifier.fillMaxWidth().padding(vertical = 12.dp, horizontal = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(value, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = tint)
-            Text(label, fontSize = 11.sp, color = Handy.palette.textSecondary, maxLines = 1, textAlign = TextAlign.Center)
+            Text(com.handytools.app.I18n.t(label), fontSize = 11.sp, color = Handy.palette.textSecondary, maxLines = 1, textAlign = TextAlign.Center)
         }
     }
 }

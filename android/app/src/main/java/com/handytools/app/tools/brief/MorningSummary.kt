@@ -75,10 +75,10 @@ object MorningSummary {
     fun compose(f: Facts, day: Long, now: Long = day): Triple<String, String, List<String>> {
         val lines = mutableListOf<String>()
         lines += f.first
-        f.lateInvoices.take(3).forEach { (who, amount) -> lines += "📄 $who hasn't paid $amount yet" }
+        f.lateInvoices.take(3).forEach { (who, amount) -> lines += com.handytools.app.I18n.f("📄 %@ hasn't paid %@ yet", who, amount) }
         f.birthdays.take(3).forEach { (name, today) -> lines += "🎂 $name's birthday ${if (today) "is today" else "is tomorrow"}" }
-        f.parkedAt?.takeIf { now - it < 48 * 3_600_000L }?.let { lines += "🚗 Your car's spot is saved" }
-        f.freeGB?.takeIf { it < 5 }?.let { g -> lines += "🧹 Only ${if (g < 10) "%.1f".format(g) else g.toInt().toString()} GB free on your phone" }
+        f.parkedAt?.takeIf { now - it < 48 * 3_600_000L }?.let { lines += com.handytools.app.I18n.t("🚗 Your car's spot is saved") }
+        f.freeGB?.takeIf { it < 5 }?.let { g -> lines += com.handytools.app.I18n.f("🧹 Only %@ GB free on your phone", if (g < 10) "%.1f".format(g) else g.toInt().toString()) }
         val title = "Your day · " + SimpleDateFormat("EEEE d MMM", Locale.getDefault()).format(Date(day))
         val body = if (lines.isEmpty()) "Nothing pressing today. Enjoy it." else lines.take(4).joinToString("\n")
         return Triple(title, body, lines)

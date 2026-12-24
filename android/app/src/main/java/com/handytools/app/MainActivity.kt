@@ -45,7 +45,6 @@ import com.handytools.app.tools.sorted.SortedScreen
 import com.handytools.app.tools.storage.StorageScreen
 import com.handytools.app.tools.myphone.MyPhoneScreen
 import com.handytools.app.tools.texttools.TextToolsScreen
-import com.handytools.app.tools.translate.TranslateScreen
 import com.handytools.app.tools.wallet.WalletScreen
 import com.handytools.app.tools.quick.QuickButtonsScreen
 import com.handytools.app.tools.shortcut.WebShortcutScreen
@@ -382,7 +381,7 @@ class MainActivity : ComponentActivity() {
                     composable("sharetool") { UnderClock {
                         // A shared file can still just be opened; a shared link can still become a home-screen shortcut, as before.
                         if (sharedFileUri != null) com.handytools.app.tools.builder.ShareToToolScreen(uri = sharedFileUri, mime = sharedMime, onOpenInstead = { nav.navigate("fileviewer") })
-                        else com.handytools.app.tools.builder.ShareToToolScreen(uri = null, text = sharedText, otherWay = if (sharedUrl != null) "Make a home-screen shortcut for this link" else "Go to Tenzy",
+                        else com.handytools.app.tools.builder.ShareToToolScreen(uri = null, text = sharedText, otherWay = if (sharedUrl != null) com.handytools.app.I18n.t("Make a home-screen shortcut for this link") else com.handytools.app.I18n.t("Go to Tenzy"),
                             onOpenInstead = { nav.navigate(if (sharedUrl != null) "shortcut" else "home") })
                     } }
                 }

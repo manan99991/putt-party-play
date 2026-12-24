@@ -321,16 +321,16 @@ object DayPlan {
     fun encouragement(s: Situation, energy: Energy, count: Int): String = when {
         HealthTools.ON && s.unwell -> com.handytools.app.I18n.t("You don't have to do it all at full speed today. Small steps, rest in between — doing it gently still gets it done.")
         s.stuckInBed -> "Just the two-minute start. Nothing else yet. Once you're up, the next step is waiting and it's small."
-        energy == Energy.LOW -> "Low days count too. $count small steps, one at a time — you only ever have to do the next one."
+        energy == Energy.LOW -> com.handytools.app.I18n.f("Low days count too. %@ small steps, one at a time — you only ever have to do the next one.", count)
         s.shortOnTime -> "Tight on time, so it's ordered for speed — the must-dos first."
-        else -> "$count steps, in the order that makes the rest easier. Start with the first one and let the plan carry you."
+        else -> com.handytools.app.I18n.f("%@ steps, in the order that makes the rest easier. Start with the first one and let the plan carry you.", count)
     }
 
     const val CARE_NOTE = "Not a diagnosis. Call your doctor or go to urgent care if you have trouble breathing, chest pain, a high fever that won't come down, you can't keep fluids down, or you're getting worse or not better after a few days. In an emergency, call your local emergency number."
 
     fun text(p: Plan): String {
         val tf = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
-        val lines = arrayListOf("My plan · " + (if (p.totalMinutes / 60 > 0) "${p.totalMinutes / 60}h " else "") + "${p.totalMinutes % 60}m · done by ${tf.format(p.finishAt)}", "")
+        val lines = arrayListOf(com.handytools.app.I18n.t("My plan · %@").substringBefore("%@") + (if (p.totalMinutes / 60 > 0) "${p.totalMinutes / 60}h " else "") + com.handytools.app.I18n.f("%@m · done by %@", p.totalMinutes % 60, tf.format(p.finishAt)), "")
         for (s in p.steps.filter { it.status != Status.SKIPPED }) {
             lines.add((if (s.status == Status.DONE) "✓" else "○") + " ${tf.format(s.start)}  ${s.title} — ${s.totalMinutes} min" + if (s.tripMinutes > 0) " incl. travel" else "")
             s.items.forEach { lines.add("     • $it") }

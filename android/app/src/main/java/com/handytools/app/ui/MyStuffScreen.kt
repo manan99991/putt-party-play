@@ -301,7 +301,7 @@ private fun RunningRow(title: String, sub: String, testLabel: String, tag: Strin
     HCard(Modifier.fillMaxWidth().testTag(tag)) {
         Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space4)) {
             Text(title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(sub, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(com.handytools.app.I18n.t(sub), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 TextButton(onTest) { Text(I18n.t(testLabel)) }
                 if (secondLabel != null && onSecond != null) TextButton(onSecond) { Text(I18n.t(secondLabel)) }

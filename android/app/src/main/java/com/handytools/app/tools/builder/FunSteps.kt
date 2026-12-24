@@ -35,7 +35,7 @@ object FunSteps {
         val b = step.block
         val ctx: Context = HandyApp.instance
         fun stop(why: String): Outcome = Outcome.Stopped(why)
-        fun fail(): Outcome = Outcome.Stopped("${b.title} couldn't finish. Try again.")
+        fun fail(): Outcome = Outcome.Stopped(com.handytools.app.I18n.f("%@ couldn't finish. Try again.", b.title))
         return when {
             b == Block.STICKER && input is Payload.Pic -> {
                 when (val r = com.handytools.app.tools.cutout.Cutout.now(ctx, input.bmp)) {

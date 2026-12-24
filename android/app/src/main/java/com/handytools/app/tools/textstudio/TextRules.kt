@@ -178,7 +178,7 @@ object TextRules {
         val out = linkedSetOf(
             "Regarding: $topic",
             if (asks) "Question about " + topic.lowercase() else "Update on " + topic.lowercase(),
-            date?.let { "$topic by ${it.lowercase().replaceFirstChar { c -> c.uppercaseChar() }}" } ?: "$topic: next steps",
+            date?.let { "$topic by ${it.lowercase().replaceFirstChar { c -> c.uppercaseChar() }}" } ?: com.handytools.app.I18n.f("%@: next steps", topic),
             "Follow-up: " + topic.lowercase(),
             "Quick note on " + topic.lowercase(),
         )

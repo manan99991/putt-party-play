@@ -125,7 +125,7 @@ fun ReceiptKeeperScreen() {
             if (d == null) error = t("Couldn't read that photo. Try again, or pick another.") else { draft = d; HandyHaptics.light(ctx) }
         }
     }
-    val picker = com.handytools.app.tools.rememberLinePhotos() { usePhoto(it) }
+    val picker = com.handytools.app.tools.rememberLinePhotos(busy = { busy }) { usePhoto(it) }
     val camera = rememberCamera { usePhoto(it) }
 
     PowerToolPage("receipts", compactHeader = draft != null || open != null) {

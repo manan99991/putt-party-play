@@ -77,7 +77,7 @@ object PageWatcher {
         val code = c.responseCode
         when {
             code == 304 -> Fetch.Unchanged
-            code !in 200..299 -> Fetch.Failed("The page didn't open (error $code).")
+            code !in 200..299 -> Fetch.Failed(com.handytools.app.I18n.f("The page didn't open (error %@).", code))
             else -> {
                 val bytes = c.inputStream.use { s -> val out = java.io.ByteArrayOutputStream(); val buf = ByteArray(16_384); var n = 0
                     while (true) { val r = s.read(buf); if (r < 0) break; n += r; if (n > MAX_BYTES) break; out.write(buf, 0, r) }; if (n > MAX_BYTES) null else out.toByteArray() }

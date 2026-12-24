@@ -182,7 +182,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     // Save, then bin the original: only after the new one is safely kept, and Android asks before it moves anything.
     val bin = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
         if (res.resultCode == android.app.Activity.RESULT_OK) { kept = "Saved. The original is in your phone's trash for 30 days."; source = null; com.handytools.app.tools.bin.DeletedNotice.show(ctx, com.handytools.app.tools.bin.DeletedNotice.PHOTOS) }
-        else kept = "Saved. The original wasn't touched."
+        else kept = com.handytools.app.I18n.t("Saved. The original wasn't touched.")
     }
     fun saveAndBin() {
         val r = result ?: return; val v = source ?: return
@@ -190,7 +190,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             if (!save(r)) { kept = "Couldn't save it. Use Share instead."; return@launch }
             val lib = withContext(Dispatchers.IO) { OriginalVideo.find(ctx, v) }
             val ask = lib?.let { OriginalVideo.binRequest(ctx, it) }
-            if (ask == null) kept = "Saved. The original couldn't be found here, so delete it in your gallery."
+            if (ask == null) kept = com.handytools.app.I18n.t("Saved. The original couldn't be found here, so delete it in your gallery.")
             else bin.launch(androidx.activity.result.IntentSenderRequest.Builder(ask).build())
         }
     }
@@ -356,7 +356,7 @@ private fun canRun(mode: VMode, start: Float, end: Float, durMs: Long): Boolean 
 }
 
 private fun actionLabel(mode: VMode, sizeLbl: String): String = when (mode) {
-    VMode.SHRINK -> "Shrink under $sizeLbl"
+    VMode.SHRINK -> com.handytools.app.I18n.f("Shrink under %@", sizeLbl)
     VMode.TRIM -> "Trim it"
     VMode.CONVERT -> "Convert to MP4"
     VMode.MUTE -> "Remove the sound"

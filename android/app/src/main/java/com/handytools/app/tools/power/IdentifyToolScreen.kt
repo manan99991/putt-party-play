@@ -140,7 +140,7 @@ fun IdentifyToolScreen() {
                 HPrimaryButton("Get the exact name", Modifier.fillMaxWidth().testTag("identify-lens")) { exactName() }
                 NoteText(com.handytools.app.I18n.t("Opens Google Lens with this photo. The photo goes to Google when you do."))
                 Spacer(Modifier.height(8.dp))
-                HSecondaryButton("Search the web for \"${r.labels.first().first}\"", Modifier.fillMaxWidth()) { lookUp(r.labels.first().first) }
+                HSecondaryButton(com.handytools.app.I18n.f("Search the web for \"%@\"", r.labels.first().first), Modifier.fillMaxWidth()) { lookUp(r.labels.first().first) }
             }
             if (r.barcode != null) {
                 Spacer(Modifier.height(16.dp))

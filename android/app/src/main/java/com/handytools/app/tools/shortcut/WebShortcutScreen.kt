@@ -151,6 +151,6 @@ private fun HomeIconMock(p: PagePreview, label: String) {
             }
         }
         Spacer(Modifier.height(6.dp))
-        Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
+        Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
     }
 }

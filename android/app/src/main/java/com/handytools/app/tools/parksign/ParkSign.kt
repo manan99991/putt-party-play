@@ -20,8 +20,8 @@ object ParkSign {
         val words: String get() = when (this) {
             NoStopping -> "No stopping"; NoStanding -> "No standing"; NoParking -> "No parking"; TowAway -> "Tow-away zone"
             Cleaning -> "Street cleaning: no parking"; Loading -> "Loading only"
-            is Permit -> zone?.let { "Permit holders only (zone $it)" } ?: "Permit holders only"
-            is Limit -> if (minutes % 60 == 0) "${minutes / 60}-hour parking" else "$minutes-minute parking"
+            is Permit -> zone?.let { com.handytools.app.I18n.f("Permit holders only (zone %@)", it) } ?: "Permit holders only"
+            is Limit -> if (minutes % 60 == 0) com.handytools.app.I18n.f("%@-hour parking", minutes / 60) else com.handytools.app.I18n.f("%@-minute parking", minutes)
         }
     }
 
@@ -155,11 +155,11 @@ object ParkSign {
         val active = rs.filter { it.applies(now) }
         active.firstOrNull { it.kind.banned }?.let { b ->
             val until = endTime(b, now)
-            return Answer(Verdict.No, "No, not now", b.plain + (until?.let { ". Allowed again at " + clock(it, now) + "." } ?: "."), rules = rs)
+            return Answer(Verdict.No, "No, not now", until?.let { com.handytools.app.I18n.f("%@. Allowed again at %@.", b.plain, clock(it, now)) } ?: (b.plain + "."), rules = rs)
         }
         active.firstOrNull { it.kind is Kind.Permit }?.let { p ->
             val until = endTime(p, now)
-            return Answer(Verdict.PermitOnly, "Only with a permit", p.plain + (until?.let { ". Open to everyone at " + clock(it, now) + "." } ?: "."), rules = rs)
+            return Answer(Verdict.PermitOnly, "Only with a permit", until?.let { com.handytools.app.I18n.f("%@. Open to everyone at %@.", p.plain, clock(it, now)) } ?: (p.plain + "."), rules = rs)
         }
         active.firstOrNull { it.kind == Kind.Loading }?.let { return Answer(Verdict.LoadingOnly, "Only for loading", it.plain + ".", rules = rs) }
         var limit: Int? = null
@@ -175,8 +175,8 @@ object ParkSign {
         val c = cut
         if (c != null) {
             val m = limit
-            val why = when { m == null -> "Until a restriction starts"; m % 60 != 0 -> "Up to $m minutes"; m == 60 -> "Up to 1 hour"; else -> "Up to ${m / 60} hours" }
-            return Answer(Verdict.YesUntil(c), "Yes, until " + clock(c, now), "$why.", m, rs)
+            val why = when { m == null -> "Until a restriction starts"; m % 60 != 0 -> com.handytools.app.I18n.f("Up to %@ minutes", m); m == 60 -> "Up to 1 hour"; else -> com.handytools.app.I18n.f("Up to %@ hours", m / 60) }
+            return Answer(Verdict.YesUntil(c), com.handytools.app.I18n.f("Yes, until %@", clock(c, now)), "$why.", m, rs)
         }
         return Answer(Verdict.Yes, "Yes, you can park", "None of these rules apply right now.", rules = rs)
     }
@@ -219,6 +219,6 @@ object ParkSign {
 
     fun dayWords(d: Set<Int>): String {
         val n = listOf("", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
-        return when (d) { (2..6).toSet() -> "Mon–Fri"; (2..7).toSet() -> "Mon–Sat"; setOf(1, 7) -> "Sat & Sun"; else -> d.sorted().joinToString(", ") { n[it] } }
+        return when (d) { (2..6).toSet() -> com.handytools.app.I18n.t("Mon–Fri"); (2..7).toSet() -> com.handytools.app.I18n.t("Mon–Sat"); setOf(1, 7) -> com.handytools.app.I18n.t("Sat & Sun"); else -> d.sorted().joinToString(", ") { n[it] } }
     }
 }

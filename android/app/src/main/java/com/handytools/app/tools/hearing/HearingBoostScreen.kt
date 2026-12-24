@@ -100,7 +100,7 @@ fun HearingBoostScreen() {
             }
 
             Spacer(Modifier.size(20.dp))
-            Text("Boost  ${gain.toInt()}×", fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onBackground)
+            Text(com.handytools.app.I18n.f("Boost  %@×", gain.toInt()), fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onBackground)
             com.handytools.app.ui.HSlider(value = gain, onValueChange = { gain = it }, valueRange = 1f..12f)
 
             Spacer(Modifier.size(16.dp))

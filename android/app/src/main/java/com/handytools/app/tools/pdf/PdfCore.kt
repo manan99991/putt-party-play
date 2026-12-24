@@ -176,7 +176,7 @@ fun PdfPicker(line: String, mime: String = "application/pdf", unlocks: Boolean =
             }
         }
     }
-    val pick = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { it?.let(::open) }
+    val pick = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF), busy = { busy }) { it?.let(::open) }
     val f = locked
     if (f != null) {
         PdfPassword(f, called, "This PDF is locked. Type its password to go on. What you make from it opens without one.") { locked = null; onPicked(it) }
@@ -208,7 +208,7 @@ fun ResultCard(file: File, mime: String, preview: Bitmap?, line: String, all: Li
     val pictures = mime.startsWith("image/")
     Column {
         Text(I18n.t("Ready"), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = MaterialTheme.colorScheme.onBackground)
-        Text(line, fontSize = 13.sp, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.t(line), fontSize = 13.sp, color = Handy.palette.textSecondary)
         Spacer(Modifier.size(10.dp))
         val img = remember(preview) { preview?.asImageBitmap() }
         if (img != null) Image(img, I18n.t("Preview"), contentScale = ContentScale.FillWidth,

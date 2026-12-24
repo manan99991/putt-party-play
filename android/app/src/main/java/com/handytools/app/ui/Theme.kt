@@ -635,7 +635,7 @@ fun BigToggle(label: String, on: Boolean, onToggle: (Boolean) -> Unit) {
 fun SliderRow(label: String, valueText: String, value: Float, onChange: (Float) -> Unit, range: ClosedFloatingPointRange<Float>, steps: Int = 0, onFinished: (() -> Unit)? = null) {
     Column(Modifier.fillMaxWidth().padding(vertical = HandyTokens.Space8)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(label, style = MaterialTheme.typography.bodyLarge)
+            Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.bodyLarge)
             Text(valueText, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"))
         }
         com.handytools.app.ui.HSlider(value = value, onValueChange = onChange, valueRange = range, steps = steps, onValueChangeFinished = onFinished)
@@ -700,7 +700,7 @@ fun HSlider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = M
 /** Secondary text line under a control: the honest-limit note. */
 @Composable
 fun LimitNote(text: String) {
-    Text(text, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space8))
+    Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space8))
 }
 
 /** Empty state: icon in accentSoft circle, one line, optional second line. */
