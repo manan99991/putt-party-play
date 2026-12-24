@@ -236,8 +236,15 @@ enum VideoEngine {
         let codec = ((try? await asset.loadTracks(withMediaType: .video).first?.load(.formatDescriptions)) ?? [])?.first.map { CMFormatDescriptionGetMediaSubType($0) }
         if let codec, codec != kCMVideoCodecType_H264, let out = await export(asset, preset: AVAssetExportPresetHEVCHighestQuality, type: .mp4, ext: "mp4", range: range) { return out }
         if Task.isCancelled { return nil }
-        return await export(asset, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4", range: range)
+        return await export(asset, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4", range: range, drawn: await drawn(asset))
     }
+    /// Has the export draw every picture: "highest quality" alone only copies an H.264 film, with what was cut off still in it. (24 Dec, seen on a test film)
+    static func drawn(_ asset: AVAsset) async -> AVVideoComposition? {
+        guard let v = try? await asset.loadTracks(withMediaType: .video).first, let c = try? await AVMutableVideoComposition.videoComposition(withPropertiesOf: asset) else { return nil }
+        c.sourceTrackIDForFrameTiming = v.trackID; c.inStandardColor(); return c
+    }
+    /// The clip itself, or made again when something that was cut off is still in its file.
+    static func withoutHidden(_ src: URL) async -> URL? { await HiddenPart.inFile(src) ? await afresh(AVURLAsset(url: src)) : src }
 
     /// Video only — strip every audio track.
     static func mute(_ src: URL) async -> URL? {
@@ -270,6 +277,7 @@ enum VideoEngine {
         cv.preferredTransform = (try? await vTrack.load(.preferredTransform)) ?? .identity
         // The new sound is WAV/PCM, which an MP4 can't carry as-is, so the export re-encodes the sound only where needed.
         if let fast = await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mp4, ext: "mp4") { return fast }
+        if let made = await afresh(comp) { return made }
         return await export(comp, preset: AVAssetExportPresetHighestQuality, type: .mov, ext: "mov")
     }
 
@@ -303,10 +311,10 @@ enum VideoEngine {
     static func convertContainer(_ src: URL, type: AVFileType, ext: String) async -> URL? {
         let asset = AVURLAsset(url: src)
         if let fast = await export(asset, preset: AVAssetExportPresetPassthrough, type: type, ext: ext) { return fast }
-        return await export(asset, preset: AVAssetExportPresetHighestQuality, type: type, ext: ext)
+        return await export(asset, preset: AVAssetExportPresetHighestQuality, type: type, ext: ext, drawn: await HiddenPart.inside(asset) ? drawn(asset) : nil)
     }
 
-    private static func export(_ asset: AVAsset, preset: String, type: AVFileType, ext: String, range: CMTimeRange? = nil) async -> URL? {
+    private static func export(_ asset: AVAsset, preset: String, type: AVFileType, ext: String, range: CMTimeRange? = nil, drawn: AVVideoComposition? = nil) async -> URL? {
         guard let session = AVAssetExportSession(asset: asset, presetName: preset) else { return nil }
         let out = tempURL(ext)
         session.outputURL = out
@@ -314,6 +322,7 @@ enum VideoEngine {
         session.shouldOptimizeForNetworkUse = true
         session.metadata = []
         if let range { session.timeRange = range }
+        if let drawn { session.videoComposition = drawn }
         let whole = (try? await asset.load(.duration))?.seconds ?? 0
         let seconds = range?.duration.seconds ?? whole
         guard await run(session, seconds: seconds) else { return nil }

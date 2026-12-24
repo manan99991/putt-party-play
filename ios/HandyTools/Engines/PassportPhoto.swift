@@ -572,16 +572,16 @@ enum PassportPhoto {
         guard spread < 0.06 else { return nil }          // not a plain wall
         let limit = max(0.09, spread * 3), half = box.width * 0.18
         let x0 = max(0, Int(face.centreX * k - half)), x1 = min(w - 1, Int(face.centreX * k + half)); guard x1 > x0, eye > 0 else { return nil }
-        let run = max(2, Int(tall * 0.05)); var clear = 0
-        for y in stride(from: eye, through: 0, by: -1) {
-            let on = (x0...x1).filter { off(at($0, y)) > limit }.count
-            clear = Double(on) / Double(x1 - x0 + 1) < 0.25 ? clear + 1 : 0
-            if clear == run {
-                let top = CGFloat(y + run)
-                return (chinY - top) / tall < 1.9 ? nil : CGPoint(x: face.centreX, y: top / k)      // a bright forehead, or white hair on white: not found
-            }
+        // From as high as a head can reach, down: the first rows that stay something else than wall. (From the eyes up, a bright forehead passed for a beige wall.)
+        let run = max(2, Int(tall * 0.05)), start = max(0, Int(chinY - tall * 2.9)); var on = 0; guard start < eye else { return nil }
+        for y in start...eye {
+            on = Double((x0...x1).filter { off(at($0, y)) > limit }.count) / Double(x1 - x0 + 1) >= 0.25 ? on + 1 : 0
+            guard on == run else { continue }
+            let top = CGFloat(y - run + 1)
+            // Something from the very first row: the head runs off the top, or this isn't the wall.
+            return y - run + 1 == start || (chinY - top) / tall < 1.9 ? nil : CGPoint(x: face.centreX, y: top / k)
         }
-        return nil          // the head runs off the top
+        return nil
     }
 
     /// The top of the head: the first row, scanning down above the face, where the person outline covers

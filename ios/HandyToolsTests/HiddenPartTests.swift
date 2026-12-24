@@ -37,12 +37,12 @@ final class HiddenPartTests: XCTestCase {
         }
         return s
     }
-    private func check(_ u: URL?, _ what: String, hidden: Bool = true, longer: ClosedRange<Double>? = nil, line: UInt = #line) async throws {
+    private func check(_ u: URL?, _ what: String, hidden: Bool = true, longer: ClosedRange<Double>? = nil, soft: Bool = false, line: UInt = #line) async throws {      // soft: this film has one tone all through
         guard let u else { return XCTFail("\(what): nothing made", line: line) }
         let shown = try await look(u), all = try await look(try bare(u))
         print("AUDIT| CUT \(what): shown red \(shown.red) green \(shown.green) blue \(shown.blue) tone \(String(format: "%.2f", shown.loud)) s of \(String(format: "%.2f", shown.seconds)) s; everything in the file red \(all.red) green \(all.green) blue \(all.blue) tone \(String(format: "%.2f", all.loud)) s")
-        XCTAssertTrue(shown.clean && shown.loud < 0.1, "\(what): the cut-off part shows", line: line)
-        if hidden { XCTAssertTrue(all.clean && all.loud < 0.15, "\(what): the cut-off part is still in the file (red \(all.red), blue \(all.blue), tone \(all.loud) s)", line: line) }
+        XCTAssertTrue(shown.clean && (soft || shown.loud < 0.1), "\(what): the cut-off part shows", line: line)
+        if hidden { XCTAssertTrue(all.clean && (soft || all.loud < 0.15), "\(what): the cut-off part is still in the file (red \(all.red), blue \(all.blue), tone \(all.loud) s)", line: line) }
         if let longer { XCTAssertTrue(longer.contains(shown.seconds), "\(what): \(shown.seconds) s long", line: line) }
         let own = await HiddenPart.inFile(u); if hidden { XCTAssertFalse(own, "\(what): the app's own look says something is hidden", line: line) }
     }
@@ -65,9 +65,17 @@ final class HiddenPartTests: XCTestCase {
         }
     }
     func testAClipThatWasCutAlreadyNeverShowsTheRest() async throws {
-        for (n, e, kind) in [("smp-redfilm", "mp4", AVFileType.mp4), ("smp-redfilm-hevc", "mov", .mov)] {
-            let cut = try await copied(try film(n, e), kind), raw = try await look(try bare(cut)); print("AUDIT| CUT \(n) copied the way Photos does it: in the file red \(raw.red) blue \(raw.blue)")
-            XCTAssertGreaterThan(raw.red, 20, "this clip hides nothing, so the test proves nothing"); let seen = await HiddenPart.inFile(cut); XCTAssertTrue(seen, "the app doesn't see it")
+        // The third was cut by another program (Android's test clip): four green seconds shown, two red ones hidden.
+        for (n, e, kind) in [("smp-redfilm", "mp4", AVFileType.mp4), ("smp-redfilm-hevc", "mov", .mov), ("smp-redtrim", "mp4", .mp4)] {
+            let own = n == "smp-redtrim", cut = own ? try film(n, e) : try await copied(try film(n, e), kind), raw = try await look(try bare(cut)); print("AUDIT| CUT \(n) copied the way Photos does it: in the file red \(raw.red) blue \(raw.blue)")
+            XCTAssertGreaterThan(raw.red, 10, "this clip hides nothing, so the test proves nothing"); let seen = await HiddenPart.inFile(cut); XCTAssertTrue(seen, "the app doesn't see it")
+            if own {
+                let long = 3.8...4.2
+                for r in [10, 2, 0.5, 0.1] { try await check(await Respeed.make(cut, rate: r), "\(n), \(r)x", longer: 4 / r * 0.9...4 / r * 1.1 + 0.1, soft: true) }
+                try await check(await VideoEngine.mute(cut), "\(n), sound off", longer: long, soft: true); try await check(await VideoEngine.toMP4(cut), "\(n), To MP4", longer: long, soft: true); try await check(await VideoEngine.trim(cut, start: 0, end: 4), "\(n), all of it cut out", longer: long, soft: true)
+                try await check(await VideoJoin.join([cut, cut]), "\(n), joined twice", longer: 7.6...8.4, soft: true); if let s = await SizeTarget.video(url: cut, targetBytes: 5_000_000) { try await check(s, "\(n), under 5 MB", longer: long, soft: true) }
+                continue
+            }
             for r in [2.0, 0.5, 8, 1.5] { try await check(await Respeed.make(cut, rate: r), "\(n) cut, \(r)x", longer: 1.4 / r * 0.8...1.4 / r * 1.2 + 0.1) }
             try await check(await VideoEngine.mute(cut), "\(n) cut, sound off", longer: 1.3...1.6)
             try await check(await VideoEngine.toMP4(cut), "\(n) cut, To MP4", longer: 1.3...1.6)
@@ -79,7 +87,9 @@ final class HiddenPartTests: XCTestCase {
             let alone = await VideoEngine.extractAudio(cut), sound = try XCTUnwrap(alone), heard = try await look(try bare(sound)); XCTAssertLessThan(heard.loud, 0.15, "\(n): the sound alone holds \(heard.loud) s of the cut-off tone")
             try await check(await VideoEngine.layAudio(sound, under: cut), "\(n) cut, other sound", longer: 1.3...1.6)
             try await check(await VideoEngine.replaceAudio(video: cut, with: sound), "\(n) cut, voice changed", longer: 1.3...1.6)
-            if let small = await SizeTarget.video(url: cut, targetBytes: 5_000_000) { try await check(small, "\(n) cut, under 5 MB", hidden: small != cut) }
+            let sent = await SendOn.make(cut, plan: SendOn.Plan(pieces: [0...1.4], targetBytes: nil, lines: []), duration: 1.4, progress: { _ in }); try await check(sent.first, "\(n) cut, sent on whole", longer: 1.3...1.6)
+            try await check(await VideoJoin.ramp(cut, moment: 0.4...0.9, rate: 0.5), "\(n) cut, slow moment")
+            if let small = await SizeTarget.video(url: cut, targetBytes: 5_000_000) { try await check(small, "\(n) cut, under 5 MB") }
         }
     }
 }

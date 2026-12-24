@@ -197,8 +197,13 @@ final class ToolOutputQualityTests: XCTestCase {
     /// The first row from the top, in the middle of the picture, that isn't background.
     static func crown(_ cg: CGImage) -> Int {
         let w = cg.width, h = cg.height; var px = [UInt8](repeating: 0, count: w * h); guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0) else { return 0 }
-        c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h)); let ground = Int(px[3 * w + w / 2]), dark = Int((0..<w).map { px[h / 3 * w + $0] }.min()!), need = max(12, (ground - dark) / 4)
-        for y in 4..<h { var off = 0; for x in (w * 4 / 10)..<(w * 6 / 10) where abs(Int(px[y * w + x]) - ground) > need { off += 1 }; if off > w / 25 { return y } }
+        c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h)); var ground = Int(px[3 * w + w / 2]); let dark = Int((0..<w).map { px[h / 3 * w + $0] }.min()!), need = max(12, (ground - dark) / 4)
+        for y in 4..<h {
+            let row = ((w * 4 / 10)..<(w * 6 / 10)).map { Int(px[y * w + $0]) }
+            // A row that is one even tone right across is wall too: the photo starting under a filled strip.
+            if row.max()! - row.min()! < 12, abs(row[0] - ground) > 4 { ground = row[0]; continue }
+            if row.filter({ abs($0 - ground) > min(need, max(12, (ground - dark) / 4)) }).count > w / 25 { return y }
+        }
         return 0
     }
 

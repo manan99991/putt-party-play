@@ -10,3 +10,4 @@ speech-*.wav: made with the flite speech synthesizer. The words:
   four: I spoke to the plumber today. He can come on Thursday between ten and twelve, and it will cost ninety dollars.
 pdf-*: made by us.
 redfilm: made by us with ffmpeg: two seconds red, two green, two blue, one key picture at the very start.
+redtrim: made by us (Android tests' trimmed-hidden-red.mp4).
