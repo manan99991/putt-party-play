@@ -34,7 +34,7 @@ class MedicineAlarmsOnDeviceTest {
     private fun clock(ms: Long) = Calendar.getInstance().apply { timeInMillis = ms }.let { TimeOfDay(it.get(Calendar.HOUR_OF_DAY), it.get(Calendar.MINUTE)) }
     private fun minute(ms: Long) = ms / 60_000 * 60_000
     private fun armed() = ctx.getSharedPreferences("medalarms", 0).getStringSet("armed", emptySet()).orEmpty()
-    @Before fun start() { ctx.getSharedPreferences("medalarms", 0).edit().clear().commit(); ctx.getSharedPreferences("medcare", 0).edit().clear().commit(); MedStore.save(ctx, emptyList(), emptyList()); nm.cancelAll() }
+    @Before fun start() { MedStore.save(ctx, emptyList(), emptyList()); listOf("medalarms", "medcare", "medagain").forEach { ctx.getSharedPreferences(it, 0).edit().clear().commit() }; nm.cancelAll(); ui.wakeUp() }
     @After fun end() { ui.executeShellCommand("dumpsys deviceidle unforce"); ui.executeShellCommand("dumpsys battery reset"); start() }
 
     @Test fun aPhoneLyingStillStillRings() {
@@ -62,6 +62,27 @@ class MedicineAlarmsOnDeviceTest {
         val day = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, 5) }.get(Calendar.DAY_OF_WEEK)
         MedStore.save(ctx, listOf(Med(id = "week", name = "Week Pill", pattern = Pattern.WEEKDAYS, weekdays = setOf(day))), emptyList())
         val due = armed().single().split("|")[2].toLong(); assertEquals(day, Calendar.getInstance().apply { timeInMillis = due }.get(Calendar.DAY_OF_WEEK)); assertTrue(alarms(MedAlarms.ACTION_DOSE) > 0)
+    }
+
+    private fun set() = armed().map { it.split("|").let { l -> l[1] to l[2].toLong() } }
+
+    /** Its first dose is in ten days, once a month can only be said as one day with an end, and twenty at once are far below the 500 alarms Android allows. */
+    @Test fun laterMonthlyAndTwentyAtOnce() {
+        val today = MedLogic.startOfDay(System.currentTimeMillis()); fun day(n: Int) = Calendar.getInstance().apply { timeInMillis = today; add(Calendar.DAY_OF_YEAR, n) }.timeInMillis
+        val later = Med(id = "later", name = "Later Pill", start = day(10)); val month = Med(id = "month", name = "Month Pill", start = day(30), end = day(30))
+        MedStore.save(ctx, listOf(later, month), emptyList())
+        assertEquals(setOf("later" to day(10) + 8 * 3_600_000L, "month" to day(30) + 8 * 3_600_000L).map { it.first to MedLogic.startOfDay(it.second) }.toSet(), set().map { it.first to MedLogic.startOfDay(it.second) }.toSet()); assertEquals(2, alarms(MedAlarms.ACTION_DOSE)); assertEquals(2, alarms(MedAlarms.ACTION_STILL))
+        val twenty = (1..20).map { Med(id = "t$it", name = "Pill $it", times = listOf(8, 12, 16, 20).map { h -> TimeOfDay(h, it) }) } + later + month
+        ctx.getSharedPreferences("medcare", 0).edit().putInt("followup", 30).commit(); MedStore.save(ctx, twenty, emptyList())
+        val all = alarms("com.tenzy.med."); log("twenty medicines, four times a day, and two far off: $all alarms, Android allows 500")
+        assertEquals("each has its next one", twenty.map { it.id }.toSet(), set().map { it.first }.toSet()); assertTrue("$all", all in 1..400)
+        twenty.forEach { m -> assertTrue(m.name, set().any { it.first == m.id && it.second == MedLogic.next(m, System.currentTimeMillis()) }) }
+    }
+
+    /** Far off is not forgotten: after a restart, and after another medicine rang, it's still set. */
+    @Test fun farOffStaysSet() {
+        val far = Med(id = "far", name = "Far Pill", start = MedLogic.startOfDay(System.currentTimeMillis()) + 10 * MedLogic.DAY + 7_200_000L); MedStore.save(ctx, listOf(far, Med(id = "near", name = "Near Pill")), emptyList())
+        HealthTools.boot(ctx); assertTrue(set().any { it.first == "far" }); MedAlarms.rang(ctx, MedAlarms.ACTION_DOSE, "near", set().first { it.first == "near" }.second); assertTrue(set().any { it.first == "far" })
     }
 
     @Test fun aSnoozeOutlivesARestart() {

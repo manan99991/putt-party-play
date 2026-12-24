@@ -92,7 +92,7 @@ class HealthOnDeviceTest {
     @Test fun aDoseIsAnnouncedAndTakenCounts() {
         MedStore.save(ctx, listOf(med.copy(supply = 10, perDose = 1)), emptyList())
         assertTrue("alarms for the next doses", alarms(MedAlarms.ACTION_DOSE) > 0)
-        val at = MedLogic.upcoming(listOf(med), System.currentTimeMillis()).first().second
+        val at = MedLogic.today(listOf(med), System.currentTimeMillis()).first().second
         fun fire(action: String) = ctx.sendBroadcast(Intent(ctx, MedReceiver::class.java).setAction(action).putExtra("med", "m1").putExtra("at", at))
         fire(MedAlarms.ACTION_DOSE)
         assertTrue("the alert comes", until { nm.activeNotifications.any { it.id == MedAlarms.notifId("m1", at) } })
@@ -123,7 +123,7 @@ class HealthOnDeviceTest {
         // What the build without them did: cancelled the alarms (its own code, by name), dropped the channel, told the person.
         val armed = ctx.getSharedPreferences("medalarms", 0).getStringSet("armed", emptySet()).orEmpty().toList()
         val am = ctx.getSystemService(android.app.AlarmManager::class.java)
-        (armed.map { it.split("|") }.flatMap { l -> listOf("", "idle").map { Triple("meds.MedReceiver", l[0], (l[0] + l[1] + l[2] + it).hashCode()) } } + listOf(Triple("diary.DiaryReceiver", "com.tenzy.diary.ASK", 7760), Triple("power.BedtimeReceiver", "com.tenzy.rest.BEDTIME", 7363)))
+        (armed.map { it.split("|") }.map { Triple("meds.MedReceiver", it[0], (it[0] + it[1] + it[2]).hashCode()) } + listOf(Triple("diary.DiaryReceiver", "com.tenzy.diary.ASK", 7760), Triple("power.BedtimeReceiver", "com.tenzy.rest.BEDTIME", 7363)))
             .forEach { (c, a, code) -> OldMedicines.oldAlarm(ctx, "com.handytools.app.tools.$c", a, code)!!.let { am.cancel(it); it.cancel() } }
         nm.deleteNotificationChannel("medicine")
         ctx.getSharedPreferences("old_medicines", 0).edit().putBoolean("settled", true).putBoolean("posted", true).putBoolean("seen", true).commit()
