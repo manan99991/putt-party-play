@@ -42,7 +42,9 @@ class HiddenPartOnDeviceTest {
     /** What is really in a file: pictures by color, tenths of a second of sound by tone, how many pictures its list has, and how long it plays. */
     private class Inside(val red: Int, val green: Int, val blue: Int, val deep: Int, val middle: Int, val high: Int, val listed: Int, val seconds: Double) {
         override fun toString() = "pictures red $red, green $green, blue $blue of $listed listed; sound deep $deep, middle $middle, high $high tenths; plays $seconds s" }
-    private fun inside(f: File): Inside { var red = 0; var green = 0; var blue = 0; val tones = IntArray(3)
+    /** The list of what to show, taken away: "edts" becomes "free", as on the iPhone, so whatever was hidden shows up. */
+    private fun bare(f: File) = File(room, "bare-${System.nanoTime()}.mp4").also { o -> val b = f.readBytes(); val w = "edts".toByteArray(); for (i in 0..b.size - 4) if (b[i] == w[0] && b[i + 1] == w[1] && b[i + 2] == w[2] && b[i + 3] == w[3]) "free".toByteArray().copyInto(b, i); o.writeBytes(b) }
+    private fun inside(f0: File): Inside { val f = bare(f0); var red = 0; var green = 0; var blue = 0; val tones = IntArray(3)
         for (kind in listOf("video/", "audio/")) { val x = MediaExtractor(); x.setDataSource(f.path); val t = (0 until x.trackCount).firstOrNull { x.getTrackFormat(it).getString("mime")!!.startsWith(kind) }; if (t == null) { x.release(); continue }
             x.selectTrack(t); val g = x.getTrackFormat(t); g.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible).takeIf { kind == "video/" }
             val c = MediaCodec.createDecoderByType(g.getString("mime")!!); c.configure(g, null, null, 0); c.start(); val info = MediaCodec.BufferInfo(); var n = 0; var fed = false; val pcm = ArrayList<Float>(); var hz = 44_100; var ch = 1; val stop = System.currentTimeMillis() + 120_000
@@ -58,13 +60,13 @@ class HiddenPartOnDeviceTest {
             c.release(); x.release()
             if (kind == "audio/") { val w = hz / 20; for (k in 0 until pcm.size / w) { val part = pcm.subList(k * w, (k + 1) * w); fun power(freq: Double): Double { val a = 2 * cos(2 * Math.PI * freq / hz); var p = 0.0; var q = 0.0; for (s in part) { val r = s + a * p - q; q = p; p = r }; return sqrt(abs(p * p + q * q - a * p * q)) / w }
                 val z = listOf(power(400.0), power(1000.0), power(2500.0)); val top = z.max(); if (top > 0.01) tones[z.indexOf(top)]++ } } }
-        val m = MediaMetadataRetriever(); m.setDataSource(f.path); val listed = m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_FRAME_COUNT)?.toIntOrNull() ?: 0; val s = (m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toDoubleOrNull() ?: 0.0) / 1000; m.release()
+        f.delete(); val m = MediaMetadataRetriever(); m.setDataSource(f0.path); val listed = m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_FRAME_COUNT)?.toIntOrNull() ?: 0; val s = (m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toDoubleOrNull() ?: 0.0) / 1000; m.release()
         return Inside(red, green, blue, (tones[0] + 1) / 2, (tones[1] + 1) / 2, (tones[2] + 1) / 2, listed, s) }
 
     @Test fun theCheckItselfSeesTheHiddenPart() { val w = inside(film("three-parts.mp4")); val h = inside(film("hidden-both-ends.mp4")); log("the whole film: $w"); log("both ends hidden: $h"); assertEquals(60, w.red); assertEquals(120, w.green); assertEquals(60, w.blue); assertEquals(null, Hidden.of(ctx, Uri.fromFile(film("three-parts.mp4"))))
-        assertEquals("still in the file", 240, h.listed); assert(h.red >= 50) { "the check has to see the red: $h" }; assert(h.deep >= 15) { "and hear the deep tone: $h" }; assertEquals(4.0, Hidden.of(ctx, Uri.fromFile(film("hidden-both-ends.mp4")))!!.us / 1e6, 0.05) }
+        assertEquals("still in the file", 240, h.listed); assertEquals("the check has to see the red", 60, h.red); assertEquals("and the blue", 60, h.blue); org.junit.Assert.assertTrue("and hear both tones: $h", h.deep >= 15 && h.high >= 15); assertEquals(4.0, Hidden.of(ctx, Uri.fromFile(film("hidden-both-ends.mp4")))!!.us / 1e6, 0.05) }
 
-    private fun jobs(u: Uri): List<Triple<String, Double, suspend () -> File?>> { fun out(n: String) = File(room, "$n-${System.nanoTime()}.mp4"); fun f(x: Uri?) = x?.path?.let { File(it) }
+    private fun jobs(u: Uri): List<Triple<String, Double, suspend () -> File?>> { fun out(n: String) = File(room, "$n-${System.nanoTime()}.mp4")
         return listOf(
             Triple("To MP4, page", 4.0) { VideoMake.mp4(ctx, u) {} }, Triple("Mute, page", 4.0) { VideoMake.mute(ctx, u) {} }, Triple("Trim to all of it, page", 4.0) { VideoMake.trim(ctx, u, 0, 4_000) {} }, Triple("Trim to the first 2 s, page", 2.0) { VideoMake.trim(ctx, u, 0, 2_000) {} }, Triple("Trim 1 to 3 s, page", 2.0) { VideoMake.trim(ctx, u, 1_000, 3_000) {} },
             Triple("For social, page", 4.0) { VideoMake.reframe(ctx, u, 1, 1, false) {} }, Triple("Shrink, page", 4.0) { VideoMake.shrink(ctx, u, 40_000) {}?.file?.takeIf { it.length() < 60_000 } },

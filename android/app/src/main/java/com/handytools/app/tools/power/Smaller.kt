@@ -38,7 +38,8 @@ object Smaller {
             if ((had <= 0L || now < had) && (limit <= 0L || now <= limit)) break
         }
         val b = best ?: return null
-        if (had <= 0L || b.length() < had) return Video(b, false)
+        // The original isn't handed on when it carries a part that a trim only hid.
+        if (had <= 0L || b.length() < had || Hidden.of(ctx, uri) != null) return Video(b, false)
         b.delete(); return copy(ctx, uri)?.let { Video(it, true) }
     }
 
