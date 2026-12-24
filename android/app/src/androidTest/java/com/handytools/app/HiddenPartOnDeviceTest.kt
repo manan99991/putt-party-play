@@ -15,7 +15,7 @@ import com.handytools.app.tools.power.Pace
 import com.handytools.app.tools.power.ScrubberEngine
 import com.handytools.app.tools.power.VideoJob
 import com.handytools.app.tools.power.VideoMake
-import com.handytools.app.tools.power.VoiceEngine
+import com.handytools.app.tools.power.VoiceAudio
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -91,7 +91,7 @@ class HiddenPartOnDeviceTest {
         for ((name, from, to) in listOf(Triple("the middle", 2_100L, 5_900L), Triple("from the start", 0L, 1_900L), Triple("the end", 6_100L, 8_000L), Triple("a part of the middle", 2_350L, 4_600L))) for ((where, make) in listOf<Pair<String, suspend () -> File?>>("page" to { VideoMake.trim(ctx, u, from, to) {} }, "step" to { VideoSteps.trim(ctx, u, from, to) })) {
             val o = runBlocking { make() }; if (o == null) { wrong += "$name, $where: nothing made"; continue }; val i = inside(o); log("our trim, $name, $where: $i"); val mid = "middle" in name
             val stray = if (mid) maxOf(i.red, i.blue) else if (from == 0L) i.green + i.blue else i.red + i.green; val heard = if (mid) maxOf(i.deep, i.high) else if (from == 0L) i.middle + i.high else i.deep + i.middle; if (stray > 2 || heard > 1 || i.listed > (to - from) * 30 / 1000 + 4) wrong += "$name, $where: $i"; if (abs(i.seconds - (to - from) / 1000.0) > 0.2) wrong += "$name, $where: ${i.seconds} s" }
-        val o = File(room, "voice.m4a"); VoiceEngine.trim(ctx, u, 2_100, 5_900, o); val i = inside(o); log("our trim of a recording: $i"); if (i.deep > 1 || i.high > 1 || i.middle < 30) wrong += "a recording: $i"
+        val o = File(room, "voice.m4a"); VoiceAudio.trim(ctx, u, 2_100, 5_900, o); val i = inside(o); log("our trim of a recording: $i"); if (i.deep > 1 || i.high > 1 || i.middle < 30) wrong += "a recording: $i"
         assertEquals(emptyList<String>(), wrong) }
 
     /** Written down only: the same jobs as they were made up to 1.0.24. */
