@@ -1,0 +1,29 @@
+Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | Most loved | All helpers | {Add effects to a video} | Add effects to a video | Funny faces, music | {Find a lost phone} | Find a lost phone | Whistle, even on silent | {Free up space} | Free up space | Duplicates, big videos | Try something new | Find your subscriptions | What you pay for each month, and how to cancel | Try it | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Find my car | Save where you parked | Save spot | Medicin
+video/mp4 shared: 0
+## c-mute cut away.mov 12 s ve the sound} | Remove the sound | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share | {Save and trash the original} | Save and trash the original | {Use this as the source (e.g. trim, then shrink)} | Use this as the source (e.g. trim, then shrink) | Made on your phone — nothing is uploaded.
+['./cache/video-made/tenzy-178691072647.mp4']
+pulled c-mute.mp4 12000
+video/mp4 shared: 0
+## c-mp4 cut away.mov 11 s Convert to MP4} | Convert to MP4 | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share | {Save and trash the original} | Save and trash the original | {Use this as the source (e.g. trim, then shrink)} | Use this as the source (e.g. trim, then shrink) | Made on your phone — nothing is uploaded.
+['./cache/video-made/tenzy-222375563509.mp4']
+pulled c-mp4.mp4 126900
+video/mp4 shared: 0
+## c-audio cut away.mov 8 s F} | {For social} | {Speed} | Saves just the sound as an M4A you can send, transcribe or set as a ringtone source. | {Save the audio} | Save the audio | {Choose a different video} | Choose a different video | {Play preview} | Play preview | 0.0 | 63 KB | {Save} | Save | {Share} | Share | Made on your phone — nothing is uploaded.
+['./cache/Tenzy-audio-1798144219399.m4a']
+pulled c-audio.m4a 62238
+video/mp4 shared: 0
+## c-2x cut away.mov 19 s umber} | 7 | {× faster} | {× slower} | 2x faster · 0:12 → 0:06 | {Change speed} | Change speed | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share | {Use this as the source (e.g. trim, then shrink)} | Use this as the source (e.g. trim, then shrink) | Made on your phone — nothing is uploaded.
+['./cache/video-made/tenzy-323336587308.mp4']
+pulled c-2x.mp4 68034
+video/mp4 shared: 0
+## c-trim cut away.mov 8 s ted} | {To MP4} | {Mute} | {Audio only} | {GIF} | {For social} | {Speed} | Keep 0:12  (0:00 – 0:12) | 0.0{Range start} | 12.023{Range end} | Drag the ends to choose what stays. | Or find the best part | {5 s} | {Trim it} | Trim it | {Choose a different video} | Choose a different video | Made on your phone — nothing is uploaded.
+[]
+video/mp4 shared: 0
+## c-gif cut away.mov 24 s  Do one thing to it | {Shrink} | {Trim} | {To MP4} | {Mute} | {Audio only} | {GIF, selected} | {For social} | {Speed} | Length 3.0 s · Medium | From 0:00 | 0.0 | {0.5×} | {1×, selected} | {2×} | {3×} | 3.0 | {Small} | {Medium, selected} | {Large} | {Make a GIF} | Make a GIF | {Choose a different video} | Choose a different video
+['./cache/Tenzy-1798144373425.gif']
+pulled c-gif.gif 15501
+CRASH LOG: none
+None
+
+[300 s]
