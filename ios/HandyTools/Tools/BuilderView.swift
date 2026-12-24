@@ -2035,6 +2035,16 @@ struct BuilderView: View {
         }
         planning = true; askFocused = false
         let request = ask
+        // One decision for what the words want (Wish): something of theirs is looked up, a tool asked for by name opens, a sum is already answered
+        // above the box; everything else is planned as steps, as before.
+        let w = Wish.read(request, tools: BuilderView.meaningHits(request, flows: []).filter { $0.kind == .tool }.map { "tool-" + $0.id })
+        if w.want == .find || (w.want == .open && w.sure) {
+            planning = false; ask = ""
+            if w.want == .find { AskStuffView.from = request }
+            NotificationCenter.default.post(name: .openTool, object: w.want == .find ? "askstuff" : String(w.jobs[0].dropFirst(5)), userInfo: ["from": "builder"])
+            return
+        }
+        if w.want == .ask, w.answer != nil { planning = false; return }
         Task {
             let said = await PlanModel.said(request)
             await MainActor.run { planning = false; planned = Planned(ask: request, said: said) }

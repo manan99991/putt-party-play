@@ -95,11 +95,15 @@ extension Wish {
         if ReminderWords.isReminder(words) || standing(s) { return Wish(want: .build, sure: true) }
         if let q = QuickAnswer.answer(words) { return Wish(want: .ask, sure: true, answer: q.line) }
         // Something of theirs: "where are my …", "find the … of my …", "the … I signed last week", "how much did I spend".
-        if Rx.of(#"\b(?:where(?:'s| is| are)|find|show me|look for|which)\b.*\b(?:my|i)\b|\b(?:how much|how many|what|when) did i\b|\bi (?:signed|scanned|saved|made|sent|took|recorded)\b"#).hit(s) { return Wish(want: .find) }
+        if Rx.of(#"\b(?:where(?:'s| is| are)|find|show me|look for|which)\b.*\b(?:my|i)\b|\b(?:how much|how many|what|when) did i\b|\bi (?:signed|scanned|saved|made|sent|took|recorded)\b"#).hit(s) {
+            // "Find my subscriptions", "find duplicate photos": a tool's own job, said the way that tool is known.
+            if let t = NearTools.ranked(words).first, t.1 >= 0.75, t.0 != "askstuff", t.0 != "memory" { return Wish(want: .open, jobs: ["tool-" + t.0]) }
+            return Wish(want: .find)
+        }
         if Rx.of(#"^\W*(?:open|launch|start|go to|take me to)\b"#).hit(s), !tools.isEmpty { return Wish(want: .open, jobs: tools, sure: true) }
         if Rx.of(#"^\W*(?:should|why|who|when|is it|are there|do i|does|what is|what are|how (?:do|does|many|much|long))\b"#).hit(s) { return Wish(want: .ask, jobs: tools) }
         // One or two words name a tool; a whole sentence asks for steps.
-        if !tools.isEmpty, s.split(separator: " ").count <= 3 { return Wish(want: .open, jobs: tools, sure: true) }
+        if !tools.isEmpty, s.split(separator: " ").count <= 3 { return Wish(want: .open, jobs: tools) }
         return Wish(want: tools.isEmpty ? .unclear : .build, jobs: tools)
     }
 

@@ -250,7 +250,7 @@ struct Joining: Sendable {
         guard let f = try? JSONDecoder().decode(File.self, from: data), f.w.count == f.kinds.count, f.w.allSatisfy({ $0.count == Self.base.count + f.groups.count }) else { return nil }
         kinds = f.kinds; groups = f.groups.map { ($0[0], Array($0.dropFirst())) }; w = f.w; a = f.a
     }
-    static let shared: Joining? = Bundle.main.url(forResource: "whatisit", withExtension: "json").flatMap { try? Data(contentsOf: $0) }.flatMap(Joining.init)
+    static let shared: Joining? = WhatIsItModel.file("json").flatMap(Joining.init)
     static let base = ["one", "body", "few", "none", "cover", "tall", "face", "faces", "pet", "qr", "bar", "screen", "wide"]
 
     func marks(_ l: WhatIsIt.Look, qr: Bool, bar: Bool) -> [Double] {

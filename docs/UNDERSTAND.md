@@ -1,0 +1,174 @@
+# What is this, and what do they want
+
+One engine answers both, on the phone, for every way in. iPhone is written; this is what Android copies, step by step. Nothing is sent, nothing is
+kept but the kinds people corrected (counts only). Change a rule here and in both apps together.
+
+| Part | iPhone file | Android |
+|---|---|---|
+| Type from the bytes | Engines/WhatIsItType.swift | same steps, pure Kotlin |
+| Word model | Engines/WhatIsItModel.swift + Resources/whatisit.bin | same file, same tokens |
+| Joining and deciding | Engines/WhatIsIt.swift + Resources/whatisit.json | same file, same marks |
+| Kind to jobs, names | Engines/WhatIsItJobs.swift | same table, own tool ids (ToolRoutes) |
+| Looking at it | Engines/WhatIsItEyes.swift, WhatIsItSeen.swift | ML Kit text, labels, faces, codes |
+| What they want | Engines/Wish.swift | same steps |
+| The page | Tools/GuideView.swift (`thePage`), Tools/GivenPage.swift | same order of rows |
+| Tests | WhatIsItPageTests, WhatIsItScoreTests | the same test set |
+
+## 1. The type (at once)
+
+From the file's own bytes; the name's ending only when the bytes say nothing. photo, gif (more than one frame), video, audio, pdf, word, sheet, slides,
+text, web, link, contact, event, email, book, zip, other. State: fine, empty, damaged (cut off: no end mark, no list of contents), locked. An MP4 with no
+picture track is audio. A ZIP box is looked into: word/, xl/, ppt/, container.xml, opendocument, iwa. Plain bytes that read as text are sorted by their first
+lines (BEGIN:VCARD, BEGIN:VCALENDAR, From:/Subject:, <html, a lone address).
+
+## 2. What it's about (about a second)
+
+1. The phone's reader gives the words with their places; its other readers give labels, faces, animals and codes.
+2. The word model: whole words, word pairs and four-letter pieces hashed into 16384 slots, plus 46 marks of the layout, give a chance for each of 33 kinds.
+3. Joining: those chances and 13 marks (how much writing, faces, codes, screenshot, wide) and groups of labels give the final chance for 43 kinds.
+4. Only one thing it can be: a passport's two printed lines (id); three or more boxes to type in (form); the careful scam check on a message (scam-like).
+
+**Sure** from 0.86, and never for the loose kinds: writing, book-page, poster, slides, object, plain-photo. Every confident mistake on the open pictures was one of
+those. Sure: "This looks like a restaurant bill". Not sure: only the plain type, which is always true, and "Is it one of these?" with the likeliest two. "Not
+right?" shows every kind on one page; what the person says wins.
+
+Words given as words: one line that is a parcel number, link or phone number by its shape; rows with the same number of tabs or commas (table); code; then the
+word model, with a question mark, a greeting, a day with an hour, and short lines counted in.
+
+Sound: twenty seconds are listened to, talk or music from 0.7. Video: vertical, long (over 3 minutes), slow motion (over 100 pictures a second), screen recording.
+
+Several together: more than half of one kind says so (receipts, pages of one paper); otherwise "5 together".
+
+The names below are shared with the sentence reader. **Never rename one.**
+
+## 3. The page
+
+Card (picture, what it is, facts that were read for certain, name) · receipts row when receipts were found · Open · four to six jobs, two by two · "Something
+else? Tell me" · "All tools for photos". Usable at once: the jobs re-order when the subject arrives and stay as they are after that.
+
+Jobs: sure, the kind's own list. Not sure, the first job of each of the likeliest four, then their second ones. Copy the words (six words or more) and Read the
+code (a QR code) are always among the first four when it isn't sure. Dropped: what this phone can't do, the same name twice. A page of words also gets Turn into Word, fourth.
+
+`*` is a ready-made flow, the rest are tools.
+
+### Photos
+| Kind | Jobs, best first |
+|---|---|
+| restaurant-bill | billsplit, *receipt-run, warranty, scan, translate, *photo-words |
+| receipt | *receipt-run, warranty, *return-by, scan, billsplit, datagrab |
+| bill | sorted, scan, *receipt-run, translate, *photo-listen, shield |
+| invoice | sorted, *receipt-run, scan, datagrab, pdfsign, translate |
+| statement | subfinder, datagrab, vault, scrub, scan, sorted |
+| expense-sheet | datagrab, scan, *photo-words, translate |
+| table | datagrab, scan, *photo-words, translate |
+| form | pdfform, scan, pdfsign, terms, translate, *photo-listen |
+| contract | terms, pdfsign, scan, *photo-listen, translate, *photo-words |
+| letter | *photo-listen, scan, translate, *photo-words, sorted, shield |
+| id | vault, scan, scrub, *photo-words |
+| business-card | cards, *photo-words, translate, scan |
+| menu | menu, translate, *photo-listen, *photo-words |
+| poster | *poster-to-event, translate, *photo-words, identify, studio |
+| ticket | *poster-to-event, scan, vault, qrwifi, *photo-words, datagrab |
+| medicine-label | medreminder, *photo-listen, translate, identify, *photo-words |
+| food-label | translate, *photo-listen, identify, *photo-words |
+| price-tag | pricecheck, identify, translate, *photo-words |
+| parking-sign | parksign, translate, *photo-words |
+| whiteboard | planner, *whiteboard-email, scan, *photo-words, translate |
+| handwriting | *photo-words, planner, scan, translate, *photo-listen |
+| list | planner, *photo-words, *whiteboard-email, scan, translate |
+| timetable | planner, datagrab, *poster-to-event, scan, *photo-words |
+| map | *photo-words, *photo-listen, translate, scan |
+| address | *photo-words, translate, *photo-listen, scan |
+| book-page | *photo-listen, *photo-words, translate, scan |
+| homework | thinking, scan, *photo-words, translate |
+| recipe | planner, *photo-words, translate, *photo-listen, scan |
+| cv | scan, *photo-words, translate, textstudio |
+| slides | *photo-words, scan, translate, *photo-listen |
+| writing | *photo-words, translate, *photo-listen, scan, identify |
+| chat | *photo-words, translate, textstudio, shield, scrub, stitch |
+| email | textstudio, *photo-words, shield, *poster-to-event, translate |
+| scam-like | shield, *photo-words, scrub, translate |
+| error | fixit, *photo-words, translate, textstudio |
+| code | *photo-words, fixit, translate |
+| qr | qrwifi, shield, identify, *photo-words |
+| person | studio, sticker, scrub, scenes, collage, animate |
+| animal | sticker, identify, studio, meme, animate, collage |
+| plant | identify, studio, sticker, animate |
+| food | identify, studio, sticker, meme |
+| product | identify, pricecheck, *photo-sell, inventory, studio, sticker |
+| object | identify, studio, *photo-sell, inventory, fixit, sticker |
+| place | studio, identify, animate, scrub, collage |
+| plain-photo | studio, scrub, fitit, identify, sticker, animate |
+
+### PDFs
+Any other PDF: pdfsign, pdfconvert, *pdf-summary, *pdf-email, pdfpages, *pdf-listen. Scanned: pdfsearchable, pdfconvert, pdfsign, *pdf-email, pdfpages, pdfform. Locked: pdfprotect (take the password off).
+
+| Kind | Jobs, best first |
+|---|---|
+| restaurant-bill | sorted, pdfconvert, *pdf-email |
+| receipt | sorted, pdfconvert, *pdf-email |
+| bill | sorted, pdfconvert, *pdf-email, pdfprotect |
+| invoice | sorted, pdfsign, pdfconvert, *pdf-email |
+| statement | subfinder, pdfconvert, pdfprotect, pdfredact |
+| form | pdfform, pdfsign, terms, *pdf-email |
+| contract | terms, pdfsign, pdfannotate, *pdf-summary |
+| letter | *pdf-listen, pdfsign, pdfconvert, *pdf-summary |
+| id | pdfprotect, pdfredact, pdfconvert |
+| ticket | pdfconvert, *pdf-email, pdfpages |
+| slides | *pdf-summary, pdfconvert, pdfpages, *pdf-email |
+| book-page | *pdf-listen, *pdf-summary, pdfconvert, pdfannotate |
+| cv | pdfconvert, *pdf-email, pdfannotate, pdfsign |
+| homework | pdfannotate, pdfform, pdfconvert |
+| expense-sheet | pdfconvert, *pdf-email, pdfpages |
+| menu | pdfconvert, *pdf-listen |
+
+### Words
+| Kind | Jobs, best first |
+|---|---|
+| message | textstudio, translate, *tidy-text, shield |
+| scam-like | shield, translate, *tidy-text |
+| email | textstudio, shield, *signature-contact, translate |
+| question | thinking, translate, textstudio |
+| event | *own-text-event, translate, untangle |
+| list | untangle, translate, *tidy-text, thinking |
+| recipe | translate, *tidy-text, *short-summary |
+| contract | terms, *short-summary, translate |
+| web-link | *page-to-pdf, *text-to-qr, shield, *clean-link |
+| phone | *whatsapp-no-save, shield, *text-to-qr |
+| address | *links-and-numbers, *text-to-qr, translate |
+| tracking-number | *links-and-numbers, *text-to-qr |
+| code | *tidy-text, textstudio |
+| table | *own-text-table, translate |
+| receipt | *own-text-expense, translate |
+| writing | *short-summary, textstudio, translate, *listen-later, *tidy-text |
+
+Video, sound, GIF and the rest: `WhatIsItJobs.jobs`.
+
+### What a tool takes
+`ToolHandoff.tools(for:)` is the one list of what takes what; "All tools" is made from it. A photo goes to a PDF tool as a one-page PDF. A PDF goes to Translate,
+Fine Print, Sorted, Scam Check and the text tool as its words (typed, or read from the first six pages), and to Data Grab and Subscriptions as pictures of its pages.
+WhatIsItPageTests fails when a job isn't a tool, can't take the thing, has no name, or a tool that takes a type is missing.
+
+## 4. What they want
+
+One decision, `Wish.read`: do, open, build, find, ask, unclear. With a thing in hand, in this order: the trained reader (when it's in and 0.8 sure); "open it";
+"every time…" (build); a small sum (answered); several steps the planner is sure of (run on this very thing); the job whose sentences are nearest. From 0.62 with a
+clear lead it starts; from 0.34 up to three are offered; under that Tenzy says it can't and shows the closest. "This" and "it" become the file's noun for the planner.
+Examples per job are in `Wish.said` and `NearTools.said`; add an example, never a rule. None may be a sentence of the test set.
+
+### The sentence reader (agreed 24 Dec, unchanged)
+`Wish.reader` is the plug: a `SentenceReader`.
+
+IN: the sentence, and marks of the thing in hand, never its contents. `kind`: photo, screenshot, video, audio, pdf, text, link, contact, sheet, word, zip, other, none.
+`count`: 1, 2-5, more. `shows`: the names above, several allowed; "unsure" alone or with the likeliest two; and vertical, long, screen-recording, speech, typed-pdf,
+scanned-pdf, locked-pdf, same-kind, same-paper, mixed, handwriting. A name it doesn't know counts as "none". The sentence wins over a wrong mark.
+
+OUT: `want` (do, open, build, find, ask, unclear); `start` (what the steps begin from); for every step and tool a score, "wanted" or "must not happen", and an order; "none" for what
+Tenzy can't do; values as places in the sentence: size, seconds, time, language, pages, count, speed, words, dimensions, format, password, number, platform, person.
+Search uses the same scores, sorted.
+
+## 5. Measuring
+
+`.github/what-lab`: 326 real openly licensed photos (list and licences only; the job fetches them and deletes them), 138 made papers, 84 odd files, 36 texts, 100 sentences, each with
+its right answers written first and a part kept apart. Real and made are always given separately. `python3 train/train.py`, `train/fit.py`, `train/export.py` make the two
+resource files. Open pictures and practice photos tune; the apart part is only scored.

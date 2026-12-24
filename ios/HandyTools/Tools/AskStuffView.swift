@@ -8,6 +8,8 @@ struct AskStuffView: View {
     @State private var answer: AskStuff.Answer?
     @State private var asked = ""
     @FocusState private var typing: Bool
+    /// A question already asked in Home's box: answered as the page opens.
+    @MainActor static var from: String?
     static let tries = ["Receipts from last month", "Unpaid invoices", "How many miles did I drive this year?"]
 
     var body: some View {
@@ -31,7 +33,7 @@ struct AskStuffView: View {
         .scrollDismissesKeyboard(.immediately)
         .background(Ground())
         .navigationTitle(L("Ask your stuff")).navigationBarTitleDisplayMode(.inline)
-        .task { everything = await AskStuff.gather(); if !asked.isEmpty { ask() } }
+        .task { if let f = Self.from { Self.from = nil; question = f; asked = f }; everything = await AskStuff.gather(); if !asked.isEmpty { ask() } }
     }
 
     @ViewBuilder private func results(_ a: AskStuff.Answer) -> some View {

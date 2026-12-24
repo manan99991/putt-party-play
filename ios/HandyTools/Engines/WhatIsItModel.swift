@@ -25,7 +25,13 @@ struct WhatIsItModel: Sendable {
         guard kinds.count == k else { return nil }
     }
 
-    static let shared: WhatIsItModel? = Bundle.main.url(forResource: "whatisit", withExtension: "bin").flatMap { try? Data(contentsOf: $0) }.flatMap(WhatIsItModel.init)
+    static let shared: WhatIsItModel? = file("bin").flatMap(WhatIsItModel.init)
+    /// The numbers are kept once, in the app; the Share sheet reads them from the app around it.
+    static func file(_ ext: String) -> Data? {
+        let b = Bundle.main; if let u = b.url(forResource: "whatisit", withExtension: ext) { return try? Data(contentsOf: u) }
+        guard b.bundlePath.hasSuffix(".appex") else { return nil }
+        return try? Data(contentsOf: b.bundleURL.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("whatisit." + ext))
+    }
 
     /// Each kind and its chance, likeliest first.
     func read(_ page: Page) -> [(kind: String, chance: Double)] {
