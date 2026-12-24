@@ -179,3 +179,25 @@ Test Suite 'WowThinkTests' failed at 2026-12-24 19:17:08.225.
 ** TEST EXECUTE FAILED **
 ROOM least free while it ran: 34 GB
 SPLIT 19:18:56 run 2 of 7, 74 min left, load { 331.04 399.03 304.90 }
+Test Case '-[HandyToolsTests.WowPDFTests testANameLeftOnAnotherPageIsPointedOut]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testANameLeftOnAnotherPageIsPointedOut]' passed (14.672 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testATypedNameIsFoundOnEveryPageAndIsGoneAfterwards]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testATypedNameIsFoundOnEveryPageAndIsGoneAfterwards]' passed (13.779 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testAWordHalfUnderABoxIsGoneWhole]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPDFTests.swift:187: error: -[HandyToolsTests.WowPDFTests testAWordHalfUnderABoxIsGoneWhole] : XCTAssertTrue failed - above and below: what can be seen should be found: Keys go on Monday
+Test Case '-[HandyToolsTests.WowPDFTests testAWordHalfUnderABoxIsGoneWhole]' failed (15.552 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testRedactLeavesNothingBehindAnywhereInTheFile]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testRedactLeavesNothingBehindAnywhereInTheFile]' passed (8.220 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testShortNamesCountAsWholeWords]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testShortNamesCountAsWholeWords]' passed (17.103 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testTheProofCatchesAFileThatOnlyCoversTheWords]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testTheProofCatchesAFileThatOnlyCoversTheWords]' passed (1.476 seconds).
+Test Case '-[HandyToolsTests.WowPDFTests testTheTrapFileReallyHoldsEverythingItShould]' started.
+Test Case '-[HandyToolsTests.WowPDFTests testTheTrapFileReallyHoldsEverythingItShould]' passed (0.005 seconds).
+Test Suite 'WowPDFTests' failed at 2026-12-24 19:21:11.932.
+	 Executed 7 tests, with 1 failure (0 unexpected) in 70.807 (70.823) seconds
+	 Executed 7 tests, with 1 failure (0 unexpected) in 70.807 (70.824) seconds
+	 Executed 7 tests, with 1 failure (0 unexpected) in 70.807 (70.829) seconds
+** TEST EXECUTE FAILED **
+ROOM least free while it ran: 34 GB
+SPLIT 19:23:49 run 3 of 7, 69 min left, load { 317.12 390.01 330.17 }
