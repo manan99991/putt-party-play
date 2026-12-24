@@ -128,7 +128,7 @@ final class WhatIsItScoreTests: XCTestCase {
                 let p = r[0].split(separator: " ").map(String.init), id = marksAt == 3 ? r[0] : "f\(i)"
                 let kind = marksAt == 3 ? r[2] : p[0], marks = marksAt == 3 ? (r[3] == "none" ? [] : [r[3]]) : Array(p.dropFirst(2))
                 if let (a, load) = Self.held(kind, marks) { say("newwish", id, told(Wish.read(r[first], file: a, kind: load.kind, offered: PageJobs.all(a, load)))) }
-                else { say("newwish", id, told(Wish.read(r[first], tools: BuilderView.meaningHits(r[first], flows: ChainTemplates.listed).filter { $0.kind == .tool }.map { "tool-" + $0.id }))) }
+                else { say("newwish", id, told(Wish.read(r[first], tools: BuilderView.meaningHits(Wish.named(r[first]), flows: ChainTemplates.listed).filter { $0.kind == .tool }.map { "tool-" + $0.id }))) }
             }
         }
     }

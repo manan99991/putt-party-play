@@ -54,7 +54,7 @@ final class ToolHandoff {
         case .pdf: return ["pdfsign", "pdfform", "pdfannotate", "pdfredact", "pdfpages", "pdfconvert", "pdfsearchable", "pdfprotect", "fitit", "terms", "translate", "sorted", "datagrab", "subfinder", "shield", "textstudio", "vault", "zipmaker"]
         case .image, .photoFile: return ["scrub", "fitit", "formatfix", "studio", "sticker", "animate", "celebrate", "collage", "faceemoji", "comicstrip", "scenes", "meme", "menu", "cards", "identify", "shield", "scan",
                                           "billsplit", "warranty", "datagrab", "translate", "planner", "sorted", "pricecheck", "parksign", "fixit", "medreminder", "qrwifi", "terms", "textstudio", "thinking", "subfinder", "vault", "stitch", "inventory", "pdfsign", "pdfform", "zipmaker"]
-        case .audio: return ["meetingnotes", "audioclean", "audioedit", "audiocompress", "audiomix", "audiotags", "audioconvert", "zipmaker"]
+        case .audio: return ["meetingnotes", "audioclean", "audioedit", "ringtone", "audiocompress", "audiomix", "audiotags", "audioconvert", "zipmaker"]
         // Every tool that can work on a video, named as a video job (Guide.videoNames): edit it, make it stunning, send it,
         // join or speed it, take its sound out (MP3/M4A, ringtone, cleaned up, trimmed, small) and get its words. precheck
         // fails if a tool that opens videos is missing here. Soundboard is the one left out: on a video, "Give a video a

@@ -28,7 +28,7 @@ lines (BEGIN:VCARD, BEGIN:VCALENDAR, From:/Subject:, <html, a lone address).
 3. Joining: those chances and 13 marks (how much writing, faces, codes, screenshot, wide) and groups of labels give the final chance for 43 kinds.
 4. Only one thing it can be: a passport's two printed lines (id); three or more boxes to type in (form); the careful scam check on a message (scam-like).
 
-**Sure** from 0.86, and never for the loose kinds: writing, book-page, poster, slides, object, plain-photo. Every confident mistake on the open pictures was one of
+**Sure** from 0.8, and never for the loose kinds: writing, book-page, poster, slides, object, plain-photo. Every confident mistake on the open pictures was one of
 those. Sure: "This looks like a restaurant bill". Not sure: only the plain type, which is always true, and "Is it one of these?" with the likeliest two. "Not
 right?" shows every kind on one page; what the person says wins.
 

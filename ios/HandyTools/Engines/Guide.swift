@@ -196,7 +196,7 @@ enum Guide {
         case "video": return "edit"
         case "audiomix": return "edit"
         case "audiotags": return kind == .audio ? "edit" : "more"
-        case "audioclean", "audioedit": return "edit"
+        case "audioclean", "audioedit", "ringtone": return "edit"
         case "studio": return kind == .image || kind == .photoFile ? "better" : "share"
         case "zipmaker": return kind == .file ? "more" : "share"
         default: return "more"

@@ -71,9 +71,10 @@ extension Wish {
         if let c = answer.chain, answer.sure, answer.cannot.isEmpty, c.problem(starting: kind) == nil, c.unavailable == nil, c.steps.count > 1 || c.steps.first?.settings.isEmpty == false && (ranked.first?.score ?? 0) < sure {
             return Wish(want: .do, jobs: ranked.prefix(2).map(\.id), sure: true, plan: c)
         }
-        guard let best = ranked.first, best.score >= near else {
+        let beyond = !PlanComplete.beyond(" " + said + " ").isEmpty
+        guard let best = ranked.first, best.score >= (beyond ? sure : near) else {
             // Nothing here does it. Said plainly when it was an order; when it was only a word or two, the page asks again.
-            let order = PlanReader.outside(said) || !PlanComplete.beyond(" " + said + " ").isEmpty || PlannerWords.words(said).count > 1
+            let order = PlanReader.outside(said) || beyond || PlannerWords.words(said).count > 1
             return Wish(want: .unclear, jobs: Array(offered.prefix(3)), cannot: order ? [words] : [])
         }
         let second = ranked.count > 1 ? ranked[1].score : 0
@@ -87,6 +88,11 @@ extension Wish {
 
     // MARK: with nothing in hand
 
+    /// "Open the translate tool" → "translate": what is looked for among the tools' names.
+    static func named(_ raw: String) -> String {
+        let s = Rx.of(#"(?i)^\W*(?:please )?(?:open|launch|start|go to|take me to)\b(?: the| my| a)?|\b(?:tool|app|page|helper)\W*$"#).replace(raw, " ").trimmingCharacters(in: .whitespaces)
+        return s.isEmpty ? raw : s
+    }
     /// Home's box. `tools`: what the search finds for the words, best first, already sorted by meaning.
     static func read(_ raw: String, tools: [String]) -> Wish {
         let words = raw.trimmingCharacters(in: .whitespacesAndNewlines); guard !words.isEmpty else { return Wish() }
@@ -97,7 +103,8 @@ extension Wish {
         // Something of theirs: "where are my …", "find the … of my …", "the … I signed last week", "how much did I spend".
         if Rx.of(#"\b(?:where(?:'s| is| are)|find|show me|look for|which)\b.*\b(?:my|i)\b|\b(?:how much|how many|what|when) did i\b|\bi (?:signed|scanned|saved|made|sent|took|recorded)\b"#).hit(s) {
             // "Find my subscriptions", "find duplicate photos": a tool's own job, said the way that tool is known.
-            if let t = NearTools.ranked(words).first, t.1 >= 0.75, t.0 != "askstuff", t.0 != "memory" { return Wish(want: .open, jobs: ["tool-" + t.0]) }
+            let made = Rx.of(#"\b(?:i|we) (?:signed|scanned|saved|made|sent|took|recorded|bought|paid)\b"#).hit(s)
+            if !made, let t = NearTools.ranked(words).first, t.1 >= 0.75, t.0 != "askstuff", t.0 != "memory" { return Wish(want: .open, jobs: ["tool-" + t.0]) }
             return Wish(want: .find)
         }
         if Rx.of(#"^\W*(?:open|launch|start|go to|take me to)\b"#).hit(s), !tools.isEmpty { return Wish(want: .open, jobs: tools, sure: true) }
@@ -124,12 +131,12 @@ extension Wish {
     static let said: [String: [String]] = [
         "word": ["convert to word", "turn it into a word document", "docx", "a doc I can edit", "a word file I can type in", "microsoft word"],
         "tool-scan": ["save as pdf", "a pdf of it", "pdf please"],
-        "tool-billsplit": ["divide it by 3 people", "split it evenly", "share the cost between us", "everyone's part"],
+        "tool-billsplit": ["divide it by 3 people", "split it evenly", "share the cost between us", "everyone's part", "what each of us pays", "each person's part"],
         "tool-warranty": ["when can I return it", "keep it for the guarantee"],
         "chain-receipt-run": ["log this expense", "add it to my spending"],
         "chain-return-by": ["last day to return", "warn me before the return window closes"],
-        "chain-poster-to-event": ["save the date", "make it an event"],
-        "chain-own-text-event": ["save the date", "make it an event"],
+        "chain-poster-to-event": ["save the date", "make it an event", "into my calendar app"],
+        "chain-own-text-event": ["save the date", "make it an event", "into my calendar app"],
         "tool-datagrab": ["rows and columns I can edit", "csv of it"],
         "chain-photo-words": ["copy the words", "get the text", "write out the text", "text out of the picture"],
         "chain-photo-listen": ["read it aloud", "say it out loud", "speak it", "read aloud"], "chain-pdf-listen": ["read it aloud", "listen to it", "speak it", "read aloud"],
@@ -140,7 +147,7 @@ extension Wish {
         "tool-pdfform": ["fill it out", "type my answers on it", "complete the form"], "tool-pdfsign": ["sign here", "my signature on it"],
         "tool-terms": ["any catch", "what does the small print mean"], "tool-pdfpages": ["keep the first page", "take out page 3", "drop the last page", "keep just the first page"],
         "tool-pdfprotect": ["lock it", "lock it with a code"], "tool-pdfsearchable": ["find words inside the scan"], "tool-pdfredact": ["cover private parts"],
-        "tool-parksign": ["how long can I stay", "am I allowed to stop here"], "tool-medreminder": ["tell me when the next pill is due", "dose times"],
+        "tool-parksign": ["how long can I stay", "am I allowed to stop here"], "tool-medreminder": ["tell me when the next pill is due", "dose times", "remind me when to take my pills"],
         "tool-shield": ["is it fake", "looks fake", "is it safe to answer"], "tool-vault": ["keep it private", "keep it where nobody sees it"],
         "tool-scrub": ["hide my address", "cover the face", "location off"], "tool-sticker": [],
         "tool-studio": ["cut the background away", "brighter", "nicer"], "tool-identify": ["tell me the name of it"],
@@ -150,7 +157,7 @@ extension Wish {
         "tool-audioconvert": ["the audio only", "only the audio", "wav please"], "tool-video": ["trim it", "slow it down", "shorten the clip", "loop it"],
         "tool-post": ["make it fit instagram", "for my reel", "ready for instagram"], "tool-ringtone": ["use it when people call"], "tool-audioclean": ["make the voice clearer", "you can't hear them well", "hiss in the background"],
         "voices": ["change the voice", "deeper voice", "a deeper voice", "sound like someone else"], "chain-memo-to-notes": ["as text"],
-        "tool-textstudio": ["fix the spelling", "answer them", "friendlier wording"], "tool-translate": ["translate it", "in my language", "what language is it"],
+        "tool-textstudio": ["fix the spelling", "answer them", "friendlier wording", "a shorter version"], "tool-translate": ["translate it", "in my language", "what language is it"],
         "chain-text-to-qr": ["a code people can scan"], "tool-qrwifi": ["scan the code"], "tool-planner": ["make a list of it", "to do list out of it"], "chain-whiteboard-email": ["send the tasks to my mail"],
         "tool-animate": ["make it move", "make a video of it"], "tool-collage": ["put them together"], "tool-zipmaker": ["zip it"]]
 
@@ -185,6 +192,6 @@ extension Wish {
             best[l.id] = best[l.id].map { max($0, score) + 0.08 * min($0, score) } ?? score
         }
         let place = Dictionary(offered.enumerated().map { ($1, $0) }, uniquingKeysWith: min)
-        return best.map { (id: $0.key, score: $0.value + 0.15 * max(0, 1 - Double(place[$0.key] ?? 9) / 6)) }.sorted { $0.score != $1.score ? $0.score > $1.score : $0.id < $1.id }
+        return best.map { (id: $0.key, score: $0.value + 0.25 * max(0, 1 - Double(place[$0.key] ?? 9) / 8)) }.sorted { $0.score != $1.score ? $0.score > $1.score : $0.id < $1.id }
     }
 }

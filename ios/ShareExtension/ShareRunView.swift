@@ -499,7 +499,7 @@ struct ShareRunView: View {
                         } } icon: { Image(systemName: "receipt").foregroundStyle(.green) }
                     }.accessibilityIdentifier("share-receipts")
                 } footer: {
-                    if model.looking { Text(L("Still looking…")) } else if model.receipts < model.photos.count { Text(LF("%1$d of %2$d photos are receipts", model.receipts, model.photos.count)) }
+                    if model.looking { Text(L("Still looking…")) } else if model.receipts < model.photos.count { Text(LF("%1$d of %2$d photos look like receipts", model.receipts, model.photos.count)) }
                 }
             } else if model.looking {
                 Section { HStack(spacing: 10) { ProgressView(); Text(L("Looking for receipts…")).foregroundStyle(.secondary) } }

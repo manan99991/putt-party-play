@@ -51,7 +51,7 @@ import SwiftUI
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
         func shoot(_ name: String, _ g: Given?, big: Bool = false, language: String? = nil) async throws {
             guard let g else { print("SHOW|\(name)|missing"); return }
-            let was = Localizer.chosen; if let language { Localizer.shared.use(language) }
+            print("SHOW|\(name)|start"); let was = Localizer.chosen; if let language { Localizer.shared.use(language) }
             // The largest text is taken on a taller window, so the whole page can be judged in one picture.
             let w = UIWindow(windowScene: scene); w.frame = CGRect(x: 0, y: 0, width: 393, height: big ? 2000 : 852)
             let page = GuideView(given: g, mine: []).environmentObject(StoreManager.shared).environmentObject(ThemeManager.shared).environment(\.dynamicTypeSize, big ? .accessibility5 : .large)
@@ -69,7 +69,7 @@ import SwiftUI
             }
         }
         let lease = dir.appendingPathComponent("Lease.pdf"); try contract.write(to: lease)
-        let film = await SampleAssets.movie(seconds: 200, withSound: true)
+        let film = await SampleAssets.movie(seconds: 185, size: CGSize(width: 320, height: 180), withSound: true); print("SHOW|film|\(film != nil)")
         let message = "Hi Sam, are you coming on Saturday? We're meeting at Luigi's at 7:30. Let me know so I can book the table. Maria"
         for big in [false, true] {
             try await shoot("bill", await files("bill1.jpg"), big: big); try await shoot("contract", await Task.detached { FileLanding.given(for: [lease]) }.value, big: big)

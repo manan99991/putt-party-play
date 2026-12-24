@@ -423,7 +423,7 @@ struct GuideView: View {
                 ActionRow(icon: "receipt", tint: Color(hex: 0x10B981), preview: receipts.entries.first.flatMap { receipts.thumbs[$0.id] },
                           title: n == 1 ? L("Read 1 receipt") : String(format: L("Read %d receipts"), n),
                           line: L("Into your expenses or Excel"),
-                          best: receipts.reading ? L("Still looking…") : some ? String(format: L("%1$d of %2$d photos are receipts"), n, given.count) : L("These are receipts"))
+                          best: receipts.reading ? L("Still looking…") : some ? String(format: L("%1$d of %2$d photos look like receipts"), n, given.count) : L("These look like receipts"))
             }.buttonStyle(.plain).accessibilityIdentifier("receipts-read")
         } else if receipts.reading {
             ToolProgressBar(value: receipts.progress, label: L("Looking for receipts…"), showsTime: false).accessibilityIdentifier("receipts-looking")

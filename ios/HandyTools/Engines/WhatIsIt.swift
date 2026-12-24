@@ -70,7 +70,7 @@ enum WhatIsIt {
     }
 
     /// Said as a fact only from here on. Below it the page asks. Set on the open test pictures so that fewer than 1 in 100 are said wrongly.
-    static let sureFrom = 0.86
+    static let sureFrom = 0.8
 
     // MARK: deciding
 
