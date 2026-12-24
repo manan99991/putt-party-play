@@ -1,0 +1,4 @@
+NEWWORK| asks before leaving: [measure, videofx]
+NEWWORK| asks before leaving: [vault]
+NEWWORK| asks before leaving: [voice, audiomix, audiotags, meetingnotes]
+NEWWORK| asks before leaving: [pricecheck, pricewatch, wallet, claimpack]

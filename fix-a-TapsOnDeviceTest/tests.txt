@@ -1,0 +1,244 @@
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.TapsOnDeviceTest:
+INSTRUMENTATION_STATUS: test=picturesAndVideosAskFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[procam: a photo was taken]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.TapsOnDeviceTest.done(TapsOnDeviceTest.kt:56)
+	at com.handytools.app.TapsOnDeviceTest.picturesAndVideosAskFirst(TapsOnDeviceTest.kt:102)
+
+INSTRUMENTATION_STATUS: stream=
+Error in picturesAndVideosAskFirst(com.handytools.app.TapsOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[procam: a photo was taken]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.TapsOnDeviceTest.done(TapsOnDeviceTest.kt:56)
+	at com.handytools.app.TapsOnDeviceTest.picturesAndVideosAskFirst(TapsOnDeviceTest.kt:102)
+
+INSTRUMENTATION_STATUS: test=picturesAndVideosAskFirst
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=stopInTheReadyToPostCard
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the saved tool is there
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.TapsOnDeviceTest.stopInTheReadyToPostCard(TapsOnDeviceTest.kt:77)
+
+INSTRUMENTATION_STATUS: stream=
+Error in stopInTheReadyToPostCard(com.handytools.app.TapsOnDeviceTest):
+java.lang.AssertionError: the saved tool is there
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.TapsOnDeviceTest.stopInTheReadyToPostCard(TapsOnDeviceTest.kt:77)
+
+INSTRUMENTATION_STATUS: test=stopInTheReadyToPostCard
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=startAgainOnSignFormAndMarkUp
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=startAgainOnSignFormAndMarkUp
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=stopInMakeItTall
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: and it can be made after all
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.TapsOnDeviceTest.stopInMakeItTall(TapsOnDeviceTest.kt:72)
+
+INSTRUMENTATION_STATUS: stream=
+Error in stopInMakeItTall(com.handytools.app.TapsOnDeviceTest):
+java.lang.AssertionError: and it can be made after all
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.TapsOnDeviceTest.stopInMakeItTall(TapsOnDeviceTest.kt:72)
+
+INSTRUMENTATION_STATUS: test=stopInMakeItTall
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theVaultAsksFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theVaultAsksFirst
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=recordingsAskFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[audioedit: null]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.TapsOnDeviceTest.done(TapsOnDeviceTest.kt:56)
+	at com.handytools.app.TapsOnDeviceTest.recordingsAskFirst(TapsOnDeviceTest.kt:96)
+
+INSTRUMENTATION_STATUS: stream=
+Error in recordingsAskFirst(com.handytools.app.TapsOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[audioedit: null]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.TapsOnDeviceTest.done(TapsOnDeviceTest.kt:56)
+	at com.handytools.app.TapsOnDeviceTest.recordingsAskFirst(TapsOnDeviceTest.kt:96)
+
+INSTRUMENTATION_STATUS: test=recordingsAskFirst
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=listsAndPapersAskFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[shared receipts: Back didn't ask]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.TapsOnDeviceTest.done(TapsOnDeviceTest.kt:56)
+	at com.handytools.app.TapsOnDeviceTest.listsAndPapersAskFirst(TapsOnDeviceTest.kt:114)
+
+INSTRUMENTATION_STATUS: stream=
+Error in listsAndPapersAskFirst(com.handytools.app.TapsOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[shared receipts: Back didn't ask]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.TapsOnDeviceTest.done(TapsOnDeviceTest.kt:56)
+	at com.handytools.app.TapsOnDeviceTest.listsAndPapersAskFirst(TapsOnDeviceTest.kt:114)
+
+INSTRUMENTATION_STATUS: test=listsAndPapersAskFirst
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=stopInTheGifMaker
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=stopInTheGifMaker
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=stopWhilePuttingOnACover
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.TapsOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=stopWhilePuttingOnACover
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1,757.909
+There were 5 failures:
+1) picturesAndVideosAskFirst(com.handytools.app.TapsOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[procam: a photo was taken]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.TapsOnDeviceTest.done(TapsOnDeviceTest.kt:56)
+	at com.handytools.app.TapsOnDeviceTest.picturesAndVideosAskFirst(TapsOnDeviceTest.kt:102)
+2) stopInTheReadyToPostCard(com.handytools.app.TapsOnDeviceTest)
+java.lang.AssertionError: the saved tool is there
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.TapsOnDeviceTest.stopInTheReadyToPostCard(TapsOnDeviceTest.kt:77)
+3) stopInMakeItTall(com.handytools.app.TapsOnDeviceTest)
+java.lang.AssertionError: and it can be made after all
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.TapsOnDeviceTest.stopInMakeItTall(TapsOnDeviceTest.kt:72)
+4) recordingsAskFirst(com.handytools.app.TapsOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[audioedit: null]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.TapsOnDeviceTest.done(TapsOnDeviceTest.kt:56)
+	at com.handytools.app.TapsOnDeviceTest.recordingsAskFirst(TapsOnDeviceTest.kt:96)
+5) listsAndPapersAskFirst(com.handytools.app.TapsOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[shared receipts: Back didn't ask]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.TapsOnDeviceTest.done(TapsOnDeviceTest.kt:56)
+	at com.handytools.app.TapsOnDeviceTest.listsAndPapersAskFirst(TapsOnDeviceTest.kt:114)
+
+FAILURES!!!
+Tests run: 9,  Failures: 5
+
+
+INSTRUMENTATION_CODE: -1
