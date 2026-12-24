@@ -146,7 +146,7 @@ extension Wish {
         "tool-cards": ["save the number", "keep this contact", "new contact"],
         "tool-pdfform": ["fill it out", "type my answers on it", "complete the form"], "tool-pdfsign": ["sign here", "my signature on it"],
         "tool-terms": ["any catch", "what does the small print mean"], "tool-pdfpages": ["keep the first page", "take out page 3", "drop the last page", "keep just the first page"],
-        "tool-pdfprotect": ["lock it", "lock it with a code"], "tool-pdfsearchable": ["find words inside the scan"], "tool-pdfredact": ["cover private parts"],
+        "tool-pdfprotect": ["lock it", "lock it with a code"], "tool-pdfsearchable": ["find words inside the scan", "search the text of a scan"], "tool-pdfredact": ["cover private parts"],
         "tool-parksign": ["how long can I stay", "am I allowed to stop here"], "tool-medreminder": ["tell me when the next pill is due", "dose times", "remind me when to take my pills"],
         "tool-shield": ["is it fake", "looks fake", "is it safe to answer"], "tool-vault": ["keep it private", "keep it where nobody sees it"],
         "tool-scrub": ["hide my address", "cover the face", "location off"], "tool-sticker": [],
@@ -176,6 +176,12 @@ extension Wish {
         let all = Double(Set(lines.map(\.id)).count)
         return m.mapValues { 0.35 + log(1 + all / Double($0.count)) }
     }()
+    /// Every language Tenzy translates into, by its name in each of the app's nine languages, as the phone itself writes them ("auf Deutsch", "en español", "英語で").
+    private static let tongues: Set<String> = Set(["en", "es", "fr", "de", "it", "pt", "hi", "ja", "zh"].flatMap { l in ChainText.languages.compactMap { Locale(identifier: l).localizedString(forLanguageCode: $0.code)?.lowercased() } }.filter { ($0.count >= 5 || $0.unicodeScalars.contains { $0.value > 0x24F }) && !$0.contains("(") })
+    private static func names(_ raw: String) -> Bool {
+        let s = raw.lowercased(); if s.contains(where: { $0.unicodeScalars.first!.value > 0x2E80 }) { return tongues.contains { $0.unicodeScalars.first!.value > 0x2E80 && s.contains($0) } }
+        return s.split { !$0.isLetter && !$0.unicodeScalars.contains { $0.properties.generalCategory == .nonspacingMark || $0.properties.generalCategory == .spacingMark } }.contains { tongues.contains(String($0)) }
+    }
     private static func length(_ s: String) -> Bool { Rx.of(#"\b\d+ ?(?:s|secs?|seconds?|mins?|minutes?)\b|\b\d+:\d\d\b"#).hit(s) }
     /// Jobs that answer a question about the thing. Any other job is offered, never started, when what was said is a question: "is this ok to sign" must not open the signing page.
     static let answers: Set<String> = ["tool-shield", "tool-terms", "tool-identify", "tool-parksign", "tool-billsplit", "tool-menu", "tool-pricecheck", "tool-fixit", "tool-thinking", "tool-qrwifi", "chain-photo-words", "chain-photo-listen", "chain-pdf-summary", "tool-translate"]
@@ -198,7 +204,7 @@ extension Wish {
         let place = Dictionary(offered.enumerated().map { ($1, $0) }, uniquingKeysWith: min)
         // A value in the sentence says what it's for: a language, a size, a time, page numbers.
         let said = PlannerWords.tidy(PlanReader.english(raw)).lowercased()
-        for (id, there) in [("tool-translate", PlanReader.language(said) != nil), ("tool-fitit", !ChainPlanner.sizes(in: said).isEmpty), ("tool-video", length(said)), ("tool-audioedit", length(said)), ("tool-pdfpages", Rx.of(#"\bpages? \d|\b\d+(?:st|nd|rd|th)? page\b"#).hit(said))] where there && can.contains(id) { best[id, default: 0] += 0.4 }
+        for (id, there) in [("tool-translate", PlanReader.language(said) != nil || names(raw)), ("tool-fitit", !ChainPlanner.sizes(in: said).isEmpty), ("tool-video", length(said)), ("tool-audioedit", length(said)), ("tool-pdfpages", Rx.of(#"\bpages? \d|\b\d+(?:st|nd|rd|th)? page\b"#).hit(said))] where there && can.contains(id) { best[id, default: 0] += 0.4 }
         return best.map { (id: $0.key, score: $0.value + 0.25 * max(0, 1 - Double(place[$0.key] ?? 9) / 8)) }.sorted { $0.score != $1.score ? $0.score > $1.score : $0.id < $1.id }
     }
 }
