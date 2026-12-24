@@ -58,7 +58,7 @@ Papers, clips and photos are made up (android/qa/audit/make_fixtures.py). The sc
 Total: 135 bugs (8 blocks the job, 38 wrong result, 71 annoying, 18 small), 17 gaps against the iPhone, 39 looks.
 
 Fixed so far: 135 of 135 bugs; still open: 0 blocks the job, 0 wrong result, 0 annoying, 0 small. 
-Of the 135: 132 tested (something that ran would fail if the bug came back), 1 tested by hand, 0 read only (the new code was read, nothing that ran proves it).
+Of the 135: 132 tested (something that ran would fail if the bug came back), 1 tested by hand, 0 read only, 1 not testable on an emulator, 1 about a tool no longer in the app. The tests found 6 still there after they had been called fixed; those are repaired on 24 Dec.
 
 ## Bugs, worst first
 
