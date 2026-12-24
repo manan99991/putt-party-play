@@ -122,4 +122,60 @@ Test Case '-[HandyToolsTests.WowLifeTests testTheRightLetterToTheRightAddress]' 
 Test Case '-[HandyToolsTests.WowLifeTests testTheRightLetterToTheRightAddress]' passed (0.020 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testTheSpreadsheetGoesOutAndComesBackTheSame]' started.
 Test Case '-[HandyToolsTests.WowLifeTests testTheSpreadsheetGoesOutAndComesBackTheSame]' passed (0.005 seconds).
-Test Case '-[HandyToolsTest
+Test Case '-[HandyToolsTests.WowLifeTests testTheWaiterCardIsWholeInEveryLanguage]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testTheWaiterCardIsWholeInEveryLanguage]' passed (0.024 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testWhatWasTypedStaysAndANewStatementOnlyAdds]' started.
+Test Case '-[HandyToolsTests.WowLifeTests testWhatWasTypedStaysAndANewStatementOnlyAdds]' passed (0.017 seconds).
+Test Suite 'WowLifeTests' failed at 2026-12-24 19:17:04.570.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 0.787 (0.851) seconds
+Test Case '-[HandyToolsTests.WowTalkTests testAddressesAndNumbersAreLookedAt]' started.
+Test Case '-[HandyToolsTests.WowTalkTests testAddressesAndNumbersAreLookedAt]' passed (0.055 seconds).
+Test Case '-[HandyToolsTests.WowTalkTests testAfterAScamTheFirstStepsComeFirst]' started.
+Test Case '-[HandyToolsTests.WowTalkTests testAfterAScamTheFirstStepsComeFirst]' passed (1.360 seconds).
+Test Case '-[HandyToolsTests.WowTalkTests testAnUnfinishedRecordingStillPlays]' started.
+Test Case '-[HandyToolsTests.WowTalkTests testAnUnfinishedRecordingStillPlays]' passed (0.285 seconds).
+Test Case '-[HandyToolsTests.WowTalkTests testAQuestionIsAnsweredWithTheRightLine]' started.
+Test Case '-[HandyToolsTests.WowTalkTests testAQuestionIsAnsweredWithTheRightLine]' passed (0.068 seconds).
+Test Case '-[HandyToolsTests.WowTalkTests testChangedWordsKeepTheirMomentAndName]' started.
+Test Case '-[HandyToolsTests.WowTalkTests testChangedWordsKeepTheirMomentAndName]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.WowTalkTests testEveryLineKnowsWhenItWasSaid]' started.
+Test Case '-[HandyToolsTests.WowTalkTests testEveryLineKnowsWhenItWasSaid]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WowTalkTests testLengthsAreReadAndCanBeSet]' started.
+Test Case '-[HandyToolsTests.WowTalkTests testLengthsAreReadAndCanBeSet]' passed (0.041 seconds).
+Test Case '-[HandyToolsTests.WowTalkTests testOldNotesOpenAndADeletedOneComesBackWithItsSound]' started.
+Test Case '-[HandyToolsTests.WowTalkTests testOldNotesOpenAndADeletedOneComesBackWithItsSound]' passed (0.082 seconds).
+Test Case '-[HandyToolsTests.WowTalkTests testOnlyComingTimesRing]' started.
+Test Case '-[HandyToolsTests.WowTalkTests testOnlyComingTimesRing]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.WowTalkTests testSeveralScreenshotsReadAsOneTalk]' started.
+Test Case '-[HandyToolsTests.WowTalkTests testSeveralScreenshotsReadAsOneTalk]' passed (0.018 seconds).
+Test Case '-[HandyToolsTests.WowTalkTests testThePlanIsThereAgainUntilItsOver]' started.
+Test Case '-[HandyToolsTests.WowTalkTests testThePlanIsThereAgainUntilItsOver]' passed (0.043 seconds).
+Test Case '-[HandyToolsTests.WowTalkTests testTickingARepeatMovesItOn]' started.
+Test Case '-[HandyToolsTests.WowTalkTests testTickingARepeatMovesItOn]' passed (0.022 seconds).
+Test Case '-[HandyToolsTests.WowTalkTests testTwoStretchesOfSpeechAreOneRecordingThatOpensAnywhere]' started.
+Test Case '-[HandyToolsTests.WowTalkTests testTwoStretchesOfSpeechAreOneRecordingThatOpensAnywhere]' passed (1.464 seconds).
+Test Case '-[HandyToolsTests.WowTalkTests testTypedLinesGetTheirDayTimeAndRepeat]' started.
+Test Case '-[HandyToolsTests.WowTalkTests testTypedLinesGetTheirDayTimeAndRepeat]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.WowTalkTests testWhatIsntInItIsSaidToBeMissing]' started.
+Test Case '-[HandyToolsTests.WowTalkTests testWhatIsntInItIsSaidToBeMissing]' passed (0.027 seconds).
+Test Suite 'WowTalkTests' passed at 2026-12-24 19:17:08.125.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 3.488 (3.554) seconds
+Test Case '-[HandyToolsTests.WowThinkTests testDates]' started.
+Test Case '-[HandyToolsTests.WowThinkTests testDates]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.WowThinkTests testDistressStillComesFirst]' started.
+Test Case '-[HandyToolsTests.WowThinkTests testDistressStillComesFirst]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.WowThinkTests testEverydayQuestionsAreAnsweredOnEveryPhone]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowThinkTests.swift:29: error: -[HandyToolsTests.WowThinkTests testEverydayQuestionsAreAnsweredOnEveryPhone] : XCTAssertFalse failed - Help me write an apology to my sister
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowThinkTests.swift:29: error: -[HandyToolsTests.WowThinkTests testEverydayQuestionsAreAnsweredOnEveryPhone] : XCTAssertTrue failed - Help me write an apology to my sister: question This one needs Apple Intelligence  Turn on Apple Intelligence in Settings if your iPhone supports it, then ask again. Explaining, rewording and planning something new need a language model. Tenzy uses
+Test Case '-[HandyToolsTests.WowThinkTests testEverydayQuestionsAreAnsweredOnEveryPhone]' failed (0.059 seconds).
+Test Case '-[HandyToolsTests.WowThinkTests testMoney]' started.
+Test Case '-[HandyToolsTests.WowThinkTests testMoney]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.WowThinkTests testOtherQuestionsAreLeftAlone]' started.
+Test Case '-[HandyToolsTests.WowThinkTests testOtherQuestionsAreLeftAlone]' passed (0.007 seconds).
+Test Suite 'WowThinkTests' failed at 2026-12-24 19:17:08.225.
+	 Executed 5 tests, with 2 failures (0 unexpected) in 0.094 (0.099) seconds
+	 Executed 73 tests, with 4 failures (0 unexpected) in 11.852 (12.648) seconds
+	 Executed 73 tests, with 4 failures (0 unexpected) in 11.852 (12.654) seconds
+** TEST EXECUTE FAILED **
+ROOM least free while it ran: 34 GB
+SPLIT 19:18:56 run 2 of 7, 74 min left, load { 331.04 399.03 304.90 }
