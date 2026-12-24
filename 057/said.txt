@@ -1,0 +1,45 @@
+
+##STEPS take my voice note and make it a pdf {Back} | This will: | You asked: take my voice note and make it a pdf | 1. Write out what is said | {Change: Write out what is said} | Change | {Remove: Write out what is said} | Remove | 2. Text to PDF | {Change: Text to PDF} | Change | {Remove: Text to PDF} | Remove | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Read it aloud} | Read it aloud | {Mark up a PDF} | Mark up a PDF | {Say it another way} | Say it another way
+
+##STEPS make my photo a cartoon and send it by email {Back} | This will: | You asked: make my photo a cartoon and send it by email | 1. Change the look: Comic | {Change: Change the look: Comic} | Change | {Remove: Change the look: Comic} | Remove | 2. Email it | {Remove: Email it} | Remove | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Shrink or cut out} | Shrink or cut out | {Say it another way} | Say it another way
+
+##ASKED Tenzy has a tool for this | Lock a PDF | It opens only with your password | {Open it} | Open it | Not what you meant? Open one of these: | {Hide private photos} | Hide private photos | {Reorder PDF pages} | Reorder PDF pages | {Not now} | Not now
+
+##RUN make my photo black and white and shrink it to 200 KB 
+PLAN This will: | You asked: make my photo black and white and shrink it to 200 KB | 1. Change the look: Black and white | 2. Make the photo smaller than 200 KB | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Fit under a size limit} | Fit 
+NAME Black and white photo + Shrink to size
+image/jpeg shared: 0
+RESULT {Back} | Black and white photo + Shrink to size | Sketch, comic or pop art  ›  Shrink to size | ✓  Sketch, comic or pop art | ✓  Shrink to size | 169 KB · JPG | {Save or share} | Save or share | Black and white photo + Shrink to size.jpg | JPEG image · 169.0 KB · 1200 × 1600px | {↗  Open with} | {⇪  Share} | {Image preview}
+./cache/Black and white photo + Shrink to size.jpg
+./files/history/42d38755-2770-4a89-ab8e-b4fce972b133/Black and white photo + Shrink to size.jpg
+
+['./cache/Black and white photo + Shrink to size.jpg', './files/history/42d38755-2770-4a89-ab8e-b4fce972b133/Black and white photo + Shrink to size.jpg']
+pulled bw2.jpg 173104
+
+##RUN shrink this photo under 200 KB 
+PLAN This will: | You asked: shrink this photo under 200 KB | 1. Make the photo smaller than 200 KB | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Fit under a size limit} | Fit under a size limit | {Shrink or cut out} | Shrink or cut out 
+NAME Shrink to size
+image/jpeg shared: 0
+RESULT {Back} | Shrink to size | Shrink to size | 277 KB · JPG | {Save or share} | Save or share | Shrink to size.jpg | JPEG image · 277.5 KB · 2268 × 3024px | {↗  Open with} | {⇪  Share} | {Image preview} | Pinch to zoom, drag to pan. | {Choose photos}
+./cache/Shrink to size.jpg
+./cache/Black and white photo + Shrink to size.jpg
+./files/history/42d38755-2770-4a89-ab8e-b4fce972b133/Black and white photo + Shrink to size.jpg
+./files/history/e7144a5a-1bfd-4342-acfa-b522284b284b/Shrink to size.jpg
+
+['./cache/Shrink to size.jpg', './cache/Black and white photo + Shrink to size.jpg', './files/history/42d38755-2770-4a89-ab8e-b4fce972b133/Black and white photo + Shrink to size.jpg', './files/history/e7144a5a-1bfd-4342-acfa-b522284b284b/Shrink to size.jpg']
+pulled s200.jpg 284114
+
+##RUN take out the location and make this photo smaller than 100 KB 
+PLAN This will: | You asked: take out the location and make this photo smaller than 100 KB | 1. Take out where and when it was taken | 2. Make the photo smaller than 100 KB | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Hide faces and loc
+NAME Strip location + Shrink to size
+image/jpeg shared: 0
+RESULT {Back} | Strip location + Shrink to size | Strip location  ›  Shrink to size | ✓  Strip location | ✓  Shrink to size | 96 KB · JPG | {Save or share} | Save or share | Strip location + Shrink to size.jpg | JPEG image · 95.9 KB · 1600 × 1066px | {↗  Open with} | {⇪  Share} | {Image preview}
+./cache/Shrink to size.jpg
+./cache/Strip location + Shrink to size.jpg
+./files/history/e7144a5a-1bfd-4342-acfa-b522284b284b/Shrink to size.jpg
+./files/history/4abeaf57-2dcd-4de3-bff8-53ea617b687a/Strip location + Shrink to size.jpg
+
+['./cache/Shrink to size.jpg', './cache/Strip location + Shrink to size.jpg', './files/history/e7144a5a-1bfd-4342-acfa-b522284b284b/Shrink to size.jpg', './files/history/4abeaf57-2dcd-4de3-bff8-53ea617b687a/Strip location + Shrink to size.jpg']
+pulled s100.jpg 98212
+
+[331 s]
