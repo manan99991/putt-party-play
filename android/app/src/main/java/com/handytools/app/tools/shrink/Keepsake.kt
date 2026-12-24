@@ -117,9 +117,9 @@ object Keepsake {
     }
     fun place(ctx: Context, u: Uri): String? = ask(ctx, u) { it.extractMetadata(MediaMetadataRetriever.METADATA_KEY_LOCATION) }?.takeIf { it.isNotBlank() }
 
-    /** The film has a place that Android took out on the way to us: its box is there with nothing in it, or is an empty one ("free") among the film's own details, where nothing else leaves one. */
+    /** The film has a place that Android took out on the way to us: its box is there with nothing in it, or is an empty one (named "free", or all zeros) among the film's own details, where nothing else leaves one. */
     fun hiddenPlace(ctx: Context, u: Uri): Boolean = Build.VERSION.SDK_INT >= 29 && u.authority == MediaStore.AUTHORITY && place(ctx, whole(ctx, u)) == null && runCatching { ctx.contentResolver.openFileDescriptor(u, "r")?.use { d -> java.io.FileInputStream(d.fileDescriptor).channel.use { c -> var there = false; val read = { p: Long, b: ByteBuffer -> c.read(b, p) > 0 }
-        boxes(0, c.size(), read) { name, a, z -> if (name == "moov") boxes(a, z, read) { n, q, e -> if (n == "udta") boxes(q, e, read) { w, _, _ -> if (w == "\u00A9xyz" || w == "loci" || w == "free") there = true; true }; true }; name != "moov" }; there } } ?: false }.getOrDefault(false)
+        boxes(0, c.size(), read) { name, a, z -> if (name == "moov") boxes(a, z, read) { n, q, e -> if (n == "udta") boxes(q, e, read) { w, _, _ -> if (w == "\u00A9xyz" || w == "loci" || w == "free" || w.all { ch -> ch.code == 0 }) there = true; true }; true }; name != "moov" }; there } } ?: false }.getOrDefault(false)
 
     /** The original's place and date put into [made]; false when they couldn't be, so the copy isn't good enough to take its place. [taken]: the day the phone's list has, in ms. */
     fun carry(ctx: Context, original: Uri, made: File, taken: Long): Boolean {
