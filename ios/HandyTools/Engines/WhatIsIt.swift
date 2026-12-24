@@ -55,6 +55,10 @@ enum WhatIsIt {
         /// Not sure: the likeliest two, to choose from. Sure: the next likeliest, for "Not right?".
         var maybe: [Subject] = []
         var marks: [Mark] = []
+        /// The likeliest four, loose kinds too: when it isn't sure, the jobs come from all of them, so the right one is there whichever it is.
+        var likely: [Subject] = []
+        /// There are words to copy, or a code to read, whatever else it is.
+        var hasWords = false, hasCode = false
 
         /// What the sentence reader is told: names only, never what the thing says.
         var forReader: [String] {
@@ -85,13 +89,16 @@ enum WhatIsIt {
         return a
     }
 
+    /// Kinds without a clear border: a dense page of anything can pass for a page to read, a big loud label for a poster. Every confident mistake
+    /// on the open pictures was one of these, so they're offered and never stated. "Writing" is only what's left when nothing closer is known.
+    static let loose: Set<Subject> = [.writing, .bookPage, .poster, .slides, .object, .plainPhoto]
+
     private static func settle(_ ranked: [(Subject, Double)], _ a: inout Answer) {
         guard let top = ranked.first else { return }
         a.subject = top.0; a.chance = top.1
-        // "Writing" is what's said when no closer kind is known, so it's never a finding to be sure of.
-        a.sure = top.1 >= sureFrom && top.0 != .writing
-        let rest = ranked.filter { $0.0 != .writing && (a.sure ? $0.0 != top.0 : true) && $0.1 > 0.02 }.map(\.0)
-        a.maybe = Array(rest.prefix(2))
+        a.sure = top.1 >= sureFrom && !loose.contains(top.0)
+        let rest = ranked.filter { ![.writing, .plainPhoto, .object].contains($0.0) && (a.sure ? $0.0 != top.0 : true) && $0.1 > 0.02 }.map(\.0)
+        a.maybe = Array(rest.prefix(2)); a.likely = ranked.prefix(4).map(\.0)
     }
 
     /// Kinds that are answered with the same first jobs: saying "a receipt" of a café bill is the plain truth, so their chances count together.
@@ -107,12 +114,13 @@ enum WhatIsIt {
         var ranked: [(Subject, Double)]
         if let join, let model { ranked = join.read(l, words: words, kinds: model.kinds, qr: qr, bar: bar) } else { ranked = words.compactMap { w in Subject(rawValue: w.kind).map { ($0, w.chance) } } }
         if l.type == .pdf || l.type == .slides { ranked = ranked.filter { ![.person, .animal, .plant, .food, .product, .place, .object, .priceTag, .parkingSign, .whiteboard].contains($0.0) } }
-        if l.type == .slides { ranked.insert((.slides, 1), at: 0) }
         // A form with boxes to type in is a form, whatever else it says.
         if l.fields >= 3 { ranked = [(.form, 0.97)] + ranked.filter { $0.0 != .form } }
         // The careful scam check has the last word on a screenshot of a message; a parcel text can look like any other chat.
         if l.scam, l.screenshot || ranked.first.map({ [.chat, .email, .scamLike, .writing, .letter].contains($0.0) }) == true { ranked = [(.scamLike, 0.95)] + ranked.filter { $0.0 != .scamLike } }
         settle(ranked, &a)
+        a.hasWords = l.words >= 6; a.hasCode = qr
+        if l.type == .slides { a.subject = .slides; a.sure = true; a.chance = 1 }
         if (l.labels["handwriting"] ?? 0) > 0.6, a.subject != .handwriting { a.marks.append(.handwriting) }
     }
 

@@ -25,7 +25,6 @@ jobs:
           python3 -m venv v && v/bin/pip -q install pyarrow huggingface_hub pillow pypdfium2 && v/bin/python .github/what-lab/fetch.py real
           mkdir -p looks && swiftc -O .github/what-lab/look.swift -o look && ./look real looks/real.jsonl && ./look made looks/made.jsonl; rm -rf real
   score:
-    needs: look
     runs-on: xcode-27
     timeout-minutes: 90
     env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
@@ -37,8 +36,9 @@ jobs:
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       # What Apple's reader saw comes from the other machine (the careful reader answers nothing on this one), through the jobs' own cache: it can't be downloaded from outside.
       - uses: actions/cache/restore@v4
-        with: { path: looks, key: "what-looks-${{ hashFiles('.github/what-lab/set/photos.json', '.github/what-lab/look.swift', '.github/what-lab/fetch.py') }}", fail-on-cache-miss: true }
-      - run: mkdir -p set && cp looks/*.jsonl set/ && cp -r made/files .github/what-lab/set/*.tsv made/bill1.jpg made/bill2.jpg made/form1.jpg made/scam1.png made/menu1.jpg made/rec[123].jpg set/
+        with: { path: looks, key: "what-looks-${{ hashFiles('.github/what-lab/set/photos.json', '.github/what-lab/look.swift', '.github/what-lab/fetch.py') }}" }
+      # Not there yet: only the made papers' read-out, which is public. The app is built and photographed all the same.
+      - run: mkdir -p set && { cp looks/*.jsonl set/ || cp made/made.jsonl set/; } && cp -r made/files .github/what-lab/set/*.tsv made/bill1.jpg made/bill2.jpg made/form1.jpg made/scam1.png made/menu1.jpg made/rec[123].jpg set/
       - run: xcodebuild -downloadComponent MetalToolchain || true
       - name: Build
         working-directory: ios

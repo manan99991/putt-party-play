@@ -82345,5 +82345,7 @@
 "handwritten notes": {"es": "notas a mano", "fr": "des notes manuscrites", "de": "handschriftliche Notizen", "it": "appunti a mano", "pt": "notas à mão", "hi": "हाथ से लिखे नोट्स", "ja": "手書きのメモ", "zh": "手写笔记"},
 "homework": {"es": "deberes", "fr": "des devoirs", "de": "Hausaufgaben", "it": "compiti", "pt": "lição de casa", "hi": "होमवर्क", "ja": "宿題", "zh": "作业"},
 "music": {"es": "música", "fr": "de la musique", "de": "Musik", "it": "musica", "pt": "música", "hi": "संगीत", "ja": "音楽", "zh": "音乐"},
-"someone talking": {"es": "alguien hablando", "fr": "quelqu'un qui parle", "de": "jemand, der spricht", "it": "qualcuno che parla", "pt": "alguém falando", "hi": "कोई बोल रहा है", "ja": "誰かの話し声", "zh": "有人说话"}
+"someone talking": {"es": "alguien hablando", "fr": "quelqu'un qui parle", "de": "jemand, der spricht", "it": "qualcuno che parla", "pt": "alguém falando", "hi": "कोई बोल रहा है", "ja": "誰かの話し声", "zh": "有人说话"},
+"That screenshot has signs of a scam": {"es": "Esa captura tiene señales de estafa", "fr": "Cette capture a des signes d'arnaque", "de": "Dieser Screenshot zeigt Betrugszeichen", "it": "Quella schermata ha segni di truffa", "pt": "Essa captura tem sinais de golpe", "hi": "उस स्क्रीनशॉट में धोखे के संकेत हैं", "ja": "そのスクショに詐欺の兆候があります", "zh": "那张截图有诈骗迹象"},
+"Is this something to go to?": {"es": "¿Es algo a lo que ir?", "fr": "C'est un rendez-vous ?", "de": "Ist das ein Termin?", "it": "È qualcosa a cui andare?", "pt": "É um evento para ir?", "hi": "क्या यह कोई कार्यक्रम है?", "ja": "これは予定ですか?", "zh": "这是要去的活动吗?"}
 }

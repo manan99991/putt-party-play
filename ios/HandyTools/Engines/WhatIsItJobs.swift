@@ -48,7 +48,7 @@ enum WhatIsItJobs {
         .animal: "tool-sticker tool-identify tool-studio tool-meme tool-animate tool-collage",
         .plant: "tool-identify tool-studio tool-sticker tool-animate",
         .food: "tool-identify tool-studio tool-sticker tool-meme",
-        .product: "tool-identify chain-photo-sell tool-pricecheck tool-inventory tool-studio tool-sticker",
+        .product: "tool-identify tool-pricecheck chain-photo-sell tool-inventory tool-studio tool-sticker",
         .object: "tool-identify tool-studio chain-photo-sell tool-inventory tool-fixit tool-sticker",
         .place: "tool-studio tool-identify tool-animate tool-scrub tool-collage",
         .plainPhoto: "tool-studio tool-scrub tool-fitit tool-identify tool-sticker tool-animate"]
@@ -72,9 +72,9 @@ enum WhatIsItJobs {
     /// The jobs for this answer, best first, before the page drops what this phone can't do.
     static func jobs(_ a: WhatIsIt.Answer) -> [String] {
         func list(_ s: String?) -> [String] { (s ?? "").split(separator: " ").map(String.init) }
-        // Not sure: the first jobs of each of the likeliest two, so the right one is there whichever it is.
+        // Not sure: the first job of each of the likeliest, then their second ones, so the right one is there whichever it is.
         func two(_ table: [Subject: String], _ rest: String?) -> [String] {
-            let from = a.sure ? [a.subject].compactMap { $0 } : a.maybe + [a.subject].compactMap { $0 }.filter { $0 == .writing }
+            let from = a.sure || a.likely.isEmpty ? (a.sure ? [] : a.maybe) + [a.subject].compactMap { $0 } : a.likely
             let each = from.map { list(table[$0]) }; var out: [String] = []
             for i in 0..<8 { for e in each where i < e.count { out.append(e[i]) } }
             return once(out + list(rest))
@@ -83,7 +83,10 @@ enum WhatIsItJobs {
         case .photo:
             if a.marks.contains(.mixed) || a.marks.contains(.sameKind), a.subject.map({ [.receipt, .restaurantBill].contains($0) }) != true { return once((a.subject == .menu ? ["tool-menu"] : a.subject == .businessCard ? ["tool-cards"] : []) + list("tool-collage tool-scan tool-animate tool-comicstrip chain-photos-gif tool-scrub")) }
             if a.marks.contains(.samePaper) { return once(list("tool-scan") + two(photo, nil)) }
-            return two(photo, a.subject == nil || a.subject == .writing ? photo[.writing] : nil)
+            var out = two(photo, a.subject == nil || a.subject == .writing ? photo[.writing] : nil)
+            // Not sure what it is, but there is a code or there are words in it: reading those is always among the first four.
+            if !a.sure { for (has, id) in [(a.hasWords, "chain-photo-words"), (a.hasCode, "tool-qrwifi")] where has && !out.prefix(4).contains(id) { out.removeAll { $0 == id }; out.insert(id, at: min(3, out.count)) } }
+            return out
         case .gif: return list("tool-formatfix tool-fitit tool-studio tool-sticker")
         case .pdf: return a.state == .locked ? list("tool-pdfprotect") : two(pdf, a.marks.contains(.scannedPDF) ? scanned : anyPDF)
         case .video:
