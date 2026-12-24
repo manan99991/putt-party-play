@@ -1,64 +1,94 @@
-2026-12-24 17:29:58.822852+0000 HandyTools[17707:53246] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure, NSLocalizedFailureReason=timeout}
-Test Case '-[HandyToolsTests.WhatIsItPageTests testAPhotoBecomesAPageForPDFToolsAndAPDFBecomesWords]' passed (0.285 seconds).
-Test Case '-[HandyToolsTests.WhatIsItPageTests testEveryJobOnTheMapIsRealAndCanBeOpened]' passed (0.911 seconds).
-Test Case '-[HandyToolsTests.WhatIsItPageTests testEveryToolThatTakesATypeIsReachableOnce]' passed (0.012 seconds).
+2026-12-24 18:26:21.146597+0000 HandyTools[19966:57246] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure, NSLocalizedFailureReason=timeout}
+Test Case '-[HandyToolsTests.WhatIsItPageTests testAPhotoBecomesAPageForPDFToolsAndAPDFBecomesWords]' passed (0.657 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testEveryJobOnTheMapIsRealAndCanBeOpened]' passed (1.335 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testEveryToolThatTakesATypeIsReachableOnce]' passed (0.020 seconds).
+SHOW|memory one photo|before 49 MB, most 231 MB, so 182 MB for the look|6998 ms|receipt
+2026-12-24 18:31:03.767751+0000SHOW|memory one photo again|before 217 MB, most 252 MB, so 35 MB for the look|8281 ms|receipt
+ HandyTools[19966:82412] [Context] [PREFLIGHTING] context 0x10cbf3240: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:31:03.994015+0000 HandyTools[19966:82625] [Context] [PREFLIGHTING] context 0x10cbf3240: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-24 18:31:08.469173+0000 HandyTools[19966:82633] [Context] [PREFLIGHTING] context 0x10cbf3240: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+SHOW|memory share sheet's look|-2 MB kept, 108 lines
+2026-12-24 18:31:16.954307+0000 HandyTools[19966:83145] [Context] [PREFLIGHTING] context 0x10cbf3240: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:31:21.404547+0000 HandyTools[19966:83157] [Context] [PREFLIGHTING] context 0x10cbf3240: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:31:25.504483+0000 HandyTools[19966:82803] [Context] [PREFLIGHTING] context 0x10cbf3240: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 SHOW|reader|21 lines
-SHOW|bill|start
-2026-12-24 17:31:17.834840+0000 HandyTools[17707:65724] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
-2026-12-24 17:31:18.941725+0000 HandyTools[17707:53149] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-SHOW|bill|done
-SHOW|contract|start
-SHOW|contract|done
-SHOW|receipts|start
-SHOW|receipts|done
-SHOW|message|start
-SHOW|message|done
-SHOW|bill|start
-SHOW|bill|done
-SHOW|contract|start
-SHOW|contract|done
-SHOW|receipts|start
-2026-12-24 17:33:14.518223+0000 HandyTools[17707:67318] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:33:14.518399+0000 HandyTools[17707:65396] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:33:14.518251+0000 HandyTools[17707:67299] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-SHOW|receipts|done
-SHOW|message|start
-2026-12-24 17:33:14.518358+0000 HandyTools[17707:65540] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:33:40.493982+0000 HandyTools[17707:67340] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:33:40.493814+0000 HandyTools[17707:67414] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:33:40.770599+0000 HandyTools[17707:68507] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:33:40.782548+0000 HandyTools[17707:65724] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17SHOW|message|done
-:33:40.786252+0000 HandyTools[17707:68475] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 SHOW|film|true
+SHOW|bill|start
+SHOW|bill|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+2026-12-24 18:32:16.949012+0000 HandyTools[29867:86306] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-24 18:32:16.976568+0000 HandyTools[29867:86304] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+SHOW|bill|done
+SHOW|contract|start
+SHOW|contract|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+SHOW|contract|done
+SHOW|receipts|start
+SHOW|receipts|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+2026-12-24 18:32:52.029905+0000 HandyTools[29867:89512] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:32:55.019187+0000 HandyTools[29867:89506] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:32:58.282472+0000 HandyTools[29867:86301] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:32:58.991025+0000 HandyTools[29867:89367] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+SHOW|receipts|done
+SHOW|message|start
+SHOW|message|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+SHOW|message|done
 SHOW|video|start
+SHOW|video|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
 SHOW|video|done
+SHOW|bill|start
+SHOW|bill|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
+2026-12-24 18:33:35.341833+0000 HandyTools[29867:89504] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:33:35.423325+0000 HandyTools[29867:91391] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+SHOW|bill|done
+SHOW|contract|start
+SHOW|contract|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
+SHOW|contract|done
+SHOW|receipts|start
+SHOW|receipts|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
+2026-12-24 18:34:05.669183+0000 HandyTools[29867:89366] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:34:05.868373+0000 HandyTools[29867:91432] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:34:09.921247+0000 HandyTools[29867:91395] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:34:13.636544+0000 HandyTools[29867:93491] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+SHOW|receipts|done
+SHOW|message|start
+SHOW|message|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
+SHOW|message|done
 SHOW|video|start
+SHOW|video|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0)
 SHOW|video|done
+SHOW|real-receipts|start
+SHOW|real-receipts|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+2026-12-24 18:34:54.426588+0000 HandyTools[29867:84737] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:34:54.493274+0000 HandyTools[29867:97833] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+SHOW|real-receipts|done
 SHOW|menu-de|start
-2026-12-24 17:36:20.066274+0000 HandyTools[17707:67754] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:36:20.323733+0000 HandyTools[17707:68507] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+SHOW|menu-de|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+2026-12-24 18:35:02.566368+0000 HandyTools[29867:97827] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:35:03.904603+0000 HandyTools[29867:97828] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:35:11.942812+0000 HandyTools[29867:98226] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:35:11.942915+0000 HandyTools[29867:97838] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 SHOW|menu-de|done
 SHOW|form-ja|start
-2026-12-24 17:36:34.997616+0000 HandyTools[17707:82904] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:36:35.227469+0000 HandyTools[17707:65396] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+SHOW|form-ja|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+2026-12-24 18:35:22.969497+0000 HandyTools[29867:99494] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:35:23.139193+0000 HandyTools[29867:99520] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 SHOW|form-ja|done
 SHOW|scam|start
-2026-12-24 17:36:50.028278+0000 HandyTools[17707:85633] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:36:50.263908+0000 HandyTools[17707:85635] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+SHOW|scam|phone 402 x 874, margins UIEdgeInsets(top: 62.0, left: 0.0, bottom: 12.0, right: 0.0)
+2026-12-24 18:35:39.458410+0000 HandyTools[29867:100251] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:35:39.712969+0000 HandyTools[29867:99496] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 SHOW|scam|done
-Test Case '-[HandyToolsTests.WhatIsItPageTests testPagePictures]' passed (352.304 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testPagePictures]' passed (247.653 seconds).
 OPEN|a.jpg
-2026-12-24 17:37:07.458536+0000 HandyTools[17707:87865] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:37:07.696895+0000 HandyTools[17707:87869] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:35:58.559834+0000 HandyTools[29867:99521] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:35:58.817055+0000 HandyTools[29867:101671] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|a.png
 OPEN|a.pdf
-2026-12-24 17:37:08.856003+0000 HandyTools[17707:82901] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:36:00.099548+0000 HandyTools[29867:101670] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|a.wav
 OPEN|a.txt
-2026-12-24 17:37:10.717894+0000 HandyTools[17707:87884] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:36:02.030597+0000 HandyTools[29867:101667] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|a.csv
-OPEN|sample-0D4A2F.mov
+OPEN|sample-EFF9EE.mov
 OPEN|empty jpg
 OPEN|junk jpg
 OPEN|empty heic
@@ -105,44 +135,44 @@ OPEN|empty
 OPEN|junk 
 OPEN|missing
 OPEN|two photos
-2026-12-24 17:37:49.335255+0000 HandyTools[17707:93706] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|a photo and a PDF
-2026-12-24 17:37:49.659249+0000 HandyTools[17707:87868] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|words Hi Sam, 
 OPEN|words https://
 OPEN|words +1 212 5
 OPEN|words 1Z999AA1
 OPEN|voice.mp4
+2026-12-24 18:36:45.391349+0000 HandyTools[29867:105866] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:36:44.876273+0000 HandyTools[29867:105833] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|track.ogg
 OPEN|costs.xlsx
 OPEN|letter.rtf
 OPEN|conf.json
 OPEN|page.html
 OPEN|IMG_0042
-2026-12-24 17:37:59.216768+0000 HandyTools[17707:87868] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:37:59.506817+0000 HandyTools[17707:93707] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|sheet.xls
+2026-12-24 18:36:50.371574+0000 HandyTools[29867:105844] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:36:51.289720+0000 HandyTools[29867:105899] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|report.zip
 OPEN|draw.svg
 OPEN|note.jpg
 OPEN|report.doc
 OPEN|movie.jpg
 OPEN|sticker.webp
-2026-12-24 17:38:04.922982+0000 HandyTools[17707:93713] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:38:05.128872+0000 HandyTools[17707:93701] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:36:55.827144+0000 HandyTools[29867:105827] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:36:55.964291+0000 HandyTools[29867:105843] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|archive.pdf
 OPEN|half.docx
 OPEN|beach.heic
-2026-12-24 17:38:07.280143+0000 HandyTools[17707:93701] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:38:07.414409+0000 HandyTools[17707:87868] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:36:58.165806+0000 HandyTools[29867:105830] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:36:58.342982+0000 HandyTools[29867:105827] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|photo-really-webp.jpg
 OPEN|old.avi
-2026-12-24 17:38:08.780908+0000 HandyTools[17707:95663] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:38:08.967288+0000 HandyTools[17707:93713] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:37:00.061019+0000 HandyTools[29867:99521] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:37:00.243632+0000 HandyTools[29867:99521] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|photo-really-png.jpg
 OPEN|book.epub
-2026-12-24 17:38:10.307430+0000 HandyTools[17707:93713] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:38:10.560255+0000 HandyTools[17707:93700] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:37:01.435522+0000 HandyTools[29867:105830] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:37:01.824616+0000 HandyTools[29867:105866] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|nokia.3gp
 OPEN|things.zip
 OPEN|flash.flv
@@ -152,8 +182,8 @@ OPEN|book.bin
 OPEN|utf16.txt
 OPEN|backup.dat
 OPEN|shot.png
-2026-12-24 17:38:18.019698+0000 HandyTools[17707:93701] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:38:18.256320+0000 HandyTools[17707:96913] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:37:08.908564+0000 HandyTools[29867:108372] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:37:09.121549+0000 HandyTools[29867:108373] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|half.zip
 OPEN|movie.bin
 OPEN|scan-of-paper.jpg
@@ -161,8 +191,8 @@ OPEN|nothing.jpg
 OPEN|track.opus
 OPEN|note.txt
 OPEN|moving.jpg
-2026-12-24 17:38:23.738201+0000 HandyTools[17707:97917] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:38:23.950235+0000 HandyTools[17707:97917] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:37:14.765419+0000 HandyTools[29867:106494] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:37:14.877895+0000 HandyTools[29867:105846] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|web.webm
 OPEN|film.mkv
 OPEN|document
@@ -173,9 +203,9 @@ OPEN|data.csv
 OPEN|nothing.pdf
 OPEN|site.webloc
 OPEN|holiday.jpg
-2026-12-24 17:38:31.727598+0000 HandyTools[17707:98574] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:38:31.934177+0000 HandyTools[17707:98574] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:37:22.652668+0000 HandyTools[29867:109321] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|plan.odt
+2026-12-24 18:37:22.935897+0000 HandyTools[29867:110225] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|walk.pdf
 OPEN|locked.pdf
 OPEN|words.pdf
@@ -193,500 +223,501 @@ OPEN|camcorder.vob
 OPEN|half.pdf
 OPEN|fair.ics
 OPEN|scan.tiff
-2026-12-24 17:38:46.407284+0000 HandyTools[17707:101102] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:38:46.677144+0000 HandyTools[17707:101102] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:37:37.101416+0000 HandyTools[29867:111732] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:37:37.371237+0000 HandyTools[29867:109321] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|photo-really-heic.jpg
 OPEN|clip.mp4
-2026-12-24 17:38:47.946979+0000 HandyTools[17707:101124] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:38:48.239672+0000 HandyTools[17707:101104] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:37:38.705563+0000 HandyTools[29867:110231] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|track.flac
+2026-12-24 18:37:39.331779+0000 HandyTools[29867:105902] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|old.bmp
-2026-12-24 17:38:49.706434+0000 HandyTools[17707:101122] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-24 17:38:49.843363+0000 HandyTools[17707:101122] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|phone.amr
+2026-12-24 18:37:41.345007+0000 HandyTools[29867:110231] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|odd.xyz
+2026-12-24 18:37:41.520221+0000 HandyTools[29867:111896] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|ringtone
 OPEN|secret
 OPEN|table.tsv
 OPEN|invoice.txt
 OPEN|mail.eml
 OPEN|party.gif
-2026-12-24 17:38:56.405169+0000 HandyTools[17707:97920] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:37:47.026135+0000 HandyTools[29867:105846] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-24 18:37:47.212374+0000 HandyTools[29867:111732] [Context] [PREFLIGHTING] context 0x1294a2400: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|anna.vcf
-2026-12-24 17:38:57.001531+0000 HandyTools[17707:101106] [Context] [PREFLIGHTING] context 0x12c82a640: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
 OPEN|oldplan-noend
 OPEN|clip.mov
 OPEN|oldplan.doc
 OPEN|song.mp3
 OPEN|picture.pdf
 OPEN|talk
-SHOW|opened|142 of 143
-Test Case '-[HandyToolsTests.WhatIsItPageTests testThePageOpensForEveryKindOfFile]' passed (118.142 seconds).
-	 Executed 5 tests, with 0 failures (0 unexpected) in 471.654 (471.675) seconds
-SCORE|newpage|bill-12542|book-page|false|0.391|book-page,menu|chain-photo-listen,tool-menu,chain-photo-words,tool-identify,tool-translate,tool-pricecheck
-SCORE|newpage|bill-12705|object|false|0.925||tool-identify,chain-photo-words,chain-poster-to-event,tool-studio,tool-scan,tool-pricecheck
-SCORE|newpage|bill-13400|book-page|false|0.962|book-page|chain-photo-listen,tool-menu,chain-photo-words,tool-identify,tool-translate,tool-planner
-SCORE|newpage|bill-13483|poster|false|0.169|poster,menu|chain-poster-to-event,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-studio
-SCORE|newpage|bill-15155|book-page|false|0.994|book-page|chain-photo-listen,tool-identify,tool-menu,chain-photo-words,tool-pricecheck,tool-translate
-SCORE|newpage|bill-15195|product|false|0.620|product,menu|tool-identify,tool-menu,chain-photo-listen,chain-photo-words,tool-pricecheck,tool-translate
-SCORE|newpage|bill-16401|object|false|0.678|poster,product|tool-identify,chain-poster-to-event,chain-photo-words,tool-studio,tool-translate,tool-pricecheck
-SCORE|newpage|bill-20248|object|false|0.508|poster,slides|tool-identify,chain-poster-to-event,chain-photo-words,tool-studio,tool-translate,tool-scan
-SCORE|newpage|bill-21944|object|false|0.298|poster,product|tool-identify,chain-poster-to-event,tool-menu,chain-photo-words,tool-studio,tool-translate
-SCORE|newpage|bill-22129|object|false|0.522|product|tool-identify,chain-photo-words,chain-poster-to-event,tool-studio,tool-pricecheck,tool-translate
-SCORE|newpage|bill-5248|poster|false|0.736|poster,place|chain-poster-to-event,tool-studio,chain-photo-words,tool-identify,tool-translate,tool-animate
-SCORE|newpage|bill-7480|product|false|0.633|product,menu|tool-identify,tool-menu,chain-poster-to-event,chain-photo-words,tool-pricecheck,tool-translate
-SCORE|newpage|bill-8593|object|false|0.975||tool-identify,chain-photo-listen,chain-photo-words,tool-studio,tool-pricecheck,tool-scan
-SCORE|newpage|book-15301|book-page|false|0.950|book-page|chain-photo-listen,tool-menu,chain-receipt-run,chain-photo-words,tool-translate,tool-warranty
-SCORE|newpage|book-15308|book-page|false|0.881|book-page|chain-photo-listen,chain-photo-words,tool-menu,tool-identify,tool-planner,tool-translate
-SCORE|newpage|book-15310|book-page|false|0.992|book-page|chain-photo-listen,tool-identify,tool-menu,chain-photo-words,tool-pricecheck,tool-translate
-SCORE|newpage|book-15311|book-page|false|0.958|book-page|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|book-15317|book-page|false|0.979|book-page|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|book-15318|poster|false|0.546|poster,book-page|chain-poster-to-event,chain-photo-listen,tool-menu,chain-photo-words,tool-identify,tool-translate
-SCORE|newpage|book-15331|book-page|false|0.921|book-page|chain-photo-listen,tool-menu,chain-photo-words,tool-identify,tool-translate,tool-planner
-SCORE|newpage|book-15333|book-page|false|0.788|book-page|chain-photo-listen,chain-photo-words,tool-translate,tool-planner,tool-scan,tool-identify
-SCORE|newpage|book-15337|book-page|false|0.994|book-page|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|book-15365|book-page|false|0.920|book-page|chain-photo-listen,chain-photo-words,tool-menu,tool-identify,tool-translate,tool-pricecheck
-SCORE|newpage|book-15371|book-page|false|0.973|book-page|chain-photo-listen,chain-photo-words,tool-identify,tool-planner,tool-pricecheck,tool-translate
-SCORE|newpage|book-15380|book-page|false|0.815|book-page,product|chain-photo-listen,tool-identify,tool-menu,chain-photo-words,tool-pricecheck,tool-translate
-SCORE|newpage|book-15388|book-page|false|0.998|book-page|chain-photo-listen,tool-identify,chain-photo-words,tool-menu,tool-pricecheck,tool-planner
-SCORE|newpage|book-20890|book-page|false|0.398|book-page,menu|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|book-20959|book-page|false|0.957|book-page|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|book-7376|book-page|false|0.487|book-page,menu|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-studio
-SCORE|newpage|card-1694|object|false|0.998||tool-identify,chain-poster-to-event,tool-studio,tool-pricecheck,tool-translate,chain-photo-sell
-SCORE|newpage|card-1745|object|false|0.979||tool-identify,tool-studio,tool-parksign,tool-pricecheck,tool-translate,chain-photo-sell
-SCORE|newpage|card-20188|object|false|0.820|place|tool-identify,tool-studio,chain-poster-to-event,tool-translate,tool-pricecheck,chain-photo-sell
-SCORE|newpage|card-20254|object|false|0.991||tool-identify,tool-parksign,tool-studio,tool-pricecheck,tool-translate,chain-photo-sell
-SCORE|newpage|card-20266|object|false|0.498|product|tool-identify,chain-photo-words,chain-poster-to-event,tool-studio,tool-pricecheck,tool-scan
-SCORE|newpage|card-20339|object|false|0.986||tool-identify,chain-poster-to-event,tool-studio,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|card-20343|object|false|0.997||tool-identify,chain-poster-to-event,tool-parksign,tool-studio,tool-translate,chain-photo-sell
-SCORE|newpage|card-20364|object|false|0.842|place|tool-identify,tool-studio,tool-parksign,tool-translate,tool-pricecheck,chain-photo-sell
-SCORE|newpage|chalk-13586|product|false|0.222|product,handwriting|tool-identify,chain-photo-words,tool-planner,chain-receipt-run,tool-pricecheck,chain-whiteboard-email
-SCORE|newpage|chalk-13595|object|false|0.424|whiteboard,timetable|tool-identify,tool-planner,tool-menu,chain-photo-words,tool-studio,chain-whiteboard-email
-SCORE|newpage|chalk-16810|whiteboard|true|0.972||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|chalk-17435|menu|false|0.598|menu,whiteboard|tool-menu,tool-planner,chain-photo-words,tool-identify,tool-translate,chain-whiteboard-email
-SCORE|newpage|chalk-20967|whiteboard|false|0.356|whiteboard,menu|tool-planner,tool-menu,chain-photo-words,tool-identify,chain-whiteboard-email,tool-translate
-SCORE|newpage|chalk-5209|whiteboard|false|0.507|whiteboard,menu|tool-planner,tool-menu,chain-photo-words,chain-receipt-run,chain-whiteboard-email,tool-translate
-SCORE|newpage|code-16921|qr|false|0.389|qr,ticket|tool-qrwifi,tool-identify,chain-poster-to-event,chain-photo-words,tool-shield,tool-studio
-SCORE|newpage|code-17299|object|false|0.672||tool-identify,chain-photo-words,tool-menu,chain-poster-to-event,tool-studio,tool-translate
-SCORE|newpage|code-20792|object|false|0.642|product|tool-identify,tool-parksign,chain-photo-listen,tool-studio,tool-pricecheck,tool-translate
-SCORE|newpage|code-7924|qr|false|0.524|qr,menu|tool-qrwifi,tool-identify,tool-menu,chain-photo-words,chain-poster-to-event,tool-shield
-SCORE|newpage|cord0|receipt|true|0.937||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord12|receipt|true|0.942||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord15|receipt|true|0.809|restaurant-bill|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord18|menu|false|0.211|menu,receipt|tool-menu,chain-receipt-run,tool-identify,chain-photo-words,tool-translate,tool-warranty
-SCORE|newpage|cord21|receipt|true|0.966||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord24|receipt|true|0.914|restaurant-bill|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord27|receipt|false|0.542|receipt,restaurant-bill|chain-receipt-run,tool-billsplit,tool-identify,chain-photo-words,tool-warranty,tool-studio
-SCORE|newpage|cord3|receipt|true|0.808|restaurant-bill|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord30|receipt|true|0.725|restaurant-bill|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord33|receipt|true|0.914|restaurant-bill|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord36|receipt|true|0.904||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord39|receipt|true|0.715|invoice,expense-sheet|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord42|receipt|true|0.895||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord45|receipt|true|0.836|restaurant-bill|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord48|receipt|true|0.988||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord51|receipt|true|0.888|restaurant-bill|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord54|receipt|false|0.369|receipt,restaurant-bill|chain-receipt-run,tool-billsplit,tool-identify,chain-photo-words,tool-datagrab,tool-warranty
-SCORE|newpage|cord57|slides|false|0.558|slides|chain-photo-words,tool-identify,tool-menu,tool-scan,tool-studio,tool-pricecheck
-SCORE|newpage|cord6|receipt|true|0.958||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord60|receipt|true|0.884|restaurant-bill|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord63|receipt|true|0.879||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord66|receipt|true|0.937||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord69|receipt|true|0.814||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord72|receipt|true|0.883|restaurant-bill|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord75|receipt|true|0.889|restaurant-bill|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|cord9|receipt|false|0.231|receipt,ticket|chain-receipt-run,chain-photo-words,tool-identify,chain-poster-to-event,tool-warranty,tool-translate
-SCORE|newpage|dwb0|whiteboard|true|0.826|handwriting|tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|dwb1|whiteboard|true|0.843|handwriting|tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|dwb2|whiteboard|true|0.901|handwriting|tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|dwb3|whiteboard|false|0.689|whiteboard,slides|tool-planner,chain-photo-words,tool-identify,chain-whiteboard-email,tool-scan,tool-pricecheck
-SCORE|newpage|dwb4|whiteboard|false|0.614|whiteboard,handwriting|tool-planner,chain-photo-words,tool-identify,chain-whiteboard-email,tool-scan,tool-pricecheck
-SCORE|newpage|dwb5|whiteboard|true|0.898|handwriting|tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|food-13435|product|false|0.221|product,business-card|tool-identify,tool-cards,tool-menu,chain-photo-words,tool-pricecheck,tool-studio
-SCORE|newpage|food-15349|food-label|true|0.891|product|tool-translate,chain-photo-listen,tool-identify,chain-photo-words
-SCORE|newpage|food-15525|food-label|false|0.496|food-label,product|tool-translate,tool-identify,chain-photo-words,chain-photo-listen,tool-pricecheck,tool-studio
-SCORE|newpage|food-16287|poster|false|0.634|poster,product|chain-poster-to-event,tool-identify,tool-planner,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|food-20018|product|false|0.428|product,food-label|tool-identify,tool-translate,chain-photo-words,tool-studio,tool-pricecheck,chain-photo-listen
-SCORE|newpage|food-21903|product|true|0.973||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker
-SCORE|newpage|food-22172|menu|false|0.563|menu,product|tool-menu,tool-identify,chain-poster-to-event,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|food-2553|product|true|0.897|poster|tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker
-SCORE|newpage|food-4169|product|false|0.335|product|tool-identify,tool-parksign,chain-photo-words,tool-pricecheck,tool-studio,tool-translate
-SCORE|newpage|food-7141|product|false|0.649|product,poster|tool-identify,chain-poster-to-event,tool-pricecheck,chain-photo-words,tool-translate,tool-studio
-SCORE|newpage|ginv0|invoice|true|0.729|bill|tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate
-SCORE|newpage|ginv1|invoice|true|0.795||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate
-SCORE|newpage|ginv2|invoice|true|0.665|statement|tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate
-SCORE|newpage|ginv3|invoice|true|0.701|statement|tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate
-SCORE|newpage|hform0|form|false|0.319|form,letter|tool-pdfform,chain-photo-words,chain-photo-listen,tool-sorted,tool-scan,tool-translate
-SCORE|newpage|hform1|form|false|0.518|form,bill|tool-pdfform,tool-sorted,chain-photo-words,tool-scan,chain-receipt-run,tool-translate
-SCORE|newpage|hform2|writing|false|0.356|form,book-page|chain-photo-words,tool-pdfform,chain-photo-listen,tool-sorted,tool-translate,tool-scan
-SCORE|newpage|hform3|form|true|0.944||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen
-SCORE|newpage|hform4|writing|false|0.686|email,book-page|chain-photo-words,tool-textstudio,chain-photo-listen,tool-pdfform,tool-translate,tool-scan
-SCORE|newpage|hform5|writing|false|0.514|form,invoice|chain-photo-words,tool-pdfform,tool-sorted,tool-translate,tool-scan,chain-receipt-run
-SCORE|newpage|hform6|statement|false|0.408|statement,invoice|tool-subfinder,tool-sorted,tool-datagrab,chain-photo-words,tool-identify,chain-receipt-run
-SCORE|newpage|hform7|form|false|0.573|form,letter|tool-pdfform,chain-photo-listen,chain-photo-words,tool-scan,tool-translate,tool-pdfsign
-SCORE|newpage|ibank0|statement|true|0.786||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted
-SCORE|newpage|ibank1|statement|true|0.768||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted
-SCORE|newpage|ibank2|statement|true|0.787||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted
-SCORE|newpage|ibank3|statement|true|0.797||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted
-SCORE|newpage|kmenu0|menu|false|0.388|menu,book-page|tool-menu,chain-photo-listen,tool-identify,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|kmenu1|menu|true|0.993||tool-menu,tool-translate,chain-photo-listen,chain-photo-words
-SCORE|newpage|kmenu2|menu|true|0.856||tool-menu,tool-translate,chain-photo-listen,chain-photo-words
-SCORE|newpage|kmenu3|menu|false|0.583|menu,poster|tool-menu,chain-poster-to-event,tool-planner,chain-photo-words,chain-photo-listen,tool-translate
-SCORE|newpage|kmenu4|menu|false|0.266|menu,product|tool-menu,tool-identify,chain-photo-words,tool-translate,tool-pricecheck,tool-studio
-SCORE|newpage|kmenu5|book-page|false|0.301|book-page,timetable|chain-photo-listen,tool-planner,tool-identify,chain-photo-words,tool-menu,tool-datagrab
-SCORE|newpage|kmenu6|menu|true|0.989||tool-menu,tool-translate,chain-photo-listen,chain-photo-words
-SCORE|newpage|kmenu7|menu|true|0.994||tool-menu,tool-translate,chain-photo-listen,chain-photo-words
-SCORE|newpage|kmenu8|menu|false|0.416|menu,product|tool-menu,tool-identify,chain-photo-words,tool-translate,tool-pricecheck,tool-studio
-SCORE|newpage|laptop-12521|person|true|0.950||tool-studio,tool-sticker,tool-scrub,tool-scenes,tool-collage,tool-animate
-SCORE|newpage|laptop-17100|object|false|0.584|parking-sign|tool-identify,tool-parksign,chain-photo-words,tool-studio,tool-translate,tool-scan
-SCORE|newpage|laptop-17729|poster|false|0.281|poster,product|chain-poster-to-event,tool-identify,chain-photo-listen,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|laptop-22963|expense-sheet|false|0.269|expense-sheet,product|tool-datagrab,tool-identify,chain-photo-words,chain-photo-listen,tool-scan,tool-pricecheck
-SCORE|newpage|laptop-316|book-page|false|0.307|book-page,food-label|chain-photo-listen,tool-translate,tool-identify,chain-photo-words,tool-studio,tool-scan
-SCORE|newpage|laptop-339|writing|false|0.283|menu,book-page|chain-photo-words,tool-menu,chain-photo-listen,chain-poster-to-event,tool-translate,tool-scan
-SCORE|newpage|laptop-4581|writing|false|0.284|handwriting,menu|chain-photo-words,tool-menu,tool-planner,tool-translate,chain-whiteboard-email,chain-photo-listen
-SCORE|newpage|laptop-8547|book-page|false|0.954|book-page|chain-photo-listen,tool-identify,tool-menu,chain-photo-words,tool-pricecheck,tool-translate
-SCORE|newpage|letter-12062|handwriting|false|0.782|handwriting,whiteboard|chain-photo-words,tool-planner,tool-parksign,chain-whiteboard-email,tool-translate,tool-scan
-SCORE|newpage|letter-16714|handwriting|false|0.728|handwriting,poster|chain-photo-words,chain-poster-to-event,tool-menu,tool-planner,tool-translate,chain-whiteboard-email
-SCORE|newpage|letter-20294|object|false|0.499|place|tool-identify,tool-studio,chain-poster-to-event,tool-cards,tool-translate,chain-photo-words
-SCORE|newpage|letter-21927|product|true|0.912||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker
-SCORE|newpage|letter-22105|object|false|0.406|parking-sign,product|tool-identify,tool-parksign,chain-photo-words,tool-studio,tool-translate,tool-pricecheck
-SCORE|newpage|letter-342|handwriting|true|0.826|slides,whiteboard|chain-photo-words,tool-planner,tool-scan,tool-translate,chain-photo-listen
-SCORE|newpage|map-16966|map|false|0.424|map,poster|chain-photo-words,tool-identify,chain-poster-to-event,tool-planner,chain-photo-listen,tool-studio
-SCORE|newpage|map-17150|object|false|0.471|menu|tool-identify,tool-menu,chain-photo-words,chain-poster-to-event,tool-studio,tool-translate
-SCORE|newpage|map-1746|object|false|0.988||tool-identify,tool-planner,chain-photo-words,tool-studio,chain-whiteboard-email,tool-scan
-SCORE|newpage|map-17601|poster|false|0.460|poster,product|chain-poster-to-event,tool-identify,tool-menu,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|map-17632|map|false|0.458|map,poster|chain-photo-words,chain-poster-to-event,tool-identify,chain-photo-listen,tool-translate,tool-pricecheck
-SCORE|newpage|map-20193|slides|false|0.872|slides|chain-photo-words,tool-planner,tool-identify,tool-scan,tool-studio,tool-translate
-SCORE|newpage|map-2496|book-page|false|0.552|book-page,menu|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-scan
-SCORE|newpage|map-5172|book-page|false|0.993|book-page|chain-photo-listen,tool-identify,tool-menu,chain-photo-words,tool-pricecheck,tool-translate
-SCORE|newpage|map-5175|map|false|0.552|map|chain-photo-words,tool-identify,chain-poster-to-event,tool-parksign,chain-photo-listen,tool-studio
-SCORE|newpage|map-5199|map|false|0.767|map,menu|chain-photo-words,tool-menu,chain-photo-listen,tool-translate,tool-scan,tool-identify
-SCORE|newpage|map-7427|book-page|false|0.986|book-page|chain-photo-listen,tool-menu,chain-photo-words,tool-identify,tool-translate,tool-planner
-SCORE|newpage|medicine-13054|object|false|0.544||tool-identify,chain-photo-words,tool-planner,tool-studio,tool-translate,tool-scan
-SCORE|newpage|medicine-13094|product|true|0.940||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker
-SCORE|newpage|medicine-13560|product|true|0.942||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker
-SCORE|newpage|medicine-15328|poster|false|0.434|poster,product|chain-poster-to-event,tool-identify,chain-photo-words,tool-translate,tool-pricecheck,chain-photo-listen
-SCORE|newpage|medicine-16415|product|false|0.608|product,expense-sheet|tool-identify,tool-datagrab,tool-menu,chain-photo-words,tool-pricecheck,tool-scan
-SCORE|newpage|medicine-17667|poster|false|0.891|poster|chain-poster-to-event,tool-identify,chain-photo-words,tool-menu,tool-translate,tool-pricecheck
-SCORE|newpage|medicine-17685|product|true|0.818||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker
-SCORE|newpage|medicine-22062|poster|false|0.939|poster|chain-poster-to-event,tool-identify,tool-pricecheck,chain-photo-words,tool-studio,tool-translate
-SCORE|newpage|medicine-22883|book-page|false|0.404|book-page,product|chain-photo-listen,tool-identify,tool-menu,chain-photo-words,tool-pricecheck,tool-translate
-SCORE|newpage|medicine-23046|product|true|0.907||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker
-SCORE|newpage|medicine-3208|poster|false|0.456|poster,slides|chain-poster-to-event,tool-identify,chain-photo-words,tool-translate,tool-studio,tool-scan
-SCORE|newpage|medicine-5129|book-page|false|0.992|book-page|chain-photo-listen,tool-identify,chain-photo-words,tool-menu,tool-pricecheck,tool-planner
-SCORE|newpage|medicine-6914|product|true|0.981||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker
-SCORE|newpage|medicine-7081|book-page|false|0.290|book-page,product|chain-photo-listen,tool-identify,chain-photo-words,tool-pricecheck,tool-studio,tool-scan
-SCORE|newpage|medicine-7093|book-page|false|0.981|book-page|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,chain-poster-to-event,tool-translate
-SCORE|newpage|menu-10187|object|false|0.765||tool-identify,chain-photo-words,tool-studio,tool-pricecheck,tool-scan,chain-photo-sell
-SCORE|newpage|menu-10217|object|false|0.896|product|tool-identify,chain-photo-words,chain-photo-listen,tool-studio,tool-pricecheck,tool-scan
-SCORE|newpage|menu-12107|menu|true|0.971||tool-menu,tool-translate,chain-photo-listen,chain-photo-words
-SCORE|newpage|menu-13515|menu|true|0.921||tool-menu,tool-translate,chain-photo-listen,chain-photo-words
-SCORE|newpage|menu-13893|menu|true|0.979||tool-menu,tool-translate,chain-photo-listen,chain-photo-words
-SCORE|newpage|menu-15309|menu|false|0.483|menu,book-page|tool-menu,chain-photo-listen,tool-identify,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|menu-16467|menu|true|0.842|book-page|tool-menu,tool-translate,chain-photo-listen,chain-photo-words
-SCORE|newpage|menu-16800|menu|true|0.882||tool-menu,tool-translate,chain-photo-listen,chain-photo-words
-SCORE|newpage|menu-16835|menu|false|0.447|menu,place|tool-menu,tool-studio,chain-photo-words,chain-poster-to-event,tool-translate,tool-identify
-SCORE|newpage|menu-16875|object|false|0.537|person,slides|tool-identify,tool-studio,chain-photo-words,chain-poster-to-event,tool-sticker,tool-scan
-SCORE|newpage|menu-20035|object|false|0.791||tool-identify,chain-photo-words,chain-poster-to-event,tool-studio,tool-translate,tool-scan
-SCORE|newpage|menu-20574|menu|true|0.994||tool-menu,tool-translate,chain-photo-listen,chain-photo-words
-SCORE|newpage|menu-2236|menu|true|0.973||tool-menu,tool-translate,chain-photo-listen,chain-photo-words
-SCORE|newpage|menu-24541|menu|false|0.656|menu,poster|tool-menu,chain-poster-to-event,chain-photo-listen,chain-photo-words,tool-translate,tool-identify
-SCORE|newpage|menu-24752|object|false|0.915||tool-identify,tool-parksign,chain-poster-to-event,chain-photo-words,tool-menu,tool-studio
-SCORE|newpage|menu-24829|slides|false|0.510|slides,handwriting|chain-photo-words,tool-planner,tool-identify,tool-scan,chain-whiteboard-email,tool-pricecheck
-SCORE|newpage|menu-6054|menu|false|0.529|menu,book-page|tool-menu,chain-photo-listen,tool-identify,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|menu-7360|book-page|false|0.994|book-page|chain-photo-listen,tool-identify,chain-photo-words,tool-menu,tool-pricecheck,tool-scan
-SCORE|newpage|menu-7379|menu|false|0.355|menu,place|tool-menu,tool-studio,tool-identify,chain-photo-words,chain-poster-to-event,tool-translate
-SCORE|newpage|menu-7968|book-page|false|0.980|book-page|chain-photo-listen,tool-menu,chain-poster-to-event,chain-photo-words,tool-translate,tool-planner
-SCORE|newpage|menu-8032|poster|false|0.744|poster,menu|chain-poster-to-event,tool-menu,tool-identify,chain-photo-words,tool-pricecheck,tool-translate
-SCORE|newpage|menu-933|poster|false|0.363|poster,receipt|chain-poster-to-event,chain-receipt-run,tool-identify,chain-photo-words,tool-billsplit,tool-translate
-SCORE|newpage|note-12040|product|false|0.369|product,book-page|tool-identify,chain-photo-listen,chain-poster-to-event,chain-photo-words,tool-pricecheck,tool-translate
-SCORE|newpage|note-12460|handwriting|false|0.635|handwriting,book-page|chain-photo-words,chain-photo-listen,tool-identify,tool-planner,tool-pricecheck,chain-whiteboard-email
-SCORE|newpage|note-13377|handwriting|false|0.611|handwriting,whiteboard|chain-photo-words,tool-planner,tool-identify,chain-whiteboard-email,tool-pricecheck,tool-studio
-SCORE|newpage|note-15287|book-page|false|0.980|book-page|chain-photo-listen,chain-photo-words,tool-identify,tool-menu,tool-planner,tool-pricecheck
-SCORE|newpage|note-15400|book-page|false|0.965|book-page|chain-photo-listen,chain-photo-words,tool-identify,tool-menu,tool-planner,tool-pricecheck
-SCORE|newpage|note-16204|handwriting|false|0.605|handwriting,whiteboard|chain-photo-words,tool-planner,tool-identify,tool-thinking,chain-whiteboard-email,tool-studio
-SCORE|newpage|note-1715|book-page|false|0.764|book-page,handwriting|chain-photo-listen,chain-photo-words,tool-planner,tool-identify,chain-whiteboard-email,tool-pricecheck
-SCORE|newpage|note-22868|handwriting|true|0.872|whiteboard|chain-photo-words,tool-planner,tool-scan,tool-translate,chain-photo-listen
-SCORE|newpage|note-22902|product|true|0.906||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker
-SCORE|newpage|note-2845|handwriting|false|0.746|handwriting,poster|chain-photo-words,chain-poster-to-event,tool-planner,tool-translate,chain-whiteboard-email,tool-datagrab
-SCORE|newpage|note-362|handwriting|true|0.874||chain-photo-words,tool-planner,tool-scan,tool-translate,chain-photo-listen
-SCORE|newpage|note-6770|whiteboard|true|0.955||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|note-6943|handwriting|true|0.885||chain-photo-words,tool-planner,tool-scan,tool-translate,chain-photo-listen
-SCORE|newpage|note-7418|book-page|false|0.805|book-page,handwriting|chain-photo-listen,chain-photo-words,tool-identify,tool-planner,tool-pricecheck,chain-whiteboard-email
-SCORE|newpage|note-7878|handwriting|false|0.554|handwriting,book-page|chain-photo-words,chain-photo-listen,tool-planner,tool-menu,chain-whiteboard-email,tool-translate
-SCORE|newpage|parking-11269|parking-sign|true|0.849||tool-parksign,tool-translate,chain-photo-words,tool-scrub
-SCORE|newpage|parking-12709|poster|false|0.372|poster,place|chain-poster-to-event,tool-studio,tool-parksign,chain-photo-words,tool-identify,tool-translate
-SCORE|newpage|parking-13355|parking-sign|false|0.395|parking-sign,poster|tool-parksign,tool-identify,chain-poster-to-event,chain-photo-words,tool-menu,tool-translate
-SCORE|newpage|parking-13474|product|false|0.683|product,place|tool-identify,tool-studio,tool-datagrab,chain-photo-words,tool-pricecheck,tool-scan
-SCORE|newpage|parking-13924|object|false|0.489|handwriting,product|tool-identify,chain-photo-words,tool-studio,tool-planner,tool-translate,tool-pricecheck
-SCORE|newpage|parking-17446|object|false|0.892||tool-identify,tool-parksign,tool-studio,chain-photo-words,tool-thinking,tool-translate
-SCORE|newpage|parking-19735|parking-sign|false|0.450|parking-sign,poster|tool-parksign,chain-poster-to-event,tool-studio,tool-identify,tool-translate,tool-pricecheck
-SCORE|newpage|parking-19846|parking-sign|false|0.409|parking-sign,place|tool-parksign,tool-studio,chain-poster-to-event,chain-photo-words,tool-translate,tool-identify
-SCORE|newpage|parking-20620|object|false|0.526|place,poster|tool-identify,tool-studio,chain-poster-to-event,tool-parksign,tool-translate,chain-photo-sell
-SCORE|newpage|parking-23008|parking-sign|true|0.849|poster|tool-parksign,tool-translate,chain-photo-words,tool-scrub
-SCORE|newpage|parking-345|writing|false|0.198|parking-sign,product|chain-photo-words,tool-parksign,tool-identify,tool-translate,tool-pricecheck,tool-studio
-SCORE|newpage|parking-6824|place|false|0.469|place,parking-sign|tool-studio,tool-parksign,tool-identify,chain-photo-words,tool-translate,tool-animate
-SCORE|newpage|parking-6848|parking-sign|true|0.816|poster|tool-parksign,tool-translate,chain-poster-to-event,chain-photo-words
-SCORE|newpage|parking-7111|poster|false|0.360|poster,parking-sign|chain-poster-to-event,tool-parksign,tool-menu,chain-photo-words,tool-planner,tool-translate
-SCORE|newpage|parking-7489|object|false|0.534|product,place|tool-identify,tool-studio,tool-parksign,tool-pricecheck,tool-translate,chain-photo-sell
-SCORE|newpage|pet0-1|object|false|0.423|animal,product|tool-identify,tool-sticker,chain-photo-listen,tool-studio,tool-pricecheck,chain-photo-words
-SCORE|newpage|pet16-0|animal|false|0.702|animal|tool-sticker,tool-identify,chain-poster-to-event,tool-studio,tool-translate,tool-pricecheck
-SCORE|newpage|pet24-0|object|false|0.605||tool-identify,chain-poster-to-event,tool-parksign,tool-studio,tool-pricecheck,tool-translate
-SCORE|newpage|pet32-1|animal|false|0.599|animal|tool-sticker,tool-identify,tool-parksign,tool-studio,tool-pricecheck,tool-translate
-SCORE|newpage|pet40-1|animal|false|0.405|animal|tool-sticker,tool-identify,chain-photo-listen,tool-studio,tool-pricecheck,chain-photo-words
-SCORE|newpage|pet48-1|object|false|0.441|animal|tool-identify,tool-sticker,chain-photo-listen,tool-studio,tool-pricecheck,chain-photo-words
-SCORE|newpage|pet56-0|animal|false|0.575|animal|tool-sticker,tool-identify,chain-poster-to-event,tool-studio,tool-pricecheck,tool-translate
-SCORE|newpage|pet64-0|animal|false|0.517|animal|tool-sticker,tool-identify,chain-poster-to-event,tool-studio,tool-translate,tool-pricecheck
-SCORE|newpage|pet72-1|object|false|0.377|animal|tool-identify,tool-sticker,chain-photo-listen,tool-studio,tool-pricecheck,chain-photo-words
-SCORE|newpage|pet8-1|object|false|0.689|product|tool-identify,tool-parksign,chain-poster-to-event,tool-studio,tool-pricecheck,tool-translate
-SCORE|newpage|pet80-1|object|false|0.504|animal|tool-identify,tool-sticker,chain-poster-to-event,tool-studio,tool-translate,tool-pricecheck
-SCORE|newpage|pet88-1|animal|false|0.706|animal|tool-sticker,tool-identify,chain-poster-to-event,tool-studio,tool-translate,chain-photo-sell
-SCORE|newpage|poster-17592|poster|false|0.597|poster,product|chain-poster-to-event,tool-identify,tool-translate,chain-photo-words,tool-pricecheck,chain-photo-listen
-SCORE|newpage|poster-17600|writing|false|0.204|menu,poster|chain-photo-words,tool-menu,chain-poster-to-event,chain-photo-listen,tool-translate,tool-scan
-SCORE|newpage|poster-17611|poster|false|0.522|poster,person|chain-poster-to-event,tool-studio,chain-photo-words,tool-translate,tool-sticker,tool-scan
-SCORE|newpage|poster-17628|book-page|false|0.479|book-page,poster|chain-photo-listen,chain-poster-to-event,chain-photo-words,tool-menu,tool-translate,tool-scan
-SCORE|newpage|poster-17629|poster|false|0.588|poster,place|chain-poster-to-event,tool-studio,chain-photo-words,chain-photo-listen,tool-translate,tool-identify
-SCORE|newpage|poster-17638|menu|false|0.178|menu,letter|tool-menu,chain-photo-listen,chain-poster-to-event,chain-photo-words,tool-translate,tool-scan
-SCORE|newpage|poster-17645|poster|false|0.911|poster,person|chain-poster-to-event,tool-studio,chain-photo-words,tool-translate,tool-sticker,tool-identify
-SCORE|newpage|poster-17652|poster|false|0.521|poster,menu|chain-poster-to-event,tool-menu,chain-photo-words,chain-photo-listen,tool-translate,tool-identify
-SCORE|newpage|poster-17654|poster|false|0.880|poster|chain-poster-to-event,tool-identify,tool-translate,chain-photo-words,tool-parksign,tool-pricecheck
-SCORE|newpage|poster-17655|poster|false|0.355|poster,book-page|chain-poster-to-event,chain-photo-words,chain-photo-listen,tool-menu,tool-translate,tool-identify
-SCORE|newpage|poster-17657|poster|false|0.998|poster|chain-poster-to-event,tool-identify,tool-translate,chain-photo-words,tool-parksign,tool-pricecheck
-SCORE|newpage|poster-17659|book-page|false|0.608|book-page,menu|chain-photo-listen,tool-menu,chain-poster-to-event,chain-photo-words,tool-sorted,tool-translate
-SCORE|newpage|poster-17664|poster|false|0.882|poster|chain-poster-to-event,tool-identify,tool-parksign,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|poster-17672|poster|false|0.401|poster,product|chain-poster-to-event,tool-identify,tool-studio,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|poster-17678|poster|false|0.761|poster|chain-poster-to-event,tool-identify,chain-photo-words,tool-translate,tool-pricecheck,chain-photo-listen
-SCORE|newpage|poster-17679|poster|false|0.485|poster,product|chain-poster-to-event,tool-identify,tool-parksign,chain-photo-words,tool-menu,tool-translate
-SCORE|newpage|price-11136|object|false|0.264|menu,bill|tool-identify,tool-menu,tool-sorted,chain-photo-words,chain-poster-to-event,tool-studio
-SCORE|newpage|price-12388|place|false|0.561|place,poster|tool-studio,chain-poster-to-event,tool-pricecheck,chain-photo-words,tool-identify,tool-translate
-SCORE|newpage|price-13026|object|false|0.897|place|tool-identify,tool-studio,chain-poster-to-event,chain-photo-words,tool-scan,tool-translate
-SCORE|newpage|price-17303|object|false|0.589|invoice,whiteboard|tool-identify,tool-sorted,tool-planner,chain-photo-words,chain-poster-to-event,tool-studio
-SCORE|newpage|price-17746|product|true|0.871||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker
-SCORE|newpage|price-19834|product|false|0.389|product,handwriting|tool-identify,chain-photo-words,chain-photo-listen,tool-pricecheck,tool-studio,tool-planner
-SCORE|newpage|price-20863|object|false|0.455|product,poster|tool-identify,chain-poster-to-event,tool-menu,tool-studio,tool-pricecheck,tool-translate
-SCORE|newpage|price-3207|product|false|0.521|product,poster|tool-identify,chain-poster-to-event,tool-studio,chain-photo-words,tool-pricecheck,tool-translate
-SCORE|newpage|price-5148|menu|false|0.496|menu,poster|tool-menu,chain-poster-to-event,tool-identify,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|price-6757|product|true|0.909||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker
-SCORE|newpage|price-6859|product|true|0.940||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker
-SCORE|newpage|receipt-1055|handwriting|false|0.252|handwriting,product|chain-photo-words,tool-identify,chain-photo-listen,tool-planner,tool-pricecheck,tool-translate
-SCORE|newpage|receipt-17501|restaurant-bill|true|0.738|product|tool-billsplit,chain-receipt-run,tool-warranty,tool-scan,tool-translate,chain-photo-words
-SCORE|newpage|receipt-5125|object|false|0.434|poster,product|tool-identify,chain-poster-to-event,chain-receipt-run,chain-photo-words,tool-studio,tool-translate
-SCORE|newpage|receipt-7151|product|false|0.287|product,book-page|tool-identify,chain-photo-listen,chain-photo-words,chain-poster-to-event,tool-pricecheck,tool-planner
-SCORE|newpage|receipt-8546|poster|false|0.682|poster,product|chain-poster-to-event,tool-identify,tool-menu,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|screen-15338|writing|false|0.883||chain-photo-words,tool-identify,tool-pdfform,tool-menu,tool-translate,tool-studio
-SCORE|newpage|screen-16430|object|false|0.944||tool-identify,chain-photo-words,tool-planner,tool-studio,tool-translate,tool-scan
-SCORE|newpage|screen-16950|object|false|0.564|slides|tool-identify,chain-photo-words,tool-parksign,tool-studio,tool-scan,tool-translate
-SCORE|newpage|screen-17323|object|false|0.484|poster,product|tool-identify,chain-poster-to-event,tool-menu,chain-photo-words,tool-studio,tool-translate
-SCORE|newpage|screen-17352|object|false|0.866|slides|tool-identify,chain-photo-words,tool-studio,chain-poster-to-event,tool-scan,tool-sticker
-SCORE|newpage|screen-17387|object|false|0.462|poster,product|tool-identify,chain-poster-to-event,chain-photo-words,tool-studio,tool-translate,tool-pricecheck
-SCORE|newpage|screen-1788|writing|false|0.363|book-page,letter|chain-photo-words,chain-photo-listen,tool-planner,tool-translate,tool-scan,chain-whiteboard-email
-SCORE|newpage|screen-7377|object|false|0.972||tool-identify,chain-photo-words,tool-studio,tool-scan,tool-pricecheck,chain-photo-sell
-SCORE|newpage|screen-7386|writing|false|0.483|poster,slides|chain-photo-words,chain-poster-to-event,tool-identify,tool-translate,tool-scan,tool-studio
-SCORE|newpage|slide-13558|object|false|0.610|slides|tool-identify,chain-photo-words,chain-poster-to-event,tool-studio,tool-scan,tool-translate
-SCORE|newpage|slide-16864|slides|false|0.524|slides,person|chain-photo-words,tool-studio,tool-identify,chain-poster-to-event,tool-scan,tool-sticker
-SCORE|newpage|slide-17217|object|false|0.387|poster,slides|tool-identify,chain-poster-to-event,chain-photo-words,tool-studio,tool-translate,tool-scan
-SCORE|newpage|slide-1732|slides|false|0.949|slides|chain-photo-words,tool-identify,tool-studio,chain-photo-listen,tool-scan,tool-sticker
-SCORE|newpage|slide-19802|person|false|0.791|person,slides|tool-studio,chain-photo-words,chain-poster-to-event,chain-photo-listen,tool-sticker,tool-scan
-SCORE|newpage|slide-19822|slides|false|0.974|slides|chain-photo-words,tool-studio,tool-vault,tool-identify,tool-scan,tool-sticker
-SCORE|newpage|sroie0|receipt|true|0.752||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|sroie118|receipt|true|0.995||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|sroie177|receipt|true|0.922||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|sroie236|receipt|true|0.996||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|sroie295|receipt|true|0.944||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|sroie354|receipt|false|0.407|receipt,invoice|chain-receipt-run,tool-sorted,tool-menu,chain-photo-words,chain-poster-to-event,tool-warranty
-SCORE|newpage|sroie413|receipt|false|0.349|receipt,invoice|chain-receipt-run,tool-sorted,tool-menu,chain-photo-words,chain-poster-to-event,tool-warranty
-SCORE|newpage|sroie472|receipt|true|0.660|invoice|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|sroie531|receipt|false|0.283|receipt,invoice|chain-receipt-run,tool-sorted,chain-photo-words,tool-menu,tool-warranty,tool-planner
-SCORE|newpage|sroie59|receipt|true|0.707||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|sroie590|receipt|true|0.848||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|sroie649|receipt|false|0.650|receipt,invoice|chain-receipt-run,tool-sorted,tool-billsplit,chain-photo-words,chain-poster-to-event,tool-warranty
-SCORE|newpage|sroie708|receipt|true|0.756|restaurant-bill|chain-receipt-run,tool-warranty,tool-billsplit,chain-return-by,tool-scan,tool-datagrab
-SCORE|newpage|ticket-11297|menu|true|0.905|poster|tool-menu,tool-translate,chain-photo-listen,chain-photo-words
-SCORE|newpage|ticket-11362|poster|false|0.489|poster,invoice|chain-poster-to-event,tool-identify,tool-sorted,chain-photo-words,tool-translate,tool-studio
-SCORE|newpage|ticket-12594|place|false|0.536|place,poster|tool-studio,chain-poster-to-event,chain-photo-words,tool-identify,tool-translate,tool-scan
-SCORE|newpage|ticket-1722|poster|false|0.923|poster|chain-poster-to-event,chain-photo-words,tool-menu,tool-translate,tool-planner,chain-photo-listen
-SCORE|newpage|ticket-17460|menu|false|0.559|menu,slides|tool-menu,chain-photo-words,tool-sorted,tool-subfinder,tool-translate,tool-scan
-SCORE|newpage|ticket-18291|place|false|0.779|place,person|tool-studio,chain-poster-to-event,chain-photo-words,tool-identify,tool-sticker,tool-translate
-SCORE|newpage|ticket-18381|object|false|0.518|slides|tool-identify,chain-photo-words,chain-poster-to-event,tool-studio,tool-scan,tool-translate
-SCORE|newpage|ticket-20983|whiteboard|true|0.926|handwriting|tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|ticket-22199|person|false|0.666|person,place|tool-studio,chain-photo-words,chain-poster-to-event,tool-sticker,tool-identify,tool-scan
-SCORE|newpage|ticket-23452|poster|false|0.700|poster,product|chain-poster-to-event,tool-identify,tool-studio,chain-photo-words,tool-planner,tool-translate
-SCORE|newpage|ticket-2873|poster|false|0.682|poster,ticket|chain-poster-to-event,tool-sorted,chain-receipt-run,chain-photo-words,tool-translate,tool-scan
-SCORE|newpage|ticket-4119|product|false|0.306|product,book-page|tool-identify,chain-photo-listen,tool-translate,chain-photo-words,tool-pricecheck,tool-scan
-SCORE|newpage|ticket-4201|poster|false|0.814|poster,book-page|chain-poster-to-event,chain-photo-listen,tool-identify,chain-photo-words,tool-menu,tool-translate
-SCORE|newpage|ticket-7401|place|true|0.893|poster|tool-studio,tool-identify,tool-animate,tool-scrub,tool-collage
-SCORE|newpage|ticket-7439|person|true|0.855|slides|tool-studio,tool-sticker,tool-scrub,tool-scenes,tool-collage,tool-animate
-SCORE|newpage|ticket-8016|product|false|0.294|product,receipt|tool-identify,chain-receipt-run,tool-datagrab,chain-photo-words,tool-pricecheck,tool-warranty
-SCORE|newpage|timetable-12385|object|false|0.885||tool-identify,chain-photo-words,tool-planner,tool-studio,tool-translate,tool-datagrab
-SCORE|newpage|timetable-12429|slides|false|0.617|slides,person|chain-photo-words,tool-studio,tool-identify,tool-vault,tool-scan,tool-sticker
-SCORE|newpage|timetable-17757|handwriting|false|0.668|handwriting,menu|chain-photo-words,tool-menu,tool-planner,tool-translate,chain-whiteboard-email,tool-datagrab
-SCORE|newpage|timetable-20809|object|false|0.492|poster,product|tool-identify,chain-poster-to-event,chain-receipt-run,chain-photo-words,tool-studio,tool-translate
-SCORE|newpage|timetable-20929|object|false|0.550|poster|tool-identify,chain-poster-to-event,tool-studio,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|timetable-22151|product|true|0.819||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker
-SCORE|newpage|timetable-2273|object|false|0.881||tool-identify,chain-poster-to-event,tool-studio,chain-photo-words,tool-planner,tool-scan
-SCORE|newpage|timetable-3247|timetable|true|0.720||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words
-SCORE|newpage|timetable-7775|place|false|0.553|place,poster|tool-studio,tool-identify,chain-poster-to-event,chain-photo-words,tool-parksign,tool-translate
-SCORE|newpage|whiteboard-17340|whiteboard|true|0.991||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-20867|whiteboard|false|0.741|whiteboard,person|tool-planner,tool-studio,chain-photo-words,tool-identify,chain-whiteboard-email,tool-sticker
-SCORE|newpage|whiteboard-20871|whiteboard|true|0.966||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-20872|handwriting|false|0.461|handwriting,whiteboard|chain-photo-words,tool-planner,chain-photo-listen,tool-identify,chain-whiteboard-email,tool-pricecheck
-SCORE|newpage|whiteboard-20888|whiteboard|true|0.990||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-20899|whiteboard|true|0.957||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-20900|whiteboard|true|0.975||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-20901|handwriting|false|0.475|handwriting,whiteboard|chain-photo-words,tool-identify,tool-planner,chain-photo-listen,tool-studio,chain-whiteboard-email
-SCORE|newpage|whiteboard-20903|whiteboard|true|0.979||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-20906|whiteboard|true|0.982||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-20911|whiteboard|true|0.993||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-20915|whiteboard|true|0.986||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-20923|whiteboard|true|0.983||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-20927|whiteboard|true|0.954||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-20936|whiteboard|true|0.985||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-20944|whiteboard|true|0.953||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-20947|whiteboard|true|0.901|handwriting|tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-300|whiteboard|true|0.862|handwriting|tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-7374|whiteboard|false|0.509|whiteboard,slides|tool-planner,chain-photo-words,tool-identify,chain-whiteboard-email,tool-scan,tool-pricecheck
-SCORE|newpage|whiteboard-7400|whiteboard|true|0.992||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-7404|whiteboard|true|0.982||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-7406|whiteboard|true|0.949||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|whiteboard-7452|object|false|0.475|product,menu|tool-identify,tool-menu,chain-photo-words,tool-studio,tool-pricecheck,tool-translate
-SCORE|newpage|addr1|address|false|0.387|address,product|chain-photo-words,tool-identify,tool-planner,tool-translate,tool-pricecheck,chain-whiteboard-email
-SCORE|newpage|addr2|address|false|0.761|address|chain-photo-words,tool-identify,chain-poster-to-event,tool-translate,tool-studio,tool-pricecheck
-SCORE|newpage|bill1|restaurant-bill|true|0.800|receipt|tool-billsplit,chain-receipt-run,tool-warranty,tool-scan,tool-translate,chain-photo-words
-SCORE|newpage|bill2|restaurant-bill|false|0.612|restaurant-bill,receipt|tool-billsplit,chain-receipt-run,tool-identify,chain-photo-words,tool-planner,tool-warranty
-SCORE|newpage|bill3|restaurant-bill|true|0.852|receipt|tool-billsplit,chain-receipt-run,tool-warranty,tool-scan,tool-translate,chain-photo-words
-SCORE|newpage|bill4|writing|false|0.205|product,poster|chain-photo-words,tool-identify,chain-poster-to-event,tool-translate,tool-studio,tool-pricecheck
-SCORE|newpage|bill5|restaurant-bill|false|0.508|restaurant-bill,receipt|tool-billsplit,chain-receipt-run,tool-identify,chain-photo-words,tool-translate,tool-warranty
-SCORE|newpage|bill6|restaurant-bill|true|0.807||tool-billsplit,chain-receipt-run,tool-warranty,tool-scan,tool-translate,chain-photo-words
-SCORE|newpage|book1|book-page|false|0.564|book-page,letter|chain-photo-listen,chain-photo-words,tool-menu,tool-translate,tool-scan,tool-identify
-SCORE|newpage|book2|writing|false|0.256|book-page,error|chain-photo-words,chain-photo-listen,tool-fixit,chain-poster-to-event,tool-translate,tool-scan
-SCORE|newpage|book3|book-page|false|0.407|book-page|chain-photo-listen,chain-photo-words,tool-identify,tool-translate,tool-studio,tool-pricecheck
-SCORE|newpage|book4|book-page|false|0.692|book-page|chain-photo-listen,chain-photo-words,tool-menu,tool-identify,tool-translate,tool-studio
-SCORE|newpage|card1|business-card|true|0.818||tool-cards,chain-photo-words,tool-translate,tool-scan
-SCORE|newpage|card2|business-card|true|0.651|product|tool-cards,chain-photo-words,tool-translate,tool-scan
-SCORE|newpage|card3|business-card|true|0.822||tool-cards,chain-photo-words,tool-translate,tool-scan
-SCORE|newpage|card4|object|false|0.200|product,business-card|tool-identify,chain-photo-words,tool-cards,tool-studio,tool-translate,tool-pricecheck
-SCORE|newpage|card5|business-card|false|0.642|business-card,product|tool-cards,tool-identify,chain-photo-words,tool-pricecheck,tool-studio,tool-translate
-SCORE|newpage|chat1|chat|true|0.877||chain-photo-words,tool-translate,tool-textstudio,tool-shield,tool-scrub,tool-stitch
-SCORE|newpage|chat2|chat|true|0.878||chain-photo-words,tool-translate,tool-textstudio,tool-shield,tool-scrub,tool-stitch
-SCORE|newpage|chat3|chat|true|0.878||chain-photo-words,tool-translate,tool-textstudio,tool-shield,tool-scrub,tool-stitch
-SCORE|newpage|chat4|chat|true|0.876||chain-photo-words,tool-translate,tool-textstudio,tool-shield,tool-scrub,tool-stitch
-SCORE|newpage|con1|contract|true|0.764||tool-terms,tool-pdfsign,tool-scan,chain-photo-listen,tool-translate,chain-photo-words
-SCORE|newpage|con2|contract|true|0.721||tool-terms,tool-pdfsign,tool-scan,chain-photo-listen,tool-translate,chain-photo-words
-SCORE|newpage|con3|contract|false|0.565|contract,book-page|tool-terms,chain-photo-words,chain-photo-listen,tool-menu,tool-pdfsign,tool-translate
-SCORE|newpage|con4|contract|true|0.685||tool-terms,tool-pdfsign,tool-scan,chain-photo-listen,tool-translate,chain-photo-words
-SCORE|newpage|cv1|cv|true|0.656|menu|tool-scan,chain-photo-words,tool-translate,tool-textstudio
-SCORE|newpage|cv2|cv|false|0.631|cv|tool-scan,chain-photo-words,tool-menu,tool-identify,tool-translate,tool-studio
-SCORE|newpage|err1|error|true|0.652||tool-fixit,chain-photo-words,tool-translate,tool-textstudio
-SCORE|newpage|err2|error|true|0.785||tool-fixit,chain-photo-words,tool-translate,tool-textstudio
-SCORE|newpage|err3|product|false|0.358|product,food-label|tool-identify,chain-photo-words,tool-translate,tool-planner,tool-pricecheck,chain-photo-listen
-SCORE|newpage|err4|error|true|0.669||tool-fixit,chain-photo-words,tool-translate,tool-textstudio
-SCORE|newpage|exp1|expense-sheet|true|0.753|invoice|tool-datagrab,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|exp2|expense-sheet|true|0.748||tool-datagrab,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|exp3|expense-sheet|true|0.729||tool-datagrab,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|exp4|expense-sheet|false|0.588|expense-sheet,product|tool-datagrab,tool-identify,tool-planner,chain-photo-words,tool-scan,tool-pricecheck
-SCORE|newpage|exp5|expense-sheet|false|0.243|expense-sheet,receipt|tool-datagrab,chain-receipt-run,tool-sorted,chain-photo-words,tool-billsplit,tool-scan
-SCORE|newpage|food1|food-label|true|0.904||tool-translate,chain-photo-listen,tool-identify,chain-photo-words
-SCORE|newpage|food2|food-label|true|0.937||tool-translate,chain-photo-listen,tool-identify,chain-photo-words
-SCORE|newpage|food3|food-label|true|0.876||tool-translate,chain-photo-listen,tool-identify,chain-photo-words
-SCORE|newpage|food4|handwriting|false|0.240|handwriting,food-label|chain-photo-words,tool-translate,tool-identify,tool-planner,chain-photo-listen,tool-pricecheck
-SCORE|newpage|form1|form|true|0.945||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen
-SCORE|newpage|form2|form|true|0.925||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen
-SCORE|newpage|form3|form|true|0.896||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen
-SCORE|newpage|form4|form|true|0.941||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen
-SCORE|newpage|hand1|product|false|0.261|product,food-label|tool-identify,chain-photo-words,tool-translate,tool-planner,tool-pricecheck,chain-photo-listen
-SCORE|newpage|hand2|product|false|0.114|product,handwriting|tool-identify,chain-photo-words,tool-planner,tool-pricecheck,chain-whiteboard-email,tool-studio
-SCORE|newpage|hand3|handwriting|false|0.551|handwriting,whiteboard|chain-photo-words,tool-planner,tool-identify,tool-menu,chain-whiteboard-email,tool-pricecheck
-SCORE|newpage|hand4|handwriting|false|0.500|handwriting,whiteboard|chain-photo-words,tool-planner,tool-identify,chain-whiteboard-email,tool-studio,tool-pricecheck
-SCORE|newpage|hand5|error|false|0.452|error,product|tool-fixit,tool-identify,tool-planner,chain-photo-words,tool-pricecheck,chain-whiteboard-email
-SCORE|newpage|hw1|homework|true|0.719||tool-thinking,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|hw2|homework|false|0.527|homework,product|tool-thinking,tool-identify,chain-photo-words,tool-planner,tool-scan,tool-pricecheck
-SCORE|newpage|hw3|homework|true|0.656||tool-thinking,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|hw4|homework|true|0.717||tool-thinking,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|id1|id|true|0.990||tool-vault,tool-scan,tool-scrub,chain-photo-words
-SCORE|newpage|id2|id|true|0.692|product|tool-vault,tool-scan,tool-scrub,chain-photo-words
-SCORE|newpage|id3|id|true|0.800||tool-vault,tool-scan,tool-scrub,chain-photo-words
-SCORE|newpage|id4|bill|false|0.390|bill,product|tool-sorted,chain-photo-words,tool-identify,tool-scan,tool-translate,tool-studio
-SCORE|newpage|inv1|invoice|true|0.749|menu|tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate
-SCORE|newpage|inv2|invoice|true|0.690||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate
-SCORE|newpage|inv3|invoice|true|0.759||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate
-SCORE|newpage|inv4|invoice|true|0.719||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate
-SCORE|newpage|let1|letter|true|0.714||chain-photo-listen,tool-scan,tool-translate,chain-photo-words,tool-sorted,tool-shield
-SCORE|newpage|let2|letter|false|0.469|letter,contract|chain-photo-listen,tool-terms,chain-photo-words,tool-menu,tool-scan,tool-pdfsign
-SCORE|newpage|let3|letter|false|0.416|letter,contract|chain-photo-listen,tool-terms,tool-identify,chain-photo-words,tool-scan,tool-pdfsign
-SCORE|newpage|let4|letter|true|0.687||chain-photo-listen,tool-scan,tool-translate,chain-photo-words,tool-sorted,tool-shield
-SCORE|newpage|look1|receipt|false|0.648|receipt,restaurant-bill|chain-receipt-run,tool-billsplit,tool-datagrab,chain-photo-words,tool-identify,tool-warranty
-SCORE|newpage|look2|receipt|false|0.395|receipt,menu|chain-receipt-run,tool-menu,tool-billsplit,chain-photo-words,tool-identify,tool-warranty
-SCORE|newpage|look3|invoice|true|0.765||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate
-SCORE|newpage|look4|expense-sheet|true|0.838||tool-datagrab,tool-scan,chain-photo-words,tool-translate
-SCORE|newpage|look5|receipt|true|0.731|restaurant-bill|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|look6|bill|true|0.799||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield
-SCORE|newpage|look7|poster|false|0.278|poster,invoice|chain-poster-to-event,tool-sorted,tool-menu,chain-photo-words,tool-translate,chain-receipt-run
-SCORE|newpage|mail1|email|true|0.844||tool-textstudio,chain-photo-words,tool-shield,chain-poster-to-event,tool-translate
-SCORE|newpage|mail2|writing|false|0.419|email|chain-photo-words,tool-textstudio,tool-identify,tool-pdfform,tool-translate,tool-studio
-SCORE|newpage|mail3|email|true|0.840||tool-textstudio,chain-photo-words,tool-shield,chain-poster-to-event,tool-translate
-SCORE|newpage|mail4|email|false|0.642|email,letter|tool-textstudio,chain-photo-words,chain-photo-listen,tool-identify,tool-translate,tool-scan
-SCORE|newpage|med1|medicine-label|true|0.812|book-page|tool-medreminder,chain-photo-listen,tool-translate,tool-identify,chain-photo-words
-SCORE|newpage|med2|medicine-label|false|0.295|medicine-label,product|tool-medreminder,tool-identify,chain-photo-listen,chain-photo-words,tool-menu,tool-pricecheck
-SCORE|newpage|med3|medicine-label|true|0.795|food-label|tool-medreminder,chain-photo-listen,tool-translate,tool-identify,chain-photo-words
-SCORE|newpage|med4|medicine-label|true|0.681||tool-medreminder,chain-photo-listen,tool-translate,tool-identify,chain-photo-words
-SCORE|newpage|menu1|menu|true|0.933||tool-menu,tool-translate,chain-photo-listen,chain-photo-words
-SCORE|newpage|menu2|menu|false|0.773|menu,bill|tool-menu,tool-sorted,tool-identify,chain-photo-words,tool-translate,tool-scan
-SCORE|newpage|menu3|menu|true|0.816||tool-menu,tool-translate,chain-photo-listen,chain-photo-words
-SCORE|newpage|menu4|menu|false|0.798|menu|tool-menu,chain-photo-words,tool-planner,tool-identify,tool-translate,tool-studio
-SCORE|newpage|menu5|menu|true|0.962||tool-menu,tool-translate,chain-photo-listen,chain-photo-words
-SCORE|newpage|menu6|ticket|false|0.328|ticket|chain-poster-to-event,chain-photo-words,tool-identify,tool-menu,tool-scan,tool-translate
-SCORE|newpage|park1|parking-sign|true|0.724||tool-parksign,tool-translate,chain-photo-words,tool-scrub
-SCORE|newpage|park2|parking-sign|true|0.763||tool-parksign,tool-translate,chain-photo-words,tool-scrub
-SCORE|newpage|park3|parking-sign|true|0.708||tool-parksign,tool-translate,chain-photo-words,tool-scrub
-SCORE|newpage|park4|parking-sign|false|0.471|parking-sign|tool-parksign,tool-identify,chain-poster-to-event,chain-photo-words,tool-menu,tool-translate
-SCORE|newpage|post1|poster|false|0.888|poster|chain-poster-to-event,tool-identify,tool-studio,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|post2|poster|false|0.580|poster,product|chain-poster-to-event,tool-identify,tool-parksign,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|post3|product|false|0.236|product,poster|tool-identify,chain-poster-to-event,chain-photo-words,tool-pricecheck,tool-studio,tool-translate
-SCORE|newpage|post4|poster|false|0.694|poster,product|chain-poster-to-event,tool-identify,tool-studio,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|post5|parking-sign|false|0.624|parking-sign,poster|tool-parksign,chain-poster-to-event,tool-identify,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|price1|price-tag|false|0.280|price-tag,book-page|tool-pricecheck,chain-photo-listen,tool-identify,chain-photo-words,tool-menu,tool-translate
-SCORE|newpage|price2|price-tag|true|0.875||tool-pricecheck,tool-identify,tool-translate,chain-photo-words
-SCORE|newpage|price3|price-tag|false|0.650|price-tag,product|tool-pricecheck,tool-identify,chain-photo-listen,chain-photo-words,tool-menu,tool-translate
-SCORE|newpage|price4|product|false|0.340|product,price-tag|tool-identify,tool-pricecheck,tool-menu,tool-studio,tool-translate,chain-photo-sell
-SCORE|newpage|qr1|qr|true|0.909||tool-qrwifi,tool-shield,tool-identify,chain-photo-words
-SCORE|newpage|qr2|qr|true|0.908||tool-qrwifi,tool-shield,tool-identify,chain-photo-words
-SCORE|newpage|qr3|object|false|0.564|product|tool-identify,tool-qrwifi,chain-photo-listen,tool-studio,tool-pricecheck,tool-shield
-SCORE|newpage|rec1|receipt|true|0.863|restaurant-bill|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|rec2|receipt|false|0.399|receipt,menu|chain-receipt-run,tool-menu,tool-identify,chain-photo-words,tool-warranty,tool-translate
-SCORE|newpage|rec3|receipt|true|0.848||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|rec4|receipt|true|0.875||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|rec5|product|false|0.186|product,menu|tool-identify,chain-photo-words,tool-menu,tool-pricecheck,tool-translate,tool-studio
-SCORE|newpage|rec6|receipt|true|0.791||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|rec7|receipt|true|0.981||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab
-SCORE|newpage|recipe1|recipe|true|0.754||tool-planner,chain-photo-words,tool-translate,chain-photo-listen,tool-scan
-SCORE|newpage|recipe2|writing|false|0.214|menu,product|chain-photo-words,tool-identify,tool-menu,tool-translate,tool-studio,tool-pricecheck
-SCORE|newpage|scam1|scam-like|true|0.950||tool-shield,chain-photo-words,tool-scrub,tool-translate
-SCORE|newpage|scam2|scam-like|true|0.950||tool-shield,chain-photo-words,tool-scrub,tool-translate
-SCORE|newpage|scam3|scam-like|true|0.950||tool-shield,chain-photo-words,tool-scrub,tool-translate
-SCORE|newpage|scam4|scam-like|true|0.950|email|tool-shield,chain-photo-words,tool-scrub,tool-translate
-SCORE|newpage|slide1|slides|false|0.906|slides|chain-photo-words,tool-translate,tool-identify,tool-scan,chain-photo-listen,tool-pricecheck
-SCORE|newpage|slide2|slides|false|0.675|slides|chain-photo-words,tool-identify,tool-scan,tool-translate,tool-pricecheck,tool-studio
-SCORE|newpage|stat1|statement|true|0.815||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted
-SCORE|newpage|stat2|statement|true|0.788||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted
-SCORE|newpage|stat3|statement|true|0.759|expense-sheet|tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted
-SCORE|newpage|stat4|statement|false|0.539|statement,receipt|tool-subfinder,chain-receipt-run,tool-billsplit,chain-photo-words,tool-identify,tool-datagrab
-SCORE|newpage|tick1|ticket|true|0.798|qr|chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab
-SCORE|newpage|tick2|ticket|false|0.635|ticket,poster|chain-poster-to-event,tool-identify,tool-scan,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newpage|tick3|ticket|true|0.915||chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab
-SCORE|newpage|tick4|ticket|true|0.761|qr|chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab
-SCORE|newpage|time1|timetable|true|0.830||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words
-SCORE|newpage|time2|timetable|true|0.671||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words
-SCORE|newpage|time3|timetable|true|0.828||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words
-SCORE|newpage|time4|timetable|true|0.925||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words
-SCORE|newpage|util1|bill|true|0.798||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield
-SCORE|newpage|util2|bill|true|0.724|invoice|tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield
-SCORE|newpage|util3|bill|false|0.501|bill,receipt|tool-sorted,chain-receipt-run,tool-subfinder,chain-photo-words,tool-scan,tool-warranty
-SCORE|newpage|util4|bill|true|0.793||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield
-SCORE|newpage|util5|bill|true|0.756||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield
-SCORE|newpage|wb1|slides|false|0.319|slides,whiteboard|chain-photo-words,tool-planner,tool-scan,chain-whiteboard-email,tool-translate,chain-photo-listen
-SCORE|newpage|wb2|object|false|0.217|product,whiteboard|tool-identify,chain-photo-words,tool-planner,tool-studio,tool-pricecheck,tool-translate
-SCORE|newpage|wb3|object|false|0.130|contract,slides|tool-identify,tool-terms,chain-photo-words,tool-studio,tool-pdfsign,tool-scan
-SCORE|newpage|wb4|whiteboard|false|0.186|whiteboard,handwriting|tool-planner,chain-photo-words,tool-identify,chain-whiteboard-email,tool-translate,tool-studio
+SHOW|opened|142 of 143, most memory 371 MB
+Test Case '-[HandyToolsTests.WhatIsItPageTests testThePageOpensForEveryKindOfFile]' passed (121.057 seconds).
+Test Case '-[HandyToolsTests.WhatIsItPageTests testWhatAMessageHasInIt]' passed (0.059 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 368.768 (368.781) seconds
+SCORE|newpage|bill-12542|book-page|false|0.391|book-page|chain-photo-listen,tool-menu,chain-photo-words,tool-identify,tool-translate,tool-pricecheck|false
+SCORE|newpage|bill-12705|object|false|0.925||tool-identify,chain-photo-words,chain-poster-to-event,tool-studio,tool-scan,tool-pricecheck|false
+SCORE|newpage|bill-13400|book-page|false|0.962|book-page|chain-photo-listen,tool-menu,chain-photo-words,tool-identify,tool-translate,tool-planner|false
+SCORE|newpage|bill-13483|poster|false|0.169|poster,menu|chain-poster-to-event,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-studio|false
+SCORE|newpage|bill-15155|book-page|false|0.994|book-page|chain-photo-listen,tool-identify,tool-menu,chain-photo-words,tool-pricecheck,tool-translate|false
+SCORE|newpage|bill-15195|product|false|0.620|product|tool-identify,tool-menu,chain-photo-listen,chain-photo-words,tool-pricecheck,tool-translate|false
+SCORE|newpage|bill-16401|object|false|0.678||tool-identify,chain-poster-to-event,chain-photo-words,tool-studio,tool-translate,tool-pricecheck|false
+SCORE|newpage|bill-20248|object|false|0.508||tool-identify,chain-poster-to-event,chain-photo-words,tool-studio,tool-translate,tool-scan|false
+SCORE|newpage|bill-21944|object|false|0.298||tool-identify,chain-poster-to-event,tool-menu,chain-photo-words,tool-studio,tool-translate|false
+SCORE|newpage|bill-22129|object|false|0.522||tool-identify,chain-photo-words,chain-poster-to-event,tool-studio,tool-pricecheck,tool-translate|false
+SCORE|newpage|bill-5248|poster|false|0.736|poster|chain-poster-to-event,tool-studio,chain-photo-words,tool-identify,tool-translate,tool-animate|false
+SCORE|newpage|bill-7480|product|false|0.633|product|tool-identify,tool-menu,chain-poster-to-event,chain-photo-words,tool-pricecheck,tool-translate|false
+SCORE|newpage|bill-8593|object|false|0.975||tool-identify,chain-photo-listen,chain-photo-words,tool-studio,tool-pricecheck,tool-scan|false
+SCORE|newpage|book-15301|book-page|false|0.950|book-page|chain-photo-listen,tool-menu,chain-receipt-run,chain-photo-words,tool-translate,tool-warranty|false
+SCORE|newpage|book-15308|book-page|false|0.881|book-page|chain-photo-listen,chain-photo-words,tool-menu,tool-identify,tool-planner,tool-translate|false
+SCORE|newpage|book-15310|book-page|false|0.992|book-page|chain-photo-listen,tool-identify,tool-menu,chain-photo-words,tool-pricecheck,tool-translate|false
+SCORE|newpage|book-15311|book-page|false|0.958|book-page|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|book-15317|book-page|false|0.979|book-page|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|book-15318|poster|false|0.546|poster|chain-poster-to-event,chain-photo-listen,tool-menu,chain-photo-words,tool-identify,tool-translate|false
+SCORE|newpage|book-15331|book-page|false|0.921|book-page|chain-photo-listen,tool-menu,chain-photo-words,tool-identify,tool-translate,tool-planner|false
+SCORE|newpage|book-15333|book-page|false|0.788|book-page|chain-photo-listen,chain-photo-words,tool-translate,tool-planner,tool-scan,tool-identify|false
+SCORE|newpage|book-15337|book-page|false|0.994|book-page|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|book-15365|book-page|false|0.920|book-page|chain-photo-listen,chain-photo-words,tool-menu,tool-identify,tool-translate,tool-pricecheck|false
+SCORE|newpage|book-15371|book-page|false|0.973|book-page|chain-photo-listen,chain-photo-words,tool-identify,tool-planner,tool-pricecheck,tool-translate|false
+SCORE|newpage|book-15380|book-page|false|0.815|book-page|chain-photo-listen,tool-identify,tool-menu,chain-photo-words,tool-pricecheck,tool-translate|false
+SCORE|newpage|book-15388|book-page|false|0.998|book-page|chain-photo-listen,tool-identify,chain-photo-words,tool-menu,tool-pricecheck,tool-planner|false
+SCORE|newpage|book-20890|book-page|false|0.398|book-page,menu|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|book-20959|book-page|false|0.957|book-page|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|book-7376|book-page|false|0.487|book-page|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-studio|false
+SCORE|newpage|card-1694|object|false|0.998||tool-identify,chain-poster-to-event,tool-studio,tool-pricecheck,tool-translate,chain-photo-sell|false
+SCORE|newpage|card-1745|object|false|0.979||tool-identify,tool-studio,tool-parksign,tool-pricecheck,tool-translate,chain-photo-sell|false
+SCORE|newpage|card-20188|object|false|0.820||tool-identify,tool-studio,chain-poster-to-event,tool-translate,tool-pricecheck,chain-photo-sell|false
+SCORE|newpage|card-20254|object|false|0.991||tool-identify,tool-parksign,tool-studio,tool-pricecheck,tool-translate,chain-photo-sell|false
+SCORE|newpage|card-20266|object|false|0.498||tool-identify,chain-photo-words,chain-poster-to-event,tool-studio,tool-pricecheck,tool-scan|false
+SCORE|newpage|card-20339|object|false|0.986||tool-identify,chain-poster-to-event,tool-studio,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|card-20343|object|false|0.997||tool-identify,chain-poster-to-event,tool-parksign,tool-studio,tool-translate,chain-photo-sell|false
+SCORE|newpage|card-20364|object|false|0.842||tool-identify,tool-studio,tool-parksign,tool-translate,tool-pricecheck,chain-photo-sell|false
+SCORE|newpage|chalk-13586|product|false|0.222|product,handwriting|tool-identify,chain-photo-words,tool-planner,chain-receipt-run,tool-pricecheck,chain-whiteboard-email|false
+SCORE|newpage|chalk-13595|object|false|0.424|whiteboard|tool-identify,tool-planner,tool-menu,chain-photo-words,tool-studio,chain-whiteboard-email|false
+SCORE|newpage|chalk-16810|whiteboard|true|0.972||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|chalk-17435|menu|false|0.598|menu,whiteboard|tool-menu,tool-planner,chain-photo-words,tool-identify,tool-translate,chain-whiteboard-email|false
+SCORE|newpage|chalk-20967|whiteboard|false|0.356|whiteboard,menu|tool-planner,tool-menu,chain-photo-words,tool-identify,chain-whiteboard-email,tool-translate|false
+SCORE|newpage|chalk-5209|whiteboard|false|0.507|whiteboard,menu|tool-planner,tool-menu,chain-photo-words,chain-receipt-run,chain-whiteboard-email,tool-translate|false
+SCORE|newpage|code-16921|qr|false|0.389|qr,ticket|tool-qrwifi,tool-identify,chain-poster-to-event,chain-photo-words,tool-shield,tool-studio|false
+SCORE|newpage|code-17299|object|false|0.672||tool-identify,chain-photo-words,tool-menu,chain-poster-to-event,tool-studio,tool-translate|false
+SCORE|newpage|code-20792|object|false|0.642||tool-identify,tool-parksign,chain-photo-listen,tool-studio,tool-pricecheck,tool-translate|false
+SCORE|newpage|code-7924|qr|false|0.524|qr|tool-qrwifi,tool-identify,tool-menu,chain-photo-words,chain-poster-to-event,tool-shield|false
+SCORE|newpage|cord0|receipt|true|0.937||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord12|receipt|true|0.942||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord15|receipt|true|0.809||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord18|menu|false|0.211|menu,receipt|tool-menu,chain-receipt-run,tool-identify,chain-photo-words,tool-translate,tool-warranty|false
+SCORE|newpage|cord21|receipt|true|0.966||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord24|receipt|true|0.914||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord27|receipt|false|0.542|receipt,restaurant-bill|chain-receipt-run,tool-billsplit,tool-identify,chain-photo-words,tool-warranty,tool-studio|false
+SCORE|newpage|cord3|receipt|true|0.808||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord30|receipt|true|0.915||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|true
+SCORE|newpage|cord33|receipt|true|0.914||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord36|receipt|true|0.904||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord39|receipt|true|0.715||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord42|receipt|true|0.895||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord45|receipt|true|0.836||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord48|receipt|true|0.988||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord51|receipt|true|0.888||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord54|receipt|false|0.369|receipt|chain-receipt-run,tool-billsplit,tool-identify,chain-photo-words,tool-datagrab,tool-warranty|false
+SCORE|newpage|cord57|slides|false|0.558|slides|chain-photo-words,tool-identify,tool-menu,tool-scan,tool-studio,tool-pricecheck|false
+SCORE|newpage|cord6|receipt|true|0.991||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|true
+SCORE|newpage|cord60|receipt|true|0.884||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord63|receipt|true|0.983||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|true
+SCORE|newpage|cord66|receipt|true|0.937||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord69|receipt|true|0.814||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord72|receipt|true|0.883||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord75|receipt|true|0.889||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|cord9|receipt|false|0.231|receipt|chain-receipt-run,chain-photo-words,tool-identify,chain-poster-to-event,tool-warranty,tool-translate|false
+SCORE|newpage|dwb0|whiteboard|true|0.826||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|dwb1|whiteboard|true|0.843||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|dwb2|whiteboard|true|0.901||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|dwb3|whiteboard|false|0.689|whiteboard|tool-planner,chain-photo-words,tool-identify,chain-whiteboard-email,tool-scan,tool-pricecheck|false
+SCORE|newpage|dwb4|whiteboard|false|0.614|whiteboard,handwriting|tool-planner,chain-photo-words,tool-identify,chain-whiteboard-email,tool-scan,tool-pricecheck|false
+SCORE|newpage|dwb5|whiteboard|true|0.898||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|food-13435|product|false|0.221|product,business-card|tool-identify,tool-cards,tool-menu,chain-photo-words,tool-pricecheck,tool-studio|false
+SCORE|newpage|food-15349|food-label|true|0.891||tool-translate,chain-photo-listen,tool-identify,chain-photo-words|false
+SCORE|newpage|food-15525|food-label|false|0.496|food-label,product|tool-translate,tool-identify,chain-photo-words,chain-photo-listen,tool-pricecheck,tool-studio|false
+SCORE|newpage|food-16287|poster|false|0.634|poster|chain-poster-to-event,tool-identify,tool-planner,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|food-20018|product|false|0.428|product|tool-identify,tool-translate,chain-photo-words,tool-studio,tool-pricecheck,chain-photo-listen|false
+SCORE|newpage|food-21903|product|true|0.973||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker|false
+SCORE|newpage|food-22172|menu|false|0.563|menu|tool-menu,tool-identify,chain-poster-to-event,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|food-2553|product|true|0.897||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker|false
+SCORE|newpage|food-4169|product|false|0.335|product|tool-identify,tool-parksign,chain-photo-words,tool-pricecheck,tool-studio,tool-translate|false
+SCORE|newpage|food-7141|product|false|0.649|product|tool-identify,chain-poster-to-event,tool-pricecheck,chain-photo-words,tool-translate,tool-studio|false
+SCORE|newpage|ginv0|invoice|true|0.729||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|false
+SCORE|newpage|ginv1|invoice|true|0.978||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
+SCORE|newpage|ginv2|invoice|true|0.665||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|false
+SCORE|newpage|ginv3|invoice|true|0.701||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|false
+SCORE|newpage|hform0|form|false|0.319|form,letter|tool-pdfform,chain-photo-words,chain-photo-listen,tool-sorted,tool-scan,tool-translate|false
+SCORE|newpage|hform1|form|false|0.518|form|tool-pdfform,tool-sorted,chain-photo-words,tool-scan,chain-receipt-run,tool-translate|false
+SCORE|newpage|hform2|writing|false|0.356|form|chain-photo-words,tool-pdfform,chain-photo-listen,tool-sorted,tool-translate,tool-scan|false
+SCORE|newpage|hform3|form|true|0.944||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen|false
+SCORE|newpage|hform4|writing|false|0.686||chain-photo-words,tool-textstudio,chain-photo-listen,tool-pdfform,tool-translate,tool-scan|false
+SCORE|newpage|hform5|writing|false|0.514|form|chain-photo-words,tool-pdfform,tool-sorted,tool-translate,tool-scan,chain-receipt-run|false
+SCORE|newpage|hform6|statement|false|0.408|statement,invoice|tool-subfinder,tool-sorted,tool-datagrab,chain-photo-words,tool-identify,chain-receipt-run|false
+SCORE|newpage|hform7|form|false|0.573|form|tool-pdfform,chain-photo-listen,chain-photo-words,tool-scan,tool-translate,tool-pdfsign|false
+SCORE|newpage|ibank0|statement|true|0.786||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted|false
+SCORE|newpage|ibank1|statement|true|0.768||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted|false
+SCORE|newpage|ibank2|statement|true|0.787||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted|false
+SCORE|newpage|ibank3|statement|true|0.797||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted|false
+SCORE|newpage|kmenu0|menu|false|0.388|menu,book-page|tool-menu,chain-photo-listen,tool-identify,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|kmenu1|menu|true|0.993||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|kmenu2|menu|true|0.856||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|kmenu3|menu|false|0.583|menu|tool-menu,chain-poster-to-event,tool-planner,chain-photo-words,chain-photo-listen,tool-translate|false
+SCORE|newpage|kmenu4|menu|false|0.266|menu,product|tool-menu,tool-identify,chain-photo-words,tool-translate,tool-pricecheck,tool-studio|false
+SCORE|newpage|kmenu5|book-page|false|0.301|book-page,timetable|chain-photo-listen,tool-planner,tool-identify,chain-photo-words,tool-menu,tool-datagrab|false
+SCORE|newpage|kmenu6|menu|true|0.989||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|kmenu7|menu|true|0.994||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|kmenu8|menu|false|0.416|menu|tool-menu,tool-identify,chain-photo-words,tool-translate,tool-pricecheck,tool-studio|false
+SCORE|newpage|laptop-12521|person|true|0.950||tool-studio,tool-sticker,tool-scrub,tool-scenes,tool-collage,tool-animate|false
+SCORE|newpage|laptop-17100|object|false|0.584|parking-sign|tool-identify,tool-parksign,chain-photo-words,tool-studio,tool-translate,tool-scan|false
+SCORE|newpage|laptop-17729|poster|false|0.281|poster,product|chain-poster-to-event,tool-identify,chain-photo-listen,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|laptop-22963|expense-sheet|false|0.269|expense-sheet|tool-datagrab,tool-identify,chain-photo-words,chain-photo-listen,tool-scan,tool-pricecheck|false
+SCORE|newpage|laptop-316|book-page|false|0.307|book-page,food-label|chain-photo-listen,tool-translate,tool-identify,chain-photo-words,tool-studio,tool-scan|false
+SCORE|newpage|laptop-339|writing|false|0.283||chain-photo-words,tool-menu,chain-photo-listen,chain-poster-to-event,tool-translate,tool-scan|false
+SCORE|newpage|laptop-4581|writing|false|0.284|handwriting|chain-photo-words,tool-menu,tool-planner,tool-translate,chain-whiteboard-email,chain-photo-listen|false
+SCORE|newpage|laptop-8547|book-page|false|0.954|book-page|chain-photo-listen,tool-identify,tool-menu,chain-photo-words,tool-pricecheck,tool-translate|false
+SCORE|newpage|letter-12062|handwriting|false|0.782|handwriting|chain-photo-words,tool-planner,tool-parksign,chain-whiteboard-email,tool-translate,tool-scan|false
+SCORE|newpage|letter-16714|handwriting|false|0.728|handwriting|chain-photo-words,chain-poster-to-event,tool-menu,tool-planner,tool-translate,chain-whiteboard-email|false
+SCORE|newpage|letter-20294|object|false|0.499|place|tool-identify,tool-studio,chain-poster-to-event,tool-cards,tool-translate,chain-photo-words|false
+SCORE|newpage|letter-21927|product|true|0.912||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker|false
+SCORE|newpage|letter-22105|object|false|0.406||tool-identify,tool-parksign,chain-photo-words,tool-studio,tool-translate,tool-pricecheck|false
+SCORE|newpage|letter-342|handwriting|true|0.826||chain-photo-words,tool-planner,tool-scan,tool-translate,chain-photo-listen|false
+SCORE|newpage|map-16966|map|false|0.424|map|chain-photo-words,tool-identify,chain-poster-to-event,tool-planner,chain-photo-listen,tool-studio|false
+SCORE|newpage|map-17150|object|false|0.471||tool-identify,tool-menu,chain-photo-words,chain-poster-to-event,tool-studio,tool-translate|false
+SCORE|newpage|map-1746|object|false|0.988||tool-identify,tool-planner,chain-photo-words,tool-studio,chain-whiteboard-email,tool-scan|false
+SCORE|newpage|map-17601|poster|false|0.460|poster,product|chain-poster-to-event,tool-identify,tool-menu,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|map-17632|map|false|0.458|map|chain-photo-words,chain-poster-to-event,tool-identify,chain-photo-listen,tool-translate,tool-pricecheck|false
+SCORE|newpage|map-20193|slides|false|0.872|slides|chain-photo-words,tool-planner,tool-identify,tool-scan,tool-studio,tool-translate|false
+SCORE|newpage|map-2496|book-page|false|0.552|book-page|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,tool-translate,tool-scan|false
+SCORE|newpage|map-5172|book-page|false|0.993|book-page|chain-photo-listen,tool-identify,tool-menu,chain-photo-words,tool-pricecheck,tool-translate|false
+SCORE|newpage|map-5175|map|false|0.552|map|chain-photo-words,tool-identify,chain-poster-to-event,tool-parksign,chain-photo-listen,tool-studio|false
+SCORE|newpage|map-5199|map|false|0.767|map|chain-photo-words,tool-menu,chain-photo-listen,tool-translate,tool-scan,tool-identify|false
+SCORE|newpage|map-7427|book-page|false|0.986|book-page|chain-photo-listen,tool-menu,chain-photo-words,tool-identify,tool-translate,tool-planner|false
+SCORE|newpage|medicine-13054|object|false|0.544||tool-identify,chain-photo-words,tool-planner,tool-studio,tool-translate,tool-scan|false
+SCORE|newpage|medicine-13094|product|true|0.940||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker|false
+SCORE|newpage|medicine-13560|product|true|0.942||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker|false
+SCORE|newpage|medicine-15328|poster|false|0.434|poster|chain-poster-to-event,tool-identify,chain-photo-words,tool-translate,tool-pricecheck,chain-photo-listen|false
+SCORE|newpage|medicine-16415|product|false|0.608|product|tool-identify,tool-datagrab,tool-menu,chain-photo-words,tool-pricecheck,tool-scan|false
+SCORE|newpage|medicine-17667|poster|false|0.891|poster|chain-poster-to-event,tool-identify,chain-photo-words,tool-menu,tool-translate,tool-pricecheck|false
+SCORE|newpage|medicine-17685|product|true|0.818||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker|false
+SCORE|newpage|medicine-22062|poster|false|0.939|poster|chain-poster-to-event,tool-identify,tool-pricecheck,chain-photo-words,tool-studio,tool-translate|false
+SCORE|newpage|medicine-22883|book-page|false|0.404|book-page,product|chain-photo-listen,tool-identify,tool-menu,chain-photo-words,tool-pricecheck,tool-translate|false
+SCORE|newpage|medicine-23046|product|true|0.907||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker|false
+SCORE|newpage|medicine-3208|poster|false|0.456|poster|chain-poster-to-event,tool-identify,chain-photo-words,tool-translate,tool-studio,tool-scan|false
+SCORE|newpage|medicine-5129|book-page|false|0.992|book-page|chain-photo-listen,tool-identify,chain-photo-words,tool-menu,tool-pricecheck,tool-planner|false
+SCORE|newpage|medicine-6914|product|true|0.981||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker|false
+SCORE|newpage|medicine-7081|book-page|false|0.290|book-page,product|chain-photo-listen,tool-identify,chain-photo-words,tool-pricecheck,tool-studio,tool-scan|false
+SCORE|newpage|medicine-7093|book-page|false|0.981|book-page|chain-photo-listen,tool-menu,tool-identify,chain-photo-words,chain-poster-to-event,tool-translate|false
+SCORE|newpage|menu-10187|object|false|0.765||tool-identify,chain-photo-words,tool-studio,tool-pricecheck,tool-scan,chain-photo-sell|false
+SCORE|newpage|menu-10217|object|false|0.896||tool-identify,chain-photo-words,chain-photo-listen,tool-studio,tool-pricecheck,tool-scan|false
+SCORE|newpage|menu-12107|menu|true|0.971||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|menu-13515|menu|true|0.921||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|menu-13893|menu|true|0.979||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|menu-15309|menu|false|0.483|menu|tool-menu,chain-photo-listen,tool-identify,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|menu-16467|menu|true|0.842||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|menu-16800|menu|true|0.882||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|menu-16835|menu|false|0.447|menu,place|tool-menu,tool-studio,chain-photo-words,chain-poster-to-event,tool-translate,tool-identify|false
+SCORE|newpage|menu-16875|object|false|0.537|person|tool-identify,tool-studio,chain-photo-words,chain-poster-to-event,tool-sticker,tool-scan|false
+SCORE|newpage|menu-20035|object|false|0.791||tool-identify,chain-photo-words,chain-poster-to-event,tool-studio,tool-translate,tool-scan|false
+SCORE|newpage|menu-20574|menu|true|0.994||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|menu-2236|menu|true|0.973||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|menu-24541|menu|false|0.656|menu|tool-menu,chain-poster-to-event,chain-photo-listen,chain-photo-words,tool-translate,tool-identify|false
+SCORE|newpage|menu-24752|object|false|0.915||tool-identify,tool-parksign,chain-poster-to-event,chain-photo-words,tool-menu,tool-studio|false
+SCORE|newpage|menu-24829|slides|false|0.510|slides|chain-photo-words,tool-planner,tool-identify,tool-scan,chain-whiteboard-email,tool-pricecheck|false
+SCORE|newpage|menu-6054|menu|false|0.529|menu,book-page|tool-menu,chain-photo-listen,tool-identify,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|menu-7360|book-page|false|0.994|book-page|chain-photo-listen,tool-identify,chain-photo-words,tool-menu,tool-pricecheck,tool-scan|false
+SCORE|newpage|menu-7379|menu|false|0.355|menu|tool-menu,tool-studio,tool-identify,chain-photo-words,chain-poster-to-event,tool-translate|false
+SCORE|newpage|menu-7968|book-page|false|0.980|book-page|chain-photo-listen,tool-menu,chain-poster-to-event,chain-photo-words,tool-translate,tool-planner|false
+SCORE|newpage|menu-8032|poster|false|0.744|poster|chain-poster-to-event,tool-menu,tool-identify,chain-photo-words,tool-pricecheck,tool-translate|false
+SCORE|newpage|menu-933|poster|false|0.363|poster,receipt|chain-poster-to-event,chain-receipt-run,tool-identify,chain-photo-words,tool-billsplit,tool-translate|false
+SCORE|newpage|note-12040|product|false|0.369|product,book-page|tool-identify,chain-photo-listen,chain-poster-to-event,chain-photo-words,tool-pricecheck,tool-translate|false
+SCORE|newpage|note-12460|handwriting|false|0.635|handwriting|chain-photo-words,chain-photo-listen,tool-identify,tool-planner,tool-pricecheck,chain-whiteboard-email|false
+SCORE|newpage|note-13377|handwriting|false|0.611|handwriting,whiteboard|chain-photo-words,tool-planner,tool-identify,chain-whiteboard-email,tool-pricecheck,tool-studio|false
+SCORE|newpage|note-15287|book-page|false|0.980|book-page|chain-photo-listen,chain-photo-words,tool-identify,tool-menu,tool-planner,tool-pricecheck|false
+SCORE|newpage|note-15400|book-page|false|0.965|book-page|chain-photo-listen,chain-photo-words,tool-identify,tool-menu,tool-planner,tool-pricecheck|false
+SCORE|newpage|note-16204|handwriting|false|0.605|handwriting,whiteboard|chain-photo-words,tool-planner,tool-identify,tool-thinking,chain-whiteboard-email,tool-studio|false
+SCORE|newpage|note-1715|book-page|false|0.764|book-page|chain-photo-listen,chain-photo-words,tool-planner,tool-identify,chain-whiteboard-email,tool-pricecheck|false
+SCORE|newpage|note-22868|handwriting|true|0.872||chain-photo-words,tool-planner,tool-scan,tool-translate,chain-photo-listen|false
+SCORE|newpage|note-22902|product|true|0.906||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker|false
+SCORE|newpage|note-2845|handwriting|false|0.746|handwriting|chain-photo-words,chain-poster-to-event,tool-planner,tool-translate,chain-whiteboard-email,tool-datagrab|false
+SCORE|newpage|note-362|handwriting|true|0.874||chain-photo-words,tool-planner,tool-scan,tool-translate,chain-photo-listen|false
+SCORE|newpage|note-6770|whiteboard|true|0.955||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|note-6943|handwriting|true|0.885||chain-photo-words,tool-planner,tool-scan,tool-translate,chain-photo-listen|false
+SCORE|newpage|note-7418|book-page|false|0.805|book-page|chain-photo-listen,chain-photo-words,tool-identify,tool-planner,tool-pricecheck,chain-whiteboard-email|false
+SCORE|newpage|note-7878|handwriting|false|0.554|handwriting,book-page|chain-photo-words,chain-photo-listen,tool-planner,tool-menu,chain-whiteboard-email,tool-translate|false
+SCORE|newpage|parking-11269|parking-sign|true|0.849||tool-parksign,tool-translate,chain-photo-words,tool-scrub|false
+SCORE|newpage|parking-12709|poster|false|0.372|poster,place|chain-poster-to-event,tool-studio,tool-parksign,chain-photo-words,tool-identify,tool-translate|false
+SCORE|newpage|parking-13355|parking-sign|false|0.395|parking-sign,poster|tool-parksign,tool-identify,chain-poster-to-event,chain-photo-words,tool-menu,tool-translate|false
+SCORE|newpage|parking-13474|product|false|0.683|product|tool-identify,tool-studio,tool-datagrab,chain-photo-words,tool-pricecheck,tool-scan|false
+SCORE|newpage|parking-13924|object|false|0.489||tool-identify,chain-photo-words,tool-studio,tool-planner,tool-translate,tool-pricecheck|false
+SCORE|newpage|parking-17446|object|false|0.892||tool-identify,tool-parksign,tool-studio,chain-photo-words,tool-thinking,tool-translate|false
+SCORE|newpage|parking-19735|parking-sign|false|0.450|parking-sign,poster|tool-parksign,chain-poster-to-event,tool-studio,tool-identify,tool-translate,tool-pricecheck|false
+SCORE|newpage|parking-19846|parking-sign|false|0.409|parking-sign,place|tool-parksign,tool-studio,chain-poster-to-event,chain-photo-words,tool-translate,tool-identify|false
+SCORE|newpage|parking-20620|object|false|0.526|place|tool-identify,tool-studio,chain-poster-to-event,tool-parksign,tool-translate,chain-photo-sell|false
+SCORE|newpage|parking-23008|parking-sign|true|0.849||tool-parksign,tool-translate,chain-photo-words,tool-scrub|false
+SCORE|newpage|parking-345|writing|false|0.198|parking-sign,product|chain-photo-words,tool-parksign,tool-identify,tool-translate,tool-pricecheck,tool-studio|false
+SCORE|newpage|parking-6824|place|false|0.469|place,parking-sign|tool-studio,tool-parksign,tool-identify,chain-photo-words,tool-translate,tool-animate|false
+SCORE|newpage|parking-6848|parking-sign|true|0.816||tool-parksign,tool-translate,chain-poster-to-event,chain-photo-words|false
+SCORE|newpage|parking-7111|poster|false|0.360|poster,parking-sign|chain-poster-to-event,tool-parksign,tool-menu,chain-photo-words,tool-planner,tool-translate|false
+SCORE|newpage|parking-7489|object|false|0.534||tool-identify,tool-studio,tool-parksign,tool-pricecheck,tool-translate,chain-photo-sell|false
+SCORE|newpage|pet0-1|object|false|0.423|animal|tool-identify,tool-sticker,chain-photo-listen,tool-studio,tool-pricecheck,chain-photo-words|false
+SCORE|newpage|pet16-0|animal|false|0.702|animal|tool-sticker,tool-identify,chain-poster-to-event,tool-studio,tool-translate,tool-pricecheck|false
+SCORE|newpage|pet24-0|object|false|0.605||tool-identify,chain-poster-to-event,tool-parksign,tool-studio,tool-pricecheck,tool-translate|false
+SCORE|newpage|pet32-1|animal|false|0.599|animal|tool-sticker,tool-identify,tool-parksign,tool-studio,tool-pricecheck,tool-translate|false
+SCORE|newpage|pet40-1|animal|false|0.405|animal|tool-sticker,tool-identify,chain-photo-listen,tool-studio,tool-pricecheck,chain-photo-words|false
+SCORE|newpage|pet48-1|object|false|0.441|animal|tool-identify,tool-sticker,chain-photo-listen,tool-studio,tool-pricecheck,chain-photo-words|false
+SCORE|newpage|pet56-0|animal|false|0.575|animal|tool-sticker,tool-identify,chain-poster-to-event,tool-studio,tool-pricecheck,tool-translate|false
+SCORE|newpage|pet64-0|animal|false|0.517|animal|tool-sticker,tool-identify,chain-poster-to-event,tool-studio,tool-translate,tool-pricecheck|false
+SCORE|newpage|pet72-1|object|false|0.377|animal|tool-identify,tool-sticker,chain-photo-listen,tool-studio,tool-pricecheck,chain-photo-words|false
+SCORE|newpage|pet8-1|object|false|0.689||tool-identify,tool-parksign,chain-poster-to-event,tool-studio,tool-pricecheck,tool-translate|false
+SCORE|newpage|pet80-1|object|false|0.504|animal|tool-identify,tool-sticker,chain-poster-to-event,tool-studio,tool-translate,tool-pricecheck|false
+SCORE|newpage|pet88-1|animal|false|0.706|animal|tool-sticker,tool-identify,chain-poster-to-event,tool-studio,tool-translate,chain-photo-sell|false
+SCORE|newpage|poster-17592|poster|false|0.597|poster|chain-poster-to-event,tool-identify,tool-translate,chain-photo-words,tool-pricecheck,chain-photo-listen|false
+SCORE|newpage|poster-17600|writing|false|0.204|menu,poster|chain-photo-words,tool-menu,chain-poster-to-event,chain-photo-listen,tool-translate,tool-scan|false
+SCORE|newpage|poster-17611|poster|false|0.522|poster|chain-poster-to-event,tool-studio,chain-photo-words,tool-translate,tool-sticker,tool-scan|false
+SCORE|newpage|poster-17628|book-page|false|0.479|book-page,poster|chain-photo-listen,chain-poster-to-event,chain-photo-words,tool-menu,tool-translate,tool-scan|false
+SCORE|newpage|poster-17629|poster|false|0.588|poster,place|chain-poster-to-event,tool-studio,chain-photo-words,chain-photo-listen,tool-translate,tool-identify|false
+SCORE|newpage|poster-17638|menu|false|0.178|menu,letter|tool-menu,chain-photo-listen,chain-poster-to-event,chain-photo-words,tool-translate,tool-scan|false
+SCORE|newpage|poster-17645|poster|false|0.911|poster|chain-poster-to-event,tool-studio,chain-photo-words,tool-translate,tool-sticker,tool-identify|false
+SCORE|newpage|poster-17652|poster|false|0.521|poster|chain-poster-to-event,tool-menu,chain-photo-words,chain-photo-listen,tool-translate,tool-identify|false
+SCORE|newpage|poster-17654|poster|false|0.880|poster|chain-poster-to-event,tool-identify,tool-translate,chain-photo-words,tool-parksign,tool-pricecheck|false
+SCORE|newpage|poster-17655|poster|false|0.355|poster|chain-poster-to-event,chain-photo-words,chain-photo-listen,tool-menu,tool-translate,tool-identify|false
+SCORE|newpage|poster-17657|poster|false|0.998|poster|chain-poster-to-event,tool-identify,tool-translate,chain-photo-words,tool-parksign,tool-pricecheck|false
+SCORE|newpage|poster-17659|book-page|false|0.608|book-page,menu|chain-photo-listen,tool-menu,chain-poster-to-event,chain-photo-words,tool-sorted,tool-translate|false
+SCORE|newpage|poster-17664|poster|false|0.882|poster|chain-poster-to-event,tool-identify,tool-parksign,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|poster-17672|poster|false|0.401|poster,product|chain-poster-to-event,tool-identify,tool-studio,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|poster-17678|poster|false|0.761|poster|chain-poster-to-event,tool-identify,chain-photo-words,tool-translate,tool-pricecheck,chain-photo-listen|false
+SCORE|newpage|poster-17679|poster|false|0.485|poster|chain-poster-to-event,tool-identify,tool-parksign,chain-photo-words,tool-menu,tool-translate|false
+SCORE|newpage|price-11136|object|false|0.264||tool-identify,tool-menu,tool-sorted,chain-photo-words,chain-poster-to-event,tool-studio|false
+SCORE|newpage|price-12388|place|false|0.561|place,poster|tool-studio,chain-poster-to-event,tool-pricecheck,chain-photo-words,tool-identify,tool-translate|false
+SCORE|newpage|price-13026|object|false|0.897||tool-identify,tool-studio,chain-poster-to-event,chain-photo-words,tool-scan,tool-translate|false
+SCORE|newpage|price-17303|object|false|0.589||tool-identify,tool-sorted,tool-planner,chain-photo-words,chain-poster-to-event,tool-studio|false
+SCORE|newpage|price-17746|product|true|0.871||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker|false
+SCORE|newpage|price-19834|product|false|0.389|product|tool-identify,chain-photo-words,chain-photo-listen,tool-pricecheck,tool-studio,tool-planner|false
+SCORE|newpage|price-20863|object|false|0.455||tool-identify,chain-poster-to-event,tool-menu,tool-studio,tool-pricecheck,tool-translate|false
+SCORE|newpage|price-3207|product|false|0.521|product,poster|tool-identify,chain-poster-to-event,tool-studio,chain-photo-words,tool-pricecheck,tool-translate|false
+SCORE|newpage|price-5148|menu|false|0.496|menu,poster|tool-menu,chain-poster-to-event,tool-identify,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|price-6757|product|true|0.909||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker|false
+SCORE|newpage|price-6859|product|true|0.940||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker|false
+SCORE|newpage|receipt-1055|handwriting|false|0.252|handwriting|chain-photo-words,tool-identify,chain-photo-listen,tool-planner,tool-pricecheck,tool-translate|false
+SCORE|newpage|receipt-17501|restaurant-bill|true|0.738||tool-billsplit,chain-receipt-run,tool-warranty,tool-scan,tool-translate,chain-photo-words|false
+SCORE|newpage|receipt-5125|object|false|0.434|poster|tool-identify,chain-poster-to-event,chain-receipt-run,chain-photo-words,tool-studio,tool-translate|false
+SCORE|newpage|receipt-7151|product|false|0.287|product,book-page|tool-identify,chain-photo-listen,chain-photo-words,chain-poster-to-event,tool-pricecheck,tool-planner|false
+SCORE|newpage|receipt-8546|poster|false|0.682|poster|chain-poster-to-event,tool-identify,tool-menu,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|screen-15338|writing|false|0.883||chain-photo-words,tool-identify,tool-pdfform,tool-menu,tool-translate,tool-studio|false
+SCORE|newpage|screen-16430|object|false|0.944||tool-identify,chain-photo-words,tool-planner,tool-studio,tool-translate,tool-scan|false
+SCORE|newpage|screen-16950|object|false|0.564||tool-identify,chain-photo-words,tool-parksign,tool-studio,tool-scan,tool-translate|false
+SCORE|newpage|screen-17323|object|false|0.484||tool-identify,chain-poster-to-event,tool-menu,chain-photo-words,tool-studio,tool-translate|false
+SCORE|newpage|screen-17352|object|false|0.866||tool-identify,chain-photo-words,tool-studio,chain-poster-to-event,tool-scan,tool-sticker|false
+SCORE|newpage|screen-17387|object|false|0.462|poster|tool-identify,chain-poster-to-event,chain-photo-words,tool-studio,tool-translate,tool-pricecheck|false
+SCORE|newpage|screen-1788|writing|false|0.363|book-page|chain-photo-words,chain-photo-listen,tool-planner,tool-translate,tool-scan,chain-whiteboard-email|false
+SCORE|newpage|screen-7377|object|false|0.972||tool-identify,chain-photo-words,tool-studio,tool-scan,tool-pricecheck,chain-photo-sell|false
+SCORE|newpage|screen-7386|writing|false|0.483|poster|chain-photo-words,chain-poster-to-event,tool-identify,tool-translate,tool-scan,tool-studio|false
+SCORE|newpage|slide-13558|object|false|0.610|slides|tool-identify,chain-photo-words,chain-poster-to-event,tool-studio,tool-scan,tool-translate|false
+SCORE|newpage|slide-16864|slides|false|0.524|slides,person|chain-photo-words,tool-studio,tool-identify,chain-poster-to-event,tool-scan,tool-sticker|false
+SCORE|newpage|slide-17217|object|false|0.387|poster|tool-identify,chain-poster-to-event,chain-photo-words,tool-studio,tool-translate,tool-scan|false
+SCORE|newpage|slide-1732|slides|false|0.949|slides|chain-photo-words,tool-identify,tool-studio,chain-photo-listen,tool-scan,tool-sticker|false
+SCORE|newpage|slide-19802|person|false|0.791|person|tool-studio,chain-photo-words,chain-poster-to-event,chain-photo-listen,tool-sticker,tool-scan|false
+SCORE|newpage|slide-19822|slides|false|0.974|slides|chain-photo-words,tool-studio,tool-vault,tool-identify,tool-scan,tool-sticker|false
+SCORE|newpage|sroie0|receipt|true|0.752||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|sroie118|receipt|true|0.995||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|sroie177|receipt|true|0.962||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|true
+SCORE|newpage|sroie236|receipt|true|0.996||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|sroie295|receipt|true|0.944||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|sroie354|receipt|false|0.407|receipt,invoice|chain-receipt-run,tool-sorted,tool-menu,chain-photo-words,chain-poster-to-event,tool-warranty|false
+SCORE|newpage|sroie413|receipt|false|0.501|receipt,invoice|chain-receipt-run,tool-sorted,tool-billsplit,chain-photo-words,tool-warranty,tool-scan|true
+SCORE|newpage|sroie472|receipt|true|0.660||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|sroie531|receipt|false|0.529|receipt,invoice|chain-receipt-run,tool-sorted,tool-billsplit,chain-photo-words,tool-warranty,tool-scan|true
+SCORE|newpage|sroie59|receipt|true|0.707||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|sroie590|receipt|true|0.848||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|sroie649|receipt|false|0.650|receipt|chain-receipt-run,tool-sorted,tool-billsplit,chain-photo-words,chain-poster-to-event,tool-warranty|false
+SCORE|newpage|sroie708|receipt|true|0.776||chain-receipt-run,tool-warranty,tool-billsplit,chain-return-by,tool-scan,tool-datagrab|true
+SCORE|newpage|ticket-11297|menu|true|0.905||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|ticket-11362|poster|false|0.489|poster|chain-poster-to-event,tool-identify,tool-sorted,chain-photo-words,tool-translate,tool-studio|false
+SCORE|newpage|ticket-12594|place|false|0.536|place,poster|tool-studio,chain-poster-to-event,chain-photo-words,tool-identify,tool-translate,tool-scan|false
+SCORE|newpage|ticket-1722|poster|false|0.923|poster|chain-poster-to-event,chain-photo-words,tool-menu,tool-translate,tool-planner,chain-photo-listen|false
+SCORE|newpage|ticket-17460|menu|false|0.559|menu|tool-menu,chain-photo-words,tool-sorted,tool-subfinder,tool-translate,tool-scan|false
+SCORE|newpage|ticket-18291|place|false|0.779|place|tool-studio,chain-poster-to-event,chain-photo-words,tool-identify,tool-sticker,tool-translate|false
+SCORE|newpage|ticket-18381|object|false|0.518|slides|tool-identify,chain-photo-words,chain-poster-to-event,tool-studio,tool-scan,tool-translate|false
+SCORE|newpage|ticket-20983|whiteboard|true|0.926||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|ticket-22199|person|false|0.666|person|tool-studio,chain-photo-words,chain-poster-to-event,tool-sticker,tool-identify,tool-scan|false
+SCORE|newpage|ticket-23452|poster|false|0.700|poster|chain-poster-to-event,tool-identify,tool-studio,chain-photo-words,tool-planner,tool-translate|false
+SCORE|newpage|ticket-2873|poster|false|0.682|poster|chain-poster-to-event,tool-sorted,chain-receipt-run,chain-photo-words,tool-translate,tool-scan|false
+SCORE|newpage|ticket-4119|product|false|0.306|product|tool-identify,chain-photo-listen,tool-translate,chain-photo-words,tool-pricecheck,tool-scan|false
+SCORE|newpage|ticket-4201|poster|false|0.814|poster|chain-poster-to-event,chain-photo-listen,tool-identify,chain-photo-words,tool-menu,tool-translate|false
+SCORE|newpage|ticket-7401|place|true|0.893||tool-studio,tool-identify,tool-animate,tool-scrub,tool-collage|false
+SCORE|newpage|ticket-7439|person|true|0.855||tool-studio,tool-sticker,tool-scrub,tool-scenes,tool-collage,tool-animate|false
+SCORE|newpage|ticket-8016|product|false|0.294|product,receipt|tool-identify,chain-receipt-run,tool-datagrab,chain-photo-words,tool-pricecheck,tool-warranty|false
+SCORE|newpage|timetable-12385|object|false|0.885||tool-identify,chain-photo-words,tool-planner,tool-studio,tool-translate,tool-datagrab|false
+SCORE|newpage|timetable-12429|slides|false|0.617|slides|chain-photo-words,tool-studio,tool-identify,tool-vault,tool-scan,tool-sticker|false
+SCORE|newpage|timetable-17757|handwriting|false|0.668|handwriting|chain-photo-words,tool-menu,tool-planner,tool-translate,chain-whiteboard-email,tool-datagrab|false
+SCORE|newpage|timetable-20809|object|false|0.492||tool-identify,chain-poster-to-event,chain-receipt-run,chain-photo-words,tool-studio,tool-translate|false
+SCORE|newpage|timetable-20929|object|false|0.550|poster|tool-identify,chain-poster-to-event,tool-studio,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|timetable-22151|product|true|0.819||tool-identify,tool-pricecheck,chain-photo-sell,tool-inventory,tool-studio,tool-sticker|false
+SCORE|newpage|timetable-2273|object|false|0.881||tool-identify,chain-poster-to-event,tool-studio,chain-photo-words,tool-planner,tool-scan|false
+SCORE|newpage|timetable-3247|timetable|true|0.720||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words|false
+SCORE|newpage|timetable-7775|place|false|0.553|place|tool-studio,tool-identify,chain-poster-to-event,chain-photo-words,tool-parksign,tool-translate|false
+SCORE|newpage|whiteboard-17340|whiteboard|true|0.991||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-20867|whiteboard|false|0.741|whiteboard|tool-planner,tool-studio,chain-photo-words,tool-identify,chain-whiteboard-email,tool-sticker|false
+SCORE|newpage|whiteboard-20871|whiteboard|true|0.966||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-20872|handwriting|false|0.461|handwriting,whiteboard|chain-photo-words,tool-planner,chain-photo-listen,tool-identify,chain-whiteboard-email,tool-pricecheck|false
+SCORE|newpage|whiteboard-20888|whiteboard|true|0.990||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-20899|whiteboard|true|0.957||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-20900|whiteboard|true|0.975||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-20901|handwriting|false|0.475|handwriting|chain-photo-words,tool-identify,tool-planner,chain-photo-listen,tool-studio,chain-whiteboard-email|false
+SCORE|newpage|whiteboard-20903|whiteboard|true|0.979||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-20906|whiteboard|true|0.982||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-20911|whiteboard|true|0.993||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-20915|whiteboard|true|0.986||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-20923|whiteboard|true|0.983||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-20927|whiteboard|true|0.954||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-20936|whiteboard|true|0.985||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-20944|whiteboard|true|0.953||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-20947|whiteboard|true|0.901||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-300|whiteboard|true|0.862||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-7374|whiteboard|false|0.509|whiteboard,slides|tool-planner,chain-photo-words,tool-identify,chain-whiteboard-email,tool-scan,tool-pricecheck|false
+SCORE|newpage|whiteboard-7400|whiteboard|true|0.992||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-7404|whiteboard|true|0.982||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-7406|whiteboard|true|0.949||tool-planner,chain-whiteboard-email,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|whiteboard-7452|object|false|0.475||tool-identify,tool-menu,chain-photo-words,tool-studio,tool-pricecheck,tool-translate|false
+SCORE|newpage|addr1|address|false|0.387|address|chain-photo-words,tool-identify,tool-planner,tool-translate,tool-pricecheck,chain-whiteboard-email|false
+SCORE|newpage|addr2|address|false|0.761|address|chain-photo-words,tool-identify,chain-poster-to-event,tool-translate,tool-studio,tool-pricecheck|false
+SCORE|newpage|bill1|restaurant-bill|true|0.800||tool-billsplit,chain-receipt-run,tool-warranty,tool-scan,tool-translate,chain-photo-words|false
+SCORE|newpage|bill2|restaurant-bill|true|0.667|receipt|tool-billsplit,chain-receipt-run,tool-warranty,tool-scan,tool-translate,chain-photo-words|true
+SCORE|newpage|bill3|restaurant-bill|true|0.942||tool-billsplit,chain-receipt-run,tool-warranty,tool-scan,tool-translate,chain-photo-words|true
+SCORE|newpage|bill4|writing|false|0.205|product|chain-photo-words,tool-identify,chain-poster-to-event,tool-translate,tool-studio,tool-pricecheck|false
+SCORE|newpage|bill5|restaurant-bill|false|0.508|restaurant-bill,receipt|tool-billsplit,chain-receipt-run,tool-identify,chain-photo-words,tool-translate,tool-warranty|false
+SCORE|newpage|bill6|restaurant-bill|true|0.949||tool-billsplit,chain-receipt-run,tool-warranty,tool-scan,tool-translate,chain-photo-words|true
+SCORE|newpage|book1|book-page|false|0.564|book-page|chain-photo-listen,chain-photo-words,tool-menu,tool-translate,tool-scan,tool-identify|false
+SCORE|newpage|book2|writing|false|0.256||chain-photo-words,chain-photo-listen,tool-fixit,chain-poster-to-event,tool-translate,tool-scan|false
+SCORE|newpage|book3|book-page|false|0.407|book-page|chain-photo-listen,chain-photo-words,tool-identify,tool-translate,tool-studio,tool-pricecheck|false
+SCORE|newpage|book4|book-page|false|0.692|book-page|chain-photo-listen,chain-photo-words,tool-menu,tool-identify,tool-translate,tool-studio|false
+SCORE|newpage|card1|business-card|true|0.818||tool-cards,chain-photo-words,tool-translate,tool-scan|false
+SCORE|newpage|card2|business-card|true|0.651||tool-cards,chain-photo-words,tool-translate,tool-scan|false
+SCORE|newpage|card3|business-card|true|0.822||tool-cards,chain-photo-words,tool-translate,tool-scan|false
+SCORE|newpage|card4|object|false|0.200||tool-identify,chain-photo-words,tool-cards,tool-studio,tool-translate,tool-pricecheck|false
+SCORE|newpage|card5|business-card|false|0.642|business-card|tool-cards,tool-identify,chain-photo-words,tool-pricecheck,tool-studio,tool-translate|false
+SCORE|newpage|chat1|chat|true|0.877||chain-photo-words,tool-translate,tool-textstudio,tool-shield,tool-scrub,tool-stitch|false
+SCORE|newpage|chat2|chat|true|0.878||chain-photo-words,tool-translate,tool-textstudio,tool-shield,tool-scrub,tool-stitch|false
+SCORE|newpage|chat3|chat|true|0.878||chain-photo-words,tool-translate,tool-textstudio,tool-shield,tool-scrub,tool-stitch|false
+SCORE|newpage|chat4|chat|true|0.876||chain-photo-words,tool-translate,tool-textstudio,tool-shield,tool-scrub,tool-stitch|false
+SCORE|newpage|con1|contract|true|0.764||tool-terms,tool-pdfsign,tool-scan,chain-photo-listen,tool-translate,chain-photo-words|false
+SCORE|newpage|con2|contract|true|0.721||tool-terms,tool-pdfsign,tool-scan,chain-photo-listen,tool-translate,chain-photo-words|false
+SCORE|newpage|con3|contract|false|0.565|contract|tool-terms,chain-photo-words,chain-photo-listen,tool-menu,tool-pdfsign,tool-translate|false
+SCORE|newpage|con4|contract|true|0.685||tool-terms,tool-pdfsign,tool-scan,chain-photo-listen,tool-translate,chain-photo-words|false
+SCORE|newpage|cv1|cv|true|0.656||tool-scan,chain-photo-words,tool-translate,tool-textstudio|false
+SCORE|newpage|cv2|cv|false|0.631|cv|tool-scan,chain-photo-words,tool-menu,tool-identify,tool-translate,tool-studio|false
+SCORE|newpage|err1|error|true|0.652||tool-fixit,chain-photo-words,tool-translate,tool-textstudio|false
+SCORE|newpage|err2|error|true|0.785||tool-fixit,chain-photo-words,tool-translate,tool-textstudio|false
+SCORE|newpage|err3|product|false|0.358|product|tool-identify,chain-photo-words,tool-translate,tool-planner,tool-pricecheck,chain-photo-listen|false
+SCORE|newpage|err4|error|true|0.669||tool-fixit,chain-photo-words,tool-translate,tool-textstudio|false
+SCORE|newpage|exp1|expense-sheet|true|0.753||tool-datagrab,tool-scan,chain-photo-words,tool-translate|true
+SCORE|newpage|exp2|expense-sheet|true|0.748||tool-datagrab,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|exp3|expense-sheet|true|0.729||tool-datagrab,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|exp4|expense-sheet|false|0.588|expense-sheet|tool-datagrab,tool-identify,tool-planner,chain-photo-words,tool-scan,tool-pricecheck|false
+SCORE|newpage|exp5|receipt|false|0.414|receipt,invoice|chain-receipt-run,tool-sorted,tool-billsplit,chain-photo-words,tool-warranty,tool-scan|true
+SCORE|newpage|food1|food-label|true|0.904||tool-translate,chain-photo-listen,tool-identify,chain-photo-words|false
+SCORE|newpage|food2|food-label|true|0.937||tool-translate,chain-photo-listen,tool-identify,chain-photo-words|false
+SCORE|newpage|food3|food-label|true|0.876||tool-translate,chain-photo-listen,tool-identify,chain-photo-words|false
+SCORE|newpage|food4|handwriting|false|0.240|handwriting,food-label|chain-photo-words,tool-translate,tool-identify,tool-planner,chain-photo-listen,tool-pricecheck|false
+SCORE|newpage|form1|form|true|0.945||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen|false
+SCORE|newpage|form2|form|true|0.925||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen|false
+SCORE|newpage|form3|form|true|0.896||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen|false
+SCORE|newpage|form4|form|true|0.941||tool-pdfform,tool-scan,tool-pdfsign,tool-terms,tool-translate,chain-photo-listen|false
+SCORE|newpage|hand1|product|false|0.261|product|tool-identify,chain-photo-words,tool-translate,tool-planner,tool-pricecheck,chain-photo-listen|false
+SCORE|newpage|hand2|product|false|0.114||tool-identify,chain-photo-words,tool-planner,tool-pricecheck,chain-whiteboard-email,tool-studio|false
+SCORE|newpage|hand3|handwriting|false|0.551|handwriting|chain-photo-words,tool-planner,tool-identify,tool-menu,chain-whiteboard-email,tool-pricecheck|false
+SCORE|newpage|hand4|handwriting|false|0.500|handwriting|chain-photo-words,tool-planner,tool-identify,chain-whiteboard-email,tool-studio,tool-pricecheck|false
+SCORE|newpage|hand5|error|false|0.452|error|tool-fixit,tool-identify,tool-planner,chain-photo-words,tool-pricecheck,chain-whiteboard-email|false
+SCORE|newpage|hw1|homework|true|0.719||tool-thinking,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|hw2|homework|false|0.527|homework|tool-thinking,tool-identify,chain-photo-words,tool-planner,tool-scan,tool-pricecheck|false
+SCORE|newpage|hw3|homework|true|0.656||tool-thinking,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|hw4|homework|true|0.717||tool-thinking,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|id1|id|true|0.990||tool-vault,tool-scan,tool-scrub,chain-photo-words|false
+SCORE|newpage|id2|id|true|0.692||tool-vault,tool-scan,tool-scrub,chain-photo-words|false
+SCORE|newpage|id3|id|true|0.800||tool-vault,tool-scan,tool-scrub,chain-photo-words|false
+SCORE|newpage|id4|bill|false|0.390|bill|tool-sorted,chain-photo-words,tool-identify,tool-scan,tool-translate,tool-studio|false
+SCORE|newpage|inv1|invoice|true|0.978||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
+SCORE|newpage|inv2|invoice|true|0.976||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
+SCORE|newpage|inv3|invoice|true|0.978||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
+SCORE|newpage|inv4|invoice|true|0.984||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
+SCORE|newpage|let1|letter|true|0.714||chain-photo-listen,tool-scan,tool-translate,chain-photo-words,tool-sorted,tool-shield|false
+SCORE|newpage|let2|letter|false|0.469|letter|chain-photo-listen,tool-terms,chain-photo-words,tool-menu,tool-scan,tool-pdfsign|false
+SCORE|newpage|let3|letter|false|0.416|letter|chain-photo-listen,tool-terms,tool-identify,chain-photo-words,tool-scan,tool-pdfsign|false
+SCORE|newpage|let4|letter|true|0.687||chain-photo-listen,tool-scan,tool-translate,chain-photo-words,tool-sorted,tool-shield|false
+SCORE|newpage|look1|receipt|true|0.840||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|true
+SCORE|newpage|look2|receipt|false|0.395|receipt,menu|chain-receipt-run,tool-menu,tool-billsplit,chain-photo-words,tool-identify,tool-warranty|false
+SCORE|newpage|look3|invoice|true|0.981||tool-sorted,chain-receipt-run,tool-scan,tool-datagrab,tool-pdfsign,tool-translate|true
+SCORE|newpage|look4|expense-sheet|true|0.838||tool-datagrab,tool-scan,chain-photo-words,tool-translate|false
+SCORE|newpage|look5|receipt|true|0.903||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|true
+SCORE|newpage|look6|bill|true|0.799||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|false
+SCORE|newpage|look7|poster|false|0.278|poster,invoice|chain-poster-to-event,tool-sorted,tool-menu,chain-photo-words,tool-translate,chain-receipt-run|false
+SCORE|newpage|mail1|email|true|0.844||tool-textstudio,chain-photo-words,tool-shield,chain-poster-to-event,tool-translate|false
+SCORE|newpage|mail2|writing|false|0.419|email|chain-photo-words,tool-textstudio,tool-identify,tool-pdfform,tool-translate,tool-studio|false
+SCORE|newpage|mail3|email|true|0.840||tool-textstudio,chain-photo-words,tool-shield,chain-poster-to-event,tool-translate|false
+SCORE|newpage|mail4|email|false|0.642|email|tool-textstudio,chain-photo-words,chain-photo-listen,tool-identify,tool-translate,tool-scan|false
+SCORE|newpage|med1|medicine-label|true|0.812||tool-medreminder,chain-photo-listen,tool-translate,tool-identify,chain-photo-words|false
+SCORE|newpage|med2|medicine-label|false|0.295|medicine-label,product|tool-medreminder,tool-identify,chain-photo-listen,chain-photo-words,tool-menu,tool-pricecheck|false
+SCORE|newpage|med3|medicine-label|true|0.795||tool-medreminder,chain-photo-listen,tool-translate,tool-identify,chain-photo-words|false
+SCORE|newpage|med4|medicine-label|true|0.681||tool-medreminder,chain-photo-listen,tool-translate,tool-identify,chain-photo-words|false
+SCORE|newpage|menu1|menu|true|0.933||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|menu2|menu|false|0.773|menu|tool-menu,tool-sorted,tool-identify,chain-photo-words,tool-translate,tool-scan|false
+SCORE|newpage|menu3|menu|true|0.816||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|menu4|menu|false|0.798|menu|tool-menu,chain-photo-words,tool-planner,tool-identify,tool-translate,tool-studio|false
+SCORE|newpage|menu5|menu|true|0.962||tool-menu,tool-translate,chain-photo-listen,chain-photo-words|false
+SCORE|newpage|menu6|ticket|false|0.328|ticket|chain-poster-to-event,chain-photo-words,tool-identify,tool-menu,tool-scan,tool-translate|false
+SCORE|newpage|park1|parking-sign|true|0.724||tool-parksign,tool-translate,chain-photo-words,tool-scrub|false
+SCORE|newpage|park2|parking-sign|true|0.763||tool-parksign,tool-translate,chain-photo-words,tool-scrub|false
+SCORE|newpage|park3|parking-sign|true|0.708||tool-parksign,tool-translate,chain-photo-words,tool-scrub|false
+SCORE|newpage|park4|parking-sign|false|0.471|parking-sign|tool-parksign,tool-identify,chain-poster-to-event,chain-photo-words,tool-menu,tool-translate|false
+SCORE|newpage|post1|poster|false|0.888|poster|chain-poster-to-event,tool-identify,tool-studio,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|post2|poster|false|0.580|poster|chain-poster-to-event,tool-identify,tool-parksign,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|post3|product|false|0.236|product,poster|tool-identify,chain-poster-to-event,chain-photo-words,tool-pricecheck,tool-studio,tool-translate|false
+SCORE|newpage|post4|poster|false|0.694|poster|chain-poster-to-event,tool-identify,tool-studio,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|post5|parking-sign|false|0.624|parking-sign|tool-parksign,chain-poster-to-event,tool-identify,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|price1|price-tag|false|0.280|price-tag|tool-pricecheck,chain-photo-listen,tool-identify,chain-photo-words,tool-menu,tool-translate|false
+SCORE|newpage|price2|price-tag|true|0.875||tool-pricecheck,tool-identify,tool-translate,chain-photo-words|false
+SCORE|newpage|price3|price-tag|false|0.650|price-tag|tool-pricecheck,tool-identify,chain-photo-listen,chain-photo-words,tool-menu,tool-translate|false
+SCORE|newpage|price4|product|false|0.340|product,price-tag|tool-identify,tool-pricecheck,tool-menu,tool-studio,tool-translate,chain-photo-sell|false
+SCORE|newpage|qr1|qr|true|0.909||tool-qrwifi,tool-shield,tool-identify,chain-photo-words|false
+SCORE|newpage|qr2|qr|true|0.908||tool-qrwifi,tool-shield,tool-identify,chain-photo-words|false
+SCORE|newpage|qr3|object|false|0.564||tool-identify,tool-qrwifi,chain-photo-listen,tool-studio,tool-pricecheck,tool-shield|false
+SCORE|newpage|rec1|receipt|true|0.926||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|true
+SCORE|newpage|rec2|receipt|true|0.886||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|true
+SCORE|newpage|rec3|receipt|true|0.993||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|true
+SCORE|newpage|rec4|receipt|true|0.975||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|true
+SCORE|newpage|rec5|product|false|0.186|product|tool-identify,chain-photo-words,tool-menu,tool-pricecheck,tool-translate,tool-studio|false
+SCORE|newpage|rec6|receipt|true|0.791||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|rec7|receipt|true|0.981||chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-billsplit,tool-datagrab|false
+SCORE|newpage|recipe1|recipe|true|0.754||tool-planner,chain-photo-words,tool-translate,chain-photo-listen,tool-scan|false
+SCORE|newpage|recipe2|writing|false|0.214||chain-photo-words,tool-identify,tool-menu,tool-translate,tool-studio,tool-pricecheck|false
+SCORE|newpage|scam1|scam-like|true|0.950||tool-shield,chain-photo-words,tool-scrub,tool-translate|false
+SCORE|newpage|scam2|scam-like|true|0.950||tool-shield,chain-photo-words,tool-scrub,tool-translate|false
+SCORE|newpage|scam3|scam-like|true|0.950||tool-shield,chain-photo-words,tool-scrub,tool-translate|false
+SCORE|newpage|scam4|scam-like|true|0.950||tool-shield,chain-photo-words,tool-scrub,tool-translate|false
+SCORE|newpage|slide1|slides|false|0.906|slides|chain-photo-words,tool-translate,tool-identify,tool-scan,chain-photo-listen,tool-pricecheck|false
+SCORE|newpage|slide2|slides|false|0.675|slides|chain-photo-words,tool-identify,tool-scan,tool-translate,tool-pricecheck,tool-studio|false
+SCORE|newpage|stat1|statement|true|0.815||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted|false
+SCORE|newpage|stat2|statement|true|0.788||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted|false
+SCORE|newpage|stat3|statement|true|0.759||tool-subfinder,tool-datagrab,tool-vault,tool-scrub,tool-scan,tool-sorted|false
+SCORE|newpage|stat4|statement|false|0.539|statement|tool-subfinder,chain-receipt-run,tool-billsplit,chain-photo-words,tool-identify,tool-datagrab|false
+SCORE|newpage|tick1|ticket|true|0.798||chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab|false
+SCORE|newpage|tick2|ticket|false|0.635|ticket|chain-poster-to-event,tool-identify,tool-scan,chain-photo-words,tool-translate,tool-pricecheck|false
+SCORE|newpage|tick3|ticket|true|0.915||chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab|false
+SCORE|newpage|tick4|ticket|true|0.761||chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab|false
+SCORE|newpage|time1|timetable|true|0.830||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words|false
+SCORE|newpage|time2|timetable|true|0.671||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words|false
+SCORE|newpage|time3|timetable|true|0.828||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words|false
+SCORE|newpage|time4|timetable|true|0.925||tool-planner,tool-datagrab,chain-poster-to-event,tool-scan,chain-photo-words|false
+SCORE|newpage|util1|bill|true|0.798||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|false
+SCORE|newpage|util2|bill|true|0.914||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|true
+SCORE|newpage|util3|bill|true|0.700||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|true
+SCORE|newpage|util4|bill|true|0.793||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|false
+SCORE|newpage|util5|bill|true|0.756||tool-sorted,tool-scan,chain-receipt-run,tool-translate,chain-photo-listen,tool-shield|false
+SCORE|newpage|wb1|slides|false|0.319|slides,whiteboard|chain-photo-words,tool-planner,tool-scan,chain-whiteboard-email,tool-translate,chain-photo-listen|false
+SCORE|newpage|wb2|object|false|0.217|product|tool-identify,chain-photo-words,tool-planner,tool-studio,tool-pricecheck,tool-translate|false
+SCORE|newpage|wb3|object|false|0.130||tool-identify,tool-terms,chain-photo-words,tool-studio,tool-pdfsign,tool-scan|false
+SCORE|newpage|wb4|whiteboard|false|0.186|whiteboard|tool-planner,chain-photo-words,tool-identify,chain-whiteboard-email,tool-translate,tool-studio|false
 SCORE|newfile|IMG_0042|photo|jpg|fine
 SCORE|landed|IMG_0042|image|fine
 SCORE|newfile|README|text|txt|fine
@@ -857,7 +888,7 @@ SCORE|newfile|words.pdf|text|txt|fine
 SCORE|landed|words.pdf|pdf|damaged
 SCORE|newtext|t1|address|true|1.00||chain-links-and-numbers,chain-text-to-qr,tool-translate,chain-short-summary,tool-textstudio,chain-listen-later
 SCORE|newtext|t2|address|true|0.92||chain-links-and-numbers,chain-text-to-qr,tool-translate,chain-short-summary,tool-textstudio,chain-listen-later
-SCORE|newtext|t3|address|false|0.47|address,medicine-label|chain-links-and-numbers,chain-short-summary,chain-text-to-qr,tool-textstudio,tool-translate,chain-listen-later
+SCORE|newtext|t3|address|false|0.47|address|chain-links-and-numbers,chain-short-summary,chain-text-to-qr,tool-textstudio,tool-translate,chain-listen-later
 SCORE|newtext|t4|phone|true|0.95||chain-whatsapp-no-save,tool-shield,chain-text-to-qr,chain-short-summary,tool-textstudio,tool-translate
 SCORE|newtext|t5|phone|true|0.95||chain-whatsapp-no-save,tool-shield,chain-text-to-qr,chain-short-summary,tool-textstudio,tool-translate
 SCORE|newtext|t6|web-link|true|0.95||chain-page-to-pdf,chain-text-to-qr,tool-shield,chain-clean-link,chain-short-summary,tool-textstudio
@@ -866,19 +897,19 @@ SCORE|newtext|t8|tracking-number|true|0.99||chain-links-and-numbers,chain-text-t
 SCORE|newtext|t9|tracking-number|true|0.96||chain-links-and-numbers,chain-text-to-qr,chain-short-summary,tool-textstudio,tool-translate,chain-listen-later
 SCORE|newtext|t10|code|true|0.95||chain-tidy-text,tool-textstudio,chain-short-summary,tool-translate,chain-listen-later
 SCORE|newtext|t11|code|true|0.95||chain-tidy-text,tool-textstudio,chain-short-summary,tool-translate,chain-listen-later
-SCORE|newtext|t12|list|false|0.48|list,recipe|tool-untangle,chain-short-summary,tool-translate,tool-textstudio,chain-tidy-text,tool-thinking
+SCORE|newtext|t12|list|false|0.48|list|tool-untangle,chain-short-summary,tool-translate,tool-textstudio,chain-tidy-text,tool-thinking
 SCORE|newtext|t13|list|true|0.99||tool-untangle,tool-translate,chain-tidy-text,tool-thinking,chain-short-summary,tool-textstudio
 SCORE|newtext|t14|contract|false|0.50|contract,list|tool-terms,tool-untangle,tool-thinking,chain-short-summary,tool-translate,tool-textstudio
-SCORE|newtext|t15|message|false|0.72|message|tool-textstudio,chain-short-summary,tool-thinking,tool-translate,chain-tidy-text,tool-shield
-SCORE|newtext|t16|message|false|0.70|message|tool-textstudio,chain-short-summary,tool-thinking,tool-translate,chain-tidy-text,tool-shield
-SCORE|newtext|t17|message|false|0.70|message|tool-textstudio,chain-short-summary,tool-thinking,tool-translate,chain-tidy-text,tool-shield
+SCORE|newtext|t15|message|true|0.89||tool-textstudio,tool-translate,chain-tidy-text,tool-shield,chain-short-summary,chain-listen-later
+SCORE|newtext|t16|message|true|0.88||tool-textstudio,tool-translate,chain-tidy-text,tool-shield,chain-short-summary,chain-listen-later
+SCORE|newtext|t17|message|true|0.88||tool-textstudio,tool-translate,chain-tidy-text,tool-shield,chain-short-summary,chain-listen-later
 SCORE|newtext|t18|question|false|0.66|question|tool-thinking,chain-short-summary,tool-textstudio,tool-translate,chain-tidy-text,chain-listen-later
-SCORE|newtext|t19|question|false|0.59|question,error|tool-thinking,chain-short-summary,tool-textstudio,tool-translate,chain-tidy-text,chain-listen-later
+SCORE|newtext|t19|question|false|0.59|question|tool-thinking,chain-short-summary,tool-textstudio,tool-translate,chain-tidy-text,chain-listen-later
 SCORE|newtext|t20|question|false|0.62|question|tool-thinking,chain-short-summary,tool-textstudio,tool-translate,chain-tidy-text,chain-listen-later
 SCORE|newtext|t21|event|false|0.69|event|chain-own-text-event,chain-short-summary,tool-textstudio,tool-translate,tool-untangle,chain-tidy-text
 SCORE|newtext|t22|event|true|0.99||chain-own-text-event,tool-translate,tool-untangle,chain-short-summary,tool-textstudio,chain-listen-later
 SCORE|newtext|t23|event|false|0.50|event|chain-own-text-event,chain-short-summary,tool-terms,tool-translate,tool-textstudio,tool-untangle
-SCORE|newtext|t24|writing|false|0.55|contract,message|chain-short-summary,tool-terms,tool-textstudio,tool-translate,chain-tidy-text,chain-listen-later
+SCORE|newtext|t24|writing|false|0.55||chain-short-summary,tool-terms,tool-textstudio,tool-translate,chain-tidy-text,chain-listen-later
 SCORE|newtext|t25|writing|false|1.00||chain-short-summary,tool-thinking,tool-textstudio,tool-translate,chain-listen-later,chain-tidy-text
 SCORE|newtext|t26|scam-like|true|0.95||tool-shield,tool-translate,chain-tidy-text,chain-short-summary,tool-textstudio,chain-listen-later
 SCORE|newtext|t27|scam-like|true|0.95||tool-shield,tool-translate,chain-tidy-text,chain-short-summary,tool-textstudio,chain-listen-later
@@ -888,10 +919,10 @@ SCORE|newtext|t30|contract|true|0.83||tool-terms,chain-short-summary,tool-transl
 SCORE|newtext|t31|table|true|0.95||chain-own-text-table,tool-translate,chain-short-summary,tool-textstudio,chain-listen-later,chain-tidy-text
 SCORE|newtext|t32|table|true|0.95||chain-own-text-table,tool-translate,chain-short-summary,tool-textstudio,chain-listen-later,chain-tidy-text
 SCORE|newtext|t33|receipt|true|0.90||chain-own-text-expense,tool-translate,chain-short-summary,tool-textstudio,chain-listen-later,chain-tidy-text
-SCORE|newtext|t34|message|false|0.70|message|tool-textstudio,chain-short-summary,tool-terms,tool-translate,chain-tidy-text,tool-shield
+SCORE|newtext|t34|message|true|0.88||tool-textstudio,tool-translate,chain-tidy-text,tool-shield,chain-short-summary,chain-listen-later
 SCORE|newtext|t35|error|false|0.28|error,address|chain-short-summary,chain-links-and-numbers,tool-shield,tool-textstudio,chain-text-to-qr,tool-translate
-SCORE|newtext|t36|writing|false|0.78|medicine-label,question|chain-short-summary,tool-thinking,tool-terms,tool-textstudio,tool-translate,chain-listen-later
-Test Case '-[HandyToolsTests.WhatIsItScoreTests testTheOneEngine]' passed (18.388 seconds).
+SCORE|newtext|t36|writing|false|0.78||chain-short-summary,tool-thinking,tool-terms,tool-textstudio,tool-translate,chain-listen-later
+Test Case '-[HandyToolsTests.WhatIsItScoreTests testTheOneEngine]' passed (44.463 seconds).
 SCORE|file|IMG_0042|image|A photo||fine
 SCORE|file|README|file|A file||fine
 SCORE|file|anna.vcf|text|anna.vcf||fine
@@ -1012,8 +1043,7 @@ SCORE|text|t33|Some text|Receipt|lowRisk
 SCORE|text|t34|Some text|Text|lowRisk
 SCORE|text|t35|Some text|Text|lowRisk
 SCORE|text|t36|Some text|Text|lowRisk
-2026-12-24 17:39:21.943307+0000 HandyTools[17707:105277] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105a23160> connection from pid 17707 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105a23160> connection from pid 17707 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-SCORE|wish|w1|-|-|-|-|untangle
+2026-12-24 18:38:38.618339+0000 HandyTools[29867:109321] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105c3f8e0> connection from pid 29867 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105c3f8e0> connection from pid 29867 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
 SCORE|wish|w2|-|-|-|-|page-summary,short-summary,identify,shield
 SCORE|wish|w3|-|-|-|identify|billsplit,brief
 SCORE|wish|w4|-|-|-|readText|receipt-run,sorted,return-by
@@ -1113,7 +1143,7 @@ SCORE|wish|w97|-|-|-|translate|
 SCORE|wish|w98|-|-|-|shrinkImage|daydiary
 SCORE|wish|w99|-|-|-|-|
 SCORE|wish|w100|-|-|-|-|
-Test Case '-[HandyToolsTests.WhatIsItScoreTests testTodaysFilesAndWords]' passed (5.290 seconds).
+Test Case '-[HandyToolsTests.WhatIsItScoreTests testTodaysFilesAndWords]' passed (5.697 seconds).
 SCORE|page|bill-12542|studio
 SCORE|jobs|bill-12542|tool-studio
 SCORE|home|bill-12542|-
@@ -4826,7 +4856,7 @@ SCORE|paper|wb4|-
 SCORE|scan|wb4|other
 SCORE|grab|wb4|Text
 SCORE|receipts|wb4|-
-Test Case '-[HandyToolsTests.WhatIsItScoreTests testTodaysRecognisers]' passed (126.899 seconds).
+Test Case '-[HandyToolsTests.WhatIsItScoreTests testTodaysRecognisers]' passed (148.457 seconds).
 SCORE|newwish|w1|do|tool-billsplit,tool-scan|false|||
 SCORE|newwish|w2|do|tool-billsplit,tool-scan|true|||
 SCORE|newwish|w3|do|tool-billsplit,chain-receipt-run,tool-scan|true|||
@@ -4883,7 +4913,7 @@ SCORE|newwish|w53|do|chain-reel-captions,tool-celebrate|false|||
 SCORE|newwish|w54|do|tool-meetingnotes,chain-video-words|true|videoAudio+speechText||
 SCORE|newwish|w55|do|tool-video,tool-audioconvert,tool-audiomix|true|||
 SCORE|newwish|w56|do|tool-video,tool-audioedit|false|||
-SCORE|newwish|w57|do|tool-post,tool-celebrate,chain-video-post|true|||
+SCORE|newwish|w57|do|tool-post,chain-video-post,tool-celebrate|true|||
 SCORE|newwish|w58|do|tool-video|true|||
 SCORE|newwish|w59|do|tool-meetingnotes,tool-audiomix|false|||
 SCORE|newwish|w60|unclear|chain-memo-to-notes,tool-meetingnotes,tool-audioclean|false|||what were the action points
@@ -4918,7 +4948,7 @@ SCORE|newwish|w88|build||true|||
 SCORE|newwish|w89|build||true|||
 SCORE|newwish|w90|unclear|tool-studio,tool-scrub,tool-fitit|false|||print it
 SCORE|newwish|w91|do|tool-textstudio|true|||
-SCORE|newwish|w92|unclear|tool-celebrate,tool-fitit,tool-video|false|||make this a 3d model
+SCORE|newwish|w92|unclear|tool-fitit,tool-video,tool-celebrate|false|||make this a 3d model
 SCORE|newwish|w93|unclear|chain-receipt-run,tool-warranty,chain-return-by|false|||
 SCORE|newwish|w94|unclear|tool-pdfsign,tool-pdfconvert,chain-pdf-summary|false|||
 SCORE|newwish|w95|do|tool-scan|true|||
@@ -4960,10 +4990,10 @@ SCORE|newwish|f29|do|tool-datagrab,tool-warranty|true|readText+makeTable||
 SCORE|newwish|f30|do|chain-photo-under-2mb|false|||
 SCORE|newwish|f31|do|tool-shield,tool-scrub,chain-safe-to-share|true|||
 SCORE|newwish|f32|do|chain-photo-listen|false|||
-SCORE|newwish|f33|do|tool-video,tool-audioedit,tool-audioconvert|true|||
-SCORE|newwish|f34|do|tool-video,tool-celebrate,tool-audioconvert|false|||
+SCORE|newwish|f33|do|tool-video,tool-audioconvert,tool-audioedit|true|||
+SCORE|newwish|f34|do|tool-video,tool-audioconvert,tool-celebrate|false|||
 SCORE|newwish|f35|do|tool-audioconvert|true|||
-SCORE|newwish|f36|do|tool-post,tool-fitit,tool-audiocompress|true|||
+SCORE|newwish|f36|do|tool-fitit,tool-post,tool-audiocompress|false|||
 SCORE|newwish|f37|do|tool-meetingnotes|true|||
 SCORE|newwish|f38|do|tool-meetingnotes,tool-audioclean|true|||
 SCORE|newwish|f39|do|tool-ringtone,tool-meetingnotes|false|||
@@ -4987,12 +5017,12 @@ SCORE|newwish|f56|do|tool-translate|false|||
 SCORE|newwish|f57|do|chain-receipt-run,tool-warranty,chain-receipt-to-row|false|||
 SCORE|newwish|f58|unclear|chain-memo-to-notes,tool-meetingnotes,tool-audioclean|false|||par écrit
 SCORE|newwish|f59|do|tool-scrub|true|||
-SCORE|newwish|f60|unclear|tool-celebrate,tool-fitit,tool-video|false|||
+SCORE|newwish|f60|unclear|tool-fitit,tool-video,tool-celebrate|false|||
 SCORE|newwish|f61|unclear|tool-pdfsign,tool-pdfconvert,chain-pdf-summary|false|||
 SCORE|newwish|f62|do|tool-translate,tool-menu|true|readText+translate||
 SCORE|newwish|f63|unclear|tool-sorted,tool-scan,chain-receipt-run|false|||
-Test Case '-[HandyToolsTests.WhatIsItScoreTests testWhatTheyWant]' passed (3.837 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 154.415 (154.419) seconds
-	 Executed 9 tests, with 0 failures (0 unexpected) in 626.069 (626.106) seconds
-	 Executed 9 tests, with 0 failures (0 unexpected) in 626.069 (626.110) seconds
-** TEST EXECUTE SUCCEEDED **
+Test Case '-[HandyToolsTests.WhatIsItScoreTests testWhatTheyWant]' passed (4.534 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 203.151 (203.157) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 571.919 (571.953) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 571.919 (571.954) seconds
+** TEST EXECUTE FAILED **
