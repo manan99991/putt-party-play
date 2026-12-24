@@ -136,7 +136,7 @@ object PlanSaid {
 
     // MARK: What nobody picked up
 
-    private val split = Regex("""\s*(?:,(?!\d)|;|、|。|\.(?= |$)|\band then\b|\bthen\b|\band also\b|\balso\b|\band\b|\bplus\b|&|\bbut\b|\bafter that\b|\bfinally\b)\s*""")
+    private val split = Regex("""\s*(?:,(?!\d)|，|;|、|。|\.(?= |$)|\band then\b|\bthen\b|\band also\b|\balso\b|\band\b|\bplus\b|&|\bbut\b|\bafter that\b|\bfinally\b)\s*""")
     private const val VERB = """(?:put|add|make|turn|change|give|swap|replace|insert|draw|paint|move|place|colou?r|remove|delete|erase|take|get|find|play|show|print|post|upload|order|book|call|count|measure|calculate|fill|sign|rotate|crop|flip|merge|split|join|group|sort|name|rename|label|tag|round|animate|sing|dance|zoom|blend|mix|record|number|mark|highlight|underline|circle|frame|decorate|write|tell|check|compare|schedule|share|sharpen|smooth|whiten|lighten|darken|straighten|mirror|bend|melt|age|dress|spin|bounce|build|create|generate|invent|design|bake|cook|pay|buy|open|close|connect|sync|track|scan|read|copy|send|email|text|blur|hide|cover|shrink|compress|translate|summari[sz]e)"""
     private const val POLITE = """^(?:please |can you |could you |i want (?:it )?to |i need (?:it )?to |to |just |help me |let me |it should |should |must |will )*"""
     // A verb we know, or any word that does something to "it", "the…", "my…": "burn it to a dvd".
@@ -176,6 +176,8 @@ object PlanSaid {
 
     /** Where one part ends and the next begins, in any of the nine languages. */
     private val spoken by lazy { Regex(split.pattern + """|\s+(?:y|e|et|und|puis|luego|dann|poi|depois|और|फिर)\s+|然后|并且|して、|してから""") }
+    /** The parts of a sentence as they were written. */
+    internal fun clauses(ask: String): List<String> = spoken.split(ask).filter { it.isNotBlank() }
     /** Tools that hand back something new, which "it" then means. */
     private val makers = setOf("animate", "trailer", "beatreel", "collage", "comicstrip", "stitch", "zipmaker", "scenes", "pdfconvert", "gifmaker", "ringtone")
     /** Only one thing was asked for: a plan that misses a word of it is another plan. */

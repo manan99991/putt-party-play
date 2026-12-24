@@ -221,13 +221,13 @@ fun BuilderScreen() {
                 note = null
                 planHint = when {
                     said.unlocks -> "It asks for your PDF's password when you use it. The new copy opens without one."
-                    !said.sure -> "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
+                    !said.sure && said.not.isEmpty() -> "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
                     // A condition that can't sit on any step isn't dropped in silence.
                     said.chain.steps.none { it.only != null } && RuleReader.condition(PlannerWords.tidy(ask)) != null -> "Tenzy can't check that condition here, so these steps always run. Under each step you can choose when it runs."
                     else -> null
                 }
                 // Built for what was picked: words are read off a photo, a PDF or a recording first when the steps start with text.
-                plan = if (these.isEmpty()) said else Describe.Said.Plan(said.chain.fitted(theseKind), said.sure, said.not, said.elsewhere, said.unlocks, said.near)
+                plan = if (these.isEmpty()) said else Describe.Said.Plan(said.chain.fitted(theseKind), said.sure, said.not, said.elsewhere, said.unlocks, said.near, said.more)
             }
             is Describe.Said.None -> {
                 near = here(said.near); maybe = said.maybe
@@ -241,7 +241,7 @@ fun BuilderScreen() {
     }
 
     // Describe it: a remind-me sentence is set right away (as on the iPhone), anything else becomes a tool to look over.
-    fun describe() {
+    fun describe(answered: Boolean = false) {
         notYet = com.handytools.app.tools.health.NotYet.of(ask)?.let { it to ask }
         if (notYet != null) { note = null; reminderSet = null; return }
         // "Remind me to call Mum at 6": that's a reminder, set right away (as on the iPhone), not a tool.
@@ -255,7 +255,7 @@ fun BuilderScreen() {
         remindOffer = ReminderWords.offered(ask); offer = null; near = emptyList()
         if (remindOffer != null) { note = null; return }
         plan = null; question = null; maybe = null
-        show(Describe.read(ask))
+        show(Describe.read(ask, answered))
     }
     // Said on Home's ask box: built here straight away.
     val openMineNow = BuilderHandoff.openMine
@@ -313,7 +313,7 @@ fun BuilderScreen() {
         if (!BuilderLimits.canSave(mine.size, premium)) { proForSave(); return false }
         mine.add(c); saveAll(); return true
     }
-    question?.let { q -> WhichWay(q, ask, onPick = { question = null; ask = it; describe() }) { question = null }; return }
+    question?.let { q -> WhichWay(q, ask, onPick = { question = null; ask = it; describe(answered = true) }) { question = null }; return }
     plan?.takeIf { running == null }?.let { p ->
         PlanPage(p, ask, if (these.isEmpty()) null else com.handytools.app.tools.power.countLabel(these.size, theseKind), planHint,
             onBuild = { c -> val made = c.copy(name = ChainPlanner.savedName(c)); if (keep(made)) { plan = null; ask = ""; running = made } },
@@ -659,7 +659,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, described: Boolean =
                 for (j in i + 1 until chain.steps.size) previews[j] = Preview.Doc(com.handytools.app.I18n.t(chain.steps[j].block.blurb))
                 return@LaunchedEffect
             }
-            when (val r = ChainRunner.apply(s, v, dryRun = true)) {   // a preview never saves anything
+            when (val r = ChainRunner.apply(StepReading.ready(chain.steps, i), v, dryRun = true)) {   // a preview never saves anything
                 is Outcome.Done -> { v = r.value; previews[i] = Preview.of(r.value) }
                 is Outcome.Stopped -> { previews[i] = Preview.Bad(r.why); return@LaunchedEffect }
             }
@@ -1117,7 +1117,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         val clips = made.mapNotNull { it.file }.map { Uri.fromFile(it) }
         progress = com.handytools.app.I18n.t("Joining…"); RunProgress.begin()
         val one = try { VideoSteps.join(ctx, clips) { RunProgress.set(it) } } finally { RunProgress.end() }
-        if (one == null) { message = "These videos couldn't be joined on this phone."; return false }
+        if (one == null) { message = com.handytools.app.tools.PhoneRoom.why(ctx, "These videos couldn't be joined on this phone."); return false }
         result = Payload.Clip(Uri.fromFile(one)); keep(Payload.Clip(Uri.fromFile(one)))
         batch = made.filter { it.note != null }
         if (clips.size < n) message = com.handytools.app.I18n.fmt("%d of %d couldn't be used and were left out.", n - clips.size, n)

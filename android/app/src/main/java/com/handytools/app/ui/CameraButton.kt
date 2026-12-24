@@ -35,11 +35,11 @@ fun rememberCamera(video: Boolean = false, onTaken: (Uri) -> Unit): () -> Unit {
     var off by remember { mutableStateOf(false) }
     val photo = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
         val u = pending; pending = null
-        if (ok && u != null) onTaken(Uri.parse(u))
+        if (ok && u != null) { com.handytools.app.tools.Trouble.picked = emptyList(); onTaken(Uri.parse(u)) }
     }
     val clip = rememberLauncherForActivityResult(ActivityResultContracts.CaptureVideo()) { ok ->
         val u = pending; pending = null
-        if (ok && u != null) onTaken(Uri.parse(u))
+        if (ok && u != null) { com.handytools.app.tools.Trouble.picked = emptyList(); onTaken(Uri.parse(u)) }
     }
     fun open() {
         val dir = File(ctx.cacheDir, "camera").apply { mkdirs() }

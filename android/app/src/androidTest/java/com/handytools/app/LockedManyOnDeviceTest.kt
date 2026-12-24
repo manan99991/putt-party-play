@@ -17,6 +17,7 @@ class LockedManyOnDeviceTest {
     @After fun down() { h.close() }
     @Test fun fifteenTimesWithoutTheTestTools() {
         val plain = File(h.room, "plain.pdf").also { o -> androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().context.assets.open("files/letter.pdf").use { i -> o.outputStream().use { i.copyTo(it) } } }
+        OffMain().use { eye ->
         for (go in 1..15) {
             File(h.ctx.cacheDir, "unlocked").deleteRecursively()
             val shut = File(h.room, "locked$go.pdf"); assertTrue(com.handytools.app.tools.pdf.PdfSecure.apply(h.ctx, plain, shut, com.handytools.app.tools.pdf.PdfSecureRules.Protection(watermark = "", openPassword = "maple7")))
@@ -26,9 +27,11 @@ class LockedManyOnDeviceTest {
             h.ui.executeShellCommand("input text wrong"); Thread.sleep(600); h.ui.findObject(By.text("Open it")).click(); assertTrue("told it's wrong, time $go", h.until(15, "That password didn't open it"))
             h.ui.executeShellCommand("input keyevent 67 67 67 67 67"); h.ui.executeShellCommand("input text maple7"); Thread.sleep(600)
             if (go % 2 == 0) h.ui.findObject(By.text("Open it")).click() else h.ui.executeShellCommand("input keyevent 66")
-            val by = System.currentTimeMillis() + 20_000; while (h.says("Its password") && System.currentTimeMillis() < by) Thread.sleep(300)
-            assertTrue("opened, time $go", !h.says("Its password") && !h.says("Choose a PDF"))
+            val by = System.currentTimeMillis() + 20_000; while ((h.says("Its password") || h.says("Opening…")) && System.currentTimeMillis() < by) Thread.sleep(300)
+            if (h.says("Its password") || h.says("Choose a PDF")) { Shots.save("locked-not-opened"); val box = h.ui.findObject(By.clazz("android.widget.EditText")); throw AssertionError("opened, time $go: the box holds ${box?.text?.length} of 6, wrong said: ${h.says("didn't open it")}, a page to choose: ${h.says("Choose a PDF")}") }
             android.util.Log.i("NEWWORK", "NEWWORK|locked with a finger|$go of 15 opened")
         }
+        // Without the test tool nothing in Tenzy measures the screen from another thread.
+        assertTrue("measured off the main thread", eye.said("with a finger only").isEmpty()); assertTrue("it looked", eye.looks > 1000) }
     }
 }

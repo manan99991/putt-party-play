@@ -208,7 +208,8 @@ class JoinedFaultsOnDeviceTest {
         }
     }
     @Test fun aLockedPdfAsksForItsPasswordAndOpens() {
-        // Five times over: it came and went, as the keyboard was up in time or not.
+        // Five times over: it came and went, as the keyboard was up in time or not. Who else measures the screen meanwhile is written down.
+        OffMain().use { eye -> try {
         for (go in 1..5) {
         open?.close(); File(ctx.cacheDir, "unlocked").deleteRecursively()
         val shut = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, "locked$go.pdf")
@@ -224,6 +225,7 @@ class JoinedFaultsOnDeviceTest {
         if (go % 2 == 0) rule.onNode(hasTestTag("pdf-unlock")).performClick() else sh("input keyevent 66")
         until { tag("pdf-page") }; Shots.save("joined-unlocked")
         }
+        } finally { eye.said("with Compose's test tool") } }
     }
 
     // One file out of many, and what's done to it afterwards

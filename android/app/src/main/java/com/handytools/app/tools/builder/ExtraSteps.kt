@@ -144,17 +144,13 @@ object ExtraSteps {
                 }
 
                 b == Block.PDF_LOCK && input is Payload.Doc -> {
-                    val password = step.settings["password"].orEmpty().trim()
-                    if (password.isEmpty()) stop(com.handytools.app.I18n.t("Lock with a password needs a password. Edit the tool and type one in."))
+                    val v = step.settings; val open = v["open"] != "0"; val password = if (open) v["password"].orEmpty().trim() else ""
+                    // Protect a PDF's own work: what the words asked to stop is stopped, and a mark is written on every page.
+                    val how = com.handytools.app.tools.pdf.PdfSecureRules.Protection(watermark = v["mark"].orEmpty(), openPassword = password, allowPrinting = v["noprint"] != "1", allowCopying = v["nocopy"] != "1")
+                    if (open && password.isEmpty() || !how.encrypts && !how.hasWatermark) stop(com.handytools.app.I18n.t("Lock with a password needs a password. Edit the tool and type one in."))
                     else withContext(Dispatchers.IO) {
-                        pdfbox(ctx)
-                        val doc = try { PDDocument.load(input.bytes) } catch (_: Throwable) { null }
-                        if (doc == null) stop(cantOpen(b)) else doc.use { d ->
-                            val policy = StandardProtectionPolicy(password, password, AccessPermission())
-                            policy.encryptionKeyLength = 128
-                            d.protect(policy)
-                            Outcome.Done(Payload.Doc(ByteArrayOutputStream().also { d.save(it) }.toByteArray(), "pdf"))
-                        }
+                        val src = temp(ctx, input.bytes, "pdf"); val out = File(ctx.cacheDir, "lock-step-${System.nanoTime()}.pdf")
+                        try { if (pageCount(src) <= 0 || !com.handytools.app.tools.pdf.PdfSecure.apply(ctx, src, out, how)) stop(cantOpen(b)) else Outcome.Done(Payload.Doc(out.readBytes(), "pdf")) } finally { src.delete(); out.delete() }
                     }
                 }
 
@@ -172,23 +168,9 @@ object ExtraSteps {
                 b == Block.PDF_TEXT && input is Payload.Doc -> {
                     val src = temp(ctx, input.bytes, "pdf")
                     try {
-                        val words = withContext(Dispatchers.IO) {
-                            pdfbox(ctx)
-                            try {
-                                PDDocument.load(src).use { d ->
-                                    val stripper = PDFTextStripper(); stripper.startPage = 1; stripper.endPage = minOf(d.numberOfPages, 150)
-                                    (stripper.getText(d) ?: "").trim()
-                                }
-                            } catch (_: Throwable) { null }
-                        }
-                        when {
-                            words == null -> stop(cantOpen(b))
-                            words.isNotEmpty() -> Outcome.Done(Payload.Words(words))
-                            else -> {
-                                // A scan has no words of its own, so read its pages as pictures (the first 20).
-                                val read = scanWords(ctx, src)
-                                if (read.isEmpty()) stop(com.handytools.app.I18n.t("Read the PDF's words found no words in that PDF.")) else Outcome.Done(Payload.Words(read))
-                            }
+                        if (withContext(Dispatchers.IO) { pageCount(src) } <= 0) stop(cantOpen(b)) else {
+                            val words = withContext(Dispatchers.IO) { StepReading.pdf(ctx, step, src) }
+                            if (words.isEmpty()) stop(com.handytools.app.I18n.t("Read the PDF's words found no words in that PDF.")) else Outcome.Done(Payload.Words(words))
                         }
                     } finally { src.delete() }
                 }
@@ -250,7 +232,7 @@ object ExtraSteps {
                     VideoSteps.vertical(ctx, input.uri, blurredEdges = step.settings["fit"] == "blur")?.let { clip(it) } ?: fail()
                 b == Block.VIDEO_GIF && input is Payload.Clip -> {
                     val look = TextTidy.videoGifLook(step.settings["look"])
-                    val made = withContext(Dispatchers.IO) { MediaEngine.videoToGif(ctx, input.uri, look.width, look.spanMs, look.frames, look.speed) }
+                    val made = com.handytools.app.tools.Trouble.watch(ctx, listOf(input.uri)) { MediaEngine.videoToGif(ctx, input.uri, look.width, look.spanMs, look.frames, look.speed, step = it) }
                     if (made == null) fail() else {
                         val bytes = made.first.readBytes()
                         made.first.delete()
@@ -323,22 +305,6 @@ object ExtraSteps {
     private fun pageCount(pdf: File): Int = try {
         ParcelFileDescriptor.open(pdf, ParcelFileDescriptor.MODE_READ_ONLY).use { fd -> PdfRenderer(fd).use { it.pageCount } }
     } catch (_: Throwable) { 0 }
-
-    /** The words on the first pages of a scanned PDF, read from pictures of them. */
-    private suspend fun scanWords(ctx: Context, pdf: File): String {
-        val pages = withContext(Dispatchers.IO) { BuilderInputs.pdfPages(ctx, Uri.fromFile(pdf), 20) }
-        val reader = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-        val parts = ArrayList<String>()
-        try {
-            for (p in pages) {
-                val bmp = withContext(Dispatchers.IO) { p.path?.let { BitmapFactory.decodeFile(it) } } ?: continue
-                val words = runCatching { com.handytools.app.tools.ReadingOrder.of(reader.process(InputImage.fromBitmap(bmp, 0)).await()).trim() }.getOrDefault("")
-                bmp.recycle()
-                if (words.isNotEmpty()) parts.add(words)
-            }
-        } finally { reader.close() }
-        return parts.joinToString("\n\n")
-    }
 
     /** The text spoken into a .wav file by the phone's own voice. Null when the phone has no voice to use. */
     /** Maps the Read-it-aloud speed option to a TextToSpeech rate (1.0 = normal). */

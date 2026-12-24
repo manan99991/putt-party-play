@@ -23,9 +23,13 @@ commit has its own set, and its run is in the report that goes with it.
 | Home, Medicines card | normal, without Pro | words cut off | Fixed |
 | Post to social apps | video finished | "Ready" was small, the caption and the Post button were under the edge of the screen | Fixed: large tick, video, caption and button on one screen |
 | Copy a table | several photos | nothing said that the next photo was being read, and two quick presses could pass one by | Fixed: "Reading…", one press moves one, and the one before can be opened again |
+| The line under several picked files | largest text | "Next one" broke into single letters | Fixed: it has a row of its own |
+| Your own tool, a step's choices | any other language | sizes, speeds, languages and "days" stayed English | Fixed |
 | About my phone | any other language | the whole page stayed English | Fixed |
 | Quick buttons, Flashlight, Build your own tiles, notes under tools | any other language | words stayed English | Fixed |
 | Is this a scam?, Think it through, file kinds, results and errors | any other language | sentences stayed English | Fixed (the reader in Think it through still understands English only) |
+| Describe it, the plan | not sure, or another language | the plan looked as sure as any other | Fixed: "Is this what you meant?", and No leads to the steps, the nearest tools or other words |
+| Every PDF tool | after picking, slow phone | "Choose a PDF" came back while the page was being prepared, as if nothing had been picked | Fixed: it says "Opening…" until the page is there |
 | Business Miles, Invoices & Quotes, Price List, Scan & Sort | normal | capitals in the middle of the name, unlike the other pages | Not fixed, minor |
 | Vault example | largest text | "Garage 4471, side gate 2…" ends in dots | Not fixed: a made-up example |
 

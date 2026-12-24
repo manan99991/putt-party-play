@@ -45,6 +45,7 @@ internal fun PlanPage(plan: Describe.Said.Plan, said: String, files: String?, hi
     // A password that isn't there yet is asked for on the page.
     var open by remember(plan) { mutableStateOf(plan.chain.steps.indexOfFirst { Describe.waits(it) }) }
     var swap by remember { mutableStateOf(-1) }
+    var no by remember(plan) { mutableStateOf(false) }
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val lines = Describe.lines(c)
     val waits = c.steps.any { Describe.waits(it) }
@@ -52,7 +53,18 @@ internal fun PlanPage(plan: Describe.Said.Plan, said: String, files: String?, hi
     val problem = if (nothing || c.steps.isEmpty()) null else c.problem()
     fun set(i: Int, s: Step) { c = c.copy(steps = c.steps.toMutableList().also { it[i] = s }) }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter).testTag("plan-page"), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader(I18n.t("This will:"), I18n.f("You asked: %@", said))
+        ToolHeader(I18n.t(if (plan.sure) "This will:" else "Is this what you meant?"), I18n.f("You asked: %@", said))
+        // Not sure: the way to say no comes before the plan, not only under it.
+        if (!plan.sure) {
+            if (!no) HSecondaryButton("No, something else", Modifier.testTag("plan-no")) { no = true }
+            // What it can be instead, at once: these steps changed, the tools that come closest, or other words.
+            else HCard(Modifier.fillMaxWidth().testTag("plan-else")) { Column(Modifier.fillMaxWidth().padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+                HSecondaryButton("Change the steps", Modifier.testTag("plan-else-change")) { onChange(c) }
+                HSecondaryButton("Say it another way", Modifier.testTag("plan-else-say")) { onBack() }
+                NearestTools(here(plan.near), "Open one of these:") { onOpen(it) }
+            } }
+            Text(I18n.t("This will:"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+        }
         files?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary) }
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.fillMaxWidth().padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
@@ -90,7 +102,7 @@ internal fun PlanPage(plan: Describe.Said.Plan, said: String, files: String?, hi
         HPrimaryButton("Build it", Modifier.testTag("plan-build"), enabled = !nothing && problem == null && !waits) { onBuild(if (c == plan.chain) c else c.copy(name = ChainPlanner.named(c))) }
         HSecondaryButton("Change it", Modifier.testTag("plan-edit")) { onChange(c) }
         Text(I18n.t("Nothing is saved or run until you tap Build it."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-        NearestTools(here(plan.near), "Not what you meant? Open one of these:") { onOpen(it) }
-        HTextButton("Say it another way", Modifier.fillMaxWidth().testTag("plan-back")) { onBack() }
+        if (!no) NearestTools(here(plan.near), "Not what you meant? Open one of these:") { onOpen(it) }
+        if (!no) HTextButton("Say it another way", Modifier.fillMaxWidth().testTag("plan-back")) { onBack() }
     }
 }

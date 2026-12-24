@@ -8,5 +8,5 @@ object PhoneRoom {
     const val FULL = "Your phone is full, so there was no room to make it. Free up some space and try again."
     fun full(free: Long) = free < LEAST
     /** [other], unless the phone is full. */
-    fun why(ctx: Context, other: String): String = if (full(runCatching { ctx.cacheDir.usableSpace }.getOrDefault(Long.MAX_VALUE))) FULL else other
+    fun why(ctx: Context, other: String): String = if (full(runCatching { ctx.cacheDir.usableSpace }.getOrDefault(Long.MAX_VALUE))) FULL else Trouble.take() ?: other
 }

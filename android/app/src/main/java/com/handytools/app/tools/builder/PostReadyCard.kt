@@ -41,11 +41,13 @@ fun PostReadyCard(source: Uri, p: PostIt.Platform) {
     var caption by remember { mutableStateOf("") }
     var note by remember { mutableStateOf<String?>(null) }
     val started = remember(source, p.id) { System.currentTimeMillis() }
-    LaunchedEffect(source, p.id) {
+    var stopped by remember(source, p.id) { mutableStateOf(false) }
+    LaunchedEffect(source, p.id, stopped) {
+        if (stopped) return@LaunchedEffect
         failed = false
         val f = PostIt.facts(ctx, source)
         plan = f?.let { PostIt.plan(p, it.seconds, it.bytes, it.width, it.height) }
-        val made = runCatching { PostIt.prepare(ctx, source, p) { step = it } }.getOrDefault(emptyList())
+        val made = runCatching { PostIt.prepare(ctx, source, p) { step = it } }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrDefault(emptyList())
         if (made.isEmpty()) failed = true else parts = made
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -57,7 +59,9 @@ fun PostReadyCard(source: Uri, p: PostIt.Platform) {
         val made = parts
         when {
             failed -> Text(t("That video couldn't be made ready — try another, or use Post it."), color = MaterialTheme.colorScheme.error)
-            made == null -> WorkProgress(step.ifEmpty { "Getting it ready…" }, startedAt = started)
+            stopped -> HSecondaryButton("Try again", Modifier.testTag("ready-again")) { stopped = false }
+            made == null -> { WorkProgress(step.ifEmpty { "Getting it ready…" }, startedAt = started)
+                com.handytools.app.ui.HTextButton(t("Stop"), Modifier.testTag("ready-stop")) { stopped = true } }
             else -> {
                 // Watch it before it leaves the app (the first part, when it was cut into several).
                 com.handytools.app.tools.studio.ResultPlayer(made[0], "post-preview")

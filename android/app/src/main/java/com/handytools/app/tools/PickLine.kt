@@ -115,7 +115,7 @@ object ToolInbox {
 private fun owned(takes: Set<Kind>, busy: () -> Boolean, use: (Uri) -> Unit): String {
     val id = rememberSaveable { java.util.UUID.randomUUID().toString() }
     val now by rememberUpdatedState(use); val nowBusy by rememberUpdatedState(busy)
-    DisposableEffect(id) { PickLine.here(id, { now(it) }, { nowBusy() }); onDispose { PickLine.gone(id) } }
+    DisposableEffect(id) { PickLine.here(id, { Trouble.picked = listOf(it); now(it) }, { nowBusy() }); onDispose { PickLine.gone(id) } }
     LaunchedEffect(id) { ToolInbox.take(takes).let { if (it.isNotEmpty()) PickLine.start(id, it) } }
     return id
 }
@@ -165,31 +165,36 @@ fun rememberManyPhotos(max: Int, takes: Set<Kind> = setOf(Kind.IMAGE), use: (Lis
     val now by rememberUpdatedState(use)
     // More than it holds is never dropped in silence: which ones stay out is asked.
     var over by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<List<Uri>>(emptyList()) }
-    LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.size > max) over = it else if (it.isNotEmpty()) now(it) } }
-    if (over.isNotEmpty()) TooMany(over, max) { over = emptyList(); now(it) }
-    return rememberLauncherForActivityResult(UpTo(max)) { if (it.isNotEmpty()) now(it) }
+    LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.size > max) over = it else if (it.isNotEmpty()) { Trouble.picked = it; now(it) } } }
+    if (over.isNotEmpty()) TooMany(over, max) { over = emptyList(); Trouble.picked = it; now(it) }
+    return rememberLauncherForActivityResult(UpTo(max)) { if (it.isNotEmpty()) { Trouble.picked = it; now(it) } }
 }
 
 /** Files for a tool that takes several together. */
 @Composable
 fun rememberManyFiles(takes: Set<Kind> = emptySet(), use: (List<Uri>) -> Unit): ManagedActivityResultLauncher<Array<String>, List<@JvmSuppressWildcards Uri>> {
     val now by rememberUpdatedState(use)
-    LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.isNotEmpty()) now(it) } }
-    return rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { if (it.isNotEmpty()) now(it) }
+    LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.isNotEmpty()) { Trouble.picked = it; now(it) } } }
+    return rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { if (it.isNotEmpty()) { Trouble.picked = it; now(it) } }
 }
 
 /** "2 of 5 · Next one", under the page the things were picked on. */
 @Composable
 fun PickLineBar() {
-    val l = PickLine.showing ?: return
-    Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp).testTag("pick-line"),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("${l.at} ${I18n.t("of")} ${l.total}", Modifier.testTag("pick-line-count"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
-        // Always there, faint on the first one: when it went away, the button beside it slid under the finger.
-        androidx.compose.material3.IconButton({ PickLine.back() }, Modifier.testTag("pick-line-back"), enabled = l.before && !PickLine.busy) {
-            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, I18n.t("The one before"), tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (l.before) 1f else .3f)) }
-        if (l.rest.isEmpty()) Spacer(Modifier.weight(1f))
-        HTextButton(I18n.t(if (l.rest.isEmpty()) "Done" else "Skip the rest"), Modifier.testTag("pick-line-skip")) { PickLine.leave() }
-        if (l.rest.isNotEmpty()) HPrimaryButton("Next one", Modifier.weight(1.3f).testTag("pick-line-next"), enabled = !PickLine.busy) { PickLine.next() }
+    val l = PickLine.showing ?: return; val last = l.rest.isEmpty(); val skip = I18n.t(if (last) "Done" else "Skip the rest"); val next = I18n.t("Next one")
+    // Side by side while the words have room. With large text or longer words "Next one" gets a row to itself: it broke into single letters (24 Dec).
+    val tall = (skip.length + next.length) * androidx.compose.ui.platform.LocalDensity.current.fontScale > 26f
+    val go: @Composable (Modifier) -> Unit = { m -> HPrimaryButton("Next one", m.testTag("pick-line-next"), enabled = !PickLine.busy) { PickLine.next() } }
+    androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp).testTag("pick-line")) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("${l.at} ${I18n.t("of")} ${l.total}", Modifier.testTag("pick-line-count"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+            // Always there, faint on the first one: when it went away, the button beside it slid under the finger.
+            androidx.compose.material3.IconButton({ PickLine.back() }, Modifier.testTag("pick-line-back"), enabled = l.before && !PickLine.busy) {
+                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, I18n.t("The one before"), tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (l.before) 1f else .3f)) }
+            if (last || tall) Spacer(Modifier.weight(1f))
+            HTextButton(skip, Modifier.testTag("pick-line-skip")) { PickLine.leave() }
+            if (!last && !tall) go(Modifier.weight(1.3f))
+        }
+        if (!last && tall) go(Modifier.fillMaxWidth())
     }
 }

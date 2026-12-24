@@ -146,17 +146,18 @@ object ChainRunner {
         val size = start?.size ?: StepChecks.bytes(input)
         for (i in (start?.next ?: 0) until chain.steps.size) {
             kotlin.coroutines.coroutineContext.ensureActive()
-            val s = chain.steps[i]
+            val s = StepReading.ready(chain.steps, i)
             val rule = s.only?.takeIf { !it.isBlank }
             if (rule != null && !StepChecks.holds(rule, v, if (v === input) size else 0)) lines += Line(s.block, Mark.NotNeeded(rule))
             else when (val r = perform(s, v, dryRun)) {
                 is Outcome.Done -> { v = r.value; lines += Line(s.block, if (r.bare) Mark.Bare else Mark.Ran) }
                 is Outcome.Stopped -> {
+                    val why = com.handytools.app.tools.Trouble.take() ?: r.why
                     kotlin.coroutines.coroutineContext.ensureActive()
                     if (r.empty && i < chain.steps.size - 1 && (s.block.takes == s.block.gives || s.each)) lines += Line(s.block, Mark.Skipped)
                     else {
                         val at = if (i > 0) Checkpoint(i, v, lines.toList(), size) else null
-                        return Report(lines + Line(s.block, Mark.Stopped(r.why)), v.takeIf { it !== input }, false, r.why, at)
+                        return Report(lines + Line(s.block, Mark.Stopped(why)), v.takeIf { it !== input }, false, why, at)
                     }
                 }
             }
@@ -191,9 +192,7 @@ object ChainRunner {
         try {
             when {
                 b == Block.READ_TEXT && input is Payload.Pic -> {
-                    val seen = kotlinx.coroutines.withContext(Dispatchers.IO) { com.handytools.app.tools.receipts.ReceiptEyes.read(com.handytools.app.tools.receipts.ReceiptRows.readable(input.bmp)) }
-                    // A paper's amounts belong to the line they stand on; two receipts in one photo come one after the other.
-                    val text = com.handytools.app.tools.receipts.ReceiptRows.papers(seen).joinToString("\n").trim()
+                    val text = StepReading.photo(step, input.bmp)
                     if (text.isEmpty()) none() else Outcome.Done(Payload.Words(text))
                 }
                 b == Block.PULL_RECEIPT && input is Payload.Words -> {
@@ -286,9 +285,9 @@ object ChainRunner {
                 }
                 b == Block.CONTACT_QR && input is Payload.Words -> {
                     // Only what is in the text goes into the code, so you choose what the other person gets.
-                    val c = CaptureClassifier.classify(input.text)
-                    if (c.phone.isBlank() && c.email.isBlank()) Outcome.Stopped(com.handytools.app.I18n.t("Contact as a QR code needs a phone number or an email, and didn't find one."))
-                    else com.handytools.app.tools.power.CodesEngine.qrStyled(vcard(c.name, c.title, c.company, c.phone, c.email), step.settings["style"])?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
+                    val c = com.handytools.app.tools.cards.CardReader.card(input.text)
+                    if (c.phones.isEmpty() && c.emails.isEmpty()) Outcome.Stopped(com.handytools.app.I18n.t("Contact as a QR code needs a phone number or an email, and didn't find one."))
+                    else com.handytools.app.tools.power.CodesEngine.qrStyled(com.handytools.app.tools.cards.CardReader.vcard(c), step.settings["style"])?.let { Outcome.Done(Payload.Pic(it)) } ?: fail()
                 }
                 b == Block.EXPENSE_ROW && input is Payload.Words -> {
                     val r = CaptureClassifier.classify(input.text)
@@ -300,7 +299,7 @@ object ChainRunner {
                     val name = TextTidy.fileName(step.settings["list"] ?: TextTidy.DEFAULT_LIST, "List", ext = "csv")
                     val file = runCatching { java.io.File(java.io.File(com.handytools.app.HandyApp.instance.filesDir, "lists").also { it.mkdirs() }, name) }.getOrNull()
                     val old = if (dryRun) "" else runCatching { file?.takeIf { it.exists() }?.readText() ?: "" }.getOrDefault("")
-                    val merged = TextTidy.mergedList(old, input.text)
+                    val merged = TextTidy.mergedList(old, if ('\t' in input.text) StepReading.sheet(input.text) else input.text)
                     if (merged.isEmpty()) none()
                     else if (!dryRun && (file == null || runCatching { file.writeText(merged) }.isFailure)) fail()
                     else Outcome.Done(Payload.Doc(merged.toByteArray(), "csv"))
@@ -335,7 +334,7 @@ object ChainRunner {
                 b == Block.PULL_DETAILS && input is Payload.Words ->
                     TextTidy.details(input.text).let { if (it.isEmpty()) none() else Outcome.Done(Payload.Words(it.text)) }
                 b == Block.MAKE_TABLE && input is Payload.Words ->
-                    TextTidy.tableCsv(input.text).let { if (it.isEmpty()) none() else Outcome.Done(Payload.Doc(it.toByteArray(), "csv")) }
+                    StepReading.sheet(input.text).let { if (it.isEmpty()) none() else Outcome.Done(Payload.Doc(it.toByteArray(), "csv")) }
                 b == Block.SHRINK && input is Payload.Pic -> {
                     val mb = step.settings["mb"]?.toDoubleOrNull() ?: 2.0
                     val e = com.handytools.app.tools.power.Smaller.photo(input.bmp, com.handytools.app.tools.Bytes.of(mb.coerceAtLeast(0.01)), input.size)
@@ -399,13 +398,14 @@ object ChainRunner {
                     Outcome.Done(Payload.Doc(MediaEngine.jpeg(out, 92), "jpg"), bare = rects.isEmpty())
                 }
                 b == Block.BUSINESS_CARD && input is Payload.Words -> {
-                    val c = CaptureClassifier.classify(input.text)
+                    // The Business cards page's own reader: every number and address on the card, not only the first.
+                    val c = com.handytools.app.tools.cards.CardReader.card(input.text)
                     // A contact with only a name can't be saved or sent by most apps, so it needs a way to reach the person.
-                    if (c.phone.isBlank() && c.email.isBlank()) Outcome.Stopped(com.handytools.app.I18n.t("Make a contact needs a phone number or an email, and didn't find one. Try a business card or a signature."))
-                    else Outcome.Done(Payload.Doc(vcard(c.name, c.title, c.company, c.phone, c.email).toByteArray(), "vcf"))
+                    if (c.phones.isEmpty() && c.emails.isEmpty()) Outcome.Stopped(com.handytools.app.I18n.t("Make a contact needs a phone number or an email, and didn't find one. Try a business card or a signature."))
+                    else Outcome.Done(Payload.Doc((com.handytools.app.tools.cards.CardReader.vcard(c) + "\n").toByteArray(), "vcf"))
                 }
                 b == Block.CALENDAR_EVENT && input is Payload.Words -> {
-                    val c = CaptureClassifier.classify(input.text)
+                    val c = CaptureClassifier.asEvent(input.text)
                     val start = c.startMs
                     if (start == null) none()
                     else Outcome.Done(Payload.Doc(ics(c.event.ifBlank { "Event" }, start, c.endMs, c.venue).toByteArray(), "ics"))
@@ -426,19 +426,18 @@ object ChainRunner {
         } catch (_: Exception) { emptyList() } finally { r.close() }
     }
 
-    private fun vcard(name: String, title: String, company: String, phone: String, email: String) =
-        com.handytools.app.tools.VCard.of(name, company, title, listOf(phone), listOf(email)) + "\n"
-
     private fun ics(title: String, start: Long, end: Long?, where: String): String {
         val f = SimpleDateFormat("yyyyMMdd'T'HHmmss'Z'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }
+        // Commas, semicolons and line ends have a meaning of their own in a calendar file.
+        fun plain(s: String) = s.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;").replace(Regex("\r?\n"), "\\n")
         return buildString {
             append("BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Tenzy//EN\nBEGIN:VEVENT\n")
             append("UID:").append(start).append("@tenzy\n")
             append("DTSTAMP:").append(f.format(Date())).append('\n')
             append("DTSTART:").append(f.format(Date(start))).append('\n')
             append("DTEND:").append(f.format(Date(end ?: (start + 3_600_000L)))).append('\n')
-            append("SUMMARY:").append(title).append('\n')
-            if (where.isNotBlank()) append("LOCATION:").append(where).append('\n')
+            append("SUMMARY:").append(plain(title)).append('\n')
+            if (where.isNotBlank()) append("LOCATION:").append(plain(where)).append('\n')
             append("END:VEVENT\nEND:VCALENDAR\n")
         }
     }
