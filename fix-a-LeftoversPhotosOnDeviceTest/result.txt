@@ -1,8 +1,8 @@
 INSTRUMENTATION_STATUS: test=cleanerCountsPhotosNotStorageAndPicksNothingUnasked
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the big video isn't listed
+INSTRUMENTATION_STATUS: stack=java.lang.OutOfMemoryError: Failed to allocate a 110000016 byte allocation with 25165824 free bytes and 84MB until OOM, target footprint 137947976, growth limit 201326592
 Error in cleanerCountsPhotosNotStorageAndPicksNothingUnasked(com.handytools.app.LeftoversPhotosOnDeviceTest):
-java.lang.AssertionError: the big video isn't listed
+java.lang.OutOfMemoryError: Failed to allocate a 110000016 byte allocation with 25165824 free bytes and 84MB until OOM, target footprint 137947976, growth limit 201326592
 INSTRUMENTATION_STATUS: test=cleanerCountsPhotosNotStorageAndPicksNothingUnasked
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=aFingerOnThePhotoScrollsAndPaintsNothing
@@ -63,16 +63,12 @@ INSTRUMENTATION_STATUS: test=quickSortKeepsClearOfTheBarsAndBackStaysInCleaner
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=theGifPlays
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: made
-Error in theGifPlays(com.handytools.app.LeftoversPhotosOnDeviceTest):
-java.lang.AssertionError: made
 INSTRUMENTATION_STATUS: test=theGifPlays
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=sharingAFileSpeaksPlainAndroid
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=sharingAFileSpeaksPlainAndroid
 INSTRUMENTATION_STATUS_CODE: 0
-java.lang.AssertionError: the big video isn't listed
-java.lang.AssertionError: made
+java.lang.OutOfMemoryError: Failed to allocate a 110000016 byte allocation with 25165824 free bytes and 84MB until OOM, target footprint 137947976, growth limit 201326592
 FAILURES!!!
-Tests run: 17,  Failures: 2
+Tests run: 17,  Failures: 1
