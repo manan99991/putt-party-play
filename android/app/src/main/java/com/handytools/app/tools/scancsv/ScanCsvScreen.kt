@@ -186,7 +186,7 @@ fun ScanCsvScreen() {
                         scope.launch {
                             val said = com.handytools.app.tools.ai.OnDeviceAI.ask("This text was read from a photo of a table and may be jumbled. Return only the table, one row per line, cells separated by a tab. Keep every word and number exactly.", text.take(5000), 40_000)?.trim()
                             busy = false
-                            if (said != null && DataGrab.faithful(text, said)) { DataGrabSession.text = said } else tidy = "It couldn't be tidied without changing something, so it's left as it was read."
+                            if (said != null && DataGrab.faithful(text, said)) { DataGrabSession.text = said } else tidy = com.handytools.app.I18n.t("It couldn't be tidied without changing something, so it's left as it was read.")
                         }
                     }
                     tidy?.let { Text(t(it), fontSize = 12.sp, color = Handy.palette.textSecondary) }

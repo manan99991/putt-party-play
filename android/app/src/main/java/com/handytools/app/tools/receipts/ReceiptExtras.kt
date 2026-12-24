@@ -7,7 +7,7 @@ object ReceiptExtras {
     fun currency(t: String): String = PaperPlace.of(t).currency
     fun payment(t: String): String {
         val card = Regex("(?i)\\b(visa|master ?card|amex|american express|discover|debit|credit)\\b").find(t)?.value?.lowercase()
-        val name = when { card == null -> null; card.startsWith("visa") -> "Visa"; card.startsWith("master") -> "Mastercard"; card.startsWith("am") -> "Amex"; card == "discover" -> "Discover"; card == "debit" -> "Debit card"; else -> "Credit card" }
+        val name = when { card == null -> null; card.startsWith("visa") -> "Visa"; card.startsWith("master") -> "Mastercard"; card.startsWith("am") -> "Amex"; card == "discover" -> "Discover"; card == "debit" -> com.handytools.app.I18n.t("Debit card"); else -> com.handytools.app.I18n.t("Credit card") }
         val last = Regex("(?:[*xX•.#]{2,}[ -]*)(\\d{4})\\b").find(t)?.groupValues?.get(1)
         return when { name != null -> name + (last?.let { " $it" } ?: ""); Regex("(?i)\\b(apple pay|google pay|paypal)\\b").containsMatchIn(t) -> Regex("(?i)\\b(apple pay|google pay|paypal)\\b").find(t)!!.value
             Regex("(?i)\\b(cash|tendered)\\b").containsMatchIn(t) || t.lines().any { ReceiptMoney.kind(ReceiptMoney.plain(it).replace(Regex("[\\d.,€£$₹¥]+"), "").trim().lowercase()) == ReceiptMoney.Kind.CASH } -> "Cash"; else -> "" }

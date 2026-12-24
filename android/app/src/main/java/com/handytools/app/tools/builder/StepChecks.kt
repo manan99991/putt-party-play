@@ -79,17 +79,17 @@ internal object StepChecks {
             kotlin.coroutines.coroutineContext.ensureActive()
             if (l.none { it.isLetterOrDigit() } || did >= 400) { out += l; continue }
             when (val r = ChainRunner.apply(step, Payload.Words(l), dryRun)) {
-                is Outcome.Done -> { out += (r.value as? Payload.Words)?.text ?: return Outcome.Stopped("${step.block.title} couldn't finish. Try again."); did++ }
+                is Outcome.Done -> { out += (r.value as? Payload.Words)?.text ?: return Outcome.Stopped(com.handytools.app.I18n.f("%@ couldn't finish. Try again.", step.block.title)); did++ }
                 is Outcome.Stopped -> { out += l; last = r }
             }
         }
-        return if (did == 0) last ?: Outcome.Stopped("${step.block.title} didn't find anything in that text.", empty = true) else Outcome.Done(Payload.Words(out.joinToString("\n")))
+        return if (did == 0) last ?: Outcome.Stopped(com.handytools.app.I18n.f("%@ didn't find anything in that text.", step.block.title), empty = true) else Outcome.Done(Payload.Words(out.joinToString("\n")))
     }
 
     /** Each page is drawn, the step done on it, and its words kept findable. A page with nothing to change is kept exactly as it is, and
      *  nothing but the pages comes along: a form's answers or notes could hold what was just covered. */
     suspend fun onPages(step: Step, bytes: ByteArray, dryRun: Boolean): Outcome = withContext(Dispatchers.Default) {
-        fun failed() = Outcome.Stopped("${step.block.title} couldn't finish. Try again.")
+        fun failed() = Outcome.Stopped(com.handytools.app.I18n.f("%@ couldn't finish. Try again.", step.block.title))
         onFile(bytes, "pdf") { src ->
             val out = File.createTempFile("pages-", ".pdf", ctx.cacheDir)
             try {

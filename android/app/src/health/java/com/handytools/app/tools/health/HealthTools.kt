@@ -138,7 +138,7 @@ object HealthTools {
     fun card(doses: List<Triple<String, Long, Boolean>>, now: Long): ForYouAndroid.Card? =
         doses.filter { (_, at, taken) -> !taken && at <= now + 3_600_000 && at >= now - 3 * 3_600_000 }.minByOrNull { it.second }?.let { (name, at, _) ->
             val t = clock(at, false)
-            if (at < now) ForYouAndroid.Card("dose-$name-$at", "$name: did you take it?", "It was due at $t and isn't marked taken", "Open", "medreminder", "dose")
+            if (at < now) ForYouAndroid.Card("dose-$name-$at", com.handytools.app.I18n.f("%@: did you take it?", name), com.handytools.app.I18n.f("It was due at %@ and isn't marked taken", t), "Open", "medreminder", "dose")
             else ForYouAndroid.Card("dose-$name-$at", "$name at $t", "Your next dose is coming up", "Open", "medreminder", "dose")
         }
 

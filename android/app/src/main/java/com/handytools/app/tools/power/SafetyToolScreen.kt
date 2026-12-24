@@ -98,9 +98,9 @@ import java.util.concurrent.Executors
 private val SAFETY_TABS = listOf("Message", "Link", "Phone", "QR code", "History")
 
 private val MESSAGE_SAMPLES = listOf(
-    "Family emergency" to "Hi grandma it's me, I lost my phone this is my new number. I'm in trouble and need \$800 for bail, please don't tell mom.",
+    com.handytools.app.I18n.t("Family emergency") to "Hi grandma it's me, I lost my phone this is my new number. I'm in trouble and need \$800 for bail, please don't tell mom.",
     "Package" to "USPS: your package is held. Confirm your details to reschedule delivery: usps-redelivery.info/track",
-    "Normal text" to "Hey, running 10 min late, order me a flat white? Thanks!",
+    com.handytools.app.I18n.t("Normal text") to "Hey, running 10 min late, order me a flat white? Thanks!",
 )
 
 private fun verdictColor(v: ScamAnalyzer.Verdict): Color = when (v) {
@@ -393,8 +393,8 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
                 Row {
                     Text(if (f.weight >= 3) "⚠️" else "•", fontSize = 15.sp, modifier = Modifier.padding(end = 10.dp), color = if (f.weight >= 3) HandyColors.Danger else Handy.palette.textSecondary)
                     Column {
-                        Text(f.title, fontWeight = FontWeight.SemiBold)
-                        Text(f.why, color = Handy.palette.textSecondary, fontSize = 13.sp)
+                        Text(com.handytools.app.I18n.t(f.title), fontWeight = FontWeight.SemiBold)
+                        Text(com.handytools.app.I18n.t(f.why), color = Handy.palette.textSecondary, fontSize = 13.sp)
                     }
                 }
             }
@@ -422,7 +422,7 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
                 Spacer(Modifier.height(HandyTokens.Space8))
                 val ctx2 = androidx.compose.ui.platform.LocalContext.current
                 HSecondaryButton("Warn my family — they may get the same one", Modifier.fillMaxWidth().testTag("safety-warn")) {
-                    Share.text(ctx2, SafetyEngine.familyWarning(c.input, c.findings.map { it.title }))
+                    Share.text(ctx2, SafetyEngine.familyWarning(c.input, c.findings.map { com.handytools.app.I18n.t(it.title) }))
                 }
             }
         }

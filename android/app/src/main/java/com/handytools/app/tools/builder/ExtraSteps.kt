@@ -63,7 +63,7 @@ object ExtraSteps {
 
     /** The first step of [chain] this phone can't run, as a sentence; null when the whole tool works here. */
     fun unavailable(ctx: Context, chain: Chain): String? =
-        chain.steps.firstNotNullOfOrNull { s -> unavailable(ctx, s.block)?.let { "${s.block.title} isn't available on this phone. $it" } }
+        chain.steps.firstNotNullOfOrNull { s -> unavailable(ctx, s.block)?.let { com.handytools.app.I18n.f("%@ isn't available on this phone. %@", s.block.title, it) } }
 
     @Volatile private var pdfboxReady = false
     private fun pdfbox(ctx: Context) { if (!pdfboxReady) { PDFBoxResourceLoader.init(ctx.applicationContext); pdfboxReady = true } }
@@ -71,14 +71,14 @@ object ExtraSteps {
     private fun temp(ctx: Context, bytes: ByteArray, ext: String): File =
         File(File(ctx.cacheDir, "extra-steps").also { it.mkdirs() }, "in-${System.nanoTime()}.${ext.lowercase().ifEmpty { "bin" }}").also { it.writeBytes(bytes) }
 
-    private fun cantOpen(b: Block) = "${b.title} couldn't open that PDF. It may be damaged or locked with a password."
+    private fun cantOpen(b: Block) = com.handytools.app.I18n.f("%@ couldn't open that PDF. It may be damaged or locked with a password.", b.title)
 
     /** Null when [step] is not one of these steps (the runner then reports the wrong input). */
     suspend fun apply(step: Step, input: Payload, dryRun: Boolean): Outcome? {
         val b = step.block
         val ctx: Context = HandyApp.instance
         fun stop(why: String): Outcome = Outcome.Stopped(why)
-        fun fail(): Outcome = Outcome.Stopped("${b.title} couldn't finish. Try again.")
+        fun fail(): Outcome = Outcome.Stopped(com.handytools.app.I18n.f("%@ couldn't finish. Try again.", b.title))
         fun clip(f: File): Outcome = Outcome.Done(Payload.Clip(Uri.fromFile(f)))
 
         return try {
@@ -101,7 +101,7 @@ object ExtraSteps {
                             val html = withContext(Dispatchers.IO) { fetch(link) }
                             val words = html?.let { TextTidy.article(it) }
                             when {
-                                words == null -> stop("Read the page at a link couldn't open ${runCatching { URL(link).host }.getOrDefault("that link")}. Check the connection and try again.")
+                                words == null -> stop(com.handytools.app.I18n.f("Read the page at a link couldn't open %@. Check the connection and try again.", runCatching { URL(link).host }.getOrDefault("that link")))
                                 words.isEmpty() -> stop(com.handytools.app.I18n.t("Read the page at a link opened the page but found no words to read on it."))
                                 else -> Outcome.Done(Payload.Words(words))
                             }
@@ -205,8 +205,8 @@ object ExtraSteps {
                         val text = raw?.trim().orEmpty()
                         when {
                             text.isNotEmpty() -> Outcome.Done(Payload.Words(text))
-                            raw == null -> stop("${b.title} couldn't run on-device dictation on this phone — your recording is fine. Make sure the language's offline speech is downloaded (Settings › System › Languages & input › On-device speech), then try again.")
-                            else -> stop("${b.title} didn't find any speech in that recording. If it has talking in it, check the language's offline speech is installed and try again.")
+                            raw == null -> stop(com.handytools.app.I18n.f("%@ couldn't run on-device dictation on this phone — your recording is fine. Make sure the language's offline speech is downloaded (Settings › System › Languages & input › On-device speech), then try again.", b.title))
+                            else -> stop(com.handytools.app.I18n.f("%@ didn't find any speech in that recording. If it has talking in it, check the language's offline speech is installed and try again.", b.title))
                         }
                     } finally { f.delete() }
                 }
@@ -227,7 +227,7 @@ object ExtraSteps {
                         words.isEmpty() -> stop(com.handytools.app.I18n.t("Translate didn't find anything in that text."))
                         from == to -> Outcome.Done(Payload.Words(words))       // already in that language
                         else -> try { Outcome.Done(Payload.Words(TranslateEngine.translate(from, to, words))) } catch (_: Throwable) {
-                            stop("Translate couldn't finish. The first time, it downloads ${TextTidy.languageName(to)} and needs a connection. After that it works with none.")
+                            stop(com.handytools.app.I18n.f("Translate couldn't finish. The first time, it downloads %@ and needs a connection. After that it works with none.", TextTidy.languageName(to)))
                         }
                     }
                 }

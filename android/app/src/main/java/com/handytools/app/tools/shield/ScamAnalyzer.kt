@@ -18,7 +18,7 @@ object ScamAnalyzer {
         LOW_RISK("Looks low-risk"),
     }
 
-    data class LinkCheck(val url: String, val host: String, val issues: List<String>)
+    data class LinkCheck(val url: String, val host: String, val issues: List<String>, /** The same in English, for the rules that read them. */ val english: List<String> = issues)
     data class Report(val score: Int, val verdict: Verdict, val findings: List<Finding>, val links: List<LinkCheck>)
 
     private fun hit(lower: String, patterns: List<String>): List<String> =
@@ -253,7 +253,7 @@ object ScamAnalyzer {
         ))
         if (hype.isNotEmpty() && (hype.size > 1 || railSoft.isNotEmpty() || lower.contains("t.me") || lower.contains("telegram") || lower.contains("whatsapp"))) f.add(Finding(
             "Promises big, fast profits",
-            "Guaranteed returns and \"turn ${'$'}500 into ${'$'}5,000\" are how investment and crypto scams hook you. Real investments never promise a profit.",
+            com.handytools.app.I18n.t("Guaranteed returns and \"turn \$500 into \$5,000\" are how investment and crypto scams hook you. Real investments never promise a profit."),
             3,
         ))
 
@@ -354,15 +354,15 @@ object ScamAnalyzer {
             val brand = trustedBrands.firstOrNull { b -> labels.any { it == b || it.startsWith("$b-") || it.endsWith("-$b") } && !registrable.startsWith("$b.") }
             if (brand != null) {
                 f.add(Finding(
-                    "Sender's address is faked",
-                    "The address contains \"$brand\" but the real domain is $registrable — a look-alike built to pass a glance.",
+                    com.handytools.app.I18n.t("Sender's address is faked"),
+                    com.handytools.app.I18n.f("The address contains \"%@\" but the real domain is %@ — a look-alike built to pass a glance.", brand, registrable),
                     3,
                 ))
                 break
             } else if (registrable in freeMailHosts && brands.isNotEmpty()) {
                 f.add(Finding(
-                    "Brand message from a free email account",
-                    "A message claiming to be a company but sent from a free $registrable address is almost always fake.",
+                    com.handytools.app.I18n.t("Brand message from a free email account"),
+                    com.handytools.app.I18n.f("A message claiming to be a company but sent from a free %@ address is almost always fake.", registrable),
                     2,
                 ))
                 break
@@ -383,7 +383,7 @@ object ScamAnalyzer {
             "Asks for an untraceable payment", "Tells you to keep it secret",
             "Wants remote access or an install", "Wants a code, password or personal details",
             "Link looks wrong", "Threatens you with legal trouble",
-            "Job offer that's too good to be true", "Sender's address is faked",
+            "Job offer that's too good to be true", com.handytools.app.I18n.t("Sender's address is faked"),
             "Says to apply by texting a keyword to a number",
             "A charge you didn't make, and a number to call", "Uses embarrassment so you act alone",
             "\"It's me, I need money\" from a number you don't know", "Wants you to pay or sign in through their link",
@@ -456,30 +456,31 @@ object ScamAnalyzer {
 
             val registrable = labels.takeLast(2).joinToString(".")
             val legit = registrable in legitDomains
-            val issues = ArrayList<String>()
-            if (scheme == "http://") issues.add(com.handytools.app.I18n.t("Not encrypted (http://)."))
-            if (host.startsWith("xn--") || host.contains(".xn--")) issues.add(com.handytools.app.I18n.t("Uses look-alike (punycode) characters in the address."))
-            if (registrable in shorteners) issues.add("A shortened link hides where it really goes.")
-            if (Regex("""^\d{1,3}(\.\d{1,3}){3}${'$'}""").containsMatchIn(host)) issues.add("Points at a bare IP address, not a company domain.")
+            val issues = ArrayList<Pair<String, String>>()
+            fun found(t: String, vararg a: String) { var e = t; for (x in a) e = e.replaceFirst("%@", x); issues.add(e to com.handytools.app.I18n.f(t, *a)) }
+            if (scheme == "http://") found("Not encrypted (http://).")
+            if (host.startsWith("xn--") || host.contains(".xn--")) found("Uses look-alike (punycode) characters in the address.")
+            if (registrable in shorteners) found("A shortened link hides where it really goes.")
+            if (Regex("""^\d{1,3}(\.\d{1,3}){3}${'$'}""").containsMatchIn(host)) found("Points at a bare IP address, not a company domain.")
             if (!legit) {
                 // A brand look-alike means the brand name is a whole label in the host (apple-support.com,
                 // paypal.secure-login.com) while the registrable domain isn't that brand's. A subdomain
                 // such as fonts.googleapis.com is safe, because "google" is not a label there.
                 for (b in trustedBrands) {
                     if (labels.any { it == b || it.startsWith("$b-") || it.endsWith("-$b") } && !registrable.startsWith("$b.")) {
-                        issues.add("\"$b\" appears in the address but the real site is $registrable — a classic look-alike.")
+                        found("\"%@\" appears in the address but the real site is %@ — a classic look-alike.", b, registrable)
                         break
                     }
                 }
-                if (labels.size >= 5) issues.add("Unusually deep sub-domain — the real owner is $registrable.")
-                if (tld in scamTlds) issues.add("Ends in .$tld, a domain ending heavily used by scammers.")
+                if (labels.size >= 5) found("Unusually deep sub-domain — the real owner is %@.", registrable)
+                if (tld in scamTlds) found("Ends in .%@, a domain ending heavily used by scammers.", tld)
                 val pathLower = path.lowercase()
                 if (hadScheme && Regex("""(login|verify|secure|account|update|confirm|wallet)""").containsMatchIn(pathLower)) {
                     val firstSeg = path.trimStart('/').split("/").firstOrNull().orEmpty().ifEmpty { "login" }
-                    issues.add("Path says \"$firstSeg\" — pages like this are where credentials get stolen.")
+                    found("Path says \"%@\" — pages like this are where credentials get stolen.", firstSeg)
                 }
             }
-            out.add(LinkCheck(m.value, host, issues.distinct().sorted()))
+            out.add(LinkCheck(m.value, host, issues.distinct().sortedBy { it.first }.map { it.second }, issues.distinct().map { it.first }.sorted()))
         }
         return out
     }

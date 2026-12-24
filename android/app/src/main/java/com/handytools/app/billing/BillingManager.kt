@@ -105,7 +105,7 @@ class BillingManager(private val ctx: Context) : PurchasesUpdatedListener {
         .format(android.icu.util.Measure(n, android.icu.util.MeasureUnit.DAY))
 
     /** "7-day free trial" only when Play's live yearly offer really has a free phase; otherwise null. */
-    val trialLabel: String? get() = trialDays(true)?.let { "$it-day free trial" }
+    val trialLabel: String? get() = trialDays(true)?.let { com.handytools.app.I18n.f("%@-day free trial", it) }
 
     fun start() {
         if (client.isReady) return

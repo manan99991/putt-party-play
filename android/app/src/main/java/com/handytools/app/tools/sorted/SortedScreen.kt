@@ -235,6 +235,6 @@ data class Parsed(val kind: String, val title: String, val amount: String?, val 
         val sb = StringBuilder("$kind: $title\n$summary")
         if (amount != null) sb.append("\nAmount: $amount")
         if (due != null) sb.append("\nDate: ${DateFormat.getDateInstance(DateFormat.FULL).format(due)}")
-        return sb.append("\n\n(Reading aid, not advice — Tenzy)").toString()
+        return sb.append(com.handytools.app.I18n.t("\n\n(Reading aid, not advice — Tenzy)")).toString()
     }
 }

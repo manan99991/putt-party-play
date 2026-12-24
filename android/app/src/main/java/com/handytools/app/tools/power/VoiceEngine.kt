@@ -92,7 +92,7 @@ object VoiceNotes {
         val diff = System.currentTimeMillis() - ts
         return when {
             diff < 60_000L -> "just now"
-            diff < 3_600_000L -> "${diff / 60_000L} min ago"
+            diff < 3_600_000L -> com.handytools.app.I18n.f("%@ min ago", diff / 60_000L)
             diff < 86_400_000L -> "${diff / 3_600_000L} h ago"
             else -> SimpleDateFormat("d MMM", Locale.getDefault()).format(Date(ts))
         }

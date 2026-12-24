@@ -119,7 +119,7 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(t.t("Tenzy Pro"), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
-                    Text(if (BuildConfig.INTERNAL_UNLOCK) "Testing build" else if (premium) t.t(com.handytools.app.I18n.t("Every helper, no limits"))
+                    Text(if (BuildConfig.INTERNAL_UNLOCK) com.handytools.app.I18n.t("Testing build") else if (premium) t.t(com.handytools.app.I18n.t("Every helper, no limits"))
                         else t.f("%@ a month", HandyApp.instance.billing.monthlyPriceShown),
                         fontSize = 13.sp, color = Handy.palette.textSecondary)
                 }
@@ -380,7 +380,7 @@ private fun ThemePicker(premium: Boolean, onLockedTap: () -> Unit) {
                     .clickable { HandyHaptics.light(ctx); if (locked) onLockedTap() else ThemeStore.set(ctx, th) }
                     .semantics(mergeDescendants = true) {
                         contentDescription = th.title + " theme" +
-                            if (selected) ", selected" else if (locked) ", Pro — tap to unlock" else ", tap to apply"
+                            if (selected) ", selected" else if (locked) com.handytools.app.I18n.t(", Pro — tap to unlock") else ", tap to apply"
                     }
             ) {
                 Box(

@@ -91,7 +91,7 @@ internal fun DocMergePanel(st: DocMergeState) {
             val infos = withContext(Dispatchers.IO) { uris.map { DocEngine.pdfInfo(ctx, it) } }
             val bad = infos.count { it.pages == 0 }
             st.files += infos.filter { it.pages > 0 }
-            st.status = if (bad > 0) "Skipped $bad file${if (bad > 1) "s" else ""} that couldn't be read as PDF." else null
+            st.status = if (bad > 0) com.handytools.app.I18n.f("Skipped, couldn't be read as PDF: %@", bad) else null
             st.working = false
         }
     }
@@ -106,7 +106,7 @@ internal fun DocMergePanel(st: DocMergeState) {
             if (out.isEmpty()) { st.status = "Couldn't complete that. Check the files and try again."; return@launch }
             Usage.use(ctx, "pdftools", Limits.FREE_PDF_OPS_PER_DAY)
             val total = out.sumOf { it.length() }
-            st.status = "Done · ${out.size} file${if (out.size > 1) "s" else ""} · ${DocEngine.prettySize(total)}"
+            st.status = com.handytools.app.I18n.f("Done · files: %@ · %@", out.size, DocEngine.prettySize(total))
             HandyHaptics.success(ctx)
             com.handytools.app.tools.LookFirst.show(out, mime)
         }
@@ -161,7 +161,7 @@ internal fun DocMergePanel(st: DocMergeState) {
         HSecondaryButton("Split pages", Modifier.weight(1f), enabled = one && !st.working && hasRoom) {
             val f = st.files.first()
             val pages = DocEngine.parseRange(st.range, f.pages)
-            runOp(if (pages.isEmpty()) "Splitting into ${f.pages} PDFs" else "Pulling out ${pages.size} page${if (pages.size > 1) "s" else ""}", "application/pdf") {
+            runOp(if (pages.isEmpty()) com.handytools.app.I18n.f("Splitting into %@ PDFs", f.pages) else com.handytools.app.I18n.f("Pulling out pages: %@", pages.size), "application/pdf") {
                 DocEngine.split(ctx, f.uri, if (pages.isEmpty()) null else pages)
             }
         }
@@ -185,7 +185,7 @@ internal fun DocMergePanel(st: DocMergeState) {
             if (!canChip) st.status = "Pick a PDF first." else runOp("Rotating", "application/pdf") { st.files.mapNotNull { DocEngine.rotate(ctx, it.uri, 180) } }
         }
         HChip("PDF → images", false) {
-            if (!canChip) st.status = "Pick a PDF first." else runOp("Rendering pages", "image/jpeg") {
+            if (!canChip) st.status = "Pick a PDF first." else runOp(com.handytools.app.I18n.t("Rendering pages"), "image/jpeg") {
                 val out = ArrayList<File>()
                 st.files.forEach { out += DocEngine.toImages(ctx, it.uri, 20 - out.size) }
                 out
@@ -225,7 +225,7 @@ internal fun DocFinderPanel(st: DocFinderState) {
         if (force) WordFinder.invalidate()
         val sources = st.sources.toList()
         if (sources.isEmpty()) { st.docs = emptyList(); st.indexing = false; return }
-        st.indexing = true; st.done = 0; st.total = 0; st.progress = "Looking for documents…"
+        st.indexing = true; st.done = 0; st.total = 0; st.progress = com.handytools.app.I18n.t("Looking for documents…")
         st.job = scope.launch {
             val docs = withContext(Dispatchers.IO) {
                 WordFinder.index(ctx, sources) { d, t, name -> st.done = d; st.total = t; st.progress = if (name.isEmpty()) "" else "Reading $name" }
@@ -263,7 +263,7 @@ internal fun DocFinderPanel(st: DocFinderState) {
             FinderSource(u.toString(), false, DocEngine.displayName(ctx, u))
         }
         val unsupported = list.count { !WordFinder.isSupported(it.label) }
-        if (unsupported > 0) Toast.makeText(ctx, "$unsupported file${if (unsupported > 1) "s" else ""} skipped — PDF, Word, Excel, PowerPoint and text files work here.", Toast.LENGTH_LONG).show()
+        if (unsupported > 0) Toast.makeText(ctx, com.handytools.app.I18n.f("Files skipped: %@. PDF, Word, Excel, PowerPoint and text files work here.", unsupported), Toast.LENGTH_LONG).show()
         addSources(list.filter { WordFinder.isSupported(it.label) })
     }
 
@@ -319,12 +319,12 @@ internal fun DocFinderPanel(st: DocFinderState) {
         }
     } else if (hits.isEmpty()) {
         PreviewBox(minHeight = 110.dp) {
-            Text(if (st.indexing) com.handytools.app.I18n.t("Still indexing — results appear as files are read.") else "No matches for “${st.query.trim()}”.",
+            Text(if (st.indexing) com.handytools.app.I18n.t("Still indexing — results appear as files are read.") else com.handytools.app.I18n.f("No matches for “%@”.", st.query.trim()),
                 color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(20.dp))
         }
     } else {
         val files = hits.map { it.doc.uri }.distinct().size
-        SectionLabel("${hits.size}${if (hits.size >= 80) "+" else ""} passage${if (hits.size > 1) "s" else ""} in $files file${if (files > 1) "s" else ""}")
+        SectionLabel(com.handytools.app.I18n.f("Passages: %@ · files: %@", "${hits.size}${if (hits.size >= 80) "+" else ""}", files))
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             hits.forEach { hit ->
                 HCard(Modifier.fillMaxWidth(), onClick = { openDoc(hit.doc.uri) }) {

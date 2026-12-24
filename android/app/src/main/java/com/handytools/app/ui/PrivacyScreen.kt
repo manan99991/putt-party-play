@@ -84,7 +84,7 @@ fun PrivacyScreen() {
         HealthTools.privacyNote?.let { (title, line) -> Block(t(title), false, listOf(t(line)), null) }
         Block(t("Children"), false, listOf(t("Tenzy isn't for children under 13 and doesn't knowingly collect anything from them.")), null)
         OpenSourceCredits()
-        Text("Questions: $SUPPORT_EMAIL · Last updated December 23, 2026", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.f("Questions: %@ · Last updated December 23, 2026", SUPPORT_EMAIL), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         Spacer(Modifier.height(HandyTokens.Space32))
     }
 }

@@ -132,7 +132,7 @@ fun HistoryScreen(onBack: () -> Unit) {
     androidx.activity.compose.BackHandler { onBack() }
 
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader("Recent results", "The last ${RunHistory.LIMIT} things your tools made. They stay on this phone until you clear them.")
+        ToolHeader("Recent results", com.handytools.app.I18n.f("The last %@ things your tools made. They stay on this phone until you clear them.", RunHistory.LIMIT))
         if (items.isEmpty()) Text(com.handytools.app.I18n.t("Nothing yet. Run a tool and its result appears here."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
         items.forEach { item ->
             val found = remember(item.id) { RunHistory.files(ctx, item) }

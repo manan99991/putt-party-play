@@ -144,7 +144,7 @@ fun GifMakerScreen() {
 
         preview?.let { bmp ->
             Spacer(Modifier.size(16.dp))
-            Image(bmp.asImageBitmap(), contentDescription = "First frame", modifier = Modifier.fillMaxWidth().heightIn(max = 300.dp))
+            Image(bmp.asImageBitmap(), contentDescription = com.handytools.app.I18n.t("First frame"), modifier = Modifier.fillMaxWidth().heightIn(max = 300.dp))
             gif?.let { f ->
                 val kb = ((f.length() + 999) / 1000)
                 Text(com.handytools.app.I18n.f("GIF ready · %@ KB", kb), color = Handy.palette.textSecondary, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))

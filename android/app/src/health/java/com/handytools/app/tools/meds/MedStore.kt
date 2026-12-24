@@ -112,7 +112,7 @@ object MedCodec {
             start = if (o.has("start")) fromApple(o.getDouble("start")) else MedLogic.startOfDay(System.currentTimeMillis()),
             end = if (o.has("end")) fromApple(o.getDouble("end")) else null,
             followUp = if (o.has("followUp")) fromApple(o.getDouble("followUp")) else null,
-            followUpNote = o.optString("followUpNote", "Refill or check in with your doctor"), paused = o.optBoolean("paused"),
+            followUpNote = o.optString("followUpNote", com.handytools.app.I18n.t("Refill or check in with your doctor")), paused = o.optBoolean("paused"),
             supply = if (o.has("supply")) o.getInt("supply") else null, perDose = if (o.has("perDose")) o.getInt("perDose") else null,
             refillAt = if (o.has("refillAt")) o.getInt("refillAt") else null,
         )
@@ -122,8 +122,8 @@ object MedCodec {
         PREFIX + Base64.encodeToString(toJson(meds, keepIds = false).toString().toByteArray(), Base64.NO_WRAP)
 
     fun shareMessage(meds: List<Med>): String =
-        "Your medicine reminders:\n" + meds.joinToString("\n") { "• ${it.name} — ${MedLogic.summary(it)}" } +
-            "\n\nTo set them up: open Tenzy → Medicine Reminders → Family & caregiver → Paste a list, after copying this whole message.\n\n" + shareText(meds)
+        com.handytools.app.I18n.t("Your medicine reminders:\n") + meds.joinToString("\n") { "• ${it.name} — ${MedLogic.summary(it)}" } +
+            com.handytools.app.I18n.t("\n\nTo set them up: open Tenzy → Medicine Reminders → Family & caregiver → Paste a list, after copying this whole message.\n\n") + shareText(meds)
 
     /** Medicines from a message someone sent, or null if it isn't a Tenzy medicine list. */
     fun imported(text: String): List<Med>? = runCatching {
@@ -189,9 +189,9 @@ object MedAlarms {
             Intent(ctx, MainActivity::class.java).putExtra("route", "medreminder").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val whenText = java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(at))
-        val title = if (followUp) "Did you take your ${m.name}?" else "Time for ${m.name}"
-        val body = if (followUp) "It was due at $whenText. Tap Taken if you have."
-            else listOf(m.dose, m.note).filter { it.isNotBlank() }.joinToString(" · ").ifEmpty { "Due at $whenText" }
+        val title = if (followUp) com.handytools.app.I18n.f("Did you take your %@?", m.name) else com.handytools.app.I18n.f("Time for %@", m.name)
+        val body = if (followUp) com.handytools.app.I18n.f("It was due at %@. Tap Taken if you have.", whenText)
+            else listOf(m.dose, m.note).filter { it.isNotBlank() }.joinToString(" · ").ifEmpty { com.handytools.app.I18n.f("Due at %@", whenText) }
         val n = NotificationCompat.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_notif).setContentTitle(if (test) com.handytools.app.I18n.t("Test") + " · " + title else title).setContentText(body)
             .setContentIntent(open).setAutoCancel(true).setCategory(NotificationCompat.CATEGORY_REMINDER)

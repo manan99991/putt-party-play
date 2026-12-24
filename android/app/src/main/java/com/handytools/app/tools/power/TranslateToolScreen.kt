@@ -157,7 +157,7 @@ fun TranslateToolScreen() {
         val engine = tts.value ?: return
         val r = engine.setLanguage(TranslateEngine.locale(code))
         if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
-            ttsNote = "This phone can't speak ${TranslateEngine.name(code)} yet — add a voice under Settings › Text-to-speech."
+            ttsNote = com.handytools.app.I18n.f("This phone can't speak %@ yet — add a voice under Settings › Text-to-speech.", TranslateEngine.name(code))
             return
         }
         ttsNote = null
@@ -187,7 +187,7 @@ fun TranslateToolScreen() {
                 textError = com.handytools.app.I18n.t("Translating is taking too long. Your text is kept — tap Translate to try again.")
             } catch (e: Exception) {
                 textError = if (packReady == true) com.handytools.app.I18n.t("Couldn't translate that. Try shorter text.")
-                else "Couldn't download the ${TranslateEngine.name(if (to == "en") from else to)} pack. Connect once to fetch it, then it works offline."
+                else com.handytools.app.I18n.f("Couldn't download the %@ pack. Connect once to fetch it, then it works offline.", TranslateEngine.name(if (to == "en") from else to))
             }
             downloading = false; working = false
         }
@@ -305,9 +305,9 @@ fun TranslateToolScreen() {
                 listeningLang = null
                 com.handytools.app.tools.Mic.done(rec)
                 // 12 = ERROR_LANGUAGE_NOT_SUPPORTED, 13 = ERROR_LANGUAGE_UNAVAILABLE (API 31+): the phone has no pack for it. Never retried online.
-                if (err == 12 || err == 13) { convStatus = "This phone can't listen in ${TranslateEngine.name(code)} by itself yet. Add its speech pack in Settings, or type it in the Text tab."; return }
+                if (err == 12 || err == 13) { convStatus = com.handytools.app.I18n.f("This phone can't listen in %@ by itself yet. Add its speech pack in Settings, or type it in the Text tab.", TranslateEngine.name(code)); return }
                 convStatus = if (err == SpeechRecognizer.ERROR_NO_MATCH || err == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) com.handytools.app.I18n.t("Didn't catch that — tap the mic and try again.")
-                else "The phone can't listen in ${TranslateEngine.name(code)} right now — type it in the Text tab instead."
+                else com.handytools.app.I18n.f("The phone can't listen in %@ right now — type it in the Text tab instead.", TranslateEngine.name(code))
             }
             override fun onResults(b: Bundle) {
                 com.handytools.app.tools.Mic.done(rec)
@@ -358,7 +358,7 @@ fun TranslateToolScreen() {
                     modifier = Modifier.fillMaxWidth(), minLines = 3)
                 Spacer(Modifier.height(8.dp))
                 com.handytools.app.ui.ChipRow {
-                    QUICK.forEach { (label, phrase) -> HChip(label, input == phrase) { input = phrase; translateText() } }
+                    QUICK.forEach { (label, phrase) -> HChip(com.handytools.app.I18n.t(label), input == phrase) { input = phrase; translateText() } }
                 }
                 Spacer(Modifier.height(10.dp))
                 HPrimaryButton(if (working) "Translating…" else "Translate", enabled = !working && input.isNotBlank() && from != to) { translateText() }
@@ -399,7 +399,7 @@ fun TranslateToolScreen() {
             1 -> {
                 val bmp = camBitmap
                 if (bmp == null) PreviewBox(minHeight = 200.dp) { Text(com.handytools.app.I18n.t("Point at a menu, sign or label."), color = Handy.palette.textSecondary) }
-                else Image(bmp.asImageBitmap(), "Photo with translation", Modifier.fillMaxWidth().heightIn(max = 440.dp).clip(RoundedCornerShape(16.dp)), contentScale = ContentScale.Fit)
+                else Image(bmp.asImageBitmap(), com.handytools.app.I18n.t("Photo with translation"), Modifier.fillMaxWidth().heightIn(max = 440.dp).clip(RoundedCornerShape(16.dp)), contentScale = ContentScale.Fit)
                 Spacer(Modifier.height(HandyTokens.Space12))
                 PermissionCard("Camera", com.handytools.app.I18n.t("Needed to photograph text to translate. Photos stay on your phone."), granted = !camDenied, intent = settingsIntent, buttonText = "Open settings")
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

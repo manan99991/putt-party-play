@@ -46,11 +46,11 @@ internal object ThinkStarts {
         val plan = ArrayList<String>()
         plan += "Day 1: arrive, drop the bags, a walk near where you stay, an easy early dinner."
         if (n >= 3) plan += "Day 2: the one big thing you came for in the morning, lunch nearby, something light in the afternoon."
-        if (n in 4..30) plan += (if (n == 4) "Day 3" else "Days 3 to ${n - 1}") + ": one plan a day and a free half day in between. A day trip fits here."
-        if (n >= 2) plan += "Day $n: one last short stop close to your bags, a gift or a snack for the way, then home."
+        if (n in 4..30) plan += if (n == 4) com.handytools.app.I18n.t("Day 3: one plan a day and a free half day in between. A day trip fits here.") else com.handytools.app.I18n.f("Days 3 to %@: one plan a day and a free half day in between. A day trip fits here.", n - 1)
+        if (n >= 2) plan += com.handytools.app.I18n.f("Day %@: one last short stop close to your bags, a gift or a snack for the way, then home.", n)
         if (kids) plan += "With children: one sight a day is plenty. Alternate it with a park or a pool, and keep a quiet hour after lunch."
         return Answer(Kind.PREP.takeIf { k == Kind.QUESTION } ?: k,
-            understood = "You're planning $n day${if (n == 1) "" else "s"}" + (where?.let { " in $it" } ?: " away") + (if (kids) " with children" else "") + ".",
+            understood = if (where != null) com.handytools.app.I18n.f(if (kids) "You're planning %@ days in %@ with children." else "You're planning %@ days in %@.", n, where) else com.handytools.app.I18n.f(if (kids) "You're planning %@ days away with children." else "You're planning %@ days away.", n),
             headline = "A plan to start from",
             sections = listOf(Section("Day by day", plan),
                 Section("Book before anything else", listOf("How you get there and where you sleep: they set the dates and most of the cost.", "The one or two things that sell out: a famous museum, a boat, a show.", "A table for the evening you arrive.")),
@@ -64,7 +64,7 @@ internal object ThinkStarts {
     private fun party(t: String, k: Kind): Answer {
         val kids = has(t, children) || has(t, "\\b(turning|turns) ([1-9]|1[0-2])\\b")
         return Answer(if (k == Kind.QUESTION) Kind.PREP else k, "You're planning a party.", "A plan to start from",
-            listOf(Section("Settle these first", listOf("The day, and when it starts and ends. Two to three hours is enough" + (if (kids) " for children." else "."), "How many people. Everything else follows from that number.", "Where: at home, a park, or a place that does the work for you.", "What you can spend in all.")),
+            listOf(Section("Settle these first", listOf(if (kids) "The day, and when it starts and ends. Two to three hours is enough for children." else "The day, and when it starts and ends. Two to three hours is enough.", "How many people. Everything else follows from that number.", "Where: at home, a park, or a place that does the work for you.", "What you can spend in all.")),
                 Section("The list", listOfNotNull("Food and drinks: something easy to hold, water, and one thing for people who don't eat meat or nuts", "Cake, candles, a lighter and a knife", "Plates, cups, napkins, trash bags", "Music", if (kids) "Two games and a table for drawing; short ones, one after another" else "Somewhere for coats and somewhere to sit", if (kids) "Small bags to take home, if you want them" else null)),
                 Section("On the day", listOf("Set out the table and drinks an hour before.", "Cake about two thirds of the way through, while everyone is still there.", "Ask one friend to take the photos."))),
             listOf(Step("Pick the day and write down who's coming", 15), Step("Send the invitation, with a day to answer by", 10), Step("Order or plan the cake and the food", 20), Step("Buy the plates, drinks and candles", 30)),
@@ -109,7 +109,7 @@ internal object ThinkStarts {
             if (any("chicken", "fish", "tofu", "potato", "carrot")) "One tray: cut everything the same size, oil, salt, hot oven (200 °C / 400 °F). Fish 15 minutes, tofu 25, chicken and potato 35 to 45." else null,
             if (any("bread", "cheese")) "Toasties: bread, cheese and anything left over, in a pan with a lid. 10 minutes." else null)
             .ifEmpty { listOf("Fried rice or noodles: any vegetables, an egg, soy sauce. 15 minutes.", "Omelette: eggs and whatever is in the fridge. 12 minutes.", "One tray: vegetables and something to go with them, oil, salt, hot oven. 40 minutes.") }
-        return Answer(Kind.RECIPE, if (got.isEmpty()) "You want something to cook." else "You have ${got.joinToString(", ")}.", "Easy ways to use it", listOf(Section("Pick one", ideas.take(4)), Section("Good to know", listOf("Chicken is done when no pink is left and the juices run clear (74 °C / 165 °F inside).", "Taste for salt at the end, and add something sour: lemon or vinegar."))),
+        return Answer(Kind.RECIPE, if (got.isEmpty()) "You want something to cook." else com.handytools.app.I18n.f("You have %@.", got.joinToString(", ") { com.handytools.app.I18n.t(it) }), "Easy ways to use it", listOf(Section("Pick one", ideas.take(4)), Section("Good to know", listOf("Chicken is done when no pink is left and the juices run clear (74 °C / 165 °F inside).", "Taste for salt at the end, and add something sour: lemon or vinegar."))),
             recommendation = "Take the first one. It uses the most of what you have.")
     }
 
@@ -156,7 +156,7 @@ internal object ThinkStarts {
     }
 
     /** A fact to look up. The phone has no model to explain it, so it says so and opens the search with the words already in it. */
-    private fun question(text: String, k: Kind) = Answer(k, "You asked: \u201C${text.take(160)}${if (text.length > 160) "…" else ""}\u201D", "This is one to look up",
+    private fun question(text: String, k: Kind) = Answer(k, com.handytools.app.I18n.f("You asked: “%@”", text.take(160) + (if (text.length > 160) "…" else "")), "This is one to look up",
         listOf(Section("Why", listOf("Tenzy works on your phone and doesn't make up facts. For this one, a search gives you a real answer with its source."))),
         recommendation = "Tap below: your question is already filled in.", needsModel = true, web = text.trim().take(300))
 }

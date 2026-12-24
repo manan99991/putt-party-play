@@ -177,15 +177,17 @@ object ThinkBrain {
 
     /** One step, broken into smaller ones you can start right away — the no-model breakdown. */
     fun breakDown(step: Step, detail: Detail = Detail.BALANCED): List<Step> {
-        val parts = ThinkingEngine.split(step.text.replace(" and ", ", "))
+        val own = com.handytools.app.I18n.t(step.text)
+        // Split at its commas only in the words it was written in; a translated step is started from as a whole.
+        val parts = if (own != step.text) emptyList() else ThinkingEngine.split(step.text.replace(" and ", ", "))
         if (parts.size > 1) {
             return parts.map { Step(it.replaceFirstChar { c -> c.uppercase() }, step.minutes?.let { m -> maxOf(2, m / parts.size) }) }
         }
-        val what = step.text.replaceFirstChar { it.lowercase() }
+        val what = if (own != step.text) own else step.text.replaceFirstChar { it.lowercase() }
         val m = step.minutes ?: 20
         if (detail == Detail.TINY) {
             return listOf(
-                Step("Stand up and go to where you'll $what", 1),
+                Step(com.handytools.app.I18n.f("Stand up and go to where you'll %@", what), 1),
                 Step("Put out everything you need, where you can see it", 3),
                 Step("Do just the first small part — 5 minutes, then you can stop", 5),
                 Step("Take one breath, then do the next small part", 5),
@@ -195,9 +197,9 @@ object ThinkBrain {
             )
         }
         return listOf(
-            Step("Get out everything you need to $what", 3),
+            Step(com.handytools.app.I18n.f("Get out everything you need to %@", what), 3),
             Step("Set a 10-minute timer and just start", 10),
-            Step("Keep going until it's done — $what", maxOf(5, m - 14)),
+            Step(com.handytools.app.I18n.f("Keep going until it's done — %@", what), maxOf(5, m - 14)),
             Step("Tick it off and note what's next", 1),
         )
     }
@@ -297,14 +299,14 @@ object ThinkBrain {
                 val found = themesIn(text)
                 val sections = ArrayList<Section>()
                 if (found.isNotEmpty()) {
-                    sections.add(Section("What's weighing on you", found.map { "${it.first.name}: ${it.second.joinToString(", ")}" }))
+                    sections.add(Section("What's weighing on you", found.map { "${com.handytools.app.I18n.t(it.first.name)}: ${it.second.joinToString(", ")}" }))
                 }
                 for ((th, _) in found) {
                     val control = th.control.toMutableList()
                     if (th.name == "Money" && has(text, "\\bmargin")) {
                         control.add(1, "Margin debt can force sales at the worst moment: know your margin balance and how far prices can fall before a margin call.")
                     }
-                    sections.add(Section("${th.name} — what you can do", control))
+                    sections.add(Section(com.handytools.app.I18n.f("%@ — what you can do", com.handytools.app.I18n.t(th.name)), control))
                 }
                 if (found.isEmpty()) {
                     sections.add(Section("What you can do", listOf(
@@ -322,15 +324,15 @@ object ThinkBrain {
                 val money = found.any { it.first.name == "Money" }
                 Answer(
                     kind = Kind.WORRY,
-                    understood = if (found.size > 1) "A lot is landing at once — ${found.joinToString(", ") { it.first.name.lowercase() }} — and that's why it feels overwhelming."
+                    understood = if (found.size > 1) com.handytools.app.I18n.f("A lot is landing at once — %@ — and that's why it feels overwhelming.", found.joinToString(", ") { com.handytools.app.I18n.t(it.first.name).lowercase() })
                     else "That's a heavy load, and it makes sense that it feels overwhelming.",
                     headline = "Make it smaller, one piece at a time",
                     sections = sections,
                     steps = steps.take(4),
                     recommendation = if (money)
-                        "Start with the money picture on paper tonight — the debt with a deadline or the highest interest goes first. If it's more than you can sort alone, a free nonprofit credit counsellor can go through it with you."
+                        "Start with the money picture on paper tonight — the debt with a deadline or the highest interest goes first. If it's more than you can sort alone, a free nonprofit credit counselor can go through it with you."
                     else "Pick the smallest step above and do it today. Momentum beats a perfect plan.",
-                    followUps = if (money) listOf("How do I pay down debt with the highest interest first?", "What should I ask a credit counsellor?", "How do I stop panicking about losses?")
+                    followUps = if (money) listOf("How do I pay down debt with the highest interest first?", "What should I ask a credit counselor?", "How do I stop panicking about losses?")
                     else listOf("What should I do first?", "How do I stop overthinking this?"),
                     caution = if (money) "General guidance, not financial advice." else null
                 )
@@ -339,7 +341,7 @@ object ThinkBrain {
                 val tasks = ThinkingEngine.tasks(text, nowMs)
                 Answer(
                     kind = Kind.TASKS,
-                    understood = "${tasks.size} thing${if (tasks.size == 1) "" else "s"} to get done.",
+                    understood = if (tasks.size == 1) "1 thing to get done." else com.handytools.app.I18n.f("%@ things to get done.", tasks.size),
                     headline = "Your list, tidied",
                     steps = tasks.map { Step(it.text.replaceFirstChar { c -> c.uppercase() }, null) },
                     recommendation = if (tasks.size > 1) "Do the quickest one first — it gets you moving." else "Give it a time today, so it happens.",
@@ -377,8 +379,8 @@ object ThinkBrain {
                 val facts = asked.filter { it != main }.map { it.trim() }
                 Answer(
                     kind = Kind.DECISION,
-                    understood = if (options.size >= 2 && options[1].name != "Stay as you are") "You're choosing between ${options.dropLast(1).joinToString(", ") { it.name }} and ${options.last().name}."
-                        else "You're deciding whether to ${main.replace(Regex("(?i)^.*?\\bshould i\\s+"), "").trim('?', '.', ' ')}.",
+                    understood = if (options.size >= 2 && options[1].name != "Stay as you are") com.handytools.app.I18n.f("You're choosing between %@ and %@.", options.dropLast(1).joinToString(", ") { it.name }, options.last().name)
+                        else com.handytools.app.I18n.f("You're deciding whether to %@.", main.replace(Regex("(?i)^.*?\\bshould i\\s+"), "").trim('?', '.', ' ')),
                     headline = "Questions that settle it",
                     sections = (if (facts.isEmpty()) emptyList() else listOf(Section("Keep in mind", facts))) + listOf(Section("Ask yourself", listOf(
                         "A year from now, which would I regret more — doing it or not doing it?",
@@ -392,10 +394,10 @@ object ThinkBrain {
             }
             Kind.PLACES -> {
                 val qs = placeQueries(text)
-                val names = qs.map { it.lowercase() }
+                val names = qs.map { com.handytools.app.I18n.t(it).lowercase() }
                 Answer(
                     kind = Kind.PLACES,
-                    understood = "You're looking for ${names.joinToString(", ")} near you.",
+                    understood = com.handytools.app.I18n.f("You're looking for %@ near you.", names.joinToString(", ")),
                     headline = "Near you right now",
                     sections = if (has(text, "\\b(live )?(games?|match(es)?|sports?)\\b")) listOf(Section("Today's games", listOf(
                         "Sports bars show the big games on their screens; a stadium or arena has its own schedule. Tap a place to see its hours, or check today's listings below."))) else emptyList(),
@@ -410,21 +412,22 @@ object ThinkBrain {
     /** The answer as plain text, to share or keep. Twin of iOS `ThinkBoxView.plain`. */
     fun plain(a: Answer): String {
         val out = ArrayList<String>()
-        out.add(a.headline); out.add(a.understood); out.add("")
+        val say = { w: String -> com.handytools.app.I18n.t(w) }
+        out.add(say(a.headline)); out.add(say(a.understood)); out.add("")
         if (a.rewrite.isNotEmpty()) { out.add(a.rewrite); out.add("") }
-        for (s in a.sections) { out.add(s.title); out.addAll(s.bullets.map { "• $it" }); out.add("") }
+        for (s in a.sections) { out.add(say(s.title)); out.addAll(s.bullets.map { "• ${say(it)}" }); out.add("") }
         if (a.steps.isNotEmpty()) {
-            out.add("Next steps")
-            out.addAll(a.steps.mapIndexed { i, s -> "${i + 1}. ${s.text}" })
+            out.add(say("Next steps"))
+            out.addAll(a.steps.mapIndexed { i, s -> "${i + 1}. ${say(s.text)}" })
             out.add("")
         }
         for (o in a.options) {
-            out.add("${o.name} (${if (o.score >= 0) "+" else ""}${o.score})")
+            out.add("${say(o.name)} (${if (o.score >= 0) "+" else ""}${o.score})")
             out.addAll(o.pros.map { "  + ${it.text}" })
             out.addAll(o.cons.map { "  − ${it.text}" })
         }
         if (a.options.isNotEmpty()) out.add("")
-        if (a.recommendation.isNotEmpty()) out.add("What I'd do: ${a.recommendation}")
+        if (a.recommendation.isNotEmpty()) out.add(com.handytools.app.I18n.f("What I'd do: %@", say(a.recommendation)))
         return out.joinToString("\n").trim()
     }
 }

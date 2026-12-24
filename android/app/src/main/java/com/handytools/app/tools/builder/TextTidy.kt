@@ -266,7 +266,7 @@ object TextTidy {
             set(java.util.Calendar.HOUR_OF_DAY, 9); set(java.util.Calendar.MINUTE, 0); set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
         }.timeInMillis
 
-    fun returnTitle(merchant: String): String = merchant.trim().let { if (it.isEmpty()) "Last day to return" else "Last day to return: $it" }
+    fun returnTitle(merchant: String): String = merchant.trim().let { if (it.isEmpty()) "Last day to return" else com.handytools.app.I18n.f("Last day to return: %@", it) }
 
     // MARK: Wi-Fi details in text (same rules as iOS ChainText.wifi)
 
@@ -544,7 +544,7 @@ object TextTidy {
     fun locationText(latitude: Double, longitude: Double, address: String): String {
         val link = "https://maps.google.com/?q=" + String.format(java.util.Locale.US, "%.5f,%.5f", latitude, longitude)
         val a = address.trim()
-        return (if (a.isEmpty()) "I'm here:" else "I'm here: $a") + "\n" + link
+        return (if (a.isEmpty()) "I'm here:" else com.handytools.app.I18n.f("I'm here: %@", a)) + "\n" + link
     }
 
     // ------------------------------------------------------------------ just for fun
@@ -640,8 +640,8 @@ object TextTidy {
      * has a speech recogniser. The builder greys the step out and says this; every other step stays usable.
      */
     fun unavailable(block: Block, sdk: Int, speech: Boolean): String? = when (block) {
-        Block.SPEECH_TEXT -> if (sdk >= 33 && speech) null else "It can't turn a recording into text by itself (that needs Android 13 or newer with speech recognition), and Tenzy never sends a recording away to do it."
-        Block.VIDEO_CAPTIONS -> if (sdk >= 33 && speech) null else "It can't write captions by itself (that needs Android 13 or newer with speech recognition), and Tenzy never sends a video away to do it."
+        Block.SPEECH_TEXT -> if (sdk >= 33 && speech) null else com.handytools.app.I18n.t("It can't turn a recording into text by itself (that needs Android 13 or newer with speech recognition), and Tenzy never sends a recording away to do it.")
+        Block.VIDEO_CAPTIONS -> if (sdk >= 33 && speech) null else com.handytools.app.I18n.t("It can't write captions by itself (that needs Android 13 or newer with speech recognition), and Tenzy never sends a video away to do it.")
         else -> null
     }
 }

@@ -82,7 +82,7 @@ object FileViewer {
             startsWith(h, 0x89, 0x50, 0x4E, 0x47) -> return img(ctx, uri, name, size, "image/png", "PNG image")
             startsWith(h, 0xFF, 0xD8, 0xFF) -> return img(ctx, uri, name, size, "image/jpeg", "JPEG image")
             startsWith(h, 0x47, 0x49, 0x46, 0x38) -> return img(ctx, uri, name, size, "image/gif", "GIF image")
-            startsWith(h, 0x42, 0x4D) && ext == "bmp" -> return img(ctx, uri, name, size, "image/bmp", "Bitmap image")
+            startsWith(h, 0x42, 0x4D) && ext == "bmp" -> return img(ctx, uri, name, size, "image/bmp", com.handytools.app.I18n.t("Bitmap image"))
             h.size >= 12 && startsWith(h, 0x52, 0x49, 0x46, 0x46) && h[8].toInt() == 0x57 && h[9].toInt() == 0x45 ->
                 return img(ctx, uri, name, size, "image/webp", "WebP image")
             String(h.copyOf(minOf(16, h.size))).startsWith("SQLite format 3") ->
@@ -91,13 +91,13 @@ object FileViewer {
                 return zipFamily(ctx, uri, name, size, ext)
             // Non-zip archives: recognised and given real metadata/hex + "Open with" an extractor, but
             // not browsed inline yet (that lands with the archive-library pass).
-            startsWith(h, 0x1F, 0x8B) -> return archive(ctx, uri, name, size, "application/gzip", if (ext in setOf("tgz", "taz") || name.lowercase().endsWith(".tar.gz")) "Gzipped TAR" else "Gzip archive")
-            startsWith(h, 0x37, 0x7A, 0xBC, 0xAF) -> return Meta(name, size, "application/x-7z-compressed", Kind.BINARY, "7-Zip archive", "open with an extractor to unpack")
+            startsWith(h, 0x1F, 0x8B) -> return archive(ctx, uri, name, size, "application/gzip", if (ext in setOf("tgz", "taz") || name.lowercase().endsWith(".tar.gz")) "Gzipped TAR" else com.handytools.app.I18n.t("Gzip archive"))
+            startsWith(h, 0x37, 0x7A, 0xBC, 0xAF) -> return Meta(name, size, "application/x-7z-compressed", Kind.BINARY, com.handytools.app.I18n.t("7-Zip archive"), "open with an extractor to unpack")
             startsWith(h, 0x52, 0x61, 0x72, 0x21) -> return Meta(name, size, "application/vnd.rar", Kind.BINARY, "RAR archive", "open with an extractor to unpack")
-            startsWith(h, 0x42, 0x5A, 0x68) -> return Meta(name, size, "application/x-bzip2", Kind.BINARY, "Bzip2 archive", "open with an extractor to unpack")
+            startsWith(h, 0x42, 0x5A, 0x68) -> return Meta(name, size, "application/x-bzip2", Kind.BINARY, com.handytools.app.I18n.t("Bzip2 archive"), "open with an extractor to unpack")
             startsWith(h, 0xFD, 0x37, 0x7A, 0x58) -> return Meta(name, size, "application/x-xz", Kind.BINARY, "XZ archive", "open with an extractor to unpack")
-            startsWith(h, 0x28, 0xB5, 0x2F, 0xFD) -> return Meta(name, size, "application/zstd", Kind.BINARY, "Zstandard archive", "open with an extractor to unpack")
-            startsWith(h, 0x4D, 0x5A) -> return Meta(name, size, "application/x-msdownload", Kind.BINARY, "Windows executable (PE)", "can't run on Android — showing its bytes") // MZ
+            startsWith(h, 0x28, 0xB5, 0x2F, 0xFD) -> return Meta(name, size, "application/zstd", Kind.BINARY, com.handytools.app.I18n.t("Zstandard archive"), "open with an extractor to unpack")
+            startsWith(h, 0x4D, 0x5A) -> return Meta(name, size, "application/x-msdownload", Kind.BINARY, com.handytools.app.I18n.t("Windows executable (PE)"), "can't run on Android — showing its bytes") // MZ
             startsWith(h, 0x7F, 0x45, 0x4C, 0x46) -> return Meta(name, size, "application/x-elf", Kind.BINARY, "ELF executable", null) // .ELF
             // 14 Dec: old video by its first bytes (DVD/MPEG program stream, MPEG video, Windows Media, Flash, RealMedia), so a
             // .vob sent as application/octet-stream or with no name is still a video page (LegacyVideo converts it).
@@ -114,7 +114,7 @@ object FileViewer {
         if (declared.startsWith("image/") || ext in IMAGE_EXT) return img(ctx, uri, name, size, declared.ifEmpty { "image/*" }, (ext.uppercase().ifEmpty { "Image" }) + " image")
         if (declared.startsWith("audio/") || ext in AUDIO_EXT) return Meta(name, size, declared.ifEmpty { "audio/*" }, Kind.AUDIO, (ext.uppercase().ifEmpty { "Audio" }) + " audio", null)
         if (declared.startsWith("video/") || ext in VIDEO_EXT || ext in LegacyVideo.EXTS) return Meta(name, size, declared.ifEmpty { "video/*" }, Kind.VIDEO, (ext.uppercase().ifEmpty { "Video" }) + " video", null)
-        if (ext == "apk") return Meta(name, size, "application/vnd.android.package-archive", Kind.APK, "Android app (APK)", null)
+        if (ext == "apk") return Meta(name, size, "application/vnd.android.package-archive", Kind.APK, com.handytools.app.I18n.t("Android app (APK)"), null)
         if (ext in SQLITE_EXT) return Meta(name, size, "application/x-sqlite3", Kind.SQLITE, "SQLite database", null)
         if (ext == "json") return Meta(name, size, "application/json", Kind.JSON, "JSON data", null)
         if (ext == "xml" || declared.endsWith("xml")) return Meta(name, size, "application/xml", Kind.XML, "XML document", null)
@@ -136,7 +136,7 @@ object FileViewer {
             }
         }
         return Meta(name, size, declared.ifEmpty { "application/octet-stream" }, Kind.BINARY,
-            if (ext.isEmpty()) "Unknown binary" else "${ext.uppercase()} file", null)
+            if (ext.isEmpty()) com.handytools.app.I18n.t("Unknown binary") else "${ext.uppercase()} file", null)
     }
 
     private fun img(ctx: Context, uri: Uri, name: String, size: Long, mime: String, label: String): Meta {
@@ -164,11 +164,11 @@ object FileViewer {
 
     private fun zipFamily(ctx: Context, uri: Uri, name: String, size: Long, ext: String): Meta {
         val label = when (ext) {
-            "apk" -> "Android app (APK)"
-            "jar" -> "Java archive (JAR)"
+            "apk" -> com.handytools.app.I18n.t("Android app (APK)")
+            "jar" -> com.handytools.app.I18n.t("Java archive (JAR)")
             "epub" -> "EPUB book"
-            "docx" -> "Word document"
-            "xlsx" -> "Excel spreadsheet"
+            "docx" -> com.handytools.app.I18n.t("Word document")
+            "xlsx" -> com.handytools.app.I18n.t("Excel spreadsheet")
             "pptx" -> "PowerPoint deck"
             "odt", "ods", "odp" -> "OpenDocument file"
             else -> "ZIP archive"
@@ -528,9 +528,9 @@ object FileViewer {
     }
 
     private fun textLabel(ext: String): String = when (ext) {
-        "md" -> "Markdown"; "log" -> "Log file"; "kt" -> "Kotlin source"; "java" -> "Java source"
-        "py" -> "Python source"; "js", "ts" -> "JavaScript/TS source"; "html", "htm" -> "HTML"
-        "css" -> "CSS"; "sh" -> "Shell script"; "yml", "yaml" -> "YAML"; "ini", "cfg", "conf" -> "Config"
+        "md" -> "Markdown"; "log" -> com.handytools.app.I18n.t("Log file"); "kt" -> com.handytools.app.I18n.t("Kotlin source"); "java" -> com.handytools.app.I18n.t("Java source")
+        "py" -> com.handytools.app.I18n.t("Python source"); "js", "ts" -> "JavaScript/TS source"; "html", "htm" -> "HTML"
+        "css" -> "CSS"; "sh" -> com.handytools.app.I18n.t("Shell script"); "yml", "yaml" -> "YAML"; "ini", "cfg", "conf" -> "Config"
         "" -> "Text"; else -> "${ext.uppercase()} text"
     }
 

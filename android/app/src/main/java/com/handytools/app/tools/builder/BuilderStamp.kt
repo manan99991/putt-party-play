@@ -135,7 +135,7 @@ fun StampSettings(marks: String, onChange: (String) -> Unit) {
             val sig = saved
             if (sig != null && !drawing) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Image(sig.asImageBitmap(), "Your saved signature", Modifier.height(48.dp).widthIn(max = 180.dp))
+                    Image(sig.asImageBitmap(), com.handytools.app.I18n.t("Your saved signature"), Modifier.height(48.dp).widthIn(max = 180.dp))
                     TextButton({ strokes.clear(); drawing = true }) { Text(com.handytools.app.I18n.t("Draw again")) }
                 }
             } else {

@@ -411,7 +411,7 @@ fun VoiceToolScreen() {
     val liveText = (finalText + " " + partial).trim()
 
     PowerToolPage(route = "voice") {
-        com.handytools.app.tools.AskForWork(if (recording) "recording" else if (savedId == null) current else null)
+        com.handytools.app.tools.AskForWork(if (!recording && savedId == null) current else null)   // a recording left halfway is kept, so there is nothing to ask
         // Preview: waveform + timer + live transcript / player
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp)) {
@@ -484,7 +484,7 @@ fun VoiceToolScreen() {
             com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 HChip("Transcript", tab == 0) { tab = 0 }
                 HChip("Summary", tab == 1) { tab = 1 }
-                HChip("To-dos (${todos.size})", tab == 2) { tab = 2 }
+                HChip(com.handytools.app.I18n.f("To-dos (%@)", todos.size), tab == 2) { tab = 2 }
                 HChip("Trim", tab == 3) { tab = 3 }
             }
             Spacer(Modifier.height(HandyTokens.Space8))

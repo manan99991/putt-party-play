@@ -90,13 +90,13 @@ private fun collect(ctx: Context): List<Section> {
             BatteryManager.BATTERY_HEALTH_GOOD -> "Good"
             BatteryManager.BATTERY_HEALTH_OVERHEAT -> "Overheating"
             BatteryManager.BATTERY_HEALTH_DEAD -> "Dead"
-            BatteryManager.BATTERY_HEALTH_OVER_VOLTAGE -> "Over voltage"
+            BatteryManager.BATTERY_HEALTH_OVER_VOLTAGE -> com.handytools.app.I18n.t("Over voltage")
             BatteryManager.BATTERY_HEALTH_COLD -> "Cold"
             else -> "Unknown"
         }
         val rows = ArrayList<Pair<String, String>>()
         if (pct != null) rows.add("Charge" to "$pct%")
-        rows.add("Status" to if (charging) "Charging" else "On battery")
+        rows.add("Status" to if (charging) "Charging" else com.handytools.app.I18n.t("On battery"))
         rows.add("Health" to health)
         if (tempC != null) rows.add("Temperature" to "%.1f°C".format(tempC))
         out.add(Section("Battery", rows))
@@ -122,7 +122,7 @@ private fun collect(ctx: Context): List<Section> {
         out.add(Section("Memory (RAM)", listOf(
             "Available" to human(mi.availMem),
             "Total" to human(mi.totalMem),
-            "Low memory" to if (mi.lowMemory) "Yes" else "No"
+            com.handytools.app.I18n.t("Low memory") to if (mi.lowMemory) "Yes" else "No"
         )))
     }
 

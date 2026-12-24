@@ -72,6 +72,6 @@ object SortedEngine {
     /** A caution line when a bill carries a link to pay, naming where it really goes. Null when there's no link. */
     fun payCaution(text: String): String? {
         val host = payLinkHost(text) ?: return null
-        return "This links to $host — before you pay, check it's your real biller, not a lookalike."
+        return com.handytools.app.I18n.f("This links to %@ — before you pay, check it's your real biller, not a lookalike.", host)
     }
 }

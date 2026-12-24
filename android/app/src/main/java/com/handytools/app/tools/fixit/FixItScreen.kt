@@ -163,7 +163,7 @@ fun FixItScreen() {
                     if (hits.isEmpty()) {
                         Text(t("That code isn't in Tenzy's list yet. The maker's page has every code:"), fontSize = 13.sp, color = Handy.palette.textSecondary)
                         Spacer(Modifier.height(6.dp))
-                        HSecondaryButton("Search the maker's fix") { search("$brand $typed error code") }
+                        HSecondaryButton("Search the maker's fix") { search(com.handytools.app.I18n.f("%@ %@ error code", brand, typed)) }
                     } else hits.forEach { c -> AnswerRow(c.answer) { open = c.answer } }
                 } else FixIt.codes.filter { it.brand == brand }.forEach { c -> AnswerRow(c.answer) { open = c.answer } }
             } else FixIt.answers(k).forEach { a -> AnswerRow(a) { open = a } }

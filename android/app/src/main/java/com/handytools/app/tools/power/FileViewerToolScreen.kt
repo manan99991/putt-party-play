@@ -249,7 +249,7 @@ private fun kindIcon(k: FileViewer.Kind) = when (k) {
 internal fun openExternally(ctx: android.content.Context, uri: Uri, mime: String) {
     try {
         val i = Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime.ifEmpty { "*/*" }).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-        ctx.startActivity(Intent.createChooser(i, "Open with").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        ctx.startActivity(Intent.createChooser(i, com.handytools.app.I18n.t("Open with")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     } catch (_: Exception) {}
 }
 
@@ -301,7 +301,7 @@ private fun ImageRenderer(uri: Uri) {
         contentAlignment = Alignment.Center
     ) {
         when {
-            b != null -> Image(b.asImageBitmap(), "Image preview", Modifier.fillMaxWidth().graphicsLayer(scaleX = scale, scaleY = scale, translationX = ox, translationY = oy))
+            b != null -> Image(b.asImageBitmap(), com.handytools.app.I18n.t("Image preview"), Modifier.fillMaxWidth().graphicsLayer(scaleX = scale, scaleY = scale, translationX = ox, translationY = oy))
             !done -> com.handytools.app.ui.Coming()
             else -> Text(com.handytools.app.I18n.t("This file looks damaged or uses a very rare format this phone can't open — try “Open with” above."), style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.padding(24.dp))
         }
@@ -364,10 +364,10 @@ private fun PdfView(uri: Uri) {
                     }.getOrNull()
                     if (out != null) return@withContext out
                 }
-                problem = "Page ${page + 1} couldn't be drawn here. Use Next to skip it."
+                problem = com.handytools.app.I18n.f("Page %@ couldn't be drawn here. Use Next to skip it.", page + 1)
                 null
             } catch (_: Throwable) {
-                problem = "Page ${page + 1} couldn't be drawn here. Use Next to skip it."
+                problem = com.handytools.app.I18n.f("Page %@ couldn't be drawn here. Use Next to skip it.", page + 1)
                 null
             } finally { runCatching { r.close() } }
         }

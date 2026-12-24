@@ -195,7 +195,7 @@ object CardReader {
     fun metNote(place: String, on: Date = Date()): String {
         val whenS = DateFormat.getDateInstance(DateFormat.MEDIUM).format(on)
         val p = place.trim()
-        return if (p.isEmpty()) "Met $whenS (card scanned with Tenzy)" else "Met at $p · $whenS"
+        return if (p.isEmpty()) com.handytools.app.I18n.f("Met %@ (card scanned with Tenzy)", whenS) else com.handytools.app.I18n.f("Met at %@ · %@", p, whenS)
     }
 
     fun linkedIn(c: Card): String? {
