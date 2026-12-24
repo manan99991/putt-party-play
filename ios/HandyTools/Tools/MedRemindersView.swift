@@ -157,6 +157,8 @@ struct MedEditor: View {
     let onSave: (Med) -> Void
     let onDelete: (Med) -> Void
     let onCancel: () -> Void
+    @StateObject private var leaving = LeaveGuard()
+    @State private var asIs: Med?
     @State private var hasEnd: Bool
     @State private var hasFollowUp: Bool
     @State private var labelPhoto: PhotosPickerItem?
@@ -300,6 +302,8 @@ struct MedEditor: View {
                 }
             }
             .navigationTitle(isNew ? L("Add medicine") : med.name)
+            .onAppear { if asIs == nil { asIs = med } }
+            .asksBeforeLeaving(asIs != nil && asIs != med, change: med.name, with: leaving) { onCancel() }
             .navigationBarTitleDisplayMode(.inline)
             .onChange(of: labelPhoto) { _, item in
                 guard let item else { return }
@@ -310,7 +314,7 @@ struct MedEditor: View {
                 }
             }
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { onCancel() } }
+                ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { leaving.leave { onCancel() } } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L("Save")) {
                         var m = med

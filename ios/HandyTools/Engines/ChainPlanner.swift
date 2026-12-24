@@ -15,7 +15,33 @@ enum ChainPlanner {
 
     /// The rules go first: they are the same on every phone and understand misspelt and half-finished requests. Only
     /// when they are unsure does the on-device model get a try, and if it has nothing either, the best guess is used.
-    static func plan(_ ask: String) async -> Plan? { await draft(ask).map { named($0, ask: ask) } }
+    static func plan(_ ask: String) async -> Plan? { await draft(ask).map { named(sized($0, ask), ask: ask) } }
+
+    /// Every size written in a sentence, in megabytes (1 MB = 1,000 KB), and whether it's the limit asked for ("under", "to", "below") rather than
+    /// the size the thing has now. 24 Dec: only whole megabytes were read for a PDF or a video, so "under 200 KB" became 5 MB, and "1.5 MB" 5 MB.
+    static func sizes(in s: String) -> [(mb: Double, limit: Bool)] {
+        guard let re = try? NSRegularExpression(pattern: #"(?:\b(under|below|less than|smaller than|within|to|at most|no more than|max(?:imum)?(?: of)?|up to|max\.?|menos de|bajo|moins de|sous|unter|weniger als|höchstens|meno di|sotto|menos que|até|abaixo de)\s+)?(?<![\d.,])(\d+(?:[.,]\d+)?)\s*-?(gb|go|mb|mo|megs?|megabytes?|kb|ko|kilobytes?|एमबी|केबी)(?![a-z])\s*(以下|以内|未満|より小さく|से कम|के नीचे|or less|or under|max)?"#, options: .caseInsensitive) else { return [] }
+        return re.matches(in: s, range: NSRange(s.startIndex..., in: s)).compactMap { m in
+            func g(_ i: Int) -> String? { Range(m.range(at: i), in: s).map { String(s[$0]).lowercased() } }
+            guard var n = g(2), let u = g(3) else { return nil }
+            // "1,500 KB" is fifteen hundred; "1,5 MB" is one and a half.
+            if let c = n.firstIndex(of: ","), n.distance(from: c, to: n.endIndex) == 4 { n.remove(at: c) }
+            guard let v = Double(n.replacingOccurrences(of: ",", with: ".")), v > 0 else { return nil }
+            return (v * (u.hasPrefix("g") ? 1000 : u.hasPrefix("k") || u == "केबी" ? 0.001 : 1), g(1) != nil || g(4) != nil)
+        }
+    }
+    /// The size asked for: the one said to be the limit, otherwise the last one.
+    static func size(in s: String) -> Double? { let all = sizes(in: s); return (all.last { $0.limit } ?? all.last)?.mb }
+    static func text(_ mb: Double) -> String { String(format: "%g", mb) }
+
+    /// The size the sentence names is the size the tool keeps to, whichever rule, starter or model made the tool.
+    private static func sized(_ p: Plan, _ ask: String) -> Plan {
+        let all = sizes(in: ask), shrinks = p.chain.steps.indices.filter { [.pdfShrink, .shrinkImage, .videoShrink].contains(p.chain.steps[$0].block) }
+        guard let i = shrinks.last, let mb = size(in: ask), all.count == 1 || all.contains(where: \.limit), !p.chain.steps.contains(where: { $0.only != nil }) else { return p }
+        var c = p.chain; c.steps[i].settings["mb"] = text(mb)
+        if ChainText.outdated(c.name, c) { c.name = ChainText.autoName(c) }
+        return Plan(chain: c, usedModel: p.usedModel, guessed: p.guessed, cannotDo: p.cannotDo)
+    }
 
     /// The asked-for words are only a tool's name when the tool does all of them. A guess, or a tool that leaves something out, is called
     /// what it does: "Sign a pdf and email it" was once on a tool that only shrank the PDF.
@@ -78,7 +104,7 @@ enum ChainPlanner {
         if let said = RuleReader.condition(clean), let g = guess(said.rest) {
             // Only what the rest surely asks for counts: "email it" alone is guessed into a tool of its own.
             let other = !PlanReader.read(said.without).jobs.isEmpty ? guess(said.without).flatMap { $0.sure ? $0.chain : nil } : nil
-            let sized = number(near: ["mb", "megabyte", "kb"], in: " " + said.rest + " ") != nil
+            let sized = size(in: said.rest) != nil
             if let c = RuleReader.put(said.rule, on: g.chain, except: other, sized: sized) { return (named(c), g.sure) }
         }
         if let r = clean.range(of: RuleReader.everyPage, options: .regularExpression) {
@@ -330,9 +356,9 @@ enum ChainPlanner {
             }
             if has(["vertical", "portrait", "9:16", " tall", "story", "stories", "reel", "tiktok"]) { v.append(ChainStep(block: .videoVertical)) }
             if has(["mute", "no sound", "without sound", "without its sound", "remove the sound", "remove sound", "silent"]) { v.append(ChainStep(block: .videoMute)) }
-            if v.isEmpty || has(["shrink", "smaller", "compress", "reduce", "under ", " mb", "email", "whatsapp", "send", "size"]) {
-                let mb = number(near: ["mb", "megabyte"], in: s, before: true) ?? (has(["whatsapp", "chat"]) ? 16 : 25)
-                v.append(ChainStep(block: .videoShrink, settings: ["mb": String(mb)]))
+            if v.isEmpty || has(["shrink", "smaller", "compress", "reduce", "under ", " mb", " kb", "email", "whatsapp", "send", "size"]) {
+                let mb = size(in: s) ?? (has(["whatsapp", "chat"]) ? 16 : 25)
+                v.append(ChainStep(block: .videoShrink, settings: ["mb": text(mb)]))
             }
             return build(ask, v)
         }
@@ -350,8 +376,8 @@ enum ChainPlanner {
             var p: [ChainStep] = []
             let join = has(["merge", "join", "combine", "into one"])
             if join || has(["page ", "pages", "split", "extract"]) { p.append(ChainStep(block: .pdfPages, settings: ["pages": !join && has(["first page"]) ? "1" : ""])) }
-            if has(["shrink", "smaller", "compress", "reduce", "under ", " mb", "email"]) {
-                p.append(ChainStep(block: .pdfShrink, settings: ["mb": String(number(near: ["mb", "megabyte"], in: s, before: true) ?? 5)]))
+            if has(["shrink", "smaller", "compress", "reduce", "under ", " mb", " kb", "email"]) {
+                p.append(ChainStep(block: .pdfShrink, settings: ["mb": text(size(in: s) ?? 5)]))
             }
             let marks = has(["watermark", "confidential", "draft"])
             if has(["password", "lock", "protect", "encrypt", "no print", "can't print", "cannot print", "no copy"]) || marks {
@@ -459,13 +485,7 @@ enum ChainPlanner {
             steps.append(ChainStep(block: .convertImage, settings: ["format": f]))
         }
         if posting || has(["shrink", "smaller", "compress", "reduce", "under ", " mb", " kb", "email", "upload", "size"]) {
-            // "under 50 kb" is common for upload forms; a kilobyte figure wins over the megabyte default.
-            if let kb = number(near: ["kb", "kilobyte"], in: s, before: true) {
-                steps.append(ChainStep(block: .shrinkImage, settings: ["mb": String(Double(kb) / 1000)]))
-            } else {
-                let mb = number(near: ["mb", "megabyte"], in: s, before: true) ?? 2
-                steps.append(ChainStep(block: .shrinkImage, settings: ["mb": String(mb)]))
-            }
+            steps.append(ChainStep(block: .shrinkImage, settings: ["mb": text(size(in: s) ?? 2)]))
         }
         // A PDF comes last: it takes whatever the photo has become.
         if has(["pdf"]) { steps.append(ChainStep(block: .photoPdf)) }

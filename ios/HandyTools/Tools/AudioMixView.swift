@@ -62,6 +62,7 @@ struct AudioMixView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(clips.count > 1, change: clips.count)
         .toolFilesMany(isPresented: $showFiles, accepts: [.audio, .movie]) { urls in add(urls) }
         // The clips you picked stay picked on both sides — switching to Change speed never drops any.
         .onChange(of: mode) { _, _ in errorText = nil }

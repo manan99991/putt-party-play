@@ -42,6 +42,7 @@ struct RingtoneView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(sourceURL != nil, change: start)
         .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
         .onChange(of: videoPick) { _, item in
             guard let item else { return }

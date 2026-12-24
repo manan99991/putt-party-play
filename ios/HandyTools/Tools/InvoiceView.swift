@@ -61,6 +61,7 @@ struct InvoiceView: View {
             if let ready, let readyURL { readyCard(ready, readyURL) } else { form }
             if !book.earlier.isEmpty { earlierList }
         }
+        .asksBeforeLeaving(!to.trimmingCharacters(in: .whitespaces).isEmpty && ready == nil, change: to)
         .onAppear {
             seedForTests()
             if !seeded, lines.count == 1, lines[0].what.isEmpty, to.isEmpty, let k = try? JSONDecoder().decode(Kept.self, from: kept), !k.lines.isEmpty {

@@ -91,11 +91,12 @@ struct GuideView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            Group { if kind == .video { videoStart } else { start } }
+            Group { if given.fault != nil { broken } else if kind == .video { videoStart } else { start } }
                 .navigationDestination(for: Stop.self) { stop in destination(stop) }
                 .navigationDestination(for: String.self) { id in ToolDestination(id: id) }
         }
-        .interactiveDismissDisabled(!path.isEmpty)
+        .asksBeforeLeaving(receipts.unsaved, change: receipts.entries.count, with: leaving)
+        .interactiveDismissDisabled(!path.isEmpty || receipts.unsaved)
         .task {
             Diagnostics.shared.crumb("Guide: \(given.label)")
             guard !Self.skip.contains("task") else { return }
@@ -121,6 +122,7 @@ struct GuideView: View {
 
     // MARK: step 1 — what would you like to do?
 
+    @StateObject private var leaving = LeaveGuard()
     /// The first five jobs show; the rest sit behind "More options" so the page stays one clean screen.
     @State private var showAllGoals = false
     private static let firstRows = 5
@@ -132,10 +134,7 @@ struct GuideView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 if !Self.skip.contains("header") { fileCard }
-                if emptyFile {
-                    Label(L("This file is empty: there is nothing in it. Ask for it to be sent again, or pick another copy."), systemImage: "exclamationmark.triangle.fill")
-                        .font(HandyFont.body).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("file-empty")
-                }
+                leftOutLine
                 Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
                 if isPhotos || receipts.count > 1 || receipts.entries.contains(where: { $0.block == DataGrab.typeIt }), !Self.skip.contains("receipts") { receiptsRow }     // the job that fits what was brought stands first, above Open
                 openRow
@@ -163,7 +162,29 @@ struct GuideView: View {
         }
         .background(Ground())
         .navigationTitle(L("File options")).navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { leaving.leave { dismiss() } } } }
+    }
+
+    /// A file nothing can open: what's wrong with it and what to do, and no tools, since every one of them would fail.
+    private var broken: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: HandySpacing.s16) {
+                HeldFileCard(thumb: nil, symbol: "doc.badge.exclamationmark", tint: Color(hex: 0xF59E0B), title: given.leftOut.count > 1 ? "\(given.leftOut.count) " + L("files") : given.name ?? L("A file"), meta: given.leftOut.count > 1 ? given.leftOut.joined(separator: ", ") : fileMeta, extra: 0, onOpen: nil)
+                Label(L(given.leftOut.count > 1 ? "These files are damaged, empty or only partly downloaded, so nothing can open them. Ask for them to be sent again, or pick other copies."
+                        : given.fault == .empty ? "This file is empty: there is nothing in it. Ask for it to be sent again, or pick another copy."
+                        : "This file is damaged or only partly downloaded, so nothing can open it. Ask for it to be sent again, or pick another copy."), systemImage: "exclamationmark.triangle.fill")
+                    .font(HandyFont.body).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier(given.fault == .empty ? "file-empty" : "file-damaged")
+            }.padding(HandySpacing.gutter)
+        }
+        .background(Ground())
+        .navigationTitle(L("File options")).navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { dismiss() } } }
+    }
+    @ViewBuilder private var leftOutLine: some View {
+        if !given.leftOut.isEmpty {
+            Label("\(L("Damaged or empty, so left out:")) \(given.leftOut.joined(separator: ", "))", systemImage: "exclamationmark.triangle.fill")
+                .font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("files-left-out")
+        }
     }
 
     // MARK: step 1 for a video — the same clean list, every job in plain words
@@ -184,6 +205,7 @@ struct GuideView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 videoCard
+                leftOutLine
                 Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
                 openRow
                 VStack(spacing: HandySpacing.s12) {
@@ -205,7 +227,7 @@ struct GuideView: View {
         }
         .background(Ground())
         .navigationTitle(L("Your video")).navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { dismiss() } } }
+        .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { leaving.leave { dismiss() } } } }
         .task {
             guard let u = videoURL, !given.needsConvert else { return }
             facts = await VideoFacts.read(u)
@@ -234,7 +256,6 @@ struct GuideView: View {
 
     /// The thing that was handed over: its picture, its name, its size and type. Tap it to read, play or scroll the
     /// whole thing in File Opener — even when no other app on the phone opens it.
-    private var emptyFile: Bool { given.files.count <= 1 && given.source.map { (try? FileManager.default.attributesOfItem(atPath: $0.path)[.size] as? Int) == 0 } ?? false }
     private var fileCard: some View {
         let look = HeldFacts.symbol(given.payload)
         let canOpen = !isPhoto && given.payload.kind != .text

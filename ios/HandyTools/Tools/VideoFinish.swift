@@ -40,7 +40,7 @@ struct VideoPromise {
     init(_ chain: Chain) {
         for s in chain.steps {
             switch s.block {
-            case .videoShrink: underBytes = ChainText.videoLimit(s.settings["mb"]) * 1_000_000
+            case .videoShrink: underBytes = ChainText.bytes(ChainText.videoLimit(s.settings["mb"]))
             case .videoTrim: maxSeconds = Double(s.settings["secs"] ?? "")
             case .videoVertical: tall = true
             case .videoMute: silent = true

@@ -32,6 +32,7 @@ struct MemeMakerView: View {
             }
             .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(!(top + bottom).isEmpty, change: top + bottom)
         .handoffEach("meme") { take($0) }
     }
 

@@ -74,6 +74,7 @@ import ImageIO
                 pop.permittedArrowDirections = anchor == nil ? [] : .any
             }
             vc.completionWithItemsHandler = { kind, done, _, error in
+                if done { SavedMark.now() }
                 Diagnostics.shared.crumb("share sheet: \(kind?.rawValue ?? "closed") done=\(done)\(error.map { " error \($0.localizedDescription)" } ?? "")")
             }
             // A second tap of an impatient thumb lands on the dimmed page beside the sheet, where a tap means "close": it opened and

@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 /// and copy, by reading every page with on-device OCR. Shows live page-by-page progress with time left,
 /// then previews the text it found before you Save or Share. On device, nothing uploaded.
 struct PDFSearchableView: View {
+    @Environment(\.startAgain) private var startAgain
     @State private var sourceData: Data?
     @State private var preview: UIImage?
     @State private var pageCount = 0
@@ -94,7 +95,7 @@ struct PDFSearchableView: View {
             .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
             KeepShare(url, tool: "Searchable PDF")
-            Button(L("Do another")) { reset() }.textButton().font(HandyFont.caption)
+            Button(L("Do another")) { reset(); startAgain?() }.textButton().font(HandyFont.caption)
         }
     }
 

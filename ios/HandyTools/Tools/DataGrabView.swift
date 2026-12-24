@@ -61,6 +61,7 @@ struct DataGrabView: View {
             }
             if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
+        .asksBeforeLeaving(photo != nil || !text.isEmpty, change: text)
         .onAppear { if Launch.sample, text.isEmpty { Task { let s = await AIEngine.recognizeText(SampleAssets.receipt()); await MainActor.run { if !s.isEmpty { text = s; run() } } } } }
         .onChange(of: photoItem) { _, item in
             guard let item else { return }

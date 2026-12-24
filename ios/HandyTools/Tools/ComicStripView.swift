@@ -46,6 +46,7 @@ struct ComicStripView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(!panels.isEmpty, change: words)
         .onChange(of: picks) { _, items in load(items) }
         .task {
             if usesSheet { canCartoon = supportsPlayground; whyNot = supportsPlayground ? nil : "Cartoon characters need Apple Intelligence on this iPhone (Settings › Apple Intelligence & Siri) and Apple's Image Playground app. Comic ink works on every phone." }

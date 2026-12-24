@@ -38,6 +38,7 @@ struct CollageView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(photos.count > 1, change: photos.count)
         .onChange(of: picks) { _, items in load(items) }
         // Whenever the photos change, find their faces (off the main thread), then redraw with every face in frame.
         .task(id: photos.count) {

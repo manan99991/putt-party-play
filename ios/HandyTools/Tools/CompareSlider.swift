@@ -55,7 +55,7 @@ enum PhotoSaver {
         guard status == .authorized || status == .limited else { return false }
         do {
             try await PHPhotoLibrary.shared().performChanges { PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil) }
-            return true
+            await SavedMark.now(); return true
         } catch { return false }
     }
     static func saveVideo(_ url: URL) async -> Bool {
@@ -63,7 +63,7 @@ enum PhotoSaver {
         guard status == .authorized || status == .limited else { return false }
         do {
             try await PHPhotoLibrary.shared().performChanges { PHAssetCreationRequest.forAsset().addResource(with: .video, fileURL: url, options: nil) }
-            return true
+            await SavedMark.now(); return true
         } catch { return false }
     }
 }

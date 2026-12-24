@@ -421,6 +421,7 @@ enum SmartReceipts {
     /// Adds the ready entries the person kept to the period's expense sheet. Returns the sheet's name, how many were
     /// added, and how many were already in it.
     @discardableResult static func add(_ entries: [Entry]) -> (sheet: String, added: Int, already: Int) {
+        Task { @MainActor in SavedMark.now() }
         let file = RunningList.target(pattern: RunningList.defaultName)
         let existing = RunningList.read(file)
         let head = existing.components(separatedBy: .newlines).first { !$0.trimmingCharacters(in: .whitespaces).isEmpty }

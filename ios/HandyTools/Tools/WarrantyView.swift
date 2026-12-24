@@ -253,6 +253,7 @@ private struct DraftSheet: View {
     @State private var months: Int? = nil
     @State private var bought: Date?
     @State private var dateFound = false
+    @StateObject private var leaving = LeaveGuard()
     @State private var returnDays: Int? = nil
     @State private var foundReturn: Int? = nil
     private var options: [(String, Int?)] {
@@ -302,14 +303,14 @@ private struct DraftSheet: View {
             }
             .navigationTitle(L("Save receipt")).navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { leaving.leave { dismiss() } } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L("Save")) {
                         var scan = draft.scan
                         scan = ReceiptScan.Result(store: storeName.isEmpty ? scan.store : storeName, date: bought,
                                                   total: total, items: scan.items, rawText: scan.rawText)
                         _ = store.add(image: draft.image, scan: scan, warrantyMonths: months, returnDays: returnDays)
-                        HandyHaptics.success(); dismiss()
+                        SavedMark.now(); HandyHaptics.success(); dismiss()
                     }.disabled(bought == nil && (months != nil || returnDays != nil))
                 }
             }
@@ -320,6 +321,7 @@ private struct DraftSheet: View {
                 returnDays = foundReturn
             }
         }
+        .asksBeforeLeaving(true, change: storeName + total, with: leaving)
     }
 
     private func field(_ label: String, text: Binding<String>) -> some View {

@@ -129,6 +129,8 @@ private struct ItemEditor: View {
     let done: (HomeInventory.Item?) -> Void
     init(item: HomeInventory.Item, done: @escaping (HomeInventory.Item?) -> Void) { _item = State(initialValue: item); original = item; self.done = done }
     @State private var valueText = ""
+    @StateObject private var leaving = LeaveGuard()
+    private var changed: Bool { item != original || valueText != (original.value.map { String(format: "%.2f", $0) } ?? "") }
 
     var body: some View {
         NavigationStack {
@@ -142,7 +144,7 @@ private struct ItemEditor: View {
             }
             .navigationTitle(L("Item")).navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { done(original) } }
+                ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { leaving.leave { done(original) } } }
                 ToolbarItem(placement: .confirmationAction) { Button(L("Save")) {
                     item.value = Amount.parse(valueText)
                     done(item)
@@ -150,5 +152,6 @@ private struct ItemEditor: View {
             }
             .onAppear { valueText = item.value.map { String(format: "%.2f", $0) } ?? "" }
         }
+        .asksBeforeLeaving(changed, with: leaving) { done(original) }
     }
 }

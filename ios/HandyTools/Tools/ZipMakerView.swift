@@ -37,6 +37,7 @@ struct ZipMakerView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(!entries.isEmpty, change: entries.count)
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.item], allowsMultipleSelection: true) { res in
             if case .success(let urls) = res { addFiles(urls) }
         }

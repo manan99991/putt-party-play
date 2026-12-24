@@ -50,7 +50,13 @@ enum FileLanding {
 
     /// The file page for these files. One file: its own page. Several: one page that lists them all.
     nonisolated static func given(for urls: [URL]) -> Given {
-        let staged = urls.compactMap { stage($0) }
+        let all = urls.compactMap { stage($0) }, bad = all.count > 1 ? all.filter { FileHealth.fault($0) != nil } : []
+        // Broken ones among several are named and left out; when all of them are, the page says that.
+        guard bad.isEmpty || bad.count == all.count else { var g = page(for: all.filter { !bad.contains($0) }); g.leftOut = bad.map(\.lastPathComponent); return g }
+        if !bad.isEmpty { var g = other(bad[0]); g.fault = .damaged; g.leftOut = bad.map(\.lastPathComponent); return g }
+        return page(for: all, asked: urls)
+    }
+    nonisolated private static func page(for staged: [URL], asked urls: [URL] = []) -> Given {
         if staged.count > 1 {
             // Several photos and nothing else: the photo page that already handles many (collage, one PDF, GIF…).
             // 23 Dec: any kind of picture counts (WebP, GIF, TIFF, BMP, AVIF…). One WebP among four receipts used to turn the whole page
@@ -86,6 +92,11 @@ enum FileLanding {
 
     /// One file → its page: a video, a PDF, a recording, a photo, a document's words, a link — or any other file.
     nonisolated static func given(for url: URL) -> Given {
+        var g = opened(url)
+        if let f = FileHealth.fault(url) { g = other(url); g.fault = f }
+        return g
+    }
+    nonisolated private static func opened(_ url: URL) -> Given {
         let name = url.lastPathComponent
         let ext = url.pathExtension.lowercased()
         // Old video (VOB, MPEG-2, WMV, Flash, Real, camcorder): a video page. Open converts it to an MP4 and plays it;

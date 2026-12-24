@@ -74,6 +74,7 @@ struct TranslateView: View {
             if overQuota { LimitReachedBanner(message: "You've used today's \(Limits.freeTranslatePerDay) free translations.") }
             Text(L("First use of a language pair downloads it (Settings › Translate › Downloaded Languages). After that it's fully offline.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
+        .asksBeforeLeaving(!exchanges.isEmpty, change: exchanges.count)
         .translationTask(config) { session in
             guard let p = pending else { await MainActor.run { busy = false }; return }
             let id = jobID

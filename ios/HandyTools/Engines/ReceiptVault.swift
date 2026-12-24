@@ -249,6 +249,7 @@ enum ReceiptSearch {
     }
 
     func add(image: UIImage, scan: ReceiptScan.Result, warrantyMonths: Int?, returnDays: Int? = nil) -> Receipt {
+        Task { @MainActor in SavedMark.now() }
         let name = "\(UUID().uuidString).jpg"
         if let data = image.jpegData(compressionQuality: 0.8) { try? data.write(to: Self.dir.appendingPathComponent(name)) }
         let r = Receipt(imageFile: name, store: scan.store, purchaseDate: scan.date, total: scan.total,

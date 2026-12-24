@@ -9,6 +9,7 @@ import UniformTypeIdentifiers
 /// saved file — locked? watermark there? printing blocked? — before you Save or Share. A locked file is spotted on
 /// open and goes straight to unlocking. On device.
 struct PDFProtectView: View {
+    @Environment(\.startAgain) private var startAgain
     enum Mode: String, CaseIterable, Hashable { case protect, unlock }
 
     @State private var sourceData: Data?
@@ -53,6 +54,7 @@ struct PDFProtectView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(!password.isEmpty, change: password)
         .toolFiles(isPresented: $showFiles, accepts: [.pdf], keepLocked: true) { load($0) }
         .onChange(of: mode) { _, _ in errorText = nil }
         .onChange(of: prot) { _, _ in refreshPreview() }
@@ -309,7 +311,7 @@ struct PDFProtectView: View {
                 Text(L("Send it a different way from the file — if you emailed the PDF, text the password. Then anyone who gets one without the other can't open it."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
             }
-            Button(L("Start over")) { resultURL = nil; resultPreview = nil }.textButton().font(HandyFont.caption)
+            Button(L("Start over")) { reset(); startAgain?() }.textButton().font(HandyFont.caption).accessibilityIdentifier("protect-start-over")
         }
     }
 

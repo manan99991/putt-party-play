@@ -107,6 +107,7 @@ struct FunnyMomentView: View {
             }
             if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
+        .asksBeforeLeaving(source != nil && (moment != nil || !words.isEmpty), change: words)
         .onChange(of: pick) { _, item in
             guard let item else { return }
             pick = nil; loading = 0; errorText = nil

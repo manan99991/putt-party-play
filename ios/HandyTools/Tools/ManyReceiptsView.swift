@@ -8,13 +8,12 @@ struct ManyReceiptsView: View {
     @ObservedObject var model: ManyReceipts
     let openSheets: () -> Void
     @State private var done: String?
-    @State private var addedIDs = Set<String>()
     @State private var out: (SmartReceipts.Entry, Int)?
     @State private var problem: String?
     @State private var excel = false
 
     private var ready: [SmartReceipts.Entry] { model.ready }
-    private var toAdd: [SmartReceipts.Entry] { ready.filter { !addedIDs.contains($0.id) } }
+    private var toAdd: [SmartReceipts.Entry] { ready.filter { !model.addedIDs.contains($0.id) } }
 
     var body: some View {
         ScrollView {
@@ -26,7 +25,7 @@ struct ManyReceiptsView: View {
                     Button(L("Stop")) { model.stop() }.compactButton().accessibilityIdentifier("receipts-stop")
                 }
                 ForEach(model.entries) { e in
-                    ReceiptEntryCard(entry: e, picture: model.thumbs[e.id], change: { model.change($0); addedIDs.remove($0.id) }) { out = model.drop(e.id) }.id("\(e.id) \(model.better[e.id] ?? 0)")
+                    ReceiptEntryCard(entry: e, picture: model.thumbs[e.id], change: { model.change($0); model.addedIDs.remove($0.id) }) { out = model.drop(e.id) }.id("\(e.id) \(model.better[e.id] ?? 0)")
                 }
                 if let out {
                     Button { model.putBack(out.0, at: out.1); self.out = nil } label: { Label("\(L("Put it back")) · \(out.0.merchant.isEmpty ? L("Receipt") : out.0.merchant)", systemImage: "arrow.uturn.backward") }
@@ -53,6 +52,7 @@ struct ManyReceiptsView: View {
         .navigationTitle(L("Receipts")).navigationBarTitleDisplayMode(.inline)
         .navigationDestination(isPresented: $excel) { ReceiptsExcelView(entries: ready) }
         .accessibilityIdentifier("receipts-page")
+        .onAppear { model.looked = true }
     }
 
     /// What isn't in the list, and why. Nothing is left out without a word.
@@ -89,7 +89,7 @@ struct ManyReceiptsView: View {
     private func add() {
         let these = toAdd, r = SmartReceipts.add(these)
         guard r.added + r.already > 0 else { problem = L("The sheet couldn't be saved. Try again."); return }
-        problem = nil; these.forEach { addedIDs.insert($0.id) }
+        problem = nil; these.forEach { model.addedIDs.insert($0.id) }
         done = SmartReceipts.said(r)
         HandyHaptics.success()
     }

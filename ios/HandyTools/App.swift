@@ -488,7 +488,11 @@ struct ToolDestination: View {
         }
         // Carry the tool id down into the shared ToolPage scaffold so it can show the right page art.
         .environment(\.toolID, id)
+        .environment(\.startAgain, { round += 1 })
+        .id(round)
     }
+    /// "Start over" builds the page anew: nothing typed, picked, chosen or made before can stay behind.
+    @State private var round = 0
 
     @ViewBuilder private var destination: some View {
         switch id {
@@ -1381,6 +1385,7 @@ struct ToolPage<Content: View>: View {
     @ViewBuilder let content: () -> Content
     @Environment(\.toolID) private var toolID
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.leaveGuard) private var leaveGuard
     /// The big title on the hero card has scrolled out of sight: only then does the top bar show the name, so the page
     /// never says it twice (13 Dec, on Manan's iPhone: "Find your subscriptions" next to the X and again on the card).
     @State private var heroGone = false
@@ -1391,7 +1396,7 @@ struct ToolPage<Content: View>: View {
             .navigationBarBackButtonHidden(Look.aurora)
             .toolbar {
                 if Look.aurora {
-                    ToolbarItem(placement: .topBarLeading) { PageCloseButton { dismiss() } }
+                    ToolbarItem(placement: .topBarLeading) { PageCloseButton { if let leaveGuard { leaveGuard.leave { dismiss() } } else { dismiss() } } }
                         .sharedBackgroundVisibility(.hidden)
                 }
             }

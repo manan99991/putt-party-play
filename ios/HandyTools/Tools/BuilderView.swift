@@ -51,6 +51,10 @@ struct Given: Identifiable {
     var files: [URL] = []
     /// An old video iPhone can't play (VOB, WMV, Flash…): Open converts it, and every tool gets the MP4 copy.
     var needsConvert = false
+    /// It can't be opened: empty, or damaged. Its page says so and offers nothing that can't work.
+    var fault: FileHealth.Fault? = nil
+    /// Damaged or empty files left out of several, by name.
+    var leftOut: [String] = []
     /// Several files of one kind (three videos, five PDFs): the page for that kind, and a tool takes them all or in line.
     var alike: Bool { files.count > 1 && count == 1 && payload.kind != .file }
     /// The other files of an `alike` pick, for the tool that's opened.
@@ -2393,6 +2397,9 @@ private struct ChainEditor: View {
     @State private var startChoice: ChainKind?
     @State private var makingReminder = false
     @State private var phoneAlerts = false
+    @StateObject private var leaving = LeaveGuard()
+    /// The tool as it was when this page opened: only a change is asked about.
+    @State private var asIs: Chain?
     private var fitting: [Block] {
         guard let end = endKind else { return startChoice.map(Block.starting(with:)) ?? [] }
         return Block.allCases.filter { end.feeds($0.takes) }
@@ -2465,8 +2472,10 @@ private struct ChainEditor: View {
         }
         .background(Ground())
         .navigationTitle(L("Build a helper")).navigationBarTitleDisplayMode(.inline)
+        .onAppear { if asIs == nil { asIs = chain } }
+        .asksBeforeLeaving(asIs != nil && asIs != chain, change: chain.steps.count, with: leaving)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { dismiss() } }
+            ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { leaving.leave { dismiss() } } }
             ToolbarItem(placement: .confirmationAction) { Button(L("Save")) { if !store.isPremium && chain.needsPro { showPro = true } else { var c = chain; c.name = ChainText.savedName(c); UsualChoices.note(c, before: ChainStore.load().first { $0.id == c.id }); onSave(c) } }.disabled(!valid) }
         }
         .onAppear { if own == nil, let example, let k = chain.startsWith, example.kind.feeds(k) { own = example } }
@@ -2905,9 +2914,10 @@ private struct ChainEditor: View {
                 Text(L("Paragraph")).tag("paragraph"); Text(L("Bullets")).tag("bullets")
             }
         case .videoShrink:
-            Segments(L("Size limit"), selection: Binding(get: { ChainText.videoLimit(chain.steps[i].settings["mb"]) }, set: { chain.steps[i].settings["mb"] = String($0) })) {
-                ForEach(ChainText.videoLimits, id: \.self) { Text("\($0) MB").tag($0) }
-            }
+            let limit = ChainText.videoLimit(chain.steps[i].settings["mb"])
+            Picker(L("Size limit"), selection: Binding(get: { limit }, set: { chain.steps[i].settings["mb"] = ChainPlanner.text($0) })) {
+                ForEach(ChainText.videoLimits.contains(limit) ? ChainText.videoLimits : (ChainText.videoLimits + [limit]).sorted(), id: \.self) { Text(L("Under ") + ChainImage.limitLabel($0)).tag($0) }
+            }.pickerStyle(.menu).font(HandyFont.caption)
         case .returnBy:
             Segments(L("Return window"), selection: Binding(get: { ChainText.returnDays(chain.steps[i].settings["days"]) }, set: { chain.steps[i].settings["days"] = String($0) })) {
                 ForEach(ChainText.returnWindows, id: \.self) { Text("\($0) days").tag($0) }
@@ -2938,9 +2948,9 @@ private struct ChainEditor: View {
             }.pickerStyle(.menu).font(HandyFont.caption)
         case .pdfShrink:
             let limit = ChainText.pdfLimit(chain.steps[i].settings["mb"])
-            Segments(L("Size limit"), selection: Binding(get: { limit }, set: { chain.steps[i].settings["mb"] = String($0) })) {
-                ForEach(ChainText.pdfLimits.contains(limit) ? ChainText.pdfLimits : (ChainText.pdfLimits + [limit]).sorted(), id: \.self) { Text("\($0) MB").tag($0) }
-            }
+            Picker(L("Size limit"), selection: Binding(get: { limit }, set: { chain.steps[i].settings["mb"] = ChainPlanner.text($0) })) {
+                ForEach(ChainText.pdfLimits.contains(limit) ? ChainText.pdfLimits : (ChainText.pdfLimits + [limit]).sorted(), id: \.self) { Text(L("Under ") + ChainImage.limitLabel($0)).tag($0) }
+            }.pickerStyle(.menu).font(HandyFont.caption)
         case .pdfLock:
             SecureField(L("Password"), text: Binding(get: { chain.steps[i].settings["password"] ?? "" }, set: { chain.steps[i].settings["password"] = $0 }))
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
@@ -4053,14 +4063,13 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         guard let box = outbox, let file = box.files.first,
               let bytes = (try? FileManager.default.attributesOfItem(atPath: file.path)[.size] as? NSNumber)?.intValue else { return nil }
         let limits = chain.steps.filter { [.pdfShrink, .shrinkImage, .videoShrink].contains($0.block) }.compactMap { Double($0.settings["mb"] ?? "") }
-        guard let mb = limits.min(), mb > 0, Double(bytes) > mb * 1_048_576 else { return nil }
-        let got = String(format: "%.1f", Double(bytes) / 1_048_576)
+        guard let mb = limits.min(), mb > 0, bytes > ChainText.bytes(mb) else { return nil }       // counted as everywhere else: 1 MB is 1,000,000
+        let got = bytes < 1_000_000 ? "\((bytes + 999) / 1000) KB" : String(format: "%.2f MB", Double(bytes) / 1_000_000)
         return ChainRunView.overLimitNote(got: got, limit: mb)
     }
 
     static func overLimitNote(got: String, limit: Double) -> String {
-        let lim = limit == limit.rounded() ? String(Int(limit)) : String(format: "%.1f", limit)
-        return LF("The smallest this file goes without becoming unreadable is %1$@ MB — over your %2$@ MB. Most email accepts up to 20–25 MB, and Gmail and Outlook send bigger files as a link. Check it above, then send it anyway or save it.", got, lim)
+        return LF("The smallest this file goes without becoming unreadable is %1$@ — over your %2$@. Most email accepts up to 20–25 MB, and Gmail and Outlook send bigger files as a link. Check it above, then send it anyway or save it.", got, ChainImage.limitLabel(limit))
     }
 
     /// The running sheet this tool adds to, when it is one (receipts into this month's expense sheet).
@@ -4319,7 +4328,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     // searchable words, locked when it should be.
                     PDFFactsRows(data: d,
                                  source: { if case .file(let o, let e)? = lastStepInput, e.lowercased() == "pdf", o != d { return o }; return nil }(),
-                                 limitBytes: chain.steps.last(where: { $0.block == .pdfShrink })?.settings["mb"].flatMap { Double($0) }.map { Int($0 * 1_000_000) },
+                                 limitBytes: chain.steps.last(where: { $0.block == .pdfShrink })?.settings["mb"].flatMap { Double($0) }.map(ChainText.bytes),
                                  expectLocked: chain.steps.contains { $0.block == .pdfLock })
                     PDFPreview(data: d).frame(height: 420).clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     if chain.finish?.kind == .mail {

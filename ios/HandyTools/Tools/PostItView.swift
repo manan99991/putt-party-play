@@ -30,6 +30,7 @@ struct PostItView: View {
             }
             .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(source != nil)
         .onChange(of: pick) { _, item in if let item { load(item) } }
         .handoff("post") { p in if case .video(let u) = p { use(u) } }
         .task {

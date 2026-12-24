@@ -36,7 +36,7 @@ enum PlanReader {
 
         var jobs: [ChainStep] = []
         func add(_ b: Block, _ set: [String: String] = [:]) { if !jobs.contains(where: { $0.block == b }) { jobs.append(ChainStep(block: b, settings: set)) } }
-        let mb = ChainPlanner.number(near: ["mb", "megabyte"], in: s), kb = ChainPlanner.number(near: ["kb", "kilobyte"], in: s)
+        let mb = ChainPlanner.size(in: s)
         let small = like(#"\b(?:shrink|smaller|small|compress\w*|reduc\w*|too (?:big|large|heavy)|huge|less than \d|(?:under|below|down to|within) \d+)\b"#)
 
         // Codes come first: "qr" is never about the photo it's on.
@@ -65,7 +65,7 @@ enum PlanReader {
             else if like(#"\bfast(?:er)?\b|\bspeed (?:it |this |the \w+ |my \w+ )?up|\bsped up|\btime ?-?lapse|\bdouble speed|\b[24]x\b"#) { add(.videoSpeed, ["speed": like(#"4x|lapse"#) ? "faster" : "fast"]) }
             if like(#"\breverse|\bbackwards?\b"#) { add(.videoLoop, ["style": "reverse"]) } else if like(#"\bboomerang"#) { add(.videoLoop, ["style": "snap"]) }
             if like(#"\bvertical|\b9:16\b|\btall\b|\bportrait\b"#) { add(.videoVertical) }
-            if small || mb != nil { add(.videoShrink, ["mb": String(mb ?? (like(#"whats ?app|chat"#) ? 16 : 25))]) }
+            if small || mb != nil { add(.videoShrink, ["mb": ChainPlanner.text(mb ?? (like(#"whats ?app|chat"#) ? 16 : 25))]) }
             return Reading(source: source, said: said, jobs: jobs)
 
         case .pdf:
@@ -78,14 +78,14 @@ enum PlanReader {
                 if !like(#"password|encrypt|\block\b"#) { set["open"] = "0" }
                 add(.pdfLock, set)
             }
-            if small || mb != nil { add(.pdfShrink, ["mb": String(mb ?? 5)]) }
+            if small || mb != nil { add(.pdfShrink, ["mb": ChainPlanner.text(mb ?? 5)]) }
             if like(#"\bpdf (?:in)?to text\b|\b(?:words|text) (?:from|out of|in|of|off)\b|\b(?:copy|extract|get|read) (?:the |all the )?(?:words|text)\b"#) { add(.pdfText) }
         case .photo:
             if like(#"\bbackground\b"#), like(#"\b(?:remov\w*|eras\w*|delet\w*|lose|drop|gone|white|transparent|without|rid of|cut|take|clear|no|clean)\b"#), !like(#"\b(?:man|woman|person|people|guy|stranger)\b"#) || like(#"\bisolate\b"#) { add(.cutout) }
             if like(#"\bcut ?out\b|\bisolate\b|\bout of the background\b"#) { add(.cutout) }
             if like(#"\benhance|\bbright(?:en|er|ens)\b|\bsharp(?:en|er)\b|\bblurry\b|\b(?:really|too|very|came out) dark\b|\bdull\b|\b(?:look|looks|looking) (?:better|nicer|great|good)\b|\bcolou?rs? .{0,10}(?:nicer|better|pop)\b|\b(?:fix|improve|better) .{0,10}(?:colou?rs?|light\w*|quality)\b"#) { add(.enhance) }
             if like(#"\b(?:blur|hide|cover|black out|blank out|redact|censor|pixel\w*|mask)\b.{0,40}\b(?:faces?|plates?|numbers?|address\w*|details?|names?|cards?|account)\b"#) { if like(#"\b(?:emojis?|smile?ys?|smileys?)\b"#) { add(.emojiFaces, ["emoji": ChainText.faceEmojis[0]]) } else { add(.hideSensitive) } }
-            if like(#"\b(?:location|gps|geo ?-?tags?|exif|metadata)\b|\bwhere .{0,18}\b(?:taken|took|was|were)\b"#), !like(#"\bmap\b"#) { add(.stripLocation) }
+            if like(#"\b(?:location|gps|geo ?-?tags?|exif|metadata)\b|\bwhere .{0,18}\b(?:taken|took|was|were)\b"#) || like(Self.placeOut), !like(#"\bmap\b"#) { add(.stripLocation) }
             if like(#"\b(?:passport|visa) .{0,10}\b(?:photos?|pictures?|size|image)\b|\b(?:photos?|pictures?|image) for .{0,14}\b(?:passport|visa)\b(?! (?:upload|application|form|site|portal))|\b(?:2 ?x ?2|2 by 2) ?in(?:ch)?"#) { add(.passportPhoto, ["country": "us"]) }
             if like(#"\bwatermark|\bcopyright\b|\b(?:write|put|print) .{2,40}\bacross\b"#) { add(.watermark, ["text": "Sample"]) }
             if like(#"\b\d{3,4} ?(?:x|×|by) ?\d{3,4}\b"#) { add(.resizePhoto) }
@@ -96,8 +96,8 @@ enum PlanReader {
             if like(#"\b(?:what|which) (?:kind|type|sort|breed|species|plant|flower|bug|bird|tree|mushroom|dog|cat|car|insect|animal|fish)\b|\b(?:name|identify) (?:this|the|that)\b|\bwhat(?:'?s| is) (?:this|that) (?!.{0,12}\bsay)|\bis (?:this|that|it) (?:an? )?(?:poison\w*|edible|toxic)\b"#) { add(.identify) }
             if like(#"\bdescribe\b|\bwhat(?:'?s| is) in (?:this|the|my)\b|\bexplain .{0,10}(?:picture|photo|image)\b"#) { add(.describe) }
             if like(#"\block\b|\bpassword\b|\bencrypt"#), !wifi { add(.photoPdf); add(.pdfLock, ["password": ""]) }
-            if small || mb != nil || kb != nil, !pdfOut {
-                add(.shrinkImage, ["mb": kb.map { String(format: "%.2f", max(0.01, Double($0) / 1000)) } ?? mb.map(String.init) ?? "2"])
+            if small || mb != nil, !pdfOut {
+                add(.shrinkImage, ["mb": ChainPlanner.text(mb ?? 2)])      // was rounded to 10 KB: "275 KB" became 280
             }
         default: break
         }
@@ -131,7 +131,7 @@ enum PlanReader {
         let onlyWords = jobs.allSatisfy { ![.readText].contains($0.block) }
         if source == .photo, onlyWords, like(#"\bocr\b|\btype out\b|\btyped text\b|\b(?:text|words|wording|writing|serial number|number) .{0,20}(?:from|in|off|on|out of)\b.{0,16}\b(?:photos?|pictures?|images?|screenshots?|sign|label|letter|page|menu|this|the|noticeboard|it)\b|\b(?:copy|get|extract|read|pull|give me|want) .{0,14}(?:text|words|wording)\b|\bwhat (?:does|do) .{0,24}(?:say|says)\b|\bwhat .{0,20} says\b"#) { add(.readText) }
         if pdfOut {
-            if source == .photo { add(.photoPdf); if small || mb != nil || kb != nil { add(.pdfShrink, ["mb": String(max(1, mb ?? 1))]) } }
+            if source == .photo { add(.photoPdf); if small || mb != nil { add(.pdfShrink, ["mb": ChainPlanner.text(mb ?? 1)]) } }
             else if source != .pdf { add(.textPdf) }
         }
         return Reading(source: source, said: said, jobs: jobs)
@@ -141,6 +141,8 @@ enum PlanReader {
 
     private static let textJobs: [Block] = [.pullReceipt, .expenseRow, .addToList, .returnBy, .priceCompare, .businessCard, .calendarEvent, .makeTable, .cleanLinks, .cleanText, .pullDetails,
                                             .scamCheck, .chatLink, .wifiQr, .contactQr, .summarize, .translate, .rewrite, .actionItems, .makeQr, .textPdf, .readAloud]
+    /// "Take where and when out of my photo": the place and the time, said without the word location.
+    static let placeOut = #"\b(?:take|remove|strip|delete|wipe|clear|hide|erase|scrub|get rid of|lose)\b.{0,14}\b(?:where|when|the place|place and (?:time|date)|date and place|time and place|coordinates)\b(?!.{0,24}\b(?:calendar|event|reminder)\b)"#
     private static let photoJobs: [Block] = [.cutout, .enhance, .hideSensitive, .emojiFaces, .artFilter, .stamp, .watermark, .stripLocation, .passportPhoto, .resizePhoto, .convertImage, .shrinkImage, .sticker]
     private static let videoJobs: [Block] = [.videoTrim, .videoRotate, .videoSpeed, .videoVertical, .videoMute, .videoCaptions, .videoLoop, .videoGif, .videoStill, .videoShrink]
 

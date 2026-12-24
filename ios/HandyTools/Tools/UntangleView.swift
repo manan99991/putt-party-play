@@ -48,6 +48,7 @@ struct UntangleView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(plan != nil || !input.isEmpty, change: input)
     }
 
     var body: some View {

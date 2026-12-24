@@ -7,6 +7,7 @@ import AVKit
 /// preview, and "Make video" renders the full-quality MP4 with live progress, finishing in the
 /// background if you leave. 26 styles, five real platform formats, all on device.
 struct AnimateView: View {
+    @Environment(\.startAgain) private var startAgain
     @State private var photos: [UIImage] = []
     @State private var picks: [PhotosPickerItem] = []
     @State private var loading = false
@@ -56,6 +57,7 @@ struct AnimateView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(photos.count > 1, change: photos.count)
         .onChange(of: picks) { _, items in load(items) }
         .handoffPhotos("animate") { imgs in adopt(imgs.prefix(Self.maxPhotos).map { $0.resized(maxDimension: 1440).normalizedUp() }) }
         .onChange(of: settings) { _, _ in schedulePreview() }
@@ -134,7 +136,7 @@ struct AnimateView: View {
                 Label(L("Make video"), systemImage: "film.stack").frame(maxWidth: .infinity)
             }.primaryButton().disabled(working)
             if working { ToolProgressBar(value: progress, label: stage.isEmpty ? "Making your \(Int(settings.format.size.width))×\(Int(settings.format.size.height)) video…" : stage) }
-            Button(L("Start over")) { reset() }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
+            Button(L("Start over")) { reset(); startAgain?() }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
         }
     }
 

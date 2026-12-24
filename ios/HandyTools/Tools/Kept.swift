@@ -108,6 +108,7 @@ private struct KeepsWork: ViewModifier {
     let name: String, page: String, title: String, has: Bool
     @State private var mine = false         // this page was opened now, not come back to from a page it opened
     @State private var before = false
+    @Environment(\.startAgain) private var startAgain
     func body(content: Content) -> some View {
         content
             .safeAreaInset(edge: .top, spacing: 0) {
@@ -115,7 +116,7 @@ private struct KeepsWork: ViewModifier {
                     HStack(spacing: HandySpacing.s8) {
                         Text(L("Where you left off")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                         Spacer(minLength: 0)
-                        Button(L("Start over")) { KeptWork.shared.startOver(name); before = false }.compactButton().accessibilityIdentifier("kept-start-over")
+                        Button(L("Start over")) { KeptWork.shared.startOver(name); before = false; startAgain?() }.compactButton().accessibilityIdentifier("kept-start-over")
                     }
                     .padding(.horizontal, HandySpacing.gutter).padding(.vertical, 6).background(.regularMaterial)
                 }

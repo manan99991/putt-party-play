@@ -71,6 +71,7 @@ struct BeatReelView: View {
             }
             if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
+        .asksBeforeLeaving(pieces.count > 1, change: pieces.count)
         .handoffAll("beatreel") { ps in let us: [URL] = ps.compactMap { if case .video(let u) = $0 { return u }; return nil }; Task { await add(us) } }
         .task {
             if Launch.uitest, Launch.sample, pieces.isEmpty {

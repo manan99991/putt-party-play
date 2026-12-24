@@ -50,6 +50,7 @@ struct SortedView: View {
             }
             Text(L("A reading aid, not official advice — always check the original document for the exact terms and deadline.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
+        .asksBeforeLeaving(draft != nil)
         .onAppear { if Launch.sample, text.isEmpty { text = "City Water Utility\nAccount 55-2910\nService address: 12 Maple St\nAmount due: $84.20\nPayment due by December 15, 2026\nPlease pay by the due date to avoid a $10 late fee." } }
         .sheet(isPresented: $showScanner) {
             DocCameraSheet { pages in
@@ -230,7 +231,7 @@ struct SortedView: View {
 
     private func keep() {
         guard let d = draft else { return }
-        letters.save(d)
+        letters.save(d); SavedMark.now()
         savedNote = d.due != nil && d.remindDays != nil && SortedLetters.remindAt(d) != nil ? "Kept, with your reminder set." : "Kept in My letters."
         HandyHaptics.success()
     }

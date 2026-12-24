@@ -37,6 +37,7 @@ struct MenuView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(!items.isEmpty, change: picks)
         .onChange(of: pick) { _, item in load(item) }
         .handoffPhotos("menu") { imgs in if !imgs.isEmpty { read(pages: imgs) } }   // several pages of one menu are read as one
         .translationTask(translateConfig) { session in

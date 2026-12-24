@@ -7,6 +7,7 @@ import PDFKit
 /// Long Screenshot — pick the screenshots you took while scrolling (any app), get one tall image.
 /// The fixed header/footer appear once and the overlaps are removed automatically.
 struct StitchView: View {
+    @Environment(\.startAgain) private var startAgain
     @EnvironmentObject var store: StoreManager
     @State private var items: [PhotosPickerItem] = []
     @Kept("StitchView.shots") private var shots: [UIImage] = []
@@ -145,7 +146,7 @@ struct StitchView: View {
                     if let pdf = resultPDF { Text("\(L("The PDF has")) \(pages) \(L("pages, sized like A4 — easy to print or email.")) (\(ByteCountFormatter.string(fromByteCount: Int64(pdf.count), countStyle: .file)))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
                     if let savedNote { Text(L(savedNote)).font(HandyFont.caption).foregroundStyle(HandyColor.success) }
                 }
-                Button(L("Start over")) { self.result = nil; resultPNG = nil; resultPDF = nil; savedNote = nil; shots = []; items = []; seams = []; loose = []; ordered = false; hiddenCount = nil }.textButton()
+                Button(L("Start over")) { defer { KeptWork.shared.startOver("StitchView"); startAgain?() }; self.result = nil; resultPNG = nil; resultPDF = nil; savedNote = nil; shots = []; items = []; seams = []; loose = []; ordered = false; hiddenCount = nil }.textButton()
             }
         }
         .keepsWork("StitchView", page: "stitch", title: "Long Screenshot", has: !shots.isEmpty)

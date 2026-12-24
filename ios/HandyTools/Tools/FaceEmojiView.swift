@@ -56,6 +56,7 @@ struct FaceEmojiView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(!covers.isEmpty, change: covers.count)
         .onChange(of: pick) { _, item in load(item) }
         .handoffEach("faceemoji") { use($0) }
     }

@@ -54,7 +54,7 @@ enum PlanComplete {
         var out: [ChainStep] = []
         func want(_ b: Block, _ set: [String: String] = [:]) { if !out.contains(where: { $0.block == b }) { out.append(ChainStep(block: b, settings: set)) } }
         let small = has(["shrink", "smaller", "compress", "reduce the size", "file size"]) || like(#"\b(?:under|below|less than|max(?:imum)?|up to) ?\d+(?:\.\d+)? ?(?:mb|kb|megabyte|kilobyte)"#)
-        let kb = ChainPlanner.number(near: ["kb", "kilobyte"], in: s), mb = ChainPlanner.number(near: ["mb", "megabyte"], in: s)
+        let mb = ChainPlanner.size(in: s)
 
         if first.takes == .video {
             // A picture, a GIF or a sound made from the video ends the video's own jobs.
@@ -67,25 +67,25 @@ enum PlanComplete {
             if stays {
                 if has(["mute", "no sound", "without sound", "without the sound", "remove the sound", "take the sound out", "silent"]) { want(.videoMute) }
                 if has(["caption", "subtitle"]) { want(.videoCaptions) }
-                if small || mb != nil { want(.videoShrink, ["mb": String(mb ?? (has(["whatsapp"]) ? 16 : 25))]) }
+                if small || mb != nil { want(.videoShrink, ["mb": ChainPlanner.text(mb ?? (has(["whatsapp"]) ? 16 : 25))]) }
             }
         } else if first.takes == .image || first.takes == .photoFile, blocks.isDisjoint(with: words), c.gif != true, c.collage != true, c.flipbook != true, c.versus != true {
             if has(["remove background", "remove the background", "cut out the background", "white background", "transparent background"]) { want(.cutout) }
             if has(["sharpen", "enhance", "brighten", "brighter", "look better", "better quality"]) { want(.enhance) }
             if like(#"\b(?:blur|hide|cover|black out|redact|censor)\b.{0,24}\b(?:face|number|plate|address|detail|name|card)"#) { want(.hideSensitive) }
             if has(["watermark"]) { want(.watermark, ["text": "For verification only"]) }
-            if has(["location", " gps", "metadata", "where it was taken", "where i took"]) { want(.stripLocation) }
+            if has(["location", " gps", "metadata", "where it was taken", "where i took"]) || like(PlanReader.placeOut) { want(.stripLocation) }
             if let r = s.range(of: #"\b(?:to|as|into|in) (?:an? )?(?:png|jpe?g|heic)\b"#, options: .regularExpression) {
                 want(.convertImage, ["format": s[r].contains("png") ? "PNG" : s[r].contains("heic") ? "HEIC" : "JPG"])
             }
             if like(#"\b\d{2,4} ?(?:x|×|by) ?\d{2,4}\b"#) { want(.resizePhoto, ["size": "600x600"]) }
             else if like(#"\b(?:crop|cut|make)\b.{0,24}\bsquare\b"#) { want(.resizePhoto, ["size": "1080x1080"]) }
-            if small || mb != nil || kb != nil { want(.shrinkImage, ["mb": kb.map { String(Double($0) / 1000) } ?? String(mb ?? 2)]) }
+            if small || mb != nil { want(.shrinkImage, ["mb": ChainPlanner.text(mb ?? 2)]) }
             if like(#"\b(?:to|as|into|in|make|save as) (?:an? |one |a single )?pdf\b"#) { want(.photoPdf) }
         } else if first.takes == .pdf, blocks.isDisjoint(with: words) {
             if like(#"\bfirst page\b"#) { want(.pdfPages, ["pages": "1"]) }
             if has(["password", " lock", "encrypt"]) { want(.pdfLock, ["password": ""]) }
-            if small || mb != nil { want(.pdfShrink, ["mb": String(mb ?? 5)]) }
+            if small || mb != nil { want(.pdfShrink, ["mb": ChainPlanner.text(mb ?? 5)]) }
         }
         // Words out: what's done with them next.
         if c.steps.last?.block.gives == .text, blocks.isDisjoint(with: [.scamCheck, .priceCompare, .identify, .describe, .pullReceipt, .addToList]) {

@@ -52,6 +52,7 @@ struct BillSplitView: View {
                 totalsCard
             }
         }
+        .asksBeforeLeaving(!items.isEmpty, change: who)
         .sheet(isPresented: $showCamera) { CameraShot { img in showCamera = false; if let img { run(img) } }.ignoresSafeArea() }
         .onChange(of: pickerItem) { _, item in
             guard let item else { return }

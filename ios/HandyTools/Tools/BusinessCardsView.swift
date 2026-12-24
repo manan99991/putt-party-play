@@ -42,6 +42,7 @@ struct BusinessCardsView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(!entries.isEmpty, change: entries.count)
         .onChange(of: picks) { _, items in load(items) }
         .fullScreenCover(isPresented: $scanning) { DocCameraSheet { imgs in scanning = false; read(imgs) }.ignoresSafeArea() }
         .sheet(item: Binding(get: { adding.map { ContactBox(c: $0) } }, set: { adding = $0?.c })) { ContactAddSheet(contact: $0.c) }
@@ -173,7 +174,7 @@ struct BusinessCardsView: View {
                     req.add(CardKit.contact(e), toContainerWithIdentifier: nil); added += 1
                     remind(e)
                 }
-                do { try store.execute(req); note = "Saved \(added) to Contacts\(skipped > 0 ? " · \(skipped) already there" : "")."; HandyHaptics.success() }
+                do { try store.execute(req); SavedMark.now(); note = "Saved \(added) to Contacts\(skipped > 0 ? " · \(skipped) already there" : "")."; HandyHaptics.success() }
                 catch { errorText = "Couldn't save to Contacts — try saving one card at a time." }
             }
         }

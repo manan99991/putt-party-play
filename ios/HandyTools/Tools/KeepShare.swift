@@ -36,7 +36,9 @@ enum KeepFiles {
     static func firstSighting(_ urls: [URL]) -> Bool {
         let key = urls.map(\.path).sorted().joined(separator: "|")
         lock.lock(); defer { lock.unlock() }
-        return recorded.insert(key).inserted
+        let new = recorded.insert(key).inserted
+        if new { Task { @MainActor in SavedMark.now() } }
+        return new
     }
 
     /// Into My stuff › Results at once, for a job that ended while its page was closed: nobody sees the page that would have done it.

@@ -1093,7 +1093,7 @@ enum ChainRunner {
             // Re-encoded to fit the limit. The new file carries no location or camera details from the original.
             let mb = ChainText.videoLimit(step.settings["mb"])
             await MainActor.run { RunProgress.shared.begin() }
-            let out = await SizeTarget.videoBestEffort(url: url, targetBytes: mb * 1_000_000) { f in Task { @MainActor in RunProgress.shared.set(f) } }
+            let out = await SizeTarget.videoBestEffort(url: url, targetBytes: ChainText.bytes(mb)) { f in Task { @MainActor in RunProgress.shared.set(f) } }
             await MainActor.run { RunProgress.shared.end() }
             guard let out else { return .failure(.failed(b)) }
             return .success(.video(out.url))
@@ -1610,8 +1610,12 @@ enum ChainText {
     // MARK: video size limits
 
     /// Size limits a video tool can pick, in megabytes: chat apps, email, and upload forms.
-    static let videoLimits = [10, 16, 25, 50, 100]
-    static func videoLimit(_ setting: String?) -> Int { min(2000, max(1, Int(Double(setting ?? "") ?? 25))) }
+    static let videoLimits: [Double] = [10, 16, 25, 50, 100]
+    /// 24 Dec: was whole megabytes, so "under 500 KB" made a video of up to 1 MB and "1.5 MB" was cut to 1.
+    static func videoLimit(_ setting: String?) -> Double { limit(setting, or: 25, 2000) }
+    private static func limit(_ s: String?, or usual: Double, _ most: Double) -> Double { let v = Double(s ?? "") ?? usual; return v > 0 ? min(most, max(0.01, v)) : 1 }
+    /// A limit in bytes, counted as upload sites and the phone count them: 1 MB is 1,000,000, 1 KB is 1,000.
+    static func bytes(_ mb: Double) -> Int { Int((mb * 1_000_000).rounded(.down)) }
 
     // MARK: trimming a video
 
@@ -1630,8 +1634,8 @@ enum ChainText {
     // MARK: pages of a PDF
 
     /// Size limits a PDF tool can pick, in megabytes.
-    static let pdfLimits = [1, 2, 5, 10, 20]
-    static func pdfLimit(_ setting: String?) -> Int { min(200, max(1, Int(Double(setting ?? "") ?? 5))) }
+    static let pdfLimits: [Double] = [0.2, 0.5, 1, 2, 5, 10, 20]
+    static func pdfLimit(_ setting: String?) -> Double { limit(setting, or: 5, 200) }
     /// "1-3, 5" as page positions counted from zero, in the order written, without repeats, only pages that exist.
     /// Empty or unreadable means every page.
     static func pageList(_ setting: String, count: Int) -> [Int] {
@@ -1777,6 +1781,9 @@ enum ChainText {
         let n = name.trimmingCharacters(in: .whitespacesAndNewlines)
         if let t = ChainTemplates.all.first(where: { $0.name.caseInsensitiveCompare(n) == .orderedSame }),
            t.steps.map(\.block) == c.steps.map(\.block), !sameChoices(t, c) { return true }
+        // "…under 8 MB" on a tool that now aims at 200 KB: two tools for two sizes would carry one name.
+        let limits = c.steps.filter { [.pdfShrink, .shrinkImage, .videoShrink].contains($0.block) }.compactMap { Double($0.settings["mb"] ?? "") }, named = ChainPlanner.sizes(in: n).map(\.mb)
+        if !limits.isEmpty, !named.isEmpty, !named.contains(where: { a in limits.contains { abs($0 - a) < 0.0001 } }) { return true }
         let into = Set(c.steps.filter { $0.block == .translate }.map { languageCode($0.settings["to"]) })
         guard !into.isEmpty else { return false }
         let said = languages.filter { n.range(of: "\\b(?:into|in|to) \(NSRegularExpression.escapedPattern(for: $0.name))\\b", options: [.regularExpression, .caseInsensitive]) != nil }
@@ -1792,7 +1799,7 @@ enum ChainText {
         if L("Tidy text") != "Tidy text" { return ownSentence(chain) }
         let parts: [String] = chain.steps.enumerated().map { i, st in
             var t = st.block.title
-            if let mb = st.settings["mb"], !mb.isEmpty, [.pdfShrink, .shrinkImage, .videoShrink].contains(st.block) { t += " under \(mb) MB" }
+            if let mb = st.settings["mb"], !mb.isEmpty, [.pdfShrink, .shrinkImage, .videoShrink].contains(st.block) { t += " under \(Double(mb).map(ChainImage.limitLabel) ?? mb + " MB")" }
             if st.block == .translate, let l = languages.first(where: { $0.code == languageCode(st.settings["to"]) }) { t += " into \(l.name)" }
             if st.block == .voiceChange, let v = voices.first(where: { $0.id == st.settings["voice"] }) { t += " to \(v.name.lowercased())" }
             if st.each == true { t += st.takes == .pdf ? " on every page" : " line by line" }
@@ -1814,7 +1821,7 @@ enum ChainText {
     private static func ownSentence(_ chain: Chain) -> String {
         var parts: [String] = chain.steps.map { st in
             var t = L(st.block.title), more: [String] = []
-            if let mb = st.settings["mb"], !mb.isEmpty, [.pdfShrink, .shrinkImage, .videoShrink].contains(st.block) { more.append("\(mb) MB") }
+            if let mb = st.settings["mb"], !mb.isEmpty, [.pdfShrink, .shrinkImage, .videoShrink].contains(st.block) { more.append(Double(mb).map(ChainImage.limitLabel) ?? mb + " MB") }
             if st.block == .translate, let l = languages.first(where: { $0.code == languageCode(st.settings["to"]) }) { more.append(ownLanguageName(l.code)) }
             if st.block == .voiceChange, let v = voices.first(where: { $0.id == st.settings["voice"] }) { more.append(L(v.name)) }
             if st.each == true { more.append(L(st.takes == .pdf ? "every page" : "line by line")) }

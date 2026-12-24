@@ -36,6 +36,7 @@ struct AudioTagsView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .asksBeforeLeaving(editing || many.count > 1)
         .toolFilesMany(isPresented: $showFiles, accepts: [.audio]) { open($0) }
         .handoffAll("audiotags") { got in open(got.compactMap { ToolHandoff.fileURL($0) }) }
         .onChange(of: artPick) { _, item in

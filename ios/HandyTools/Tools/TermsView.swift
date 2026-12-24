@@ -50,6 +50,7 @@ struct TermsView: View {
             Text(L("This explains the text in everyday words. It isn't legal advice. For questions about your rights, ask a lawyer or the company."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
         }
+        .asksBeforeLeaving(result != nil)
         .onChange(of: picks) { _, items in if !items.isEmpty { readShots(items) } }
         .handoff("terms") { p in
             if case .text(let t) = p {

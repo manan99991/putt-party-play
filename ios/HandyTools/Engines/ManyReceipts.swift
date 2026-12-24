@@ -21,6 +21,10 @@ import Vision
     private var job: Task<Void, Never>?
     /// What the rules read first, so a better reading that comes later never writes over something the person has typed.
     private var touched = Set<String>()
+    /// In the sheet already, and whether the list was looked at: only a list someone opened, with receipts still in no sheet, is asked about.
+    @Published var addedIDs = Set<String>()
+    @Published var looked = false
+    var unsaved: Bool { looked && entries.contains { !addedIDs.contains($0.id) } }
 
     var count: Int { max(seen, entries.count) }
     var left: Int { found.filter { $0 == .waiting }.count }
