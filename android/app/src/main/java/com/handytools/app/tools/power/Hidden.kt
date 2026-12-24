@@ -37,21 +37,25 @@ object Hidden {
     private fun clock(c: FileChannel, b: Box): Pair<Long, Long> { val v = bytes(c, b.from, 32); return if (v.get(0).toInt() == 1) (v.getInt(20).toLong() and 0xFFFFFFFFL) to v.getLong(24) else (v.getInt(12).toLong() and 0xFFFFFFFFL) to (v.getInt(16).toLong() and 0xFFFFFFFFL) }
 
     private fun read(c: FileChannel): Shown? {
-        val moov = boxes(c, 0, c.size()).one("moov") ?: return null; val top = boxes(c, moov.from, moov.to); val film = clock(c, top.one("mvhd") ?: return null).first.coerceAtLeast(1); var hidden = false; var shown = 0L
+        val moov = boxes(c, 0, c.size()).one("moov") ?: return null; val top = boxes(c, moov.from, moov.to); val film = clock(c, top.one("mvhd") ?: return null).first.coerceAtLeast(1); var hidden = false; var pictures = 0L; var sounds = 0L
         for (t in top.filter { it.name == "trak" }) { val trak = boxes(c, t.from, t.to); val mdia = trak.one("mdia")?.let { boxes(c, it.from, it.to) } ?: continue
             val kind = mdia.one("hdlr")?.let { h -> bytes(c, h.from + 8, 4).let { b -> ByteArray(4).also { b.get(it) }.toString(Charsets.ISO_8859_1) } }; if (kind != "vide" && kind != "soun") continue
-            val (units, whole) = clock(c, mdia.one("mdhd") ?: continue); val list = trak.one("edts")?.let { boxes(c, it.from, it.to).one("elst") } ?: continue
-            val b = bytes(c, list.from, minOf(list.to - list.from, 65_536L).toInt()); val long = b.get(0).toInt() == 1; val n = b.getInt(4); val parts = ArrayList<Pair<Long, Long>>(); var p = 8
-            for (i in 0 until n) { if (p + (if (long) 20 else 12) > b.limit()) break; val d = if (long) b.getLong(p) else b.getInt(p).toLong() and 0xFFFFFFFFL; val m = if (long) b.getLong(p + 8) else b.getInt(p + 4).toLong(); if (m >= 0) parts += m to d; p += if (long) 20 else 12 }
-            if (parts.isEmpty() || units <= 0) continue
+            val (units, whole) = clock(c, mdia.one("mdhd") ?: continue); val list = trak.one("edts")?.let { boxes(c, it.from, it.to).one("elst") }
+            if (units <= 0) continue
+            if (list == null) { val all = whole * 1_000_000 / units; if (kind == "vide") pictures = maxOf(pictures, all) else sounds = maxOf(sounds, all); continue }
+            val b = bytes(c, list.from, minOf(list.to - list.from, 65_536L).toInt()); val long = b.get(0).toInt() == 1; val n = b.getInt(4); val parts = ArrayList<Pair<Long, Long>>(); var p = 8; var late = 0L
+            for (i in 0 until n) { if (p + (if (long) 20 else 12) > b.limit()) break; val d = if (long) b.getLong(p) else b.getInt(p).toLong() and 0xFFFFFFFFL; val m = if (long) b.getLong(p + 8) else b.getInt(p + 4).toLong(); if (m >= 0) parts += m to d else if (parts.isEmpty()) late += d; p += if (long) 20 else 12 }
+            if (parts.isEmpty()) continue
             // Films with pictures that lean on later ones count from the first one shown, not from zero.
             val lead = mdia.one("minf")?.let { boxes(c, it.from, it.to).one("stbl") }?.let { boxes(c, it.from, it.to).one("ctts") }?.let { x -> bytes(c, x.from, 16).let { v -> if (v.remaining() >= 16 && v.getInt(4) > 0) v.getInt(12).toLong().coerceAtLeast(0) else 0L } } ?: 0L
             fun us(x: Long) = x * 1_000_000 / units
             val all = parts.sumOf { it.second } * 1_000_000 / film
-            if (kind == "vide") shown = maxOf(shown, all) else if (shown == 0L) shown = all
+            // A track that starts late: Android writes its part too short by just that much, and nothing is hidden.
+            val wait = late * 1_000_000 / film; if (kind == "vide") pictures = maxOf(pictures, wait + all) else sounds = maxOf(sounds, wait + all)
             val from = us(parts[0].first - lead); val end = us(parts.last().first - lead) + parts.last().second * 1_000_000 / film
-            if (parts.size > 1 || from > (if (kind == "soun") HEAD * 2 else HEAD) || all > 0 && whole > 0 && us(whole) - end > TAIL) hidden = true
+            if (parts.size > 1 || from > (if (kind == "soun") HEAD * 2 else HEAD) || all > 0 && whole > 0 && us(whole) - end > TAIL + wait) hidden = true
         }
+        val shown = if (pictures > 0) pictures else sounds
         return if (hidden && shown > 0) Shown(shown) else null
     }
 }
