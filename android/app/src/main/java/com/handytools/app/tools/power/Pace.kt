@@ -93,6 +93,8 @@ object Pace {
         story = ""; unseen = false; if (!Speeds.ok(rate)) return null
         val v = withContext(Dispatchers.IO) { look(ctx, uri) }; if (v.width == 0) { note("it can't be read"); return null }
         val src = through(ctx, uri).let { r -> withContext(Dispatchers.IO) { Hidden.of(ctx, uri) }?.let { h -> Read(r.all, r.times.filter { it < h.us - 1_000 }, h.us, r.why) } ?: r }; src.why?.let { return damaged(ctx, uri, it) }
+        // The film itself is opened at five moments before any work: a hole inside one big picture shows in no list, and what leans on it stands still for ten minutes.
+        moments(ctx, uri, src.times.ifEmpty { listOf(0L) })?.let { bad -> if (bad.damage || bad.none && !v.hdr && withContext(Dispatchers.IO) { opener(ctx, uri) }) return damaged(ctx, uri, bad.why) }
         val loud = v.sound && rate <= Speeds.SOUND && v.seconds / rate > 0.06        // shorter than one piece of sound: there's nothing to hear
         var soundFrom = v.soundAt
         val copies = v.plain && v.fps * rate <= Speeds.SHOWN; val part = if (copies) 0.85f else 0.25f
@@ -139,7 +141,7 @@ object Pace {
 
     /** What to say with a finished video when a stretch of the original's sound held nothing. */
     fun silent(ctx: Context, uri: Uri, rate: Double): String? = listOfNotNull(if (rate > Speeds.SOUND) null else com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(uri, 0, Hidden.of(ctx, uri)?.let { it.us / 1000 } ?: 0)), sound = true),
-        if (unseen) com.handytools.app.I18n.t("This phone can't open HDR videos, so Tenzy couldn't look at the result. Check it before you delete the original.") else null).joinToString(" ").ifEmpty { null }
+        if (unseen) com.handytools.app.I18n.t("This phone can't open HDR videos, so Tenzy couldn't check the result. Keep the original until you've seen the new one play.") else null).joinToString(" ").ifEmpty { null }
 
     // ------------------------------------------------------------------ is it whole
 
@@ -179,6 +181,8 @@ object Pace {
         if (copied && bad.none && hdr) { unseen = true; note("${bad.why}, and it's HDR: copied as it was, and said"); return null }
         return bad
     }
+    /** Whether this phone says it has a reader for that kind of film. If it has and nothing opens, it's the film. */
+    private fun opener(ctx: Context, uri: Uri): Boolean = runCatching { val x = MediaExtractor(); try { x.setDataSource(ctx, uri, null); val f = (0 until x.trackCount).map { x.getTrackFormat(it) }.first { it.getString(MediaFormat.KEY_MIME).orEmpty().startsWith("video/") }; android.media.MediaCodecList(android.media.MediaCodecList.REGULAR_CODECS).findDecoderForFormat(f) != null } finally { x.release() } }.getOrDefault(false)
     private suspend fun moments(ctx: Context, uri: Uri, times: List<Long>): Wrong? {
         var shut = 0; var unknown = 0; val at = (0..4).map { times[(times.size - 1) * it / 4] }.distinct()
         for (t in at) { currentCoroutineContext().ensureActive(); when (withContext(Dispatchers.IO) { opens(ctx, uri, t) ?: opens(ctx, uri, t) }) { true -> {}; false -> shut++; null -> unknown++ } }

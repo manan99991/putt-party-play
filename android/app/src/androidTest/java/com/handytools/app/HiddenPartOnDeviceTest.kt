@@ -53,9 +53,9 @@ class HiddenPartOnDeviceTest {
                 if (!fed) { val i = c.dequeueInputBuffer(5_000); if (i >= 0) { val size = if (x.sampleTrackIndex < 0) -1 else x.readSampleData(c.getInputBuffer(i)!!, 0); if (size < 0) { c.queueInputBuffer(i, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM); fed = true } else { c.queueInputBuffer(i, 0, size, 1_000_000L + n++ * 33_333L, 0); x.advance() } } }
                 val o = c.dequeueOutputBuffer(info, 5_000)
                 if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) { val q = c.outputFormat; if (kind == "audio/") { hz = q.getInteger("sample-rate"); ch = q.getInteger("channel-count") } }
-                if (o >= 0) { if (kind == "video/") c.getOutputImage(o)?.let { p -> fun at(k: Int): Int { val l = p.planes[k]; val w = if (k == 0) p.width / 2 else p.width / 4; val h = if (k == 0) p.height / 2 else p.height / 4; return l.buffer.get(h * l.rowStride + w * l.pixelStride).toInt() and 255 }
+                if (o >= 0) { if (kind == "video/" && (info.size > 0 || info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM == 0)) c.getOutputImage(o)?.let { p -> fun at(k: Int): Int { val l = p.planes[k]; val w = if (k == 0) p.width / 2 else p.width / 4; val h = if (k == 0) p.height / 2 else p.height / 4; return l.buffer.get(h * l.rowStride + w * l.pixelStride).toInt() and 255 }
                         val u = at(1); val v = at(2); if (v > 170) red++ else if (u > 170) blue++ else green++; p.close() }
-                    else if (info.size > 0) { val s = c.getOutputBuffer(o)!!.order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer(); for (i in 0 until info.size / 2 step ch) pcm += s.get(i) / 32768f }
+                    else if (kind == "audio/" && info.size > 0) { val s = c.getOutputBuffer(o)!!.order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer(); for (i in 0 until info.size / 2 step ch) pcm += s.get(i) / 32768f }
                     c.releaseOutputBuffer(o, false); if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) break } }
             c.release(); x.release()
             if (kind == "audio/") { val w = hz / 20; for (k in 0 until pcm.size / w) { val part = pcm.subList(k * w, (k + 1) * w); fun power(freq: Double): Double { val a = 2 * cos(2 * Math.PI * freq / hz); var p = 0.0; var q = 0.0; for (s in part) { val r = s + a * p - q; q = p; p = r }; return sqrt(abs(p * p + q * q - a * p * q)) / w }
