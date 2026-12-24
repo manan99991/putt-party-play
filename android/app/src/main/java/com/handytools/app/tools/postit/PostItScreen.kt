@@ -205,7 +205,7 @@ fun PostItScreen() {
         if (working) {
             Text(I18n.t("Getting it ready for every app you picked"), Modifier.comeIntoView(started, 160), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(6.dp))
-            com.handytools.app.ui.WorkProgress(step.ifEmpty { "Getting it ready…" }, (part * 100).toInt(), if (part > 0f) 100 else 0, started)
+            com.handytools.app.ui.WorkProgress(step.ifEmpty { "Getting it ready…" }, (part * 10_000).toInt(), if (part > 0f) 10_000 else 0, started)
             job?.let { j -> HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("post-stop")) { j.cancel(); job = null; working = false; if (made.isEmpty()) source = null } }
             Spacer(Modifier.height(12.dp))
         }

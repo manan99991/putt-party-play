@@ -223,7 +223,7 @@ fun BusinessCardsScreen() {
             val more: @Composable () -> Unit = {
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (reading) WorkProgress("Reading your cards…", (progress * 100).toInt(), 100, started)
+                    if (reading) WorkProgress("Reading your cards…", (progress * 10_000).toInt(), 10_000, started)
                     else {
                         HPrimaryButton("Scan cards with the camera", Modifier.fillMaxWidth().testTag("cards-scan")) { scan() }
                         HSecondaryButton("Choose card photos", Modifier.fillMaxWidth().testTag("cards-pick")) {

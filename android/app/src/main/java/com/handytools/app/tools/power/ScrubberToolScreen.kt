@@ -366,7 +366,7 @@ fun ScrubberToolScreen() {
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary,
             )
             if (videoWorking) {
-                com.handytools.app.ui.WorkProgress("Scrubbing video…", ((videoProgress ?: 0f) * 100).toInt(), if ((videoProgress ?: 0f) > 0f) 100 else 0, started)
+                com.handytools.app.ui.WorkProgress("Scrubbing video…", ((videoProgress ?: 0f) * 10_000).toInt(), if ((videoProgress ?: 0f) > 0f) 10_000 else 0, started)
                 com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Stop"), Modifier.fillMaxWidth().testTag("scrub-stop")) { job?.cancel(); job = null; videoWorking = false; videoProgress = null }
             }
             Spacer(Modifier.height(HandyTokens.Space12))

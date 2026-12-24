@@ -400,7 +400,7 @@ fun ConverterToolScreen() {
         if (working) {
             Spacer(Modifier.height(HandyTokens.Space12))
             val began = remember { System.currentTimeMillis() }
-            com.handytools.app.ui.WorkProgress("Converting…", ((progress ?: 0f) * 100).toInt(), if ((progress ?: 0f) > 0f) 100 else 0, began)
+            com.handytools.app.ui.WorkProgress("Converting…", ((progress ?: 0f) * 10_000).toInt(), if ((progress ?: 0f) > 0f) 10_000 else 0, began)
             com.handytools.app.ui.HTextButton("Stop", Modifier.fillMaxWidth().testTag("convert-stop")) { job?.cancel(); job = null; working = false; progress = null }
         }
 

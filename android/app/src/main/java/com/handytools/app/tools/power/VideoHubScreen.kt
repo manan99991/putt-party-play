@@ -305,7 +305,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
         Spacer(Modifier.size(16.dp))
         if (working) {
             Column(Modifier.testTag("video-progress").comeIntoView(began, 120)) {
-                com.handytools.app.ui.WorkProgress("Working…", (part * 100).toInt(), if (part > 0f) 100 else 0, began)
+                com.handytools.app.ui.WorkProgress("Working…", (part * 10_000).toInt(), if (part > 0f) 10_000 else 0, began)
                 Text(I18n.t("you can leave, it keeps going").replaceFirstChar { it.uppercase() }, color = Handy.palette.textSecondary, fontSize = 12.sp)
                 com.handytools.app.ui.HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("video-stop")) { job?.cancel(); job = null; working = false }
             }

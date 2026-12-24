@@ -745,7 +745,7 @@ fun MediaToolScreen() {
 @Composable
 private fun Going(words: String, part: Float?, onStop: () -> Unit) {
     val began = remember { System.currentTimeMillis() }
-    com.handytools.app.ui.WorkProgress(words, ((part ?: 0f) * 100).toInt(), if ((part ?: 0f) > 0f) 100 else 0, began)
+    com.handytools.app.ui.WorkProgress(words, ((part ?: 0f) * 10_000).toInt(), if ((part ?: 0f) > 0f) 10_000 else 0, began)
     com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Stop"), Modifier.fillMaxWidth().testTag("media-stop")) { onStop() }
 }
 
