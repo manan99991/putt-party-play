@@ -1,0 +1,22 @@
+
+## shrink photos
+{Back} | Shrink big photos | Shrink big photos | Only photos: make the biggest ones smaller | Smaller copies that look the same, with their date and place kept. You see each one before you keep it. | {Find big photos} | Find big photos | {Free up space in bulk (photos + videos)} | Free up space in bulk (photos + videos)
+ASK1 Allow Tenzy to access photos and videos on this device? | Select photos and videos | Allow all | Don’t allow
+ASK2 {Back} | Shrink big photos | Shrink big photos | Only photos: make the biggest ones smaller | 9 photos and videos · 51.2 MB in all | Pick none | 14.9 MB | Photo · motion.jpg | 14.7 MB | Photo · place.jpg | 14.7 MB | Photo · plain.jpg | 1.5 MB | Photo · IMG_2041.jpg | 1.4 MB | Photo · IMG_2042.jpg | 1.4 MB | Photo · IMG_2043.jpg | 1.1 MB | Photo · qr on the wall.jpg | 1.1 MB | Photo · scan bill.jpg
+        android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_MEDIA_IMAGES: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_MEDIA_VIDEO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.ACCESS_MEDIA_LOCATION: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Row: 50 _display_name=motion.jpg, _size=14857329, datetaken=NULL, relative_path=DCIM/Camera/, is_favorite=0
+Row: 51 _display_name=place.jpg, _size=14629122, datetaken=NULL, relative_path=DCIM/Camera/, is_favorite=0
+Row: 52 _display_name=plain.jpg, _size=14625916, datetaken=NULL, relative_path=DCIM/Camera/, is_favorite=0
+
+Row: 2 _display_name=film place.mov, _size=22627886, datetaken=1718704800000, relative_path=DCIM/Camera/, is_favorite=0
+Row: 3 _display_name=film plain.mp4, _size=22627805, datetaken=1718704800000, relative_path=DCIM/Camera/, is_favorite=0
+Row: 4 _display_name=film slow.mp4, _size=15604199, datetaken=1718877600000, relative_path=DCIM/Camera/, is_favorite=0
+
+FOUND {Back} | Shrink big photos | Shrink big photos | Only photos: make the biggest ones smaller | 9 photos and videos · 51.2 MB in all | Pick none | 14.9 MB | Photo · motion.jpg | 14.7 MB | Photo · place.jpg | 14.7 MB | Photo · plain.jpg | 1.5 MB | Photo · IMG_2041.jpg | 1.4 MB | Photo · IMG_2042.jpg | 1.4 MB | Photo · IMG_2043.jpg | 1.1 MB | Photo · qr on the wall.jpg | 1.1 MB | Photo · scan bill.jpg
+{Back} | Shrink big photos | Shrink big photos | Only photos: make the biggest ones smaller | 9 photos and videos · 51.2 MB in all | Pick none | 14.9 MB | Photo · motion.jpg | 14.7 MB | Photo · place.jpg | 14.7 MB | Photo · plain.jpg | 1.5 MB | Photo · IMG_2041.jpg | 1.4 MB | Photo · IMG_2042.jpg | 1.4 MB | Photo · IMG_2043.jpg | 1.1 MB | Photo · qr on the wall.jpg | 1.1 MB | Photo · scan bill.jpg | 1.1 MB | Photo · IMG_2044.jpg | {Shrink 9} | Shrink 9
+
+[86 s]
