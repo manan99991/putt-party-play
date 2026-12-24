@@ -59,7 +59,7 @@ enum PlanProof {
         Block.videoCelebrate: #"\b(?:celebrat\w*|birthday|christmas|new year|diwali|eid|holi|wedding|anniversary|easter|halloween|valentine\w*|snow|fireworks|confetti|greeting|hanukkah|thanksgiving|party|decorat\w*|congrat\w*|graduat\w*|festival|merry|happy)\b"#,
         Block.postTo: #"\b(?:post\w*|upload\w*|publish\w*|share\w*|tiktok|reels?|instagram|insta|youtube|shorts|facebook|snapchat|twitter|status|stor(?:y|ies)|social|ready)\b"#,
         Block.voiceChange: #"\b(?:voice|sound\w*|chipmunk|robot|deep\w*|giant|squeaky|funny|scary|monster|alien|radio|high|low)\b"#,
-        Block.pdfLock: #"\b(?:lock\w*|passwords?|protect\w*|encrypt\w*|secur\w*|private|copy\w*|confidential|only|nobody)\b"#,
+        Block.pdfLock: #"\b(?:lock\w*|passwords?|protect\w*|encrypt\w*|secur\w*|private|copy\w*|print\w*|confidential|draft|only|nobody)\b"#,
         Block.pdfPages: #"\b(?:pages?|join\w*|merg\w*|combin\w*|together|into one|one pdf|single|put|add\w*|stitch\w*|attach\w*)\b"#,
         Block.translate: #"\b(?:translat\w*|english|spanish|french|german|italian|portuguese|hindi|japanese|chinese|arabic|russian|korean|dutch|polish|turkish|greek|ukrainian|indonesian|vietnamese|thai|swedish|language|foreign|understand)\b"#,
         Block.summarize: #"\b(?:summar\w*|short\w*|gist|points?|tl;?dr|brief\w*|sum|boil|sentences?|minutes|main|quick\w*|long|explain\w*|condens\w*)\b"#,
