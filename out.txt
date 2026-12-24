@@ -1,0 +1,52 @@
+kit ok
+=== page
+details before: {'defaultLanguage': 'en-US', 'contactWebsite': 'https://reckato.com/zzzwarm/', 'contactEmail': 'support@reckato.com'}
+listing text en-US
+  icon icon.png
+  featureGraphic feature.png
+  phoneScreenshots 01-17.jpg
+  phoneScreenshots 02-36.jpg
+  phoneScreenshots 03-118.jpg
+  phoneScreenshots 04-74.jpg
+  phoneScreenshots 05-map.jpg
+  phoneScreenshots 06-armory.jpg
+  phoneScreenshots 07-97.jpg
+listing saved
+exit 0
+=== products
+Google Play products for com.zzzwarm.game: 26 one-time + 2 subscriptions
+signed in as the service account tenzy-ci@firm-pentameter-237505.iam.gserviceaccount.com
++ zz_starter created + active ($1.99, 174 countries)
++ zz_world_4 created + active ($4.99, 174 countries)
++ zz_world_5 created + active ($4.99, 174 countries)
++ zz_world_6 created + active ($4.99, 174 countries)
++ zz_world_7 created + active ($4.99, 174 countries)
++ zz_world_8 created + active ($4.99, 174 countries)
++ zz_world_9 created + active ($4.99, 174 countries)
++ zz_world_10 created + active ($4.99, 174 countries)
++ zz_all_worlds_7 created + active ($20.99, 174 countries)
++ zz_hero_duvet created + active ($3.99, 174 countries)
++ zz_hero_kettle created + active ($3.99, 174 countries)
++ zz_hero_nan created + active ($3.99, 174 countries)
++ zz_hero_disco created + active ($3.99, 174 countries)
++ zz_heroes_all created + active ($9.99, 174 countries)
++ zz_gems_20 created + active ($0.99, 174 countries)
++ zz_gems_110 created + active ($4.99, 174 countries)
++ zz_gems_240 created + active ($9.99, 174 countries)
++ zz_gems_520 created + active ($19.99, 174 countries)
++ zz_gems_1400 created + active ($49.99, 174 countries)
++ zz_gold_1000 created + active ($0.99, 174 countries)
++ zz_gold_5500 created + active ($4.99, 174 countries)
++ zz_gold_12000 created + active ($9.99, 174 countries)
++ zz_gold_26000 created + active ($19.99, 174 countries)
++ zz_gold_70000 created + active ($49.99, 174 countries)
++ zz_pack_powers created + active ($1.99, 174 countries)
++ zz_pack_helpers created + active ($1.99, 174 countries)
+= zz_plus_monthly exists
+  7-day free trial offer created
+  free trial active
+= zz_plus_yearly exists
+  7-day free trial offer created
+  free trial active
+done: every product is in Google Play and active
+exit 0
