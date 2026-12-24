@@ -386,7 +386,7 @@ final class ToolOutputQualityTests: XCTestCase {
             }
         }
         // Hide faces: every face found before is gone after.
-        for (name, face) in try photos("face-") {
+        for (name, face) in try self.photos("face-") {
             for (v, img) in [("as taken", face), ("farther away", Self.farther(face))] {
                 guard let c = chain("share-shield") else { continue }
                 n += 1

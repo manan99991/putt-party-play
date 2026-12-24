@@ -28,13 +28,6 @@ enum DataGrab {
     static func detect(_ given: String) -> Kind {
         let text = ReceiptWords.prepared(given)
         let lower = text.lowercased()
-        // "14 days from Nov 28" is 12 December. A line whose day isn't certain gives none: never the day it's counted from.
-        var guessed: Set<String> = [], counted = false
-        let text = text.split(separator: "\n", omittingEmptySubsequences: false).map { l -> String in
-            let r = DayCount.read(String(l), now: now); counted = counted || r.counted
-            if r.unclear { guessed.insert(squash(r.text)) }
-            return r.text
-        }.joined(separator: "\n")
         let lines = text.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
         let moneyLines = lines.filter { $0.range(of: moneyPattern, options: .regularExpression) != nil }.count
         if headedTable(lines) { return .table }
@@ -646,6 +639,13 @@ enum DataGrab {
     static func event(_ text: String, heights: [String: CGFloat] = [:], now: Date = Date()) -> Event {
         var e = Event()
         // Stock watermarks are read in pieces ("utterstoc", "hutterstock") stuck to real words: cut them out.
+        // "14 days from Nov 28" is 12 December. A line whose day isn't certain gives none: never the day it's counted from.
+        var guessed: Set<String> = [], counted = false
+        let text = text.split(separator: "\n", omittingEmptySubsequences: false).map { l -> String in
+            let r = DayCount.read(String(l), now: now); counted = counted || r.counted
+            if r.unclear { guessed.insert(squash(r.text)) }
+            return r.text
+        }.joined(separator: "\n")
         let lines = text.split(whereSeparator: \.isNewline).map { stripWatermark(String($0)).trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty && !isWatermark($0) }
         // Posters set the day and time between bullets and icons ("WHEN× © 9PM • 12 MARCH"): read them as spaces.
         let flat = lines.map { columns($0).joined(separator: " ").replacingOccurrences(of: #"[•·×©®™|◆●▪︎★☆]+"#, with: " ", options: .regularExpression)
