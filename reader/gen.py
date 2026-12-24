@@ -66,6 +66,16 @@ MARKOF={'pullReceipt':'receipt','expenseRow':'receipt','addToList':'receipt','re
  'wifiQr':'writing','readCode':'qr','priceCompare':'price-tag product','@sorted':'bill invoice','@parksign':'parking-sign','@planner':'whiteboard list','actionItems':'whiteboard handwriting letter','readText':'handwriting book-page letter recipe writing','translate':'letter menu writing','speechText':'speech','@meetingnotes':'speech',
  '@ringtone':'song','watermark':'id','@seeread':'medicine-label food-label','@fixit':'error object','summarize':'letter book-page long','sticker':'animal person','@comicstrip':'person','enhance':'person place food','@stitch':'chat','voiceChange':'speech','@textstudio':'message question'}
 KMARK={'photo':'person animal plant food product place object plain-photo receipt letter writing menu poster form'.split(),'video':'vertical long screen-recording none'.split(),'audio':'speech song long'.split(),'pdf':'typed-pdf scanned-pdf form contract invoice letter'.split(),'text':'phone web-link event question message none'.split(),'link':['none']}
+def opts(p):
+    """One of the ways a pattern can be said: (a|b|) picks one, also inside another."""
+    while True:
+        m=re.search(r'\(([^()]*\|[^()]*)\)',p)
+        if not m: return re.sub(r' +',' ',p).strip()
+        p=p[:m.start()]+r.choice(m.group(1).split('|'))+p[m.end():]
+GRAM={g:{} for g in LANGS}
+for l in open(D+'/grammar.txt'):
+    if l[0]=='#' or l.count('|')<2: continue
+    g,i,p=l.rstrip('\n').split('|',2); assert i in IX,l; GRAM[g].setdefault(i,[]).append(p)
 def held(g,ph): return int(hashlib.md5((g+'|'+ph).encode()).hexdigest(),16)%12==0
 r=random.Random()
 def num(s):
@@ -117,10 +127,12 @@ def noise(g,segs,level):
             if s[1]=='O': s[0]=s[0].replace('、',r.choice([' ',''])).replace('，',r.choice([' ','']))
     return segs
 FIRST_OK=lambda ph:len(ph)<70
+OWN={h for v in HOME.values() for h in v}
 class Gen:
     def __init__(s,split,seed):
         s.split=split; r.seed(seed)
         s.B={g:{i:[p for p in ps if held(g,p)==(split=='check')] for i,ps in BANK[g].items()} for g in LANGS}
+        s.G={g:{i:[p for p in ps if held(g,p)==(split=='check')] for i,ps in GRAM[g].items()} for g in LANGS}
         for g in LANGS: s.B[g]={i:p for i,p in s.B[g].items() if p}
         s.said=[(q,i) for i,qs in APP['said'].items() for q in qs if held('said',q)==(split=='check')]
         s.flows=[(f['name'][g],f['steps'],g) for f in APP['flows'] for g in f['name'] if held('flow',f['name']['en'])==(split=='check')]
@@ -142,6 +154,11 @@ class Gen:
         if n!='1' and r.random()<.5: m.append(r.choice(['same-kind','same-paper','mixed']))
         return k,n,list(dict.fromkeys(m))
     def one(s,g,i,pron=False):
+        p=s.G[g].get(i)
+        if p and r.random()<(.8 if i[0]=='>' else .5):
+            for _ in range(5):
+                x=opts(r.choice(p))
+                if not near(x): return x
         return r.choice(s.B[g][i])
     def wrap(s,g,segs):
         T=L[g]; sp='' if g in NOSPACE else ' '
@@ -237,9 +254,9 @@ class Gen:
         elif q<.65 and t['keys']: x=' '.join(r.sample(t['keys'],min(len(t['keys']),r.choice([1,1,2])))); g='en'
         elif q<.8: x=t['blurb'].get(g,t['blurb']['en'])
         else: x=t['name'].get(g,t['name']['en']); w=r.choice(T['open']); a,b=w.split('{x}'); return s.pack(g,[[a+x+b,'O']],'open','none',{},[],None if r.random()<.8 else s.ctx(r.choice(START[:7]),[],1),'tool',routes=[rt],plan=False)
-        it='@'+rt; return s.pack(g,[[x,'O']],'open','none',{it:1} if it in IX else {},[it] if it in IX else [],None,'tool',routes=[rt],plan=it in IX)
+        it='@'+rt; return s.pack(g,[[x,'O']],'open','none',{it:1} if it in IX and rt not in OWN else {},[it] if it in IX and rt not in OWN else [],None,'tool',routes=[rt],plan=it in IX and rt not in OWN)
     def saying(s):
-        q,i=r.choice(s.said); segs=[[q,'O']]; it='@'+i; plan=it in IX
+        q,i=r.choice(s.said); segs=[[q,'O']]; it='@'+i; plan=it in IX and i not in OWN
         return s.pack('en',s.wrap('en',segs),'do',TAKES.get(it,'none'),{it:1} if plan else {},[it] if plan else [],s.ctx(TAKES.get(it,'none'),[it],.3),'said',routes=[i],plan=plan)
     def flow(s):
         n,st,g=r.choice(s.flows); st=[x for x in st if x in IX]; start=TAKES.get(st[0],'none') if st else 'none'

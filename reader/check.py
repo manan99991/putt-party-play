@@ -8,11 +8,14 @@ def run(S,t,c=None):
     i,o,sp=ids(t,c); r=S.run(None,{'ids':np.array([i]),'mask':np.ones((1,len(i)),dtype=np.int64)}); return [x[0] for x in r],o,sp
 S=sess('reader-int8.onnx',2)
 def of(rows): return [(a,s,k,no,score.plans(*run(S,s.lower())[0][2:5])) for a,k,no,s in rows]
-if len(sys.argv)>2:
+short=sys.argv[2:]==['short']
+if len(sys.argv)>2 and not short:
     score.report(sys.argv[2],of([l.rstrip('\n').split('\t') for l in open(sys.argv[2]) if l.count('\t')==3])); sys.exit()
 rows=[l.rstrip('\n').split('\t') for l in open(gen.D+'/sets1-9.tsv')]
 for f in('reader.onnx','reader-int8.onnx'):
+    if short and f=='reader.onnx': continue
     S=sess(f,2); bad=score.report('sets 1 to 9, '+f,of(rows))
+if short: sys.exit()
 for b in bad: print(' | '.join(b))
 for n in(1,2):
     S=sess('reader-int8.onnx',n); t=[]
@@ -30,6 +33,7 @@ for x in ex:
     if x['rt']:
         k=[gen.ROUTES[i] for i in np.argsort(-o[5])[:3]]; r1[2]+=1; r1[0]+=k[0] in x['rt']; r1[1]+=any(i in x['rt'] for i in k)
     if x['src']=='tool': wr[1]+=1; wr[0]+=k[0] in x['rt']
+    if x['src'][:2] not in('do','ne','fi'): got=None
     if x['plan'] and x['ord']:
         no=[i for i,v in x['it'].items() if v<0]; kept.append((x['g']+':'+x['src'],x['t'],'+'.join(x['ord']),no[0] if no else '',score.plans(*o[2:5])))
         if x['src']=='file': f[1]+=1; f[0]+=score.right(kept[-1][4][0],kept[-1][2])
@@ -39,6 +43,7 @@ for x in ex:
         if n!='O' and last==n and got: got[-1][1]=b
         elif n!='O': got.append([a,b,n])
         last=n
+    if x['src'][:2] not in('do','ne','fi'): continue
     g=lambda q:set((x['t'][a:b].strip(' ,.!?。、，"“”「」'),n) for a,b,n in q); A,B=g(x['sp']),g(got); sp[0]+=len(A&B); sp[1]+=len(B); sp[2]+=len(A)
 score.report('kept apart',[(a.split(':')[0]+':',b,c,d,e) for a,b,c,d,e in kept]); 
 by={}

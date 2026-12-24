@@ -1,0 +1,454 @@
+# language|item|pattern. (a|b|) = pick one. Many ways to say one thing, multiplied out.
+en|videoMute|(remove|take out|take away|kill|delete|strip|cut|get rid of|drop|lose|turn off|switch off|wipe) (the|all the|any) (sound|audio|noise|voices|soundtrack|sound track) (from|of|in) {v}
+en|videoMute|(remove|take|cut|strip|turn|switch) the (sound|audio|noise) (out|off|away)
+en|videoMute|(mute|silence) {v}
+en|videoMute|(make|i want|i need|give me) {v} (with no|without|without any) (sound|audio|noise)
+en|videoMute|(make {v} silent|{v} should be silent|{v} but silent|no (sound|audio) (in|on) {v}|mute)
+en|videoAudio|(get|pull|grab|extract|save|take|rip|keep) (just|only|) the (sound|audio|music|song|voice|soundtrack) (from|out of|of) {v}
+en|videoAudio|(turn|make|convert) {v} into (an mp3|a sound file|an audio file|audio|a song file)
+en|videoAudio|(i only need|just give me|all i want is) the (sound|audio|music) (of|from) {v}(, not the picture|, no picture|, not the video|)
+en|videoShrink|(shrink|compress|reduce|squeeze|squash) {v} (to|under|below|down to|to under) {size}
+en|videoShrink|(make|get|bring|cut) {v} (smaller|smaller than {size}|under {size}|below {size}|down to {size}|lighter|small enough to send|small enough for (email|discord|whatsapp))
+en|videoShrink|{v} (is too big|is too large|is huge|won't send|won't upload|is too heavy)(, make it smaller|, shrink it|, fix that|, i can't send it)
+en|shrinkImage|(shrink|compress|reduce|squeeze) {p} (to|under|below|down to|to under) {size}
+en|shrinkImage|(make|get|bring) {p} (smaller|smaller than {size}|under {size}|below {size}|down to {size}|lighter|small enough (to email|to upload|for the form))
+en|shrinkImage|{p} (is too big|is too large|won't upload|is too heavy)(, make it smaller|, shrink it|, i need {size}|)
+en|pdfShrink|(shrink|compress|reduce|squeeze) {d} (to|under|below|down to|) {size}
+en|pdfShrink|(make|get|bring) {d} (smaller|smaller than {size}|under {size}|below {size}|down to {size}|small enough (to email|for the website|to upload))
+en|videoTrim|(cut|trim|shorten|crop) {v} (to|down to) (the first|the last|) {sec}
+en|videoTrim|(keep|i only want|leave|save|give me) (only|just|) (the first|the last|) {sec} of {v}
+en|videoTrim|(make|get) {v} {sec} long
+en|@video|(cut|chop|take|trim|remove|drop) (the first|the last) {sec} (off|out of|from) {v}
+en|@video|(cut|chop|take|remove|delete) (the start|the beginning|the end|the middle|a bit|a part|the boring bit) (off|out of|from) {v}
+en|@video|(start|begin) {v} (at|from) {time}
+en|@video|(convert|change|save) {v} (to|as|into) (mp4|a mp4|mov|an mp4)
+en|videoSpeed|(speed up|slow down|slow|accelerate) {v}
+en|videoSpeed|(make|play|run) {v} (slower|faster|{spd} faster|{spd} slower|at {spd}|in slow motion|twice as fast|half as fast)
+en|videoSpeed|(speed it up|slow it down|slow mo|play it faster|faster)
+en|videoRotate|(rotate|turn|flip|spin) {v}( the right way up| round| 90 degrees| upright|)
+en|videoRotate|{v} is (sideways|upside down|lying on its side|the wrong way round)(, fix it|, turn it|)
+en|videoGif|(turn|make|convert|change) {v} (into|to) a (gif|looping gif|short gif)
+en|videoGif|(make|create|i want|do) a gif (from|of|out of) {v}
+en|videoStill|(take|grab|pull|get|save) (a|one|the best) (photo|picture|still|frame|shot|snapshot) (from|out of) {v}
+en|videoCaptions|(add|put|write|burn) (subtitles|captions|the words) (to|on|under) {v}
+en|videoCaptions|{v} (with|needs) (subtitles|captions)
+en|videoVertical|(make|turn|crop) {v} (vertical|tall|portrait|to 9:16|upright for phones)
+en|postTo|(get|make) {v} ready for {plat}
+en|postTo|(make {v} fit|crop {v} for|format {v} for|prepare {v} for|resize {v} for) {plat}
+en|postTo|(put|post|share|upload) {v} (on|to) {plat}
+en|videoCelebrate|(add|put) (snow|fireworks|confetti|balloons|hearts|diyas|lanterns|birthday stuff|christmas lights) (to|on|over) {v}
+en|videoLoop|(make|turn {v} into|do) a boomerang( of {v}|)
+en|videoLoop|(play {v} forwards and backwards|loop {v} back and forth|{v} back and forth)
+en|speechText|(write down|type out|write out|type up|transcribe|note down) (what's said in|what is said in|what they say in|the words of|) {a}
+en|speechText|(turn|make|convert|change) {a} (into|to) (text|words|writing|a transcript|written notes)
+en|speechText|(what does|what did) (he|she|it|my aunt|the man) say in {a}
+en|speechText|(write down|type out|transcribe) what (is|they|people|i) (said|say) in {v}
+en|translate|(translate|put|turn|change|switch) {t} (into|to|in) {lang}
+en|translate|(translate|read) {p} (into|to|in) {lang}
+en|translate|(translate|put|turn) (it|this|that) (into|to) {lang}
+en|translate|what (does|do) (this|the sign|the letter|it|she) (say|mean) in {lang}
+en|translate|(say|give me|i need) {t} in {lang}
+en|translate|(make a|the|a) {lang} (version|translation) of {t}
+en|readAloud|(read|play|say) {t} (out loud|aloud|to me|to me out loud|loudly)
+en|readAloud|(turn|make) {t} into (audio|an audio file|speech|a voice note|an audiobook|something i can listen to)
+en|readAloud|(i want to|let me) (listen to|hear) {t}( instead of reading|)
+en|readAloud|(read|play) {d} (out loud|aloud|to me)
+en|summarize|(summarize|summarise|sum up|shorten|boil down|condense) {t}( in {n} sentences| to {n} lines| to the main points|)
+en|summarize|(give me|make|write|i need) (a|the) (short|quick|brief|) (summary|recap|overview|short version) of {t}
+en|summarize|(turn|make) {t} into (bullet points|{n} bullet points|a few points|a short note)
+en|summarize|(sum up|summarize) {d}
+en|rewrite|(make|rewrite|write|reword|rephrase) {t} (so it sounds |)(friendlier|more polite|more formal|nicer|softer|more professional|clearer|simpler|less angry)
+en|rewrite|(make|say) (it|this|that) (nicely|politely|more politely|in a kind way)
+en|@textstudio|(fix|correct|check) (the|my|all the) (spelling|grammar|mistakes|typos|commas) (in|of) {t}
+en|@textstudio|(answer|reply to|write back to|respond to) {t}( for me| politely| saying no| saying yes|)
+en|@textstudio|(write|draft) (a|an) (email|letter|message|thank you note|reply|complaint) (to|for) (my boss|the school|my landlord|my neighbour)
+en|@texttools|(count|how many) (the words|words|letters|the characters)( in {t}| are in {t}|)
+en|@texttools|(sort|order|put) (the|this|my) list (alphabetically|in alphabetical order|a to z)
+en|@texttools|(make|turn|put) {t} (into|in|) (all capitals|capital letters|upper case|lower case|all caps)
+en|@texttools|(remove|delete|take out) (the|) (duplicates|double lines|repeated lines|doubles) (from|in) (my|the|this) list
+en|cleanText|(clean up|tidy|tidy up|clean) {t}
+en|cleanText|(remove|delete) (the|) (extra|double|blank) (spaces|lines|line breaks)
+en|pullDetails|(find|get|pull|list|give me|copy) (the|all the|every) (links|phone numbers|phone number|emails|email addresses|web addresses) (in|from|out of) {t}
+en|makeTable|(turn|make|put|convert) {t} (into|in) (a table|a spreadsheet|excel|a csv|rows and columns|an excel sheet)
+en|@scancsv|(turn|get|put|copy) (the table in {p}|the table from {p}|this printed table|the numbers in {p}) (into|in) (excel|a spreadsheet|a csv|google sheets)
+en|scamCheck|(is|could) (this|{t}|that) (a scam|fake|a trick|fraud|legit|genuine|real)
+en|scamCheck|(can i trust|should i believe|is it safe to answer|is it safe to open) (this|{t}|{l})
+en|cleanLinks|(clean|clean up|tidy) {l}
+en|cleanLinks|(remove|take|strip) (the|all the|) (tracking|tracking stuff|tracking bits|junk|spy stuff) (off|from|out of) {l}
+en|makeQr|(make|create|give me|i need) a (qr code|qr|code to scan) (for|of|from|with) ({l}|{t}|my website|my shop|my instagram)
+en|makeQr|(turn|make|put) ({l}|{t}) (into|in) a qr( code|)
+en|wifiQr|(make|create|i want) a (wifi|wi-fi|wlan) (code|qr|qr code) (for guests|for visitors|for my cafe|)
+en|contactQr|(make|put|turn) (a qr with|a code with) my (number|contact|phone number|details|email)
+en|readCode|(scan|read|open|check) (this|the) (qr|qr code|barcode|code)( in {p}|)
+en|readText|(copy|get|pull|take|extract|grab|lift) the (text|words|writing|numbers) (from|out of|off|in) {p}
+en|readText|(turn|convert|make) {p} into (text|typed text|text i can copy|words)
+en|readText|(type up|type out) (the letter|my notes|the recipe|the page|the handwriting) in {p}
+en|pdfText|(copy|get|pull|take|extract|grab) the (text|words|writing) (from|out of) {d}
+en|pdfText|(turn|convert|make) {d} into (text|plain text|a text file|text i can edit)
+en|pageText|(get|show me|give me|save) (just|only|) the (text|words|article) (from|of|at) {l}
+en|textPdf|(turn|make|save|put|convert) {t} (into|as|in) a pdf
+en|textPdf|(make|give me|create) a pdf (of|from|out of) {t}
+en|photoPdf|(turn|make|save|put|convert) ({p}|{pp}) (into|as|in) (a pdf|one pdf|a single pdf|a pdf file)
+en|photoPdf|(make|give me|create) (a|one) pdf (of|from|out of|with) ({p}|{pp})
+en|photoPdf|(turn it into a pdf|make it a pdf|as a pdf|pdf it|save it as a pdf|make one pdf)
+en|pdfLock|(put|add|set) a password (on|to) {d}
+en|pdfLock|(lock|protect|encrypt|secure) {d}( with a password| with {pw}| with the password {pw}|)
+en|pdfLock|(lock it|put a password on it|password protect it|make it ask for a password)
+en|pdfPages|(keep|save|give me|i need|take|pull) (only|just|) (page|pages) {pg} (of|from|out of) {d}
+en|pdfPages|(extract|pull out|take out|send|get) (page {n}|pages {pg}) (of|from) {d}
+en|@pdfpages|(delete|remove|drop|take out|throw out) (page {n}|the last page|the first page|the blank pages|the empty pages) (of|from|in) {d}
+en|@pdfpages|(reorder|rearrange|move|swap|rotate|turn|crop|number) the pages (of|in) {d}
+en|@docs|(merge|join|combine|put together|stitch) (two|three|these|my|several|both) (pdfs|pdf files|documents)( into one| into one file| together|)
+en|@docs|(split|cut|break|separate) {d} (into single pages|into separate pages|page by page|into {n} files)
+en|@docs|(scan|photograph) (a|this|my) (paper|document|letter|contract|page)( to a pdf| cleanly|)
+en|@pdfsign|(sign|put my signature on|put my name on|initial) {d}
+en|@pdfsign|(sign|put my signature on) the (last|first|second) page of {d}
+en|@pdfconvert|(turn|make|convert|save) (the pages of {d}|{d}|every page of {d}|page {n} of {d}) (into|as) (pictures|photos|images|jpgs|a picture)
+en|@pdfconvert|(take|get|pull|save) the (pictures|photos|images) (out of|from|in) {d}
+en|@pdfredact|(black out|hide|cover|cross out|redact|remove) (my name|my address|the account number|the prices|my bank details) (in|on|from) {d}
+en|@pdfannotate|(highlight|underline|circle|draw|write|mark) (something|a line|a word|notes) (in|on) {d}
+en|@pdfprotect|(remove|take off|take away|get rid of|crack) the password (from|on|of) {d}
+en|@pdfprotect|(unlock|open up) {d}( so it doesn't ask for a password|)
+en|@pdfform|(fill in|fill out|complete) (this|a|my|the) (form|application|pdf form)
+en|@pdfsearchable|make (the words in |){d} searchable
+en|hideSensitive|(blur|hide|cover|cover up|black out|pixelate|censor|block out|mask) (the|all the|everyone's|my|my kid's|my son's) (face|faces) (in|on) ({p}|{v})
+en|hideSensitive|(blur|hide|cover|black out|block out|mask) (the|my|a) (number plate|licence plate|address|phone number|account number|card number|names|name|signature|email) (in|on) {p}
+en|hideSensitive|(blur the faces|hide the faces|cover the faces|hide the numbers|black out the names|cover the writing)
+en|hideSensitive|(hide|cover) (all the|the) (text|writing|words) (in|on) {p}
+en|stripLocation|(remove|delete|strip|take out|get rid of|wipe|erase|take off) (the|all the|) (location|gps|place|metadata|exif|hidden data|date and place|location data) (from|of|in|off) {p}
+en|stripLocation|(take out where it was taken|remove the location|take the location out|no location|without the location|wipe the gps)
+en|cutout|(remove|delete|take out|take off|erase|get rid of|cut out|lose|wipe) the (background|backdrop) (of|from|in|on|behind) {p}
+en|cutout|(remove the background|take the background off|lose the background|white background|make the background (white|transparent|clear)|cut it out)
+en|cutout|(cut out|isolate|keep only|cut round) (the person|my dog|the shoes|the logo|my face|the cat|the product) (in|from|on) {p}
+en|enhance|(brighten|improve|enhance|sharpen|fix|lighten) {p}( a bit| a little|)
+en|enhance|(make {p}|make it) (brighter|sharper|lighter|clearer|look better|more colourful|less dull|less dark)
+en|@media|(crop|rotate|straighten|flip|mirror|turn|darken|resize the frame of) {p}( square| to a square| to a circle| a bit|)
+en|@media|(make {p} darker|blur the background of {p}|put a (white|black|) border (around|on) {p}|change the background of {p} to (a beach|blue|a forest)|warm up {p})
+en|convertImage|(save|convert|change|turn|export|make) {p} (as|to|into) {f}
+en|convertImage|(save it as|make it|convert it to|as|turn it into) {f}
+en|resizePhoto|(make|resize|scale|crop|set) {p} (to|) (exactly|) {dim}( pixels|)
+en|watermark|(write|put|stamp|print) {w} (across|over|on top of|all over) {p}
+en|watermark|(add|put) a watermark (to|on|over) {p}( that says {w}| saying {w}|)
+en|watermark|(add a watermark|watermark it|put my name across it|put a watermark on it)
+en|meme|(write|put|add) (the words |){w} (on|at the top of|at the bottom of|above) {p}
+en|meme|(make|turn {p} into|create) a (meme|funny picture with text|joke picture)( out of {p}|)
+en|sticker|(make|turn|cut) {p} (into|to) a (sticker|whatsapp sticker)
+en|sticker|(make|create) (a|) (sticker|stickers) (of|from|out of) ({p}|my dog|my face|my cat)
+en|sticker|(make it a sticker|turn it into a sticker|sticker please)
+en|emojiFaces|(put|stick|place) (an emoji|emojis|a smiley|a heart|a funny face) (on|over) (the|every|her|his|my kid's|everyone's) (face|faces|head)
+en|artFilter|(make|turn) {p} (into|look like) a (drawing|sketch|pencil sketch|comic|cartoon|painting)
+en|artFilter|(make {p}|make it|turn it|turn {p}) black and white
+en|artFilter|(black and white please|make it a cartoon|make it look like a drawing|make {p} look old)
+en|stamp|(sign {p}|put my signature on {p}|add my signature to {p}|put today's date on {p}|add the date to {p}|write the date on {p})
+en|passportPhoto|(make|take|turn {p} into|i need) a (passport|visa|driving licence|id) (photo|picture)
+en|describe|(describe|tell me about|explain) {p}( to me|)
+en|identify|(what|which) (plant|flower|dog|bird|insect|tree|mushroom|car|snake|fish) is (this|that|it)
+en|businessCard|(make|create|save) a contact (from|out of) (this card|this email signature|the card in {p}|{t})
+en|businessCard|(save|add|put) (this|the) (business card|card|person) (to|in|into) my (contacts|phone|address book)
+en|calendarEvent|(put|add|save) (this|the|that) (event|date|appointment|concert|party|meeting|deadline)( from {p}| from {t}|) (in|to|into) my calendar
+en|calendarEvent|(turn|make) {t} into a calendar (event|entry|reminder)
+en|actionItems|(make|write|give me) a (to do list|to-do list|task list|checklist|list of tasks) (from|out of|with) {t}
+en|actionItems|(turn|make) (it|this|{t}|{a}) into (a to do list|tasks|a checklist|a task list)
+en|pullReceipt|(how much|what) (did i pay|was it|was the total) (on|for|according to) (this|the|my) receipt
+en|pullReceipt|(read|tell me|get) the (total|date|shop|date and total) (on|from|of) (this|the|my) receipt
+en|addToList|(add|put|log|save) (this|the|my|it) (receipt|expense|) (to|in|on) my (running list|expense list|list|sheet|spending list)
+en|expenseRow|(turn|make) (this|the|my) receipt into (an expense row|one line|a line for my expenses|a row in my sheet)
+en|@receipts|(add up|total|count up|sum) (my|these|all my|the) receipts
+en|@billsplit|(split|divide|share) (the|this|our) (bill|dinner|receipt|check|restaurant bill)( between {n}| {n} ways| with friends| between {n} people|)
+en|priceCompare|(which|what) (is|one is) (cheaper|the best value|the cheapest|better value|the best deal)( per kilo| per ounce| per litre|)
+en|priceCompare|(find|show me) the (cheapest|best price|best value|best deal) (in|on) ({p}|{t}|this shelf)
+en|@audioedit|(cut|chop|trim|take) (the first|the last) {sec} (off|from|out of) {a}
+en|@audioedit|(cut|remove|take|trim) (the|all the|) (silences|silence|pauses|gaps|coughs|ums) (out of|from|in) {a}
+en|@audioedit|(split|cut|trim|shorten) {a}( in two| in half| into two parts|)
+en|@audioedit|(cut the silences|take the pauses out|trim the end|cut out the silences)
+en|@audiomix|(join|merge|combine|put together|glue) (my|two|three|these|all my) (voice memos|recordings|songs|voice notes|audio files)( into one| together|)
+en|@audiomix|(slow down|speed up) {a}
+en|@audiomix|(make|play) {a} (slower|faster)( without changing the pitch|)
+en|@audioclean|(make|turn) {a} (louder|quieter|clearer|up|down)
+en|@audioclean|(remove|take out|get rid of|reduce|cut) the (background noise|noise|hiss|wind|hum|echo|buzzing) (from|in|on) {a}
+en|@audioclean|(make it louder|make it quieter|remove the hiss|turn the volume up|take the noise out)
+en|@audioconvert|(make|turn|convert|save|change) {a} (into|to|as|) (an mp3|mp3|a wav|wav|m4a|a file)
+en|voiceChange|(make|turn|change) (my voice|the voice in {a}|{a}) (into|sound like|to) (a robot|a chipmunk|a monster|an alien|a giant|an old man|a deep voice)
+en|voiceChange|(make my voice deeper|make my voice higher|disguise my voice|change my voice)
+en|@ringtone|(make|turn|set|use) {a} (into|as) (my|a) (ringtone|alarm|alarm sound)
+en|@gifmaker|(turn|make|put) {pp} (into|in) a (gif|moving gif|flipping gif)
+en|@animate|(make|create|build) a (slideshow|video|film|slide show) (from|of|out of|with) {pp}( with music| with a song|)
+en|@trailer|(join|merge|combine|put together|glue) (my|two|these|three|all my) (videos|clips|movies)( into one| together| one after another|)
+en|@videofx|(add|put|change|replace) (the|some|) (music|background music|a song|rain sounds|sound effects) (to|in|on|under|behind) {v}
+en|@videofx|(add|put|write) (text|a title|words|my name) (to|on|over) {v}
+en|@collage|(make|create) a (collage|grid) (of|from|with) {pp}
+en|@collage|(put|join) (two|four|three|these|my) (photos|pictures) (side by side|in one picture|in a grid|next to each other|together)
+en|@stitch|(join|stitch|put together|combine) (my|these|the|two) screenshots( into one long picture| into one|)
+en|@zipmaker|(zip|zip up) (these files|my files|these videos|my photos|them|everything)( together|)
+en|@zipmaker|(put|pack) (these files|everything|all of them|my photos) (in|into) (a|one) zip
+en|@cleanup|(delete|remove|find|clean up|clear) (my|the|) (old|blurry|duplicate|double|bad) (photos|pictures|screenshots|videos)
+en|@contacts|(back up|export|merge|clean up|save) my contacts
+en|@vault|(lock|hide|lock away) (my|these|some) (private|) (photos|pictures|files)( with a password| so nobody sees them|)
+en|@memory|(find|search for|look for|where is) (the|a|that) (photo|picture) (of|with) (my passport|a dog|my car|the beach|the red dress)
+en|@planner|(turn|make) (the|a|this) (whiteboard|shopping list|handwritten list|wall calendar)( photo|) into (a checklist|tasks|a to do list|a list i can tick off)
+en|@sorted|(when is|when does) (this|the) (bill due|bill have to be paid|milk expire|contract end)
+en|@terms|(is there anything|anything) (bad|strange|i should worry about|hidden) in (this|the|my) (contract|lease|agreement)
+en|@invoice|(make|write|create|send) (an invoice|a quote|a bill) (for|to) (a customer|my client|a job)
+en|>email|(email it|mail it|send it by email|email that|email the result|send it as an email)( to {who}| to me|)
+en|>email|(and |)(email|mail) (it|them|that|the result|those) to {who}
+en|>message|(text it|message it|send it|text that|send it by text|send it by message)( to {who}|)
+en|>message|(send|text) (it|them|that) to {who}
+en|>whatsapp|(send|share|forward) (it|them|that) (on|over|via|through|by|to) whatsapp
+en|>whatsapp|whatsapp (it|them|that|the result) to {who}
+en|none|(call|phone|ring) {who}
+en|none|(order|buy|get) me (a pizza|a taxi|some shoes|dinner|flowers|a coffee)
+en|none|(book|reserve) (a table|a flight|a hotel|a taxi|a doctor)( for two| for tomorrow|)
+en|none|(teach|train) (my dog|me|my kid) (to|how to) (sit|swim|dance|cook|drive)
+en|none|(do|finish|write) my (taxes|homework|exam|thesis|novel)
+en|none|(remove|erase|take out) (the|that) (person|man|people|stranger|ex) (behind|next to) (me|us) (in|from) {p}
+en|none|(print|3d print) {p}( on a mug| on a t-shirt| on paper|)
+en|none|(play|put on) (some music|my playlist|the radio|a film)
+en|none|(turn off|turn on|dim) (the lights|the heating|the tv)
+en|none|(take|make) a screenshot (every hour|by itself|every day)
+en|none|(record|spy on) (a phone call|my calls|her phone)
+en|none|(make me look|make her look) (younger|thinner|taller|less tired)( in {p}|)
+de|videoMute|(nimm|mach|lösch|entfern|entferne|schalte) den ton (raus|weg|aus|ab|aus {v}|von {v})
+de|videoMute|{v} (ohne ton|stumm|lautlos|ohne sound)( bitte| speichern| machen|)
+de|videoAudio|(speicher|hol|nimm|gib mir|ich will) (nur|) (den ton|die musik|die tonspur|das lied) (aus|von) {v}
+de|videoAudio|(mach aus {v}|{v} in) (eine|) (audiodatei|mp3|tondatei|nur ton)
+de|videoShrink|(mach|bekomm|krieg) {v} (kleiner|unter {size}|auf {size}|kleiner als {size})
+de|videoShrink|{v} (verkleinern|komprimieren|auf {size} verkleinern|ist zu groß)
+de|shrinkImage|(mach|bekomm|krieg) {p} (kleiner|unter {size}|auf {size}|kleiner als {size})
+de|shrinkImage|{p} (verkleinern|komprimieren|auf {size} verkleinern|unter {size} speichern|ist zu groß)
+de|shrinkImage|(mach es kleiner|speicher es unter {size}|verkleiner es)
+de|pdfShrink|{d} (verkleinern|komprimieren|auf {size} verkleinern|kleiner machen)
+de|videoTrim|(schneid|kürz|kürze) {v} auf (die ersten|die letzten|) {sec}
+de|videoTrim|(nur|behalte nur) die (ersten|letzten) {sec} (von|vom video|aus {v})
+de|@video|(schneid|schneide|nimm) die (ersten|letzten) {sec} (von {v}|vom video) (weg|ab|raus)
+de|videoSpeed|{v} (schneller|langsamer|in zeitlupe|{spd} schneller)( machen| abspielen|)
+de|videoRotate|(dreh|drehe) {v}( um| richtig rum| um 90 grad|)
+de|videoGif|(mach|mache) (ein gif aus {v}|aus {v} ein gif)
+de|videoCaptions|(mach|schreib|setz) untertitel (unter|in|auf) {v}
+de|speechText|(schreib|tipp) {a} (ab|auf|als text)
+de|speechText|(mach|mache) aus {a} (einen|) text
+de|translate|(übersetz|übersetze) {t} (ins|auf) {lang}
+de|translate|(übersetz|übersetze) (es|das|{p}) (ins|auf) {lang}
+de|summarize|(fass|fasse) {t} (zusammen|in {n} sätzen zusammen|kurz zusammen)
+de|summarize|(fass|fasse) {d} zusammen
+de|summarize|(kürz|kürze) {t} auf {n} (sätze|zeilen)
+de|readAloud|(lies|lese) ({t}|{d}|{p}|es) (vor|laut vor|mir vor)
+de|rewrite|(schreib|formulier) {t} (freundlicher|höflicher|professioneller|einfacher|förmlicher)
+de|cutout|(entfern|entferne|lösch|nimm) den hintergrund( von {p}| aus {p}| weg|)
+de|hideSensitive|(verpixel|verdeck|mach) (die gesichter|das kennzeichen|die namen|meine adresse)( auf {p}|) (unkenntlich|weg|unscharf|)
+de|stripLocation|(entfern|entferne|lösch|nimm) den (ort|standort)( aus {p}| von {p}| raus|)
+de|artFilter|(mach|mache) ({p}|es) (schwarzweiß|schwarz-weiß|zu einer zeichnung|zum comic)
+de|photoPdf|(mach|mache) (aus {p} ein pdf|aus {pp} ein pdf|{p} zum pdf)
+de|convertImage|(speicher|speichere|wandle) ({p}|es) (als|in) {f}( um|)
+de|pdfLock|(sperr|sperre|schütz|schütze) {d}( mit einem passwort| mit passwort {pw}|)
+de|pdfPages|(nimm|behalte|speicher) nur (seite {n}|die seiten {pg}) (aus|von) {d}
+de|watermark|(setz|setze|mach|mache) ein wasserzeichen (auf|über) {p}
+de|@pdfprotect|(setz|setze|mach) ein wasserzeichen auf {d}
+de|@docs|(füg|füge|mach) (die|zwei|meine) pdfs (zusammen|in eins|zu einem)
+de|@gifmaker|(mach|mache) aus {pp} ein gif
+de|sticker|(mach|mache) (aus {p} einen sticker|{p} zum sticker|einen aufkleber draus)
+de|actionItems|(mach|mache) eine (aufgabenliste|einkaufsliste|to-do-liste) aus {t}
+de|>email|(schick|schicke|send|sende) (es|das|sie|ihn) (per mail|per e-mail|als mail)( an {who}|)
+de|>whatsapp|(schick|schicke|teil) (es|das|sie|ihn) (per|über|auf) whatsapp( an {who}|)
+de|>message|(schick|schicke) (es|das|sie|ihn) (als nachricht|per sms|per nachricht)( an {who}|)
+es|videoMute|(quita|quítale|elimina|borra|saca) el (sonido|audio)( a {v}| de {v}| al vídeo|)
+es|videoMute|(silencia {v}|deja {v} sin (sonido|audio)|{v} sin sonido)
+es|videoAudio|(saca|extrae|guarda|quiero) (solo|) (el audio|el sonido|la música) de {v}
+es|videoShrink|(haz|deja|pon) {v} (más pequeño|en {size}|por debajo de {size}|más ligero)
+es|videoShrink|(reduce|comprime|achica) {v}( a {size}|)
+es|shrinkImage|(haz|deja) {p} (más pequeña|en {size}|por debajo de {size}|más ligera)
+es|shrinkImage|(reduce|comprime|achica) {p}( a {size}| por debajo de {size}|)
+es|pdfShrink|(reduce|comprime|achica) {d}( a {size}|)
+es|videoTrim|(corta|recorta|deja) {v} (a|en) (los primeros|) {sec}
+es|videoTrim|(quédate con|deja solo|solo) los (primeros|últimos) {sec}( de {v}|)
+es|@video|(corta|quita|elimina) los (primeros|últimos) {sec} (de {v}|del vídeo)
+es|videoSpeed|(acelera|ralentiza) {v}
+es|videoSpeed|(pon|haz) {v} (más rápido|más lento|a cámara lenta|a {spd})
+es|videoRotate|(gira|rota|endereza) {v}
+es|videoGif|(convierte|pasa|haz) {v} (en|a) gif
+es|videoGif|(conviértelo en|haz un|pásalo a) gif
+es|videoCaptions|(añade|pon|ponle) subtítulos( a {v}|)
+es|speechText|(convierte|pasa) {a} (en|a) (texto|palabras)
+es|speechText|(escribe|transcribe) (lo que dice|) {a}
+es|translate|(traduce|pasa) {t} al {lang}
+es|translate|(tradúcelo|pásalo|ponlo) (al|en) {lang}
+es|summarize|(resume|haz un resumen de|hazme un resumen de) ({t}|{a}|{d})
+es|readAloud|(lee|léeme|léelo) ({t}|) en voz alta
+es|cutout|(quita|elimina|borra) el fondo( de {p}| a {p}|)
+es|hideSensitive|(tapa|borra|difumina|oculta) (las caras|la matrícula|los nombres|mi dirección)( de {p}| en {p}|)
+es|stripLocation|(quita|quítale|borra|elimina) (la ubicación|el lugar|los datos de ubicación)( de {p}|)
+es|artFilter|(pon|haz|pasa) {p} (en blanco y negro|como dibujo|a blanco y negro)
+es|photoPdf|(convierte|pasa|haz) ({p}|{pp}) (en|a) (pdf|un pdf)
+es|photoPdf|haz un pdf con ({pp}|{p})
+es|@pdfconvert|(convierte|pasa) {d} (en|a) (fotos|imágenes|jpg)
+es|pdfText|(convierte|pasa) {d} a texto
+es|convertImage|(convierte|pasa|guarda) {p} (a|en) {f}
+es|pdfLock|(pon|ponle) (una|) contraseña a {d}
+es|pdfPages|(quédate con|saca|guarda) (la página {n}|las páginas {pg}) de {d}
+es|watermark|(pon|añade|ponle) una marca de agua( a {p}| en {p}|)
+es|@docs|(une|junta|combina) (estos|mis|dos|los) pdf
+es|@trailer|(une|junta) (estos|mis|dos) (vídeos|clips)
+es|sticker|(haz|conviértela en) (un|) (sticker|pegatina)( de {p}|)
+es|actionItems|(convierte {a} en|haz|saca) una lista de (tareas|cosas que hacer)( de {t}|)
+es|>email|(mándalo|envíalo|mándala|envíala|mándalas) por (correo|email|mail)( a {who}|)
+es|>whatsapp|(mándalo|envíalo|mándala|compártelo) por whatsapp( a {who}|)
+es|>message|(mándalo|envíalo|mándala) por (mensaje|sms)( a {who}|)
+fr|videoMute|(enlève|coupe|supprime|retire|vire) le son( de {v}| à la vidéo|)
+fr|videoMute|(mets {v} en muet|{v} sans (son|audio)|rends {v} silencieuse)
+fr|videoAudio|(garde|extrais|récupère|sors) (seulement|juste|) (le son|l'audio|la musique) de {v}
+fr|videoShrink|(réduis|compresse|allège|diminue) {v}( à {size}| sous {size}|)
+fr|videoShrink|(rends|fais) {v} plus (petite|légère)
+fr|shrinkImage|(réduis|compresse|allège|diminue) {p}( à {size}| sous {size}|)
+fr|shrinkImage|(réduis-la|compresse-la|rends-la plus petite)( à {size}|)
+fr|pdfShrink|(réduis|compresse|allège) {d}( à {size}| sous {size}|)
+fr|pdfShrink|(réduis-le|compresse-le)
+fr|videoTrim|(coupe|découpe|raccourcis) {v} (à|aux) (premières|) {sec}
+fr|videoTrim|(garde|seulement) les (premières|dernières) {sec}( de {v}|)
+fr|@video|(coupe|enlève|supprime) les (premières|dernières) {sec} de {v}
+fr|videoSpeed|(accélère|ralentis) {v}
+fr|videoSpeed|mets {v} (en accéléré|au ralenti|{spd} plus vite)
+fr|videoRotate|(tourne|pivote|redresse) {v}
+fr|videoGif|(transforme|convertis|mets) {v} en gif
+fr|videoCaptions|(ajoute|mets) des sous-titres (à|sur|dans) {v}
+fr|speechText|(transforme|convertis|mets) {a} en texte
+fr|speechText|(écris|transcris) (ce que dit|) {a}
+fr|translate|(traduis|mets|passe) ({t}|{p}) en {lang}
+fr|translate|(traduis-le|traduis-la|mets-le) en {lang}
+fr|summarize|(résume|fais un résumé de|fais-moi un résumé de) ({t}|{d}|{a})( en {n} phrases|)
+fr|readAloud|(lis|lis-moi) ({t}|{d}) (à voix haute|à haute voix|)
+fr|cutout|(enlève|supprime|retire|efface) (le fond|l'arrière-plan)( de {p}|)
+fr|hideSensitive|(cache|floute|masque|couvre) (les visages|la plaque|les noms|mon adresse)( sur {p}|)
+fr|stripLocation|(enlève|supprime|retire|efface) (la position|le lieu|la localisation)( de {p}|)
+fr|artFilter|(mets|passe) ({p}|la|le) en noir et blanc
+fr|artFilter|mets-la en noir et blanc
+fr|photoPdf|(transforme|mets|convertis) ({p}|{pp}) en (pdf|un pdf)
+fr|textPdf|(transforme|mets|convertis) {t} en pdf
+fr|convertImage|(enregistre|convertis|passe) {p} en {f}
+fr|pdfLock|(mets|ajoute) un mot de passe (sur|à) {d}
+fr|pdfLock|(protège|verrouille|protège-le)( {d}|) avec un mot de passe
+fr|pdfPages|(garde|sors|extrais) (la page {n}|les pages {pg}) de {d}
+fr|watermark|(mets|ajoute) un filigrane (sur|à) {p}
+fr|@docs|(fusionne|mets|assemble) (ces|mes|deux|ces deux) pdf( ensemble|)
+fr|sticker|(transforme|fais) (-la en autocollant|un sticker de {p}|{p} en autocollant|un autocollant)
+fr|>email|(envoie-le|envoie-la|envoie-les|envoie ça) par (mail|e-mail|email)( à {who}|)
+fr|>whatsapp|(envoie-le|envoie-la|envoie-les|partage-le) (sur|par) whatsapp( à {who}|)
+fr|>message|(envoie-le|envoie-la|envoie-les) par (message|sms|texto)( à {who}|)
+it|videoMute|(togli|elimina|leva|rimuovi) (l'audio|il suono)( da {v}| dal video| a {v}|)
+it|videoMute|(rendi {v} muto|{v} senza (audio|suono))
+it|videoAudio|(estrai|salva|tieni|prendi) (solo|) (l'audio|il suono|la musica) (di|da) {v}
+it|videoShrink|(riduci|comprimi|rimpicciolisci) {v}( a {size}| sotto {size}|)
+it|shrinkImage|(riduci|comprimi|rimpicciolisci) {p}( a {size}| sotto {size}|)
+it|pdfShrink|(riduci|comprimi|rimpicciolisci) {d}( a {size}| sotto {size}|)
+it|pdfShrink|(riducilo|riducili|comprimili|comprimilo)
+it|videoTrim|(taglia|accorcia) {v} (a|ai primi) {sec}
+it|videoTrim|(tieni|lascia) solo (i primi|gli ultimi) {sec}( di {v}|)
+it|@video|(taglia via|togli|leva) (i primi|gli ultimi) {sec} (di|da) {v}
+it|videoSpeed|(velocizza|rallenta|accelera) {v}
+it|videoRotate|(gira|ruota|raddrizza) {v}
+it|videoGif|(trasforma|converti|fai) {v} in (gif|una gif)
+it|videoCaptions|(aggiungi|metti) i sottotitoli( a {v}|)
+it|speechText|(trascrivi|converti in testo|trasforma in testo) {a}
+it|translate|(traduci|metti) ({t}|{p}) in {lang}
+it|translate|(traducila|traducilo|mettilo) in {lang}
+it|summarize|(riassumi|fai un riassunto di) ({t}|{d}|{a})( in {n} frasi|)
+it|readAloud|(leggi|leggimi) ({t}|{d}) (ad alta voce|a voce alta|)
+it|cutout|(rimuovi|togli|elimina) lo sfondo( da {p}| dalla foto|)
+it|convertImage|(salvala|salva {p}|converti {p}|mettila) in {f}
+it|hideSensitive|(copri|sfoca|nascondi|oscura) (i volti|le facce|la targa|i nomi)( in {p}|)
+it|stripLocation|(rimuovi|togli|elimina) (la posizione|il luogo)( da {p}|)
+it|artFilter|(metti|fai) {p} (in bianco e nero|come un disegno)
+it|photoPdf|(trasforma|converti|metti) ({p}|{pp}) in (pdf|un pdf)
+it|pdfLock|(metti|aggiungi) una password a {d}
+it|pdfPages|(tieni|estrai|salva) (la pagina {n}|le pagine {pg}) di {d}
+it|@docs|(unisci|metti insieme) (questi|i miei|due) pdf
+it|makeQr|(crea|fai) un (codice qr|qr) (da|di|per) {l}
+it|sticker|(fai|crea) uno sticker( da {p}|)
+it|>email|(mandalo|mandala|invialo|inviala|mandali) (per|via) (email|mail)( a {who}|)
+it|>whatsapp|(mandalo|mandala|invialo|condividilo) (su|per|via) whatsapp( a {who}|)
+it|>message|(mandalo|mandala|invialo) per (messaggio|sms)( a {who}|)
+pt|videoMute|(tira|remove|corta|elimina) o (som|áudio)( de {v}| do vídeo|)
+pt|videoMute|({v} sem (som|áudio)|deixa {v} mudo)
+pt|videoAudio|(extrai|salva|pega) (só|) (o som|o áudio|a música) de {v}
+pt|videoShrink|(diminui|reduz|comprime|diminua) {v}( para {size}|)
+pt|shrinkImage|(diminui|reduz|comprime|diminua|reduza) {p}( para {size}|)
+pt|pdfShrink|(diminui|reduz|comprime|diminua|reduza) {d}( para {size}|)
+pt|videoTrim|(corta|corte) {v} (em|nos primeiros|para) {sec}
+pt|videoTrim|(deixa|fica) só (com |)os (primeiros|últimos) {sec}( de {v}|)
+pt|@video|(tira|corta|remove) os (primeiros|últimos) {sec} (de|do) {v}
+pt|videoSpeed|(acelera|desacelera) {v}
+pt|videoRotate|(gira|vira|roda|endireita) {v}
+pt|videoGif|(transforma|transforme|converte|faz) {v} em gif
+pt|videoCaptions|(põe|coloca|adiciona) legendas? (em|no) {v}
+pt|speechText|(converte|transforma|passa) {a} (em|para) texto
+pt|speechText|(transcreve|transcreva) {a}
+pt|translate|(traduz|traduza|passa) ({t}|{p}) para (o |){lang}
+pt|summarize|(resume|resuma|faz um resumo de) ({t}|{d}|{a})
+pt|readAloud|(lê|leia) ({t}|{d}) em voz alta
+pt|cutout|(tira|remove|apaga) o fundo( de {p}| da foto|)
+pt|hideSensitive|(cobre|borra|esconde) (os rostos|a placa|os nomes)( em {p}|)
+pt|stripLocation|(tira|remove|apaga) (a localização|o lugar)( de {p}|)
+pt|artFilter|(deixa|põe) {p} (em preto e branco|como desenho)
+pt|photoPdf|(transforma|transforme|converte) ({p}|{pp}) em (pdf|um pdf)
+pt|textPdf|(faz|cria) um pdf( com {t}| disso|)
+pt|convertImage|(salva|converte) {p} (em|para) {f}
+pt|pdfLock|(põe|coloca|coloque) (uma|) senha( em {d}|)
+pt|pdfPages|(fica só com|salva|tira) (a página {n}|as páginas {pg}) de {d}
+pt|@docs|(junta|une|junte) (esses|estes|meus|dois) pdfs
+pt|sticker|(faz|cria|faça) (uma|) figurinha( de {p}|)
+pt|>email|(manda|envia|envie|mande) por (email|e-mail)( pra {who}|)
+pt|>whatsapp|(manda|envia|envie) (por|pelo|no) (whatsapp|zap)( pra {who}|)
+pt|>message|(manda|envia) por (mensagem|sms)( pra {who}|)
+hi|videoMute|{v} (की|से) (आवाज़|साउंड|आवाज) (हटाओ|निकालो|बंद करो|मिटाओ)
+hi|videoMute|(आवाज़|awaaz|sound) (हटाओ|hatao|nikalo|band karo)
+hi|videoShrink|{v} (को|) (छोटा|chhota|हल्का) (करो|kar do|बनाओ)
+hi|shrinkImage|{p} (को|) (छोटा|छोटी|chhoti) (करो|kar do|बनाओ)
+hi|videoTrim|{v} (को|) {sec} (का|तक) (करो|काटो)
+hi|cutout|{p} का (बैकग्राउंड|पीछे का हिस्सा) (हटाओ|मिटाओ|निकालो)
+hi|readText|{p} से (टेक्स्ट|शब्द|लिखा हुआ) (निकालो|कॉपी करो)
+hi|translate|{t} (को|का) {lang} में (अनुवाद करो|बदलो|करो)
+hi|speechText|{a} (को|) (टेक्स्ट|लिखाई) में (बदलो|करो)
+hi|photoPdf|{p} (को|की) (पीडीएफ|pdf) (बनाओ|bana do|में बदलो)
+hi|pdfShrink|{d} (को|) (छोटा|छोटी) करो
+hi|pdfLock|{d} (पर|में) पासवर्ड (लगाओ|डालो)
+hi|summarize|{t} (को|का) (सार|संक्षेप में) (बताओ|लिखो|करो)
+hi|artFilter|{p} (को|) ब्लैक एंड व्हाइट (करो|बनाओ)
+hi|>whatsapp|(व्हाट्सएप|whatsapp) (पर|pe) (भेजो|bhej do|भेज दो)
+hi|>email|(ईमेल|email) (से भेजो|कर दो|se bhejo)
+ja|videoMute|({v}の|)(音|音声|サウンド)を(消して|なくして|取って|オフにして)
+ja|videoShrink|{v}を(小さくして|軽くして|{size}以下にして|圧縮して)
+ja|shrinkImage|{p}を(小さくして|軽くして|{size}以下にして|圧縮して|縮小して)
+ja|shrinkImage|(小さくして|もっと軽く|縮めて)
+ja|videoTrim|{v}を(最初の|最後の|){sec}だけにして
+ja|videoTrim|(最初の|最後の){sec}だけ(残して|にして|使う)
+ja|artFilter|{p}を(白黒|モノクロ|スケッチ|漫画風)に(して|変えて)
+ja|cutout|({p}の|)背景を(消して|取り除いて|なくして|透明にして)
+ja|speechText|{a}を(文字に|テキストに|書き起こして)(して|変換して|)
+ja|translate|({t}|{p}|{p}の文字)を{lang}に(翻訳して|訳して)
+ja|translate|{lang}に(翻訳|訳)して
+ja|summarize|({t}|{d})を(要約して|まとめて|短くまとめて)
+ja|readAloud|({t}|{d})を(読み上げて|音読して|声に出して)
+ja|videoGif|{v}をgifに(して|変換して)
+ja|photoPdf|({p}|{pp})をpdfに(して|まとめて|変換して)
+ja|pdfLock|({d}に|)パスワードを(かけて|つけて|設定して)
+ja|stripLocation|({p}の|)(位置情報|場所|撮影場所)を(消して|削除して)
+ja|hideSensitive|({p}の|)(顔|ナンバー|名前|住所)を(隠して|ぼかして|消して)
+ja|>email|メールで(送って|送信して)
+ja|>whatsapp|whatsappで(送って|共有して)
+zh|videoMute|(把|)({v}的|)声音(去掉|关掉|删掉|消掉)
+zh|videoShrink|(把|){v}(变小|压缩一下|压到{size}|缩小)
+zh|shrinkImage|(把|){p}(变小|压缩一下|压到{size}|缩小)
+zh|videoTrim|(把|){v}(剪成|剪到){sec}
+zh|videoTrim|只(要|留)(前|最后){sec}
+zh|cutout|(把|)({p}的|)背景(去掉|删掉|抠掉|换成透明)
+zh|speechText|(把|){a}(转成|变成|写成)文字
+zh|translate|(把|)({t}|{p})(翻译|译)成{lang}
+zh|translate|(并|)(翻译|翻)成{lang}
+zh|summarize|(总结|概括|缩写)(一下|)({t}|{d})
+zh|readAloud|(把|)({t}|{d})(读出来|念出来|读给我听)
+zh|photoPdf|(把|)({p}|{pp})(转成|变成|做成)pdf
+zh|pdfLock|(给{d}|)(加密|设密码|加个密码|加上密码)
+zh|artFilter|(把|){p}(变成|改成|弄成)(黑白|素描|漫画)
+zh|stripLocation|(把|)({p}的|)(位置|地点|拍摄地点)(去掉|删掉)
+zh|hideSensitive|(把|)({p}里的|)(脸|车牌|名字|地址)(遮住|打码|盖住)
+zh|videoGif|(把|){v}(转成|做成|变成)(gif|动图)
+zh|>email|(用|通过)(邮件|邮箱)发(出去|给{who}|)
+zh|>whatsapp|(用|通过)whatsapp发(出去|给{who}|)

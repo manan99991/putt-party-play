@@ -1,0 +1,370 @@
+de|shrinkImage|{p} hat zu viele megabyte, speck es ab
+de|shrinkImage|kriegst du {p} unter {size}
+de|shrinkImage|dateigröße von {p} reduzieren
+de|hideSensitive|mach mein gesicht auf {p} weg bevor ichs poste
+de|hideSensitive|personen auf {p} anonymisieren
+de|hideSensitive|die telefonnummer auf {p} verdecken
+de|videoMute|nimm den ton raus
+de|videoMute|ich will {v} ohne geräusch
+de|videoMute|das gequatsche in {v} soll weg, komplett still
+de|videoAudio|{v} brauch ich nur zum hören
+de|videoAudio|aus {v} eine tonaufnahme machen
+de|videoTrim|behalt nur {sec} vom anfang
+de|videoTrim|{v} auf die ersten {sec} zusammenschneiden
+de|videoShrink|krieg {v} unter {size}
+de|videoSpeed|{v} soll schneller laufen
+de|videoSpeed|{v} langsam abspielen, {spd}
+de|speechText|was hat er in {a} gesagt, schreib es hin
+de|speechText|aus {a} einen text machen
+de|translate|{t} ins {lang} übertragen
+de|translate|sag mir was auf {p} steht, auf {lang}
+de|summarize|{t} auf {n} sätze eindampfen
+de|summarize|das wesentliche von {t}
+de|readAloud|{t} laut lesen
+de|pdfLock|{d} nur mit passwort zu öffnen
+de|pdfPages|aus {d} nur seite {pg}
+de|pdfPages|die seiten {pg} aus {d} raustrennen
+de|@docs|{d} mit einem anderen pdf verbinden
+de|cutout|freistellen
+de|cutout|das motiv ohne hintergrund
+de|artFilter|{p} schwarz und weiß machen
+de|stripLocation|den aufnahmeort aus {p} löschen
+de|photoPdf|aus {pp} ein dokument machen
+de|scamCheck|irgendwas stimmt mit {t} nicht, betrug?
+de|rewrite|{t} diplomatischer sagen
+de|makeQr|{l} zum abscannen machen
+de|@video|schneid den anfang von {v} weg
+de|@video|die ersten {sec} aus {v} entfernen
+de|@audioedit|den schluss von {a} abschneiden
+de|@media|{p} um 90 grad drehen
+de|@pdfpages|das letzte blatt aus {d} rausnehmen
+de|@receipts|was machen meine kassenbons zusammen
+de|@planner|einkaufsliste aus dem foto vom rezept
+es|shrinkImage|{p} ocupa demasiado, redúcela
+es|shrinkImage|reduce {p} para que quepa en {size}
+es|shrinkImage|quiero {p} más ligera
+es|hideSensitive|que no se me vea la cara en {p}
+es|hideSensitive|tapa el teléfono que sale en {p}
+es|hideSensitive|ponle un borrón a la gente de {p}
+es|videoMute|elimina el audio de {v}
+es|videoMute|quítale el ruido y todo el sonido a {v}
+es|videoMute|{v} en silencio total
+es|videoAudio|convierte {v} en un archivo de audio
+es|videoAudio|quédate solo con lo que se oye en {v}
+es|videoTrim|deja {v} en {sec}
+es|videoTrim|recorta {v} a los primeros {sec}
+es|videoShrink|que {v} quepa en {size}
+es|videoShrink|achica {v}
+es|videoSpeed|que {v} vaya {spd} más deprisa
+es|videoSpeed|ralentiza {v}
+es|speechText|qué ha dicho en {a}, escríbemelo
+es|speechText|de {a} a palabras escritas
+es|translate|pasa {t} a {lang}
+es|translate|qué pone en {p}, en {lang}
+es|summarize|en pocas palabras, qué dice {t}
+es|summarize|resúmeme {t} en {n} frases
+es|readAloud|lee {t} en alto
+es|pdfLock|cifra {d}
+es|pdfLock|que {d} pida clave al abrirlo
+es|pdfPages|quédate con {pg} de {d}
+es|pdfPages|sácame la página {n} de {d}
+es|@docs|combina estos pdf en uno solo
+es|cutout|recorta la silueta
+es|cutout|deja {p} sin fondo
+es|artFilter|ponme {p} en blanco y negro
+es|artFilter|{p} como si fuera un cuadro
+es|stripLocation|que {p} no diga el sitio donde se hizo
+es|photoPdf|mete {pp} en un pdf
+es|scamCheck|esto huele a timo
+es|rewrite|dale una vuelta a {t}, más educado
+es|makeQr|pasa {l} a código qr
+es|@video|elimina el principio de {v}
+es|@video|quita {sec} del comienzo de {v}
+es|@audioedit|quita el final de {a}
+es|@media|endereza {p}
+es|@pdfpages|quita la última hoja de {d}
+es|@receipts|cuánto suman mis tickets
+es|@planner|qué ingredientes tengo que comprar según {p}
+fr|shrinkImage|{p} prend trop de place, réduis-la
+fr|shrinkImage|fais passer {p} sous {size}
+fr|shrinkImage|{p} moins lourde
+fr|hideSensitive|qu'on ne voie pas ma tête sur {p}
+fr|hideSensitive|masque le numéro de téléphone sur {p}
+fr|hideSensitive|rends les gens méconnaissables sur {p}
+fr|videoMute|supprime l'audio de {v}
+fr|videoMute|{v} totalement silencieuse
+fr|videoMute|je veux plus rien entendre dans {v}
+fr|videoAudio|transforme {v} en fichier audio
+fr|videoAudio|garde seulement ce qu'on entend dans {v}
+fr|videoTrim|raccourcis {v} à {sec}
+fr|videoTrim|garde {sec} au début de {v}
+fr|videoShrink|fais tenir {v} dans {size}
+fr|videoShrink|allège {v}
+fr|videoSpeed|{v} doit aller {spd} plus rapidement
+fr|videoSpeed|mets {v} au ralenti
+fr|speechText|mets par écrit ce qu'on entend dans {a}
+fr|speechText|transforme {a} en mots
+fr|translate|passe {t} en {lang}
+fr|translate|il y a marqué quoi sur {p}, en {lang}
+fr|summarize|en gros, ça dit quoi {t}
+fr|summarize|condense {t} en {n} phrases
+fr|readAloud|lis {t} tout haut
+fr|pdfLock|chiffre {d}
+fr|pdfLock|que {d} demande un code à l'ouverture
+fr|pdfPages|extrais les pages {pg} de {d}
+fr|pdfPages|sors-moi la page {n} de {d}
+fr|@docs|rassemble ces pdf en un seul fichier
+fr|cutout|efface le décor derrière moi
+fr|cutout|{p} sans arrière-plan
+fr|artFilter|passe {p} en noir et blanc
+fr|artFilter|{p} comme une peinture
+fr|stripLocation|que {p} ne révèle pas l'endroit
+fr|photoPdf|regroupe {pp} dans un pdf
+fr|scamCheck|ça sent l'arnaque
+fr|rewrite|adoucis {t}
+fr|makeQr|{l} sous forme de code à scanner
+fr|@video|retire le début de {v}
+fr|@video|enlève {sec} au commencement de {v}
+fr|@audioedit|coupe la fin de {a}
+fr|@media|redresse {p}
+fr|@pdfpages|retire la dernière page de {d}
+fr|@receipts|combien font mes tickets au total
+fr|@planner|la liste de courses d'après {p} de la recette
+it|shrinkImage|{p} occupa troppo, riducila
+it|shrinkImage|fai stare {p} in {size}
+it|shrinkImage|{p} più leggera
+it|hideSensitive|non voglio che si veda la mia faccia in {p}
+it|hideSensitive|copri il numero di telefono in {p}
+it|hideSensitive|rendi irriconoscibili le persone in {p}
+it|videoMute|elimina il sonoro da {v}
+it|videoMute|{v} completamente in silenzio
+it|videoAudio|trasforma {v} in un file audio
+it|videoAudio|tieni soltanto quello che si sente in {v}
+it|videoTrim|accorcia {v} a {sec}
+it|videoTrim|lascia solo {sec} all'inizio di {v}
+it|videoShrink|fai entrare {v} in {size}
+it|videoShrink|alleggerisci {v}
+it|videoSpeed|{v} deve andare {spd} più svelto
+it|videoSpeed|rallenta {v}
+it|speechText|metti per iscritto {a}
+it|speechText|cosa ha detto in {a}, scrivilo
+it|translate|passa {t} in {lang}
+it|translate|cosa c'è scritto in {p}, in {lang}
+it|summarize|in poche parole cosa dice {t}
+it|summarize|riassunto di {t} in {n} frasi
+it|readAloud|leggi {t} a voce alta
+it|pdfLock|cripta {d}
+it|pdfPages|estrai le pagine {pg} da {d}
+it|pdfPages|dammi la pagina {n} di {d}
+it|@docs|metti insieme questi pdf
+it|cutout|{p} senza sfondo
+it|artFilter|metti {p} in bianco e nero
+it|stripLocation|che {p} non dica il posto
+it|photoPdf|raccogli {pp} in un pdf
+it|scamCheck|mi puzza di truffa
+it|rewrite|ammorbidisci {t}
+it|makeQr|{l} come codice da scansionare
+it|@video|leva l'inizio di {v}
+it|@audioedit|taglia la fine di {a}
+it|@media|raddrizza {p}
+it|@pdfpages|leva l'ultima pagina da {d}
+it|@receipts|quanto fanno i miei scontrini insieme
+it|@planner|la lista della spesa dalla foto della ricetta
+pt|shrinkImage|{p} ocupa muito, reduz
+pt|shrinkImage|faz {p} caber em {size}
+pt|shrinkImage|{p} mais leve
+pt|hideSensitive|não quero que vejam minha cara em {p}
+pt|hideSensitive|tampa o telefone que aparece em {p}
+pt|hideSensitive|deixa as pessoas irreconhecíveis em {p}
+pt|videoMute|elimina o som de {v}
+pt|videoMute|{v} em silêncio total
+pt|videoAudio|transforma {v} num arquivo de áudio
+pt|videoAudio|fica só com o que se ouve em {v}
+pt|videoTrim|encurta {v} para {sec}
+pt|videoTrim|deixa só {sec} do começo de {v}
+pt|videoShrink|faz {v} caber em {size}
+pt|videoShrink|deixa {v} mais leve
+pt|videoSpeed|{v} tem que ir {spd} mais depressa
+pt|videoSpeed|desacelera {v}
+pt|speechText|põe por escrito {a}
+pt|speechText|o que ele falou em {a}, escreve aí
+pt|translate|passa {t} para {lang}
+pt|translate|o que tá escrito em {p}, em {lang}
+pt|summarize|em poucas palavras, o que diz {t}
+pt|summarize|resumo de {t} em {n} frases
+pt|readAloud|lê {t} em voz alta
+pt|pdfLock|criptografa {d}
+pt|pdfPages|extrai as páginas {pg} de {d}
+pt|pdfPages|me dá a página {n} de {d}
+pt|@docs|une esses pdfs num arquivo só
+pt|cutout|{p} sem fundo
+pt|artFilter|passa {p} pra preto e branco
+pt|stripLocation|que {p} não mostre o lugar
+pt|photoPdf|reúne {pp} num pdf
+pt|scamCheck|tá com cara de golpe
+pt|rewrite|suaviza {t}
+pt|makeQr|{l} como código pra escanear
+pt|@video|tira o começo de {v}
+pt|@audioedit|corta o fim de {a}
+pt|@media|endireita {p}
+pt|@pdfpages|tira a última página de {d}
+pt|@receipts|quanto dá a soma das minhas notas
+pt|@planner|lista de compras a partir da foto da receita
+hi|shrinkImage|{p} का वज़न कम करो
+hi|shrinkImage|{p} ko {size} mein fit karo
+hi|shrinkImage|{p} बहुत जगह ले रही है, घटाओ
+hi|hideSensitive|{p} में मेरा चेहरा न दिखे
+hi|hideSensitive|{p} mein phone number dhak do
+hi|hideSensitive|{p} के लोगों को पहचान में न आने दो
+hi|videoMute|{v} से साउंड निकाल दो
+hi|videoMute|{v} me koi awaaz nahi chahiye
+hi|videoMute|{v} की ध्वनि बंद करो
+hi|videoAudio|{v} को ऑडियो फाइल बनाओ
+hi|videoAudio|{v} se gaana nikal ke do
+hi|videoTrim|{v} {sec} tak chhota karo
+hi|videoTrim|{v} की शुरुआत के {sec} ही चाहिए
+hi|videoShrink|{v} {size} mein aa jaye
+hi|videoShrink|{v} का साइज़ घटाओ
+hi|videoSpeed|{v} ki raftaar {spd} karo
+hi|speechText|{a} लिखकर दो
+hi|speechText|{a} mein kya kaha usne, likho
+hi|translate|{t} को {lang} में बदलो
+hi|translate|{p} में क्या लिखा है {lang} में बताओ
+hi|summarize|{t} को {n} वाक्यों में बताओ
+hi|summarize|{t} ka nichod batao
+hi|readAloud|{t} बोलकर सुनाओ
+hi|pdfLock|{d} को ताला लगाओ
+hi|pdfPages|{d} में से {pg} निकालो
+hi|@docs|ये सब पीडीएफ एक कर दो
+hi|cutout|{p} बिना बैकग्राउंड के
+hi|cutout|{p} के पीछे का सब मिटाओ
+hi|artFilter|{p} kaali safed karo
+hi|artFilter|{p} पेंटिंग जैसी बनाओ
+hi|stripLocation|{p} से जगह की जानकारी मिटाओ
+hi|photoPdf|{pp} jod ke pdf
+hi|scamCheck|ye dhokha lagta hai
+hi|rewrite|{t} ko tameez se likho
+hi|makeQr|{l} को स्कैन करने वाला कोड बनाओ
+hi|@video|{v} का शुरू का हिस्सा हटाओ
+hi|@media|{p} सीधी करो
+hi|@receipts|मेरी सब रसीदों का जोड़
+ja|shrinkImage|{p}の容量を落として
+ja|shrinkImage|{p}を{size}に収めて
+ja|shrinkImage|{p}のサイズを縮めたい
+ja|hideSensitive|{p}で顔が見えないようにして
+ja|hideSensitive|{p}の電話番号を塗りつぶして
+ja|hideSensitive|写ってる人がわからないように加工
+ja|videoMute|{v}から音をなくして
+ja|videoMute|{v}を音なしにしたい
+ja|videoMute|{v}の音声を削除
+ja|videoAudio|{v}を音声ファイルに変換
+ja|videoAudio|{v}の音声だけ保存
+ja|videoTrim|{v}を短くして{sec}だけに
+ja|videoTrim|{v}は頭の{sec}で十分
+ja|videoShrink|{v}を{size}に収めて
+ja|videoShrink|{v}の容量を減らしたい
+ja|videoSpeed|{v}の速度を{spd}に
+ja|videoSpeed|{v}を遅くして
+ja|speechText|{a}を文章に
+ja|speechText|{a}の内容を書き出して
+ja|translate|{t}の{lang}訳がほしい
+ja|translate|{p}に何て書いてあるか{lang}で教えて
+ja|summarize|{t}を短くまとめて
+ja|summarize|{t}の内容を{n}文で
+ja|readAloud|{t}を声に出して読んで
+ja|pdfLock|{d}を暗号化
+ja|pdfLock|{d}を開くとき暗証番号が必要なように
+ja|pdfPages|{d}から{pg}ページを抜き出して
+ja|@docs|pdfをまとめて一つに
+ja|cutout|{p}の人物だけ残して
+ja|artFilter|{p}をモノクロに
+ja|artFilter|{p}を絵画みたいに
+ja|stripLocation|{p}から場所の情報を取って
+ja|photoPdf|{pp}をまとめてpdf
+ja|scamCheck|怪しいメールか見て
+ja|rewrite|{t}を敬語に直して
+ja|makeQr|{l}を読み取り用のコードに
+ja|@video|{v}の頭を削って
+ja|@media|{p}をまっすぐにして
+ja|@receipts|レシート全部でいくら
+zh|shrinkImage|{p}体积减小
+zh|shrinkImage|让{p}不超过{size}
+zh|shrinkImage|缩小{p}
+zh|hideSensitive|别让人看到我在{p}里的脸
+zh|hideSensitive|把{p}上的电话涂掉
+zh|hideSensitive|{p}里的人都打上马赛克
+zh|videoMute|{v}消音
+zh|videoMute|删掉{v}的声音
+zh|videoMute|{v}我要没声音的
+zh|videoAudio|{v}变成音频文件
+zh|videoAudio|只留{v}的声音，画面不要
+zh|videoTrim|{v}缩短到{sec}
+zh|videoTrim|{v}开头{sec}就够了
+zh|videoShrink|{v}控制在{size}以内
+zh|videoShrink|{v}体积太大，减小
+zh|videoSpeed|{v}播放速度{spd}
+zh|videoSpeed|{v}变慢
+zh|speechText|{a}的内容写下来
+zh|speechText|听写{a}
+zh|translate|{t}译成{lang}
+zh|translate|{p}上写的{lang}是什么意思
+zh|summarize|概括{t}
+zh|summarize|{t}缩成{n}句
+zh|readAloud|大声读{t}
+zh|pdfLock|{d}加密
+zh|pdfLock|打开{d}要输密码
+zh|pdfPages|从{d}抽出{pg}页
+zh|@docs|把pdf合并成一个文件
+zh|cutout|{p}抠图
+zh|cutout|{p}只留主体
+zh|artFilter|{p}改成黑白的
+zh|artFilter|{p}像油画一样
+zh|stripLocation|{p}里的拍摄地点删掉
+zh|photoPdf|{pp}放到一个pdf里
+zh|scamCheck|感觉是骗局，看看
+zh|rewrite|{t}说得委婉点
+zh|makeQr|{l}变成可以扫的码
+zh|@video|去掉{v}开头
+zh|@video|{v}开头{sec}删掉
+zh|@media|{p}摆正
+zh|@receipts|小票一共多少钱
+en|videoAudio|keep only what you can hear in {v}
+en|videoAudio|ditch the picture and keep the audio of {v}
+en|videoAudio|i need {v} as sound only
+en|videoMute|kill the sound in {v}
+en|videoMute|i want {v} to be silent
+en|@audioedit|chop the end off {a}
+en|@audioedit|get rid of the gaps in {a}
+en|@audiomix|glue my recordings together
+en|@pdfredact|take my phone number out of {d}
+en|@pdfredact|make sure nobody can read my name in {d}
+en|@pdfpages|drop the last page of {d}
+en|@pdfpages|put the pages of {d} in another order
+en|@docs|cut {d} up so each page is its own file
+en|@docs|stick two pdfs together
+en|@pdfconvert|every page of {d} as its own picture
+en|@pdfprotect|get rid of the password on {d}
+en|@pdfprotect|put our logo on all pages of {d}
+en|@animate|make a film out of {pp} with a song
+en|@trailer|glue {v} and another clip together
+en|@videofx|put a song behind {v}
+en|@media|tilt {p} back so it's level
+en|@media|cut the edges off {p}
+en|@media|make {p} a bit darker
+en|@receipts|what do these receipts come to
+en|@planner|what do i need to buy for the recipe in {p}
+en|@textstudio|write back that i can't come
+en|@textstudio|any spelling mistakes in {t}?
+en|@meetingnotes|who promised what in {a} of our meeting
+en|none|make me look younger in {p}
+en|none|put this on my website
+en|none|turn {p} into a statue
+en|none|record my screen every morning
+en|none|teach me the guitar
+en|none|do my homework
+en|none|send it to my printer
+en|none|find me a flat
+en|none|make a graph of these numbers
+en|none|turn the volume of my tv down
+en|none|make an app
+en|none|unblur {p}
