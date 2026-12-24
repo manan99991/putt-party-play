@@ -1,0 +1,506 @@
+[
+{
+"file": "holiday.jpg",
+"type": "photo",
+"state": "fine",
+"apart": false
+},
+{
+"file": "shot.png",
+"type": "photo",
+"state": "fine",
+"apart": false
+},
+{
+"file": "beach.heic",
+"type": "photo",
+"state": "fine",
+"apart": false
+},
+{
+"file": "sticker.webp",
+"type": "photo",
+"state": "fine",
+"apart": true
+},
+{
+"file": "party.gif",
+"type": "gif",
+"state": "fine",
+"apart": false
+},
+{
+"file": "scan.tiff",
+"type": "photo",
+"state": "fine",
+"apart": true
+},
+{
+"file": "old.bmp",
+"type": "photo",
+"state": "fine",
+"apart": false
+},
+{
+"file": "walk.pdf",
+"type": "pdf",
+"state": "fine",
+"apart": false
+},
+{
+"file": "plan.docx",
+"type": "word",
+"state": "fine",
+"apart": false
+},
+{
+"file": "costs.xlsx",
+"type": "sheet",
+"state": "fine",
+"apart": false
+},
+{
+"file": "fair.pptx",
+"type": "slides",
+"state": "fine",
+"apart": false
+},
+{
+"file": "clip.mp4",
+"type": "video",
+"state": "fine",
+"apart": false
+},
+{
+"file": "song.mp3",
+"type": "audio",
+"state": "fine",
+"apart": false
+},
+{
+"file": "memo.m4a",
+"type": "audio",
+"state": "fine",
+"apart": false
+},
+{
+"file": "tone.wav",
+"type": "audio",
+"state": "fine",
+"apart": true
+},
+{
+"file": "things.zip",
+"type": "zip",
+"state": "fine",
+"apart": false
+},
+{
+"file": "data.csv",
+"type": "sheet",
+"state": "fine",
+"apart": false
+},
+{
+"file": "note.txt",
+"type": "text",
+"state": "fine",
+"apart": false
+},
+{
+"file": "anna.vcf",
+"type": "contact",
+"state": "fine",
+"apart": false
+},
+{
+"file": "fair.ics",
+"type": "event",
+"state": "fine",
+"apart": false
+},
+{
+"file": "page.html",
+"type": "web",
+"state": "fine",
+"apart": false
+},
+{
+"file": "conf.json",
+"type": "text",
+"state": "fine",
+"apart": true
+},
+{
+"file": "table.tsv",
+"type": "sheet",
+"state": "fine",
+"apart": true
+},
+{
+"file": "letter.rtf",
+"type": "word",
+"state": "fine",
+"apart": false
+},
+{
+"file": "site.webloc",
+"type": "link",
+"state": "fine",
+"apart": false
+},
+{
+"file": "photo-really-png.jpg",
+"type": "photo",
+"state": "fine",
+"apart": false
+},
+{
+"file": "photo-really-webp.jpg",
+"type": "photo",
+"state": "fine",
+"apart": false
+},
+{
+"file": "photo-really-heic.jpg",
+"type": "photo",
+"state": "fine",
+"apart": true
+},
+{
+"file": "IMG_0042",
+"type": "photo",
+"state": "fine",
+"apart": false
+},
+{
+"file": "scan-of-paper.jpg",
+"type": "pdf",
+"state": "fine",
+"apart": false
+},
+{
+"file": "document",
+"type": "pdf",
+"state": "fine",
+"apart": false
+},
+{
+"file": "invoice.txt",
+"type": "pdf",
+"state": "fine",
+"apart": true
+},
+{
+"file": "picture.pdf",
+"type": "photo",
+"state": "fine",
+"apart": false
+},
+{
+"file": "report.zip",
+"type": "word",
+"state": "fine",
+"apart": false
+},
+{
+"file": "report.doc",
+"type": "word",
+"state": "fine",
+"apart": true
+},
+{
+"file": "sheet.xls",
+"type": "sheet",
+"state": "fine",
+"apart": false
+},
+{
+"file": "talk",
+"type": "slides",
+"state": "fine",
+"apart": true
+},
+{
+"file": "archive.pdf",
+"type": "zip",
+"state": "fine",
+"apart": false
+},
+{
+"file": "backup.dat",
+"type": "zip",
+"state": "fine",
+"apart": true
+},
+{
+"file": "movie.jpg",
+"type": "video",
+"state": "fine",
+"apart": false
+},
+{
+"file": "movie.bin",
+"type": "video",
+"state": "fine",
+"apart": false
+},
+{
+"file": "voice.mp4",
+"type": "audio",
+"state": "fine",
+"apart": false
+},
+{
+"file": "ringtone",
+"type": "audio",
+"state": "fine",
+"apart": false
+},
+{
+"file": "voice.txt",
+"type": "audio",
+"state": "fine",
+"apart": true
+},
+{
+"file": "clip.mov",
+"type": "video",
+"state": "fine",
+"apart": true
+},
+{
+"file": "table.txt",
+"type": "sheet",
+"state": "fine",
+"apart": true
+},
+{
+"file": "moving.jpg",
+"type": "gif",
+"state": "fine",
+"apart": true
+},
+{
+"file": "words.pdf",
+"type": "text",
+"state": "fine",
+"apart": false
+},
+{
+"file": "note.jpg",
+"type": "text",
+"state": "fine",
+"apart": true
+},
+{
+"file": "README",
+"type": "text",
+"state": "fine",
+"apart": false
+},
+{
+"file": "utf16.txt",
+"type": "text",
+"state": "fine",
+"apart": true
+},
+{
+"file": "camcorder.vob",
+"type": "video",
+"state": "fine",
+"apart": false
+},
+{
+"file": "old.wmv",
+"type": "video",
+"state": "fine",
+"apart": false
+},
+{
+"file": "old.avi",
+"type": "video",
+"state": "fine",
+"apart": true
+},
+{
+"file": "film.mkv",
+"type": "video",
+"state": "fine",
+"apart": false
+},
+{
+"file": "web.webm",
+"type": "video",
+"state": "fine",
+"apart": true
+},
+{
+"file": "tv.ts",
+"type": "video",
+"state": "fine",
+"apart": false
+},
+{
+"file": "flash.flv",
+"type": "video",
+"state": "fine",
+"apart": true
+},
+{
+"file": "nokia.3gp",
+"type": "video",
+"state": "fine",
+"apart": true
+},
+{
+"file": "track.flac",
+"type": "audio",
+"state": "fine",
+"apart": false
+},
+{
+"file": "track.ogg",
+"type": "audio",
+"state": "fine",
+"apart": true
+},
+{
+"file": "track.opus",
+"type": "audio",
+"state": "fine",
+"apart": false
+},
+{
+"file": "phone.amr",
+"type": "audio",
+"state": "fine",
+"apart": true
+},
+{
+"file": "sound.mp4",
+"type": "audio",
+"state": "fine",
+"apart": false
+},
+{
+"file": "plan.odt",
+"type": "word",
+"state": "fine",
+"apart": false
+},
+{
+"file": "oldplan.doc",
+"type": "word",
+"state": "fine",
+"apart": false
+},
+{
+"file": "oldplan-noend",
+"type": "word",
+"state": "fine",
+"apart": true
+},
+{
+"file": "book.epub",
+"type": "book",
+"state": "fine",
+"apart": false
+},
+{
+"file": "book.bin",
+"type": "book",
+"state": "fine",
+"apart": true
+},
+{
+"file": "draw.svg",
+"type": "photo",
+"state": "fine",
+"apart": false
+},
+{
+"file": "logs.gz",
+"type": "zip",
+"state": "fine",
+"apart": true
+},
+{
+"file": "mail.eml",
+"type": "email",
+"state": "fine",
+"apart": false
+},
+{
+"file": "odd.xyz",
+"type": "other",
+"state": "fine",
+"apart": false
+},
+{
+"file": "locked.pdf",
+"type": "pdf",
+"state": "locked",
+"apart": false
+},
+{
+"file": "secret",
+"type": "pdf",
+"state": "locked",
+"apart": true
+},
+{
+"file": "locked.zip",
+"type": "zip",
+"state": "locked",
+"apart": false
+},
+{
+"file": "half.jpg",
+"type": "photo",
+"state": "damaged",
+"apart": false
+},
+{
+"file": "half.pdf",
+"type": "pdf",
+"state": "damaged",
+"apart": false
+},
+{
+"file": "half.zip",
+"type": "zip",
+"state": "damaged",
+"apart": false
+},
+{
+"file": "half.mp4",
+"type": "video",
+"state": "damaged",
+"apart": true
+},
+{
+"file": "half.docx",
+"type": "word",
+"state": "damaged",
+"apart": true
+},
+{
+"file": "nothing.pdf",
+"type": "pdf",
+"state": "empty",
+"apart": false
+},
+{
+"file": "nothing.jpg",
+"type": "photo",
+"state": "empty",
+"apart": true
+},
+{
+"file": "nothing",
+"type": "other",
+"state": "empty",
+"apart": false
+}
+]
