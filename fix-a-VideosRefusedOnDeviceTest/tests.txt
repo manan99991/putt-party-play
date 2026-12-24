@@ -18,7 +18,7 @@ INSTRUMENTATION_STATUS: test=itSaysVideosWerentCheckedAndHowToAllowThem
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 18.035
+Time: 19.117
 
 OK (1 test)
 
