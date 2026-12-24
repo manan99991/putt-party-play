@@ -148,3 +148,30 @@ enum WhatIsItJobs {
     }
     private static let written: Set<Subject> = Set(Subject.allCases).subtracting([.person, .animal, .plant, .food, .product, .place, .object, .plainPhoto, .speech, .song, .sound])
 }
+
+/// A job's own short name on the page: what happens to this thing, in two or three words.
+extension WhatIsItJobs {
+    static func title(_ id: String, _ a: WhatIsIt.Answer) -> String {
+        let s = a.subject
+        switch id {
+        case "tool-billsplit": return "Split the bill"; case "chain-receipt-run", "chain-own-text-expense": return "Add to expenses"; case "tool-warranty": return "Keep the receipt"; case "chain-return-by": return "Remind me to return it"
+        case "tool-scan": return "Make it a PDF"; case "tool-translate": return "Translate it"; case "chain-photo-words": return "Copy the words"; case "tool-datagrab", "chain-own-text-table": return "Put it in a spreadsheet"
+        case "tool-sorted": return s == .bill || s == .invoice ? "Remind me to pay" : "Keep track of it"; case "chain-photo-listen", "chain-pdf-listen", "chain-listen-later": return "Read it to me"; case "tool-shield": return "Is it a scam?"
+        case "tool-pdfsign": return "Sign it"; case "tool-subfinder": return "Find subscriptions"; case "tool-vault": return "Lock it away"; case "tool-scrub": return "Hide private details"; case "tool-pdfform": return "Fill it in"
+        case "tool-terms": return "What am I agreeing to?"; case "tool-cards", "chain-signature-contact": return "Save to contacts"; case "tool-menu": return "Read the menu"; case "chain-poster-to-event", "chain-own-text-event": return "Add to calendar"
+        case "tool-identify": return "What is it?"; case "tool-studio": return "Make it look better"; case "tool-qrwifi": return "Read the code"; case "tool-medreminder": return "Set dose reminders"; case "tool-pricecheck": return "Compare the price"
+        case "tool-parksign": return "Can I park here?"; case "tool-planner": return "Make a checklist"; case "chain-whiteboard-email": return "Email the tasks"; case "tool-thinking": return "Help me with it"; case "tool-untangle": return "Plan it"
+        case "tool-textstudio": return [.chat, .email, .message].contains(s) ? "Write a reply" : "Improve the words"; case "tool-fixit": return "How do I fix it?"; case "tool-sticker": return "Make a sticker"; case "tool-scenes": return "Put them in a scene"
+        case "tool-collage": return "Make a collage"; case "tool-animate": return "Make a video of it"; case "tool-meme": return "Make a meme"; case "tool-comicstrip": return "Make a comic"; case "chain-photos-gif": return "Make a GIF"; case "chain-photo-sell": return "Ready to sell"
+        case "tool-inventory": return "Add to my things"; case "tool-fitit", "tool-audiocompress": return "Make it smaller"; case "tool-stitch": return "Join screenshots"; case "tool-pdfconvert": return "Turn into photos or text"
+        case "chain-pdf-email": return "Shrink and email it"; case "tool-pdfprotect": return a.state == .locked ? "Take the password off" : "Lock with a password"; case "tool-pdfredact": return "Black out words"; case "tool-pdfannotate": return "Draw and highlight"
+        case "chain-pdf-summary", "chain-short-summary", "chain-lecture-summary": return "Sum it up"; case "tool-pdfpages": return "Keep or move pages"; case "tool-pdfsearchable": return "Make it searchable"
+        case "tool-celebrate": return "Make it stunning"; case "tool-video", "tool-audioedit": return "Trim it"; case "tool-formatfix": return "Change its format"; case "tool-post": return "Ready to post"
+        case "tool-audioconvert": return a.type == .video ? "Take the sound out" : "Change its format"; case "chain-reel-captions": return "Add captions"; case "tool-meetingnotes": return "Get notes from it"; case "tool-audioclean": return "Clean up the sound"
+        case "chain-memo-to-notes": return "Write it down"; case "voices": return "Change the voice"; case "tool-ringtone": return "Make a ringtone"; case "tool-audiotags": return "Give it a name"; case "tool-audiomix": return "Join or speed up"
+        case "chain-tidy-text": return "Tidy it up"; case "chain-text-to-qr": return "Make a QR code"; case "chain-page-to-pdf": return "Save as PDF"; case "chain-clean-link": return "Remove tracking"; case "chain-whatsapp-no-save": return "WhatsApp it"
+        case "chain-links-and-numbers": return "Pull out the details"; case "tool-zipmaker": return "Zip it"
+        default: return ""
+        }
+    }
+}

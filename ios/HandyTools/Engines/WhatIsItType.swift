@@ -132,8 +132,8 @@ enum RealType: String, CaseIterable, Codable, Sendable {
         while at + 8 <= size, steps < 400 {
             steps += 1
             let h = read(at, 16); guard h.count >= 8 else { break }
-            var n = Int(h[0]) << 24 | Int(h[1]) << 16 | Int(h[2]) << 8 | Int(h[3])
-            if n == 1, h.count == 16 { n = (8..<16).reduce(0) { $0 << 8 | Int(h[$1] & ($1 == 8 ? 0x7F : 0xFF)) } } else if n == 0 { n = size - at }
+            var n = h[0..<4].reduce(0) { ($0 << 8) | Int($1) }
+            if n == 1, h.count == 16 { n = h[8..<16].reduce(0) { (($0 & 0x7F_FFFF_FFFF_FFFF) << 8) | Int($1) } & Int.max } else if n == 0 { n = size - at }
             let name = String(decoding: h[4..<8], as: UTF8.self)
             guard n >= 8 else { break }
             if name == "moov" { if at + n <= size { moov = read(at, min(n, 3_000_000)) }; break }
@@ -182,7 +182,8 @@ enum RealType: String, CaseIterable, Codable, Sendable {
     /// The start of the file as words, or nil when it isn't writing.
     private static func words(_ b: [UInt8], whole: Bool) -> String? {
         if b.starts(with: [0xFF, 0xFE]) || b.starts(with: [0xFE, 0xFF]) {
-            let little = b[0] == 0xFF, u = stride(from: 2, to: b.count - 1, by: 2).map { little ? UInt16(b[$0]) | UInt16(b[$0 + 1]) << 8 : UInt16(b[$0]) << 8 | UInt16(b[$0 + 1]) }
+            let little = b[0] == 0xFF; var u: [UInt16] = []; var i = 2
+            while i + 1 < b.count { let x = UInt16(b[i]), y = UInt16(b[i + 1]); u.append(little ? (y << 8) | x : (x << 8) | y); i += 2 }
             return String(decoding: u, as: UTF16.self)
         }
         let odd = b.filter { $0 < 9 || ($0 > 13 && $0 < 32 && $0 != 27) }.count
@@ -252,7 +253,7 @@ enum RealType: String, CaseIterable, Codable, Sendable {
             let h = read(at, 4); guard h.count == 4, h[0] == 0xFF else { return at > 2 }
             if h[1] == 0xDA { return at + 200 < size }
             if h[1] == 0xFF || (0xD0...0xD8).contains(h[1]) { at += h[1] == 0xFF ? 1 : 2; continue }
-            at += 2 + Int(h[2]) << 8 + Int(h[3])
+            at += 2 + (Int(h[2]) << 8) + Int(h[3])
         }
         return false
     }
