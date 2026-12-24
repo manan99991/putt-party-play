@@ -169,7 +169,7 @@ struct GuideView: View {
     private var broken: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
-                HeldFileCard(thumb: nil, symbol: "doc.badge.exclamationmark", tint: Color(hex: 0xF59E0B), title: given.leftOut.count > 1 ? "\(given.leftOut.count) " + L("files") : given.name ?? L("A file"), meta: given.leftOut.count > 1 ? given.leftOut.joined(separator: ", ") : fileMeta, extra: 0, onOpen: nil)
+                HeldFileCard(thumb: nil, symbol: "exclamationmark.triangle.fill", tint: Color(hex: 0xF59E0B), title: given.leftOut.count > 1 ? "\(given.leftOut.count) " + L("files") : given.name ?? L("A file"), meta: given.leftOut.count > 1 ? given.leftOut.joined(separator: ", ") : fileMeta, extra: 0, onOpen: nil)
                 Label(L(given.leftOut.count > 1 ? "These files are damaged, empty or only partly downloaded, so nothing can open them. Ask for them to be sent again, or pick other copies."
                         : given.fault == .empty ? "This file is empty: there is nothing in it. Ask for it to be sent again, or pick another copy."
                         : "This file is damaged or only partly downloaded, so nothing can open it. Ask for it to be sent again, or pick another copy."), systemImage: "exclamationmark.triangle.fill")

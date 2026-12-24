@@ -1,4 +1,5 @@
 import XCTest
+import PDFKit
 @testable import HandyTools
 
 /// 14 Dec: every file that reaches Tenzy gets a file page (never "couldn't open"), and the thinking box never pastes the
@@ -54,7 +55,9 @@ final class FileLandingTests: XCTestCase {
     }
 
     func testSeveralFilesShareOnePage() {
-        let a = temp("letter.pdf", Data("%PDF-1.4\n%%EOF\n".utf8)), b = temp("notes.xyz", Data("x".utf8))
+        // A real PDF: 24 Dec, one that can't be opened is left out and named (FileHealthTests).
+        let doc = PDFDocument(); doc.insert(PDFPage(), at: 0)
+        let a = temp("letter.pdf", doc.dataRepresentation() ?? Data()), b = temp("notes.xyz", Data("x".utf8))
         let g = FileLanding.given(for: [a, b])
         XCTAssertEqual(g.files.map(\.lastPathComponent), ["letter.pdf", "notes.xyz"])
         XCTAssertEqual(FileLanding.openLine(g), "See each one here")

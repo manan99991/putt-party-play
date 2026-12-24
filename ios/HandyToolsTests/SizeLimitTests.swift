@@ -33,7 +33,7 @@ import AVFoundation
     }
 
     func testAPhotoIsUnderWhatWasAsked() async throws {
-        let photo = ChainPayload.file(try XCTUnwrap(noisy(2000, 1500).jpegData(compressionQuality: 0.95)), ext: "jpg"); XCTAssertGreaterThan(size(photo)!, 1_000_000)
+        let photo = ChainPayload.file(try XCTUnwrap(noisy(3000, 2250).jpegData(compressionQuality: 0.95)), ext: "jpg"); XCTAssertGreaterThan(size(photo)!, 1_000_000)
         for (ask, most) in [("shrink my photo under 200 KB", 200_000), ("make this photo smaller than 275 KB", 275_000), ("photo under 50 KB for a form", 50_000), ("get my picture below 1 MB", 1_000_000),
                             ("take out the location and make my photo under 300 KB", 300_000)] {
             let (c, n) = try await made(ask, photo); print("AUDIT| size \(ask) → \(n) bytes, “\(c.name)”"); XCTAssertLessThan(n, most, ask)

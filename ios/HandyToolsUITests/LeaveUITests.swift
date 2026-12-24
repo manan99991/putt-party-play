@@ -26,7 +26,7 @@ final class LeaveUITests: XCTestCase {
         app.buttons["Cancel"].firstMatch.tap(); asks(app, "receipt cancelled", then: "Leave"); XCTAssertTrue(save.waitForNonExistence(timeout: 8))
     }
     func testReadReceiptsAreAskedAbout() throws {
-        let app = start(["-route", "home", "-landfile", "\(try path("prairie-diner.png"))|\(try path("harbour-cafe.jpg"))", "-via", "openin"])
+        let app = start(["-route", "home", "-landfile", "\(try path("prairie-diner.png"))|\(try path("mesa-tacos.png"))", "-via", "openin"])
         let read = app.buttons["receipts-read"].firstMatch; XCTAssertTrue(read.waitForExistence(timeout: 90)); read.tap()
         let add = app.buttons["receipts-add"].firstMatch; XCTAssertTrue(add.waitForExistence(timeout: 60)); wait(for: [expectation(for: NSPredicate(format: "enabled == true"), evaluatedWith: add)], timeout: 60)
         app.navigationBars.buttons.element(boundBy: 0).tap(); XCTAssertTrue(read.waitForExistence(timeout: 8), "Back lost the receipts"); sleep(1)
@@ -39,7 +39,7 @@ final class LeaveUITests: XCTestCase {
     }
     func testAToolWithWorkInItAsks() {
         for tool in ["beatreel", "datagrab", "post"] {
-            let app = start(["-route", tool, "-sample"]), x = app.buttons["page-back"].firstMatch; XCTAssertTrue(x.waitForExistence(timeout: 30), tool); sleep(6)
+            let app = start(["-route", tool, "-sample"]), x = app.buttons["page-back"].firstMatch; XCTAssertTrue(x.waitForExistence(timeout: 30), tool); sleep(tool == "post" ? 20 : 6)
             x.tap(); asks(app, tool, then: "Stay"); XCTAssertTrue(x.exists); app.terminate()
         }
     }
