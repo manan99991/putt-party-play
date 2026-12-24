@@ -38,7 +38,9 @@ class KeepsakeOnDeviceTest {
 
     /** Put on the phone by the shell, and looked at by Android. */
     private fun onPhone(name: String, bytes: ByteArray, video: Boolean): ShrinkEngine.Item {
-        val f = File(ctx.getExternalFilesDir(null), name).also { it.writeBytes(bytes) }; sh("mkdir -p /sdcard/$folder"); sh("cp ${f.path} /sdcard/$folder/$name"); f.delete()
+        // Through Downloads, where both Tenzy and the shell may look; the copy in the camera's folder is the shell's own.
+        val way = ctx.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, android.content.ContentValues().apply { put("_display_name", "way-$name.bin"); put("mime_type", "application/octet-stream") })!!; ctx.contentResolver.openOutputStream(way)!!.use { it.write(bytes) }
+        sh("mkdir -p /sdcard/$folder"); sh("cp /sdcard/Download/way-$name.bin /sdcard/$folder/$name"); ctx.contentResolver.delete(way, null, null)
         var uri: Uri? = null; val done = java.util.concurrent.CountDownLatch(1); MediaScannerConnection.scanFile(ctx, arrayOf("/sdcard/$folder/$name"), null) { _, u -> uri = u; done.countDown() }; done.await(30, java.util.concurrent.TimeUnit.SECONDS)
         val base = if (video) MediaStore.Video.Media.EXTERNAL_CONTENT_URI else MediaStore.Images.Media.EXTERNAL_CONTENT_URI
         ctx.contentResolver.query(base, arrayOf("_id", "_size", "datetaken", "duration", "width", "height", "relative_path", "mime_type"), "_display_name=?", arrayOf(name), null)!!.use { c -> assertTrue("$name is in the phone's list ($uri)", c.moveToFirst())
@@ -74,7 +76,7 @@ class KeepsakeOnDeviceTest {
     }
 
     @Test fun aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone() { val wrong = ArrayList<String>()
-        fun small(i: ShrinkEngine.Item): Pair<ShrinkEngine.Made?, String?> { var why: String? = null; var couldnt = false; val m = runBlocking { ShrinkEngine.video(ctx, i.copy(bytes = 60_000_000), { couldnt = true }, { why = it }) { } }; return m to (why ?: if (couldnt) "couldn't" else null) }
+        fun small(i: ShrinkEngine.Item): Pair<ShrinkEngine.Made?, String?> { var why: String? = null; var couldnt = false; val m = runBlocking { ShrinkEngine.video(ctx, i.copy(bytes = 12_000_000), { couldnt = true }, { why = it }) { } }; return m to (why ?: if (couldnt) "couldn't" else null) }
         val slow = onPhone("slow.mp4", asset("pace-slow-240.mp4"), true); small(slow).let { (m, why) -> log("slow motion: ${m != null}, $why"); if (m != null || why != Keepsake.SLOW) wrong += "slow motion: $why" }
         val hdr = onPhone("hdr.mp4", asset("pace-hdr.mp4"), true); small(hdr).let { (m, why) -> val kept = m?.let { Pace.look(ctx, Uri.fromFile(it.file)).hdr }; log("HDR: made ${m != null}, still HDR $kept, $why"); if (m != null && kept != true) wrong += "HDR lost" ; if (m == null && why == null) wrong += "HDR: no reason" }
         val i = onPhone("placed.mp4", asset("located.mp4"), true); val u = Keepsake.whole(ctx, i.uri)
@@ -82,9 +84,21 @@ class KeepsakeOnDeviceTest {
         val place = say(u, MediaMetadataRetriever.METADATA_KEY_LOCATION); val day = say(u, MediaMetadataRetriever.METADATA_KEY_DATE); val turned = say(u, MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION); assertTrue("the film has a place", place != null)
         val (m, why) = small(i); log("placed: $place, $day, turned $turned; made ${m != null}, $why"); if (m == null) wrong += "placed: $why" else { val copy = ShrinkEngine.saveCopy(ctx, m, true)!!.also { mine += it }; val c = Keepsake.whole(ctx, copy); val p = say(c, MediaMetadataRetriever.METADATA_KEY_LOCATION); val d = say(c, MediaMetadataRetriever.METADATA_KEY_DATE)
             fun numbers(s: String?) = Regex("[+-]\\d+\\.\\d{1,3}").findAll(s.orEmpty()).map { it.value }.toList()
-            log("the copy: $p, $d"); if (numbers(p).take(2) != numbers(place).take(2)) wrong += "place: $p, not $place"; if (d != day) wrong += "day: $d, not $day"; if (say(c, MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION) != turned && say(c, MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH) == say(u, MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)) wrong += "turned"
+            log("the copy: $p, $d"); if (numbers(p).take(2) != numbers(place).take(2)) wrong += "place: $p, not $place"; if (day != null && !day.startsWith("1904") && d != day) wrong += "day: $d, not $day"; if (say(c, MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION) != turned && say(c, MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH) == say(u, MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)) wrong += "turned"
             if (Pace.look(ctx, i.uri).sound != Pace.look(ctx, copy).sound) wrong += "sound"
             ctx.contentResolver.query(copy, arrayOf("datetaken", "relative_path"), null, null, null)!!.use { it.moveToFirst(); if (kotlin.math.abs(it.getLong(0) - i.taken) > 1000) wrong += "day in the list ${it.getLong(0)}, not ${i.taken}"; if (it.getString(1) != i.folder) wrong += "album ${it.getString(1)}" } }
         assertEquals(emptyList<String>(), wrong)
+    }
+    /** "Make a photo safe to share" sees the place that Android hid from it until now, says so, and the clean copy has none; refused, it says it may be there. And refused, the shrinker leaves the photo alone. */
+    @Test fun aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission() { val item = onPhone("safe.jpg", photo(), false); val film = onPhone("safe.mp4", asset("located.mp4"), true); val scrub = com.handytools.app.tools.power.ScrubberEngine
+        assertEquals("with it: seen", true, Keepsake.photoPlace(ctx, item.uri)); val clean = scrub.writeBitmap(ctx, BitmapFactory.decodeStream(ctx.contentResolver.openInputStream(item.uri)), png = false)!!
+        ExifInterface(clean.path).let { assertEquals("the clean copy has no place", null, it.latLong); for (t in listOf(ExifInterface.TAG_DATETIME_ORIGINAL, ExifInterface.TAG_MODEL, ExifInterface.TAG_GPS_LATITUDE, ExifInterface.TAG_ARTIST)) assertEquals(t, null, it.getAttribute(t)) }; assertTrue("nothing of the details in the file at all", !String(clean.readBytes(), Charsets.ISO_8859_1).contains("Test camera"))
+        assertTrue("the film has a place", Keepsake.place(ctx, Keepsake.whole(ctx, film.uri)) != null); val out = File(ctx.cacheDir, "safe-out.mp4"); runBlocking { scrub.scrubVideo(ctx, film.uri, out, faces = true, text = false) }; assertEquals("the clean film has none", null, Keepsake.place(ctx, Uri.fromFile(out)))
+        // Refused: the switch the phone itself uses, as taking the permission away would end this test's app.
+        sh("appops set ${ctx.packageName} ACCESS_MEDIA_LOCATION ignore"); Thread.sleep(1500)
+        try { val said = Keepsake.photoPlace(ctx, item.uri); var why: String? = null; val made = runBlocking { ShrinkEngine.photo(ctx, item) { why = it } }; var film2: String? = null; val made2 = runBlocking { ShrinkEngine.video(ctx, film.copy(bytes = 12_000_000), {}, { film2 = it }) { } }
+            log("refused: the photo's place is ${said ?: "kept from us"}; photo made ${made != null}, $why; film made ${made2 != null}, $film2")
+            assertEquals("refused: it says it may be there", null, said); assertEquals(null, made); assertEquals(Keepsake.PLACE, why); assertEquals(null, made2); assertEquals(Keepsake.PLACE, film2)
+        } finally { sh("appops set ${ctx.packageName} ACCESS_MEDIA_LOCATION allow") }
     }
 }

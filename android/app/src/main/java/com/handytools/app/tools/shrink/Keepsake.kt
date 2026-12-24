@@ -55,6 +55,18 @@ object Keepsake {
         for (i in from..last) if (b[i] == p[0] && p.indices.all { b[i + it] == p[it] }) return true
         return false }
 
+    /** Whether a photo says where it was taken; null when it may, and Android keeps it from us. A photo from the picker is looked up in the phone's own list. The place itself goes nowhere: not on the page, not in a log. */
+    fun photoPlace(ctx: Context, u: Uri): Boolean? {
+        fun read(x: Uri): ByteArray? = runCatching { ctx.contentResolver.openInputStream(x)?.use { it.readBytes() } }.getOrNull()
+        fun at(b: ByteArray?) = b != null && runCatching { ExifInterface(b.inputStream()).latLong != null }.getOrDefault(false)
+        val given = read(u); if (at(given)) return true
+        val own = com.handytools.app.tools.power.OriginalVideo.idIn(u.toString())?.let { android.content.ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, it) }
+        val open = if (own == null || !allowed(ctx)) null else read(whole(ctx, own))
+        // The very same photo, seen whole: the same length.
+        if (open != null && given != null && open.size == given.size) return at(open)
+        return if (given != null && hiddenPlace(given)) null else false
+    }
+
     /** What a remade JPEG would lose, or null. [placed]: whether the bytes were read with nothing hidden. */
     fun photoLoss(b: ByteArray, placed: Boolean = true): String? {
         if (b.size < 4 || u8(b, 0) != 0xFF || u8(b, 1) != 0xD8) return null
@@ -97,7 +109,7 @@ object Keepsake {
     fun place(ctx: Context, u: Uri): String? = ask(ctx, u) { it.extractMetadata(MediaMetadataRetriever.METADATA_KEY_LOCATION) }?.takeIf { it.isNotBlank() }
 
     /** The film has a place that Android took out on the way to us: its box is there with nothing in it. */
-    fun hiddenPlace(ctx: Context, u: Uri): Boolean = !allowed(ctx) && u.authority == MediaStore.AUTHORITY && place(ctx, u) == null && runCatching { ctx.contentResolver.openFileDescriptor(u, "r")?.use { d -> java.io.FileInputStream(d.fileDescriptor).channel.use { c -> var there = false; val read = { p: Long, b: ByteBuffer -> c.read(b, p) > 0 }
+    fun hiddenPlace(ctx: Context, u: Uri): Boolean = Build.VERSION.SDK_INT >= 29 && u.authority == MediaStore.AUTHORITY && place(ctx, whole(ctx, u)) == null && runCatching { ctx.contentResolver.openFileDescriptor(u, "r")?.use { d -> java.io.FileInputStream(d.fileDescriptor).channel.use { c -> var there = false; val read = { p: Long, b: ByteBuffer -> c.read(b, p) > 0 }
         boxes(0, c.size(), read) { name, a, z -> if (name == "moov") boxes(a, z, read) { n, q, e -> if (n == "udta") boxes(q, e, read) { w, _, _ -> if (w == "\u00A9xyz" || w == "loci") there = true; true }; true }; name != "moov" }; there } } ?: false }.getOrDefault(false)
 
     /** The original's place and date put into [made]; false when they couldn't be, so the copy isn't good enough to take its place. [taken]: the day the phone's list has, in ms. */

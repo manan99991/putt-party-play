@@ -108,8 +108,10 @@ object ShrinkEngine {
 
     /** JPEG again at quality 85 with every detail as it was, checked over the whole picture. [left]: told why, when the photo holds something a copy would lose. */
     suspend fun photo(ctx: Context, it: Item, left: (String) -> Unit = {}): Made? = withContext(Dispatchers.Default) {
-        val bytes = runCatching { ctx.contentResolver.openInputStream(Keepsake.whole(ctx, it.uri))?.use { s -> s.readBytes() } }.getOrNull() ?: return@withContext null
-        Keepsake.photoLoss(bytes, Keepsake.allowed(ctx) || it.uri.authority != MediaStore.AUTHORITY)?.let { why -> left(why); return@withContext null }
+        fun read(u: Uri) = runCatching { ctx.contentResolver.openInputStream(u)?.use { s -> s.readBytes() } }.getOrNull()
+        // Refused after all, it's read as Android gives it, and a place that may be missing counts.
+        val open = if (Keepsake.allowed(ctx)) read(Keepsake.whole(ctx, it.uri)) else null; val bytes = open ?: read(it.uri) ?: return@withContext null
+        Keepsake.photoLoss(bytes, open != null || it.uri.authority != MediaStore.AUTHORITY)?.let { why -> left(why); return@withContext null }
         val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return@withContext null
         val out = File(outDir(ctx), "tenzy-${System.currentTimeMillis()}.jpg")
         val made = java.io.ByteArrayOutputStream().also { o -> bmp.compress(Bitmap.CompressFormat.JPEG, 85, o) }.toByteArray()

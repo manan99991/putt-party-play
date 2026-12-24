@@ -191,7 +191,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
         scope.launch {
             val lib = withContext(Dispatchers.IO) { OriginalVideo.find(ctx, v) }
             // The original only goes when nothing goes with it.
-            val lost = lib?.let { u -> withContext(Dispatchers.IO) { com.handytools.app.tools.shrink.Keepsake.run { videoLoss(ctx, u) ?: if (r.kind == MediaEngine.Kind.VIDEO && !carry(ctx, u, r.file, 0L)) DATE else null } } }
+            val lost = lib?.let { u -> withContext(Dispatchers.IO) { com.handytools.app.tools.shrink.Keepsake.run { videoLoss(ctx, u) ?: if (hiddenPlace(ctx, u)) PLACE else if (r.kind == MediaEngine.Kind.VIDEO && !carry(ctx, u, r.file, 0L)) DATE else null } } }
             if (!save(r)) { kept = "Couldn't save it. Use Share instead."; return@launch }
             if (lost != null) { kept = com.handytools.app.I18n.t("Saved. The original stays too.") + " " + com.handytools.app.I18n.t(lost); return@launch }
             val ask = lib?.let { OriginalVideo.binRequest(ctx, it) }
@@ -199,7 +199,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             else bin.launch(androidx.activity.result.IntentSenderRequest.Builder(ask).build())
         }
     }
-    val askLibrary = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { saveAndBin() }
+    val askLibrary = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { saveAndBin() }
 
     PowerToolPage("video", compactHeader = source != null) {
         if (source == null) {
@@ -336,7 +336,8 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             if (kept == null && android.os.Build.VERSION.SDK_INT >= 30 && mode in listOf(VMode.SHRINK, VMode.TRIM, VMode.CONVERT, VMode.MUTE)) {
                 Spacer(Modifier.size(8.dp))
                 HSecondaryButton(I18n.t("Save and trash the original"), Modifier.fillMaxWidth().testTag("video-save-bin")) {
-                    askLibrary.launch(if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_VIDEO else android.Manifest.permission.READ_EXTERNAL_STORAGE)
+                    // The place too: it goes from the original into the copy that takes its place.
+                    askLibrary.launch(arrayOf(if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_VIDEO else android.Manifest.permission.READ_EXTERNAL_STORAGE, android.Manifest.permission.ACCESS_MEDIA_LOCATION))
                 }
             }
             if (r.kind == MediaEngine.Kind.VIDEO) com.handytools.app.ui.HTextButton(I18n.t("Use this as the source (e.g. trim, then shrink)"), Modifier.fillMaxWidth().testTag("video-again")) { load(Uri.fromFile(r.file)) }
