@@ -10,21 +10,19 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=2
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[placed: couldn't]>
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: slow.mp4 is in the phone's list (null)
 	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:88)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.KeepsakeOnDeviceTest.onPhone(KeepsakeOnDeviceTest.kt:44)
+	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:78)
 
 INSTRUMENTATION_STATUS: stream=
 Error in aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(com.handytools.app.KeepsakeOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[placed: couldn't]>
+java.lang.AssertionError: slow.mp4 is in the phone's list (null)
 	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:88)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.KeepsakeOnDeviceTest.onPhone(KeepsakeOnDeviceTest.kt:44)
+	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:78)
 
 INSTRUMENTATION_STATUS: test=aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone
 INSTRUMENTATION_STATUS_CODE: -2
@@ -39,23 +37,41 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=2
-INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: plain.jpg is in the phone's list (null)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.KeepsakeOnDeviceTest.onPhone(KeepsakeOnDeviceTest.kt:44)
+	at com.handytools.app.KeepsakeOnDeviceTest.aPhotoKeepsEveryDetailOrIsLeftAlone(KeepsakeOnDeviceTest.kt:61)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aPhotoKeepsEveryDetailOrIsLeftAlone(com.handytools.app.KeepsakeOnDeviceTest):
+java.lang.AssertionError: plain.jpg is in the phone's list (null)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.KeepsakeOnDeviceTest.onPhone(KeepsakeOnDeviceTest.kt:44)
+	at com.handytools.app.KeepsakeOnDeviceTest.aPhotoKeepsEveryDetailOrIsLeftAlone(KeepsakeOnDeviceTest.kt:61)
+
 INSTRUMENTATION_STATUS: test=aPhotoKeepsEveryDetailOrIsLeftAlone
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 29.438
-There was 1 failure:
+Time: 1.137
+There were 2 failures:
 1) aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(com.handytools.app.KeepsakeOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[placed: couldn't]>
+java.lang.AssertionError: slow.mp4 is in the phone's list (null)
 	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:88)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.KeepsakeOnDeviceTest.onPhone(KeepsakeOnDeviceTest.kt:44)
+	at com.handytools.app.KeepsakeOnDeviceTest.aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone(KeepsakeOnDeviceTest.kt:78)
+2) aPhotoKeepsEveryDetailOrIsLeftAlone(com.handytools.app.KeepsakeOnDeviceTest)
+java.lang.AssertionError: plain.jpg is in the phone's list (null)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.KeepsakeOnDeviceTest.onPhone(KeepsakeOnDeviceTest.kt:44)
+	at com.handytools.app.KeepsakeOnDeviceTest.aPhotoKeepsEveryDetailOrIsLeftAlone(KeepsakeOnDeviceTest.kt:61)
 
 FAILURES!!!
-Tests run: 2,  Failures: 1
+Tests run: 2,  Failures: 2
 
 
 INSTRUMENTATION_CODE: -1
