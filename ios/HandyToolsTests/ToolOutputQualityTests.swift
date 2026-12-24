@@ -126,7 +126,7 @@ final class ToolOutputQualityTests: XCTestCase {
                     var headText = "—", eyeText = "—"
                     if let f = PassportPhoto.measure(cg) {
                         // Where the finished picture has a strip or an edge above the head, its top is looked for by its colour from just above where the page has it: hair there, or wall below it, gives a wrong length.
-                        let top = f.crownMeasured ? f.crown.y : CGFloat(Self.crown(cg, from: max(3, Int(made.guides.crownY - 2.5 * spec.pxPerMM))))
+                        let top = f.crownMeasured ? f.crown.y : CGFloat(Self.crown(cg, from: max(3, Int(made.guides.crownY - 1.5 * spec.pxPerMM))))
                         let head = Double(f.chin.y - top) / spec.pxPerMM
                         headText = String(format: "%.1f (%@–%@)", head, PassportPhoto.fmt(spec.head.lowerBound), PassportPhoto.fmt(spec.head.upperBound))
                         // Allow 1 mm for the measuring itself.

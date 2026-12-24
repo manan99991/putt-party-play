@@ -181,6 +181,11 @@ extension VideoJoin {
         guard let s = AVAssetExportSession(asset: comp, presetName: AVAssetExportPresetHighestQuality) else { return nil }
         let out = VideoEngine.tempURL("mp4")
         s.outputURL = out; s.outputFileType = .mp4; s.metadata = []; s.audioTimePitchAlgorithm = .spectral
+        // Every picture drawn: an H.264 film with a slowed part came out as nothing at all, because this way first tries to copy it. (24 Dec)
+        if let vc = try? await AVMutableVideoComposition.videoComposition(withPropertiesOf: comp) {
+            if Respeed.transfer(of: (try? await v.load(.formatDescriptions))?.first) == nil { vc.inStandardColor() }
+            s.videoComposition = vc
+        }
         return await VideoEngine.run(s, seconds: dur.seconds) ? out : nil
     }
 }

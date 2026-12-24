@@ -229,13 +229,22 @@ enum VideoEngine {
     /// stays in the file. `strict` (posts and pieces for others): nil rather than a copy that may still hold it, and no date or place in it.
     static func trim(_ src: URL, start: Double, end: Double, strict: Bool = false, progress: ((Double) -> Void)? = nil) async -> URL? {
         let range = CMTimeRange(start: CMTime(seconds: start, preferredTimescale: 600), end: CMTime(seconds: end, preferredTimescale: 600)), asset = AVURLAsset(url: src)
-        let said = strict ? [] : (try? await asset.load(.metadata)) ?? []
+        let said = strict ? [] : await day(asset)
         // (Only tried where a copy can come out clean: on a ten-minute film a copy that is thrown away again is half a minute lost.)
         if await HiddenPart.canCopy(asset, from: start), let fast = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", range: range, metadata: said) { return fast }
         if Task.isCancelled { return nil }
         if let made = await afresh(asset, range: range, metadata: said, progress: progress) { return made }
         guard !strict, !Task.isCancelled, let copy = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", range: range, metadata: said, anyway: true) else { return nil }
         return copy
+    }
+
+    /// The day it was filmed, and nothing else the camera wrote: a trimmed clip is often shared, and the place may not travel along. (24 Dec)
+    static func day(_ asset: AVAsset) async -> [AVMetadataItem] {
+        var out = ((try? await asset.load(.metadata)) ?? []).filter { i in
+            let k = (i.identifier?.rawValue ?? "").lowercased(); return i.commonKey == .commonKeyCreationDate || k.hasSuffix("creationdate") || k.hasSuffix("%a9day")
+        }
+        if out.isEmpty, let d = try? await asset.load(.creationDate) { out = [d] }
+        return out
     }
 
     /// Every picture made again, in the same kind of video as the original: its own size, its own pictures a second, HDR stays HDR. Nothing of what was cut off comes along.
@@ -266,7 +275,7 @@ enum VideoEngine {
 
     /// Video only — strip every audio track.
     static func mute(_ src: URL) async -> URL? {
-        let (from, clean) = await cleaned(src), asset = AVURLAsset(url: from), said = (try? await asset.load(.metadata)) ?? []; if Task.isCancelled { return nil }
+        let (from, clean) = await cleaned(src), asset = AVURLAsset(url: from), said = await day(asset); if Task.isCancelled { return nil }
         guard let vTrack = try? await asset.loadTracks(withMediaType: .video).first else { return nil }
         let comp = AVMutableComposition()
         guard let cv = comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid) else { return nil }

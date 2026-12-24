@@ -12,4 +12,4 @@ pdf-*: made by us.
 redfilm: made by us with ffmpeg: two seconds red, two green, two blue, one key picture at the very start.
 redtrim: made by us (Android tests' trimmed-hidden-red.mp4).
 detail: made by us from poster-jazz, with a made-up place and date in it.
-place: redfilm with a made-up place and date in it.
+life: made by us from face-2.

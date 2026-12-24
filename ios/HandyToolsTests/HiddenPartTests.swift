@@ -161,13 +161,22 @@ final class HiddenPartTests: XCTestCase {
         let mean = sum / Double(min(was.count, now.count)), crisp = sharp.reduce(0, +) / Double(sharp.count), old = SizeTarget.fileSize(f) ?? 0, new = SizeTarget.fileSize(cut) ?? 0
         print("AUDIT| CUT beside the original: likeness \(String(format: "%.1f", mean)) dB, worst picture \(String(format: "%.1f", worst)) dB, sharpness \(Int(crisp * 100))%, least \(Int((sharp.min() ?? 0) * 100))% (picture \(sharp.firstIndex(of: sharp.min() ?? 0) ?? -1)), first ones \(sharp.prefix(6).map { Int($0 * 100) }), \(new / 1000) KB for 3 s (the original 5 s are \(old / 1000) KB)")
         XCTAssertGreaterThan(mean, 38); XCTAssertGreaterThan(worst, 34); XCTAssertGreaterThan(crisp, 0.9)
-        let p = try film("smp-place", "mov"), pc = await VideoEngine.trim(p, start: 2.3, end: 3.7), pm = await VideoEngine.mute(p), pk = await VideoEngine.trim(p, start: 0, end: 1.5)
-        for (name, u) in [("Trim", try XCTUnwrap(pc)), ("Trim from the start", try XCTUnwrap(pk)), ("sound off", try XCTUnwrap(pm))] {
-            func said(_ u: URL) async throws -> (String?, String?) { let m = try await AVURLAsset(url: u).load(.metadata); var place: String?, day: String?; for i in m { let k = i.identifier?.rawValue.lowercased() ?? ""; if k.contains("location") || k.contains("xyz") { place = try await i.load(.stringValue) }; if k.contains("date") || k.contains("%a9day") { day = try await i.load(.stringValue) } }
-                if day == nil, let c = try await AVURLAsset(url: u).load(.creationDate) { day = try await c.load(.stringValue) }; return (place, day) }
-            let a = try await said(p), b = try await said(u); print("AUDIT| CUT \(name): place \(a.0 ?? "none") to \(b.0 ?? "none"), day \(a.1 ?? "none") to \(b.1 ?? "none")"); XCTAssertNotNil(a.0); XCTAssertEqual(a.0, b.0, "\(name): the place"); XCTAssertEqual(a.1?.prefix(10), b.1?.prefix(10), "\(name): the day")
+        // A film the way a phone keeps it: the day and the place written in it.
+        func item(_ k: AVMetadataIdentifier, _ v: String) -> AVMetadataItem { let m = AVMutableMetadataItem(); m.identifier = k; m.value = v as NSString; m.dataType = kCMMetadataBaseDataType_UTF8 as String; return m }
+        let e = try XCTUnwrap(AVAssetExportSession(asset: AVURLAsset(url: try film("smp-redfilm", "mp4")), presetName: AVAssetExportPresetPassthrough)), p = FileManager.default.temporaryDirectory.appendingPathComponent("place-\(UUID().uuidString).mov")
+        e.metadata = [item(.quickTimeMetadataLocationISO6709, "+48.8584+002.2945+035.000/"), item(.quickTimeMetadataCreationDate, "2026-08-15T12:20:30+0200"), item(.quickTimeMetadataModel, "iPhone 17")]; e.outputURL = p; e.outputFileType = .mov; await e.export(); XCTAssertEqual(e.status, .completed)
+        func said(_ u: URL) async throws -> (place: String?, day: String?, all: Int) {
+            let m = try await AVURLAsset(url: u).load(.metadata); var place: String?, day: String?
+            for i in m { let k = (i.identifier?.rawValue ?? "").lowercased(); if k.contains("location") || k.contains("xyz") || k.contains("loci") { place = try await i.load(.stringValue) ?? "something" }; if k.contains("creationdate") || k.contains("%a9day") { day = try await i.load(.stringValue) } }
+            // And in the bytes themselves.
+            let d = try Data(contentsOf: u); if d.range(of: Data("+48.8584".utf8)) != nil { place = place ?? "in the bytes" }
+            return (place, day, m.count)
         }
-        let s = try await look(cut); XCTAssertGreaterThan(s.loud, 1.0, "the sound is gone"); let strict = await VideoEngine.trim(p, start: 2.3, end: 3.7, strict: true), m = try await AVURLAsset(url: try XCTUnwrap(strict)).load(.metadata); XCTAssertFalse(m.contains { ($0.identifier?.rawValue ?? "").contains("xyz") || ($0.identifier?.rawValue ?? "").lowercased().contains("location") }, "a piece for others carries the place")
+        let a = try await said(p); XCTAssertNotNil(a.place, "this film has no place in it, so the test proves nothing"); XCTAssertEqual(a.day?.prefix(10), "2026-08-15")
+        let pc = await VideoEngine.trim(p, start: 2.3, end: 3.7), pm = await VideoEngine.mute(p), pk = await VideoEngine.trim(p, start: 0, end: 1.5), strict = await VideoEngine.trim(p, start: 2.3, end: 3.7, strict: true)
+        for (name, u) in [("Trim", pc), ("Trim from the start", pk), ("sound off", pm)] { let b = try await said(try XCTUnwrap(u)); print("AUDIT| CUT \(name): place \(a.place ?? "none") to \(b.place ?? "none"), day \(a.day ?? "none") to \(b.day ?? "none")"); XCTAssertNil(b.place, "\(name): the place goes along"); XCTAssertEqual(b.day?.prefix(10), "2026-08-15", "\(name): the day is gone") }
+        let q = try await said(try XCTUnwrap(strict)); XCTAssertNil(q.place); XCTAssertNil(q.day)
+        let s = try await look(cut); XCTAssertGreaterThan(s.loud, 1.0, "the sound is gone")
     }
 
     /// The phone can't make the pictures again: there's still a result, and it's said that the cut part may be in it. Never silently.
@@ -189,4 +198,26 @@ final class HiddenPartTests: XCTestCase {
         print("AUDIT| CUT ten minutes at 1280×720: \(Int(took)) s on the mini, the bar moved \(bar.at.count) times, longest wait \(String(format: "%.1f", still)) s, back \(down)"); XCTAssertFalse(down); XCTAssertLessThan(still, 15); XCTAssertGreaterThan(bar.at.count, 50)
         try? FileManager.default.removeItem(at: long); try? FileManager.default.removeItem(at: u)
     }
+
+    /// Other ways to set the encoder, side by side: how like the original, how sharp the first pictures are, how big. The third picture of each is kept to be looked at.
+    func testTheFirstPicturesAfterACut() async throws {
+        defer { Respeed.trial = nil }
+        func q(_ v: Double) -> ([String: Any]) -> [String: Any] { { var s = $0; s[AVVideoAverageBitRateKey] = nil; s[AVVideoQualityKey] = v; return s } }
+        let ways: [(String, (([String: Any]) -> [String: Any])?)] = [("as it is", nil), ("twice the data", { var s = $0; s[AVVideoAverageBitRateKey] = (s[AVVideoAverageBitRateKey] as! Int) * 2; return s }), ("quality 0.7", q(0.7)), ("quality 0.8", q(0.8)), ("quality 0.9", q(0.9)),
+            ("both", { var s = $0; s[AVVideoQualityKey] = 0.85; return s })]
+        for n in ["smp-life", "smp-detail"] {
+            let f = try film(n, "mp4"), was = try await greys(f, from: 1.2, most: 60); var row: [UIImage] = [try await still(f, 1.2 + 2.0 / 30)]
+            for (name, way) in ways {
+                Respeed.trial = way; let out = await VideoEngine.trim(f, start: 1.2, end: 3.2); guard let out else { print("AUDIT| FIRST \(n) \(name): nothing made"); continue }
+                let now = try await greys(out); var db: [Double] = [], sharp: [Double] = []
+                for (a, b) in zip(was, now) { var e = 0.0; for i in stride(from: 0, to: a.count, by: 2) { let d = Double(a[i]) - Double(b[i]); e += d * d }; db.append(10 * log10(255 * 255 / max(0.01, e / Double(a.count / 2)))); sharp.append(edges(b, 1280) / edges(a, 1280)) }
+                print("AUDIT| FIRST \(n) \(name): likeness \(db.prefix(8).map { Int($0) }) then \(Int(db.dropFirst(8).reduce(0, +) / Double(max(1, db.count - 8)))) dB, sharpness \(sharp.prefix(8).map { Int($0 * 100) }) then \(Int(sharp.dropFirst(8).reduce(0, +) / Double(max(1, sharp.count - 8)) * 100))%, \((SizeTarget.fileSize(out) ?? 0) / 1000) KB")
+                row.append(try await still(out, 2.0 / 30))
+            }
+            let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1
+            let sheet = UIGraphicsImageRenderer(size: CGSize(width: 420 * row.count, height: 420), format: fmt).image { _ in for (k, i) in row.enumerated() { let c = i.cgImage!.cropping(to: CGRect(x: 480, y: 120, width: 400, height: 400))!; UIImage(cgImage: c).draw(in: CGRect(x: k * 420, y: 0, width: 400, height: 400)) } }
+            ToolOutputQualityTests.shot(sheet, "first-\(n)")
+        }
+    }
+    private func still(_ u: URL, _ t: Double) async throws -> UIImage { let g = AVAssetImageGenerator(asset: AVURLAsset(url: u)); g.requestedTimeToleranceBefore = .zero; g.requestedTimeToleranceAfter = CMTime(value: 1, timescale: 60); return UIImage(cgImage: try await g.image(at: CMTime(seconds: t + 0.005, preferredTimescale: 6000)).image) }
 }
