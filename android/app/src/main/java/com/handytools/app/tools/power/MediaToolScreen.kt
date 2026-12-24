@@ -524,7 +524,10 @@ fun MediaToolScreen() {
         com.handytools.app.tools.AskForWork(if (boxes.isEmpty() || ready.isNotEmpty()) null else boxes.toList())
         val shown = result ?: photo?.bitmap
         val vid = video
-        if (shown != null) {
+        // A finished GIF moves here, as it will where it's sent; the first frame alone says nothing about it.
+        val moving = ready.singleOrNull()?.takeIf { it.mime == "image/gif" && result != null && !working }
+        if (moving != null) com.handytools.app.tools.builder.GifView(remember(moving.file.path) { moving.file.readBytes() }, Modifier.fillMaxWidth().heightIn(max = 320.dp).clip(RoundedCornerShape(16.dp)).testTag("media-gif"))
+        else if (shown != null) {
             PhotoCanvas(shown, transparent = resultTransparent, redact = !choosing && tab == 2 && result == null, guide = !choosing && tab == 3 && passportResult == null, boxes = boxes)
         } else if (vid != null) {
             key(vid) {
