@@ -98,13 +98,13 @@ import SwiftUI
             }
         }
         let lease = dir.appendingPathComponent("Lease.pdf"); try contract.write(to: lease)
-        let film = await SampleAssets.movie(seconds: 185, size: CGSize(width: 320, height: 180), withSound: true); print("SHOW|film|\(film != nil)")
         let message = "Hi Sam, are you coming on Saturday? We're meeting at Luigi's at 7:30. Let me know so I can book the table. Maria"
         for big in [false, true] {
             try await shoot("bill", await files("bill1.jpg"), big: big); try await shoot("contract", await Task.detached { FileLanding.given(for: [lease]) }.value, big: big)
-            try await shoot("video", await Task.detached { film.map { FileLanding.given(for: [$0]) } }.value, big: big)
             try await shoot("receipts", await files("rec1.jpg", "rec2.jpg", "rec3.jpg", "bill1.jpg", "bill2.jpg"), big: big); try await shoot("message", Given.from(text: message), big: big)
         }
+        let film = await SampleAssets.movie(seconds: 185, size: CGSize(width: 320, height: 180), withSound: true); print("SHOW|film|\(film != nil)")
+        for big in [false, true] { try await shoot("video", await Task.detached { film.map { FileLanding.given(for: [$0]) } }.value, big: big) }
         try await shoot("menu-de", await files("menu1.jpg"), language: "de"); try await shoot("form-ja", await files("form1.jpg"), language: "ja"); try await shoot("scam", await files("scam1.png"))
     }
     private func save(_ w: UIWindow, _ u: URL) throws {

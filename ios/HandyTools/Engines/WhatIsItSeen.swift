@@ -72,25 +72,35 @@ extension WhatIsItEyes {
         return l
     }
 
-    /// The first twenty seconds, told apart by the phone's own sound reader: talk or music.
+    /// The first twenty seconds, told apart by the phone's own sound reader: talk or music. The sound is decoded by AudioStream first and handed over as
+    /// plain samples: Apple's reader for whole files closes the app on kinds it can't step through (24 Dec, an old phone's .amr), and that can't be caught.
     private static func listen(_ u: URL) async -> (Double, Double)? {
-        await Deadline.wait(for: .vision, 6) { await OffPool.run { () -> (Double, Double)? in
-            final class Ear: NSObject, SNResultsObserving {
-                var talk: [Double] = [], music: [Double] = []; weak var on: SNAudioFileAnalyzer?
-                func request(_ request: SNRequest, didProduce result: SNResult) {
-                    guard let r = result as? SNClassificationResult else { return }
-                    func c(_ n: [String]) -> Double { n.compactMap { r.classification(forIdentifier: $0)?.confidence }.max() ?? 0 }
-                    talk.append(c(["speech", "whispering", "shout"])); music.append(c(["music", "singing", "guitar", "piano", "drum_kit"]))
-                    if r.timeRange.end.seconds > 20 { on?.cancelAnalysis() }
-                }
+        final class Heard: @unchecked Sendable { var samples: [Float] = [] }
+        let heard = Heard(), rate = 16_000.0
+        return await Deadline.wait(for: .vision, 8) { () -> (Double, Double)? in
+            _ = await AudioStream.read(u, rate: rate, channels: 1, to: 20) { p, _ in heard.samples.append(contentsOf: p); return heard.samples.count < Int(20 * rate) }
+            return await OffPool.run { told(heard.samples, rate) }
+        } ?? nil
+    }
+    private static func told(_ samples: [Float], _ rate: Double) -> (Double, Double)? {
+        final class Ear: NSObject, SNResultsObserving {
+            var talk: [Double] = [], music: [Double] = []
+            func request(_ request: SNRequest, didProduce result: SNResult) {
+                guard let r = result as? SNClassificationResult else { return }
+                func c(_ n: [String]) -> Double { n.compactMap { r.classification(forIdentifier: $0)?.confidence }.max() ?? 0 }
+                talk.append(c(["speech", "whispering", "shout"])); music.append(c(["music", "singing", "guitar", "piano", "drum_kit"]))
             }
-            guard let an = try? SNAudioFileAnalyzer(url: u), let q = try? SNClassifySoundRequest(classifierIdentifier: .version1) else { return nil }
-            let ear = Ear(); ear.on = an
-            guard (try? an.add(q, withObserver: ear)) != nil else { return nil }
-            an.analyze()
-            guard !ear.talk.isEmpty else { return nil }
-            return (ear.talk.reduce(0, +) / Double(ear.talk.count), ear.music.reduce(0, +) / Double(ear.music.count))
-        } } ?? nil
+        }
+        guard samples.count >= Int(rate), let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: rate, channels: 1, interleaved: false),
+              let all = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(samples.count)), let to = all.floatChannelData?[0],
+              let q = try? SNClassifySoundRequest(classifierIdentifier: .version1) else { return nil }
+        samples.withUnsafeBufferPointer { to.update(from: $0.baseAddress!, count: samples.count) }
+        all.frameLength = AVAudioFrameCount(samples.count)
+        let an = SNAudioStreamAnalyzer(format: format), ear = Ear()
+        guard (try? an.add(q, withObserver: ear)) != nil else { return nil }
+        an.analyze(all, atAudioFramePosition: 0); an.completeAnalysis()
+        guard !ear.talk.isEmpty else { return nil }
+        return (ear.talk.reduce(0, +) / Double(ear.talk.count), ear.music.reduce(0, +) / Double(ear.music.count))
     }
 
     // MARK: the facts on the card

@@ -66,7 +66,7 @@ enum MeetingNotes {
                 ?? SFSpeechRecognizer(locale: Locale.current) ?? SFSpeechRecognizer(),
               recognizer.isAvailable, recognizer.supportsOnDeviceRecognition else { return .failure(.unavailable) }
 
-        guard let file = try? AVAudioFile(forReading: readURL) else { return .failure(.nothing) }
+        guard let file = SoundFile.open(readURL) else { return .failure(.nothing) }
         let fmt = file.processingFormat
         let total = file.length
         guard total > 0, fmt.sampleRate > 0 else { return .failure(.nothing) }

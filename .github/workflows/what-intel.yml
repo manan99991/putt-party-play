@@ -43,7 +43,7 @@ jobs:
           # Where it stopped, if the app closed: the reason and the top of the stack that did it.
           python3 - > ../crash.txt <<'P' || true
           import glob, json, os
-          for f in sorted(glob.glob(os.path.expanduser('~/Library/Logs/DiagnosticReports/HandyTools*.ips')), key=os.path.getmtime)[-3:]:
+          for f in sorted(glob.glob(os.path.expanduser('~/Library/Logs/DiagnosticReports/*.ips')), key=os.path.getmtime)[-3:]:
               t = open(f).read(); j = json.loads(t[t.index('\n'):]); print(f.split('/')[-1], j.get('exception'), j.get('termination'), j.get('asi'))
               th = j['threads'][j.get('faultingThread', 0)]; im = j['usedImages']
               for r in th['frames'][:45]: print('  ', im[r['imageIndex']].get('name'), r.get('symbol'), (r.get('sourceFile') or ''), r.get('sourceLine') or '')
