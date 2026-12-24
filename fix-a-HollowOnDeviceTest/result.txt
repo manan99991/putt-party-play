@@ -1,0 +1,34 @@
+INSTRUMENTATION_STATUS: test=theStretchIsFoundAndWholeFilesAreNot
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: []
+Error in theStretchIsFoundAndWholeFilesAreNot(com.handytools.app.HollowOnDeviceTest):
+java.lang.AssertionError: []
+INSTRUMENTATION_STATUS: test=theStretchIsFoundAndWholeFilesAreNot
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=everyGifSaysWhatIsMissing
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[gifmaker: says nothing, video gif: says nothing, video sound: says nothing, media gif: never ready, media gif: says nothing, media gif: never ready]>
+Error in everyGifSaysWhatIsMissing(com.handytools.app.HollowOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[gifmaker: says nothing, video gif: says nothing, video sound: says nothing, media gif: never ready, media gif: says nothing, media gif: never ready]>
+INSTRUMENTATION_STATUS: test=everyGifSaysWhatIsMissing
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=everyRecordingToolSaysWhatIsMissing
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[ringtone: never done, ringtone: never done]>
+Error in everyRecordingToolSaysWhatIsMissing(com.handytools.app.HollowOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[ringtone: never done, ringtone: never done]>
+INSTRUMENTATION_STATUS: test=everyRecordingToolSaysWhatIsMissing
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=aToolSomeoneBuiltSaysItToo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: VIDEO_GIF: null
+Error in aToolSomeoneBuiltSaysItToo(com.handytools.app.HollowOnDeviceTest):
+java.lang.AssertionError: VIDEO_GIF: null
+INSTRUMENTATION_STATUS: test=aToolSomeoneBuiltSaysItToo
+INSTRUMENTATION_STATUS_CODE: -2
+java.lang.AssertionError: []
+java.lang.AssertionError: expected:<[]> but was:<[gifmaker: says nothing, video gif: says nothing, video sound: says nothing, media gif: never ready, media gif: says nothing, media gif: never ready]>
+java.lang.AssertionError: expected:<[]> but was:<[ringtone: never done, ringtone: never done]>
+java.lang.AssertionError: VIDEO_GIF: null
+FAILURES!!!
+Tests run: 4,  Failures: 4

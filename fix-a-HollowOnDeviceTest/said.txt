@@ -1,0 +1,11 @@
+NEWWORK| whole tone6.m4a sound: [] in 13 ms
+NEWWORK| whole tone.wav sound: [] in 8 ms
+NEWWORK| whole located.mp4 film: [] in 29 ms
+NEWWORK| whole located.mp4 sound: [] in 11 ms
+NEWWORK| whole long.mp4 film: [] in 45 ms
+NEWWORK| whole long.mp4 sound: [] in 5 ms
+NEWWORK| whole film10.mp4 film: [] in 1111 ms
+NEWWORK| whole quiet.mp3 sound: [] in 3 ms
+NEWWORK| hurt recording: [(835, 4945)]
+NEWWORK| hurt film: []
+NEWWORK| VIDEO_GIF: true null
