@@ -220,7 +220,9 @@ struct GuideView: View {
     private var cardLine: (text: String, strong: Bool) {
         if let f = eyes.seen?.facts, !f.isEmpty, !isPhotos { return (f.joined(separator: " · "), true) }
         if kind == .video { return (videoMeta, false) }
-        let bytes = given.files.count > 1 ? given.files.reduce(0) { $0 + ((try? $1.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0) } : given.source.flatMap { try? $0.resourceValues(forKeys: [.fileSizeKey]).fileSize } ?? { if case .file(let d, _) = given.payload { return d.count }; return 0 }()
+        func size(_ u: URL) -> Int { (try? u.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0 }
+        var bytes = 0
+        if given.files.count > 1 { for u in given.files { bytes += size(u) } } else if let u = given.source { bytes = size(u) } else if case .file(let d, _) = given.payload { bytes = d.count }
         var out: [String] = []
         if case .text(let t) = given.payload { let n = t.split(whereSeparator: { $0.isWhitespace }).count; return (LF(n == 1 ? "%d word" : "%d words", n), false) }
         if let n = eyes.seen?.pages, n > 0 { out.append(LF(n == 1 ? "%d page" : "%d pages", n)) }
