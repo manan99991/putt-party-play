@@ -63,7 +63,7 @@ class LeftoversVideosOnDeviceTest {
         val b = inst.uiAutomation.takeScreenshot().copy(Bitmap.Config.ARGB_8888, false); val seen = HashSet<Int>(); for (y in b.height / 8 until b.height / 2 step 14) for (x in b.width / 5 until b.width * 4 / 5 step 14) { val p = b.getPixel(x, y); seen += (Color.red(p) / 24 shl 16) or (Color.green(p) / 24 shl 8) or (Color.blue(p) / 24) }; log("colours where the video should be: ${seen.size}"); assertTrue("a picture is shown (${seen.size} colours)", seen.size > 40)
     }
     @Test fun afterAVideoThatFailsAnotherCanBeChosen() {
-        fresh("post"); h.ctx.getSharedPreferences("post", 0).edit().clear().apply(); val bad = File(h.room, "bad.mp4").also { f -> val b = asset("located.mp4").readBytes(); for (i in b.size / 6 until b.size * 5 / 6) b[i] = 0; f.writeBytes(b) }; h.offer = listOf(bad); h.open("post"); h.tap("Choose a video"); assertTrue("it says it failed", h.until(900, "couldn't be made")); h.shot("post-failed")
+        fresh("post"); h.ctx.getSharedPreferences("post", 0).edit().clear().apply(); val bad = File(h.room, "bad.mp4").also { f -> val b = asset("located.mp4").readBytes(); for (i in b.size / 6 until b.size * 5 / 6) b[i] = 0; f.writeBytes(b) }; h.offer = listOf(bad); h.open("post"); h.tap("Choose a video"); assertTrue("it says it failed", h.until(1200, "looks damaged")); h.shot("post-failed")
         val other = h.find("Choose a different video") ?: h.find("Choose a video"); assertTrue("another can be chosen", other != null)
         inst.runOnMainSync { com.handytools.app.tools.PickLine.clear() }; h.offer = listOf("a", "b", "c").map { asset("located.mp4", "$it.mp4") }; h.tap("Choose a different video||Choose a video"); assertTrue("three at once", h.until(60, "1 of 3")); h.shot("post-three")
     }
