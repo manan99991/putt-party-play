@@ -822,7 +822,7 @@ internal fun StepSettings(s: Step, onChange: (Step) -> Unit) {
         }
         Block.PASSPORT_PHOTO -> Column {
             PriceDeal.PASSPORT.forEach { (id, label, _) ->
-                TextButton({ set("country", id) }) { Text(if ((s.settings["country"] ?: "us") == id) "● $label" else label) }
+                TextButton({ set("country", id) }) { Text((if ((s.settings["country"] ?: "us") == id) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.VIDEO_SHRINK -> com.handytools.app.ui.ChipRow {
@@ -832,17 +832,17 @@ internal fun StepSettings(s: Step, onChange: (Step) -> Unit) {
         }
         Block.RETURN_BY -> Row {
             val days = TextTidy.returnDays(s.settings["days"])
-            TextTidy.RETURN_WINDOWS.forEach { d -> TextButton({ set("days", d.toString()) }) { Text(if (d == days) "● $d days" else "$d days") } }
+            TextTidy.RETURN_WINDOWS.forEach { d -> TextButton({ set("days", d.toString()) }) { Text((if (d == days) "● " else "") + com.handytools.app.I18n.f("%@ days", d)) } }
         }
         Block.RESIZE_PHOTO -> Column {
             TextTidy.SIZES.forEach { (label, value) ->
-                TextButton({ set("size", value) }) { Text(if ((s.settings["size"] ?: "413x531") == value) "● $label" else label) }
+                TextButton({ set("size", value) }) { Text((if ((s.settings["size"] ?: "413x531") == value) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.CLEAN_TEXT -> com.handytools.app.ui.ChipRow {
             val shape = s.settings["shape"] ?: "lines"
             listOf("lines" to "Keep lines", "paragraph" to "One paragraph").forEach { (id, label) ->
-                TextButton({ set("shape", id) }) { Text(if (id == shape) "● $label" else label) }
+                TextButton({ set("shape", id) }) { Text((if (id == shape) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.SUMMARIZE -> {
@@ -855,67 +855,67 @@ internal fun StepSettings(s: Step, onChange: (Step) -> Unit) {
             Row {
                 val fmt = s.settings["format"] ?: "paragraph"
                 listOf("paragraph" to "Paragraph", "bullets" to "Bullets").forEach { (id, label) ->
-                    TextButton({ set("format", id) }) { Text(if (id == fmt) "● $label" else label) }
+                    TextButton({ set("format", id) }) { Text((if (id == fmt) "● " else "") + com.handytools.app.I18n.t(label)) }
                 }
             }
         }
         Block.VIDEO_TRIM -> {
             Row {
                 listOf("first" to "The start", "last" to "The end").forEach { (id, label) ->
-                    TextButton({ set("side", id) }) { Text(if ((if (s.settings["side"] == "last") "last" else "first") == id) "● $label" else label) }
+                    TextButton({ set("side", id) }) { Text((if ((if (s.settings["side"] == "last") "last" else "first") == id) "● " else "") + com.handytools.app.I18n.t(label)) }
                 }
             }
             com.handytools.app.ui.ChipRow {
                 val secs = s.settings["secs"]?.toIntOrNull() ?: 30
-                TextTidy.TRIM_LENGTHS.forEach { n -> TextButton({ set("secs", n.toString()) }) { Text(if (n == secs) "● $n sec" else "$n sec") } }
+                TextTidy.TRIM_LENGTHS.forEach { n -> TextButton({ set("secs", n.toString()) }) { Text((if (n == secs) "● " else "") + com.handytools.app.I18n.f("%@ sec", n)) } }
             }
         }
         Block.VIDEO_ROTATE -> Row {
             listOf("right" to "Right", "left" to "Left", "flip" to "Upside down").forEach { (id, label) ->
-                TextButton({ set("turn", id) }) { Text(if ((s.settings["turn"] ?: "right") == id) "● $label" else label) }
+                TextButton({ set("turn", id) }) { Text((if ((s.settings["turn"] ?: "right") == id) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.TRANSLATE -> {
             var open by remember { mutableStateOf(false) }
             val to = TextTidy.languageCode(s.settings["to"])
-            OutlinedButton({ open = true }) { Text("Into ${TextTidy.languageName(to)}") }
+            OutlinedButton({ open = true }) { Text(com.handytools.app.I18n.f("Translate into %@", TextTidy.languageShown(to))) }
             DropdownMenu(open, { open = false }) {
-                TextTidy.LANGUAGES.forEach { (code, name) -> DropdownMenuItem(text = { Text(name) }, onClick = { open = false; set("to", code) }) }
+                TextTidy.LANGUAGES.forEach { (code, name) -> DropdownMenuItem(text = { Text(TextTidy.languageShown(code)) }, onClick = { open = false; set("to", code) }) }
             }
             Text(com.handytools.app.I18n.t("The first time you use a language, the phone downloads it and needs a connection."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         Block.PHOTO_PDF -> com.handytools.app.ui.ChipRow {
             val size = s.settings["pagesize"] ?: "auto"
             listOf("auto" to com.handytools.app.I18n.t("Fit photo"), "a4" to "A4", "letter" to "US Letter").forEach { (id, label) ->
-                TextButton({ set("pagesize", id) }) { Text(if (id == size) "● $label" else label) }
+                TextButton({ set("pagesize", id) }) { Text((if (id == size) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.READ_ALOUD -> com.handytools.app.ui.ChipRow {
             val speed = s.settings["speed"] ?: "normal"
             listOf("slow" to "Slow", "normal" to "Normal", "fast" to "Fast").forEach { (id, label) ->
-                TextButton({ set("speed", id) }) { Text(if (id == speed) "● $label" else label) }
+                TextButton({ set("speed", id) }) { Text((if (id == speed) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.MAKE_QR -> com.handytools.app.ui.ChipRow {
             val st = s.settings["sturdiness"] ?: "normal"
             listOf("normal" to "Normal", "high" to com.handytools.app.I18n.t("High (survives a logo)")).forEach { (id, label) ->
-                TextButton({ set("sturdiness", id) }) { Text(if (id == st) "● $label" else label) }
+                TextButton({ set("sturdiness", id) }) { Text((if (id == st) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.SPEECH_TEXT -> {
             var open by remember { mutableStateOf(false) }
             val lang = s.settings["lang"] ?: "auto"
-            val label = if (lang == "auto") "Auto (phone language)" else (TextTidy.LANGUAGES.firstOrNull { it.first == lang }?.second ?: lang)
-            OutlinedButton({ open = true }) { Text("Spoken: $label") }
+            val label = if (lang == "auto") com.handytools.app.I18n.t("Auto (phone language)") else TextTidy.languageShown(lang)
+            OutlinedButton({ open = true }) { Text(com.handytools.app.I18n.f("Spoken: %@", label)) }
             DropdownMenu(open, { open = false }) {
                 DropdownMenuItem(text = { Text(com.handytools.app.I18n.t("Auto (phone language)")) }, onClick = { open = false; set("lang", "auto") })
-                TextTidy.LANGUAGES.forEach { (code, name) -> DropdownMenuItem(text = { Text(name) }, onClick = { open = false; set("lang", code) }) }
+                TextTidy.LANGUAGES.forEach { (code, name) -> DropdownMenuItem(text = { Text(TextTidy.languageShown(code)) }, onClick = { open = false; set("lang", code) }) }
             }
             Text(com.handytools.app.I18n.t("Set this to the language spoken in the recording."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         Block.REWRITE -> com.handytools.app.ui.ChipRow {
             val style = TextTidy.rewriteStyle(s.settings["style"])
-            TextTidy.REWRITE_STYLES.forEach { (id, label) -> TextButton({ set("style", id) }) { Text(if (id == style) "● $label" else label) } }
+            TextTidy.REWRITE_STYLES.forEach { (id, label) -> TextButton({ set("style", id) }) { Text((if (id == style) "● " else "") + com.handytools.app.I18n.t(label)) } }
         }
         Block.PDF_SHRINK -> com.handytools.app.ui.ChipRow {
             val mb = TextTidy.pdfLimit(s.settings["mb"])
@@ -957,7 +957,7 @@ internal fun StepSettings(s: Step, onChange: (Step) -> Unit) {
         Block.VIDEO_CELEBRATE -> CelebrateStepSettings(s.settings["theme"] ?: "", s.settings["text"] ?: "", { set("theme", it) }) { set("text", it) }
         Block.VIDEO_LOOP -> Row {
             listOf("boomerang" to "Forwards and back", "reverse" to "Backwards").forEach { (id, label) ->
-                TextButton({ set("style", id) }) { Text(if ((if (s.settings["style"] == "reverse") "reverse" else "boomerang") == id) "● $label" else label) }
+                TextButton({ set("style", id) }) { Text((if ((if (s.settings["style"] == "reverse") "reverse" else "boomerang") == id) "● " else "") + com.handytools.app.I18n.t(label)) }
             }
         }
         Block.CONVERT -> Row {

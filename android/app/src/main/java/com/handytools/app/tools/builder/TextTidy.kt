@@ -374,6 +374,8 @@ object TextTidy {
         "ar" to "Arabic", "zh" to "Chinese", "ja" to "Japanese", "ko" to "Korean", "ru" to "Russian", "tr" to "Turkish", "nl" to "Dutch",
         "pl" to "Polish", "id" to "Indonesian", "vi" to "Vietnamese", "th" to "Thai", "uk" to "Ukrainian")
     fun languageName(code: String?): String = LANGUAGES.firstOrNull { it.first == code }?.second ?: "English"
+    /** The same name in the app's language, for showing: a Hindi page said "German". */
+    fun languageShown(code: String?, inLang: String = com.handytools.app.I18n.lang): String = if (inLang == "en") languageName(code) else java.util.Locale.forLanguageTag(languageCode(code)).getDisplayLanguage(java.util.Locale.forLanguageTag(inLang)).ifEmpty { languageName(code) }
     fun languageCode(setting: String?): String = LANGUAGES.firstOrNull { it.first == setting }?.first ?: "en"
 
     val REWRITE_STYLES = listOf("clear" to "Clearer", "short" to "Shorter", "friendly" to "Friendlier", "formal" to "More formal")

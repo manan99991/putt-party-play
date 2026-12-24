@@ -24,14 +24,19 @@ object Describe {
 
     fun read(ask: String): Said {
         question(ask)?.let { return it }
-        val a = ChainPlanner.answer(ask).let { r -> if (r.cannot.none { ORIGINALS in it }) r else ChainPlanner.Answer(r.chain, r.sure, r.cannot.filter { ORIGINALS !in it }, r.tool, r.elsewhere, r.unlocks) }; val near = NearTools.nearest(ask, 4)
+        val a = ChainPlanner.answer(ask).let { r -> if (r.cannot.none { ORIGINALS in it }) r else ChainPlanner.Answer(r.chain, r.sure, r.cannot.filter { ORIGINALS !in it }, r.tool, r.elsewhere, r.unlocks) }; val plain = PlannerWords.tidy(PlanReader.english(ask)); val near = NearTools.nearest(ask, 4)
         // "The closest there is" was a plan nobody asked for ("what is the capital of france" read a photo): the nearest tools are named, or nothing.
         if (a.cannot.any { "this is the closest" in it }) return none(ask, emptyList(), near)
         a.tool?.let { t -> return Said.Own(t.route, a.cannot, near.filter { it != t.route }.take(2)) }
         a.chain?.let { PlanFill.settings(ask, yours(it, ask)) }?.let { made ->
-            val c = made.copy(name = ChainPlanner.named(made))
+            // Never English in place of a language there is no translation for.
+            val strange = PlanNamed.unknown(plain).takeIf { PlanFill.tongues(ask).into == null }; val fit = if (strange == null) made else made.copy(steps = made.steps.filter { it.block != Block.TRANSLATE })
+            if (strange != null && (fit.steps.isEmpty() || fit.problem() != null)) return none(ask, listOf("“$strange”"), near)
+            val c = PlanNamed.with(plain, ask, fit).let { it.copy(name = ChainPlanner.named(it)) }
+            // Named exactly and not in it: said, unless a part of the sentence that holds it is said already.
+            val named = (listOfNotNull(strange) + PlanNamed.missing(plain, c)).filter { w -> a.cannot.none { w in it.lowercase() } }; val cannot = a.cannot + named.map { "“$it”" }
             doubt(ask, c)?.let { return it }
-            val plan = Said.Plan(c, a.sure, a.cannot, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2), PlanFill.more(ask, c, a.cannot))
+            val plan = Said.Plan(c, a.sure, cannot, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2), PlanFill.more(ask, c, a.cannot + named.filter(PlanNamed::offers).map { "“$it”" }))
             // The meaning search is a second opinion: when it's clear about another tool, that comes first and the steps are one tap away.
             // Steps that do every part of it are what was asked for.
             if (!a.sure || a.cannot.isNotEmpty()) NearTools.rather(ask, c)?.let { r -> return Said.Own(r, emptyList(), near.filter { it != r }.take(2), plan) }
@@ -137,6 +142,8 @@ object Describe {
             Block.VIDEO_SHRINK -> f("Make the video smaller than %@", TextTidy.limitLabel(TextTidy.videoLimit(v["mb"])))
             Block.PDF_SHRINK -> f("Make the PDF smaller than %@", TextTidy.limitLabel(TextTidy.pdfLimit(v["mb"])))
             Block.READ_TEXT -> t("Read the words in the photo")
+            Block.SPEECH_TEXT -> TextTidy.LANGUAGES.firstOrNull { it.first == v["lang"] }?.let { f("Write out what is said in %@", TextTidy.languageShown(it.first)) } ?: t(st.plain)
+            Block.READ_ALOUD -> t(st.plain).let { if (v["speed"] == "slow" || v["speed"] == "fast") it + " (" + t(if (v["speed"] == "slow") "Slow" else "Fast") + ")" else it }
             Block.PULL_RECEIPT -> t("Find the shop, the day, the items and the total")
             Block.EXPENSE_ROW -> t("Make one row for each receipt: day, shop, total, tax")
             Block.ADD_TO_LIST -> if (v["list"] == "My list") t("Add it to your list in My sheets") else t("Add the rows to your expense sheet")
@@ -146,7 +153,7 @@ object Describe {
             Block.CONVERT -> f("Save it as %@", v["format"] ?: "JPG")
             Block.RESIZE_PHOTO -> f("Make it exactly %@ pixels", (v["size"] ?: "413x531").replace("x", " × "))
             Block.WATERMARK -> if (v["date"] == "no") (if (v["text"].isNullOrBlank()) t("Write your words across it") else f("Write “%@” across it", v["text"]!!)) else if (v["text"].isNullOrBlank()) t("Write your words and today's date across it") else f("Write “%@” and today's date across it", v["text"]!!)
-            Block.TRANSLATE -> f("Translate it into %@", t(TextTidy.languageName(TextTidy.languageCode(v["to"]))))
+            Block.TRANSLATE -> f("Translate it into %@", TextTidy.languageShown(v["to"]))
             Block.SUMMARIZE -> (v["sentences"]?.toIntOrNull() ?: 3).let { n -> if (n == 1) t("Sum it up in one sentence") else f("Sum it up in %@ sentences", n) }
             Block.PDF_LOCK -> t("Lock it: the PDF asks for a password")
             Block.PDF_PAGES -> v["pages"].orEmpty().let { if (it.isBlank()) t("Keep all the pages") else f("Keep only these pages: %@", it) }
