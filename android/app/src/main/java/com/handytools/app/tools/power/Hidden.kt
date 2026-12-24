@@ -40,7 +40,8 @@ object Hidden {
             if (parts.isEmpty() || units <= 0) continue
             // Films with pictures that lean on later ones count from the first one shown, not from zero.
             val lead = mdia.one("minf")?.let { boxes(c, it.from, it.to).one("stbl") }?.let { boxes(c, it.from, it.to).one("ctts") }?.let { x -> bytes(c, x.from, 16).let { v -> if (v.remaining() >= 16 && v.getInt(4) > 0) v.getInt(12).toLong().coerceAtLeast(0) else 0L } } ?: 0L
-            fun us(x: Long) = x * 1_000_000 / units; val all = parts.sumOf { it.second } * 1_000_000 / film
+            fun us(x: Long) = x * 1_000_000 / units
+            val all = parts.sumOf { it.second } * 1_000_000 / film
             if (kind == "vide") shown = maxOf(shown, all) else if (shown == 0L) shown = all
             val from = us(parts[0].first - lead); val end = us(parts.last().first - lead) + parts.last().second * 1_000_000 / film
             if (parts.size > 1 || from > (if (kind == "soun") HEAD * 2 else HEAD) || all > 0 && whole > 0 && us(whole) - end > TAIL) hidden = true
