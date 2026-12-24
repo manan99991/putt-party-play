@@ -330,6 +330,8 @@ targets:
       - HandyTools/Engines/PDFOverlay.swift
       - HandyTools/Localizer.swift
       - HandyTools/Engines/DataGrab.swift
+      - HandyTools/Engines/DayCount.swift
+      - HandyTools/Engines/Rx.swift
       - HandyTools/Engines/ExpenseCheck.swift
       - HandyTools/Engines/TextTools.swift
       - HandyTools/Engines/TextTidy.swift

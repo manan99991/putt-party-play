@@ -214,6 +214,11 @@ enum ImageStudio {
     /// A square profile picture: the face centred, the head about 55% of the height with room above it, 1080 px
     /// (what Instagram, LinkedIn, WhatsApp and Slack all crop to a circle). Background kept, softly blurred, or
     /// swapped for a plain colour. Nil when there's no face.
+    /// The head fills the photo, so there's no room to leave around it.
+    static func takenTooClose(_ image: UIImage) -> Bool {
+        guard let cg = image.normalizedUp().cgImage, let f = PassportPhoto.analyze(cg) else { return false }
+        return (f.chin.y - f.crown.y) / CGFloat(min(cg.width, cg.height)) > 0.68
+    }
     static func profile(_ image: UIImage, background: ProfileBackground = .keep, color: UIColor = UIColor(red: 0.86, green: 0.9, blue: 0.96, alpha: 1)) -> UIImage? {
         let up = image.normalizedUp()
         guard let cg = up.cgImage else { return nil }

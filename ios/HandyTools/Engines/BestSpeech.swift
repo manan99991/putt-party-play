@@ -37,7 +37,7 @@ enum BestSpeech {
         // Not ready in time: the next recordings of this job don't each wait for it again.
         if ready == nil, !Task.isCancelled { Deadline.Pause.shared.note(.speech, answered: false); Deadline.Pause.shared.note(.speech, answered: false) }
         guard ready == true else { return nil }
-        guard let file = try? AVAudioFile(forReading: url) else { return nil }
+        guard let file = SoundFile.open(url) else { return nil }
         let total = Double(file.length) / max(1, file.processingFormat.sampleRate)
         let analyzer = SpeechAnalyzer(modules: [transcriber])
 

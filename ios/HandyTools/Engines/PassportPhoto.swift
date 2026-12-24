@@ -203,7 +203,7 @@ enum PassportPhoto {
         }
         if let mask, let crown = crownFromMask(mask, face: face, height: CGFloat(cg.height), width: CGFloat(cg.width)) {
             face.crown = crown; face.crownMeasured = true
-        }
+        } else if let crown = crownFromColour(cg, face: face) { face.crown = crown; face.crownMeasured = true }
         let crownWasClamped = clampCrown(&face)
 
         // 2. Light: even out a one-sided shadow, lift a dark face.
@@ -245,9 +245,12 @@ enum PassportPhoto {
         }
         crownOut = max(crownOut, 1.5 * ppm)
         let draw = CGRect(x: outW / 2 - face.centreX * s, y: crownOut - face.crown.y * s, width: CGFloat(worked.width) * s, height: CGFloat(worked.height) * s)
+        // Left on its own wall, when that's a colour the country takes: what is filled in beside it gets the wall's colour, so no edge shows.
+        let cut = opts.background && mask != nil, own = cut ? nil : backdrop(worked)
+        let ownFits = own.map { fits($0, spec.background) == .pass } ?? false, fill = ownFits ? own!.color : spec.background.color
         let fmtR = UIGraphicsImageRendererFormat.default(); fmtR.scale = 1; fmtR.opaque = true
         let out = UIGraphicsImageRenderer(size: spec.px, format: fmtR).image { c in
-            spec.background.color.setFill(); c.fill(CGRect(origin: .zero, size: spec.px))
+            fill.setFill(); c.fill(CGRect(origin: .zero, size: spec.px))
             c.cgContext.interpolationQuality = .high
             UIImage(cgImage: worked).draw(in: draw)
         }
@@ -288,13 +291,14 @@ enum PassportPhoto {
         add("chin", "Chin level, not up or down", face.pitch < 12 ? .pass : (face.pitch < 18 ? .warn : .fail),
             "Tilted \(Int(face.pitch.rounded()))° up or down",
             "Hold the camera at eye level and keep your chin level.", 5, hard: face.pitch >= 18)
-        let headIn = spec.head.contains(headMM)
+        // Only a head whose top was really seen can be called right.
+        let headIn = spec.head.contains(headMM) && face.crownMeasured
         // A little outside the range is a warning; far outside means the photo isn't usable as it is.
         let headSpan = spec.head.upperBound - spec.head.lowerBound
         let headFar = headMM < spec.head.lowerBound - max(2, headSpan * 0.5) || headMM > spec.head.upperBound + max(2, headSpan * 0.5)
         add("head", "Head size", headIn ? .pass : (headFar ? .fail : .warn),
-            spec.percent ? "\(Int((headMM / Double(spec.mm.height) * 100).rounded()))% of the height (needs \(spec.headText))" : "\(fmt((headMM * 10).rounded() / 10)) mm (needs \(spec.headText))",
-            crownWasClamped ? "Hair or a head covering made the top of your head hard to find. Check the top line sits at the top of your head." : "Try a photo with your whole head and shoulders in view.", 15)
+            !face.crownMeasured ? "Couldn't find the top of your head" : spec.percent ? "\(Int((headMM / Double(spec.mm.height) * 100).rounded()))% of the height (needs \(spec.headText))" : "\(fmt((headMM * 10).rounded() / 10)) mm (needs \(spec.headText))",
+            crownWasClamped ? "Hair or a head covering made the top of your head hard to find. Check the top line sits at the top of your head." : face.crownMeasured ? "Try a photo with your whole head and shoulders in view." : "Stand in front of a plain light wall and try again.", 15)
         if let eyes = spec.eyes {
             add("eyeline", "Eye height", eyes.contains(eyesMM) ? .pass : .warn,
                 "\(fmt((eyesMM * 10).rounded() / 10)) mm from the bottom (needs \(fmt(eyes.lowerBound))–\(fmt(eyes.upperBound)) mm)",
@@ -324,17 +328,23 @@ enum PassportPhoto {
                 even && bright ? "Even" : (bright ? "One side darker" : "Face is dark"),
                 "Face a window or a lamp so light falls evenly on both sides.", 5)
         }
-        if let outCG, let bg = PassportCheck.borderStats(outCG) {
-            let ok = bg.mean > 0.78 && bg.spread < 0.08
-            add("background", "Background \(spec.background.name)", ok ? .pass : (bg.mean > 0.65 ? .warn : .fail),
-                ok ? "Plain" : (bg.mean > 0.65 ? "Not quite plain" : "Too dark or busy"),
-                opts.background ? "Stand in front of a plain light wall and try again." : "Turn on \"Plain background\", or stand in front of a plain light wall.", 10)
-        }
+        // Looked at in the finished photo, in the colour the country asks for: a beige wall isn't white. And when the cut-out gave nothing, it's said. (24 Dec: a photo
+        // whose background was left as it was could still be called ready.)
+        // Both in the corners and in the photo's own corners, where it doesn't reach the edge: white beside a beige wall isn't a white background.
+        let inside = draw.intersection(CGRect(origin: .zero, size: spec.px)).integral
+        let looks: [State] = [outCG, outCG?.cropping(to: inside)].map { g in g.flatMap { backdrop($0) }.map { fits($0, spec.background) } ?? .fail }
+        let plainState = looks.max { $0.rawValue < $1.rawValue } ?? .fail
+        let left = opts.background && mask == nil
+        add("background", "Background \(spec.background.name)", plainState,
+            plainState == .pass ? "Plain" : left ? "Couldn't make the background plain" : (plainState == .warn ? "Not quite plain" : "Too dark or busy"),
+            opts.background ? "Stand in front of a plain light wall and try again." : "Turn on \"Plain background\", or stand in front of a plain light wall.", 10)
         add("detail", "Enough detail to print", s <= 1.6 ? .pass : (s <= 2.6 ? .warn : .fail),
             s <= 1.6 ? "Plenty" : "Your face is small in the original — this was enlarged \(String(format: "%.1f", Double(s)))×",
             "Step closer or use the back camera so your face fills more of the frame.", 5)
-        add("shoulders", "Head and shoulders in frame", bottomGap <= 0.04 && draw.minY <= 1 ? .pass : .warn,
-            bottomGap <= 0.04 ? "In frame" : "The original stops above your shoulders",
+        // Shoulders that stop above the lower edge, or are cut off straight beside a strip that was filled in, look wrong in print.
+        let floats = bottomGap > 0.01 || (outCG.map { cutBeside($0, draw, fill) } ?? false)
+        add("shoulders", "Head and shoulders in frame", !floats && (draw.minY <= 1 || cut || ownFits) ? .pass : .warn,
+            !floats ? "In frame" : "The original stops above your shoulders",
             "Take it from a little further away so your shoulders show.", 5)
 
         let total = checks.reduce(0.0) { $0 + $1.weight }
@@ -344,6 +354,10 @@ enum PassportPhoto {
         // Never call a photo nearly ready when the head size — the rule offices reject on most — is far off.
         if headFar { score = min(score, 60) }
 
+        // Nor when the background isn't what the country asks for, or anything else on the list is wrong.
+        if plainState != .pass { score = min(score, plainState == .fail ? 65 : 85) }
+        if checks.contains(where: { $0.state == .fail }) || floats || !headIn { score = min(score, 85) }
+
         let ppmOut = ppm
         let chinOut = placed.chin.y
         let guides = Guides(crownY: placed.crown.y, chinY: chinOut, eyeY: placed.eyeY,
@@ -351,6 +365,37 @@ enum PassportPhoto {
                             eyeBand: spec.eyes.map { (outH - CGFloat($0.upperBound) * ppmOut)...(outH - CGFloat($0.lowerBound) * ppmOut) },
                             centreX: placed.centreX)
         return Made(image: out, spec: spec, options: opts, checks: checks, fixes: fixes, guides: guides, headMM: headMM, eyesMM: eyesMM, score: score)
+    }
+
+    /// The two top corners of the finished photo, where there's only background: how light, how coloured and how uneven (0…1).
+    struct Backdrop { var light = 0.0, tint = 0.0, uneven = 0.0; var color = UIColor.white }
+    static func backdrop(_ cg: CGImage) -> Backdrop? {
+        let w = 60, h = 60; var px = [UInt8](repeating: 0, count: w * h * 4)
+        guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        c.interpolationQuality = .medium; c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        var all: [[Double]] = []; for y in 1..<14 { for x in Array(1..<8) + Array(52..<59) { let o = (y * w + x) * 4; all.append((0..<3).map { Double(px[o + $0]) / 255 }) } }
+        let mean = (0..<3).map { k in all.reduce(0) { $0 + $1[k] } / Double(all.count) }, grey = all.map { ($0[0] + $0[1] + $0[2]) / 3 }, m = grey.reduce(0, +) / Double(grey.count)
+        return Backdrop(light: mean.min()!, tint: mean.max()! - mean.min()!, uneven: (grey.map { ($0 - m) * ($0 - m) }.reduce(0, +) / Double(grey.count)).squareRoot(), color: UIColor(red: mean[0], green: mean[1], blue: mean[2], alpha: 1))
+    }
+    /// The photo ends inside the picture, and at that edge there's a shoulder, not background.
+    static func cutBeside(_ cg: CGImage, _ draw: CGRect, _ fill: UIColor) -> Bool {
+        let w = cg.width, h = cg.height; var px = [UInt8](repeating: 0, count: w * h * 4), r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        fill.getRed(&r, green: &g, blue: &b, alpha: &a)
+        guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+        c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        let want = [Double(r), Double(g), Double(b)], low = min(h, Int(draw.maxY)), edge = CGFloat(w) * 0.01
+        for x in [draw.minX > edge ? Int(draw.minX) + 3 : -1, draw.maxX < CGFloat(w) - edge ? Int(draw.maxX) - 4 : -1] where x >= 0 && x < w {
+            var off = 0, rows = 0
+            for y in stride(from: h * 6 / 10, to: low, by: 2) { let o = (y * w + x) * 4; rows += 1; if (0..<3).contains(where: { abs(Double(px[o + $0]) / 255 - want[$0]) > 0.2 }) { off += 1 } }
+            if rows > 0, Double(off) / Double(rows) > 0.12 { return true }
+        }
+        return false
+    }
+    /// White, or for the UK cream or light grey: a lit white wall in a photo is a little grey, a beige one isn't white.
+    static func fits(_ b: Backdrop, _ want: Background) -> State {
+        let (light, tint) = want == .white ? (0.80, 0.07) : (0.74, 0.14)
+        if b.light >= light, b.tint <= tint, b.uneven < 0.05 { return .pass }
+        return b.light >= light - 0.14 && b.tint <= tint + 0.08 && b.uneven < 0.10 ? .warn : .fail
     }
 
     // MARK: files
@@ -393,7 +438,7 @@ enum PassportPhoto {
         let W = CGFloat(cg.width), H = CGFloat(cg.height)
         let handler = VNImageRequestHandler(cgImage: cg, orientation: .up)
         let rects = VNDetectFaceRectanglesRequest(); rects.revision = VNDetectFaceRectanglesRequestRevision3
-        try? handler.look([rects])
+        _ = handler.surely(rects)      // asked again another way when it can't start: a face was "not there" while the model hadn't loaded (24 Dec)
         let faces = rects.results ?? []
         guard let main = faces.max(by: { $0.boundingBox.height < $1.boundingBox.height }) else { return nil }
         let marks = VNDetectFaceLandmarksRequest(); marks.revision = VNDetectFaceLandmarksRequestRevision3
@@ -453,7 +498,7 @@ enum PassportPhoto {
         guard var f = analyze(cg) else { return nil }
         if let m = personMask(cg), let c = crownFromMask(m, face: f, height: CGFloat(cg.height), width: CGFloat(cg.width)) {
             f.crown = c; f.crownMeasured = true
-        }
+        } else if let c = crownFromColour(cg, face: f) { f.crown = c; f.crownMeasured = true }
         clampCrown(&f)
         return f
     }
@@ -469,12 +514,15 @@ enum PassportPhoto {
     }
 
     /// Person outline (hair and shoulders included), as an 8-bit mask.
+    /// Tests only: the phone's cut-out gives nothing.
+    nonisolated(unsafe) static var cutoutOff = false
     static func personMask(_ cg: CGImage) -> CVPixelBuffer? {
+        if cutoutOff { return nil }
         let req = VNGeneratePersonSegmentationRequest()
         req.qualityLevel = .accurate
         req.outputPixelFormat = kCVPixelFormatType_OneComponent8
         let handler = VNImageRequestHandler(cgImage: cg, orientation: .up)
-        guard (try? handler.look([req])) != nil, let pb = req.results?.first?.pixelBuffer else { return nil }
+        guard handler.surely(req), let pb = req.results?.first?.pixelBuffer else { return nil }
         return pb
     }
 
@@ -493,6 +541,52 @@ enum PassportPhoto {
             for x in stride(from: x0, through: x1, by: 2) { all += 1; if p[y * row + x] > 127 { on += 1 } }
         }
         return Double(on) / Double(max(1, all))
+    }
+
+    /// Without an outline, in front of a plain wall: from the eyes up, the first rows over the middle of the face that are the wall again.
+    /// The estimate from eyes and chin alone came out a tenth short on real heads, so the head was printed too big and still called right. (24 Dec)
+    static func crownFromColour(_ cg: CGImage, face: Face) -> CGPoint? {
+        let k = min(1, 700 / CGFloat(max(cg.width, cg.height))), w = Int(CGFloat(cg.width) * k), h = Int(CGFloat(cg.height) * k)
+        guard w > 40, h > 40 else { return nil }
+        var px = [UInt8](repeating: 0, count: w * h * 4)
+        guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        c.interpolationQuality = .medium; c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        func at(_ x: Int, _ y: Int) -> [Double] { let o = (y * w + x) * 4; return [Double(px[o]) / 255, Double(px[o + 1]) / 255, Double(px[o + 2]) / 255] }
+        let eye = min(h - 1, Int(face.eyeY * k)), chinY = face.chin.y * k, tall = max(1, (face.chin.y - face.eyeY) * k)
+        let box = CGRect(x: face.box.minX * k, y: face.box.minY * k, width: face.box.width * k, height: face.box.height * k)
+        // The wall: above where the head can reach, or beside it when the head is near the top.
+        let above = Int(chinY - tall * 2.75), guess = Int(chinY - tall * 2.12)
+        var wall: [[Double]] = []
+        if above > 4 {
+            for y in stride(from: max(0, above - Int(tall)), to: above, by: 2) { for x in stride(from: max(0, Int(box.minX)), to: min(w, Int(box.maxX)), by: 3) { wall.append(at(x, y)) } }
+        } else {
+            for y in stride(from: 1, to: max(3, guess), by: 2) {
+                for x in stride(from: 1, to: min(w, Int(box.minX - box.width * 0.22)), by: 2) { wall.append(at(x, y)) }
+                for x in stride(from: max(0, Int(box.maxX + box.width * 0.22)), to: w - 1, by: 2) { wall.append(at(x, y)) }
+            }
+        }
+        guard wall.count >= 30 else { return nil }
+        var mean = (0..<3).map { i in wall.reduce(0.0) { $0 + $1[i] } / Double(wall.count) }
+        func off(_ p: [Double]) -> Double { max(abs(p[0] - mean[0]), abs(p[1] - mean[1]), abs(p[2] - mean[2])) }
+        let spread = (wall.reduce(0.0) { $0 + off($1) * off($1) } / Double(wall.count)).squareRoot()
+        guard spread < 0.06 else { return nil }          // not a plain wall
+        let limit = max(0.09, spread * 2.2), half = box.width * 0.18
+        let x0 = max(0, Int(face.centreX * k - half)), x1 = min(w - 1, Int(face.centreX * k + half)); guard x1 > x0, eye > 0 else { return nil }
+        // From as high as a head can reach, down: the first rows that stay something else than wall. (From the eyes up, a bright forehead passed for a beige wall.)
+        let run = max(2, Int(tall * 0.05)), start = max(0, Int(chinY - tall * 2.9)); var on = 0; guard start < eye else { return nil }
+        for y in start...eye {
+            on = Double((x0...x1).filter { off(at($0, y)) > limit }.count) / Double(x1 - x0 + 1) >= 0.25 ? on + 1 : 0
+            guard on == run else { continue }
+            // Well beside the head it changes in the same row too: that's the edge of a picture or a second colour of wall, not a head. From there on that is the wall.
+            let beside = (Array(max(0, Int(box.minX - box.width * 0.8))..<max(0, Int(box.minX - box.width * 0.5))) + Array(min(w, Int(box.maxX + box.width * 0.5))..<min(w, Int(box.maxX + box.width * 0.8)))).map { at($0, y) }
+            if beside.count >= 6, beside.filter({ off($0) > limit }).count * 2 > beside.count {
+                mean = (0..<3).map { i in beside.reduce(0.0) { $0 + $1[i] } / Double(beside.count) }; on = 0; continue
+            }
+            let top = CGFloat(y - run + 1)
+            // Something from the very first row: the head runs off the top, or this isn't the wall.
+            return y - run + 1 == start || (chinY - top) / tall < 1.9 ? nil : CGPoint(x: face.centreX, y: top / k)
+        }
+        return nil
     }
 
     /// The top of the head: the first row, scanning down above the face, where the person outline covers

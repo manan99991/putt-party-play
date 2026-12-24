@@ -100,7 +100,7 @@ enum StudioJob {
         case .profile:
             guard let img = ImageStudio.profile(src, background: c.profile), let d = img.jpegData(compressionQuality: 0.92)
             else { return .failure(No(why: "No face found. Try a photo where your face is clear and facing the camera.")) }
-            return .success(Made(image: img, data: d, ext: "jpg", changed: [L("Face centred with room above the head"), L("Square 1080 × 1080 — fits Instagram, LinkedIn, WhatsApp and Slack")]
+            return .success(Made(image: img, data: d, ext: "jpg", changed: [L(ImageStudio.takenTooClose(src) ? "This photo was taken very close, so there's little room around the face. Step back for more." : "Face centred with room above the head"), L("Square 1080 × 1080 — fits Instagram, LinkedIn, WhatsApp and Slack")]
                                  + (c.profile == .blur ? [L("Background softly blurred")] : c.profile == .plain ? [L("Background replaced with a plain colour")] : [])))
         case .fix:
             guard let img = ImageStudio.enhance(src, upscale: c.bigger, look: c.look, amount: c.amount), let d = PhotoStamp.write(img, as: .jpg, quality: 0.95, stamp: stamp)

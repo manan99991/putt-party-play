@@ -268,7 +268,7 @@ struct RingtoneView: View {
                 guard sourceURL == local else { return }
                 total = max(0, d)
                 if total > 0 { length = min(AudioConvert.maxRingtoneSeconds, total) }
-                if total <= 0 { errorText = "That file has no audio Tenzy can read." }
+                if total <= 0 { errorText = "That file has no sound Tenzy can read. Try another file, or a video with sound." }
             }
             // The waveform, and the best part picked for you — you can move it.
             if let lv = await RingtoneSmart.levels(local) {

@@ -123,8 +123,9 @@ jobs:
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json,sys
           d=json.load(sys.stdin)["devices"]
-          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone") and x["udid"]!="73472400-5570-4650-924A-AC2250737D25"]      # never the phone of the other project
           c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
+          bash "$GITHUB_WORKSPACE/.github/tools/ours.sh" "$UDID" || exit 1
           echo "simulator=$UDID"; echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
           # A unit test asked for photo access and the "Allow?" popup had nobody to tap it; a clean simulator with the
           # on-screen keyboard and every permission pre-granted (same setup as ios.yml) keeps the runs from stalling.
@@ -239,6 +240,7 @@ jobs:
           c.sort(key=lambda x:(x["name"]!="iPad Air 11-inch (M3)", "iPad Air 11" not in x["name"], "iPad Air" not in x["name"], x["name"])); print(c[0]["udid"] if c else "")')
           [ -n "$PAD" ] || PAD=$(xcrun simctl create "Tenzy iPad" com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M3)
           xcrun simctl list devices | grep "$PAD" | sed 's/^/iPad: /'
+          bash "$GITHUB_WORKSPACE/.github/tools/ours.sh" "$PAD" || exit 1
           echo "PAD_UDID=$PAD" >> "$GITHUB_ENV"; xcrun simctl shutdown "$PAD" 2>/dev/null || true; xcrun simctl erase "$PAD" || true; xcrun simctl boot "$PAD" || true; xcrun simctl bootstatus "$PAD" -b
           for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$PAD" grant $p com.tenzy.toolkit 2>/dev/null || true; done
           D="$PWD/ipad"; rm -rf "$D"; mkdir -p "$D"

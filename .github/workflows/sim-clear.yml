@@ -1,0 +1,23 @@
+name: Empty our own simulated phones
+# Only the phones named in .github/sim-clear/phones.txt, and only when they hold HandyTools and nothing else, and aren't running.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/sim-clear/**']
+permissions: { contents: read }
+jobs:
+  clear:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: |
+          df -h . | tail -1 | awk '{print "ROOM " $4 " free before"}'
+          for u in $(grep -v '^#' .github/sim-clear/phones.txt); do
+            bash .github/tools/ours.sh "$u" || continue
+            ls -d "$HOME/Library/Developer/CoreSimulator/Devices/$u/data/Containers/Bundle/Application"/*/HandyTools.app >/dev/null 2>&1 || { echo "OURS| $u doesn't hold HandyTools: left"; continue; }
+            xcrun simctl list devices | grep "$u" | grep -q Shutdown || { echo "OURS| $u is running: left"; continue; }
+            xcrun simctl erase "$u" && echo "OURS| $u emptied"
+          done
+          df -h . | tail -1 | awk '{print "ROOM " $4 " free after"}'
