@@ -5,6 +5,8 @@ import Foundation
 // starts from, every job they name, and puts the jobs in an order that works, joining kinds of things with the step that turns one into the other
 // (a photo's words are read before they're translated). Pure, on the phone, for all nine languages.
 enum PlanReader {
+    /// "Take where and when out of my photo": the place and the time, said without the word location.
+    static let placeOut = #"\b(?:take|remove|strip|delete|wipe|clear|hide|erase|scrub|get rid of|lose)\b.{0,14}\b(?:where|when|the place|place and (?:time|date)|date and place|time and place|coordinates)\b(?!.{0,24}\b(?:calendar|event|reminder)\b)"#
     enum Source { case photo, video, audio, pdf, web, text }
     struct Reading { var source: Source; var said: Bool; var jobs: [ChainStep] }
 
@@ -82,8 +84,8 @@ enum PlanReader {
             if (like(#"\bbackground\b"#) && like(#"\b(?:remov\w*|eras\w*|delet\w*|lose|drop|gone|white|transparent|without|rid of|cut|take|clear|no|clean|see[- ]through)\b"#) && (!like(#"\b(?:man|woman|person|people|guy|stranger)\b"#) || like(#"\bisolate\b"#))) { add(Block.cutout) }
             if (like(#"\bcut ?out\b|\b(?:make|turn) (?:\w+ ){1,4}transparent\b|\bcut (?:me|him|her|us|them|it|myself|my \w+|the (?!pages?)\w+) out\b|\bisolate\b|\bout of the background\b"#)) { add(Block.cutout) }
             if (like(#"\bfix (?:up )?(?:my|this|the|a|these|our) (?:\w+ )?(?:photos?|pictures?|selfies?|images?)\b|\blook (?:cool|amazing|stunning|professional|pro)\b|\bsharper\b|\bsharpen|\benhance|\bbright(?:en|er|ens)\b|\bsharp(?:en|er)\b|\bblurry\b|\b(?:really|too|very|came out) dark\b|\bdull\b|\b(?:look|looks|looking) (?:better|nicer|great|good)\b|\bcolou?rs? .{0,10}(?:nicer|better|pop)\b|\b(?:fix|improve|better) .{0,10}(?:colou?rs?|light\w*|quality)\b"#)) { add(Block.enhance) }
-            if (like(#"\b(?:blur|hide|cover|black out|blank out|redact|censor|pixel\w*|mask)\b.{0,40}\b(?:faces?|plates?|numbers?|address\w*|details?|names?|cards?|account)\b"#)) { if (like(#"\b(?:emojis?|smile?ys?|smileys?)\b"#)) { add(Block.emojiFaces, ["emoji": TextTidy.FACE_EMOJIS[0]]) } else { add(Block.hideSensitive) } }
-            if (like(#"\b(?:location|gps|geo ?-?tags?|exif|metadata)\b|\bwhere .{0,18}\b(?:taken|took|was|were)\b"#) && !like(#"\bmap\b"#)) { add(Block.stripLocation) }
+            if (like(#"\b(?:blur|hide|cover|black out|blank out|redact|censor|pixel\w*|mask)\b.{0,40}\b(?:faces?|plates?|numbers?|address\w*|details?|names?|cards?|account)\b"#)) { if (like(#"\b(?:emojis?|smile?ys?|smileys?)\b"#)) { add(Block.emojiFaces, ["emoji": ChainText.faceEmojis[0]]) } else { add(Block.hideSensitive) } }
+            if ((like(#"\b(?:location|gps|geo ?-?tags?|exif|metadata)\b|\bwhere .{0,18}\b(?:taken|took|was|were)\b"#) || like(placeOut)) && !like(#"\bmap\b"#)) { add(Block.stripLocation) }
             if (like(#"\b(?:passport|visa) .{0,10}\b(?:photos?|pictures?|size|image)\b|\b(?:photos?|pictures?|image) for .{0,14}\b(?:passport|visa)\b(?! (?:upload|application|form|site|portal))|\b(?:2 ?x ?2|2 by 2) ?in(?:ch)?"#)) { add(Block.passportPhoto, ["country": "us"]) }
             if (like(#"\bwatermark|\bcopyright\b|\b(?:put|add|write) (?:my|our|the|a) (?:name|handle|initials|company name|user ?name)\b|\b(?:write|put|print) .{2,40}\bacross\b"#)) { add(Block.watermark, ["text": "Sample"]) }
             if (like(#"\b\d{3,4} ?(?:x|×|by) ?\d{3,4}\b"#)) { add(Block.resizePhoto) }
@@ -91,7 +93,7 @@ enum PlanReader {
             if (like(#"\bstickers?\b"#)) { add(Block.sticker) }
             if (like(#"\bsketch|\bpencil\b|\bcartoon|\bcomic\b|\bpop art\b|\bblack and white\b|\b(?:look|looks) (?:\w+ )?(?:old|vintage|retro|old[- ]fashioned|like (?:an )?old)\b|\b(?:vintage|retro) (?:look|film|style|filter)\b|\blike a painting\b|\boil paint|\bwatercolou?r"#)) { add(Block.artFilter, ["style": (like(#"\b(?:old|vintage|retro|old-fashioned)\b"#) ? "film" : (like("watercolo") ? "watercolor" : (like("painting|oil paint") ? "oil" : (like("cartoon|comic") ? "comic" : (like("pop art") ? "pop" : (like("black and white") ? "noir" : "sketch"))))))]) }
             if (like(#"\bheics?\b|\bjpe?gs?\b|\bpngs?\b"#) && !pdfOut) { add(Block.convertImage, ["format": (like(#"(?:to|into|as|too|a|want|need|save|get) (?:a )?pngs?\b"#) ? "PNG" : "JPG")]) }
-            if (like(#"\bsign (?:this|the|my|a|it)\b|\bsignature\b|\bstamp\b"#) && !like(#"\bcontact\b"#)) { add(Block.stamp, ["marks": StampPlan.STANDARD]) }
+            if (like(#"\bsign (?:this|the|my|a|it)\b|\bsignature\b|\bstamp\b"#) && !like(#"\bcontact\b"#)) { add(Block.stamp, ["marks": StampPlan.standard.text]) }
             if (like(#"\b(?:what|which) (?:kind|type|sort|breed|species|plant|flower|bug|bird|tree|mushroom|dog|cat|car|insect|animal|fish)\b|\b(?:name|identify) (?:this|the|that)\b|\bwhat(?:'?s| is) (?:this|that) (?!.{0,12}\bsay)|\bis (?:this|that|it) (?:an? )?(?:poison\w*|edible|toxic)\b"#)) { add(Block.identify) }
             if (like(#"\bdescribe\b|\bwhat(?:'?s| is) in (?:this|the|my)\b|\bexplain .{0,10}(?:picture|photo|image)\b"#)) { add(Block.describe) }
             if (like(#"\block\b|\bpassword\b|\bencrypt"#) && !wifi) { add(Block.photoPdf); add(Block.pdfLock, ["password": ""]) }
@@ -105,7 +107,7 @@ enum PlanReader {
         let receipt = like(#"\breceipts?\b|\b(?:lunch|fuel|petrol|gas|taxi) (?:receipt|bill)s?\b"#)
         if ((receipt || like(#"\bpurchase\b"#)) && like(#"\breturn(?:s|ed)? (?:window|deadline|date|by|this|it|period)\b|\b(?:take|bring|send) (?:this|it|them) back\b|\blast day\b|\breturn deadline\b"#)) { add(Block.returnBy, ["days": "30"]) }
         else if (receipt && !pdfOut) {
-            if (like(#"\bexpenses\b|\bexpense (?:sheet|log|list|report)|\b(?:spread ?)?sheets?\b|\bexcel\b|\bcsv\b|\blog\b|\bledger\b|\brows\b|\ba row in\b|\btrack\b|\bbook ?keep\w*"#)) { add(Block.expenseRow); add(Block.addToList, ["list": TextTidy.DEFAULT_LIST]) }
+            if (like(#"\bexpenses\b|\bexpense (?:sheet|log|list|report)|\b(?:spread ?)?sheets?\b|\bexcel\b|\bcsv\b|\blog\b|\bledger\b|\brows\b|\ba row in\b|\btrack\b|\bbook ?keep\w*"#)) { add(Block.expenseRow); add(Block.addToList, ["list": RunningList.defaultName]) }
             else if (like(#"\btotals?\b|\bhow much\b|\bspen[dt]\b|\btax\b|\bamounts?\b|\bitems\b|\bstore\b|\bshop name\b|\bexpense\b"#)) { add(Block.pullReceipt) }
         }
         if (like(#"\bcheap(?:er|est)\b|\b(?:best|better) (?:value|deal|buy|price)\b|\bper (?:kilo|kg|100 ?g|unit|litre|ounce)\b|\bcompare .{0,12}prices?\b"#) && !like(#"\bflights?\b|\bhotels?\b"#)) { add(Block.priceCompare); if (!said || source == Source.text) { source = Source.photo } }
