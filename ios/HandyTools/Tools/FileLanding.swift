@@ -4,6 +4,7 @@ import UIKit
 import UniformTypeIdentifiers
 import AVFoundation
 import AppIntents
+import UserNotifications
 
 /// 14 Dec (Manan, after a .vob picked from Home's File tile said "Tenzy couldn't open that file"): "No matter what the
 /// entry point to the app is, we should handle it by offering to open the file first, then all the options they might be
@@ -228,6 +229,7 @@ enum FileLanding {
         let via = Launch.args.firstIndex(of: "-via").flatMap { Launch.args.indices.contains($0 + 1) ? Launch.args[$0 + 1] : nil } ?? "openin"
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 2_000_000_000)
+            if Launch.args.contains("-asknotify") { UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }; try? await Task.sleep(nanoseconds: 1_000_000_000) }
             switch via {
             case "share":
                 // What the share extension does (puts the files in the app group), then what Tenzy does when it comes forward.

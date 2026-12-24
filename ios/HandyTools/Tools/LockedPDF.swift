@@ -52,9 +52,10 @@ import UIKit
     private static func question(_ name: String, wrong: Bool) async -> String? {
         var attempt = 0, waited = 0
         while attempt < 8 {
-            // Not in front yet, or no window: waited for (two minutes at most), and it doesn't count as asked.
-            guard UIApplication.shared.applicationState != .background, let (top, _) = await SharePresenter.settled() else {
-                waited += 1; if waited > 300 { break }
+            // Not in front yet, no window, or one of iPhone's own questions ("Would Like to Send You Notifications") on top: waited for, and it
+            // doesn't count as asked. 24 Dec: behind such a box the question was tried eight times, unseen, and then given up on.
+            guard UIApplication.shared.applicationState == .active, let (top, _) = await SharePresenter.settled() else {
+                waited += 1; if waited > 1500 { break }      // ten minutes
                 try? await Task.sleep(for: .milliseconds(400)); continue
             }
             attempt += 1

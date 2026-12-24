@@ -3,10 +3,10 @@ import XCTest
 /// What a person trying the app for the first time ran into (23 Dec): a PDF with a password, an empty file.
 final class FreshEyesUITests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
-    private func open(_ file: String, via: String = "openin") throws -> XCUIApplication {
-        let b = Bundle(for: Self.self), n = file as NSString
-        let u = try XCTUnwrap(b.url(forResource: n.deletingPathExtension, withExtension: n.pathExtension) ?? b.url(forResource: n.deletingPathExtension, withExtension: n.pathExtension, subdirectory: "Fixtures"))
-        let app = XCUIApplication.tenzy(); app.launchArguments = ["-route", "home", "-uitest", "-landfile", u.path, "-via", via]; app.launch()
+    private func open(_ file: String..., via: String = "openin", more: [String] = []) throws -> XCUIApplication {
+        let b = Bundle(for: Self.self)
+        let u = try file.map { f in let n = f as NSString; return try XCTUnwrap(b.url(forResource: n.deletingPathExtension, withExtension: n.pathExtension) ?? b.url(forResource: n.deletingPathExtension, withExtension: n.pathExtension, subdirectory: "Fixtures")).path }
+        let app = XCUIApplication.tenzy(); app.launchArguments = ["-route", "home", "-uitest", "-landfile", u.joined(separator: "|"), "-via", via] + more; app.launch()
         return app
     }
     private func keep(_ name: String) {
@@ -25,10 +25,18 @@ final class FreshEyesUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'is locked' OR label CONTAINS[c] 'couldn’t open' OR label CONTAINS[c] \"couldn't open\"")).firstMatch.exists)
     }
     func testOpenWithAPasswordPDF() throws { try unlock(via: "openin") }
+    /// One of iPhone's own questions is on top when the PDF comes in: the password question waits for it and is there after it.
+    func testThePasswordQuestionWaitsForIPhonesOwn() throws {
+        let app = try open("locked-letter.pdf", more: ["-asknotify"]), box = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        guard box.waitForExistence(timeout: 15) else { print("DIAG| alerts: notifications were answered before; nothing to wait behind"); throw XCTSkip("already answered on this iPhone") }
+        sleep(15); keep("iPhone asks first"); box.buttons["Allow"].tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 20), "the password question was lost behind iPhone's own"); keep("the password after it")
+        XCTAssertTrue(app.alerts.firstMatch.label.contains("This PDF is locked"), app.alerts.firstMatch.label)
+    }
     func testShareAPasswordPDF() throws { try unlock(via: "share") }
     /// A receipt with no date on it: its card and Warranty both ask for the date, neither puts today there.
     func testAReceiptWithoutADateIsAsked() throws {
-        let app = try open("prairie-diner.png"), read = app.buttons["receipts-read"].firstMatch
+        let app = try open("prairie-diner.png", "harbour-cafe.jpg"), read = app.buttons["receipts-read"].firstMatch
         XCTAssertTrue(read.waitForExistence(timeout: 90), "the receipt wasn't offered"); read.tap()
         let ask = app.buttons["receipt-date-check"].firstMatch
         if !ask.waitForExistence(timeout: 60) { keep("date not asked"); XCTFail("the card doesn't ask for the date") }
