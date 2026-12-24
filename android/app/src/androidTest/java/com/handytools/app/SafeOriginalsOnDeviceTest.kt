@@ -34,7 +34,7 @@ class SafeOriginalsOnDeviceTest {
     @After fun down() { HeavyVideos.refuse = { false }; VaultStore.spoil = null; inst.runOnMainSync { SmallerRun.forget() }; h.ui.setOrientationNatural(); h.ui.unfreezeRotation(); (put + copies().map { it.second }).forEach { runCatching { h.ctx.contentResolver.delete(it, null, null) } }; h.close() }
     private fun bytes() = inst.context.assets.open("tools-a/located.mp4").use { it.readBytes() }
     private fun original(n: Int): HeavyVideos.Smaller { val name = "SafeTest $n.mp4"; val u = h.ctx.contentResolver.insert(videos, ContentValues().apply { put("_display_name", name); put("mime_type", "video/mp4") })!!; h.ctx.contentResolver.openOutputStream(u)!!.use { it.write(bytes()) }; put += u
-        val f = File(h.ctx.cacheDir, "safe-$n.mp4").also { it.writeBytes(bytes()) }; return HeavyVideos.Smaller(HeavyVideos.Item(u, 40_000_000, name, 6.0, 1280, 720, System.currentTimeMillis()), f, f.length(), 45.0) }
+        val f = File(h.ctx.cacheDir, "safe-$n.mp4").also { it.writeBytes(bytes()) }; return HeavyVideos.Smaller(HeavyVideos.Item(u, name, 40_000_000, 6.0, 1280, 720, System.currentTimeMillis()), f, f.length(), 45.0) }
     /** The smaller copies the gallery has now. */
     private fun copies(): List<Pair<String, Uri>> { val out = ArrayList<Pair<String, Uri>>(); h.ctx.contentResolver.query(videos, arrayOf("_id", "_display_name"), "_display_name LIKE 'SafeTest%smaller%'", null, null)!!.use { c -> while (c.moveToNext()) out += c.getString(1) to ContentUris.withAppendedId(videos, c.getLong(0)) }; return out }
     /** Whether an original is still in the gallery, and not in its trash. */
