@@ -99,7 +99,7 @@ jobs:
           ls "$D"; (cd .. && bash .github/publish-log.sh ios-quick-looks "$D") || true
       - name: Where a cold launch spends its time
         if: ${{ !cancelled() && env.SIM_UDID != '' && hashFiles('.github/quick/launch.txt') != '' }}
-        timeout-minutes: 8
+        timeout-minutes: 14
         run: bash ../.github/tools/launch-profile.sh; rm -f launch-*.txt
       - name: Leave nothing behind
         if: always()
