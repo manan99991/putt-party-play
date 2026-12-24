@@ -1,3 +1,7 @@
+INSTRUMENTATION_STATUS: test=aVideoPlaysAtTheSpeedThatWasNamed
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=aVideoPlaysAtTheSpeedThatWasNamed
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=whatALockShouldStopIsStopped
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=whatALockShouldStopIsStopped
@@ -22,4 +26,13 @@ INSTRUMENTATION_STATUS: test=aScannedPageBetweenTypedOnesIsRead
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=aScannedPageBetweenTypedOnesIsRead
 INSTRUMENTATION_STATUS_CODE: 0
-OK (6 tests)
+INSTRUMENTATION_STATUS: test=aCrookedTableIsReadStraight
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[materials-straight.jpg: Item,Supplier,Units,Price,Total
+Error in aCrookedTableIsReadStraight(com.handytools.app.StepsLikeToolsOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[materials-straight.jpg: Item,Supplier,Units,Price,Total
+INSTRUMENTATION_STATUS: test=aCrookedTableIsReadStraight
+INSTRUMENTATION_STATUS_CODE: -2
+java.lang.AssertionError: expected:<[]> but was:<[materials-straight.jpg: Item,Supplier,Units,Price,Total
+FAILURES!!!
+Tests run: 8,  Failures: 1

@@ -1,93 +1,181 @@
 INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
 com.handytools.app.StepsLikeToolsOnDeviceTest:
-INSTRUMENTATION_STATUS: test=whatALockShouldStopIsStopped
+INSTRUMENTATION_STATUS: test=aVideoPlaysAtTheSpeedThatWasNamed
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aVideoPlaysAtTheSpeedThatWasNamed
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=whatALockShouldStopIsStopped
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=whatALockShouldStopIsStopped
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=everyNumberOnACardComesAlong
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=everyNumberOnACardComesAlong
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=anEventHasItsNameDayHoursAndPlace
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=anEventHasItsNameDayHoursAndPlace
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aTableIsTheSameSheetEitherWay
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aTableIsTheSameSheetEitherWay
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aTableInAPdfIsTheSameSheetEitherWay
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aTableInAPdfIsTheSameSheetEitherWay
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aScannedPageBetweenTypedOnesIsRead
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aScannedPageBetweenTypedOnesIsRead
 INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aCrookedTableIsReadStraight
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[materials-straight.jpg: Item,Supplier,Units,Price,Total
+0ak plank,"Hartley, Moss & Co",4,18.50,74.00
+Screws 40mm,Fixit,200,0.06,12.00
+Door hinge,Fixit,6,,31.20
+Varnish,Peel Paints,2,24.99,49.98
+Sandpaper,"Hartley, Moss & Co",15,0.80,12.00
+Glue,Peel Paints,1,7.35,7.35, materials-one-degree.jpg: Item,Supplier,Units,Price,Total
+0ak plank,"Hartley, Moss & Co",4,18.50,74.00
+Screws 40mm,Fixit,200,0.06,12.00
+Door hinge,Fixit,6,,31.20
+Varnish,Peel Paints,2,24.99,49.98
+Sandpaper,"Hartley, Moss & Co",15,0.80,12.00
+Glue,Peel Paints,1,7.35,7.35]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.StepsLikeToolsOnDeviceTest.aCrookedTableIsReadStraight(StepsLikeToolsOnDeviceTest.kt:119)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aCrookedTableIsReadStraight(com.handytools.app.StepsLikeToolsOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[materials-straight.jpg: Item,Supplier,Units,Price,Total
+0ak plank,"Hartley, Moss & Co",4,18.50,74.00
+Screws 40mm,Fixit,200,0.06,12.00
+Door hinge,Fixit,6,,31.20
+Varnish,Peel Paints,2,24.99,49.98
+Sandpaper,"Hartley, Moss & Co",15,0.80,12.00
+Glue,Peel Paints,1,7.35,7.35, materials-one-degree.jpg: Item,Supplier,Units,Price,Total
+0ak plank,"Hartley, Moss & Co",4,18.50,74.00
+Screws 40mm,Fixit,200,0.06,12.00
+Door hinge,Fixit,6,,31.20
+Varnish,Peel Paints,2,24.99,49.98
+Sandpaper,"Hartley, Moss & Co",15,0.80,12.00
+Glue,Peel Paints,1,7.35,7.35]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.StepsLikeToolsOnDeviceTest.aCrookedTableIsReadStraight(StepsLikeToolsOnDeviceTest.kt:119)
+
+INSTRUMENTATION_STATUS: test=aCrookedTableIsReadStraight
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 57.404
+Time: 216.765
+There was 1 failure:
+1) aCrookedTableIsReadStraight(com.handytools.app.StepsLikeToolsOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[materials-straight.jpg: Item,Supplier,Units,Price,Total
+0ak plank,"Hartley, Moss & Co",4,18.50,74.00
+Screws 40mm,Fixit,200,0.06,12.00
+Door hinge,Fixit,6,,31.20
+Varnish,Peel Paints,2,24.99,49.98
+Sandpaper,"Hartley, Moss & Co",15,0.80,12.00
+Glue,Peel Paints,1,7.35,7.35, materials-one-degree.jpg: Item,Supplier,Units,Price,Total
+0ak plank,"Hartley, Moss & Co",4,18.50,74.00
+Screws 40mm,Fixit,200,0.06,12.00
+Door hinge,Fixit,6,,31.20
+Varnish,Peel Paints,2,24.99,49.98
+Sandpaper,"Hartley, Moss & Co",15,0.80,12.00
+Glue,Peel Paints,1,7.35,7.35]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.StepsLikeToolsOnDeviceTest.aCrookedTableIsReadStraight(StepsLikeToolsOnDeviceTest.kt:119)
 
-OK (6 tests)
+FAILURES!!!
+Tests run: 8,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
