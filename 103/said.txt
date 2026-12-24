@@ -1,0 +1,19 @@
+video/mp4 shared: 0
+['./cache/video-made/tenzy-2001455813021.mp4']
+pulled small.mp4 8765426
+
+===== lk
+application/pdf shared: 0
+ing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | Bank letter (locked).pdf | PDF document · 5 KB | {↗  Open with} | {⇪  Share} | {PDF page 1}
+application/pdf shared: 0
+{Back} | This file is empty | empty.pdf | There is nothing in it, so nothing can be done with it. It may not have downloaded all the way: get it or have it sent again.
+
+## duplicates
+{Back} | Free up space | Free up space | Delete copies, old screenshots and big files | {Space, selected} | {Contacts} | {Trash (4)} | Tap Scan to find what you can free up. | {Scan photos & videos} | Scan photos & videos | Quick Sort: swipe to tidy | Keep or delete one photo at a time | Notify me when it's time to clean | A daily check — a nudge when your screenshots pile up. | {Off} | Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act. | {Free up space in bulk (photos + videos)} | Free up space in bulk (photos + videos)
+{Back} | Free up space | Free up space | Delete copies, old screenshots and big files | {Space, selected} | {Contacts} | {Trash (4)} | Up to 5.1 MB | Checked all 56 photos and 18 videos for copies. | {Rescan} | Rescan | Duplicate copies | 3 extra copies, one of each kept · 5.1 MB | {Review} | Quick Sort: swipe to tidy | Keep or delete one photo at a time | Notify me when it's time to clean | A dai
+video/mp4 shared: 0
+d} | {Mute} | {Audio only} | {GIF} | {For social} | {Speed} | Re-encodes as an H.264 MP4 — the one format Windows, Android, WhatsApp and the web all play. Location and device details are dropped. | {Convert to MP4} | Convert to MP4 | {Choose a different video} | Choose a different video | Your phone is full, so there was no room to make it. Free up some space and try again. | Made on your phone — nothing is uploaded.
+CRASH LOG: none
+None
+
+[299 s]
