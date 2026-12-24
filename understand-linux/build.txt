@@ -1,8 +1,8 @@
 Building for debugging...
 [3/11] Compiling lab WhatIsItJobs.swift
 [4/11] Compiling lab WhatIsItModel.swift
-[5/11] Compiling lab MRZ.swift
-[6/11] Compiling lab WhatIsIt.swift
-[7/11] Compiling lab WhatIsItType.swift
+[5/11] Compiling lab WhatIsItType.swift
+[6/11] Compiling lab MRZ.swift
+[7/11] Compiling lab WhatIsIt.swift
 [9/12] Compiling lab main.swift
-Build complete! (3.78s)
+Build complete! (5.36s)
