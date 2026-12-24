@@ -6,15 +6,23 @@ enum PageFont {
     static let body = Font.nunitoRelative(size: 16, relativeTo: .body), small = Font.nunitoRelative(size: 13, relativeTo: .body), smallStrong = Font.nunitoRelative(size: 13, weight: .semibold, relativeTo: .body)
     static let tile = Font.nunitoRelative(size: 15, weight: .bold, relativeTo: .body)
 
-    /// Do these names stand two by two at one letter size, on two lines at most, with no word broken and none cut? If one doesn't, the page has one column.
-    static func pairs(_ names: [(String, pro: Bool)], width: CGFloat, size: DynamicTypeSize) -> Bool {
-        guard width > 0, !size.isAccessibilitySize else { return !size.isAccessibilitySize }
+    /// Which names fit half the page at the one letter size, on two lines at most, with no word broken and none cut. The others get a row of their own.
+    static func half(_ name: String, pro: Bool, width: CGFloat, size: DynamicTypeSize) -> Bool {
+        guard width > 0, !size.isAccessibilitySize else { return false }
         let f = UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont.nunito(size: 15, weight: .bold), compatibleWith: UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size)))
-        return names.allSatisfy { n in
-            let w = (width - 8) / 2 - 20 - 46 - (n.pro ? 40 : 0) - 2, a: [NSAttributedString.Key: Any] = [.font: f]
-            guard n.0.split(separator: " ").allSatisfy({ (String($0) as NSString).size(withAttributes: a).width <= w || $0.unicodeScalars.contains { $0.value > 0x2E80 } }) else { return false }
-            return (n.0 as NSString).boundingRect(with: CGSize(width: w, height: 999), options: [.usesLineFragmentOrigin, .usesFontLeading], attributes: a, context: nil).height <= f.lineHeight * 2.3
+        let w = (width - 8) / 2 - 20 - 46 - (pro ? 40 : 0) - 2, a: [NSAttributedString.Key: Any] = [.font: f]
+        guard name.split(separator: " ").allSatisfy({ (String($0) as NSString).size(withAttributes: a).width <= w || $0.unicodeScalars.contains { $0.value > 0x2E80 } }) else { return false }
+        return (name as NSString).boundingRect(with: CGSize(width: w, height: 999), options: [.usesLineFragmentOrigin, .usesFontLeading], attributes: a, context: nil).height <= f.lineHeight * 2.3
+    }
+    /// The rows: pairs of those that fit half, long ones alone, in their order but for a pair being filled first, so no half row stands open in the middle.
+    static func rows(_ fits: [Bool]) -> [[Int]] {
+        var out: [[Int]] = [], open: Int?, waiting: [Int] = []
+        for (i, half) in fits.enumerated() {
+            if !half { if open == nil { out.append([i]) } else { waiting.append(i) }; continue }
+            if let o = open { out.append([o, i]); open = nil; out += waiting.map { [$0] }; waiting = [] } else { open = i }
         }
+        if let o = open { out.append([o]) }
+        return out + waiting.map { [$0] }
     }
 }
 
@@ -156,7 +164,7 @@ struct JobTile: View {
             Spacer(minLength: 0)
             if let tool, ProMark.shows(tool) { ProMark() }
         }
-        .padding(.horizontal, 10).padding(.vertical, 8).frame(maxWidth: .infinity, minHeight: 58, alignment: .leading)
+        .padding(.horizontal, 10).padding(.vertical, 8).frame(maxWidth: .infinity, minHeight: 58, maxHeight: .infinity, alignment: .leading)
         .background(first ? HandyColor.accent : HandyColor.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(first ? .clear : HandyColor.border, lineWidth: 1))
         .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
@@ -195,19 +203,15 @@ struct LeadRow: View {
 struct FoundRow: View {
     let found: FoundInWords
     let text: String
+    @State private var asking = false
     @State private var set: OwnReminder?
     @State private var blocked = false
-    private static func said(_ d: Date) -> String { d.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute().locale(Localizer.shared.locale)) }
+    private static func day(_ d: Date) -> String { d.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).locale(Localizer.shared.locale)) }
+    private static func whole(_ d: Date) -> String { d.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute().locale(Localizer.shared.locale)) }
+    private static func hour(_ d: Date) -> String { d.formatted(.dateTime.hour().minute().locale(Localizer.shared.locale)) }
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if let d = found.day {
-                if let set {
-                    HStack { JobTile(title: LF(blocked ? "Not set: Tenzy may not send notifications" : "Reminder set for %@", Self.said(d)), icon: blocked ? "bell.slash.fill" : "checkmark", tint: HandyColor.accent)
-                        Button(L("Undo")) { OwnReminders.save(OwnReminders.load().filter { $0.id != set.id }); self.set = nil; blocked = false }.font(PageFont.smallStrong).frame(minWidth: 44, minHeight: 44).accessibilityIdentifier("found-undo") }
-                } else {
-                    Button { remind(d) } label: { JobTile(title: LF("Remind me %@", Self.said(d)), icon: "bell.fill", tint: Color(hex: 0xF59E0B)) }.buttonStyle(.plain).accessibilityIdentifier("found-remind")
-                }
-            }
+            if let d = found.day { reminder(d) }
             if let a = found.address, let u = URL(string: "http://maps.apple.com/?q=" + (a.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")) {
                 Link(destination: u) { JobTile(title: LF("Directions to %@", a), icon: "arrow.triangle.turn.up.right.diamond.fill", tint: Color(hex: 0x3B82F6)) }.accessibilityIdentifier("found-directions")
             }
@@ -215,6 +219,38 @@ struct FoundRow: View {
                 Link(destination: u) { JobTile(title: LF("Call %@", p), icon: "phone.fill", tint: Color(hex: 0x10B981)) }.accessibilityIdentifier("found-call")
             }
         }
+    }
+    /// The day is offered as it was read. The time is taken only when the words decide it; otherwise the person says it, on the next tap.
+    @ViewBuilder private func reminder(_ d: Date) -> some View {
+        if let set, let at = set.onceAt {
+            HStack {
+                JobTile(title: blocked ? L("Not set: Tenzy may not send notifications") : LF("Reminder set for %@", Self.whole(at)), icon: blocked ? "bell.slash.fill" : "checkmark", tint: HandyColor.accent)
+                Button(L("Undo")) { OwnReminders.save(OwnReminders.load().filter { $0.id != set.id }); self.set = nil; blocked = false; asking = false }.font(PageFont.smallStrong).frame(minWidth: 44, minHeight: 44).accessibilityIdentifier("found-undo")
+            }
+        } else if case .sure(let h, let m) = found.clock, let at = found.at(h, m) {
+            Button { remind(at) } label: { JobTile(title: LF("Remind me %@", Self.whole(at)), icon: "bell.fill", tint: Color(hex: 0xF59E0B)) }.buttonStyle(.plain).accessibilityIdentifier("found-remind")
+        } else if !asking {
+            Button { withAnimation(.easeOut(duration: 0.2)) { asking = true } } label: { JobTile(title: LF("Remind me %@", Self.day(d)), icon: "bell.fill", tint: Color(hex: 0xF59E0B)) }.buttonStyle(.plain).accessibilityIdentifier("found-remind")
+        } else {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(question).font(PageFont.strong).foregroundStyle(HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("found-when")
+                HandyFlow(spacing: 8) {
+                    ForEach(choices.filter { $0 > Date() }, id: \.self) { at in
+                        Button { remind(at) } label: { Text(Self.hour(at)).font(PageFont.strong).foregroundStyle(HandyColor.accent).padding(.horizontal, 16).frame(minHeight: 44).background(HandyColor.accentSoft, in: Capsule()).contentShape(Capsule()) }
+                            .buttonStyle(.plain).accessibilityIdentifier("found-at-\(Calendar.current.component(.hour, from: at))")
+                    }
+                }
+            }
+            .padding(12).frame(maxWidth: .infinity, alignment: .leading).background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous)).overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
+        }
+    }
+    private var question: String {
+        if case .either(let h, let m) = found.clock { return LF("%@ in the morning or evening?", String(format: "%d:%02d", h, m)) }
+        return L("At what time?")
+    }
+    private var choices: [Date] {
+        if case .either(let h, let m) = found.clock { return [found.at(h % 12, m), found.at(h % 12 + 12, m)].compactMap { $0 } }
+        return [9, 12, 15, 18, 20].compactMap { found.at($0, 0) }
     }
     private func remind(_ d: Date) {
         var r = OwnReminder(text: String(text.split(whereSeparator: \.isNewline).joined(separator: " ").prefix(120))); r.once = true; r.onceAt = d

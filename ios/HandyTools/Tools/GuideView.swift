@@ -181,18 +181,27 @@ struct GuideView: View {
     @Environment(\.dynamicTypeSize) private var textSize
     @State private var gridWidth = 0.0
     private var jobGrid: some View {
-        let list = jobs.filter { !(isPhotos && !allReceipts && !receipts.reading && $0.id == "tool-collage") }, names = list.map { (jobTitle($0), pro: $0.id.hasPrefix("tool-") && ProMark.shows(String($0.id.dropFirst(5)))) }
-        let two = PageFont.pairs(names, width: gridWidth == 0 ? 360 : gridWidth, size: textSize)
-        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: two ? 2 : 1), spacing: 8) {
-            ForEach(Array(list.enumerated()), id: \.element.id) { i, j in
-                let o = option(j.id), look = o.map { OptionLook.of($0, kind: kind) } ?? ("doc.richtext.fill", Color(hex: 0x2563EB))
-                // Exactly one job is lit, and only when it's sure what this is. With several photos that is the row above.
-                Button { start(j.id) } label: { JobTile(title: names[i].0, icon: look.0, tint: look.1, tool: j.id.hasPrefix("tool-") ? String(j.id.dropFirst(5)) : nil, first: i == 0 && what.sure && !isPhotos) }
-                    .buttonStyle(.plain).accessibilityIdentifier("job-\(j.id)")
+        // What the first row for several photos already does isn't offered again below it.
+        let list = jobs.filter { !isPhotos || $0.id != (allReceipts ? "chain-receipt-run" : "tool-collage") }, names = list.map { jobTitle($0) }
+        let half = zip(list, names).map { j, n in PageFont.half(n, pro: j.id.hasPrefix("tool-") && ProMark.shows(String(j.id.dropFirst(5))), width: gridWidth == 0 ? 360 : gridWidth, size: textSize) }
+        return VStack(spacing: 8) {
+            ForEach(PageFont.rows(half), id: \.self) { row in
+                HStack(spacing: 8) {
+                    ForEach(row, id: \.self) { i in tile(list[i], names[i], first: i == 0) }
+                    // One that fits half but has no partner keeps its half.
+                    if row.count == 1, half[row[0]] { Color.clear.frame(maxWidth: .infinity, maxHeight: 1) }
+                }
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
         .background(GeometryReader { g in Color.clear.onAppear { gridWidth = g.size.width }.onChange(of: g.size.width) { _, w in gridWidth = w } })
         .animation(.easeOut(duration: 0.2), value: list.map(\.id))
+    }
+    /// Exactly one job is lit, and only when it's sure what this is (or the person said so). With several photos that is the row above.
+    private func tile(_ j: (id: String, title: String), _ name: String, first: Bool) -> some View {
+        let o = option(j.id), look = o.map { OptionLook.of($0, kind: kind) } ?? ("doc.richtext.fill", Color(hex: 0x2563EB))
+        return Button { start(j.id) } label: { JobTile(title: name, icon: look.0, tint: look.1, tool: j.id.hasPrefix("tool-") ? String(j.id.dropFirst(5)) : nil, first: first && what.sure && !isPhotos) }
+            .buttonStyle(.plain).accessibilityIdentifier("job-\(j.id)")
     }
     /// "Make it smaller: 15 MB": the size it has now, where that's what the job is about.
     private func jobTitle(_ j: (id: String, title: String)) -> String {

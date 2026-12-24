@@ -119,12 +119,39 @@ import AVFoundation
     }
 
     func testWhatAMessageHasInIt() {
-        let now = ISO8601DateFormatter().date(from: "2026-12-24T12:00:00Z")!
-        let a = FoundInWords.of("Hi Sam, are you coming on 16 January? Call me on +1 212 555 0123. It's at 350 Fifth Avenue, New York, NY 10118", now: now)
-        XCTAssertNotNil(a.day); XCTAssertFalse(a.hasTime); XCTAssertNotNil(a.phone); XCTAssertNotNil(a.address)
-        XCTAssertNil(FoundInWords.of("See you at 7:30", now: now).day, "a time alone names no day")
-        XCTAssertNil(FoundInWords.of("That was on 3 March 2020", now: now).day, "a day gone by")
-        XCTAssertEqual(FoundInWords.of("Nothing to do here", now: now), FoundInWords())
+        var cal = Calendar(identifier: .gregorian); cal.timeZone = .current
+        let now = cal.date(from: DateComponents(year: 2026, month: 12, day: 24, hour: 12))!
+        func f(_ t: String) -> FoundInWords { .of(t, now: now, calendar: cal) }
+        let a = f("Hi Sam, are you coming on 16 January? Call me on +1 212 555 0123. It's at 350 Fifth Avenue, New York, NY 10118")
+        XCTAssertNotNil(a.day); XCTAssertEqual(a.clock, .none, "no time is made up"); XCTAssertNotNil(a.phone); XCTAssertNotNil(a.address)
+        XCTAssertEqual(f("Are you coming on Saturday? We're meeting at Luigi's at 7:30.").clock, .either(hour: 7, minute: 30), "morning or evening is asked")
+        XCTAssertEqual(f("Dinner on Saturday at 7:30?").clock, .sure(hour: 19, minute: 30)); XCTAssertEqual(f("Breakfast on Saturday at 7:30?").clock, .sure(hour: 7, minute: 30))
+        XCTAssertEqual(f("Saturday 7:30 pm at ours").clock, .sure(hour: 19, minute: 30)); XCTAssertEqual(f("Am Samstag um 19:30 Uhr").clock, .sure(hour: 19, minute: 30))
+        XCTAssertEqual(FoundInWords.clock("Table 12, bill $7.30, 4 guests"), .none, "a price and a table are no time")
+        XCTAssertNil(f("See you at 7:30").day, "a time alone names no day"); XCTAssertNil(f("That was on 3 March 2020").day, "a day gone by")
+        XCTAssertEqual(f("Nothing to do here"), FoundInWords())
+    }
+
+    /// "Yes" to the restaurant bill: it's sure from then on, and splitting it is the job that lights up.
+    func testYesMakesItSureAtOnce() {
+        let eyes = GivenEyes(), g = Given(payload: photo, label: "A photo"); XCTAssertFalse(eyes.answer(g).sure)
+        eyes.told = .restaurantBill; let a = eyes.answer(g)
+        XCTAssertTrue(a.sure); XCTAssertEqual(PageJobs.list(a, photo).first?.id, "tool-billsplit")
+    }
+    func testLongNamesGetTheirOwnRow() {
+        XCTAssertEqual(PageFont.rows([false, true, true, true, true, true]), [[0], [1, 2], [3, 4], [5]])
+        XCTAssertEqual(PageFont.rows([true, false, true, true]), [[0, 2], [1], [3]]); XCTAssertEqual(PageFont.rows([false, false]), [[0], [1]])
+    }
+    /// Today's way of holding fifty photos (before 24 Dec), counted as it goes: every picture at 2048 pixels. Last on purpose: it may close the app.
+    func testZFiftyPhotosAsBefore() async {
+        let f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = true
+        let big = autoreleasepool { UIGraphicsImageRenderer(size: CGSize(width: 3024, height: 4032), format: f).jpegData(withCompressionQuality: 0.8) { c in UIColor.white.setFill(); c.fill(CGRect(x: 0, y: 0, width: 3024, height: 4032)); UIColor.red.setFill(); c.fill(CGRect(x: 300, y: 300, width: 900, height: 900)) } }
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent("one-of-fifty.jpg"); try? big.write(to: u)
+        for side in [900.0, 2048.0] {
+            var held: [(UIImage?, Data?)] = []; let a = memory().now
+            for n in 1...50 { held.append(await Task.detached { autoreleasepool { let d = side == 2048 ? try? Data(contentsOf: u) : try? Data(contentsOf: u, options: .mappedIfSafe); return (d.flatMap { UIImage.downsampled($0, maxDimension: side) }, d) } }.value); if n % 10 == 0 { print("SHOW|fifty at \(Int(side))|\(n) held|\(memory().now - a) MB more") } }
+            held.removeAll()
+        }
     }
 
     func testPagePictures() async throws {

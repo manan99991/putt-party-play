@@ -8,7 +8,7 @@ enum WhatIsItJobs {
 
     private static let photo: [Subject: String] = [
         .restaurantBill: "tool-billsplit chain-receipt-run tool-warranty tool-scan tool-translate chain-photo-words",
-        .receipt: "chain-receipt-run tool-warranty chain-return-by tool-scan tool-billsplit tool-datagrab",
+        .receipt: "chain-receipt-run tool-warranty chain-return-by tool-scan tool-datagrab tool-translate",
         .bill: "tool-sorted tool-scan chain-receipt-run tool-translate chain-photo-listen tool-shield",
         .invoice: "tool-sorted chain-receipt-run tool-scan tool-datagrab tool-pdfsign tool-translate",
         .statement: "tool-subfinder tool-datagrab tool-vault tool-scrub tool-scan tool-sorted",

@@ -82379,5 +82379,7 @@
 "Remind me %@": {"es": "Avísame: %@", "fr": "Me rappeler : %@", "de": "Erinnere mich: %@", "it": "Ricordamelo: %@", "pt": "Me lembre: %@", "hi": "याद दिलाएँ: %@", "ja": "お知らせ: %@", "zh": "提醒我: %@"},
 "Directions to %@": {"es": "Cómo llegar a %@", "fr": "Itinéraire vers %@", "de": "Weg nach %@", "it": "Indicazioni per %@", "pt": "Como chegar a %@", "hi": "%@ का रास्ता", "ja": "%@への道順", "zh": "前往 %@"},
 "Call %@": {"es": "Llamar a %@", "fr": "Appeler %@", "de": "%@ anrufen", "it": "Chiama %@", "pt": "Ligar para %@", "hi": "%@ पर कॉल करें", "ja": "%@に電話", "zh": "致电 %@"},
-"Tell me": {"es": "Dímelo", "fr": "Dites-le", "de": "Sag es", "it": "Dimmelo", "pt": "Me diga", "hi": "बताइए", "ja": "教えて", "zh": "告诉我"}
+"Tell me": {"es": "Dímelo", "fr": "Dites-le", "de": "Sag es", "it": "Dimmelo", "pt": "Me diga", "hi": "बताइए", "ja": "教えて", "zh": "告诉我"},
+"%@ in the morning or evening?": {"es": "¿%@ de la mañana o de la tarde?", "fr": "%@ du matin ou du soir ?", "de": "%@ morgens oder abends?", "it": "%@ di mattina o di sera?", "pt": "%@ da manhã ou da noite?", "hi": "%@ सुबह या शाम?", "ja": "%@は朝ですか、夜ですか?", "zh": "早上还是晚上 %@?"},
+"At what time?": {"es": "¿A qué hora?", "fr": "À quelle heure ?", "de": "Um wie viel Uhr?", "it": "A che ora?", "pt": "A que horas?", "hi": "किस समय?", "ja": "何時ですか?", "zh": "几点?"}
 }
