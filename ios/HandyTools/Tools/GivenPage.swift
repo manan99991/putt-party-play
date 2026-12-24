@@ -11,8 +11,16 @@ enum PageFont {
         guard width > 0, !size.isAccessibilitySize else { return false }
         let f = UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont.nunito(size: 15, weight: .bold), compatibleWith: UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size)))
         let w = (width - 8) / 2 - 20 - 46 - (pro ? 40 : 0) - 2, a: [NSAttributedString.Key: Any] = [.font: f]
-        guard name.split(separator: " ").allSatisfy({ (String($0) as NSString).size(withAttributes: a).width <= w || $0.unicodeScalars.contains { $0.value > 0x2E80 } }) else { return false }
-        return (name as NSString).boundingRect(with: CGSize(width: w, height: 999), options: [.usesLineFragmentOrigin, .usesFontLeading], attributes: a, context: nil).height <= f.lineHeight * 2.3
+        func wide(_ x: String) -> CGFloat { (x as NSString).size(withAttributes: a).width }
+        // Counted in widths, not in height: the letters of another script stand taller in the same size.
+        if wide(name) <= w { return true }
+        if name.unicodeScalars.contains(where: { $0.value > 0x2E80 }) { return wide(name) <= w * 1.85 }      // Japanese and Chinese break between any two letters
+        var lines = 1, at: CGFloat = 0; let space = wide(" ")
+        for x in name.split(separator: " ").map({ wide(String($0)) }) {
+            guard x <= w else { return false }
+            if at > 0, at + space + x > w { lines += 1; at = x } else { at += (at > 0 ? space : 0) + x }
+        }
+        return lines <= 2
     }
     /// The rows: pairs of those that fit half, long ones alone, in their order but for a pair being filled first, so no half row stands open in the middle.
     static func rows(_ fits: [Bool]) -> [[Int]] {

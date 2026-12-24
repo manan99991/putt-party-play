@@ -258,7 +258,7 @@ struct GuideView: View {
                     title: any && busy && receipts.count < n && eyes.seen?.answer.sure != true ? L("Read the receipts") : any ? LF("Read %d receipts", busy ? n : max(1, receipts.count)) : busy ? LF("Looking at %d photos", n) : L("Make a collage"),
                     line: busy ? LF("Looked at %1$d of %2$d", looked, n) : any ? L("Into your expenses or Excel") : LF("All %d in one picture", n),
                     lit: any, progress: busy ? receipts.progress : nil)
-        }.buttonStyle(.plain).disabled(!any && busy).accessibilityIdentifier(any ? "receipts-read" : busy ? "receipts-looking" : "lead-together")
+        }.buttonStyle(.plain).allowsHitTesting(any || !busy).accessibilityIdentifier(any ? "receipts-read" : busy ? "receipts-looking" : "lead-together")
     }
 
     private var allTitle: String {

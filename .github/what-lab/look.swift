@@ -33,11 +33,11 @@ let folder = URL(fileURLWithPath: CommandLine.arguments[1]), out = CommandLine.a
 FileManager.default.createFile(atPath: out, contents: nil)
 let h = FileHandle(forWritingAtPath: out)!
 if let all = try? VNClassifyImageRequest().supportedIdentifiers() { h.write(try! JSONSerialization.data(withJSONObject: ["labels": all])); h.write(Data([10])) }
-let files = try! FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil).filter { ["jpg", "png"].contains($0.pathExtension) }.sorted { $0.path < $1.path }
+let files = try! FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil).filter { ["jpg", "jpeg", "png", "heic", "webp", "tiff", "gif", "bmp"].contains($0.pathExtension.lowercased()) }.sorted { $0.path < $1.path }
 for u in files {
     autoreleasepool {
         guard let big = load(u, 2400), let small = load(u, 1024) else { print("can't open", u.lastPathComponent); return }
-        var j: [String: Any] = ["id": u.deletingPathExtension().lastPathComponent, "w": big.width, "h": big.height, "png": u.pathExtension == "png", "light": light(small)]
+        var j: [String: Any] = ["id": u.deletingPathExtension().lastPathComponent, "w": big.width, "h": big.height, "png": u.pathExtension.lowercased() == "png", "light": light(small)]
         var t0 = Date(), ms: [String: Int] = [:]
         func took(_ k: String) { ms[k] = Int(Date().timeIntervalSince(t0) * 1000); t0 = Date() }
         let long = Double(max(big.width, big.height)), read = long < 1600 ? scaled(big, min(3, 1600 / long)) : big

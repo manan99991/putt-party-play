@@ -1,2 +1,6 @@
 HandyToolsTests/WhatIsItPageTests/testWhatAMessageHasInIt
 HandyToolsTests/WhatIsItPageTests/testPagePictures
+HandyToolsTests/WhatIsItPageTests/testLongNamesGetTheirOwnRow
+HandyToolsTests/WhatIsItPageTests/testYesMakesItSureAtOnce
+HandyToolsTests/WhatIsItPageTests/testZFiftyPhotosAsBefore
+HandyToolsTests/WhatIsItCleanTests

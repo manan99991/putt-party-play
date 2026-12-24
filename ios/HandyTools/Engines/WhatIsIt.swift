@@ -117,6 +117,8 @@ enum WhatIsIt {
         if l.type == .pdf { a.marks.append(l.state == .locked ? .lockedPDF : l.typed ? .typedPDF : .scannedPDF); if l.state == .locked { return } }
         if l.screenshot { a.marks.append(.screenshot) }
         let raw = l.pieces.map(\.text).joined(separator: "\n")
+        // The phone's readers saw nothing at all (none answered, or an empty picture): nothing is guessed from nothing.
+        if l.pieces.isEmpty, l.labels.isEmpty, l.faces.isEmpty, l.animals.isEmpty, l.codes.isEmpty { return }
         // Marks that can only be one thing.
         if MRZ.looks(raw) { a.subject = .id; a.sure = true; a.chance = 0.99; return }
         let qr = l.codes.contains { $0.kind.contains("QR") || $0.kind.contains("Aztec") || $0.kind.contains("DataMatrix") }, bar = !l.codes.isEmpty && !qr || l.codes.contains { $0.kind.contains("EAN") || $0.kind.contains("Code") && !$0.kind.contains("QR") || $0.kind.contains("UPC") }
