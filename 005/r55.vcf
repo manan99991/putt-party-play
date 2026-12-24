@@ -1,0 +1,9 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Raman;Priya;;;
+FN:Priya Raman
+ORG:Northwind Labs
+TITLE:Senior Product Designer
+TEL:(630) 555-0173
+EMAIL:priya@northwindlabs.example
+END:VCARD
