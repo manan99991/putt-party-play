@@ -1,10 +1,7 @@
 INSTRUMENTATION_STATUS: test=afterAVideoThatFailsAnotherCanBeChosen
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: it says it failed
-Error in afterAVideoThatFailsAnotherCanBeChosen(com.handytools.app.LeftoversVideosOnDeviceTest):
-java.lang.AssertionError: it says it failed
 INSTRUMENTATION_STATUS: test=afterAVideoThatFailsAnotherCanBeChosen
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=theTrailerIsInSightWhileMadeAndCanBeSaved
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: it says so
@@ -22,25 +19,16 @@ INSTRUMENTATION_STATUS: test=theFunnyVideoCanBeSaved
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=animateSaysWhatItDoesAndHowLong
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: made, and in view
-Error in animateSaysWhatItDoesAndHowLong(com.handytools.app.LeftoversVideosOnDeviceTest):
-java.lang.AssertionError: made, and in view
 INSTRUMENTATION_STATUS: test=animateSaysWhatItDoesAndHowLong
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=theReelIsInSightWhileMadeAndCanBeSaved
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: made
-Error in theReelIsInSightWhileMadeAndCanBeSaved(com.handytools.app.LeftoversVideosOnDeviceTest):
-java.lang.AssertionError: made
 INSTRUMENTATION_STATUS: test=theReelIsInSightWhileMadeAndCanBeSaved
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=videoStudioShowsTheChosenVideo
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=videoStudioShowsTheChosenVideo
 INSTRUMENTATION_STATUS_CODE: 0
-java.lang.AssertionError: it says it failed
 java.lang.AssertionError: it says so
-java.lang.AssertionError: made, and in view
-java.lang.AssertionError: made
 FAILURES!!!
-Tests run: 7,  Failures: 4
+Tests run: 7,  Failures: 1
