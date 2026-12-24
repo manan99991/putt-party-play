@@ -201,7 +201,7 @@ object AnimateRender {
                 val still = com.handytools.app.tools.StillMoving(); var steps = 0L
                 while (true) {
                     val i = codec.dequeueOutputBuffer(info, if (end) 10_000 else 0)
-                    if (i == MediaCodec.INFO_TRY_AGAIN_LATER) { if (!end) return; if (still.stuck(steps)) throw java.io.IOException("the encoder stands still"); continue }
+                    if (i == MediaCodec.INFO_TRY_AGAIN_LATER) { if (!end) return; if (cancelled() || still.stuck(steps)) throw java.io.IOException("the encoder stands still"); continue }
                     if (i == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) { track = muxer!!.addTrack(codec.outputFormat); muxer!!.start(); started = true; continue }
                     if (i < 0) continue
                     steps++

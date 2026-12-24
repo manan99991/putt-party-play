@@ -23,6 +23,8 @@ commit has its own set, and its run is in the report that goes with it.
 | Home, Medicines card | normal, without Pro | words cut off | Fixed |
 | Post to social apps | video finished | "Ready" was small, the caption and the Post button were under the edge of the screen | Fixed: large tick, video, caption and button on one screen |
 | Copy a table | several photos | nothing said that the next photo was being read, and two quick presses could pass one by | Fixed: "Reading…", one press moves one, and the one before can be opened again |
+| The line under several picked files | largest text | "Next one" broke into single letters | Fixed: it has a row of its own |
+| Your own tool, a step's choices | any other language | sizes, speeds, languages and "days" stayed English | Fixed |
 | About my phone | any other language | the whole page stayed English | Fixed |
 | Quick buttons, Flashlight, Build your own tiles, notes under tools | any other language | words stayed English | Fixed |
 | Is this a scam?, Think it through, file kinds, results and errors | any other language | sentences stayed English | Fixed (the reader in Think it through still understands English only) |

@@ -74,9 +74,10 @@ fun GifMakerScreen() {
 
     var last by page.keep("last") { mutableStateOf<Uri?>(null) }
 
+    var job by page.keep("job") { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     fun build(uri: Uri) {
         last = uri; busy = true; status = null; gif = null; preview = null
-        page.long {
+        job = page.long {
             val out = com.handytools.app.tools.Trouble.watch(ctx, listOf(uri)) { step ->
                 val mmr = MediaMetadataRetriever()
                 try {
@@ -140,6 +141,7 @@ fun GifMakerScreen() {
         }
         Spacer(Modifier.size(8.dp))
         HSecondaryButton(com.handytools.app.I18n.t("Record one now"), Modifier.testTag("tool-record"), enabled = !busy) { camera() }
+        if (busy) com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Stop"), Modifier.fillMaxWidth().testTag("gif-stop")) { job?.cancel(); job = null; busy = false }
         status?.let { Spacer(Modifier.size(10.dp)); Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, fontSize = 13.sp) }
 
         preview?.let { bmp ->
