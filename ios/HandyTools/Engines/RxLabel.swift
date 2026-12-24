@@ -6,7 +6,7 @@ import Foundation
 /// and Canadian layouts; 7/8 held back before tuning, 8/8 after).
 ///
 /// Safety: it only reads what's printed. The directions are kept word for word in the note so the person checks them
-/// against the bottle before saving; "as needed" medicines get no fixed reminders (they're saved paused); liquids and
+/// against the bottle before saving; "as needed" medicines get no fixed reminders, only a button to log each one; liquids and
 /// half tablets don't start a pill count. A reminder tool, not medical advice.
 enum RxLabel {
     struct Reading: Equatable {
@@ -23,6 +23,7 @@ enum RxLabel {
         var days: Int?
         var supply: Int?
         var perDose: Int?
+        var most: Int?            // doses a day at most, as printed
     }
 
     private static let numberWords: [String: Double] = ["one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "half": 0.5, "once": 1, "twice": 2, "thrice": 3]
@@ -91,7 +92,12 @@ enum RxLabel {
         if r.perDose != nil, let m = first(#"(?:\bqty\b\.?:?\s*|(?<!rx)#)(\d{1,4})\b(?!\s*(?:ml|g|inhaler|bottle|tube))"#, lowAll) ?? first(#"\bquantity:?\s*(\d{1,4})\b"#, lowAll) {
             r.supply = Int(group(m, 1, lowAll))
         }
-        if r.asNeeded { return r }
+        if r.asNeeded {
+            if let m = first(#"\bevery (\d+)(?: to \d+)? hours?\b"#, s) { r.everyHours = Int(group(m, 1, s)) }
+            // "Do not exceed 3 tablets in 24 hours", "maximum 4 a day": only when it counts what one dose counts.
+            if let m = first(#"\b(?:not (?:exceed|more than|take more than)|no more than|max(?:imum)?(?: of)?)\s+(\d+)\s*(?:[a-z]+\s*)?(?:in|per|a|every|each)\s*(?:24 ?h(?:ou)?rs?|day|24 hour)"#, " " + lowAll + " "), let n = Int(group(m, 1, " " + lowAll + " ")), n > 0 { r.most = max(1, n / max(1, r.perDose ?? 1)) }
+            return r
+        }
 
         var every: Int?
         if let m = first(#"\bevery (\d+)(?: to \d+)? hours?\b"#, s) { every = Int(group(m, 1, s)) }
@@ -125,7 +131,7 @@ enum RxLabel {
         return r
     }
 
-    /// The medicine as Medicine Reminders keeps it, starting `start`. "As needed" is saved paused (no fixed reminders).
+    /// The medicine as Medicine Reminders keeps it, starting `start`. "As needed" has no reminders; the hours the label asks between two are kept.
     static func med(_ r: Reading, start: Date = Date(), calendar: Calendar = .current) -> Med {
         var m = Med()
         m.name = r.name; m.dose = r.dose
@@ -136,7 +142,7 @@ enum RxLabel {
         if let e = r.everyHours { m.everyHours = e; m.firstHour = r.firstHour; m.lastHour = r.lastHour }
         if r.weekly { m.weekdays = [calendar.component(.weekday, from: start)] }
         if let d = r.days, d > 0 { m.end = calendar.date(byAdding: .day, value: d - 1, to: m.start) }
-        m.paused = r.asNeeded
+        if r.asNeeded { m.pattern = .asNeeded; m.gapHours = r.everyHours; m.maxADay = r.most }
         if let s = r.supply, let p = r.perDose { m.supply = s; m.perDose = p; m.refillAt = max(p, min(7 * p, s / 4)) }
         return m
     }

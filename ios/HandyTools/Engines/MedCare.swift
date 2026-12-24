@@ -128,7 +128,7 @@ enum MedCare {
 
     @MainActor static func refresh(_ store: MedStore, now: Date = Date()) {
         let center = UNUserNotificationCenter.current()
-        let wanted = followUps(store.meds, taken: { store.isTaken($0, at: $1) }, minutes: followUpMinutes, now: now)
+        let wanted = followUps(store.meds, taken: { store.isTaken($0, at: $1) || store.isSkipped($0, at: $1) }, minutes: followUpMinutes, now: now)
         let name = caregiverName
         center.getPendingNotificationRequests { pending in
             center.removePendingNotificationRequests(withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix(prefix) })

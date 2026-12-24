@@ -12,7 +12,9 @@ struct ContactsView: View {
     @State private var busy = false
     @State private var error: String?
     @State private var backupURL: URL?
-    @State private var pendingMerge: [ContactRec]?
+    @State private var pendingMerge: MergeGroup?
+    @State private var tidyNames = false
+    struct MergeGroup: Identifiable { let id = UUID(); let recs: [ContactRec] }
     @State private var pendingMergeAll: [[ContactRec]]?
     @State private var mergeProgress: String?
     @State private var tidy: TidyGroup?
@@ -47,6 +49,16 @@ struct ContactsView: View {
                 Text(L("Clean up")).font(HandyFont.title).padding(.top, HandySpacing.s8)
                 if scanning { HStack { BusySpinner(); Text(L("Reading your contacts…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
                 if let r = report { reportBody(r) }
+                Button { tidyNames = true } label: {
+                    HStack {
+                        Image(systemName: "textformat").font(.nunito(size: 22)).foregroundStyle(HandyColor.accent).frame(width: 30)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L("Tidy names and numbers")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                            Text(L("Names in capitals, mistyped emails, numbers saved twice.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                        }
+                        Spacer(); Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary)
+                    }.cardStyle(padding: HandySpacing.s12)
+                }.buttonStyle(.plain).accessibilityIdentifier("tidy-names")
                 Button { showTransfer = true } label: {
                     HStack {
                         Image(systemName: "arrow.left.arrow.right.circle.fill").font(.nunito(size: 26)).foregroundStyle(HandyColor.accent)
@@ -86,13 +98,9 @@ struct ContactsView: View {
                 MailComposer(subject: "My contacts backup", body: "Attached is a backup of my contacts (.vcf). Keep it somewhere safe.", attachment: url)
             }
         }
-        .confirmationDialog(L("Merge these contacts?"),
-                            isPresented: Binding(get: { pendingMerge != nil }, set: { if !$0 { pendingMerge = nil } }),
-                            titleVisibility: .visible) {
-            Button(L("Merge \(pendingMerge?.count ?? 0) into one"), role: .destructive) { if let g = pendingMerge { doMerge(g) }; pendingMerge = nil }
-            Button(L("Cancel"), role: .cancel) { pendingMerge = nil }
-        } message: {
-            Text(L("Every number and email is kept on one contact; the duplicates are removed. A copy of each is kept in Recently deleted for 30 days."))
+        .sheet(item: $pendingMerge) { g in MergePreview(group: g.recs) { name in doMerge(g.recs, name: name) } }
+        .sheet(isPresented: $tidyNames) {
+            ContactsTidyNames(backup: { do { _ = try await autoBackup.runBackup(); return true } catch { return false } }, changed: { scan() })
         }
         .confirmationDialog(L("Merge all duplicate groups?"),
                             isPresented: Binding(get: { pendingMergeAll != nil }, set: { if !$0 { pendingMergeAll = nil } }),
@@ -158,8 +166,8 @@ struct ContactsView: View {
                         if !rec.subtitle.isEmpty { Text(rec.subtitle).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }
-                Button { pendingMerge = g } label: {
-                    Label(L("Merge \(g.count) into one"), systemImage: "arrow.triangle.merge").frame(maxWidth: .infinity)
+                Button { pendingMerge = MergeGroup(recs: g) } label: {
+                    Label(L("See the merged card"), systemImage: "arrow.triangle.merge").frame(maxWidth: .infinity)
                 }.secondaryButton().disabled(busy)
             }.cardStyle()
         }
@@ -301,11 +309,11 @@ struct ContactsView: View {
         catch { /* silent — the manual button and reminder still cover the user */ }
     }
 
-    private func doMerge(_ g: [ContactRec]) {
+    private func doMerge(_ g: [ContactRec], name: String? = nil) {
         busy = true; error = nil
         Task {
             do {
-                try await Task.detached { try ContactsEngine.merge(g) }.value
+                try await Task.detached { try ContactsEngine.merge(g, name: name) }.value
                 await MainActor.run { busy = false; HandyHaptics.success(); NotificationCenter.default.post(name: .contactsBinChanged, object: nil); DeletedNote.show(.contacts); scan() }
             } catch {
                 await MainActor.run { self.error = "Couldn't merge those contacts."; busy = false }

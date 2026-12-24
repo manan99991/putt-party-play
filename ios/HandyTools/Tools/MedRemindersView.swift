@@ -14,6 +14,9 @@ struct MedRemindersView: View {
     @ObservedObject private var store = MedStore.shared
     @State private var editing: Med?
     @State private var blocked = false
+    @State private var history = false
+    @State private var early: (med: Med, why: String)?
+    @State private var timing: MedReport.Dose?
 
     var body: some View {
         ToolPage(title: "Medicine Reminders",
@@ -21,7 +24,12 @@ struct MedRemindersView: View {
                  working: false) {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 NotificationsOffCard(isOff: $blocked)
-                if store.meds.isEmpty { emptyCard } else { todayCard; medsList }
+                if store.meds.isEmpty { emptyCard } else {
+                    if store.meds.contains(where: { $0.pattern != .asNeeded }) { todayCard }
+                    if store.meds.contains(where: { $0.pattern == .asNeeded && !$0.paused }) { neededCard }
+                    medsList
+                    Button { history = true } label: { Label(L("Look back, or show your doctor"), systemImage: "calendar").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("med-history")
+                }
                 CareCard(store: store)
                 if store.droppedAlerts > 0 {
                     Label("\(L("iPhone allows 64 alerts per app — the")) \(store.droppedAlerts) \(L("furthest-away doses will be scheduled as the nearer ones pass. Open Tenzy now and then to top them up."))",
@@ -41,6 +49,12 @@ struct MedRemindersView: View {
                 store.delete(gone); editing = nil
             } onCancel: { editing = nil }
         }
+        .sheet(isPresented: $history) { MedHistory(store: store) }
+        .sheet(item: $timing) { d in TakenAt(dose: d) { t in store.setTaken(d.med, at: d.at, true, when: t); timing = nil; HandyHaptics.success() } cancel: { timing = nil }.presentationDetents([.height(300)]) }
+        .confirmationDialog(early?.why ?? "", isPresented: Binding(get: { early != nil }, set: { if !$0 { early = nil } }), titleVisibility: .visible) {
+            Button(L("I took it anyway, write it down")) { if let m = early?.med { store.took(m); HandyHaptics.success() }; early = nil }
+            Button(L("Not now"), role: .cancel) { early = nil }
+        } message: { Text(L("Tenzy only counts what you typed in. If you're unsure, ask your doctor or pharmacist.")) }
         .onChange(of: blocked) { _, off in resumeIfAllowed(off) }
         .onAppear {
             checkBlocked(); store.addSampleIfEmpty()
@@ -85,10 +99,11 @@ struct MedRemindersView: View {
                 Text(L("Nothing due today.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
             ForEach(Array(doses.enumerated()), id: \.offset) { _, d in
-                let taken = store.isTaken(d.med, at: d.at)
+                let taken = store.isTaken(d.med, at: d.at), skipped = store.isSkipped(d.med, at: d.at)
+                HStack(spacing: 0) {
                 Button { store.setTaken(d.med, at: d.at, !taken); if !taken { HandyHaptics.success() } } label: {
                     HStack(spacing: HandySpacing.s12) {
-                        Image(systemName: taken ? "checkmark.circle.fill" : "circle")
+                        Image(systemName: taken ? "checkmark.circle.fill" : skipped ? "minus.circle" : "circle")
                             .font(.nunito(size: 24)).foregroundStyle(taken ? HandyColor.success : HandyColor.textSecondary)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(d.med.name).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
@@ -97,7 +112,8 @@ struct MedRemindersView: View {
                                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                         }
                         Spacer()
-                        if !taken && d.at < Date().addingTimeInterval(-3600) && d.med.counts(d.at) {
+                        if skipped { Text(L("Skipped")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+                        if !taken && !skipped && d.at < Date().addingTimeInterval(-3600) && d.med.counts(d.at) {
                             Text(L("Missed?")).font(HandyFont.micro).foregroundStyle(HandyColor.danger)
                         }
                     }
@@ -105,10 +121,43 @@ struct MedRemindersView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("\(d.med.name), \(d.at.formatted(date: .omitted, time: .shortened)), \(taken ? L("taken") : L("not taken yet"))")
+                .accessibilityLabel("\(d.med.name), \(d.at.formatted(date: .omitted, time: .shortened)), \(taken ? L("taken") : skipped ? L("skipped") : L("not taken yet"))")
+                Menu {
+                    Button(L("Taken at another time")) { timing = MedReport.Dose(med: d.med, at: d.at, state: .open) }
+                    Button(L(skipped ? "Not skipped" : "Skip this one")) { store.skip(d.med, at: d.at, !skipped) }
+                } label: { Image(systemName: "ellipsis").foregroundStyle(HandyColor.textSecondary).frame(width: 40, height: 44).contentShape(Rectangle()) }
+                    .accessibilityLabel("\(L("More")), \(d.med.name)")
+                }
             }
         }
         .cardStyle(padding: HandySpacing.s12)
+    }
+
+    /// Medicines taken only when needed: how long ago the last one was, and one tap to write down the next.
+    private var neededCard: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Text(L("When you need it")).font(HandyFont.bodyStrong)
+            TimelineView(.periodic(from: .now, by: 60)) { t in
+                VStack(spacing: HandySpacing.s8) {
+                    ForEach(store.meds.filter { $0.pattern == .asNeeded && !$0.paused }) { m in
+                        let all = store.taken(m), today = all.filter { Calendar.current.isDate($0, inSameDayAs: t.date) }.count
+                        HStack(spacing: HandySpacing.s12) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(m.name).font(HandyFont.bodyStrong)
+                                Text(all.last.map { LF("Last one %1$@ ago, at %2$@", MedReport.since($0, now: t.date), $0.saidTime) } ?? L("None written down yet")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                                if today > 0 { Text(LF("%d today", today)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                                if let why = MedReport.early(m, taken: all, now: t.date) { Text(why).font(HandyFont.micro).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
+                            }
+                            Spacer(minLength: 0)
+                            VStack(spacing: 2) {
+                                Button { if let why = MedReport.early(m, taken: all) { early = (m, why) } else { store.took(m); HandyHaptics.success() } } label: { Text(L("I took one")).lineLimit(1).fixedSize() }.compactButton().accessibilityIdentifier("med-took")
+                                if let last = all.last, t.date.timeIntervalSince(last) < 3600 { Button(L("Undo")) { store.setTaken(m, at: last, false) }.textButton().font(HandyFont.micro) }
+                            }
+                        }
+                    }
+                }
+            }
+        }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
     }
 
     private var medsList: some View {
@@ -148,6 +197,151 @@ struct MedRemindersView: View {
     private func checkBlocked() { ToolSchedules.blocked { blocked = $0 } }
     // When notifications come back on (from Settings), put every dose alert back.
     private func resumeIfAllowed(_ off: Bool) { if !off { MedStore.shared.reschedule() } }
+}
+
+/// "Taken at another time": the real time, for a dose marked later.
+private struct TakenAt: View {
+    let dose: MedReport.Dose
+    let save: (Date) -> Void
+    let cancel: () -> Void
+    @State private var at = Date()
+    var body: some View {
+        VStack(spacing: HandySpacing.s16) {
+            Text(dose.med.name).font(HandyFont.cardTitle)
+            DatePicker(L("Taken at"), selection: $at, in: ...Date(), displayedComponents: [.date, .hourAndMinute]).font(HandyFont.body)
+            Button { save(at) } label: { Text(L("Save")).frame(maxWidth: .infinity) }.primaryButton()
+            Button(L("Cancel"), action: cancel).textButton()
+        }.padding(HandySpacing.gutter).onAppear { at = min(Date(), dose.at) }
+    }
+}
+
+/// Every day looked back on: a month in colours, one day's doses to put right, and a PDF for the doctor.
+private struct MedHistory: View {
+    @ObservedObject var store: MedStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var month = Calendar.current.dateInterval(of: .month, for: Date())?.start ?? Date()
+    @State private var picked = Calendar.current.startOfDay(for: Date())
+    @State private var span = 30
+    @State private var file: URL?
+    private var cal: Calendar { Calendar.current }
+    private var days: [Date?] {
+        guard let n = cal.range(of: .day, in: .month, for: month)?.count else { return [] }
+        let lead = (cal.component(.weekday, from: month) - cal.firstWeekday + 7) % 7
+        return Array(repeating: nil, count: lead) + (0..<n).map { cal.date(byAdding: .day, value: $0, to: month) }
+    }
+    private var weekdays: [String] { let s = cal.veryShortWeekdaySymbols; return (0..<7).map { s[(cal.firstWeekday - 1 + $0) % 7] } }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: HandySpacing.s16) {
+                    calendar.cardStyle(padding: HandySpacing.s12)
+                    dayList.cardStyle(padding: HandySpacing.s12)
+                    paper.cardStyle(padding: HandySpacing.s12)
+                    Text(L("Days count from when a medicine was put in Tenzy, or its times were last changed.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading)
+                }.padding(HandySpacing.gutter)
+            }
+            .background(Ground())
+            .navigationTitle(L("Looking back")).navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
+        }
+        .task(id: "\(span) \(store.log.count)") { await make() }
+    }
+
+    private var calendar: some View {
+        VStack(spacing: HandySpacing.s8) {
+            HStack {
+                Button { go(-1) } label: { Image(systemName: "chevron.left").frame(width: 44, height: 40) }.accessibilityLabel(L("Previous month"))
+                Spacer()
+                Text(month.formatted(Date.FormatStyle(locale: Localizer.shared.locale).month(.wide).year())).font(HandyFont.bodyStrong)
+                Spacer()
+                Button { go(1) } label: { Image(systemName: "chevron.right").frame(width: 44, height: 40) }.disabled(cal.isDate(month, equalTo: Date(), toGranularity: .month)).accessibilityLabel(L("Next month"))
+            }
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 4) {
+                ForEach(Array(weekdays.enumerated()), id: \.offset) { _, w in Text(w).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+                ForEach(Array(days.enumerated()), id: \.offset) { _, d in if let d { cell(d) } else { Color.clear.frame(height: 40) } }
+            }
+            HStack(spacing: HandySpacing.s12) { key(HandyColor.success, "All taken"); key(HandyColor.amber, "Some taken"); key(HandyColor.danger, "None taken") }.font(HandyFont.micro)
+        }
+    }
+    private func key(_ c: Color, _ t: String) -> some View { HStack(spacing: 4) { Circle().fill(c).frame(width: 8, height: 8); Text(L(t)).foregroundStyle(HandyColor.textSecondary) } }
+    private func cell(_ d: Date) -> some View {
+        let all = d > Date() ? [] : MedReport.day(d, meds: store.meds, log: store.log)
+        let taken = all.filter { if case .taken = $0.state { return true }; return false }.count, open = all.filter { $0.state == .open }.count
+        let tint: Color? = taken + open == 0 ? nil : open == 0 ? HandyColor.success : taken > 0 ? HandyColor.amber : HandyColor.danger
+        return Button { picked = d } label: {
+            VStack(spacing: 2) {
+                Text("\(cal.component(.day, from: d))").font(HandyFont.caption).foregroundStyle(d > Date() ? HandyColor.textSecondary : HandyColor.textPrimary)
+                Circle().fill(tint ?? .clear).frame(width: 7, height: 7)
+            }.frame(maxWidth: .infinity, minHeight: 40)
+                .background(cal.isDate(d, inSameDayAs: picked) ? HandyColor.accentSoft : .clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        }.buttonStyle(.plain).disabled(d > Date())
+            .accessibilityLabel("\(d.saidDay), " + (taken + open == 0 ? L("nothing due") : LF("%1$d of %2$d taken", taken, taken + open)))
+    }
+    private func go(_ n: Int) { if let m = cal.date(byAdding: .month, value: n, to: month) { month = m } }
+
+    private var dayList: some View {
+        let all = MedReport.day(picked, meds: store.meds, log: store.log)
+        return VStack(alignment: .leading, spacing: 6) {
+            Text(picked.formatted(Date.FormatStyle(locale: Localizer.shared.locale).weekday(.wide).day().month(.wide))).font(HandyFont.bodyStrong)
+            if all.isEmpty { Text(L("Nothing for this day.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            ForEach(all) { x in
+                HStack(spacing: HandySpacing.s8) {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(x.med.name).font(HandyFont.body)
+                        Text(said(x)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    }
+                    Spacer(minLength: 0)
+                    if x.state != .ahead {
+                        Menu {
+                            Button(L("Taken")) { store.setTaken(x.med, at: x.at, true, when: x.at) }
+                            Button(L("Skipped")) { store.skip(x.med, at: x.at, true) }
+                            Button(L("Not taken")) { store.skip(x.med, at: x.at, false) }
+                        } label: { Text(L("Change")).font(HandyFont.caption).frame(minHeight: 40) }
+                    }
+                }
+            }
+        }.frame(maxWidth: .infinity, alignment: .leading)
+    }
+    private func said(_ x: MedReport.Dose) -> String {
+        switch x.state {
+        case .taken(let t): return abs(t.timeIntervalSince(x.at)) < 300 ? "\(x.at.saidTime) · \(L("taken"))" : "\(x.at.saidTime) · " + LF("taken at %@", t.saidTime)
+        case .skipped: return "\(x.at.saidTime) · \(L("skipped"))"
+        case .open: return "\(x.at.saidTime) · \(L("not marked"))"
+        case .ahead: return x.at.saidTime
+        }
+    }
+
+    private var paper: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Text(L("For your doctor")).font(HandyFont.bodyStrong)
+            Text(L("A PDF with every medicine, how often it was taken, and each day.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            Segments("For your doctor", selection: $span) { ForEach([30, 90, 365], id: \.self) { n in Text(n == 365 ? L("A year") : LF("%d days", n)).tag(n) } }
+            if let file {
+                PDFFirstPage(url: file)
+                KeepShare(file, lead: .share, tool: "Medicine Reminders")
+            } else { ToolProgressBar(label: "Making the PDF…") }
+        }.frame(maxWidth: .infinity, alignment: .leading)
+    }
+    private func make() async {
+        file = nil
+        let meds = store.meds, log = store.log, n = span, d = MyDetails.load(), who = [d.first, d.last].filter { !$0.isEmpty }.joined(separator: " ")
+        let u: URL? = await offMain { let u = ResultFile.spot("\(L("Medicine record")).pdf"); return (try? MedReport.pdf(meds: meds, log: log, days: n, name: who).write(to: u, options: .completeFileProtection)) != nil ? u : nil }
+        if !Task.isCancelled { file = u }
+    }
+}
+
+/// The first page of a finished PDF, made off the main thread.
+struct PDFFirstPage: View {
+    let url: URL
+    @State private var img: UIImage?
+    var body: some View {
+        Group { if let img { Image(uiImage: img).resizable().scaledToFit() } else { Color.clear.frame(height: 200) } }
+            .frame(maxWidth: .infinity, maxHeight: 340).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
+            .accessibilityLabel(L("Preview of the first page"))
+            .task(id: url) { let u = url; img = await Task.detached(priority: .userInitiated) { (try? Data(contentsOf: u)).flatMap { PageImages($0, maxWidth: 1000) }?.first }.value }
+    }
 }
 
 /// Add or edit one medicine.
@@ -201,8 +395,15 @@ struct MedEditor: View {
                         Text(L("Every day")).tag(Med.Pattern.daily)
                         Text(L("Some days")).tag(Med.Pattern.weekdays)
                         Text(L("Every few hours")).tag(Med.Pattern.everyHours)
+                        Text(L("When I need it")).tag(Med.Pattern.asNeeded)
                     }
-                    if med.pattern == .everyHours {
+                    if med.pattern == .asNeeded {
+                        Text(L("No alerts. You tap when you take one, and Tenzy shows how long ago that was.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                        Toggle(L("Hours between two, from the label"), isOn: Binding(get: { med.gapHours != nil }, set: { med.gapHours = $0 ? 4 : nil }))
+                        if med.gapHours != nil { Stepper(LF("At least %d hours", med.gapHours ?? 4), value: Binding(get: { med.gapHours ?? 4 }, set: { med.gapHours = $0 }), in: 1...72) }
+                        Toggle(L("Most in a day, from the label"), isOn: Binding(get: { med.maxADay != nil }, set: { med.maxADay = $0 ? 4 : nil }))
+                        if med.maxADay != nil { Stepper(LF("At most %d", med.maxADay ?? 4), value: Binding(get: { med.maxADay ?? 4 }, set: { med.maxADay = $0 }), in: 1...24) }
+                    } else if med.pattern == .everyHours {
                         Stepper("\(L("Every")) \(med.everyHours) \(L("hours"))", value: $med.everyHours, in: 1...12)
                         Stepper("\(L("From")) \(TimeOfDay(hour: med.firstHour, minute: 0).label)", value: $med.firstHour, in: 0...23)
                         Stepper("\(L("Until")) \(TimeOfDay(hour: med.lastHour, minute: 0).label)", value: $med.lastHour, in: med.firstHour...23)
@@ -343,7 +544,7 @@ struct MedEditor: View {
             med = filled
             hasEnd = filled.end != nil
             labelNote = r.asNeeded
-                ? L("Filled in from the label. It says “as needed”, so it's saved without set reminders — turn them on if you want them. Check every line against the bottle.")
+                ? L("Filled in from the label. It says “as needed”, so there are no alerts, just a button for when you take one. Check every line against the bottle.")
                 : (r.times.isEmpty
                     ? L("Filled in from the label. It doesn't say what times, so set them below. Check every line against the bottle.")
                     : L("Filled in from the label — check every line against the bottle before you save."))

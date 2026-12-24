@@ -54,6 +54,6 @@ final class SortedTwoRemindersTests: XCTestCase {
                      SortedLetters.Item(kind: "Bill", title: "B", amount: "$15.80", due: d2, summary: ""),
                      SortedLetters.Item(kind: "Bill", title: "C", amount: "$99", due: d2, summary: "", done: true)]
         let m = SortedLetters.months(items)
-        XCTAssertEqual(m.count, 1); XCTAssertEqual(m[0].count, 2); XCTAssertEqual(m[0].total, 100, accuracy: 0.001)
+        XCTAssertEqual(m.count, 1); XCTAssertEqual(m[0].count, 2); XCTAssertEqual(m[0].total, "$100.00")
     }
 }
