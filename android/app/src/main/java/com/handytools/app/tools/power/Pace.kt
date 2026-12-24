@@ -64,9 +64,12 @@ object Pace {
                     fun each(at: List<Long>) = if (at.size > 3) (at.size - 1) * 1_000_000.0 / (at.max() - at.min()).coerceAtLeast(1) else 0.0
                     val start = some(); fps = each(start)
                     // What a trim hid lies before the first picture or on top of it: that is decoded, never copied.
-                    plain = sync && start.isNotEmpty() && start[0] == start.min() && start.toSet().size == start.size
+                    plain = sync && start.isNotEmpty() && start[0] >= 0 && start[0] == start.min() && start.toSet().size == start.size
+                    val hid = start.minOrNull()?.coerceAtMost(0) ?: 0L
                     if (us > 8_000_000) { x.seekTo(us / 2, MediaExtractor.SEEK_TO_PREVIOUS_SYNC); fps = maxOf(fps, each(some())) }
                     x.seekTo(maxOf(us, 1), MediaExtractor.SEEK_TO_PREVIOUS_SYNC); while (true) { val t = x.sampleTime; if (t < 0) break; last = maxOf(last, t); if (!x.advance()) break }
+                    // The film's own length counts the part a trim hid; what is shown is that much shorter.
+                    if (hid < 0) us = maxOf(us + hid, last + (1e6 / (if (fps > 0) fps else 30.0)).toLong())
                     x.unselectTrack(i) } }
         } finally { x.release() } }
         runCatching { MediaMetadataRetriever().run { try { setDataSource(ctx, uri); if (us <= 0) extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()?.let { us = it * 1000 }; if (rate <= 0) rate = extractMetadata(MediaMetadataRetriever.METADATA_KEY_BITRATE)?.toIntOrNull() ?: 0 } finally { release() } } }
@@ -78,6 +81,8 @@ object Pace {
     /** Why the last one took another way, or wasn't made: in the log too, so a cause is read there and not guessed. */
     @Volatile internal var story = ""; private set
     private fun note(s: String) { story = (story + "\n" + s).trim(); android.util.Log.w("Pace", s) }
+    /** The last one is whole by its pictures and its length, but this phone can't open its kind of film, so nobody looked at it: that's said with it. */
+    @Volatile internal var unseen = false; private set
     /** For the tests: a phone whose encoder takes nothing. */
     @Volatile internal var cannot = false
 
@@ -86,10 +91,11 @@ object Pace {
      * any work, and named; and what was made is looked at before it counts, whichever way it was made. Damage never ends in a finished video.
      */
     suspend fun make(ctx: Context, uri: Uri, rate: Double, progress: (Float) -> Unit = {}): File? {
-        story = ""; if (!Speeds.ok(rate)) return null
+        story = ""; unseen = false; if (!Speeds.ok(rate)) return null
         val v = withContext(Dispatchers.IO) { look(ctx, uri) }; if (v.width == 0) { note("it can't be read"); return null }
         val src = through(ctx, uri); src.why?.let { return damaged(ctx, uri, it) }
-        val loud = v.sound && rate <= Speeds.SOUND; var soundFrom = v.soundAt
+        val loud = v.sound && rate <= Speeds.SOUND && v.seconds / rate > 0.06        // shorter than one piece of sound: there's nothing to hear
+        var soundFrom = v.soundAt
         val copies = v.plain && v.fps * rate <= Speeds.SHOWN; val part = if (copies) 0.85f else 0.25f
         var sound: File? = null
         try {
@@ -99,8 +105,8 @@ object Pace {
             val end = (v.seconds * 1e6 / rate).toLong(); val soundAt = (soundFrom / rate).toLong()
             /** The compressed pictures as they are, at new times. [Wrong.damage]: some of them don't open. */
             suspend fun copied(told: (Float) -> Unit): Pair<File?, Wrong?> {
-                val f = join(ctx, uri, rate, sound, soundAt, end, v, told) ?: return null to Wrong("they couldn't be copied", false)
-                val bad = checked(f) { wrong(ctx, f, src.all, 0, end, 1 / (v.fps * rate)) }
+                val f = join(ctx, uri, rate, sound, soundAt, end, v, progress = told) ?: return null to Wrong("they couldn't be copied", false)
+                val bad = checked(f) { wrong(ctx, f, src.all, 0, end, 1 / (v.fps * rate), true, v.hdr) }
                 return if (bad == null) f to null else null to bad
             }
             if (copies) { val (f, bad) = copied { progress(part + it * (1 - part)) }; if (f != null) { com.handytools.app.tools.Trouble.over(); return f }
@@ -110,11 +116,11 @@ object Pace {
             val hevc = v.hdr || v.mime == MimeTypes.VIDEO_H265 || v.mime == MimeTypes.VIDEO_DOLBY_VISION || v.mime == MimeTypes.VIDEO_AV1; var phone = true
             for (way in listOfNotNull(Way(Speeds.SHOWN, true, true).takeIf { v.hdr }, Way(Speeds.SHOWN, false, true).takeIf { hevc }, Way(Speeds.SHOWN, false, false), Way(Speeds.SHOWN / 2, false, false))) {
                 val n = Speeds.every(v.fps, rate, way.most); val name = "at $rate, ${way.most} a second, hdr ${way.hdr}, hevc ${way.hevc}"
-                val got = pictures(ctx, uri, v, rate, n, way) { progress(part + it * (0.97f - part)) }; currentCoroutineContext().ensureActive()
+                val got = pictures(ctx, uri, v, src.times.last() - src.times.first(), rate, n, way) { progress(part + it * (0.97f - part)) }; currentCoroutineContext().ensureActive()
                 // It stood still: that's a damaged film, and [VideoJob] has kept what to say.
                 if (got.why == VideoJob.STUCK) { note("$name: ${got.why}, so nothing is made"); return null }
                 if (got.file == null) { if (got.code !in PHONE) phone = false; note("$name: ${got.why} (${got.code})"); continue }
-                val f = try { join(ctx, Uri.fromFile(got.file), 1.0, sound, soundAt, end, null) {} } finally { got.file.delete() }
+                val f = try { join(ctx, Uri.fromFile(got.file), 1.0, sound, soundAt, end, null, (src.times.first() / rate).toLong()) {} } finally { got.file.delete() }
                 val bad = if (f == null) Wrong("it couldn't be put together", false) else checked(f) { wrong(ctx, f, (src.times.size + n - 1) / n, 2 + src.all - src.times.size, end, n / (v.fps * rate)) }
                 if (bad == null) { com.handytools.app.tools.Trouble.over(); return f }
                 phone = false; note("$name: made, but ${bad.why}")
@@ -133,21 +139,22 @@ object Pace {
     private suspend fun checked(f: File, look: suspend () -> Wrong?): Wrong? { var good = false; try { return look().also { good = it == null } } finally { if (!good) f.delete() } }
 
     /** What to say with a finished video when a stretch of the original's sound held nothing. */
-    fun silent(ctx: Context, uri: Uri, rate: Double): String? = if (rate > Speeds.SOUND) null else com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(uri)), sound = true)
+    fun silent(ctx: Context, uri: Uri, rate: Double): String? = listOfNotNull(if (rate > Speeds.SOUND) null else com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(uri)), sound = true),
+        if (unseen) com.handytools.app.I18n.t("This phone can't open HDR videos, so Tenzy couldn't look at the result. Check it before you delete the original.") else null).joinToString(" ").ifEmpty { null }
 
     // ------------------------------------------------------------------ is it whole
 
     /** A film's pictures read from the first to the last, as they are compressed. [times]: when they're shown, without what a trim hid. [why]: what's wrong with it. */
     internal class Read(val all: Int, val times: List<Long>, val us: Long, val why: String?)
     internal suspend fun through(ctx: Context, uri: Uri): Read = withContext(Dispatchers.IO) {
-        val x = MediaExtractor(); val times = ArrayList<Long>(); var all = 0; var us = 0L; var why: String? = null
+        val x = MediaExtractor(); val times = ArrayList<Long>(); var all = 0; var us = 0L; var hid = 0L; var why: String? = null
         try {
             x.setDataSource(ctx, uri, null); val f = (0 until x.trackCount).firstOrNull { x.getTrackFormat(it).getString(MediaFormat.KEY_MIME).orEmpty().startsWith("video/") }?.let { x.selectTrack(it); x.getTrackFormat(it) } ?: return@withContext Read(0, times, 0, "it has no pictures")
             if (f.containsKey(MediaFormat.KEY_DURATION)) us = f.getLong(MediaFormat.KEY_DURATION)
             var room = ByteBuffer.allocateDirect(maxOf(f.whole(MediaFormat.KEY_MAX_INPUT_SIZE), 1 shl 20))
             while (x.sampleTrackIndex >= 0) {
                 if (all % 64 == 0) currentCoroutineContext().ensureActive()
-                val at = x.sampleTime
+                val at = x.sampleTime; if (all == 0) hid = at.coerceAtMost(0)
                 val n: Int; while (true) { n = try { room.clear(); x.readSampleData(room, 0) } catch (t: IllegalArgumentException) { if (room.capacity() >= 64 shl 20) throw t; room = ByteBuffer.allocateDirect(room.capacity() * 2); continue }; break }
                 // An empty piece comes as one of no length, or as zeros behind the few bytes the phone puts in front.
                 if (n <= 0 || n > 8 && (5 until minOf(n, 4_096)).none { room.get(it) != 0.toByte() }) { why = "nothing in it at ${at / 1000} ms"; break }
@@ -155,26 +162,29 @@ object Pace {
             }
             if (why == null) { val told = count(ctx, uri); val last = times.maxOrNull() ?: 0L
                 if (told > all + 2) why = "it stops after $all of $told pictures"
-                else if (told <= 0 && us - last > maxOf(us / 10, 3_000_000L)) why = "its last picture is at ${last / 1000} ms of ${us / 1000}" }
+                else if (told <= 0 && us + hid - last > maxOf(us / 10, 3_000_000L)) why = "its last picture is at ${last / 1000} ms of ${us / 1000}" }
         } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { why = "it can't be read to its end: $e" } finally { x.release() }
         Read(all, times.distinct().sorted(), us, why)
     }
     /** How many pictures the film's own list has; 0 when it doesn't say, or before Android 9. */
     private fun count(ctx: Context, uri: Uri): Int = if (android.os.Build.VERSION.SDK_INT < 28) 0 else runCatching { MediaMetadataRetriever().run { try { setDataSource(ctx, uri); extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_FRAME_COUNT)?.toIntOrNull() ?: 0 } finally { release() } } }.getOrDefault(0)
 
-    private class Wrong(val why: String, val damage: Boolean)
+    private class Wrong(val why: String, val damage: Boolean, /** None of the moments opened. */ val none: Boolean = false)
     /** What was made, looked at: [want] pictures give or take [give], [end] long with [gap] seconds between two, and five moments of it that open. Null when it's good. */
-    private suspend fun wrong(ctx: Context, f: File, want: Int, give: Int, end: Long, gap: Double): Wrong? {
+    private suspend fun wrong(ctx: Context, f: File, want: Int, give: Int, end: Long, gap: Double, /** Copied, not made again. */ copied: Boolean = false, hdr: Boolean = false): Wrong? {
         val uri = Uri.fromFile(f); val r = through(ctx, uri); r.why?.let { return Wrong(it, false) }
         if (abs(r.all - want) > give || r.times.isEmpty()) return Wrong("it has ${r.all} pictures, not $want", false)
         if (abs(r.us - end) > maxOf(300_000.0, gap * 1_500_000) + r.times[0]) return Wrong("it's ${r.us / 1000} ms long, not ${end / 1000}", false)
-        return moments(ctx, uri, r.times)
+        val bad = moments(ctx, uri, r.times) ?: return null
+        // Bright (HDR) films need a reader not every phone has. Their pictures were copied as they are, all of them, and at the right times.
+        if (copied && bad.none && hdr) { unseen = true; note("${bad.why}, and it's HDR: copied as it was, and said"); return null }
+        return bad
     }
     private suspend fun moments(ctx: Context, uri: Uri, times: List<Long>): Wrong? {
         var shut = 0; var unknown = 0; val at = (0..4).map { times[(times.size - 1) * it / 4] }.distinct()
         for (t in at) { currentCoroutineContext().ensureActive(); when (withContext(Dispatchers.IO) { opens(ctx, uri, t) ?: opens(ctx, uri, t) }) { true -> {}; false -> shut++; null -> unknown++ } }
         // None at all says something about this phone, not about the film: it can't tell, so it isn't shown as good either.
-        return if (shut > 0 && shut < at.size) Wrong("$shut of ${at.size} moments don't open", true) else if (shut + unknown > 0) Wrong("this phone couldn't open ${shut + unknown} of ${at.size} moments of it", false) else null
+        return if (shut > 0 && shut < at.size) Wrong("$shut of ${at.size} moments don't open", true) else if (shut + unknown > 0) Wrong("this phone couldn't open ${shut + unknown} of ${at.size} moments of it", false, shut + unknown == at.size) else null
     }
     /** Read from its first picture to its last, and opened at five moments. What's wrong, or null. */
     internal suspend fun faulty(ctx: Context, uri: Uri, r: Read? = null): String? { val all = r ?: through(ctx, uri); return all.why ?: if (all.times.isEmpty()) "it has no pictures" else moments(ctx, uri, all.times)?.why }
@@ -242,7 +252,7 @@ object Pace {
     }
 
     /** The pictures of [uri] exactly as they are compressed, each shown [rate] times as soon, with [sound] beside them. [check]: read back before it counts. */
-    private suspend fun join(ctx: Context, uri: Uri, rate: Double, sound: File?, soundAt: Long, end: Long, check: Look?, progress: (Float) -> Unit): File? = withContext(Dispatchers.IO) {
+    private suspend fun join(ctx: Context, uri: Uri, rate: Double, sound: File?, soundAt: Long, end: Long, check: Look?, /** When the first picture is shown; -1: as it is. */ firstAt: Long = -1, progress: (Float) -> Unit): File? = withContext(Dispatchers.IO) {
         val here = this; val out = File(folder(ctx), "tenzy-${System.nanoTime()}.mp4"); var ok = false
         val x = MediaExtractor(); val y = sound?.let { MediaExtractor() }; var m: MediaMuxer? = null
         fun MediaExtractor.pick(kind: String): MediaFormat { for (i in 0 until trackCount) { val f = getTrackFormat(i); if (f.getString(MediaFormat.KEY_MIME).orEmpty().startsWith(kind)) { selectTrack(i); return f } }; error("no $kind") }
@@ -256,10 +266,10 @@ object Pace {
                 if (size < 0) return false
                 info.set(0, size, at, if (e.sampleFlags and MediaExtractor.SAMPLE_FLAG_SYNC != 0) MediaCodec.BUFFER_FLAG_KEY_FRAME else 0); m.writeSampleData(track, room, info); VideoJob.written.incrementAndGet(); return e.advance()
             }
-            var pictures = true; var sounds = y != null
+            var pictures = true; var sounds = y != null; val shift = if (firstAt < 0) 0L else firstAt - x.sampleTime
             while (pictures || sounds) {
                 if (!here.isActive) return@withContext null
-                val p = if (pictures) (x.sampleTime / rate).toLong() else Long.MAX_VALUE; val s = if (sounds) y!!.sampleTime.coerceAtLeast(0) + soundAt else Long.MAX_VALUE
+                val p = if (pictures) (x.sampleTime / rate).toLong() + shift else Long.MAX_VALUE; val s = if (sounds) y!!.sampleTime.coerceAtLeast(0) + soundAt else Long.MAX_VALUE
                 if (pictures && p <= s) { if (first.size < 60) first += p; latest = maxOf(latest, p); pictures = put(x, a, p); if (++n % 20 == 0) progress((p.toFloat() / end.coerceAtLeast(1)).coerceIn(0f, 0.99f)) } else sounds = put(y!!, b, s)
             }
             // The last picture stays as long as it did.
@@ -274,11 +284,12 @@ object Pace {
     private fun got0(ctx: Context, f: File): Long { val x = MediaExtractor(); try { x.setDataSource(ctx, Uri.fromFile(f), null); for (i in 0 until x.trackCount) if (x.getTrackFormat(i).getString(MediaFormat.KEY_MIME).orEmpty().startsWith("video/")) { x.selectTrack(i); return x.sampleTime }; return 0 } finally { x.release() } }
 
     /** Every [n]th picture, and always the last. */
-    private class Evenly(private val n: Int, private val last: Long) : GlEffect {
+    private class Evenly(private val n: Int, private val span: Long) : GlEffect {
         override fun toGlShaderProgram(context: Context, useHdr: Boolean): GlShaderProgram = object : PassthroughShaderProgram() {
-            private var k = 0
+            private var k = 0; private var first = 0L
             override fun queueInputFrame(glObjectsProvider: GlObjectsProvider, inputTexture: GlTextureInfo, presentationTimeUs: Long) {
-                if (k++ % n == 0 || presentationTimeUs >= last) super.queueInputFrame(glObjectsProvider, inputTexture, presentationTimeUs)
+                if (k == 0) first = presentationTimeUs
+                if (k++ % n == 0 || presentationTimeUs - first >= span) super.queueInputFrame(glObjectsProvider, inputTexture, presentationTimeUs)
                 else { inputListener.onInputFrameProcessed(inputTexture); inputListener.onReadyToAcceptInputFrame() }
             }
             override fun signalEndOfCurrentInputStream() { super.signalEndOfCurrentInputStream(); k = 0 }
@@ -288,12 +299,12 @@ object Pace {
     /** Made again: the file, or why not, with the library's number for it. */
     private class Again(val file: File?, val why: String?, val code: Int)
     /** Every [n]th picture made again, without sound: when more would be left than a phone can show, or they can't be copied. */
-    private suspend fun pictures(ctx: Context, uri: Uri, v: Look, rate: Double, n: Int, way: Way, progress: (Float) -> Unit): Again {
+    private suspend fun pictures(ctx: Context, uri: Uri, v: Look, /** From the first picture to the last. */ span: Long, rate: Double, n: Int, way: Way, progress: (Float) -> Unit): Again {
         if (cannot) return Again(null, "a test's phone", ExportException.ERROR_CODE_ENCODER_INIT_FAILED)
         val out = File(folder(ctx), "pictures-${System.nanoTime()}.mp4"); var done = false; var code = 0
         try {
             val made = v.fps * rate / n
-            val fx = listOfNotNull(SpeedChangeEffect(rate.toFloat()), Evenly(n, ((v.last - 1500) / rate).toLong()).takeIf { n > 1 })
+            val fx = listOfNotNull(SpeedChangeEffect(rate.toFloat()), Evenly(n, ((span - 1500) / rate).toLong()).takeIf { n > 1 })
             val item = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), fx)).setRemoveAudio(true).build()
             val whole = Composition.Builder(EditedMediaItemSequence(item)).setHdrMode(if (!v.hdr || way.hdr) Composition.HDR_MODE_KEEP_HDR else Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL).build()
             val number = object : Transformer.Listener { override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) { code = exportException.errorCode } }
