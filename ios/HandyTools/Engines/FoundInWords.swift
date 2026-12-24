@@ -48,8 +48,11 @@ struct FoundInWords: Equatable, Sendable {
     /// The first time in the words, and whether its half of the day is certain: am or pm beside it, an hour from 13 on, or a word that says it (dinner, tonight, breakfast).
     static func clock(_ text: String) -> Clock {
         let low = text.lowercased()
-        guard let hit = Rx.of(#"(?<![\d:.,/\-$€£¥₹])(\d{1,2})(?:[:.h](\d\d))? ?(a\.?m\b\.?|p\.?m\b\.?|uhr|o'clock|h\b|時|点|點|बजे)?(?![\d/,%\-])"#).all(low).first(where: { h in !h[2].isEmpty || !h[3].isEmpty }), var hour = Int(hit[1]), hour <= 24 else { return .none }
-        let minute = Int(hit[2]) ?? 0, half = hit[3].prefix(1); guard minute < 60 else { return .none }
+        guard let hit = Rx.of(#"(?<![\d:.,/\-$€£¥₹])(\d{1,2})(?:[:.h](\d\d))? ?(a\.?m\b\.?|p\.?m\b\.?|uhr|o'clock|h\b|時|点|點|बजे)?(?![\d/,%\-])"#).all(low).first(where: { h in
+            // "3.10" may be a day and a month, "10.50 €" a price: with a dot it's a time only when am, pm or Uhr stands beside it.
+            (!h[3].isEmpty || !h[2].isEmpty && !h.value.contains(".")) && (Int(h[1]) ?? 99) <= 24 && (Int(h[2]) ?? 0) < 60
+        }), var hour = Int(hit[1]) else { return .none }
+        let minute = Int(hit[2]) ?? 0, half = hit[3].prefix(1)
         if half == "p" { return hour > 12 ? .sure(hour: hour, minute: minute) : .sure(hour: hour % 12 + 12, minute: minute) }
         if half == "a" { return .sure(hour: hour % 12, minute: minute) }
         if hour == 24 { hour = 0 }

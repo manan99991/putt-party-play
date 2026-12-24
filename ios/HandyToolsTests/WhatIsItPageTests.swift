@@ -128,6 +128,7 @@ import AVFoundation
         XCTAssertEqual(f("Dinner on Saturday at 7:30?").clock, .sure(hour: 19, minute: 30)); XCTAssertEqual(f("Breakfast on Saturday at 7:30?").clock, .sure(hour: 7, minute: 30))
         XCTAssertEqual(f("Saturday 7:30 pm at ours").clock, .sure(hour: 19, minute: 30)); XCTAssertEqual(f("Am Samstag um 19:30 Uhr").clock, .sure(hour: 19, minute: 30))
         XCTAssertEqual(FoundInWords.clock("Table 12, bill $7.30, 4 guests"), .none, "a price and a table are no time")
+        XCTAssertEqual(FoundInWords.clock("am 3.10 um 9 Uhr"), .either(hour: 9, minute: 0)); XCTAssertEqual(FoundInWords.clock("10.50 € bis 3.10"), .none)
         XCTAssertNil(f("See you at 7:30").day, "a time alone names no day"); XCTAssertNil(f("That was on 3 March 2020").day, "a day gone by")
         XCTAssertEqual(f("Nothing to do here"), FoundInWords())
     }
