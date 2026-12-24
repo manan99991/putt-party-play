@@ -38,8 +38,8 @@ final class LeaveUITests: XCTestCase {
         XCTAssertFalse(app.alerts.firstMatch.waitForExistence(timeout: 3), "it asks about receipts that are in the sheet")
     }
     func testAToolWithWorkInItAsks() {
-        for tool in ["beatreel", "datagrab", "post"] {
-            let app = start(["-route", tool, "-sample"]), x = app.buttons["page-back"].firstMatch; XCTAssertTrue(x.waitForExistence(timeout: 30), tool); sleep(tool == "post" ? 20 : 6)
+        for tool in ["beatreel", "datagrab", "trailer"] {
+            let app = start(["-route", tool, "-sample"]), x = app.buttons["page-back"].firstMatch; XCTAssertTrue(x.waitForExistence(timeout: 30), tool); sleep(8)
             x.tap(); asks(app, tool, then: "Stay"); XCTAssertTrue(x.exists); app.terminate()
         }
     }

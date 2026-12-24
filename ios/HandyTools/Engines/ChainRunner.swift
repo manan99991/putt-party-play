@@ -621,6 +621,11 @@ struct Chain: Codable, Equatable, Identifiable {
     var startsWith: ChainKind? { steps.first?.takes }
 }
 
+extension ChainStep {
+    /// What hiding covers: "faces", "numbers" (faces and personal numbers, as always until it's said otherwise), "words" (all writing) or "all".
+    var covers: String { ["faces", "numbers", "words", "all"].first { $0 == settings["what"] } ?? "numbers" }
+}
+
 enum ChainRunner {
     enum Failure: Error, Equatable { case invalid(String), wrongInput(Block), nothingFound(Block), failed(Block) }
 
@@ -1172,7 +1177,7 @@ enum ChainRunner {
             // An ID copy (4 Dec upgrade): the card is found in the photo, cut out and straightened first, so a picture
             // of an ID lying on a table becomes a clean flat copy. No card found: the photo is marked as it is.
             let base = step.settings["flatten"] == "yes" ? (PageFlatten.cropToPage(img) ?? img) : img
-            return .success(.image(ChainImage.watermark(base, text: ChainImage.watermarkLine(words, on: Date()))))
+            return .success(.image(ChainImage.watermark(base, text: step.settings["date"] == "no" && !words.isEmpty ? words : ChainImage.watermarkLine(words, on: Date()))))
 
         case (.resizePhoto, .image(let img)):
             guard let px = ChainImage.pixels(step.settings["size"] ?? "") else { return .failure(.invalid("Exact pixel size needs a size like 600x600.")) }
@@ -1183,7 +1188,9 @@ enum ChainRunner {
         case (.hideSensitive, .image(let img)):
             let hits = Scrubber.detect(img)
             guard hits.missed.isEmpty else { return .failure(.invalid(Scrubber.notChecked)) }
-            let rects = hits.faces + hits.text.filter(\.personal).map(\.rect)
+            // "faces", "words" (all writing), "all" or, as always until it's said otherwise, faces and personal numbers.
+            let what = step.covers
+            let rects = (what == "words" ? [] : hits.faces) + (what == "faces" ? [] : hits.text.filter { what != "numbers" || $0.personal }.map(\.rect))
             // Nothing to hide is still a good result: hand back a clean copy rather than an error, and say so with it.
             hidden?.add(rects.count)
             let style: Scrubber.RedactStyle = step.settings["style"] == "pixelate" ? .pixelate : step.settings["style"] == "emoji" ? .emoji : .block
@@ -1774,6 +1781,9 @@ enum ChainText {
     private static func fits(_ t: Chain, _ c: Chain) -> Bool {
         guard t.steps.map(\.block) == c.steps.map(\.block), !c.steps.contains(where: { $0.only != nil || $0.each == true }) else { return false }
         if let end = t.finish?.kind, end != .share, end != c.finish?.kind { return false }
+        // A GIF or a collage isn't the small step it's made of ("Make a photo safe to share" was a GIF's name).
+        func all(_ x: Chain) -> [Bool] { [x.collage, x.gif, x.versus, x.flipbook, x.onePage].map { $0 == true } }
+        guard all(t) == all(c), zip(t.steps, c.steps).allSatisfy({ $0.block != .hideSensitive || $0.covers == $1.covers }) else { return false }
         return sameChoices(t, c)
     }
     private static func sameChoices(_ t: Chain, _ c: Chain) -> Bool {
@@ -1880,6 +1890,8 @@ enum ChainText {
     static let collageLooks: [(id: String, name: String)] = [("grid", "Grid"), ("hero", "Big first photo"), ("mosaic", "Magazine"),
                                                             ("strip", "Photo strip"), ("black", "Grid on black")]
 
+    /// What "Hide faces and numbers" covers, as chosen on the step.
+    static let hideWhat: [(id: String, name: String)] = [("all", "Faces and all writing"), ("numbers", "Faces and numbers"), ("faces", "Only faces"), ("words", "Only the writing")]
     /// How "Hide faces and numbers" can cover them, switched on its result. Every one removes the pixels underneath.
     static let hideStyles: [(id: String, name: String)] = [("block", "Black bars"), ("pixelate", "Pixelate"), ("emoji", "Emoji")]
     /// Backdrops a cut-out product can sit on, switched on its result. The first is the default.

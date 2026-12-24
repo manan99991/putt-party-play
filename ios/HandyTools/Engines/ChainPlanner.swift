@@ -13,77 +13,121 @@ enum ChainPlanner {
     /// What the model said it couldn't do on its last plan (shown with the request-it button).
     @MainActor static var modelGaps: [String] = []
 
-    /// The rules go first: they are the same on every phone and understand misspelt and half-finished requests. Only
-    /// when they are unsure does the on-device model get a try, and if it has nothing either, the best guess is used.
-    static func plan(_ ask: String) async -> Plan? { await draft(ask).map { named(sized($0, ask), ask: ask) } }
-
     static func sizes(in s: String) -> [(mb: Double, limit: Bool)] { ChainText.sizes(in: s) }
     /// The size asked for: the one said to be the limit, otherwise the last one.
     static func size(in s: String) -> Double? { let all = sizes(in: s); return (all.last { $0.limit } ?? all.last)?.mb }
     static func text(_ mb: Double) -> String { String(format: "%g", mb) }
 
-    /// The size the sentence names is the size the tool keeps to, whichever rule, starter or model made the tool.
-    private static func sized(_ p: Plan, _ ask: String) -> Plan {
-        let all = sizes(in: ask), shrinks = p.chain.steps.indices.filter { [.pdfShrink, .shrinkImage, .videoShrink].contains(p.chain.steps[$0].block) }
-        guard let i = shrinks.last, let mb = size(in: ask), all.count == 1 || all.contains(where: \.limit), !p.chain.steps.contains(where: { $0.only != nil }) else { return p }
-        var c = p.chain; c.steps[i].settings["mb"] = text(mb)
-        if ChainText.outdated(c.name, c) { c.name = ChainText.autoName(c) }
-        return Plan(chain: c, usedModel: p.usedModel, guessed: p.guessed, cannotDo: p.cannotDo)
+    /// The plan someone would be shown for a sentence, without its page: what "Describe" reads, and the on-device model when the rules are unsure. The
+    /// model only chooses from Tenzy's steps, and what it chooses passes the same checks.
+    static func plan(_ ask: String) async -> Plan? {
+        switch Describe.read(ask) {
+        case .plan(let p): return Plan(chain: p.chain, usedModel: false, guessed: !p.sure, cannotDo: p.not)
+        case .own(_, _, _, let p?): return Plan(chain: p.chain, usedModel: false, guessed: true, cannotDo: p.not)
+        case .ask, .own: return nil
+        case .none: return await byModel(ask).map { Plan(chain: $0.chain, usedModel: true, guessed: false, cannotDo: $0.not) }
+        }
     }
 
-    /// The asked-for words are only a tool's name when the tool does all of them. A guess, or a tool that leaves something out, is called
-    /// what it does: "Sign a pdf and email it" was once on a tool that only shrank the PDF.
-    static func named(_ p: Plan, ask: String) -> Plan {
-        guard p.guessed || !p.cannotDo.isEmpty || !PlanCheck.missing(ask, p.chain).isEmpty else { return p }
-        var c = p.chain; c.name = ChainText.autoName(c)
-        return Plan(chain: c, usedModel: p.usedModel, guessed: p.guessed, cannotDo: p.cannotDo)
+    /// What is shown for a sentence. A phone with a language model of its own reads what the rules couldn't; what it says is only a plan, and it
+    /// never keeps anyone waiting more than a few seconds.
+    static func said(_ ask: String) async -> Describe.Said {
+        let first = Describe.read(ask)
+        switch first {
+        case .none: break
+        case .plan(let p) where !p.sure: break
+        default: return first
+        }
+        let model = Task { await byModel(ask) }
+        let clock = Task { try? await Task.sleep(nanoseconds: 6_000_000_000); model.cancel() }
+        defer { clock.cancel() }
+        return await model.value.map { .plan($0) } ?? first
     }
 
-    private static func draft(_ ask: String) async -> Plan? {
-        let text = ask.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, !PlanComplete.hopeless(" " + PlannerWords.tidy(PlanReader.english(text)) + " ") else { return nil }
-        var g = guess(text)
-        // Every job the sentence names, not just the first one a rule recognised; what can't be done is said.
-        var cannot: [String] = []
-        if let c = g?.chain, c.steps.contains(where: { $0.only != nil || $0.each == true }) {
-            let right = PlanOpposites.put(right: c, PlanOpposites.words(text))
-            return right.steps.isEmpty ? nil : Plan(chain: right, usedModel: false, guessed: g?.sure != true, cannotDo: PlanComplete.beyond(PlanOpposites.words(text)))
-        }
-        // A condition that fits none of the steps is said, never dropped in silence.
-        if RuleReader.condition(PlannerWords.tidy(PlanReader.english(text))) != nil { cannot.append("only doing it when that's true (this tool always does it)") }
-        if let raw = g {
-            let done = PlanComplete.finish(raw.chain, ask: text)
-            guard !done.chain.steps.isEmpty else { return nil }        // all it would have done is the opposite
-            g = (done.chain, raw.sure); cannot += done.cannot
-            if !done.added.isEmpty || done.chain.steps.count < raw.chain.steps.count { g?.chain.name = ChainText.toolName(ask: text, chain: done.chain) }
-        }
-        // 28 Nov (Manan): a rule matching one word ("contact") used to be trusted outright, and the rest of the request
-        // ("backed up", "every 120 days", "via email") was dropped without a word. A rule's tool is only taken as sure when
-        // it covers everything a custom tool could cover and starts from the right kind of thing; otherwise the model
-        // gets a try and the better fit wins, and what's still missing is said in the editor.
-        let rulesCoverAll = g.map { PlanCheck.missing(text, $0.chain).filter(\.supported).isEmpty } ?? false
-        if let g, g.sure, rulesCoverAll, !PlanCheck.startConflict(text, g.chain) { return Plan(chain: g.chain, usedModel: false, cannotDo: cannot) }
+    /// The phone's own language model reading a request the rules couldn't, where there is one. Known steps that fit together, starting from what was
+    /// named, and nothing that locks or loses something unless the words ask for it; otherwise nothing.
+    static func byModel(_ ask: String) async -> Describe.Plan? {
         #if canImport(FoundationModels)
-        // The model's idea is only taken when it fits the request at least as well as the rules' guess —
-        // never a photo tool for a request that never mentioned a photo.
-        if #available(iOS 26.0, *), var c = await modelPlan(PlannerWords.tidy(text)),
-           !PlanCheck.startConflict(text, c), PlanCheck.score(text, c) >= (g.map { PlanCheck.score(text, $0.chain) } ?? Int.min) {
-            let done = PlanComplete.finish(c, ask: text)
-            guard !done.chain.steps.isEmpty else { return nil }
-            c = done.chain
-            c.name = ChainText.toolName(ask: text, chain: c)
-            let gaps = await MainActor.run { modelGaps }
-            return Plan(chain: c, usedModel: true, cannotDo: gaps + done.cannot.filter { d in !gaps.contains { $0.localizedCaseInsensitiveContains(d) } })
-        }
+        let s = PlannerWords.tidy(PlanReader.english(ask))
+        // Said the other way round ("take the password off"): the model's word isn't taken for it.
+        guard #available(iOS 26.0, *), !ask.isEmpty, PlanSaid.hear(s, raw: ask).missing.isEmpty, !PlanReader.outside(s), var c = await modelPlan(ask), !Task.isCancelled else { return nil }
+        c.steps = PlanProof.covering(s, c).steps.map { PlanComplete.filled(s, ask, $0) }
+        guard c.works, !PlanProof.otherThing(s, c), !PlanProof.missed(s, c), Set(PlanProof.unasked(s, c)).isDisjoint(with: PlanFill.losing),
+              !c.steps.contains(where: { $0.block == .pdfPages && ($0.settings["pages"] ?? "").isEmpty && c.combine != true }) else { return nil }
+        c = PlanFill.settings(ask, c); c.name = called(c)
+        let gaps = await MainActor.run { modelGaps }
+        return Describe.Plan(chain: c, sure: true, not: gaps)
+        #else
+        return nil
         #endif
-        // A tool that starts from the wrong kind of thing is never offered as a guess: the person is told what can't be done.
-        guard let g, !PlanCheck.startConflict(text, g.chain) else { return nil }
-        // Only a kind of thing was recognised ("a photo"), and the rest is beyond any step: nothing is built, and why is said.
-        if !g.sure, !PlanComplete.beyond(" " + PlannerWords.tidy(text) + " ").isEmpty, PlanCheck.score(text, g.chain) <= 2 { return nil }
-        // A guess says it is one, and offers to pass the real request on.
-        if !g.sure, cannot.isEmpty, text.split(separator: " ").count >= 5 { cannot = ["exactly what you described (this is the closest tool)"] }
-        return Plan(chain: g.chain, usedModel: false, guessed: true, cannotDo: cannot)
     }
+
+    /// What "Describe it" answers: a tool to build (`chain`), what it can't do of what was asked (`cannot`), or the tool of Tenzy's own that does this
+    /// (`tool`). `elsewhere`: the tool that does the missing part. `unlocks`: a locked PDF's password is asked for when the tool runs.
+    struct Answer { var chain: Chain? = nil; var sure: Bool; var cannot: [String] = []; var tool: PlanCheck.BuiltIn? = nil; var elsewhere: PlanCheck.BuiltIn? = nil; var unlocks = false }
+    private static func quote(_ s: String) -> String { "\u{201C}" + s.prefix(80) + "\u{201D}" }
+
+    /// Every job the sentence names is in the tool, or said to be missing. A tool is only called what was asked when it does it. The same as Android's
+    /// ChainPlanner.answer (24 Dec): change them together.
+    static func answer(_ ask: String) -> Answer {
+        let whole = ask.trimmingCharacters(in: .whitespacesAndNewlines); if whole.isEmpty { return Answer(sure: false) }
+        let clean0 = PlannerWords.tidy(PlanReader.english(whole)), edge = CharacterSet(charactersIn: ",;. ")
+        // Which way round each job goes is settled first: "take the password off" must never reach a rule as "password".
+        let heard = PlanSaid.hear(clean0, raw: whole), turned = !heard.missing.isEmpty || heard.rest != clean0.trimmingCharacters(in: edge)
+        let text = turned ? heard.rest : whole, own = heard.route.flatMap(ToolRoutes.id).map { PlanCheck.tool($0) }
+        if !heard.missing.isEmpty {
+            let left = PlanReader.read(heard.rest).jobs.map(\.block)
+            // That is all that was asked, or all but the cutting out that the tool does by itself.
+            if left.isEmpty && !PlanSaid.asks(heard.rest) || ["videofx", "scenes", "media"].contains(heard.route) && left.allSatisfy({ $0 == .cutout }) {
+                return own.map { Answer(sure: true, tool: $0) } ?? Answer(sure: false, cannot: heard.missing)
+            }
+        }
+        if let tool = PlanCheck.builtIn(text) {
+            // One tool for one part, steps for the others ("make my recording louder and turn it into text"): the steps are built and the tool is named.
+            let (part, rest) = PlanSaid.apart(text, tool)
+            if !part.isEmpty, !rest.isEmpty { let a = answer(rest); if var c = a.chain { c.name = called(c); return Answer(chain: c, sure: a.sure, cannot: once(heard.missing + part.map(quote) + a.cannot), elsewhere: tool) } }
+            if heard.missing.isEmpty { let o = PlanSaid.second(text, tool); return Answer(sure: true, cannot: o.left, tool: tool, elsewhere: o.other) }
+            return own.map { Answer(sure: true, cannot: [quote(text)], tool: $0, elsewhere: tool) } ?? Answer(sure: false, cannot: heard.missing + ["the rest is a job for one tool: ask for it by itself"])
+        }
+        var plain = text, s = " " + PlannerWords.tidy(PlanReader.english(text)) + " ", extra = heard.missing
+        // Something no step does, beside something they do: the rest is built, and this is named.
+        if PlanComplete.hopeless(s) {
+            let rest = PlanComplete.without(s)
+            if !PlanSaid.asks(rest) { return Answer(sure: false, cannot: extra + PlanComplete.beyond(s)) }
+            extra += PlanComplete.beyond(s).filter { !PlanComplete.beyond(rest).contains($0) }; plain = rest.trimmingCharacters(in: .whitespaces); s = rest
+        }
+        guard let g = guess(plain) else { return Answer(sure: false, cannot: extra + PlanComplete.beyond(s)) }
+        let sure = g.sure
+        if g.chain.steps.contains(where: { $0.only != nil || $0.each == true }) { return Answer(chain: g.chain, sure: sure, cannot: extra) }
+        // Pages, but not which: they're picked by eye on the page made for it. The step would keep them all.
+        if g.chain.combine != true, g.chain.steps.contains(where: { $0.block == .pdfPages && ($0.settings["pages"] ?? "").trimmingCharacters(in: .whitespaces).isEmpty }) { return Answer(sure: true, cannot: extra, tool: PlanCheck.tool("pdfpages")) }
+        let d = PlanComplete.finish(g.chain, ask: plain)
+        // The bar: every step asked for by a word, and the thing named is the thing it starts from.
+        guard let stood = PlanProof.settle(s, d.chain) else { return Answer(sure: false, cannot: extra + (d.cannot.isEmpty ? [quote(whole)] : d.cannot)) }
+        let done = PlanProof.counted(s, PlanProof.covering(s, stood)), clean = s.trimmingCharacters(in: .whitespaces)
+        // Only a kind of thing was recognised ("a photo"), and the rest is beyond any step: nothing is built, and why is said.
+        if !sure, !PlanComplete.beyond(s).isEmpty { return Answer(sure: false, cannot: extra + d.cannot) }
+        // Every tool that starts from a PDF opens a locked one with its password first, so the password coming off needs no step.
+        let unlocks = heard.route == "pdfprotect" && done.startsWith == .pdf; if unlocks { extra.removeAll { $0 == "taking a password off a PDF" } }
+        let over = PlanSaid.leftOver(clean, done, raw: whole)
+        if over.count == 1, done.steps.count == 1, let b = done.steps.first?.block, b == .speechText || b == .videoShrink, over[0].count >= min(clean.count, 60) { return Answer(sure: false, cannot: [quote(whole)]) }
+        let said0 = extra + d.cannot
+        // The nearest tool to an order nobody understood is a wrong tool: what was asked is said back instead.
+        if !sure, PlanReader.read(clean).jobs.isEmpty, PlanSaid.orders(clean) || whole.unicodeScalars.contains(where: { $0.value > 0x24F && $0.properties.isAlphabetic }) { return Answer(sure: false, cannot: said0.isEmpty ? [quote(whole)] : said0) }
+        // One order, and the plan misses the word that carries it ("make the text in my photo sharper" isn't reading it).
+        if PlanSaid.single(clean), PlanProof.undone(clean, done) || PlanProof.missed(clean, done) { return Answer(sure: false, cannot: said0.isEmpty ? [quote(whole)] : said0) }
+        var out = done
+        // Several photos into one PDF is one file, however the plan was reached.
+        if done.steps.contains(where: { $0.block == .photoPdf }), Rx.of(#"\b(?:one|single|same|a single) pdf\b|\binto one\b"#).hit(clean) { out.combine = true }
+        let left = turned || plain != text ? PlanSaid.leftOver(clean, done) : over
+        var cannot = once(said0 + PlanProof.extras(clean, done) + PlanSaid.dropped(clean, done) + left)
+        if !sure, cannot.isEmpty { cannot = ["exactly what you described (this is the closest)"] }
+        out.name = called(out)
+        return Answer(chain: out, sure: sure, cannot: cannot, elsewhere: unlocks ? nil : own, unlocks: unlocks)
+    }
+    private static func once(_ a: [String]) -> [String] { var seen = Set<String>(); return a.filter { seen.insert($0).inserted } }
+    /// Always named for what it does: named with the person's own words, a wrong tool looked like the right one.
+    static func called(_ c: Chain) -> String { ChainText.autoName(c) }
 
     /// The tool for a sentence, and whether the sentence said enough to be sure of it.
     static func guess(_ ask: String) -> (chain: Chain, sure: Bool)? {
@@ -106,17 +150,28 @@ enum ChainPlanner {
 
     /// The tool for a sentence with no conditions in it.
     private static func plainGuess(_ ask: String) -> (chain: Chain, sure: Bool)? {
-        let clean = PlannerWords.tidy(PlanReader.english(ask))
-        let first = firstGuess(ask, clean)
-        // 22 Dec: every job the words name, not only the first one a rule knows. The first plan stays when it does them all.
-        let r = PlanReader.read(clean)
-        guard let steps = PlanReader.steps(r) else { return PlanReader.outside(clean) ? nil : first }
-        if PlanReader.outside(clean), !r.said { return nil }
-        if let first, let a = first.chain.steps.first?.takes, let b = steps.first?.takes, a == b || !r.said, Set(steps.map(\.block)).isSubset(of: Set(first.chain.steps.map(\.block))) { return first }
-        guard var c = validated(Chain(id: UUID().uuidString, name: "", steps: steps)) else { return first }
+        let clean = PlannerWords.tidy(PlanReader.english(ask)), first = firstGuess(ask, clean)
+        // Every job the words name, not only the first one a rule knows. The first plan stays when it does them all.
+        let read = PlanReader.read(clean), outside = PlanReader.outside(clean)
+        guard let steps = PlanReader.steps(read) else { return outside ? nil : first }
+        if outside, !read.said { return nil }
+        let blocks = Set(steps.map(\.block))
+        // A voice, a celebration, a post or a meme named outright: the reader below knows only the everyday jobs.
+        // Getting ready to post is a step for videos: a photo is changed first, then shared from its own page.
+        let photoFirst = first?.chain.steps.map(\.block) == [.postTo] && steps[0].block.takes == .image && !Rx.of(#"\b(?:videos?|clips?|movies?)\b"#).hit(clean)
+        if !photoFirst, let first, first.sure, first.chain.steps.contains(where: { [.voiceChange, .videoCelebrate, .postTo, .meme, .emojiMosaic].contains($0.block) }) { return first }
+        if let first {
+            let has = Set(first.chain.steps.map(\.block))
+            // A starter that was only the nearest one may do more than was said ("read this letter out loud" isn't a translation).
+            let fits = first.sure && (!read.said || !has.contains(.translate) || blocks.contains(.translate)) || !read.said || has == blocks
+            if first.chain.startsWith == steps[0].block.takes || !read.said, blocks.isSubset(of: has), fits { return (first.chain, first.sure || has == blocks) }
+        }
+        guard var c = validated(Chain(id: UUID().uuidString, name: "", steps: Array(steps.prefix(8)))) else { return first }
+        let many = Rx.of(#"\b(?:photos|pictures|images|receipts|pages|screenshots|scans|these|all|one pdf|single pdf|several|estas|estos|essas|esses|ces|diese|diesen|queste|questi|mis|mes|meine|minhas)\b"#).hit(clean)
         c.finish = PlanReader.ending(clean) ?? ending(clean)
         c.schedule = timing(clean)
-        if steps.contains(where: { $0.block == .pdfPages && $0.settings["pages"] == "" }) || first?.chain.combine == true { c.combine = true }
+        let joins = steps.contains { $0.block == .pdfPages && $0.settings["pages"] == "" } && Rx.of(#"\b(?:merg\w*|join\w*|combin\w*|together|into one|one pdf|single pdf)\b"#).hit(clean)
+        if steps.contains(where: { $0.block == .photoPdf || $0.block == .pdfPages }), joins || first?.chain.combine == true || many && steps.contains(where: { $0.block == .photoPdf }) { c.combine = true }
         c.name = ChainText.toolName(ask: ask, chain: c)
         return (c, true)
     }
@@ -566,7 +621,7 @@ enum ChainPlanner {
         var steps: [ChainStep] = []
         for p in out.steps {
             guard let b = Block(rawValue: p.block) else { return nil }
-            var st = ChainStep(block: b)
+            var st = ChainStep(block: b, settings: Describe.defaults(b))
             switch b {
             case .shrinkImage: st.settings["mb"] = p.value.flatMap(Double.init).map { String($0) } ?? "2"
             case .summarize: st.settings["sentences"] = p.value.flatMap(Int.init).map(String.init) ?? "3"

@@ -199,7 +199,9 @@ enum PlanCheck {
         if has(["medicine", "medication", "meds", " pill", "pills", "dose", "tablet"]), n.contains(.reminders) || has(["take my", "schedule"]) {
             return BuiltIn(id: "medreminder", name: "Med Reminders", why: "Reminds you at each dose time, with Taken / Snooze right from the alert, and keeps a log.")
         }
-        if let hit = idea(ask) { return hit }
+        // The same whole ideas as Android, in the same order.
+        let said = " " + PlannerWords.tidy(PlanReader.english(ask)).replacingOccurrences(of: "\u{2019}", with: "'") + " "
+        if let w = whole.first(where: { w in w.ideas.contains { Rx.of($0).hit(said) } }), let id = ToolRoutes.id(w.route) { return tool(id) }
         // Jobs that only a full Tenzy tool does (no set of steps can): said in plain words, they open that tool.
         if let hit = fullTools.first(where: { t in t.phrases.contains { s.contains($0) } }) {
             return BuiltIn(id: hit.id, name: hit.name, why: hit.why, offerBuild: false)
@@ -219,69 +221,73 @@ enum PlanCheck {
         return nil
     }
 
-    /// Whole ideas in any wording ("sign the lease pdf", "zip my photos and email them"), first match wins. An empty name means the
-    /// tool is in `fullTools` with its own words.
-    static let ideas: [(id: String, name: String, why: String, patterns: [String])] = [
-        ("pdfsign", "Sign", "Sign a PDF with your finger", [#"\bsign(?:ing|ed)? (?:a |the |my |this |that )?(?:\w+ )?pdf\b"#, #"\bsign (?:a |the |my |this )?(?:contract|lease|agreement|document)\b(?!.{0,20}photo)"#, #"\bmy signature on (?:a |the |this )?(?:pdf|document|contract)\b"#]),
-        ("pdfredact", "Redact", "Black out text so it's truly gone", [#"\b(?:black|blank|block) ?out\b.{0,40}\bpdf\b"#, #"\b(?:redact|hide|cover|remove)\b.{0,40}\b(?:names?|numbers?|details?|address\w*|words?)\b.{0,20}\bpdf\b"#, #"\bredact (?:a |the |my |this )?(?:pdf|document|contract)\b"#]),
-        ("pdfform", "Fill a Form", "Fill in a PDF form on your phone", [#"\bfill (?:in |out )?(?:a |the |my |this )?(?:\w+ )?(?:form|application)\b"#]),
-        ("pdfannotate", "Annotate", "Highlight and draw on a PDF", [#"\b(?:highlight|underline|mark up|annotate|draw on)\b.{0,30}\bpdf\b"#]),
-        ("pdfpages", "Organize Pages", "Reorder, rotate or remove pages", [#"\b(?:rotate|reorder|re-order|rearrange)\b.{0,24}\b(?:pages?|pdf)\b"#, #"\b(?:delete|remove|drop|move|turn|take out|cut out|get rid of) (?:a |the |some |blank |two |one |these |first |last |second |third |\d+ |\d+(?:st|nd|rd|th) )*pages?\b"#]),
-        ("pdfconvert", "Convert", "Turn a PDF into photos or text", [#"\bpdf (?:in)?to (?:a |an )?(?:photos?|images?|pictures?|jpe?gs?|pngs?|word|docx?)\b"#]),
-        ("ringtone", "", "", [#"\bringtones?\b"#, #"\b(?:notification|alarm) sound\b"#]),
-        ("audioedit", "Trim & Fade", "Trim a recording, cut the silences", [#"\b(?:trim|cut|remove|take out|get rid of)\b.{0,30}\b(?:silen\w+|pauses?|gaps?)\b"#, #"\b(?:trim|cut|shorten)\b.{0,16}\b(?:recording|voice memo|audio|song|podcast)\b"#]),
-        ("audiocompress", "Compress Audio", "Shrink a recording to email it", [#"\b(?:shrink|compress|smaller|reduce)\b.{0,20}\b(?:recording|voice memo|audio|podcast)\b"#, #"\b(?:recording|voice memo|audio)\b.{0,20}\b(?:smaller|too big|under \d+)\b"#]),
-        ("audiomix", "Join & Speed", "Join clips, change the speed", [#"\b(?:join|merge|combine)\b.{0,20}\b(?:recordings?|voice memos?|songs?|audio)\b"#, #"\b(?:speed up|slow down|faster|slower)\b.{0,20}\b(?:recording|lecture|podcast|audio)\b"#]),
-        ("audioclean", "Audio Cleanup", "Make a recording clearer", [#"\b(?:noise|hiss|hum|background noise)\b.{0,24}\b(?:recording|voice|audio|memo)\b"#, #"\bclean(?: up)? (?:a |my |the |this )?(?:recording|audio|voice memo)\b"#]),
-        ("audioconvert", "Audio Convert", "Change a recording's file type", [#"\b(?:recording|audio|voice memo|song|m4a|wav|ogg)\b.{0,16}\b(?:to|into|as) (?:an? )?(?:m4a|wav|ogg|mp3)\b"#]),
-        ("animate", "", "", [#"\b(?:photos?|pictures?|pics)\b.{0,24}\b(?:into|as|to) (?:a |an )?(?:slideshow |short )?(?:video|movie|film)\b"#, #"\bslideshow (?:video|with (?:music|a song))\b"#, #"\bvideo (?:from|of|out of) (?:my |the |these )?(?:\w+ )?(?:photos|pictures)\b"#]),
-        ("trailer", "", "", [#"\bmovie trailer\b"#, #"\btrailer (?:from|of|for) my\b"#]),
-        ("beatreel", "", "", [#"\bto the beat\b"#, #"\bbeat (?:reel|sync)\b"#]),
-        ("billsplit", "", "", [#"\bsplit (?:a |the |our |this )?(?:bill|check|cheque|receipt|dinner|cost)\b"#, #"\bwho owes (?:what|me|who)\b"#, #"\bdivide (?:a |the )?(?:bill|check|cost)\b"#]),
-        ("zipmaker", "", "", [#"\bzip (?:up |file|these|this|my|the|them|a|folder|\w+ (?:and|to))"#, #"\b(?:make|into|in|as) (?:a |one )?zip\b"#]),
-        ("pricecheck", "Price Check", "Compare sizes and prices in the store", [#"\bcompare\b.{0,16}\bprices?\b(?!.{0,40}\bphoto)"#, #"\bwhich (?:one |pack |box )?is (?:cheaper|better value)\b(?!.{0,40}photo)"#]),
-        ("cleaner", "", "", [#"\bfree up (?:some )?(?:space|storage)\b"#, #"\bstorage (?:is )?full\b"#, #"\bphone is full\b"#, #"\bout of storage\b"#, #"\bduplicate (?:photos|pictures|videos)\b"#, #"\bclean up my (?:phone|photos)\b"#, #"\bdelete duplicates\b"#]),
-        ("stitch", "", "", [#"\blong screenshot\b"#, #"\b(?:stitch|join|combine) (?:my |the |these )?screenshots\b"#]),
-        ("vault", "", "", [#"\b(?:hide|lock) (?:my |some |private )*(?:photos|pictures|videos)\b(?!.{0,20}\bfaces?\b)"#, #"\b(?:private|secret) (?:photos|album)\b"#, #"\block away\b"#]),
-        ("invoice", "", "", [#"\b(?:make|create|send|write|raise) (?:an? |my )?(?:invoice|quote)\b"#, #"\b(?:invoice|bill) (?:my |a |the )?client\b"#]),
-        ("mileage", "", "", [#"\bmileage\b"#, #"\bmiles i dr[oi]ve\b"#, #"\b(?:log|track) my (?:drives|miles)\b"#]),
-        ("measure", "", "", [#"\bmeasure (?:a |the |my |this )"#, #"\btape measure\b"#]),
-        ("gpsdash", "", "", [#"\bwhere i(?:'ve)? parked\b"#, #"\bfind my car\b"#]),
-        ("gpsdash", "", "", [#"\bspeedometer\b"#, #"\bhow fast am i\b"#]),
-        ("inventory", "", "", [#"\bhome inventory\b"#, #"\blist (?:my belongings|what i own)\b"#]),
-        ("accident", "", "", [#"\bcar (?:accident|crash)\b"#, #"\baccident report\b"#]),
-        ("parksign", "", "", [#"\bcan i park\b"#, #"\bparking sign\b"#]),
-        ("terms", "", "", [#"\bterms of (?:service|use)\b"#, #"\bprivacy policy\b"#, #"\bwhat am i agreeing\b"#, #"\bfine print\b"#]),
-        ("subfinder", "", "", [#"\bsubscriptions?\b"#, #"\brecurring charges\b"#]),
-        ("fixit", "", "", [#"\bwarning light\b"#, #"\berror code\b"#, #"\bhow do i fix\b"#, #"\bremove a stain\b"#, #"\blaundry symbol\b"#]),
-        ("findphone", "", "", [#"\b(?:find|lost) my phone\b"#, #"\bwhistle\b"#]),
-        ("light", "", "", [#"\bflashlight\b"#, #"\btorch\b"#]),
-        ("warranty", "", "", [#"\bwarrant(?:y|ies)\b"#]),
-        ("pricewatch", "", "", [#"\bprice drops?\b"#, #"\bwhen the price\b"#, #"\b(?:track|watch) (?:the|a) price\b"#, #"\bgoes on sale\b"#]),
-        ("audiolab", "", "", [#"\btune my\b"#, #"\bguitar tuner\b"#, #"\btest my speakers\b"#]),
-        ("brief", "", "", [#"\bmorning (?:summary|briefing)\b"#]),
-        ("memory", "", "", [#"\b(?:find|search) (?:a |the |my |that )?photos?\b(?! (?:of|to) (?:me|text))"#]),
-        ("thinking", "", "", [#"\bhelp me decide\b"#, #"\bpros and cons\b"#, #"\bweigh my options\b"#]),
-        ("shrinkvideos", "Shrink Videos", "Smaller videos, same picture", [#"\bshrink (?:all )?my (?:big|biggest|largest) videos\b"#]),
-        ("audiotags", "Name My Audio", "Names a song or recording and gives it a cover", [#"\b(?:re)?name\b.{0,20}\b(?:recordings?|songs?|audio|voice memos?)\b"#]),
+    /// Whole ideas, not single words, so something the steps can do ("make a gif from my video") never lands here. First match wins. The same list as
+    /// Android's PlanCheck.kt, by its names for the tools.
+    private static let whole: [(route: String, ideas: [String])] = [
+        ("pdfsign", [#"^ (?:please |i (?:need|want) to )?sign\b.*\bpdf\b(?!.*\b(?:photo|picture)\b)"#, #"\bsign(?:ing|ed)? (?:a |the |my |this |that )?(?:\w+ )?pdf\b"#, #"\bsign (?:a |the |my |this )?(?:contract|lease|agreement|document)\b(?!.{0,20}photo)"#, #"\bmy signature on (?:a |the |this )?(?:pdf|document|contract)\b"#]),
+        ("pdfredact", [#"\b(?:black|blank|block) ?out\b.{0,40}\bpdf\b"#, #"\b(?:redact|hide|cover|remove)\b.{0,40}\b(?:names?|numbers?|details?|address\w*|words?)\b.{0,20}\bpdf\b"#, #"\bredact (?:a |the |my |this )?(?:pdf|document|contract)\b"#]),
+        ("pdfprotect", [#"\b(?:from|stop|prevent|block|no|against|without)\b.{0,20}\b(?:print(?:ing|ed)?)\b.{0,16}\bpdf\b"#, #"\bpdf\b.{0,24}\b(?:from|stop|prevent|block|no|against|can'?t|cannot|nobody can)\b.{0,16}\b(?:be )?print(?:ing|ed)?\b"#]),
+        ("pdfform", [#"\bfill (?:in|out)\b.{0,30}\b(?:forms?|application)\b"#, #"\bfill (?:in |out )?(?:a |the |my |this )?(?:\w+ )?(?:form|application)\b"#]),
+        ("pdfannotate", [#"\b(?:highlight|underline|mark up|annotate|draw on)\b.{0,30}\bpdf\b"#]),
+        ("pdfpages", [#"\b(?:rotate|reorder|re-order|rearrange)\b.{0,24}\b(?:pages?|pdf)\b"#, #"\b(?:delete|remove|drop|move|turn) (?:a |the |some |blank |two |one |these )*pages?\b"#]),
+        ("pdfconvert", [#"\bpages? \d+ (?:as|into|to) (?:a |an )?(?:photo|picture|image|jpe?g|png)\b"#, #"\bpdfs? (?:\w+ ){0,2}(?:in)?to (?:a |an |separate |single )?(?:photos?|images?|pictures?|jpe?gs?|pngs?)\b"#, #"\b(?:take|get|pull|extract|save|rip) (?:all |out )*(?:the |its )?(?:pictures?|photos?|images?) (?:out of|from|in|inside|off) (?:\w+ ){0,2}pdf\b"#, #"\b(?:pages?|each page|every page) (?:of|from|in) (?:\w+ ){0,2}pdf (?:in|as|to|into|out as) (?:a |an |separate )?(?:photos?|images?|pictures?|jpe?gs?|pngs?)\b"#, #"\bpdf (?:in)?to (?:a |an )?(?:photos?|images?|pictures?|jpe?gs?|pngs?|word|docx?)\b"#]),
+        ("ringtone", [#"\bringtones?\b"#, #"\b(?:notification|alarm) sound\b"#]),
+        ("audioedit", [#"\b(?:trim|cut|remove|take out|get rid of)\b.{0,30}\b(?:silen\w+|pauses?|gaps?)\b"#, #"\b(?:trim|cut|shorten)\b.{0,34}\b(?:recording|voice memo|audio|song|podcast)\b"#]),
+        ("audiocompress", [#"\b(?:shrink|compress|smaller|reduce)\b.{0,20}\b(?:recording|voice memo|audio|podcast)\b"#, #"\b(?:recording|voice memo|audio)\b.{0,20}\b(?:smaller|too big|under \d+)\b"#]),
+        ("audiomix", [#"\b(?:join|merge|combine)\b.{0,20}\b(?:recordings?|voice memos?|songs?|audio)\b"#, #"\b(?:speed up|slow down|faster|slower)\b.{0,20}\b(?:recording|lecture|podcast|audio|songs?|music)\b"#, #"\b(?:recording|lecture|podcast|audio|songs?|music) (?:\w+ )?(?:faster|slower)\b"#]),
+        ("audioclean", [#"\b(?:voices?|speech|words|sound) (?:\w+ )?(?:clearer|clear|easier to hear)\b.{0,20}\b(?:recording|audio|memo)\b"#, #"\b(?:clearer|clear up)\b.{0,24}\b(?:recording|audio|memo)\b"#, #"\b(?:louder|turn .{0,12}up|too quiet|even out the volume)\b.{0,24}(?:recording|voice|audio|memo)?"#, #"\b(?:noise|hiss|hum|background noise)\b.{0,24}\b(?:recording|voice|audio|memo)\b"#, #"\b(?:wind|background|fan|traffic|street|engine|crowd|static) noises?\b|\b(?:hiss|hum|static)\b"#, #"\bclean(?: up)? (?:a |my |the |this )?(?:recording|audio|voice memo)\b"#]),
+        ("audioconvert", [#"\b(?:recording|audio|voice memo|song|m4a|wav|ogg)\b.{0,16}\b(?:to|into|as) (?:an? )?(?:m4a|wav|ogg|mp3)\b"#]),
+        ("animate", [#"\b(?:photos?|pictures?|pics)\b.{0,24}\b(?:into|as|to) (?:a |an )?(?:slideshow |short )?(?:video|movie|film)\b"#, #"\b(?:make|create|build|into|as) (?:me )?(?:a )?slide ?show\b"#, #"\bslideshow (?:video|with (?:music|a song))\b"#, #"\bvideo (?:from|of|out of) (?:my |the |these )?(?:\w+ )?(?:photos|pictures)\b"#]),
+        ("trailer", [#"\bmovie trailer\b"#, #"\btrailer (?:from|of|for) my\b"#]),
+        ("beatreel", [#"\bto the beat\b"#, #"\bbeat (?:reel|sync)\b"#]),
+        ("billsplit", [#"\bsplit (?:a |the |our |this )?(?:bill|check|cheque|receipt|dinner|cost)\b"#, #"\bwho owes (?:what|me|who)\b"#, #"\bdivide (?:a |the )?(?:bill|check|cost)\b"#]),
+        ("zipmaker", [#"\bzip (?:up |file|these|this|my|the|them|a|folder|\w+ (?:and|to))"#, #"\b(?:make|into|in|as) (?:a |one )?zip\b"#]),
+        ("pricecheck", [#"\bcompare\b.{0,16}\bprices?\b"#, #"\bwhich (?:one |pack |box )?is (?:cheaper|better value)\b(?!.{0,40}photo)"#]),
+        ("cleanup", [#"\b(?:find|delete|remove)\b.{0,16}\b(?:blurry|duplicate|similar|identical|double)\b.{0,12}\b(?:photos?|pictures?|videos?|screenshots?)\b"#, #"\bfree up (?:some )?(?:space|storage)\b"#, #"\bstorage (?:is )?full\b"#, #"\bphone is full\b"#, #"\bout of storage\b"#, #"\bduplicate (?:photos|pictures|videos)\b"#, #"\bclean up my (?:phone|photos)\b"#, #"\bdelete duplicates\b"#]),
+        ("scrubber", [#"\b(?:hide|blur|cover|censor|pixelate|mask)\b.{0,30}\b(?:faces?|plates?|people|names?|address)\b.{0,16}\b(?:video|clip|movie|footage)\b"#, #"\b(?:video|clip|movie|footage)\b.{0,20}\b(?:hide|blur|cover|censor|pixelate)\b.{0,16}\b(?:faces?|plates?|people)\b"#]),
+        ("cleanup", [#"\b(?:delete|clear out|get rid of|bin|trash) (?:all )?(?:my |the )?(?:old|blurry|bad|duplicate|extra|unwanted) (?:photos|pictures|videos|screenshots|files)\b"#]),
+        ("stitch", [#"\bone (?:\w+ )?(?:long|tall|single|big) (?:picture|image|photo|screenshot)\b.{0,30}\bscreenshots?\b"#, #"\bscreenshots?\b.{0,20}\b(?:in)?to (?:one|a) (?:\w+ )?(?:long|tall|single|big)?\b ?(?:picture|image|photo|screenshot)\b"#]),
+        ("pdfpages", [#"\bwithout (?:the |its )?(?:first|last) (?:\w+ )?pages?\b"#, #"\b(?:revers\w*|chang\w*|rearrang\w*|flip|swap|mix)\b.{0,16}\b(?:order|pages)\b"#, #"^(?!.*\b(?:pdfs?|photos?|scans?)\b).*\bpages? \d+(?: ?(?:to|-|through|and|,) ?\d+)?\b"#]),
+        ("docs", [#"\b(?:scan|scanned|crooked|page|paper|letter)\b.{0,40}\bsearchable\b"#]),
+        ("docs", [#"\b(?:photos?|pictures?|scans?|notes)\b.{0,40}\bpdf\b.{0,16}\b(?:real|selectable|copyable) (?:text|words)\b"#]),
+        ("pdfsearchable", [#"\b(?:real|selectable|copyable) (?:text|words)\b"#, #"\bsearchable\b"#]),
+        ("stitch", [#"\blong screenshot\b"#, #"\b(?:stitch|join|combine) (?:my |the |these )?screenshots\b"#]),
+        ("vault", [#"\b(?:hide|lock) (?:away |up )?(?:my |some |private |these |those |all |the |our )*(?:photos|pictures|videos)\b(?!.{0,20}\b(?:faces?|pdf|password)\b)"#, #"\b(?:private|secret) (?:photos|album)\b"#, #"\block away\b"#]),
+        ("contacts", [#"\b(?:back ?up|backed up|export|copy of|save all|send) (?:all )?(?:my |the )?contacts\b"#, #"\bcontacts\b.{0,24}\bback(?:ed)? ?up\b"#, #"\bduplicate contacts\b"#]),
+        ("invoice", [#"\b(?:make|create|send|write|raise) (?:an? |my )?(?:invoice|quote)\b"#, #"\b(?:invoice|bill) (?:my |a |the )?client\b"#]),
+        ("mileage", [#"\bmileage\b"#, #"\bmiles i dr[oi]ve\b"#, #"\b(?:log|track) my (?:drives|miles)\b"#]),
+        ("measure", [#"\bmeasure (?:a |the |my |this )"#, #"\btape measure\b"#]),
+        ("parked", [#"\bwhere i(?:'ve)? parked\b"#, #"\bfind my car\b"#]),
+        ("gpsdash", [#"\b(?:send|share|text) (?:my|our) (?:live |current |exact )?location\b"#, #"\bspeedometer\b"#, #"\bhow fast am i\b"#]),
+        ("inventory", [#"\bhome inventory\b"#, #"\blist (?:my belongings|what i own)\b"#]),
+        ("accident", [#"\bcar (?:accident|crash)\b"#, #"\baccident report\b"#]),
+        ("parksign", [#"\bcan i park\b"#, #"\bparking sign\b"#]),
+        ("terms", [#"\b(?:anything|something|what'?s) (?:bad|wrong|hidden|risky|fishy|dodgy|unfair|to worry about)\b.{0,24}\b(?:contract|agreement|lease|terms|policy|letter)\b"#, #"\bterms of (?:service|use)\b"#, #"\bprivacy policy\b"#, #"\bwhat am i agreeing\b"#, #"\bfine print\b"#]),
+        ("ask", [#"\b(?:how much|what) (?:did|have) i (?:spen[dt]|paid|pay)\b"#, #"\bwhat (?:did|have) i (?:buy|bought)\b"#]),
+        ("textstudio", [#"^(?!.*(?:\b(?:and|then)\b|,)).*\b(?:fix|correct|check) (?:\w+ ){0,2}(?:grammar|spelling|typos?|punctuation)\b"#, #"\b(?:grammar|spelling|typos?)\b.*\b(?:don'?t|without|not) chang\w*"#, #"^ (?:please |help me )?(?:answer|reply to|respond to)\b.*\b(?:e-?mail|message|text|letter)\b"#]),
+        ("texttools", [#"\b(?:all |in |to |into )?(?:capitals|capital letters|all caps|upper ?case|lower ?case|title case)\b"#, #"\b(?:count|how many) (?:the |all the )?(?:words|characters|letters)\b"#, #"\bword count\b"#]),
+        ("video", [#"\b(?:video|clip|movie)\b.{0,24}\b(?:start|begin|end|stop|finish)s? (?:at|from)\b"#, #"\b(?:start|begin|end|stop) (?:my |the |this )?(?:video|clip|movie) (?:at|from)\b"#]),
+        ("subfinder", [#"\bsubscriptions?\b"#, #"\brecurring charges\b"#]),
+        ("fixit", [#"\bwarning light\b"#, #"\berror code\b"#, #"\bhow do i fix\b"#, #"\bremove a stain\b"#, #"\blaundry symbol\b"#]),
+        ("findphone", [#"\b(?:find|lost) my phone\b"#, #"\bwhistle\b"#]),
+        ("flashlight", [#"\bflashlight\b"#, #"\btorch\b"#]),
+        ("receipts", [#"\bwarrant(?:y|ies)\b"#]),
+        ("pricewatch", [#"\bprice drops?\b"#, #"\bwhen the price\b"#, #"\b(?:track|watch) (?:the|a) price\b"#, #"\bgoes on sale\b"#]),
+        ("audiolab", [#"\btune my\b"#, #"\bguitar tuner\b"#, #"\btest my speakers\b"#]),
+        ("brief", [#"\bmorning (?:summary|briefing)\b"#]),
+        ("memory", [#"\b(?:find|search) (?:a |the |my |that )?photos?\b(?! (?:of|to) (?:me|text))"#]),
+        ("thinking", [#"\bhelp me decide\b"#, #"\bpros and cons\b"#, #"\bweigh my options\b"#]),
+        ("untangle", [#"\bplan my day\b"#, #"\borgani[sz]e my day\b"#]),
+        ("shrinkvideos", [#"\bshrink (?:all )?my (?:big|biggest|largest) videos\b"#]),
     ]
-    private static func idea(_ ask: String) -> BuiltIn? {
-        let s = " " + PlannerWords.tidy(PlanReader.english(ask)).replacingOccurrences(of: "’", with: "'") + " "
-        if s.range(of: PlanOpposites.unzip, options: .regularExpression) != nil { return BuiltIn(id: "fileviewer", name: "File Opener", why: "Shows what's in a zip and takes the files out", offerBuild: false) }
-        // Only the password is to go: Protect takes it off. With another job in the sentence a tool is built, and it asks for the password itself.
-        if PlanOpposites.meant(s).contains(where: { $0.wrong == [.pdfLock] }), s.range(of: #"\b(?:shrink|smaller|compress|summar\w*|translat\w*|merge|join|combine|split|pages?|text|words|read|email|send|under \d+)\b"#, options: .regularExpression) == nil, s.contains("pdf") || s.contains("document") {
-            return BuiltIn(id: "pdfprotect", name: "Protect", why: "Takes the password off a PDF, or puts one on", offerBuild: false)
-        }
-        if let hit = ideas.first(where: { i in i.patterns.contains { s.range(of: $0, options: .regularExpression) != nil } }) {
-            if hit.name.isEmpty, let f = fullTools.first(where: { $0.id == hit.id }) { return BuiltIn(id: f.id, name: f.name, why: f.why, offerBuild: false) }
-            return BuiltIn(id: hit.id, name: hit.name, why: hit.why, offerBuild: false)
-        }
-        // Nothing in Tenzy does it: that's said first, and the nearest tool is offered under its own name.
-        if s.range(of: PlanComplete.pageNumbers, options: .regularExpression) != nil {
-            return BuiltIn(id: "pdfpages", name: "Organize Pages", why: "Reorder, rotate or remove pages", offerBuild: false, cannot: "Tenzy can't add page numbers yet. This is the closest tool.")
-        }
-        return nil
+
+    /// One of Tenzy's own tools, with its name and what it does.
+    static func tool(_ id: String) -> BuiltIn {
+        if let f = fullTools.first(where: { $0.id == id }) { return BuiltIn(id: f.id, name: f.name, why: f.why, offerBuild: false) }
+        let t = TOOLS.first { $0.id == id }
+        return BuiltIn(id: id, name: HomeShelves.jobName(id) ?? t?.name ?? "Ask your stuff", why: t?.blurb ?? "Looks through what you've kept in Tenzy", offerBuild: false)
     }
+    static var patterns: [String] { whole.flatMap(\.ideas) }
 
     /// Full tools a request can name in its own words. Phrases are whole ideas, not single words, so a request a custom
     /// tool can do ("make a gif from my video") never lands here.

@@ -18,17 +18,12 @@ enum PlanComplete {
     static func finish(_ chain: Chain, ask: String) -> Done {
         let clean = " " + PlannerWords.tidy(ask).replacingOccurrences(of: "’", with: "'") + " "
         var d = Done(chain: chain)
-        let meant = PlanOpposites.words(ask), wrong = PlanOpposites.meant(meant).reduce(into: Set<Block>()) { $0.formUnion($1.wrong) }
-        d.chain = PlanOpposites.put(right: d.chain, meant)
-        for want in wanted(clean, for: chain) where !wrong.contains(want.block) && !d.chain.steps.isEmpty && !d.chain.steps.contains(where: { $0.block == want.block }) {
+        for want in wanted(clean, for: chain) where !d.chain.steps.contains(where: { $0.block == want.block }) {
             if let better = insert(want, into: d.chain) { d.chain = better; d.added.append(want.block) }
             else { d.cannot.append(want.block.title.prefix(1).lowercased() + want.block.title.dropFirst()) }
         }
         d.chain.steps = d.chain.steps.map { settle($0, ask: ask, clean: clean) }
-        d.chain = PlanOpposites.put(right: d.chain, meant)
         d.cannot += beyond(clean)
-        // What the picture was to show and no step makes: said in the person's own words, never left out in silence.
-        if let from = chain.steps.first?.takes, [.image, .photoFile, .video].contains(from), chain.steps.allSatisfy({ ![.readText, .identify, .describe, .videoCelebrate].contains($0.block) }) { d.cannot += PlanOpposites.leftOver(meant) }
         return d
     }
 
@@ -149,32 +144,35 @@ enum PlanComplete {
         return nil
     }
 
-    /// Things people ask for that no step can do yet, said as the person would.
+    /// A step with everything the sentence says about it: how small, which pages, which language.
+    static func filled(_ s: String, _ ask: String, _ step: ChainStep) -> ChainStep {
+        var st = step; st.settings = Describe.defaults(step.block).merging(step.settings) { $1 }
+        switch step.block {
+        case .shrinkImage, .videoShrink, .pdfShrink: if let mb = ChainPlanner.size(in: s) { st.settings["mb"] = ChainPlanner.text(mb) }
+        case .translate: if let l = PlanReader.language(s) { st.settings["to"] = l }
+        case .pdfPages: let n = PlanReader.pages(s); if !n.isEmpty { st.settings["pages"] = n }
+        default: break
+        }
+        return settle(st, ask: ask, clean: s)
+    }
+
+    /// Things people ask for that no step can do yet, said as the person would. The same list as Android's.
     private static let notYet: [(label: String, pattern: String)] = [
-        // Jobs a tool of Tenzy's own does: said with its name, never passed off with a step that does something else.
-        ("making a sound file smaller (Compress Audio does that)", #"\b(?:shrink|compress|smaller|reduce)\b.{0,30}\b(?:recordings?|audio|songs?|sound file|voice (?:memo|note)s?|mp3|podcast)\b|\b(?:recordings?|audio|songs?|voice (?:memo|note)s?|mp3|podcast)\b.{0,20}\b(?:smaller|shrink|compress)\b"#),
-        ("cutting out silences (Trim & Fade does that)", #"\b(?:trim|cut|remove|take|delete)\b.{0,24}\b(?:silences?|pauses|dead air|gaps)\b"#),
-        ("making a zip (Make a Zip does that)", #"\bzip\b(?! ?code)"#),
-        ("renaming files", #"\brename\b"#),
-        ("adding page numbers", pageNumbers),
-        ("making an MP3 (you get an M4A, which plays almost everywhere)", #"\b(?:to|into|as|make|save) (?:an? )?mp3\b"#),
         ("adding music", #"\b(?:add|put|with) (?:some |my |a )?(?:background )?(?:music|song)\b"#),
-        ("cropping", #"\bcrop\b(?!.{0,24}\bsquare\b)"#),
         ("joining videos", #"\b(?:join|merge|combine|stitch) (?:\w+ ){0,3}(?:videos|clips?)\b"#),
         ("removing a person or an object", #"\b(?:remove|erase|delete|take out) (?:the |a |that |this )?(?:person|people|man|woman|object|stranger|photobomb\w*|wire|pole)"#),
-        ("swapping or changing a face", #"\b(?:face ?swap|swap (?:the |our |my )?faces?|make me (?:look )?(?:older|younger)|add a (?:beard|moustache|mustache|hat))\b"#),
-        ("filling in a form", #"\bfill (?:in|out) (?:a |the |my |this )?(?:form|application)\b"#),
+        ("swapping or changing a face", #"\b(?:face ?swap|swap (?:the |our |my )?faces?|(?:make |get )?(?:me|him|her|my (?:face|skin|\w+)|(?:his|her|the) face) (?:look )?(?:\w+ )?(?:older|younger|thinner|slimmer|prettier)|add a (?:beard|moustache|mustache|hat))\b"#),
+        ("renaming files", #"\brename\b"#), ("adding page numbers", #"\bpage numbers?\b.{0,16}\b(?:to|on|in|onto)\b|\bnumber (?:the |my |all |all the |its )?pages\b|\bpage numbers?\b"#),
+        ("an MP3 file (you get an M4A, which plays almost everywhere)", #"\bmp3\b"#),
         ("printing", #"\bprint (?:out )?(?:it|them|this|the|my|these|\d+)\b(?!.{0,24}\bacross\b)"#),
         ("making a phone call", #"\b(?:call|phone|ring) (?:my|the|him|her|them)\b"#),
         ("posting by itself", #"\b(?:automatically|auto) ?-?(?:post|upload|publish)"#),
         ("saving to a cloud service", #"\b(?:upload|save|send|copy) (?:it |them |this )?(?:in|on|to) (?:my )?(?:dropbox|google drive|onedrive|notion|slack)\b"#),
-        ("turning speech into a different person's voice", #"\bclone (?:my|a|the) voice\b"#),
-    ]
-    static let pageNumbers = #"\bpage numbers?\b.{0,16}\b(?:to|on|in|onto)\b|\b(?:add|put|insert) page numbers?\b|\bnumber (?:the |my |all )*pages\b"#
-    /// Jobs that are the whole request: without them nothing useful is left to build.
-    static func hopeless(_ s: String) -> Bool { !Set(beyond(s)).isDisjoint(with: ["renaming files", "adding page numbers", "making a phone call"]) }
-    static func beyond(_ s: String) -> [String] {
-        let more = PlanOpposites.said(s.replacingOccurrences(of: "’", with: "'"))
-        return notYet.filter { s.range(of: $0.pattern, options: .regularExpression) != nil }.map(\.label) + more
-    }
+        ("copying a person's voice", #"\bclone (?:my|a|the) voice\b"#)]
+    /// Jobs that are the whole request: with them out, nothing useful is left to build.
+    private static let whole = ["renaming files", "adding page numbers", "making a phone call"]
+    static func hopeless(_ s: String) -> Bool { !Set(beyond(s)).isDisjoint(with: whole) }
+    /// The sentence without those jobs.
+    static func without(_ s: String) -> String { Rx.of(" +").replace(notYet.filter { whole.contains($0.label) }.reduce(s) { Rx.of($1.pattern).replace($0, " ") }, " ") }
+    static func beyond(_ s: String) -> [String] { notYet.filter { Rx.of($0.pattern).hit(s) }.map(\.label) }
 }

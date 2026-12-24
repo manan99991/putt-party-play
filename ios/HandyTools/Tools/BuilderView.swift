@@ -512,16 +512,12 @@ struct BuilderView: View {
     @State private var have: ChainKind?
     /// Shown at the top of the editor after Describe it, when the request was only half said.
     @State private var editHint: String?
-    /// What the request asked for that the built tool does, and doesn't, cover (Describe it only).
-    @State private var editGood: [String] = []
-    @State private var editGaps: [String] = []
-    @State private var editAsk = ""
-    /// Describe it found a full Tenzy tool that already does the job; the plan waits behind it.
-    @State private var builtIn: PlanCheck.BuiltIn?
+    /// What Describe it understood, waiting for a yes, and what to do once its page has closed.
+    @State private var planned: Planned?
+    @State private var afterPlan: (() -> Void)?
     /// A remind-me sentence, already set (26 Nov): shown exactly as it will arrive, with Test and Undo.
     @State private var setReminder: OwnReminder?
     @State private var reminderBlocked = false
-    @State private var pendingPlan: ChainPlanner.Plan?
     @State private var renaming: Chain?
     /// "Put on Home Screen": the tool whose how-to is showing.
     @State private var homing: Chain?
@@ -568,7 +564,7 @@ struct BuilderView: View {
     @State private var forYou: [ForYou.Card] = []
     /// What Today for you is built from: the parked car and today's doses.
     @State private var facts = ForYou.Facts()
-    private var shownCards: [ForYou.Card] { (Launch.screenshots || builtIn != nil) ? [] : Array(forYou.prefix(shortScreen ? 1 : ForYou.maxCards)) }
+    private var shownCards: [ForYou.Card] { Launch.screenshots ? [] : Array(forYou.prefix(shortScreen ? 1 : ForYou.maxCards)) }
     /// Tools tab: the category a tile above was tapped for (the page scrolls to it), and the find-a-tool box.
     @State private var findTool = ""
     /// Ready for you: what Tenzy already noticed in the last two days' photos (a scam screenshot, a receipt, a flyer…).
@@ -623,17 +619,24 @@ struct BuilderView: View {
         .sheet(isPresented: $showingOnce, onDismiss: { if let c = onceSteps { onceSteps = nil; editing = c } }) {
             NavigationStack {
                 ShowOnceView { c, before, unsure in
-                    editGood = []; editGaps = []; editAsk = ""; editHint = unsure.map { L($0) }; editExample = before; onceSteps = c
+                    editHint = unsure.map { L($0) }; editExample = before; onceSteps = c
                 }
             }
         }
         .sheet(item: $editing, onDismiss: { editExample = nil; returnToMine(); if showDemo { dismissPage() } }) { c in
             NavigationStack {
-                ChainEditor(chain: c, hint: editHint, good: editGood, gaps: editGaps, ask: editAsk, example: editExample) { saved in
+                ChainEditor(chain: c, hint: editHint, example: editExample) { saved in
                     if let i = mine.firstIndex(where: { $0.id == saved.id }) { mine[i] = saved; persist(); editing = nil; editHint = nil }
                     else if BuilderLimits.canSave(savedCount: mine.count, isPremium: StoreManager.shared.isPremium) { mine.append(saved); persist(); editing = nil; editHint = nil }
                     else { proForSave() }   // keep the editor open so the built tool isn't lost; Save works again after upgrading
                 }
+            }
+        }
+        .sheet(item: $planned, onDismiss: { let go = afterPlan; afterPlan = nil; go?() }) { p in
+            NavigationStack {
+                PlanPage(p, onBuild: { c in buildPlanned(c) },
+                         onChange: { c, hint in closePlan { editHint = hint; editing = c } },
+                         onOpen: { b in closePlan { openInstead(b) } })
             }
         }
         .sheet(item: $running, onDismiss: returnToMine) { c in NavigationStack { ChainRunView(chain: c) } }
@@ -1093,7 +1096,7 @@ struct BuilderView: View {
         // Pure scale ladder — no step changes the CONTENT. Earlier the last two steps flipped Most loved from 6 tiles
         // to 3 mid-fit, which Manan saw as the Home "drawing 6 then dropping to 3" flicker on a tab change.
         return FitSteps(steps: [(1.1, false), (1.0, false), (0.94, false), (0.88, false), (0.82, false), (0.76, false), (0.7, false)],
-                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(builtIn != nil)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true, freeze: askFocused) { k, compact in
+                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true, freeze: askFocused) { k, compact in
             pad(AnyView(homeFace(k, compact: compact)))
         }
         .frame(maxHeight: .infinity, alignment: .top)
@@ -1122,7 +1125,6 @@ struct BuilderView: View {
             brandHero(k)
             if let qa = quickAnswer { quickAnswerCard(qa) }
             readyNow
-            if let b = builtIn { builtInCard(b) }
             if let r = setReminder { reminderCard(r) }
             if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             haveRow(k)
@@ -1136,7 +1138,7 @@ struct BuilderView: View {
             }
             // One more card at most: a photo Tenzy got ready, or what else today needs (a bill, a birthday…).
             let extra = shownCards.filter { $0.kind != .car && $0.kind != .dose }
-            if let r = ready.first, builtIn == nil { readyCard(r) }
+            if let r = ready.first { readyCard(r) }
             else if let c = extra.first { ForYouCards(cards: [c]) { Task { await loadForYou() } } }
             lovedRow(k, rows: 1)   // always 3 tiles, one row (Manan) — no 6↔3 flip, so no flicker
             if let t = TryNew.suggestion(used: Set(ToolDays.all().keys).union(HomePicks.uses.keys), day: ToolDays.day(Date())) {
@@ -1727,7 +1729,6 @@ struct BuilderView: View {
                 SectionLabel(text: "Or just say it", icon: "sparkles")
                 hero
                 if let qa = quickAnswer { quickAnswerCard(qa) }
-                if let b = builtIn { builtInCard(b) }
                 if let r = setReminder { reminderCard(r) }
                 if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             }
@@ -1847,7 +1848,7 @@ struct BuilderView: View {
     /// First visit only: "See it work in 10 seconds" sits in the line under the greeting (23 Nov: as its own card it
     /// pushed a full tab of tools below the screen on short phones). Tapping it runs a real job on a sample.
     private var offerFirstTry: Bool {
-        !triedFirst && !Launch.screenshots && builtIn == nil && ask.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        !triedFirst && !Launch.screenshots && ask.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
     private var firstTry: some View {
         HStack(spacing: 6) {
@@ -1882,7 +1883,7 @@ struct BuilderView: View {
         let q = ask.isEmpty ? "" : askSettled.trimmingCharacters(in: .whitespacesAndNewlines)
         // "Remind me to call mom next Friday at half past 3" is a reminder the arrow sets, not a tool to pick (10 Dec,
         // on Manan's iPhone it offered "Sum up a web page in 3 sentences" for the 3).
-        if q.count >= 3, builtIn == nil, !planning {
+        if q.count >= 3, !planning {
             let named = ReadyNow.kinds(in: q)
             let flows = ChainSame.unique(mine + ChainTemplates.listed)
             let reminder = ReminderWords.isReminder(q)
@@ -2015,7 +2016,7 @@ struct BuilderView: View {
 
     private func buildFromAsk() {
         if askVoice.running { askVoice.stop() }   // submitting is "done talking" — release the mic so the recording dot clears
-        builtIn = nil; note = nil; setReminder = nil; reminderBlocked = false
+        note = nil; setReminder = nil; reminderBlocked = false
         // "Remind me to call Mum at 6": set it now — one tap — and show exactly what was set, with Undo.
         if let r = ReminderWords.parse(ask) {
             var all = OwnReminders.load(); all.append(r)
@@ -2025,19 +2026,30 @@ struct BuilderView: View {
             ask = ""; HandyHaptics.success()
             return
         }
-        planning = true
+        planning = true; askFocused = false
         let request = ask
         Task {
-            let p = await ChainPlanner.plan(request)
-            await MainActor.run {
-                planning = false
-                pendingPlan = p
-                if let b = PlanCheck.builtIn(request) { withAnimation { builtIn = b }; return }
-                if let p { openPlanned(p, ask: request) }
-                else if let why = PlanCheck.cantBuild(request) { note = why }
-                else { note = "I couldn't tell what you'd like done. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it." }
-            }
+            let said = await ChainPlanner.said(request)
+            await MainActor.run { planning = false; planned = Planned(ask: request, said: said) }
         }
+    }
+
+    /// The plan's page goes first; what was chosen on it opens once it's gone.
+    private func closePlan(_ then: @escaping () -> Void) { afterPlan = then; planned = nil }
+    /// "Build it": kept exactly as the plan showed it, and opened ready to use.
+    private func buildPlanned(_ c: Chain) -> Bool {
+        let pro = StoreManager.shared.isPremium
+        guard pro || !c.needsPro, BuilderLimits.canSave(savedCount: mine.count, isPremium: pro) else { return false }
+        var made = c; made.name = ChainText.savedName(c)
+        mine.append(made); persist(); HandyHaptics.success(); ask = ""
+        closePlan { running = made }
+        return true
+    }
+    /// A tool of Tenzy's own, opened already set up when the sentence said how.
+    private func openInstead(_ b: PlanCheck.BuiltIn) {
+        if b.id == "contacts", let d = b.days { ContactsBackup.requestSchedule(days: d) }
+        if b.id == "smartruns", let k = b.autorun.flatMap(SmartRuns.Kind.init(rawValue:)) { SmartRunsView.switchOn = k }
+        NotificationCenter.default.post(name: .openTool, object: b.id, userInfo: ["from": "builder"])
     }
 
     /// One line to say it in, with the build button beside it — the same power in a third of the height.
@@ -2148,20 +2160,6 @@ struct BuilderView: View {
         shooting = true
     }
 
-    /// Open the editor on a planned tool, with an honest note of what it covers and what it can't do.
-    private func openPlanned(_ p: ChainPlanner.Plan, ask request: String) {
-        let r = PlanCheck.report(request, p.chain)
-        // The model's own list of what it couldn't do joins the rules' list, each said once.
-        editGood = r.good; editGaps = r.gaps + p.cannotDo.filter { g in !r.gaps.contains { $0.lowercased() == g.lowercased() } }; editAsk = request
-        // Said back before it's saved (28 Nov, Manan): what the request was read as, then the tool below it.
-        let read = PlanCheck.understood(request)
-        let guess = p.guessed ? "This is my best guess. Change, add or remove any step before you save." : nil
-        let hint = [read, guess].compactMap { $0 }.joined(separator: " ")
-        editHint = hint.isEmpty ? nil : hint
-        builtIn = nil
-        editing = p.chain
-    }
-
     /// A reminder said in the ask box, set: what, when, and how to check or take it back.
     private func reminderCard(_ r: OwnReminder) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
@@ -2204,7 +2202,6 @@ struct BuilderView: View {
         }
     }
 
-    /// "Tenzy already has this": the full tool first, building a custom one second.
     /// A sum, a tip or a conversion typed in the ask box, answered right there (10 Dec deep pass: "how many ml in
     /// 3 cups" only listed tools).
     private var quickAnswer: QuickAnswer.Answer? { ask.isEmpty ? nil : QuickAnswer.answer(askSettled) }
@@ -2225,28 +2222,6 @@ struct BuilderView: View {
         .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(HandyColor.accent.opacity(0.4), lineWidth: 1))
         .accessibilityIdentifier("home-quick-answer")
-    }
-
-    private func builtInCard(_ b: PlanCheck.BuiltIn) -> some View {
-        VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Label(L(b.cannot ?? "Tenzy already has a tool for this"), systemImage: b.cannot == nil ? "checkmark.seal.fill" : "info.circle.fill")
-                .font(HandyFont.bodyStrong).foregroundStyle(b.cannot == nil ? HandyColor.accent : HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true)
-            Text(L(b.name)).font(HandyFont.cardTitle)
-            Text(L(b.why)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-            Button {
-                let id = b.id; builtIn = nil
-                if id == "contacts", let d = b.days { ContactsBackup.requestSchedule(days: d) }
-                if id == "smartruns", let k = b.autorun.flatMap(SmartRuns.Kind.init(rawValue:)) { SmartRunsView.switchOn = k }
-                NotificationCenter.default.post(name: .openTool, object: id, userInfo: ["from": "builder"])
-            } label: {
-                Label(b.action.map { L($0) } ?? "\(L("Open")) \(L(b.name))", systemImage: "arrow.right.circle.fill").frame(maxWidth: .infinity)
-            }.primaryButton().accessibilityIdentifier("builtin-open")
-            if b.offerBuild, let p = pendingPlan {
-                Button(L("Build my own tool anyway")) { openPlanned(p, ask: ask) }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
-            }
-        }
-        .cardStyle(padding: HandySpacing.s16)
-        .overlay(RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous).stroke(HandyColor.accent, lineWidth: 1.5))
     }
 
     private func templateGrid(_ list: [Chain]) -> some View {
@@ -2375,10 +2350,6 @@ private struct ChainEditor: View {
     @State var chain: Chain
     /// A line from Describe it shown above the steps, e.g. that the tool is a best guess.
     var hint: String? = nil
-    /// From Describe it: what was asked for that this tool covers, what it can't do, and the request itself.
-    var good: [String] = []
-    var gaps: [String] = []
-    var ask: String = ""
     /// The person's own thing to try the steps on from the start (what "Show it once" was given).
     var example: ChainPayload? = nil
     var onSave: (Chain) -> Void
@@ -2427,7 +2398,6 @@ private struct ChainEditor: View {
                     Label(L(hint), systemImage: "sparkles").font(HandyFont.caption).foregroundStyle(HandyColor.accent)
                         .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12).padding(.bottom, HandySpacing.s12)
                 }
-                if !good.isEmpty || !gaps.isEmpty { coverage.padding(.bottom, HandySpacing.s12) }
                 if chain.steps.isEmpty, startChoice == nil {
                     startPicker
                 } else {
@@ -2599,36 +2569,6 @@ private struct ChainEditor: View {
     }
 
     /// First question of a new tool: what do you have? Everything offered after this fits the answer.
-    /// What you asked for vs. what this tool does — honest, so nothing is quietly left out.
-    private var coverage: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            if !ask.isEmpty {
-                Text("\u{201C}\(ask)\u{201D}").font(HandyFont.caption.italic()).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-            }
-            ForEach(good, id: \.self) { g in
-                Label { Text("\(L("Does")): \(L(g))").font(HandyFont.caption) } icon: { Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.green) }
-            }
-            ForEach(gaps, id: \.self) { g in
-                Label { Text("\(L("Can't do yet")): \(L(g))").font(HandyFont.caption) } icon: { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(HandyColor.amber) }
-            }
-            if !gaps.isEmpty {
-                Text(L("This tool does the rest. Tell us what's missing and we'll add it in a coming update.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
-                if let u = Self.requestURL(ask: ask, gaps: gaps) {
-                    Link(destination: u) { Label(L("Ask for it"), systemImage: "envelope") }.font(HandyFont.caption)
-                }
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .cardStyle(padding: HandySpacing.s12)
-    }
-
-    static func requestURL(ask: String, gaps: [String]) -> URL? {
-        var c = URLComponents(); c.scheme = "mailto"; c.path = SUPPORT_EMAIL
-        c.queryItems = [URLQueryItem(name: "subject", value: "Tenzy: please add to Build your own"),
-                        URLQueryItem(name: "body", value: "I asked for: \(ask)\n\nMissing: \(gaps.joined(separator: ", "))\n")]
-        return c.url
-    }
-
     /// The start of a new tool (Manan, 23 Nov: "the page is very bland… missing file types… what if they want a reminder
     /// tool?"). A bright card says what building does; then what you start with, each in its own colour with the files
     /// it takes; then the two ways a tool can come to you — at a time, or when something on the phone builds up; then
@@ -2859,160 +2799,164 @@ private struct ChainEditor: View {
         }
     }
 
-    private func defaults(_ b: Block) -> [String: String] {
-        switch b { case .shrinkImage: return ["mb": "2"]; case .summarize: return ["sentences": "3"]; case .convertImage: return ["format": "JPG"]; case .passportPhoto: return ["country": "us"]
-        case .watermark: return ["text": "For verification only"]; case .resizePhoto: return ["size": "413x531"]
-        case .stamp: return ["marks": StampPlan.standard.text]; case .addToList: return ["list": RunningList.defaultName]
-        case .chatLink: return ["cc": ChainText.callingCode(region: Locale.current.region?.identifier)]
-        case .videoTrim: return ["side": "first", "secs": "30"]; case .videoRotate: return ["turn": "right"]; case .videoShrink: return ["mb": "25"]
-        case .translate: return ["to": "en"]; case .rewrite: return ["style": "clear"]
-        case .pdfShrink: return ["mb": "5"]; case .pdfLock: return ["password": ""]; case .pdfPages: return ["pages": ""]
-        case .emojiFaces: return ["emoji": ChainText.faceEmojis[0]]; case .meme: return ["top": "", "bottom": ""]
-        case .videoSpeed: return ["speed": "slow"]; case .videoLoop: return ["style": "snap"]; case .videoCelebrate: return ["theme": "", "text": ""]; case .postTo: return ["platform": "tiktok"]
-        case .artFilter: return ["style": "sketch"]; case .voiceChange: return ["voice": "chipmunk"]
-        default: return [:] }
-    }
+    private func defaults(_ b: Block) -> [String: String] { Describe.defaults(b) }
 
-    @ViewBuilder private func settings(_ i: Int) -> some View {
-        switch chain.steps[i].block {
+    private func settings(_ i: Int) -> some View {
+        StepSettings(step: Binding(get: { i < chain.steps.count ? chain.steps[i] : ChainStep(block: .cleanText) }, set: { if i < chain.steps.count { chain.steps[i] = $0 } }), page: { pageBefore(i) })
+    }
+}
+
+/// The choices one step has, the same in the editor and on the plan "Describe it" shows.
+struct StepSettings: View {
+    @Binding var step: ChainStep
+    /// The page a stamp is placed on, as it looks before this step.
+    var page: () -> UIImage? = { nil }
+
+    @ViewBuilder var body: some View {
+        switch step.block {
         case .shrinkImage:
             // A short list of limits, down to the 20-50 KB that government and bank upload forms ask for.
-            let mb = Double(chain.steps[i].settings["mb"] ?? "2") ?? 2
-            Picker(L("Size limit"), selection: Binding(get: { mb }, set: { chain.steps[i].settings["mb"] = String($0) })) {
+            let mb = Double(step.settings["mb"] ?? "2") ?? 2
+            Picker(L("Size limit"), selection: Binding(get: { mb }, set: { step.settings["mb"] = String($0) })) {
                 ForEach((ChainImage.limits.contains(mb) ? ChainImage.limits : (ChainImage.limits + [mb]).sorted()), id: \.self) { v in Text(L("Under ") + ChainImage.limitLabel(v)).tag(v) }
             }.pickerStyle(.menu).font(HandyFont.caption)
         case .chatLink:
             HStack {
                 Text(L("Country code  +")).font(HandyFont.caption)
-                TextField(L("1"), text: Binding(get: { chain.steps[i].settings["cc"] ?? "1" }, set: { chain.steps[i].settings["cc"] = $0.filter(\.isNumber) }))
+                TextField(L("1"), text: Binding(get: { step.settings["cc"] ?? "1" }, set: { step.settings["cc"] = $0.filter(\.isNumber) }))
                     .keyboardType(.numberPad).font(HandyFont.caption).frame(width: 60)
                     .padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
             }
             Text(L("Used when the number is written without one.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .addToList:
-            TextField(L("Sheet name"), text: Binding(get: { chain.steps[i].settings["list"] ?? RunningList.defaultName }, set: { chain.steps[i].settings["list"] = $0 }))
+            TextField(L("Sheet name"), text: Binding(get: { step.settings["list"] ?? RunningList.defaultName }, set: { step.settings["list"] = $0 }))
                 .font(HandyFont.caption).autocorrectionDisabled().padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
             Text(L("Write {month} to start a fresh sheet each month. The sample shown here is not saved.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .stamp:
-            StampEditor(marks: Binding(get: { chain.steps[i].settings["marks"] ?? StampPlan.standard.text }, set: { chain.steps[i].settings["marks"] = $0 }), page: pageBefore(i))
+            StampEditor(marks: Binding(get: { step.settings["marks"] ?? StampPlan.standard.text }, set: { step.settings["marks"] = $0 }), page: page())
         case .watermark:
-            TextField(L("Words to write across it"), text: Binding(get: { chain.steps[i].settings["text"] ?? "" }, set: { chain.steps[i].settings["text"] = $0 }))
+            TextField(L("Words to write across it"), text: Binding(get: { step.settings["text"] ?? "" }, set: { step.settings["text"] = $0 }))
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
-            Text(L("Today's date is added each time it runs.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            Toggle(L("Add today's date each time it runs"), isOn: Binding(get: { step.settings["date"] != "no" }, set: { step.settings["date"] = $0 ? "yes" : "no" }))
+                .font(HandyFont.caption).tint(HandyColor.accent).accessibilityIdentifier("mark-date")
+        case .hideSensitive:
+            HandyFlow(spacing: HandySpacing.s8) {
+                ForEach(ChainText.hideWhat, id: \.id) { w in HChip(text: L(w.name), selected: step.covers == w.id) { step.settings["what"] = w.id } }
+            }
         case .resizePhoto:
-            Picker(L("Size"), selection: Binding(get: { chain.steps[i].settings["size"] ?? "413x531" }, set: { chain.steps[i].settings["size"] = $0 })) {
+            Picker(L("Size"), selection: Binding(get: { step.settings["size"] ?? "413x531" }, set: { step.settings["size"] = $0 })) {
                 ForEach(ChainImage.sizes, id: \.value) { s in Text(s.label).tag(s.value) }
             }.pickerStyle(.menu).font(HandyFont.caption)
         case .cleanText:
-            Segments(L("Keep as"), selection: Binding(get: { chain.steps[i].settings["shape"] ?? "lines" }, set: { chain.steps[i].settings["shape"] = $0 })) {
+            Segments(L("Keep as"), selection: Binding(get: { step.settings["shape"] ?? "lines" }, set: { step.settings["shape"] = $0 })) {
                 Text(L("Keep lines")).tag("lines"); Text(L("One paragraph")).tag("paragraph")
             }
         case .summarize:
-            let n = Int(chain.steps[i].settings["sentences"] ?? "3") ?? 3
-            Stepper("\(n) sentences", value: Binding(get: { n }, set: { chain.steps[i].settings["sentences"] = String($0) }), in: 1...8).font(HandyFont.caption)
-            Segments(L("As"), selection: Binding(get: { chain.steps[i].settings["format"] ?? "paragraph" }, set: { chain.steps[i].settings["format"] = $0 })) {
+            let n = Int(step.settings["sentences"] ?? "3") ?? 3
+            Stepper("\(n) sentences", value: Binding(get: { n }, set: { step.settings["sentences"] = String($0) }), in: 1...8).font(HandyFont.caption)
+            Segments(L("As"), selection: Binding(get: { step.settings["format"] ?? "paragraph" }, set: { step.settings["format"] = $0 })) {
                 Text(L("Paragraph")).tag("paragraph"); Text(L("Bullets")).tag("bullets")
             }
         case .videoShrink:
-            let limit = ChainText.videoLimit(chain.steps[i].settings["mb"])
-            Picker(L("Size limit"), selection: Binding(get: { limit }, set: { chain.steps[i].settings["mb"] = ChainPlanner.text($0) })) {
+            let limit = ChainText.videoLimit(step.settings["mb"])
+            Picker(L("Size limit"), selection: Binding(get: { limit }, set: { step.settings["mb"] = ChainPlanner.text($0) })) {
                 ForEach(ChainText.videoLimits.contains(limit) ? ChainText.videoLimits : (ChainText.videoLimits + [limit]).sorted(), id: \.self) { Text(L("Under ") + ChainImage.limitLabel($0)).tag($0) }
             }.pickerStyle(.menu).font(HandyFont.caption)
         case .returnBy:
-            Segments(L("Return window"), selection: Binding(get: { ChainText.returnDays(chain.steps[i].settings["days"]) }, set: { chain.steps[i].settings["days"] = String($0) })) {
+            Segments(L("Return window"), selection: Binding(get: { ChainText.returnDays(step.settings["days"]) }, set: { step.settings["days"] = String($0) })) {
                 ForEach(ChainText.returnWindows, id: \.self) { Text("\($0) days").tag($0) }
             }
         case .videoTrim:
-            Segments(L("Which part"), selection: Binding(get: { chain.steps[i].settings["side"] == "last" ? "last" : "first" }, set: { chain.steps[i].settings["side"] = $0 })) {
+            Segments(L("Which part"), selection: Binding(get: { step.settings["side"] == "last" ? "last" : "first" }, set: { step.settings["side"] = $0 })) {
                 Text(L("The start")).tag("first"); Text(L("The end")).tag("last")
             }
-            let secs = Int(chain.steps[i].settings["secs"] ?? "") ?? 30
-            Segments(L("How long"), selection: Binding(get: { secs }, set: { chain.steps[i].settings["secs"] = String($0) })) {
+            let secs = Int(step.settings["secs"] ?? "") ?? 30
+            Segments(L("How long"), selection: Binding(get: { secs }, set: { step.settings["secs"] = String($0) })) {
                 ForEach(ChainText.trimLengths.contains(secs) ? ChainText.trimLengths : (ChainText.trimLengths + [secs]).sorted(), id: \.self) { Text("\($0) sec").tag($0) }
             }
         case .videoRotate:
-            Segments(L("Turn"), selection: Binding(get: { chain.steps[i].settings["turn"] ?? "right" }, set: { chain.steps[i].settings["turn"] = $0 })) {
+            Segments(L("Turn"), selection: Binding(get: { step.settings["turn"] ?? "right" }, set: { step.settings["turn"] = $0 })) {
                 Text(L("Right")).tag("right"); Text(L("Left")).tag("left"); Text(L("Upside down")).tag("flip")
             }
         case .translate:
-            Picker(L("Into"), selection: Binding(get: { ChainText.languageCode(chain.steps[i].settings["to"]) }, set: { chain.steps[i].settings["to"] = $0 })) {
+            Picker(L("Into"), selection: Binding(get: { ChainText.languageCode(step.settings["to"]) }, set: { step.settings["to"] = $0 })) {
                 ForEach(ChainText.languages, id: \.code) { Text($0.name).tag($0.code) }
             }.pickerStyle(.menu).font(HandyFont.caption)
             Text(L("The first time you use a language, the phone may ask to download it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .speechText:
-            SpokenLanguageMenu(id: Binding(get: { chain.steps[i].settings["lang"] ?? "auto" }, set: { chain.steps[i].settings["lang"] = $0 }))
+            SpokenLanguageMenu(id: Binding(get: { step.settings["lang"] ?? "auto" }, set: { step.settings["lang"] = $0 }))
             Text(L("Set this to the language spoken in the recording. The first time, the phone may ask to download it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .rewrite:
-            Picker(L("Make it"), selection: Binding(get: { ChainText.rewriteStyle(chain.steps[i].settings["style"]) }, set: { chain.steps[i].settings["style"] = $0 })) {
+            Picker(L("Make it"), selection: Binding(get: { ChainText.rewriteStyle(step.settings["style"]) }, set: { step.settings["style"] = $0 })) {
                 ForEach(ChainText.rewriteStyles, id: \.id) { Text($0.name).tag($0.id) }
             }.pickerStyle(.menu).font(HandyFont.caption)
         case .pdfShrink:
-            let limit = ChainText.pdfLimit(chain.steps[i].settings["mb"])
-            Picker(L("Size limit"), selection: Binding(get: { limit }, set: { chain.steps[i].settings["mb"] = ChainPlanner.text($0) })) {
+            let limit = ChainText.pdfLimit(step.settings["mb"])
+            Picker(L("Size limit"), selection: Binding(get: { limit }, set: { step.settings["mb"] = ChainPlanner.text($0) })) {
                 ForEach(ChainText.pdfLimits.contains(limit) ? ChainText.pdfLimits : (ChainText.pdfLimits + [limit]).sorted(), id: \.self) { Text(L("Under ") + ChainImage.limitLabel($0)).tag($0) }
             }.pickerStyle(.menu).font(HandyFont.caption)
         case .pdfLock:
-            SecureField(L("Password"), text: Binding(get: { chain.steps[i].settings["password"] ?? "" }, set: { chain.steps[i].settings["password"] = $0 }))
+            SecureField(L("Password"), text: Binding(get: { step.settings["password"] ?? "" }, set: { step.settings["password"] = $0 }))
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
             Text(L("Kept on this phone with the tool. It is left out when you copy the tool to share.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            Toggle(L("Needs a password to open"), isOn: Binding(get: { chain.steps[i].settings["open"] != "0" }, set: { chain.steps[i].settings["open"] = $0 ? "1" : "0" }))
+            Toggle(L("Needs a password to open"), isOn: Binding(get: { step.settings["open"] != "0" }, set: { step.settings["open"] = $0 ? "1" : "0" }))
                 .font(HandyFont.caption).tint(HandyColor.accent)
-            TextField(L("Watermark words (optional)"), text: Binding(get: { chain.steps[i].settings["mark"] ?? "" }, set: { chain.steps[i].settings["mark"] = $0 }))
+            TextField(L("Watermark words (optional)"), text: Binding(get: { step.settings["mark"] ?? "" }, set: { step.settings["mark"] = $0 }))
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
                 .accessibilityIdentifier("lock-mark")
-            TextField(L("Who is this copy for? (optional)"), text: Binding(get: { chain.steps[i].settings["for"] ?? "" }, set: { chain.steps[i].settings["for"] = $0 }))
+            TextField(L("Who is this copy for? (optional)"), text: Binding(get: { step.settings["for"] ?? "" }, set: { step.settings["for"] = $0 }))
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
-            Segments(L("Watermark"), selection: Binding(get: { chain.steps[i].settings["style"] ?? "diagonal" }, set: { chain.steps[i].settings["style"] = $0 })) {
+            Segments(L("Watermark"), selection: Binding(get: { step.settings["style"] ?? "diagonal" }, set: { step.settings["style"] = $0 })) {
                 ForEach(PDFSecure.Protection.Style.allCases) { Text(L($0.title)).tag($0.rawValue) }
             }
-            Toggle(L("Block printing"), isOn: Binding(get: { chain.steps[i].settings["noprint"] == "1" }, set: { chain.steps[i].settings["noprint"] = $0 ? "1" : "0" }))
+            Toggle(L("Block printing"), isOn: Binding(get: { step.settings["noprint"] == "1" }, set: { step.settings["noprint"] = $0 ? "1" : "0" }))
                 .font(HandyFont.caption).tint(HandyColor.accent)
-            Toggle(L("Block copying the words"), isOn: Binding(get: { chain.steps[i].settings["nocopy"] == "1" }, set: { chain.steps[i].settings["nocopy"] = $0 ? "1" : "0" }))
+            Toggle(L("Block copying the words"), isOn: Binding(get: { step.settings["nocopy"] == "1" }, set: { step.settings["nocopy"] = $0 ? "1" : "0" }))
                 .font(HandyFont.caption).tint(HandyColor.accent)
         case .pdfPages:
-            TextField(L("Pages, e.g. 1-3, 5 (empty keeps all)"), text: Binding(get: { chain.steps[i].settings["pages"] ?? "" }, set: { chain.steps[i].settings["pages"] = $0 }))
+            TextField(L("Pages, e.g. 1-3, 5 (empty keeps all)"), text: Binding(get: { step.settings["pages"] ?? "" }, set: { step.settings["pages"] = $0 }))
                 .keyboardType(.numbersAndPunctuation).autocorrectionDisabled()
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
         case .emojiFaces:
-            Segments(L("Emoji"), selection: Binding(get: { ChainText.faceEmoji(chain.steps[i].settings["emoji"]) }, set: { chain.steps[i].settings["emoji"] = $0 })) {
+            Segments(L("Emoji"), selection: Binding(get: { ChainText.faceEmoji(step.settings["emoji"]) }, set: { step.settings["emoji"] = $0 })) {
                 ForEach(ChainText.faceEmojis, id: \.self) { Text($0).tag($0) }
             }
         case .meme:
-            TextField(L("Top line"), text: Binding(get: { chain.steps[i].settings["top"] ?? "" }, set: { chain.steps[i].settings["top"] = $0 }))
+            TextField(L("Top line"), text: Binding(get: { step.settings["top"] ?? "" }, set: { step.settings["top"] = $0 }))
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8)).accessibilityIdentifier("meme-top")
-            TextField(L("Bottom line"), text: Binding(get: { chain.steps[i].settings["bottom"] ?? "" }, set: { chain.steps[i].settings["bottom"] = $0 }))
+            TextField(L("Bottom line"), text: Binding(get: { step.settings["bottom"] ?? "" }, set: { step.settings["bottom"] = $0 }))
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8)).accessibilityIdentifier("meme-bottom")
             Text(L("Leave them empty to type new words every time you run the tool.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .videoSpeed:
-            Segments(L("Speed"), selection: Binding(get: { ChainText.speeds.first { $0.id == chain.steps[i].settings["speed"] }?.id ?? "slow" }, set: { chain.steps[i].settings["speed"] = $0 })) {
+            Segments(L("Speed"), selection: Binding(get: { ChainText.speeds.first { $0.id == step.settings["speed"] }?.id ?? "slow" }, set: { step.settings["speed"] = $0 })) {
                 ForEach(ChainText.speeds, id: \.id) { Text($0.name).tag($0.id) }
             }
         case .artFilter:
-            Picker(L("Style"), selection: Binding(get: { PixelArt.style(chain.steps[i].settings["style"]) }, set: { chain.steps[i].settings["style"] = $0 })) {
+            Picker(L("Style"), selection: Binding(get: { PixelArt.style(step.settings["style"]) }, set: { step.settings["style"] = $0 })) {
                 ForEach(PixelArt.styles, id: \.id) { Text($0.name).tag($0.id) }
             }.pickerStyle(.menu).font(HandyFont.caption)
         case .voiceChange:
-            let current = ChainText.voices.first { $0.id == chain.steps[i].settings["voice"] }?.id ?? "chipmunk"
+            let current = ChainText.voices.first { $0.id == step.settings["voice"] }?.id ?? "chipmunk"
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(ChainText.voices, id: \.id) { v in
-                    HChip(text: "\(ChainText.voiceLooks[v.id]?.emoji ?? "") \(L(v.name))", selected: current == v.id) { chain.steps[i].settings["voice"] = v.id }
+                    HChip(text: "\(ChainText.voiceLooks[v.id]?.emoji ?? "") \(L(v.name))", selected: current == v.id) { step.settings["voice"] = v.id }
                 }
             }
         case .videoCelebrate:
-            Picker(L("Celebration"), selection: Binding(get: { chain.steps[i].settings["theme"] ?? "" }, set: { chain.steps[i].settings["theme"] = $0 })) {
+            Picker(L("Celebration"), selection: Binding(get: { step.settings["theme"] ?? "" }, set: { step.settings["theme"] = $0 })) {
                 Text(L("The next one coming up")).tag("")
                 ForEach(Celebrate.ordered()) { t in Text("\(t.emoji) \(L(t.name))").tag(t.id) }
             }.pickerStyle(.menu).font(HandyFont.caption)
-            TextField(L("Words on the video (empty = the greeting)"), text: Binding(get: { chain.steps[i].settings["text"] ?? "" }, set: { chain.steps[i].settings["text"] = $0 }))
+            TextField(L("Words on the video (empty = the greeting)"), text: Binding(get: { step.settings["text"] ?? "" }, set: { step.settings["text"] = $0 }))
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
                 .accessibilityIdentifier("celebrate-block-words")
             Text(L("For looks, light, motion, dragging the words and any typed celebration, open Video effects.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .postTo:
-            let current = SocialPost.platform(chain.steps[i].settings["platform"] ?? "")?.id ?? "tiktok"
+            let current = SocialPost.platform(step.settings["platform"] ?? "")?.id ?? "tiktok"
             HandyFlow(spacing: 6) {
                 ForEach(SocialPost.platforms) { p in
-                    HChip(text: L(p.name), selected: current == p.id) { chain.steps[i].settings["platform"] = p.id }
+                    HChip(text: L(p.name), selected: current == p.id) { step.settings["platform"] = p.id }
                 }
             }
             if let p = SocialPost.platform(current) {
@@ -3020,33 +2964,33 @@ private struct ChainEditor: View {
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
         case .videoLoop:
-            let current = Boomerang.style(chain.steps[i].settings["style"]).id
+            let current = Boomerang.style(step.settings["style"]).id
             HandyFlow(spacing: 6) {
                     ForEach(Boomerang.styles) { st in
-                        HChip(text: "\(st.emoji) \(L(st.name))", selected: current == st.id) { chain.steps[i].settings["style"] = st.id }
+                        HChip(text: "\(st.emoji) \(L(st.name))", selected: current == st.id) { step.settings["style"] = st.id }
                     }
                 }
             Text(L(Boomerang.style(current).line)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .convertImage:
-            Segments(L("Format"), selection: Binding(get: { chain.steps[i].settings["format"] ?? "JPG" }, set: { chain.steps[i].settings["format"] = $0 })) {
+            Segments(L("Format"), selection: Binding(get: { step.settings["format"] ?? "JPG" }, set: { step.settings["format"] = $0 })) {
                 ForEach(ImageStudio.Format.allCases, id: \.rawValue) { Text($0.rawValue).tag($0.rawValue) }
             }
         case .photoPdf:
-            Segments(L("Page size"), selection: Binding(get: { chain.steps[i].settings["pagesize"] ?? "auto" }, set: { chain.steps[i].settings["pagesize"] = $0 })) {
+            Segments(L("Page size"), selection: Binding(get: { step.settings["pagesize"] ?? "auto" }, set: { step.settings["pagesize"] = $0 })) {
                 Text(L("Fit the photo")).tag("auto"); Text(L("A4")).tag("a4"); Text(L("US Letter")).tag("letter")
             }
-            Toggle(L("Searchable text (find & copy)"), isOn: Binding(get: { chain.steps[i].settings["searchable"] != "false" }, set: { chain.steps[i].settings["searchable"] = $0 ? "true" : "false" })).font(HandyFont.caption)
+            Toggle(L("Searchable text (find & copy)"), isOn: Binding(get: { step.settings["searchable"] != "false" }, set: { step.settings["searchable"] = $0 ? "true" : "false" })).font(HandyFont.caption)
         case .readAloud:
-            Segments(L("Speed"), selection: Binding(get: { chain.steps[i].settings["speed"] ?? "normal" }, set: { chain.steps[i].settings["speed"] = $0 })) {
+            Segments(L("Speed"), selection: Binding(get: { step.settings["speed"] ?? "normal" }, set: { step.settings["speed"] = $0 })) {
                 Text(L("Slow")).tag("slow"); Text(L("Normal")).tag("normal"); Text(L("Fast")).tag("fast")
             }
         case .makeQr:
-            Segments(L("Sturdiness"), selection: Binding(get: { chain.steps[i].settings["sturdiness"] ?? "normal" }, set: { chain.steps[i].settings["sturdiness"] = $0 })) {
+            Segments(L("Sturdiness"), selection: Binding(get: { step.settings["sturdiness"] ?? "normal" }, set: { step.settings["sturdiness"] = $0 })) {
                 Text(L("Normal")).tag("normal"); Text(L("High")).tag("high")
             }
             Text(L("High survives scuffs and a logo in the middle.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .passportPhoto:
-            Picker(L("Country"), selection: Binding(get: { chain.steps[i].settings["country"] ?? "us" }, set: { chain.steps[i].settings["country"] = $0 })) {
+            Picker(L("Country"), selection: Binding(get: { step.settings["country"] ?? "us" }, set: { step.settings["country"] = $0 })) {
                 ForEach(PassportPhoto.specs) { Text(L($0.name)).tag($0.id) }
             }.font(HandyFont.caption)
         default: EmptyView()
