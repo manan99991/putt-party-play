@@ -7,15 +7,19 @@ package com.handytools.app.tools.builder
 class OwnPlan(private val reader: OwnReader, say: List<String>) {
     private val say = say.filter { !it.startsWith("#") && '\t' in it }.associate { it.substringBefore('\t') to it.substringAfter('\t') }
     /** [sure]: go straight to the plan page. Otherwise [other] is the second choice for one short question. */
-    class Settled(val steps: List<String>, val chain: Chain?, val sure: Boolean, val other: List<String>? = null, val otherChain: Chain? = null)
+    class Settled(val steps: List<String>, val chain: Chain?, val sure: Boolean, val other: List<String>? = null, val otherChain: Chain? = null) {
+        /** Part of it Tenzy can't do: the plan says so. */ val partly get() = "none" in steps && steps.size > 1
+    }
 
     private fun told(step: String, v: Map<String, String>) = Regex("""\[([^\]]*)]""").replace(say.getValue(step)) { m ->
         m.groupValues[1].split('|').firstOrNull { alt -> SLOT.findAll(alt).all { it.groupValues[1] in v } }?.let { alt -> SLOT.replace(alt) { v.getValue(it.groupValues[1]) } }.orEmpty() }
 
     /** The steps as a real chain, or null when the planner has no such steps, or they can't hand each other what they need. */
-    fun chain(steps: List<String>, said: List<Pair<String, String>>): Chain? {
+    fun chain(words: String, steps: List<String>, said: List<Pair<String, String>>): Chain? {
         val left = said.toMutableList(); val out = ArrayList<Step>(); var kind: Kind? = null; var finish: Finish? = null
+        val given = ArrayList<Pair<Int, Map<String, String>>>()
         for (s in steps) {
+            if (s == "none") continue
             if (s.startsWith(">")) { finish = Finish(if (s == ">email") "mail" else s.drop(1), left.firstOrNull { it.first == "who" && '@' in it.second }?.second.orEmpty().takeIf { s == ">email" }.orEmpty()); continue }
             val block = Block.entries.firstOrNull { it.id == s } ?: return null; val line = say[s] ?: return null
             // The first value of each sort goes to the first step that takes one.
@@ -23,10 +27,13 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
             val made = (Describe.read(told(s, v), answered = true) as? Describe.Said.Plan)?.chain?.steps?.firstOrNull { it.block == block } ?: Step(block, defaults(block))
             for (f in fetch(kind, block.takes)) { out += Step(f, defaults(f)); kind = f.gives }
             if (kind != null && !kind.feeds(block.takes)) return null
-            out += made; kind = block.gives
+            if (v.isNotEmpty()) given += out.size to made.settings
+            out += Step(block, defaults(block)); kind = block.gives
         }
         if (out.isEmpty()) return null
-        val c = Chain(java.util.UUID.randomUUID().toString(), "", out, finish); return if (c.problem() != null) null else c.copy(name = ChainPlanner.named(c))
+        // Ways of doing it (which voice, which drawing, how polite) come from the words as before; values the reader pointed at go on top.
+        val filled = PlanFill.settings(PlanSpeed.plain(PlanNumbers.digits(words)), Chain(java.util.UUID.randomUUID().toString(), "", out, finish)); if (filled.steps.size != out.size) return null
+        val c = filled.copy(steps = filled.steps.mapIndexed { i, s -> given.firstOrNull { it.first == i }?.let { s.copy(settings = s.settings + it.second) } ?: s }); return if (c.problem() != null) null else c.copy(name = ChainPlanner.named(c))
     }
     /** What has to be read or listened to first, so that a step gets what it works with. */
     private fun fetch(have: Kind?, need: Kind): List<Block> = when {
@@ -47,7 +54,7 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
         val said = h.values.map { (k, s, e) -> k to words.substring(s, e) }
         val asks = rules.firstOrNull() == listOf("?"); val ru = rules.filter { it != listOf("?") }; val b = ru.firstOrNull()
         val speaks = against(words, a); val ok = fits(a) && !speaks
-        fun chain(s: List<String>) = chain(first(h.start, s), said)
+        fun chain(s: List<String>) = chain(words, first(h.start, s), said)
         if (b != null && core(a) == core(b)) return if (ok || fits(a) && p > .97) Settled(a, chain(a), true) else Settled(a, chain(a), false, h.steps.getOrNull(1), h.steps.getOrNull(1)?.let(::chain))
         val need = if (b != null && rulesSure && !asks && b != NONE && b.none { it in no }) LIMIT_RULES_SURE else LIMIT
         if (ok && p >= need) return Settled(a, chain(a), true)
