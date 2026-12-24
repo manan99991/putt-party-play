@@ -20,6 +20,7 @@ class OwnReader(numbers: InputStream, pieces: InputStream, labels: InputStream) 
     private val t = HashMap<String, Table>()
     private val piece = HashMap<String, Int>(80_000); private val score: FloatArray; private var longest = 1; private val unknown: Float
     private val names: Map<String, List<String>>; private val twins: List<Pair<Int, Int>>
+    private val family: List<Map<String, String>>; private val takes = HashMap<String, String>(); private val gives = HashMap<String, String>()
     private val d: Int; private val layers: Int
     private val items get() = names.getValue("item")
 
@@ -36,6 +37,7 @@ class OwnReader(numbers: InputStream, pieces: InputStream, labels: InputStream) 
         score = sc.toFloatArray(); unknown = score.min() - 10
         val g = HashMap<String, MutableList<String>>(); labels.bufferedReader().forEachLine { l -> val i = l.indexOf('\t'); g.getOrPut(l.substring(0, i)) { ArrayList() } += l.substring(i + 1) }
         names = g; twins = g["twin"].orEmpty().map { x -> x.split(" ").let { g.getValue("item").indexOf(it[0]) to g.getValue("item").indexOf(it[1]) } }
+        family = g["family"].orEmpty().map { x -> x.split(" ").associate { it.substringBefore('=') to it.substringAfter('=') } }; g["hands"].orEmpty().forEach { val p = it.split(" "); takes[p[0]] = p[1]; gives[p[0]] = p[2] }
         d = t.getValue("q").cols; layers = (0..99).first { "L$it.output.dense.weight" !in t }
     }
 
@@ -96,8 +98,7 @@ class OwnReader(numbers: InputStream, pieces: InputStream, labels: InputStream) 
         val on = each("on", "bo"); val off = each("off", "bf")
         val pool = lin(h, n, "pool"); soft(pool, 0, n); val g = FloatArray(d) { z -> var x = h[z]; for (j in 0 until n) x += pool[j] * h[j * d + z]; x }; val top = lin(g, 1, "top.0"); gelu(top)
         val want = lin(top, 1, "want"); soft(want, 0, want.size); val start = lin(top, 1, "start"); val route = lin(top, 1, "route"); val tag = lin(h, n, "tag"); val tags = names.getValue("tag")
-        val vals = ArrayList<Triple<String, Int, Int>>(); var last = 0
-        where.forEachIndexed { i, r -> val o = (a.size + 2 + i) * tags.size; val k = tags.indices.maxBy { tag[o + it] }; if (k != 0) { if (last == k) vals[vals.size - 1] = vals.last().copy(third = r.last + 1) else vals += Triple(tags[k], r.first, r.last + 1) }; last = k }
+        val vals = values(words, where, IntArray(where.size) { i -> val o = (a.size + 2 + i) * tags.size; tags.indices.maxBy { tag[o + it] } }).map { Triple(tags[it[0]], it[1], it[2]) }
         val plans = plans(on, off, order); val wi = want.indices.maxBy { want[it] }; val routes = names.getValue("route")
         return Heard(names.getValue("want")[wi], want[wi], names.getValue("start")[start.indices.maxBy { start[it] }], plans, sure(on, off, plans.firstOrNull().orEmpty()), items.indices.filter { off[it] > 0 }.map { items[it] },
             routes.indices.sortedByDescending { route[it] }.map { routes[it] to route[it] }, vals)
@@ -112,7 +113,22 @@ class OwnReader(numbers: InputStream, pieces: InputStream, labels: InputStream) 
         fun add(turn: List<Int>) { val b = base.toMutableSet(); for (x in turn) if (!b.remove(x)) b.add(x); if (b.isNotEmpty()) out += turn.map { abs(on[it]) }.sum() to b.sortedBy { order[it] }.map { items[it] } }
         add(emptyList()); for (x in near) add(listOf(x)); for (a in near.indices) for (b in a + 1 until near.size) add(listOf(near[a], near[b]))
         if (base.isEmpty()) on.indices.sortedByDescending { on[it] }.take(3).forEach { out += -on[it] to listOf(items[it]) }
-        return out.sortedBy { it.first }.map { it.second }.distinctBy { same(it) }.take(3)
+        return out.sortedBy { it.first }.map { repair(it.second) }.distinctBy { same(it) }.take(3)
+    }
+    /** One saying, several steps: which one depends on what the step before it hands on. Sound that is worked on afterwards wasn't to be thrown away. */
+    private fun repair(steps: List<String>): List<String> {
+        val out = ArrayList<String>(); var k: String? = null
+        steps.forEachIndexed { i, s -> var x = s; if (i > 0) for (f in family) { val y = f[k]; if (y != null && x in f.values && y != x && y !in steps) { x = y; break } }; if (x !in out) out += x; gives[x]?.takeIf { it != "none" }?.let { k = it } }
+        val m = out.indexOf("videoMute"); if (m >= 0 && "videoAudio" !in out && out.drop(m + 1).any { takes[it] == "audio" }) out[m] = "videoAudio"
+        return out
+    }
+    /** Places in the sentence from the pieces' marks: whole words, and one piece left out in the middle doesn't break a value in two. */
+    private fun values(text: String, where: List<IntRange>, tags: IntArray): List<IntArray> {
+        val v = ArrayList<IntArray>(); var last = -9
+        for (i in tags.indices) { val k = tags[i]; if (k == 0) continue; if (v.isNotEmpty() && v.last()[0] == k && i - last <= 2) v.last()[2] = where[i].last + 1 else v += intArrayOf(k, where[i].first, where[i].last + 1); last = i }
+        fun w(c: Char) = c.isLetterOrDigit() && c.code < 0x2e80 || c.code in 0x900..0x97f
+        for (x in v) { while (x[1] > 0 && w(text[x[1] - 1]) && w(text[x[1]])) x[1]--; while (x[2] < text.length && w(text[x[2]]) && w(text[x[2] - 1])) x[2]++ }
+        return v
     }
     /** Reading and copying words comes by itself, so a plan is the same with or without it. */
     private fun same(s: List<String>): Set<String> { val core = s.filter { it !in FETCH }; return (core.ifEmpty { s.takeLast(1) }).toSet() }

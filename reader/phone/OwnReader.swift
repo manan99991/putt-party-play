@@ -16,7 +16,7 @@ final class OwnReader: @unchecked Sendable {
     private static let fetch: Set<String> = ["readText", "pdfText", "speechText", "videoAudio", "pageText", "cleanText", "@fileviewer"]
     private var t: [String: Table] = [:]
     private var piece: [[UInt32]: Int] = [:], score: [Float] = [], longest = 1, unknown: Float = 0
-    private var names: [String: [String]] = [:], twins: [(Int, Int)] = [], d = 0, layers = 0
+    private var names: [String: [String]] = [:], twins: [(Int, Int)] = [], family: [[String: String]] = [], takes: [String: String] = [:], gives: [String: String] = [:], d = 0, layers = 0
     private var items: [String] { names["item"] ?? [] }
 
     init?(numbers: Data, pieces: String, labels: String) {
@@ -41,6 +41,8 @@ final class OwnReader: @unchecked Sendable {
         for l in labels.split(separator: "\n") { let p = l.split(separator: "\t", maxSplits: 1); if p.count == 2 { names[String(p[0]), default: []].append(String(p[1])) } }
         let it = names["item"] ?? []
         twins = (names["twin"] ?? []).compactMap { let p = $0.split(separator: " "); guard p.count == 2, let a = it.firstIndex(of: String(p[0])), let b = it.firstIndex(of: String(p[1])) else { return nil }; return (a, b) }
+        family = (names["family"] ?? []).map { Dictionary(uniqueKeysWithValues: $0.split(separator: " ").compactMap { let p = $0.split(separator: "="); return p.count == 2 ? (String(p[0]), String(p[1])) : nil }) }
+        for l in names["hands"] ?? [] { let p = l.split(separator: " ").map(String.init); if p.count == 3 { takes[p[0]] = p[1]; gives[p[0]] = p[2] } }
         guard let q = t["q"], q.rows == it.count else { return nil }
         d = q.cols; while t["L\(layers).output.dense.weight"] != nil { layers += 1 }
     }
@@ -116,11 +118,11 @@ final class OwnReader: @unchecked Sendable {
         var top = lin(g, 1, "top.0"); gelu(&top); var want = lin(top, 1, "want"); soft(&want, 0, want.count)
         let start = lin(top, 1, "start"), route = lin(top, 1, "route"), tag = lin(h, n, "tag"), tags = names["tag"]!, routes = names["route"]!
         func most(_ x: ArraySlice<Float>) -> Int { x.indices.max { x[$0] < x[$1] }! - x.startIndex }
-        var out = Heard(); out.want = names["want"]![most(want[...])]; out.wantChance = want.max()!; out.start = names["start"]![most(start[...])]; var last = 0
-        for (i, r) in place.enumerated() { let o = (a.count + 2 + i) * tags.count, k = most(tag[o..<o + tags.count]); if k != 0 { if last == k { out.values[out.values.count - 1].range = out.values.last!.range.lowerBound..<r.upperBound } else { out.values.append((tags[k], r)) } }; last = k }
+        var out = Heard(); out.want = names["want"]![most(want[...])]; out.wantChance = want.max()!; out.start = names["start"]![most(start[...])]
+        out.values = values(words, place, place.indices.map { i in let o = (a.count + 2 + i) * tags.count; return most(tag[o..<o + tags.count]) }).map { (tags[$0.0], $0.1..<$0.2) }
         out.steps = plans(on, off, order); out.chance = sure(on, off, out.steps.first ?? []); out.mustNot = (0..<I).filter { off[$0] > 0 }.map { items[$0] }
         out.scores = routes.indices.sorted { route[$0] > route[$1] }.map { (routes[$0], route[$0]) }
-        for s in out.steps.first ?? [] { out.chances[s] = Double(1 / (1 + exp(-on[items.firstIndex(of: s)!]))) }
+        for s in out.steps.first ?? [] { if let i = items.firstIndex(of: s) { out.chances[s] = Double(1 / (1 + exp(-on[i]))) } }
         return out
     }
     /// How likely the whole plan is: every step in it and every step left out.
@@ -134,7 +136,27 @@ final class OwnReader: @unchecked Sendable {
         add([]); for x in near { add([x]) }; for a in near.indices { for b in near.indices where b > a { add([near[a], near[b]]) } }
         if base.isEmpty { for i in on.indices.sorted(by: { on[$0] > on[$1] }).prefix(3) { out.append((-on[i], [items[i]])) } }
         var seen: Set<Set<String>> = [], res: [[String]] = []
-        for (_, s) in out.enumerated().sorted(by: { ($0.element.0, $0.offset) < ($1.element.0, $1.offset) }).map(\.element) where res.count < 3 { let core = s.filter { !Self.fetch.contains($0) }; if seen.insert(Set(core.isEmpty ? Array(s.suffix(1)) : core)).inserted { res.append(s) } }
+        for (_, s) in out.enumerated().sorted(by: { ($0.element.0, $0.offset) < ($1.element.0, $1.offset) }).map(\.element) where res.count < 3 { let s = repair(s); let core = s.filter { !Self.fetch.contains($0) }; if seen.insert(Set(core.isEmpty ? Array(s.suffix(1)) : core)).inserted { res.append(s) } }
         return res
+    }
+    /// One saying, several steps: which one depends on what the step before it hands on. Sound that is worked on afterwards wasn't to be thrown away.
+    private func repair(_ steps: [String]) -> [String] {
+        var out: [String] = [], k: String?
+        for (i, s) in steps.enumerated() {
+            var x = s
+            if i > 0, let k { for f in family { if let y = f[k], f.values.contains(x), y != x, !steps.contains(y) { x = y; break } } }
+            if !out.contains(x) { out.append(x) }
+            if let g = gives[x], g != "none" { k = g }
+        }
+        if let m = out.firstIndex(of: "videoMute"), !out.contains("videoAudio"), out[(m + 1)...].contains(where: { takes[$0] == "audio" }) { out[m] = "videoAudio" }
+        return out
+    }
+    /// Places in the sentence from the pieces' marks: whole words, and one piece left out in the middle doesn't break a value in two.
+    private func values(_ text: String, _ place: [Range<Int>], _ tags: [Int]) -> [(Int, Int, Int)] {
+        let u = Array(text.utf16); var v: [(Int, Int, Int)] = [], last = -9
+        for (i, k) in tags.enumerated() where k != 0 { if let l = v.last, l.0 == k, i - last <= 2 { v[v.count - 1].2 = place[i].upperBound } else { v.append((k, place[i].lowerBound, place[i].upperBound)) }; last = i }
+        func w(_ c: UInt16) -> Bool { if (0x900...0x97F).contains(c) { return true }; guard c < 0x2E80, let s = Unicode.Scalar(c) else { return false }; return CharacterSet.alphanumerics.contains(s) }
+        for i in v.indices { while v[i].1 > 0, w(u[v[i].1 - 1]), w(u[v[i].1]) { v[i].1 -= 1 }; while v[i].2 < u.count, w(u[v[i].2]), w(u[v[i].2 - 1]) { v[i].2 += 1 } }
+        return v
     }
 }

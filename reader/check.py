@@ -48,21 +48,10 @@ for x in ex:
     if x['rt']:
         k=[gen.ROUTES[i] for i in np.argsort(-o[5])[:3]]; r1[2]+=1; r1[0]+=k[0] in x['rt']; r1[1]+=any(i in x['rt'] for i in k)
     if x['src']=='tool': wr[1]+=1; wr[0]+=k[0] in x['rt']
-    if x['src'][:2] not in('do','ne','fi'): got=None
-    if x['plan'] and x['ord']:
-        no=[i for i,v in x['it'].items() if v<0]; kept.append((x['g']+':'+x['src'],x['t'],'+'.join(x['ord']),no[0] if no else '',score.plans(*o[2:5])))
-        if x['src']=='file': f[1]+=1; f[0]+=score.right(kept[-1][4][0],kept[-1][2])
     got=[(s,e,n) for n,s,e in score.spans(x['t'],pl,o[6].argmax(-1)[off:off+len(pl)])]
-    if x['src'][:2] not in('do','ne','fi'): got=None
     if x['plan'] and x['ord']:
         no=[i for i,v in x['it'].items() if v<0]; kept.append((x['g']+':'+x['src'],x['t'],'+'.join(x['ord']),no[0] if no else '',score.plans(*o[2:5])))
         if x['src']=='file': f[1]+=1; f[0]+=score.right(kept[-1][4][0],kept[-1][2])
-    tg=o[6].argmax(-1)[off:off+len(pl)]; got=[]; last='O'
-    for (a,b),k in zip(pl,tg):
-        n=gen.TAGS[k]
-        if n!='O' and last==n and got: got[-1][1]=b
-        elif n!='O': got.append([a,b,n])
-        last=n
     if x['src'][:2] not in('do','ne','fi'): continue
     g=lambda q:set((x['t'][a:b].strip(' ,.!?。、，"“”「」'),n) for a,b,n in q); A,B=g(x['sp']),g(got); sp[0]+=len(A&B); sp[1]+=len(B); sp[2]+=len(A)
 score.report('kept apart',[(a.split(':')[0]+':',b,c,d,e) for a,b,c,d,e in kept]); 

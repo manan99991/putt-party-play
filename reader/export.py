@@ -18,5 +18,7 @@ if __name__=='__main__':
     with open(D+'/labels.txt','w',encoding='utf8') as f:
         for k,l in(('want',gen.WANT),('start',gen.START),('item',gen.ITEMS),('route',gen.ROUTES),('tag',gen.TAGS),('kind',gen.KINDS),('mark',gen.MARKS)):
             for x in l: f.write(k+'\t'+x+'\n')
+        for x in score.FAMILY: f.write('family\t'+' '.join(a+'='+b for a,b in x.items())+'\n')
+        for x in gen.ITEMS: f.write('hands\t'+x+' '+gen.TAKES.get(x,'none')+' '+gen.GIVES.get(x,'none')+'\n')
         for a,b in score.TWINS: f.write('twin\t'+a+' '+b+'\n')
-    import os; print('reader.bin',round(os.path.getsize(D+'/reader.bin')/1e6,1),'MB'); print(sorted((k,v.shape) for k,v in T.items() if 'layer.1' not in k and 'layer.2' not in k and 'layer.3' not in k))
+    import os; print('reader.bin',round(os.path.getsize(D+'/reader.bin')/1e6,1),'MB')
