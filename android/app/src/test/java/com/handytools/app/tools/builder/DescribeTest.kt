@@ -126,6 +126,26 @@ class DescribeTest {
         for (ask in listOf("compress my photo but keep the location", "make a gif from my video but keep the sound")) { assertTrue(ask, plan(ask).not.any { "keep the" in it }); assertEquals(ask, 0, plan(ask).more.size) }
         assertEquals(emptyList<String>(), plan("shrink my video but keep the sound").not); assertEquals(emptyList<String>(), plan("speed up my video but keep the sound").not)
     }
+    /** Every number, length and count that is said is in the plan, or the page says it isn't. */
+    @Test fun noNumberIsLostInSilence() {
+        fun one(ask: String, b: Block, k: String, v: String) { val p = plan(ask); assertEquals(ask, v, p.chain.steps.firstOrNull { it.block == b }?.settings?.get(k)); assertEquals(ask, emptyList<String>(), p.not) }
+        for (ask in listOf("trim my video to one minute", "recorta mi video a un minuto", "把我的视频剪到一分钟", "cut my video to the first 1 minute")) one(ask, Block.VIDEO_TRIM, "secs", "60")
+        one("cut my video down to the first two minutes", Block.VIDEO_TRIM, "secs", "120"); one("schneide mein Video auf zwei Minuten", Block.VIDEO_TRIM, "secs", "120"); one("trim my video to half a minute", Block.VIDEO_TRIM, "secs", "30"); one("trim my video to 1.5 minutes", Block.VIDEO_TRIM, "secs", "90")
+        one("summarise my pdf in five sentences", Block.SUMMARIZE, "sentences", "5"); one("résume mon pdf en cinq phrases", Block.SUMMARIZE, "sentences", "5"); one("make my photos into an a4 pdf", Block.PHOTO_PDF, "pagesize", "a4")
+        for ((ask, w) in listOf("summarise my pdf in 120 words" to "120 words", "make a 10 second gif from my video" to "10 second", "make my photo into an a3 pdf" to "a3")) { val n = plan(ask).not; assertTrue("$ask: $n", n.any { w in it.lowercase() }) }
+        // What there is already isn't something to do.
+        for (ask in listOf("turn my 3 photos into one pdf", "shrink my 40 MB video to 10 MB", "my 10 minute recording, write it out", "keep pages 2 to 6 of my pdf", "translate my 2024 report pdf to french", "shrink my photo to 300 kb", "resize my photo to 800 by 600")) assertEquals(ask, emptyList<String>(), plan(ask).not)
+    }
+    @Test fun stepsAlwaysFitAndSeveralAreJoined() {
+        fun c(vararg b: Block) = Chain("t", "t", b.map { Step(it) })
+        assertEquals(listOf(Block.PDF_TEXT, Block.TRANSLATE), PlanMend.fit(c(Block.TRANSLATE), "pdf").steps.map { it.block }); assertEquals(listOf(Block.READ_TEXT, Block.TRANSLATE, Block.READ_ALOUD), PlanMend.fit(c(Block.TRANSLATE, Block.READ_ALOUD), "photo").steps.map { it.block })
+        assertEquals(listOf(Block.VIDEO_AUDIO, Block.SPEECH_TEXT, Block.SUMMARIZE), PlanMend.fit(c(Block.SUMMARIZE), "video").steps.map { it.block }); assertEquals(listOf(Block.SHRINK, Block.READ_TEXT, Block.TRANSLATE), PlanMend.fit(c(Block.SHRINK, Block.TRANSLATE), "photo").steps.map { it.block }); assertEquals(listOf(Block.TRANSLATE), PlanMend.fit(c(Block.TRANSLATE), null).steps.map { it.block })
+        for (ask in listOf("join my videos together", "merge three videos into one", "put my two videos into one")) { val p = plan(ask).chain; assertEquals(ask, Kind.VIDEO, p.start); assertTrue(ask, p.onlyJoins && p.problem() == null) }
+        plan("mute my videos and join them into one").chain.let { assertEquals(listOf(Block.VIDEO_MUTE), it.steps.map { s -> s.block }); assertTrue(it.combine) }
+        assertEquals("stitch", (Describe.read("stitch my screenshots together") as Describe.Said.Own).route); assertEquals("audiomix", (Describe.read("join my recordings") as Describe.Said.Own).route)
+        assertTrue(plan("combine three pdfs and shrink the result to 5 mb").chain.let { it.combine && it.steps.map { s -> s.block } == listOf(Block.PDF_PAGES, Block.PDF_SHRINK) })
+        val back = Chain.fromJson(plan("join my videos together").chain.toJson())!!; assertTrue("kept as it was", back.onlyJoins && back.problem() == null)
+    }
     @Test fun anySpeedInAnyLanguage() {
         val slow3 = listOf("make my video 3 times slower", "slow my video down 3x", "make my video three times slower", "haz mi vídeo 3 veces más lento", "ralentis ma vidéo 3 fois", "mach mein Video 3 mal langsamer", "rallenta il mio video 3 volte", "deixa meu vídeo 3 vezes mais lento", "मेरा वीडियो 3 गुना धीमा करो", "動画を3倍遅くして", "把我的视频放慢3倍", "把视频慢3倍")
         val half = listOf("play my video at half speed", "pon mi vídeo a mitad de velocidad", "mets ma vidéo à la moitié de la vitesse", "spiele mein Video mit halber Geschwindigkeit ab", "metti il mio video a metà velocità", "coloque meu vídeo na metade da velocidade", "मेरा वीडियो आधी गति पर चलाओ", "動画を半分の速度にして", "把我的视频变成一半速度")

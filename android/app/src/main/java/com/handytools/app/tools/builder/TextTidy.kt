@@ -336,7 +336,7 @@ object TextTidy {
     val TRIM_LENGTHS = listOf(15, 30, 60, 90)
     /** The part of a video to keep, in milliseconds. [side] is "first" or "last"; a video shorter than the length is kept whole. */
     fun trimWindow(side: String?, secs: String?, durationMs: Long): Pair<Long, Long> {
-        val want = (secs?.toIntOrNull() ?: 30).coerceIn(1, 600) * 1000L
+        val want = (secs?.toIntOrNull() ?: 30).coerceIn(1, 86_400) * 1000L
         val d = durationMs.coerceAtLeast(0L)
         return if (d <= want) 0L to d else if (side == "last") (d - want) to d else 0L to want
     }

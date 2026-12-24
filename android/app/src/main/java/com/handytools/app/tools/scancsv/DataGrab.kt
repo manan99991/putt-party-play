@@ -93,6 +93,13 @@ object DataGrab {
     data class Total(val column: Int, val printed: Double, val added: Double) { val ok: Boolean get() = abs(printed - added) < 0.011 }
     data class TableCheck(val numberColumns: List<Int>, val sums: Map<Int, Double>, val suspect: Set<Pair<Int, Int>>, val totals: List<Total>)
 
+    /** The cells to look at again, by name ("Door hinge · Price"): misread ones, and holes in a column of figures. [photo]: read off a picture. At most six. */
+    fun doubts(rows: List<List<String>>, photo: Boolean): List<String> {
+        if (rows.size < 3) return emptyList(); val c = tableCheck(rows, true)
+        val holes = if (!photo) emptyList() else c.numberColumns.flatMap { n -> rows.indices.drop(1).filter { r -> rows[r].getOrNull(n).isNullOrBlank() && rows[r].count { it.isNotBlank() } > 1 }.map { it to n } }
+        return (c.suspect + holes).distinct().sortedWith(compareBy({ it.first }, { it.second })).take(6).map { (r, n) -> listOf(rows[r].firstOrNull { x -> x.any { it.isLetter() } } ?: rows[r].firstOrNull { it.isNotBlank() }.orEmpty(), rows[0].getOrNull(n).orEmpty()).filter { it.isNotBlank() }.joinToString(" · ") }
+    }
+
     /** Columns that are mostly numbers and their sums, cells that look misread ("1O.00"), and whether a printed Total adds up. */
     fun tableCheck(rows: List<List<String>>, header: Boolean): TableCheck {
         val body = rows.withIndex().drop(if (header) 1 else 0)
@@ -109,6 +116,14 @@ object DataGrab {
             val sum = nums.filter { !isTotal(it.value) }.sumOf { cellNumber(it.value[col]) ?: 0.0 }
             if (!header || !TablePlaces.isNumbering(rows[0].getOrNull(col).orEmpty(), cells.map { it.value[col] })) sums[col] = sum
             nums.firstOrNull { isTotal(it.value) }?.let { t -> cellNumber(t.value[col])?.let { totals += Total(col, it, sum) } }
+        }
+        // Two figures in one cell ("18.50 18.50", "18.5018.50"): one of them belongs elsewhere.
+        for (x in body) for (col in numCols) x.value.getOrNull(col)?.trim()?.let { v -> if (Regex("""\d[.,]\d{2} ?\D? ?\d+[.,]\d{2}$""").containsMatchIn(v) || Regex("""^(\S*\d\S*) \1$""").matches(v)) suspect += x.index to col }
+        // Units times price is the total in nearly every row: the row where it isn't was misread.
+        val whole = body.filter { !isTotal(it.value) }
+        for (a in numCols) for (b in numCols) if (a < b) for (c in numCols) if (c != a && c != b) {
+            val full = whole.mapNotNull { x -> val p = cellNumber(x.value.getOrElse(a) { "" }); val q = cellNumber(x.value.getOrElse(b) { "" }); val r = cellNumber(x.value.getOrElse(c) { "" }); if (p == null || q == null || r == null) null else x.index to (kotlin.math.abs(p * q - r) <= 0.011 + kotlin.math.abs(r) * 0.001) }
+            if (full.size >= 3 && full.count { it.second } * 10 >= full.size * 6 && whole.count { x -> x.value.getOrNull(a) != "1" } > 1) full.filter { !it.second }.forEach { (i, _) -> suspect += i to c }
         }
         return TableCheck(numCols, sums, suspect, totals)
     }

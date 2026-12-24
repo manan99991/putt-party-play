@@ -9,6 +9,10 @@ import android.view.textservice.SuggestionsInfo
 import android.view.textservice.TextInfo
 import android.view.textservice.TextServicesManager
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -159,7 +163,7 @@ fun TextStudioScreen() {
 
     PowerToolPage("textstudio", compactHeader = output.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().testTag("textstudio-input"), minLines = 6,
+            OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().heightIn(max = 260.dp).testTag("textstudio-input"), minLines = if (text.length > 1200) 3 else 6,
                 placeholder = { Text(t("Type or paste your text, email, or the message you're replying to…")) })
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton({
@@ -193,7 +197,8 @@ fun TextStudioScreen() {
 
             if (output.isNotEmpty()) HCard(Modifier.fillMaxWidth().testTag("textstudio-output")) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(output, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.testTag("textstudio-output-text"))
+                    // In a box of its own, so Copy is in sight however long it is.
+                    Box(Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState())) { Text(output, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.testTag("textstudio-output-text")) }
                     if (note.isNotEmpty()) Text(com.handytools.app.I18n.t(note), fontSize = 12.sp, color = Handy.palette.textSecondary)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         HSecondaryButton("Copy", Modifier.weight(1f)) { ctx.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Text", output)) }

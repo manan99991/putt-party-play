@@ -127,7 +127,6 @@ object PlanComplete {
     /** Things people ask for that no step can do yet, said as the person would. */
     private val notYet = listOf(
         "adding music" to """\b(?:add|put|with) (?:some |my |a )?(?:background )?(?:music|song)\b""",
-        "joining videos" to """\b(?:join|merge|combine|stitch) (?:\w+ ){0,3}(?:videos|clips?)\b""",
         "removing a person or an object" to """\b(?:remove|erase|delete|take out) (?:the |a |that |this )?(?:person|people|man|woman|object|stranger|photobomb\w*|wire|pole)""",
         "swapping or changing a face" to """\b(?:face ?swap|swap (?:the |our |my )?faces?|(?:make |get )?(?:me|him|her|my (?:face|skin|\w+)|(?:his|her|the) face) (?:look )?(?:\w+ )?(?:older|younger|thinner|slimmer|prettier)|add a (?:beard|moustache|mustache|hat))\b""",
         "renaming files" to """\brename\b""", "adding page numbers" to """\bpage numbers?\b.{0,16}\b(?:to|on|in|onto)\b|\bnumber (?:the |my |all |all the |its )?pages\b|\bpage numbers?\b""",
