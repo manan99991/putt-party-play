@@ -1,0 +1,30 @@
+Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | Most loved | All helpers | {Add effects to a video} | Add effects to a video | Funny faces, music | {Find a lost phone} | Find a lost phone | Whistle, even on silent | {Free up space} | Free up space | Duplicates, big videos | Try something new | Find your subscriptions | What you pay for each month, and how to cancel | Try it | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+video/mp4 shared: 0
+## h-mp4 heavy place.mov 5 s Convert to MP4} | Convert to MP4 | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share | {Save and trash the original} | Save and trash the original | {Use this as the source (e.g. trim, then shrink)} | Use this as the source (e.g. trim, then shrink) | Made on your phone — nothing is uploaded.
+['./cache/video-made/tenzy-191315623801.mp4']
+pulled h-mp4.mp4 30634094
+video/mp4 shared: 0
+## h-mute heavy place.mov 5 s ve the sound} | Remove the sound | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share | {Save and trash the original} | Save and trash the original | {Use this as the source (e.g. trim, then shrink)} | Use this as the source (e.g. trim, then shrink) | Made on your phone — nothing is uploaded.
+['./cache/video-made/tenzy-230727109209.mp4']
+pulled h-mute.mp4 30368251
+video/mp4 shared: 0
+## c-trim cut away.mov 8 s ted} | {To MP4} | {Mute} | {Audio only} | {GIF} | {For social} | {Speed} | Keep 0:12  (0:00 – 0:12) | 0.0{Range start} | 12.023{Range end} | Drag the ends to choose what stays. | Or find the best part | {5 s} | {Trim it} | Trim it | {Choose a different video} | Choose a different video | Made on your phone — nothing is uploaded.
+[]
+video/mp4 shared: 0
+## c-shrink cut away.mov 16 s  0.08 MB} | Shrink under 0.08 MB | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share | {Save and trash the original} | Save and trash the original | {Use this as the source (e.g. trim, then shrink)} | Use this as the source (e.g. trim, then shrink) | Made on your phone — nothing is uploaded.
+['./cache/video-made/tenzy-314653015921.mp4']
+pulled c-shrink.mp4 74482
+video/mp4 shared: 0
+## c-hide {Back} | Hide faces and location | {Pick photos} | Pick photos | {Camera} | Camera | {Video} | Video | Faces, number plates, names, addresses and account numbers are painted out. The copy also forgets where it was taken. | WHAT TO HIDE | Hide faces | {Hide faces} [x] | Hide text (plates, names, numbers) | {Hide text (plates, names, numbers)} [x] | Video ready to scrub | Tenzy looks through the whole clip, covers the faces and words it finds and follows them as they move, and leaves out the location and other hidden details. A long clip takes a while. Watch it before you share it. | {Scrub video} | Scrub video
+END 240 also forgets where it was taken. | WHAT TO HIDE | Hide faces | {Hide faces} [x] | Hide text (plates, names, numbers) | {Hide text (plates, names, numbers)} [x] | Video ready to scrub | Tenzy looks through the whole clip, covers the faces and words it finds and follows them as they move, and leaves out the location and other hidden details. A long clip takes a while. Watch it before you share it. | 0.7875 | Scrubbing video… | About 1:06 left | {Stop} | Stop | {Scrubbing video…} | Scrubbing video…
+FILES 
+[]
+video/mp4 shared: 0
+## c-conv {Back} | Change a file's format | {Choose a file} | Choose a file | {Choose several photos or videos} | Choose several photos or videos | Photos, PDFs, sound and video. Everything stays on your phone. | cut away.mov | MOV video · 127 KB | WHAT'S IT FOR? | {A website, Windows or Android won't open it, selected} | {Keep the see-through background} | {Smallest file} | {Print or a document} | {Just the sound} | CONVERT TO | {MP4 video, selected} | {Muted MP4} | {Audio only · M4A} | RESOLUTION (H.264) | {480p} | {720p, selected} | {1080p} | {Original} | {Convert} | Convert
+END 8 e several photos or videos} | Choose several photos or videos | Photos, PDFs, sound and video. Everything stays on your phone. | cut away.mov | MOV video · 127 KB | WHAT'S IT FOR? | {A website, Windows or Android won't open it, selected} | {Keep the see-through background} | {Smallest file} | {Print or a document} | {Just the sound} | CONVERT TO | {MP4 video, selected} | {Muted MP4} | {Audio only · M4A} | RESOLUTION (H.264) | {480p} | {720p, selected} | {1080p} | {Original} | {Convert} | Convert
+FILES 
+[]
+CRASH LOG: none
+None
+
+[642 s]
