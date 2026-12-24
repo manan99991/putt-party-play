@@ -108,6 +108,9 @@ enum PlanKeep {
         return out
     }
 
+    private static let shrinks: Set<Block> = [.shrinkImage, .videoShrink, .pdfShrink]
+    private static let small = Rx.of(#"\b(?:shrink\w*|small\w*|tiny|compress\w*|reduc\w*|space|light\w*|big|large|huge|heavy|under|below|less|max\w*|limit|fit\w*|size\w*|enough|upload\w*|post\w*|online|share|sharing|\d+(?:\.\d+)? ?(?:mb|kb|megs?|megabytes?|kilobytes?))\b"#)
+
     // MARK: how it leaves
 
     static let mails = Rx.of(#"(?:^|[,;.]|\b(?:and|then|to|also|please|can you|just|i can|it can be)) ?(?<!\b(?:reply|answer|respond|response) to )e-?mail\b(?! (?:address\w*|text|message|signature|from|i got|thread|i received)\b)|\b(?:by|via|per|par|on|over|through|for|in an|into an?(?: \w+){0,2}|enough for|to my) (?:e-?)?mail\b(?! (?:address\w*|signature|from)\b)|\b(?:send|sends|sending|attach|be sent) (?:\#(END)\w+ ){0,7}e-?mail\b|\bemail address\b.{0,40}\b(?:receive|send|sent)\b|\b(?:e-?)?mail (?:it|them|me|this to|that to|everyone|him|her|those|these|just|only)\b"#)
@@ -214,6 +217,8 @@ enum PlanKeep {
         let bad = c.steps.filter { no.blocks.contains($0.block) }
         if !bad.isEmpty { var n = c; n.steps.removeAll { no.blocks.contains($0.block) }; if n.works, n.startsWith == c.startsWith || !wrongStart(s, n) { c = n } }
         c.finish = leaves(c, s, no)
+        // Emailing it is no reason to make it smaller beside another job: that was added unasked ("turn a png into a jpg and email it").
+        if !small.hit(no.rest), c.steps.contains(where: { shrinks.contains($0.block) }) { var n = c; n.steps.removeAll { shrinks.contains($0.block) && $0.only == nil }; if n.works, n.startsWith == c.startsWith { c = n } }
         // The values that were said.
         if let r = rate(no.rest) {
             if c.steps.contains(where: { $0.block == .videoSpeed }) { c = c.with(.videoSpeed, ["speed": speed(r)]) }

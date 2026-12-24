@@ -71,6 +71,8 @@ import XCTest
 
     func testNothingIsSentUnasked() throws {
         for s in ["rewrite this email so it sounds friendlier", "sum up this email in 2 sentences", "someone sent me this email, is it a scam", "translate this email into spanish", "make a contact from this email signature", "find the phone numbers and emails in this text"] { if case .plan(let p) = Describe.read(s) { XCTAssertNil(p.chain.finish, "\(s): \(String(describing: p.chain.finish))") } }
+        // Sending it is no reason to change it.
+        XCTAssertEqual(try blocks("turn a png into a jpg and email it"), [.convertImage]); XCTAssertEqual(try blocks("lock my pdf with a password and email it"), [.pdfLock]); XCTAssertTrue(try blocks("turn a png into a jpg, make it small and email it").contains(.shrinkImage))
         for s in ["sum up this email and email it to my boss", "shrink my photo and email it", "send this photo by email without the location", "make this video small enough to email"] { XCTAssertEqual(try plan(s).chain.finish?.kind, .mail, s) }
     }
 
