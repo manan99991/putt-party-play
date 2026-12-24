@@ -29,6 +29,7 @@ jobs:
           python3 ../.github/tools/compile-errors.py build.log | tee errors.txt | head -60 || true
           if grep -q "TEST BUILD SUCCEEDED" build.log; then echo "COMPILED"; else bash ../.github/publish-log.sh wow-b-compile "$PWD/errors.txt" || true; exit 1; fi
       - name: Boot a simulator
+        timeout-minutes: 30
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json,sys
@@ -36,7 +37,14 @@ jobs:
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
           c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
           echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
-          xcrun simctl erase "$UDID" || true; xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
+          # Starting can hang for good (24 Dec: 31 minutes and counting). Nine minutes, then once more from nothing.
+          up=no
+          for go in 1 2; do
+            xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true; xcrun simctl boot "$UDID" || true
+            if perl -e 'alarm shift; exec @ARGV' 540 xcrun simctl bootstatus "$UDID" -b; then up=yes; break; fi
+            echo "the simulator did not start (try $go)"
+          done
+          [ $up = yes ]
           for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
           bash ../.github/tools/settle.sh 300
       - name: The named tests
