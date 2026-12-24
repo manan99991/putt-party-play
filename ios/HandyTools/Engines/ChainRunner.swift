@@ -1882,7 +1882,8 @@ enum ChainText {
     static func toolName(ask: String, chain: Chain) -> String {
         let t = ask.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "\n", with: " ")
         let candidate = Chain(id: "", name: t.prefix(1).uppercased() + t.dropFirst(), steps: chain.steps, finish: chain.finish)
-        guard !t.isEmpty, t.count <= 28 else { return autoName(chain) }
+        // One word is no name, and it may be misspelt ("Colage"): the tool is called what it does.
+        guard !t.isEmpty, t.count <= 28, t.contains(" ") || t.unicodeScalars.contains(where: { $0.value > 0x2E7F }) else { return autoName(chain) }
         return displayName(candidate)
     }
     /// What a tool is saved as: the name typed, or `autoName` when it was left empty or as "My tool".

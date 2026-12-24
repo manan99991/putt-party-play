@@ -1272,7 +1272,8 @@ final class SmartDescribeTests: XCTestCase {
         XCTAssertEqual(ChainPlanner.timing("on weekdays at 5 pm"), ChainSchedule(hour: 17, minute: 0, days: [2, 3, 4, 5, 6]))
         XCTAssertNil(ChainPlanner.timing("shrink a photo under 1 mb"), "no timing said, no reminder")
         XCTAssertEqual(ChainPlanner.guess("my photo")?.sure, false)
-        XCTAssertEqual(ChainPlanner.guess("collage")?.sure, false)
+        // 24 Dec: "collage" was the second example of a guess. It can only mean one thing and builds just that, so it's sure now; "photo" by itself isn't.
+        XCTAssertEqual(ChainPlanner.guess("collage")?.sure, true); XCTAssertEqual(ChainPlanner.guess("collage")?.chain.collage, true); XCTAssertEqual(ChainPlanner.guess("photo")?.sure, false)
         XCTAssertNotEqual(ChainPlanner.guess("collage")?.chain.id, "photo-collage", "a guessed starter is a copy with its own id")
     }
     func testTheEndingIsReadFromTheRequest() {
