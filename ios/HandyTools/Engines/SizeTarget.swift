@@ -176,6 +176,8 @@ enum SizeTarget {
     /// way: a 184 MB clip that only reaches 11 MB is still a real reduction, not a dead end. This is
     /// what the shrink tools should use so they never promise, fail, and block.
     static func videoBestEffort(url: URL, targetBytes: Int, progress: ((Double) -> Void)? = nil) async -> (url: URL, fits: Bool)? {
+        // Small enough already isn't enough when the part that was cut off is still in the file.
+        let was = url, url = await VideoEngine.withoutHidden(url) ?? was
         let asset = AVURLAsset(url: url)
         guard let duration = try? await asset.load(.duration).seconds, duration > 0 else { return nil }
         if let src = fileSize(url), src <= targetBytes { return (url, true) }

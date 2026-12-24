@@ -14,7 +14,12 @@ enum PlanKeep {
         let n = "(" + numbers.keys.sorted { $0.count > $1.count }.joined(separator: "|") + ")"
         var s = Rx.of(#"(?i)\bhalf a minute\b"#).replace(ask, "30 seconds")
         s = Rx.of(#"(?i)\b(?:a|one) minute and a half\b|\b(?:one|1) and a half minutes\b"#).replace(s, "90 seconds")
+        s = Rx.of(#"(?i)\b(first|last) minute and a half\b"#).replace(s, "$1 90 seconds")
+        s = Rx.of(#"(?i)\b(\d+|one|two|three|four|five) and a half minutes\b"#).replace(s) { m in (Double(m[1]) ?? numbers[m[1].lowercased()]).map { "\(Int($0 * 60 + 30)) seconds" } ?? m.value }
+        s = Rx.of(#"(?i)\b(\d+|one|two|three|four|five) minutes?,? (?:and )?(\d+) seconds?\b"#).replace(s) { m in (Double(m[1]) ?? numbers[m[1].lowercased()]).map { "\(Int($0) * 60 + (Int(m[2]) ?? 0)) seconds" } ?? m.value }
+        if Rx.of(#"(?i)\b(?:trim|cut|keep|first|last|shorten)\b"#).hit(s) { s = Rx.of(#"(?i)\b(first|last|to|only) (\d{1,2}):([0-5]\d)\b(?! ?[ap]m)"#).replace(s) { m in "\(m[1]) \((Int(m[2]) ?? 0) * 60 + (Int(m[3]) ?? 0)) seconds" } }
         s = Rx.of(#"(?i)\b(first|last) (minute|second)\b(?!s)"#).replace(s, "$1 1 $2")
+        s = Rx.of(#"(?i)(?<!\p{L})(primer|[uú]ltimo|premi[eè]re|derni[eè]re|ersten?|letzten?|primo|primeiro|पहला|पहले|आख़िरी|आखिरी) (minuto|minute|मिनट)(?!\p{L})"#).replace(s, "$1 1 $2")
         s = Rx.of(#"(?i)\b(?:a|one) and a half (megabytes?|megs?|mb)\b"#).replace(s, "1.5 $1")
         return Rx.of(#"(?i)(?<=\b(?:first|last|to|under|below|than|only|just|for|by|within|over|exactly|about|the|in|into|at) )\#(n)[ -](seconds?|secs?|minutes?|mins?|mb|megabytes?|megs?|kb|kilobytes?|percent|sentences?|bullet ?points?|bullets?)\b"#).replace(s) { m in
             numbers[m[1].lowercased()].map { "\(ChainPlanner.text($0)) \(m[2])" } ?? m.value
@@ -222,6 +227,8 @@ enum PlanKeep {
             if has == nil, l == "en", !Rx.of(#"\btranslat|\binto english\b"#).hit(s), !c.steps.contains(where: { $0.block == .videoCaptions }) { continue }     // most likely what it's in already
             say("in " + n)
         }
+        // "The first few seconds": how many isn't said, so the plan says that its own number is a guess.
+        if step(.videoTrim) != nil, let m = Rx.of(#"\b(?:first|last) (?:few|couple of|several) (?:seconds?|minutes?)\b"#).find(s) { say(m.value) }
         // Every other number with a unit.
         let shown = Describe.lines(c).map(\.text).joined(separator: " ") + " " + c.steps.flatMap { $0.settings.values }.joined(separator: " ")
         let have = Set(Rx.of(#"\d+(?:\.\d+)?"#).all(shown).map(\.value))

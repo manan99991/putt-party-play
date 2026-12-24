@@ -79,11 +79,12 @@ enum AudioConvert {
     }
 
     enum Failure: Error {
-        case noAudioTrack, cannotWrite, alreadySmall, timedOut
+        case noAudioTrack, cannotWrite, alreadySmall, timedOut, damaged
 
         var message: String {
             switch self {
-            case .noAudioTrack: return "That file has no audio Tenzy can read."
+            case .noAudioTrack: return "That file has no sound Tenzy can read. Try another file, or a video with sound."
+            case .damaged: return "That recording can't be played. It may be damaged, or not have finished downloading."
             case .alreadySmall: return "This recording is already smaller than this setting would make it, so it was left as it is. Pick a smaller size."
             case .cannotWrite: return "This phone couldn't create that format."
             case .timedOut: return "Your phone stopped making progress on this file. Tap Convert to try again."
@@ -209,6 +210,11 @@ enum AudioConvert {
         } ?? false
         if !finished, !Task.isCancelled { StuckFile.say(StuckFile.source(asset, part: 0)) } else if finished { StuckFile.clear() }
         if !finished { reader.cancelReading(); if writer.status == .writing { writer.cancelWriting() } }
+        // Reading stopped where the file is damaged or cut off: what was read so far isn't the recording. (24 Dec: a cut-off one came out empty, as done.)
+        let made = finished ? (await AudioStream.info(out))?.duration ?? 0 : 0
+        if finished, !Task.isCancelled, reader.status == .failed || made < 0.03 {
+            try? FileManager.default.removeItem(at: out); StuckFile.say(StuckFile.source(asset, part: 0)); return .failure(.damaged)
+        }
         if finished { progress?(1); return .success(out) }
         try? FileManager.default.removeItem(at: out)
         return .failure(reader.status == .cancelled ? .timedOut : .cannotWrite)

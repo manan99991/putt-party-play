@@ -5,6 +5,9 @@ import AVFoundation
 // and one image helper that live in app-only files, so they get small stand-ins here. Video tools are never offered
 // in the share sheet, so the video stand-in is never reached.
 
+/// Never reached here either: no videos.
+enum HiddenPart { static let words = ""; static func mayStay(_ u: URL) -> Bool { false } }
+
 enum VideoEngine {
     static func tempURL(_ ext: String) -> URL {
         FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension(ext)
@@ -14,6 +17,7 @@ enum VideoEngine {
     static func thumbnail(_ url: URL, at seconds: Double = 0.5, maxDim: CGFloat = 640) async -> UIImage? { nil }
     static func bestFrame(_ url: URL, maxDim: CGFloat = 1920) async -> UIImage? { nil }
     static func mute(_ src: URL) async -> URL? { nil }
+    static func withoutHidden(_ src: URL, progress: ((Double) -> Void)? = nil) async -> URL? { src }
     static func extractAudio(_ src: URL) async -> URL? { nil }
     static func run(_ session: AVAssetExportSession, seconds: Double) async -> Bool { false }
 }

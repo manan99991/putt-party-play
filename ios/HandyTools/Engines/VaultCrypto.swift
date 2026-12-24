@@ -162,21 +162,41 @@ enum VaultCrypto {
 
     func lock() { key = nil; items = []; deleted = []; unlocked = false }
 
-    private func persist() {
-        guard let key, let plain = try? JSONEncoder().encode(items + deleted), let sealed = try? VaultCrypto.seal(plain, with: key) else { return }
-        try? sealed.write(to: indexURL, options: [.completeFileProtection, .atomic])
+    /// True when the list on disk opens again as what was written.
+    @discardableResult private func persist() -> Bool {
+        guard let key, let plain = try? JSONEncoder().encode(items + deleted), let sealed = try? VaultCrypto.seal(plain, with: key), (try? Self.put(sealed, indexURL)) != nil else { return false }
+        return (try? Data(contentsOf: indexURL)).flatMap { try? VaultCrypto.open($0, with: key) } == plain
+    }
+    /// How a file gets onto the disk; tests put one here that stops halfway.
+    nonisolated(unsafe) static var put: @Sendable (Data, URL) throws -> Void = { try $0.write(to: $1, options: [.completeFileProtection, .atomic]) }
+    /// Locks `data` away and opens it again: only when exactly the same bytes come back does it count. The name of its file, or nil with nothing left behind.
+    nonisolated private static func store(_ data: Data, _ key: SymmetricKey, _ folder: URL) -> String? {
+        let name = UUID().uuidString + ".enc", url = folder.appendingPathComponent(name)
+        let wrote: Bool = autoreleasepool { guard let sealed = try? VaultCrypto.seal(data, with: key) else { return false }; return (try? put(sealed, url)) != nil }
+        let same: Bool = wrote && autoreleasepool { (try? Data(contentsOf: url, options: .mappedIfSafe)).flatMap { try? VaultCrypto.open($0, with: key) } == data }
+        if !same { try? FileManager.default.removeItem(at: url); return nil }
+        return name
+    }
+    /// Into the list; out again, file and all, when the list can't be saved.
+    private func enter(_ name: String, _ data: Data, kind: Item.Kind, title: String, ext: String?) -> UUID? {
+        let item = Item(kind: kind, title: title, file: name, fileExt: ext, bytes: data.count)
+        items.insert(item, at: 0); if persist() { return item.id }
+        items.removeAll { $0.id == item.id }; try? FileManager.default.removeItem(at: folder.appendingPathComponent(name)); return nil
+    }
+    /// The same as `addBlob`, off the screen's own thread: for photos and films whose originals are deleted afterwards.
+    func keepBlob(_ data: Data, kind: Item.Kind, title: String, ext: String?) async -> UUID? {
+        guard let key else { return nil }
+        let folder = folder; guard let name = await Task.detached(priority: .userInitiated, operation: { Self.store(data, key, folder) }).value else { return nil }
+        guard unlocked else { try? FileManager.default.removeItem(at: folder.appendingPathComponent(name)); return nil }      // locked meanwhile: the list isn't open
+        return enter(name, data, kind: kind, title: title, ext: ext)
     }
 
     func addNote(title: String, text: String) { items.insert(Item(kind: .note, title: title.isEmpty ? L("Note") : title, text: text), at: 0); persist() }
     func addSecret(title: String, value: String) { items.insert(Item(kind: .secret, title: title.isEmpty ? L("Secret") : title, text: value), at: 0); persist() }
 
     @discardableResult func addBlob(_ data: Data, kind: Item.Kind, title: String, ext: String?) -> UUID? {
-        guard let key, let sealed = try? VaultCrypto.seal(data, with: key) else { return nil }
-        let name = UUID().uuidString + ".enc"
-        guard (try? sealed.write(to: folder.appendingPathComponent(name), options: [.completeFileProtection, .atomic])) != nil else { return nil }
-        let item = Item(kind: kind, title: title, file: name, fileExt: ext, bytes: data.count)
-        items.insert(item, at: 0); persist()
-        return item.id
+        guard let key, let name = Self.store(data, key, folder) else { return nil }
+        return enter(name, data, kind: kind, title: title, ext: ext)
     }
 
     /// Name it and set when it runs out; reminders follow (6 months and 1 month before).

@@ -212,7 +212,7 @@ enum PlanCheck {
             return BuiltIn(id: "untangle", name: "Untangle",
                            why: "Turns everything on your plate into a timed plan for your day — around how you feel — with a check-in as each step starts and every task added to Reminders with alerts.")
         }
-        if has(["meeting notes", "record a meeting", "record my meeting", "minutes of"]) {
+        if has(["meeting notes", "record a meeting", "record my meeting"]) || Rx.of(#"\bminutes of (?:a |the |my |our |this |that )?(?:\w+ )?(?:meeting|call|discussion|session)\b"#).hit(s) {
             return BuiltIn(id: "meetingnotes", name: "Meeting Notes", why: "Records the meeting, writes it out by speaker and pulls out the action items.")
         }
         if has(["best photo", "best picture", "better photos", "take a photo of the sunset", "camera settings"]) {

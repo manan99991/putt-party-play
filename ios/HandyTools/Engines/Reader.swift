@@ -191,11 +191,18 @@ enum VoiceList {
             for i in 0..<min(from.count, to.count) { if let x = from[i].mData, let y = to[i].mData { memcpy(y, x, Int(min(from[i].mDataByteSize, to[i].mDataByteSize))) } }
             lock.lock(); if ended == nil { bufs.append(c); beat = Date() }; lock.unlock()
         }
-        /// Ends it when nothing has come for `still` seconds.
-        func watch(_ still: Double) {
-            DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + min(1, still / 4)) {
-                self.lock.lock(); let over = self.ended != nil, late = Date().timeIntervalSince(self.beat) > still; self.lock.unlock()
-                if over { return }; if late { self.end(false) } else { self.watch(still) }
+        /// All of it, though the voice never said so: as much sound as the words need, and it ends in silence, not in the middle of a word.
+        private func rested(_ letters: Int) -> Bool {
+            guard let b = bufs.last, Double(bufs.reduce(0) { $0 + Double($1.frameLength) / max(1, $1.format.sampleRate) }) > Double(letters) * 0.045 else { return false }
+            let n = Int(b.frameLength), from = max(0, n - Int(b.format.sampleRate * 0.03)); var top: Float = 0
+            if let f = b.floatChannelData { for i in from..<n { top = max(top, abs(f[0][i])) } } else if let f = b.int16ChannelData { for i in from..<n { top = max(top, abs(Float(f[0][i]) / 32_768)) } } else { return false }
+            return top < 0.02
+        }
+        /// Ends it when nothing has come for `still` seconds, or for a quarter of that when everything is there.
+        func watch(_ still: Double, letters: Int) {
+            DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + min(0.5, still / 8)) {
+                self.lock.lock(); let over = self.ended != nil, quiet = Date().timeIntervalSince(self.beat), all = !over && quiet > still / 4 && self.rested(letters); self.lock.unlock()
+                if over { return }; if all { self.end(true) } else if quiet > still { self.end(false) } else { self.watch(still, letters: letters) }
             }
         }
         var sound: [AVAudioPCMBuffer] { lock.lock(); defer { lock.unlock() }; return bufs }
@@ -223,10 +230,9 @@ enum VoiceList {
                 let whole: Bool = await withCheckedContinuation { cont in  // waits: until nothing has come for 12 seconds
                     take.start { cont.resume(returning: $0) }
                     if !deaf { now.write(u) { b in if let pcm = b as? AVAudioPCMBuffer { if pcm.frameLength == 0 { take.end(true) } else { take.add(pcm) } } } }
-                    take.watch(12 * Deadline.scale)
+                    take.watch(12 * Deadline.scale, letters: s.count)
                 }
-                // Some voices never say that they're done: the last time, as much sound as the words need counts as all of it.
-                ok = whole || go == 2 && take.seconds > Double(s.count) * 0.04
+                ok = whole; if !ok { print("DIAG| read-aloud sentence \(spoken + 1), try \(go + 1): quiet after \(String(format: "%.1f", take.seconds)) s of sound for \(s.count) letters") }
                 guard ok else { continue }
                 for b in take.sound {
                     if sink.file == nil { sink.file = try? AVAudioFile(forWriting: sink.url, settings: b.format.settings, commonFormat: b.format.commonFormat, interleaved: b.format.isInterleaved) }

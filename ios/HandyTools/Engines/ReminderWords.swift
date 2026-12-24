@@ -16,6 +16,18 @@ enum ReminderWords {
                 " don't let me forget", " dont let me forget", " remind us", " ping me", " nudge me", " i need a reminder"].contains { s.contains($0) }
     }
 
+    /// "Remind me 2 days before my flight": which day that is can't be known, so nothing is set.
+    static func isUnclear(_ text: String, now: Date = Date(), calendar: Calendar = .current) -> Bool { isReminder(text) && unclear(DayCount.read(text, now: now, year: false, calendar: calendar), now, calendar) }
+    private static func unclear(_ r: DayCount.Read, _ now: Date, _ cal: Calendar) -> Bool {
+        if r.unclear { return true }; guard r.counted else { return false }
+        // Counted to a day that has gone: "14 days from Nov 28", said at Christmas.
+        guard let m = Rx.of(#"\bon ([A-Z][a-z]+) (\d{1,2})\b"#).find(r.text) else { return false }
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.calendar = cal; f.timeZone = cal.timeZone; f.dateFormat = "MMMM d yyyy"
+        let y = cal.component(.year, from: now), today = cal.startOfDay(for: now)
+        guard let near = (y - 1...y + 1).compactMap({ f.date(from: "\(m[1]) \(m[2]) \($0)") }).min(by: { abs($0.timeIntervalSince(today)) < abs($1.timeIntervalSince(today)) }) else { return false }
+        return near < today
+    }
+
     private static let months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
     private static let wd = "(sun|mon|tues?|wed(nes)?|thu(rs)?|fri|sat(ur)?)"
     private static let numberWords: [(String, Int)] = [("forty five", 45), ("forty-five", 45), ("fifteen", 15), ("twenty", 20), ("thirty", 30),
@@ -24,6 +36,8 @@ enum ReminderWords {
 
     static func parse(_ text: String, now: Date = Date(), calendar: Calendar = .current) -> OwnReminder? {
         guard isReminder(text) else { return nil }
+        let days0 = DayCount.read(text, now: now, year: false, calendar: calendar); if unclear(days0, now, calendar) { return nil }
+        let text = days0.text
         // Matched in lower case; what to be reminded of keeps the person's own capitals ("Call Mum").
         var said = " " + text.replacingOccurrences(of: "’", with: "'") + " "
         said = said.replacingOccurrences(of: #"[!?,;]"#, with: " ", options: .regularExpression)

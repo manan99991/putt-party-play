@@ -210,6 +210,24 @@ let words = "rent boiler Tuesday invoice key garden paid lunch train of the seve
 
     // MARK: Vault
 
+    /// The original is deleted from Photos once this says yes: so a write that stops halfway, or damages a byte, or a list that can't be saved, is a no with nothing left behind.
+    @MainActor func testTheVaultOnlyCountsWhatOpensAgainWhole() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("vault-\(UUID().uuidString)", isDirectory: true); try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true); defer { try? FileManager.default.removeItem(at: dir) }
+        let key = SymmetricKey(size: .bits256), v = VaultStore(folder: dir), right = VaultStore.put; defer { VaultStore.put = right }; await v.open(with: key)
+        let photo = Data((0..<200_000).map { UInt8(truncatingIfNeeded: $0 &* 31) }); let first = await v.keepBlob(photo, kind: .photo, title: "One", ext: "jpg"); XCTAssertNotNil(first)
+        let faults: [(String, @Sendable (Data, URL) throws -> Void)] = [
+            ("stops halfway without a word", { d, u in if u.lastPathComponent == "index.enc" { try right(d, u) } else { try d.prefix(d.count / 2).write(to: u) } }),
+            ("stops halfway and says so", { d, u in if u.lastPathComponent == "index.enc" { try right(d, u) } else { try d.prefix(d.count / 2).write(to: u); throw CocoaError(.fileWriteOutOfSpace) } }),
+            ("one byte wrong", { d, u in var x = d; if u.lastPathComponent != "index.enc" { x[x.count / 2] ^= 1 }; try right(x, u) }),
+            ("the list can't be saved", { d, u in if u.lastPathComponent == "index.enc" { throw CocoaError(.fileWriteOutOfSpace) }; try right(d, u) })]
+        for (name, f) in faults {
+            VaultStore.put = f; let a = await v.keepBlob(photo, kind: .photo, title: "Two", ext: "jpg"), b = v.addBlob(photo, kind: .photo, title: "Three", ext: "jpg"); XCTAssertNil(a, name); XCTAssertNil(b, name)
+            XCTAssertEqual(v.items.map(\.title), ["One"], name); XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: dir.path).count, 2, "\(name): something was left behind")
+        }
+        VaultStore.put = right; let again = VaultStore(folder: dir); await again.open(with: key); XCTAssertEqual(again.items.map(\.title), ["One"]); XCTAssertEqual(again.data(for: try XCTUnwrap(again.items.first)), photo)
+        print("AUDIT| VAULT \(faults.count) broken writes refused, the first photo whole")
+    }
+
     @MainActor func testTheVaultKeepsWhatWasDeletedForThirtyDaysStillLocked() async throws {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("vault-\(UUID().uuidString)", isDirectory: true); try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true); defer { try? FileManager.default.removeItem(at: dir) }
         let key = SymmetricKey(size: .bits256), v = VaultStore(folder: dir); await v.open(with: key); XCTAssertTrue(v.unlocked)

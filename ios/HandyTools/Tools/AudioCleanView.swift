@@ -217,7 +217,7 @@ struct AudioCleanView: View {
             await MainActor.run {
                 guard sourceURL == local else { return }
                 total = max(0, d)
-                if total <= 0 { errorText = "That file has no audio Tenzy can read." }
+                if total <= 0 { errorText = "That file has no sound Tenzy can read. Try another file, or a video with sound." }
             }
         }
     }
