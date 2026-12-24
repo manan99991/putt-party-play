@@ -1,9 +1,9 @@
-name: Today's rules on the open sentences
+name: Rules and own reader on the open sentences
 # The side-by-side for Tenzy's own reader. This branch alone; sets 1 to 9 only.
 on:
   push:
     branches: [tenzy-own-reader]
-    paths: [".github/workflows/own-rules.yml", "reader/rules/RulesOutTest.kt"]
+    paths: [".github/workflows/own-rules.yml", "reader/rules/**", "reader/phone/*.kt", "reader/phone/say.txt"]
 permissions: { contents: write }
 jobs:
   rules:
@@ -20,9 +20,10 @@ jobs:
         with: { gradle-version: "8.11.1" }
       - uses: ./.github/actions/android-ffmpeg
       - run: |
-          set -o pipefail; mkdir -p out; cp own/reader/rules/RulesOutTest.kt android/app/src/test/java/com/handytools/app/tools/builder/
-          cat own/reader/data/sets1-9.tsv own/reader/data/apart.tsv own/reader/data/canon.tsv > all.tsv; export SENTENCES=$PWD/all.tsv RULES_OUT=$PWD/out/rules.tsv
-          (cd android; gradle --no-daemon testDebugUnitTest --tests '*RulesOutTest*' --info --warning-mode none 2>&1 | grep -E "^e: |rules:|FAILED|BUILD" ) | tee out/log.txt
+          set -o pipefail; mkdir -p out model; git fetch -q --depth 1 origin own-reader-out; for f in reader.bin labels.txt pieces.tsv; do git show FETCH_HEAD:model/$f > model/$f; done; cp own/reader/phone/say.txt model/
+          cp own/reader/phone/*.kt android/app/src/main/java/com/handytools/app/tools/builder/; cp own/reader/rules/*Test.kt android/app/src/test/java/com/handytools/app/tools/builder/
+          cat own/reader/data/sets1-9.tsv own/reader/data/apart.tsv own/reader/data/canon.tsv > all.tsv; export SENTENCES=$PWD/all.tsv RULES_OUT=$PWD/out/rules.tsv OWN_OUT=$PWD/out/own.tsv READER=$PWD/model
+          for t in RulesOutTest OwnPlanOutTest; do (cd android; gradle --no-daemon testDebugUnitTest --tests "*$t*" --info --warning-mode none 2>&1 | grep -E "^e: |rules:|FAILED|BUILD|Exception|at com.handytools" | head -40 ) | tee -a out/log.txt; done
           pip install --quiet numpy; cd own/reader; { python3 rules_score.py ../../out/rules.tsv; python3 rules_score.py ../../out/rules.tsv data/apart.tsv; python3 rules_score.py ../../out/rules.tsv data/canon.tsv; } | tee -a ../../out/log.txt
       - if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }

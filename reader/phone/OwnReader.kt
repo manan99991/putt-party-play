@@ -20,7 +20,7 @@ class OwnReader(numbers: InputStream, pieces: InputStream, labels: InputStream) 
     private val t = HashMap<String, Table>()
     private val piece = HashMap<String, Int>(80_000); private val score: FloatArray; private var longest = 1; private val unknown: Float
     private val names: Map<String, List<String>>; private val twins: List<Triple<Int, Int, Int>>
-    private val family: List<Map<String, String>>; private val takes = HashMap<String, String>(); private val gives = HashMap<String, String>()
+    private val family: List<Map<String, String>>; internal val takes = HashMap<String, String>(); internal val gives = HashMap<String, String>()
     private val d: Int; private val layers: Int
     private val items get() = names.getValue("item")
 
