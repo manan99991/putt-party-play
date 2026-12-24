@@ -93,9 +93,23 @@ def fill(g,ph,pron=False,bare=False):
         s=m.group(1); vals=T[s]
         if s in NOUN:
             kind=NOUN[s]; pr=[v[1:] for v in vals if v[0]=='~']; full=[v for v in vals if v[0]!='~']
-            segs.append([r.choice(pr) if pron and pr else r.choice(full),'O'])
+            segs.append([r.choice(pr) if pron and pr else noun(g,s,r.choice(full)),'O'])
+        elif s=='w' and r.random()<.5: segs.append([r.choice(['%s','%s','"%s"'])%r.choice(SAYW[g]),'w'])
         else: segs.append([num(r.choice(vals)),SLOTTAG.get(s,s)])
     return segs,kind
+MOD={'en':'wedding,cat,dog,holiday,school,product,old,new,birthday,concert,food,beach,car,family,profile,house,garden,football,baby,iphone,work,garden,selfie,sunset,class,group,party,travel'.split(',')}
+OF={'en':'of my kid,of the garden,from the wedding,from last summer,of my car,from my trip,of the house,from my phone,from yesterday,of the kids,of my grandma,from the party'.split(','),'de':'von der hochzeit,vom urlaub,von den kindern,vom auto,von gestern,vom konzert'.split(','),'es':'de la boda,de las vacaciones,de los niños,del coche,de ayer,del concierto'.split(','),
+ 'fr':'du mariage,des vacances,des enfants,de la voiture,du concert'.split(','),'it':'del matrimonio,delle vacanze,dei bambini,della macchina,del concerto'.split(','),'pt':'do casamento,das férias,das crianças,do carro,do show'.split(',')}
+DOCS='report,contract,bank statement,cv,resume,invoice,lease,essay,brochure,homework,manual,application,thesis,letter,price list,ticket,insurance papers'.split(',')
+SAYW={'en':'happy birthday nana|for sale|good morning|my shop|merry christmas mum|not for reuse|the best team|sold out|love you|congratulations tim|welcome home|private|proof|john smith photography|get well soon|2026|save the date|thank you all'.split('|'),'de':'frohe weihnachten|zu verkaufen|danke oma|unser laden|willkommen|alles liebe tim'.split('|'),'es':'feliz navidad|se vende|gracias abuela|mi tienda|bienvenidos|te quiero'.split('|'),
+ 'fr':'joyeux noël|à vendre|merci mamie|ma boutique|bienvenue|je t\'aime'.split('|'),'it':'buon natale|vendesi|grazie nonna|il mio negozio|benvenuti|ti amo'.split('|'),'pt':'feliz natal|vende-se|obrigado vó|minha loja|bem-vindos|te amo'.split('|'),'hi':'शुभ दिवाली|बिक्री के लिए|धन्यवाद|मेरी दुकान|shaadi mubarak'.split('|'),'ja':'メリークリスマス|売り物|ありがとう|うちの店|新年おめでとう'.split('|'),'zh':'圣诞快乐|出售|谢谢奶奶|我的店|新年快乐|非卖品'.split('|')}
+def noun(g,s,v):
+    """More kinds of the same thing: "my wedding video", "the photo from last summer", "my bank statement"."""
+    if g=='en' and s=='d' and r.random()<.25: return r.choice(['my ','this ','the '])+r.choice(DOCS)+r.choice(['',' pdf',''])
+    if g=='en' and s in('p','v','a','pp') and r.random()<.2:
+        w={'p':['photo','picture','pic','image'],'v':['video','clip'],'a':['recording','voice memo','voice note','audio'],'pp':['photos','pictures']}[s]; return r.choice(['my ','this ','the ','a '] if s!='pp' else ['my ','these ','the '])+r.choice(MOD['en'] if s!='a' else ['lecture','meeting','interview','band','podcast','choir'])+' '+r.choice(w)
+    if g in OF and s in('p','v','pp') and r.random()<.12 and len(v.split())<3: return v+' '+r.choice(OF[g])
+    return v
 KEYS={'q':'w','w':'e','e':'r','r':'t','t':'y','y':'u','u':'i','i':'o','o':'p','a':'s','s':'d','d':'f','f':'g','g':'h','h':'j','j':'k','k':'l','n':'m','m':'n','c':'v','v':'b','b':'n','x':'c','z':'x'}
 SLANG={'en':[('you','u'),('are','r'),('to ','2 '),('please','plz'),('picture','pic'),('photo','foto'),('video','vid'),('because','cuz'),('want to','wanna'),('going to','gonna'),('and','n'),("don't",'dont'),("can't",'cant'),("i'm",'im'),('something','smth'),('message','msg'),('this','dis')],
  'es':[('que','q'),('por','x'),('para','pa'),('foto','fotillo')],'fr':[("c'est",'c'),('que','k'),('je ','j '),("s'il te plaît",'stp')],'de':[('nicht','nich'),('das','des'),('ist','is'),('ein ','n ')],'pt':[('você','vc'),('que','q'),('para','pra'),('não','n')],'it':[('che','ke'),('per','x'),('non','nn')]}

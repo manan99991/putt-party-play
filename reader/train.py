@@ -47,8 +47,9 @@ if __name__=='__main__':
     else:
         d=256; enc=BertModel._from_config(BertConfig(vocab_size=nv,hidden_size=d,num_hidden_layers=4,num_attention_heads=4,intermediate_size=1024,max_position_embeddings=128,pad_token_id=1),attn_implementation='sdpa'); enc.pooler=None; lr=5e-4
     M=Reader(enc,d,len(gen.ITEMS),len(gen.ROUTES),len(gen.TAGS),len(gen.WANT),len(gen.START)); print(KIND,sum(p.numel() for p in M.parameters())/1e6,'M numbers',nv,'pieces',flush=True)
+    if os.path.exists(OUT+'/before.pt'): M.load_state_dict({k:v.float() for k,v in torch.load(OUT+'/before.pt').items()}); print('goes on from the last one',flush=True)
     hp=[p for n,p in M.named_parameters() if not n.startswith('enc.')]; opt=torch.optim.AdamW([{'params':[p for p in enc.parameters() if p.requires_grad],'lr':lr},{'params':hp,'lr':1e-3}],weight_decay=.01); base=[g['lr'] for g in opt.param_groups]
-    pool=mp.Pool(max(1,os.cpu_count()-1),init); seed=100; todo=[pool.apply_async(make,(('train',seed+i,6000),)) for i in range(4)]; seed+=4
+    pool=mp.Pool(max(1,os.cpu_count()-1),init); seed=int(os.environ.get('SEED','100')); todo=[pool.apply_async(make,(('train',seed+i,6000),)) for i in range(4)]; seed+=4
     def save(tell=False):
         M.eval()
         a=torch.randint(4,nv,(2,17)); torch.onnx.export(M,(a,torch.ones_like(a)),OUT+'/reader.onnx',input_names=['ids','mask'],output_names=['want','start','on','off','order','route','tag'],dynamic_axes={k:{0:'b',1:'n'} for k in('ids','mask','tag')}|{k:{0:'b'} for k in('want','start','on','off','order','route')},opset_version=17,dynamo=False)
@@ -73,5 +74,5 @@ if __name__=='__main__':
             if (time.time()-t0)//3000>said:
                 said+=1; save(); os.system(f'python check.py {OUT} short')
             if time.time()>end: break
-    pool.terminate(); M.eval(); torch.save(M.state_dict(),OUT+'/reader.pt')
+    pool.terminate(); M.eval(); torch.save({k:v.half() for k,v in M.state_dict().items()},OUT+'/reader.pt')
     save(True)

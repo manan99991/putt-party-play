@@ -38,5 +38,8 @@ jobs:
           python train.py "$KIND" "$MINUTES" ../out "$RUNNER_TEMP/m"
           python check.py ../out; } 2>&1 | tee ../out/log.txt; RC=$?; kill $LIVE; exit $RC
       - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "reader-${{ matrix.kind }}", path: "out/reader.pt\nout/pieces.tsv\nout/keep.txt", retention-days: 7, if-no-files-found: ignore }
+      - if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
         run: rm -f out/reader.onnx out/reader.pt; bash .github/publish-log.sh "${{ matrix.kind }}" out

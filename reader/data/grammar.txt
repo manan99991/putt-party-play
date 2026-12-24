@@ -452,3 +452,94 @@ zh|hideSensitive|(把|)({p}里的|)(脸|车牌|名字|地址)(遮住|打码|盖�
 zh|videoGif|(把|){v}(转成|做成|变成)(gif|动图)
 zh|>email|(用|通过)(邮件|邮箱)发(出去|给{who}|)
 zh|>whatsapp|(用|通过)whatsapp发(出去|给{who}|)
+en|meme|(write|put|add|type) {w} (on|over|onto) (it|{p})
+en|meme|(make|create) a (birthday card|card|poster|greeting card|invitation|flyer) (from|with|out of) {p}( with the words {w}| saying {w}| that says {w}|)
+en|meme|(write|put|add) (a title|some words|text|a caption|a funny caption|a greeting) (on|under|over|to) {p}
+en|stamp|(write|put|add) (the date|today's date|a date stamp|my name|my signature|my initials) (on|to|at the bottom of) {p}
+en|@pdfprotect|(open|let me open) {d} without (the|a) password( from now on| next time|)
+en|@pdfprotect|(put|add) (my logo|page numbers|a stamp|a watermark|the word draft|our company name) (on|to) (every page of|all pages of|each page of) {d}
+en|@pdfprotect|(stop|keep) people (from |)(printing|copying|editing|changing) {d}
+en|@pdfpages|(crop|trim the edges of|cut the margins off) {d}
+en|@pdfpages|(reverse|flip) the (order of the pages|page order)( in {d}|)
+en|@pdfpages|(leave out|drop|skip) the (last|first) page( of {d}|)
+en|@docs|(put|turn) (my cv and cover letter|these papers|my scans|both contracts|two documents) (in|into) (one file|one pdf|a single file)
+en|@docs|(straighten|clean up|flatten) (a crooked|this|my) scan
+en|resizePhoto|(make|crop|get) {p} (the same size|a fixed size|exactly {dim})
+en|@audioclean|(make|turn) {v} louder
+en|@audioedit|(cut|take|trim) the (first minute|last minute|intro|outro|ending|beginning) (off|from) {a}
+en|@audiomix|(speed up|slow down) (my podcast|my lecture|{a}) (and keep the pitch|a little|)
+en|actionItems|(make|write|get) (a list of|) (who has to do what|what everybody has to do|the next steps|the jobs) (from|out of|in) ({t}|{a})
+en|@planner|(make|write) a (shopping list|list of what to buy) (from|out of) (this recipe|{p}|the recipe in {p})
+en|summarize|(what matters|what's important|what do i need to know) in {t}
+en|summarize|(turn|make) {a} into (a short summary|bullet points|a short note)
+en|@terms|(tell me what|show me what) (matters|to watch out for|is bad for me|i'm agreeing to) in (this|my|the) (contract|lease|policy|agreement)
+en|@terms|(explain|go through) (the fine print|the small print|this lease|these terms)( for me|)
+en|pullDetails|(find|get|copy|give me) the (phone number|email|address|link) (in|from|on) {p}
+en|hideSensitive|(hide|cover|black out) everything (except|but) (the total|the date|my name|one line) (in|on) {p}
+en|hideSensitive|(hide|cover|blur) the (text|writing|numbers) (but|and) (leave|keep) the (faces|people|picture)( alone| as they are|)
+en|hideSensitive|(hide|cover|blur) the (faces|people) (but|and) (leave|keep) the (text|writing|numbers)( alone| as they are|)
+en|@media|(make it darker|make {p} darker|make {p} less bright|tone down {p})
+en|@media|(put|add) a (white |black |thin |)(border|frame) (around|to) (it|{p})
+en|photoPdf|(put|get) (both sides of my card|the front and back|two pictures|all of them) on one page
+en|@gifmaker|(stop|keep) my gif (from |)looping
+en|@animate|(make|do) a (stop motion|flipbook|photo film) (from|with|out of) {pp}
+en|@receipts|(turn|put) (these|my|all my) receipts (into|in) (a spreadsheet|excel|one table)
+en|none|(compare|match) (these two|two) (contracts|documents|versions)
+en|none|(stabilise|stabilize|steady) {v}
+en|none|(what's|what is) the (weather|time|news)( like|) (today|tomorrow|in paris|)
+en|none|(who|when|where) (is|was) (the president|my flight|the shop open|the match)
+en|none|(add|put) (it|this|that) (in|on|to) (dropbox|google drive|my website|my blog|a cd|a usb stick)
+en|none|(make|draw|show) (a|me a) (chart|graph|pie chart|diagram)( of {t}| from {t}|)
+en|none|(remove|take) the (writing|text|logo|sign|tattoo|glasses|wrinkles) (off|from) {p}
+en|none|(change|edit|open and edit) (this|my) (word|excel|powerpoint) (file|document)
+en|none|(remind|wake) me (at|in) (six|ten minutes|7 am)( to call mum|)
+en|none|(send|share) (my location|where i am) (to|with) {who}
+en|none|(translate|play|download) (the|a) (film|song|game|book) (from|on) (netflix|spotify|youtube)
+en|none|(unblur|uncover|bring back) (the face|what is under the black box|the words) (in|on) {p}
+en|none|(swap|change) (our faces|her hair|my clothes|his eyes)( in {p}|)
+en|none|(earn|invest|win) (money|my savings|me money)( for me|)
+de|none|(ruf|bestell|kauf) (meine mutter an|eine pizza|karten fürs kino|ein taxi)
+de|none|(druck|drucke) ({p}|{d}) (aus|auf eine tasse)
+de|none|(mach|zeichne) (ein diagramm|eine grafik) aus (der tabelle|den zahlen)
+de|none|(entfern|entferne) die person (hinter mir|neben mir)( aus {p}|)
+de|meme|(schreib|schreibe) {w} (auf|über) {p}
+de|@media|(mach|mache) {p} (dunkler|quadratisch|schief gerade|mit rahmen)
+de|enhance|(mach|mache) {p} (heller|schärfer|schöner|klarer)
+es|none|(llama a|pide|compra) (mi madre|una pizza|entradas|un taxi)
+es|none|imprime ({p}|{d})
+es|none|(haz|dibuja) (un gráfico|una gráfica) (con|de) {t}
+es|none|(quita|borra) a la persona (de detrás|de al lado)( en {p}|)
+es|meme|(escribe|pon) {w} (en|sobre) {p}
+es|@media|(ponle un borde|pon un marco) (a {p}|)
+es|enhance|(aclara|mejora|haz más nítida) {p}
+fr|none|(appelle|commande|achète) (ma mère|une pizza|des billets|un taxi)
+fr|none|imprime ({p}|{d})
+fr|none|(fais|dessine) un (graphique|diagramme) (avec|de) {t}
+fr|none|(enlève|efface) la personne derrière moi( sur {p}|)
+fr|meme|(écris|mets) {w} (sur|en haut de) {p}
+fr|enhance|(éclaircis|améliore|rends plus nette) {p}
+it|none|(chiama|ordina|compra) (mia madre|una pizza|i biglietti|un taxi)
+it|none|stampa ({p}|{d})
+it|none|(fai|disegna) un grafico (con|di) {t}
+it|meme|(scrivi|metti) {w} (su|sopra) {p}
+it|enhance|(schiarisci|migliora) {p}
+it|@pdfconvert|(trasforma|converti) {d} in (immagini|foto|jpg)
+pt|none|(liga pra|pede|compra) (minha mãe|uma pizza|ingressos|um táxi)
+pt|none|imprime ({p}|{d})
+pt|none|(faz|desenha) um gráfico (com|de) {t}
+pt|meme|(escreve|põe) {w} (em|em cima de) {p}
+pt|enhance|(clareia|melhora) {p}
+pt|@pdfconvert|(transforma|converte) {d} em (imagens|fotos|jpg)
+hi|none|(मम्मी को फोन लगाओ|पिज़्ज़ा मंगाओ|टैक्सी बुलाओ|{p} प्रिंट करो|taxi bulao|{d} print karo)
+hi|enhance|{p} (को|) (साफ|चमकदार|रोशन) करो
+hi|meme|{p} (पर|pe) {w} (लिखो|likho)
+ja|none|({p}|{d})を(印刷して|プリントして)
+ja|none|(タクシー|ピザ|花)を(呼んで|頼んで|注文して)
+ja|none|(表|数字)から(グラフ|円グラフ)を作って
+ja|enhance|{p}を(明るく|きれいに|くっきり)して
+ja|meme|{p}に{w}と(書いて|入れて)
+zh|none|(打印|印出来)({p}|{d})
+zh|none|(叫|点|订)(出租车|披萨|酒店)
+zh|none|(做|画)个(图表|饼图)
+zh|enhance|(把|){p}(调亮|变清晰|弄漂亮)(一点|)
+zh|meme|在{p}上写{w}
