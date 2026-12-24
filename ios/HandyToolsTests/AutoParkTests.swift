@@ -138,7 +138,7 @@ final class AutoParkTests: XCTestCase {
         XCTAssertFalse(lm.asked.contains { $0.hasPrefix("BACKGROUND") || $0 == "GPS" || $0 == "significant" })
     }
     /// The mode is gone from the app, and nothing in the build asks for what needs it.
-    func testTheAppHasNoBackgroundLocation() throws {
+    @MainActor func testTheAppHasNoBackgroundLocation() throws {
         XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: "UIBackgroundModes") as? [String], ["audio", "fetch", "processing"])
         let near = AutoPark.words(at: Date(), within: 180), there = AutoPark.words(at: Date(), within: nil); XCTAssertNotEqual(near.title, there.title); XCTAssertTrue(near.title.contains("near"))
     }
