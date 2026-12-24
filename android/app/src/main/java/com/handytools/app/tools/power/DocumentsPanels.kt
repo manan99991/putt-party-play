@@ -313,7 +313,7 @@ internal fun DocFinderPanel(st: DocFinderState) {
         PreviewBox(minHeight = 110.dp) {
             Text(
                 if (st.indexing && st.docs.isEmpty()) com.handytools.app.I18n.t("Reading your documents…")
-                else com.handytools.app.I18n.f("Documents read: %@", st.docs.size) + (if (noText > 0) "\n" + com.handytools.app.I18n.f("Scans with no words in them: %@", noText) else "") + "\n" + com.handytools.app.I18n.t("Type a word or phrase."),
+                else com.handytools.app.I18n.f("Documents read: %@", st.docs.size) + (if (st.docs.size >= WordFinder.MAX_DOCS) "\n" + com.handytools.app.I18n.t("That is as many as it reads at once. Add a smaller folder to search the rest.") else "") + (if (noText > 0) "\n" + com.handytools.app.I18n.f("Scans with no words in them: %@", noText) else "") + "\n" + com.handytools.app.I18n.t("Type a word or phrase."),
                 color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(20.dp)
             )
         }

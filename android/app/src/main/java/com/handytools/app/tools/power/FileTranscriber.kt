@@ -41,13 +41,12 @@ object FileTranscriber {
     internal var stand: ((RecognitionListener, Intent) -> Unit)? = null
 
     /**
-     * Recognition timeout for a clip of [durationMs]: ~2.5x its length, floored at 20s and capped at
-     * 15 min. The cap must stay well above a long memo's real on-device recognition time — the old
-     * 3-min cap silently dropped the WHOLE transcript of a 22-minute recording when recognition ran
-     * past it. A segmented session normally finishes on its own (onEndOfSegmentedSession), so this
+     * Recognition timeout for a clip of [durationMs]: ~2.5x its length, at least 20s, with
+     * no cap: one of 15 minutes cut an hour's recording short without a word. A reader that hears nothing new for [QUIET]
+     * is given up sooner, and then it is said that only part was written out. A segmented session normally finishes on its own (onEndOfSegmentedSession), so this
      * ceiling only bites a genuinely stuck run. Pure function so FileTranscriberTest can guard it.
      */
-    fun budgetMs(durationMs: Long): Long = (durationMs * 5 / 2).coerceIn(20_000L, 900_000L)
+    fun budgetMs(durationMs: Long): Long = (durationMs * 5 / 2).coerceAtLeast(20_000L)
 
     /** Decodes [file] + runs recognition. Null if unsupported or nothing decoded/recognised. */
     suspend fun transcribe(ctx: Context, file: File, durationMs: Long, langTag: String? = null): String? {
@@ -67,6 +66,12 @@ object FileTranscriber {
         if (!isSupported(ctx)) return null
         return recognise(ctx, pcm, sampleRate, langTag, timeoutMs)
     }
+
+    /** How long the phone's reader may hear nothing new, before what it has is taken. The tests make it shorter. */
+    @Volatile internal var QUIET = 240_000L
+    @Volatile private var early = false
+    /** Said once with words that aren't the whole recording's. */
+    fun stoppedEarly(): String? = if (early) com.handytools.app.I18n.t("The phone's speech reader stopped before the end, so only the first part was written out.").also { early = false } else null
 
     /** The recogniser's own error for the last file, or 0. */
     @Volatile var lastError = 0; private set
@@ -199,7 +204,7 @@ object FileTranscriber {
                     putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
                 }
 
-                val acc = StringBuilder()
+                val acc = StringBuilder(); var heard = 0L; early = false
                 var done = false
                 fun finish() {
                     if (done) return
@@ -209,7 +214,7 @@ object FileTranscriber {
                     try { pfd.close() } catch (_: Exception) {}
                     if (cont.isActive) cont.resume(acc.toString().trim().ifEmpty { null })
                 }
-                fun add(b: Bundle?) {
+                fun add(b: Bundle?) { heard = android.os.SystemClock.uptimeMillis()
                     b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.let {
                         if (it.isNotBlank()) { if (acc.isNotEmpty()) acc.append(' '); acc.append(it.trim()) }
                     }
@@ -221,20 +226,23 @@ object FileTranscriber {
                     override fun onRmsChanged(r: Float) {}
                     override fun onBufferReceived(b: ByteArray?) {}
                     override fun onEndOfSpeech() {}
-                    override fun onPartialResults(p: Bundle?) {}
+                    override fun onPartialResults(p: Bundle?) { heard = android.os.SystemClock.uptimeMillis() }
                     override fun onEvent(t: Int, p: Bundle?) {}
                     override fun onResults(b: Bundle?) { add(b); finish() }     // a reader without segments ends here: waiting on lost the words
                     override fun onSegmentResults(b: Bundle) { add(b) }          // one utterance of the file
                     override fun onEndOfSegmentedSession() { finish() }          // whole file consumed
                     override fun onError(code: Int) {
                         // ERROR_NO_MATCH / ERROR_SPEECH_TIMEOUT at EOF just means "that's all" — keep what we have.
-                        if (acc.isEmpty()) lastError = code
+                        if (acc.isEmpty()) lastError = code else if (code != SpeechRecognizer.ERROR_NO_MATCH && code != SpeechRecognizer.ERROR_SPEECH_TIMEOUT) early = true
                         finish()
                     }
                 }
                 recognizer?.setRecognitionListener(ears)
-                // Out of time: what was heard so far is kept.
-                main.postDelayed({ if (!done) { if (acc.isEmpty()) lastError = SpeechRecognizer.ERROR_NETWORK_TIMEOUT; try { recognizer?.cancel() } catch (_: Exception) {}; finish() } }, timeoutMs)
+                // Out of time, or nothing new for a long while: what was heard so far is kept, and said to be a part.
+                val began = android.os.SystemClock.uptimeMillis(); heard = began
+                main.postDelayed(object : Runnable { override fun run() { if (done) return; val now = android.os.SystemClock.uptimeMillis()
+                    if (now - began < timeoutMs && now - heard < QUIET) { main.postDelayed(this, 500); return }
+                    if (acc.isEmpty()) lastError = SpeechRecognizer.ERROR_NETWORK_TIMEOUT else early = true; try { recognizer?.cancel() } catch (_: Exception) {}; finish() } }, 500)
                 cont.invokeOnCancellation { main.post { try { recognizer?.cancel(); recognizer?.destroy() } catch (_: Exception) {}; try { pfd.close() } catch (_: Exception) {} } }
                 try { if (fake != null) fake(ears, intent) else recognizer?.startListening(intent) } catch (_: Exception) { if (acc.isEmpty()) lastError = SpeechRecognizer.ERROR_CLIENT; finish() }
             }

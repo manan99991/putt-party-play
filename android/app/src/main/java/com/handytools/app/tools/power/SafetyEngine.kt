@@ -197,7 +197,7 @@ object SafetyEngine {
 
     fun shareText(c: Check): String {
         val sb = StringBuilder(com.handytools.app.I18n.f("Tenzy Safety check — %@ (%@/100)\n", c.verdict.label, c.score))
-        sb.append(c.kind.label).append(": ").append(c.input.take(300)).append('\n')
+        sb.append(c.kind.label).append(": ").append(c.input.take(300) + if (c.input.length > 300) "…" else "").append('\n')
         c.findings.forEach { sb.append("• ").append(it.title).append('\n') }
         if (c.findings.isEmpty()) sb.append(com.handytools.app.I18n.t("• No warning signs found\n"))
         sb.append(com.handytools.app.I18n.t("\nScam texts can be forwarded to 7726 (SPAM) on most carriers. Checked on-device with Tenzy."))

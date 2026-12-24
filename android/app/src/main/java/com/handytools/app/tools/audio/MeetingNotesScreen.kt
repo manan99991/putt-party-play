@@ -88,7 +88,7 @@ fun MeetingNotesScreen() {
         AudioJobs.start(ctx, "meetingnotes", t("Writing out the meeting…"), "Meeting Notes") { report, _ ->
             val name = if (AudioMath.looksMachineMade(f.second) || f.second == t("My recording")) t("our meeting") else f.second
             val out = meetingNotes(ctx, f.first, name, com.handytools.app.tools.SpokenLanguage.of(ctx, "meetingnotes"), report)
-            AudioJobs.Result(emptyList(), "text/plain", out.digest.headline, extra = out, used = listOf(AudioCore.Piece(f.first)))
+            AudioJobs.Result(emptyList(), "text/plain", out.digest.headline, extra = out, used = listOf(AudioCore.Piece(f.first)), damaged = FileTranscriber.stoppedEarly())
         }
     }
 

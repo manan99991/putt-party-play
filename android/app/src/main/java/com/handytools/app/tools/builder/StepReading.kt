@@ -68,7 +68,7 @@ object StepReading {
         if (step.settings[FOR] == "table") com.handytools.app.tools.pdf.PdfConvert.tables(src, pages(src)).let { if (it.isNotEmpty()) return DataGrab.tabs(it) }
         return com.handytools.app.tools.pdf.PdfConvert.text(ctx, src, pages(src)).trim()
     }
-    private fun pages(src: File) = (0 until com.handytools.app.tools.pdf.PdfCore.pageCount(src).coerceAtMost(150)).toList()
+    private fun pages(src: File) = (0 until com.handytools.app.tools.pdf.PdfCore.pageCount(src)).toList()
 
     /** The sheet Copy a table makes of these words: a receipt's rows, a table's own, or typed lines split where they split. */
     fun sheet(text: String): String {

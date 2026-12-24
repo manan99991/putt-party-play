@@ -123,7 +123,7 @@ fun PdfSearchableScreen() {
                         if (added == null) { working = false; note = I18n.t("Couldn't read that PDF — try again."); return@long }
                         // Preview what the REAL output can now find.
                         val text = withContext(Dispatchers.IO) { PdfMarkup.text(ctx, out) }
-                        found = text.take(4000); words = Searchable.words(text)
+                        found = text.take(4000) + if (text.length > 4000) "…" else ""; words = Searchable.words(text)
                         working = false; result = out
                     }
                 }

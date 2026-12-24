@@ -170,7 +170,7 @@ fun SoundPickCard(line: String, note: String? = null, multiple: Boolean = false,
         busy = true; error = null
         // Not this card's own scope: with several picked, the card is gone by the time the next one is opened.
         kotlinx.coroutines.MainScope().launch {
-            val got = uris.take(50).mapNotNull { takeLocal(ctx, it) }
+            val got = uris.mapNotNull { takeLocal(ctx, it) }
             busy = false
             if (got.isEmpty()) error = t("Couldn't open that file. Try another one.") else onFiles(got)
         }

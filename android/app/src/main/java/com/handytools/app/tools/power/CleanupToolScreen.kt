@@ -426,6 +426,7 @@ private fun SpaceTab(
         }
         Spacer(Modifier.height(10.dp))
         ThumbGrid(items.take(GRID_CAP), selected, cat.grouped, onSet) { uri -> onSelect(if (uri in selected) selected - uri else selected + uri) }
+        if (cat.id == "blurry" && CleanupEngine.looked > 0) NoteText(com.handytools.app.I18n.f("Only your newest %@ photos were looked at for this.", CleanupEngine.looked))
         if (items.size > GRID_CAP) NoteText(com.handytools.app.I18n.f("Showing the first %@ of %@; Select all still covers every one.", GRID_CAP, items.size))
         Spacer(Modifier.height(12.dp))
         HPrimaryButton(if (sel.isEmpty()) "Nothing selected" else com.handytools.app.I18n.f("Move %@ to Trash · frees %@", sel.size, CleanupEngine.human(sel.sumOf { it.size })), enabled = sel.isNotEmpty(), icon = Icons.Outlined.Delete, modifier = Modifier.testTag("clean-trash")) { onTrash() }
@@ -698,6 +699,7 @@ private fun TrashTab(items: List<CleanItem>, modern: Boolean, status: String?, o
     }
     SectionLabel("${items.size} items · ${CleanupEngine.human(items.sumOf { it.size })} · " + if (modern) "auto-deleted after 30 days" else "kept until you delete forever")
     ThumbGridReadOnly(items.take(GRID_CAP))
+    if (items.size > GRID_CAP) NoteText(com.handytools.app.I18n.f("Showing the first %@ of %@.", GRID_CAP, items.size))
     status?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, color = HandyColors.Success, modifier = Modifier.padding(top = 8.dp)) }
     Spacer(Modifier.height(12.dp))
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

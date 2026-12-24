@@ -100,7 +100,7 @@ fun AudioMixScreen() {
     }
     LaunchedEffect(Unit) { AudioInbox.take("audiomix")?.let { add(listOf(it)) } }
     val picker = rememberSoundPicker(multiple = true) { uris ->
-        scope.launch { add(uris.take(30).mapNotNull { takeLocal(ctx, it) }) }
+        scope.launch { add(uris.mapNotNull { takeLocal(ctx, it) }) }
     }
     val total = remember(version, clips.size, gap) { clips.sumOf { it.seconds } + if (clips.size > 1) joinExtra(clips.map { it.seconds }, gap) else 0.0 }
 

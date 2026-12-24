@@ -57,16 +57,19 @@ val VOICE_LOOKS = mapOf(
 
 object VoiceRender {
     const val RATE = 24_000
-    const val MAX_SECONDS = 600.0
+    const val WINDOW = 600.0
     private const val CHUNK = 45.0
     private const val OVERLAP = 0.3
 
     /**
      * [src] in voice [id] as an .m4a: read as mono, changed in 45-second parts that overlap and cross-fade (so a long
-     * recording never needs all its copies in memory at once), then written. At most the first ten minutes.
+     * recording never needs all its copies in memory at once), then written. All of it: more than ten minutes is read five minutes at a time.
      */
     fun render(ctx: Context, src: Uri, id: String, out: File, cancelled: () -> Boolean, progress: (Float) -> Unit): File {
-        val x = AudioCore.monoAt(ctx, AudioCore.Piece(src), RATE, MAX_SECONDS, cancelled) { } ?: throw AudioCore.Failure(AudioCore.NO_AUDIO)
+        val long = AudioCore.info(ctx, src)?.durationSec ?: 0.0; val part = if (long > WINDOW) WINDOW / 2 else WINDOW
+        fun window(from: Double): FloatArray? = AudioCore.monoAt(ctx, AudioCore.Piece(src, from, if (long > WINDOW) from + part else 0.0), RATE, if (long > WINDOW) part + 1 else 36_000.0, cancelled) { }
+        var x = window(0.0) ?: throw AudioCore.Failure(AudioCore.NO_AUDIO); var next = part; var ahead = if (next < long) window(next) else null; var before = 0L
+        if (ahead == null && long - next > 2) throw AudioCore.Failure(AudioCore.CANT_READ)
         progress(0.08f)
         val sink = AudioCore.CodecSink(out, RATE, 1, AudioMath.safeAacRate(96_000, RATE, 1))
         try {
@@ -84,13 +87,15 @@ object VoiceRender {
                     val n = minOf(lead, tail.size, y.size)
                     for (i in 0 until n) { val w = i.toFloat() / n; y[i] = tail[i] * (1 - w) + y[i] * w }
                 }
-                val last = to >= x.size
+                val last = to >= x.size && ahead == null
                 val keepEnd = if (last) y.size else y.size - min((ov * ratio).toInt(), y.size)
                 sink.write(y, keepEnd)
                 tail = if (last) null else y.copyOfRange(keepEnd, y.size)
                 if (last) break
                 at = to
-                progress(0.08f + 0.9f * at / x.size)
+                progress((0.08 + 0.9 * (before + at) / maxOf(before + x.size.toDouble(), long * RATE)).toFloat())
+                if (at >= x.size) { // the next stretch, with the end of this one in front for the cross-fade
+                    val end = x.copyOfRange(maxOf(0, x.size - ov), x.size); before += x.size - end.size; x = end + ahead!!; at = end.size; next += part; ahead = if (next < long) window(next) else null; if (ahead == null && long - next > 2) throw AudioCore.Failure(AudioCore.CANT_READ) }
             }
             if (!sink.finish()) throw AudioCore.Failure(AudioCore.CANT_WRITE)
             progress(1f)
@@ -122,7 +127,7 @@ fun SoundboardScreen() {
         AudioJobs.start(ctx, "soundboard", t("Changing the voice…"), "Change a Voice") { report, cancelled ->
             val out = AudioCore.outFile(ctx, f.second + " (" + name + ")", "m4a")
             VoiceRender.render(ctx, f.first, id, out, cancelled, report)
-            AudioJobs.Result(listOf(out), "audio/mp4", "Your new voice is ready — play it, then save or share.", listOf(t(name)), used = listOf(AudioCore.Piece(f.first, 0.0, VoiceRender.MAX_SECONDS)))
+            AudioJobs.Result(listOf(out), "audio/mp4", "Your new voice is ready — play it, then save or share.", listOf(t(name)), used = listOf(AudioCore.Piece(f.first)))
         }
     }
 

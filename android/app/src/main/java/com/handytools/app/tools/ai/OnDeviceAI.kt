@@ -23,6 +23,12 @@ object OnDeviceAI {
         return ok
     }
 
+    /** The same asked of a long text part by part (it takes about 6,000 letters at a time). Null when any part didn't come: half an answer isn't one. */
+    suspend fun askAll(instructions: String, text: String, timeoutMs: Long = 20_000): String? {
+        val parts = com.handytools.app.tools.LongSpeech.parts(text, 6_000); if (parts.isEmpty()) return null
+        return parts.map { ask(instructions, it, timeoutMs)?.trim()?.ifEmpty { null } ?: return null }.joinToString("\n\n")
+    }
+
     /** The model's answer, or null when it isn't here, fails or takes too long. */
     suspend fun ask(instructions: String, prompt: String, timeoutMs: Long = 20_000): String? {
         if (!isAvailable()) return null

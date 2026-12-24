@@ -120,6 +120,7 @@ fun AskStuffScreen(onOpen: (String) -> Unit) {
                     HSecondaryButton("Look in my photos") { onOpen("memory") }
                 }
             }
+            if (a.all > a.items.size) Text(I18n.f("Showing the first %@ of %@.", a.items.size, a.all), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             a.items.forEach { i ->
                 HCard(Modifier.fillMaxWidth().testTag("ask-item").clickable { onOpen(i.source.page) }) {
                     Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(HandyTokens.Space12), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {

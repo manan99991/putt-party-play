@@ -48,8 +48,8 @@ internal object StepChecks {
             p is Payload.Words -> p.text
             p is Payload.Doc && p.kind == Kind.PDF -> onFile(p.bytes, "pdf") { f ->
                 val own = PdfMarkup.text(ctx, f)
-                // A scan: its first pages are read.
-                if (own.any { it.isLetter() }) own else (0 until minOf(3, PdfCore.pageCount(f))).mapNotNull { PdfCore.render(f, it, 1600) }.map { b -> PdfMarkup.ocr(b).joinToString("\n") { it.text } }.joinToString("\n")
+                // A scan is read, every page.
+                if (own.any { it.isLetter() }) own else (0 until PdfCore.pageCount(f)).map { i -> PdfCore.render(f, i, 1600)?.let { b -> PdfMarkup.ocr(b).joinToString("\n") { it.text }.also { b.recycle() } }.orEmpty() }.joinToString("\n")
             }
             else -> picture()?.let { b -> PdfMarkup.ocr(b).joinToString("\n") { it.text } }.orEmpty()
         }
@@ -77,7 +77,7 @@ internal object StepChecks {
         val out = ArrayList<String>(); var did = 0; var last: Outcome.Stopped? = null
         for (l in text.lines()) {
             kotlin.coroutines.coroutineContext.ensureActive()
-            if (l.none { it.isLetterOrDigit() } || did >= 400) { out += l; continue }
+            if (l.none { it.isLetterOrDigit() }) { out += l; continue }
             when (val r = ChainRunner.apply(step, Payload.Words(l), dryRun)) {
                 is Outcome.Done -> { out += (r.value as? Payload.Words)?.text ?: return Outcome.Stopped(com.handytools.app.I18n.f("%@ couldn't finish. Try again.", step.block.title)); did++ }
                 is Outcome.Stopped -> { out += l; last = r }

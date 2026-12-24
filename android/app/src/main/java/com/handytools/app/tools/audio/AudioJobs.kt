@@ -75,7 +75,7 @@ object AudioJobs {
                     // At most 5 updates a second, so the page never drowns in redraws.
                     val now = System.currentTimeMillis()
                     if (now - lastTick > 200 || p >= 1f) { lastTick = now; s.progress = p }
-                }, cancelled).let { r -> if (r.used.isEmpty()) r else r.copy(damaged = com.handytools.app.tools.Hollow.say(app, r.used.map { com.handytools.app.tools.Hollow.Used(it.uri, (it.startSec * 1000).toLong(), (it.endSec * 1000).toLong()) }, sound = true)) }
+                }, cancelled).let { r -> if (r.used.isEmpty()) r else r.copy(damaged = listOfNotNull(r.damaged, com.handytools.app.tools.Hollow.say(app, r.used.map { com.handytools.app.tools.Hollow.Used(it.uri, (it.startSec * 1000).toLong(), (it.endSec * 1000).toLong()) }, sound = true)).joinToString(" ").ifEmpty { null }) }
             }
             withContext(Dispatchers.Main) {
                 s.running = false

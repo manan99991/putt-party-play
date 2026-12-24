@@ -181,6 +181,7 @@ fun ContactsScreen() {
                     if (found.size > 1) TextButton({ finding = Finding(emptySet(), query) }) { Text(t("Work on all of them"), color = HandyColors.Accent) }
                 }
                 found.take(25).forEach { p -> PersonRow(p, tags[p.id] ?: emptySet(), null, onTap = { opened = p }, onInfo = { opened = p }) }
+                if (found.size > 25) Text(com.handytools.app.I18n.f("Showing the first %@ of %@.", 25, found.size), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 if (found.isEmpty() && !loading) Text(t("No one matches. Try fewer letters, or part of their number."), fontSize = 13.sp, color = Handy.palette.textSecondary)
             } else {
                 // Every way to find people, on one screen, with how many each finds.
@@ -218,6 +219,7 @@ fun ContactsScreen() {
                 val sure = r.duplicateGroups.filter { ContactsEngine.sure(it) }
                 if (sure.size > 1) HSecondaryButton(t("Merge all") + " ${sure.size} " + t("duplicate groups"), Modifier.fillMaxWidth().testTag("contacts-merge-all"), enabled = !busy) { pendingMerge = sure }
                 if (sure.size < r.duplicateGroups.size) Text(t("Same name but different numbers: check those one by one."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                if (r.duplicateGroups.size > 20) Text(com.handytools.app.I18n.f("Showing the first %@ of %@.", 20, r.duplicateGroups.size), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 r.duplicateGroups.take(20).forEach { g ->
                     HCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

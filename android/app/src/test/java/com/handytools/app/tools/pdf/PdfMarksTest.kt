@@ -153,4 +153,15 @@ class PdfMarksTest {
         assertEquals(listOf(0L to 3_000L), com.handytools.app.tools.Hollow.few(listOf(0L to 1_000L, 1_500L to 3_000L)))
         val many = com.handytools.app.tools.Hollow.few((0 until 9).map { it * 10_000L to it * 10_000L + 2_000 }); assertEquals(4, many.size); assertEquals(0L, many[0].first); assertEquals(82_000L, many.last().second)
     }
+
+    @Test fun aLongTextIsSplitAndNothingIsLeftOut() {
+        val text = (1..900).joinToString(" ") { "Sentence number $it is here." } + " " + "x".repeat(9_000)
+        val p = com.handytools.app.tools.LongSpeech.parts(text, 3_900); assertTrue(p.all { it.length <= 3_900 }); assertEquals(text.filter { !it.isWhitespace() }, p.joinToString("").filter { !it.isWhitespace() })
+        assertTrue("between sentences", p.first().endsWith(".")); assertEquals(listOf("Hello there."), com.handytools.app.tools.LongSpeech.parts("  Hello there. ", 3_900)); assertTrue(com.handytools.app.tools.LongSpeech.parts("  ", 3_900).isEmpty())
+    }
+    @Test fun aLongMeetingKeepsAllItsToDos() {
+        val things = listOf("supplier", "plumber", "electrician", "painter", "architect", "landlord", "bank", "insurer", "council", "school", "garage", "dentist")
+        val r = com.handytools.app.tools.audio.MeetingDigest.builtIn(things.joinToString(" ") { "I'll call the $it about item $it tomorrow." }); assertTrue("${r.actions.size}: ${r.actions}", r.actions.size >= 9)
+        assertTrue(com.handytools.app.tools.audio.MeetingDigest.email(r, emptyList(), "x").second.lines().count { it.startsWith("• ") } >= r.actions.size)
+    }
 }

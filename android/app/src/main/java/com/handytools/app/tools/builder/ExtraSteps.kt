@@ -186,7 +186,7 @@ object ExtraSteps {
                         val raw = FileTranscriber.transcribe(ctx, f, VoiceAudio.durationMs(f), lang)
                         val text = raw?.trim().orEmpty()
                         when {
-                            text.isNotEmpty() -> Outcome.Done(Payload.Words(text), damaged = withContext(Dispatchers.IO) { com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(android.net.Uri.fromFile(f))), sound = true) })
+                            text.isNotEmpty() -> Outcome.Done(Payload.Words(text), damaged = FileTranscriber.stoppedEarly() ?: withContext(Dispatchers.IO) { com.handytools.app.tools.Hollow.say(ctx, listOf(com.handytools.app.tools.Hollow.Used(android.net.Uri.fromFile(f))), sound = true) })
                             raw == null -> stop(com.handytools.app.I18n.f("%@ couldn't run on-device dictation on this phone — your recording is fine. Make sure the language's offline speech is downloaded (Settings › System › Languages & input › On-device speech), then try again.", b.title))
                             else -> stop(com.handytools.app.I18n.f("%@ didn't find any speech in that recording. If it has talking in it, check the language's offline speech is installed and try again.", b.title))
                         }
@@ -194,9 +194,9 @@ object ExtraSteps {
                 }
 
                 b == Block.READ_ALOUD && input is Payload.Words -> {
-                    val words = input.text.trim().take((runCatching { TextToSpeech.getMaxSpeechInputLength() }.getOrDefault(4000) - 100).coerceAtLeast(500))
+                    val words = input.text.trim()
                     if (words.isEmpty()) stop(com.handytools.app.I18n.t("Read it aloud didn't find anything in that text."))
-                    else speak(ctx, words, ttsRate(step.settings["speed"]))?.let { Outcome.Done(Payload.Doc(it, "wav")) }
+                    else speak(ctx, words, ttsRate(step.settings["speed"]))?.let { Outcome.Done(it) }
                         ?: stop(com.handytools.app.I18n.t("Read it aloud couldn't make the audio on this phone. Check that a voice is installed in Settings, under Text-to-speech."))
                 }
 
@@ -208,7 +208,7 @@ object ExtraSteps {
                     when {
                         words.isEmpty() -> stop(com.handytools.app.I18n.t("Translate didn't find anything in that text."))
                         from == to -> Outcome.Done(Payload.Words(words))       // already in that language
-                        else -> try { Outcome.Done(Payload.Words(TranslateEngine.translate(from, to, words))) } catch (_: Throwable) {
+                        else -> try { Outcome.Done(Payload.Words(TranslateEngine.translate(from, to, words)), damaged = TranslateEngine.kept()) } catch (_: Throwable) {
                             stop(com.handytools.app.I18n.f("Translate couldn't finish. The first time, it downloads %@ and needs a connection. After that it works with none.", TextTidy.languageShown(to)))
                         }
                     }
@@ -310,31 +310,6 @@ object ExtraSteps {
     /** Maps the Read-it-aloud speed option to a TextToSpeech rate (1.0 = normal). */
     fun ttsRate(speed: String?): Float = when (speed) { "slow" -> 0.8f; "fast" -> 1.3f; else -> 1f }
 
-    private suspend fun speak(ctx: Context, text: String, rate: Float = 1f): ByteArray? = withContext(Dispatchers.Main) {
-        withTimeoutOrNull(180_000L) {
-            suspendCancellableCoroutine<ByteArray?> { cont ->
-                val out = File(ctx.cacheDir, "tenzy-speech-${System.nanoTime()}.wav")
-                var tts: TextToSpeech? = null
-                fun done(ok: Boolean) {
-                    val bytes = if (ok && out.length() > 44L) runCatching { out.readBytes() }.getOrNull() else null
-                    out.delete()
-                    runCatching { tts?.shutdown() }
-                    if (cont.isActive) cont.resume(bytes)
-                }
-                tts = TextToSpeech(ctx.applicationContext) { status ->
-                    val voice = tts
-                    if (status != TextToSpeech.SUCCESS || voice == null) { done(false); return@TextToSpeech }
-                    runCatching { voice.setSpeechRate(rate) }
-                    voice.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-                        override fun onStart(utteranceId: String?) {}
-                        override fun onDone(utteranceId: String?) { done(true) }
-                        @Deprecated("Deprecated in Java") override fun onError(utteranceId: String?) { done(false) }
-                        override fun onError(utteranceId: String?, errorCode: Int) { done(false) }
-                    })
-                    if (voice.synthesizeToFile(text, Bundle(), out, "tenzy-read-aloud") != TextToSpeech.SUCCESS) done(false)
-                }
-                cont.invokeOnCancellation { runCatching { tts?.shutdown() }; out.delete() }
-            }
-        }
-    }
+    private suspend fun speak(ctx: Context, text: String, rate: Float = 1f): Payload.Doc? =
+        com.handytools.app.tools.LongSpeech.make(ctx, text, rate)?.let { f -> withContext(Dispatchers.IO) { Payload.Doc(f.readBytes(), f.extension).also { f.delete() } } }
 }
