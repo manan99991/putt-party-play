@@ -14,18 +14,34 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { kind: zero, minutes: 150 }
-          - { kind: e5, minutes: 300 }
-          - { kind: e5-8, minutes: 300 }
+          - { kind: zero, minutes: 90, try: 1 }
+          - { kind: e5, minutes: 150, try: 1 }
+          - { kind: e5, minutes: 150, try: 2 }
+          - { kind: e5, minutes: 150, try: 3 }
+          - { kind: e5, minutes: 150, try: 4 }
+          - { kind: e5-8, minutes: 150, try: 1 }
+          - { kind: e5-8, minutes: 150, try: 2 }
+          - { kind: e5-8, minutes: 150, try: 3 }
     steps:
-      - uses: actions/checkout@v4
+      # The free machines differ ten times in speed for this. The first fast one takes the job, the others stop at once.
+      - id: mine
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", KIND: "${{ matrix.kind }}" }
+        run: |
+          lscpu | grep "Model name"
+          if [ "$KIND" != zero ] && ! grep -qE "amx_bf16|avx512_bf16" /proc/cpuinfo; then echo "too slow, stops"; exit 0; fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/own-reader-$KIND-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" -f sha="$GITHUB_SHA" >/dev/null 2>&1; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "another one has it"; fi
+      - if: steps.mine.outputs.go
+        uses: actions/checkout@v4
         with: { sparse-checkout: "reader\n.github" }
-      - uses: actions/setup-python@v5
+      - if: steps.mine.outputs.go
+        uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: |
+      - if: steps.mine.outputs.go
+        run: |
           pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet "transformers==4.49.0" "numpy<2.3" sentencepiece protobuf onnx==1.17.0 onnxruntime==1.21.0 wordfreq
       - name: Train
+        if: steps.mine.outputs.go
         env: { KIND: "${{ matrix.kind }}", MINUTES: "${{ matrix.minutes }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
         run: |
           set +e -o pipefail; mkdir -p "$RUNNER_TEMP/m" out; R=https://huggingface.co/intfloat/multilingual-e5-small/resolve/main
@@ -37,9 +53,9 @@ jobs:
           python vocab.py "$RUNNER_TEMP/m/sentencepiece.bpe.model" ../out/pieces.tsv ../out/keep.txt
           python train.py "$KIND" "$MINUTES" ../out "$RUNNER_TEMP/m"
           python check.py ../out; } 2>&1 | tee ../out/log.txt; RC=$?; kill $LIVE; exit $RC
-      - if: always()
+      - if: always() && steps.mine.outputs.go
         uses: actions/upload-artifact@v4
         with: { name: "reader-${{ matrix.kind }}", path: "out/reader.pt\nout/pieces.tsv\nout/keep.txt", retention-days: 7, if-no-files-found: ignore }
-      - if: always()
+      - if: always() && steps.mine.outputs.go
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
         run: rm -f out/reader.onnx out/reader.pt; bash .github/publish-log.sh "${{ matrix.kind }}" out

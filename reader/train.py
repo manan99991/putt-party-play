@@ -32,7 +32,7 @@ def loss(o,b):
     ids,m,tg,w,s,on,off,rt,pm,pa=b; ow,os_,oo,of,od,orr,ot=o
     l=F.cross_entropy(ow,w)*.5+F.cross_entropy(os_,s)*.4
     l=l+((F.binary_cross_entropy_with_logits(oo,on,reduction='none',pos_weight=torch.tensor(1.6)).sum(1)+F.binary_cross_entropy_with_logits(of,off,reduction='none').sum(1))*pm).mean()
-    l=l-(rt*orr.log_softmax(-1)).sum(1).mean()*.5+F.cross_entropy(ot.flatten(0,1),tg.flatten(),ignore_index=-100)
+    l=l-(rt*orr.log_softmax(-1)).sum(1).mean()*.5+F.cross_entropy(ot.flatten(0,1),tg.flatten(),ignore_index=-100,reduction='sum')/max(1,int((tg!=-100).sum()))
     if pa:
         p=torch.tensor(pa); l=l+.3*F.softplus(od[p[:,0],p[:,1]]-od[p[:,0],p[:,2]]).mean()
     return l
@@ -69,7 +69,9 @@ if __name__=='__main__':
             for g,l in zip(opt.param_groups,base): g['lr']=l*k
             x=batch(b)
             with torch.autocast('cpu',dtype=torch.bfloat16,enabled=bf): o=M(x[0],x[1])
-            l=loss([q.float() for q in o],x); opt.zero_grad(); l.backward(); torch.nn.utils.clip_grad_norm_(M.parameters(),1.); opt.step(); step+=1; seen+=len(b); ema=float(l) if not ema else .99*ema+.01*float(l)
+            l=loss([q.float() for q in o],x); opt.zero_grad()
+            if not torch.isfinite(l): print('left out a batch',step,flush=True); continue
+            l.backward(); torch.nn.utils.clip_grad_norm_(M.parameters(),1.); opt.step(); step+=1; seen+=len(b); ema=float(l) if not ema else .99*ema+.01*float(l)
             if step%500==0: print(f'{(time.time()-t0)/60:.0f} min, step {step}, sentences {seen}, loss {ema:.3f}',flush=True)
             if (time.time()-t0)//3000>said:
                 said+=1; save(); os.system(f'python check.py {OUT} short')
