@@ -1,35 +1,93 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.LockedManyOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.LockedManyOnDeviceTest:
-INSTRUMENTATION_STATUS: test=fifteenTimesWithoutTheTestTools
+com.handytools.app.StepsLikeToolsOnDeviceTest:
+INSTRUMENTATION_STATUS: test=whatALockShouldStopIsStopped
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LockedManyOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: opened, time 1: the box holds 0 of 6, wrong said: false, a page to choose: false
-	at com.handytools.app.LockedManyOnDeviceTest.fifteenTimesWithoutTheTestTools(LockedManyOnDeviceTest.kt:31)
-
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=whatALockShouldStopIsStopped
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-Error in fifteenTimesWithoutTheTestTools(com.handytools.app.LockedManyOnDeviceTest):
-java.lang.AssertionError: opened, time 1: the box holds 0 of 6, wrong said: false, a page to choose: false
-	at com.handytools.app.LockedManyOnDeviceTest.fifteenTimesWithoutTheTestTools(LockedManyOnDeviceTest.kt:31)
-
-INSTRUMENTATION_STATUS: test=fifteenTimesWithoutTheTestTools
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=everyNumberOnACardComesAlong
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=everyNumberOnACardComesAlong
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anEventHasItsNameDayHoursAndPlace
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anEventHasItsNameDayHoursAndPlace
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTableIsTheSameSheetEitherWay
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTableIsTheSameSheetEitherWay
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTableInAPdfIsTheSameSheetEitherWay
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTableInAPdfIsTheSameSheetEitherWay
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aScannedPageBetweenTypedOnesIsRead
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.StepsLikeToolsOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aScannedPageBetweenTypedOnesIsRead
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 14.581
-There was 1 failure:
-1) fifteenTimesWithoutTheTestTools(com.handytools.app.LockedManyOnDeviceTest)
-java.lang.AssertionError: opened, time 1: the box holds 0 of 6, wrong said: false, a page to choose: false
-	at com.handytools.app.LockedManyOnDeviceTest.fifteenTimesWithoutTheTestTools(LockedManyOnDeviceTest.kt:31)
+Time: 59.563
 
-FAILURES!!!
-Tests run: 1,  Failures: 1
+OK (6 tests)
 
 
 INSTRUMENTATION_CODE: -1
