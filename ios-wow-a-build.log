@@ -1,15 +1,17 @@
-::error::SpaceSaver.swift:78: error: invalid redeclaration of 'VideoSaver'
-::error::? invalid redeclaration of 'VideoSaver'
-::error::FunnyMomentView.swift:125: error: referencing instance method 'asksBeforeLeaving(_:change:with:close:)' on 'Array' requires that 'FunnyMomentView.Draft' conform to 'Hashable'
-::error::? referencing instance method 'asksBeforeLeaving(_:change:with:close:)' on 'Array' requires that 'FunnyMomentView.Draft' conform to 'Hashable'
-::error::VideoFinish.swift:313: error: invalid redeclaration of 'VideoSaver'
-::error::error: The file “HandyTools.swiftmodule” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
-::error::error: The file “HandyTools.swiftdoc” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
-::error::error: The file “HandyTools.abi.json” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
-::error::error: The file “HandyTools.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'HandyTools' from project 'HandyTools')
-::error::AccidentKitTests.swift:3: error: Unable to resolve module dependency: 'HandyTools' (in target 'HandyToolsTests' from project 'HandyTools')
+::error::WowShowTests.swift:24: error: 'MusicTrack' is ambiguous for type lookup in this context
+::error::? 'MusicTrack' is ambiguous for type lookup in this context
 ::error::error: The file “HandyToolsTests.swiftmodule” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
 ::error::error: The file “HandyToolsTests.swiftdoc” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
 ::error::error: The file “HandyToolsTests.abi.json” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
 ::error::error: The file “HandyToolsTests.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'HandyToolsTests' from project 'HandyTools')
-BUILD FAILED
+::error::WowDailyTests.swift:43: error: call to main actor-isolated static method 'decode' in a synchronous nonisolated context [#ActorIsolatedCall]
+::error::? call to main actor-isolated static method 'decode' in a synchronous nonisolated context [#ActorIsolatedCall]
+::error::WowShowTests.swift:30: error: generic parameter 'T' could not be inferred
+::error::? generic parameter 'T' could not be inferred
+::error::WowShowTests.swift:31: error: generic parameter 'T' could not be inferred
+::error::WowShowTests.swift:34: error: generic parameter 'T' could not be inferred
+::error::WowVideoTests.swift:34: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+::error::? the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+::error::WowVideoTests.swift:92: error: 'async' call in an autoclosure that does not support concurrency
+::error::? 'async' call in an autoclosure that does not support concurrency
+BUILD FAILED eb0968151a794333011feafa81b999395cb4f49c
