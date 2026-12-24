@@ -149,7 +149,9 @@ enum SocialPost {
     // MARK: - Making it
 
     /// The video ready for `p` — one file, or the pieces in order for Stories and Status. Empty if it couldn't be made.
-    static func prepare(_ url: URL, for p: Platform, progress: ((String) -> Void)? = nil) async -> [URL] {
+    /// The person's own wishes for the shape: fill the tall frame instead of soft sides, and "2/3" written on each part.
+    struct Wishes: Equatable { var fill = false, numbers = false }
+    static func prepare(_ url: URL, for p: Platform, wishes: Wishes = Wishes(), progress: ((String) -> Void)? = nil) async -> [URL] {
         guard let f = await VideoFacts.read(url) else { return [] }
         let plan = plan(p, seconds: f.seconds, bytes: f.bytes, size: f.size)
         var pieces: [URL] = []
@@ -168,13 +170,15 @@ enum SocialPost {
             pieces = [url]
         }
         var out: [URL] = []
-        for cur0 in pieces {
+        for (i, cur0) in pieces.enumerated() {
+            if Task.isCancelled { return [] }
             var cur = cur0
             if plan.makeTall {
                 progress?(L("Making it tall…"))
-                guard let t = await tall(cur) else { return [] }
+                guard let t = wishes.fill ? await Reframe.tall(cur) : await tall(cur) else { return [] }
                 cur = t
             }
+            if wishes.numbers, pieces.count > 1, let n = await Reframe.number(cur, i + 1, of: pieces.count) { cur = n }
             if let b = plan.underBytes, (SizeTarget.fileSize(cur) ?? 0) > b {
                 progress?(L("Making it small enough…"))
                 guard let s = await SizeTarget.video(url: cur, targetBytes: b) else { return [] }

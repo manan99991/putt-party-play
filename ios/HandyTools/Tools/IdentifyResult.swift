@@ -36,7 +36,7 @@ struct IdentifyResult: View {
                             .foregroundStyle(c >= 70 ? HandyColor.accent : HandyColor.amber)
                     }
                 } else {
-                    Text("Not sure — closest guesses").font(HandyFont.body).foregroundStyle(HandyColor.amber)
+                    Text(L("Not sure — closest guesses")).font(HandyFont.body).foregroundStyle(HandyColor.amber)
                     if let label { Text(label).font(HandyFont.title) }
                 }
                 if let also { Text(L("Also: \(also)")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
@@ -47,25 +47,21 @@ struct IdentifyResult: View {
             // Next steps — web hand-offs, so nothing leaves the phone until you tap one.
             VStack(spacing: HandySpacing.s8) {
                 if sure {
-                    if let first = actions.first, let url = first.url {
-                        Button { openURL(url) } label: { Label(first.title, systemImage: first.icon).frame(maxWidth: .infinity) }.primaryButton()
+                    if let first = actions.first {
+                        Button { openURL(first.url) } label: { Label(L(first.title), systemImage: first.icon).frame(maxWidth: .infinity) }.primaryButton()
                     }
                     ForEach(actions.dropFirst()) { a in
-                        if let url = a.url {
-                            Button { openURL(url) } label: { Label(a.title, systemImage: a.icon).frame(maxWidth: .infinity) }.secondaryButton()
-                        }
+                        Button { openURL(a.url) } label: { Label(L(a.title), systemImage: a.icon).frame(maxWidth: .infinity) }.secondaryButton()
                     }
                     if let url = confirmURL {
-                        Button { openURL(url) } label: { Label("Confirm on the web", systemImage: "magnifyingglass").frame(maxWidth: .infinity) }.secondaryButton()
+                        Button { openURL(url) } label: { Label(L("Confirm on the web"), systemImage: "magnifyingglass").frame(maxWidth: .infinity) }.secondaryButton()
                     }
                 } else {
                     if let url = confirmURL {
-                        Button { openURL(url) } label: { Label("Search the web", systemImage: "magnifyingglass").frame(maxWidth: .infinity) }.primaryButton()
+                        Button { openURL(url) } label: { Label(L("Search the web"), systemImage: "magnifyingglass").frame(maxWidth: .infinity) }.primaryButton()
                     }
                     ForEach(actions) { a in
-                        if let url = a.url {
-                            Button { openURL(url) } label: { Label(a.title, systemImage: a.icon).frame(maxWidth: .infinity) }.secondaryButton()
-                        }
+                        Button { openURL(a.url) } label: { Label(L(a.title), systemImage: a.icon).frame(maxWidth: .infinity) }.secondaryButton()
                     }
                 }
             }
@@ -77,7 +73,7 @@ struct IdentifyResult: View {
 
     private var scene: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Label("A photo of people", systemImage: "person.2").font(HandyFont.body)
+            Label(L("A photo of people"), systemImage: "person.2").font(HandyFont.body)
             Text(text).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -109,34 +105,10 @@ struct IdentifyResult: View {
         return q.isEmpty ? nil : search(q)
     }
 
-    // MARK: - Category-smart next steps
-
-    private struct Act: Identifiable { let title: String; let icon: String; let url: URL?; var id: String { title } }
-
-    private var actions: [Act] {
-        guard let label else { return [] }
-        switch Identifier.categoryFor(label, animal: false, barcode: barcode != nil) {
-        case .plant:   return [Act(title: "Care & is it pet-safe", icon: "leaf", url: search("\(label) plant care toxic to pets"))]
-        case .animal:  return [Act(title: "About this breed", icon: "pawprint", url: search("\(label) breed facts temperament"))]
-        case .food:    return [Act(title: "What it is & recipe", icon: "fork.knife", url: search("\(label) recipe"))]
-        case .product:
-            var a = [Act(title: "Where to buy", icon: "cart", url: search("\(label) buy price"))]
-            if let code = barcode?.components(separatedBy: " ").first, !code.isEmpty { a.append(Act(title: "Look up barcode", icon: "barcode", url: search(code))) }
-            return a
-        case .vehicle: return [Act(title: "About this", icon: "car", url: search(label))]
-        case .place:   return [Act(title: "Open in Maps", icon: "map", url: maps(label)), Act(title: "Facts", icon: "info.circle", url: search(label))]
-        case .money:   return [Act(title: "Identify & value", icon: "dollarsign.circle", url: search("\(label) value"))]
-        case .art:     return [Act(title: "About this work", icon: "paintpalette", url: search(label))]
-        case .object:  return []
-        }
-    }
+    private var actions: [Identifier.Step] { label.map { Identifier.steps($0, text: ocr, barcode: barcode?.components(separatedBy: " ").first) } ?? [] }
 
     private func search(_ q: String) -> URL? {
         guard let s = q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) else { return nil }
         return URL(string: "https://www.google.com/search?q=\(s)")
-    }
-    private func maps(_ q: String) -> URL? {
-        guard let s = q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) else { return nil }
-        return URL(string: "https://maps.apple.com/?q=\(s)")
     }
 }

@@ -38,6 +38,8 @@ enum VoiceList {
     @Published var rate: Float = AVSpeechUtteranceDefaultSpeechRate { didSet { if playing { restartCurrent() } } }
     @Published var voiceID: String? = nil { didSet { if playing { restartCurrent() } } }
     @Published var exporting = false
+    /// The word being said, in the current sentence.
+    @Published var word: NSRange?
 
     private let synth = AVSpeechSynthesizer()
     override init() { super.init(); synth.delegate = self }
@@ -108,6 +110,7 @@ enum VoiceList {
     private func restartCurrent() { synth.stopSpeaking(at: .immediate); speakCurrent() }
     private func speakCurrent() {
         guard playing, index < sentences.count else { playing = false; return }
+        word = nil
         synth.speak(utterance(sentences[index]))
     }
     private func utterance(_ s: String) -> AVSpeechUtterance {
@@ -163,6 +166,10 @@ enum VoiceList {
         }
     }
 
+    nonisolated func speechSynthesizer(_ s: AVSpeechSynthesizer, willSpeakRangeOfSpeechString r: NSRange, utterance u: AVSpeechUtterance) {
+        let said = u.speechString
+        Task { @MainActor in if self.playing, self.sentences.indices.contains(self.index), self.sentences[self.index] == said { self.word = r } }
+    }
     nonisolated func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) {
         Task { @MainActor in
             guard self.playing else { return }
