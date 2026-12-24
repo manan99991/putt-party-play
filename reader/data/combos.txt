@@ -1,0 +1,80 @@
+# language|steps in order|pattern: several steps folded into one saying
+en|readText+>email|(email|send|mail) (me|{who}) the (text|words|writing) (in|from|on) {p}
+en|pdfPages+>email|(email|mail) (me|{who}) (page {n}|pages {pg}) (of|from) {d}
+en|pdfPages+>email|(email|mail) (page {n}|pages {pg}) (of|from) {d} to {who}
+en|videoShrink+>email|(send|email) (this big video|{v}) (by email|to {who}), (but smaller|it's too big|make it fit)
+en|shrinkImage+>email|(email|send) {p} to {who} but (smaller|under {size})
+en|videoTrim+>message|(text|send) {who} (just|only) the (first|last) {sec} of {v}
+en|videoAudio+@ringtone|(take|use|get) the (sound|song|music) (from|of|in) {v} (as|for|and make it|and save it as) my (ringtone|alarm)
+en|speechText+translate|translate (this voice message|{a}|what she says in {a})( into {lang}| to {lang}| from my aunt|)
+en|speechText+summarize|(sum up|summarise|give me the main points of|short summary of) {a}
+en|speechText+textPdf|(make|turn|put) {a} (into|in) a pdf
+en|speechText+rewrite|(turn|make) {a} into (an email|a letter|a polite message|a proper text)
+en|speechText+actionItems|(turn|make) {a} into (a to do list|tasks|a checklist)
+en|readText+textPdf|(turn|make) (this photo of my notes|{p}) into a pdf with (real|typed|normal) (text|words)
+en|readText+translate+readAloud|(read|say) (this letter|{p}) (out loud |)(to me |)in {lang}
+en|translate+readAloud|(read|say|play) {t} (out loud|aloud) in {lang}
+en|translate+readAloud|i want to hear {t} in {lang}
+en|pdfText+translate+readAloud|(read|turn) {d} (out loud |)(into audio |)in {lang}
+en|stripLocation+photoPdf|take (where and when|the date and place|the location) out of {p} and (turn it into|make it) a pdf
+en|cutout+convertImage|(take|cut) the background (off|out) and (save|keep) (it |)as (a |){f}
+en|cutout+sticker|(cut out|take) (my dog|the cat|my face) and make (it |)a sticker
+en|passportPhoto+shrinkImage|(passport|visa) photo under {size}
+en|resizePhoto+shrinkImage|{p} (at|in) {dim} and (under|below|max) {size}
+en|shrinkImage+stripLocation|(small enough for a {size} upload|under {size}) and (no location|without the location)
+en|artFilter+photoPdf|(make|turn) {pp} black and white and (put them in|make) one pdf
+en|watermark+photoPdf|(watermark|stamp) (every photo|{pp}) with {w} and make one pdf
+en|videoMute+videoSpeed|(mute|silence) {v} and (speed it up|slow it down)
+en|videoSpeed+videoMute|(speed up|slow down) {v} and (mute it|take out the sound|no sound)
+en|videoTrim+videoGif|(a gif of|make a gif from) the first {sec} of {v}
+en|videoAudio+speechText|(save the sound of|take the audio from) {v} and (write down|type out) what they say
+en|speechText|(write down|type out|tell me) what (they|people) say in {v}
+en|pageText+textPdf|(save|keep) (this web page|{l}|this recipe site) as a pdf
+en|pageText+summarize|(sum up|short version of|what's on) (this web page|{l})
+en|pageText+readAloud|(read|play) (this web page|{l}|the article at this link) (to me|out loud)
+en|makeTable+addToList|(turn|put) {t} into a table and (save|add) it to my (running |)list
+en|@pdfpages+pdfShrink|(put page numbers on|delete the blank pages from) {d} and (shrink it|make it smaller)
+en|@pdfpages+>email|(delete|take out) the (blank|last|first) page(s|) (of|from) {d} and email it
+en|@pdfpages|(rotate|turn) (every page|all pages|the pages) of {d}( except the first| but not the first|)
+en|@media+photoPdf|(rotate|crop|straighten) {p} and save it as a pdf
+en|enhance+photoPdf|(clean up|brighten|sharpen) (my scan|{p}) and make it a pdf
+en|@trailer+videoCaptions|(join|merge) my (clips|videos) (into one |)and add (captions|subtitles)
+en|@animate+videoShrink|(make|do) a slideshow (of|from) {pp} and (shrink it|keep it) under {size}
+en|@audiomix+@audioclean|(speed up|slow down) {a} and make it (louder|clearer)
+en|summarize+>email|(email|send) (me|{who}) (a|the) (summary|short version|main points) of {t}
+en|makeTable+>email|(email|send) {who} {t} as (a table|a spreadsheet)
+de|speechText+summarize|(fass|fasse) {a} zusammen
+de|pdfPages+>email|(schick|schicke|mail) {who} (nur |)(seite {n}|die seiten {pg}) (aus|von) {d}
+de|readText+readAloud|(lies|lese) den text (aus|auf) {p} vor
+de|speechText+translate|(übersetz|übersetze) {a} (ins|auf) {lang}
+de|@video+videoShrink|(schneid|schneide) die ersten {sec} (vom video|von {v}) weg und (mach|mache) es kleiner
+de|cutout+shrinkImage|(entfern|entferne) den hintergrund und (speicher|speichere) es unter {size}
+de|artFilter+stripLocation|(mach|mache) {p} schwarzweiß und (entfern|entferne) den ort
+es|speechText+summarize|(resume|hazme un resumen de) {a}
+es|speechText+translate|(convierte|pasa) {a} (en|a) texto y tradúcelo al {lang}
+es|@video+videoMute|(corta|quita) los primeros {sec} (del vídeo|de {v}) y quítale el sonido
+es|convertImage+stripLocation|(convierte|pasa) {p} a {f} y (quítale|quita) la ubicación
+es|videoMute+videoGif|(quítale el sonido a {v}|quita el sonido) y (conviértelo en|haz un) gif
+es|artFilter+>email|(haz|pon) {p} en blanco y negro y (mándala|envíala) por correo
+fr|speechText+summarize|(résume|fais un résumé de) {a}
+fr|speechText+translate|(traduis|mets) {a} en {lang}
+fr|textPdf+pdfLock|(transforme|mets) {t} en pdf et (protège-le|mets un mot de passe)
+fr|stripLocation+artFilter|(supprime|enlève) le lieu de {p} et mets-la en noir et blanc
+fr|shrinkImage+stripLocation|(réduis|allège) {p} et enlève la position
+it|speechText+translate|(trascrivi|scrivi) {a} e (traducila|traducilo) in {lang}
+it|cutout+convertImage|(rimuovi|togli) lo sfondo da {p} e (salvala|mettila) in {f}
+it|videoShrink+videoMute|(riduci|rimpicciolisci) {v} e (togli|leva) l'audio
+it|@docs+pdfShrink|(unisci|metti insieme) (questi|i miei) pdf e (riducili|comprimili)
+pt|speechText+textPdf|(converte|transforma|passa) {a} em texto e faz um pdf
+pt|videoTrim+videoMute|(corta|deixa) {v} (nos|em) primeiros {sec} e tira o som
+pt|cutout+sticker|(tira|remove) o fundo (de {p}|dessa foto) e faz (uma |)figurinha
+pt|@docs+pdfLock|(junta|junte) (esses|estes) pdfs e (põe|coloca|coloque) (uma |)senha
+hi|videoShrink+videoMute|{v} (को|) छोटा करो और (आवाज़|साउंड) (हटाओ|बंद करो)
+hi|speechText+translate|{a} को {lang} में (अनुवाद करो|लिखो)
+hi|cutout+sticker|{p} का बैकग्राउंड हटाकर स्टिकर बनाओ
+ja|artFilter+shrinkImage|{p}を白黒にして(小さく|軽く)して
+ja|speechText+translate|{a}を(文字にして|)(英語に|{lang}に)(訳して|翻訳して)
+ja|videoTrim+videoMute|{v}を{sec}にして音(も|を)消して
+zh|photoPdf+pdfLock|(把|){p}(转成|变成)pdf(并|再|然后)(加密|加个密码|设密码)
+zh|speechText+translate|(把|){a}(转成文字|写下来)(并|再|然后)(翻译|翻)成{lang}
+zh|cutout+sticker|(把|){p}(抠图|去背景)(做成|变成)贴纸

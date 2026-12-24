@@ -78,6 +78,7 @@ for l in open(D+'/grammar.txt'):
     g,i,p=l.rstrip('\n').split('|',2); assert i in IX,l; GRAM[g].setdefault(i,[]).append(p)
 THINK=[l.rstrip('\n').split('|',1) for l in open(D+'/think.txt')]
 CONTRAST=[l.rstrip('\n').split('|',3) for l in open(D+'/contrast.txt') if l[0]!='#' and l.count('|')>2]
+COMBO=[l.rstrip('\n').split('|',2) for l in open(D+'/combos.txt') if l[0]!='#' and l.count('|')>1]
 def held(g,ph): return int(hashlib.md5((g+'|'+ph).encode()).hexdigest(),16)%12==0
 r=random.Random()
 def num(s):
@@ -175,7 +176,7 @@ class Gen:
             for _ in range(5):
                 x=opts(r.choice(p))
                 if not near(x): return x
-        return r.choice(s.B[g][i])
+        return r.choice(s.B[g].get(i) or BANK[g].get(i) or BANK['en'][i])
     def wrap(s,g,segs):
         T=L[g]; sp='' if g in NOSPACE else ' '
         for _ in range(1 if r.random()<.85 else 2):
@@ -199,7 +200,7 @@ class Gen:
         out=[i]; k=GIVES.get(i,'none') 
         while len(out)<n:
             nx=[j for j in c if j not in out and TAKES.get(j)==k and (k!='photo' or j in APP['blocks'] or j=='@media')]
-            if k=='photo' and r.random()<.3: nx=[j for j in c if j not in out and TAKES.get(j)=='text' and j in APP['blocks']]
+            if k in('photo','pdf','audio') and r.random()<.3: nx=[j for j in c if j not in out and TAKES.get(j)=='text' and j in APP['blocks'] and j not in('textPdf','cleanText')]
             if k=='text' and len(out)==1 and r.random()<.2: nx+=['textPdf']
             nx=[j for j in nx if j in B and j not in out]
             if not nx: 
@@ -254,6 +255,15 @@ class Gen:
             x=opts(p)
             if not near(x): break
         x,k=fill(g,x); st=k or TAKES.get(i,'none'); return s.pack(g,s.wrap(g,x),'do',st,{i:1,no:-1},[i],s.ctx(st,[i]),'neg')
+    def combo(s):
+        g0=r.choice(['en','en','en',r.choice(LANGS)]); q=[x for x in COMBO if x[0]==g0 and held(x[0],x[2])==(s.split=='check')] or [x for x in COMBO if x[0]==g0]; g,st,p=r.choice(q); st=st.split('+')
+        for _ in range(5):
+            x=opts(p)
+            if not near(x): break
+        x,k=fill(g,x); k=k or TAKES.get(st[0],'none'); segs=x
+        if r.random()<.3 and '>' not in st[-1]:
+            e=r.choice(['>email','>message','>whatsapp']); y,_=fill(g,s.one(g,e)); segs=x+[[r.choice(L[g]['seq']),'O']]+y; st=st+[e]
+        return s.pack(g,s.wrap(g,segs),'do',k,{i:1 for i in st},st,s.ctx(k,st),'do%d'%len(st))
     def negonly(s):
         """What must not happen said first or alone with one step: the step it forbids never counts as wanted."""
         g=s.lang(); T=L[g]; i=r.choice([x for x in T['neg']]); c=[j for j in s.B[g] if j!=i and j!='none' and j[0]!='>' and TAKES.get(j)==TAKES.get(i)]
@@ -303,6 +313,7 @@ class Gen:
         x,k=fill(g,s.one(g,'none')); return s.pack(g,s.wrap(g,x),'do',k or 'none',{'none':1},[],None if r.random()<.7 else s.ctx(r.choice(START[:7]),[],1),'none',routes=[])
     def next(s):
         q=r.random()
+        if q<.05: return s.combo()
         if q<.56: return s.do()
         if q<.62: return s.do('build')
         if q<.64: return s.contrast()

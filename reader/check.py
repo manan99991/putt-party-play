@@ -52,6 +52,11 @@ for x in ex:
     if x['plan'] and x['ord']:
         no=[i for i,v in x['it'].items() if v<0]; kept.append((x['g']+':'+x['src'],x['t'],'+'.join(x['ord']),no[0] if no else '',score.plans(*o[2:5])))
         if x['src']=='file': f[1]+=1; f[0]+=score.right(kept[-1][4][0],kept[-1][2])
+    got=[(s,e,n) for n,s,e in score.spans(x['t'],pl,o[6].argmax(-1)[off:off+len(pl)])]
+    if x['src'][:2] not in('do','ne','fi'): got=None
+    if x['plan'] and x['ord']:
+        no=[i for i,v in x['it'].items() if v<0]; kept.append((x['g']+':'+x['src'],x['t'],'+'.join(x['ord']),no[0] if no else '',score.plans(*o[2:5])))
+        if x['src']=='file': f[1]+=1; f[0]+=score.right(kept[-1][4][0],kept[-1][2])
     tg=o[6].argmax(-1)[off:off+len(pl)]; got=[]; last='O'
     for (a,b),k in zip(pl,tg):
         n=gen.TAGS[k]

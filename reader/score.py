@@ -18,6 +18,31 @@ def sig(x): return 1/(1+np.exp(-x))
 # Two names for one job: only the surer one stays.
 TWINS=[('rewrite','@textstudio'),('actionItems','@planner'),('actionItems','@meetingnotes'),('makeTable','@scancsv'),('pdfLock','@pdfprotect'),('videoGif','@gifmaker'),('priceCompare','@pricelist'),('@animate','@beatreel'),('photoPdf','@pdfconvert'),
  ('summarize','@terms'),('videoTrim','@video'),('pdfPages','@pdfpages'),('stamp','@pdfsign'),('expenseRow','makeTable'),('pullReceipt','@receipts'),('expenseRow','@receipts'),('readAloud','speechText'),('@trailer','@animate'),('@docs','photoPdf'),('textPdf','photoPdf'),('wifiQr','makeQr'),('contactQr','makeQr'),('videoAudio','@audioconvert')]
+# One saying, several steps: which one depends on what the step before it hands on.
+FAMILY=[dict(photo='photoPdf',text='textPdf'),dict(photo='shrinkImage',video='videoShrink',pdf='pdfShrink',audio='@audiocompress'),dict(photo='readText',pdf='pdfText',audio='speechText',link='pageText')]
+def repair(steps):
+    out=[]; k=None
+    for a,x in enumerate(steps):
+        for f in FAMILY:
+            if a and k in f and x in f.values() and f[k]!=x and f[k] not in steps: x=f[k]; break
+        if x not in out: out.append(x)
+        g=gen.GIVES.get(x,'none'); k=g if g!='none' else k
+    # sound that is worked on afterwards wasn't to be thrown away
+    if 'videoMute' in out and 'videoAudio' not in out and any(gen.TAKES.get(x)=='audio' for x in out[out.index('videoMute')+1:]): out[out.index('videoMute')]='videoAudio'
+    return out
+def spans(text,where,tags):
+    """Places in the sentence from the pieces' marks: whole words, and one piece left out in the middle doesn't break a value in two."""
+    v=[]; last=-9
+    for i,((s,e),k) in enumerate(zip(where,tags)):
+        if not k: continue
+        if v and v[-1][0]==k and i-last<=2: v[-1][2]=e
+        else: v.append([k,s,e])
+        last=i
+    w=lambda c:c.isalnum() and ord(c)<0x2e80 or 0x900<=ord(c)<0x980
+    for x in v:
+        while x[1]>0 and w(text[x[1]-1]) and w(text[x[1]]): x[1]-=1
+        while x[2]<len(text) and w(text[x[2]]) and w(text[x[2]-1]): x[2]+=1
+    return [(gen.TAGS[k],s,e) for k,s,e in v]
 def plans(on,off,order,n=3,routes=None):
     """The likeliest plans, best first: steps over the line, then the same with the least sure ones turned round."""
     on=np.where(off>0,-9.,on).astype(float)
@@ -36,7 +61,7 @@ def plans(on,off,order,n=3,routes=None):
         for i in np.argsort(-on)[:3]: out.append((float(-on[i]),[gen.ITEMS[i]]))
     out.sort(key=lambda x:x[0]); seen=[];res=[]
     for _,s in out:
-        k=frozenset(norm(s))
+        s=repair(s); k=frozenset(norm(s))
         if k not in seen: seen.append(k); res.append(s)
         if len(res)==n: break
     return res
