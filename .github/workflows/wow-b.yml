@@ -10,7 +10,7 @@ concurrency: { group: wow-b, cancel-in-progress: true }
 jobs:
   check:
     runs-on: xcode-27
-    timeout-minutes: 200
+    timeout-minutes: 170
     defaults: { run: { working-directory: ios } }
     env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
     steps:
@@ -42,7 +42,10 @@ jobs:
       - name: The named tests
         run: |
           mkdir -p shots; export TEST_RUNNER_SHOTS_DIR="$PWD/shots"
-          SPLIT_LIST=../.github/wow-b/tests.txt bash ../.github/split/run.sh wowb 100 && r=0 || r=$?
+          # The log is put out every few minutes, so a run that hangs still says where.
+          ( while sleep 240; do cp split-wowb.log now.log 2>/dev/null && bash ../.github/publish-log.sh wow-b-now "$PWD/now.log" >/dev/null 2>&1 || true; done ) & W=$!
+          SPLIT_LIST=../.github/wow-b/tests.txt bash ../.github/split/run.sh wowb 80 && r=0 || r=$?
+          kill $W 2>/dev/null || true
           bash ../.github/publish-log.sh wow-b-tests "$PWD/split-wowb.log" || true
           [ -z "$(ls shots)" ] || bash ../.github/publish-log.sh wow-b-shots "$PWD/shots" || true
           exit $r

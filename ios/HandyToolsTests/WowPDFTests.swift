@@ -150,6 +150,7 @@ final class WowPDFTests: XCTestCase {
             ("words said instead", trapped("", "/Span << /ActualText (Margaret Holloway) >> BDC " + plain + " EMC")),
             ("a drawing with a description", trapped("/Resources << /Font << /F1 5 0 R >> /XObject << /Fm 10 0 R >> >>", plain + " /Fm Do", more: [Self.stream("/Type /XObject /Subtype /Form /BBox [0 0 600 800] /Metadata 11 0 R", "0 0 10 10 re f"), xmp])),
         ]
+        let began = Date()
         for (name, src) in traps {
             XCTAssertTrue(try everything(src).contains("Margaret"), "\(name): not in the test file, so it proves nothing"); XCTAssertEqual(PDFDocument(data: src)?.pageCount, 3, name)
             let box = CGRect(x: 0.05, y: 0.08, width: 0.9, height: 0.07), imgs = try XCTUnwrap(PageImages(src, maxWidth: 2000))
@@ -160,6 +161,7 @@ final class WowPDFTests: XCTestCase {
             let second = try words(made.data, 1); XCTAssertTrue(second.lowercased().contains("page two is here"), "\(name): \(second)")
             // The third page is plainly typed, so it goes over as it is, unless the file has layers.
             XCTAssertEqual(try XCTUnwrap(PDFInside.read(made.data)).pictures.count, name.contains("layer") ? 3 : 2, name)
+            print("PROOF| trap: \(name): done after \(Int(Date().timeIntervalSince(began))) s")
         }
     }
 
