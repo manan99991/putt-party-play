@@ -259,7 +259,7 @@ fun TranslateToolScreen() {
         camDenied = !granted
         if (granted) launchCamera()
     }
-    val library = com.handytools.app.tools.rememberLinePhotos() { uri: Uri? ->
+    val library = com.handytools.app.tools.rememberLinePhotos(busy = { camBusy }) { uri: Uri? ->
         if (uri != null) runCamera(uri)
     }
 

@@ -54,7 +54,7 @@ internal object ThinkStarts {
             headline = "A plan to start from",
             sections = listOf(Section("Day by day", plan),
                 Section("Book before anything else", listOf("How you get there and where you sleep: they set the dates and most of the cost.", "The one or two things that sell out: a famous museum, a boat, a show.", "A table for the evening you arrive.")),
-                Section("Pack", listOfNotNull("ID, cards and a little cash", "Chargers and a battery", "Medicines for a day more than you need", "A layer for the evening and shoes you can walk in", if (kids) "Snacks, wipes, one favourite toy, a change of clothes in the day bag" else null)),
+                Section("Pack", listOfNotNull("ID, cards and a little cash", "Chargers and a battery", if (com.handytools.app.tools.health.HealthTools.ON) "Medicines for a day more than you need" else null, "A layer for the evening and shoes you can walk in", if (kids) "Snacks, wipes, one favourite toy, a change of clothes in the day bag" else null)),
             ),
             steps = listOf(Step("Fix the dates and what you can spend", 10), Step("Compare two ways to get there and two places to stay", 30), Step("Write down three things you'd be sad to miss, and check their opening days", 20), Step("Book the journey and the bed", 20)),
             recommendation = "Settle the dates and the bed today. The rest can wait a week.",
@@ -122,7 +122,7 @@ internal object ThinkStarts {
         val interview = has(t, "\\binterview\\b"); val doctor = has(t, "\\b(appointment|doctor|dentist|surgery|hospital)\\b"); val exam = has(t, "\\b(exam|test|final)s?\\b"); val talk = has(t, "\\b(meeting|presentation|speech|talk)\\b")
         val what = when {
             interview -> listOf("Three things you've done that fit the job, each as a short story: the problem, what you did, how it ended.", "Read their website for ten minutes, and note two questions to ask them.", "Know your answer to \"tell me about yourself\" (one minute) and to what you'd like to be paid.")
-            doctor -> listOf("Your three questions, most important first.", "What you feel, since when, and what makes it better or worse.", "The names and doses of what you take, your insurance card and ID.")
+            doctor && com.handytools.app.tools.health.HealthTools.ON -> listOf("Your three questions, most important first.", "What you feel, since when, and what makes it better or worse.", "The names and doses of what you take, your insurance card and ID.")
             exam -> listOf("The topics that count most, from the outline or old papers. Start with the ones you know least.", "Practise questions with the book closed. Reading it again helps much less.", "What you may bring, where it is and when.")
             talk -> listOf("The one thing people should remember. Say it first and last.", "Three points, not ten. One example each.", "The question you hope nobody asks, and your answer.")
             else -> listOf("What has to be true for this to go well? Write down three things.", "What you need to bring, and what needs booking or printing.", "The one thing most likely to go wrong, and what you'd do.")

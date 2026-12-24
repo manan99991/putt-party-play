@@ -179,8 +179,8 @@ private fun ShareSendPanel(st: ShareSendState) {
         }
     }
 
-    val filePicker = com.handytools.app.tools.rememberLineFiles() { uri -> if (uri != null) start(uri) }
-    val photoPicker = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO)) { uri -> if (uri != null) start(uri) }
+    val filePicker = com.handytools.app.tools.rememberLineFiles(busy = { st.busy }) { uri -> if (uri != null) start(uri) }
+    val photoPicker = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.IMAGE, com.handytools.app.tools.builder.Kind.VIDEO), busy = { st.busy }) { uri -> if (uri != null) start(uri) }
 
     // Preview-first: the file being sent.
     val uri = st.uri

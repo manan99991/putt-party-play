@@ -176,7 +176,7 @@ fun PdfPicker(line: String, mime: String = "application/pdf", unlocks: Boolean =
             }
         }
     }
-    val pick = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { it?.let(::open) }
+    val pick = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF), busy = { busy }) { it?.let(::open) }
     val f = locked
     if (f != null) {
         PdfPassword(f, called, "This PDF is locked. Type its password to go on. What you make from it opens without one.") { locked = null; onPicked(it) }

@@ -92,8 +92,14 @@ class SafetyFixesOnDeviceTest {
             assertNull(VideoJob.run({}) { l -> Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(VideoJob.PATIENCE_MS).addListener(l).build().also { it.start(Composition.Builder(listOf(EditedMediaItemSequence(listOf(item)))).build(), made.absolutePath) } })
         }
         assertTrue("the test's own video has to show a face", times.count { faces(frame(made, it)) > 0 } >= 14)
-        val r = runBlocking { ScrubberEngine.scrubVideo(ctx, Uri.fromFile(made), out, faces = true, text = true) }
-        assertNull(r.why, r.why); assertTrue(r.found)
+        // Six times over in one go, with the memory watched: the process once died here (24 Dec), in the phone's own memory cleaner.
+        val used = ArrayList<Long>()
+        for (go in 1..6) {
+            val r = runBlocking { ScrubberEngine.scrubVideo(ctx, Uri.fromFile(made), out, faces = true, text = true) }
+            assertNull(r.why, r.why); assertTrue(r.found); val m = android.os.Debug.MemoryInfo().also { android.os.Debug.getMemoryInfo(it) }
+            used += m.totalPss / 1024L; log("face video $go of 6: ${m.totalPss / 1024} MB in all, Java ${(Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) shr 20} MB, native ${android.os.Debug.getNativeHeapAllocatedSize() shr 20} MB, graphics ${m.getMemoryStat("summary.graphics")} KB")
+        }
+        assertTrue("memory keeps growing: $used MB", used.last() < used[1] + 250)
         listOf(0.36, 3.15, 5.0).forEachIndexed { i, t -> frame(out, t).let { b -> File(File(ctx.filesDir, "shots").also { it.mkdirs() }, "scrub-face-$i.jpg").outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 80, it) } } }
         val left = times.filter { faces(frame(out, it)) > 0 }
         log("faces left at $left"); assertTrue("a face can be seen at $left", left.isEmpty())
