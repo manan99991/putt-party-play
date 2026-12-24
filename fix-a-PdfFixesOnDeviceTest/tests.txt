@@ -99,7 +99,7 @@ INSTRUMENTATION_STATUS: test=protectStillOpensALockedFileItself
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 96.268
+Time: 99.541
 
 OK (7 tests)
 

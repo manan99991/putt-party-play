@@ -1,0 +1,2 @@
+NEWWORK|unlock|not the password
+NEWWORK|unlock|opened
