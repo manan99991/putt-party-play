@@ -1,0 +1,250 @@
+[readText]
+{p} में जो लिखा है वो टेक्स्ट में दो / {p} से शब्द निकालो / इसमें क्या लिखा है, मुझे कॉपी करना है / {p} को टेक्स्ट बनाओ / photo mein jo likha hai wo text mein do / {p} se text nikalo
+[pullReceipt]
+रसीद से दुकान, तारीख और कुल निकालो / बिल पढ़कर बताओ कितना हुआ / raseed ka total aur date batao
+[summarize]
+{t} का सार बताओ / छोटे में बताओ क्या है / बहुत लंबा है, ज़रूरी बातें बताओ / {t} {n} लाइन में / {t} ka short summary do / isme main baat kya hai
+[shrinkImage]
+{p} छोटी करो / {p} का साइज़ {size} करो / साइट कह रही है {p} बहुत बड़ी है / {p} {size} से कम चाहिए / {p} compress karo / form sirf {size} leta hai / {p} halki kar do / photo {size} ke andar chahiye
+[stripLocation]
+{p} से लोकेशन हटाओ / किसी को पता न चले {p} कहाँ ली / {p} ka gps hata do / metadata hatao
+[convertImage]
+{p} को {f} में बदलो / मुझे {p} {f} में चाहिए / {p} ko {f} bana do / laptop heic nahi kholta, {f} karo
+[businessCard]
+यह विज़िटिंग कार्ड कॉन्टैक्ट में सेव करो / कार्ड से नया संपर्क बनाओ / visiting card ko contacts mein daalo
+[calendarEvent]
+इसे कैलेंडर में डालो / {t} से इवेंट बनाओ / निमंत्रण {p} में है, तारीख सेव करो / calendar mein daal do
+[actionItems]
+{t} में मुझे क्या करना है / {t} से काम की लिस्ट बनाओ / isme se mere kaam nikalo
+[hideSensitive]
+{p} में चेहरे छुपाओ / चेहरे धुंधले करो / गाड़ी का नंबर छुपाओ / {p} में मेरा पता काला करो / screenshot mein naam aur number chhupa do / {p} mein koi pehchana na jaye / bank account number dikh raha hai, dhak do
+[cleanText]
+{t} साफ़ करो / फालतू स्पेस हटाओ / text ulta seedha paste hua hai, theek karo
+[pullDetails]
+{t} से फोन नंबर निकालो / सारे लिंक ढूंढो / isme kaun se email hain
+[makeTable]
+{t} की टेबल बनाओ / लिस्ट को एक्सेल में डालो / {t} ko excel mein do
+[scamCheck]
+यह फ्रॉड है क्या / यह मैसेज असली है या नकली / bank ka message aaya hai, sach hai kya / parcel ruka hai bolte hain, fake to nahi / {t} पर भरोसा करूँ
+[cleanLinks]
+{l} से ट्रैकिंग हटाओ / {l} saaf karo / link bahut lamba hai, faltu hissa hatao
+[makeQr]
+{l} का क्यूआर कोड बनाओ / {t} ka qr code / website ke liye scan wala code
+[photoPdf]
+{p} को पीडीएफ बनाओ / {pp} एक पीडीएफ में / {p} ki pdf bana do / office ko pdf chahiye, mere paas photo hai / sab photo ek pdf mein
+[watermark]
+{p} पर वॉटरमार्क लगाओ / {p} पर {w} लिखो / {w} {p} ke upar tedha likho / koi {p} chura na le, mera naam daalo
+[resizePhoto]
+{p} ठीक {dim} करो / {p} {dim} pixel ki chahiye
+[expenseRow]
+रसीद एक लाइन में खर्च के लिए / date dukaan amount ek line mein
+[addToList]
+रसीद मेरी खर्च की लिस्ट में जोड़ो / usi purani sheet mein daal do
+[chatLink]
+{num} को बिना सेव किए व्हाट्सएप करो / bina number save kiye chat kholo
+[contactQr]
+मेरे संपर्क का क्यूआर / log mera number scan kar sake
+[priceCompare]
+कौन सा सस्ता है / {t} के दाम तुलना करो / bada packet sasta padega kya
+[describe]
+{p} में क्या दिख रहा है / {p} के बारे में बताओ / mujhe kam dikhta hai, {p} mein kya hai
+[enhance]
+{p} अच्छी करो / {p} बहुत अंधेरी है, रोशनी बढ़ाओ / {p} dull hai, sundar banao / photo saaf karo
+[passportPhoto]
+पासपोर्ट साइज़ फोटो बनाओ / visa ke liye photo / aadhaar ke liye photo banani hai
+[identify]
+यह क्या है / यह कौन सा पौधा है / ye kaunsi nasl ka kutta hai / is keede ka naam kya hai
+[cutout]
+{p} का बैकग्राउंड हटाओ / सिर्फ कुत्ता चाहिए, पीछे का नहीं / background hata do {p} se / peeche ka sab saaf karo
+[returnBy]
+वापसी की आखिरी तारीख याद दिलाओ / kab tak wapas kar sakta hoon
+[wifiQr]
+मेहमानों के लिए वाईफाई कोड / router ke sticker se wifi ka code banao
+[videoShrink]
+{v} भेजने के लिए बहुत बड़ा है / {v} को {size} करो / {v} chhota karo / {v} {size} se kam / whatsapp pe nahi ja raha, {v} bada hai / video compress karo
+[videoStill]
+{v} से एक फोटो निकालो / {v} ka best frame photo mein
+[videoMute]
+{v} की आवाज़ हटाओ / {v} बिना आवाज़ के / {v} mute karo / video se awaaz nikaal do, gaali sunai de rahi hai / {v} khamosh kar do
+[videoAudio]
+सिर्फ {v} की आवाज़ चाहिए / {v} का गाना mp3 में / {v} se sirf audio nikalo, video nahi chahiye
+[stamp]
+{p} पर साइन करो / {p} pe mera signature lagao / form par tareekh aur sign
+[videoTrim]
+{v} के पहले {sec} रखो / {v} को {sec} का करो / aakhri {sec} rakho / {v} {sec} se lamba na ho
+[videoGif]
+{v} का जिफ बनाओ / {v} ko gif bana do
+[videoRotate]
+{v} टेढ़ा है, घुमाओ / {v} उल्टा है / video ghuma do, leta ke banaya tha
+[videoVertical]
+{v} को खड़ा करो 9:16 / {v} vertical karo
+[videoCaptions]
+{v} पर सबटाइटल लगाओ / jo main bolta hoon {v} mein wo neeche likha aaye
+[speechText]
+{a} में जो बोला है वो लिखो / {a} को टेक्स्ट में / abhi sun nahi sakta, {a} mein kya bola hai / voice note likh ke do
+[readAloud]
+{t} पढ़कर सुनाओ / मुझे {t} सुनना है / {t} zor se padho / aankhen thak gayi, tum padho
+[translate]
+{t} का {lang} में अनुवाद करो / इसका {lang} में मतलब / {t} {lang} mein kar do / samajh nahi aata, {lang} mein batao / {p} ko {lang} mein translate karo
+[rewrite]
+{t} को और विनम्र लिखो / {t} अच्छे से लिखो / thoda professional likho / rude lag raha hai, pyaar se likho
+[readCode]
+इस क्यूआर में क्या है / barcode padho / ye code kahan le jata hai
+[pageText]
+{l} का सिर्फ टेक्स्ट दो / bina ads ke {l} ka article
+[textPdf]
+{t} की पीडीएफ बनाओ / mere notes ki pdf
+[pdfShrink]
+{d} ईमेल के लिए बहुत बड़ी है / {d} छोटी करो / {d} {size} se kam karo
+[pdfLock]
+{d} पर पासवर्ड लगाओ / {d} lock karo / bina password {d} na khule
+[pdfPages]
+{d} के सिर्फ पेज {pg} / {d} se page {n} alag karo
+[pdfText]
+{d} से टेक्स्ट निकालो / {d} ke words copy karne hain
+[sticker]
+{p} का स्टिकर बनाओ / whatsapp sticker banao {p} se
+[emojiFaces]
+चेहरों पर इमोजी लगाओ / uske chehre pe emoji
+[meme]
+{p} से मीम बनाओ / {p} par {w} likho meme jaisa
+[emojiMosaic]
+{p} इमोजी से बनाओ / mera chehra emoji se bana
+[videoSpeed]
+{v} धीमा करो / {v} {spd} तेज़ करो / slow motion karo / {v} ki speed badhao / {v} {spd} pe chalao
+[videoLoop]
+{v} का बूमरैंग / {v} aage peeche chalao
+[artFilter]
+{p} को स्केच बनाओ / {p} ब्लैक एंड व्हाइट करो / {p} cartoon jaisi banao
+[voiceChange]
+{a} में मेरी आवाज़ बदलो / robot jaisi awaaz / awaaz bhaari karo
+[videoCelebrate]
+{v} पर दिवाली के पटाखे / {v} pe baraf / holi ke rang {v} pe / {v} को जन्मदिन जैसा सजाओ
+[postTo]
+{v} को {plat} के लिए तैयार करो / {v} {plat} pe daalna hai
+[@pdfsign]
+{d} पर हस्ताक्षर / {d} ke aakhri page pe sign
+[@pdfconvert]
+{d} को फोटो में बदलो / {d} ke page jpg mein
+[@pdfpages]
+{d} से पेज {n} हटाओ / {d} ke page ka order badlo
+[@docs]
+कागज़ स्कैन करो / do pdf ko jodo / {d} ko alag alag page karo
+[@audioedit]
+{a} काटो / {a} के पहले {sec} हटाओ / khamoshi hatao {a} se
+[@audiomix]
+मेरी रिकॉर्डिंग जोड़ो / {a} dheere chalao / do gaane jodo
+[@audioclean]
+{a} से शोर हटाओ / {a} ki awaaz badhao / meri awaaz sunai nahi deti
+[@audioconvert]
+{a} को mp3 में / {a} wav mein chahiye
+[@audiocompress]
+{a} bahut badi hai, chhoti karo
+[@audiotags]
+{a} का नाम बदलो / gaane pe title aur photo
+[@ringtone]
+इस गाने की रिंगटोन / {a} ko ringtone banao
+[@gifmaker]
+{pp} का जिफ / photos ek ke baad ek gif mein
+[@zipmaker]
+फाइलें ज़िप करो / sab ek zip mein
+[@video]
+{v} के बीच का हिस्सा काटो / {v} ke pehle {sec} hatao / {v} mp4 mein / {time} se {v} shuru karo
+[@videofx]
+{v} में गाना लगाओ / {v} pe text likho / {v} ka background badlo
+[@trailer]
+वीडियो जोड़ो / sab clips ki ek film
+[@animate]
+फोटो का स्लाइडशो गाने के साथ / {pp} se video banao / purani photo ko zinda karo
+[@media]
+{p} घुमाओ / {p} क्रॉप करो / {p} tedhi hai / {p} gehri karo / background blur karo
+[@scancsv]
+{p} की टेबल एक्सेल में / chhapi hui table excel mein
+[@receipts]
+वारंटी के लिए रसीद रखो / meri raseeden jodo
+[@textstudio]
+गलतियाँ ठीक करो / is message ka jawab likho / boss ko email likho / spelling theek karo
+[@texttools]
+लिस्ट को अक्षर के क्रम में / shabd gino / list se duplicate hatao
+[@collage]
+{pp} का कोलाज / chaar photo ek mein / do photo saath saath
+[@stitch]
+स्क्रीनशॉट जोड़कर एक लंबी तस्वीर / chat ke screenshot ek mein jodo
+[@memory]
+मेरे पासपोर्ट की फोटो ढूंढो / laal gaadi wali photo kahan hai
+[@cleanup]
+पुराने स्क्रीनशॉट हटाओ / phone bhar gaya hai / duplicate photo dhundo
+[@reclaim]
+सारी फोटो वीडियो एक साथ छोटी करो / bina delete kiye jagah banao
+[@storage]
+जगह कौन खा रहा है / sabse badi files dikhao
+[@contacts]
+कॉन्टैक्ट का बैकअप / double contacts milao
+[@vault]
+निजी फोटो छुपाओ / secret folder
+[@wallet]
+लॉयल्टी कार्ड फोन में रखो
+[@pdfform]
+फॉर्म भरना है / {d} mein likhna hai
+[@pdfprotect]
+{d} का पासवर्ड हटाओ
+[@pdfredact]
+{d} में मेरा नाम काला करो
+[@pdfannotate]
+{d} में हाइलाइट करो
+[@pdfsearchable]
+स्कैन की हुई पीडीएफ में खोज सकूँ
+[@planner]
+हाथ से लिखी लिस्ट को टिक वाली बनाओ
+[@untangle]
+मेरा दिन प्लान करो / bahut kaam hai, set karo
+[@thinking]
+फैसला लेने में मदद करो / fayde nuksan batao
+[@meetingnotes]
+मीटिंग की रिकॉर्डिंग से नोट्स
+[@voice]
+आवाज़ रिकॉर्ड करो / main bolunga tum likho
+[@seeread]
+अक्षर बहुत छोटे हैं, बड़ा करो
+[@menu]
+मेन्यू का अनुवाद / yahan veg mein kya milega
+[@measure]
+मेज कितनी लंबी है
+[@pricewatch]
+दाम गिरे तो बताना
+[@billsplit]
+बिल बाँटो / kaun kitna dega
+[@sorted]
+यह बिल कब भरना है / bill bharna yaad dilao
+[@subfinder]
+मेरे सब्सक्रिप्शन कौन से हैं
+[@terms]
+इस कॉन्ट्रैक्ट में कुछ गड़बड़ है क्या
+[@invoice]
+ग्राहक के लिए बिल बनाओ / quotation banao
+[@findphone]
+सीटी बजाने पर फोन ढूंढो
+[@network]
+इंटरनेट की स्पीड / mera wifi kaun use kar raha
+[@flashlight]
+टॉर्च जलाओ
+[@instruments]
+कंपास / level check karo
+[@parksign]
+यहाँ पार्क कर सकता हूँ क्या
+[@fixit]
+गाड़ी की यह लाइट क्या है / daag kaise hataye
+[@scenes]
+मुझे चाँद पर दिखाओ / mujhe taj mahal ke saamne lagao
+[@comicstrip]
+{pp} से कॉमिक बनाओ
+[@ask]
+मई में राशन पर कितना खर्च हुआ
+[>email]
+ईमेल से भेजो / {who} ko email kar do
+[>message]
+{who} को एसएमएस करो / message mein bhejo
+[>whatsapp]
+व्हाट्सएप पर भेजो / {who} ko whatsapp kar do
+[none]
+पिज़्ज़ा मंगवाओ / मम्मी को फोन लगाओ / कल मौसम कैसा रहेगा / gaana bajao / flight book karo / excel ka graph banao / {p} print karo / match kaun jeeta / joke sunao / paise bhejo / ye word file edit karo / movie ticket kharido / ghar ka rasta batao / mera facebook account delete karo

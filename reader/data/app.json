@@ -1,0 +1,7767 @@
+{
+"tools": {
+"fileviewer": {
+"name": {
+"en": "File Viewer",
+"de": "Datei-Viewer",
+"es": "Visor de archivos",
+"fr": "Visionneuse",
+"hi": "फ़ाइल व्यूअर",
+"it": "Visore file",
+"ja": "ファイル表示",
+"pt": "Visualizador",
+"zh": "文件查看器"
+},
+"blurb": {
+"en": "Word, Excel, PDF, zip and more",
+"es": "Word, Excel, PDF, zip y más",
+"fr": "Word, Excel, PDF, zip et plus",
+"de": "Word, Excel, PDF, Zip und mehr",
+"it": "Word, Excel, PDF, zip e altro",
+"pt": "Word, Excel, PDF, zip e mais",
+"hi": "Word, Excel, PDF, zip और बहुत कुछ",
+"ja": "Word、Excel、PDF、zipなど",
+"zh": "Word、Excel、PDF、zip 等"
+},
+"keys": [
+"file",
+"files",
+"viewer",
+"reader",
+"open",
+"any",
+"unknown",
+"pdf",
+"zip",
+"archive",
+"apk",
+"sqlite",
+"db",
+"database",
+"hex",
+"json",
+"csv",
+"xml",
+"code",
+"text",
+"raw",
+"epub",
+"book",
+"image",
+"binary",
+"inspect",
+"extension",
+"type"
+]
+},
+"docs": {
+"name": {
+"en": "Docs & Capture",
+"de": "Docs & Scan",
+"es": "Docs y captura",
+"fr": "Docs & capture",
+"hi": "डॉक्स और कैप्चर",
+"it": "Doc e cattura",
+"ja": "書類とスキャン",
+"pt": "Docs e captura",
+"zh": "文档与扫描"
+},
+"blurb": {
+"en": "Paper into a clean PDF, or join and split PDFs",
+"es": "Papel a un PDF limpio, o une y divide PDF",
+"fr": "Du papier au PDF propre, ou réunir et diviser des PDF",
+"de": "Papier als saubere PDF, oder PDFs verbinden und teilen",
+"it": "Carta in un PDF pulito, o unisci e dividi PDF",
+"pt": "Papel em um PDF limpo, ou junte e divida PDFs",
+"hi": "कागज़ से साफ़ PDF, या PDF जोड़ें और बाँटें",
+"ja": "紙をきれいなPDFに。結合や分割も",
+"zh": "纸张变清晰 PDF，也可合并拆分"
+},
+"keys": [
+"document",
+"documents",
+"capture",
+"scan",
+"camera",
+"ocr",
+"receipt",
+"card",
+"contact",
+"pdf",
+"merge",
+"split",
+"compress",
+"word",
+"find",
+"search",
+"invoice",
+"doc",
+"excel",
+"text",
+"paper",
+"extract",
+"table",
+"photo"
+]
+},
+"scansort": {
+"name": {
+"en": "Scan & Sort",
+"de": "Scannen & Sortieren",
+"es": "Escanear y ordenar",
+"fr": "Scanner & trier",
+"hi": "स्कैन और सॉर्ट",
+"it": "Scansiona e ordina",
+"ja": "スキャンと整理",
+"pt": "Digitalizar e organizar",
+"zh": "扫描与整理"
+},
+"blurb": {
+"en": "Paper → table, bills & more",
+"de": "Papier → Tabelle, Rechnungen & mehr",
+"es": "Papel → tabla, facturas y más",
+"fr": "Papier → tableau, factures et plus",
+"hi": "कागज़ → टेबल, बिल और भी",
+"it": "Carta → tabella, bollette e altro",
+"ja": "紙 → 表、請求書など",
+"pt": "Papel → tabela, contas e mais",
+"zh": "纸张 → 表格、账单等"
+},
+"keys": [
+"scan",
+"sort",
+"receipt",
+"receipts",
+"bill",
+"bills",
+"table",
+"csv",
+"spreadsheet",
+"translate",
+"translation",
+"sorted",
+"data",
+"grab",
+"invoice",
+"paper",
+"document",
+"extract",
+"ocr",
+"calendar",
+"due",
+"warranty"
+]
+},
+"media": {
+"name": {
+"en": "Media Studio",
+"de": "Medien-Studio",
+"es": "Estudio multimedia",
+"fr": "Studio média",
+"hi": "मीडिया स्टूडियो",
+"it": "Studio media",
+"ja": "メディアスタジオ",
+"pt": "Estúdio de média",
+"zh": "媒体工作室"
+},
+"blurb": {
+"en": "Shrink it, cut it out or fix the light",
+"es": "Redúcela, recórtala o arregla la luz",
+"fr": "Réduire, détourer ou corriger la lumière",
+"de": "Verkleinern, freistellen oder Licht korrigieren",
+"it": "Riducila, scontornala o sistema la luce",
+"pt": "Reduza, recorte ou corrija a luz",
+"hi": "छोटी करें, काटकर निकालें या रोशनी ठीक करें",
+"ja": "縮小、切り抜き、明るさの補正",
+"zh": "缩小、抠图或修正光线"
+},
+"keys": [
+"photo",
+"video",
+"shrink",
+"compress",
+"resize",
+"smaller",
+"background",
+"remove",
+"remove background",
+"cut out",
+"cutout",
+"fix",
+"fix a blurry photo",
+"blurry",
+"sharpen",
+"brighten",
+"redact",
+"passport",
+"id",
+"convert",
+"heic",
+"jpg",
+"gif",
+"metadata",
+"exif",
+"send",
+"upload"
+]
+},
+"cleanup": {
+"name": {
+"en": "Clean Up",
+"de": "Aufräumen",
+"es": "Limpiar",
+"fr": "Nettoyer",
+"hi": "साफ़ करें",
+"it": "Pulisci",
+"ja": "整理",
+"pt": "Limpar",
+"zh": "清理"
+},
+"blurb": {
+"en": "Delete copies, old screenshots and big files",
+"es": "Borra copias, capturas viejas y archivos grandes",
+"fr": "Supprimer doublons, vieilles captures et gros fichiers",
+"de": "Kopien, alte Screenshots und große Dateien löschen",
+"it": "Elimina copie, vecchi screenshot e file grandi",
+"pt": "Apague cópias, capturas antigas e arquivos grandes",
+"hi": "कॉपी, पुराने स्क्रीनशॉट और बड़ी फ़ाइलें हटाएँ",
+"ja": "重複、古いスクリーンショット、大きいファイルを削除",
+"zh": "删除重复项、旧截图和大文件"
+},
+"keys": [
+"clean",
+"cleaner",
+"space",
+"storage",
+"duplicate",
+"duplicates",
+"photos",
+"screenshots",
+"videos",
+"large",
+"big",
+"free up",
+"full",
+"contacts",
+"merge",
+"declutter"
+]
+},
+"converter": {
+"name": {
+"en": "Converter",
+"de": "Konverter",
+"es": "Conversor",
+"fr": "Convertisseur",
+"hi": "कन्वर्टर",
+"it": "Convertitore",
+"ja": "変換",
+"pt": "Conversor",
+"zh": "转换器"
+},
+"blurb": {
+"en": "Photos, PDFs, sound and video as another kind of file",
+"es": "Fotos, PDF, audio y vídeo en otro formato",
+"fr": "Photos, PDF, sons et vidéos dans un autre format",
+"de": "Fotos, PDFs, Ton und Video als anderes Format",
+"it": "Foto, PDF, audio e video in un altro formato",
+"pt": "Fotos, PDFs, áudio e vídeo em outro formato",
+"hi": "फ़ोटो, PDF, आवाज़ और वीडियो दूसरे फ़ॉर्मैट में",
+"ja": "写真、PDF、音声、動画を別の形式に",
+"zh": "照片、PDF、声音和视频换成其他格式"
+},
+"keys": [
+"convert",
+"converter",
+"change",
+"format",
+"image",
+"png",
+"jpg",
+"jpeg",
+"webp",
+"heic",
+"pdf",
+"audio",
+"video",
+"transcode",
+"compress",
+"mp4",
+"m4a",
+"aac"
+]
+},
+"instruments": {
+"name": {
+"en": "Instruments",
+"de": "Instrumente",
+"es": "Instrumentos",
+"fr": "Instruments",
+"hi": "उपकरण",
+"it": "Strumenti",
+"ja": "計測器",
+"pt": "Instrumentos",
+"zh": "仪器"
+},
+"blurb": {
+"en": "Level, compass, sound and light meters",
+"es": "Nivel, brújula, medidores de sonido y luz",
+"fr": "Niveau, boussole, mesure du son et de la lumière",
+"de": "Wasserwaage, Kompass, Schall- und Lichtmesser",
+"it": "Livella, bussola, misuratori di suono e luce",
+"pt": "Nível, bússola, medidores de som e luz",
+"hi": "लेवल, कंपास, आवाज़ और रोशनी मीटर",
+"ja": "水平器、コンパス、騒音計、照度計",
+"zh": "水平仪、指南针、噪音和光线测量"
+},
+"keys": [
+"measure",
+"level",
+"compass",
+"north",
+"sound",
+"decibel",
+"light",
+"altitude",
+"metal",
+"detector",
+"ruler",
+"magnifier",
+"zoom",
+"sensor",
+"flashlight",
+"torch",
+"strobe",
+"sos",
+"morse",
+"screen",
+"mirror"
+]
+},
+"safety": {
+"name": {
+"en": "Safety",
+"de": "Sicherheit",
+"es": "Seguridad",
+"fr": "Sécurité",
+"hi": "सुरक्षा",
+"it": "Sicurezza",
+"ja": "安全",
+"pt": "Segurança",
+"zh": "安全"
+},
+"blurb": {
+"en": "Spot scams & bad links",
+"de": "Betrug & gefährliche Links erkennen",
+"es": "Detecta estafas y enlaces peligrosos",
+"fr": "Repère arnaques et liens douteux",
+"hi": "स्कैम और खराब लिंक पहचानें",
+"it": "Riconosci truffe e link pericolosi",
+"ja": "詐欺や危ないリンクを見抜く",
+"pt": "Identifique golpes e links ruins",
+"zh": "识别诈骗和恶意链接"
+},
+"keys": [
+"scam",
+"safety",
+"phishing",
+"fraud",
+"link",
+"text",
+"sms",
+"email",
+"qr",
+"suspicious",
+"check",
+"protect",
+"shield",
+"fake",
+"spam"
+]
+},
+"share": {
+"name": {
+"en": "Share & Connect",
+"de": "Teilen & Verbinden",
+"es": "Compartir y conectar",
+"fr": "Partager & connecter",
+"hi": "शेयर और कनेक्ट",
+"it": "Condividi e connetti",
+"ja": "共有と接続",
+"pt": "Partilhar e ligar",
+"zh": "分享与连接"
+},
+"blurb": {
+"en": "Send a file, or share your Wi-Fi",
+"es": "Envía un archivo o comparte tu Wi-Fi",
+"fr": "Envoyer un fichier ou partager votre Wi-Fi",
+"de": "Datei senden oder WLAN teilen",
+"it": "Invia un file o condividi il Wi-Fi",
+"pt": "Envie um arquivo ou compartilhe o Wi-Fi",
+"hi": "फ़ाइल भेजें या अपना वाई-फ़ाई शेयर करें",
+"ja": "ファイルを送る、Wi-Fiを共有する",
+"zh": "发送文件，或分享 Wi-Fi"
+},
+"keys": [
+"share",
+"send",
+"transfer",
+"file",
+"wifi",
+"nearby",
+"connect",
+"airdrop"
+]
+},
+"network": {
+"name": {
+"en": "Network",
+"de": "Netzwerk",
+"es": "Red",
+"fr": "Réseau",
+"hi": "नेटवर्क",
+"it": "Rete",
+"ja": "ネットワーク",
+"pt": "Rede",
+"zh": "网络"
+},
+"blurb": {
+"en": "Speed, Wi-Fi & devices",
+"de": "Tempo, WLAN & Geräte",
+"es": "Velocidad, wifi y dispositivos",
+"fr": "Débit, Wi-Fi et appareils",
+"hi": "स्पीड, Wi-Fi और डिवाइस",
+"it": "Velocità, Wi-Fi e dispositivi",
+"ja": "速度・Wi-Fi・機器",
+"pt": "Velocidade, Wi-Fi e aparelhos",
+"zh": "网速、Wi-Fi和设备"
+},
+"keys": [
+"network",
+"wifi",
+"speed",
+"internet",
+"speedtest",
+"signal",
+"router",
+"dns",
+"ip",
+"devices",
+"scan",
+"connection",
+"ping",
+"lan",
+"mbps",
+"latency",
+"download",
+"scout"
+]
+},
+"codes": {
+"name": {
+"en": "Codes",
+"de": "Codes",
+"es": "Códigos",
+"fr": "Codes",
+"hi": "कोड",
+"it": "Codici",
+"ja": "コード",
+"pt": "Códigos",
+"zh": "二维码"
+},
+"blurb": {
+"en": "Scan & make codes",
+"de": "Codes scannen & erstellen",
+"es": "Escanear y crear códigos",
+"fr": "Scanner et créer des codes",
+"hi": "कोड स्कैन करें और बनाएँ",
+"it": "Scansiona e crea codici",
+"ja": "コードを読み取り・作成",
+"pt": "Ler e criar códigos",
+"zh": "扫码与生成码"
+},
+"keys": [
+"qr",
+"barcode",
+"code",
+"scan",
+"generate",
+"create",
+"nfc",
+"tag",
+"wifi",
+"vcard",
+"contact",
+"url",
+"link",
+"payload"
+]
+},
+"scrubber": {
+"name": {
+"en": "Scrubber",
+"de": "Reiniger",
+"es": "Limpiador",
+"fr": "Nettoyeur",
+"hi": "स्क्रबर",
+"it": "Pulitore",
+"ja": "消去",
+"pt": "Limpador",
+"zh": "清除器"
+},
+"blurb": {
+"en": "Cover faces, numbers and where it was taken",
+"es": "Tapa caras, números y el lugar de la foto",
+"fr": "Masquer visages, numéros et lieu de la photo",
+"de": "Gesichter, Nummern und Aufnahmeort verbergen",
+"it": "Copri volti, numeri e luogo dello scatto",
+"pt": "Cubra rostos, números e o local da foto",
+"hi": "चेहरे, नंबर और फ़ोटो की जगह छिपाएँ",
+"ja": "顔、番号、撮影場所を隠す",
+"zh": "遮住人脸、号码和拍摄地点"
+},
+"keys": [
+"scrub",
+"scrubber",
+"blur",
+"hide",
+"face",
+"faces",
+"plate",
+"licence",
+"license",
+"redact",
+"anonymize",
+"privacy",
+"metadata",
+"exif",
+"gps",
+"location",
+"strip",
+"personal"
+]
+},
+"thinking": {
+"name": {
+"en": "Thinking tools",
+"de": "Denkwerkzeuge",
+"es": "Herramientas de pensar",
+"fr": "Outils de réflexion",
+"hi": "सोचने के टूल",
+"it": "Strumenti di pensiero",
+"ja": "思考ツール",
+"pt": "Ferramentas de pensar",
+"zh": "思考工具"
+},
+"blurb": {
+"en": "Untangle a worry, weigh a choice, get a plan",
+"es": "Aclara una preocupación, decide o haz un plan",
+"fr": "Démêler un souci, peser un choix, faire un plan",
+"de": "Sorgen ordnen, abwägen, einen Plan machen",
+"it": "Sciogli un pensiero, valuta una scelta, fai un piano",
+"pt": "Desfaça uma preocupação, pese uma escolha, faça um plano",
+"hi": "चिंता सुलझाएँ, विकल्प तौलें, योजना बनाएँ",
+"ja": "悩みをほどき、選択を比べ、計画を立てる",
+"zh": "理清烦恼、权衡选择、定出计划"
+},
+"keys": [
+"think",
+"thinking",
+"plan",
+"planner",
+"clear",
+"head",
+"brain",
+"dump",
+"todo",
+"tasks",
+"organise",
+"organize",
+"focus",
+"break down",
+"steps",
+"mind"
+]
+},
+"voice": {
+"name": {
+"en": "Voice",
+"de": "Stimme",
+"es": "Voz",
+"fr": "Voix",
+"hi": "वॉइस",
+"it": "Voce",
+"ja": "音声",
+"pt": "Voz",
+"zh": "语音"
+},
+"blurb": {
+"en": "Speak, and get it in writing",
+"es": "Habla y tenlo por escrito",
+"fr": "Parlez, et c'est écrit",
+"de": "Sprich, und es steht geschrieben",
+"it": "Parla e lo trovi scritto",
+"pt": "Fale e receba por escrito",
+"hi": "बोलिए, और लिखा हुआ पाइए",
+"ja": "話すと文字になります",
+"zh": "说出来，就变成文字"
+},
+"keys": [
+"voice",
+"record",
+"recorder",
+"transcribe",
+"transcript",
+"speech",
+"text",
+"dictate",
+"dictation",
+"audio",
+"trim",
+"cut",
+"memo",
+"note",
+"speak"
+]
+},
+"memory": {
+"name": {
+"en": "Memory",
+"de": "Erinnerung",
+"es": "Memoria",
+"fr": "Mémoire",
+"hi": "मेमोरी",
+"it": "Memoria",
+"ja": "メモリー",
+"pt": "Memória",
+"zh": "记忆"
+},
+"blurb": {
+"en": "Find it by what's in the picture",
+"es": "Encuéntrala por lo que sale en ella",
+"fr": "Retrouvez-la par ce qu'on y voit",
+"de": "Finde es nach dem, was darauf ist",
+"it": "Trovala da ciò che contiene",
+"pt": "Ache pelo que aparece nela",
+"hi": "तस्वीर में क्या है, उससे ढूँढें",
+"ja": "写っているもので探す",
+"zh": "按画面内容查找"
+},
+"keys": [
+"memory",
+"find",
+"search",
+"screenshot",
+"screenshots",
+"photos",
+"wifi",
+"password",
+"code",
+"confirmation",
+"parking",
+"where",
+"receipt",
+"remember",
+"ask"
+]
+},
+"parked": {
+"name": {
+"en": "Where I Parked",
+"de": "Wo geparkt",
+"es": "Dónde aparqué",
+"fr": "Où je suis garé",
+"hi": "कहां पार्क किया",
+"it": "Dove ho parcheggiato",
+"ja": "駐車位置",
+"pt": "Onde estacionei",
+"zh": "停车位置"
+},
+"blurb": {
+"en": "Save the spot when you park",
+"es": "Guarda el sitio al aparcar",
+"fr": "Enregistrez l'endroit en vous garant",
+"de": "Merk dir den Platz beim Parken",
+"it": "Salva il punto quando parcheggi",
+"pt": "Salve o lugar ao estacionar",
+"hi": "पार्क करते समय जगह सहेजें",
+"ja": "停めた場所を保存",
+"zh": "停车时记下位置"
+},
+"keys": [
+"park",
+"parked",
+"car",
+"find",
+"where",
+"garage",
+"lot",
+"vehicle",
+"location",
+"walk back",
+"pin",
+"meter",
+"parking meter",
+"paid parking"
+]
+},
+"collage": {
+"name": {
+"en": "Collage",
+"de": "Collage",
+"es": "Collage",
+"fr": "Collage",
+"hi": "कोलाज",
+"it": "Collage",
+"ja": "コラージュ",
+"pt": "Colagem",
+"zh": "拼贴"
+},
+"blurb": {
+"en": "2 to 12 photos in one designed picture",
+"es": "De 2 a 12 fotos en una sola imagen",
+"fr": "2 à 12 photos en une seule image",
+"de": "2 bis 12 Fotos in einem Bild",
+"it": "Da 2 a 12 foto in un'unica immagine",
+"pt": "De 2 a 12 fotos em uma só imagem",
+"hi": "2 से 12 फ़ोटो एक सजी तस्वीर में",
+"ja": "2〜12枚を1枚のデザインに",
+"zh": "2 到 12 张照片拼成一张"
+},
+"keys": [
+"collage",
+"grid",
+"photos together",
+"combine photos",
+"photo grid",
+"layout",
+"story",
+"post",
+"mosaic",
+"strip",
+"frame"
+]
+},
+"meme": {
+"name": {
+"en": "Meme Maker",
+"de": "Meme-Macher",
+"es": "Creador de memes",
+"fr": "Créateur de mèmes",
+"hi": "मीम मेकर",
+"it": "Crea meme",
+"ja": "ミームメーカー",
+"pt": "Criador de memes",
+"zh": "表情包制作"
+},
+"blurb": {
+"en": "Funny captions for your photo",
+"de": "Lustige Sprüche für dein Foto",
+"es": "Frases graciosas para tu foto",
+"fr": "Des légendes drôles pour votre photo",
+"hi": "आपकी फ़ोटो के लिए मज़ेदार कैप्शन",
+"it": "Didascalie divertenti per la tua foto",
+"ja": "写真におもしろいキャプションを",
+"pt": "Legendas engraçadas para a sua foto",
+"zh": "为你的照片配上搞笑文字"
+},
+"keys": [
+"meme",
+"funny",
+"caption",
+"joke",
+"top text",
+"bottom text",
+"laugh",
+"lol",
+"make a meme"
+]
+},
+"faceemoji": {
+"name": {
+"en": "Face Emoji",
+"de": "Gesichts-Emoji",
+"es": "Emoji en caras",
+"fr": "Emoji sur visages",
+"hi": "चेहरे पर इमोजी",
+"it": "Emoji sui volti",
+"ja": "顔に絵文字",
+"pt": "Emoji no rosto",
+"zh": "表情遮脸"
+},
+"blurb": {
+"en": "You choose which faces",
+"es": "Tú eliges qué caras",
+"fr": "Vous choisissez quels visages",
+"de": "Du wählst, welche Gesichter",
+"it": "Scegli tu quali volti",
+"pt": "Você escolhe quais rostos",
+"hi": "कौन से चेहरे, आप चुनें",
+"ja": "どの顔を隠すか選べます",
+"zh": "由你选择哪些脸"
+},
+"keys": [
+"emoji",
+"cover face",
+"hide face",
+"kids",
+"children",
+"privacy",
+"face",
+"sticker on face",
+"before posting"
+]
+},
+"comicstrip": {
+"name": {
+"en": "Comic Strip",
+"de": "Comicstreifen",
+"es": "Tira cómica",
+"fr": "Bande dessinée",
+"hi": "कॉमिक स्ट्रिप",
+"it": "Striscia a fumetti",
+"ja": "4コマ漫画",
+"pt": "Tirinha",
+"zh": "连环漫画"
+},
+"blurb": {
+"en": "1 to 4 photos into a comic with speech bubbles",
+"es": "De 1 a 4 fotos en un cómic con bocadillos",
+"fr": "1 à 4 photos en BD avec des bulles",
+"de": "1 bis 4 Fotos als Comic mit Sprechblasen",
+"it": "Da 1 a 4 foto in un fumetto",
+"pt": "De 1 a 4 fotos em quadrinhos com balões",
+"hi": "1 से 4 फ़ोटो से बोलते बुलबुलों वाली कॉमिक",
+"ja": "1〜4枚を吹き出し付き漫画に",
+"zh": "1 到 4 张照片变成带对话框的漫画"
+},
+"keys": [
+"comic",
+"cartoon",
+"speech bubble",
+"strip",
+"funny story",
+"panels",
+"comic book",
+"make a comic"
+]
+},
+"billsplit": {
+"name": {
+"en": "Split the Bill",
+"de": "Rechnung teilen",
+"es": "Dividir la cuenta",
+"fr": "Partager l'addition",
+"hi": "बिल बाँटें",
+"it": "Dividi il conto",
+"ja": "割り勘",
+"pt": "Dividir a conta",
+"zh": "分账"
+},
+"blurb": {
+"en": "Snap the receipt, send each share",
+"de": "Beleg knipsen, Anteile senden",
+"es": "Foto del ticket, envía cada parte",
+"fr": "Photographie le ticket, envoie les parts",
+"hi": "रसीद की फ़ोटो लें, सबका हिस्सा भेजें",
+"it": "Fotografa lo scontrino, invia le quote",
+"ja": "レシートを撮って、各自の分を送る",
+"pt": "Fotografe o recibo, envie cada parte",
+"zh": "拍下小票，发送每人份额"
+},
+"keys": [
+"split",
+"bill",
+"check",
+"receipt",
+"share",
+"owe",
+"friends",
+"restaurant",
+"dinner",
+"tip",
+"tax",
+"divide",
+"venmo",
+"pay back"
+]
+},
+"subfinder": {
+"name": {
+"en": "Subscriptions",
+"de": "Abos",
+"es": "Suscripciones",
+"fr": "Abonnements",
+"hi": "सब्सक्रिप्शन",
+"it": "Abbonamenti",
+"ja": "サブスク",
+"pt": "Assinaturas",
+"zh": "订阅"
+},
+"blurb": {
+"en": "Find what you pay for, cancel the rest",
+"de": "Sieh, was du zahlst, kündige den Rest",
+"es": "Mira qué pagas, cancela el resto",
+"fr": "Vois ce que tu paies, résilie le reste",
+"hi": "देखें किसका भुगतान करते हैं, बाकी रद्द करें",
+"it": "Scopri cosa paghi, disdici il resto",
+"ja": "支払い中のものを見つけ、不要なら解約",
+"pt": "Veja o que você paga, cancele o resto",
+"zh": "看清在付哪些，取消其余"
+},
+"keys": [
+"subscription",
+"subscriptions",
+"recurring",
+"monthly",
+"cancel",
+"netflix",
+"spotify",
+"statement",
+"bank",
+"card",
+"charges",
+"save money",
+"renew"
+]
+},
+"parksign": {
+"name": {
+"en": "Can I Park Here?",
+"de": "Darf ich hier parken?",
+"es": "¿Puedo aparcar aquí?",
+"fr": "Puis-je me garer ici ?",
+"hi": "क्या मैं यहाँ पार्क कर सकता हूँ?",
+"it": "Posso parcheggiare qui?",
+"ja": "ここに駐車できる？",
+"pt": "Posso estacionar aqui?",
+"zh": "这里能停车吗？"
+},
+"blurb": {
+"en": "Snap the sign: yes, no, or until when",
+"de": "Schild knipsen: ja, nein oder bis wann",
+"es": "Foto de la señal: sí, no o hasta cuándo",
+"fr": "Photographie le panneau : oui, non ou jusqu'à quand",
+"hi": "बोर्ड की फ़ोटो लें: हाँ, नहीं, या कब तक",
+"it": "Fotografa il cartello: sì, no o fino a quando",
+"ja": "標識を撮ると、可・不可・何時まで",
+"pt": "Fotografe a placa: sim, não ou até quando",
+"zh": "拍下标志：能、不能或到几点"
+},
+"keys": [
+"park",
+"parking",
+"sign",
+"can i park",
+"street cleaning",
+"tow",
+"permit",
+"meter",
+"no parking",
+"time limit",
+"loading zone"
+]
+},
+"inventory": {
+"name": {
+"en": "Home Inventory",
+"de": "Hausrat-Liste",
+"es": "Inventario del hogar",
+"fr": "Inventaire de la maison",
+"hi": "घर की सूची",
+"it": "Inventario di casa",
+"ja": "家財リスト",
+"pt": "Inventário da casa",
+"zh": "家庭物品清单"
+},
+"blurb": {
+"en": "What you own, ready for insurance",
+"de": "Dein Besitz, bereit für die Versicherung",
+"es": "Lo que tienes, listo para el seguro",
+"fr": "Tes biens, prêts pour l'assurance",
+"hi": "आपका सामान, बीमा के लिए तैयार",
+"it": "Ciò che possiedi, pronto per l'assicurazione",
+"ja": "持ち物を保険用にまとめる",
+"pt": "O que você tem, pronto para o seguro",
+"zh": "你的物品，随时用于保险"
+},
+"keys": [
+"inventory",
+"home",
+"insurance",
+"belongings",
+"possessions",
+"valuables",
+"claim",
+"fire",
+"flood",
+"theft",
+"list",
+"rooms",
+"serial"
+]
+},
+"fixit": {
+"name": {
+"en": "Fix It",
+"de": "Fix It",
+"es": "Fix It",
+"fr": "Fix It",
+"hi": "Fix It",
+"it": "Fix It",
+"ja": "Fix It",
+"pt": "Fix It",
+"zh": "Fix It"
+},
+"blurb": {
+"en": "Snap a problem, see what it means and the fix",
+"de": "Problem fotografieren, Bedeutung und Lösung sehen",
+"es": "Fotografía un problema y ve qué significa y la solución",
+"fr": "Photographie un problème, vois son sens et la solution",
+"hi": "समस्या की फ़ोटो लें, मतलब और समाधान देखें",
+"it": "Fotografa un problema, scopri cosa significa e la soluzione",
+"ja": "問題を撮って意味と直し方を見る",
+"pt": "Fotografe um problema e veja o significado e a solução",
+"zh": "拍下问题，看意思和修法"
+},
+"keys": [
+"fix",
+"fix it",
+"repair",
+"broken",
+"problem",
+"warning light",
+"dashboard light",
+"check engine",
+"error code",
+"washer error",
+"dishwasher error",
+"router",
+"wifi not working",
+"no internet",
+"stain",
+"remove stain",
+"plant dying",
+"yellow leaves",
+"laundry symbol",
+"care label"
+]
+},
+"accident": {
+"name": {
+"en": "Car Accident Kit",
+"de": "Unfall-Set",
+"es": "Kit de accidente",
+"fr": "Kit accident",
+"hi": "कार दुर्घटना किट",
+"it": "Kit incidente",
+"ja": "交通事故キット",
+"pt": "Kit de acidente",
+"zh": "车祸助手"
+},
+"blurb": {
+"en": "What to do, their details, photos and a report",
+"de": "Was zu tun ist, ihre Daten, Fotos und ein Bericht",
+"es": "Qué hacer, sus datos, fotos y un informe",
+"fr": "Que faire, leurs infos, des photos et un rapport",
+"hi": "क्या करें, उनकी जानकारी, फ़ोटो और रिपोर्ट",
+"it": "Cosa fare, i loro dati, foto e un rapporto",
+"ja": "やること、相手の情報、写真、報告書",
+"pt": "O que fazer, os dados, fotos e um relatório",
+"zh": "怎么做、对方信息、照片和报告"
+},
+"keys": [
+"car accident",
+"accident",
+"crash",
+"fender bender",
+"collision",
+"insurance claim",
+"other driver",
+"exchange details",
+"accident report",
+"car crash"
+]
+},
+"terms": {
+"name": {
+"en": "What Am I Agreeing To?",
+"de": "Wozu stimme ich zu?",
+"es": "¿Qué estoy aceptando?",
+"fr": "J'accepte quoi ?",
+"hi": "मैं किस बात पर सहमत हो रहा हूँ?",
+"it": "Cosa sto accettando?",
+"ja": "何に同意しているの？",
+"pt": "Com o que estou concordando?",
+"zh": "我在同意什么？"
+},
+"blurb": {
+"en": "Terms and update emails in plain words",
+"es": "Condiciones y avisos de cambios, en palabras sencillas",
+"fr": "Conditions et e-mails de mise à jour, en clair",
+"de": "AGB und Update-Mails in einfachen Worten",
+"it": "Condizioni ed email di aggiornamento in parole semplici",
+"pt": "Termos e e-mails de atualização em palavras simples",
+"hi": "शर्तें और अपडेट वाले ईमेल आसान शब्दों में",
+"ja": "利用規約や変更メールをやさしい言葉で",
+"zh": "用大白话看懂条款和更新邮件"
+},
+"keys": [
+"terms",
+"terms of service",
+"privacy policy",
+"agreement",
+"fine print",
+"policy update",
+"updated terms",
+"what am i agreeing to",
+"explain terms",
+"contract",
+"cardholder agreement",
+"arbitration"
+]
+},
+"findphone": {
+"name": {
+"en": "Find My Phone",
+"de": "Handy finden",
+"es": "Encontrar mi teléfono",
+"fr": "Trouver mon téléphone",
+"hi": "मेरा फ़ोन ढूँढें",
+"it": "Trova il mio telefono",
+"ja": "電話を探す",
+"pt": "Encontrar meu celular",
+"zh": "找手机"
+},
+"blurb": {
+"en": "Guard it from theft, or ring it when it's lost",
+"de": "Vor Diebstahl schützen oder bei Verlust klingeln lassen",
+"es": "Protégelo del robo o hazlo sonar si lo pierdes",
+"fr": "Protégez-le du vol ou faites-le sonner s'il est perdu",
+"hi": "चोरी से बचाएं, या खो जाने पर बजाएं",
+"it": "Proteggilo dai furti o fallo squillare se lo perdi",
+"ja": "盗難から守り、紛失時には鳴らす",
+"pt": "Proteja contra roubo ou faça tocar se perder",
+"zh": "防止被盗，或在丢失时响铃"
+},
+"keys": [
+"find",
+"lost",
+"phone",
+"whistle",
+"ring",
+"misplaced",
+"where is my phone",
+"guard",
+"alarm",
+"thief",
+"pick up",
+"unplug"
+]
+},
+"invoice": {
+"name": {
+"en": "Invoices & Quotes",
+"de": "Rechnungen & Angebote",
+"es": "Facturas y presupuestos",
+"fr": "Factures et devis",
+"hi": "इनवॉइस और कोटेशन",
+"it": "Fatture e preventivi",
+"ja": "請求書と見積書",
+"pt": "Faturas e orçamentos",
+"zh": "发票与报价"
+},
+"blurb": {
+"en": "Make a PDF invoice or quote, track unpaid",
+"de": "PDF-Rechnung oder -Angebot, Offenes im Blick",
+"es": "Factura o presupuesto en PDF, controla impagos",
+"fr": "Facture ou devis en PDF, suivi des impayés",
+"hi": "PDF इनवॉइस या कोटेशन, बकाया पर नज़र",
+"it": "Fattura o preventivo in PDF, segui gli insoluti",
+"ja": "PDFの請求書・見積書、未払いも管理",
+"pt": "Fatura ou orçamento em PDF, acompanhe pendentes",
+"zh": "PDF 发票或报价，跟踪未付款"
+},
+"keys": [
+"invoice",
+"bill",
+"client",
+"charge",
+"quote",
+"pdf",
+"payment",
+"freelance",
+"receipt",
+"line item"
+]
+},
+"shrinkvideos": {
+"name": {
+"en": "Shrink Videos",
+"de": "Videos verkleinern",
+"es": "Reducir vídeos",
+"fr": "Alléger les vidéos",
+"hi": "वीडियो छोटे करें",
+"it": "Riduci video",
+"ja": "ビデオを縮小",
+"pt": "Reduzir vídeos",
+"zh": "缩小视频"
+},
+"blurb": {
+"en": "Only videos: make the biggest ones smaller",
+"es": "Solo vídeos: reduce los más grandes",
+"fr": "Vidéos seulement : réduire les plus grosses",
+"de": "Nur Videos: die größten kleiner machen",
+"it": "Solo video: riduci i più grandi",
+"pt": "Só vídeos: reduza os maiores",
+"hi": "सिर्फ़ वीडियो: सबसे बड़े छोटे करें",
+"ja": "動画だけ：大きいものを縮小",
+"zh": "仅视频：缩小最大的"
+},
+"keys": [
+"shrink",
+"compress",
+"smaller",
+"video",
+"videos",
+"storage",
+"space",
+"free up",
+"gb",
+"hevc",
+"reduce",
+"big",
+"large",
+"full"
+]
+},
+"shrinkphotos": {
+"name": {
+"en": "Shrink Photos",
+"de": "Fotos verkleinern",
+"es": "Reducir fotos",
+"fr": "Alléger les photos",
+"hi": "फ़ोटो छोटी करें",
+"it": "Riduci foto",
+"ja": "写真を縮小",
+"pt": "Reduzir fotos",
+"zh": "缩小照片"
+},
+"blurb": {
+"en": "Only photos: make the biggest ones smaller",
+"es": "Solo fotos: reduce las más grandes",
+"fr": "Photos seulement : réduire les plus grosses",
+"de": "Nur Fotos: die größten kleiner machen",
+"it": "Solo foto: riduci le più grandi",
+"pt": "Só fotos: reduza as maiores",
+"hi": "सिर्फ़ फ़ोटो: सबसे बड़ी छोटी करें",
+"ja": "写真だけ：大きいものを縮小",
+"zh": "仅照片：缩小最大的"
+},
+"keys": [
+"shrink",
+"compress",
+"smaller",
+"photo",
+"photos",
+"pictures",
+"jpeg",
+"jpg",
+"storage",
+"space",
+"free up",
+"reduce",
+"big",
+"large"
+]
+},
+"reclaim": {
+"name": {
+"en": "Free up space",
+"de": "Speicher freigeben",
+"es": "Liberar espacio",
+"fr": "Libérer de l'espace",
+"hi": "जगह खाली करें",
+"it": "Libera spazio",
+"ja": "空き容量を増やす",
+"pt": "Liberar espaço",
+"zh": "释放空间"
+},
+"blurb": {
+"en": "Shrink the biggest photos and videos together",
+"es": "Reduce juntas las fotos y vídeos más grandes",
+"fr": "Réduire ensemble les plus grosses photos et vidéos",
+"de": "Die größten Fotos und Videos zusammen verkleinern",
+"it": "Riduci insieme foto e video più grandi",
+"pt": "Reduza juntas as maiores fotos e vídeos",
+"hi": "सबसे बड़ी फ़ोटो और वीडियो एक साथ छोटे करें",
+"ja": "大きい写真と動画をまとめて縮小",
+"zh": "把最大的照片和视频一起缩小"
+},
+"keys": [
+"free up space",
+"free space",
+"gigabytes",
+"storage full",
+"shrink",
+"compress",
+"bulk",
+"batch",
+"biggest",
+"photos",
+"videos",
+"smaller"
+]
+},
+"storage": {
+"name": {
+"en": "Storage",
+"de": "Speicher",
+"es": "Almacenamiento",
+"fr": "Stockage",
+"hi": "स्टोरेज",
+"it": "Spazio",
+"ja": "ストレージ",
+"pt": "Armazenamento",
+"zh": "存储"
+},
+"blurb": {
+"en": "Only looks: what fills your phone, and how much",
+"es": "Solo muestra qué llena el teléfono y cuánto",
+"fr": "Montre seulement ce qui remplit le téléphone",
+"de": "Zeigt nur, was dein Handy füllt und wie viel",
+"it": "Mostra soltanto cosa riempie il telefono e quanto",
+"pt": "Só mostra o que enche o celular e quanto",
+"hi": "सिर्फ़ दिखाता है: फ़ोन किससे और कितना भरा है",
+"ja": "見るだけ：何がどれだけ使っているか",
+"zh": "只查看：什么占了空间、占多少"
+},
+"keys": [
+"storage",
+"space",
+"full",
+"breakdown",
+"disk",
+"gb",
+"files",
+"photos",
+"videos",
+"folders",
+"largest",
+"clean"
+]
+},
+"animate": {
+"name": {
+"en": "Animate",
+"de": "Animieren",
+"es": "Animar",
+"fr": "Animer",
+"hi": "एनिमेट",
+"it": "Anima",
+"ja": "アニメート",
+"pt": "Animar",
+"zh": "动画"
+},
+"blurb": {
+"en": "Your pictures start to move",
+"es": "Tus fotos empiezan a moverse",
+"fr": "Vos photos se mettent à bouger",
+"de": "Deine Bilder fangen an, sich zu bewegen",
+"it": "Le tue foto prendono vita",
+"pt": "Suas fotos começam a se mexer",
+"hi": "आपकी तस्वीरें चलने लगती हैं",
+"ja": "写真が動きだします",
+"zh": "让你的照片动起来"
+},
+"keys": [
+"animate",
+"animation",
+"slideshow",
+"photo video",
+"3d",
+"cube",
+"flipbook",
+"flip book",
+"polaroid",
+"carousel",
+"card flip",
+"doors",
+"ken burns",
+"page turn",
+"photos to video",
+"montage",
+"memories"
+]
+},
+"gifmaker": {
+"name": {
+"en": "GIF Maker",
+"de": "GIF-Ersteller",
+"es": "Creador de GIF",
+"fr": "Créateur de GIF",
+"hi": "GIF मेकर",
+"it": "Crea GIF",
+"ja": "GIFメーカー",
+"pt": "Criador de GIF",
+"zh": "GIF制作"
+},
+"blurb": {
+"en": "Video → looping GIF",
+"de": "Video → Endlos-GIF",
+"es": "Vídeo → GIF en bucle",
+"fr": "Vidéo → GIF en boucle",
+"hi": "वीडियो → लूपिंग GIF",
+"it": "Video → GIF in loop",
+"ja": "動画 → ループGIF",
+"pt": "Vídeo → GIF em loop",
+"zh": "视频 → 循环GIF"
+},
+"keys": [
+"gif",
+"video",
+"animation",
+"loop",
+"convert",
+"share",
+"clip",
+"meme"
+]
+},
+"post": {
+"name": {
+"en": "Social Video",
+"de": "Social-Video",
+"es": "Vídeo social",
+"fr": "Vidéo sociale",
+"hi": "सोशल वीडियो",
+"it": "Video social",
+"ja": "SNS動画",
+"pt": "Vídeo social",
+"zh": "社交视频"
+},
+"blurb": {
+"en": "One video, ready for every app you post on",
+"de": "Ein Video, bereit für jede App, in der du postest",
+"es": "Un vídeo, listo para cada app donde publicas",
+"fr": "Une vidéo, prête pour chaque app où tu publies",
+"hi": "एक वीडियो, हर उस ऐप के लिए तैयार जहाँ आप पोस्ट करते हैं",
+"it": "Un video, pronto per ogni app su cui pubblichi",
+"ja": "1本の動画を、投稿するすべてのアプリ向けに",
+"pt": "Um vídeo, pronto para cada app onde publicas",
+"zh": "一个视频，适配你发布的每个应用"
+},
+"keys": [
+"post it",
+"post",
+"tiktok",
+"instagram",
+"reels",
+"reel",
+"stories",
+"story",
+"youtube",
+"shorts",
+"facebook",
+"snapchat",
+"whatsapp status",
+"linkedin",
+"threads",
+"pinterest",
+"share video",
+"upload",
+"social"
+]
+},
+"beatreel": {
+"name": {
+"en": "Beat Reel",
+"de": "Beat-Reel",
+"es": "Reel al ritmo",
+"fr": "Reel au rythme",
+"hi": "बीट रील",
+"it": "Reel a ritmo",
+"ja": "ビートリール",
+"pt": "Reel no ritmo",
+"zh": "卡点视频"
+},
+"blurb": {
+"en": "Your clips and photos, in time with a song",
+"es": "Tus clips y fotos, al ritmo de una canción",
+"fr": "Vos clips et photos, au rythme d'une chanson",
+"de": "Deine Clips und Fotos im Takt eines Lieds",
+"it": "I tuoi clip e foto, a tempo con una canzone",
+"pt": "Seus clipes e fotos, no ritmo de uma música",
+"hi": "आपके क्लिप और फ़ोटो, गाने की ताल पर",
+"ja": "動画と写真を曲に合わせて",
+"zh": "让你的片段和照片跟上歌曲节奏"
+},
+"keys": [
+"reel",
+"reels",
+"beat",
+"music video",
+"montage",
+"tiktok",
+"shorts",
+"highlights",
+"slideshow",
+"music",
+"combine videos",
+"join videos",
+"edit"
+]
+},
+"trailer": {
+"name": {
+"en": "Movie Trailer",
+"de": "Filmtrailer",
+"es": "Tráiler de película",
+"fr": "Bande-annonce",
+"hi": "मूवी ट्रेलर",
+"it": "Trailer del film",
+"ja": "映画予告編",
+"pt": "Trailer de filme",
+"zh": "电影预告片"
+},
+"blurb": {
+"en": "Your clips as an epic trailer",
+"de": "Deine Clips als epischer Trailer",
+"es": "Tus clips como un tráiler épico",
+"fr": "Tes clips en bande-annonce épique",
+"hi": "आपकी क्लिप्स एक शानदार ट्रेलर में",
+"it": "Le tue clip in un trailer epico",
+"ja": "あなたのクリップを壮大な予告編に",
+"pt": "Seus clipes num trailer épico",
+"zh": "把你的片段做成史诗预告片"
+},
+"keys": [
+"trailer",
+"movie trailer",
+"film trailer",
+"in a world",
+"coming soon",
+"epic",
+"cinematic",
+"narrator",
+"voiceover",
+"movie",
+"film",
+"teaser",
+"intro video"
+]
+},
+"funny": {
+"name": {
+"en": "Funny Moments",
+"de": "Lustige Momente",
+"es": "Momentos divertidos",
+"fr": "Moments drôles",
+"hi": "मज़ेदार पल",
+"it": "Momenti divertenti",
+"ja": "おもしろシーン",
+"pt": "Momentos engraçados",
+"zh": "搞笑时刻"
+},
+"blurb": {
+"en": "Record scratch, dramatic zoom, crickets…",
+"de": "Plattenkratzer, dramatischer Zoom, Grillen…",
+"es": "Disco rayado, zoom dramático, grillos…",
+"fr": "Disque rayé, zoom dramatique, grillons…",
+"hi": "रिकॉर्ड स्क्रैच, ड्रामैटिक ज़ूम, झींगुर…",
+"it": "Disco graffiato, zoom drammatico, grilli…",
+"ja": "レコードスクラッチ、ドラマチックズーム、コオロギ…",
+"pt": "Disco arranhado, zoom dramático, grilos…",
+"zh": "唱片刮擦、戏剧性推近、蟋蟀声…"
+},
+"keys": [
+"funny",
+"funny moment",
+"joke",
+"comedy",
+"record scratch",
+"freeze frame",
+"that's me",
+"dramatic zoom",
+"crickets",
+"awkward",
+"air horn",
+"boing",
+"ba dum tss",
+"rimshot",
+"meme video",
+"prank",
+"laugh"
+]
+},
+"videofx": {
+"name": {
+"en": "Video Studio",
+"de": "Video-Studio",
+"es": "Estudio de vídeo",
+"fr": "Studio vidéo",
+"hi": "वीडियो स्टूडियो",
+"it": "Studio video",
+"ja": "ビデオスタジオ",
+"pt": "Estúdio de vídeo",
+"zh": "视频工作室"
+},
+"blurb": {
+"en": "Funny faces, backgrounds, music, looks",
+"de": "Lustige Gesichter, Hintergründe, Musik, Looks",
+"es": "Caras divertidas, fondos, música, estilos",
+"fr": "Visages drôles, fonds, musique, looks",
+"hi": "मज़ेदार चेहरे, बैकग्राउंड, संगीत, लुक",
+"it": "Facce buffe, sfondi, musica, look",
+"ja": "おもしろ顔、背景、音楽、ルック",
+"pt": "Caras divertidas, fundos, música, looks",
+"zh": "搞笑脸、背景、音乐、风格"
+},
+"keys": [
+"video studio",
+"video effects",
+"effects",
+"filter",
+"filters",
+"face filter",
+"funny face",
+"big head",
+"sunglasses",
+"crown",
+"bunny ears",
+"puppy",
+"background music",
+"add music",
+"music",
+"change background",
+"look",
+"color grade",
+"cinematic",
+"vintage",
+"film grain",
+"vhs",
+"zoom",
+"words on video",
+"caption",
+"glow"
+]
+},
+"texttools": {
+"name": {
+"en": "Text Tools",
+"de": "Text-Tools",
+"es": "Herramientas de texto",
+"fr": "Outils de texte",
+"hi": "टेक्स्ट टूल",
+"it": "Strumenti testo",
+"ja": "テキストツール",
+"pt": "Ferramentas de texto",
+"zh": "文本工具"
+},
+"blurb": {
+"en": "Capitals, extra spaces and a word count",
+"es": "Mayúsculas, espacios de más y recuento",
+"fr": "Majuscules, espaces en trop et nombre de mots",
+"de": "Großbuchstaben, Leerzeichen, Wörter zählen",
+"it": "Maiuscole, spazi in più e conteggio parole",
+"pt": "Maiúsculas, espaços a mais e contagem",
+"hi": "बड़े अक्षर, फ़ालतू स्पेस और शब्द गिनती",
+"ja": "大文字、余分な空白、文字数",
+"zh": "大小写、多余空格和字数"
+},
+"keys": [
+"text",
+"case",
+"uppercase",
+"lowercase",
+"title case",
+"trim",
+"spaces",
+"line breaks",
+"reverse",
+"word count",
+"character count",
+"clean",
+"format"
+]
+},
+"myphone": {
+"name": {
+"en": "My Phone",
+"de": "Mein Handy",
+"es": "Mi teléfono",
+"fr": "Mon téléphone",
+"hi": "मेरा फ़ोन",
+"it": "Il mio telefono",
+"ja": "自分の端末",
+"pt": "Meu telemóvel",
+"zh": "我的手机"
+},
+"blurb": {
+"en": "Battery, space, model and network",
+"es": "Batería, espacio, modelo y red",
+"fr": "Batterie, espace, modèle et réseau",
+"de": "Akku, Speicher, Modell und Netz",
+"it": "Batteria, spazio, modello e rete",
+"pt": "Bateria, espaço, modelo e rede",
+"hi": "बैटरी, जगह, मॉडल और नेटवर्क",
+"ja": "電池、容量、機種、ネットワーク",
+"zh": "电池、空间、型号和网络"
+},
+"keys": [
+"phone",
+"device",
+"info",
+"specs",
+"battery",
+"storage",
+"ram",
+"memory",
+"model",
+"android",
+"screen",
+"hardware",
+"about"
+]
+},
+"hearing": {
+"name": {
+"en": "Sound Boost",
+"de": "Klangverstärker",
+"es": "Amplificador de sonido",
+"fr": "Amplificateur de son",
+"hi": "साउंड बूस्ट",
+"it": "Amplifica suono",
+"ja": "サウンドブースト",
+"pt": "Amplificador de som",
+"zh": "声音增强"
+},
+"blurb": {
+"en": "Through your earphones",
+"es": "Por tus auriculares",
+"fr": "Dans vos écouteurs",
+"de": "Über deine Kopfhörer",
+"it": "Dagli auricolari",
+"pt": "Pelos seus fones",
+"hi": "आपके ईयरफ़ोन से",
+"ja": "イヤホンから聞こえます",
+"zh": "通过你的耳机"
+},
+"keys": [
+"boost",
+"amplify",
+"amplifier",
+"sound",
+"listen",
+"loud",
+"louder",
+"lecture",
+"tv",
+"quiet",
+"earbuds",
+"mic"
+]
+},
+"quick": {
+"name": {
+"en": "Quick Buttons",
+"de": "Schnellknöpfe",
+"es": "Botones rápidos",
+"fr": "Boutons rapides",
+"hi": "क्विक बटन",
+"it": "Pulsanti rapidi",
+"ja": "クイックボタン",
+"pt": "Botões rápidos",
+"zh": "快捷按钮"
+},
+"blurb": {
+"en": "Light, camera and hotspot on big buttons",
+"es": "Luz, cámara y zona Wi-Fi en botones grandes",
+"fr": "Lampe, appareil photo et partage sur de gros boutons",
+"de": "Licht, Kamera und Hotspot auf großen Tasten",
+"it": "Luce, fotocamera e hotspot su grandi pulsanti",
+"pt": "Luz, câmera e ponto de acesso em botões grandes",
+"hi": "लाइट, कैमरा और हॉटस्पॉट बड़े बटनों पर",
+"ja": "ライト、カメラ、テザリングを大きなボタンに",
+"zh": "手电、相机和热点的大按钮"
+},
+"keys": [
+"quick",
+"buttons",
+"easy",
+"flashlight",
+"torch",
+"brightness",
+"camera",
+"selfie",
+"video",
+"hotspot",
+"shortcut",
+"toggle",
+"web page",
+"website",
+"bookmark",
+"home screen icon"
+]
+},
+"brief": {
+"name": {
+"en": "Morning Summary",
+"de": "Morgenübersicht",
+"es": "Resumen matinal",
+"fr": "Résumé du matin",
+"hi": "सुबह का सार",
+"it": "Riepilogo del mattino",
+"ja": "朝のまとめ",
+"pt": "Resumo da manhã",
+"zh": "早间摘要"
+},
+"blurb": {
+"en": "One note each morning: birthdays, what's due, your car",
+"de": "Jeden Morgen eine Notiz: Geburtstage, Fälliges, dein Auto",
+"es": "Una nota cada mañana: cumpleaños, vencimientos, tu coche",
+"fr": "Une note chaque matin : anniversaires, échéances, voiture",
+"hi": "हर सुबह एक नोट: जन्मदिन, क्या देना है, आपकी कार",
+"it": "Una nota ogni mattina: compleanni, scadenze, auto",
+"ja": "毎朝ひとつのメモ：誕生日、期限、車",
+"pt": "Uma nota toda manhã: aniversários, vencimentos, seu carro",
+"zh": "每天早上一条笔记：生日、到期事项、你的车"
+},
+"keys": [
+"morning",
+"summary",
+"brief",
+"daily",
+"today",
+"my day",
+"agenda",
+"digest",
+"birthday",
+"birthdays",
+"overview",
+"wake"
+]
+},
+"pdfpages": {
+"name": {
+"en": "Organize Pages",
+"de": "Seiten ordnen",
+"es": "Organizar páginas",
+"fr": "Organiser les pages",
+"hi": "पेज व्यवस्थित करें",
+"it": "Organizza pagine",
+"ja": "ページを整理",
+"pt": "Organizar páginas",
+"zh": "整理页面"
+},
+"blurb": {
+"en": "Turn pages, or take some out",
+"es": "Gira páginas o quita algunas",
+"fr": "Tournez des pages ou retirez-en",
+"de": "Seiten drehen oder herausnehmen",
+"it": "Ruota le pagine o toglile",
+"pt": "Gire páginas ou tire algumas",
+"hi": "पन्ने घुमाएँ या हटाएँ",
+"ja": "ページの回転や削除も",
+"zh": "旋转页面，或去掉几页"
+},
+"keys": [
+"organize",
+"pages",
+"reorder",
+"rotate",
+"delete page",
+"remove page",
+"merge",
+"combine",
+"split",
+"blank page",
+"pdf"
+]
+},
+"pdfconvert": {
+"name": {
+"en": "Convert",
+"de": "Umwandeln",
+"es": "Convertir",
+"fr": "Convertir",
+"hi": "कन्वर्ट करें",
+"it": "Converti",
+"ja": "変換",
+"pt": "Converter",
+"zh": "转换"
+},
+"blurb": {
+"en": "Send one page, or copy its words",
+"es": "Envía una página o copia su texto",
+"fr": "Envoyez une page ou copiez son texte",
+"de": "Eine Seite senden oder ihren Text kopieren",
+"it": "Invia una pagina o copiane il testo",
+"pt": "Envie uma página ou copie o texto",
+"hi": "एक पन्ना भेजें या उसके शब्द कॉपी करें",
+"ja": "1ページだけ送る、文字をコピーする",
+"zh": "发送某一页，或复制其中文字"
+},
+"keys": [
+"convert",
+"pdf to jpg",
+"pdf to image",
+"pdf to photo",
+"pdf to text",
+"extract text",
+"copy text",
+"pdf"
+]
+},
+"pdfprotect": {
+"name": {
+"en": "Protect",
+"de": "Schützen",
+"es": "Proteger",
+"fr": "Protéger",
+"hi": "सुरक्षित करें",
+"it": "Proteggi",
+"ja": "保護",
+"pt": "Proteger",
+"zh": "保护"
+},
+"blurb": {
+"en": "It opens only with your password",
+"es": "Solo se abre con tu contraseña",
+"fr": "Il ne s'ouvre qu'avec votre mot de passe",
+"de": "Öffnet sich nur mit deinem Passwort",
+"it": "Si apre solo con la tua password",
+"pt": "Só abre com a sua senha",
+"hi": "सिर्फ़ आपके पासवर्ड से खुलेगी",
+"ja": "パスワードがないと開けません",
+"zh": "只有用你的密码才能打开"
+},
+"keys": [
+"password",
+"protect",
+"lock",
+"encrypt",
+"unlock",
+"secure",
+"pdf"
+]
+},
+"pdfsign": {
+"name": {
+"en": "Sign PDF",
+"de": "PDF signieren",
+"es": "Firmar PDF",
+"fr": "Signer un PDF",
+"hi": "PDF साइन करें",
+"it": "Firma PDF",
+"ja": "PDFに署名",
+"pt": "Assinar PDF",
+"zh": "签署 PDF"
+},
+"blurb": {
+"en": "Write your name with your finger",
+"es": "Escribe tu nombre con el dedo",
+"fr": "Écrivez votre nom avec le doigt",
+"de": "Schreib deinen Namen mit dem Finger",
+"it": "Scrivi il tuo nome con il dito",
+"pt": "Escreva seu nome com o dedo",
+"hi": "उँगली से अपना नाम लिखें",
+"ja": "指で名前を書きます",
+"zh": "用手指写下你的名字"
+},
+"keys": [
+"sign",
+"signature",
+"signing",
+"e-sign",
+"esign",
+"sign a document",
+"initial",
+"initials",
+"contract",
+"agreement",
+"lease",
+"date",
+"pdf"
+]
+},
+"pdfform": {
+"name": {
+"en": "Fill a Form",
+"de": "Formular ausfüllen",
+"es": "Rellenar un formulario",
+"fr": "Remplir un formulaire",
+"hi": "फ़ॉर्म भरें",
+"it": "Compila un modulo",
+"ja": "フォームに記入",
+"pt": "Preencher formulário",
+"zh": "填写表单"
+},
+"blurb": {
+"en": "No printer needed",
+"es": "Sin impresora",
+"fr": "Sans imprimante",
+"de": "Ganz ohne Drucker",
+"it": "Senza stampante",
+"pt": "Sem impressora",
+"hi": "प्रिंटर की ज़रूरत नहीं",
+"ja": "プリンターはいりません",
+"zh": "不需要打印机"
+},
+"keys": [
+"fill a form",
+"fill in",
+"form filler",
+"application",
+"tax form",
+"checkbox",
+"tick boxes",
+"fillable",
+"questionnaire",
+"enrollment",
+"form",
+"pdf"
+]
+},
+"pdfredact": {
+"name": {
+"en": "Redact PDF",
+"de": "PDF schwärzen",
+"es": "Tachar PDF",
+"fr": "Caviarder un PDF",
+"hi": "PDF से जानकारी छिपाएँ",
+"it": "Oscura PDF",
+"ja": "PDFを黒塗り",
+"pt": "Tarjar PDF",
+"zh": "涂黑PDF"
+},
+"blurb": {
+"en": "Really gone, not just covered",
+"es": "Desaparece de verdad, no solo se tapa",
+"fr": "Vraiment effacé, pas juste caché",
+"de": "Wirklich weg, nicht nur verdeckt",
+"it": "Sparisce davvero, non è solo coperto",
+"pt": "Some de verdade, não fica só coberto",
+"hi": "सच में हट जाता है, सिर्फ़ ढकता नहीं",
+"ja": "隠すだけでなく、本当に消えます",
+"zh": "是真的删除，不只是遮住"
+},
+"keys": [
+"redact",
+"redaction",
+"black out",
+"hide",
+"censor",
+"pdf",
+"private",
+"confidential",
+"remove",
+"text",
+"leak",
+"cover",
+"account number"
+]
+},
+"pdfannotate": {
+"name": {
+"en": "Annotate PDF",
+"de": "PDF markieren",
+"es": "Anotar PDF",
+"fr": "Annoter un PDF",
+"hi": "PDF पर एनोटेट करें",
+"it": "Annota PDF",
+"ja": "PDFに書き込み",
+"pt": "Anotar PDF",
+"zh": "批注PDF"
+},
+"blurb": {
+"en": "Highlight and draw on a PDF",
+"de": "PDF markieren und darauf zeichnen",
+"es": "Resalta y dibuja en un PDF",
+"fr": "Surligner et dessiner sur un PDF",
+"hi": "PDF पर हाइलाइट करें और ड्रॉ करें",
+"it": "Evidenzia e disegna su un PDF",
+"ja": "PDFにマーカーや書き込み",
+"pt": "Destaque e desenhe num PDF",
+"zh": "在 PDF 上标注和画画"
+},
+"keys": [
+"annotate",
+"annotation",
+"highlight",
+"highlighter",
+"marker",
+"markup",
+"mark up",
+"draw",
+"drawing",
+"pen",
+"freehand",
+"note",
+"notes",
+"comment",
+"pdf"
+]
+},
+"pdfsearchable": {
+"name": {
+"en": "Make Searchable",
+"de": "Durchsuchbar machen",
+"es": "Hacer buscable",
+"fr": "Rendre consultable",
+"hi": "सर्च करने लायक बनाएँ",
+"it": "Rendi ricercabile",
+"ja": "検索可能にする",
+"pt": "Tornar pesquisável",
+"zh": "使其可搜索"
+},
+"blurb": {
+"en": "Find and copy the words in a scan",
+"es": "Busca y copia las palabras de un escaneo",
+"fr": "Cherchez et copiez les mots d'un scan",
+"de": "Wörter in einem Scan finden und kopieren",
+"it": "Trova e copia le parole di una scansione",
+"pt": "Encontre e copie as palavras de uma digitalização",
+"hi": "स्कैन के शब्द ढूँढें और कॉपी करें",
+"ja": "スキャンの文字を探してコピー",
+"zh": "查找并复制扫描件里的文字"
+},
+"keys": [
+"searchable",
+"make searchable",
+"ocr",
+"selectable text",
+"copy text from scan",
+"find text",
+"scanned",
+"text layer",
+"scan",
+"pdf"
+]
+},
+"fitit": {
+"name": {
+"en": "Fit Under a Limit",
+"de": "Unter ein Limit bringen",
+"es": "Ajustar a un límite",
+"fr": "Sous une limite",
+"hi": "सीमा में फ़िट करें",
+"it": "Sotto un limite",
+"ja": "サイズ上限に収める",
+"pt": "Caber num limite",
+"zh": "压到限制以下"
+},
+"blurb": {
+"en": "Shrink any file under an upload limit",
+"de": "Jede Datei unter ein Upload-Limit verkleinern",
+"es": "Reduce cualquier archivo por debajo de un límite de subida",
+"fr": "Réduisez un fichier sous une limite d'envoi",
+"hi": "किसी भी फ़ाइल को अपलोड सीमा से छोटा करें",
+"it": "Riduci qualsiasi file sotto un limite di caricamento",
+"ja": "どんなファイルもアップロード上限以下に縮小",
+"pt": "Reduz qualquer ficheiro abaixo de um limite de envio",
+"zh": "把任何文件压缩到上传限制以下"
+},
+"keys": [
+"fit it",
+"compress",
+"size",
+"mb",
+"kb",
+"limit",
+"upload",
+"email",
+"shrink",
+"reduce",
+"smaller",
+"too big",
+"pdf",
+"photo",
+"video",
+"fit",
+"attachment"
+]
+},
+"vault": {
+"name": {
+"en": "Vault",
+"de": "Tresor",
+"es": "Caja fuerte",
+"fr": "Coffre-fort",
+"hi": "वॉल्ट",
+"it": "Cassaforte",
+"ja": "金庫",
+"pt": "Cofre",
+"zh": "保险库"
+},
+"blurb": {
+"en": "Lock away private photos and files",
+"de": "Private Fotos und Dateien wegschließen",
+"es": "Guarda bajo llave fotos y archivos privados",
+"fr": "Mettre sous clé photos et fichiers privés",
+"hi": "निजी फ़ोटो और फ़ाइलें लॉक करें",
+"it": "Chiudi a chiave foto e file privati",
+"ja": "大切な写真やファイルを鍵付きで保管",
+"pt": "Tranque fotos e arquivos privados",
+"zh": "锁住私密照片和文件"
+},
+"keys": [
+"vault",
+"secure",
+"private",
+"lock",
+"hidden",
+"photos",
+"notes",
+"files",
+"secret",
+"password",
+"pin",
+"passport expiry",
+"safe",
+"fingerprint"
+]
+},
+"scenes": {
+"name": {
+"en": "Put Me In…",
+"de": "Steck mich rein…",
+"es": "Ponme en…",
+"fr": "Mets-moi dans…",
+"hi": "मुझे डालो…",
+"it": "Mettimi in…",
+"ja": "私を入れて…",
+"pt": "Me coloca em…",
+"zh": "把我放进…"
+},
+"blurb": {
+"en": "A funny picture of you or anyone",
+"es": "Una foto divertida tuya o de quien sea",
+"fr": "Une photo drôle de vous ou d'un autre",
+"de": "Ein lustiges Bild von dir oder anderen",
+"it": "Una foto buffa di te o di chiunque",
+"pt": "Uma foto engraçada de você ou de alguém",
+"hi": "आपकी या किसी की मज़ेदार तस्वीर",
+"ja": "自分やだれかのおもしろ写真",
+"zh": "你或任何人的搞笑照片"
+},
+"keys": [
+"put me in",
+"scene",
+"funny",
+"cartoon",
+"jail",
+"plane",
+"toilet",
+"bull",
+"superhero",
+"romantic",
+"scary",
+"fire",
+"astronaut",
+"wanted poster",
+"situation",
+"prank"
+]
+},
+"pricewatch": {
+"name": {
+"en": "Price Watch",
+"de": "Preiswächter",
+"es": "Vigilante de precios",
+"fr": "Veille prix",
+"hi": "प्राइस वॉच",
+"it": "Controllo prezzi",
+"ja": "価格ウォッチ",
+"pt": "Alerta de preço",
+"zh": "价格提醒"
+},
+"blurb": {
+"en": "Get told when it drops",
+"es": "Te avisamos cuando baje",
+"fr": "Soyez prévenu quand il baisse",
+"de": "Bescheid bekommen, wenn er fällt",
+"it": "Ti avvisiamo quando scende",
+"pt": "Receba um aviso quando cair",
+"hi": "दाम गिरते ही पता चलेगा",
+"ja": "値下がりしたらお知らせ",
+"zh": "降价时告诉你"
+},
+"keys": [
+"price watch",
+"price drop",
+"price alert",
+"tell me when",
+"watch a price",
+"deal alert",
+"cheaper",
+"back in stock",
+"track price",
+"rate alert",
+"web page",
+"notify me"
+]
+},
+"mileage": {
+"name": {
+"en": "Business Miles",
+"de": "Geschäftsmeilen",
+"es": "Millas de negocio",
+"fr": "Miles professionnels",
+"hi": "बिज़नेस मील",
+"it": "Miglia di lavoro",
+"ja": "業務走行距離",
+"pt": "Milhas a trabalho",
+"zh": "商务里程"
+},
+"blurb": {
+"en": "Log drives, see a rough deduction",
+"de": "Fahrten erfassen, grobe Absetzung sehen",
+"es": "Registra trayectos y ve una deducción aproximada",
+"fr": "Notez vos trajets, voyez une déduction approximative",
+"hi": "ड्राइव दर्ज करें, अनुमानित कटौती देखें",
+"it": "Registra i tragitti, vedi una detrazione indicativa",
+"ja": "運転を記録して控除額の目安を確認",
+"pt": "Registre viagens e veja uma dedução aproximada",
+"zh": "记录行程，查看大致抵扣"
+},
+"keys": [
+"mileage",
+"miles",
+"mile log",
+"mileage log",
+"drive",
+"driving",
+"trip",
+"business miles",
+"irs",
+"deduction",
+"tax",
+"car",
+"odometer",
+"reimbursement",
+"expense",
+"accountant",
+"small business",
+"self employed",
+"1099"
+]
+},
+"pricelist": {
+"name": {
+"en": "Price List",
+"de": "Preisliste",
+"es": "Lista de precios",
+"fr": "Liste de prix",
+"hi": "मूल्य सूची",
+"it": "Listino prezzi",
+"ja": "価格表",
+"pt": "Lista de preços",
+"zh": "价目表"
+},
+"blurb": {
+"en": "Your prices, as a PDF and on invoices",
+"de": "Deine Preise, als PDF und auf Rechnungen",
+"es": "Tus precios, en PDF y en facturas",
+"fr": "Vos prix, en PDF et sur les factures",
+"hi": "आपकी कीमतें, PDF में और इनवॉइस पर",
+"it": "I tuoi prezzi, in PDF e in fattura",
+"ja": "価格をPDFと請求書に",
+"pt": "Seus preços, em PDF e nas faturas",
+"zh": "你的价格，可做 PDF，也能用于发票"
+},
+"keys": [
+"price list",
+"prices",
+"price sheet",
+"rate card",
+"rates",
+"menu of services",
+"services",
+"products",
+"catalog",
+"quote",
+"small business",
+"what I charge",
+"pricing"
+]
+},
+"zipmaker": {
+"name": {
+"en": "Make a Zip",
+"de": "Zip erstellen",
+"es": "Crear un Zip",
+"fr": "Créer un Zip",
+"hi": "Zip बनाएँ",
+"it": "Crea uno Zip",
+"ja": "Zipを作成",
+"pt": "Criar um Zip",
+"zh": "创建Zip"
+},
+"blurb": {
+"en": "Many files, sent as one",
+"es": "Muchos archivos, enviados como uno",
+"fr": "Plusieurs fichiers, envoyés en un seul",
+"de": "Viele Dateien, als eine verschickt",
+"it": "Tanti file, inviati come uno",
+"pt": "Muitos arquivos, enviados como um só",
+"hi": "कई फ़ाइलें, एक साथ भेजें",
+"ja": "たくさんのファイルを1つにして送信",
+"zh": "许多文件，当作一个发送"
+},
+"keys": [
+"zip",
+"compress",
+"archive",
+"bundle",
+"many files",
+"attachment",
+"send files"
+]
+},
+"scancsv": {
+"name": {
+"en": "Data Grabber",
+"de": "Daten-Greifer",
+"es": "Captura de datos",
+"fr": "Extracteur de données",
+"hi": "डेटा ग्रैबर",
+"it": "Estrai dati",
+"ja": "データ抽出",
+"pt": "Extrator de dados",
+"zh": "数据抓取"
+},
+"blurb": {
+"en": "A photo of a table into a spreadsheet",
+"es": "La foto de una tabla a hoja de cálculo",
+"fr": "La photo d'un tableau en feuille de calcul",
+"de": "Foto einer Tabelle als Tabellendatei",
+"it": "La foto di una tabella in un foglio di calcolo",
+"pt": "A foto de uma tabela em planilha",
+"hi": "टेबल की फ़ोटो से स्प्रेडशीट",
+"ja": "表の写真を表計算に",
+"zh": "表格照片变电子表格"
+},
+"keys": [
+"data",
+"table",
+"csv",
+"spreadsheet",
+"receipt",
+"list",
+"rows",
+"columns",
+"scan",
+"extract",
+"grab",
+"ocr",
+"excel"
+]
+},
+"receipts": {
+"name": {
+"en": "Receipts",
+"es": "Recibos",
+"fr": "Reçus",
+"de": "Belege",
+"it": "Scontrini",
+"pt": "Recibos",
+"hi": "रसीदें",
+"ja": "レシート",
+"zh": "收据"
+},
+"blurb": {
+"en": "Proof of what you paid, for when it breaks",
+"es": "La prueba de lo que pagaste, por si se rompe",
+"fr": "La preuve de votre achat, en cas de panne",
+"de": "Der Beleg, falls etwas kaputtgeht",
+"it": "La prova di quanto hai pagato, se si rompe",
+"pt": "A prova do que você pagou, se quebrar",
+"hi": "खराब होने पर, भुगतान का सबूत",
+"ja": "壊れたときのための購入の証明",
+"zh": "东西坏了时的付款凭证"
+},
+"keys": [
+"receipt",
+"receipts",
+"warranty",
+"warranties",
+"proof of purchase",
+"store",
+"expiry",
+"expires",
+"return",
+"refund",
+"appliance",
+"guarantee"
+]
+},
+"sorted": {
+"name": {
+"en": "Sorted",
+"de": "Sortiert",
+"es": "Ordenado",
+"fr": "Trié",
+"hi": "सॉर्टेड",
+"it": "Ordinato",
+"ja": "整理",
+"pt": "Organizado",
+"zh": "整理"
+},
+"blurb": {
+"en": "Snap a bill → calendar",
+"de": "Rechnung fotografieren → Kalender",
+"es": "Foto de factura → calendario",
+"fr": "Photo d'une facture → calendrier",
+"hi": "बिल की फ़ोटो → कैलेंडर",
+"it": "Foto della bolletta → calendario",
+"ja": "請求書を撮る → カレンダー",
+"pt": "Foto da conta → agenda",
+"zh": "拍账单 → 日历"
+},
+"keys": [
+"sorted",
+"bill",
+"letter",
+"mail",
+"appointment",
+"notice",
+"invoice",
+"due",
+"deadline",
+"calendar",
+"remind",
+"reminder",
+"scan",
+"amount",
+"pay",
+"admin",
+"paperwork"
+]
+},
+"translate": {
+"name": {
+"en": "Translate",
+"de": "Übersetzen",
+"es": "Traducir",
+"fr": "Traduire",
+"hi": "अनुवाद",
+"it": "Traduci",
+"ja": "翻訳",
+"pt": "Traduzir",
+"zh": "翻译"
+},
+"blurb": {
+"en": "Text, camera & conversation",
+"de": "Text, Kamera & Gespräch",
+"es": "Texto, cámara y conversación",
+"fr": "Texte, appareil photo et conversation",
+"hi": "टेक्स्ट, कैमरा और बातचीत",
+"it": "Testo, fotocamera e conversazione",
+"ja": "テキスト・カメラ・会話",
+"pt": "Texto, câmera e conversa",
+"zh": "文字、相机和对话"
+},
+"keys": [
+"translate",
+"translation",
+"language",
+"languages",
+"text",
+"camera",
+"photo",
+"conversation",
+"speak",
+"interpret",
+"foreign",
+"phrase"
+]
+},
+"lens": {
+"name": {
+"en": "See & Read",
+"de": "Sehen & Lesen",
+"es": "Ver y leer",
+"fr": "Voir et lire",
+"hi": "देखें और पढ़ें",
+"it": "Vedi e leggi",
+"ja": "見る・読む",
+"pt": "Ver e ler",
+"zh": "查看与朗读"
+},
+"blurb": {
+"en": "Hear any text, or just its main points",
+"es": "Escucha un texto o solo lo principal",
+"fr": "Écouter un texte, ou juste l'essentiel",
+"de": "Text anhören oder nur das Wichtigste",
+"it": "Ascolta un testo o solo i punti chiave",
+"pt": "Ouça um texto ou só o principal",
+"hi": "कोई भी टेक्स्ट सुनें, या सिर्फ़ मुख्य बातें",
+"ja": "文章を聞く、要点だけ聞く",
+"zh": "听全文，或只听要点"
+},
+"keys": [
+"read",
+"see",
+"lens",
+"ocr",
+"text",
+"photo",
+"listen",
+"read aloud",
+"tts",
+"speak",
+"gist",
+"summarize",
+"summary",
+"accessibility",
+"magnify"
+]
+},
+"identify": {
+"name": {
+"en": "Identify",
+"de": "Erkennen",
+"es": "Identificar",
+"fr": "Identifier",
+"hi": "पहचानें",
+"it": "Identifica",
+"ja": "識別",
+"pt": "Identificar",
+"zh": "识别"
+},
+"blurb": {
+"en": "Plants, animals and things, from a photo",
+"es": "Plantas, animales y cosas, con una foto",
+"fr": "Plantes, animaux et objets, en photo",
+"de": "Pflanzen, Tiere und Dinge per Foto",
+"it": "Piante, animali e oggetti, da una foto",
+"pt": "Plantas, animais e coisas, por foto",
+"hi": "फ़ोटो से पौधे, जानवर और चीज़ें",
+"ja": "写真から植物、動物、物を調べる",
+"zh": "拍照识别植物、动物和物品"
+},
+"keys": [
+"identify",
+"what is this",
+"recognize",
+"plant",
+"flower",
+"tree",
+"animal",
+"dog",
+"breed",
+"bug",
+"insect",
+"object",
+"landmark",
+"barcode",
+"product",
+"scan",
+"camera",
+"lookup"
+]
+},
+"gpsdash": {
+"name": {
+"en": "GPS Dashboard",
+"de": "GPS-Dashboard",
+"es": "Panel GPS",
+"fr": "Tableau GPS",
+"hi": "GPS डैशबोर्ड",
+"it": "Cruscotto GPS",
+"ja": "GPSダッシュボード",
+"pt": "Painel GPS",
+"zh": "GPS仪表盘"
+},
+"blurb": {
+"en": "Speed, heading & altitude",
+"de": "Geschwindigkeit, Richtung & Höhe",
+"es": "Velocidad, rumbo y altitud",
+"fr": "Vitesse, cap et altitude",
+"hi": "गति, दिशा और ऊँचाई",
+"it": "Velocità, direzione e altitudine",
+"ja": "速度・方位・高度",
+"pt": "Velocidade, direção e altitude",
+"zh": "速度、方向和海拔"
+},
+"keys": [
+"gps",
+"speed",
+"speedometer",
+"heading",
+"bearing",
+"altitude",
+"elevation",
+"hud",
+"trip",
+"drive",
+"bike",
+"hike",
+"mph",
+"kph",
+"km/h",
+"dashboard",
+"location"
+]
+},
+"pricecheck": {
+"name": {
+"en": "Price Check",
+"de": "Preis-Check",
+"es": "Comparar precios",
+"fr": "Vérifier les prix",
+"hi": "कीमत जांचें",
+"it": "Controlla prezzi",
+"ja": "価格チェック",
+"pt": "Verificar preços",
+"zh": "比价"
+},
+"blurb": {
+"en": "Best value per unit",
+"de": "Bester Preis pro Einheit",
+"es": "Mejor precio por unidad",
+"fr": "Meilleur prix à l'unité",
+"hi": "प्रति यूनिट सबसे अच्छी कीमत",
+"it": "Miglior prezzo per unità",
+"ja": "単価でお得を比較",
+"pt": "Melhor preço por unidade",
+"zh": "单价最划算"
+},
+"keys": [
+"price",
+"unit price",
+"compare",
+"deal",
+"cheaper",
+"per 100g",
+"per litre",
+"per unit",
+"budget",
+"shopping",
+"grocery",
+"value",
+"cost",
+"bulk"
+]
+},
+"stitch": {
+"name": {
+"en": "Long Screenshot",
+"de": "Langer Screenshot",
+"es": "Captura larga",
+"fr": "Capture longue",
+"hi": "लंबा स्क्रीनशॉट",
+"it": "Screenshot lungo",
+"ja": "長いスクショ",
+"pt": "Captura longa",
+"zh": "长截图"
+},
+"blurb": {
+"en": "Stitch shots into one",
+"de": "Aufnahmen zu einem Bild zusammenfügen",
+"es": "Unir capturas en una",
+"fr": "Assembler les captures en une",
+"hi": "शॉट्स को एक में जोड़ें",
+"it": "Unisci gli scatti in uno",
+"ja": "スクショを1枚につなげる",
+"pt": "Juntar prints em um",
+"zh": "把截图拼成一张"
+},
+"keys": [
+"long screenshot",
+"stitch",
+"scroll",
+"combine",
+"merge",
+"tall",
+"chat",
+"thread",
+"conversation",
+"full page",
+"screenshots",
+"join"
+]
+},
+"colorvision": {
+"name": {
+"en": "Color Vision",
+"de": "Farbsehen",
+"es": "Visión de color",
+"fr": "Vision des couleurs",
+"hi": "रंग दृष्टि",
+"it": "Visione colori",
+"ja": "色覚",
+"pt": "Visão de cor",
+"zh": "色觉"
+},
+"blurb": {
+"en": "Name a color, or see it another way",
+"es": "Nombra un color o míralo de otra forma",
+"fr": "Nommer une couleur, ou la voir autrement",
+"de": "Farbe benennen oder anders sehen",
+"it": "Dai un nome a un colore o vedilo diverso",
+"pt": "Dê nome a uma cor ou veja de outro jeito",
+"hi": "रंग का नाम जानें या अलग तरह देखें",
+"ja": "色の名前を調べる、見え方を変える",
+"zh": "说出颜色，或换种方式看"
+},
+"keys": [
+"color",
+"colour",
+"blind",
+"colorblind",
+"colourblind",
+"daltonize",
+"correct",
+"vision",
+"red green",
+"protan",
+"deutan",
+"tritan",
+"accessibility"
+]
+},
+"procam": {
+"name": {
+"en": "Pro Camera",
+"de": "Pro-Kamera",
+"es": "Cámara Pro",
+"fr": "Appareil Pro",
+"hi": "प्रो कैमरा",
+"it": "Fotocamera Pro",
+"ja": "プロカメラ",
+"pt": "Câmara Pro",
+"zh": "专业相机"
+},
+"blurb": {
+"en": "Set the light and speed yourself",
+"es": "Ajusta tú la luz y la velocidad",
+"fr": "Réglez vous-même lumière et vitesse",
+"de": "Licht und Tempo selbst einstellen",
+"it": "Regola tu luce e velocità",
+"pt": "Ajuste você a luz e a velocidade",
+"hi": "रोशनी और रफ़्तार खुद सेट करें",
+"ja": "明るさと速さを自分で調整",
+"zh": "自己调光线和快门"
+},
+"keys": [
+"camera",
+"pro",
+"manual",
+"iso",
+"shutter",
+"exposure",
+"raw",
+"long exposure",
+"night",
+"photography",
+"sensor",
+"aperture"
+]
+},
+"details": {
+"name": {
+"en": "Ask for details",
+"de": "Nach Details fragen",
+"es": "Pedir detalles",
+"fr": "Demander des précisions",
+"hi": "जानकारी माँगें",
+"it": "Chiedi dettagli",
+"ja": "詳しく聞く",
+"pt": "Pedir detalhes",
+"zh": "询问细节"
+},
+"blurb": {
+"en": "Birthdays, numbers and more, from the person",
+"de": "Geburtstage, Nummern und mehr – direkt von der Person",
+"es": "Cumpleaños, números y más, de la propia persona",
+"fr": "Anniversaires, numéros et plus, de la personne elle-même",
+"hi": "जन्मदिन, नंबर और बहुत कुछ, सीधे उसी व्यक्ति से",
+"it": "Compleanni, numeri e altro, dalla persona stessa",
+"ja": "誕生日や電話番号などを本人から",
+"pt": "Aniversários, números e mais, da própria pessoa",
+"zh": "生日、电话等信息，由本人提供"
+},
+"keys": []
+},
+"flashlight": {
+"name": {
+"en": "Flashlight",
+"de": "Taschenlampe",
+"es": "Linterna",
+"fr": "Lampe torche",
+"hi": "फ़्लैशलाइट",
+"it": "Torcia",
+"ja": "懐中電灯",
+"pt": "Lanterna",
+"zh": "手电筒"
+},
+"blurb": {
+"en": "Torch, patterns, Morse & more",
+"de": "Lampe, Muster, Morse & mehr",
+"es": "Linterna, patrones, Morse y más",
+"fr": "Lampe, motifs, Morse et plus",
+"hi": "टॉर्च, पैटर्न, मोर्स और भी",
+"it": "Torcia, sequenze, Morse e altro",
+"ja": "ライト・パターン・モールスなど",
+"pt": "Lanterna, padrões, Morse e mais",
+"zh": "手电、闪烁模式、摩斯码等"
+},
+"keys": [
+"audioconvert",
+"ringtone",
+"meetingnotes"
+]
+},
+"autoruns": {
+"name": {
+"en": "Smart autoruns",
+"de": "Smarte Autoruns",
+"es": "Autoruns inteligentes",
+"fr": "Autoruns intelligents",
+"hi": "स्मार्ट ऑटोरन",
+"it": "Autorun intelligenti",
+"ja": "スマートオートラン",
+"pt": "Autoruns inteligentes",
+"zh": "智能自动运行"
+},
+"blurb": {
+"en": "Small jobs done for you each day",
+"es": "Pequeñas tareas hechas cada día",
+"fr": "De petites tâches faites chaque jour",
+"de": "Kleine Aufgaben, täglich erledigt",
+"it": "Piccoli lavori fatti ogni giorno",
+"pt": "Pequenas tarefas feitas todo dia",
+"hi": "रोज़ के छोटे काम, अपने आप",
+"ja": "毎日の小さな用事をおまかせ",
+"zh": "每天帮你做的小事"
+},
+"keys": [
+"read",
+"aloud",
+"speak",
+"tts",
+"narrate",
+"listen",
+"spoken",
+"read out",
+"out loud",
+"say it",
+"hear"
+]
+},
+"sticker": {
+"name": {
+"en": "Sticker Maker",
+"de": "Sticker-Macher",
+"es": "Creador de stickers",
+"fr": "Créateur de stickers",
+"hi": "स्टिकर मेकर",
+"it": "Crea sticker",
+"ja": "ステッカーメーカー",
+"pt": "Criador de figurinhas",
+"zh": "贴纸制作"
+},
+"blurb": {
+"en": "Photos into stickers for WhatsApp and more",
+"de": "Fotos als Sticker für WhatsApp und mehr",
+"es": "Fotos convertidas en stickers para WhatsApp y más",
+"fr": "Des photos en stickers pour WhatsApp et plus",
+"hi": "WhatsApp और बाकी के लिए फ़ोटो से स्टिकर",
+"it": "Foto trasformate in adesivi per WhatsApp e altro",
+"ja": "写真をWhatsAppなどのステッカーに",
+"pt": "Fotos em figurinhas para o WhatsApp e mais",
+"zh": "把照片做成 WhatsApp 等应用的贴纸"
+},
+"keys": [
+"sticker",
+"stickers",
+"make a sticker",
+"cut out",
+"whatsapp sticker",
+"sticker pack",
+"animated sticker",
+"die cut",
+"emoji",
+"pet sticker",
+"face sticker",
+"sticker sheet",
+"print stickers",
+"cutout",
+"remove background"
+]
+},
+"menu": {
+"name": {
+"en": "Menu Assistant",
+"de": "Speisekarten-Helfer",
+"es": "Asistente de menús",
+"fr": "Assistant menu",
+"hi": "मेन्यू सहायक",
+"it": "Assistente menu",
+"ja": "メニューアシスタント",
+"pt": "Assistente de cardápio",
+"zh": "菜单助手"
+},
+"blurb": {
+"en": "Dishes, prices in your money, what fits your diet",
+"de": "Gerichte, Preise in deiner Währung, was zu deiner Ernährung passt",
+"es": "Platos, precios en tu moneda, lo que va con tu dieta",
+"fr": "Plats, prix dans votre monnaie, ce qui convient à votre régime",
+"hi": "व्यंजन, आपकी मुद्रा में दाम, आपकी डाइट के मुताबिक क्या है",
+"it": "Piatti, prezzi nella tua valuta, cosa va bene per la tua dieta",
+"ja": "料理、自国通貨での価格、食事制限に合うもの",
+"pt": "Pratos, preços na sua moeda, o que serve à sua dieta",
+"zh": "菜品、换算成你的货币的价格、适合你饮食的菜"
+},
+"keys": [
+"menu",
+"read a menu",
+"restaurant",
+"dish",
+"dishes",
+"food",
+"translate menu",
+"allergy",
+"vegetarian",
+"vegan",
+"halal",
+"gluten",
+"nuts",
+"what should I order",
+"abroad",
+"travel",
+"prices",
+"currency"
+]
+},
+"contacts": {
+"name": {
+"en": "Contacts",
+"de": "Kontakte",
+"es": "Contactos",
+"fr": "Contacts",
+"hi": "संपर्क",
+"it": "Contatti",
+"ja": "連絡先",
+"pt": "Contactos",
+"zh": "联系人"
+},
+"blurb": {
+"en": "Find, fix, back up and merge your contacts",
+"de": "Kontakte finden, korrigieren, sichern und zusammenführen",
+"es": "Encuentra, arregla, guarda y une tus contactos",
+"fr": "Trouver, corriger, sauvegarder et fusionner vos contacts",
+"hi": "अपने संपर्क ढूँढें, ठीक करें, बैकअप लें और मिलाएँ",
+"it": "Trova, sistema, salva e unisci i contatti",
+"ja": "連絡先を探す・直す・バックアップ・統合",
+"pt": "Encontre, corrija, guarde e junte os seus contactos",
+"zh": "查找、修正、备份和合并联系人"
+},
+"keys": [
+"contacts",
+"contact",
+"address book",
+"duplicates",
+"merge contacts",
+"backup contacts",
+"vcf",
+"vcard",
+"birthday",
+"birthdays",
+"no email",
+"missing numbers",
+"export contacts",
+"spreadsheet",
+"csv",
+"country code",
+"delete contacts",
+"move contacts",
+"gmail contacts"
+]
+},
+"cards": {
+"name": {
+"en": "Business Cards",
+"de": "Visitenkarten",
+"es": "Tarjetas de visita",
+"fr": "Cartes de visite",
+"hi": "बिज़नेस कार्ड",
+"it": "Biglietti da visita",
+"ja": "名刺",
+"pt": "Cartões de visita",
+"zh": "名片"
+},
+"blurb": {
+"en": "Scan cards into real contacts",
+"de": "Visitenkarten als echte Kontakte",
+"es": "Escanea tarjetas como contactos reales",
+"fr": "Des cartes en vrais contacts",
+"hi": "कार्ड स्कैन करके असली संपर्क बनाएँ",
+"it": "Scansiona biglietti in contatti veri",
+"ja": "名刺を本物の連絡先に",
+"pt": "Digitalize cartões em contactos reais",
+"zh": "把名片扫成真正的联系人"
+},
+"keys": [
+"business card",
+"business cards",
+"card scanner",
+"scan card",
+"visiting card",
+"contact card",
+"networking",
+"conference",
+"save a business card",
+"stack of cards",
+"linkedin",
+"follow up",
+"follow-up",
+"vcard",
+"qr contact"
+]
+},
+"textstudio": {
+"name": {
+"en": "Text Studio",
+"de": "Text-Studio",
+"es": "Estudio de texto",
+"fr": "Studio de texte",
+"hi": "टेक्स्ट स्टूडियो",
+"it": "Studio di testo",
+"ja": "テキストスタジオ",
+"pt": "Estúdio de texto",
+"zh": "文本工作室"
+},
+"blurb": {
+"en": "Fix, rewrite, shorten, summarize or reply",
+"de": "Korrigieren, umschreiben, kürzen, zusammenfassen oder antworten",
+"es": "Corregir, reescribir, acortar, resumir o responder",
+"fr": "Corriger, réécrire, raccourcir, résumer ou répondre",
+"hi": "ठीक करें, दोबारा लिखें, छोटा करें, सार या जवाब",
+"it": "Correggi, riscrivi, accorcia, riassumi o rispondi",
+"ja": "修正・言い換え・短縮・要約・返信",
+"pt": "Corrigir, reescrever, encurtar, resumir ou responder",
+"zh": "修正、改写、缩短、总结或回复"
+},
+"keys": [
+"text studio",
+"fix spelling",
+"spell check",
+"grammar",
+"rewrite",
+"shorten",
+"make shorter",
+"expand",
+"bullet points",
+"summarize",
+"summary",
+"reply",
+"draft a reply",
+"answer an email",
+"subject line",
+"tone",
+"formal",
+"casual",
+"proofread",
+"typo"
+]
+},
+"planner": {
+"name": {
+"en": "Photo to Checklist",
+"de": "Foto zur Checkliste",
+"es": "De foto a lista",
+"fr": "Photo en liste",
+"hi": "फ़ोटो से चेकलिस्ट",
+"it": "Da foto a lista",
+"ja": "写真をチェックリストに",
+"pt": "Foto para lista",
+"zh": "照片转清单"
+},
+"blurb": {
+"en": "Whiteboard, calendar or list into a planner",
+"de": "Whiteboard, Kalender oder Liste als Planer",
+"es": "Pizarra, calendario o lista en una agenda",
+"fr": "Tableau, calendrier ou liste en planning",
+"hi": "व्हाइटबोर्ड, कैलेंडर या सूची से प्लानर",
+"it": "Lavagna, calendario o elenco in un planner",
+"ja": "ホワイトボードやカレンダーをプランナーに",
+"pt": "Quadro, calendário ou lista numa agenda",
+"zh": "白板、日历或清单变成计划"
+},
+"keys": [
+"photo to checklist",
+"whiteboard",
+"wall calendar",
+"to do list",
+"to-do list",
+"checklist",
+"planner",
+"fridge list",
+"family schedule",
+"rota",
+"chore chart",
+"sticky notes",
+"week plan",
+"handwritten list",
+"board"
+]
+},
+"untangle": {
+"name": {
+"en": "Plan My Day",
+"de": "Meinen Tag planen",
+"es": "Planear mi día",
+"fr": "Planifier ma journée",
+"hi": "मेरा दिन प्लान करें",
+"it": "Pianifica la giornata",
+"ja": "今日の計画",
+"pt": "Planear o meu dia",
+"zh": "规划我的一天"
+},
+"blurb": {
+"en": "Your to-dos as a timed plan for how you feel",
+"de": "Deine Aufgaben als Zeitplan, passend zu deiner Verfassung",
+"es": "Tus tareas como plan con horarios según cómo te sientes",
+"fr": "Vos tâches en plan horaire selon votre forme",
+"hi": "आपके काम, आपके मूड के हिसाब से समय-योजना में",
+"it": "Le tue cose da fare in un piano orario adatto a come ti senti",
+"ja": "気分に合わせた時間割つきのやることリスト",
+"pt": "As tuas tarefas num plano com horas, conforme te sentes",
+"zh": "按你的状态把待办排成有时间的计划"
+},
+"keys": [
+"plan my day",
+"untangle",
+"organize my day",
+"organise my day",
+"my day",
+"to do",
+"to-do",
+"todo",
+"overwhelmed",
+"overwhelm",
+"tasks",
+"errands",
+"schedule my day",
+"not feeling well",
+"day plan",
+"reminders for my tasks",
+"tired",
+"low energy"
+]
+},
+"audiolab": {
+"name": {
+"en": "Audio Lab",
+"de": "Audio-Labor",
+"es": "Laboratorio de audio",
+"fr": "Labo audio",
+"hi": "ऑडियो लैब",
+"it": "Laboratorio audio",
+"ja": "オーディオラボ",
+"pt": "Laboratório de áudio",
+"zh": "音频实验室"
+},
+"blurb": {
+"en": "Tune an instrument, test speakers",
+"de": "Instrument stimmen, Lautsprecher testen",
+"es": "Afina un instrumento, prueba altavoces",
+"fr": "Accorder un instrument, tester les haut-parleurs",
+"hi": "वाद्य ट्यून करें, स्पीकर जाँचें",
+"it": "Accorda uno strumento, prova gli altoparlanti",
+"ja": "楽器のチューニング・スピーカーテスト",
+"pt": "Afine um instrumento, teste alto-falantes",
+"zh": "给乐器调音、测试扬声器"
+},
+"keys": [
+"tuner",
+"guitar",
+"guitar tuner",
+"pitch",
+"tone",
+"frequency",
+"generator",
+"tone generator",
+"speaker",
+"speaker test",
+"earbuds",
+"left right",
+"water",
+"eject water",
+"water in speaker",
+"bass",
+"ukulele",
+"violin",
+"hz"
+]
+},
+"seeread": {
+"name": {
+"en": "See & Read",
+"de": "Sehen & Lesen",
+"es": "Ver y leer",
+"fr": "Voir et lire",
+"hi": "देखें और पढ़ें",
+"it": "Vedi e leggi",
+"ja": "見る・読む",
+"pt": "Ver e ler",
+"zh": "查看与朗读"
+},
+"blurb": {
+"en": "Small print, big or out loud",
+"es": "Letra pequeña, en grande o en voz alta",
+"fr": "Les petits caractères, en grand ou à voix haute",
+"de": "Kleingedrucktes, groß oder vorgelesen",
+"it": "Le scritte piccole, grandi o ad alta voce",
+"pt": "Letras miúdas, grandes ou em voz alta",
+"hi": "छोटे अक्षर, बड़े या ज़ोर से",
+"ja": "小さな字を大きく、または音声で",
+"zh": "小字放大看，或读出来"
+},
+"keys": [
+"see",
+"read",
+"magnifier",
+"magnify",
+"zoom",
+"fine print",
+"small text",
+"contrast",
+"loupe",
+"glasses",
+"describe",
+"describe scene",
+"what's in front of me",
+"blind",
+"low vision",
+"read aloud",
+"yellow on black",
+"high contrast"
+]
+},
+"measure": {
+"name": {
+"en": "Measure",
+"de": "Messen",
+"es": "Medir",
+"fr": "Mesurer",
+"hi": "मापें",
+"it": "Misura",
+"ja": "計測",
+"pt": "Medir",
+"zh": "测量"
+},
+"blurb": {
+"en": "Walls and furniture, with your camera",
+"es": "Paredes y muebles, con tu cámara",
+"fr": "Murs et meubles, avec votre appareil photo",
+"de": "Wände und Möbel, mit deiner Kamera",
+"it": "Pareti e mobili, con la fotocamera",
+"pt": "Paredes e móveis, com a câmera",
+"hi": "दीवारें और फ़र्नीचर, कैमरे से",
+"ja": "カメラで壁や家具を",
+"zh": "用相机量墙和家具"
+},
+"keys": [
+"measure",
+"measurement",
+"tape",
+"tape measure",
+"ruler",
+"distance",
+"length",
+"area",
+"height",
+"room",
+"ar",
+"how tall",
+"how far",
+"wall",
+"floor",
+"will it fit",
+"paint",
+"flooring",
+"tiles",
+"sofa"
+]
+},
+"video": {
+"name": {
+"en": "Video",
+"de": "Video",
+"es": "Vídeo",
+"fr": "Vidéo",
+"hi": "वीडियो",
+"it": "Video",
+"ja": "ビデオ",
+"pt": "Vídeo",
+"zh": "视频"
+},
+"blurb": {
+"en": "Trim, shrink, mute, convert, GIF — one clip, one place",
+"es": "Recorta, reduce, silencia, convierte, GIF: un clip, un solo lugar",
+"fr": "Couper, réduire, muet, convertir, GIF : un clip, un seul endroit",
+"de": "Kürzen, verkleinern, stumm, umwandeln, GIF: alles an einem Ort",
+"it": "Taglia, riduci, muto, converti, GIF: un clip, un solo posto",
+"pt": "Corte, reduza, silencie, converta, GIF: um clipe, um só lugar",
+"hi": "काटें, छोटा करें, म्यूट, बदलें, GIF: एक क्लिप, एक जगह",
+"ja": "切る、縮める、消音、変換、GIFを1か所で",
+"zh": "剪辑、缩小、静音、转换、GIF：一处搞定"
+},
+"keys": [
+"video",
+"clip",
+"movie",
+"mp4",
+"mov",
+"trim",
+"cut",
+"shorten",
+"shrink video",
+"compress video",
+"smaller video",
+"mute",
+"remove sound",
+"silent",
+"convert",
+"to mp4",
+"extract audio",
+"pull audio",
+"rip audio",
+"gif",
+"make a gif",
+"reframe",
+"resize video",
+"9:16",
+"reels",
+"tiktok",
+"shorts",
+"social",
+"whatsapp video",
+"under 25mb",
+"email video"
+]
+},
+"audioedit": {
+"name": {
+"en": "Trim & Fade",
+"de": "Kürzen & Ausblenden",
+"es": "Recortar y fundir",
+"fr": "Couper et fondu",
+"hi": "ट्रिम और फ़ेड",
+"it": "Taglia e dissolvi",
+"ja": "トリムとフェード",
+"pt": "Cortar e esmaecer",
+"zh": "剪辑与淡入淡出"
+},
+"blurb": {
+"en": "Cut the silences and fade the ends",
+"es": "Quita los silencios y suaviza el final",
+"fr": "Coupez les silences et adoucissez la fin",
+"de": "Pausen raus, Anfang und Ende sanft",
+"it": "Togli i silenzi e sfuma la fine",
+"pt": "Corte os silêncios e suavize o fim",
+"hi": "खामोशी हटाएँ, अंत धीमा करें",
+"ja": "無音を消して、終わりをなめらかに",
+"zh": "去掉静音，让结尾渐弱"
+},
+"keys": [
+"audio editor",
+"edit audio",
+"trim audio",
+"cut audio",
+"shorten audio",
+"crop audio",
+"fade",
+"fade in",
+"fade out",
+"silence",
+"remove silence",
+"cut silence",
+"dead air",
+"gap"
+]
+},
+"ringtone": {
+"name": {
+"en": "Ringtone",
+"de": "Klingelton",
+"es": "Tono",
+"fr": "Sonnerie",
+"hi": "रिंगटोन",
+"it": "Suoneria",
+"ja": "着信音",
+"pt": "Toque",
+"zh": "铃声"
+},
+"blurb": {
+"en": "From any song or clip you have",
+"es": "De cualquier canción o clip que tengas",
+"fr": "Avec une chanson ou un clip à vous",
+"de": "Aus einem Lied oder Clip von dir",
+"it": "Da una canzone o clip che hai",
+"pt": "De qualquer música ou clipe seu",
+"hi": "आपके किसी भी गाने या क्लिप से",
+"ja": "手持ちの曲や動画から",
+"zh": "用你有的任何歌曲或片段"
+},
+"keys": [
+"ringtone",
+"ring tone",
+"ringtones",
+"custom ringtone",
+"make a ringtone",
+"phone ringtone",
+"song to ringtone",
+"alarm sound",
+"notification sound"
+]
+},
+"audiomix": {
+"name": {
+"en": "Join & Speed",
+"de": "Verbinden & Tempo",
+"es": "Unir y velocidad",
+"fr": "Joindre et vitesse",
+"hi": "जोड़ें और स्पीड",
+"it": "Unisci e velocità",
+"ja": "結合と速度",
+"pt": "Juntar e velocidade",
+"zh": "合并与变速"
+},
+"blurb": {
+"en": "Join clips, change the speed",
+"de": "Clips verbinden, Tempo ändern",
+"es": "Unir clips, cambiar la velocidad",
+"fr": "Assembler des clips, changer la vitesse",
+"hi": "क्लिप जोड़ें, गति बदलें",
+"it": "Unisci clip, cambia la velocità",
+"ja": "クリップをつなぐ・速度を変える",
+"pt": "Juntar clipes, mudar a velocidade",
+"zh": "拼接片段，调整速度"
+},
+"keys": [
+"join audio",
+"merge audio",
+"combine audio",
+"join clips",
+"stitch",
+"append",
+"speed up audio",
+"slow down audio",
+"playback speed",
+"faster",
+"slower",
+"2x",
+"lecture speed"
+]
+},
+"audioclean": {
+"name": {
+"en": "Audio Cleanup",
+"de": "Audio bereinigen",
+"es": "Limpiar audio",
+"fr": "Nettoyer l'audio",
+"hi": "ऑडियो साफ़ करें",
+"it": "Pulizia audio",
+"ja": "音声クリーンアップ",
+"pt": "Limpar áudio",
+"zh": "音频清理"
+},
+"blurb": {
+"en": "Less noise, clearer voices",
+"es": "Menos ruido, voces más claras",
+"fr": "Moins de bruit, des voix plus claires",
+"de": "Weniger Rauschen, klarere Stimmen",
+"it": "Meno rumore, voci più chiare",
+"pt": "Menos ruído, vozes mais claras",
+"hi": "कम शोर, साफ़ आवाज़ें",
+"ja": "雑音を減らし、声をはっきり",
+"zh": "噪音更少，人声更清晰"
+},
+"keys": [
+"audio cleanup",
+"clean up audio",
+"clean audio",
+"noise reduction",
+"reduce noise",
+"background noise",
+"remove noise",
+"hiss",
+"hum",
+"rumble",
+"clearer",
+"clearer voice",
+"voice clarity",
+"boost volume",
+"normalize audio",
+"even out volume",
+"louder",
+"noisy recording"
+]
+},
+"audiocompress": {
+"name": {
+"en": "Compress Audio",
+"de": "Audio komprimieren",
+"es": "Comprimir audio",
+"fr": "Compresser l'audio",
+"hi": "ऑडियो कंप्रेस करें",
+"it": "Comprimi audio",
+"ja": "音声を圧縮",
+"pt": "Comprimir áudio",
+"zh": "压缩音频"
+},
+"blurb": {
+"en": "Small enough to email",
+"es": "Lo bastante pequeña para enviarla por correo",
+"fr": "Assez petit pour un e-mail",
+"de": "Klein genug für eine E-Mail",
+"it": "Abbastanza piccola per un'email",
+"pt": "Pequena o bastante para um e-mail",
+"hi": "ईमेल करने लायक छोटी",
+"ja": "メールで送れる大きさに",
+"zh": "小到可以用邮件发送"
+},
+"keys": [
+"compress audio",
+"shrink audio",
+"smaller audio",
+"audio too big",
+"file too large",
+"email a recording",
+"reduce audio size",
+"make smaller",
+"bitrate",
+"voice memo size"
+]
+},
+"audioconvert": {
+"name": {
+"en": "Audio Convert",
+"de": "Audio umwandeln",
+"es": "Convertir audio",
+"fr": "Convertir l'audio",
+"hi": "ऑडियो कन्वर्ट",
+"it": "Converti audio",
+"ja": "音声変換",
+"pt": "Converter áudio",
+"zh": "音频转换"
+},
+"blurb": {
+"en": "For when it won't play somewhere",
+"es": "Para cuando no se reproduce en algún sitio",
+"fr": "Quand il ne se lit pas ailleurs",
+"de": "Wenn sie woanders nicht läuft",
+"it": "Per quando non si apre altrove",
+"pt": "Para quando não toca em algum lugar",
+"hi": "जब वह कहीं और न चले",
+"ja": "ほかの機器で再生できないときに",
+"zh": "在别处放不出来时用"
+},
+"keys": [
+"audio convert",
+"audio converter",
+"audio format",
+"convert audio",
+"extract audio",
+"audio from video",
+"video to audio",
+"m4a",
+"wav",
+"ogg",
+"opus",
+"aac",
+"mp3 to m4a",
+"change audio format",
+"sound file",
+"audio file",
+"music file"
+]
+},
+"audiotags": {
+"name": {
+"en": "Name My Audio",
+"de": "Audio benennen",
+"es": "Nombrar mi audio",
+"fr": "Nommer mon audio",
+"hi": "मेरा ऑडियो नाम दें",
+"it": "Dai un nome al mio audio",
+"ja": "音声に名前をつける",
+"pt": "Dar nome ao áudio",
+"zh": "为音频命名"
+},
+"blurb": {
+"en": "Names a song or recording and gives it a cover",
+"de": "Benennt Songs und Aufnahmen und gibt ihnen ein Cover",
+"es": "Nombra una canción o grabación y le pone portada",
+"fr": "Nomme une chanson ou un enregistrement et lui donne une pochette",
+"hi": "गाने या रिकॉर्डिंग को नाम और कवर देता है",
+"it": "Dà nome e copertina a canzoni e registrazioni",
+"ja": "曲や録音に名前とカバーをつけます",
+"pt": "Dá nome e capa a músicas e gravações",
+"zh": "为歌曲或录音命名并配封面"
+},
+"keys": [
+"album art",
+"cover art",
+"song info",
+"song title",
+"artist",
+"album",
+"id3",
+"tags",
+"rename song",
+"music tags",
+"metadata",
+"artwork",
+"name a recording"
+]
+},
+"soundboard": {
+"name": {
+"en": "Change a Voice",
+"de": "Stimme verändern",
+"es": "Cambiar una voz",
+"fr": "Changer une voix",
+"hi": "आवाज़ बदलें",
+"it": "Cambia una voce",
+"ja": "声を変える",
+"pt": "Mudar uma voz",
+"zh": "变声"
+},
+"blurb": {
+"en": "Chipmunk, robot, giant, alien and more",
+"de": "Streifenhörnchen, Roboter, Riese, Alien und mehr",
+"es": "Ardilla, robot, gigante, alien y más",
+"fr": "Écureuil, robot, géant, extraterrestre et plus",
+"hi": "चिपमंक, रोबोट, दैत्य, एलियन और भी",
+"it": "Scoiattolo, robot, gigante, alieno e altro",
+"ja": "シマリス、ロボット、巨人、宇宙人など",
+"pt": "Esquilo, robô, gigante, alien e mais",
+"zh": "花栗鼠、机器人、巨人、外星人等"
+},
+"keys": [
+"soundboard",
+"voice changer",
+"change my voice",
+"change voice",
+"robot voice",
+"alien voice",
+"monster voice",
+"chipmunk",
+"helium",
+"giant",
+"deep voice",
+"funny voice",
+"voice effect",
+"voice fx",
+"disguise",
+"prank"
+]
+},
+"meetingnotes": {
+"name": {
+"en": "Meeting Notes",
+"de": "Meeting-Notizen",
+"es": "Notas de reunión",
+"fr": "Notes de réunion",
+"hi": "मीटिंग नोट्स",
+"it": "Note di riunione",
+"ja": "会議メモ",
+"pt": "Notas de reunião",
+"zh": "会议笔记"
+},
+"blurb": {
+"en": "What was said, and who does what",
+"es": "Qué se dijo y quién hace qué",
+"fr": "Ce qui a été dit, et qui fait quoi",
+"de": "Was gesagt wurde und wer was macht",
+"it": "Cosa si è detto e chi fa cosa",
+"pt": "O que foi dito e quem faz o quê",
+"hi": "क्या कहा गया और कौन क्या करेगा",
+"ja": "話した内容と、だれが何をするか",
+"zh": "说了什么，谁做什么"
+},
+"keys": [
+"meeting notes",
+"meeting",
+"meeting minutes",
+"minutes",
+"recap",
+"meeting recap",
+"action items",
+"meeting recording",
+"record a meeting",
+"call notes",
+"interview",
+"standup",
+"stand-up",
+"follow-up email",
+"follow up email"
+]
+},
+"speechnotes": {
+"name": {
+"en": "Notes from Speech",
+"de": "Notizen aus Sprache",
+"es": "Notas de voz",
+"fr": "Notes à partir de la voix",
+"hi": "बोली से नोट्स",
+"it": "Note dalla voce",
+"ja": "音声からメモ",
+"pt": "Notas da fala",
+"zh": "语音转笔记"
+},
+"blurb": {
+"en": "Live notes, or notes from a recording",
+"de": "Live-Notizen oder Notizen aus einer Aufnahme",
+"es": "Notas en directo o de una grabación",
+"fr": "Notes en direct ou depuis un enregistrement",
+"hi": "लाइव नोट्स, या रिकॉर्डिंग से नोट्स",
+"it": "Note dal vivo o da una registrazione",
+"ja": "その場でメモ、または録音から",
+"pt": "Notas ao vivo ou de uma gravação",
+"zh": "实时笔记或从录音生成"
+},
+"keys": [
+"notes from speech",
+"dictation",
+"transcribe",
+"transcript",
+"speech",
+"voice notes",
+"meeting notes",
+"record a meeting",
+"summary",
+"minutes"
+]
+},
+"audiostudio": {
+"name": {
+"en": "Audio Editor",
+"de": "Audio-Editor",
+"es": "Editor de audio",
+"fr": "Éditeur audio",
+"hi": "ऑडियो एडिटर",
+"it": "Editor audio",
+"ja": "オーディオ編集",
+"pt": "Editor de áudio",
+"zh": "音频编辑"
+},
+"blurb": {
+"en": "Trim, ringtone, join, clean up",
+"de": "Kürzen, Klingelton, verbinden, säubern",
+"es": "Recortar, tono, unir, limpiar",
+"fr": "Couper, sonnerie, joindre, nettoyer",
+"hi": "ट्रिम, रिंगटोन, जोड़ें, साफ़ करें",
+"it": "Taglia, suoneria, unisci, pulisci",
+"ja": "トリム・着信音・結合・クリーンアップ",
+"pt": "Cortar, toque, juntar, limpar",
+"zh": "剪辑、铃声、合并、降噪"
+},
+"keys": [
+"audio editor",
+"edit audio",
+"trim",
+"ringtone",
+"join",
+"speed",
+"cleanup",
+"fade",
+"cut silence",
+"merge audio"
+]
+}
+},
+"said": {
+"sticker": [
+"make a sticker of my dog",
+"whatsapp stickers from my photos",
+"turn my face into a sticker"
+],
+"menu": [
+"read this menu",
+"translate the dishes on a menu",
+"what can I eat here",
+"which dish has no nuts"
+],
+"contacts": [
+"back up my contacts",
+"save my contacts to a file",
+"merge duplicate contacts",
+"find a phone number in my contacts",
+"export my contacts",
+"move my contacts to a new phone"
+],
+"cards": [
+"save a business card",
+"scan a visiting card into my contacts",
+"add this card to my address book"
+],
+"wallet": [
+"keep my loyalty cards",
+"store card barcode",
+"membership card on my phone"
+],
+"textstudio": [
+"fix my spelling and grammar",
+"correct the mistakes in this text",
+"reply to this email",
+"answer this message",
+"make my message more polite",
+"rewrite this text",
+"shorten this text",
+"make this text longer",
+"turn my notes into a letter",
+"write an email",
+"write a thank you note",
+"subject line for my email",
+"explain this in plain english"
+],
+"texttools": [
+"count the words",
+"how many words is this essay",
+"make text all capitals",
+"lower case",
+"remove extra spaces",
+"remove line breaks",
+"put this list in alphabetical order",
+"sort a list",
+"remove duplicate lines"
+],
+"planner": [
+"whiteboard photo to a to do list",
+"photo of a handwritten list into a checklist",
+"shopping list from a photo",
+"make a list of what to buy from this photo",
+"a list of what has to be bought",
+"wall calendar into events"
+],
+"untangle": [
+"plan my day",
+"organize my to-dos",
+"I have too much to do today",
+"put my tasks in order"
+],
+"thinking": [
+"help me decide",
+"pros and cons",
+"I'm worried about something",
+"weigh two options"
+],
+"audiolab": [
+"tune my guitar",
+"test my speakers",
+"get water out of my speaker"
+],
+"seeread": [
+"the print is tiny",
+"small print on a letter",
+"magnify small print",
+"make this bigger so I can read it",
+"zoom in on the text",
+"I can't read this small text",
+"describe what the camera sees"
+],
+"lens": [
+"read this letter to me",
+"read it out loud",
+"read this pdf aloud",
+"listen to this article",
+"turn this text into audio",
+"audiobook from a pdf",
+"voice note from a text"
+],
+"measure": [
+"measure this room",
+"how long is this table",
+"how big is this wall",
+"ruler"
+],
+"video": [
+"trim my video",
+"cut the start off my video",
+"cut the end of my video",
+"cut a video in half",
+"start my video at 30 seconds",
+"convert a video to mp4",
+"make my video slower",
+"speed up my video",
+"mute my video",
+"take the sound out of a video",
+"get the audio from a video",
+"make a video square",
+"make my video wide or landscape",
+"shrink a video",
+"split a video into parts",
+"crop my video"
+],
+"videofx": [
+"add music to my video",
+"replace the music in my video",
+"change the background of a video",
+"put me on a beach",
+"funny faces on a video",
+"add effects to my video",
+"add rain sounds to my video",
+"add text to my video",
+"make my video brighter",
+"black and white video",
+"put stickers on my video",
+"beauty filter",
+"blur the background of my video",
+"add a filter"
+],
+"post": [
+"get my video ready for tiktok",
+"post to instagram",
+"make a reel",
+"upload to youtube shorts",
+"video for whatsapp status"
+],
+"beatreel": [
+"make a reel to the beat",
+"photos in time with music",
+"join my videos with music",
+"put my clips together with a song"
+],
+"trailer": [
+"make a movie trailer",
+"join my videos into one",
+"put my videos one after another",
+"film of our holiday from my clips",
+"merge two videos"
+],
+"funny": [
+"add a funny sound to my video",
+"dramatic zoom",
+"record scratch"
+],
+"animate": [
+"make a slideshow from my photos",
+"turn photos into a video",
+"photo video with music",
+"make my photo move",
+"flipbook from photos",
+"3d photo",
+"animation from my drawings",
+"bring a drawing to life",
+"birthday video from photos with music"
+],
+"gifmaker": [
+"make a gif from my video",
+"loop a video",
+"make a loop of my dog jumping",
+"looping clip",
+"gif from photos"
+],
+"fileviewer": [
+"open a file",
+"open a word document",
+"open this zip",
+"unzip a file",
+"what is this file",
+"read an excel file",
+"file won't open",
+"open a docx"
+],
+"docs": [
+"scan a document",
+"scan paper to pdf",
+"straighten a crooked scan",
+"clean up a scanned page",
+"join pdfs into one file",
+"split a pdf into pages",
+"merge my resume and cover letter",
+"combine pdf files",
+"each page as its own pdf",
+"photo of a paper into a clean pdf",
+"scan with searchable text"
+],
+"scancsv": [
+"copy a table into excel",
+"photo of a table to spreadsheet",
+"table from a screenshot",
+"turn a printed table into a csv"
+],
+"media": [
+"cut out my photo",
+"remove the background from a photo",
+"change the background of my photo",
+"blur the background of my photo",
+"white background",
+"make my photo bigger",
+"enlarge a picture",
+"upscale a photo",
+"passport photo",
+"fix a dark photo",
+"make my photo brighter",
+"make my photo sharper",
+"shrink a photo",
+"remove a person from my photo",
+"get someone out of a picture",
+"lighten a dark photo",
+"erase something from a photo",
+"crop my photo",
+"rotate my photo",
+"make my selfie look better",
+"put a border around my photo",
+"make a logo transparent",
+"resize my photos to the same size"
+],
+"scrubber": [
+"hide faces in a photo",
+"blur a number plate",
+"remove the location from a photo",
+"hide my address on a letter",
+"cover faces in a video",
+"safe to post",
+"hide everything except one part",
+"remove the date and place from my photos",
+"take the metadata off"
+],
+"faceemoji": [
+"cover faces with an emoji",
+"put a smiley on her face",
+"emoji over my kid's face",
+"put an emoji on a photo"
+],
+"comicstrip": [
+"make a comic",
+"speech bubbles on my photos",
+"comic strip from photos"
+],
+"meme": [
+"make a meme",
+"write on my photo",
+"add words to a photo",
+"put text on a picture",
+"funny caption",
+"put my face on a meme",
+"write happy birthday on my photo",
+"birthday card from my photo",
+"poster from my photo"
+],
+"scenes": [
+"put me on a beach",
+"put me on an island",
+"photo of me in Paris",
+"put me in space",
+"put me on the moon",
+"me in jail",
+"wanted poster with my face",
+"funny picture of me",
+"swap the place I'm in"
+],
+"collage": [
+"make a collage",
+"put four photos in a grid",
+"two photos side by side",
+"front and back in one picture",
+"join two photos",
+"several photos in one picture",
+"photos on one page"
+],
+"stitch": [
+"join screenshots",
+"one long screenshot",
+"stitch my chat screenshots",
+"one long picture out of screenshots"
+],
+"memory": [
+"find a photo of my dog",
+"search my photos",
+"where is the picture of my passport",
+"find photos with a receipt"
+],
+"cleanup": [
+"delete old screenshots",
+"find duplicate photos",
+"delete blurry photos",
+"clean up my phone",
+"my storage is full",
+"delete my old photos",
+"remove copies of photos",
+"sort out my photos",
+"tidy my gallery",
+"find big files"
+],
+"reclaim": [
+"free up gigabytes",
+"shrink all my photos and videos",
+"make space on my phone"
+],
+"shrinkvideos": [
+"shrink my biggest videos",
+"make all my videos smaller"
+],
+"shrinkphotos": [
+"shrink my biggest photos",
+"make all my photos smaller"
+],
+"storage": [
+"what is using my space",
+"what fills my phone",
+"sort my photos by size",
+"which files are biggest"
+],
+"converter": [
+"convert heic to jpg",
+"png to jpg",
+"change a file's format",
+"photo my computer can open",
+"convert mov to mp4",
+"webp to png"
+],
+"fitit": [
+"make a file smaller than 5 mb",
+"fit under an upload limit",
+"pdf under 1 mb",
+"photo under 200 kb",
+"file too big to email",
+"shrink a file for a website"
+],
+"vault": [
+"hide private photos",
+"lock my photos",
+"photos my kids can't see",
+"secret album",
+"lock away a file",
+"password on my photos"
+],
+"zipmaker": [
+"zip files together",
+"send many files as one",
+"send lots of photos in one go",
+"make a zip",
+"put a password on a zip"
+],
+"pdfsign": [
+"sign a pdf",
+"add my signature to a contract",
+"sign the last page",
+"put my name on a pdf",
+"initial every page",
+"date and sign"
+],
+"pdfform": [
+"fill in a form",
+"fill out a pdf form",
+"write my name on a form",
+"make a form fillable",
+"type into a pdf"
+],
+"pdfpages": [
+"delete a page from a pdf",
+"remove blank pages",
+"reorder pdf pages",
+"rotate pdf pages",
+"keep only some pages",
+"take pages out",
+"reverse the order of pages",
+"swap two pages",
+"crop a pdf"
+],
+"pdfconvert": [
+"pdf to photos",
+"pdf page as a picture",
+"pictures out of a pdf",
+"copy the text from a pdf",
+"pdf to word",
+"extract images from a pdf",
+"save a pdf page as jpg"
+],
+"pdfprotect": [
+"put a password on a pdf",
+"take the password off a pdf",
+"unlock a pdf",
+"stop people printing my pdf",
+"watermark a pdf",
+"put confidential on every page",
+"put my logo on every page",
+"remove a pdf password",
+"block copying"
+],
+"pdfredact": [
+"black out text in a pdf",
+"hide my bank details in a pdf",
+"remove my name from a pdf",
+"take my address off a pdf",
+"redact a document"
+],
+"pdfannotate": [
+"highlight a pdf",
+"draw on a pdf",
+"add notes to a pdf",
+"circle something on a pdf",
+"mark up a pdf"
+],
+"pdfsearchable": [
+"make a pdf searchable",
+"copy words from a scanned pdf",
+"ocr a pdf",
+"pdf with real text"
+],
+"translate": [
+"translate this",
+"what does this sign say",
+"translate a conversation",
+"translate a photo",
+"say this in spanish",
+"translate a menu",
+"subtitles in another language"
+],
+"voice": [
+"record my voice",
+"write down what I say",
+"voice memo to text",
+"transcribe a recording",
+"dictate a note"
+],
+"meetingnotes": [
+"notes from a meeting",
+"who has to do what from a recording",
+"summary of a meeting",
+"what was said in this recording",
+"minutes of a call"
+],
+"speechnotes": [
+"live notes while someone talks",
+"notes from a lecture",
+"flashcards from my lecture"
+],
+"audioedit": [
+"trim a recording",
+"give me the first minute of a recording",
+"drop the last minute of a recording",
+"cut the first minute off a podcast",
+"cut the silences out",
+"fade out a song",
+"take out the ums",
+"cut a part out of a recording",
+"split my recording in two"
+],
+"audiomix": [
+"join recordings",
+"slow down a song",
+"speed up a voice memo",
+"merge two songs",
+"make a song slower without changing the pitch"
+],
+"audioclean": [
+"remove background noise",
+"make my recording louder",
+"make my recording quieter",
+"clearer voices",
+"remove the hiss",
+"wind noise",
+"even out the volume",
+"make my video louder"
+],
+"audiocompress": [
+"make a recording smaller",
+"shrink an audio file",
+"voice memo too big to email"
+],
+"audioconvert": [
+"convert m4a to mp3",
+"make my recording an mp3",
+"wav file",
+"sound from a video as a file",
+"save a voicemail as a file",
+"song won't play in my car"
+],
+"audiotags": [
+"name my recording",
+"add a title and cover to a song",
+"rename an audio file"
+],
+"ringtone": [
+"make a ringtone",
+"use this song as my alarm",
+"sound for my calls",
+"song as a ringtone"
+],
+"soundboard": [
+"make my voice deeper",
+"make my voice a chipmunk",
+"robot voice",
+"disguise my voice",
+"deep voice"
+],
+"hearing": [
+"make sound louder in my earphones",
+"I can't hear people",
+"amplify sound"
+],
+"safety": [
+"is this a scam",
+"check this link",
+"someone sent me a strange link",
+"is this email real",
+"is this website safe",
+"check a phone number",
+"is this message from my bank"
+],
+"codes": [
+"scan a qr code",
+"make a qr code",
+"qr code for my wifi",
+"read a barcode",
+"code for my website"
+],
+"share": [
+"send a file to a nearby phone",
+"send many photos at once to someone nearby",
+"share my wifi",
+"send files without internet"
+],
+"network": [
+"test my internet speed",
+"what is my wifi speed",
+"why is my wifi slow",
+"who is on my wifi"
+],
+"myphone": [
+"battery health",
+"how old is my phone",
+"what phone do I have",
+"phone model"
+],
+"instruments": [
+"is this shelf level",
+"compass",
+"how loud is it here",
+"light meter"
+],
+"flashlight": [
+"torch",
+"turn on the flashlight",
+"sos light"
+],
+"quick": [
+"big buttons for camera and light",
+"turn on hotspot"
+],
+"findphone": [
+"find my phone",
+"ring my phone when I whistle",
+"alarm if someone takes my phone"
+],
+"parked": [
+"remember where I parked",
+"find my car"
+],
+"gpsdash": [
+"speedometer",
+"how fast am I going",
+"send my location",
+"share where I am",
+"my coordinates"
+],
+"parksign": [
+"can I park here",
+"read this parking sign"
+],
+"accident": [
+"car accident",
+"I had a crash",
+"accident report"
+],
+"fixit": [
+"warning light in my car",
+"error code",
+"how do I fix this",
+"get a stain out",
+"laundry symbols",
+"my plant is sick"
+],
+"identify": [
+"what is this",
+"what plant is this",
+"what breed is this dog",
+"name this mushroom",
+"how to water this plant"
+],
+"colorvision": [
+"what color is this",
+"I'm color blind",
+"name this color"
+],
+"procam": [
+"manual camera",
+"long exposure",
+"timer on my camera",
+"better photos at night"
+],
+"pricecheck": [
+"compare prices",
+"which pack is cheaper",
+"best value",
+"is the big one cheaper",
+"price per ounce",
+"sale price",
+"convert a price to euros",
+"discount"
+],
+"pricewatch": [
+"tell me when the price drops",
+"watch a price"
+],
+"billsplit": [
+"split the bill",
+"who owes what",
+"share the dinner cost",
+"split a receipt between friends"
+],
+"receipts": [
+"read my receipts into excel",
+"keep my receipts",
+"warranty",
+"when can I return this",
+"save a receipt",
+"add receipts to my expenses",
+"add up my receipts",
+"expense sheet"
+],
+"sorted": [
+"when is this bill due",
+"track a bill",
+"remind me to pay a bill",
+"put this letter in my calendar",
+"when does this expire",
+"when does this milk expire"
+],
+"subfinder": [
+"find my subscriptions",
+"what do I pay every month",
+"cancel a subscription"
+],
+"terms": [
+"explain the fine print",
+"is there anything bad in this contract",
+"what am I agreeing to",
+"summarize a contract",
+"tell me what matters in this contract",
+"what does this lease say",
+"privacy policy"
+],
+"invoice": [
+"make an invoice",
+"write a quote for a customer",
+"bill a client"
+],
+"pricelist": [
+"make a price list",
+"list my prices"
+],
+"mileage": [
+"log my miles",
+"business drives"
+],
+"inventory": [
+"list what I own",
+"home inventory for insurance"
+],
+"details": [
+"ask someone for their details",
+"collect birthdays",
+"get someone's address"
+],
+"brief": [
+"morning summary",
+"what's on today"
+],
+"ask": [
+"how much did I spend this month",
+"what did I spend at the supermarket",
+"search my own things",
+"receipts from last month"
+]
+},
+"blocks": {
+"readText": {
+"title": {
+"en": "Read text",
+"de": "Text lesen",
+"es": "Leer texto",
+"fr": "Lire le texte",
+"hi": "टेक्स्ट पढ़ें",
+"it": "Leggi testo",
+"ja": "文字を読む",
+"pt": "Ler texto",
+"zh": "读取文字"
+},
+"takes": "IMAGE",
+"gives": "TEXT",
+"blurb": {
+"en": "Reads the words in a photo.",
+"de": "Liest die Wörter in einem Foto.",
+"es": "Lee las palabras de una foto.",
+"fr": "Lit les mots d'une photo.",
+"hi": "फ़ोटो के शब्द पढ़ता है।",
+"it": "Legge le parole in una foto.",
+"ja": "写真の文字を読み取ります。",
+"pt": "Lê as palavras de uma foto.",
+"zh": "读取照片中的文字。"
+}
+},
+"pullReceipt": {
+"title": {
+"en": "Pull receipt fields",
+"es": "Sacar los datos del recibo",
+"fr": "Extraire les données du reçu",
+"de": "Belegdaten auslesen",
+"it": "Estrai i dati dello scontrino",
+"pt": "Extrair dados do recibo",
+"hi": "रसीद की जानकारी निकालें",
+"ja": "レシートの内容を取り出す",
+"zh": "提取收据信息"
+},
+"takes": "TEXT",
+"gives": "TEXT",
+"blurb": {
+"en": "Finds store, date, items and total.",
+"de": "Findet Geschäft, Datum, Artikel und Summe.",
+"es": "Encuentra tienda, fecha, artículos y total.",
+"fr": "Trouve le magasin, la date, les articles et le total.",
+"hi": "दुकान, तारीख, आइटम और कुल ढूँढता है।",
+"it": "Trova negozio, data, articoli e totale.",
+"ja": "店名、日付、品目、合計を見つけます。",
+"pt": "Encontra loja, data, itens e total.",
+"zh": "找出商店、日期、商品和总额。"
+}
+},
+"summarize": {
+"title": {
+"en": "Summarize",
+"de": "Zusammenfassen",
+"es": "Resumir",
+"fr": "Résumer",
+"hi": "सारांश",
+"it": "Riassumi",
+"ja": "要約",
+"pt": "Resumir",
+"zh": "总结"
+},
+"takes": "TEXT",
+"gives": "TEXT",
+"blurb": {
+"en": "Boils long text down to the key sentences.",
+"de": "Kürzt langen Text auf die wichtigsten Sätze.",
+"es": "Reduce un texto largo a las frases clave.",
+"fr": "Réduit un long texte à ses phrases clés.",
+"hi": "लंबे टेक्स्ट को मुख्य वाक्यों तक छोटा करता है।",
+"it": "Riduce un testo lungo alle frasi chiave.",
+"ja": "長い文章を要点の文に絞ります。",
+"pt": "Reduz um texto longo às frases-chave.",
+"zh": "把长文压缩成关键句。"
+}
+},
+"shrinkImage": {
+"title": {
+"en": "Shrink to size",
+"es": "Reducir a un tamaño",
+"fr": "Réduire à une taille",
+"de": "Auf Größe verkleinern",
+"it": "Riduci a una dimensione",
+"pt": "Reduzir para um tamanho",
+"hi": "तय साइज़ तक छोटा करें",
+"ja": "指定サイズに縮小",
+"zh": "缩小到指定大小"
+},
+"takes": "IMAGE",
+"gives": "PHOTO_FILE",
+"blurb": {
+"en": "Makes a photo fit under a size you pick.",
+"de": "Bringt ein Foto unter eine gewählte Größe.",
+"es": "Ajusta una foto por debajo del tamaño que elijas.",
+"fr": "Fait tenir une photo sous la taille choisie.",
+"hi": "फ़ोटो को आपकी चुनी साइज़ से छोटा करता है।",
+"it": "Fa stare una foto sotto la dimensione scelta.",
+"ja": "写真を選んだサイズ以下に収めます。",
+"pt": "Deixa uma foto abaixo do tamanho escolhido.",
+"zh": "把照片压到你选的大小以内。"
+}
+},
+"stripLocation": {
+"title": {
+"en": "Strip location",
+"es": "Quitar la ubicación",
+"fr": "Retirer la localisation",
+"de": "Standort entfernen",
+"it": "Togli la posizione",
+"pt": "Remover a localização",
+"hi": "लोकेशन हटाएँ",
+"ja": "位置情報を削除",
+"zh": "去除位置信息"
+},
+"takes": "IMAGE",
+"gives": "PHOTO_FILE",
+"blurb": {
+"en": "Removes where and when a photo was taken.",
+"de": "Entfernt, wo und wann ein Foto aufgenommen wurde.",
+"es": "Quita dónde y cuándo se hizo una foto.",
+"fr": "Supprime où et quand une photo a été prise.",
+"hi": "फ़ोटो कहाँ और कब ली गई, यह हटाता है।",
+"it": "Rimuove dove e quando è stata scattata una foto.",
+"ja": "撮影場所と日時を削除します。",
+"pt": "Remove onde e quando a foto foi tirada.",
+"zh": "去除照片的拍摄地点和时间。"
+}
+},
+"convertImage": {
+"title": {
+"en": "Convert format",
+"es": "Cambiar el formato",
+"fr": "Changer le format",
+"de": "Format umwandeln",
+"it": "Cambia formato",
+"pt": "Converter o formato",
+"hi": "फ़ॉर्मैट बदलें",
+"ja": "形式を変換",
+"zh": "转换格式"
+},
+"takes": "IMAGE",
+"gives": "PHOTO_FILE",
+"blurb": {
+"en": "Saves the photo as JPG or PNG.",
+"es": "Guarda la foto como JPG o PNG.",
+"fr": "Enregistre la photo en JPG ou PNG.",
+"de": "Speichert das Foto als JPG oder PNG.",
+"it": "Salva la foto in JPG o PNG.",
+"pt": "Salva a foto em JPG ou PNG.",
+"hi": "फोटो को JPG या PNG में सेव करता है।",
+"ja": "写真をJPGかPNGで保存します。",
+"zh": "把照片存为 JPG 或 PNG。"
+}
+},
+"businessCard": {
+"title": {
+"en": "Make a contact",
+"es": "Crear un contacto",
+"fr": "Créer un contact",
+"de": "Kontakt erstellen",
+"it": "Crea un contatto",
+"pt": "Criar um contato",
+"hi": "संपर्क बनाएँ",
+"ja": "連絡先を作成",
+"zh": "创建联系人"
+},
+"takes": "TEXT",
+"gives": "FILE",
+"blurb": {
+"en": "Turns card text into a contact file.",
+"de": "Macht aus Kartentext eine Kontaktdatei.",
+"es": "Convierte el texto de una tarjeta en un contacto.",
+"fr": "Transforme le texte d'une carte en fiche contact.",
+"hi": "कार्ड के टेक्स्ट से संपर्क फ़ाइल बनाता है।",
+"it": "Trasforma il testo di un biglietto in un contatto.",
+"ja": "名刺の文字を連絡先ファイルにします。",
+"pt": "Transforma o texto de um cartão em contato.",
+"zh": "把名片文字变成联系人文件。"
+}
+},
+"calendarEvent": {
+"title": {
+"en": "Make a calendar event",
+"es": "Crear un evento del calendario",
+"fr": "Créer un événement du calendrier",
+"de": "Kalendertermin erstellen",
+"it": "Crea un evento del calendario",
+"pt": "Criar um evento no calendário",
+"hi": "कैलेंडर इवेंट बनाएँ",
+"ja": "カレンダーの予定を作成",
+"zh": "创建日历日程"
+},
+"takes": "TEXT",
+"gives": "FILE",
+"blurb": {
+"en": "Turns event text into a calendar file.",
+"de": "Macht aus Termintext eine Kalenderdatei.",
+"es": "Convierte el texto de un evento en un archivo de calendario.",
+"fr": "Transforme le texte d'un événement en fichier calendrier.",
+"hi": "इवेंट के टेक्स्ट से कैलेंडर फ़ाइल बनाता है।",
+"it": "Trasforma il testo di un evento in un file calendario.",
+"ja": "予定の文字をカレンダーファイルにします。",
+"pt": "Transforma o texto de um evento em arquivo de calendário.",
+"zh": "把活动文字变成日历文件。"
+}
+},
+"actionItems": {
+"title": {
+"en": "Find tasks",
+"es": "Encontrar tareas",
+"fr": "Trouver les tâches",
+"de": "Aufgaben finden",
+"it": "Trova le attività",
+"pt": "Encontrar tarefas",
+"hi": "काम ढूँढें",
+"ja": "やることを見つける",
+"zh": "找出待办事项"
+},
+"takes": "TEXT",
+"gives": "TEXT",
+"blurb": {
+"en": "Pulls out the things someone has to do.",
+"de": "Zieht heraus, was jemand erledigen muss.",
+"es": "Saca las tareas que alguien tiene que hacer.",
+"fr": "Extrait ce que quelqu'un doit faire.",
+"hi": "किसे क्या करना है, वह निकालता है।",
+"it": "Estrae le cose che qualcuno deve fare.",
+"ja": "誰かがやるべきことを抜き出します。",
+"pt": "Extrai o que alguém precisa fazer.",
+"zh": "找出某人需要做的事。"
+}
+},
+"hideSensitive": {
+"title": {
+"en": "Hide faces and writing",
+"es": "Ocultar caras y texto",
+"fr": "Masquer visages et texte",
+"de": "Gesichter und Schrift verdecken",
+"it": "Nascondi volti e scritte",
+"pt": "Esconder rostos e textos",
+"hi": "चेहरे और लिखावट छिपाएँ",
+"ja": "顔と文字を隠す",
+"zh": "遮住人脸和文字"
+},
+"takes": "IMAGE",
+"gives": "PHOTO_FILE",
+"blurb": {
+"en": "Covers faces and everything written, as Hide faces and location does. Or only the faces, or faces and numbers.",
+"es": "Tapa las caras y todo lo escrito, como Ocultar caras y ubicación. O solo las caras, o caras y números.",
+"fr": "Couvre les visages et tout ce qui est écrit, comme Masquer visages et lieu. Ou seulement les visages, ou visages et numéros.",
+"de": "Verdeckt Gesichter und alles Geschriebene, wie „Gesichter und Ort verbergen“. Oder nur Gesichter, oder Gesichter und Nummern.",
+"it": "Copre i volti e tutto ciò che è scritto, come Nascondi volti e posizione. Oppure solo i volti, o volti e numeri.",
+"pt": "Cobre rostos e tudo o que está escrito, como em Esconder rostos e local. Ou só os rostos, ou rostos e números.",
+"hi": "चेहरे और लिखा हुआ सब कुछ ढकता है, जैसे “चेहरे और जगह छिपाएँ”। या सिर्फ़ चेहरे, या चेहरे और नंबर।",
+"ja": "顔と書かれているものをすべて隠します（「顔と場所を隠す」と同じ）。顔だけ、または顔と番号だけも選べます。",
+"zh": "遮住人脸和所有文字，与“隐藏人脸和位置”相同。也可只遮人脸，或只遮人脸和号码。"
+}
+},
+"cleanText": {
+"title": {
+"en": "Tidy text",
+"es": "Ordenar el texto",
+"fr": "Mettre le texte au propre",
+"de": "Text aufräumen",
+"it": "Riordina il testo",
+"pt": "Arrumar o texto",
+"hi": "टेक्स्ट ठीक करें",
+"ja": "文章を整える",
+"zh": "整理文字"
+},
+"takes": "TEXT",
+"gives": "TEXT",
+"blurb": {
+"en": "Removes extra spaces, blank gaps and repeated lines.",
+"de": "Entfernt zusätzliche Leerzeichen, leere Lücken und doppelte Zeilen.",
+"es": "Quita espacios de más, huecos en blanco y líneas repetidas.",
+"fr": "Supprime espaces en trop, vides et lignes répétées.",
+"hi": "फ़ालतू स्पेस, खाली जगह और दोहराई लाइनें हटाता है।",
+"it": "Toglie spazi in più, vuoti e righe ripetute.",
+"ja": "余分な空白、空行、重複行を取り除きます。",
+"pt": "Remove espaços a mais, lacunas e linhas repetidas.",
+"zh": "删除多余空格、空行和重复行。"
+}
+},
+"pullDetails": {
+"title": {
+"en": "Find links, emails, phones",
+"es": "Encontrar enlaces, correos y teléfonos",
+"fr": "Trouver liens, e-mails et téléphones",
+"de": "Links, E-Mails und Nummern finden",
+"it": "Trova link, email e telefoni",
+"pt": "Encontrar links, e-mails e telefones",
+"hi": "लिंक, ईमेल और फ़ोन नंबर ढूँढें",
+"ja": "リンク・メール・電話番号を探す",
+"zh": "找出链接、邮箱和电话"
+},
+"takes": "TEXT",
+"gives": "TEXT",
+"blurb": {
+"en": "Lists every web link, email address and phone number.",
+"de": "Listet jeden Weblink, jede E-Mail-Adresse und Telefonnummer auf.",
+"es": "Enumera cada enlace, correo y número de teléfono.",
+"fr": "Liste chaque lien, adresse e-mail et numéro de téléphone.",
+"hi": "हर वेब लिंक, ईमेल पता और फ़ोन नंबर की सूची बनाता है।",
+"it": "Elenca ogni link, indirizzo email e numero di telefono.",
+"ja": "リンク、メールアドレス、電話番号をすべて一覧にします。",
+"pt": "Lista cada link, e-mail e número de telefone.",
+"zh": "列出所有网址、邮箱和电话号码。"
+}
+},
+"makeTable": {
+"title": {
+"en": "Text to spreadsheet",
+"es": "Texto a hoja de cálculo",
+"fr": "Texte en tableur",
+"de": "Text in Tabelle",
+"it": "Testo in foglio di calcolo",
+"pt": "Texto em planilha",
+"hi": "टेक्स्ट से स्प्रेडशीट",
+"ja": "テキストを表計算に",
+"zh": "文字转表格"
+},
+"takes": "TEXT",
+"gives": "FILE",
+"blurb": {
+"en": "Turns rows of text into a spreadsheet (CSV) file.",
+"de": "Macht aus Textzeilen eine Tabellendatei (CSV).",
+"es": "Convierte filas de texto en una hoja de cálculo (CSV).",
+"fr": "Transforme des lignes de texte en tableur (CSV).",
+"hi": "टेक्स्ट की पंक्तियों से स्प्रेडशीट (CSV) फ़ाइल बनाता है।",
+"it": "Trasforma righe di testo in un foglio di calcolo (CSV).",
+"ja": "テキストの行を表計算ファイル（CSV）にします。",
+"pt": "Transforma linhas de texto em planilha (CSV).",
+"zh": "把文字行变成表格（CSV）文件。"
+}
+},
+"scamCheck": {
+"title": {
+"en": "Check for scams",
+"es": "Comprobar si es una estafa",
+"fr": "Vérifier si c'est une arnaque",
+"de": "Auf Betrug prüfen",
+"it": "Controlla se è una truffa",
+"pt": "Verificar se é golpe",
+"hi": "धोखाधड़ी जाँचें",
+"ja": "詐欺かどうか確認",
+"zh": "检查是否诈骗"
+},
+"takes": "TEXT",
+"gives": "TEXT",
+"blurb": {
+"en": "Says if a message looks like a scam, and why.",
+"de": "Sagt, ob eine Nachricht nach Betrug aussieht, und warum.",
+"es": "Dice si un mensaje parece una estafa y por qué.",
+"fr": "Dit si un message ressemble à une arnaque, et pourquoi.",
+"hi": "बताता है कि कोई मैसेज ठगी लगता है या नहीं, और क्यों।",
+"it": "Dice se un messaggio sembra una truffa e perché.",
+"ja": "メッセージが詐欺っぽいかどうかと、その理由を伝えます。",
+"pt": "Diz se uma mensagem parece golpe e por quê.",
+"zh": "判断消息是否像诈骗，并说明原因。"
+}
+},
+"cleanLinks": {
+"title": {
+"en": "Clean tracking from links",
+"es": "Quitar el rastreo de los enlaces",
+"fr": "Retirer le pistage des liens",
+"de": "Tracking aus Links entfernen",
+"it": "Togli il tracciamento dai link",
+"pt": "Remover rastreamento dos links",
+"hi": "लिंक से ट्रैकिंग हटाएँ",
+"ja": "リンクの追跡情報を削除",
+"zh": "去除链接中的跟踪信息"
+},
+"takes": "TEXT",
+"gives": "TEXT",
+"blurb": {
+"en": "Strips the tracking off web links.",
+"de": "Entfernt das Tracking aus Weblinks.",
+"es": "Quita el rastreo de los enlaces.",
+"fr": "Retire le pistage des liens.",
+"hi": "वेब लिंक से ट्रैकिंग हटाता है।",
+"it": "Rimuove il tracciamento dai link.",
+"ja": "リンクから追跡用の情報を取り除きます。",
+"pt": "Remove o rastreamento dos links.",
+"zh": "去除网址中的跟踪参数。"
+}
+},
+"makeQr": {
+"title": {
+"en": "Make a QR code",
+"de": "QR-Code erstellen",
+"es": "Crear un código QR",
+"fr": "Créer un code QR",
+"hi": "QR कोड बनाएँ",
+"it": "Crea un codice QR",
+"ja": "QRコードを作る",
+"pt": "Criar um código QR",
+"zh": "制作二维码"
+},
+"takes": "TEXT",
+"gives": "IMAGE",
+"blurb": {
+"en": "Turns text or a link into a QR code.",
+"de": "Macht aus Text oder einem Link einen QR-Code.",
+"es": "Convierte un texto o un enlace en un código QR.",
+"fr": "Transforme un texte ou un lien en QR code.",
+"hi": "टेक्स्ट या लिंक से QR कोड बनाता है।",
+"it": "Trasforma un testo o un link in un codice QR.",
+"ja": "文字やリンクをQRコードにします。",
+"pt": "Transforma texto ou link em código QR.",
+"zh": "把文字或链接变成二维码。"
+}
+},
+"photoPdf": {
+"title": {
+"en": "Make a PDF",
+"es": "Crear un PDF",
+"fr": "Créer un PDF",
+"de": "PDF erstellen",
+"it": "Crea un PDF",
+"pt": "Criar um PDF",
+"hi": "PDF बनाएँ",
+"ja": "PDFを作成",
+"zh": "制作 PDF"
+},
+"takes": "IMAGE",
+"gives": "PDF",
+"blurb": {
+"en": "Turns the photo into a PDF.",
+"es": "Convierte la foto en un PDF.",
+"fr": "Transforme la photo en PDF.",
+"de": "Macht aus dem Foto eine PDF.",
+"it": "Trasforma la foto in un PDF.",
+"pt": "Transforma a foto em um PDF.",
+"hi": "फोटो को PDF में बदलता है।",
+"ja": "写真をPDFにします。",
+"zh": "把照片变成 PDF。"
+}
+},
+"watermark": {
+"title": {
+"en": "Add a watermark",
+"es": "Añadir una marca de agua",
+"fr": "Ajouter un filigrane",
+"de": "Wasserzeichen hinzufügen",
+"it": "Aggiungi una filigrana",
+"pt": "Adicionar uma marca d'água",
+"hi": "वॉटरमार्क जोड़ें",
+"ja": "透かしを入れる",
+"zh": "添加水印"
+},
+"takes": "IMAGE",
+"gives": "IMAGE",
+"blurb": {
+"en": "Writes your words and today's date across it, so a copy can't be misused.",
+"de": "Schreibt deine Worte und das heutige Datum darüber, damit eine Kopie nicht missbraucht werden kann.",
+"es": "Escribe tus palabras y la fecha de hoy encima, para que no se pueda usar mal una copia.",
+"fr": "Inscrit vos mots et la date du jour en travers, pour qu'une copie ne puisse pas être détournée.",
+"hi": "आपके शब्द और आज की तारीख ऊपर लिखता है, ताकि कॉपी का गलत इस्तेमाल न हो।",
+"it": "Scrive le tue parole e la data di oggi sopra, così una copia non può essere usata impropriamente.",
+"ja": "文字と今日の日付を重ねて入れ、コピーの悪用を防ぎます。",
+"pt": "Escreve suas palavras e a data de hoje por cima, para que uma cópia não seja mal usada.",
+"zh": "在上面写上你的文字和今天的日期，防止副本被滥用。"
+}
+},
+"resizePhoto": {
+"title": {
+"en": "Exact pixel size",
+"es": "Tamaño exacto en píxeles",
+"fr": "Taille exacte en pixels",
+"de": "Genaue Pixelgröße",
+"it": "Dimensione esatta in pixel",
+"pt": "Tamanho exato em pixels",
+"hi": "सटीक पिक्सेल साइज़",
+"ja": "正確なピクセルサイズ",
+"zh": "精确像素尺寸"
+},
+"takes": "IMAGE",
+"gives": "IMAGE",
+"blurb": {
+"en": "Fits an exact size in pixels, for ID photos and upload forms.",
+"de": "Passt auf eine exakte Pixelgröße, für Passfotos und Upload-Formulare.",
+"es": "Ajusta a un tamaño exacto en píxeles, para fotos de carné y formularios.",
+"fr": "Ajuste à une taille exacte en pixels, pour photos d'identité et formulaires.",
+"hi": "ठीक पिक्सेल साइज़ में फ़िट करता है, आईडी फ़ोटो और फ़ॉर्म के लिए।",
+"it": "Adatta a una misura esatta in pixel, per foto tessera e moduli.",
+"ja": "証明写真やアップロード用に、ピクセル単位で正確なサイズにします。",
+"pt": "Ajusta a um tamanho exato em pixels, para fotos 3x4 e formulários.",
+"zh": "调整为精确像素尺寸，用于证件照和上传表单。"
+}
+},
+"expenseRow": {
+"title": {
+"en": "Receipt to one expense row",
+"es": "Recibo a una fila de gasto",
+"fr": "Reçu en une ligne de dépense",
+"de": "Beleg als eine Ausgabenzeile",
+"it": "Scontrino in una riga di spesa",
+"pt": "Recibo em uma linha de despesa",
+"hi": "रसीद से खर्च की एक पंक्ति",
+"ja": "レシートを経費1行に",
+"zh": "收据转一行支出"
+},
+"takes": "TEXT",
+"gives": "TEXT",
+"blurb": {
+"en": "Date, store and total as one row.",
+"es": "Fecha, tienda y total en una fila.",
+"fr": "Date, magasin et total sur une ligne.",
+"de": "Datum, Geschäft und Summe in einer Zeile.",
+"it": "Data, negozio e totale in una riga.",
+"pt": "Data, loja e total em uma linha.",
+"hi": "तारीख, दुकान और कुल एक लाइन में।",
+"ja": "日付、店、合計を1行に。",
+"zh": "日期、商店和总额合成一行。"
+}
+},
+"addToList": {
+"title": {
+"en": "Add to a running list",
+"es": "Añadir a una lista continua",
+"fr": "Ajouter à une liste en cours",
+"de": "Zur laufenden Liste hinzufügen",
+"it": "Aggiungi a un elenco continuo",
+"pt": "Adicionar a uma lista contínua",
+"hi": "चालू सूची में जोड़ें",
+"ja": "続きのリストに追加",
+"zh": "添加到持续清单"
+},
+"takes": "TEXT",
+"gives": "FILE",
+"blurb": {
+"en": "Adds the rows to the same sheet every time, one sheet a month.",
+"de": "Fügt die Zeilen jedes Mal derselben Tabelle hinzu, eine Tabelle pro Monat.",
+"es": "Añade las filas siempre a la misma hoja, una hoja por mes.",
+"fr": "Ajoute les lignes à la même feuille à chaque fois, une feuille par mois.",
+"hi": "हर बार पंक्तियाँ उसी शीट में जोड़ता है, हर महीने एक शीट।",
+"it": "Aggiunge le righe sempre allo stesso foglio, un foglio al mese.",
+"ja": "毎回同じシートに行を追加します。シートは月ごと。",
+"pt": "Adiciona as linhas sempre à mesma planilha, uma por mês.",
+"zh": "每次都把行加到同一张表里，每月一张。"
+}
+},
+"chatLink": {
+"title": {
+"en": "WhatsApp link for a number",
+"es": "Enlace de WhatsApp para un número",
+"fr": "Lien WhatsApp pour un numéro",
+"de": "WhatsApp-Link für eine Nummer",
+"it": "Link WhatsApp per un numero",
+"pt": "Link do WhatsApp para um número",
+"hi": "नंबर के लिए WhatsApp लिंक",
+"ja": "番号のWhatsAppリンク",
+"zh": "号码的 WhatsApp 链接"
+},
+"takes": "TEXT",
+"gives": "TEXT",
+"blurb": {
+"en": "Opens a WhatsApp chat with a number without saving it as a contact.",
+"de": "Öffnet einen WhatsApp-Chat mit einer Nummer, ohne sie als Kontakt zu speichern.",
+"es": "Abre un chat de WhatsApp con un número sin guardarlo como contacto.",
+"fr": "Ouvre une discussion WhatsApp avec un numéro sans l'enregistrer en contact.",
+"hi": "किसी नंबर को संपर्क में सेव किए बिना उससे WhatsApp चैट खोलता है।",
+"it": "Apre una chat WhatsApp con un numero senza salvarlo come contatto.",
+"ja": "番号を連絡先に保存せずにWhatsAppのチャットを開きます。",
+"pt": "Abre uma conversa no WhatsApp com um número sem salvá-lo nos contatos.",
+"zh": "无需存为联系人即可与某号码打开 WhatsApp 聊天。"
+}
+},
+"contactQr": {
+"title": {
+"en": "Contact as a QR code",
+"es": "Contacto como código QR",
+"fr": "Contact en code QR",
+"de": "Kontakt als QR-Code",
+"it": "Contatto come codice QR",
+"pt": "Contato como código QR",
+"hi": "संपर्क का QR कोड",
+"ja": "連絡先をQRコードに",
+"zh": "联系人二维码"
+},
+"takes": "TEXT",
+"gives": "IMAGE",
+"blurb": {
+"en": "A code another phone scans to save the contact. Only what you typed is included.",
+"de": "Ein Code, den ein anderes Telefon scannt, um den Kontakt zu speichern. Nur was du eingegeben hast, ist enthalten.",
+"es": "Un código que otro teléfono escanea para guardar el contacto. Solo incluye lo que escribiste.",
+"fr": "Un code qu'un autre téléphone scanne pour enregistrer le contact. Seul ce que vous avez tapé est inclus.",
+"hi": "एक कोड जिसे दूसरा फ़ोन स्कैन करके संपर्क सेव करता है। सिर्फ़ वही शामिल है जो आपने लिखा।",
+"it": "Un codice che un altro telefono scansiona per salvare il contatto. Include solo ciò che hai scritto.",
+"ja": "別の端末が読み取って連絡先を保存できるコード。入力した内容だけが入ります。",
+"pt": "Um código que outro telefone escaneia para salvar o contato. Só inclui o que você digitou.",
+"zh": "另一部手机扫码即可保存联系人，只包含你填写的内容。"
+}
+},
+"priceCompare": {
+"title": {
+"en": "Find the best deal",
+"es": "Encontrar la mejor oferta",
+"fr": "Trouver la meilleure offre",
+"de": "Bestes Angebot finden",
+"it": "Trova l'offerta migliore",
+"pt": "Encontrar a melhor oferta",
+"hi": "सबसे अच्छा सौदा ढूँढें",
+"ja": "一番お得なものを探す",
+"zh": "找出最划算的"
+},
+"takes": "TEXT",
+"gives": "TEXT",
+"blurb": {
+"en": "Ranks priced, sized items by what they really cost per unit.",
+"es": "Ordena los productos por lo que cuestan de verdad por unidad.",
+"fr": "Classe les articles selon leur vrai prix à l'unité.",
+"de": "Ordnet Artikel nach ihrem echten Preis pro Einheit.",
+"it": "Ordina i prodotti per costo reale per unità.",
+"pt": "Ordena os itens pelo custo real por unidade.",
+"hi": "सामान को प्रति यूनिट असली कीमत के हिसाब से क्रम देता है।",
+"ja": "単位あたりの実際の値段で商品を並べます。",
+"zh": "按单位实际价格给商品排序。"
+}
+},
+"describe": {
+"title": {
+"en": "Describe the photo",
+"es": "Describir la foto",
+"fr": "Décrire la photo",
+"de": "Foto beschreiben",
+"it": "Descrivi la foto",
+"pt": "Descrever a foto",
+"hi": "फोटो का वर्णन करें",
+"ja": "写真を説明",
+"zh": "描述照片"
+},
+"takes": "IMAGE",
+"gives": "TEXT",
+"blurb": {
+"en": "Says what the photo shows.",
+"de": "Sagt, was das Foto zeigt.",
+"es": "Dice lo que muestra la foto.",
+"fr": "Dit ce que montre la photo.",
+"hi": "बताता है फ़ोटो में क्या है।",
+"it": "Dice cosa mostra la foto.",
+"ja": "写真に写っているものを伝えます。",
+"pt": "Diz o que a foto mostra.",
+"zh": "说出照片里有什么。"
+}
+},
+"enhance": {
+"title": {
+"en": "Enhance",
+"de": "Verbessern",
+"es": "Mejorar",
+"fr": "Améliorer",
+"hi": "बेहतर करें",
+"it": "Migliora",
+"ja": "補正",
+"pt": "Melhorar",
+"zh": "增强"
+},
+"takes": "IMAGE",
+"gives": "IMAGE",
+"blurb": {
+"en": "Balances a flat or dull photo.",
+"es": "Equilibra una foto apagada o sin contraste.",
+"fr": "Équilibre une photo terne ou plate.",
+"de": "Gleicht ein flaues Foto aus.",
+"it": "Bilancia una foto spenta o piatta.",
+"pt": "Equilibra uma foto apagada ou sem contraste.",
+"hi": "फीकी फोटो को संतुलित करता है।",
+"ja": "くすんだ写真の明るさと色を整えます。",
+"zh": "改善发灰、暗淡的照片。"
+}
+},
+"passportPhoto": {
+"title": {
+"en": "Passport photo",
+"es": "Foto de pasaporte",
+"fr": "Photo d'identité",
+"de": "Passfoto",
+"it": "Foto per passaporto",
+"pt": "Foto para passaporte",
+"hi": "पासपोर्ट फोटो",
+"ja": "パスポート写真",
+"zh": "护照照片"
+},
+"takes": "IMAGE",
+"gives": "PHOTO_FILE",
+"blurb": {
+"en": "Crops to an official ID size on a white background.",
+"es": "Recorta al tamaño oficial con fondo blanco.",
+"fr": "Recadre au format officiel sur fond blanc.",
+"de": "Schneidet auf das amtliche Maß vor weißem Hintergrund zu.",
+"it": "Ritaglia nel formato ufficiale su sfondo bianco.",
+"pt": "Corta no tamanho oficial com fundo branco.",
+"hi": "सफ़ेद बैकग्राउंड पर आधिकारिक आईडी साइज़ में काटता है।",
+"ja": "白背景の公式サイズに切り抜きます。",
+"zh": "裁成白底的官方证件照尺寸。"
+}
+},
+"identify": {
+"title": {
+"en": "Identify it",
+"es": "Identificarlo",
+"fr": "L'identifier",
+"de": "Erkennen, was es ist",
+"it": "Identifica cos'è",
+"pt": "Identificar o que é",
+"hi": "पहचानें कि यह क्या है",
+"ja": "何かを調べる",
+"zh": "识别是什么"
+},
+"takes": "IMAGE",
+"gives": "TEXT",
+"blurb": {
+"en": "Names the object or reads the barcode.",
+"es": "Dice qué es el objeto o lee el código de barras.",
+"fr": "Nomme l'objet ou lit le code-barres.",
+"de": "Nennt den Gegenstand oder liest den Barcode.",
+"it": "Dice cos'è l'oggetto o legge il codice a barre.",
+"pt": "Diz o que é o objeto ou lê o código de barras.",
+"hi": "चीज़ का नाम बताता है या बारकोड पढ़ता है।",
+"ja": "物の名前を示すか、バーコードを読みます。",
+"zh": "说出物品名称或读取条形码。"
+}
+},
+"cutout": {
+"title": {
+"en": "Cut out subject",
+"de": "Motiv freistellen",
+"es": "Recortar sujeto",
+"fr": "Détourer le sujet",
+"hi": "सब्जेक्ट काटें",
+"it": "Scontorna soggetto",
+"ja": "被写体を切り抜く",
+"pt": "Recortar objeto",
+"zh": "抠出主体"
+},
+"takes": "IMAGE",
+"gives": "IMAGE",
+"blurb": {
+"en": "Lifts the main subject off its background.",
+"de": "Hebt das Hauptmotiv vom Hintergrund ab.",
+"es": "Separa el sujeto principal del fondo.",
+"fr": "Détache le sujet principal de son arrière-plan.",
+"hi": "मुख्य चीज़ को बैकग्राउंड से अलग करता है।",
+"it": "Separa il soggetto principale dallo sfondo.",
+"ja": "主な被写体を背景から切り抜きます。",
+"pt": "Separa o objeto principal do fundo.",
+"zh": "把主体从背景中抠出。"
+}
+},
+"returnBy": {
+"title": {
+"en": "Return-by reminder",
+"es": "Aviso de fecha de devolución",
+"fr": "Rappel de date de retour",
+"de": "Erinnerung an die Rückgabefrist",
+"it": "Promemoria per il reso",
+"pt": "Lembrete do prazo de devolução",
+"hi": "वापसी की तारीख का रिमाइंडर",
+"ja": "返品期限のリマインダー",
+"zh": "退货期限提醒"
+},
+"takes": "TEXT",
+"gives": "FILE",
+"blurb": {
+"en": "Puts the last day to return it in your calendar, counted from the receipt's date.",
+"de": "Trägt den letzten Rückgabetag in deinen Kalender ein, gezählt ab dem Belegdatum.",
+"es": "Pone en tu calendario el último día para devolverlo, contado desde la fecha del recibo.",
+"fr": "Inscrit dans votre calendrier le dernier jour de retour, compté depuis la date du reçu.",
+"hi": "रसीद की तारीख से गिनकर लौटाने का आखिरी दिन आपके कैलेंडर में डालता है।",
+"it": "Mette in calendario l'ultimo giorno per il reso, contato dalla data dello scontrino.",
+"ja": "レシートの日付から数えた返品の最終日をカレンダーに入れます。",
+"pt": "Coloca no calendário o último dia para devolver, contado a partir da data do recibo.",
+"zh": "按收据日期计算，把最后退货日加入日历。"
+}
+},
+"wifiQr": {
+"title": {
+"en": "Wi-Fi join code",
+"es": "Código para unirse al Wi-Fi",
+"fr": "Code pour rejoindre le Wi-Fi",
+"de": "WLAN-Beitrittscode",
+"it": "Codice per il Wi-Fi",
+"pt": "Código para entrar no Wi-Fi",
+"hi": "वाई-फ़ाई जोड़ने का कोड",
+"ja": "Wi-Fi接続コード",
+"zh": "Wi-Fi 加入码"
+},
+"takes": "TEXT",
+"gives": "IMAGE",
+"blurb": {
+"en": "Finds the network name and password and makes a code guests scan to join. No typing.",
+"de": "Findet Netzwerkname und Passwort und macht einen Code, den Gäste zum Verbinden scannen. Ohne Tippen.",
+"es": "Encuentra el nombre de la red y la contraseña y crea un código que los invitados escanean para conectarse. Sin escribir.",
+"fr": "Trouve le nom du réseau et le mot de passe et crée un code que les invités scannent pour se connecter. Sans rien taper.",
+"hi": "नेटवर्क का नाम और पासवर्ड ढूँढकर कोड बनाता है जिसे मेहमान स्कैन करके जुड़ते हैं। टाइप करने की ज़रूरत नहीं।",
+"it": "Trova nome della rete e password e crea un codice che gli ospiti scansionano per connettersi. Senza digitare.",
+"ja": "ネットワーク名とパスワードを見つけ、ゲストが読み取るだけで接続できるコードを作ります。入力不要。",
+"pt": "Encontra o nome da rede e a senha e cria um código que os convidados escaneiam para entrar. Sem digitar.",
+"zh": "找出网络名称和密码，生成访客扫码即可连接的二维码，无需输入。"
+}
+},
+"videoShrink": {
+"title": {
+"en": "Shrink video to size",
+"es": "Reducir el vídeo a un tamaño",
+"fr": "Réduire la vidéo à une taille",
+"de": "Video auf Größe verkleinern",
+"it": "Riduci il video a una dimensione",
+"pt": "Reduzir o vídeo para um tamanho",
+"hi": "वीडियो तय साइज़ तक छोटा करें",
+"ja": "動画を指定サイズに縮小",
+"zh": "将视频缩小到指定大小"
+},
+"takes": "VIDEO",
+"gives": "VIDEO",
+"blurb": {
+"en": "Makes a video fit under a size you pick, and leaves its location behind.",
+"de": "Bringt ein Video unter eine gewählte Größe und lässt den Standort weg.",
+"es": "Ajusta un vídeo por debajo del tamaño que elijas y quita su ubicación.",
+"fr": "Fait tenir une vidéo sous la taille choisie et laisse sa localisation de côté.",
+"hi": "वीडियो को चुनी साइज़ से छोटा करता है और लोकेशन हटा देता है।",
+"it": "Fa stare un video sotto la dimensione scelta e ne toglie la posizione.",
+"ja": "動画を選んだサイズ以下にし、位置情報を外します。",
+"pt": "Deixa um vídeo abaixo do tamanho escolhido e tira a localização.",
+"zh": "把视频压到你选的大小以内，并去掉位置信息。"
+}
+},
+"videoStill": {
+"title": {
+"en": "Grab a still",
+"es": "Sacar un fotograma",
+"fr": "Extraire une image fixe",
+"de": "Standbild herausholen",
+"it": "Prendi un fotogramma",
+"pt": "Pegar um quadro",
+"hi": "एक तस्वीर निकालें",
+"ja": "静止画を取り出す",
+"zh": "截取一帧画面"
+},
+"takes": "VIDEO",
+"gives": "IMAGE",
+"blurb": {
+"en": "Picks the sharpest, best-lit frame from the video.",
+"es": "Elige el fotograma más nítido y mejor iluminado del vídeo.",
+"fr": "Choisit l'image la plus nette et la mieux éclairée de la vidéo.",
+"de": "Wählt das schärfste, am besten belichtete Bild aus dem Video.",
+"it": "Sceglie il fotogramma più nitido e luminoso del video.",
+"pt": "Escolhe o quadro mais nítido e bem iluminado do vídeo.",
+"hi": "वीडियो से सबसे साफ़ और रोशन तस्वीर चुनता है।",
+"ja": "動画から一番くっきり明るいコマを選びます。",
+"zh": "从视频中选出最清晰、光线最好的一帧。"
+}
+},
+"videoMute": {
+"title": {
+"en": "Remove the sound",
+"de": "Ton entfernen",
+"es": "Quitar el sonido",
+"fr": "Retirer le son",
+"hi": "आवाज़ हटाएँ",
+"it": "Togli l'audio",
+"ja": "音を消す",
+"pt": "Remover o som",
+"zh": "去掉声音"
+},
+"takes": "VIDEO",
+"gives": "VIDEO",
+"blurb": {
+"en": "The same video with no sound.",
+"de": "Dasselbe Video ohne Ton.",
+"es": "El mismo vídeo sin sonido.",
+"fr": "La même vidéo sans le son.",
+"hi": "वही वीडियो, बिना आवाज़।",
+"it": "Lo stesso video senza audio.",
+"ja": "同じ動画を無音で。",
+"pt": "O mesmo vídeo sem som.",
+"zh": "同一视频，去掉声音。"
+}
+},
+"videoAudio": {
+"title": {
+"en": "Keep only the sound",
+"es": "Conservar solo el sonido",
+"fr": "Garder seulement le son",
+"de": "Nur den Ton behalten",
+"it": "Tieni solo l'audio",
+"pt": "Manter só o som",
+"hi": "सिर्फ़ आवाज़ रखें",
+"ja": "音声だけ残す",
+"zh": "只保留声音"
+},
+"takes": "VIDEO",
+"gives": "AUDIO",
+"blurb": {
+"en": "Just the sound, as an audio file.",
+"de": "Nur der Ton, als Audiodatei.",
+"es": "Solo el sonido, como archivo de audio.",
+"fr": "Seulement le son, en fichier audio.",
+"hi": "सिर्फ़ आवाज़, ऑडियो फ़ाइल के रूप में।",
+"it": "Solo l'audio, come file audio.",
+"ja": "音声だけをオーディオファイルに。",
+"pt": "Só o som, como arquivo de áudio.",
+"zh": "只保留声音，存为音频文件。"
+}
+},
+"stamp": {
+"title": {
+"en": "Sign and stamp",
+"es": "Firmar y sellar",
+"fr": "Signer et tamponner",
+"de": "Unterschreiben und stempeln",
+"it": "Firma e timbra",
+"pt": "Assinar e carimbar",
+"hi": "हस्ताक्षर और मुहर लगाएँ",
+"ja": "署名とスタンプ",
+"zh": "签名和盖章"
+},
+"takes": "IMAGE",
+"gives": "IMAGE",
+"blurb": {
+"en": "Puts your saved signature, your name and today's date where you placed them.",
+"de": "Setzt deine gespeicherte Unterschrift, deinen Namen und das heutige Datum dorthin, wo du sie platziert hast.",
+"es": "Pone tu firma guardada, tu nombre y la fecha de hoy donde los colocaste.",
+"fr": "Place votre signature enregistrée, votre nom et la date du jour là où vous les avez mis.",
+"hi": "आपके सेव किए हस्ताक्षर, नाम और आज की तारीख वहीं लगाता है जहाँ आपने रखे।",
+"it": "Mette la firma salvata, il tuo nome e la data di oggi dove li hai posizionati.",
+"ja": "保存した署名、名前、今日の日付を、置いた場所に入れます。",
+"pt": "Coloca sua assinatura salva, seu nome e a data de hoje onde você posicionou.",
+"zh": "把保存的签名、你的名字和今天的日期放到你指定的位置。"
+}
+},
+"videoTrim": {
+"title": {
+"en": "Keep the start or the end",
+"es": "Quedarse con el principio o el final",
+"fr": "Garder le début ou la fin",
+"de": "Anfang oder Ende behalten",
+"it": "Tieni l'inizio o la fine",
+"pt": "Manter o início ou o fim",
+"hi": "शुरू या अंत का हिस्सा रखें",
+"ja": "最初か最後を残す",
+"zh": "保留开头或结尾"
+},
+"takes": "VIDEO",
+"gives": "VIDEO",
+"blurb": {
+"en": "Keeps the first or last part, for stories and status posts with a time limit.",
+"de": "Behält den Anfang oder das Ende, für Stories und Statusbeiträge mit Zeitlimit.",
+"es": "Conserva el principio o el final, para historias y estados con límite de tiempo.",
+"fr": "Garde le début ou la fin, pour les stories et statuts limités dans le temps.",
+"hi": "शुरुआत या अंत रखता है, समय-सीमा वाली स्टोरी और स्टेटस के लिए।",
+"it": "Tiene l'inizio o la fine, per storie e stati con limite di tempo.",
+"ja": "時間制限のあるストーリーやステータス用に、最初か最後を残します。",
+"pt": "Mantém o começo ou o fim, para stories e status com limite de tempo.",
+"zh": "保留开头或结尾，适合有时长限制的快拍和状态。"
+}
+},
+"videoGif": {
+"title": {
+"en": "Make a GIF",
+"de": "GIF erstellen",
+"es": "Crear un GIF",
+"fr": "Créer un GIF",
+"hi": "GIF बनाएँ",
+"it": "Crea una GIF",
+"ja": "GIFを作る",
+"pt": "Criar um GIF",
+"zh": "做个 GIF"
+},
+"takes": "VIDEO",
+"gives": "FILE",
+"blurb": {
+"en": "Turns the first few seconds into a GIF that plays anywhere.",
+"es": "Convierte los primeros segundos en un GIF que se ve en cualquier parte.",
+"fr": "Transforme les premières secondes en GIF lisible partout.",
+"de": "Macht aus den ersten Sekunden ein GIF, das überall läuft.",
+"it": "Trasforma i primi secondi in una GIF che funziona ovunque.",
+"pt": "Transforma os primeiros segundos em um GIF que roda em qualquer lugar.",
+"hi": "पहले कुछ सेकंड को कहीं भी चलने वाले GIF में बदलता है।",
+"ja": "最初の数秒を、どこでも再生できるGIFにします。",
+"zh": "把开头几秒做成到处都能播放的 GIF。"
+}
+},
+"videoRotate": {
+"title": {
+"en": "Turn it",
+"es": "Girarlo",
+"fr": "Le faire pivoter",
+"de": "Drehen",
+"it": "Ruotalo",
+"pt": "Girar",
+"hi": "घुमाएँ",
+"ja": "回転する",
+"zh": "旋转"
+},
+"takes": "VIDEO",
+"gives": "VIDEO",
+"blurb": {
+"en": "Turns a sideways or upside-down video the right way up.",
+"de": "Dreht ein seitliches oder kopfstehendes Video richtig herum.",
+"es": "Endereza un vídeo de lado o al revés.",
+"fr": "Remet à l'endroit une vidéo de travers ou à l'envers.",
+"hi": "टेढ़े या उल्टे वीडियो को सीधा करता है।",
+"it": "Raddrizza un video girato di lato o al contrario.",
+"ja": "横向きや逆さまの動画を正しい向きに直します。",
+"pt": "Desvira um vídeo de lado ou de cabeça para baixo.",
+"zh": "把横着或倒过来的视频转正。"
+}
+},
+"videoVertical": {
+"title": {
+"en": "Crop to tall (9:16)",
+"es": "Recortar en vertical (9:16)",
+"fr": "Recadrer en vertical (9:16)",
+"de": "Hochkant zuschneiden (9:16)",
+"it": "Ritaglia in verticale (9:16)",
+"pt": "Cortar na vertical (9:16)",
+"hi": "खड़े आकार में काटें (9:16)",
+"ja": "縦長に切り抜く（9:16）",
+"zh": "裁成竖版（9:16）"
+},
+"takes": "VIDEO",
+"gives": "VIDEO",
+"blurb": {
+"en": "Crops the middle to the tall shape phones and stories use.",
+"de": "Schneidet die Mitte auf das hohe Format, das Telefone und Stories nutzen.",
+"es": "Recorta el centro al formato vertical que usan los móviles y las historias.",
+"fr": "Recadre le centre au format haut des téléphones et des stories.",
+"hi": "बीच का हिस्सा उस लंबे आकार में काटता है जो फ़ोन और स्टोरी में चलता है।",
+"it": "Ritaglia il centro nel formato verticale di telefoni e storie.",
+"ja": "中央を、スマホやストーリー用の縦長に切り抜きます。",
+"pt": "Corta o centro no formato vertical que celulares e stories usam.",
+"zh": "将中间部分裁成手机和快拍使用的竖屏比例。"
+}
+},
+"videoCaptions": {
+"title": {
+"en": "Add captions",
+"es": "Añadir subtítulos",
+"fr": "Ajouter des sous-titres",
+"de": "Untertitel hinzufügen",
+"it": "Aggiungi sottotitoli",
+"pt": "Adicionar legendas",
+"hi": "कैप्शन जोड़ें",
+"ja": "字幕を付ける",
+"zh": "添加字幕"
+},
+"takes": "VIDEO",
+"gives": "VIDEO",
+"blurb": {
+"en": "Listens to the video and writes what is said along the bottom.",
+"de": "Hört das Video an und schreibt unten mit, was gesagt wird.",
+"es": "Escucha el vídeo y escribe abajo lo que se dice.",
+"fr": "Écoute la vidéo et écrit en bas ce qui est dit.",
+"hi": "वीडियो सुनकर नीचे लिखता है कि क्या कहा गया।",
+"it": "Ascolta il video e scrive in basso cosa si dice.",
+"ja": "動画を聞き取り、話している内容を下に表示します。",
+"pt": "Ouve o vídeo e escreve embaixo o que é dito.",
+"zh": "听取视频内容，并在底部写出所说的话。"
+}
+},
+"speechText": {
+"title": {
+"en": "Write out what is said",
+"es": "Escribir lo que se dice",
+"fr": "Écrire ce qui est dit",
+"de": "Gesprochenes aufschreiben",
+"it": "Scrivi ciò che viene detto",
+"pt": "Escrever o que é dito",
+"hi": "बोली गई बात लिखें",
+"ja": "話した内容を文字にする",
+"zh": "把说的话写成文字"
+},
+"takes": "AUDIO",
+"gives": "TEXT",
+"blurb": {
+"en": "Turns a voice memo or any recording into text. The recording stays on this phone.",
+"de": "Macht aus einer Sprachmemo oder Aufnahme Text. Die Aufnahme bleibt auf diesem Telefon.",
+"es": "Convierte una nota de voz o cualquier grabación en texto. La grabación se queda en este teléfono.",
+"fr": "Transforme un mémo vocal ou un enregistrement en texte. L'enregistrement reste sur ce téléphone.",
+"hi": "वॉइस मेमो या किसी भी रिकॉर्डिंग को टेक्स्ट बनाता है। रिकॉर्डिंग इसी फ़ोन पर रहती है।",
+"it": "Trasforma un memo vocale o una registrazione in testo. La registrazione resta su questo telefono.",
+"ja": "ボイスメモや録音を文字にします。録音はこの端末に残ります。",
+"pt": "Transforma um memorando de voz ou gravação em texto. A gravação fica neste telefone.",
+"zh": "把语音备忘录或任意录音转成文字，录音保留在这部手机上。"
+}
+},
+"readAloud": {
+"title": {
+"en": "Read it aloud",
+"de": "Vorlesen",
+"es": "Leer en voz alta",
+"fr": "Lire à voix haute",
+"hi": "ज़ोर से पढ़ें",
+"it": "Leggi ad alta voce",
+"ja": "読み上げる",
+"pt": "Ler em voz alta",
+"zh": "朗读"
+},
+"takes": "TEXT",
+"gives": "AUDIO",
+"blurb": {
+"en": "Reads the text into an audio file you can listen to later.",
+"de": "Liest den Text in eine Audiodatei zum späteren Anhören.",
+"es": "Lee el texto en un archivo de audio para escucharlo después.",
+"fr": "Lit le texte dans un fichier audio à écouter plus tard.",
+"hi": "टेक्स्ट को ऑडियो फ़ाइल में पढ़ता है ताकि बाद में सुन सकें।",
+"it": "Legge il testo in un file audio da ascoltare dopo.",
+"ja": "文章を読み上げて、あとで聞ける音声ファイルにします。",
+"pt": "Lê o texto num arquivo de áudio para ouvir depois.",
+"zh": "把文字朗读成音频文件，方便稍后收听。"
+}
+},
+"translate": {
+"title": {
+"en": "Translate",
+"de": "Übersetzen",
+"es": "Traducir",
+"fr": "Traduire",
+"hi": "अनुवाद",
+"it": "Traduci",
+"ja": "翻訳",
+"pt": "Traduzir",
+"zh": "翻译"
+},
+"takes": "TEXT",
+"gives": "TEXT",
+"blurb": {
+"en": "Puts the text into the language you pick. Works out the original language itself.",
+"de": "Übersetzt den Text in die gewählte Sprache. Die Ausgangssprache erkennt es selbst.",
+"es": "Pasa el texto al idioma que elijas. Detecta solo el idioma original.",
+"fr": "Traduit le texte dans la langue choisie. Il reconnaît seul la langue d'origine.",
+"hi": "टेक्स्ट को आपकी चुनी भाषा में बदलता है। मूल भाषा खुद पहचान लेता है।",
+"it": "Traduce il testo nella lingua scelta. Riconosce da solo la lingua originale.",
+"ja": "選んだ言語に翻訳します。元の言語は自動で判別します。",
+"pt": "Traduz o texto para o idioma escolhido. Descobre sozinho o idioma original.",
+"zh": "把文字翻译成你选的语言，原语言自动识别。"
+}
+},
+"rewrite": {
+"title": {
+"en": "Rewrite it",
+"es": "Reescribirlo",
+"fr": "Le réécrire",
+"de": "Umschreiben",
+"it": "Riscrivilo",
+"pt": "Reescrever",
+"hi": "दोबारा लिखें",
+"ja": "書き直す",
+"zh": "改写"
+},
+"takes": "TEXT",
+"gives": "TEXT",
+"blurb": {
+"en": "Rewrites the text clearer, shorter, friendlier or more formal.",
+"de": "Schreibt den Text klarer, kürzer, freundlicher oder förmlicher.",
+"es": "Reescribe el texto más claro, corto, amable o formal.",
+"fr": "Réécrit le texte plus clair, plus court, plus aimable ou plus formel.",
+"hi": "टेक्स्ट को ज़्यादा साफ़, छोटा, दोस्ताना या औपचारिक बनाता है।",
+"it": "Riscrive il testo più chiaro, corto, cordiale o formale.",
+"ja": "文章をわかりやすく、短く、親しみやすく、または丁寧に書き直します。",
+"pt": "Reescreve o texto mais claro, curto, simpático ou formal.",
+"zh": "把文字改写得更清晰、更简短、更友好或更正式。"
+}
+},
+"readCode": {
+"title": {
+"en": "Read a QR or barcode",
+"es": "Leer un QR o código de barras",
+"fr": "Lire un QR ou un code-barres",
+"de": "QR- oder Barcode lesen",
+"it": "Leggi un QR o codice a barre",
+"pt": "Ler um QR ou código de barras",
+"hi": "QR या बारकोड पढ़ें",
+"ja": "QR・バーコードを読む",
+"zh": "读取二维码或条形码"
+},
+"takes": "IMAGE",
+"gives": "TEXT",
+"blurb": {
+"en": "Reads what a QR code or barcode says, without opening it.",
+"de": "Liest, was ein QR-Code oder Barcode enthält, ohne ihn zu öffnen.",
+"es": "Lee lo que dice un código QR o de barras sin abrirlo.",
+"fr": "Lit ce que contient un QR code ou un code-barres sans l'ouvrir.",
+"hi": "QR कोड या बारकोड में क्या है, बिना खोले पढ़ता है।",
+"it": "Legge cosa dice un codice QR o a barre senza aprirlo.",
+"ja": "QRコードやバーコードの中身を、開かずに読み取ります。",
+"pt": "Lê o que um código QR ou de barras diz, sem abri-lo.",
+"zh": "读取二维码或条形码的内容，而不打开它。"
+}
+},
+"pageText": {
+"title": {
+"en": "Read the page at a link",
+"es": "Leer la página de un enlace",
+"fr": "Lire la page d'un lien",
+"de": "Seite hinter einem Link lesen",
+"it": "Leggi la pagina di un link",
+"pt": "Ler a página de um link",
+"hi": "लिंक का पेज पढ़ें",
+"ja": "リンク先のページを読む",
+"zh": "读取链接中的网页"
+},
+"takes": "TEXT",
+"gives": "TEXT",
+"blurb": {
+"en": "Opens the link and keeps only the words: no menus, ads or pop-ups.",
+"de": "Öffnet den Link und behält nur die Wörter: keine Menüs, Werbung oder Pop-ups.",
+"es": "Abre el enlace y se queda solo con el texto: sin menús, anuncios ni ventanas.",
+"fr": "Ouvre le lien et ne garde que le texte : ni menus, ni pubs, ni fenêtres.",
+"hi": "लिंक खोलकर सिर्फ़ शब्द रखता है: कोई मेन्यू, विज्ञापन या पॉप-अप नहीं।",
+"it": "Apre il link e tiene solo le parole: niente menu, pubblicità o pop-up.",
+"ja": "リンクを開いて本文だけを残します。メニューや広告、ポップアップはなし。",
+"pt": "Abre o link e fica só com o texto: sem menus, anúncios ou pop-ups.",
+"zh": "打开链接只保留正文：没有菜单、广告或弹窗。"
+}
+},
+"textPdf": {
+"title": {
+"en": "Text to PDF",
+"es": "Texto a PDF",
+"fr": "Texte en PDF",
+"de": "Text in PDF",
+"it": "Testo in PDF",
+"pt": "Texto em PDF",
+"hi": "टेक्स्ट से PDF",
+"ja": "テキストをPDFに",
+"zh": "文字转 PDF"
+},
+"takes": "TEXT",
+"gives": "PDF",
+"blurb": {
+"en": "Lays the text out as a clean PDF.",
+"de": "Setzt den Text als sauberes PDF.",
+"es": "Pone el texto en un PDF limpio.",
+"fr": "Met le texte en page dans un PDF propre.",
+"hi": "टेक्स्ट को साफ़ PDF में बनाता है।",
+"it": "Impagina il testo in un PDF pulito.",
+"ja": "文章をきれいなPDFにします。",
+"pt": "Diagrama o texto num PDF limpo.",
+"zh": "把文字排成整洁的 PDF。"
+}
+},
+"pdfShrink": {
+"title": {
+"en": "Shrink the PDF",
+"es": "Reducir el PDF",
+"fr": "Réduire le PDF",
+"de": "PDF verkleinern",
+"it": "Riduci il PDF",
+"pt": "Reduzir o PDF",
+"hi": "PDF छोटा करें",
+"ja": "PDFを縮小",
+"zh": "缩小 PDF"
+},
+"takes": "PDF",
+"gives": "PDF",
+"blurb": {
+"en": "Makes a PDF smaller, so it fits in an email or an upload form.",
+"es": "Hace el PDF más pequeño para que quepa en un correo o formulario.",
+"fr": "Réduit le PDF pour qu'il passe dans un e-mail ou un formulaire.",
+"de": "Macht die PDF kleiner, damit sie in eine E-Mail oder ein Formular passt.",
+"it": "Riduce il PDF perché entri in un'email o in un modulo.",
+"pt": "Deixa o PDF menor para caber em um e-mail ou formulário.",
+"hi": "PDF छोटी करता है ताकि ईमेल या फ़ॉर्म में आ जाए।",
+"ja": "メールやフォームに送れるようPDFを小さくします。",
+"zh": "缩小 PDF，方便发邮件或上传。"
+}
+},
+"pdfLock": {
+"title": {
+"en": "Lock with a password",
+"es": "Bloquear con contraseña",
+"fr": "Verrouiller avec un mot de passe",
+"de": "Mit Passwort sperren",
+"it": "Blocca con una password",
+"pt": "Bloquear com senha",
+"hi": "पासवर्ड से लॉक करें",
+"ja": "パスワードでロック",
+"zh": "用密码锁定"
+},
+"takes": "PDF",
+"gives": "PDF",
+"blurb": {
+"en": "Asks for a password before the PDF opens.",
+"es": "Pide una contraseña antes de abrir el PDF.",
+"fr": "Demande un mot de passe avant d'ouvrir le PDF.",
+"de": "Fragt nach einem Passwort, bevor die PDF aufgeht.",
+"it": "Chiede una password prima di aprire il PDF.",
+"pt": "Pede uma senha antes de abrir o PDF.",
+"hi": "PDF खुलने से पहले पासवर्ड माँगता है।",
+"ja": "PDFを開く前にパスワードを求めます。",
+"zh": "打开 PDF 前要求输入密码。"
+}
+},
+"pdfPages": {
+"title": {
+"en": "Keep some pages",
+"es": "Quedarse con algunas páginas",
+"fr": "Garder certaines pages",
+"de": "Einige Seiten behalten",
+"it": "Tieni alcune pagine",
+"pt": "Manter algumas páginas",
+"hi": "कुछ पेज रखें",
+"ja": "一部のページを残す",
+"zh": "保留部分页面"
+},
+"takes": "PDF",
+"gives": "PDF",
+"blurb": {
+"en": "Keeps only the pages you list. Leave it empty to keep them all.",
+"de": "Behält nur die genannten Seiten. Leer lassen, um alle zu behalten.",
+"es": "Conserva solo las páginas que indiques. Déjalo vacío para conservarlas todas.",
+"fr": "Ne garde que les pages indiquées. Laissez vide pour toutes les garder.",
+"hi": "सिर्फ़ बताए गए पेज रखता है। सब रखने के लिए खाली छोड़ें।",
+"it": "Tiene solo le pagine indicate. Lascia vuoto per tenerle tutte.",
+"ja": "指定したページだけ残します。空欄ならすべて残します。",
+"pt": "Mantém só as páginas indicadas. Deixe vazio para manter todas.",
+"zh": "只保留你列出的页面，留空则全部保留。"
+}
+},
+"pdfText": {
+"title": {
+"en": "Read the PDF's words",
+"es": "Leer el texto del PDF",
+"fr": "Lire le texte du PDF",
+"de": "Text der PDF lesen",
+"it": "Leggi il testo del PDF",
+"pt": "Ler o texto do PDF",
+"hi": "PDF का टेक्स्ट पढ़ें",
+"ja": "PDFの文字を読む",
+"zh": "读取 PDF 中的文字"
+},
+"takes": "PDF",
+"gives": "TEXT",
+"blurb": {
+"en": "Pulls the words out of a PDF.",
+"es": "Saca el texto de un PDF.",
+"fr": "Extrait le texte d'un PDF.",
+"de": "Holt den Text aus einer PDF.",
+"it": "Estrae il testo da un PDF.",
+"pt": "Extrai o texto de um PDF.",
+"hi": "PDF से टेक्स्ट निकालता है।",
+"ja": "PDFから文字を取り出します。",
+"zh": "提取 PDF 中的文字。"
+}
+},
+"sticker": {
+"title": {
+"en": "Make a sticker",
+"de": "Sticker machen",
+"es": "Crear sticker",
+"fr": "Créer un autocollant",
+"hi": "स्टिकर बनाएं",
+"it": "Crea uno sticker",
+"ja": "ステッカーにする",
+"pt": "Fazer figurinha",
+"zh": "做成贴纸"
+},
+"takes": "IMAGE",
+"gives": "PHOTO_FILE",
+"blurb": {
+"en": "Cuts out the person, pet or object and gives it a white edge, ready for WhatsApp or Messages.",
+"de": "Schneidet die Person, das Tier oder den Gegenstand aus und gibt ihm einen weißen Rand – bereit für WhatsApp oder Nachrichten.",
+"es": "Recorta a la persona, mascota u objeto y le pone un borde blanco, listo para WhatsApp o Mensajes.",
+"fr": "Détoure la personne, l'animal ou l'objet et lui ajoute un contour blanc, prêt pour WhatsApp ou Messages.",
+"hi": "व्यक्ति, पालतू या वस्तु को काटकर सफ़ेद किनारा देता है — WhatsApp या Messages के लिए तैयार।",
+"it": "Ritaglia la persona, l'animale o l'oggetto e gli dà un bordo bianco, pronto per WhatsApp o Messaggi.",
+"ja": "人・ペット・物を切り抜いて白いふちを付け、WhatsAppやメッセージですぐ使えます。",
+"pt": "Recorta a pessoa, o pet ou o objeto e põe uma borda branca, pronto para WhatsApp ou Mensagens.",
+"zh": "抠出人物、宠物或物体并加上白边，可直接用于 WhatsApp 或信息。"
+}
+},
+"emojiFaces": {
+"title": {
+"en": "Emoji over faces",
+"es": "Emojis sobre las caras",
+"fr": "Emojis sur les visages",
+"de": "Emojis über Gesichter",
+"it": "Emoji sui volti",
+"pt": "Emojis sobre os rostos",
+"hi": "चेहरों पर इमोजी",
+"ja": "顔に絵文字",
+"zh": "用表情遮住人脸"
+},
+"takes": "IMAGE",
+"gives": "IMAGE",
+"blurb": {
+"en": "Puts an emoji over every face. Handy for posting a photo without showing who is in it.",
+"de": "Legt ein Emoji über jedes Gesicht. Praktisch, um ein Foto zu posten, ohne zu zeigen, wer drauf ist.",
+"es": "Pone un emoji sobre cada cara. Útil para publicar una foto sin mostrar quién sale.",
+"fr": "Met un emoji sur chaque visage. Pratique pour publier une photo sans montrer qui y figure.",
+"hi": "हर चेहरे पर इमोजी लगाता है। बिना यह दिखाए फ़ोटो पोस्ट करने के लिए कि कौन है।",
+"it": "Mette un'emoji su ogni volto. Comodo per pubblicare una foto senza mostrare chi c'è.",
+"ja": "すべての顔に絵文字を重ねます。写っている人を見せずに投稿したいときに便利。",
+"pt": "Põe um emoji em cada rosto. Útil para postar uma foto sem mostrar quem aparece.",
+"zh": "在每张脸上盖一个表情，发照片时不暴露是谁。"
+}
+},
+"meme": {
+"title": {
+"en": "Add meme text",
+"es": "Añadir texto de meme",
+"fr": "Ajouter un texte de mème",
+"de": "Meme-Text hinzufügen",
+"it": "Aggiungi testo da meme",
+"pt": "Adicionar texto de meme",
+"hi": "मीम टेक्स्ट जोड़ें",
+"ja": "ミームの文字を入れる",
+"zh": "添加梗图文字"
+},
+"takes": "IMAGE",
+"gives": "IMAGE",
+"blurb": {
+"en": "Big white words across the top and bottom of the photo.",
+"de": "Große weiße Wörter oben und unten auf dem Foto.",
+"es": "Palabras grandes y blancas arriba y abajo de la foto.",
+"fr": "De grands mots blancs en haut et en bas de la photo.",
+"hi": "फ़ोटो के ऊपर और नीचे बड़े सफ़ेद शब्द।",
+"it": "Grandi parole bianche in alto e in basso sulla foto.",
+"ja": "写真の上と下に大きな白い文字。",
+"pt": "Palavras grandes e brancas em cima e embaixo da foto.",
+"zh": "在照片上下方加上醒目的白色大字。"
+}
+},
+"emojiMosaic": {
+"title": {
+"en": "Rebuild it from emojis",
+"es": "Rehacerlo con emojis",
+"fr": "Le refaire en emojis",
+"de": "Aus Emojis nachbauen",
+"it": "Ricostruiscilo con gli emoji",
+"pt": "Refazer com emojis",
+"hi": "इमोजी से दोबारा बनाएँ",
+"ja": "絵文字で作り直す",
+"zh": "用表情重新拼出"
+},
+"takes": "IMAGE",
+"gives": "IMAGE",
+"blurb": {
+"en": "Rebuilds the photo out of hundreds of emojis. Zoom in to see them.",
+"de": "Baut das Foto aus Hunderten Emojis neu. Zum Sehen hineinzoomen.",
+"es": "Reconstruye la foto con cientos de emojis. Amplía para verlos.",
+"fr": "Reconstitue la photo avec des centaines d'émojis. Zoomez pour les voir.",
+"hi": "फ़ोटो को सैकड़ों इमोजी से दोबारा बनाता है। देखने के लिए ज़ूम करें।",
+"it": "Ricostruisce la foto con centinaia di emoji. Ingrandisci per vederle.",
+"ja": "何百もの絵文字で写真を描き直します。拡大すると見えます。",
+"pt": "Refaz a foto com centenas de emojis. Dê zoom para ver.",
+"zh": "用数百个表情重新拼出照片，放大即可看到。"
+}
+},
+"videoSpeed": {
+"title": {
+"en": "Slow it down or speed it up",
+"es": "Ralentizar o acelerar",
+"fr": "Ralentir ou accélérer",
+"de": "Verlangsamen oder beschleunigen",
+"it": "Rallenta o accelera",
+"pt": "Desacelerar ou acelerar",
+"hi": "धीमा या तेज़ करें",
+"ja": "速度を変える",
+"zh": "放慢或加快"
+},
+"takes": "VIDEO",
+"gives": "VIDEO",
+"blurb": {
+"en": "1.5× to 10× faster or slower, or your own number. Full size and quality, voices at their own pitch.",
+"es": "De 1,5× a 10× más rápido o más lento, o tu propio número. Tamaño y calidad completos, voces en su tono.",
+"fr": "De 1,5× à 10× plus rapide ou plus lent, ou votre propre nombre. Taille et qualité d'origine, voix à leur hauteur.",
+"de": "1,5× bis 10× schneller oder langsamer, oder deine eigene Zahl. Volle Größe und Qualität, Stimmen in ihrer Tonhöhe.",
+"it": "Da 1,5× a 10× più veloce o più lento, o il tuo numero. Dimensioni e qualità piene, voci al loro tono.",
+"pt": "De 1,5× a 10× mais rápido ou mais lento, ou seu próprio número. Tamanho e qualidade originais, vozes no tom natural.",
+"hi": "1.5× से 10× तेज़ या धीमा, या आपका अपना नंबर। पूरा आकार और क्वालिटी, आवाज़ें अपने सुर में।",
+"ja": "1.5倍から10倍まで速く、または遅く。好きな数字も可。元のサイズと画質のまま、声の高さも変わりません。",
+"zh": "快或慢 1.5 到 10 倍,或自定义数字。保持原尺寸和画质,人声音调不变。"
+}
+},
+"videoLoop": {
+"title": {
+"en": "Boomerang GIF",
+"es": "GIF bumerán",
+"fr": "GIF boomerang",
+"de": "Boomerang-GIF",
+"it": "GIF boomerang",
+"pt": "GIF bumerangue",
+"hi": "बूमरैंग GIF",
+"ja": "ブーメランGIF",
+"zh": "回旋 GIF"
+},
+"takes": "VIDEO",
+"gives": "FILE",
+"blurb": {
+"en": "The first couple of seconds played forwards and back, as a GIF that loops for ever.",
+"es": "Los primeros segundos hacia delante y hacia atrás, en un GIF sin fin.",
+"fr": "Les premières secondes à l'endroit puis à l'envers, en GIF sans fin.",
+"de": "Die ersten Sekunden vor und zurück, als Endlos-GIF.",
+"it": "I primi secondi avanti e indietro, in una GIF infinita.",
+"pt": "Os primeiros segundos para a frente e para trás, em um GIF sem fim.",
+"hi": "पहले कुछ सेकंड आगे और पीछे, लगातार चलने वाले GIF में।",
+"ja": "最初の数秒を前後に再生し、ずっと繰り返すGIFにします。",
+"zh": "把开头几秒正放再倒放，做成循环 GIF。"
+}
+},
+"artFilter": {
+"title": {
+"en": "Sketch, comic or pop art",
+"es": "Boceto, cómic o pop art",
+"fr": "Croquis, BD ou pop art",
+"de": "Skizze, Comic oder Pop-Art",
+"it": "Schizzo, fumetto o pop art",
+"pt": "Esboço, quadrinhos ou pop art",
+"hi": "स्केच, कॉमिक या पॉप आर्ट",
+"ja": "スケッチ・漫画・ポップアート",
+"zh": "素描、漫画或波普艺术"
+},
+"takes": "IMAGE",
+"gives": "IMAGE",
+"blurb": {
+"en": "Redraws the photo as a pencil sketch, a comic, black and white or pop art.",
+"de": "Zeichnet das Foto als Bleistiftskizze, Comic, Schwarz-Weiß oder Pop-Art neu.",
+"es": "Redibuja la foto como boceto a lápiz, cómic, blanco y negro o pop art.",
+"fr": "Redessine la photo en croquis au crayon, BD, noir et blanc ou pop art.",
+"hi": "फ़ोटो को पेंसिल स्केच, कॉमिक, ब्लैक-एंड-व्हाइट या पॉप आर्ट में बनाता है।",
+"it": "Ridisegna la foto come schizzo a matita, fumetto, bianco e nero o pop art.",
+"ja": "写真を鉛筆スケッチ、コミック、モノクロ、ポップアートに描き直します。",
+"pt": "Redesenha a foto como esboço a lápis, quadrinho, preto e branco ou pop art.",
+"zh": "把照片重绘为铅笔素描、漫画、黑白或波普艺术风格。"
+}
+},
+"voiceChange": {
+"title": {
+"en": "Change the voice",
+"de": "Stimme ändern",
+"es": "Cambiar la voz",
+"fr": "Changer la voix",
+"hi": "आवाज़ बदलें",
+"it": "Cambia la voce",
+"ja": "声を変える",
+"pt": "Mudar a voz",
+"zh": "变声"
+},
+"takes": "AUDIO",
+"gives": "AUDIO",
+"blurb": {
+"en": "Plays the recording as a chipmunk, a deep voice or a giant.",
+"de": "Spielt die Aufnahme als Streifenhörnchen, tiefe Stimme oder Riese ab.",
+"es": "Reproduce la grabación como ardilla, voz grave o gigante.",
+"fr": "Joue l'enregistrement en tamia, en voix grave ou en géant.",
+"hi": "रिकॉर्डिंग को चिपमंक, भारी आवाज़ या दानव की आवाज़ में चलाता है।",
+"it": "Riproduce la registrazione come scoiattolo, voce profonda o gigante.",
+"ja": "録音をリス、低い声、巨人の声で再生します。",
+"pt": "Toca a gravação como esquilo, voz grave ou gigante.",
+"zh": "以花栗鼠、低沉声或巨人声播放录音。"
+}
+},
+"videoCelebrate": {
+"title": {
+"en": "Decorate it for a celebration",
+"de": "Für ein Fest schmücken",
+"es": "Decorarlo para una celebración",
+"fr": "Le décorer pour une fête",
+"hi": "इसे उत्सव के लिए सजाएँ",
+"it": "Decoralo per una festa",
+"ja": "お祝い用に飾る",
+"pt": "Decorar para uma celebração",
+"zh": "为节日装饰它"
+},
+"takes": "VIDEO",
+"gives": "VIDEO",
+"blurb": {
+"en": "Snow, fireworks, diyas, lanterns — any of 50 celebrations, or one you type — with the greeting placed clear of faces.",
+"de": "Schnee, Feuerwerk, Diyas, Laternen – eins von 50 Festen oder eins, das du eintippst – mit dem Gruß abseits der Gesichter.",
+"es": "Nieve, fuegos, diyas, farolillos —cualquiera de 50 celebraciones o la que escribas— con el saludo lejos de las caras.",
+"fr": "Neige, feux d'artifice, diyas, lanternes — 50 fêtes ou celle que vous tapez — avec le message loin des visages.",
+"hi": "बर्फ़, आतिशबाज़ी, दीये, लालटेन — 50 में से कोई भी उत्सव या जो आप लिखें — शुभकामना चेहरों से दूर।",
+"it": "Neve, fuochi, diya, lanterne — una delle 50 feste o quella che scrivi — con l'augurio lontano dai volti.",
+"ja": "雪、花火、ディヤ、ランタン — 50のお祝いから、または入力したもの — あいさつは顔から離して。",
+"pt": "Neve, fogos, diyas, lanternas — qualquer uma de 50 celebrações ou a que digitar — com a saudação longe dos rostos.",
+"zh": "雪花、烟花、油灯、灯笼——50 个节日任选或自己输入——祝福语不挡脸。"
+}
+},
+"postTo": {
+"title": {
+"en": "Get it ready to post",
+"de": "Zum Posten vorbereiten",
+"es": "Prepararlo para publicar",
+"fr": "La préparer à publier",
+"hi": "पोस्ट के लिए तैयार करें",
+"it": "Preparalo da pubblicare",
+"ja": "投稿用に準備",
+"pt": "Preparar para publicar",
+"zh": "准备好发布"
+},
+"takes": "VIDEO",
+"gives": "VIDEO",
+"blurb": {
+"en": "The right shape, length and size for TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X or WhatsApp Status, then it opens the app.",
+"de": "Die richtige Form, Länge und Größe für TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X oder WhatsApp-Status – dann öffnet sich die App.",
+"es": "La forma, duración y tamaño correctos para TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X o Estados de WhatsApp; luego abre la app.",
+"fr": "Le bon format, la bonne durée et la bonne taille pour TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X ou le Statut WhatsApp, puis l'appli s'ouvre.",
+"hi": "TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X या WhatsApp Status के लिए सही आकार, लंबाई और साइज़, फिर ऐप खुलता है।",
+"it": "La forma, la durata e le dimensioni giuste per TikTok, Reels, Storie, Shorts, YouTube, Facebook, Snapchat, X o lo Stato di WhatsApp, poi si apre l'app.",
+"ja": "TikTok、リール、ストーリーズ、ショート、YouTube、Facebook、Snapchat、X、WhatsAppステータスに合う形・長さ・サイズにして、アプリを開きます。",
+"pt": "A forma, a duração e o tamanho certos para TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X ou Estado do WhatsApp, e depois abre a app.",
+"zh": "为 TikTok、Reels、快拍、Shorts、YouTube、Facebook、Snapchat、X 或 WhatsApp 状态调整为合适的形状、时长和大小，然后打开应用。"
+}
+}
+},
+"flows": [
+{
+"name": {
+"en": "List what's on a receipt",
+"es": "Listar lo que hay en un recibo",
+"fr": "Lister ce qu'il y a sur un reçu",
+"de": "Auflisten, was auf einem Beleg steht",
+"it": "Elenca cosa c'è su uno scontrino",
+"pt": "Listar o que há em um recibo",
+"hi": "रसीद पर क्या है, उसकी सूची बनाएँ",
+"ja": "レシートの内容を一覧にする",
+"zh": "列出小票上的内容"
+},
+"steps": [
+"readText",
+"pullReceipt"
+]
+},
+{
+"name": {
+"en": "Shrink a photo to under 2 MB",
+"de": "Ein Foto auf unter 2 MB verkleinern",
+"es": "Reducir una foto a menos de 2 MB",
+"fr": "Réduire une photo sous 2 Mo",
+"hi": "फ़ोटो को 2 MB से छोटा करें",
+"it": "Riduci una foto sotto 2 MB",
+"ja": "写真を2MB未満に",
+"pt": "Reduzir uma foto abaixo de 2 MB",
+"zh": "把照片压到2 MB以下"
+},
+"steps": [
+"shrinkImage"
+]
+},
+{
+"name": {
+"en": "Make a photo safe to share",
+"de": "Ein Foto sicher zum Teilen machen",
+"es": "Haz que una foto sea segura para compartir",
+"fr": "Rends une photo sûre à partager",
+"hi": "फ़ोटो को शेयर करने लायक सुरक्षित बनाएँ",
+"it": "Rendi una foto sicura da condividere",
+"ja": "写真を安全に共有できる状態に",
+"pt": "Deixe uma foto segura para compartilhar",
+"zh": "让照片可以安全分享"
+},
+"steps": [
+"stripLocation"
+]
+},
+{
+"name": {
+"en": "Turn a business card into a contact",
+"de": "Visitenkarte in einen Kontakt verwandeln",
+"es": "Convierte una tarjeta de visita en un contacto",
+"fr": "Transforme une carte de visite en contact",
+"hi": "बिज़नेस कार्ड को कॉन्टैक्ट में बदलें",
+"it": "Trasforma un biglietto da visita in un contatto",
+"ja": "名刺を連絡先に",
+"pt": "Transforme um cartão de visita num contato",
+"zh": "把名片变成联系人"
+},
+"steps": [
+"readText",
+"businessCard"
+]
+},
+{
+"name": {
+"en": "Turn a poster into a calendar event",
+"de": "Ein Plakat in einen Kalendertermin verwandeln",
+"es": "Convierte un cartel en un evento del calendario",
+"fr": "Transforme une affiche en événement d'agenda",
+"hi": "पोस्टर को कैलेंडर इवेंट में बदलें",
+"it": "Trasforma una locandina in un evento del calendario",
+"ja": "ポスターをカレンダーの予定に",
+"pt": "Transforme um cartaz num evento da agenda",
+"zh": "把海报变成日历事件"
+},
+"steps": [
+"readText",
+"calendarEvent"
+]
+},
+{
+"name": {
+"en": "Turn a whiteboard into a task list",
+"de": "Ein Whiteboard in eine Aufgabenliste verwandeln",
+"es": "Convierte una pizarra en una lista de tareas",
+"fr": "Transforme un tableau blanc en liste de tâches",
+"hi": "व्हाइटबोर्ड को कामों की सूची में बदलें",
+"it": "Trasforma una lavagna in un elenco di attività",
+"ja": "ホワイトボードをタスクリストに",
+"pt": "Transforme um quadro branco numa lista de tarefas",
+"zh": "把白板变成任务清单"
+},
+"steps": [
+"readText",
+"actionItems"
+]
+},
+{
+"name": {
+"en": "Hide faces and writing in a photo",
+"es": "Ocultar caras y texto en una foto",
+"fr": "Masquer visages et texte sur une photo",
+"de": "Gesichter und Schrift auf einem Foto verdecken",
+"it": "Nascondi volti e scritte in una foto",
+"pt": "Esconder rostos e textos em uma foto",
+"hi": "फ़ोटो में चेहरे और लिखावट छिपाएँ",
+"ja": "写真の顔と文字を隠す",
+"zh": "遮住照片中的人脸和文字"
+},
+"steps": [
+"hideSensitive"
+]
+},
+{
+"name": {
+"en": "Sum up long text in 3 sentences",
+"de": "Langen Text in 3 Sätzen zusammenfassen",
+"es": "Resumir un texto largo en 3 frases",
+"fr": "Résumer un long texte en 3 phrases",
+"hi": "लंबे टेक्स्ट को 3 वाक्यों में समेटें",
+"it": "Riassumi un testo lungo in 3 frasi",
+"ja": "長文を3文で要約",
+"pt": "Resumir um texto longo em 3 frases",
+"zh": "用3句话总结长文"
+},
+"steps": [
+"summarize"
+]
+},
+{
+"name": {
+"en": "Turn a photo of a table into a spreadsheet",
+"de": "Ein Tabellenfoto in eine Tabelle verwandeln",
+"es": "Convierte la foto de una tabla en una hoja de cálculo",
+"fr": "Transforme la photo d'un tableau en feuille de calcul",
+"hi": "टेबल की फ़ोटो को स्प्रेडशीट में बदलें",
+"it": "Trasforma la foto di una tabella in un foglio di calcolo",
+"ja": "表の写真をスプレッドシートに",
+"pt": "Transforme a foto de uma tabela numa planilha",
+"zh": "把表格照片变成电子表格"
+},
+"steps": [
+"readText",
+"makeTable"
+]
+},
+{
+"name": {
+"en": "Pull out links, emails and phone numbers",
+"de": "Links, E-Mails und Telefonnummern herausziehen",
+"es": "Sacar enlaces, correos y teléfonos",
+"fr": "Extraire liens, e-mails et numéros",
+"hi": "लिंक, ईमेल और फ़ोन नंबर निकालें",
+"it": "Estrai link, email e numeri",
+"ja": "リンク・メール・電話番号を抜き出す",
+"pt": "Extrair links, e-mails e telefones",
+"zh": "提取链接、邮箱和电话号码"
+},
+"steps": [
+"pullDetails"
+]
+},
+{
+"name": {
+"en": "Tidy up pasted text",
+"de": "Eingefügten Text aufräumen",
+"es": "Ordenar texto pegado",
+"fr": "Nettoyer un texte collé",
+"hi": "पेस्ट किया टेक्स्ट साफ़ करें",
+"it": "Sistema il testo incollato",
+"ja": "貼り付けた文章を整える",
+"pt": "Arrumar texto colado",
+"zh": "整理粘贴的文字"
+},
+"steps": [
+"cleanText"
+]
+},
+{
+"name": {
+"en": "Check if a message is a scam",
+"de": "Prüfen, ob eine Nachricht Betrug ist",
+"es": "Comprueba si un mensaje es una estafa",
+"fr": "Vérifier si un message est une arnaque",
+"hi": "जाँचें कि संदेश धोखा तो नहीं",
+"it": "Controlla se un messaggio è una truffa",
+"ja": "メッセージが詐欺か確認",
+"pt": "Veja se uma mensagem é golpe",
+"zh": "检查消息是不是诈骗"
+},
+"steps": [
+"scamCheck"
+]
+},
+{
+"name": {
+"en": "Strip the tracking from a link",
+"de": "Tracking aus einem Link entfernen",
+"es": "Quitar el rastreo de un enlace",
+"fr": "Retirer le pistage d'un lien",
+"hi": "लिंक से ट्रैकिंग हटाएँ",
+"it": "Togli il tracciamento da un link",
+"ja": "リンクから追跡情報を削除",
+"pt": "Tirar o rastreamento de um link",
+"zh": "去掉链接里的跟踪参数"
+},
+"steps": [
+"cleanLinks"
+]
+},
+{
+"name": {
+"en": "Turn a photo into a PDF",
+"es": "Convierte una foto en un PDF",
+"fr": "Transformer une photo en PDF",
+"de": "Ein Foto in ein PDF verwandeln",
+"it": "Trasforma una foto in un PDF",
+"pt": "Transforme uma foto em PDF",
+"hi": "फ़ोटो को PDF में बदलें",
+"ja": "写真をPDFにする",
+"zh": "把照片变成 PDF"
+},
+"steps": [
+"photoPdf"
+]
+},
+{
+"name": {
+"en": "Turn text or a link into a QR code",
+"de": "Text oder Link in einen QR-Code verwandeln",
+"es": "Convierte texto o un enlace en un código QR",
+"fr": "Transforme un texte ou un lien en QR code",
+"hi": "टेक्स्ट या लिंक को QR कोड में बदलें",
+"it": "Trasforma un testo o link in un codice QR",
+"ja": "文章やリンクをQRコードに",
+"pt": "Transforme texto ou link num QR code",
+"zh": "把文字或链接变成二维码"
+},
+"steps": [
+"makeQr"
+]
+},
+{
+"name": {
+"en": "Scan pages into one PDF",
+"de": "Seiten in ein PDF scannen",
+"es": "Escanear páginas en un PDF",
+"fr": "Scanner des pages en un seul PDF",
+"hi": "पेजों को एक PDF में स्कैन करें",
+"it": "Scansiona pagine in un PDF",
+"ja": "ページを1つのPDFにスキャン",
+"pt": "Digitalizar páginas num PDF",
+"zh": "把多页扫描成一个PDF"
+},
+"steps": [
+"photoPdf",
+"combine"
+]
+},
+{
+"name": {
+"en": "Sign a form and send it",
+"de": "Ein Formular unterschreiben und senden",
+"es": "Firmar un formulario y enviarlo",
+"fr": "Signer un formulaire et l'envoyer",
+"hi": "फ़ॉर्म पर हस्ताक्षर करके भेजें",
+"it": "Firma un modulo e invialo",
+"ja": "書類に署名して送る",
+"pt": "Assinar um formulário e enviar",
+"zh": "签好表格并发送"
+},
+"steps": [
+"stamp",
+"photoPdf",
+"combine"
+]
+},
+{
+"name": {
+"en": "Read a receipt into your expenses",
+"de": "Beleg in deine Ausgaben einlesen",
+"es": "Pasa un recibo a tus gastos",
+"fr": "Ajouter un reçu à vos dépenses",
+"hi": "रसीद पढ़कर अपने खर्च में जोड़ें",
+"it": "Leggi uno scontrino nelle tue spese",
+"ja": "レシートを読み取って支出に",
+"pt": "Leve um recibo para suas despesas",
+"zh": "把收据读入你的支出"
+},
+"steps": [
+"readText",
+"expenseRow",
+"addToList"
+]
+},
+{
+"name": {
+"en": "WhatsApp a number without saving it",
+"de": "Einer Nummer auf WhatsApp schreiben, ohne sie zu speichern",
+"es": "Escribir por WhatsApp a un número sin guardarlo",
+"fr": "Écrire sur WhatsApp à un numéro sans l'enregistrer",
+"hi": "नंबर सेव किए बिना WhatsApp करें",
+"it": "Scrivi su WhatsApp a un numero senza salvarlo",
+"ja": "番号を保存せずにWhatsApp",
+"pt": "Mandar WhatsApp para um número sem salvar",
+"zh": "不存号码直接发WhatsApp"
+},
+"steps": [
+"chatLink"
+]
+},
+{
+"name": {
+"en": "Share my contact as a QR code",
+"de": "Meinen Kontakt als QR-Code teilen",
+"es": "Compartir mi contacto como código QR",
+"fr": "Partager mon contact en QR code",
+"hi": "मेरा कॉन्टैक्ट QR कोड से शेयर करें",
+"it": "Condividi il mio contatto come codice QR",
+"ja": "自分の連絡先をQRコードで共有",
+"pt": "Compartilhar meu contato como QR code",
+"zh": "用二维码分享我的联系方式"
+},
+"steps": [
+"contactQr"
+]
+},
+{
+"name": {
+"en": "Shrink a video under 25 MB and email it",
+"de": "Ein Video unter 25 MB verkleinern und mailen",
+"es": "Reducir un vídeo a menos de 25 MB y enviarlo por correo",
+"fr": "Réduire une vidéo sous 25 Mo et l'envoyer par e-mail",
+"hi": "वीडियो को 25 MB से छोटा करके ईमेल करें",
+"it": "Riduci un video sotto 25 MB e invialo via email",
+"ja": "動画を25MB未満にしてメールで送る",
+"pt": "Reduzir um vídeo abaixo de 25 MB e enviar por e-mail",
+"zh": "把视频压到25 MB以下并发邮件"
+},
+"steps": [
+"videoShrink",
+">email"
+]
+},
+{
+"name": {
+"en": "Shrink a video for chat (under 16 MB)",
+"de": "Ein Video für den Chat verkleinern (unter 16 MB)",
+"es": "Reducir un vídeo para chat (menos de 16 MB)",
+"fr": "Réduire une vidéo pour le chat (sous 16 Mo)",
+"hi": "चैट के लिए वीडियो छोटा करें (16 MB से कम)",
+"it": "Riduci un video per la chat (sotto 16 MB)",
+"ja": "チャット用に動画を縮小（16MB未満）",
+"pt": "Reduzir um vídeo para chat (abaixo de 16 MB)",
+"zh": "为聊天压缩视频（小于16 MB）"
+},
+"steps": [
+"videoShrink"
+]
+},
+{
+"name": {
+"en": "Grab a still from a video",
+"de": "Standbild aus einem Video holen",
+"es": "Saca un fotograma de un vídeo",
+"fr": "Extrais une image d'une vidéo",
+"hi": "वीडियो से एक फ़्रेम निकालें",
+"it": "Estrai un fotogramma da un video",
+"ja": "動画から静止画を切り出す",
+"pt": "Tire uma imagem de um vídeo",
+"zh": "从视频中截一张图"
+},
+"steps": [
+"videoStill"
+]
+},
+{
+"name": {
+"en": "Remove the sound from a video",
+"de": "Ton aus einem Video entfernen",
+"es": "Quitar el sonido de un vídeo",
+"fr": "Supprimer le son d'une vidéo",
+"hi": "वीडियो से आवाज़ हटाएँ",
+"it": "Togli l'audio da un video",
+"ja": "動画の音を消す",
+"pt": "Remover o som de um vídeo",
+"zh": "去掉视频的声音"
+},
+"steps": [
+"videoMute"
+]
+},
+{
+"name": {
+"en": "Turn a receipt into a return-by reminder",
+"de": "Einen Beleg in eine Rückgabe-Erinnerung verwandeln",
+"es": "Convierte un recibo en un recordatorio de devolución",
+"fr": "Transforme un reçu en rappel de retour",
+"hi": "रसीद को रिटर्न की आखिरी तारीख वाले रिमाइंडर में बदलें",
+"it": "Trasforma uno scontrino in un promemoria per il reso",
+"ja": "レシートを返品期限のリマインダーに",
+"pt": "Transforme um recibo num lembrete de devolução",
+"zh": "把收据变成退货截止提醒"
+},
+"steps": [
+"readText",
+"returnBy"
+]
+},
+{
+"name": {
+"en": "Turn a Wi-Fi sign into a join code",
+"de": "Ein WLAN-Schild in einen Beitritts-Code verwandeln",
+"es": "Convierte un cartel de wifi en un código para conectarse",
+"fr": "Transforme un panneau Wi-Fi en code de connexion",
+"hi": "Wi-Fi साइन को जुड़ने वाले कोड में बदलें",
+"it": "Trasforma un cartello Wi-Fi in un codice di accesso",
+"ja": "Wi-Fiの掲示を接続用コードに",
+"pt": "Transforme uma placa de Wi-Fi num código para entrar",
+"zh": "把Wi-Fi告示变成连接码"
+},
+"steps": [
+"readText",
+"wifiQr"
+]
+},
+{
+"name": {
+"en": "Find out what this is",
+"de": "Herausfinden, was das ist",
+"es": "Averigua qué es esto",
+"fr": "Découvre ce que c'est",
+"hi": "पता करें यह क्या है",
+"it": "Scopri cos'è",
+"ja": "これが何か調べる",
+"pt": "Descubra o que é isto",
+"zh": "看看这是什么"
+},
+"steps": [
+"identify"
+]
+},
+{
+"name": {
+"en": "Make a passport photo",
+"de": "Ein Passfoto machen",
+"es": "Haz una foto de pasaporte",
+"fr": "Fais une photo d'identité",
+"hi": "पासपोर्ट फ़ोटो बनाएँ",
+"it": "Crea una fototessera",
+"ja": "パスポート写真を作る",
+"pt": "Faça uma foto de passaporte",
+"zh": "制作护照照片"
+},
+"steps": [
+"passportPhoto"
+]
+},
+{
+"name": {
+"en": "Find the best deal on a shelf photo",
+"de": "Das beste Angebot auf einem Regalfoto finden",
+"es": "Encuentra la mejor oferta en una foto del estante",
+"fr": "Trouve la meilleure affaire sur une photo de rayon",
+"hi": "शेल्फ़ की फ़ोटो में सबसे अच्छा सौदा खोजें",
+"it": "Trova l'affare migliore da una foto dello scaffale",
+"ja": "棚の写真からお得な品を見つける",
+"pt": "Encontre a melhor oferta numa foto da prateleira",
+"zh": "从货架照片中找最划算的"
+},
+"steps": [
+"readText",
+"priceCompare"
+]
+},
+{
+"name": {
+"en": "Cut the subject out of a photo",
+"de": "Motiv aus einem Foto ausschneiden",
+"es": "Recorta el sujeto de una foto",
+"fr": "Détoure le sujet d'une photo",
+"hi": "फ़ोटो से मुख्य चीज़ काटकर निकालें",
+"it": "Ritaglia il soggetto da una foto",
+"ja": "写真から被写体を切り抜く",
+"pt": "Recorte o objeto de uma foto",
+"zh": "把主体从照片中抠出来"
+},
+"steps": [
+"cutout"
+]
+},
+{
+"name": {
+"en": "Put both sides of an ID on one page",
+"de": "Beide Seiten eines Ausweises auf eine Seite",
+"es": "Pon las dos caras de un documento en una página",
+"fr": "Mets les deux faces d'une pièce d'identité sur une page",
+"hi": "ID के दोनों तरफ़ एक पेज पर",
+"it": "Metti entrambi i lati di un documento su una pagina",
+"ja": "身分証の両面を1ページに",
+"pt": "Coloque os dois lados de um documento numa página",
+"zh": "把证件正反面放在一页"
+},
+"steps": [
+"watermark",
+"combine"
+]
+},
+{
+"name": {
+"en": "Hide, strip and shrink a photo to share",
+"de": "Foto zum Teilen verbergen, bereinigen und verkleinern",
+"es": "Oculta, limpia y reduce una foto para compartirla",
+"fr": "Masque, nettoie et réduis une photo à partager",
+"hi": "शेयर करने के लिए फ़ोटो छिपाएँ, साफ़ करें और छोटी करें",
+"it": "Nascondi, ripulisci e riduci una foto da condividere",
+"ja": "共有用に写真を隠す・情報削除・縮小",
+"pt": "Esconda, limpe e reduza uma foto para compartilhar",
+"zh": "隐藏、清除信息并压缩照片以便分享"
+},
+"steps": [
+"hideSensitive",
+"stripLocation",
+"shrinkImage"
+]
+},
+{
+"name": {
+"en": "Watermark a copy of my ID",
+"de": "Ausweiskopie mit Wasserzeichen versehen",
+"es": "Poner marca de agua a una copia de mi DNI",
+"fr": "Filigraner une copie de ma pièce d'identité",
+"hi": "मेरी ID की कॉपी पर वॉटरमार्क लगाएँ",
+"it": "Metti una filigrana su una copia del documento",
+"ja": "身分証のコピーに透かしを入れる",
+"pt": "Pôr marca d'água numa cópia do meu documento",
+"zh": "给证件复印件加水印"
+},
+"steps": [
+"watermark",
+"stripLocation"
+]
+},
+{
+"name": {
+"en": "Passport photo: 35x45 mm under 50 KB",
+"de": "Passfoto: 35x45 mm unter 50 KB",
+"es": "Foto de pasaporte: 35x45 mm, menos de 50 KB",
+"fr": "Photo d'identité : 35x45 mm sous 50 Ko",
+"hi": "पासपोर्ट फ़ोटो: 35x45 mm, 50 KB से कम",
+"it": "Fototessera: 35x45 mm sotto 50 KB",
+"ja": "パスポート写真：35x45mm・50KB未満",
+"pt": "Foto de passaporte: 35x45 mm abaixo de 50 KB",
+"zh": "护照照片：35x45 mm，小于50 KB"
+},
+"steps": [
+"resizePhoto",
+"shrinkImage"
+]
+},
+{
+"name": {
+"en": "Turn a voice memo into written notes",
+"de": "Ein Sprachmemo in Notizen verwandeln",
+"es": "Convierte una nota de voz en notas escritas",
+"fr": "Transforme un mémo vocal en notes écrites",
+"hi": "वॉइस मेमो को लिखित नोट्स में बदलें",
+"it": "Trasforma un memo vocale in note scritte",
+"ja": "ボイスメモを文字のメモに",
+"pt": "Transforme um memo de voz em notas escritas",
+"zh": "把语音备忘录变成文字笔记"
+},
+"steps": [
+"speechText",
+"cleanText"
+]
+},
+{
+"name": {
+"en": "Turn a meeting recording into tasks",
+"de": "Eine Meeting-Aufnahme in Aufgaben verwandeln",
+"es": "Convierte la grabación de una reunión en tareas",
+"fr": "Transforme l'enregistrement d'une réunion en tâches",
+"hi": "मीटिंग रिकॉर्डिंग को कामों में बदलें",
+"it": "Trasforma la registrazione di una riunione in attività",
+"ja": "会議の録音をタスクに",
+"pt": "Transforme a gravação de uma reunião em tarefas",
+"zh": "把会议录音变成任务"
+},
+"steps": [
+"speechText",
+"actionItems"
+]
+},
+{
+"name": {
+"en": "Check if a QR code is safe",
+"de": "Prüfen, ob ein QR-Code sicher ist",
+"es": "Comprobar si un código QR es seguro",
+"fr": "Vérifier si un QR code est sûr",
+"hi": "जाँचें कि QR कोड सुरक्षित है या नहीं",
+"it": "Verifica se un codice QR è sicuro",
+"ja": "QRコードが安全か確認",
+"pt": "Ver se um QR code é seguro",
+"zh": "检查二维码是否安全"
+},
+"steps": [
+"readCode",
+"scamCheck"
+]
+},
+{
+"name": {
+"en": "Translate a sign or menu into English",
+"de": "Ein Schild oder Menü ins Englische übersetzen",
+"es": "Traducir un cartel o menú al inglés",
+"fr": "Traduire un panneau ou un menu en anglais",
+"hi": "साइनबोर्ड या मेनू का अंग्रेज़ी में अनुवाद करें",
+"it": "Traduci un cartello o menù in inglese",
+"ja": "看板やメニューを英語に翻訳",
+"pt": "Traduzir uma placa ou menu para o inglês",
+"zh": "把招牌或菜单译成英文"
+},
+"steps": [
+"readText",
+"translate"
+]
+},
+{
+"name": {
+"en": "Save a web page as a clean PDF",
+"de": "Eine Webseite als sauberes PDF speichern",
+"es": "Guarda una página web como PDF limpio",
+"fr": "Enregistre une page web en PDF propre",
+"hi": "वेब पेज को साफ़ PDF में सेव करें",
+"it": "Salva una pagina web come PDF pulito",
+"ja": "ウェブページをすっきりしたPDFで保存",
+"pt": "Salvar uma página da web como PDF limpo",
+"zh": "把网页存为干净的PDF"
+},
+"steps": [
+"pageText",
+"textPdf"
+]
+},
+{
+"name": {
+"en": "Sum up a web page in 3 sentences",
+"de": "Eine Webseite in 3 Sätzen zusammenfassen",
+"es": "Resumir una página web en 3 frases",
+"fr": "Résumer une page web en 3 phrases",
+"hi": "वेब पेज को 3 वाक्यों में समेटें",
+"it": "Riassumi una pagina web in 3 frasi",
+"ja": "ウェブページを3文で要約",
+"pt": "Resumir uma página da web em 3 frases",
+"zh": "用3句话总结网页"
+},
+"steps": [
+"pageText",
+"summarize"
+]
+},
+{
+"name": {
+"en": "Read it aloud, listen later",
+"de": "Vorlesen, später anhören",
+"es": "Leer en voz alta, escuchar luego",
+"fr": "Lire à voix haute, écouter plus tard",
+"hi": "पढ़कर सुनाएँ, बाद में सुनें",
+"it": "Leggi ad alta voce, ascolta dopo",
+"ja": "読み上げて、あとで聞く",
+"pt": "Ler em voz alta, ouvir depois",
+"zh": "朗读出来，稍后再听"
+},
+"steps": [
+"readAloud"
+]
+},
+{
+"name": {
+"en": "Shrink a PDF under 5 MB and email it",
+"de": "Ein PDF unter 5 MB verkleinern und mailen",
+"es": "Reducir un PDF a menos de 5 MB y enviarlo por correo",
+"fr": "Réduire un PDF sous 5 Mo et l'envoyer par e-mail",
+"hi": "PDF को 5 MB से छोटा करके ईमेल करें",
+"it": "Riduci un PDF sotto 5 MB e invialo via email",
+"ja": "PDFを5MB未満にしてメールで送る",
+"pt": "Reduzir um PDF abaixo de 5 MB e enviar por e-mail",
+"zh": "把PDF压到5 MB以下并发邮件"
+},
+"steps": [
+"pdfShrink",
+">email"
+]
+},
+{
+"name": {
+"en": "Join PDFs into one",
+"de": "PDFs zusammenführen",
+"es": "Unir PDF en uno",
+"fr": "Fusionner des PDF",
+"hi": "PDF को एक में जोड़ें",
+"it": "Unisci PDF in uno",
+"ja": "PDFを1つに結合",
+"pt": "Juntar PDFs em um",
+"zh": "合并PDF"
+},
+"steps": [
+"pdfPages",
+"combine"
+]
+},
+{
+"name": {
+"en": "Keep just the first page of a PDF",
+"de": "Nur die erste Seite eines PDFs behalten",
+"es": "Quedarse solo con la primera página de un PDF",
+"fr": "Garder seulement la première page d'un PDF",
+"hi": "PDF का सिर्फ़ पहला पेज रखें",
+"it": "Tieni solo la prima pagina di un PDF",
+"ja": "PDFの最初のページだけ残す",
+"pt": "Manter só a primeira página de um PDF",
+"zh": "只保留PDF第一页"
+},
+"steps": [
+"pdfPages"
+]
+},
+{
+"name": {
+"en": "Cut a video's first 30 s, tall for stories",
+"de": "Die ersten 30 s eines Videos schneiden, hochkant für Storys",
+"es": "Corta los primeros 30 s de un vídeo, en vertical para historias",
+"fr": "Couper les 30 premières secondes d'une vidéo, en vertical pour les stories",
+"hi": "वीडियो के पहले 30 सेकंड काटें, स्टोरी के लिए खड़ा",
+"it": "Taglia i primi 30 s di un video, in verticale per le storie",
+"ja": "動画の最初の30秒を縦長に切り出し（ストーリー用）",
+"pt": "Corte os primeiros 30 s de um vídeo, na vertical para stories",
+"zh": "截取视频前30秒，竖屏用于快拍"
+},
+"steps": [
+"videoTrim",
+"videoVertical"
+]
+},
+{
+"name": {
+"en": "Turn a video into a GIF",
+"de": "Ein Video in ein GIF verwandeln",
+"es": "Convierte un vídeo en un GIF",
+"fr": "Transforme une vidéo en GIF",
+"hi": "वीडियो को GIF में बदलें",
+"it": "Trasforma un video in una GIF",
+"ja": "動画をGIFに",
+"pt": "Transforme um vídeo em GIF",
+"zh": "把视频变成GIF"
+},
+"steps": [
+"videoGif"
+]
+},
+{
+"name": {
+"en": "Write out what was said in a video",
+"de": "Aufschreiben, was in einem Video gesagt wurde",
+"es": "Escribe lo que se dice en un vídeo",
+"fr": "Écris ce qui est dit dans une vidéo",
+"hi": "वीडियो में जो कहा गया वह लिखें",
+"it": "Trascrivi ciò che si dice in un video",
+"ja": "動画で話した内容を書き起こす",
+"pt": "Escreva o que foi dito num vídeo",
+"zh": "写出视频里说的话"
+},
+"steps": [
+"videoAudio",
+"speechText"
+]
+},
+{
+"name": {
+"en": "Photos into one collage",
+"de": "Fotos zu einer Collage",
+"es": "Fotos en un collage",
+"fr": "Photos en un collage",
+"hi": "फ़ोटो से एक कोलाज",
+"it": "Foto in un collage",
+"ja": "写真を1枚のコラージュに",
+"pt": "Fotos numa colagem",
+"zh": "照片拼成一张拼图"
+},
+"steps": [
+"@collage"
+]
+},
+{
+"name": {
+"en": "Turn photos into a GIF",
+"de": "Fotos in ein GIF verwandeln",
+"es": "Convierte fotos en un GIF",
+"fr": "Transforme des photos en GIF",
+"hi": "फ़ोटो को GIF में बदलें",
+"it": "Trasforma foto in una GIF",
+"ja": "写真をGIFに",
+"pt": "Transforme fotos em GIF",
+"zh": "把照片变成GIF"
+},
+"steps": [
+"@gifmaker"
+]
+},
+{
+"name": {
+"en": "Turn a photo into a sticker",
+"de": "Foto in einen Sticker verwandeln",
+"es": "Convierte una foto en sticker",
+"fr": "Transformer une photo en sticker",
+"hi": "फ़ोटो से स्टिकर बनाएँ",
+"it": "Trasforma una foto in sticker",
+"ja": "写真をステッカーに",
+"pt": "Transforme uma foto em figurinha",
+"zh": "把照片做成贴纸"
+},
+"steps": [
+"sticker"
+]
+},
+{
+"name": {
+"en": "Put an emoji over every face",
+"de": "Über jedes Gesicht ein Emoji legen",
+"es": "Pon un emoji sobre cada cara",
+"fr": "Mets un emoji sur chaque visage",
+"hi": "हर चेहरे पर इमोजी लगाएँ",
+"it": "Metti un'emoji su ogni volto",
+"ja": "すべての顔に絵文字を",
+"pt": "Coloque um emoji em cada rosto",
+"zh": "给每张脸盖上表情"
+},
+"steps": [
+"emojiFaces"
+]
+},
+{
+"name": {
+"en": "Make a meme",
+"de": "Ein Meme machen",
+"es": "Hacer un meme",
+"fr": "Créer un mème",
+"hi": "मीम बनाएं",
+"it": "Crea un meme",
+"ja": "ミームを作る",
+"pt": "Criar um meme",
+"zh": "做个表情包"
+},
+"steps": [
+"meme"
+]
+},
+{
+"name": {
+"en": "Photo made of emojis",
+"es": "Foto hecha de emojis",
+"fr": "Photo faite d'emojis",
+"de": "Foto aus Emojis",
+"it": "Foto fatta di emoji",
+"pt": "Foto feita de emojis",
+"hi": "इमोजी से बनी फोटो",
+"ja": "絵文字でできた写真",
+"zh": "用表情拼成的照片"
+},
+"steps": [
+"emojiMosaic"
+]
+},
+{
+"name": {
+"en": "Make a boomerang GIF from a video",
+"de": "Ein Boomerang-GIF aus einem Video machen",
+"es": "Haz un GIF bumerán con un vídeo",
+"fr": "Fais un GIF boomerang à partir d'une vidéo",
+"hi": "वीडियो से बूमरैंग GIF बनाएँ",
+"it": "Crea una GIF boomerang da un video",
+"ja": "動画からブーメランGIFを作る",
+"pt": "Faça um GIF bumerangue de um vídeo",
+"zh": "用视频做回旋GIF"
+},
+"steps": [
+"videoLoop"
+]
+},
+{
+"name": {
+"en": "Post a video to TikTok, Reels or Shorts",
+"de": "Ein Video auf TikTok, Reels oder Shorts posten",
+"es": "Publicar un vídeo en TikTok, Reels o Shorts",
+"fr": "Publier une vidéo sur TikTok, Reels ou Shorts",
+"hi": "वीडियो को TikTok, Reels या Shorts पर पोस्ट करो",
+"it": "Pubblica un video su TikTok, Reels o Shorts",
+"ja": "動画をTikTok・リール・ショートに投稿",
+"pt": "Publicar um vídeo no TikTok, Reels ou Shorts",
+"zh": "把视频发到 TikTok、Reels 或 Shorts"
+},
+"steps": [
+"postTo"
+]
+},
+{
+"name": {
+"en": "Slow-motion video",
+"es": "Vídeo a cámara lenta",
+"fr": "Vidéo au ralenti",
+"de": "Zeitlupenvideo",
+"it": "Video al rallentatore",
+"pt": "Vídeo em câmera lenta",
+"hi": "स्लो-मोशन वीडियो",
+"ja": "スローモーション動画",
+"zh": "慢动作视频"
+},
+"steps": [
+"videoSpeed"
+]
+},
+{
+"name": {
+"en": "Change video speed",
+"de": "Videotempo ändern",
+"es": "Cambiar la velocidad del vídeo",
+"fr": "Changer la vitesse d'une vidéo",
+"hi": "वीडियो की गति बदलें",
+"it": "Cambia la velocità del video",
+"ja": "動画の速度を変える",
+"pt": "Mudar a velocidade do vídeo",
+"zh": "更改视频速度"
+},
+"steps": [
+"videoSpeed"
+]
+},
+{
+"name": {
+"en": "Turn a photo into a pencil sketch",
+"de": "Ein Foto in eine Bleistiftskizze verwandeln",
+"es": "Convierte una foto en un dibujo a lápiz",
+"fr": "Transforme une photo en croquis au crayon",
+"hi": "फ़ोटो को पेंसिल स्केच में बदलें",
+"it": "Trasforma una foto in uno schizzo a matita",
+"ja": "写真を鉛筆画に",
+"pt": "Transforme uma foto num desenho a lápis",
+"zh": "把照片变成铅笔素描"
+},
+"steps": [
+"artFilter"
+]
+},
+{
+"name": {
+"en": "Turn a photo into a comic",
+"de": "Ein Foto in einen Comic verwandeln",
+"es": "Convierte una foto en un cómic",
+"fr": "Transforme une photo en BD",
+"hi": "फ़ोटो को कॉमिक में बदलें",
+"it": "Trasforma una foto in un fumetto",
+"ja": "写真をマンガに",
+"pt": "Transforme uma foto em quadrinho",
+"zh": "把照片变成漫画"
+},
+"steps": [
+"artFilter"
+]
+},
+{
+"name": {
+"en": "Make a recording sound like a chipmunk",
+"de": "Eine Aufnahme wie ein Streifenhörnchen klingen lassen",
+"es": "Haz que una grabación suene como una ardilla",
+"fr": "Fais sonner un enregistrement comme un écureuil",
+"hi": "रिकॉर्डिंग को चिपमंक जैसी आवाज़ दें",
+"it": "Fai sembrare una registrazione uno scoiattolo",
+"ja": "録音をシマリス声に",
+"pt": "Faça uma gravação soar como um esquilo",
+"zh": "把录音变成花栗鼠声"
+},
+"steps": [
+"voiceChange"
+]
+},
+{
+"name": {
+"en": "Make a voice sound deep",
+"de": "Eine Stimme tief klingen lassen",
+"es": "Haz una voz más grave",
+"fr": "Rends une voix grave",
+"hi": "आवाज़ भारी बनाएँ",
+"it": "Rendi una voce profonda",
+"ja": "声を低くする",
+"pt": "Deixe uma voz grave",
+"zh": "把声音变低沉"
+},
+"steps": [
+"voiceChange"
+]
+},
+{
+"name": {
+"en": "Give a video a funny voice",
+"de": "Einem Video eine lustige Stimme geben",
+"es": "Ponle una voz graciosa a un vídeo",
+"fr": "Donne une voix drôle à une vidéo",
+"hi": "वीडियो को मज़ेदार आवाज़ दें",
+"it": "Dai a un video una voce buffa",
+"ja": "動画を面白い声に",
+"pt": "Dê uma voz engraçada a um vídeo",
+"zh": "给视频配上搞笑声音"
+},
+"steps": [
+"videoAudio",
+"voiceChange"
+]
+},
+{
+"name": {
+"en": "Decorate a video for a celebration",
+"de": "Ein Video für ein Fest schmücken",
+"es": "Decorar un vídeo para una celebración",
+"fr": "Décorer une vidéo pour une fête",
+"hi": "उत्सव के लिए वीडियो सजाएँ",
+"it": "Decora un video per una festa",
+"ja": "動画をお祝い用に飾る",
+"pt": "Decorar um vídeo para uma celebração",
+"zh": "为节日装饰视频"
+},
+"steps": [
+"videoCelebrate"
+]
+},
+{
+"name": {
+"en": "Make a voice sound like helium",
+"de": "Eine Stimme wie mit Helium klingen lassen",
+"es": "Haz que una voz suene con helio",
+"fr": "Fais sonner une voix à l'hélium",
+"hi": "आवाज़ को हीलियम जैसा बनाएँ",
+"it": "Fai sembrare una voce all'elio",
+"ja": "声をヘリウム風に",
+"pt": "Faça uma voz soar com hélio",
+"zh": "把声音变成氦气声"
+},
+"steps": [
+"voiceChange"
+]
+},
+{
+"name": {
+"en": "Make a voice sound like a giant",
+"de": "Eine Stimme wie ein Riese klingen lassen",
+"es": "Haz que una voz suene como un gigante",
+"fr": "Fais sonner une voix comme un géant",
+"hi": "आवाज़ को दैत्य जैसा बनाएँ",
+"it": "Fai sembrare una voce un gigante",
+"ja": "声を巨人風に",
+"pt": "Faça uma voz soar como um gigante",
+"zh": "把声音变成巨人声"
+},
+"steps": [
+"voiceChange"
+]
+},
+{
+"name": {
+"en": "Make a voice sound like a robot",
+"de": "Eine Stimme wie ein Roboter klingen lassen",
+"es": "Haz que una voz suene como un robot",
+"fr": "Fais sonner une voix comme un robot",
+"hi": "आवाज़ को रोबोट जैसा बनाएँ",
+"it": "Fai sembrare una voce un robot",
+"ja": "声をロボット風に",
+"pt": "Faça uma voz soar como um robô",
+"zh": "把声音变成机器人声"
+},
+"steps": [
+"voiceChange"
+]
+},
+{
+"name": {
+"en": "Make a voice sound like an alien",
+"de": "Eine Stimme wie ein Alien klingen lassen",
+"es": "Haz que una voz suene como un alien",
+"fr": "Fais sonner une voix comme un extraterrestre",
+"hi": "आवाज़ को एलियन जैसा बनाएँ",
+"it": "Fai sembrare una voce un alieno",
+"ja": "声を宇宙人風に",
+"pt": "Faça uma voz soar como um alien",
+"zh": "把声音变成外星人声"
+},
+"steps": [
+"voiceChange"
+]
+},
+{
+"name": {
+"en": "Make a voice sound like a monster",
+"de": "Eine Stimme wie ein Monster klingen lassen",
+"es": "Haz que una voz suene como un monstruo",
+"fr": "Fais sonner une voix comme un monstre",
+"hi": "आवाज़ को राक्षस जैसा बनाएँ",
+"it": "Fai sembrare una voce un mostro",
+"ja": "声をモンスター風に",
+"pt": "Faça uma voz soar como um monstro",
+"zh": "把声音变成怪兽声"
+},
+"steps": [
+"voiceChange"
+]
+},
+{
+"name": {
+"en": "Make a voice sound like a walkie-talkie",
+"de": "Eine Stimme wie ein Funkgerät klingen lassen",
+"es": "Haz que una voz suene como un walkie-talkie",
+"fr": "Fais sonner une voix comme un talkie-walkie",
+"hi": "आवाज़ को वॉकी-टॉकी जैसा बनाएँ",
+"it": "Fai sembrare una voce un walkie-talkie",
+"ja": "声をトランシーバー風に",
+"pt": "Faça uma voz soar como um walkie-talkie",
+"zh": "把声音变成对讲机声"
+},
+"steps": [
+"voiceChange"
+]
+},
+{
+"name": {
+"en": "Make a voice echo like in a cave",
+"de": "Eine Stimme wie in einer Höhle hallen lassen",
+"es": "Haz que una voz resuene como en una cueva",
+"fr": "Fais résonner une voix comme dans une grotte",
+"hi": "आवाज़ को गुफा जैसी गूँज दें",
+"it": "Fai rimbombare una voce come in una grotta",
+"ja": "声を洞窟のように響かせる",
+"pt": "Faça uma voz ecoar como numa caverna",
+"zh": "让声音像在山洞里回响"
+},
+"steps": [
+"voiceChange"
+]
+},
+{
+"name": {
+"en": "Make a voice sound like a ghost",
+"de": "Eine Stimme wie ein Geist klingen lassen",
+"es": "Haz que una voz suene como un fantasma",
+"fr": "Fais sonner une voix comme un fantôme",
+"hi": "आवाज़ को भूत जैसा बनाएँ",
+"it": "Fai sembrare una voce un fantasma",
+"ja": "声をおばけ風に",
+"pt": "Faça uma voz soar como um fantasma",
+"zh": "把声音变成幽灵声"
+},
+"steps": [
+"voiceChange"
+]
+},
+{
+"name": {
+"en": "Make a voice sing in tune",
+"de": "Eine Stimme richtig singen lassen",
+"es": "Hacer que una voz cante afinada",
+"fr": "Faire chanter une voix juste",
+"hi": "आवाज़ को सुर में गवाएँ",
+"it": "Far cantare una voce intonata",
+"ja": "声を音程どおりに歌わせる",
+"pt": "Fazer uma voz cantar afinada",
+"zh": "让声音唱得准"
+},
+"steps": [
+"voiceChange"
+]
+},
+{
+"name": {
+"en": "Make a voice sound like an announcer",
+"de": "Eine Stimme wie einen Stadionsprecher klingen lassen",
+"es": "Hacer que una voz suene como un locutor de estadio",
+"fr": "Faire sonner une voix comme un speaker de stade",
+"hi": "आवाज़ को स्टेडियम उद्घोषक जैसा बनाएँ",
+"it": "Far suonare una voce come uno speaker dello stadio",
+"ja": "声をスタジアムのアナウンサー風にする",
+"pt": "Fazer uma voz soar como um locutor de estádio",
+"zh": "让声音像体育场播报员"
+},
+"steps": [
+"voiceChange"
+]
+},
+{
+"name": {
+"en": "Make a voice sound like an old radio",
+"de": "Eine Stimme wie ein altes Radio klingen lassen",
+"es": "Hacer que una voz suene como una radio antigua",
+"fr": "Faire sonner une voix comme une vieille radio",
+"hi": "आवाज़ को पुराने रेडियो जैसा बनाएँ",
+"it": "Far suonare una voce come una vecchia radio",
+"ja": "声を古いラジオ風にする",
+"pt": "Fazer uma voz soar como um rádio antigo",
+"zh": "让声音像老式收音机"
+},
+"steps": [
+"voiceChange"
+]
+},
+{
+"name": {
+"en": "Turn a voice into a whisper",
+"de": "Eine Stimme in ein Flüstern verwandeln",
+"es": "Convertir una voz en un susurro",
+"fr": "Transformer une voix en chuchotement",
+"hi": "आवाज़ को फुसफुसाहट में बदलें",
+"it": "Trasformare una voce in un sussurro",
+"ja": "声をささやき声にする",
+"pt": "Transformar uma voz em sussurro",
+"zh": "把声音变成耳语"
+},
+"steps": [
+"voiceChange"
+]
+},
+{
+"name": {
+"en": "Get a product photo ready to sell online",
+"de": "Ein Produktfoto für den Online-Verkauf vorbereiten",
+"es": "Prepara una foto de producto para vender online",
+"fr": "Prépare une photo produit pour vendre en ligne",
+"hi": "ऑनलाइन बेचने के लिए प्रोडक्ट फ़ोटो तैयार करें",
+"it": "Prepara una foto prodotto per vendere online",
+"ja": "ネット販売用の商品写真を仕上げる",
+"pt": "Prepare uma foto de produto para vender online",
+"zh": "准备好网上售卖用的商品照片"
+},
+"steps": [
+"cutout",
+"enhance",
+"resizePhoto",
+"stripLocation"
+]
+},
+{
+"name": {
+"en": "Read a foreign letter out loud in English",
+"de": "Einen fremdsprachigen Brief auf Englisch vorlesen",
+"es": "Leer en voz alta en inglés una carta extranjera",
+"fr": "Lire une lettre étrangère à voix haute en anglais",
+"hi": "विदेशी भाषा का पत्र अंग्रेज़ी में ज़ोर से पढ़ें",
+"it": "Leggi ad alta voce in inglese una lettera straniera",
+"ja": "外国語の手紙を英語で読み上げ",
+"pt": "Ler em voz alta em inglês uma carta estrangeira",
+"zh": "用英语朗读外文信件"
+},
+"steps": [
+"readText",
+"translate",
+"readAloud"
+]
+},
+{
+"name": {
+"en": "Sum up a lecture recording in 5 sentences",
+"de": "Eine Vorlesungsaufnahme in 5 Sätzen zusammenfassen",
+"es": "Resumir una clase grabada en 5 frases",
+"fr": "Résumer un cours enregistré en 5 phrases",
+"hi": "लेक्चर रिकॉर्डिंग को 5 वाक्यों में समेटें",
+"it": "Riassumi la registrazione di una lezione in 5 frasi",
+"ja": "講義の録音を5文で要約",
+"pt": "Resumir uma aula gravada em 5 frases",
+"zh": "用5句话总结讲座录音"
+},
+"steps": [
+"speechText",
+"summarize"
+]
+},
+{
+"name": {
+"en": "Turn a meeting into tasks and email them",
+"de": "Ein Meeting in Aufgaben verwandeln und mailen",
+"es": "Convierte una reunión en tareas y envíalas por correo",
+"fr": "Transforme une réunion en tâches et envoie-les par e-mail",
+"hi": "मीटिंग को कामों में बदलें और ईमेल करें",
+"it": "Trasforma una riunione in attività e inviale via email",
+"ja": "会議をタスクにしてメールで送る",
+"pt": "Transforme uma reunião em tarefas e envie por e-mail",
+"zh": "把会议变成任务并发邮件"
+},
+"steps": [
+"speechText",
+"actionItems",
+">email"
+]
+},
+{
+"name": {
+"en": "Turn a voice memo into Spanish speech",
+"de": "Ein Sprachmemo in spanische Sprache verwandeln",
+"es": "Convierte una nota de voz en audio en español",
+"fr": "Transforme un mémo vocal en voix espagnole",
+"hi": "वॉइस मेमो को स्पेनिश आवाज़ में बदलें",
+"it": "Trasforma un memo vocale in parlato spagnolo",
+"ja": "ボイスメモをスペイン語の音声に",
+"pt": "Transforme um memo de voz em fala em espanhol",
+"zh": "把语音备忘录变成西班牙语语音"
+},
+"steps": [
+"speechText",
+"translate",
+"readAloud"
+]
+},
+{
+"name": {
+"en": "Sign a form and make it a PDF under 1 MB",
+"de": "Ein Formular unterschreiben und als PDF unter 1 MB speichern",
+"es": "Firmar un formulario y hacerlo PDF de menos de 1 MB",
+"fr": "Signer un formulaire et en faire un PDF de moins de 1 Mo",
+"hi": "फ़ॉर्म पर हस्ताक्षर करके 1 MB से छोटा PDF बनाएँ",
+"it": "Firma un modulo e fanne un PDF sotto 1 MB",
+"ja": "書類に署名して1MB未満のPDFに",
+"pt": "Assinar um formulário e fazer um PDF abaixo de 1 MB",
+"zh": "签好表格并做成小于1 MB的PDF"
+},
+"steps": [
+"stamp",
+"photoPdf",
+"pdfShrink",
+"combine"
+]
+},
+{
+"name": {
+"en": "Scan a document to a PDF under 1 MB",
+"de": "Ein Dokument als PDF unter 1 MB scannen",
+"es": "Escanear un documento a PDF de menos de 1 MB",
+"fr": "Scanner un document en PDF de moins de 1 Mo",
+"hi": "दस्तावेज़ को 1 MB से छोटे PDF में स्कैन करें",
+"it": "Scansiona un documento in PDF sotto 1 MB",
+"ja": "書類を1MB未満のPDFにスキャン",
+"pt": "Digitalizar um documento em PDF abaixo de 1 MB",
+"zh": "把文件扫描成小于1 MB的PDF"
+},
+"steps": [
+"photoPdf",
+"pdfShrink",
+"combine"
+]
+},
+{
+"name": {
+"en": "Watermark my ID and shrink it for upload",
+"de": "Ausweis mit Wasserzeichen versehen und für den Upload verkleinern",
+"es": "Poner marca de agua a mi DNI y reducirlo para subirlo",
+"fr": "Filigraner ma pièce d'identité et la réduire pour l'envoi",
+"hi": "मेरी ID पर वॉटरमार्क लगाएँ और अपलोड के लिए छोटा करें",
+"it": "Metti una filigrana sul documento e riducilo per caricarlo",
+"ja": "身分証に透かしを入れてアップロード用に縮小",
+"pt": "Pôr marca d'água no documento e reduzir para enviar",
+"zh": "给证件加水印并压缩以便上传"
+},
+"steps": [
+"watermark",
+"stripLocation",
+"shrinkImage"
+]
+},
+{
+"name": {
+"en": "Make a captioned tall clip for Reels",
+"de": "Einen hochkant Clip mit Untertiteln für Reels machen",
+"es": "Haz un clip vertical con subtítulos para Reels",
+"fr": "Fais un clip vertical sous-titré pour Reels",
+"hi": "Reels के लिए कैप्शन वाला खड़ा क्लिप बनाएँ",
+"it": "Crea un clip verticale con sottotitoli per i Reels",
+"ja": "字幕付き縦長クリップをリール用に",
+"pt": "Faça um clipe vertical legendado para Reels",
+"zh": "制作带字幕的竖屏Reels短片"
+},
+"steps": [
+"videoTrim",
+"videoVertical",
+"videoCaptions"
+]
+},
+{
+"name": {
+"en": "Email the first minute of a video",
+"de": "Die erste Minute eines Videos mailen",
+"es": "Enviar por correo el primer minuto de un vídeo",
+"fr": "Envoyer par e-mail la première minute d'une vidéo",
+"hi": "वीडियो का पहला मिनट ईमेल करें",
+"it": "Invia via email il primo minuto di un video",
+"ja": "動画の最初の1分をメールで送る",
+"pt": "Enviar por e-mail o primeiro minuto de um vídeo",
+"zh": "用邮件发送视频的第一分钟"
+},
+"steps": [
+"videoTrim",
+"videoShrink",
+">email"
+]
+},
+{
+"name": {
+"en": "Sum up a PDF in 5 sentences",
+"de": "Ein PDF in 5 Sätzen zusammenfassen",
+"es": "Resumir un PDF en 5 frases",
+"fr": "Résumer un PDF en 5 phrases",
+"hi": "PDF को 5 वाक्यों में समेटें",
+"it": "Riassumi un PDF in 5 frasi",
+"ja": "PDFを5文で要約",
+"pt": "Resumir um PDF em 5 frases",
+"zh": "用5句话总结PDF"
+},
+"steps": [
+"pdfText",
+"summarize"
+]
+},
+{
+"name": {
+"en": "Translate a PDF into English",
+"de": "Ein PDF ins Englische übersetzen",
+"es": "Traducir un PDF al inglés",
+"fr": "Traduire un PDF en anglais",
+"hi": "PDF का अंग्रेज़ी में अनुवाद करें",
+"it": "Traduci un PDF in inglese",
+"ja": "PDFを英語に翻訳",
+"pt": "Traduzir um PDF para o inglês",
+"zh": "把PDF译成英文"
+},
+"steps": [
+"pdfText",
+"translate"
+]
+},
+{
+"name": {
+"en": "Listen to a PDF read aloud",
+"de": "Ein PDF vorlesen lassen",
+"es": "Escuchar un PDF en voz alta",
+"fr": "Écouter un PDF lu à voix haute",
+"hi": "PDF सुनें",
+"it": "Ascolta un PDF letto ad alta voce",
+"ja": "PDFを読み上げで聞く",
+"pt": "Ouvir um PDF em voz alta",
+"zh": "听PDF朗读"
+},
+"steps": [
+"pdfText",
+"readAloud"
+]
+},
+{
+"name": {
+"en": "Hear a web page in English",
+"de": "Eine Webseite auf Englisch anhören",
+"es": "Escuchar una página web en inglés",
+"fr": "Écouter une page web en anglais",
+"hi": "वेब पेज अंग्रेज़ी में सुनें",
+"it": "Ascolta una pagina web in inglese",
+"ja": "ウェブページを英語で聞く",
+"pt": "Ouvir uma página da web em inglês",
+"zh": "用英语收听网页"
+},
+"steps": [
+"pageText",
+"translate",
+"readAloud"
+]
+},
+{
+"name": {
+"en": "Email the tasks on a whiteboard",
+"de": "Aufgaben vom Whiteboard mailen",
+"es": "Enviar por correo las tareas de una pizarra",
+"fr": "Envoyer par e-mail les tâches d'un tableau blanc",
+"hi": "व्हाइटबोर्ड के काम ईमेल करें",
+"it": "Invia via email le attività della lavagna",
+"ja": "ホワイトボードのタスクをメールで送る",
+"pt": "Enviar por e-mail as tarefas de um quadro branco",
+"zh": "把白板上的任务用邮件发出"
+},
+"steps": [
+"readText",
+"actionItems",
+">email"
+]
+},
+{
+"name": {
+"en": "Copy the words from a photo",
+"de": "Den Text aus einem Foto kopieren",
+"es": "Copiar el texto de una foto",
+"fr": "Copier le texte d'une photo",
+"hi": "फ़ोटो से शब्द कॉपी करें",
+"it": "Copia il testo da una foto",
+"ja": "写真の文字をコピー",
+"pt": "Copiar o texto de uma foto",
+"zh": "复制照片里的文字"
+},
+"steps": [
+"readText"
+]
+},
+{
+"name": {
+"en": "Hear the words in a photo",
+"de": "Den Text eines Fotos anhören",
+"es": "Escuchar el texto de una foto",
+"fr": "Écouter le texte d'une photo",
+"hi": "फ़ोटो के शब्द सुनें",
+"it": "Ascolta il testo di una foto",
+"ja": "写真の文字を読み上げ",
+"pt": "Ouvir o texto de uma foto",
+"zh": "听照片里的文字"
+},
+"steps": [
+"readText",
+"readAloud"
+]
+},
+{
+"name": {
+"en": "Check a screenshot of a chat for scams",
+"de": "Chat-Screenshot auf Betrug prüfen",
+"es": "Revisar si una captura de chat es una estafa",
+"fr": "Vérifier une capture de discussion contre les arnaques",
+"hi": "चैट के स्क्रीनशॉट में स्कैम जाँचें",
+"it": "Controlla se uno screenshot di chat è una truffa",
+"ja": "チャットのスクショで詐欺をチェック",
+"pt": "Verificar golpe num print de conversa",
+"zh": "检查聊天截图是否是诈骗"
+},
+"steps": [
+"readText",
+"scamCheck"
+]
+},
+{
+"name": {
+"en": "Tidy and rewrite a message more clearly",
+"de": "Eine Nachricht aufräumen und klarer formulieren",
+"es": "Ordena y reescribe un mensaje con más claridad",
+"fr": "Nettoie et réécris un message plus clairement",
+"hi": "मैसेज को साफ़ करके और स्पष्ट लिखें",
+"it": "Sistema e riscrivi un messaggio più chiaro",
+"ja": "メッセージを整えてわかりやすく書き直す",
+"pt": "Arrume e reescreva uma mensagem com mais clareza",
+"zh": "整理并更清楚地改写消息"
+},
+"steps": [
+"cleanText",
+"rewrite"
+]
+}
+]
+}

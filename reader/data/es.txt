@@ -1,0 +1,250 @@
+[readText]
+pásame a texto lo que pone en {p} / saca el texto de {p} / qué dice en {p}, lo quiero para copiar / copia las letras de {p} / no quiero escribirlo a mano, está en {p} / convierte {p} en texto / la receta de mi abuela está en una foto, dame el texto
+[pullReceipt]
+cuánto pagué y cuándo según el ticket / saca tienda, fecha y total del recibo / léeme el ticket / los datos del recibo que está en {p}
+[summarize]
+resume {t} / de qué va {t} / dame la versión corta / es larguísimo, qué es lo importante / {t} en {n} líneas / los puntos clave de {t} / hazme un resumen
+[shrinkImage]
+haz {p} más pequeña / {p} pesa mucho, bájala a {size} / la web dice que {p} es muy grande / comprime {p} / {p} tiene que pesar menos de {size} / el formulario solo acepta {size} / reduce el peso de {p} / que no pase de {size}
+[stripLocation]
+quita la ubicación de {p} / que no se sepa dónde hice {p} / borra los metadatos de {p} / elimina el gps / limpia los datos ocultos de {p}
+[convertImage]
+guarda {p} en {f} / pasa {p} a {f} / necesito {p} en {f} / mi ordenador no abre heic, ponla en {f} / convierte {p} a {f} / solo aceptan {f}
+[businessCard]
+guarda esta tarjeta de visita en mis contactos / añade a la persona de esta tarjeta / crea un contacto con la tarjeta / me dio su tarjeta, guárdamela
+[calendarEvent]
+ponlo en mi calendario / apunta esta cita / crea un evento con {t} / la fecha del cartel al calendario / la invitación está en {p}, guárdame la fecha / agéndame esto
+[actionItems]
+qué tengo que hacer según {t} / saca las tareas de {t} / hazme una lista de pendientes con {t} / quién hace qué en {t}
+[hideSensitive]
+tapa las caras en {p} / difumina las caras / esconde la matrícula / tacha mi dirección en {p} / que no se reconozca a nadie en {p} / censura {p} / se ve mi número de cuenta, tápalo / pixela a los niños / oculta nombres y números de la captura
+[cleanText]
+ordena {t} / quita los espacios de más / el texto pegado está hecho un lío, límpialo / borra las líneas en blanco
+[pullDetails]
+busca los enlaces de {t} / saca los teléfonos de {t} / qué correos hay aquí / solo el número que sale en {t}
+[makeTable]
+haz una tabla con {t} / pasa la lista a excel / {t} en csv / quiero esto en filas y columnas
+[scamCheck]
+es una estafa / este mensaje es falso / me escribe el banco, será verdad / dicen que mi paquete está retenido, es real / puedo fiarme de {t} / me están timando
+[cleanLinks]
+limpia {l} / quita el rastreo de {l} / este enlace es eterno, quítale lo que sobra
+[makeQr]
+hazme un código qr de {l} / un qr con {t} / código para que escaneen mi web
+[photoPdf]
+convierte {p} en pdf / junta {pp} en un pdf / me piden un pdf y tengo una foto / {p} a pdf / un solo documento con {pp}
+[watermark]
+pon una marca de agua en {p} / escribe {w} encima de {p} / {w} cruzado sobre {p} / que no me roben {p}, ponle mi nombre / marca {p} como copia
+[resizePhoto]
+{p} a {dim} exactos / {p} tiene que medir {dim} / cambia el tamaño de {p} a {dim} píxeles
+[expenseRow]
+el ticket en una línea para gastos / fecha tienda e importe en una fila
+[addToList]
+añade el recibo a mi lista de gastos / ponlo en la misma hoja de siempre / uno más para mi lista
+[chatLink]
+escribir por whatsapp a {num} sin guardarlo / abrir chat con un número desconocido
+[contactQr]
+un qr con mis datos de contacto / que puedan escanear mi número
+[priceCompare]
+cuál sale más barato / compara los precios de {t} / me conviene el paquete grande / qué oferta es mejor
+[describe]
+qué se ve en {p} / descríbeme {p} / no veo bien, qué hay en {p}
+[enhance]
+mejora {p} / {p} salió oscura, acláralas / {p} se ve apagada, dale vida / más nítida por favor / arregla los colores de {p}
+[passportPhoto]
+foto de pasaporte / necesito una foto para el dni / foto tamaño carnet con {p} / foto para el visado
+[identify]
+qué es esto / qué planta es / de qué raza es este perro / cómo se llama esta seta / qué bicho es ese
+[cutout]
+quita el fondo de {p} / recórtame de {p} / solo el perro, sin el jardín / fondo transparente / borra lo que hay detrás
+[returnBy]
+avísame antes de que se acabe el plazo de devolución / hasta cuándo puedo devolverlo / la fecha de devolución al calendario
+[wifiQr]
+código del wifi para las visitas / qr para conectarse a mi wifi / saca un código de la etiqueta del router
+[videoShrink]
+{v} pesa demasiado para mandarlo / baja {v} a {size} / comprime {v} / haz {v} más ligero / {v} por debajo de {size} / whatsapp no me deja, {v} es muy grande / ocupa mucho {v}
+[videoStill]
+saca una foto de {v} / una captura de {v} / el mejor momento de {v} como imagen
+[videoMute]
+quita el sonido de {v} / {v} sin audio / silencia {v} / se me oye decir palabrotas, quita el sonido / deja {v} mudo / que no se oiga nada en {v}
+[videoAudio]
+solo el sonido de {v} / la música de {v} en mp3 / quiero el audio de {v}, la imagen no / extrae el audio de {v} / la canción de {v} como archivo
+[stamp]
+firma {p} / pon mi firma en {p} / fecha y firma en el formulario
+[videoTrim]
+solo los primeros {sec} de {v} / corta {v} a {sec} / quédate con los últimos {sec} / {v} no puede durar más de {sec} / con {sec} del principio basta
+[videoGif]
+haz un gif de {v} / {v} en gif / un gif con {v}
+[videoRotate]
+{v} está de lado, gíralo / {v} salió al revés / rota {v} / lo grabé tumbado, enderézalo
+[videoVertical]
+{v} en vertical / recorta {v} a 9:16 / {v} para que llene la pantalla de pie
+[videoCaptions]
+ponle subtítulos a {v} / que salga escrito lo que digo en {v} / letras en {v} para verlo sin sonido
+[speechText]
+escribe lo que dice {a} / pasa {a} a texto / no puedo escuchar ahora, qué dice {a} / transcribe {a} / la nota de voz por escrito
+[readAloud]
+léeme {t} / quiero escuchar {t} / {t} en audio / tengo la vista cansada, léelo tú / en voz alta por favor
+[translate]
+traduce {t} al {lang} / cómo se dice esto en {lang} / {t} en {lang} / no lo entiendo, pásalo al {lang} / ponlo en {lang} / traduce {p} al {lang}
+[rewrite]
+escribe {t} más educado / suena borde, hazlo más amable / redacta mejor {t} / más formal por favor / más corto y simpático / dilo de forma profesional
+[readCode]
+qué dice este código qr / lee el código de barras / a dónde lleva este qr
+[pageText]
+solo el texto de {l} / el artículo de {l} sin anuncios / qué pone en esta página web
+[textPdf]
+{t} en pdf / haz un pdf con mis notas / la carta que escribí, en pdf
+[pdfShrink]
+{d} pesa mucho para el correo / comprime {d} / {d} a menos de {size} / haz {d} más ligero
+[pdfLock]
+ponle contraseña a {d} / protege {d} / que nadie abra {d} sin clave / bloquea {d} con {pw}
+[pdfPages]
+solo las páginas {pg} de {d} / guarda la página {n} de {d} / me basta con {pg} de {d}
+[pdfText]
+saca el texto de {d} / {d} a texto / copia las palabras de {d}
+[sticker]
+haz un sticker de {p} / mi gato como sticker / pegatina de whatsapp con {p}
+[emojiFaces]
+pon un emoji en las caras / una carita encima de su cara
+[meme]
+haz un meme con {p} / pon {w} en {p} / texto gracioso arriba y abajo de {p}
+[emojiMosaic]
+{p} hecha de emojis / mi cara con miles de emojis
+[videoSpeed]
+{v} más lento / {v} {spd} más rápido / a cámara lenta / acelera {v} / pon {v} a {spd} / a la mitad de velocidad
+[videoLoop]
+boomerang con {v} / {v} adelante y atrás
+[artFilter]
+{p} como dibujo / {p} estilo cómic / {p} en blanco y negro / boceto a lápiz de {p}
+[voiceChange]
+cambia mi voz en {a} / voz de ardilla / que suene como un robot / voz más grave / que no reconozcan mi voz
+[videoCelebrate]
+nieve en {v} / fuegos artificiales en {v} / adorna {v} para navidad / globos de cumpleaños en {v}
+[postTo]
+prepara {v} para {plat} / quiero subir {v} a {plat} / {v} listo para {plat}
+[@pdfsign]
+firmar {d} / pon mi firma en la última página de {d} / el contrato está en pdf y tengo que firmarlo
+[@pdfconvert]
+{d} a imágenes / cada página de {d} en jpg / saca las fotos que hay dentro de {d}
+[@pdfpages]
+borra la página {n} de {d} / cambia el orden de las páginas / gira las páginas de {d} / quita las hojas en blanco
+[@docs]
+escanear un papel / une varios pdf / separa {d} en hojas sueltas / junta dos pdf en uno
+[@audioedit]
+recorta {a} / quita los silencios de {a} / fuera los primeros {sec} de {a} / corta la parte donde toso / que la canción termine bajando
+[@audiomix]
+une mis grabaciones / junta dos canciones / {a} más despacio / todas las notas de voz en un archivo
+[@audioclean]
+quita el ruido de fondo de {a} / sube el volumen de {a} / casi no se me oye en {a}
+[@audioconvert]
+pasa {a} a mp3 / {a} en wav
+[@audiocompress]
+{a} pesa mucho, hazlo más pequeño
+[@audiotags]
+ponle nombre a {a} / título y portada a la canción
+[@ringtone]
+tono de llamada con esta canción / usa {a} de tono / como alarma del despertador
+[@gifmaker]
+un gif con {pp} / mis fotos una tras otra en gif
+[@zipmaker]
+comprime los archivos en un zip / mete todo en un zip
+[@video]
+corta la mitad de {v} / quita los primeros {sec} de {v} / {v} desde {time} / convierte {v} a mp4 / fuera la parte donde me caigo
+[@videofx]
+pon música a {v} / escribe texto en {v} / un filtro para {v} / cambia el fondo de {v}
+[@trailer]
+une mis vídeos / haz una película con mis clips / dos vídeos seguidos
+[@animate]
+pase de diapositivas con música / {pp} en vídeo / vídeo de cumpleaños con fotos / dale vida a esta foto antigua
+[@media]
+gira {p} / recorta {p} / {p} está torcida / oscurece {p} / desenfoca el fondo / voltea {p} / otro fondo en {p}
+[@scancsv]
+la tabla de {p} a excel / tabla impresa a hoja de cálculo
+[@receipts]
+guarda el ticket para la garantía / suma mis recibos / archiva todas las facturas
+[@textstudio]
+corrige la ortografía / contesta a este mensaje / escribe un correo a mi jefe / revisa la gramática de {t}
+[@texttools]
+ordena la lista alfabéticamente / cuenta las palabras / quita los repetidos de la lista / todo en mayúsculas
+[@collage]
+collage con {pp} / cuatro fotos en una / dos fotos juntas lado a lado
+[@stitch]
+une las capturas en una larga / el chat en una sola imagen
+[@memory]
+busca la foto de mi pasaporte / dónde está la foto del coche rojo
+[@cleanup]
+borra capturas viejas / el móvil está lleno / fotos repetidas fuera
+[@reclaim]
+encoge todas mis fotos y vídeos / libera espacio sin borrar
+[@storage]
+qué ocupa mi memoria / los archivos más grandes
+[@contacts]
+copia de seguridad de mis contactos / contactos duplicados
+[@vault]
+esconde fotos privadas / carpeta secreta / fotos con contraseña
+[@wallet]
+guarda mis tarjetas de socio / la tarjeta del súper en el móvil
+[@pdfform]
+rellenar un formulario / escribir en {d}
+[@pdfprotect]
+quita la contraseña de {d} / desbloquea {d}
+[@pdfredact]
+tacha mi nombre en {d} / oculta datos del banco en {d}
+[@pdfannotate]
+subraya algo en {d} / dibuja en {d}
+[@pdfsearchable]
+que se pueda buscar en mi pdf escaneado
+[@planner]
+la lista de la compra escrita a mano para ir tachando / la pizarra en tareas
+[@untangle]
+organiza mi día / tengo mil cosas que hacer
+[@thinking]
+ayúdame a decidir / pros y contras
+[@meetingnotes]
+acta de la reunión grabada / quién hace qué según la grabación de la reunión
+[@voice]
+grabar una nota de voz / voy a dictar
+[@seeread]
+la letra es muy pequeña, amplíala / no leo el prospecto
+[@menu]
+traduce la carta del restaurante / qué puedo comer aquí si soy vegano
+[@measure]
+cuánto mide la mesa / medir la habitación
+[@pricewatch]
+avísame cuando baje de precio
+[@billsplit]
+divide la cuenta / cuánto paga cada uno
+[@sorted]
+cuándo vence esta factura / recuérdame pagar esto
+[@subfinder]
+qué suscripciones tengo / qué me cobran cada mes
+[@terms]
+hay algo malo en este contrato / explícame la letra pequeña
+[@invoice]
+hacer una factura para un cliente / un presupuesto
+[@findphone]
+encuentra mi móvil si silbo
+[@network]
+velocidad de mi internet / quién usa mi wifi
+[@flashlight]
+enciende la linterna
+[@instruments]
+nivel de burbuja / brújula
+[@parksign]
+puedo aparcar aquí
+[@fixit]
+qué significa esta luz del coche / quitar una mancha de vino
+[@scenes]
+ponme en la luna / yo delante de la torre eiffel
+[@comicstrip]
+haz un cómic con {pp}
+[@ask]
+cuánto gasté en el súper en mayo
+[>email]
+mándalo por correo / envíaselo por email a {who}
+[>message]
+mándaselo por sms a {who} / por mensaje a {who}
+[>whatsapp]
+mándalo por whatsapp / pásaselo a {who} por whatsapp
+[none]
+pídeme una pizza / llama a mi madre / qué tiempo hará / pon música / reserva un vuelo / haz un gráfico con la tabla / imprime {p} / quién ganó el partido / cuéntame un chiste / haz una transferencia / edita este word / compra entradas / llévame a casa / quita el desenfoque de la cara / borra mi cuenta de instagram

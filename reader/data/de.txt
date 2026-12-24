@@ -1,0 +1,250 @@
+[readText]
+schreib mir ab was auf {p} steht / hol den text aus {p} / was steht da, ich brauch das als text / {p} in text umwandeln / die schrift von {p} zum kopieren / ich will das nicht abtippen, ist alles auf {p} / omas rezept ist handgeschrieben, mach text draus
+[pullReceipt]
+was hab ich laut kassenbon bezahlt und wann / laden, datum und summe vom beleg / lies den bon aus / die wichtigsten angaben vom kassenzettel bitte / wie viel war es, bon ist auf {p}
+[summarize]
+fass {t} zusammen / worum geht es in {t} / kurzfassung bitte / das ist mir zu lang, was ist wichtig / {t} in {n} sätzen / die kernpunkte aus {t} / sag mir knapp was da drin steht
+[shrinkImage]
+mach {p} kleiner / {p} auf {size} bringen / {p} ist zu groß zum hochladen / {p} darf höchstens {size} haben / komprimier {p} / das formular nimmt nur {size}, {p} ist drüber / {p} braucht zu viel platz, verkleinern / unter {size} bitte
+[stripLocation]
+standort aus {p} entfernen / keiner soll sehen wo {p} gemacht wurde / gps daten raus / metadaten löschen von {p} / nimm den ort aus {p} / {p} soll nicht verraten wo ich wohne
+[convertImage]
+speicher {p} als {f} / ich brauche {p} in {f} / wandle {p} in {f} um / mein laptop kann heic nicht öffnen, mach {f} / {p} als {f} datei / nur {f} wird angenommen
+[businessCard]
+visitenkarte in meine kontakte / speicher die person von dieser karte / neuer kontakt aus der visitenkarte / die karte ins adressbuch / ich hab seine karte bekommen, leg ihn als kontakt an
+[calendarEvent]
+trag das in meinen kalender ein / termin aus {t} anlegen / das datum vom flyer in den kalender / die einladung ist auf {p}, speicher den termin / mach einen kalendereintrag draus / konzertplakat in den kalender
+[actionItems]
+was muss ich laut {t} machen / aufgaben aus {t} rausziehen / mach eine to-do-liste aus {t} / wer muss was erledigen / checkliste aus {t} / welche sachen sind davon für mich
+[hideSensitive]
+gesichter in {p} unkenntlich machen / verpixel die gesichter / kennzeichen verdecken / schwärz meine adresse auf {p} / auf {p} soll man niemanden erkennen / die kinder auf {p} verstecken / namen und nummern im screenshot abdecken / meine kontonummer ist zu sehen, weg damit
+[cleanText]
+räum {t} auf / doppelte leerzeichen weg / der kopierte text hat komische umbrüche, mach ihn ordentlich / leere zeilen löschen / {t} sauber formatieren
+[pullDetails]
+such alle links in {t} / telefonnummern aus {t} rausholen / welche mailadressen stehen da drin / nur die nummer aus {t} bitte / kontaktdaten aus {t}
+[makeTable]
+mach eine tabelle aus {t} / die liste in excel / {t} als csv / ich will das in zeilen und spalten / excel datei aus {t}
+[scamCheck]
+ist das betrug / ist {t} echt / meine bank schreibt mir, kann das stimmen / angeblich hängt mein paket fest, ist das fake / kann ich dem link trauen / komische sms bekommen, prüf die mal / wollen die mich abzocken
+[cleanLinks]
+tracking aus {l} raus / {l} sauber machen / der link ist ewig lang, kürz den müll weg / {l} ohne spionage anhängsel
+[makeQr]
+qr code aus {l} / mach einen code zum scannen für meine webseite / {t} als qr / qr code erstellen
+[photoPdf]
+mach {p} zu einem pdf / {pp} in ein pdf / das amt will ein pdf und kein bild / bilder als pdf speichern / {p} als pdf / alle scans in ein dokument
+[watermark]
+wasserzeichen auf {p} / schreib {w} quer über {p} / {w} über {p} stempeln / damit keiner {p} klaut, mein name drauf / {p} als kopie kennzeichnen
+[resizePhoto]
+{p} auf genau {dim} / {p} muss {dim} pixel haben / bildgröße auf {dim} ändern / ich brauch {p} in {dim}
+[expenseRow]
+bon als eine zeile für die spesen / datum laden betrag in einer zeile / beleg als ausgabeneintrag
+[addToList]
+bon zu meiner ausgabenliste / häng das an meine liste an / kommt auf die laufende liste / trag es in dieselbe tabelle wie letztes mal ein
+[chatLink]
+whatsapp an {num} ohne zu speichern / nummer anschreiben ohne kontakt anzulegen / chat mit fremder nummer öffnen
+[contactQr]
+qr code mit meinen kontaktdaten / andere sollen meine nummer scannen können / meine visitenkarte als qr
+[priceCompare]
+was ist günstiger / welches angebot lohnt sich mehr / lohnt sich die großpackung / preise pro kilo vergleichen / vergleich die preise auf {p}
+[describe]
+was ist auf {p} zu sehen / beschreib {p} / ich sehe schlecht, was ist auf {p} / erklär mir das bild
+[enhance]
+{p} ist zu dunkel, mach es heller / {p} schöner machen / farben auffrischen / {p} ist grau geworden, rette das / schärfer bitte / verbesser {p}
+[passportPhoto]
+passbild aus {p} / biometrisches foto / foto für meinen ausweis / passfoto machen / bild für den {country} pass / führerscheinfoto
+[identify]
+was ist das / was für eine pflanze ist das / welche hunderasse / wie heißt dieser pilz / was ist das für ein käfer
+[cutout]
+hintergrund weg von {p} / stell mich frei / nur der hund, ohne garten / transparenter hintergrund / schneid die person aus {p} aus / alles hinter dem produkt entfernen
+[returnBy]
+erinnere mich bevor die rückgabefrist abläuft / bis wann kann ich das zurückgeben / rückgabedatum in den kalender
+[wifiQr]
+wlan code für gäste / qr zum wlan einloggen / vom router aufkleber einen code machen / gäste sollen ohne passwort tippen ins wlan
+[videoShrink]
+{v} ist zu groß zum verschicken / {v} kleiner machen / {v} unter {size} / komprimier {v} auf {size} / {v} braucht zu viel speicher / whatsapp nimmt {v} nicht, zu groß / höchstens {size} für {v}
+[videoStill]
+ein bild aus {v} / standbild aus {v} / den besten moment aus {v} als foto / hol ein foto aus {v}
+[videoMute]
+ton aus {v} raus / {v} stumm machen / {v} ohne ton / man hört mich fluchen, ton weg / keinen ton in {v} bitte / geräusche in {v} komplett löschen / {v} soll lautlos sein
+[videoAudio]
+nur der ton von {v} / musik aus {v} speichern / {v} als mp3 / ich brauch nur den ton, kein bild / tonspur aus {v} / das lied aus {v} als datei
+[stamp]
+unterschrift auf {p} / unterschreib {p} / datum und unterschrift drauf / mein name unten aufs formular
+[videoTrim]
+nur die ersten {sec} von {v} / {v} auf {sec} kürzen / die letzten {sec} behalten / {v} darf nur {sec} lang sein / nach {sec} schluss bei {v} / anfang von {v}, {sec} reichen
+[videoGif]
+gif aus {v} / mach {v} zu einem gif / {v} als gif
+[videoRotate]
+{v} liegt auf der seite, dreh es / {v} steht auf dem kopf / {v} drehen / hab quer gefilmt, richtig rum bitte
+[videoVertical]
+{v} ins hochformat / {v} auf 9:16 zuschneiden / {v} soll hochkant sein
+[videoCaptions]
+untertitel für {v} / schreib drunter was ich in {v} sage / {v} mit text für leute ohne ton / gesprochenes in {v} einblenden
+[speechText]
+schreib auf was in {a} gesagt wird / {a} in text / kann grad nicht hören, was sagt sie in {a} / {a} abtippen / transkribier {a} / sprachnachricht lesen statt hören
+[readAloud]
+lies {t} vor / ich will {t} anhören / {t} als audio / meine augen sind müde, lies mir das vor / {t} zum hören fürs auto
+[translate]
+übersetz {t} auf {lang} / was heißt das auf {lang} / {t} auf {lang} bitte / ich versteh das nicht, mach {lang} draus / {p} auf {lang} übersetzen / ins {lang}
+[rewrite]
+formulier {t} höflicher / schreib {t} besser / das klingt unfreundlich, netter bitte / professioneller ausdrücken / {t} lockerer / kürzer und freundlicher bitte
+[readCode]
+was steht in diesem qr code / lies den barcode / wohin führt der code / qr code auf {p} auslesen
+[pageText]
+nur den text von {l} / artikel von {l} ohne werbung / hol den text der webseite / was steht auf der seite {l}
+[textPdf]
+{t} als pdf / mach aus meinen notizen ein pdf / den brief den ich getippt hab als pdf
+[pdfShrink]
+{d} ist zu groß für die mail / {d} kleiner machen / {d} unter {size} / komprimier {d} / das portal nimmt {d} nicht, zu groß
+[pdfLock]
+passwort auf {d} / {d} mit passwort schützen / sperr {d} / {d} soll keiner ohne code öffnen / {d} verschlüsseln mit {pw}
+[pdfPages]
+nur die seiten {pg} von {d} / seite {n} aus {d} speichern / behalte {pg} / ich brauch nur {pg} aus {d}
+[pdfText]
+text aus {d} holen / {d} in text / wörter aus {d} kopieren
+[sticker]
+sticker aus {p} / mach meine katze zum sticker / whatsapp sticker von {p}
+[emojiFaces]
+emoji auf die gesichter / smiley über sein gesicht / gesichter mit emojis verdecken
+[meme]
+mach ein meme aus {p} / lustiger text auf {p} / schreib {w} oben auf {p} / {w} groß aufs bild
+[emojiMosaic]
+{p} aus emojis nachbauen / mein gesicht aus lauter emojis / emoji mosaik
+[videoSpeed]
+{v} langsamer / {v} {spd} schneller / zeitlupe / {v} im zeitraffer / spiel {v} mit {spd} ab / {v} beschleunigen / halbe geschwindigkeit
+[videoLoop]
+boomerang aus {v} / {v} vor und zurück / {v} soll hin und her laufen
+[artFilter]
+{p} als zeichnung / {p} im comic stil / {p} schwarzweiß / bleistiftskizze von {p} / pop art aus {p}
+[voiceChange]
+meine stimme tiefer / stimme in {a} verstellen / klingen wie ein streifenhörnchen / roboterstimme / man soll meine stimme nicht erkennen
+[videoCelebrate]
+schnee über {v} / feuerwerk auf {v} / {v} weihnachtlich machen / geburtstagsdeko für {v} / konfetti drauf
+[postTo]
+{v} für {plat} fertig machen / {v} auf {plat} posten / {v} passend für {plat} / ich will {v} bei {plat} hochladen
+[@pdfsign]
+{d} unterschreiben / meine unterschrift auf die letzte seite von {d} / vertrag ist ein pdf, muss ich signieren
+[@pdfconvert]
+{d} in bilder umwandeln / seiten von {d} als jpg / bilder aus {d} rausholen
+[@pdfpages]
+seite {n} aus {d} löschen / seiten in {d} umsortieren / leere seiten raus / seiten von {d} drehen / letzte seite nach vorne
+[@docs]
+papier einscannen / dokument scannen / mehrere pdfs zusammenfügen / {d} in einzelne seiten aufteilen / zwei pdfs zu einem
+[@audioedit]
+{a} schneiden / stille aus {a} entfernen / die ersten {sec} von {a} weg / das husten rausschneiden / lied ausblenden am ende / {a} auf {sec} kürzen
+[@audiomix]
+aufnahmen aneinanderhängen / zwei lieder verbinden / {a} langsamer abspielen / alle sprachmemos in eine datei
+[@audioclean]
+rauschen aus {a} raus / {a} lauter machen / man hört mich kaum in {a} / wind in der aufnahme entfernen
+[@audioconvert]
+{a} in mp3 umwandeln / {a} als wav / mein auto spielt nur mp3
+[@audiocompress]
+{a} kleiner machen / {a} ist zu groß zum schicken
+[@audiotags]
+{a} umbenennen / titel und cover fürs lied
+[@ringtone]
+klingelton aus dem lied / {a} als klingelton / als weckton nehmen
+[@gifmaker]
+gif aus {pp} / meine fotos hintereinander als gif
+[@zipmaker]
+dateien zippen / alles in ein zip / fotos als archiv packen
+[@video]
+mittelteil aus {v} rausschneiden / die ersten {sec} von {v} weg / {v} erst ab {time} / {v} in mp4 umwandeln / die szene wo ich falle raus
+[@videofx]
+musik unter {v} legen / text auf {v} / filter für {v} / {v} heller machen / anderer hintergrund für {v}
+[@trailer]
+videos zusammenfügen / aus meinen clips einen film / zwei videos hintereinander
+[@animate]
+diashow mit musik / {pp} als video / geburtstagsvideo aus fotos / altes foto zum leben erwecken
+[@media]
+{p} drehen / {p} zuschneiden / {p} ist schief, begradigen / {p} dunkler / hintergrund unscharf / {p} spiegeln / rand abschneiden / anderer hintergrund bei {p}
+[@scancsv]
+tabelle vom foto in excel / gedruckte tabelle als csv / preisliste abfotografiert, will sie in excel
+[@receipts]
+bon aufbewahren für die garantie / belege zusammenrechnen / alle quittungen sammeln
+[@textstudio]
+rechtschreibung prüfen / antwort auf diese nachricht schreiben / grammatik korrigieren / mail an meinen chef verfassen
+[@texttools]
+liste alphabetisch sortieren / wörter zählen / doppelte einträge aus der liste löschen / alles in großbuchstaben
+[@collage]
+collage aus {pp} / vier fotos in ein bild / zwei fotos nebeneinander
+[@stitch]
+screenshots zu einem langen bild / chat aus mehreren screenshots zusammensetzen
+[@memory]
+finde das foto von meinem pass / wo ist das bild mit dem roten auto / durchsuch meine galerie nach hunden
+[@cleanup]
+alte screenshots löschen / handy ist voll / doppelte fotos finden / verwackelte bilder weg
+[@reclaim]
+alle fotos und videos auf einmal kleiner machen / speicher freimachen ohne was zu löschen
+[@storage]
+was frisst meinen speicher / größte dateien anzeigen
+[@contacts]
+kontakte sichern / doppelte kontakte zusammenführen / kontakte exportieren
+[@vault]
+private fotos verstecken / bilder mit passwort wegsperren / geheimer ordner
+[@wallet]
+kundenkarten aufs handy / mitgliedskarte speichern
+[@pdfform]
+formular ausfüllen / in {d} reinschreiben / antrag am handy ausfüllen
+[@pdfprotect]
+passwort von {d} entfernen / {d} entsperren
+[@pdfredact]
+name in {d} schwärzen / bankdaten in {d} unkenntlich
+[@pdfannotate]
+in {d} was markieren / notizen in {d} / in {d} zeichnen
+[@pdfsearchable]
+gescanntes pdf durchsuchbar machen
+[@planner]
+handgeschriebene liste als checkliste / einkaufszettel abfotografiert zum abhaken / whiteboard als aufgaben
+[@untangle]
+plan meinen tag / zu viel zu tun, hilf mir sortieren
+[@thinking]
+hilf mir entscheiden / vor und nachteile von einem umzug
+[@meetingnotes]
+protokoll aus der besprechungsaufnahme / wer macht was laut meeting aufnahme
+[@voice]
+sprachmemo aufnehmen / ich diktiere, schreib mit
+[@seeread]
+schrift ist zu klein, vergrößern / beipackzettel lesbar machen
+[@menu]
+speisekarte übersetzen / was kann ich hier als vegetarier essen
+[@measure]
+wie lang ist der tisch / zimmer ausmessen
+[@pricewatch]
+sag bescheid wenn das billiger wird / preis beobachten
+[@billsplit]
+rechnung teilen / wer zahlt was
+[@sorted]
+wann ist die rechnung fällig / erinner mich ans bezahlen
+[@subfinder]
+welche abos hab ich / was wird jeden monat abgebucht
+[@terms]
+steht im vertrag was schlimmes / kleingedrucktes erklären
+[@invoice]
+rechnung schreiben für einen kunden / angebot erstellen
+[@findphone]
+handy finden wenn ich pfeife / alarm wenn jemand mein handy nimmt
+[@network]
+wie schnell ist mein internet / wer ist in meinem wlan
+[@flashlight]
+taschenlampe an
+[@instruments]
+wasserwaage / kompass
+[@parksign]
+darf ich hier parken
+[@fixit]
+was bedeutet diese warnleuchte / rotweinfleck rauskriegen
+[@scenes]
+setz mich auf den mond / ich vor dem eiffelturm
+[@comicstrip]
+comic aus {pp} / sprechblasen auf fotos
+[@ask]
+wie viel hab ich im mai im supermarkt ausgegeben
+[>email]
+per mail schicken / mail das an {who}
+[>message]
+als sms an {who} / schick es {who} als nachricht
+[>whatsapp]
+per whatsapp schicken / an {who} über whatsapp
+[none]
+bestell mir eine pizza / ruf meine mutter an / wie wird das wetter / spiel musik ab / buch einen flug / mach ein diagramm aus der tabelle / druck {p} aus / wer hat gewonnen / erzähl einen witz / überweis {n} euro / heizung auf 20 grad / bearbeite die word datei / lösch mein facebook konto / kauf karten fürs konzert / fahr mich nach hause / unschärfe vom gesicht rückgängig machen

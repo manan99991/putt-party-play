@@ -1,0 +1,234 @@
+my photo is 8 megabytes get it down to 1	shrinkImage
+reduce picture size for a job application site	shrinkImage
+make all my photos small and send them to my sister by text	shrinkImage+>message
+photo has to be less than 200kb for the portal	shrinkImage
+pictures without gps please	stripLocation
+delete the location info from my image	stripLocation
+white background behind this product	cutout
+get my cat out of the background	cutout
+isolate the person in this photo	cutout
+this photo is blurry and dull improve it	enhance
+brighten my picture	enhance
+fix the colors in my photo	enhance
+save heic as jpeg	convertImage
+i want this image as png	convertImage
+blur number plates	hideSensitive
+black out the account number in this screenshot	hideSensitive
+pixelate faces in my photo and send on whatsapp	hideSensitive+>whatsapp
+indian passport photo	passportPhoto
+2x2 inch photo for us visa	passportPhoto
+driving licence photo with watermark that says only for hotel check in	watermark
+put copyright my name on my pictures	watermark
+scale the image to 1920x1080	resizePhoto
+i need this 300 by 300	resizePhoto
+sticker from this photo	sticker
+put a smiley over my sons face	emojiFaces
+make this pic a mosaic of emojis	emojiMosaic
+black and white version of this photo	artFilter
+pop art portrait of my girlfriend	artFilter
+meme with top text when monday comes	meme
+name this flower	identify
+which mushroom is this	identify
+is this a poisonous plant	identify
+explain this picture to me	describe
+describe the photo for a blind person	describe
+extract text from image	readText
+ocr this	readText
+copy the serial number off this label	readText
+what does this handwriting say	readText
+turn my handwritten notes into typed text	readText
+scan document to pdf	photoPdf
+make one pdf from these photos of homework	photoPdf
+scan the lease make a pdf and email it to the landlord	photoPdf+>email
+pdf of my id under 1mb	photoPdf+pdfShrink
+add my signature and todays date	stamp
+stamp paid on this invoice	stamp
+save this business card	businessCard
+turn this email signature into a contact	businessCard
+add the person on this card to my phone	businessCard
+wedding invite to calendar	calendarEvent
+put this appointment letter in my calendar	calendarEvent
+make a calendar event from this text	calendarEvent
+make a list of things to do from this photo	actionItems
+find the tasks in this email	actionItems
+what do i need to do from these notes	actionItems
+turn this shopping list photo into a checklist	actionItems
+expenses from my receipts into a csv every friday	expenseRow
+receipt to expense sheet and email to bookkeeper	expenseRow+>email
+add this lunch receipt to my work expenses	expenseRow
+how much was the tax on this receipt	pullReceipt
+get store date and total from receipt	pullReceipt
+return deadline from this receipt	returnBy
+remind me before the return window closes on this purchase receipt	returnBy
+compare the prices per kilo in this photo	priceCompare
+best value for money on this shelf	priceCompare
+convert this printed table to a spreadsheet	makeTable
+text to csv	makeTable
+what does this barcode say	readCode
+scan this qr and check if its a scam	readCode+scamCheck
+qr code for my wifi password	wifiQr
+turn this text into a qr code	makeQr
+qr code for my instagram link	makeQr
+share my number as a qr	contactQr
+remove duplicate lines from my list	cleanText
+this text has extra spaces everywhere fix it	cleanText
+shorten this text	summarize
+tldr of this message	summarize
+key points from these notes	summarize
+one sentence version please of this paragraph	summarize
+make my email sound professional	rewrite
+rephrase this in simple words	rewrite
+shorter and friendlier version of my message	rewrite
+fix my grammar	@textstudio
+how do you say this in italian	translate
+translate my message to hindi	translate
+translate this photo of a letter from german to english	readText+translate
+what does this menu say in english	readText+translate
+is this link safe	scamCheck
+did my bank really send this message	scamCheck
+check this text for fraud	scamCheck
+clean this amazon link	cleanLinks
+get the phone numbers from this text	pullDetails
+list all links in this message	pullDetails
+whatsapp a number thats not in my contacts	chatLink
+say this text out loud	readAloud
+make an audio version of my notes	readAloud
+read me the words in this photo	readText+readAloud
+web page to audio	pageText+readAloud
+read this article to me	pageText+readAloud
+download this webpage as pdf	pageText+textPdf
+summarise the article at this link	pageText+summarize
+turn this text into a pdf document	textPdf
+save my notes as pdf and email them	textPdf+>email
+speech to text for my audio file	speechText
+what is she saying in this voice message	speechText
+write out this podcast	speechText
+minutes of the meeting from the recording	speechText+summarize
+lecture audio into bullet points	speechText+summarize
+translate this voice message into english	speechText+translate
+transcribe my voice memo and email it to me	speechText+>email
+tasks from my voice memo	speechText+actionItems
+old radio voice for my recording	voiceChange
+change my voice to a monster	voiceChange
+compress this video	videoShrink
+make my movie file smaller	videoShrink
+video under 16 mb for whatsapp	videoShrink
+get a picture from a video	videoStill
+thumbnail from my video	videoStill
+remove audio from video	videoMute
+silent version of this clip	videoMute
+video to mp3	videoAudio
+extract the music from this video	videoAudio
+trim video to 15 seconds	videoTrim
+keep the last 20 seconds of my clip	videoTrim
+first minute of this video only	videoTrim
+gif from video	videoGif
+turn my live photo into a gif	videoGif
+video is sideways fix it	videoRotate
+flip my video its the wrong way up	videoRotate
+9:16 version of my video	videoVertical
+crop video for reels	videoVertical
+subtitles for deaf viewers on this video	videoCaptions
+captions on my video and make it vertical	videoCaptions+videoVertical
+make the video twice as fast	videoSpeed
+timelapse from my video	videoSpeed
+slow mo my golf swing video	videoSpeed
+reverse this clip	videoLoop
+boomerang	videoLoop
+make this ready for youtube shorts	postTo
+share my clip to snapchat	postTo
+diwali greeting on my video	videoCelebrate
+christmas snow on this video	videoCelebrate
+mute the video and make it smaller	videoMute+videoShrink
+trim the clip to 10 seconds and turn it into a gif	videoTrim+videoGif
+take the sound out of the video and write what is said	videoAudio+speechText
+pdf smaller than 1 mb	pdfShrink
+compress pdf and email	pdfShrink+>email
+encrypt this pdf	pdfLock
+stop people copying my pdf	pdfLock
+mark this pdf confidential	@pdfprotect
+remove all but the first page of the pdf	pdfPages
+merge two pdfs	@docs
+split pdf pages 3-5	pdfPages
+pdf to text	pdfText
+extract words from this pdf and sum them up	pdfText+summarize
+listen to a pdf	pdfText+readAloud
+translate a pdf into french	pdfText+translate
+pdf tasks into a to do list	pdfText+actionItems
+ok so i have like a hundred photos from the wedding and theyre huge i just want them smaller and without the location so i can send them round	stripLocation+shrinkImage
+basically every time i get a receipt i want to snap it and have it go in the expenses thing and then at the end email it to my boss	expenseRow+>email
+can you make something that listens to my voice memo and turns it into a nice polite email	speechText+rewrite+>email
+take a photo of the noticeboard get the words out translate to polish and read it to me	readText+translate+readAloud
+so my mum doesnt read english i want to photograph letters and have them in hindi	readText+translate
+blur the faces take out the location and make it a pdf	hideSensitive+stripLocation+photoPdf
+i need the background gone and then 1000 by 1000 for ebay	cutout+resizePhoto
+crop nothing just watermark my photo saying sample and shrink it to 1 mb	watermark+shrinkImage
+read the text in this screenshot summarise it and text it to my brother	readText+summarize+>message
+get the audio from my video transcribe it and summarise	videoAudio+speechText+summarize
+remove tracking from the link and make a qr code of it	cleanLinks+makeQr
+webpage in spanish give me a summary in english	pageText+summarize+translate
+make my photo brighter then black and white	enhance+artFilter
+receipt photo to pdf	photoPdf
+shrnk my foto	shrinkImage
+convrt heic too jpg	convertImage
+remov locaton from pics	stripLocation
+traslate to spansh	translate
+pasport foto	passportPhoto
+mak a stikcer	sticker
+summry of pdf	pdfText+summarize
+captoins on my vidoe	videoCaptions
+reciept to spredsheet	expenseRow
+qr cod for wifi	wifiQr
+haz la foto más pequeña	shrinkImage
+quita el fondo de esta foto	cutout
+traduce este texto al inglés	translate
+transcribe esta nota de voz	speechText
+convierte el vídeo en gif	videoGif
+pon una contraseña a este pdf	pdfLock
+réduis la taille de cette photo	shrinkImage
+supprime l'arrière-plan de la photo	cutout
+traduis ce document en anglais	translate
+transcris ce message vocal	speechText
+mets un mot de passe sur ce pdf	pdfLock
+mach das foto kleiner	shrinkImage
+foto in pdf umwandeln	photoPdf
+übersetze diesen text ins englische	translate
+video verkleinern und per e-mail senden	videoShrink+>email
+fasse diesen text zusammen	summarize
+rimpicciolisci questa foto	shrinkImage
+togli lo sfondo dalla foto	cutout
+traduci questo testo in inglese	translate
+riassumi questo pdf	pdfText+summarize
+diminua esta foto	shrinkImage
+transcreva este áudio	speechText
+traduza este texto para inglês	translate
+transforme o vídeo em gif	videoGif
+इस फोटो को छोटा करो	shrinkImage
+इस रसीद को खर्च में जोड़ो	expenseRow
+इसे अंग्रेज़ी में अनुवाद करो	translate
+फोटो से पीडीएफ बनाओ	photoPdf
+写真を小さくして	shrinkImage
+この文章を英語に翻訳して	translate
+動画をgifにして	videoGif
+録音を文字起こしして	speechText
+把照片变小	shrinkImage
+去掉照片背景	cutout
+把录音转成文字	speechText
+总结这篇文章	summarize
+call my dentist	none
+add background music to this video	@videofx
+merge these two videos	@trailer
+remove the man in the background from my photo	none
+swap our faces	none
+make me look younger	none
+print my photos	none
+save it to dropbox	none
+automatically post to instagram every day	none
+what is the weather tomorrow	none
+play some music	none
+turn off the lights	none
+write me a novel	none
+book a table for two	none
+find me a cheap flight	none
+track my package	none
+invest my money	none

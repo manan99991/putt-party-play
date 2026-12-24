@@ -1,0 +1,250 @@
+[readText]
+把{p}上的字打出来 / 提取{p}里的文字 / {p}上写了什么，我要复制 / {p}转文字 / 外婆手写的菜谱，帮我变成文字
+[pullReceipt]
+小票上的店名日期和总额 / 看看这张收据花了多少钱 / 读一下发票信息
+[summarize]
+总结一下{t} / {t}讲了什么 / 太长不看，说重点 / 用{n}句话概括{t} / 给我个简短版
+[shrinkImage]
+把{p}变小 / {p}压到{size} / 网站说{p}太大了 / {p}要小于{size} / 压缩{p} / 表格只收{size}以内的图 / {p}太占地方，弄小点
+[stripLocation]
+去掉{p}的位置信息 / 别让人知道{p}在哪拍的 / 删掉{p}的元数据 / 把gps抹掉
+[convertImage]
+把{p}存成{f} / {p}要{f}格式 / 电脑打不开heic，转成{f} / {p}转{f}
+[businessCard]
+把这张名片存到通讯录 / 用名片新建联系人 / 他给了我名片，帮我存一下
+[calendarEvent]
+加到我的日历 / 用{t}建个日程 / 请柬在{p}里，把日期记下来 / 海报上的演出加进日历
+[actionItems]
+{t}里我要做什么 / 把{t}里的任务列出来 / 整理成待办清单
+[hideSensitive]
+把{p}里的脸遮住 / 人脸打码 / 遮住车牌 / {p}上的地址涂黑 / 别让人认出{p}里的人 / 截图里的名字和号码遮掉 / 银行卡号露出来了，盖住
+[cleanText]
+整理一下{t} / 去掉多余的空格 / 粘贴过来乱七八糟的换行，弄整齐
+[pullDetails]
+找出{t}里的链接 / 把{t}里的电话号码挑出来 / 里面有哪些邮箱
+[makeTable]
+把{t}做成表格 / 清单放进excel / {t}变成csv
+[scamCheck]
+这是诈骗吗 / 这条短信是真的吗 / 银行发来的，靠谱吗 / 说我快递卡住了，是不是骗人的 / {t}能信吗
+[cleanLinks]
+清理一下{l} / 去掉{l}里的跟踪 / 链接太长了，把没用的删掉
+[makeQr]
+给{l}做个二维码 / 做个扫码能打开我网站的 / {t}生成二维码
+[photoPdf]
+把{p}变成pdf / {pp}合成一个pdf / 人家要pdf我只有照片 / {p}转pdf
+[watermark]
+给{p}加水印 / 在{p}上斜着写{w} / 怕别人盗图，把我名字盖上去
+[resizePhoto]
+{p}改成{dim} / {p}必须是{dim}像素
+[expenseRow]
+把小票变成一行报销记录 / 日期商店金额写成一行
+[addToList]
+把收据加到我的开支表 / 还是记到上次那张表里
+[chatLink]
+不存号码直接whatsapp联系{num} / 给陌生号码开聊天
+[contactQr]
+把我的联系方式做成二维码 / 让别人扫码存我电话
+[priceCompare]
+哪个更便宜 / 比较{t}里的价格 / 大包装划算吗 / 按斤算哪个便宜
+[describe]
+{p}里有什么 / 描述一下{p} / 我眼睛不好，{p}上是什么
+[enhance]
+把{p}弄好看点 / {p}太暗了，调亮 / {p}灰蒙蒙的，修一下 / 清晰一点 / 颜色鲜艳些
+[passportPhoto]
+做张护照照片 / 证件照 / 签证用的照片 / 用{p}做一寸照
+[identify]
+这是什么 / 这是什么花 / 这狗什么品种 / 这是什么虫子
+[cutout]
+去掉{p}的背景 / 把人抠出来 / 只要狗，不要后面的院子 / 透明背景
+[returnBy]
+退货期快到时提醒我 / 最晚什么时候能退 / 退货日期加到日历
+[wifiQr]
+给客人用的wifi码 / 用路由器标签做个扫码连wifi的
+[videoShrink]
+{v}太大发不出去 / 把{v}压到{size} / 压缩{v} / {v}小于{size} / 微信说{v}太大 / {v}弄小点
+[videoStill]
+从{v}里截一张照片 / 把{v}最好的一刻存成图
+[videoMute]
+去掉{v}的声音 / {v}静音 / 能听到我骂人，把声音去掉 / {v}不要有声音
+[videoAudio]
+只要{v}的声音 / 把{v}里的歌存成mp3 / 不要画面只要音频 / 提取{v}的音频
+[stamp]
+在{p}上签名 / 给{p}加上我的签名 / 表格上写日期和签字
+[videoTrim]
+只留{v}前{sec} / 把{v}剪到{sec} / 保留最后{sec} / {v}不能超过{sec}
+[videoGif]
+把{v}做成动图 / {v}转gif
+[videoRotate]
+{v}是横着的，转过来 / {v}上下颠倒了 / 旋转{v}
+[videoVertical]
+{v}改成竖屏 / {v}裁成9:16
+[videoCaptions]
+给{v}加字幕 / 把我在{v}里说的话打在下面 / 静音也能看懂，{v}上加文字
+[speechText]
+把{a}转成文字 / {a}里说了什么，写出来 / 现在不方便听，{a}给我文字 / 语音转文字
+[readAloud]
+把{t}读给我听 / 我想听{t} / {t}变成音频 / 眼睛累了，念给我听
+[translate]
+把{t}翻译成{lang} / 这句{lang}怎么说 / {t}用{lang} / 看不懂，换成{lang} / 把{p}翻成{lang}
+[rewrite]
+把{t}写得礼貌点 / 语气太冲了，温和些 / 改写{t} / 更正式一点 / 短一点亲切一点
+[readCode]
+这个二维码是什么 / 扫一下条形码 / 这个码通向哪里
+[pageText]
+只要{l}的正文 / 没广告的{l}文章
+[textPdf]
+把{t}做成pdf / 我的笔记存成pdf
+[pdfShrink]
+{d}太大发不了邮件 / 压缩{d} / {d}小于{size}
+[pdfLock]
+给{d}加密码 / 锁住{d} / 没密码不能打开{d} / {d}密码设成{pw}
+[pdfPages]
+只要{d}的第{pg}页 / 把{d}第{n}页存下来 / 有{pg}页就够了
+[pdfText]
+提取{d}的文字 / {d}转文字
+[sticker]
+用{p}做个贴纸 / 把我家猫做成表情包贴纸
+[emojiFaces]
+脸上贴个表情 / 用emoji挡住脸
+[meme]
+用{p}做个梗图 / 在{p}上写{w}，搞笑的 / 上下配字
+[emojiMosaic]
+用emoji拼出{p} / 我的脸用表情拼
+[videoSpeed]
+{v}放慢 / {v}快{spd} / 慢动作 / {v}加速 / {v}用{spd}播放 / 一半的速度
+[videoLoop]
+{v}做成来回播放的 / {v}正放再倒放
+[artFilter]
+把{p}变成素描 / {p}漫画风 / {p}变黑白 / 铅笔画效果
+[voiceChange]
+把{a}的声音变一下 / 花栗鼠的声音 / 机器人声音 / 声音低沉点 / 别让人听出是我
+[videoCelebrate]
+{v}加点雪花 / {v}上放烟花 / {v}弄成过年的感觉 / 给{v}加生日气球
+[postTo]
+{v}弄成适合{plat}的 / 我要把{v}发到{plat}
+[@pdfsign]
+在{d}上签名 / 合同是pdf要签字 / {d}最后一页签名
+[@pdfconvert]
+{d}转成图片 / {d}每页存jpg / 把{d}里的照片拿出来
+[@pdfpages]
+删掉{d}第{n}页 / 调整{d}页面顺序 / 旋转{d}的页面
+[@docs]
+扫描一张纸 / 合并几个pdf / 把{d}拆成单页 / 两个pdf变一个
+[@audioedit]
+剪一下{a} / 去掉{a}里的空白 / {a}前{sec}不要 / 把咳嗽那段剪掉
+[@audiomix]
+把录音接在一起 / 两首歌连起来 / {a}放慢点
+[@audioclean]
+去掉{a}的杂音 / {a}声音大一点 / {a}里听不清我说话
+[@audioconvert]
+{a}转mp3 / {a}存成wav
+[@audiocompress]
+{a}太大了，弄小
+[@audiotags]
+给{a}改名 / 给歌加标题和封面
+[@ringtone]
+用这首歌做铃声 / {a}当手机铃声 / 当闹钟声音
+[@gifmaker]
+{pp}做成动图 / 几张照片轮流播放成gif
+[@zipmaker]
+把文件打包成zip / 全部压缩到一个包
+[@video]
+把{v}中间剪掉 / {v}前{sec}剪掉 / {v}从{time}开始 / {v}转mp4 / 我摔倒那段删了
+[@videofx]
+给{v}配音乐 / {v}上加文字 / {v}换背景 / {v}加滤镜
+[@trailer]
+把视频拼起来 / 几段视频剪成一部片子
+[@animate]
+照片配音乐做幻灯片 / {pp}变成视频 / 让老照片动起来
+[@media]
+旋转{p} / 裁剪{p} / {p}歪了 / {p}暗一点 / 背景虚化 / {p}左右翻转 / {p}换个背景
+[@scancsv]
+{p}里的表格放进excel / 纸上的表格变电子表
+[@receipts]
+保修用，小票存好 / 把收据加起来
+[@textstudio]
+改错别字 / 帮我回这条消息 / 给老板写封邮件 / 检查语法
+[@texttools]
+名单按字母排序 / 数一下字数 / 去掉重复的行
+[@collage]
+{pp}拼图 / 四张照片放一张里 / 两张照片并排
+[@stitch]
+截图拼成长图 / 聊天截图接起来
+[@memory]
+找我护照的照片 / 那张有红车的照片在哪
+[@cleanup]
+删除旧截图 / 手机满了 / 找重复的照片 / 模糊的照片清掉
+[@reclaim]
+把所有照片视频一次压小 / 不删东西腾出空间
+[@storage]
+什么占了我的空间
+[@contacts]
+备份通讯录 / 合并重复联系人
+[@vault]
+把私密照片藏起来 / 加密相册
+[@wallet]
+会员卡存手机里
+[@pdfform]
+填表 / 在{d}里填写
+[@pdfprotect]
+去掉{d}的密码 / 解锁{d}
+[@pdfredact]
+{d}里我的名字涂黑
+[@pdfannotate]
+在{d}上划重点 / 在{d}上画
+[@pdfsearchable]
+让扫描的pdf能搜索
+[@planner]
+手写的购物单变成可以打勾的 / 白板内容变成任务
+[@untangle]
+安排我的一天 / 事情太多帮我理一理
+[@thinking]
+帮我做决定 / 利弊分析
+[@meetingnotes]
+会议录音整理成纪要
+[@voice]
+录一段语音 / 我说你记
+[@seeread]
+字太小看不清，放大
+[@menu]
+翻译菜单 / 我吃素，这里能点什么
+[@measure]
+量一下桌子多长
+[@pricewatch]
+降价了告诉我
+[@billsplit]
+分摊账单 / aa一下每人多少
+[@sorted]
+这账单什么时候到期 / 提醒我缴费
+[@subfinder]
+我每个月有哪些订阅
+[@terms]
+这合同有没有坑 / 解释一下小字条款
+[@invoice]
+给客户开个账单 / 写个报价
+[@findphone]
+吹口哨找手机
+[@network]
+测网速 / 谁在用我的wifi
+[@flashlight]
+打开手电筒
+[@instruments]
+水平仪 / 指南针
+[@parksign]
+这里能停车吗
+[@fixit]
+这个故障灯什么意思 / 红酒渍怎么去
+[@scenes]
+把我放到月球上 / 我站在长城上的照片
+[@comicstrip]
+用{pp}做个漫画
+[@ask]
+五月我在超市花了多少
+[>email]
+用邮件发出去 / 发邮件给{who}
+[>message]
+发短信给{who} / 用信息发给{who}
+[>whatsapp]
+用whatsapp发 / whatsapp发给{who}
+[none]
+帮我点个披萨 / 给我妈打电话 / 明天天气怎么样 / 放点音乐 / 订机票 / 用表格画个图表 / 把{p}打印出来 / 比赛谁赢了 / 讲个笑话 / 转账 / 编辑这个word文件 / 买演唱会票 / 导航回家 / 把脸上的马赛克去掉

@@ -1,0 +1,258 @@
+[readText]
+copy the words out of {p} / what does it say on {p}, I need it as text / type out what's written in {p} / I took a picture of a page, give me the words / get the text off {p} so I can paste it / my nan's handwriting, can you make it into typed words / pull the writing from {p} / turn {p} into text I can edit / grab the wording from {p} / I don't want to retype this, it's in {p} / read what's on {p} / ocr {p} / the recipe is in a picture and I want to copy it / lift the text from {p} / letters in {p} to normal text please
+[pullReceipt]
+what shop, day and total are on this receipt / take the total and date from my receipt / read the receipt and give me the amount / pull the details off this receipt / how much was it and when, from {p} of the receipt / get store name, date and total from the till slip / break this receipt down for me / what did I buy, it's on the receipt / just the important bits of this receipt / list the items and the total from my receipt
+[summarize]
+sum this up / what's the gist of {t} / I don't have time to read all of {t}, what matters / give me the short version / boil {t} down to {n} lines / too long didn't read / key points only / make a summary of {t} / shorten this article to the main points / in a nutshell what does {t} say / condense {t} / tell me what this is about in a few lines / the main ideas of {t} / cut the waffle and tell me what it says / {n} bullet points out of {t} / quick recap of {t}
+[shrinkImage]
+make {p} smaller / get {p} under {size} / the website says my picture is too big / {p} has to be less than {size} / compress {p} / {p} is huge, bring it down to {size} / reduce the file size of {p} / squeeze {p} to {size} / the form only takes {size} / lighter version of {p} / {p} won't upload, too heavy / cut {p} down to {size} max / no more than {size} for {p} / my pic takes up too many megabytes / fit {p} into {size} / I need {p} at {size} or less / the upload limit is {size} and {p} is over it / shrink {p} so it sends faster
+[stripLocation]
+remove where {p} was taken / take the gps out of {p} / I don't want people to know where I took {p} / strip the metadata from {p} / clean the hidden info out of {p} / delete the place from {p} / nobody should see my home address in the photo data / wipe the exif / get rid of the location data in {p} / make sure {p} doesn't give away where I live / scrub date and place off {p} / no coordinates in {p} please / forget where this was shot
+[convertImage]
+save {p} as {f} / I need {p} in {f} / change {p} to {f} / heic won't open on my laptop, make it a {f} / turn {p} into a {f} file / make {p} a {f} / the site only accepts {f} / convert {p} / my computer can't open this picture / wrong file type, it has to be {f} / {p} but as {f} / export {p} in {f} format / iphone picture to a normal {f}
+[businessCard]
+save this business card to my contacts / add the person on this card to my phone / put this card in my address book / I got a visiting card, make it a contact / make a contact from {p} of a card / new contact from this card / scan the card and save the number / she gave me her card, store it / turn the business card into a vcard / keep the details from this card as a contact
+[calendarEvent]
+put this in my calendar / add the date on this flyer to my calendar / make an event out of {t} / the invitation is in {p}, save the date / I got a poster with a concert on it, add it to my calendar / create a calendar entry from {t} / dentist appointment from this letter into my calendar / schedule what it says here / don't let me forget this event, put it in the calendar / turn this invite into an event / block the time for this in my calendar / calendar event from {p}
+[actionItems]
+what do I have to do from {t} / pull the tasks out of {t} / make a to do list from {t} / list everything I need to do in this email / who has to do what in {t} / find my homework in this message / checklist from {t} / which things are for me to do here / get the action points / turn {t} into tasks / what am I supposed to do now, it's all in {t}
+[hideSensitive]
+blur the faces in {p} / cover the faces in {p} / hide the number plate in {p} / black out my address on {p} / nobody should be recognised in {p} / make the people in {p} anonymous / censor {p} / hide my card number in {p} / cover up names and numbers on this screenshot / block out the kids' faces / hide everyone's face before I post it / redact the private bits in {p} / pixelate the faces / smudge out the phone number in {p} / there are strangers in {p}, hide them / mask the personal stuff on {p} / I want to share this screenshot without the names showing / my account number is visible in {p}, cover it
+[cleanText]
+tidy up {t} / remove the extra spaces / this text is full of weird line breaks, fix it / clean the formatting / strip the blank lines out of {t} / the copied text looks messy, clean it / get rid of double spaces and empty lines / no repeated lines please / make {t} neat / it pasted all broken up, join the lines
+[pullDetails]
+find all the links in {t} / list the phone numbers in {t} / get every email address out of {t} / pull out the contact details from {t} / which numbers and emails are in here / extract the links / give me just the phone number from {t} / collect all addresses and emails in this text / where's the email address in all this
+[makeTable]
+turn this into a spreadsheet / put this list in excel / make a csv from {t} / I want these rows in a table / make a table out of {t} / list to spreadsheet / columns please, for {t} / so I can open it in excel / {t} as an excel sheet / sort these into rows and columns
+[scamCheck]
+is this a scam / does this text look dodgy / someone says my parcel is stuck, is it real / check if {t} is fake / can I trust {t} / my bank texted me, is it really them / is this phishing / I got a weird message asking for money / is this link safe / should I click on this / they want my password, is that normal / this email looks suspicious / is someone trying to trick me here
+[cleanLinks]
+remove the tracking from {l} / clean {l} / shorten {l} by dropping the junk at the end / take the utm stuff off {l} / make {l} not spy on people / this url is way too long, strip it / clean link please / get rid of everything after the question mark in {l}
+[makeQr]
+make a qr code for {l} / qr code from {t} / turn {l} into a code people can scan / I want a scannable code for my website / generate a qr / put {l} in a qr code / code for my menu that guests can scan / qr for this address
+[photoPdf]
+make {p} a pdf / turn {p} into a pdf / I need {p} as a pdf / put these photos in one pdf / {pp} into a single pdf / the office wants a pdf not a picture / pictures to pdf / save {p} as pdf / bundle {pp} into a pdf / pdf out of {pp} / one document from {pp} / my scans as one pdf
+[watermark]
+put a watermark on {p} / write {w} across {p} / stamp {w} over {p} / so nobody steals {p}, put my name on it / mark {p} as a copy / add {w} in big see-through letters / watermark {p} with {w} / {w} diagonally over {p} / protect {p} with my name across it / put {w} all over {p}
+[resizePhoto]
+make {p} exactly {dim} / resize {p} to {dim} / {p} has to be {dim} pixels / I need a {dim} version of {p} / change the dimensions of {p} to {dim} / scale {p} to {dim} / the banner size is {dim}, fit {p} / set the width and height to {dim} / crop {p} to {dim}
+[expenseRow]
+one line for my expenses from this receipt / turn the receipt into an expense entry / date store and amount in one row / receipt to expense line / log this receipt as a single row / make an expense record from {p}
+[addToList]
+add this receipt to my expense list / put this in my running list / add {t} to my list / append it to the same sheet as last time / keep adding my receipts to one spreadsheet / one more for my expense sheet / log it in my list / stick it on the list with the others
+[chatLink]
+whatsapp someone without saving their number / open a chat with {num} / message {num} on whatsapp but don't add the contact / write to this number without storing it / start a whatsapp chat with a stranger's number / wa link for {num} / I don't want this number in my phone, just chat
+[contactQr]
+qr code with my contact details / a code so people can save my number / turn my contact into a qr / let others scan my details / share my number as a code / digital business card people can scan / qr so they can add me
+[priceCompare]
+which one is cheaper / best value of these / compare the prices in {t} / is the big pack a better deal / which offer is better per kilo / find the cheapest per unit / am I better off with the six pack / where do I get more for my money, prices are in {p} / compare these two price tags
+[describe]
+what's in {p} / describe {p} for me / tell me what you see in {p} / I can't see well, what's on {p} / explain this picture to me / write a description of {p} / what is going on in {p} / alt text for {p}
+[enhance]
+make {p} look better / {p} is too dark, brighten it / fix the colours in {p} / {p} looks dull, improve it / {p} came out grey, make it pop / touch up {p} / sharpen {p} / better light in {p} / rescue this dark picture / improve the quality of {p} / you can hardly see anything in {p}, lighten it / nicer colours please / auto fix {p}
+[passportPhoto]
+make a passport photo / I need an id picture from {p} / photo for my visa / passport picture for {country} / turn my selfie into a passport photo / biometric photo please / id photo with white background / official photo for my driving licence / picture for my {country} passport
+[identify]
+what is this thing / what plant is this / which breed is this dog / name this flower / what kind of bug is in {p} / what's this object called / tell me what this tool is / what mushroom did I find / do you know what this is
+[cutout]
+remove the background from {p} / cut me out of {p} / I want only the dog, not the garden / take away what's behind me in {p} / transparent background for {p} / isolate the product in {p} / background gone please / just the person, nothing behind / cut out the shoes for my shop / delete the backdrop / extract the subject from {p} / clear background on {p} / get rid of everything around the cat in {p}
+[returnBy]
+remind me before the return window closes / until when can I send this back / last day to return it, from the receipt / put the return date in my calendar / I might return these shoes, don't let me miss the date / how long do I have to bring it back, receipt attached
+[wifiQr]
+wifi code for my guests / qr code so visitors can join my wifi / make a code from the router sticker / let friends connect to wifi without typing the password / turn {p} of the router label into a join code / scan to connect to my network
+[videoShrink]
+make {v} smaller / {v} is too big to send / get {v} under {size} / compress {v} to {size} / whatsapp says {v} is too large / {v} must be below {size} / reduce {v} so I can email it / squeeze {v} / my clip is too heavy / {v} takes too much space, make it lighter / discord only lets me send {size} / fit {v} in {size}
+[videoStill]
+take a photo out of {v} / grab a frame from {v} / the best picture from {v} / save one moment of {v} as an image / screenshot from {v} but good quality / I want a still of {v} / pull a photo from {v} / thumbnail out of {v} / freeze one frame of {v} and save it
+[videoMute]
+take the sound out of {v} / mute {v} / {v} without sound / remove the audio from {v} / silence {v} / you can hear me swearing in {v}, take the sound away / no sound on {v} please / make {v} silent / kill the noise in {v} completely / strip the audio track from {v} / delete the sound but keep the picture / I don't want people to hear what we say in {v}
+[videoAudio]
+just the sound of {v} / save the music from {v} / get the audio out of {v} / {v} to mp3 / only the audio please, no picture / I want to listen to {v} without watching / extract the sound from {v} / turn {v} into a sound file / rip the audio from {v} / keep the sound, drop the picture / the song in {v} as a file / audio track of {v} as its own file
+[stamp]
+sign {p} with my signature / put my signature on {p} / add my signature and today's date / sign here for me / I need to sign this form, it's a photo / initial {p} / date and signature on {p} / write my name at the bottom of the form / put today's date on {p}
+[videoTrim]
+keep only the first {sec} of {v} / first {sec} of {v} / cut {v} to {sec} / shorten {v} to {sec} / just the last {sec} of {v} / keep the end, the last {sec} / {v} should only last {sec} / the opening {sec} are enough / {v} is too long, make it {sec} / drop everything after {sec} / cap {v} at {sec} / my status only takes {sec}
+[videoGif]
+make a gif from {v} / turn {v} into a gif / {v} as a gif / short looping gif of {v} / gif it / I want {v} to move without sound like a gif / a gif out of the first seconds of {v} / clip to gif
+[videoRotate]
+{v} is sideways, turn it / rotate {v} / {v} is upside down / flip {v} the right way up / I filmed it lying on its side, fix that / turn {v} ninety degrees / {v} plays the wrong way round, straighten it up / spin {v} to the left
+[videoVertical]
+make {v} vertical / crop {v} to 9:16 / tall version of {v} / {v} should fill the phone screen upright / portrait format for {v} / turn my wide video into a tall one / upright crop of {v}
+[videoCaptions]
+add subtitles to {v} / write what I say under {v} / captions on {v} / people watch without sound, put the words on {v} / subtitle my clip / show the spoken words on {v} / burn captions into {v} / text at the bottom of {v} with what's said / {v} for someone who is deaf
+[speechText]
+write down what's said in {a} / transcribe {a} / turn {a} into text / I can't listen now, what does {a} say / type up {a} / {a} to text / voice message as words please / what did she say in {a}, in writing / convert my dictation into text / get the words from {a} / I'm in a meeting and got a voice note, show me the text / make notes out of {a}
+[readAloud]
+read {t} to me / read it out loud / I want to listen to {t} / turn {t} into audio / make an audio version of {t} / speak {t} / my eyes are tired, read this for me / {t} as an audio file for the car / let me hear {t} / voice this text
+[translate]
+translate {t} into {lang} / what does this mean in {lang} / put {t} in {lang} / I don't speak it, give me {lang} / {t} in {lang} please / say this in {lang} / {lang} version of {t} / make {t} {lang} / I need it in {lang} / can't read this language, turn it into {lang} / translate {p} to {lang} / from this into {lang}
+[rewrite]
+make {t} sound more polite / rewrite {t} / word this better / {t} sounds rude, make it nicer / more formal please / make this shorter and friendlier / say this more professionally / improve my wording / this reads badly, redo it / make my message kinder / simplify the way this is written / less stiff, more relaxed / tone it down a bit
+[readCode]
+what's in this qr code / read the qr code in {p} / scan this barcode / where does this code take me / decode the qr / tell me what the code says without opening it / the code is in a screenshot, read it / what number is behind this barcode
+[pageText]
+get the article from {l} / just the text of this web page / {l} without the ads / open {l} and give me only the words / read the page behind {l} / what's written on this website / clean version of the article at {l} / skip the popups and show me the text of {l}
+[textPdf]
+make a pdf from {t} / turn my notes into a pdf / {t} as a pdf / save this text as a pdf / I typed a letter, make it a pdf / print-ready pdf of {t} / pdf document out of what I wrote
+[pdfShrink]
+make {d} smaller / {d} is too big to email / compress {d} / get {d} under {size} / {d} must be below {size} / reduce the size of {d} / the portal rejects {d}, it's too large / squeeze {d} into {size} / lighter pdf please / shrink {d} to {size} / cut the weight of {d}
+[pdfLock]
+put a password on {d} / lock {d} / protect {d} with a password / nobody should open {d} without a code / encrypt {d} / {d} must ask for a password / set the password {pw} on {d} / secure {d} / only people with the password may read {d}
+[pdfPages]
+only pages {pg} of {d} / keep pages {pg} / take pages {pg} out of {d} and save them / I just need page {n} of {d} / extract pages {pg} / {d} but only {pg} / save page {n} on its own / pull pages {pg} into a new pdf / the rest of {d} isn't needed, just {pg}
+[pdfText]
+get the text out of {d} / copy the words from {d} / {d} to plain text / I want to edit what's in {d}, give me the text / extract the writing from {d} / read {d} into text / all the words in {d} / {d} as text I can paste
+[sticker]
+make a sticker from {p} / turn my cat into a sticker / whatsapp sticker of {p} / sticker with a white border / I want to send my face as a sticker / {p} as a sticker for chats / create a sticker / my baby laughing as a sticker
+[emojiFaces]
+put an emoji over every face / smiley on the faces in {p} / cover his face with an emoji / emojis instead of faces / stick a heart on her face so nobody recognises her / hide faces behind emojis
+[meme]
+make a meme with {p} / write {w} on {p} like a meme / funny text on {p} / top text and bottom text on {p} / put a caption on this picture / big white letters on {p} saying {w} / meme this / add {w} to {p}
+[emojiMosaic]
+rebuild {p} out of emojis / my face made of lots of emojis / emoji mosaic / picture made from tiny smileys / draw {p} with emojis
+[videoSpeed]
+slow {v} down / play {v} {spd} faster / speed {v} up / slow motion please / make {v} {spd} / fast forward {v} / time lapse from {v} / {v} at {spd} speed / {spd} slower / make {v} go quicker / it's boring, speed it up / double time for {v} / half the speed for {v} / I want to see the jump in slow mo
+[videoLoop]
+boomerang from {v} / play {v} forwards and backwards / {v} going back and forth / loop {v} like a boomerang / forwards then reverse, forever / make {v} bounce back and forth
+[artFilter]
+turn {p} into a drawing / make {p} look like a comic / pencil sketch of {p} / black and white version of {p} / pop art please / cartoon me / make {p} look painted / {p} in black and white / sketch my dog from {p} / comic book style for {p}
+[voiceChange]
+make my voice sound like a chipmunk / deep voice for {a} / change my voice in {a} / robot voice / disguise who is talking in {a} / make me sound like a giant / funny voice for my message / nobody should recognise my voice / squeaky voice please
+[videoCelebrate]
+add snow to {v} / fireworks on {v} / decorate {v} for diwali / birthday balloons over {v} / happy new year on {v} with fireworks / make {v} christmassy / confetti on my clip / turn {v} into an eid greeting / holi colours on {v}
+[postTo]
+get {v} ready for {plat} / {v} for my {plat} / make {v} fit {plat} / I want to post {v} on {plat} / prepare {v} for {plat} / put {v} on {plat} / right size and length for {plat} / {plat} keeps cropping {v}, fix it / upload {v} to {plat}
+[@pdfsign]
+sign {d} / put my signature on the last page of {d} / I have to sign this contract, it's a pdf / add my signature to {d} / the lease needs my signature / initial every page of {d} / sign and date {d} / where do I sign in {d}
+[@pdfconvert]
+turn {d} into pictures / each page of {d} as an image / {d} to jpg / save page {n} of {d} as a photo / take the images out of {d} / {d} to word / export {d} pages as png
+[@pdfpages]
+delete page {n} from {d} / put the pages of {d} in another order / turn page {n} of {d} round / remove the blank pages from {d} / rotate the pages in {d} / move the last page to the front / swap page {n} with the next one / drop the first page of {d} / {d} without page {n} / reverse the pages
+[@docs]
+scan this paper / scan a document / merge my pdfs into one / join two pdf files / combine {d} with another pdf / split {d} into single pages / scan a contract with my camera / put these pdfs together / one pdf from three pdfs / straighten the scan of my letter / separate file for every page of {d}
+[@audioedit]
+trim {a} / cut the silences out of {a} / remove the first {sec} of {a} / take out the part where I cough / shorten {a} to {sec} / cut a piece out of {a} / fade the song out at the end / get rid of the pauses in {a} / delete the boring middle of {a} / only keep the chorus / leave out the last {sec} of {a}
+[@audiomix]
+join my recordings / put these voice notes together / merge two songs / play {a} slower / speed {a} up / {a} at {spd} speed / one file from all my voice memos / glue the recordings together in order / slow this song down so I can learn it / combine the audio files
+[@audioclean]
+remove the background noise from {a} / make {a} louder / you can hardly hear me in {a}, fix it / there's wind in {a}, take it out / clearer voice please / get rid of the hum / {a} is too quiet / even out the volume / the fan is so loud in {a} / clean up the sound of my interview
+[@audioconvert]
+convert {a} to mp3 / {a} as a wav / my car only plays mp3, change {a} / turn {a} into m4a / save {a} in another format / this sound file won't play, convert it / mp3 out of my voice memo
+[@audiocompress]
+make {a} smaller / {a} is too big to send / compress this sound file / get {a} under {size} / shrink my voice memo
+[@audiotags]
+rename {a} / give my recording a title / put the artist and cover on this song / name all my recordings / the song shows as unknown, fix the name
+[@ringtone]
+make a ringtone from this song / use {a} as my ringtone / turn my baby's laugh into a ringtone / I want this for my alarm sound / cut the best part for a ringtone / notification sound from {a}
+[@gifmaker]
+make a gif from {pp} / turn my pictures into an animated gif / play these photos one after another as a gif / gif out of several photos / animate {pp} in a loop
+[@zipmaker]
+zip these files / put everything in one zip / pack the photos into an archive / send ten files as one / compress the folder to a zip / zip with a password / bundle these documents into a zip file
+[@video]
+cut the middle out of {v} / remove the first {sec} of {v} / cut out the part where I fall / start {v} at {time} / convert {v} to mp4 / take out {sec} in the middle / chop the start off {v} / snip the end of {v} / keep from {time} to {time2} of {v} / delete a scene from {v} / make {v} square / {v} is in the wrong format, need mp4
+[@videofx]
+put music on {v} / add a song to {v} / background music for my clip / make {v} brighter / write text on {v} / filter for {v} / change the background of {v} / stickers on {v} / black and white video please / put a different song under {v} / add a title to {v}
+[@trailer]
+join my videos / put these clips together / one film from all my clips / merge two videos / make a movie of our holiday / combine the videos into one / stick {v} and another one together / edit my clips into a trailer
+[@beatreel]
+make a reel with my photos to the beat / cut my clips to the music / photos that change with the song / music video from my pictures
+[@animate]
+make a slideshow with music / turn {pp} into a video / birthday video from my photos / photo slideshow for grandma / bring this old photo to life / make {p} move / video out of my pictures / 3d effect on {p}
+[@media]
+rotate {p} / crop {p} / {p} is crooked, straighten it / make {p} darker / cut the edges off {p} / new background for {p} / blur the background of {p} / make {p} bigger without losing quality / flip {p} / turn {p} on its side / put a beach behind me in {p} / mirror {p} / more contrast in {p} / square crop of {p}
+[@scancsv]
+photo of a table into excel / copy the table in {p} to a spreadsheet / the price list on paper as an excel file / turn this printed table into a csv / screenshot of a table, I need it in excel / numbers in {p} into rows and columns / timetable picture to a sheet
+[@receipts]
+keep this receipt safe / save the receipt for the warranty / add up my receipts / how much did I spend, here are my receipts / store all my receipts / expense report from my receipts / warranty runs out when, receipt here
+[@textstudio]
+fix my grammar / correct the spelling in {t} / write a reply to this message / answer this email for me / write a thank you note / check my text for mistakes / help me write an email to my boss / make a letter from these notes / longer version of {t} / proofread {t}
+[@texttools]
+put this list in alphabetical order / sort these names / count the words in {t} / all capitals please / lower case everything / remove the duplicates from this list / how many characters is {t} / number the lines
+[@collage]
+make a collage of {pp} / four photos in one picture / put {pp} side by side / one page with all my pictures / grid of photos / before and after next to each other / join two photos into one image / photo grid for my story
+[@stitch]
+join my screenshots into one long picture / the chat is in five screenshots, make it one / one long screenshot / stitch these screenshots together / scroll capture from several screenshots
+[@memory]
+find the photo of my passport / where is the picture with the red car / search my gallery for a dog / look for the screenshot with the booking / show me the photo where it says invoice / I took a picture of a label last year, find it
+[@cleanup]
+delete old screenshots / my phone is full / find duplicate photos / get rid of blurry pictures / clean out my gallery / sort through my photos quickly / remove copies of the same photo / delete the photos I don't need / tidy up my pictures
+[@reclaim]
+free up space by shrinking everything / make all my photos and videos smaller at once / I need five gigabytes back / save space without deleting anything
+[@storage]
+what's eating my storage / which files are the biggest / where did all my space go / show me what takes up room on my phone
+[@contacts]
+back up my contacts / merge double contacts / export my address book / find someone in my contacts / delete contacts without a number / move my contacts to another phone / clean up my contact list
+[@vault]
+hide private pictures / lock photos so my kids can't see them / secret folder for photos / keep my passport scan somewhere safe / store a password safely / put a lock on these pictures
+[@wallet]
+keep my loyalty cards on the phone / save my gym card / store card barcode / add my library card / all my bonus cards in one place
+[@pdfform]
+fill in this form / type into {d} / complete the application form / put my name and address in the fields of {d} / the pdf has boxes to fill in / fill out the tax form
+[@pdfprotect]
+remove the password from {d} / unlock {d} / I know the password but I'm sick of typing it, take it off {d} / stop people from printing {d} / no copying from {d}
+[@pdfredact]
+black out my name in {d} / hide the bank details in {d} / redact {d} / remove personal data from {d} / cover the address in {d} / censor lines in this pdf contract
+[@pdfannotate]
+highlight something in {d} / draw on {d} / write notes on {d} / circle the mistake in {d} / mark up {d} / underline a sentence in {d}
+[@pdfsearchable]
+make {d} searchable / I can't select the words in my scanned pdf / ocr this pdf but keep it a pdf / scanned pdf where I can find words
+[@planner]
+photo of my to do list into a checklist / shopping list from a handwritten note / the whiteboard after our meeting as tasks / paper calendar into my phone calendar / turn the fridge list into something I can tick off
+[@untangle]
+plan my day / I have too much to do, help me sort it / put my tasks in a sensible order / organise my afternoon / what should I do first today
+[@thinking]
+help me decide / should I take the job or not / pros and cons of moving / I can't make up my mind / talk me through this decision / I'm worried and don't know what to do
+[@meetingnotes]
+minutes from this recording of the meeting / notes from our call / summarise the meeting recording / who promised what in the meeting, I recorded it / follow up email from my recorded meeting
+[@voice]
+record a voice memo / take a note while I talk / I want to dictate something / write as I speak / start recording
+[@seeread]
+the letters are too small for me / magnify this label / I can't read the small print / zoom in on the leaflet / make the menu bigger so I can read it
+[@menu]
+translate this menu / what can I eat here, I'm vegetarian / which dishes have nuts / explain the dishes on this menu / I'm in a restaurant and can't read the card
+[@measure]
+measure this table / how long is this wall / how tall is the shelf / size of the room with my camera / use the phone as a ruler
+[@pricewatch]
+tell me when this gets cheaper / watch the price of {l} / alert me if the price drops / keep an eye on this product
+[@billsplit]
+split the bill / who owes what after dinner / divide the receipt between {n} people / share the cost of the pizza / everyone pays for what they had
+[@sorted]
+when do I have to pay this bill / remind me to pay this / when does the milk expire / letter from the city, what's the deadline / add the due date of this invoice
+[@subfinder]
+which subscriptions do I pay for / find my subscriptions / cancel my gym membership letter / what leaves my account every month
+[@terms]
+what am I agreeing to here / anything bad in this contract / explain the fine print / is there a catch in these terms / what does my lease really say
+[@invoice]
+make an invoice / write a quote for a customer / bill for a client / receipt for the work I did / invoice for {n} hours of work
+[@mileage]
+log my drive / business trip miles / keep track of kilometres for tax / mileage log
+[@inventory]
+list what I own for the insurance / inventory of my flat / record my belongings
+[@findphone]
+find my phone when I whistle / alarm if someone takes my phone / I keep losing my phone in the house
+[@network]
+how fast is my internet / why is the wifi slow / who's using my wifi / speed test
+[@flashlight]
+turn on the light / torch / flashlight please / blink sos
+[@instruments]
+is this shelf level / compass / how loud is it in here / spirit level
+[@parksign]
+can I park here / what does this parking sign mean / how long may I leave the car, sign in {p}
+[@fixit]
+what does this warning light mean / how do I repair this / how do I get a wine stain out / the washing machine shows an error code / laundry symbols on this label
+[@scenes]
+put me on the moon / picture of me in paris / me in front of the pyramids / wanted poster with my face / place me at the beach
+[@comicstrip]
+make a comic strip from {pp} / speech bubbles on my photos / four panel comic with my dog
+[@ask]
+how much did I spend at the supermarket this month / what did I buy in may / search the things I saved
+[@share]
+send files to the phone next to me / share photos without internet / give my friend twenty pictures at once nearby
+[>email]
+send it by email / email it to {who} / mail this to {who} / attach it to an email / it should go to {who} by mail
+[>message]
+text it to {who} / send it as a text / put it in a message to {who} / sms it to {who}
+[>whatsapp]
+send it on whatsapp / whatsapp it to {who} / share it with {who} on whatsapp / into our family whatsapp group
+[none]
+order me a pizza / call my mum / what's the weather tomorrow / play some music / book a flight to rome / who won the match / tell me a joke / set the heating to 20 degrees / remind the neighbours about the party tonight / pay my electricity bill / buy concert tickets / navigate home / turn the tv on / print {p} / make a chart from my spreadsheet / turn my powerpoint into a word file / edit this excel file / change what she says in {v} / remove a person walking through {v} / make a 3d model of my chair / log into my bank / delete my instagram account / hack my ex's phone / make {v} 4k from nothing / add my friend into {p} who wasn't there / open the garage / write code for a website / read my emails / what's my blood pressure / translate a phone call live into russian / make me look younger in {v} / unblur the face in this photo
