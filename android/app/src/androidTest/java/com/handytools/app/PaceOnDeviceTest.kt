@@ -67,10 +67,9 @@ class PaceOnDeviceTest {
             fun no(ok: Boolean, what: String) { if (!ok) wrong += "$say: $what" }
             val s = see(f); val want = was.seconds / r; val n = Speeds.every(fps, r); val gap = n / (fps * r); val last = number(f, s.times.last(), turned); val first = number(f, s.times.first(), turned)
             no(abs(s.seconds - want) < 0.12, "is ${s.seconds} s, not $want"); no(s.shown == was.shown, "is ${s.shown}, not ${was.shown}"); no(first == 0, "starts at picture $first"); no(last == count - 1, "ends at picture $last of $count")
-            // Android 11's emulator loses the last four pictures of any film the library makes again, also one only made smaller (PaceProbe), so those may be missing here; copied ones never.
-            val lost = if (n == 1) 0 else 4 / n + 1; no(if (n == 1) s.pictures == count else abs(s.pictures - (count + n - 1) / n) <= lost + 1, "${s.pictures} pictures of $count, one in $n")
+            no(if (n == 1) s.pictures == count else abs(s.pictures - (count + n - 1) / n) <= 1, "${s.pictures} pictures of $count, one in $n")
             // Evenly spaced, and each one where it belongs.
-            val steps = s.times.zipWithNext { a, b -> (b - a) / 1e6 }.dropLast(1 + lost); no(steps.all { abs(it - gap) < gap * 0.25 + 0.002 }, "uneven: ${steps.minOrNull()} to ${steps.maxOrNull()}, not $gap")
+            val steps = s.times.zipWithNext { a, b -> (b - a) / 1e6 }.dropLast(1); no(steps.all { abs(it - gap) < gap * 0.25 + 0.002 }, "uneven: ${steps.minOrNull()} to ${steps.maxOrNull()}, not $gap")
             for (k in 1..3) { val at = s.times[s.times.size * k / 4]; val got = number(f, at, turned); no(abs(got - at / 1e6 * r * fps) <= n + 1.0, "picture $got at ${at / 1e6} s") }
             var heard = "none"
             if (!sound || r > Speeds.SOUND) no(!Pace.look(ctx, Uri.fromFile(f)).sound, "has a sound track") else { val (hz, at, long) = hear(f); heard = "${hz.toInt()} Hz, loud at %.2f, %.2f s".format(at, long)

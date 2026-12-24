@@ -1,8 +1,14 @@
 package com.handytools.app.tools.power
 
+import android.view.Surface
 import androidx.annotation.OptIn
+import androidx.media3.common.Format
+import androidx.media3.common.util.Clock
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.transformer.Codec
 import androidx.media3.transformer.Composition
+import androidx.media3.transformer.DefaultAssetLoaderFactory
+import androidx.media3.transformer.DefaultDecoderFactory
 import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.ProgressHolder
@@ -32,8 +38,21 @@ object VideoJob {
         override fun create(path: String): androidx.media3.muxer.Muxer = Counted(f.create(path))
         override fun getSupportedSampleMimeTypes(trackType: Int) = f.getSupportedSampleMimeTypes(trackType)
     }
+    /**
+     * Up to Android 11 a video's pictures are handed over one at a time. The library lets five wait there, as on newer phones, and trusts a setting that
+     * Android 11 doesn't have (it came with 12): the waiting ones overwrote each other, and every film made again lost its last four pictures and stood still
+     * for them (24 Dec). It does the same itself on two phones it knows this of.
+     */
+    private class OneAtATime(private val c: Codec) : Codec by c {
+        override fun getMaxPendingFrameCount() = 1
+    }
+    private class Careful(private val f: Codec.DecoderFactory) : Codec.DecoderFactory {
+        override fun createForAudioDecoding(format: Format): Codec = f.createForAudioDecoding(format)
+        override fun createForVideoDecoding(format: Format, outputSurface: Surface, requestSdrToneMapping: Boolean): Codec = OneAtATime(f.createForVideoDecoding(format, outputSurface, requestSdrToneMapping))
+    }
     /** Every export starts from this one. */
     fun builder(ctx: android.content.Context): Transformer.Builder = Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(PATIENCE_MS).setMuxerFactory(Counts())
+        .apply { if (android.os.Build.VERSION.SDK_INT <= 30) setAssetLoaderFactory(DefaultAssetLoaderFactory(ctx, Careful(DefaultDecoderFactory.Builder(ctx).build()), Clock.DEFAULT)) }
 
     /** The films and sounds an export reads. */
     fun sources(c: Composition): List<android.net.Uri> = c.sequences.flatMap { q -> q.editedMediaItems }.mapNotNull { it.mediaItem.localConfiguration?.uri }

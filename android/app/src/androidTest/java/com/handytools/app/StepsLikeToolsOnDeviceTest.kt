@@ -120,7 +120,7 @@ class StepsLikeToolsOnDeviceTest {
     }
     /** One to five degrees crooked, either way: the same rows, nothing doubled, or the cells that can't be trusted are named with the sheet. */
     @Test fun upToFiveDegreesCrookedIsTheSameTable() {
-        val straight = asset("materials-straight.jpg"); val truth = DataGrab.tableRows(photoText(straight)).first; val wrong = ArrayList<String>(); val steps = com.handytools.app.tools.builder.ChainTemplates.all.first { it.id == "table-to-sheet" }.steps
+        val straight = asset("tools-a/materials-straight.jpg"); val truth = DataGrab.tableRows(photoText(straight)).first; val wrong = ArrayList<String>(); val steps = com.handytools.app.tools.builder.ChainTemplates.all.first { it.id == "table-to-sheet" }.steps
         for (d in listOf(-5f, -4f, -3f, -2f, -1f, 1f, 2f, 3f, 4f, 5f)) {
             val m = android.graphics.Matrix().apply { postRotate(d) }; val turned = Bitmap.createBitmap(straight, 0, 0, straight.width, straight.height, m, true); val b = Bitmap.createBitmap(turned.width, turned.height, Bitmap.Config.ARGB_8888); Canvas(b).apply { drawColor(Color.rgb(235, 233, 228)); drawBitmap(turned, 0f, 0f, null) }
             val rows = DataGrab.tableRows(photoText(b)).first; val off = if (rows.size != truth.size) listOf("${rows.size} rows") else truth.indices.flatMap { r -> truth[r].indices.filter { c -> rows[r].getOrNull(c) != truth[r][c] }.map { c -> "$r,$c '${rows[r].getOrNull(c)}'" } }

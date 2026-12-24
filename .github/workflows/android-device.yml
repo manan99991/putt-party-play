@@ -12,6 +12,9 @@ on:
       health:
         description: "'false' builds without Medicine Reminders, Mood Diary and Sleep Sounds (for NoHealthOnDeviceTest)"
         default: "true"
+      api:
+        description: "The emulator's Android: 30 (Android 11, the usual one) or 34 (Android 14)"
+        default: "30"
   push:
     branches: [handytools]
     paths:
@@ -27,7 +30,7 @@ permissions:
 concurrency:
   # Per-ref: each branch's device run is independent and never cancels another branch's — the three Android streams no
   # longer step on each other. Within a single branch, a newer dispatch still supersedes its own older run.
-  group: android-device-${{ github.ref }}-${{ github.event.inputs.classes }}
+  group: android-device-${{ github.ref }}-${{ github.event.inputs.classes }}-${{ github.event.inputs.api }}
   cancel-in-progress: true
 
 jobs:
@@ -201,14 +204,14 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
 
       - name: Boot an emulator and run the studio tests
-        env: { TEST_PHOTOS_KEY: "${{ secrets.TEST_PHOTOS_KEY }}", PICKED: "${{ github.event.inputs.classes }}" }
+        env: { TEST_PHOTOS_KEY: "${{ secrets.TEST_PHOTOS_KEY }}", PICKED: "${{ github.event.inputs.classes }}", API: "${{ github.event.inputs.api || '30' }}" }
         run: |
           set -o pipefail
           export ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
-          yes | sdkmanager "system-images;android-30;google_apis;x86_64" >/dev/null 2>&1 && echo "image ok"
-          echo no | avdmanager --verbose create avd --force --name dev --package "system-images;android-30;google_apis;x86_64" --device pixel_6 2>&1 | tail -2
+          yes | sdkmanager "system-images;android-$API;google_apis;x86_64" >/dev/null 2>&1 && echo "image ok"
+          echo no | avdmanager --verbose create avd --force --name dev --package "system-images;android-$API;google_apis;x86_64" --device pixel_6 2>&1 | tail -2
           nohup emulator -avd dev -no-window -no-audio -camera-back emulated -no-boot-anim -gpu swiftshader_indirect -no-snapshot > emulator.log 2>&1 &
           timeout 180 adb wait-for-device
           for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && { echo booted; break; }; sleep 5; done

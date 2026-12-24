@@ -59,9 +59,9 @@ class PlanPagesOnDeviceTest {
     private fun toolName(r: String) = com.handytools.app.ui.HomeShelves.jobName(r) ?: r
     /** 30,000 letters: the styles, the button and Copy are on the page without hunting for them. */
     @Test fun aLongTextKeepsItsButtonsInSight() { val long = "The meeting moved to thursday and i think we should tell every one about it before lunch. ".repeat(340); assertTrue(long.length > 30_000)
-        h.open("textstudio"); Thread.sleep(1500); h.type(0, long); Thread.sleep(2500); val seen = h.ui.displayHeight; h.shot("long-text")
-        for (w in listOf("Rewrite", "Shorten")) assertTrue("$w without a swipe", h.ui.findObjects(By.textContains(w)).any { it.visibleBounds.bottom in 1 until seen })
-        h.tap("Shorten"); val go = h.ui.findObjects(By.textContains("Shorten")).last(); go.click(); var swipes = 0; val end = System.currentTimeMillis() + 90_000
+        h.open("textstudio"); Thread.sleep(1500); h.type(0, long); assertTrue("the letters are in", h.until(40, "Rewrite")); val seen = h.ui.displayHeight; h.shot("long-text")
+        for (w in listOf("Rewrite", "Shorten", "Fix spelling")) { var there = false; for (k in 0 until 20) { there = h.ui.findObjects(By.textContains(w)).any { runCatching { it.visibleBounds.bottom in 1 until seen }.getOrDefault(false) }; if (there) break; Thread.sleep(1000) }; assertTrue("$w without a swipe", there) }
+        h.tap("Shorten"); Thread.sleep(3000); h.ui.findObjects(By.textContains("horten")).last().click(); var swipes = 0; val end = System.currentTimeMillis() + 90_000
         while (h.ui.findObjects(By.text("Copy")).isEmpty() && System.currentTimeMillis() < end) { Thread.sleep(3000); if (h.ui.findObjects(By.text("Copy")).isEmpty() && swipes < 4) { h.swipe(true); swipes++ } }
         h.shot("long-text-result"); android.util.Log.i("NEWWORK", "NEWWORK|long|Copy after $swipes swipes"); assertTrue("Copy after $swipes swipes", h.ui.findObjects(By.text("Copy")).isNotEmpty() && swipes <= 2)
     }
