@@ -76,6 +76,23 @@ object CountedDays {
             val back = Regex("(?i)earlier|beforehand|before").containsMatchIn(m.value)
             return Found(m.range, null, (listOfNotNull(d) + today).distinct().map { on(it, if (back) -n else n, unit) }.filter { !it.isBefore(today) })
         }
+        return abroad(text)
+    }
+
+    // The other eight languages: a count beside a date isn't worked out there, so it's asked about, and the date it counts from is never taken for the day.
+    private val month by lazy { ("enero febrero marzo abril mayo junio julio agosto septiembre setiembre octubre noviembre diciembre janvier février fevrier mars avril mai juin juillet août aout septembre octobre novembre décembre decembre " +
+        "januar jänner februar märz april juni juli august september oktober november dezember gennaio febbraio aprile maggio giugno luglio settembre ottobre dicembre janeiro fevereiro março maio junho julho setembro outubro dezembro " +
+        "जनवरी फ़रवरी फरवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर सितम्बर अक्टूबर अक्तूबर नवंबर नवम्बर दिसंबर दिसम्बर").split(" ").joinToString("|") }
+    private val dated by lazy { Regex("(?iu)(?<!\\d)\\d{1,2}(?:\\.|er|º|°)? ?(?:de |di |d')?(?:$month)(?![\\p{L}\\p{M}])|\\d{1,2} ?月 ?\\d{1,2} ?[日号號]|(?<![\\d.,/])\\d{1,2}[./]\\d{1,2}[./](?:\\d{2,4})?(?!\\d)") }
+    private val amount by lazy { Regex("(?iu)(?<![\\p{L}\\d.,/])(?:\\d{1,3}|una?|une|einen?|eine[rm]?|um|uma|dos|tres|deux|trois|zwei|drei|due|tre|dois|duas|três|एक|दो|तीन) ?(?:d[ií]as?|jours?|tage?n?|giorn[oi]|semanas?|semaines?|wochen?|settiman[ae]|mes(?:es)?|mois|monate?n?|mes[ei]|m[eê]s|दिनों|दिन|हफ़्तों|हफ़्ते|हफ्ते|सप्ताह|महीनों|महीने|महीना)(?![\\p{L}\\p{M}])|(?:\\d{1,3}|[一二两兩三四五六七八九十]{1,3}) ?(?:日間|日(?=前|後|后|以内|以內|内|內|目)|天|個月|个月|か月|ヶ月|カ月|週間|周|星期)") }
+    private val apart by lazy { Regex("(?iu)(?<![\\p{L}\\p{M}])(?:antes|después|despues|a partir|desde|dentro|tras|avant|après|apres|suivant|à compter|dans les|sous|vor|nach|ab|innerhalb|binnen|prima|dopo|entro|dal|dall'|a partire|depois|após|apos|पहले|बाद|भीतर|अंदर)(?![\\p{L}\\p{M}])|前|後|后|以内|以內|内|內|から|起") }
+    private fun abroad(text: String): Found? {
+        var at = 0
+        for (l in text.split('\n')) {
+            val d = dated.find(l); val a = if (d == null) null else amount.findAll(l).firstOrNull { it.range.last < d.range.first || it.range.first > d.range.last }
+            if (d != null && a != null) { val rest = l.replaceRange(d.range, " ".repeat(d.value.length)); if (apart.containsMatchIn(rest)) return Found(at + minOf(d.range.first, a.range.first)..at + maxOf(d.range.last, a.range.last), null) }
+            at += l.length + 1
+        }
         return null
     }
 }

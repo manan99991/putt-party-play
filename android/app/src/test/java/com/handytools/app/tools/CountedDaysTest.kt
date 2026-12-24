@@ -55,6 +55,16 @@ class CountedDaysTest {
         for ((s, w) in listOf("only keep the first minute of my video" to "first 60", "I'm only in the first minute of this video, keep that" to "first 60", "cut my video to the first half a minute" to "first 30", "trim my video to the first 90 seconds" to "first 90", "keep only the first 1:30 of my video" to "first 90", "trim my video to 1:30" to "first 90", "keep only the first minute and a half of my video" to "first 90", "keep only the first 1 minute 30 seconds of my video" to "first 90", "keep only the first 2 and a half minutes of my clip" to "first 150",
             "keep only the last minute of my video" to "last 60", "keep only the first two minutes of my video" to "first 120", "trim my video to a minute" to "first 60", "keep only the last 0:45 of my video" to "last 45")) trim(s).let { if (it != w) wrong += "$s: $it, not $w" }
         for (s in listOf("keep only the first couple of minutes of my video", "keep only the first few seconds of my video", "keep only the first several minutes of my video")) trim(s).let { if (it != "asks") wrong += "$s: $it" }
+        // What else was asked is still there once it's answered.
+        val q = Describe.read("mute my video and keep only the first couple of minutes") as Describe.Said.Ask; val p = Describe.read(q.second!!.second, answered = true) as Describe.Said.Plan; assertEquals(setOf(Block.VIDEO_MUTE, Block.VIDEO_TRIM), p.chain.steps.map { it.block }.toSet()); assertEquals("60", p.chain.steps.first { it.block == Block.VIDEO_TRIM }.settings["secs"])
+        assertEquals(emptyList<String>(), wrong) }
+
+    /** The same sentences as on the iPhone. */
+    @Test fun inTheOtherLanguagesItIsAsked() { val wrong = ArrayList<String>()
+        for (s in listOf("Devolver el taladro 3 días antes del 5 de enero", "Pagar 14 días a partir del 28 de noviembre", "Rendre la perceuse 3 jours avant le 5 janvier", "À payer dans les 14 jours suivant le 28 novembre", "Bohrmaschine 3 Tage vor dem 5. Januar zurückgeben", "Zahlbar 14 Tage nach dem 28. November", "Restituire il trapano 3 giorni prima del 5 gennaio", "Pagare entro 14 giorni dal 28 novembre",
+            "Devolver a furadeira 3 dias antes de 5 de janeiro", "Pagar 14 dias depois de 28 de novembro", "5 जनवरी से 3 दिन पहले ड्रिल लौटाना", "28 नवंबर से 14 दिन बाद भुगतान", "1月5日の3日前にドリルを返す", "11月28日から14日以内に支払う", "1月5日前3天归还电钻", "11月28日起14天内付款")) {
+            val f = CountedDays.find(s, thu); if (f == null || f.day != null) wrong += "$s: ${f?.day ?: "nothing noticed"}"; val e = CaptureClassifier.asEvent(s); if (e.startMs != null || !e.unsureDay) wrong += "$s: an event on ${e.startMs}" }
+        for (s in listOf("Concierto el 5 de enero a las 19:00", "Concert le 5 janvier à 19 h", "Konzert am 5. Januar um 19 Uhr", "Concerto il 5 gennaio alle 19", "Show em 5 de janeiro às 19h", "5 जनवरी को शाम 7 बजे संगीत", "1月5日19時コンサート", "1月5日晚上7点音乐会")) CountedDays.find(s, thu)?.let { wrong += "$s: taken for counting" }
         assertEquals(emptyList<String>(), wrong) }
 
     @Test fun aPlanNeverDeniesAStepItHas() { val wrong = ArrayList<String>()
@@ -63,6 +73,8 @@ class CountedDaysTest {
                 val own = ChainPlanner.answer(part); val blocks = own.chain?.steps?.map { it.block }.orEmpty().toSet(); val joins = Regex("(?i)\\b(?:join|merge|combine|together|stitch)").containsMatchIn(part) && (p.chain.combine || p.chain.collage || p.chain.onePage)
                 if ((blocks.isNotEmpty() && own.sure && own.cannot.isEmpty() && has.containsAll(blocks) && part.none { it.isDigit() }) || joins && blocks.isEmpty()) wrong += "$ask: has ${has.map { it.name }}${if (joins) " and joins" else ""}, yet says $n is missing" } }
         for (ask in listOf("trim two videos to 10 seconds each and put both of these videos together", "put both of these videos together and make it smaller", "mute my clips then join them into one", "combine these videos and add captions", "turn my videos black and white and stitch them together", "put my photos on one page and make a pdf", "shrink my photos and join them into one pdf")) look(ask)
+        assertTrue("a language still missing is still named", (Describe.read("translate my letter to Japanese and French") as Describe.Said.Plan).not.any { "french" in it.lowercase() } || (Describe.read("translate my letter to Japanese and French") as Describe.Said.Plan).chain.steps.count { it.block == Block.TRANSLATE } == 2)
+        assertTrue("a part nobody does is still named", ChainPlanner.answer("trim my recording and make it louder").cannot.isNotEmpty())
         // Every kind of plan there is, alone and two together.
         val all = (PlannerCases.iphone.map { it.first }).distinct(); all.forEach(::look); val short = all.filter { it.split(" ").size <= 9 }; for (i in short.indices step 3) for (k in 1..4) look(short[i] + " and then " + short[(i * 7 + k * 13) % short.size])
         assertEquals("${wrong.size}: " + wrong.take(25).joinToString("\n"), 0, wrong.size) }

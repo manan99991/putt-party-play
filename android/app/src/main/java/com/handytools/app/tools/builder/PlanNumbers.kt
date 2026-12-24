@@ -48,6 +48,12 @@ internal object PlanNumbers {
         t = MINUTE_ONE.replace(t) { m -> if (m.groupValues[3].isNotEmpty()) "${m.groupValues[3]} 1 मिनट" else "${m.groupValues[1]} 1 ${m.groupValues[2]}" }
         if (ABOUT_FILM.containsMatchIn(t)) { t = ABOUT_A.replace(t) { m -> "${m.groupValues[1]} 1 ${m.groupValues[2]}" }; t = CLOCK.replace(t) { m -> "${m.groupValues[1]} ${m.groupValues[2].toInt() * 60 + m.groupValues[3].toInt()} seconds" } }
         return t }
+    private val VAGUE = Regex("""(?i)\b(first|last) (?:(?:a )?couple(?: of)?|(?:a )?few|several|some) (?:seconds?|secs?|minutes?|mins?)\b""")
+    /** "The first couple of minutes": how long is asked, and everything else that was said stays in the request. */
+    fun howLong(ask: String, last0: Boolean = false): Describe.Said.Ask { val m = VAGUE.find(ask); val last = if (m != null) m.groupValues[1].lowercase() == "last" else last0; val side = if (last) "last" else "first"
+        fun with(n: Int) = if (m != null) ask.replaceRange(m.range, "$side $n seconds") else "$ask, keep only the $side $n seconds of the video"
+        return Describe.Said.Ask("How much of the video should stay?", (if (last) "The last 30 seconds" else "The first 30 seconds") to with(30), (if (last) "The last minute" else "The first minute") to with(60)) }
+    fun vague(ask: String) = VAGUE.containsMatchIn(ask) && ABOUT_FILM.containsMatchIn(ask)
     /** A length was said for a video and couldn't be read ("the first couple of minutes"): it's asked, and the 30 seconds a step starts with never stand in for it. */
     fun unread(ask: String, c: Chain): Boolean { if (c.steps.none { it.block == Block.VIDEO_TRIM }) return false
         val t = digits(ask).lowercase(); if (said(ask).any { !now(ask, it) && seconds(it) != null }) return said(ask).filterNot { now(ask, it) }.mapNotNull { seconds(it) }.distinct().let { it.size > 1 && c.steps.none { s -> s.block == Block.VIDEO_TRIM && s.settings["secs"]?.toDoubleOrNull() in it } }
@@ -148,6 +154,13 @@ internal object PlanMend {
 
 /** A plan never says a step is missing that it has. Pure, tested over every kind of plan. */
 internal object PlanHeld {
+    private val tongues by lazy { TextTidy.LANGUAGES.joinToString("|") { it.second.lowercase() } }
+    /** "A menu in French … in English": the language it's written in is where the translating starts, not a part left out. */
+    fun source(said: String, plain: String, c: Chain): Boolean {
+        val m = Regex("^(?:in|from) ($tongues)$").find(said.trim().removeSurrounding("“", "”").trim().lowercase()) ?: return false; val name = m.groupValues[1]
+        val into = c.steps.firstOrNull { it.block == Block.TRANSLATE }?.settings?.get("to") ?: return false; if (TextTidy.LANGUAGES.firstOrNull { it.first == into }?.second?.lowercase() == name) return false
+        return Regex("\\b(?:menus?|signs?|letters?|texts?|pages?|books?|labels?|notes?|notices?|articles?|e-?mails?|messages?|recipes?|instructions|manuals?|photos?|pictures?|screenshots?|documents?|pdfs?|recordings?|videos?|clips?|receipts?|bills?|words|writing|speech|something|anything|it|that)(?: (?:is|are|was|that is|which is|written|spoken|printed))* (?:in|from) $name\\b").containsMatchIn(plain.lowercase())
+    }
     /** Whether the part [said] (in the person's words, between quotes) is wholly in [c]: every job it names is a step or how the plan ends, and nothing else in it is left over. */
     fun has(said: String, c: Chain): Boolean {
         val part = said.trim().removeSurrounding("“", "”").trim(); if (part == said.trim() || part.isEmpty()) return false
