@@ -101,7 +101,9 @@ class StepsLikeToolsOnDeviceTest {
     @Test fun aVideoPlaysAtTheSpeedThatWasNamed() {
         val f = File(ctx.cacheDir, "speed.mp4"); inst.context.assets.open("tools-a/located.mp4").use { i -> f.outputStream().use { i.copyTo(it) } }
         fun look(u: android.net.Uri, k: Int): String? = android.media.MediaMetadataRetriever().run { try { setDataSource(ctx, u); extractMetadata(k) } finally { release() } }
-        fun long(u: android.net.Uri) = look(u, android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)!!.toLong(); val was = long(android.net.Uri.fromFile(f)); assertTrue("$was", was > 1_000)
+        fun long(u: android.net.Uri): Long { return (look(u, android.media.MediaMetadataRetriever.METADATA_KEY_DURATION) ?: "0").toLong() }
+        val was = long(android.net.Uri.fromFile(f))
+        assertTrue("$was", was > 1_000)
         for ((ask, x) in listOf("speed my video up 1.5 times" to 1.5, "make my video 3 times faster" to 3.0, "play my video at 0.75 speed" to 0.75)) {
             val plan = com.handytools.app.tools.builder.Describe.read(ask) as com.handytools.app.tools.builder.Describe.Said.Plan; assertEquals(ask, emptyList<String>(), plan.not)
             val made = run(plan.chain.steps, Payload.Clip(android.net.Uri.fromFile(f))) as Payload.Clip; val now = long(made.uri); val sound = look(made.uri, android.media.MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO)
