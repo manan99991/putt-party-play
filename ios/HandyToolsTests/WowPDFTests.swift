@@ -1,0 +1,265 @@
+import XCTest
+import PDFKit
+import UIKit
+@testable import HandyTools
+
+/// The PDF tools' finished files, opened and read back: what stayed, what went, and that nothing hidden came along.
+final class WowPDFTests: XCTestCase {
+
+    // MARK: files to work on
+
+    /// A PDF written by hand, so that every hiding place is known: page 1 has a name in its text, in invisible text, in a picture, in a shared drawing,
+    /// in a link, in a note, in a form field; the file has it in its title, its contents list and an attachment. All pages share one bag of pictures.
+    /// Page 2 shows only its own picture. Page 3 has a bag of its own.
+    static func trap() -> Data {
+        func stream(_ d: String, _ s: String) -> String { "<< \(d) /Length \(s.utf8.count) >>\nstream\n\(s)\nendstream" }
+        func pic(_ w: Int, _ h: Int, _ c: String) -> String { stream("/Type /XObject /Subtype /Image /Width \(w) /Height \(h) /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /ASCIIHexDecode", String(repeating: c, count: w * h) + ">") }
+        let objects = [
+            "<< /Type /Catalog /Pages 2 0 R /Outlines 16 0 R /AcroForm << /Fields [12 0 R] >> /Names << /EmbeddedFiles << /Names [(SECRETFILE.txt) 18 0 R] >> >> >>",
+            "<< /Type /Pages /Kids [3 0 R 4 0 R 5 0 R] /Count 3 /MediaBox [0 0 600 800] /Resources << /Font << /F1 6 0 R >> /XObject << /Im1 7 0 R /Im2 8 0 R /Fm 9 0 R >> >> >>",
+            "<< /Type /Page /Parent 2 0 R /Contents 13 0 R /Annots [10 0 R 11 0 R 12 0 R] >>",
+            "<< /Type /Page /Parent 2 0 R /Contents 14 0 R >>",
+            "<< /Type /Page /Parent 2 0 R /Contents 15 0 R /Resources << /Font << /F1 6 0 R >> >> /Annots [20 0 R] >>",
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+            pic(37, 11, "40"), pic(23, 13, "A0"),
+            stream("/Type /XObject /Subtype /Form /BBox [0 0 600 800] /Resources << /Font << /F1 6 0 R >> >>", "BT /F1 20 Tf 60 600 Td (SECRETFORM drawing) Tj ET"),
+            "<< /Type /Annot /Subtype /Link /Rect [60 690 300 720] /Border [0 0 0] /A << /S /URI /URI (https://example.com/SECRETLINK) >> >>",
+            "<< /Type /Annot /Subtype /Text /Rect [400 700 420 720] /Contents (SECRETNOTE) /T (SECRETWRITER) >>",
+            "<< /Type /Annot /Subtype /Widget /FT /Tx /T (field) /V (SECRETVALUE) /Rect [60 300 300 330] /DA (/F1 12 Tf 0 g) /P 3 0 R >>",
+            stream("", "BT /F1 24 Tf 60 700 Td (Owner SECRETNAME lives here) Tj ET BT 3 Tr /F1 12 Tf 60 500 Td (SECRETHIDDEN) Tj ET BT 0 Tr /F1 30 Tf 60 120 Td (Visible words stay) Tj ET q 200 0 0 60 60 400 cm /Im1 Do Q /Fm Do"),
+            stream("", "BT /F1 24 Tf 60 700 Td (Page two stays) Tj ET q 200 0 0 60 60 400 cm /Im2 Do Q"),
+            stream("", "BT /F1 24 Tf 60 700 Td (Third page mentions nothing) Tj ET"),
+            "<< /Type /Outlines /First 17 0 R /Last 17 0 R /Count 1 >>",
+            "<< /Title (SECRETCHAPTER) /Parent 16 0 R /Dest [3 0 R /Fit] >>",
+            "<< /Type /Filespec /F (SECRETFILE.txt) /EF << /F 19 0 R >> >>",
+            stream("/Type /EmbeddedFile", "SECRETATTACHED"),
+            "<< /Type /Annot /Subtype /Link /Rect [60 690 300 720] /Border [0 0 0] /A << /S /URI /URI (https://example.com/fine) >> >>",
+            "<< /Title (SECRETTITLE) /Author (SECRETAUTHOR) >>",
+        ]
+        var out = "%PDF-1.5\n", at: [Int] = []
+        for (i, o) in objects.enumerated() { at.append(out.utf8.count); out += "\(i + 1) 0 obj\n\(o)\nendobj\n" }
+        let x = out.utf8.count
+        out += "xref\n0 \(objects.count + 1)\n0000000000 65535 f \n" + at.map { String(format: "%010d 00000 n \n", $0) }.joined()
+        out += "trailer\n<< /Size \(objects.count + 1) /Root 1 0 R /Info \(objects.count) 0 R >>\nstartxref\n\(x)\n%%EOF\n"
+        return Data(out.utf8)
+    }
+
+    /// Typed pages, each drawn by `draw`.
+    private func typed(_ pages: [(CGContext) -> Void], size: CGSize = CGSize(width: 612, height: 792)) -> Data {
+        UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: size)).pdfData { c in for p in pages { c.beginPage(); p(c.cgContext) } }
+    }
+    private func put(_ s: String, _ x: CGFloat, _ y: CGFloat, _ size: CGFloat = 14, bold: Bool = false) {
+        (s as NSString).draw(at: CGPoint(x: x, y: y), withAttributes: [.font: bold ? UIFont.boldSystemFont(ofSize: size) : UIFont.systemFont(ofSize: size)])
+    }
+    private func scan(_ lines: [String]) -> UIImage {
+        let f = UIGraphicsImageRendererFormat(); f.scale = 1
+        return UIGraphicsImageRenderer(size: CGSize(width: 1240, height: 1754), format: f).image { c in
+            UIColor.white.setFill(); c.fill(CGRect(x: 0, y: 0, width: 1240, height: 1754))
+            for (i, l) in lines.enumerated() { put(l, 100, 160 + CGFloat(i) * 110, 46) }
+        }
+    }
+    private func scanned(_ img: UIImage) throws -> Data {
+        var o = DocEngine.PDFOptions(); o.searchable = false; o.maxWidth = 4000
+        return try XCTUnwrap(DocEngine.pdf(images: [img], ocr: [nil], options: o))
+    }
+    private func words(_ d: Data, _ page: Int? = nil) throws -> String {
+        let doc = try XCTUnwrap(PDFDocument(data: d))
+        return page.map { doc.page(at: $0)?.string ?? "" } ?? doc.string ?? ""
+    }
+    /// Everything readable in a file, wherever it is.
+    private func everything(_ d: Data) throws -> String {
+        let i = try XCTUnwrap(PDFInside.read(d))
+        return i.strings.joined(separator: " ") + i.streams.map { String(decoding: $0, as: UTF8.self) }.joined(separator: " ") + String(decoding: d, as: UTF8.self) + (try words(d))
+    }
+
+    // MARK: Redact
+
+    func testTheTrapFileReallyHoldsEverythingItShould() throws {
+        let all = try everything(Self.trap())
+        for s in ["NAME", "HIDDEN", "FORM", "LINK", "NOTE", "WRITER", "VALUE", "TITLE", "AUTHOR", "CHAPTER", "FILE", "ATTACHED"] { XCTAssertTrue(all.contains("SECRET" + s), "the test file lacks SECRET\(s), so it proves nothing") }
+        XCTAssertTrue(try XCTUnwrap(PDFInside.read(Self.trap())).pictures.contains(CGSize(width: 37, height: 11)))
+    }
+
+    /// The box covers one line of page 1. Nothing else of that page may come along in any form, nor anything of the file's own details.
+    func testRedactLeavesNothingBehindAnywhereInTheFile() throws {
+        let box = CGRect(x: 0.05, y: 0.08, width: 0.9, height: 0.07)
+        let out = try XCTUnwrap(DocEngine.redact(Self.trap(), boxes: [[box], [], []]))
+        let all = try everything(out)
+        XCTAssertFalse(all.contains("SECRETNAME")); XCTAssertFalse(all.contains("SECRETHIDDEN"), "invisible text came along")
+        for s in ["LINK", "NOTE", "WRITER", "VALUE", "TITLE", "AUTHOR", "CHAPTER", "FILE", "ATTACHED"] { XCTAssertFalse(all.contains("SECRET" + s), "SECRET\(s) is still in the file") }
+        let inside = try XCTUnwrap(PDFInside.read(out))
+        XCTAssertFalse(inside.pictures.contains(CGSize(width: 37, height: 11)), "page 1's own picture is still in the file: \(inside.pictures)")
+        let doc = try XCTUnwrap(PDFDocument(data: out))
+        XCTAssertEqual(doc.pageCount, 3); XCTAssertNil(doc.outlineRoot?.child(at: 0)); XCTAssertEqual(doc.page(at: 0)?.annotations.count, 0)
+        // Page 2 shares its bag of pictures with page 1, so it was made afresh; page 3 is as it was.
+        XCTAssertEqual(inside.pictures.count, 2, "\(inside.pictures)")
+        XCTAssertTrue(try words(out, 2).contains("Third page mentions nothing"))
+        XCTAssertEqual(doc.page(at: 2)?.annotations.compactMap { $0.url?.absoluteString }, ["https://example.com/fine"])
+        // What can still be seen on page 1 can still be found. (The drawing next to the box is visible, so its words are too.)
+        XCTAssertTrue(try words(out, 0).lowercased().contains("visible words"), try words(out, 0))
+        let v = PDFRedactor.verify(out, source: try XCTUnwrap(PageImages(Self.trap())), boxes: [[box], [], []])
+        XCTAssertTrue(v.clean, "\(v)"); XCTAssertGreaterThan(v.checked, 1)
+    }
+
+    func testTheProofCatchesAFileThatOnlyCoversTheWords() throws {
+        let src = Self.trap(), box = CGRect(x: 0.05, y: 0.08, width: 0.9, height: 0.07)
+        // A black box drawn on top, the way redacting goes wrong.
+        let fake = try XCTUnwrap(PDFOverlay.rewrite(src) { i, s, c in if i == 0 { c.setFillColor(UIColor.black.cgColor); c.fill(CGRect(x: box.minX * s.width, y: box.minY * s.height, width: box.width * s.width, height: box.height * s.height)) } })
+        let v = PDFRedactor.verify(fake, source: try XCTUnwrap(PageImages(src)), boxes: [[box]])
+        XCTAssertFalse(v.clean, "words under a black box went unnoticed: \(v)")
+    }
+
+    func testATypedNameIsFoundOnEveryPageAndIsGoneAfterwards() throws {
+        let photo = scan(["Letter from the bank", "Dear Mr Smith,", "your card is ready"])
+        let base = typed([{ _ in self.put("Contract with John Smith of Leeds", 60, 100); self.put("Signed by smith and Jones", 60, 160) }, { _ in self.put("Smithson and Sons agree", 60, 100) }])
+        let src = try XCTUnwrap(PDFPages.merge(base, try scanned(photo)))
+        let at = PDFRedactor.places(of: "Smith", in: src)
+        XCTAssertEqual(at.count, 3)
+        XCTAssertEqual(at[0]?.count, 2, "page 1: \(String(describing: at[0]))"); XCTAssertEqual(at[1]?.count, 0, "Smithson is another name"); XCTAssertEqual(at[2]?.count, 1, "the scan: \(String(describing: at[2]))")
+        XCTAssertLessThan(at[0]?.first?.width ?? 1, 0.15, "only the word, not its line")
+        let out = try XCTUnwrap(DocEngine.redact(src, boxes: at.map { $0 ?? [] }, hidden: ["Smith"]))
+        XCTAssertTrue(PDFRedactor.places(of: "Smith", in: out).allSatisfy { $0?.isEmpty == true }, "the name can still be found")
+        XCTAssertTrue(try words(out, 1).contains("Smithson and Sons agree"), "an untouched page changed")
+        XCTAssertTrue(try words(out, 0).contains("Contract"), "what can be seen can be searched: \(try words(out, 0))")
+    }
+
+    func testANameLeftOnAnotherPageIsPointedOut() throws {
+        let src = typed([{ _ in self.put("Tenant: Margaret Holloway", 60, 100) }, { _ in self.put("Keys go to Margaret Holloway on Monday", 60, 100) }])
+        let one = try XCTUnwrap(PDFRedactor.places(of: "Margaret Holloway", in: src)[0])
+        let out = try XCTUnwrap(DocEngine.redact(src, boxes: [one, []]))
+        let v = PDFRedactor.verify(out, source: try XCTUnwrap(PageImages(src)), boxes: [one, []], typed: ["Margaret Holloway"])
+        XCTAssertTrue(v.clean, "\(v)"); XCTAssertEqual(v.elsewhere.first?.pages, [1], "\(v)")
+    }
+
+    // MARK: Annotate
+
+    func testMarksGoInAndThePageStaysAsSharpAsItWas() throws {
+        let link = try XCTUnwrap(URL(string: "https://example.com/terms"))
+        let src = typed([{ c in self.put("The rent is 1,250 a month.", 60, 100); self.put("Pay by the first.", 60, 140); c.setURL(link as CFURL, for: CGRect(x: 60, y: 640, width: 200, height: 20)) }, { _ in self.put("Second page", 60, 100) }])
+        let made = try XCTUnwrap(DocEngine.annotate(src, marks: [[
+            .init(kind: .highlight(CGRect(x: 0.09, y: 0.125, width: 0.3, height: 0.025)), color: .yellow), .init(kind: .underline(CGRect(x: 0.09, y: 0.175, width: 0.3, height: 0.025)), color: .red),
+            .init(kind: .arrow(from: CGPoint(x: 0.8, y: 0.8), to: CGPoint(x: 0.5, y: 0.5), width: 0.006), color: .blue), .init(kind: .box(CGRect(x: 0.1, y: 0.6, width: 0.3, height: 0.1), width: 0.006), color: .red),
+            .init(kind: .note("Ask about this", at: CGPoint(x: 0.5, y: 0.3), size: 0.026), color: .black)]]))
+        let inside = try XCTUnwrap(PDFInside.read(made))
+        XCTAssertTrue(inside.pictures.isEmpty, "a page became a picture: \(inside.pictures)")
+        XCTAssertTrue(try words(made, 0).contains("The rent is 1,250 a month."), "the page's own words changed"); XCTAssertTrue(try words(made, 0).contains("Ask about this"))
+        XCTAssertEqual(try words(made, 1).trimmingCharacters(in: .whitespacesAndNewlines), "Second page")
+        XCTAssertLessThan(made.count, src.count + 60_000)
+        let doc = try XCTUnwrap(PDFDocument(data: made)), before = try XCTUnwrap(PDFDocument(data: src))
+        XCTAssertEqual(doc.page(at: 0)?.annotations.compactMap(\.url), [link], "the link went")
+        let a = try XCTUnwrap(before.page(at: 0)?.annotations.first?.bounds), b = try XCTUnwrap(doc.page(at: 0)?.annotations.first?.bounds)
+        XCTAssertEqual(a.midX, b.midX, accuracy: 2); XCTAssertEqual(a.midY, b.midY, accuracy: 2)
+        let img = DocEngine.renderPage(try XCTUnwrap(doc.page(at: 0)), maxWidth: 1200)
+        let yellow = try pixel(img, 0.38, 0.13), blue = try pixel(img, 0.65, 0.65)
+        XCTAssertGreaterThan(yellow.0, yellow.2 + 40, "no highlight: \(yellow)"); XCTAssertGreaterThan(blue.2, blue.0 + 80, "no arrow: \(blue)")
+    }
+
+    func testTheListOfContentsAndLinksBetweenPagesStay() throws {
+        let doc = try XCTUnwrap(PDFDocument(data: typed([{ _ in self.put("One", 60, 100) }, { _ in self.put("Two", 60, 100) }, { _ in self.put("Three", 60, 100) }])))
+        let root = PDFOutline(), ch = PDFOutline(); ch.label = "Chapter three"; ch.destination = PDFDestination(page: try XCTUnwrap(doc.page(at: 2)), at: CGPoint(x: 0, y: 792)); root.insertChild(ch, at: 0); doc.outlineRoot = root
+        let jump = PDFAnnotation(bounds: CGRect(x: 60, y: 600, width: 100, height: 20), forType: .link, withProperties: nil); jump.action = PDFActionGoTo(destination: PDFDestination(page: try XCTUnwrap(doc.page(at: 1)), at: .zero)); doc.page(at: 0)?.addAnnotation(jump)
+        let out = try XCTUnwrap(PDFOverlay.watermark(try XCTUnwrap(doc.dataRepresentation()), text: "DRAFT")), made = try XCTUnwrap(PDFDocument(data: out))
+        let c = try XCTUnwrap(made.outlineRoot?.child(at: 0)); XCTAssertEqual(c.label, "Chapter three")
+        XCTAssertEqual((c.destination ?? (c.action as? PDFActionGoTo)?.destination)?.page.map { made.index(for: $0) }, 2)
+        let l = try XCTUnwrap(made.page(at: 0)?.annotations.first { $0.type == "Link" })
+        XCTAssertEqual((l.destination ?? (l.action as? PDFActionGoTo)?.destination)?.page.map { made.index(for: $0) }, 1)
+    }
+
+    func testAHighlightLiesOnTheLinesTheFingerWentOver() {
+        func l(_ y: CGFloat, _ x: CGFloat = 0.1, _ e: CGFloat = 0.9) -> DocEngine.OCRLine { .init(text: "words", box: CGRect(x: x, y: y, width: e - x, height: 0.02)) }
+        let lines = [l(0.1), l(0.13), l(0.16), l(0.5, 0.1, 0.4)]
+        let one = DocEngine.onLines(from: CGPoint(x: 0.3, y: 0.108), to: CGPoint(x: 0.6, y: 0.112), lines: lines)
+        XCTAssertEqual(one.count, 1); XCTAssertEqual(one[0].minX, 0.3, accuracy: 0.001); XCTAssertEqual(one[0].maxX, 0.6, accuracy: 0.001); XCTAssertEqual(one[0].height, 0.02, accuracy: 0.001)
+        let three = DocEngine.onLines(from: CGPoint(x: 0.5, y: 0.11), to: CGPoint(x: 0.4, y: 0.17), lines: lines)
+        XCTAssertEqual(three.count, 3)
+        XCTAssertEqual(three[0].minX, 0.5, accuracy: 0.001); XCTAssertEqual(three[1].width, 0.8, accuracy: 0.001); XCTAssertEqual(three[2].maxX, 0.4, accuracy: 0.001)
+        XCTAssertEqual(DocEngine.onLines(from: CGPoint(x: 0.2, y: 0.7), to: CGPoint(x: 0.4, y: 0.75), lines: lines).count, 1, "no words there: the box as drawn")
+    }
+
+    // MARK: Make Searchable
+
+    func testMakingSearchableLeavesThePagesAlone() async throws {
+        let src = try XCTUnwrap(PDFPages.merge(typed([{ _ in for i in 0..<14 { self.put("This typed page has its own words already, line \(i + 1).", 60, 80 + CGFloat(i) * 30) } }]), try scanned(scan(["Invoice 4471", "Total due 318.40"]))))
+        let before = try XCTUnwrap(PDFInside.read(src)).pictures
+        let made = try await XCTUnwrapAsync(await PDFSearchable.make(src))
+        XCTAssertEqual(try XCTUnwrap(PDFInside.read(made.data)).pictures, before, "a page was made into another picture")
+        XCTAssertEqual(try words(made.data, 0), try words(src, 0)); XCTAssertEqual(made.left, 1)
+        XCTAssertTrue(try words(made.data, 1).contains("4471"), try words(made.data, 1))
+        // Once more, reading every page: nothing is in twice.
+        let again = try await XCTUnwrapAsync(await PDFSearchable.make(made.data, every: true))
+        XCTAssertEqual(try words(again.data, 1).components(separatedBy: "4471").count, 2, "the words are in the file twice")
+    }
+
+    // MARK: Convert
+
+    func testAPDFBecomesAWordDocumentThatHoldsTogether() throws {
+        let long = "The tenant pays the rent on the first day of every month and keeps the flat in good order, and the landlord repairs what breaks within fourteen days."
+        let src = typed([{ _ in
+            self.put("Rental agreement", 60, 60, 28, bold: true)
+            (long as NSString).draw(with: CGRect(x: 60, y: 120, width: 490, height: 100), options: .usesLineFragmentOrigin, attributes: [.font: UIFont.systemFont(ofSize: 13)], context: nil)
+            self.put("• Keys: two sets", 60, 220, 13); self.put("• Deposit & fees < 500", 60, 245, 13)
+            for (r, row) in [["Month", "Rent", "Paid"], ["January", "950", "yes"], ["February", "950", "no"], ["March", "975", "yes"]].enumerated() { for (c, t) in row.enumerated() { self.put(t, 60 + CGFloat(c) * 160, 320 + CGFloat(r) * 28, 13) } }
+        }, { _ in self.put("Second page words", 60, 100) }])
+        let made = try XCTUnwrap(WordFile.make(src))
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent("wow-\(UUID().uuidString).docx"); try made.data.write(to: u); defer { try? FileManager.default.removeItem(at: u) }
+        let names = Given.Zip.names(in: u)
+        for n in ["[Content_Types].xml", "_rels/.rels", "word/document.xml", "word/styles.xml", "word/_rels/document.xml.rels"] {
+            XCTAssertTrue(names.contains(n), "\(names)")
+            let p = XMLParser(data: try XCTUnwrap(Given.Zip.entryData(in: u, named: n))); XCTAssertTrue(p.parse(), "\(n) isn't proper XML: \(String(describing: p.parserError))")
+        }
+        let xml = try XCTUnwrap(Given.Zip.entryText(in: u, named: "word/document.xml")), text = try XCTUnwrap(Given.richOfficeText(u, ext: "docx"))
+        XCTAssertTrue(text.contains(long), "the paragraph came apart: \(text)")
+        XCTAssertTrue(xml.contains("Heading1") && xml.contains("Rental agreement")); XCTAssertTrue(text.contains("Deposit & fees < 500"))
+        XCTAssertEqual(xml.components(separatedBy: "<w:tr>").count - 1, 4, "the table's rows"); XCTAssertEqual(xml.components(separatedBy: "<w:tc>").count - 1, 12)
+        XCTAssertTrue(xml.contains("w:type=\"page\"")); XCTAssertTrue(text.contains("Second page words"))
+        // Only the page asked for.
+        let two = try XCTUnwrap(WordFile.make(src, only: [1])); XCTAssertEqual(two.words, 3)
+        XCTAssertFalse(DocEngine.pdfText(src, only: [1]).contains("tenant")); XCTAssertTrue(DocEngine.pdfText(src, only: [1]).contains("Second page"))
+        XCTAssertNil(WordFile.make(typed([{ _ in }])), "an empty page gives no document")
+    }
+
+    func testAScanBecomesAWordDocumentToo() throws {
+        let made = try XCTUnwrap(WordFile.make(try scanned(scan(["Meeting on Friday", "Bring the signed form", "Room 214"]))))
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent("wow-\(UUID().uuidString).docx"); try made.data.write(to: u); defer { try? FileManager.default.removeItem(at: u) }
+        let t = try XCTUnwrap(Given.richOfficeText(u, ext: "docx")); XCTAssertTrue(t.contains("signed form") && t.contains("214"), t)
+    }
+
+    func testAllPagesInOneLongPictureWithNoneLeftOut() throws {
+        let src = typed((1...5).map { n in { _ in self.put("Page number \(n)", 60, 380, 40) } })
+        let one = DocEngine.longPictures(src, width: 600); XCTAssertEqual(one.count, 1)
+        let img = try XCTUnwrap(UIImage(data: one[0])); XCTAssertEqual(img.size.width, 600); XCTAssertEqual(img.size.height, 5 * (600 * 792 / 612).rounded(), accuracy: 3)
+        let read = DocEngine.text(DocEngine.recognize(img)); XCTAssertTrue(read.contains("1") && read.contains("5"), read)
+        let parts = DocEngine.longPictures(src, width: 600, only: [0, 1, 2, 3], tallest: 1600); XCTAssertEqual(parts.count, 2)
+    }
+
+    // MARK: Organize Pages
+
+    func testPagesMoveTogetherAndNewOnesGoWhereTheyShould() throws {
+        let src = typed((1...5).map { n in { _ in self.put("Page \(n)", 60, 100) } }), plan = PDFPages.items(pageCount: 5)
+        XCTAssertEqual(PDFPages.moved(plan, [3, 4], to: 0).map(\.index), [3, 4, 0, 1, 2]); XCTAssertEqual(PDFPages.moved(plan, [0, 2], to: 5).map(\.index), [1, 3, 4, 0, 2]); XCTAssertEqual(PDFPages.moved(plan, [1], to: 2).map(\.index), [0, 1, 2, 3, 4])
+        let (data, more) = try XCTUnwrap(PDFPages.added(PDFPages.blank(CGSize(width: 612, height: 792)), to: src, plan: plan, after: 1))
+        let pic = try XCTUnwrap(PDFPages.photos([scan(["Photo page"])]))
+        let (all, both) = try XCTUnwrap(PDFPages.added(pic, to: data, plan: more, after: 0))
+        let out = try XCTUnwrap(PDFPages.numbered(try XCTUnwrap(PDFPages.build(all, items: both)), .ofAll))
+        let doc = try XCTUnwrap(PDFDocument(data: out)); XCTAssertEqual(doc.pageCount, 7)
+        let t = (0..<7).map { (doc.page(at: $0)?.string ?? "").replacingOccurrences(of: "\n", with: " ") }
+        XCTAssertTrue(t[0].contains("1 / 7") && !t[0].contains("Page"), "the photo first: \(t)"); XCTAssertTrue(t[1].contains("Page 1") && t[1].contains("2 / 7")); XCTAssertFalse(t[2].contains("Page"), "the blank one: \(t)"); XCTAssertTrue(t[6].contains("Page 5") && t[6].contains("7 / 7"))
+        XCTAssertGreaterThan(try XCTUnwrap(PDFInside.read(out)).pictures.first?.width ?? 0, 1200, "the photo lost its size")
+    }
+
+    func testSplittingEverySoManyPagesKeepsThemAll() throws {
+        let src = typed((1...5).map { n in { _ in self.put("Page \(n)", 60, 100) } })
+        let urls = PDFPages.split(src, items: PDFPages.items(pageCount: 5), name: "Book", every: 2)
+        XCTAssertEqual(urls.map(\.lastPathComponent), ["Book – pages 1-2.pdf", "Book – pages 3-4.pdf", "Book – page 5.pdf"])
+        XCTAssertEqual(urls.compactMap { PDFDocument(url: $0)?.pageCount }, [2, 2, 1])
+        XCTAssertTrue((PDFDocument(url: urls[1])?.string ?? "").contains("Page 4"))
+    }
+
+    private func pixel(_ img: UIImage, _ x: CGFloat, _ y: CGFloat) throws -> (Int, Int, Int) {
+        let cg = try XCTUnwrap(img.normalizedUp().cgImage), one = try XCTUnwrap(cg.cropping(to: CGRect(x: CGFloat(cg.width) * x, y: CGFloat(cg.height) * y, width: 1, height: 1)))
+        var p = [UInt8](repeating: 0, count: 4)
+        CGContext(data: &p, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)?.draw(one, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        return (Int(p[0]), Int(p[1]), Int(p[2]))
+    }
+    private func XCTUnwrapAsync<T>(_ v: T?) async throws -> T { try XCTUnwrap(v) }
+}

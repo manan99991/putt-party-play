@@ -1,0 +1,56 @@
+name: Group B compile and tests
+# Branch tenzy-wow-b only: compiles, then runs the tests named in .github/wow-b/tests.txt on a GitHub Mac. Starts only when something in .github/wow-b
+# changes. Never the Mac mini, nothing is shipped.
+on:
+  push:
+    branches: [tenzy-wow-b]
+    paths: ['.github/wow-b/**']
+permissions: { contents: write }
+concurrency: { group: wow-b, cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: xcode-27
+    timeout-minutes: 200
+    defaults: { run: { working-directory: ios } }
+    env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: The app's own rules
+        run: bash ../.github/tools/one-share-button.sh && python3 ../.github/tools/no-endless-wait.py && python3 ../.github/tools/no-tracking.py
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodebuild -downloadComponent MetalToolchain || true
+      - run: bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools -derivedDataPath DD
+      - name: Compile the app and its tests
+        run: |
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CLANG_ENABLE_CODE_COVERAGE=NO GCC_GENERATE_DEBUGGING_SYMBOLS=NO -enableCodeCoverage NO \
+            -skipPackagePluginValidation -skipMacroValidation -IDEBuildingContinueBuildingAfterErrors=YES > build.log 2>&1 || true
+          python3 ../.github/tools/compile-errors.py build.log | tee errors.txt | head -60 || true
+          if grep -q "TEST BUILD SUCCEEDED" build.log; then echo "COMPILED"; else bash ../.github/publish-log.sh wow-b-compile "$PWD/errors.txt" || true; exit 1; fi
+      - name: Boot a simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
+          echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl erase "$UDID" || true; xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
+          for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          bash ../.github/tools/settle.sh 300
+      - name: The named tests
+        run: |
+          mkdir -p shots; export TEST_RUNNER_SHOTS_DIR="$PWD/shots"
+          SPLIT_LIST=../.github/wow-b/tests.txt bash ../.github/split/run.sh wowb 100 && r=0 || r=$?
+          bash ../.github/publish-log.sh wow-b-tests "$PWD/split-wowb.log" || true
+          [ -z "$(ls shots)" ] || bash ../.github/publish-log.sh wow-b-shots "$PWD/shots" || true
+          exit $r
+      - name: Pictures of the named pages
+        if: ${{ !cancelled() && env.SIM_UDID != '' && hashFiles('.github/wow-b/looks.txt') != '' }}
+        timeout-minutes: 35
+        run: |
+          D="$PWD/looks"; mkdir -p "$D"
+          TEST_RUNNER_LOOKS_DIR="$D" TEST_RUNNER_LOOKS_ROUTES="$(tr '\n' ' ' < ../.github/wow-b/looks.txt)" xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" \
+            -only-testing:HandyToolsUITests/LooksTests 2>&1 | grep -aE "error: |LOOKS|Test Case .*(passed|failed)" || true
+          bash ../.github/publish-log.sh wow-b-looks "$D" || true

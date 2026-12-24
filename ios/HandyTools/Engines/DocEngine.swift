@@ -405,21 +405,22 @@ enum DocEngine {
 
     /// Pull the text out of a PDF for the PDF → text converter: the embedded text layer when the PDF
     /// has one (fast and exact), otherwise OCR each rendered page so even a scanned PDF yields text.
-    static func pdfText(_ data: Data, progress: ((Double) -> Void)? = nil) -> String {
+    static func pdfText(_ data: Data, only: [Int]? = nil, progress: ((Double) -> Void)? = nil) -> String {
         guard let doc = PDFDocument(data: data), doc.pageCount > 0 else { return "" }
         // Page by page: a contract with typed pages and two scanned ones came back without the scanned ones (24 Dec). A page with next to nothing typed
         // on it (a number, a stamp) is looked at as a picture too. Every page, however many: "Read the PDF's words" stopped at 20.
         let typed = (0..<doc.pageCount).map { (doc.page(at: $0)?.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
-        if typed.allSatisfy({ $0.count >= 20 }), let s = doc.string?.trimmingCharacters(in: .whitespacesAndNewlines) { return s }
+        let wanted = (only ?? Array(0..<doc.pageCount)).filter { typed.indices.contains($0) }
+        if wanted.count == typed.count, typed.allSatisfy({ $0.count >= 20 }), let s = doc.string?.trimmingCharacters(in: .whitespacesAndNewlines) { return s }
         var out: [String] = []
-        for i in 0..<doc.pageCount {
+        for (n, i) in wanted.enumerated() {
             if Task.isCancelled { return "" }
-            if typed[i].count >= 20 { out.append(typed[i]); progress?(Double(i + 1) / Double(doc.pageCount)); continue }
+            if typed[i].count >= 20 { out.append(typed[i]); progress?(Double(n + 1) / Double(wanted.count)); continue }
             guard let page = doc.page(at: i) else { continue }
             let seen = autoreleasepool { TableGrid.bands(recognize(renderPage(page, maxWidth: 1600))).map { $0.map(\.text).joined(separator: "  ") }.joined(separator: "\n") }
             let t = seen.count > typed[i].count ? seen : typed[i]
             if !t.isEmpty { out.append(t) }
-            progress?(Double(i + 1) / Double(doc.pageCount))
+            progress?(Double(n + 1) / Double(wanted.count))
         }
         return out.joined(separator: "\n\n")
     }
@@ -455,66 +456,130 @@ enum DocEngine {
         return out
     }
 
-    /// True redaction. Each page is rasterized, opaque black is painted over the chosen regions, and
-    /// the PDF is rebuilt from the flattened pages — so the hidden text and images are genuinely gone,
-    /// with no selectable layer left underneath (the mistake a drawn-on black box makes). `boxes[i]`
-    /// are the regions to hide on page i, normalized top-left (0...1). The output pages are flattened
-    /// images, so the whole document loses its text layer — the honest cost of guaranteed removal, and
-    /// the UI states that before saving. Returns nil only if the PDF can't be read.
-    static func redact(_ data: Data, boxes: [[CGRect]], maxWidth: CGFloat = 1600) -> Data? {
-        rebuilt(data, maxWidth: maxWidth, searchable: false) { i, size, cg in
-            // Opaque redaction, baked into the raster (top-left origin) before re-encoding.
-            cg.setFillColor(UIColor.black.cgColor)
-            for nb in (i < boxes.count ? boxes[i] : []) {
-                cg.fill(CGRect(x: nb.minX * size.width, y: nb.minY * size.height, width: nb.width * size.width, height: nb.height * size.height))
-            }
+    /// True redaction (see PDFRedactor). `boxes[i]` are the regions to hide on page i, normalized top-left (0...1). nil only if the
+    /// PDF can't be read, or Stop was tapped.
+    static func redact(_ data: Data, boxes: [[CGRect]], hidden: [String] = [], progress: ((Double) -> Void)? = nil) -> Data? {
+        PDFRedactor.redact(data, boxes: boxes, hidden: hidden, progress: progress)
+    }
+
+    /// The pages under each other in one tall picture, to send as one thing. More pages than fit in a picture that every phone opens
+    /// (16,000 dots high) go on in a next one; none is left out.
+    static func longPictures(_ data: Data, png: Bool = false, width: CGFloat = 1000, only: [Int]? = nil, tallest: CGFloat = 16_000, progress: ((Double) -> Void)? = nil) -> [Data] {
+        guard let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { return [] }
+        let wanted = (only ?? Array(0..<doc.pageCount)).filter { $0 >= 0 && $0 < doc.pageCount }
+        var groups: [[(page: Int, height: CGFloat)]] = [], used: CGFloat = 0
+        for i in wanted {
+            guard let p = doc.page(at: i) else { return [] }
+            let s = PDFOverlay.displaySize(p), h = (width * s.height / max(1, s.width)).rounded()
+            if groups.isEmpty || used + h > tallest { groups.append([(i, h)]); used = h } else { groups[groups.count - 1].append((i, h)); used += h }
         }
+        var out: [Data] = [], done = 0
+        for g in groups {
+            if Task.isCancelled { return [] }
+            let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1; fmt.opaque = true
+            let one: Data? = autoreleasepool {
+                let img = UIGraphicsImageRenderer(size: CGSize(width: width, height: g.reduce(0) { $0 + $1.height }), format: fmt).image { c in
+                    UIColor.white.setFill(); c.fill(c.format.bounds)
+                    var y: CGFloat = 0
+                    for one in g {
+                        autoreleasepool { if let p = doc.page(at: one.page) { renderPage(p, maxWidth: width, maxScale: 6).draw(in: CGRect(x: 0, y: y, width: width, height: one.height)) } }
+                        y += one.height
+                        if y < c.format.bounds.height { UIColor(white: 0.82, alpha: 1).setFill(); c.fill(CGRect(x: 0, y: y - 1, width: width, height: 2)) }
+                        done += 1; progress?(Double(done) / Double(wanted.count))
+                    }
+                }
+                return png ? img.pngData() : img.jpegData(compressionQuality: 0.9)
+            }
+            guard let one else { return [] }
+            out.append(one)
+        }
+        return out
     }
 
     // MARK: annotate
 
-    /// A mark laid on a page: a translucent highlighter sweep, or a freehand ink stroke. The rect and
-    /// the stroke points are normalized top-left (0...1) to the page, so a mark drawn at one preview
-    /// size lands in the same place when it is baked into the full-resolution page.
-    struct Annotation: @unchecked Sendable {
-        enum Kind { case highlight(CGRect), stroke(points: [CGPoint], width: CGFloat) }   // width: fraction of page width
+    /// A mark laid on a page. Every place is normalized top-left (0...1) to the page, so a mark drawn at one preview size lands in the
+    /// same place in the file.
+    struct Annotation: Equatable, @unchecked Sendable {
+        enum Kind: Equatable {
+            case highlight(CGRect), underline(CGRect), strike(CGRect)
+            case stroke(points: [CGPoint], width: CGFloat)          // width: fraction of the page's width
+            case arrow(from: CGPoint, to: CGPoint, width: CGFloat)
+            case box(CGRect, width: CGFloat)
+            case note(String, at: CGPoint, size: CGFloat)           // at: top left of the words; size: letter height, fraction of the page's width
+        }
         var kind: Kind
         var color: UIColor
     }
 
-    /// Flatten highlighter + freehand marks into a PDF. Each page is rasterized, its marks are painted
-    /// on — highlights with a multiply blend so the text underneath stays readable, strokes as solid
-    /// ink — and the document is rebuilt from the flattened pages, so the marks are a permanent part of
-    /// the file that shows in every reader (not a removable annotation layer). Unlike redaction, the
-    /// text is not destroyed, so the rebuilt pages are re-OCR'd and keep a searchable/selectable text
-    /// layer. `marks[i]` are the marks on page i. Returns nil only if the PDF can't be read.
-    static func annotate(_ data: Data, marks: [[Annotation]], maxWidth: CGFloat = 1600) -> Data? {
-        rebuilt(data, maxWidth: maxWidth, searchable: true) { i, size, cg in
-            // Marks are painted in the picture's top-left pixel space (normalized → size), on top of the page.
-            for m in (i < marks.count ? marks[i] : []) { paint(m, in: size, context: cg) }
+    /// Marks put on a PDF for good. 24 Dec: every page used to become a picture first, so a sharp contract came out soft and its words were
+    /// guessed again. The page is now carried over as it is and the marks are drawn on top, inside the page (not a layer a reader can
+    /// switch off). A scanned page without words of its own gets them, so it can be searched. nil if the PDF can't be read.
+    static func annotate(_ data: Data, marks: [[Annotation]], progress: ((Double) -> Void)? = nil) -> Data? {
+        guard let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
+        let n = doc.pageCount
+        return PDFOverlay.rewrite(data) { i, size, cg in
+            autoreleasepool {
+                if let page = doc.page(at: i), PDFSearchable.letters(page) < 20 {
+                    drawInvisible(recognize(renderPage(page, maxWidth: 2000)), in: CGRect(origin: .zero, size: size), on: cg)
+                }
+                for m in (i < marks.count ? marks[i] : []) { paint(m, in: size, context: cg) }
+            }
+            progress?(Double(i + 1) / Double(n))
         }
     }
 
-    /// Paint one mark into the flattened page. Top-left pixel space; coordinates are the normalized
-    /// mark scaled by `size`.
-    private static func paint(_ m: Annotation, in size: CGSize, context cg: CGContext) {
-        cg.saveGState()
-        defer { cg.restoreGState() }
+    /// Paint one mark on a page of `size`, top left first. The same drawing is used on screen and in the file.
+    static func paint(_ m: Annotation, in size: CGSize, context cg: CGContext) {
+        func at(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x * size.width, y: p.y * size.height) }
+        func full(_ r: CGRect) -> CGRect { CGRect(x: r.minX * size.width, y: r.minY * size.height, width: r.width * size.width, height: r.height * size.height) }
+        cg.saveGState(); defer { cg.restoreGState() }
+        cg.setStrokeColor(m.color.cgColor); cg.setLineCap(.round); cg.setLineJoin(.round)
         switch m.kind {
         case .highlight(let r):
             cg.setBlendMode(.multiply)   // yellow × black text ≈ black (text survives); × white ≈ yellow
-            m.color.withAlphaComponent(0.4).setFill()
-            cg.fill(CGRect(x: r.minX * size.width, y: r.minY * size.height,
-                           width: r.width * size.width, height: r.height * size.height))
-        case .stroke(let pts, let wFrac):
+            cg.setFillColor(m.color.withAlphaComponent(0.4).cgColor); cg.fill(full(r))
+        case .underline(let r), .strike(let r):
+            let f = full(r), y: CGFloat
+            if case .underline = m.kind { y = f.maxY + f.height * 0.04 } else { y = f.midY + f.height * 0.06 }
+            cg.setLineWidth(max(size.width * 0.0018, f.height * 0.09)); cg.move(to: CGPoint(x: f.minX, y: y)); cg.addLine(to: CGPoint(x: f.maxX, y: y)); cg.strokePath()
+        case .stroke(let pts, let w):
             guard pts.count > 1 else { return }
-            cg.setStrokeColor(m.color.cgColor)
-            cg.setLineWidth(max(1, wFrac * size.width))
-            cg.setLineCap(.round); cg.setLineJoin(.round)
-            cg.beginPath()
-            cg.move(to: CGPoint(x: pts[0].x * size.width, y: pts[0].y * size.height))
-            for p in pts.dropFirst() { cg.addLine(to: CGPoint(x: p.x * size.width, y: p.y * size.height)) }
+            cg.setLineWidth(max(0.5, w * size.width)); cg.move(to: at(pts[0])); pts.dropFirst().forEach { cg.addLine(to: at($0)) }; cg.strokePath()
+        case .arrow(let a, let b, let w):
+            let from = at(a), to = at(b), line = max(0.5, w * size.width), turn = atan2(to.y - from.y, to.x - from.x)
+            let head = min(max(line * 4.5, size.width * 0.018), hypot(to.x - from.x, to.y - from.y) * 0.6)
+            cg.setLineWidth(line); cg.move(to: from); cg.addLine(to: to)
+            for side in [CGFloat.pi * 0.82, -CGFloat.pi * 0.82] { cg.move(to: to); cg.addLine(to: CGPoint(x: to.x + cos(turn + side) * head, y: to.y + sin(turn + side) * head)) }
             cg.strokePath()
+        case .box(let r, let w):
+            cg.setLineWidth(max(0.5, w * size.width)); cg.stroke(full(r))
+        case .note(let words, let p, let s):
+            let o = at(p), f = UIFont.systemFont(ofSize: max(4, s * size.width), weight: .semibold)
+            UIGraphicsPushContext(cg); defer { UIGraphicsPopContext() }
+            (words as NSString).draw(with: CGRect(x: o.x, y: o.y, width: max(20, size.width - o.x - size.width * 0.02), height: max(20, size.height - o.y)),
+                                     options: [.usesLineFragmentOrigin], attributes: [.font: f, .foregroundColor: m.color], context: nil)
+        }
+    }
+
+    /// A finger's sweep laid on the lines of writing it went over, the way marking words works in every reader: from where it began to the end of
+    /// that line, whole lines between, and up to where it ended. No writing there: just the box that was drawn.
+    static func onLines(from a: CGPoint, to b: CGPoint, lines: [OCRLine]) -> [CGRect] {
+        let (top, end) = a.y <= b.y ? (a, b) : (b, a)
+        let swept = CGRect(x: min(a.x, b.x), y: top.y, width: abs(a.x - b.x), height: end.y - top.y)
+        let hit = lines.filter { l in
+            let r = l.box; guard r.maxX > swept.minX, r.minX < swept.maxX else { return false }
+            return (top.y >= r.minY && top.y <= r.maxY) || (end.y >= r.minY && end.y <= r.maxY) || (r.midY > top.y && r.midY < end.y)
+        }.sorted { $0.box.midY < $1.box.midY }
+        guard let first = hit.first, let last = hit.last else { return swept.width > 0.01 && swept.height > 0.004 ? [swept] : [] }
+        // One row of writing (also when it came in pieces): from finger to finger.
+        if last.box.midY - first.box.midY < first.box.height * 0.6 {
+            return hit.compactMap { l in let x = max(l.box.minX, swept.minX), e = min(l.box.maxX, swept.maxX); return e - x > 0.004 ? CGRect(x: x, y: l.box.minY, width: e - x, height: l.box.height) : nil }
+        }
+        return hit.compactMap { l in
+            let isFirst = abs(l.box.midY - first.box.midY) < first.box.height * 0.6, isLast = abs(l.box.midY - last.box.midY) < last.box.height * 0.6
+            let x = isFirst ? max(l.box.minX, top.x) : l.box.minX, e = isLast ? min(l.box.maxX, end.x) : l.box.maxX
+            return e - x > 0.004 ? CGRect(x: x, y: l.box.minY, width: e - x, height: l.box.height) : nil
         }
     }
 
