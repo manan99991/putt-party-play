@@ -123,10 +123,12 @@ class StoreShotsTest {
         for (i in 0 until 4) landscape(i).let { gallery(it, "IMG_20260${i + 5}14_1${i}3205.jpg"); it.recycle() }
         page("shrinkphotos"); tap("shrink-find"); until(60_000) { there("shrink-run") }; tap("shrink-run"); until(240_000) { says("You'll get back") }; shoot("3-space")
     }
-    @Test fun s4Scam() {
+    /** Everything a little smaller, so the whole answer is on the picture. */
+    @Test fun s4Scam() = try { ui.executeShellCommand("wm density 340"); Thread.sleep(2_000); scam() } finally { ui.executeShellCommand("wm density reset"); Thread.sleep(1_000) }
+    private fun scam() {
         page("safety"); until { says("Check it") }
         rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Mom, I dropped my phone and this is my new number. I need to pay a bill today, can you send \$850 in gift cards? Please don't call, my speaker is broken.")
-        shoot("4-typed"); rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Check it")).onFirst().performScrollTo().performClick(); live(4_000); shoot("4-scam")
+        shoot("4-typed"); rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Check it")).onFirst().performScrollTo().performClick(); live(4_000); shoot("4-scam", "Block")
     }
     @Test fun s5CleanScan() { inst.runOnMainSync { com.handytools.app.tools.power.DocsOpenTab.tab = 1 }; page("docs", asset("tools-a/bill.jpg")); until { says("Save PDF") || says("Save as PDF") || says("Add page") }; live(8_000); shoot("5-scan") }
 /** A lease that's ours, signed where it asks, shown as the finished page. (Find my phone isn't advertised: the owner's decision of 14 December.) */
@@ -149,8 +151,8 @@ class StoreShotsTest {
     @Test fun s8HidePrivate() {
         val f = asset("store/pass.jpg"); androidx.exifinterface.media.ExifInterface(f).apply { setLatLong(43.6150, -116.2023); saveAttributes() }
         page("scrubber", f); until(90_000) { says("Hiding") && says("This photo contains your location") }; live(6_000)
-        val at = listOf(175, 255, 880, 972, 1062, 1202, 1292, 1430)
+        val at = listOf(175, 255, 880, 972, 1062, 1202, 1430)
         for (y in at) { rule.onNode(hasTestTag("scrub-photo")).performTouchInput { click(androidx.compose.ui.geometry.Offset(width * (330 / 1500f), height * (y / 1640f))) }; rule.waitForIdle() }
-        live(6_000); shoot("8-private")
+        live(6_000); shoot("8-private", "Share")
     }
 }

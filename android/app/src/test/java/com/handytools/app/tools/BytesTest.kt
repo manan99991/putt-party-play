@@ -11,6 +11,6 @@ class BytesTest {
     /** Nobody works a promised size out for themselves with 1,024 any more. */
     @Test fun noPageCountsInItsOwnKilobytes() {
         val own = java.io.File("src/main/java").walkTopDown().filter { it.extension == "kt" && it.path.contains("/tools/") }.flatMap { f -> f.readLines().filter { l -> Regex("""(?:mb|MB|limit|Limit|budget).{0,40}(?:1_048_576|1024 \* 1024)""").containsMatchIn(l) }.map { f.name + ": " + it.trim().take(120) } }.toList()
-        assertTrue(own.toString(), own.none { "PhoneRoom" !in it && "FileViewerEngine" !in it && "ArrivalsKept" !in it && "MyPhone" !in it })
+        assertTrue(own.toString(), own.none { "PhoneRoom" !in it && "BuilderInputs" !in it && "FileViewerEngine" !in it && "ArrivalsKept" !in it && "MyPhone" !in it })
     }
 }

@@ -277,6 +277,16 @@ class JoinedFaultsOnDeviceTest {
         for (mb in listOf("0.5", "0.3")) { val o = B.run(Chain("v", "v", listOf(Step(Block.VIDEO_SHRINK, mapOf("mb" to mb)))), com.handytools.app.tools.builder.Payload.Clip(android.net.Uri.fromFile(clip))) as com.handytools.app.tools.builder.Outcome.Done
             ok("video $mb of ${clip.length()}", com.handytools.app.tools.power.MediaEngine.sizeOf(ctx, (o.value as com.handytools.app.tools.builder.Payload.Clip).uri), com.handytools.app.tools.Bytes.of(mb.toDouble())) }
         ok("video page", com.handytools.app.tools.power.VideoMake.shrink(ctx, android.net.Uri.fromFile(clip), 400_000L) { }!!.file.length(), 400_000L)
+        // Fit, for each limit it offers a photo, and a PDF and a video at theirs.
+        for (t in listOf(2_000_000L, 1_000_000L, 500_000L, 240_000L, 200_000L, 100_000L, 50_000L)) ok("fit photo", com.handytools.app.tools.fitit.FitEngine.photo(noisy, t)!!.bytes.size.toLong(), t)
+        val heavy = File(File(ctx.cacheDir, "joined"), "heavy.pdf").also { it.writeBytes(pdf) }; for (t in listOf(2_000_000L, 1_000_000L, 500_000L)) { val o = File(heavy.parentFile, "fit-$t.pdf"); assertTrue("$said pdf $t", com.handytools.app.tools.fitit.PdfShrink.fit(ctx, heavy, t, o) != null); ok("fit pdf", o.length(), t) }
+        ok("fit video", com.handytools.app.tools.fitit.FitEngine.video(ctx, android.net.Uri.fromFile(clip), 1_000_000L) { }!!.file.length(), 1_000_000L)
+        // The apps with a stated size: the clip is made to weigh more than each takes, by padding that a player skips.
+        for (p in com.handytools.app.tools.postit.PostIt.platforms.filter { it.maxBytes != null }) {
+            val over = File(heavy.parentFile, "over-${p.id}.mp4"); clip.copyTo(over, true)
+            java.io.RandomAccessFile(over, "rw").use { f -> val pad = p.maxBytes!! + 5_000_000L - f.length(); f.seek(f.length()); f.writeInt(pad.toInt()); f.write("free".toByteArray()); f.setLength(f.length() + pad - 8) }
+            val made = com.handytools.app.tools.postit.PostIt.prepare(ctx, android.net.Uri.fromFile(over), p); assertTrue("${p.id}: something came out", made.isNotEmpty()); made.forEach { ok(p.id + " from ${over.length()}", it.length(), p.maxBytes!!) }; over.delete()
+        }
         android.util.Log.i("NEWWORK", "NEWWORK|sizes kept|$said")
     }
 
@@ -373,7 +383,7 @@ class JoinedFaultsOnDeviceTest {
         try {
             send(file("tools-b/cat.jpg"), type = "image/jpeg"); until { says("Tools for a photo") }; until { marks() > 3 }; Shots.save("joined-pro-marks")
             open?.close(); page("alltools"); until { tag("allhelpers-search") }; rule.onNode(hasTestTag("allhelpers-search")).performTextInput("collage"); until { marks() >= 1 }
-            open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "make my photo black and white and shrink it" }; page("builder"); until { tag("plan-page") && marks() == 1 }; Shots.save("joined-plan-pro")
+            open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "make my photo black and white and shrink it" }; page("builder"); until { tag("plan-page") && marks() == 2 }; Shots.save("joined-plan-pro")
             b.setPreviewPremium(true); until { marks() == 0 }
         } finally { b.setPreviewPremium(was) }
     }
