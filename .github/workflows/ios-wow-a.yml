@@ -33,3 +33,10 @@ jobs:
         timeout-minutes: 155
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: bash ../.github/wow-a-loop.sh 145
+      - name: What was there at the end
+        if: always()
+        timeout-minutes: 4
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          mkdir -p end; for f in gen.txt build.log now.log pub.txt out/all.log; do [ -f "$f" ] && tail -60 "$f" | cut -c1-300 > "end/$(basename $f)"; done; ps -axo etime,pcpu,command | grep -iE "xcode|swift|HandyTools|publish|git " | cut -c1-200 | head -30 > end/ps.txt
+          cd .. && bash .github/publish-log.sh ios-wow-a-end "$PWD/ios/end" || true
