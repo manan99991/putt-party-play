@@ -10,15 +10,15 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stack=java.util.NoSuchElementException
-	at com.handytools.app.LeftoversPhotosOnDeviceTest.cleanerCountsPhotosNotStorageAndPicksNothingUnasked$review(LeftoversPhotosOnDeviceTest.kt:214)
-	at com.handytools.app.LeftoversPhotosOnDeviceTest.cleanerCountsPhotosNotStorageAndPicksNothingUnasked(LeftoversPhotosOnDeviceTest.kt:138)
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the big video isn't listed
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.cleanerCountsPhotosNotStorageAndPicksNothingUnasked(LeftoversPhotosOnDeviceTest.kt:139)
 
 INSTRUMENTATION_STATUS: stream=
 Error in cleanerCountsPhotosNotStorageAndPicksNothingUnasked(com.handytools.app.LeftoversPhotosOnDeviceTest):
-java.util.NoSuchElementException
-	at com.handytools.app.LeftoversPhotosOnDeviceTest.cleanerCountsPhotosNotStorageAndPicksNothingUnasked$review(LeftoversPhotosOnDeviceTest.kt:214)
-	at com.handytools.app.LeftoversPhotosOnDeviceTest.cleanerCountsPhotosNotStorageAndPicksNothingUnasked(LeftoversPhotosOnDeviceTest.kt:138)
+java.lang.AssertionError: the big video isn't listed
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.cleanerCountsPhotosNotStorageAndPicksNothingUnasked(LeftoversPhotosOnDeviceTest.kt:139)
 
 INSTRUMENTATION_STATUS: test=cleanerCountsPhotosNotStorageAndPicksNothingUnasked
 INSTRUMENTATION_STATUS_CODE: -2
@@ -254,40 +254,16 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.LeftoversPhotosOnDeviceTest
 INSTRUMENTATION_STATUS: current=17
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=17
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the button is whole: 1:41 (°
-Send files nearby
-Send files nearby
-Send a file, or share your Wi-Fi
-Send a file
-Wi-Fi
-letter.jpg
-216 KB
-Choose file
-Photo
-Scan on the other device, or open
-http://10.0.2.16:34385/
-Waiting for the other device...
-You can pick up to 20.
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the button is whole: You can pick up to 20.
+Way
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
 	at com.handytools.app.LeftoversPhotosOnDeviceTest.sharingAFileSpeaksPlainAndroid(LeftoversPhotosOnDeviceTest.kt:108)
 
 INSTRUMENTATION_STATUS: stream=
 Error in sharingAFileSpeaksPlainAndroid(com.handytools.app.LeftoversPhotosOnDeviceTest):
-java.lang.AssertionError: the button is whole: 1:41 (°
-Send files nearby
-Send files nearby
-Send a file, or share your Wi-Fi
-Send a file
-Wi-Fi
-letter.jpg
-216 KB
-Choose file
-Photo
-Scan on the other device, or open
-http://10.0.2.16:34385/
-Waiting for the other device...
-You can pick up to 20.
+java.lang.AssertionError: the button is whole: You can pick up to 20.
+Way
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
 	at com.handytools.app.LeftoversPhotosOnDeviceTest.sharingAFileSpeaksPlainAndroid(LeftoversPhotosOnDeviceTest.kt:108)
@@ -296,32 +272,20 @@ INSTRUMENTATION_STATUS: test=sharingAFileSpeaksPlainAndroid
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 930.405
+Time: 1,232.088
 There were 3 failures:
 1) cleanerCountsPhotosNotStorageAndPicksNothingUnasked(com.handytools.app.LeftoversPhotosOnDeviceTest)
-java.util.NoSuchElementException
-	at com.handytools.app.LeftoversPhotosOnDeviceTest.cleanerCountsPhotosNotStorageAndPicksNothingUnasked$review(LeftoversPhotosOnDeviceTest.kt:214)
-	at com.handytools.app.LeftoversPhotosOnDeviceTest.cleanerCountsPhotosNotStorageAndPicksNothingUnasked(LeftoversPhotosOnDeviceTest.kt:138)
+java.lang.AssertionError: the big video isn't listed
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.handytools.app.LeftoversPhotosOnDeviceTest.cleanerCountsPhotosNotStorageAndPicksNothingUnasked(LeftoversPhotosOnDeviceTest.kt:139)
 2) theGifPlays(com.handytools.app.LeftoversPhotosOnDeviceTest)
 java.lang.AssertionError: made
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
 	at com.handytools.app.LeftoversPhotosOnDeviceTest.theGifPlays(LeftoversPhotosOnDeviceTest.kt:94)
 3) sharingAFileSpeaksPlainAndroid(com.handytools.app.LeftoversPhotosOnDeviceTest)
-java.lang.AssertionError: the button is whole: 1:41 (°
-Send files nearby
-Send files nearby
-Send a file, or share your Wi-Fi
-Send a file
-Wi-Fi
-letter.jpg
-216 KB
-Choose file
-Photo
-Scan on the other device, or open
-http://10.0.2.16:34385/
-Waiting for the other device...
-You can pick up to 20.
+java.lang.AssertionError: the button is whole: You can pick up to 20.
+Way
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
 	at com.handytools.app.LeftoversPhotosOnDeviceTest.sharingAFileSpeaksPlainAndroid(LeftoversPhotosOnDeviceTest.kt:108)
