@@ -1,47 +1,79 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SpeedDamageOnDeviceTest:
-INSTRUMENTATION_STATUS: test=noGoodFilmIsRefused
+com.handytools.app.HiddenPartOnDeviceTest:
+INSTRUMENTATION_STATUS: test=asItWasUntilNow
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpeedDamageOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[pictures-late.mp4 2x slower: 9.9343 s, not 11.333332, pictures-late.mp4 10x slower: 49.6677 s, not 56.66666, sound-late.mp4 2x faster: 2.2523 s, not 3.0, sound-late.mp4 2x slower: 9.0558 s, not 12.0, sound-late.mp4 10x slower: 45.2557 s, not 60.0, trimmed-hidden-red.mp4: doesn't match itself: 6000 ms of 4000, trimmed.mp4: doesn't match itself: 5400 ms of 4100]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SpeedDamageOnDeviceTest.noGoodFilmIsRefused(SpeedDamageOnDeviceTest.kt:82)
-
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=asItWasUntilNow
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-Error in noGoodFilmIsRefused(com.handytools.app.SpeedDamageOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[pictures-late.mp4 2x slower: 9.9343 s, not 11.333332, pictures-late.mp4 10x slower: 49.6677 s, not 56.66666, sound-late.mp4 2x faster: 2.2523 s, not 3.0, sound-late.mp4 2x slower: 9.0558 s, not 12.0, sound-late.mp4 10x slower: 45.2557 s, not 60.0, trimmed-hidden-red.mp4: doesn't match itself: 6000 ms of 4000, trimmed.mp4: doesn't match itself: 5400 ms of 4100]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SpeedDamageOnDeviceTest.noGoodFilmIsRefused(SpeedDamageOnDeviceTest.kt:82)
-
-INSTRUMENTATION_STATUS: test=noGoodFilmIsRefused
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=whatOurTrimCutsIsGone
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=whatOurTrimCutsIsGone
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=whatAnotherAppHidIsGone
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=whatAnotherAppHidIsGone
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=wherItWasFilmedStaysOut
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=wherItWasFilmedStaysOut
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theCheckItselfSeesTheHiddenPart
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theCheckItselfSeesTheHiddenPart
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 631.027
-There was 1 failure:
-1) noGoodFilmIsRefused(com.handytools.app.SpeedDamageOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[pictures-late.mp4 2x slower: 9.9343 s, not 11.333332, pictures-late.mp4 10x slower: 49.6677 s, not 56.66666, sound-late.mp4 2x faster: 2.2523 s, not 3.0, sound-late.mp4 2x slower: 9.0558 s, not 12.0, sound-late.mp4 10x slower: 45.2557 s, not 60.0, trimmed-hidden-red.mp4: doesn't match itself: 6000 ms of 4000, trimmed.mp4: doesn't match itself: 5400 ms of 4100]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SpeedDamageOnDeviceTest.noGoodFilmIsRefused(SpeedDamageOnDeviceTest.kt:82)
+Time: 453.827
 
-FAILURES!!!
-Tests run: 1,  Failures: 1
+OK (5 tests)
 
 
 INSTRUMENTATION_CODE: -1
