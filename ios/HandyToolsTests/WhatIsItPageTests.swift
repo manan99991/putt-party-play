@@ -49,22 +49,34 @@ import SwiftUI
         guard let dir = WhatIsItScoreTests.folder else { throw XCTSkip("no test set here") }
         let out = dir.appendingPathComponent("shots"); try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
-        func shoot(_ name: String, _ files: [String], big: Bool = false, language: String? = nil, height: CGFloat = 852) async throws {
-            let urls = files.map { dir.appendingPathComponent($0) }; guard urls.allSatisfy({ FileManager.default.fileExists(atPath: $0.path) }) else { print("SHOW|\(name)|missing"); return }
+        func shoot(_ name: String, _ g: Given?, big: Bool = false, language: String? = nil) async throws {
+            guard let g else { print("SHOW|\(name)|missing"); return }
             let was = Localizer.chosen; if let language { Localizer.shared.use(language) }
-            let g = await Task.detached { FileLanding.given(for: urls) }.value
-            let w = UIWindow(windowScene: scene); w.frame = CGRect(x: 0, y: 0, width: 393, height: height)
+            // The largest text is taken on a taller window, so the whole page can be judged in one picture.
+            let w = UIWindow(windowScene: scene); w.frame = CGRect(x: 0, y: 0, width: 393, height: big ? 2000 : 852)
             let page = GuideView(given: g, mine: []).environmentObject(StoreManager.shared).environmentObject(ThemeManager.shared).environment(\.dynamicTypeSize, big ? .accessibility5 : .large)
             w.rootViewController = UIHostingController(rootView: page); w.isHidden = false
-            let t0 = Date()
-            // The page as it stands at once, and when it knows.
             try await Task.sleep(for: .milliseconds(350)); if name == "bill" { try save(w, out.appendingPathComponent(name + "-first.jpg")) }
-            try await Task.sleep(for: .seconds(12)); try save(w, out.appendingPathComponent(name + ".jpg"))
-            print("SHOW|\(name)|\(Int(Date().timeIntervalSince(t0) * 1000))")
-            w.isHidden = true; w.rootViewController = nil; Localizer.shared.use(was)
+            try await Task.sleep(for: .seconds(14)); try save(w, out.appendingPathComponent(name + (big ? "-large" : "") + ".jpg"))
+            print("SHOW|\(name)|done"); w.isHidden = true; w.rootViewController = nil; Localizer.shared.use(was)
         }
-        try await shoot("bill", ["bill1.jpg"]); try await shoot("contract", ["files/words.pdf"]); try await shoot("scam", ["scam1.png"]); try await shoot("video", ["files/clip.mp4"]); try await shoot("sound", ["files/memo.m4a"])
-        try await shoot("menu-de", ["menu1.jpg"], language: "de"); try await shoot("contract-ja", ["con1.jpg"], language: "ja"); try await shoot("bill-large-text", ["bill1.jpg"], big: true, height: 1700); try await shoot("receipts", ["rec1.jpg", "rec2.jpg"])
+        func files(_ names: String...) async -> Given? { let u = names.map { dir.appendingPathComponent($0) }; return u.allSatisfy { FileManager.default.fileExists(atPath: $0.path) } ? await Task.detached { FileLanding.given(for: u) }.value : nil }
+        // Does the careful reader work on this machine at all? If not, the pictures show the page before it knows.
+        if let img = UIImage(contentsOfFile: dir.appendingPathComponent("bill1.jpg").path) { print("SHOW|reader|\(DocEngine.recognize(img).count) lines") }
+        let contract = UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 595, height: 842)).pdfData { c in
+            for part in ["RESIDENTIAL LEASE AGREEMENT\n\nThis Lease Agreement is made on 1 March 2026 between Harbour Homes Ltd (\"Landlord\") and the tenant named below (\"Tenant\").\n\n1. Term. The lease runs for twelve months and renews automatically for a further year unless either party gives sixty days' written notice.\n\n2. Rent. The Tenant shall pay $1,450 on the first day of each month. A late fee of $75 applies after five days.\n\n3. Deposit. A deposit of $1,450 shall be held by the Landlord.", "4. Repairs. The Tenant shall keep the premises in good condition.\n\n5. Termination. Either party may terminate this agreement on a material breach.\n\n6. Governing law. This agreement is governed by the laws of the State of Ohio.\n\nIN WITNESS WHEREOF the parties have signed below.\n\nLandlord: ____________________\n\nTenant: ____________________"] {
+                c.beginPage(); (part as NSString).draw(in: CGRect(x: 56, y: 64, width: 483, height: 720), withAttributes: [.font: UIFont.systemFont(ofSize: 13)])
+            }
+        }
+        let lease = dir.appendingPathComponent("Lease.pdf"); try contract.write(to: lease)
+        let film = await SampleAssets.movie(seconds: 200, withSound: true)
+        let message = "Hi Sam, are you coming on Saturday? We're meeting at Luigi's at 7:30. Let me know so I can book the table. Maria"
+        for big in [false, true] {
+            try await shoot("bill", await files("bill1.jpg"), big: big); try await shoot("contract", await Task.detached { FileLanding.given(for: [lease]) }.value, big: big)
+            try await shoot("video", await Task.detached { film.map { FileLanding.given(for: [$0]) } }.value, big: big)
+            try await shoot("receipts", await files("rec1.jpg", "rec2.jpg", "rec3.jpg", "bill1.jpg", "bill2.jpg"), big: big); try await shoot("message", Given.from(text: message), big: big)
+        }
+        try await shoot("menu-de", await files("menu1.jpg"), language: "de"); try await shoot("form-ja", await files("form1.jpg"), language: "ja"); try await shoot("scam", await files("scam1.png"))
     }
     private func save(_ w: UIWindow, _ u: URL) throws {
         let f = UIGraphicsImageRendererFormat(); f.scale = 2; f.opaque = true
