@@ -81,4 +81,4 @@ if shipped:
 
 if bad: print(f"HEALTH CHECK (tools {'in' if on else 'out'}):"); [print("  ", b) for b in sorted(set(bad))]; sys.exit(1)
 print(f"OK: Medicine Reminders, Mood Diary and Sleep Sounds are {'in' if on else 'not in'} the bundle ({dex} code files) and its manifest" + (", and the store text, privacy page and console guide say the same" if shipped else ""))
-health_words.main()          # and no health word in what every build says, in any of the nine languages
+if not on: health_words.main()          # the build kept ready without them: no health word in what it says, in any of the nine languages. (The build that ships has the tools, and their words.)

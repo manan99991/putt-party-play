@@ -46,19 +46,20 @@ class SweepOnDeviceTest {
             inst.runOnMainSync { PickLine.clear(); KeptPages.drop(KeptPages.of(h.ctx, o.route)); com.handytools.app.tools.scancsv.DataGrabSession.text = "" }
             h.offer = o.files(); h.open(o.route); o.first?.let { h.tap(it) }; h.tap(o.pick)
             assertTrue("no '1 of 3'", h.until(30, "1 of 3"))
-            fun count() = h.ui.findObject(By.res("pick-line-count"))?.text ?: h.ui.findObjects(By.textContains("of 3")).firstOrNull()?.text ?: "?"
-            // A person's fast double press: two taps on the same spot, a tenth of a second apart. It may move by one, never by two.
+            // The planner says what it read in a window over its page: closed first, or the line under it can't be seen.
+            fun count(): String { if (o.route == "planner") h.ui.findObject(By.text("Cancel"))?.let { it.click(); Thread.sleep(800) }
+                return h.ui.findObject(By.res("pick-line-count"))?.text ?: h.ui.findObjects(By.textContains("of 3")).firstOrNull()?.text ?: "?" }
+            // A person's fast double press: two taps on the same spot, a tenth of a second apart. It may move by one, never by two, and never lose the rest.
             fun twice(what: () -> androidx.test.uiautomator.UiObject2?) { val c = what()?.visibleCenter ?: return; h.ui.click(c.x, c.y); Thread.sleep(100); h.ui.click(c.x, c.y) }
-            val trail = ArrayList<String>(); val end = System.currentTimeMillis() + 90_000; var at = "1 of 3"
-            while (at == "1 of 3" && System.currentTimeMillis() < end) {
-                if (o.route == "planner") h.ui.findObject(By.text("Cancel"))?.let { it.click(); Thread.sleep(800) }
-                twice { h.ui.findObject(By.text("Next one")) }; Thread.sleep(2500); at = count(); trail += at
+            val trail = arrayListOf("1 of 3")
+            for ((press, to) in listOf("Next one" to "2 of 3", "Next one" to "3 of 3", "The one before" to "2 of 3", "The one before" to "1 of 3")) {
+                val from = trail.last(); var at = count(); val end = System.currentTimeMillis() + 90_000
+                while (at == from && System.currentTimeMillis() < end) { twice { h.ui.findObject(if (press == "Next one") By.text(press) else By.desc(press)) }; Thread.sleep(2500); at = count() }
+                trail += at; if (at != to) break
             }
             android.util.Log.i("NEWWORK", "NEWWORK|next one|${o.route}: $trail")
-            assertEquals("two quick presses move by one", "2 of 3", at)
-            // And back to the one before.
-            val by = System.currentTimeMillis() + 90_000; while (count() == "2 of 3" && System.currentTimeMillis() < by) { if (o.route == "planner") h.ui.findObject(By.text("Cancel"))?.let { it.click(); Thread.sleep(800) }; twice { h.ui.findObject(By.desc("The one before")) }; Thread.sleep(2500) }
-            assertEquals("back to the first", "1 of 3", count()); seen += o.route
+            assertEquals("two quick presses move by one", listOf("1 of 3", "2 of 3", "3 of 3", "2 of 3", "1 of 3"), trail.toList()); seen += o.route
+            if (o.route == "media") { h.shot("pick-line"); sh("settings put system font_scale 2.0"); Thread.sleep(3000); h.shot("pick-line-largest"); sh("settings put system font_scale 1.0"); Thread.sleep(2500) }
         }.onFailure { e -> Shots.save("sweep-${o.route}"); out += "${o.route}: ${e.message}" }
         android.util.Log.i("NEWWORK", "NEWWORK| takes several: $seen; not: $out"); assertEquals(emptyList<String>(), out)
     }

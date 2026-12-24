@@ -84,6 +84,8 @@ object PickLine {
     }
     private const val SETTLE = 900L
     fun clear() { line = null }
+    /** "Skip the rest" and "Done". Not right after a move: the second of two quick presses can land on them. */
+    fun leave() { if (android.os.SystemClock.uptimeMillis() - moved >= SETTLE) clear() }
     /** Shown only on the page the things were picked on. (A tool's "Choose a file" card goes away once a file is in, so
      *  it's the page that counts, not the card.) */
     val showing: Line? get() = line?.takeIf { it.owner in hands && on == page }
@@ -183,10 +185,11 @@ fun PickLineBar() {
     Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp).testTag("pick-line"),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("${l.at} ${I18n.t("of")} ${l.total}", Modifier.testTag("pick-line-count"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
-        if (l.before) androidx.compose.material3.IconButton({ PickLine.back() }, Modifier.testTag("pick-line-back"), enabled = !PickLine.busy) {
-            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, I18n.t("The one before"), tint = MaterialTheme.colorScheme.onSurface) }
+        // Always there, faint on the first one: when it went away, the button beside it slid under the finger.
+        androidx.compose.material3.IconButton({ PickLine.back() }, Modifier.testTag("pick-line-back"), enabled = l.before && !PickLine.busy) {
+            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, I18n.t("The one before"), tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (l.before) 1f else .3f)) }
         if (l.rest.isEmpty()) Spacer(Modifier.weight(1f))
-        HTextButton(I18n.t(if (l.rest.isEmpty()) "Done" else "Skip the rest"), Modifier.testTag("pick-line-skip")) { PickLine.clear() }
+        HTextButton(I18n.t(if (l.rest.isEmpty()) "Done" else "Skip the rest"), Modifier.testTag("pick-line-skip")) { PickLine.leave() }
         if (l.rest.isNotEmpty()) HPrimaryButton("Next one", Modifier.weight(1.3f).testTag("pick-line-next"), enabled = !PickLine.busy) { PickLine.next() }
     }
 }
