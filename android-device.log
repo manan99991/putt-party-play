@@ -1,35 +1,23 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.StickerManyOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.StickerManyOnDeviceTest:
-INSTRUMENTATION_STATUS: test=tenTimesWithoutTheTestTool
+com.handytools.app.JoinedFaultsOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aLockedPdfAsksForItsPasswordAndOpens
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StickerManyOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: time 1: cut out, and after 20 seconds the page doesn't show it
-	at com.handytools.app.StickerManyOnDeviceTest.tenTimesWithoutTheTestTool(StickerManyOnDeviceTest.kt:26)
-
-INSTRUMENTATION_STATUS: stream=
-Error in tenTimesWithoutTheTestTool(com.handytools.app.StickerManyOnDeviceTest):
-java.lang.AssertionError: time 1: cut out, and after 20 seconds the page doesn't show it
-	at com.handytools.app.StickerManyOnDeviceTest.tenTimesWithoutTheTestTool(StickerManyOnDeviceTest.kt:26)
-
-INSTRUMENTATION_STATUS: test=tenTimesWithoutTheTestTool
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aLockedPdfAsksForItsPasswordAndOpens
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 25.96
-There was 1 failure:
-1) tenTimesWithoutTheTestTool(com.handytools.app.StickerManyOnDeviceTest)
-java.lang.AssertionError: time 1: cut out, and after 20 seconds the page doesn't show it
-	at com.handytools.app.StickerManyOnDeviceTest.tenTimesWithoutTheTestTool(StickerManyOnDeviceTest.kt:26)
+Time: 39.821
 
-FAILURES!!!
-Tests run: 1,  Failures: 1
+OK (1 test)
 
 
 INSTRUMENTATION_CODE: -1
