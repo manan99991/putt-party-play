@@ -142,9 +142,9 @@ object PdfPages {
                     cs.newLineAtOffset((w - tw) / 2f, h * 0.022f + size * 0.2f); cs.showText(t); cs.endText()
                 }
             }
-            val tmp = File(file.path + ".n"); d.save(tmp); d.close(); tmp.renameTo(file)
+            d.save(File(file.path + ".n"))
         }
-        true
+        File(file.path + ".n").renameTo(file)
     }.getOrDefault(false)
 
     /** One PDF for every [every] pages ("Split every N pages"); every page its own when [every] is 1. */
