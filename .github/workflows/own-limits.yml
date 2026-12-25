@@ -1,0 +1,22 @@
+name: Safety learned check refit (plain requests as must-not-flag)
+# Refit of the learned check with plain requests as lines it must not flag. Linux only; never touches a sealed set or sets 1-9.
+on:
+  push:
+    branches: [tenzy-safety-next]
+    paths: [".github/workflows/own-limits.yml", "reader/safety/limits_fit.py"]
+permissions: { contents: write }
+jobs:
+  limits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -o pipefail; mkdir -p out m
+          git fetch -q --depth 1 origin safety-topic-model; for f in aa ab ac; do git show FETCH_HEAD:state.pt.part-$f >> m/state.pt; done; git show FETCH_HEAD:pieces.tsv > m/pieces.tsv
+          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu; pip install --quiet transformers numpy scikit-learn scipy
+          cd reader; export PYTHONDONTWRITEBYTECODE=1
+          python3 safety/limits_fit.py ../m 2>&1 | tee ../out/log.txt; cp safety/limits.txt ../out/
+      - if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
+        run: bash .github/publish-log.sh limits out
