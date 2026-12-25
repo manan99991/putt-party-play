@@ -2,18 +2,18 @@
       "CFBundleURLSchemes" => [
   "NSAppleMusicUsageDescription" => "Lets you add a song from your Music app to a video you make. Songs are read on your phone and never uploaded."
   "NSCalendarsWriteOnlyAccessUsageDescription" => "Needed so Tenzy can add the events it reads from your posters and invites straight to your calendar when you tap Add all. It only adds; it never reads your calendar."
-  "NSCameraUsageDescription" => "Lets you take a photo or record a video right inside a tool (Scan, Translate, Photo Studio and more), and powers Capture, Color Vision, the magnifier, mirror and light meter. Everything stays on your phone and is never uploaded."
+  "NSCameraUsageDescription" => "Lets you take a photo or record a video right inside a tool (Scan, Translate, Photo Studio and more), and powers Capture, Color Vision, the magnifier, mirror and light meter. Your pictures stay on your phone. Only a cartoon picture you start yourself is drawn by Apple."
   "NSContactsUsageDescription" => "Needed to find duplicate contacts, merge them without losing a number, back them up to a file, and copy or move them between your accounts. Your contacts stay on this phone and are never uploaded."
   "NSFaceIDUsageDescription" => "Used to unlock your Secure Vault so only you can open your private notes and photos, and so only you can stop the Phone Guard alarm."
-  "NSLocationAlwaysAndWhenInUseUsageDescription" => "With Always, Tenzy saves where you parked by itself after each drive without keeping the location arrow on. iPhone wakes Tenzy only when you move a few hundred metres or arrive somewhere, and GPS runs only while you drive. It stays on your phone."
-  "NSLocationWhenInUseUsageDescription" => "Needed for the compass (true north), altitude, the GPS dashboard, saving where you parked (and, if you switch it on, saving it automatically when you stop driving), and to put where you are into a tool when you tap Location. It stays on your phone and is only shared if you send it."
-  "NSMicrophoneUsageDescription" => "Needed for the sound meter, the voice tools, the sound of videos you record in Tenzy, and to hear your whistle when Find My Phone is on. Everything stays on your phone; nothing is uploaded."
-  "NSMotionUsageDescription" => "Needed for the level, barometer/altimeter and metal detector readings, and to tell when you stop driving so your parking spot saves by itself (only if you switch that on). It stays on your phone."
+  "NSLocationAlwaysAndWhenInUseUsageDescription" => "Only for “Save my spot automatically” in Find my car, if you switch it on. With Always, iPhone tells Tenzy when you have arrived somewhere, also when Tenzy is closed. Tenzy then asks for your location once, saves about where you parked on your phone, and stops. Nothing runs while you drive."
+  "NSLocationWhenInUseUsageDescription" => "Needed for the compass (true north), altitude, the GPS dashboard, saving where you parked (and, if you switch it on, saving about where after a drive), and to put where you are into a tool when you tap Location. Tenzy keeps it on your phone. Apple Maps gets it only to find an address, a place nearby or a travel time you asked for."
+  "NSMicrophoneUsageDescription" => "Needed for the sound meter, the voice tools, the sound of videos you record in Tenzy, and to hear your whistle when Find My Phone is on. The sound stays on your phone and is never uploaded."
+  "NSMotionUsageDescription" => "Needed for the level, barometer/altimeter and metal detector readings, and to tell when a drive has ended so Tenzy can save about where you parked (only if you switch that on). It stays on your phone."
   "NSPhotoLibraryAddUsageDescription" => "Needed to save cleaned photos and scanned documents."
   "NSPhotoLibraryUsageDescription" => "Needed to read text from screenshots, view or strip photo metadata, and find large or duplicate photos and videos you choose to remove. iOS always asks you to confirm a deletion."
   "NSRemindersFullAccessUsageDescription" => "Needed so the thinking tools can add your tasks straight to Reminders with one tap. Only the tasks you add are written; nothing is read back or uploaded."
   "NSRemindersUsageDescription" => "Needed so the thinking tools can add your tasks straight to Reminders with one tap. Only the tasks you add are written; nothing is read back or uploaded."
-  "NSSpeechRecognitionUsageDescription" => "Needed to turn your voice into text. It runs on your phone; for a language your iPhone can't do by itself, Apple's speech service may be used."
+  "NSSpeechRecognitionUsageDescription" => "Needed to turn your voice into text. It runs on your phone only; what you say is never sent away to be written out."
   "UIBackgroundModes" => [
 --- presence ---
 OK NSCameraUsageDescription
