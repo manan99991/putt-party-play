@@ -4,7 +4,7 @@
 END=$(( $(date +%s) + ${2:-120} * 60 )); IDLE=600; ok=1
 KEEP="error: |Test Case .*(started|passed|failed|skipped)|Executed .* test|TEST EXECUTE|DIAG\||AUDIT\||PROOF\||Restarting after|Fatal|crash"
 # A publish that hangs may not stop the work: 4 minutes, then it's let go.
-pub(){ perl -e 'alarm 240; exec @ARGV' bash -c 'cd .. && bash .github/publish-log.sh "$0" "$PWD/ios/$1"' "$1" "$2" > pub.txt 2>&1 < /dev/null || { echo "PUBLISH failed"; tail -3 pub.txt; }; }
+pub(){ perl -e 'alarm 60; exec @ARGV' bash ../.github/wow-a-pub.sh "$1" "$2" > pub.txt 2>&1 < /dev/null || { echo "PUBLISH failed $1"; tail -3 pub.txt; }; }
 build(){ sha=$(git rev-parse HEAD); rm -f stopped.txt
   bash ../.github/tools/xcodegen.sh generate > gen.txt 2>&1 || tail -5 gen.txt
   xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
