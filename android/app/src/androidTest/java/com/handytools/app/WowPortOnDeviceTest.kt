@@ -65,6 +65,19 @@ class WowPortOnDeviceTest {
             assertNull("no file description", d.documentCatalog.metadata)
             assertTrue("page 2 is left as it was", PDFTextStripper().apply { startPage = 2; endPage = 2 }.getText(d).contains("Visible footer page 2"))
             log("page 1 written back: ${p1.trim()}")
+            assertTrue("what can still be seen is searchable again: $p1", p1.contains("footer", true))
+            // Everything stored in the file: no string or (non-picture) stream anywhere holds a hidden word.
+            for (o in d.document.objects) {
+                val b = o.`object`
+                val said = when (b) {
+                    is com.tom_roush.pdfbox.cos.COSString -> b.string
+                    is com.tom_roush.pdfbox.cos.COSStream -> if (b.getCOSName(com.tom_roush.pdfbox.cos.COSName.SUBTYPE) == com.tom_roush.pdfbox.cos.COSName.IMAGE) "" else runCatching { b.createInputStream().use { String(it.readBytes(), Charsets.ISO_8859_1) } }.getOrDefault("")
+                    is com.tom_roush.pdfbox.cos.COSDictionary -> b.entrySet().joinToString(" ") { (it.value as? com.tom_roush.pdfbox.cos.COSString)?.string.orEmpty() }
+                    else -> ""
+                }
+                assertFalse("hidden name stored in ${o.objectNumber}", said.contains("Zebulon", true))
+                assertFalse("hidden number stored in ${o.objectNumber}", said.contains("4111222233334444"))
+            }
         }
         // The finished page really is black where the box was.
         val shown = com.handytools.app.tools.pdf.PdfCore.render(out, 0, 800)!!
