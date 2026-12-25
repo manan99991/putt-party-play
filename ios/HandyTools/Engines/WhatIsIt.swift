@@ -253,7 +253,7 @@ enum WhatIsIt {
         guard types.count == 1 else { a.marks = [.mixed]; return a }
         // A café bill among shop receipts is still "receipts".
         func family(_ s: Subject?) -> Subject? { s == .restaurantBill ? .receipt : s == .object || s == .product ? .plainPhoto : s }
-        let known = all.filter { $0.sure || $0.chance >= 0.5 }.compactMap { family($0.subject) }.filter { $0 != .writing }
+        let known = all.filter { $0.sure || $0.chance >= 0.35 }.compactMap { family($0.subject) }.filter { $0 != .writing }
         let counts = Dictionary(known.map { ($0, 1) }, uniquingKeysWith: +)
         guard let most = counts.max(by: { $0.value != $1.value ? $0.value < $1.value : $0.key.rawValue > $1.key.rawValue }), most.value * 2 > all.count else { a.marks = [.mixed]; return a }
         let share = Double(most.value) / Double(all.count), exact = all.compactMap(\.subject).filter { family($0) == most.key }, same = Set(exact).count == 1 ? exact[0] : most.key

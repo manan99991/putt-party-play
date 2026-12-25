@@ -113,3 +113,7 @@ x12	!	photo	writing	sum it up in five points	do	textstudio
 x13	!	photo	writing	rewrite this so it sounds professional	do	textstudio
 x14	!	photo	plain-photo	make the colours really pop	do	studio
 x15	!	photo	animal	what kind of insect is this	do	identify
+x16	!	photo	plain-photo	mach bitte eine Collage aus den Bildern	do	collage
+x17	!	photo	plain-photo	quero uma colagem com estas fotos	do	collage
+x18	!	pdf	writing	the second page is sideways, rotate it	do	pdfpages
+x19	!	video	none	my video is sideways, turn it	do	video
