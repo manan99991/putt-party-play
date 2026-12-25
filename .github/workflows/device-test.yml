@@ -66,7 +66,7 @@ jobs:
           xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath "$DD" \
             CODE_SIGN_STYLE=Automatic DEVELOPMENT_TEAM="$TEAM_ID" OTHER_CODE_SIGN_FLAGS="--keychain $TZ_KC" "${AUTH[@]}" > "$RUNNER_TEMP/tz-build.log" 2>&1
           B=$?; echo "PHONE| build exit $B" >> "$PUB"
-          [ $B -eq 0 ] || grep -aE "error:|errSec|Command [A-Za-z]+ failed|\*\* .*FAILED|unable to|not valid|expired|keychain" "$RUNNER_TEMP/tz-build.log" | grep -avE "warning:|Identity|Profile|Development|Team|udid|serial|$UDID|$CID|$TEAM_ID|$ASC_KEY_ID|$ASC_ISSUER_ID" | sed -E 's/[0-9A-Fa-f]{8}-[0-9A-Fa-f-]{20,}/(id)/g; s#/Users/[^ ]*#(path)#g; s/\([A-Z0-9]{10}\)/(team)/g' | sort -u | head -20 | cut -c1-220 >> "$PUB"
+          [ $B -eq 0 ] || grep -aE "error:|errSec|Command [A-Za-z]+ failed|\*\* .*FAILED|unable to|not valid|expired|No (signing|profiles|Account)|requires a provisioning" "$RUNNER_TEMP/tz-build.log" | grep -avE "warning:|udid|serial|$UDID|$CID|$TEAM_ID|$ASC_KEY_ID|$ASC_ISSUER_ID" | sed -E 's/"[^"]*"/"(name)"/g; s/[0-9A-Fa-f]{8}-[0-9A-Fa-f-]{20,}/(id)/g; s#/Users/[^ ]*#(path)#g; s/\([A-Z0-9]{10}\)/(team)/g; s/Apple Development: [^)"]*/Apple Development: (name)/g' | sort -u | head -20 | cut -c1-240 >> "$PUB"
           if [ $B -eq 0 ]; then
             TESTS=$(tr ' ' '\n' < "$GITHUB_WORKSPACE/.github/device-test/tests.txt" | sed '/^$/d; s/^/-only-testing:/' | tr '\n' ' ')
             xcodebuild test-without-building -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath "$DD" \
