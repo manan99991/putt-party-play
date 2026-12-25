@@ -1,4 +1,4 @@
-commit 53d65ecaa4449bab521754556b718c43f1860f85 run 51814584689 (still running, 16:41:49)
+commit 53d65ecaa4449bab521754556b718c43f1860f85 run 51814584689 (still running, 16:44:51)
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' started.
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' passed (0.630 seconds).
 Test Case '-[HandyToolsTests.AlertWordsTests testEveryBlankIsKept]' started.
@@ -747,3 +747,138 @@ MATRIX|reel-captions|UNPROVEN|0.0s|needs someone to allow speech recognition
 MATRIX|video-minute-email|PASS|0.0s|
 MATRIX|pdf-summary|PASS|0.4s|
 MATRIX|pdf-english|PASS|0.0s|
+MATRIX|pdf-listen|PASS|51.2s|
+MATRIX|page-listen|PASS|16.0s|
+MATRIX|whiteboard-email|PASS|1.0s|
+MATRIX|photo-words|PASS|0.6s|
+MATRIX|photo-listen|PASS|40.1s|
+MATRIX|chat-scam|PASS|0.6s|
+MATRIX|rewrite-clear|UNPROVEN|0.3s|needs Apple Intelligence: failed(HandyTools.Block.rewrite)
+MATRIX|signature-contact|PASS|0.0s|
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile]' passed (178.295 seconds).
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' started.
+MATRIX|step-convertImage|PASS|0.0s|
+MATRIX|step-describe|PASS|0.3s|
+MATRIX|step-videoRotate|PASS|0.5s|
+MATRIX|step-pdfLock|PASS|0.0s|
+MATRIX|step-emojiMosaic|PASS|0.1s|
+MATRIX|enhance+shrinkImage|PASS|0.1s|
+MATRIX|hideSensitive+shrinkImage|PASS|0.7s|
+MATRIX|watermark+photoPdf|PASS|1.0s|
+MATRIX|stripLocation+convertImage|PASS|0.0s|
+MATRIX|resizePhoto+convertImage|PASS|0.0s|
+MATRIX|enhance+watermark|PASS|0.1s|
+MATRIX|photoPdf+pdfLock|PASS|1.4s|
+MATRIX|photoPdf+pdfText|PASS|1.3s|
+MATRIX|readText+cleanText|PASS|0.5s|
+MATRIX|readText+textPdf|PASS|0.6s|
+MATRIX|readText+summarize|PASS|0.5s|
+MATRIX|readText+makeQr|PASS|0.5s|
+MATRIX|cleanText+textPdf|PASS|0.0s|
+MATRIX|cleanText+summarize|PASS|0.0s|
+MATRIX|cleanLinks+makeQr|PASS|0.0s|
+MATRIX|summarize+readAloud|PASS|10.3s|
+MATRIX|textPdf+pdfLock|PASS|0.0s|
+MATRIX|pdfPages+pdfShrink|PASS|0.0s|
+MATRIX|pdfText+cleanText|PASS|0.0s|
+MATRIX|videoTrim+videoGif|PASS|0.5s|
+MATRIX|videoTrim+videoMute|PASS|0.2s|
+MATRIX|videoMute+videoShrink|PASS|0.4s|
+MATRIX|videoVertical+videoShrink|PASS|0.3s|
+MATRIX|videoRotate+videoShrink|PASS|0.9s|
+MATRIX|videoStill+shrinkImage|PASS|0.1s|
+MATRIX|videoSpeed+videoShrink|PASS|0.4s|
+MATRIX|videoAudio+voiceChange|PASS|0.0s|
+MATRIX|videoTrim+videoAudio|PASS|0.2s|
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' passed (26.181 seconds).
+Test Case '-[HandyToolsTests.FlowMatrixTests testRunningFlowsAgainAndAgainStaysStable]' started.
+MATRIX|photo-under-2mb|repeat|982,982,982,982,982,982MB
+MATRIX|share-shield|repeat|989,989,989,989,996,996MB
+MATRIX|photo-to-pdf|repeat|1005,1005,1005,1005,1005,1005MB
+MATRIX|receipt-to-row|repeat|983,983,983,983,983,983MB
+MATRIX|tidy-text|repeat|983,983,983,983,983,983MB
+MATRIX|text-to-qr|repeat|983,983,983,983,983,983MB
+MATRIX|pdf-join|repeat|983,983,983,983,983,983MB
+MATRIX|photo-sketch|repeat|983,983,983,983,983,983MB
+MATRIX|video-quiet|repeat|983,983,983,983,983,983MB
+MATRIX|video-gif|repeat|983,983,983,983,983,983MB
+MATRIX|voice-robot|repeat|983,983,983,983,983,983MB
+Test Case '-[HandyToolsTests.FlowMatrixTests testRunningFlowsAgainAndAgainStaysStable]' passed (26.801 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 231.380 (231.381) seconds
+Test Case '-[HandyToolsTests.JobKeeperTests testAJobEndsCleanWhateverIOSSays]' started.
+Test Case '-[HandyToolsTests.JobKeeperTests testAJobEndsCleanWhateverIOSSays]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.JobKeeperTests testEveryToolThatDrawsIsKnown]' started.
+Test Case '-[HandyToolsTests.JobKeeperTests testEveryToolThatDrawsIsKnown]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.JobKeeperTests testTheBarFollowsTheJobAndNeverStandsStillOrClaimsToBeDone]' started.
+Test Case '-[HandyToolsTests.JobKeeperTests testTheBarFollowsTheJobAndNeverStandsStillOrClaimsToBeDone]' passed (0.000 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Case '-[HandyToolsTests.JobLiveTests testAPausedJobLooksDifferentFromALiveOne]' started.
+Test Case '-[HandyToolsTests.JobLiveTests testAPausedJobLooksDifferentFromALiveOne]' passed (0.112 seconds).
+Test Case '-[HandyToolsTests.JobLiveTests testAQuickJobNeverShowsOne]' started.
+Test Case '-[HandyToolsTests.JobLiveTests testAQuickJobNeverShowsOne]' passed (9.100 seconds).
+Test Case '-[HandyToolsTests.JobLiveTests testItAppearsWithALongJobAndGoesWithIt]' started.
+Test Case '-[HandyToolsTests.JobLiveTests testItAppearsWithALongJobAndGoesWithIt]' skipped (0.028 seconds).
+Test Case '-[HandyToolsTests.JobLiveTests testItSaysTheTimeLeftOnlyWhenItCanKnow]' started.
+Test Case '-[HandyToolsTests.JobLiveTests testItSaysTheTimeLeftOnlyWhenItCanKnow]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.JobLiveTests testTheBarIsAsLongAsTheJobIsFar]' started.
+Test Case '-[HandyToolsTests.JobLiveTests testTheBarIsAsLongAsTheJobIsFar]' passed (0.011 seconds).
+	 Executed 5 tests, with 1 test skipped and 0 failures (0 unexpected) in 9.252 (9.254) seconds
+Test Case '-[HandyToolsTests.KeptResultsTests testALongTextIsKeptWhole]' started.
+Test Case '-[HandyToolsTests.KeptResultsTests testALongTextIsKeptWhole]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.KeptResultsTests testAResultTooBigToKeepSaysSo]' started.
+Test Case '-[HandyToolsTests.KeptResultsTests testAResultTooBigToKeepSaysSo]' passed (0.025 seconds).
+Test Case '-[HandyToolsTests.KeptResultsTests testASheetThatCantBeReadIsNeverReplaced]' started.
+Test Case '-[HandyToolsTests.KeptResultsTests testASheetThatCantBeReadIsNeverReplaced]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.KeptResultsTests testEveryKindOfResultOpensAgain]' started.
+Test Case '-[HandyToolsTests.KeptResultsTests testEveryKindOfResultOpensAgain]' passed (0.134 seconds).
+Test Case '-[HandyToolsTests.KeptResultsTests testNoViewReadsTheListsWhileItIsBeingMade]' started.
+Test Case '-[HandyToolsTests.KeptResultsTests testNoViewReadsTheListsWhileItIsBeingMade]' passed (0.111 seconds).
+Test Case '-[HandyToolsTests.KeptResultsTests testOlderEntriesStillOpen]' started.
+Test Case '-[HandyToolsTests.KeptResultsTests testOlderEntriesStillOpen]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.KeptResultsTests testResultsFinishingTogetherAreAllKept]' started.
+Test Case '-[HandyToolsTests.KeptResultsTests testResultsFinishingTogetherAreAllKept]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.KeptResultsTests testTwoResultsWithOneNameAreBothKept]' started.
+Test Case '-[HandyToolsTests.KeptResultsTests testTwoResultsWithOneNameAreBothKept]' passed (0.004 seconds).
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.301 (0.303) seconds
+Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testAJumpLandsWhereItWasAsked]' started.
+Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testAJumpLandsWhereItWasAsked]' passed (0.025 seconds).
+Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testPauseAndJumpAnswerWhileItPlays]' started.
+Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testPauseAndJumpAnswerWhileItPlays]' passed (1.117 seconds).
+Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testPictureAndSoundBothStream]' started.
+Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testPictureAndSoundBothStream]' passed (0.022 seconds).
+Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testViewingNeverTriggersAConvert]' started.
+Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testViewingNeverTriggersAConvert]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testVobStartsPlayingWithoutAFullTranscodeFirst]' started.
+Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testVobStartsPlayingWithoutAFullTranscodeFirst]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testWmvStartsPlayingOnTheFly]' started.
+Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testWmvStartsPlayingOnTheFly]' passed (0.008 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1.194 (1.197) seconds
+Test Case '-[HandyToolsTests.LegacyVideoTests testADVDFileIsOfferedAsConvertibleNotABlankPlayer]' started.
+Test Case '-[HandyToolsTests.LegacyVideoTests testADVDFileIsOfferedAsConvertibleNotABlankPlayer]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.LegacyVideoTests testCancellingStopsAndLeavesNoHalfFile]' started.
+Test Case '-[HandyToolsTests.LegacyVideoTests testCancellingStopsAndLeavesNoHalfFile]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.LegacyVideoTests testTheVOBBecomesAPlayableMP4WithPictureAndSound]' started.
+Test Case '-[HandyToolsTests.LegacyVideoTests testTheVOBBecomesAPlayableMP4WithPictureAndSound]' passed (0.069 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.079 (0.080) seconds
+Test Case '-[HandyToolsTests.LockedPhoneTests testAPlannerItemIsRecoverable]' started.
+Test Case '-[HandyToolsTests.LockedPhoneTests testAPlannerItemIsRecoverable]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.LockedPhoneTests testInvoicesSurviveAnOvernightRun]' started.
+Test Case '-[HandyToolsTests.LockedPhoneTests testInvoicesSurviveAnOvernightRun]' passed (0.337 seconds).
+Test Case '-[HandyToolsTests.LockedPhoneTests testTakenOnTheLockScreenIsNotLostAndNoMedicineIs]' started.
+Test Case '-[HandyToolsTests.LockedPhoneTests testTakenOnTheLockScreenIsNotLostAndNoMedicineIs]' passed (0.371 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.722 (0.723) seconds
+Test Case '-[HandyToolsTests.ManyReceiptsTests testAMixIsGroupedByKind]' started.
+Test Case '-[HandyToolsTests.ManyReceiptsTests testAMixIsGroupedByKind]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testASilentReaderIsNotCalledNoReceipts]' started.
+Test Case '-[HandyToolsTests.ManyReceiptsTests testASilentReaderIsNotCalledNoReceipts]' passed (6.781 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testEveryKindOfPictureIsAPhoto]' started.
+Test Case '-[HandyToolsTests.ManyReceiptsTests testEveryKindOfPictureIsAPhoto]' passed (0.259 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testFromFilesOrOpenInToAnExcelFile]' started.
+Test Case '-[HandyToolsTests.ManyReceiptsTests testFromFilesOrOpenInToAnExcelFile]' passed (2.850 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testFromThePhotoPickerToAnExcelFile]' started.
+Test Case '-[HandyToolsTests.ManyReceiptsTests testFromThePhotoPickerToAnExcelFile]' passed (2.801 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testFromTheShareSheetToAnExcelFile]' started.
+Test Case '-[HandyToolsTests.ManyReceiptsTests testFromTheShareSheetToAnExcelFile]' passed (2.825 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testIntoTheExpenseSheetOnce]' started.
+Test Case '-[HandyToolsTests.ManyReceiptsTests testIntoTheExpenseSheetOnce]' passed (2.827 seconds).
+Test Case '-[HandyToolsTests.ManyReceiptsTests testOnlyTheReceiptsAreListedAndTheRestIsCounted]' started.
