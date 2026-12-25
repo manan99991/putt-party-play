@@ -1,93 +1,186 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoticesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PagesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=withThingsInThem
+com.handytools.app.NoticesOnDeviceTest:
+INSTRUMENTATION_STATUS: test=eachNotificationOpensItsResult
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoticesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=withThingsInThem
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[voiceNotes: 'Planning the garden for spring' not shown]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.NoticesOnDeviceTest.eachNotificationOpensItsResult(NoticesOnDeviceTest.kt:93)
+
+INSTRUMENTATION_STATUS: stream=
+Error in eachNotificationOpensItsResult(com.handytools.app.NoticesOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[voiceNotes: 'Planning the garden for spring' not shown]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.NoticesOnDeviceTest.eachNotificationOpensItsResult(NoticesOnDeviceTest.kt:93)
+
+INSTRUMENTATION_STATUS: test=eachNotificationOpensItsResult
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoticesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=lightTheme
+INSTRUMENTATION_STATUS: test=severalArePutTogetherAndMedicineNever
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoticesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=lightTheme
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: one alone needs no summary
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.NoticesOnDeviceTest.severalArePutTogetherAndMedicineNever(NoticesOnDeviceTest.kt:108)
+
+INSTRUMENTATION_STATUS: stream=
+Error in severalArePutTogetherAndMedicineNever(com.handytools.app.NoticesOnDeviceTest):
+java.lang.AssertionError: one alone needs no summary
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.NoticesOnDeviceTest.severalArePutTogetherAndMedicineNever(NoticesOnDeviceTest.kt:108)
+
+INSTRUMENTATION_STATUS: test=severalArePutTogetherAndMedicineNever
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=bigText
+com.handytools.app.MedicineAlarmsOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aSnoozeOutlivesARestart
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=bigText
+INSTRUMENTATION_STATUS: test=aSnoozeOutlivesARestart
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=hugeText
+INSTRUMENTATION_STATUS: test=aPhoneLyingStillStillRings
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=hugeText
+INSTRUMENTATION_STATUS: test=aPhoneLyingStillStillRings
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=a3Buttons
+INSTRUMENTATION_STATUS: test=laterMonthlyAndTwentyAtOnce
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=a3Buttons
+INSTRUMENTATION_STATUS: test=laterMonthlyAndTwentyAtOnce
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=gestures
+INSTRUMENTATION_STATUS: test=aDoseIsNeverFoldedAway
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stack=java.util.NoSuchElementException: Array contains no element matching the predicate.
+	at com.handytools.app.MedicineAlarmsOnDeviceTest.aDoseIsNeverFoldedAway(MedicineAlarmsOnDeviceTest.kt:160)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aDoseIsNeverFoldedAway(com.handytools.app.MedicineAlarmsOnDeviceTest):
+java.util.NoSuchElementException: Array contains no element matching the predicate.
+	at com.handytools.app.MedicineAlarmsOnDeviceTest.aDoseIsNeverFoldedAway(MedicineAlarmsOnDeviceTest.kt:160)
+
+INSTRUMENTATION_STATUS: test=aDoseIsNeverFoldedAway
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=onceAWeekKeepsComing
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=gestures
+INSTRUMENTATION_STATUS: test=onceAWeekKeepsComing
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aDoseWhileThePhoneWasOffIsToldOfOnce
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aDoseWhileThePhoneWasOffIsToldOfOnce
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=farOffStaysSet
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=9
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=farOffStaysSet
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 2,554.282
+Time: 692.418
+There were 3 failures:
+1) eachNotificationOpensItsResult(com.handytools.app.NoticesOnDeviceTest)
+java.lang.AssertionError: expected:<[]> but was:<[voiceNotes: 'Planning the garden for spring' not shown]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.NoticesOnDeviceTest.eachNotificationOpensItsResult(NoticesOnDeviceTest.kt:93)
+2) severalArePutTogetherAndMedicineNever(com.handytools.app.NoticesOnDeviceTest)
+java.lang.AssertionError: one alone needs no summary
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.NoticesOnDeviceTest.severalArePutTogetherAndMedicineNever(NoticesOnDeviceTest.kt:108)
+3) aDoseIsNeverFoldedAway(com.handytools.app.MedicineAlarmsOnDeviceTest)
+java.util.NoSuchElementException: Array contains no element matching the predicate.
+	at com.handytools.app.MedicineAlarmsOnDeviceTest.aDoseIsNeverFoldedAway(MedicineAlarmsOnDeviceTest.kt:160)
 
-OK (6 tests)
+FAILURES!!!
+Tests run: 9,  Failures: 3
 
 
 INSTRUMENTATION_CODE: -1
