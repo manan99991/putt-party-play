@@ -12,7 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: .github, fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with: { ref: 4bc26354f062326bc75833fad11952bf4fb9f2db, path: eng, sparse-checkout: .github, fetch-depth: 1 }
       - run: |
+          cp eng/.github/what-lab/look.swift .github/what-lab/look.swift
           swiftc -O .github/what-lab/look.swift -o look && ./look .github/px/in out.jsonl; wc -l out.jsonl
           mkdir -p give && cp out.jsonl give/ && bash .github/publish-log.sh px-look give
   build:
@@ -21,7 +24,7 @@ jobs:
     env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1 }
+        with: { ref: 4bc26354f062326bc75833fad11952bf4fb9f2db, fetch-depth: 1 }
       - run: |
           python3 .github/what-lab/linux.py /tmp/lab && python3 .github/what-lab/wish.py /tmp/wish
           docker run --rm -v /tmp:/tmp -v "$PWD":/w -w /tmp swift:6.0 bash -c "cd /tmp/lab && swift build -c release --static-swift-stdlib && cd /tmp/wish && swift build -c release --static-swift-stdlib"
