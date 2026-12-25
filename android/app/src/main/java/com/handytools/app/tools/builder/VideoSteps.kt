@@ -55,6 +55,8 @@ object VideoSteps {
     /** The videos one after another in one file, each whole and upright in the first one's shape, with their own sound. */
     suspend fun join(ctx: Context, clips: List<Uri>, progress: (Double) -> Unit = {}): File? {
         if (clips.size < 2) return null
+        // Clips made the same way are joined by copying every picture as it is: none is lost, and nothing is made again.
+        withContext(Dispatchers.IO) { runCatching { com.handytools.app.tools.power.VideoJoin.join(ctx, clips) }.getOrNull() }?.let { progress(1.0); return it }
         val dims = MediaEngine.videoFrame(ctx, clips[0]) ?: return null
         val k = minOf(1.0, 1920.0 / maxOf(dims.width, dims.height))
         val w = (dims.width * k).toInt() / 2 * 2; val h = (dims.height * k).toInt() / 2 * 2
