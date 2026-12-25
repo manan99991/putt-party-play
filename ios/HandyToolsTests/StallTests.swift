@@ -213,3 +213,11 @@ final class SweepNoteTests: XCTestCase {
         XCTAssertTrue(SmartRuns.Kind.receipts.canAuto); XCTAssertFalse(SmartRuns.Kind.heavyVideos.canAuto, "originals are never replaced on their own")
     }
 }
+
+/// 25 Dec: "scan my receipts… into my Excel sheet" offered Watermark my ID and Hear the words in a photo.
+final class ReceiptOffersTests: XCTestCase {
+    func testReceiptWordsAreSeenInEveryLanguage() {
+        for s in ["scan my receipts and put them in excel", "track my expenses", "mis recibos de hoy", "mes reçus", "meine Quittungen", "le mie ricevute", "minhas despesas", "मेरी रसीदें", "レシートを読んで", "我的收据"] { XCTAssertTrue(BuilderView.aboutReceipts(s), s) }
+        for s in ["watermark my id", "read the words in my photo", "make a gif"] { XCTAssertFalse(BuilderView.aboutReceipts(s), s) }
+    }
+}

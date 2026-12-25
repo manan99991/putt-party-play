@@ -1096,7 +1096,7 @@ struct BuilderView: View {
         // Pure scale ladder — no step changes the CONTENT. Earlier the last two steps flipped Most loved from 6 tiles
         // to 3 mid-fit, which Manan saw as the Home "drawing 6 then dropping to 3" flicker on a tab change.
         return FitSteps(steps: [(1.1, false), (1.0, false), (0.94, false), (0.88, false), (0.82, false), (0.76, false), (0.7, false)],
-                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true, freeze: askFocused) { k, compact in
+                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true, freeze: askFocused, keepSize: !ask.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) { k, compact in
             pad(AnyView(homeFace(k, compact: compact)))
         }
         .frame(maxHeight: .infinity, alignment: .top)
@@ -1894,10 +1894,19 @@ struct BuilderView: View {
                 return h.kind == .tool ? ReadyNow.fits(tool: h.id, kinds: named)
                     : ReadyNow.fits(start: flows.first { $0.id == h.id }?.steps.first?.takes, kinds: named)
             }.prefix(4)
-            if !hits.isEmpty {
+            let receipts = BuilderView.aboutReceipts(q)
+            let shown = receipts ? Array(hits.filter { h in BuilderView.receiptJob(h, flows: flows) }) : Array(hits)
+            if !shown.isEmpty || receipts {
                 VStack(alignment: .leading, spacing: 8) {
                     SectionLabel(text: "Tools that do this", icon: "bolt.fill")
-                    ForEach(Array(hits), id: \.id) { h in
+                    if receipts {
+                        // Receipts into the expense sheet by themselves, every day: the autorun first (25 Dec, Manan).
+                        Button { Task { @MainActor in SmartRunsView.showKind = .receipts }; NotificationCenter.default.post(name: .openTool, object: "smartruns", userInfo: ["from": "builder"]); ask = "" } label: {
+                            ActionRow(icon: "doc.text.viewfinder", tint: Color(hex: 0x2FB57A), title: L("Add new receipts to my expense sheet every day"),
+                                      line: L("Finds receipt photos since the last run and adds each one as a row. Only new ones, never twice."))
+                        }.buttonStyle(.plain).accessibilityIdentifier("ready-runner-receipts")
+                    }
+                    ForEach(shown, id: \.id) { h in
                         if h.kind == .tool, let t = TOOLS.first(where: { $0.id == h.id }) {
                             Button { NotificationCenter.default.post(name: .openTool, object: t.id, userInfo: ["from": "builder"]); ask = "" } label: {
                                 ActionRow(icon: t.icon, tint: Color(hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF), art: ToolArt.image(t.id),
@@ -1912,6 +1921,19 @@ struct BuilderView: View {
                 }
             }
         }
+    }
+
+    /// Receipts or expenses asked about: only receipt and expense jobs are offered (25 Dec: "scan my receipts… into my
+    /// Excel sheet" offered Watermark my ID and Hear the words in a photo).
+    nonisolated static func aboutReceipts(_ q: String) -> Bool {
+        q.range(of: #"(?i)\b(receipts?|expenses?|reimburs\w*|recibos?|gastos?|re[çc]us?|d[ée]penses?|quittungen?|belege?|ausgaben|ricevut\w+|spese|despesas?|रसीद\w*|खर्च\w*|レシート|領収書|経費|收据|发票|报销|支出)"#, options: .regularExpression) != nil
+    }
+    @MainActor static func receiptJob(_ h: MeaningSearch.Hit, flows: [Chain]) -> Bool {
+        let words: String
+        if h.kind == .tool, let t = TOOLS.first(where: { $0.id == h.id }) { words = t.id + " " + t.name + " " + t.blurb + " " + (HomeShelves.jobName(t.id) ?? "") }
+        else if let c = flows.first(where: { $0.id == h.id }) { words = c.name + " " + c.about }
+        else { return false }
+        return words.range(of: #"(?i)receipt|expense|invoice|spend"#, options: .regularExpression) != nil
     }
 
     /// Built-in tools and ready-made/saved tools, ranked by what the words mean. One result per job: when a tool and a
@@ -4695,6 +4717,10 @@ struct FitSteps<Content: View>: View {
     /// While true (the search field has the keyboard), ignore the room shrinking: Home keeps its size and the keyboard
     /// just overlays the lower cards, instead of every font/tile scaling down to fit the squeezed space.
     var freeze = false
+    /// While true (words in the say-it box: typed, pasted or dictated), Home stays at full size and scrolls. 25 Dec,
+    /// Manan's TestFlight 1798233240: after the microphone filled the box, "Tools that do this" made Home taller and the
+    /// fit shrank every font and icon to keep it on one screen (the same as the old "everything gets smaller after search").
+    var keepSize = false
     @ViewBuilder var content: (CGFloat, Bool) -> Content
     @State private var step = 0
     @State private var natural: CGFloat = 0
@@ -4718,7 +4744,7 @@ struct FitSteps<Content: View>: View {
                     .scaleEffect(s, anchor: .topLeading)
                     .frame(width: g.size.width, height: natural * s, alignment: .topLeading)
             }
-            .scrollDisabled(natural * s <= g.size.height + 1)
+            .scrollDisabled(!keepSize && natural * s <= g.size.height + 1)
             .scrollDismissesKeyboard(.interactively)
             .overlay(alignment: .topLeading) {
                 // UI tests only: how the fit was worked out, so a Home that scrolls says why.
@@ -4730,6 +4756,8 @@ struct FitSteps<Content: View>: View {
             .onPreferenceChange(ShrinkHeightKey.self) { h in
                 guard abs(h - natural) > 0.5 else { return }
                 natural = h
+                // Words in the box: the size stays exactly as it was; what doesn't fit scrolls.
+                if keepSize { return }
                 // The room from state, not from `g`: this closure can hold an old `g` (5 Dec, from the test's own readout:
                 // natural 757 in 725 of room, still on the first step, because the height it saw was stale and settle
                 // did nothing), and nothing else came along to make it step down.
@@ -4750,7 +4778,7 @@ struct FitSteps<Content: View>: View {
             .onChange(of: g.size.height, initial: true) { _, r in
                 // Search focused: the keyboard squeezed the height. Hold the current fit (keep `room` as it was) so
                 // nothing shrinks; the keyboard overlays the lower cards and the inner ScrollView handles any reach.
-                if freeze, room > 0, r < room { return }
+                if (freeze || keepSize), room > 0, r < room { return }
                 let grew = room > 0 && r > room + 1   // the first measure is not "growing"
                 room = r
                 if grew {
@@ -4769,7 +4797,8 @@ struct FitSteps<Content: View>: View {
                     scale = nil; settle(r)
                 }
             }
-            .onChange(of: resetKey) { restart() }
+            .onChange(of: resetKey) { if !keepSize { restart() } }
+            .onChange(of: keepSize) { _, k in if !k { restart() } }
             .onChange(of: freeze) { _, nowFrozen in
                 // Keyboard just dismissed: the room grows back, so re-fit Home to the full height from the roomiest step.
                 if !nowFrozen { restart() }
