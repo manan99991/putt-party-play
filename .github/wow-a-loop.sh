@@ -23,14 +23,15 @@ tests(){ sha=$(git rev-parse HEAD)
       TEST_RUNNER_SHOTS_DIR="$PWD/shots" TEST_RUNNER_LOOKS_DIR="$PWD/shots" xcodebuild test-without-building -resultBundlePath t.xcresult -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" \
         $(for t in $line; do echo "-only-testing:$t"; done) -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 600 < /dev/null > now.log 2>&1 &
       X=$!; began=$(date +%s); k=0; sampled=
+      ( sleep ${LINE:-720}; kill -0 $X 2>/dev/null && { echo "KILLED after ${LINE:-720} s" >> out/all.log; kill -9 $X; pkill -9 -x HandyTools; } ) & WD=$!
       while kill -0 $X 2>/dev/null; do
         sleep 10; k=$((k + 1)); [ $(date +%s) -gt $(( began + ${LINE:-720} )) ] && { echo "KILLED after ${LINE:-720} s" >> out/all.log; kill -9 $X; pkill -9 -x HandyTools; break; }
         T=$(grep -aoE "Test Case .*started" now.log | tail -1); S=$(wc -c < now.log)
         if [ "$T" != "$was" ]; then was="$T"; since=$(date +%s); fi
-        if [ -n "$T" ] && [ "$sampled" != "$T" ] && [ $(( $(date +%s) - since )) -gt 100 ] && ! grep -aqF "${T% started} passed" now.log; then sampled="$T"; echo "STUCK $T" > out/stuck-$n.txt; sample HandyTools 2 2>/dev/null | head -400 >> out/stuck-$n.txt; fi
+        if [ -n "$T" ] && [ "$sampled" != "$T" ] && [ $(( $(date +%s) - since )) -gt 100 ] && ! grep -aqF "${T% started} passed" now.log; then sampled="$T"; echo "STUCK $T" > out/stuck-$n.txt; perl -e 'alarm 25; exec @ARGV' sample HandyTools 2 -file smp.txt > /dev/null 2>&1; pkill -9 -x sample; grep -aE 'HandyTools|Thread_|NaturalLanguage|wait' smp.txt 2>/dev/null | cut -c1-260 | head -260 >> out/stuck-$n.txt; fi
         [ $((k % 12)) = 0 ] && { grep -aE "$KEEP" now.log | cut -c1-900 > out/live.log; pub ios-wow-a out; }
       done
-      grep -aE "$KEEP" now.log | cut -c1-900 >> out/all.log; [ -s now.log ] && ! grep -aq "Test Case" now.log && tail -30 now.log >> out/all.log
+      kill $WD 2>/dev/null; grep -aE "$KEEP" now.log | cut -c1-900 >> out/all.log; [ -s now.log ] && ! grep -aq "Test Case" now.log && tail -30 now.log >> out/all.log
       rm -rf t.xcresult DD/Logs/Test; rm -f out/live.log; cp shots/* out/ 2>/dev/null; pub ios-wow-a out
     done 4< lines.txt
     echo "LINES DONE $n $sha $(date -u +%T)" >> out/all.log; pub ios-wow-a out
