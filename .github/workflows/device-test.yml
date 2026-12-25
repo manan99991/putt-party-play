@@ -41,7 +41,7 @@ jobs:
           xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath "$DD" \
             CODE_SIGN_STYLE=Automatic DEVELOPMENT_TEAM="$TEAM_ID" "${AUTH[@]}" > "$RUNNER_TEMP/tz-build.log" 2>&1
           B=$?; echo "PHONE| build exit $B" >> "$PUB"
-          [ $B -eq 0 ] || grep -E "error:" "$RUNNER_TEMP/tz-build.log" | grep -viE "udid|serial|$UDID" | sed -E 's/[0-9A-F]{8}-[0-9A-F-]{20,}/(id)/g' | head -15 >> "$PUB"
+          [ $B -eq 0 ] || grep -aiE "error|no profiles|provisioning|signing|certificate|failed|\*\* BUILD" "$RUNNER_TEMP/tz-build.log" | grep -aviE "udid|serial|$UDID|$CID|$TEAM_ID|$ASC_KEY_ID|$ASC_ISSUER_ID" | sed -E 's/[0-9A-Fa-f]{8}-[0-9A-Fa-f-]{20,}/(id)/g; s#/Users/[^ ]*#(path)#g' | sort -u | head -30 | cut -c1-260 >> "$PUB"
           if [ $B -eq 0 ]; then
             TESTS=$(tr ' ' '\n' < "$GITHUB_WORKSPACE/.github/device-test/tests.txt" | sed '/^$/d; s/^/-only-testing:/' | tr '\n' ' ')
             xcodebuild test-without-building -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath "$DD" \
