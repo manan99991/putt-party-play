@@ -1,6 +1,8 @@
-passed: 1411
+passed: 1695
+	 Executed 18 tests, with 1 failure (0 unexpected) in 1.246 (1.249) seconds
 	 Executed 21 tests, with 18 failures (3 unexpected) in 54.754 (54.758) seconds
 	 Executed 22 tests, with 1 failure (0 unexpected) in 22.783 (22.789) seconds
+	 Executed 4 tests, with 1 failure (0 unexpected) in 64.999 (65.001) seconds
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "pdf", steps: [HandyTools.PlanModel.Step(step: "pdfLock", value: "")], missing: [], ending: "none")
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "photo", steps: [], missing: [], ending: "none")
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:127: error: -[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt] : XCTAssertEqual failed: ("[]") is not equal to ("[HandyTools.Block.shrinkImage]") - Form(start: "photo", steps: [HandyTools.PlanModel.Step(step: "flyToTheMoon", value: "")], missing: [], ending: "none")
@@ -18,6 +20,8 @@ passed: 1411
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:71: error: -[HandyToolsTests.PlanKeepTests testEveryValueSaidIsInThePlanOrMissing] : failed - no plan for: keep the first 3 pages of my pdf, but ask(HandyTools.Describe.Ask(question: "Check this before Tenzy goes on", first: ("Keep it as it is", "keep the first 3 pages of my pdf"), second: ("Do it all, also: Keep some pages", "keep the first 3 pages of my pdf"), plans: Optional((HandyTools.Describe.Plan(chain: HandyTools.Chain(id: "88821E19-0BE5-4DA3-AFC1-03536ADA9B42", name: "Keep some pages", steps: [HandyTools.ChainStep(block: HandyTools.Block.pdfPages, settings: ["pages": "1-3"], only: nil, each: nil)], finish: nil, combine: nil, fileName: nil, onePage: nil, schedule: nil, collage: nil, blurb: nil, gif: nil, versus: nil, flipbook: nil, watch: nil), sure: true, not: [], elsewhere: nil, unlocks: false, near: ["pdfpages", "pdfconvert"], more: []), HandyTools.Describe.Plan(chain: HandyTools.Chain(id: "88821E19-0BE5-4DA3-AFC1-03536ADA9B42", name: "Keep some pages", steps: [HandyTools.ChainStep(block: HandyTools.Block.pdfPages, settings: ["pages": "1-3"], only: nil, each: nil)], finish: nil, combine: nil, fileName: nil, onePage: nil, schedule: nil, collage: nil, blurb: nil, gif: nil, versus: nil, flipbook: nil, watch: nil), sure: true, not: [], elsewhere: nil, unlocks: false, near: ["pdfpages", "pdfconvert"], more: []))), keep: true, doubt: nil))
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PlanKeepTests.swift:71: error: -[HandyToolsTests.PlanKeepTests testEveryValueSaidIsInThePlanOrMissing] : XCTAssertEqual failed: threw error "No()"
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/SameFaultTests.swift:214: error: -[HandyToolsTests.SameFaultTests testNothingIsBuiltUnderANameItDoesntEarn] : XCTAssertEqual failed: ("["remove the background, png"]") is not equal to ("[]")
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/StuckMediaTests.swift:64: error: -[HandyToolsTests.StuckMediaTests testAFileThatGivesNothingIsNamedAndLeft] : XCTAssertLessThan failed: ("202.44226455688477") is not less than ("180.0") - trim waits too long
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowEverydayTests.swift:216: error: -[HandyToolsTests.WowEverydayTests testAFactLeftOutIsPointedOut] : XCTAssertTrue failed - ["Hi Ana"]
 <unknown>:0: error: -[HandyToolsTests.PlanKeepTests testALockedPDFObeysEveryWord] : failed: caught error: "No()"
 <unknown>:0: error: -[HandyToolsTests.PlanKeepTests testWhatWasRefusedIsNeverDone] : failed: caught error: "No()"
 Test Case '-[HandyToolsTests.PlanKeepTests testALockedPDFObeysEveryWord]' failed (0.098 seconds).
@@ -26,3 +30,5 @@ Test Case '-[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt]' failed
 Test Case '-[HandyToolsTests.PlanKeepTests testEveryValueSaidIsInThePlanOrMissing]' failed (0.248 seconds).
 Test Case '-[HandyToolsTests.PlanKeepTests testWhatWasRefusedIsNeverDone]' failed (0.027 seconds).
 Test Case '-[HandyToolsTests.SameFaultTests testNothingIsBuiltUnderANameItDoesntEarn]' failed (0.562 seconds).
+Test Case '-[HandyToolsTests.StuckMediaTests testAFileThatGivesNothingIsNamedAndLeft]' failed (53.969 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testAFactLeftOutIsPointedOut]' failed (0.033 seconds).

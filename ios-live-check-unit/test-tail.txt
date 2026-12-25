@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.StampAndNameTests testPlanRoundTripsAndStandardIsSignaturePlusDate]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testPlanSkipsRubbishClampsToThePageAndCountsAMarkOnce]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testPlanSkipsRubbishClampsToThePageAndCountsAMarkOnce]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testSignAndSendStarterIsWiredForPaperwork]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testSignAndSendStarterIsWiredForPaperwork]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testStampWithNothingTurnedOnSaysSo]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testStampWithNothingTurnedOnSaysSo]' passed (0.019 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testTurningMarksOnAndOffAndMoving]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testTurningMarksOnAndOffAndMoving]' passed (0.000 seconds).
-Test Suite 'StampAndNameTests' passed at 2026-12-25 08:58:07.371.
-	 Executed 7 tests, with 0 failures (0 unexpected) in 0.982 (0.983) seconds
-Test Suite 'StepRuleTests' started at 2026-12-25 08:58:07.371.
-Test Case '-[HandyToolsTests.StepRuleTests testANameMatchesTheChoicesInside]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testANameMatchesTheChoicesInside]' passed (0.008 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF]' started.
-2026-12-25 08:58:07.503787-0600 HandyTools[20970:1048084] [] CVPixelBufferCreate returned err -6680. width 1314, height 1700, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-25 08:58:07.632408-0600 HandyTools[20970:1048084] [] CVPixelBufferCreate returned err -6680. width 1314, height 1700, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-25 08:58:07.761017-0600 HandyTools[20970:1048084] [] CVPixelBufferCreate returned err -6680. width 1314, height 1700, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-25 08:58:07.768285-0600 HandyTools[20970:1048084] [] CVPixelBufferCreate returned err -6680. width 1314, height 1700, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-25 08:58:07.778008-0600 HandyTools[20970:1048084] [] CVPixelBufferCreate returned err -6680. width 1314, height 1700, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-25 08:58:07.787667-0600 HandyTools[20970:1048084] [] CVPixelBufferCreate returned err -6680. width 1314, height 1700, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-25 08:58:07.798546-0600 HandyTools[20970:1048084] [] CVPixelBufferCreate returned err -6680. width 1314, height 1700, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-25 08:58:08.432894-0600 HandyTools[20970:1048084] [] CVPixelBufferCreate returned err -6680. width 1314, height 1700, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-25 08:58:08.900212-0600 HandyTools[20970:1048182] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 08:58:09.127023-0600 HandyTools[20970:1048084] [] CVPixelBufferCreate returned err -6680. width 1314, height 1700, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF]' passed (2.422 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testAStepRunsOnlyWhenItsRuleHolds]' started.
-2026-12-25 08:58:13.546566-0600 HandyTools[20970:1048083] [] CVPixelBufferCreate returned err -6680. width 1200, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.StepRuleTests testAStepRunsOnlyWhenItsRuleHolds]' passed (3.825 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testAToolThatCouldGetStuckIsRefused]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testAToolThatCouldGetStuckIsRefused]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testDescribedConditions]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testDescribedConditions]' passed (1.682 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testLineByLineKeepsTheLines]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testLineByLineKeepsTheLines]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testOldAndNewToolsBothOpen]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testOldAndNewToolsBothOpen]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testSaysMeansTheWholeWordHoweverItIsWritten]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testSaysMeansTheWholeWordHoweverItIsWritten]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testSaysReadsAPhotoAndAPDF]' started.
+	 Executed 18 tests, with 1 failure (0 unexpected) in 1.246 (1.249) seconds
+Test Suite 'WowFilesTests' started at 2026-12-25 09:07:48.724.
+Test Case '-[HandyToolsTests.WowFilesTests testARecordingKeepsItsLength]' started.
+2026-12-25 09:07:48.801830-0600 HandyTools[20970:969445] [Invalid Configuration] Bound preference ShrinkHeightKey tried to update multiple times per frame.
+2026-12-25 09:07:48.979950-0600 HandyTools[20970:1065600] [default] CSU exception: Failed to create espresso context.
+DIAG|files audio 5292044 bytes
+2026-12-25 09:07:49.101292-0600 HandyTools[20970:1062485] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 09:07:49.101340-0600 HandyTools[20970:1062485] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 09:07:49.101377-0600 HandyTools[20970:1062485] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 09:07:49.101397-0600 HandyTools[20970:1062485] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 09:07:49.102069-0600 HandyTools[20970:1062485] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 09:07:49.102125-0600 HandyTools[20970:1062485] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 09:07:49.102801-0600 HandyTools[20970:1065613] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 09:07:49.102837-0600 HandyTools[20970:1065613] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+DIAG|files audio 5292044 -> 211107, 59.99891156462585 s
+Test Case '-[HandyToolsTests.WowFilesTests testARecordingKeepsItsLength]' passed (0.456 seconds).
+Test Case '-[HandyToolsTests.WowFilesTests testAScannedPDFKeepsEveryPageAndGetsSmaller]' started.
+DIAG|files pdf 889854 bytes
+2026-12-25 09:07:49.380941-0600 HandyTools[20970:1061850] [] CVPixelBufferCreate returned err -6680. width 1190, height 1684, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-25 09:07:49.411711-0600 HandyTools[20970:1061850] [] CVPixelBufferCreate returned err -6680. width 1190, height 1684, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-25 09:07:49.441517-0600 HandyTools[20970:1061850] [] CVPixelBufferCreate returned err -6680. width 1190, height 1684, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-25 09:07:49.471208-0600 HandyTools[20970:1061850] [] CVPixelBufferCreate returned err -6680. width 1190, height 1684, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-25 09:07:49.503752-0600 HandyTools[20970:1061850] [] CVPixelBufferCreate returned err -6680. width 1190, height 1684, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-25 09:07:49.532904-0600 HandyTools[20970:1061850] [] CVPixelBufferCreate returned err -6680. width 1190, height 1684, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+DIAG|files pdf 889854 -> 93660
+Test Case '-[HandyToolsTests.WowFilesTests testAScannedPDFKeepsEveryPageAndGetsSmaller]' passed (0.357 seconds).
+Test Case '-[HandyToolsTests.WowFilesTests testAVideoWithSoundAndTheOriginalIsRecoverable]' started.
+2026-12-25 09:07:49.538162-0600 HandyTools[20970:1061850] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 09:07:49.538631-0600 HandyTools[20970:1061850] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 09:07:52.963020-0600 HandyTools[20970:1065597] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 09:07:52.963072-0600 HandyTools[20970:1065597] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 09:07:52.968109-0600 HandyTools[20970:1065597] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 09:07:52.968144-0600 HandyTools[20970:1065597] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 09:07:52.968178-0600 HandyTools[20970:1065597] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 09:07:52.968203-0600 HandyTools[20970:1065597] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 09:07:52.969214-0600 HandyTools[20970:1065493] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 09:07:52.969266-0600 HandyTools[20970:1065493] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+unrecognised property keyunrecognised property key2026-12-25 09:07:53.054712-0600 HandyTools[20970:1065597] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 09:07:53.054757-0600 HandyTools[20970:1065597] [] (Fig) signalled err=-12900 at <>:1250
+unrecognised property keyunrecognised property key

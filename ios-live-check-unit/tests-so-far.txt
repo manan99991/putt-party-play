@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.StallTests testPhotosAndICloudHang]' started.
-Test Case '-[HandyToolsTests.StallTests testPhotosAndICloudHang]' passed (10.851 seconds).
-Test Case '-[HandyToolsTests.StallTests testSpeechHangs]' started.
-Test Case '-[HandyToolsTests.StallTests testSpeechHangs]' passed (2.476 seconds).
-Test Case '-[HandyToolsTests.StallTests testStopEndsAGuardedWaitAtOnce]' started.
-Test Case '-[HandyToolsTests.StallTests testStopEndsAGuardedWaitAtOnce]' passed (0.322 seconds).
-Test Case '-[HandyToolsTests.StallTests testTheUnreadAreShownButNeverCountedOrTicked]' started.
-Test Case '-[HandyToolsTests.StallTests testTheUnreadAreShownButNeverCountedOrTicked]' passed (0.012 seconds).
-Test Case '-[HandyToolsTests.StallTests testTimeLeftIsTrue]' started.
-Test Case '-[HandyToolsTests.StallTests testTimeLeftIsTrue]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.StallTests testTimeLeftOnARealScan]' started.
-Test Case '-[HandyToolsTests.StallTests testTimeLeftOnARealScan]' passed (19.003 seconds).
-Test Case '-[HandyToolsTests.StallTests testVisionHangs]' started.
-Test Case '-[HandyToolsTests.StallTests testVisionHangs]' passed (6.077 seconds).
-Test Case '-[HandyToolsTests.StallTests testWithAReaderThatNeverAnswersNothingIsOffered]' started.
-Test Case '-[HandyToolsTests.StallTests testWithAReaderThatNeverAnswersNothingIsOffered]' passed (3.658 seconds).
-Test Case '-[HandyToolsTests.StallThenReadTests testADimPhotoIsStillRead]' started.
-Test Case '-[HandyToolsTests.StallThenReadTests testADimPhotoIsStillRead]' passed (2.341 seconds).
-Test Case '-[HandyToolsTests.StallThenReadTests testADimPhotoTheFinderMissesIsStillRead]' started.
-Test Case '-[HandyToolsTests.StallThenReadTests testADimPhotoTheFinderMissesIsStillRead]' passed (0.573 seconds).
-Test Case '-[HandyToolsTests.StallThenReadTests testAReceiptsReturnDateIsStillFound]' started.
-2026-12-25 08:58:02.250777-0600 HandyTools[20970:1047643] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to PrewarmSession
-2026-12-25 08:58:02.262378-0600 HandyTools[20970:1047643] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to PrewarmSession
-2026-12-25 08:58:03.148302-0600 HandyTools[20970:1047643] [textAnalyzer] End sanitizeText with error: Error Domain=com.apple.SensitiveContentAnalysisML Code=15 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x15df73360 {Error Domain=SensitiveContentAnalysisML.CombinedTextSanitizerBackend.BackendError Code=1 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSUnderlyingError=0x3341f4be0 {Error Domain=ModelManagerServices.ModelManagerError Code=1001 "InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={AppleIntelligenceErrorCategory=illegalOperation, AppleIntelligenceUnderlyingError=operationNotAllowed::Simulator is not supported, AppleIntelligenceRetryAfterDate=, NSUnderlyingError=0x1665e9530 {Error Domain=ModelManagerServices.InferenceError Code=2009 "operationNotAllowed::Simulator is not supported" UserInfo=0x312f10ba0 (not displayed)}, AppleIntelligenceRequestFeedbackKey=false, AppleIntelligenceMultipleUnderlyingErrors=operationNotAllowed, NSLocalizedDescription=InferenceError::operationNotAllowed::Simulator is not supported, NSDebugDescription=InferenceError::operationNotAllowed::Simulator is not supported}}, NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported}}}
-Test Case '-[HandyToolsTests.StallThenReadTests testAReceiptsReturnDateIsStillFound]' passed (2.420 seconds).
-Test Case '-[HandyToolsTests.StallThenReadTests testAStripIsStillNotThePage]' started.
-Test Case '-[HandyToolsTests.StallThenReadTests testAStripIsStillNotThePage]' passed (0.510 seconds).
-Test Case '-[HandyToolsTests.StallThenReadTests testEveryPageOfAPDFKeepsItsWords]' started.
-Test Case '-[HandyToolsTests.StallThenReadTests testEveryPageOfAPDFKeepsItsWords]' passed (2.691 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testDateOnlyStampChangesThePageAndKeepsItsSize]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testDateOnlyStampChangesThePageAndKeepsItsSize]' passed (0.958 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testFileNames]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testFileNames]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testPlanRoundTripsAndStandardIsSignaturePlusDate]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testPlanRoundTripsAndStandardIsSignaturePlusDate]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testPlanSkipsRubbishClampsToThePageAndCountsAMarkOnce]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testPlanSkipsRubbishClampsToThePageAndCountsAMarkOnce]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testSignAndSendStarterIsWiredForPaperwork]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testSignAndSendStarterIsWiredForPaperwork]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testStampWithNothingTurnedOnSaysSo]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testStampWithNothingTurnedOnSaysSo]' passed (0.019 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testTurningMarksOnAndOffAndMoving]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testTurningMarksOnAndOffAndMoving]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testANameMatchesTheChoicesInside]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testANameMatchesTheChoicesInside]' passed (0.008 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF]' passed (2.422 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testAStepRunsOnlyWhenItsRuleHolds]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testAStepRunsOnlyWhenItsRuleHolds]' passed (3.825 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testAToolThatCouldGetStuckIsRefused]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testAToolThatCouldGetStuckIsRefused]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testDescribedConditions]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testDescribedConditions]' passed (1.682 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testLineByLineKeepsTheLines]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testLineByLineKeepsTheLines]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testOldAndNewToolsBothOpen]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testOldAndNewToolsBothOpen]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testSaysMeansTheWholeWordHoweverItIsWritten]' started.
-Test Case '-[HandyToolsTests.StepRuleTests testSaysMeansTheWholeWordHoweverItIsWritten]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testSaysReadsAPhotoAndAPDF]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testASpokenClipIsCalledTalking]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testASpokenClipIsCalledTalking]' skipped (60.089 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testNightsStandBesideEachOther]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testNightsStandBesideEachOther]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testOwnMixesAreKeptOnceAndOldClipsStillOpen]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testOwnMixesAreKeptOnceAndOldClipsStillOpen]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testTheEmojiIsAtFullSizeLeansAndGrows]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testTheEmojiIsAtFullSizeLeansAndGrows]' passed (0.118 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testTheGPXIsReadByAnXMLReader]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testTheGPXIsReadByAnXMLReader]' passed (0.028 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testTheHelpMessageHasNumbersAndALink]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testTheHelpMessageHasNumbersAndALink]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testTheLastFilesComeBackAndTheOldestGo]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testTheLastFilesComeBackAndTheOldestGo]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.WowDailyTests testTheReadersOwnLabelsAreKnown]' started.
+Test Case '-[HandyToolsTests.WowDailyTests testTheReadersOwnLabelsAreKnown]' passed (0.082 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testABillThatComesBackPutsTheNextOneInTheList]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testABillThatComesBackPutsTheNextOneInTheList]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testAFactLeftOutIsPointedOut]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowEverydayTests.swift:216: error: -[HandyToolsTests.WowEverydayTests testAFactLeftOutIsPointedOut] : XCTAssertTrue failed - ["Hi Ana"]
+Test Case '-[HandyToolsTests.WowEverydayTests testAFactLeftOutIsPointedOut]' failed (0.033 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testAFolderGoesInAsAFolderAndPhotosKeepTheirKind]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testAFolderGoesInAsAFolderAndPhotosKeepTheirKind]' passed (0.019 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testAsNeededIsCountedAgainstThePersonsOwnLimits]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testAsNeededIsCountedAgainstThePersonsOwnLimits]' passed (0.021 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testAVideosPlaceIsTakenOutAndTheFilmStaysAsItIs]' started.
+2026-12-25 09:07:48.040444-0600 HandyTools[20970:1062483] [error] CoreData: error: XPC: synchronousRemoteObjectProxyWithErrorHandler: store 'file:///Users/mananshah/Library/Developer/CoreSimulator/Devices/4532F19D-D0BE-41A3-A9C3-E6CEE53F3CE3/data/Media/PhotoData/Photos.sqlite' encountered error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003." UserInfo={NSDebugDescription=The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003.}
+CoreData: error: XPC: synchronousRemoteObjectProxyWithErrorHandler: store 'file:///Users/mananshah/Library/Developer/CoreSimulator/Devices/4532F19D-D0BE-41A3-A9C3-E6CEE53F3CE3/data/Media/PhotoData/Photos.sqlite' encountered error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003." UserInfo={NSDebugDescription=The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003.}
+Test Case '-[HandyToolsTests.WowEverydayTests testAVideosPlaceIsTakenOutAndTheFilmStaysAsItIs]' passed (0.504 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testDosesAreKeptAsTheyWereTakenSkippedOrLeftOpen]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testDosesAreKeptAsTheyWereTakenSkippedOrLeftOpen]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testMoneyIsReadTheWayItsPrinted]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testMoneyIsReadTheWayItsPrinted]' passed (0.020 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testNamesNumbersAndAddressesAreTidied]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testNamesNumbersAndAddressesAreTidied]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testSeveralPDFsGetTheSameLock]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testSeveralPDFsGetTheSameLock]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testSlipsAnEverydaySpellCheckMisses]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testSlipsAnEverydaySpellCheckMisses]' passed (0.033 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTheDoctorsPDFSaysWhatWasTaken]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTheDoctorsPDFSaysWhatWasTaken]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTheLetterItselfIsKept]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTheLetterItselfIsKept]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTheMergedCardIsShownAsItWillBe]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTheMergedCardIsShownAsItWillBe]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testThePlaceIsTakenOutAndThePicturesOwnBytesStay]' started.
+unrecognised property keyTest Case '-[HandyToolsTests.WowEverydayTests testThePlaceIsTakenOutAndThePicturesOwnBytesStay]' passed (0.169 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTickingARepeatingBill]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTickingARepeatingBill]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTidyingARealContactAndPuttingItBack]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTidyingARealContactAndPuttingItBack]' passed (0.274 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTooBigForEmailBecomesSeveralZipsWithEveryFile]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testTooBigForEmailBecomesSeveralZipsWithEveryFile]' passed (0.123 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testWhatFixChangedIsShownAndCanBePutBack]' started.
+Test Case '-[HandyToolsTests.WowEverydayTests testWhatFixChangedIsShownAndCanBePutBack]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WowFilesTests testARecordingKeepsItsLength]' started.
+Test Case '-[HandyToolsTests.WowFilesTests testARecordingKeepsItsLength]' passed (0.456 seconds).
+Test Case '-[HandyToolsTests.WowFilesTests testAScannedPDFKeepsEveryPageAndGetsSmaller]' started.
+Test Case '-[HandyToolsTests.WowFilesTests testAScannedPDFKeepsEveryPageAndGetsSmaller]' passed (0.357 seconds).
+Test Case '-[HandyToolsTests.WowFilesTests testAVideoWithSoundAndTheOriginalIsRecoverable]' started.
