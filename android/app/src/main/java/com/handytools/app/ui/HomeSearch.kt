@@ -55,19 +55,28 @@ object HomeSearch {
         val scored = MeaningSearch.rank(raw, docs, MeaningSearch::synonyms)
         // A whole sentence ("scan my receipts from the last day into my Excel sheet"): only what answers it well is listed, not every tool that
         // shares one word with it (1.2.71 listed "Watermark my ID" and "Hear the words in a photo" under it). Half the best score or more.
-        val long = MeaningSearch.core(com.handytools.app.tools.builder.PlanReader.english(raw)).size >= 4
-        val top = scored.firstOrNull()?.score ?: 0.0
-        val ranked = scored.filter { !long || it.score >= top * 0.5 }.mapNotNull { h ->
+        val ranked = scored.mapNotNull { h ->
             if (h.kind == MeaningSearch.Kind.TOOL) byRoute[h.id]?.let { Hit.Tool(it) } else byId[h.id]?.let { Hit.Flow(it) }
         }
         // One plain word keeps the tuned order of the tools in front ("free up", "pdf"); a described job goes by meaning.
         // A sentence: searchTools already leads with what Describe understood (Ask), so that tool comes first here too.
-        // A whole sentence: what Ask understood leads (a ready-made tool that is exactly those steps first), then its other picks.
-        val asked = if (long) com.handytools.app.tools.builder.SafetyLimits.without { com.handytools.app.tools.builder.Ask.understand(raw, flows) } else null
-        val picked = asked?.let { a -> (listOfNotNull(a.best) + a.others).mapNotNull { p -> if (p.kind == com.handytools.app.tools.builder.Ask.Kind.FLOW) byId[p.id]?.let { Hit.Flow(it) } else byRoute[p.id]?.let { Hit.Tool(it) } } }
-        val lead = picked ?: if (MeaningSearch.core(com.handytools.app.tools.builder.PlanReader.english(raw)).size >= 2) tools.take(1).map { Hit.Tool(it) } else emptyList()
-        val rest = if (long) emptyList() else tools.map { Hit.Tool(it) }
-        val out = lead + if (MeaningSearch.core(raw).size <= 1 || ranked.isEmpty()) rest + ranked else ranked + rest
+        // A sentence, or words in a script without spaces: Ask's own understanding is the list — its first answer, the others that score at least half
+        // as well, and ready-made tools whose steps are the ones it lined up. Nothing that only shares a word with it (25 Dec bug hunt: 613 of 1228
+        // asks showed an unrelated tool in the top 4).
+        val script = raw.any { it in '\u3040'..'\u30FF' || it in '\u4E00'..'\u9FFF' || it in '\u0900'..'\u097F' }
+        val sentence = script || MeaningSearch.core(com.handytools.app.tools.builder.PlanReader.english(raw)).size >= 2
+        val a = if (sentence) com.handytools.app.tools.builder.SafetyLimits.without { com.handytools.app.tools.builder.Ask.understand(raw, flows) } else null
+        val out: List<Hit> = if (a?.best != null) {
+            val picks = (listOfNotNull(a.best) + a.others).filter { it.kind != com.handytools.app.tools.builder.Ask.Kind.STEPS }
+            val bar = (picks.firstOrNull()?.score ?: 0.0) * 0.5
+            val firm = picks.filterIndexed { i, p -> i == 0 || p.score >= bar }.mapNotNull { p -> if (p.kind == com.handytools.app.tools.builder.Ask.Kind.FLOW) byId[p.id]?.let { Hit.Flow(it) } else byRoute[p.id]?.let { Hit.Tool(it) } }
+            val planned = when (val sd = a.said) { is com.handytools.app.tools.builder.Describe.Said.Plan -> sd.chain.steps.map { it.block }.toSet(); else -> emptySet() }
+            val same = if (planned.isEmpty()) emptyList() else flows.filter { f -> f.steps.isNotEmpty() && f.steps.all { it.block in planned } }.map { Hit.Flow(it) }
+            (firm + same).ifEmpty { ranked.take(1) }
+        } else {
+            val lead = if (sentence) tools.take(1).map { Hit.Tool(it) } else emptyList()
+            lead + if (MeaningSearch.core(raw).size <= 1 || ranked.isEmpty()) tools.map { Hit.Tool(it) } + ranked else ranked + tools.map { Hit.Tool(it) }
+        }
         return out.distinctBy { it.key }.distinctBy { it.title.lowercase() }.take(limit)
     }
 }
