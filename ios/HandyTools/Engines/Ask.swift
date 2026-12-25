@@ -27,6 +27,18 @@ enum Ask {
         var said: Describe.Said
         /// The best tool alone (no steps): what search shows first.
         var topTool: String? { ([best].compactMap { $0 } + others).first { $0.kind == .tool }?.id }
+        /// What the Describe page shows: what the rules read, with Ask's first tool in front where Ask put a tool first, so the page and search
+        /// name the same tool. Steps the rules lined up stay one tap away.
+        var shown: Describe.Said {
+            guard let b = best, b.kind == .tool else { return said }
+            let rest = others.filter { $0.kind == .tool && $0.id != b.id }.map(\.id)
+            switch said {
+            case .own(let id, _, _, let steps): return id == b.id ? said : .own(b.id, not: [], near: Array(([id] + rest).prefix(3)), steps: steps)
+            case .plan(let p): return .own(b.id, not: [], near: Array(rest.prefix(2)), steps: p)
+            case .none(let cannot, _, let maybe): return .none(cannot: cannot, near: Array(([b.id] + rest).prefix(3)), maybe: maybe)
+            case .ask: return said
+            }
+        }
     }
 
     /// Rank-fusion weights: the rules engine knows a tool for sure, the sentences know meaning, the words know names.
@@ -46,13 +58,14 @@ enum Ask {
         var planned = false
         // Almost word for word what people say for one tool ("turn on the torch", "put text on a picture"): that beats a rule's guess about other words.
         let close = Array(NearTools.ranked(request).prefix(3))
-        let spot = close.first.flatMap { $0.1 >= SPOT && tools.contains($0.0) ? $0.0 : nil }
+        let cw = concepts(request0), named = cw.isEmpty ? [] : Array(NearTools.ranked(cw).prefix(3))
+        let spot = (close + named).filter { $0.1 >= SPOT && tools.contains($0.0) }.max { $0.1 < $1.1 }?.0
         switch said {
         case .own(let id, _, let near, _):
             if tools.contains(id) { add(id, .tool, 0, spot != nil && !close.contains { $0.0 == id } ? W_RULES * 0.5 : W_RULES * 2) }
             for (i, n) in near.enumerated() where tools.contains(n) { add(n, .tool, i + 1, W_RULES * 0.5) }
         case .plan(let p):
-            planned = !p.chain.steps.isEmpty && (spot.map { t in p.chain.steps.contains { NearTools.homes($0.block).contains(t) } } ?? true)
+            planned = !p.chain.steps.isEmpty && (p.sure || (spot.map { t in p.chain.steps.contains { NearTools.homes($0.block).contains(t) } } ?? true))
             for (i, n) in p.near.enumerated() where tools.contains(n) { add(n, .tool, i + 1, W_RULES * 0.4) }
         case .ask(let q):
             planned = (q.doubt ?? q.plans?.0).map { !$0.chain.steps.isEmpty } ?? false
@@ -70,7 +83,10 @@ enum Ask {
         // 2. what people say for each tool
         for (i, r) in NearTools.ranked(request).prefix(6).enumerated() where tools.contains(r.0) && r.1 >= 0.3 { add(r.0, .tool, i, W_NEAR) }
         // 3. words and meaning, over tools and flows
-        for (i, h) in hits(PlanReader.english(request), flows: flows, related: related).prefix(6).enumerated() {
+        let found = hits(PlanReader.english(request), flows: flows, related: related)
+        // Words that point at one tool far more than at any other (a typo of its name, "rnigtone") count like the rules naming it.
+        if let f = found.first, found.count == 1 || f.score >= 2 * found[1].score, f.kind == .tool, tools.contains(f.id), f.score >= 3 { add(f.id, .tool, 0, W_RULES) }
+        for (i, h) in found.prefix(6).enumerated() {
             if h.kind == .tool, !tools.contains(h.id) { continue }
             add(h.id, h.kind == .tool ? .tool : .flow, i, W_WORDS)
         }
@@ -108,7 +124,7 @@ enum Ask {
         }
     }()
     private final class BundleMark {}
-    private static let ENGLISH = ["the", "my", "this", "a", "to", "and", "of", "is", "it", "on", "in", "for", "from", "with", "me", "i"]
+    private static let ENGLISH = ["the", "my", "this", "to", "and", "of", "is", "it", "for", "from", "with"]
     private static func has(_ w: Word, _ t: String) -> Bool { w.rx.firstMatch(in: t, range: NSRange(t.startIndex..., in: t)) != nil }
     /// The request as the rules read it: "please" and its kind dropped, the other languages read in English (PlanReader), and the words that carry a
     /// job in that language (ask-words.tsv: video, background, shrink… in all nine) added in English, so nothing said is lost. Same as Android.
@@ -120,6 +136,13 @@ enum Ask {
     static func english(_ request: String) -> String {
         let t = polite(request)
         if t.isEmpty { return request }
+        // English keeps its own letters (a password or the words to write are exactly as typed): only the fillers go.
+        if concepts(request).isEmpty {
+            var o = " " + request + " "
+            for w in lexicon where w.lang == "polite" { o = w.rx.stringByReplacingMatches(in: o, range: NSRange(o.startIndex..., in: o), withTemplate: " ") }
+            let kept = o.trimmingCharacters(in: CharacterSet(charactersIn: " ,.!?、，\n\t"))
+            return kept.isEmpty ? request : PlanReader.english(t) == t ? kept : PlanReader.english(t)
+        }
         return (PlanReader.english(t) + " " + concepts(request)).trimmingCharacters(in: .whitespaces)
     }
     /// Only the English words for what the request names, in a language other than English (empty in English): the sentences and words are matched

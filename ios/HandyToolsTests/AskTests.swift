@@ -55,7 +55,11 @@ import XCTest
     func testSearchAndDescribeAgree() {
         var differ: [String] = [], n = 0
         for c in all where c.style != "custom" && MeaningSearch.core(PlanReader.english(c.ask)).count >= 2 {
-            guard let t = Ask.understand(c.ask).topTool else { continue }
+            // The tool the Describe page puts first: its own tool, or the first of the closest ones.
+            let shown = Ask.understand(c.ask).shown
+            var first: String?
+            switch shown { case .own(let id, _, _, _): first = id; case .none(_, let near, _): first = near.first; default: first = nil }
+            guard let t = first else { continue }
             n += 1
             let s = searchTools(c.ask).first?.id
             if s != t { differ.append("\(c.ask): search \(s ?? "-"), describe \(t)") }
