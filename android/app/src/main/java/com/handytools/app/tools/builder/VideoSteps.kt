@@ -35,6 +35,8 @@ object VideoSteps {
         com.handytools.app.tools.KeepGoing.during(ctx) { exportNow(ctx, item, out, bitrate) } && com.handytools.app.tools.power.VideoRescue.usable(ctx, out)
     } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Throwable) { android.util.Log.w("VideoSteps", e); false }
 
+    /** A job that failed is null; one that was stopped stays stopped. */
+    private inline fun <T> tried(job: () -> T?): T? = try { job() } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { null }
     /** The full re-make of a damaged file failed: everything that can be read of it, copied as it is. */
     private fun rescue(ctx: Context, uri: Uri, sound: Boolean, from: Long = 0L, to: Long = Long.MAX_VALUE): File? =
         com.handytools.app.tools.power.VideoRescue.copyOut(ctx, uri, sound, from, to)?.first
@@ -72,7 +74,7 @@ object VideoSteps {
     /** Re-encode to a plain H.264 MP4 — the one format Windows, Android, WhatsApp and the web all play. Drops metadata. */
     suspend fun toMp4(ctx: Context, uri: Uri): File? {
         val out = outFile(ctx, "mp4")
-        val ok = runCatching { export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).build(), out, null) }.getOrDefault(false)
+        val ok = tried { export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).build(), out, null) } ?: false
         return if (ok && out.length() > 0L) out else { out.delete(); rescue(ctx, uri, sound = true) }
     }
 
@@ -96,18 +98,18 @@ object VideoSteps {
     /** The same video with no sound. */
     suspend fun mute(ctx: Context, uri: Uri): File? {
         val out = outFile(ctx, "mp4")
-        val ok = runCatching { export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setRemoveAudio(true).build(), out, null) }.getOrDefault(false)
+        val ok = tried { export(ctx, EditedMediaItem.Builder(com.handytools.app.tools.power.Hidden.film(ctx, uri)).setRemoveAudio(true).build(), out, null) } ?: false
         return if (ok && out.length() > 0L) out else { out.delete(); rescue(ctx, uri, sound = false) }
     }
 
     /** Only the part between [startMs] and [endMs]. */
     suspend fun trim(ctx: Context, uri: Uri, startMs: Long, endMs: Long): File? {
         val out = outFile(ctx, "mp4")
-        val ok = runCatching {
+        val ok = tried {
             val clip = MediaItem.Builder().setUri(uri)
                 .setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(startMs).setEndPositionMs(com.handytools.app.tools.power.Hidden.end(ctx, uri, endMs)).build()).build()
             export(ctx, EditedMediaItem.Builder(clip).build(), out, null)
-        }.getOrDefault(false)
+        } ?: false
         return if (ok && out.length() > 0L) out else { out.delete(); rescue(ctx, uri, sound = true, startMs, endMs) }
     }
 

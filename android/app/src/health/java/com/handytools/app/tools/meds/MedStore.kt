@@ -181,8 +181,8 @@ object MedAlarms {
         val booked = com.handytools.app.tools.notice.Booking.fit(next, com.handytools.app.tools.notice.Booking.MEDICINES, due = { it.due }, of = { it.med })
         (next - booked.toSet()).forEach { cancel(ctx, am, it) }
         // One the phone refuses never stops the rest from being set.
-        val set = booked.filter { a -> runCatching { set(ctx, am, a) }.isSuccess }
-        ctx.getSharedPreferences(PREFS, 0).edit().putStringSet("armed", (wait + set).mapTo(mutableSetOf(), ::key)).commit()
+        val placed = booked.filter { a -> runCatching { set(ctx, am, a) }.isSuccess }
+        ctx.getSharedPreferences(PREFS, 0).edit().putStringSet("armed", (wait + placed).mapTo(mutableSetOf(), ::key)).commit()
         // Long past its time it only asks whether it was taken: it never tells anyone to take a dose hours late.
         if (late.isNotEmpty()) again(ctx).edit().apply { late.forEach { putLong("told|${key(it)}", now) } }.commit()
         late.forEach { a -> meds.firstOrNull { it.id == a.med }?.let { postDose(ctx, it, a.dose, followUp = a.kind == ACTION_FOLLOW || now - a.dose > 15 * 60_000L) } }

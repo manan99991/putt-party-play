@@ -55,9 +55,12 @@ object VideoJoin {
                     val shift = JoinPlan.starts(plan)[i]
                     while (true) {
                         room.clear(); val n = c.x.readSampleData(room, 0); if (n < 0) break
-                        val to = if (c.x.sampleTrackIndex == c.picture) vp else sp ?: run { c.x.advance(); continue }
-                        info.set(0, n, c.x.sampleTime + shift, if (c.x.sampleFlags and MediaExtractor.SAMPLE_FLAG_SYNC != 0) MediaCodec.BUFFER_FLAG_KEY_FRAME else 0)
-                        m.writeSampleData(to, room, info); if (!c.x.advance()) break
+                        val to = if (c.x.sampleTrackIndex == c.picture) vp else sp
+                        if (to != null) {
+                            info.set(0, n, c.x.sampleTime + shift, if (c.x.sampleFlags and MediaExtractor.SAMPLE_FLAG_SYNC != 0) MediaCodec.BUFFER_FLAG_KEY_FRAME else 0)
+                            m.writeSampleData(to, room, info)
+                        }
+                        if (!c.x.advance()) break
                     }
                 }
                 m.stop(); ok = true
