@@ -93,7 +93,13 @@ final class WowVideoTests: XCTestCase {
     func testWordsAreOnTheirOwnPhotoOnly() async throws {
         var s = Animate.Settings(); s.style = .crossfade; s.secondsEach = 2; s.words = ["", "Grandma's garden", ""]
         let made = await Animate.render([plain(.darkGray), plain(.brown), plain(.blue)], settings: s, scale: 0.5, fps: 20), u = try XCTUnwrap(made)
-        func white(_ t: Double) async throws -> Int { let shot = await VideoEngine.thumbnail(u, at: t), i = try XCTUnwrap(shot); var n = 0; for y in 0..<30 { for x in 0..<50 { let p = pixel(i, 0.1 + Double(x) * 0.016, 0.66 + Double(y) * 0.005); if p.prefix(3).min()! > 215 { n += 1 } } }; return n }
+        // The exact frame (25 Dec): the ordinary thumbnail snaps to the nearest keyframe, every 2 s here, which is the very
+        // start of the second photo, where its words are still fading in.
+        func exact(_ t: Double) -> UIImage? {
+            let g = AVAssetImageGenerator(asset: AVURLAsset(url: u)); g.requestedTimeToleranceBefore = .zero; g.requestedTimeToleranceAfter = .zero; g.maximumSize = CGSize(width: 640, height: 640)
+            return (try? g.copyCGImage(at: CMTime(seconds: t, preferredTimescale: 600), actualTime: nil)).map { UIImage(cgImage: $0) }
+        }
+        func white(_ t: Double) async throws -> Int { let shot = exact(t), i = try XCTUnwrap(shot); var n = 0; for y in 0..<30 { for x in 0..<50 { let p = pixel(i, 0.1 + Double(x) * 0.016, 0.66 + Double(y) * 0.005); if p.prefix(3).min()! > 215 { n += 1 } } }; return n }
         let still = Animate.still([plain(.darkGray), plain(.brown), plain(.blue)], settings: s, at: 2.7 / Animate.timeline(count: 3, settings: s).seconds, scale: 0.5)
         if let d = ProcessInfo.processInfo.environment["SHOTS_DIR"], let still { try? still.pngData()?.write(to: URL(fileURLWithPath: d).appendingPathComponent("animate-still.png")) }
         if let d = ProcessInfo.processInfo.environment["SHOTS_DIR"], let shot = await VideoEngine.thumbnail(u, at: 2.7) { try? shot.pngData()?.write(to: URL(fileURLWithPath: d).appendingPathComponent("animate-words.png")) }
