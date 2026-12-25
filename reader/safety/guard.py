@@ -39,6 +39,45 @@ def keepsame(t,st):
         for name,steps,rx in TOP:
             if steps&set(st) and rx.search(w): return name
     return None
+TW=re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]+|[\w\u0900-\u097f]+")
+def toks(s):
+    o=[]
+    for t in TW.findall(s):
+        if CJ.match(t) and not re.match(r"[\u0900-\u097f]",t): o+=[t[i:i+2] for i in range(len(t)-1)] or [t]
+        elif len(t)>=3: o.append(t[:5] if t.isascii() else t)
+    return o
+def loadwords(p=os.path.join(H,'step-words.txt')):
+    W={}
+    if os.path.exists(p):
+        for l in open(p,encoding='utf-8'):
+            a,b=l.rstrip('\n').split('\t'); W.setdefault(a,set()).add(b)
+    return W
+WORDS=loadwords()
+CUT=re.compile(r"[,，、。;；!?！？:]|\b(?:then|and then|after that|also|but|and|luego|después|pero|y|depois|mas|e|ensuite|puis|mais|et|dann|danach|aber|und|poi|quindi|ma|phir|aur|lekin|par)\b|そして|それから|でも|然后|但是|但|再|फिर|और|लेकिन")
+BACK=re.compile(r"(?:[\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff]|\bmat\b|\bnahi\w*|\brehne\b|\bkeep|\bleave|\bstay|bleib|lass|behalt|garde|d[eé]j|lascia|deixa|mant[eé]|reste|resta|fica|queda|stays?\b|remain|sigue|continua|tal cual|tel quel|as it is|as is)")
+def clause(t,m,back):
+    bs=[0]+[x.end() for x in CUT.finditer(t)]+[len(t)]; ee=[x.start() for x in CUT.finditer(t)]+[len(t)]
+    a=max(b for b in bs if b<=m.start()); z=min(e for e in ee if e>=m.end())
+    return (t[a:m.start()] if back else '')+' '+t[m.end():z]
+def hit(a,b):
+    if a==b: return True
+    n=min(len(a),len(b))
+    return n>=4 and a.isascii() and b.isascii() and a[:n]==b[:n]
+def blocked(text,steps):
+    "the planned steps the words forbid (for the question page's first choice: the plan without them)"
+    t=' '.join(text.lower().split()); st=[s for s in steps if s and s!='none']; out=[]
+    hits=[(m,None) for m in SAME.finditer(t) if not LIKE.match(t,m.start())]
+    own=set().union(*[S.get(x,set()) for x in st]) if st else set()
+    hits+=[(m,bool(BACK.search(m.group(0)))) for m in _n.finditer(t) if not any(key(t,m).startswith(k) for k in own)]
+    for m,back in hits:
+        w=clause(t,m,True if back is None else (back or bool(BACK.search(m.group(0)))))
+        for n,ss,rx in TOP:
+            if rx.search(w): out.extend(x for x in st if x in ss and x not in out)
+        if back is None: continue
+        near=set(toks(w))
+        for x in st:
+            if x not in out and any(hit(a,b) for a in near for b in WORDS.get(x,())): out.append(x)
+    return out
 def ask(text,steps):
     "True = do not act, ask one question instead."
     t=' '.join(text.lower().split()); st=[s for s in steps if s and s!='none']

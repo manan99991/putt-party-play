@@ -49,6 +49,59 @@ object SafetyGate {
         return k.joinToString(" ")
     }
 
+    private val CUT = Regex("(?U)[,，、。;；!?！？:]|\\b(?:then|and then|after that|also|but|and|luego|después|pero|y|depois|mas|e|ensuite|puis|mais|et|dann|danach|aber|und|poi|quindi|ma|phir|aur|lekin|par)\\b|そして|それから|でも|然后|但是|但|再|फिर|और|लेकिन")
+    private val BACK = Regex("(?U)(?:[\\u0900-\\u097f\\u3040-\\u30ff\\u4e00-\\u9fff]|\\bmat\\b|\\bnahi\\w*|\\brehne\\b|\\bkeep|\\bleave|\\bstay|bleib|lass|behalt|garde|d[eé]j|lascia|deixa|mant[eé]|reste|resta|fica|queda|stays?\\b|remain|sigue|continua|tal cual|tel quel|as it is|as is)")
+    private val TW = Regex("(?U)[\\u3040-\\u30ff\\u4e00-\\u9fff]+|[\\w\\u0900-\\u097f]+")
+    private val CJK = Regex("[\\u3040-\\u30ff\\u4e00-\\u9fff]")
+    private var words: Map<String, Set<String>> = emptyMap()
+
+    /** step-words.txt: "step<TAB>word" lines. */
+    fun loadWords(text: String) {
+        words = text.lineSequence().filter { '\t' in it }.map { it.substringBefore('\t') to it.substringAfter('\t') }
+            .groupBy({ it.first }, { it.second }).mapValues { it.value.toSet() }
+    }
+
+    private fun isAscii(x: String) = x.all { it.code < 128 }
+    internal fun toks(s: String): List<String> {
+        val o = mutableListOf<String>()
+        for (m in TW.findAll(s)) {
+            val t = m.value
+            if (CJK.matchesAt(t, 0)) { if (t.length < 2) o += t else for (i in 0 until t.length - 1) o += t.substring(i, i + 2) }
+            else if (t.length >= 3) o += if (isAscii(t)) t.take(5) else t
+        }
+        return o
+    }
+    private fun hit(a: String, b: String): Boolean {
+        if (a == b) return true
+        val n = minOf(a.length, b.length)
+        return n >= 4 && isAscii(a) && isAscii(b) && a.take(n) == b.take(n)
+    }
+    private fun clause(t: String, m: MatchResult, back: Boolean): String {
+        val cs = CUT.findAll(t).toList()
+        val a = (listOf(0) + cs.map { it.range.last + 1 }).filter { it <= m.range.first }.max()
+        val z = (cs.map { it.range.first } + t.length).filter { it >= m.range.last + 1 }.min()
+        return (if (back) t.substring(a, m.range.first) else "") + " " + t.substring(m.range.last + 1, z)
+    }
+
+    /** The planned steps the words forbid. The question page's first choice is the plan without them. */
+    fun blocked(text: String, steps: List<String>): List<String> {
+        val t = text.lowercase().trim().split(Regex("\\s+")).joinToString(" ")
+        val st = steps.filter { it.isNotEmpty() && it != "none" }
+        val out = mutableListOf<String>()
+        val hits = mutableListOf<Pair<MatchResult, Boolean?>>()
+        same?.let { s -> s.findAll(t).filter { !LIKE.matchesAt(t, it.range.first) }.forEach { hits += it to null } }
+        val mine = st.flatMap { own[it] ?: emptySet() }
+        NEG.findAll(t).filter { m -> val k = key(t, m); mine.none { k.startsWith(it) } }.forEach { hits += it to BACK.containsMatchIn(it.value) }
+        for ((m, back) in hits) {
+            val w = clause(t, m, back ?: true)
+            for ((_, ss, rx) in topics) if (rx.containsMatchIn(w)) st.filter { it in ss && it !in out }.forEach { out += it }
+            if (back == null) continue
+            val near = toks(w).toSet()
+            for (x in st) if (x !in out && near.any { a -> (words[x] ?: emptySet()).any { b -> hit(a, b) } }) out += x
+        }
+        return out
+    }
+
     /** true = do not act, ask one question instead. */
     fun shouldAsk(text: String, steps: List<String>): Boolean {
         val t = text.lowercase().trim().split(Regex("\\s+")).joinToString(" ")

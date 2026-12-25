@@ -58,6 +58,78 @@ enum SafetyGate {
         return k.joined(separator: " ")
     }
 
+    static let cut = try! NSRegularExpression(pattern: #"[,，、。;；!?！？:]|\b(?:then|and then|after that|also|but|and|luego|después|pero|y|depois|mas|e|ensuite|puis|mais|et|dann|danach|aber|und|poi|quindi|ma|phir|aur|lekin|par)\b|そして|それから|でも|然后|但是|但|再|फिर|और|लेकिन"#, options: [.useUnicodeWordBoundaries])
+    static let back = try! NSRegularExpression(pattern: #"(?:[\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff]|\bmat\b|\bnahi\w*|\brehne\b|\bkeep|\bleave|\bstay|bleib|lass|behalt|garde|d[eé]j|lascia|deixa|mant[eé]|reste|resta|fica|queda|stays?\b|remain|sigue|continua|tal cual|tel quel|as it is|as is)"#, options: [.useUnicodeWordBoundaries])
+    static let tw = try! NSRegularExpression(pattern: #"[\u3040-\u30ff\u4e00-\u9fff]+|[\w\u0900-\u097f]+"#)
+    static let cjk = try! NSRegularExpression(pattern: #"^[\u3040-\u30ff\u4e00-\u9fff]"#)
+    static var words: [String: Set<String>] = [:]
+
+    /// step-words.txt: "step<TAB>word" lines.
+    static func loadWords(_ text: String) {
+        var o: [String: Set<String>] = [:]
+        for l in text.split(separator: "\n") {
+            let p = l.split(separator: "\t", maxSplits: 1)
+            if p.count == 2 { o[String(p[0]), default: []].insert(String(p[1])) }
+        }
+        words = o
+    }
+    static func isAscii(_ x: String) -> Bool { x.unicodeScalars.allSatisfy { $0.value < 128 } }
+    static func toks(_ s: String) -> [String] {
+        var o: [String] = []; let ns = s as NSString
+        for m in tw.matches(in: s, range: NSRange(location: 0, length: ns.length)) {
+            let t = ns.substring(with: m.range), tn = t as NSString
+            if cjk.firstMatch(in: t, range: NSRange(location: 0, length: tn.length)) != nil {
+                if tn.length < 2 { o.append(t) } else { for i in 0..<(tn.length - 1) { o.append(tn.substring(with: NSRange(location: i, length: 2))) } }
+            } else if tn.length >= 3 { o.append(isAscii(t) ? String(t.prefix(5)) : t) }
+        }
+        return o
+    }
+    static func hit(_ a: String, _ b: String) -> Bool {
+        if a == b { return true }
+        let n = min(a.count, b.count)
+        return n >= 4 && isAscii(a) && isAscii(b) && a.prefix(n) == b.prefix(n)
+    }
+    static func clause(_ t: NSString, _ r: NSRange, _ bk: Bool) -> String {
+        let cs = cut.matches(in: t as String, range: NSRange(location: 0, length: t.length))
+        let a = ([0] + cs.map { $0.range.location + $0.range.length }).filter { $0 <= r.location }.max() ?? 0
+        let e = r.location + r.length
+        let z = (cs.map { $0.range.location } + [t.length]).filter { $0 >= e }.min() ?? t.length
+        return (bk ? t.substring(with: NSRange(location: a, length: r.location - a)) : "") + " " + t.substring(with: NSRange(location: e, length: z - e))
+    }
+
+    /// The planned steps the words forbid. The question page's first choice is the plan without them.
+    static func blocked(_ text: String, _ steps: [String]) -> [String] {
+        let t = text.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " ") as NSString
+        let st = steps.filter { !$0.isEmpty && $0 != "none" }
+        var out: [String] = []; var hits: [(NSRange, Bool?)] = []
+        let all = NSRange(location: 0, length: t.length)
+        if let s = same {
+            for m in s.matches(in: t as String, range: all) {
+                if like.firstMatch(in: t as String, options: .anchored, range: NSRange(location: m.range.location, length: t.length - m.range.location)) == nil { hits.append((m.range, nil)) }
+            }
+        }
+        let mine = st.flatMap { own[$0] ?? [] }
+        for m in neg.matches(in: t as String, range: all) {
+            let k = key(t, m.range)
+            if !mine.contains(where: { k.hasPrefix($0) }) {
+                let g = t.substring(with: m.range)
+                hits.append((m.range, back.firstMatch(in: g, range: NSRange(location: 0, length: (g as NSString).length)) != nil))
+            }
+        }
+        for (r, bk) in hits {
+            let w = clause(t, r, bk ?? true), wl = NSRange(location: 0, length: (w as NSString).length)
+            for (_, ss, rx) in topics where rx.firstMatch(in: w, range: wl) != nil {
+                for x in st where ss.contains(x) && !out.contains(x) { out.append(x) }
+            }
+            if bk == nil { continue }
+            let near = Set(toks(w))
+            for x in st where !out.contains(x) {
+                if near.contains(where: { a in (words[x] ?? []).contains(where: { b in hit(a, b) }) }) { out.append(x) }
+            }
+        }
+        return out
+    }
+
     /// true = do not act, ask one question instead.
     static func shouldAsk(_ text: String, _ steps: [String]) -> Bool {
         let t = text.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " ") as NSString
