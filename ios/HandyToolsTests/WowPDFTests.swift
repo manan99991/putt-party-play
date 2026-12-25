@@ -189,6 +189,19 @@ final class WowPDFTests: XCTestCase {
         XCTAssertEqual(PDFRedactor.share(CGRect(x: 0, y: 0, width: 1, height: 1), under: [CGRect(x: 0, y: 0, width: 0.5, height: 1), CGRect(x: 0.5, y: 0, width: 0.5, height: 1)]), 1, accuracy: 0.01)
     }
 
+    /// Writing a seen word back must never carry a covered one along: the name right beside a kept word, touching it, and on a turned page.
+    func testAWordWrittenBackNeverBringsTheNameAlong() throws {
+        for (name, line, turned) in [("beside", "Keys go to Margaret on Monday", false), ("touching", "Keys go toMargaret on Monday", false), ("joined by a dash", "Keys go to-Margaret-on Monday", false), ("turned", "Keys go to Margaret on Monday", true)] {
+            var src = typed([{ _ in self.put(line, 60, 100, 24) }])
+            if turned, let d = PDFDocument(data: src) { d.page(at: 0)?.rotation = 90; src = try XCTUnwrap(d.dataRepresentation()) }
+            let w = try XCTUnwrap(PDFRedactor.places(of: "Margaret", in: src)[0]?.first, name)
+            let boxes = [CGRect(x: w.minX, y: w.minY, width: w.width, height: w.height * 0.48), CGRect(x: w.minX, y: w.minY + w.height * 0.5, width: w.width, height: w.height * 0.5)]
+            let out = try XCTUnwrap(PDFRedactor.proven(src, source: try XCTUnwrap(PageImages(src, maxWidth: 2000)), boxes: [boxes]), name), t = try words(out.data).lowercased(), all = try everything(out.data).lowercased()
+            for bit in ["margaret", "marg", "garet", "aret"] { XCTAssertFalse(t.contains(bit) || all.contains(bit), "\(name): \(bit) in \(t)") }
+            XCTAssertTrue(out.verdict.clean, name); XCTAssertTrue(t.contains("monday"), "\(name): \(t)")
+        }
+    }
+
     /// The reader gives no answer at all: there is still a copy, only pictures, proven without reading.
     func testWhenNothingCanBeReadThereIsStillACleanCopy() throws {
         let src = Self.trap(), box = CGRect(x: 0.05, y: 0.08, width: 0.9, height: 0.07), imgs = try XCTUnwrap(PageImages(src, maxWidth: 1600))
