@@ -83,9 +83,13 @@ import ImageIO
             Task { @MainActor [weak vc] in try? await Task.sleep(for: .seconds(1)); vc?.isModalInPresentation = false }
             sheet = vc; handed = items
             top.present(vc, animated: true)
-            try? await Task.sleep(for: .milliseconds(60))
             // UIKit drops a presentation in silence when the screen under it is on its way out: try again on what's there now.
-            if vc.presentingViewController != nil { return }
+            // 25 Dec: on a busy phone 60 ms was too short to see it arrive, and a second sheet was put on top of the first
+            // (the full check's "another one was under it"). Up to a second is waited for it before it counts as dropped.
+            for _ in 0..<20 {
+                try? await Task.sleep(for: .milliseconds(50))
+                if vc.presentingViewController != nil || vc.isBeingPresented { return }
+            }
             Diagnostics.shared.crumb("share sheet: not shown, attempt \(attempt + 1)")
             try? await Task.sleep(for: .milliseconds(250))
         }
