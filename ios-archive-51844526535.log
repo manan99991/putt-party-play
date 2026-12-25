@@ -1,0 +1,114 @@
+===== fastlane.log errors =====
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild archive -project HandyTools.xcodeproj -scheme HandyTools -configuration Release -destination generic/platform=iOS -archivePath /Users/mananshah/actions-runner/_work/_temp/Tenzy.xcarchive CODE_SIGN_STYLE=Automatic DEVELOPMENT_TEAM=5622NBPJ9W "OTHER_CODE_SIGN_FLAGS=--keychain /Users/mananshah/actions-runner/_work/_temp/tenzyci.keychain-db" -allowProvisioningUpdates -authenticationKeyPath /Users/mananshah/actions-runner/_work/_temp/asc/AuthKey_XXF995FS8M.p8 -authenticationKeyID XXF995FS8M -authenticationKeyIssuerID e6112e2d-081a-413e-bf7f-9a17e9279dc0
+GatherProvisioningInputs
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Revoke certificate: Your account already has an Apple Development signing certificate for this machine, but its private key is not installed in your keychain. Xcode can create a new one after revoking your existing certificate. (in target 'ShareExtension' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: No signing certificate "iOS Development" found: No "iOS Development" signing certificate matching team ID "5622NBPJ9W" with a private key was found. (in target 'ShareExtension' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the App Groups capability. (in target 'ShareExtension' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't support the group.com.tenzy.toolkit App Group. (in target 'ShareExtension' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the com.apple.security.application-groups entitlement. (in target 'ShareExtension' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: User interaction is not allowed. (in target 'StickyWidget' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: No signing certificate "iOS Development" found: No "iOS Development" signing certificate matching team ID "5622NBPJ9W" with a private key was found. (in target 'StickyWidget' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the App Groups capability. (in target 'StickyWidget' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't support the group.com.tenzy.toolkit App Group. (in target 'StickyWidget' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the com.apple.security.application-groups entitlement. (in target 'StickyWidget' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Revoke certificate: Your account already has an Apple Development signing certificate for this machine, but its private key is not installed in your keychain. Xcode can create a new one after revoking your existing certificate. (in target 'HandyTools' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: No signing certificate "iOS Development" found: No "iOS Development" signing certificate matching team ID "5622NBPJ9W" with a private key was found. (in target 'HandyTools' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the App Groups capability. (in target 'HandyTools' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the WeatherKit capability. (in target 'HandyTools' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't support the group.com.tenzy.toolkit App Group. (in target 'HandyTools' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the com.apple.developer.weatherkit and com.apple.security.application-groups entitlements. (in target 'HandyTools' from project 'HandyTools')
+** ARCHIVE FAILED **
+The following build commands failed:
+(1 failure)
+
+===== fastlane.log tail =====
+        ➜ Explicit dependency on target 'AetherLibavfilter-product' in project 'FFmpegBuild'
+    Target 'AetherLibavfilter-product' in project 'FFmpegBuild' (no dependencies)
+    Target 'AetherLibswresample-product' in project 'FFmpegBuild' (no dependencies)
+    Target 'AetherLibswscale-product' in project 'FFmpegBuild' (no dependencies)
+    Target 'AetherLibavutil-product' in project 'FFmpegBuild' (no dependencies)
+    Target 'AetherLibavcodec-product' in project 'FFmpegBuild' (no dependencies)
+    Target 'AetherLibavformat-product' in project 'FFmpegBuild' (no dependencies)
+    Target 'AetherFFmpegBuild-product' in project 'FFmpegBuild'
+        ➜ Explicit dependency on target 'AetherFFmpegBuild' in project 'FFmpegBuild'
+    Target 'AetherFFmpegBuild' in project 'FFmpegBuild' (no dependencies)
+    Target 'Unrar-product' in project 'Unrar'
+        ➜ Explicit dependency on target 'Unrar' in project 'Unrar'
+    Target 'Unrar' in project 'Unrar' (no dependencies)
+    Target 'StbVorbis-product' in project 'StbVorbis'
+        ➜ Explicit dependency on target 'StbVorbis' in project 'StbVorbis'
+    Target 'StbVorbis' in project 'StbVorbis' (no dependencies)
+    Target 'SWCompression-product' in project 'SWCompression'
+        ➜ Explicit dependency on target 'SWCompression' in project 'SWCompression'
+        ➜ Explicit dependency on target 'SWCompression_SWCompression' in project 'SWCompression'
+        ➜ Explicit dependency on target 'BitByteData-product' in project 'BitByteData'
+    Target 'SWCompression' in project 'SWCompression'
+        ➜ Explicit dependency on target 'SWCompression_SWCompression' in project 'SWCompression'
+        ➜ Explicit dependency on target 'BitByteData-product' in project 'BitByteData'
+    Target 'BitByteData-product' in project 'BitByteData'
+        ➜ Explicit dependency on target 'BitByteData' in project 'BitByteData'
+        ➜ Explicit dependency on target 'BitByteData_BitByteData' in project 'BitByteData'
+    Target 'BitByteData' in project 'BitByteData'
+        ➜ Explicit dependency on target 'BitByteData_BitByteData' in project 'BitByteData'
+    Target 'BitByteData_BitByteData' in project 'BitByteData' (no dependencies)
+    Target 'SWCompression_SWCompression' in project 'SWCompression' (no dependencies)
+    Target 'SwiftOGG-product' in project 'SwiftOGG'
+        ➜ Explicit dependency on target 'SwiftOGG' in project 'SwiftOGG'
+        ➜ Explicit dependency on target 'Copustools' in project 'SwiftOGG'
+        ➜ Explicit dependency on target 'YbridOpus-product' in project 'YbridOpus'
+        ➜ Explicit dependency on target 'YbridOgg-product' in project 'YbridOgg'
+    Target 'SwiftOGG' in project 'SwiftOGG'
+        ➜ Explicit dependency on target 'Copustools' in project 'SwiftOGG'
+        ➜ Explicit dependency on target 'YbridOpus-product' in project 'YbridOpus'
+        ➜ Explicit dependency on target 'YbridOgg-product' in project 'YbridOgg'
+    Target 'YbridOgg-product' in project 'YbridOgg' (no dependencies)
+    Target 'YbridOpus-product' in project 'YbridOpus' (no dependencies)
+    Target 'Copustools' in project 'SwiftOGG' (no dependencies)
+    Target 'TFLite-product' in project 'TFLite'
+        ➜ Explicit dependency on target 'TFLite' in project 'TFLite'
+    Target 'TFLite' in project 'TFLite' (no dependencies)
+    Target 'StickyWidget' in project 'HandyTools' (no dependencies)
+    Target 'ShareExtension' in project 'HandyTools' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.3.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.3.sdk -x c++ -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.3.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 4d200166fcb18b1053d5a6e5ef620837
+Build description path: /Users/mananshah/Library/Developer/Xcode/DerivedData/HandyTools-gcrkulujtpwtjycnrolggmkpmgrh/Build/Intermediates.noindex/ArchiveIntermediates/HandyTools/IntermediateBuildFilesPath/XCBuildData/4d200166fcb18b1053d5a6e5ef620837.xcbuilddata
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Revoke certificate: Your account already has an Apple Development signing certificate for this machine, but its private key is not installed in your keychain. Xcode can create a new one after revoking your existing certificate. (in target 'ShareExtension' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: No signing certificate "iOS Development" found: No "iOS Development" signing certificate matching team ID "5622NBPJ9W" with a private key was found. (in target 'ShareExtension' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the App Groups capability. (in target 'ShareExtension' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't support the group.com.tenzy.toolkit App Group. (in target 'ShareExtension' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the com.apple.security.application-groups entitlement. (in target 'ShareExtension' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: User interaction is not allowed. (in target 'StickyWidget' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: No signing certificate "iOS Development" found: No "iOS Development" signing certificate matching team ID "5622NBPJ9W" with a private key was found. (in target 'StickyWidget' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the App Groups capability. (in target 'StickyWidget' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't support the group.com.tenzy.toolkit App Group. (in target 'StickyWidget' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the com.apple.security.application-groups entitlement. (in target 'StickyWidget' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Revoke certificate: Your account already has an Apple Development signing certificate for this machine, but its private key is not installed in your keychain. Xcode can create a new one after revoking your existing certificate. (in target 'HandyTools' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: No signing certificate "iOS Development" found: No "iOS Development" signing certificate matching team ID "5622NBPJ9W" with a private key was found. (in target 'HandyTools' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the App Groups capability. (in target 'HandyTools' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the WeatherKit capability. (in target 'HandyTools' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't support the group.com.tenzy.toolkit App Group. (in target 'HandyTools' from project 'HandyTools')
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj: error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the com.apple.developer.weatherkit and com.apple.security.application-groups entitlements. (in target 'HandyTools' from project 'HandyTools')
+** ARCHIVE FAILED **
+
+
+The following build commands failed:
+	Archiving project HandyTools with scheme HandyTools
+(1 failure)
