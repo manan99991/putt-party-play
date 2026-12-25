@@ -1,1 +1,1 @@
-HandyToolsTests/RedactProofTests HandyToolsTests/WowPDFTests HandyToolsTests/PDFPageTruthTests
+HandyToolsTests/WowPhotoTests HandyToolsTests/WowFilesTests
