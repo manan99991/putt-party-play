@@ -15,7 +15,7 @@ import kotlin.math.sqrt
 class OwnReader(numbers: InputStream, pieces: InputStream, labels: InputStream) {
     class Table(val rows: Int, val cols: Int, val f: FloatArray?, val b: ByteArray? = null, val scale: FloatArray? = null)
     /** [steps]: the likeliest plans, best first. [scores]: every tool, for search, best first. [values]: kind and place in the sentence. */
-    class Heard(val want: String, val wantChance: Float, val start: String, val steps: List<List<String>>, val chance: Double, val mustNot: List<String>, val scores: List<Pair<String, Float>>, val values: List<Triple<String, Int, Int>>, val limits: Double = 0.0)
+    class Heard(val want: String, val wantChance: Float, val start: String, val steps: List<List<String>>, val chance: Double, val mustNot: List<String>, val scores: List<Pair<String, Float>>, val values: List<Triple<String, Int, Int>>, val limits: Double = 0.0, val limited: List<String> = emptyList())
 
     private val t = HashMap<String, Table>()
     private val piece = HashMap<String, Int>(80_000); private val score: FloatArray; private var longest = 1; private val unknown: Float
@@ -101,9 +101,11 @@ class OwnReader(numbers: InputStream, pieces: InputStream, labels: InputStream) 
         val vals = values(words, where, IntArray(where.size) { i -> val o = (a.size + 2 + i) * tags.size; tags.indices.maxBy { tag[o + it] } }).map { Triple(tags[it[0]], it[1], it[2]) }
         val plans = plans(on, off, order); val wi = want.indices.maxBy { want[it] }; val routes = names.getValue("route")
         return Heard(names.getValue("want")[wi], want[wi], names.getValue("start")[start.indices.maxBy { start[it] }], plans, sure(on, off, plans.firstOrNull().orEmpty()), items.indices.filter { off[it] > 0 }.map { items[it] },
-            routes.indices.sortedByDescending { route[it] }.map { routes[it] to route[it] }, vals, limits(g, off))
+            routes.indices.sortedByDescending { route[it] }.map { routes[it] to route[it] }, vals, limits(g, off), items.indices.filter { off[it] > LIMITED }.map { items[it] })
     }
     /** The learned "this sentence limits or forbids something" check (safety/limits.txt): pooled numbers + the top must-not scores, one logistic sum. */
+    /** A step counts as limited when its must-not score is above this (safety/limited.py HOT). */
+    val LIMITED = -4f
     private var lim: DoubleArray? = null; private var limB = 0.0; var limitsAt = 1.0; private set
     fun loadLimits(text: String) {
         val l = text.lineSequence().filter { it.isNotBlank() && !it.startsWith("#") }.map { it.split('\t') }.toList()

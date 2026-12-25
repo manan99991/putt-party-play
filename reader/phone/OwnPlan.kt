@@ -97,16 +97,22 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
      */
     /** The learned check on the sentence alone (no file marks, as it was trained): does it limit or forbid something? */
     fun limits(words: String): Boolean = reader.read(words.lowercase(java.util.Locale.ROOT).takeIf { it.length == words.length } ?: words).limits >= reader.limitsAt
-    /** The gate for the next update: ask when the word lists OR the learned check fire. */
-    fun ask(words: String, steps: List<String>): Boolean = SafetyGate.shouldAsk(words, steps) || limits(words)
+    /** What the learned check says is limited, when it fires and it touches the plan (a limited step or one sharing its topic); else empty. */
+    fun limitedIn(words: String, steps: List<String>): List<String> {
+        val h = reader.read(words.lowercase(java.util.Locale.ROOT).takeIf { it.length == words.length } ?: words)
+        if (h.limits < reader.limitsAt) return emptyList()
+        val hot = SafetyGate.siblings(h.limited); return steps.filter { it in hot }
+    }
+    /** The gate for the next update: ask when the word lists fire, or the learned check fires about a step in the plan. */
+    fun ask(words: String, steps: List<String>): Boolean = SafetyGate.shouldAsk(words, steps) || limitedIn(words, steps).isNotEmpty()
+    /** For the question page: the steps to leave out in the highlighted first choice (word lists and learned check together). */
+    fun leaveOut(words: String, steps: List<String>): List<String> = (SafetyGate.blocked(words, steps) + limitedIn(words, steps)).distinct()
     fun firstChoice(words: String, rules: List<List<String>>, kind: String? = null, count: String = "1", shows: List<String> = emptyList()): Settled? {
         val b = rules.firstOrNull()
-        val fired = limits(words)
-        if (b != null && b != listOf("?") && b != NONE && !SafetyGate.shouldAsk(words, b) && !fired) return null
-        if (fired) return null   // the learned check fired: the neutral page, nothing highlighted
+        if (b != null && b != listOf("?") && b != NONE && !ask(words, b)) return null
         val h = reader.read(words.lowercase(java.util.Locale.ROOT).takeIf { it.length == words.length } ?: words, kind, count, shows)
         val a = h.steps.first().filter { it != "none" }
-        if (a.isEmpty() || SafetyGate.shouldAsk(words, a) || SafetyGate.touches(words, a)) return null   // any doubt about the reader's plan: the neutral page, nothing highlighted
+        if (a.isEmpty() || ask(words, a) || SafetyGate.touches(words, a)) return null   // any doubt about the reader's plan: the neutral page, nothing highlighted
         val said = h.values.map { (k, s, e) -> k to words.substring(s, e) }
         val c = chain(words, first(h.start, a), said)
         // It may go ahead by itself only when the words give the safety rule nothing to weigh and it is sure; else it is only the highlighted choice.

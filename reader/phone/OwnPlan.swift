@@ -173,7 +173,12 @@ extension Wish {
     /// unless the safety rule has any doubt about it (then the page stays neutral). It never acts on its own; nil means show the page as before.
     static let act = 0.9
     /// May the reader's plan go ahead by itself? Only when the words give the safety rule nothing to weigh and it is sure.
-    /// limitsFired: OwnReader's learned check on the sentence alone (heard.limits >= reader.limitsAt, read with no file marks).
+    /// What the learned check says is limited in this plan: empty unless it fired (limits >= limitsAt) and a limited step, or one sharing its topic, is planned.
+    /// limits and limited come from OwnReader's Heard for the sentence alone (no file marks).
+    static func limitedIn(_ steps: [String], limits: Double, limitsAt: Double, limited: [String]) -> [String] {
+        if limits < limitsAt { return [] }; let hot = SafetyGate.siblings(limited); return steps.filter { hot.contains($0) }
+    }
+    /// limitsFired: limitedIn(...) is not empty.
     static func readerActs(_ words: String, _ steps: [String], chance: Double, limitsFired: Bool) -> Bool { !limitsFired && SafetyGate.quiet(words, steps) && chance >= act }
     /// The gate for the next update: ask when the word lists OR the learned check fire.
     static func ask(_ words: String, _ steps: [String], limitsFired: Bool) -> Bool { limitsFired || SafetyGate.shouldAsk(words, steps) }

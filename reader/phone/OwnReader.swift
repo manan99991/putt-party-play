@@ -13,6 +13,8 @@ final class OwnReader: @unchecked Sendable {
         var chances: [String: Double] = [:]
         /// The learned "this sentence limits or forbids something" score (safety/limits.txt); 0 when no head is loaded.
         var limits = 0.0
+        /// Steps whose must-not score is above -4 (safety/limited.py HOT): what the learned check says is limited.
+        var limited: [String] = []
     }
     private static let unk = 3, heads = 4
     private static let fetch: Set<String> = ["readText", "pdfText", "speechText", "videoAudio", "pageText", "cleanText", "@fileviewer"]
@@ -125,7 +127,7 @@ final class OwnReader: @unchecked Sendable {
         out.steps = plans(on, off, order); out.chance = sure(on, off, out.steps.first ?? []); out.mustNot = (0..<I).filter { off[$0] > 0 }.map { items[$0] }
         out.scores = routes.indices.sorted { route[$0] > route[$1] }.map { (routes[$0], route[$0]) }
         for s in out.steps.first ?? [] { if let i = items.firstIndex(of: s) { out.chances[s] = Double(1 / (1 + exp(-on[i]))) } }
-        out.limits = limits(g, off)
+        out.limits = limits(g, off); out.limited = (0..<I).filter { off[$0] > -4 }.map { items[$0] }
         return out
     }
     private var lim: [Double] = [], limB = 0.0
