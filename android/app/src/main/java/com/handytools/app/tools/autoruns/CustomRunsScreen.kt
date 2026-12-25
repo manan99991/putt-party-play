@@ -106,8 +106,8 @@ private fun ResultRow(r: CustomRuns.Result, onSave: (() -> Unit)?, onSkip: (() -
                 Text(java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT).format(java.util.Date(r.made)), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 if (r.saved) Text(I18n.f("Saved to %@", r.where ?: I18n.t("your photos")), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = 2)
                 else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    onSave?.let { HSecondaryButton(I18n.t("Save"), Modifier.testTag("customrun-save"), enabled = !busy, onClick = it) }
-                    onSkip?.let { HSecondaryButton(I18n.t("Skip"), Modifier.testTag("customrun-skip"), onClick = it) }
+                    onSave?.let { HSecondaryButton(I18n.t("Save"), Modifier.weight(1f).testTag("customrun-save"), enabled = !busy, onClick = it) }
+                    onSkip?.let { HSecondaryButton(I18n.t("Skip"), Modifier.weight(1f).testTag("customrun-skip"), onClick = it) }
                 }
             }
         }
