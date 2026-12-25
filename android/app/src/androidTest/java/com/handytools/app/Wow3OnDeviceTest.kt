@@ -163,6 +163,13 @@ class Wow3OnDeviceTest {
             val bin = com.handytools.app.tools.bin.AppBin.all(ctx).firstOrNull { it.title == "Party.mp4" }
             assertNotNull("the original is in Recently deleted", bin)
             assertTrue("whole", File(File(ctx.filesDir, "RecentlyDeleted"), bin!!.id).listFiles()!!.any { it.length() == item.bytes })
+            // Put back: into the folder it came from, under its own name, never into Tenzy's files instead.
+            assertTrue("put back", com.handytools.app.tools.bin.AppBin.restore(ctx, bin))
+            assertEquals("back where it was, whole", item.bytes, File(own, "Party.mp4").length())
+            // A folder Tenzy can no longer reach is asked for again, and nothing is put anywhere else.
+            val lost = org.json.JSONObject().put("name", "x.pdf").put("parent", "content://com.android.externalstorage.documents/tree/primary%3AGone/document/primary%3AGone")
+                .put("tree", "content://com.android.externalstorage.documents/tree/primary%3AGone")
+            assertEquals(FileSpace.Back.NO_ACCESS, FileSpace.putBack(ctx, lost, File(own, "Party.mp4")))
         } finally { own.deleteRecursively() }
     }
 
@@ -172,6 +179,31 @@ class Wow3OnDeviceTest {
             val out = c.render(src); log("$c -> ${out.width}x${out.height}")
             val f = c.frame(4000, 3000); assertEquals(f.w.toInt(), out.width); assertEquals(f.h.toInt(), out.height)
             for ((x, y) in listOf(1 to 1, out.width - 2 to 1, 1 to out.height - 2, out.width - 2 to out.height - 2)) assertEquals("corner $x,$y of $c", 255, Color.alpha(out.getPixel(x, y)))
+        }
+    }
+
+    private fun wav(f: File, seconds: Int, channels: Int): File {
+        val rate = 44_100; val n = seconds * rate; val data = java.nio.ByteBuffer.allocate(n * channels * 2).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        for (i in 0 until n) { val v = (kotlin.math.sin(2 * Math.PI * (220 + 60 * kotlin.math.sin(i / 9000.0)) * i / rate) * 8000).toInt().toShort(); repeat(channels) { data.putShort(v) } }
+        val h = java.nio.ByteBuffer.allocate(44).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        h.put("RIFF".toByteArray()).putInt(36 + data.capacity()).put("WAVEfmt ".toByteArray()).putInt(16).putShort(1).putShort(channels.toShort()).putInt(rate).putInt(rate * channels * 2).putShort((channels * 2).toShort()).putShort(16)
+            .put("data".toByteArray()).putInt(data.capacity())
+        f.outputStream().use { it.write(h.array()); it.write(data.array()) }; return f
+    }
+
+    @Test fun aSpokenRecordingBecomesMono64AndMusicStaysStereo() {
+        for ((name, speech) in listOf("Meeting recording.wav" to true, "Song.wav" to false)) {
+            val w = wav(File(ctx.cacheDir, name), 60, 2)
+            val it = FileSpace.Item(Uri.fromFile(w), name, FileRules.Kind.AUDIO, w.length(), w.lastModified(), Uri.fromFile(w.parentFile))
+            val m = runBlocking { FileSpace.shrink(ctx, it) }
+            assertNotNull("$name made (${FileSpace.why})", m); m!!
+            val (ch, _) = FileSpace.audioShape(ctx, Uri.fromFile(m.copy))
+            val bps = m.after * 8 / 60.0; log("$name: $ch ch, ${bps.toInt()} bit/s, ${m.note}")
+            assertEquals(if (speech) 1 else 2, ch)
+            val want = if (speech) FileSpace.SPEECH_BPS else FileSpace.MUSIC_BPS
+            assertTrue("$name about ${want} bit/s, was $bps", bps in want * 0.6..want * 1.4)
+            assertTrue(abs(seconds(m.copy) - 60.0) < 0.5)
+            m.copy.delete(); w.delete()
         }
     }
 }

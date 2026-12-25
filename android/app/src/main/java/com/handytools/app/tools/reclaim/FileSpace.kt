@@ -37,7 +37,7 @@ object FileRules {
  * to Tenzy's Recently deleted for 30 days (Android's folders have no trash of their own). An app can only look in folders it was given.
  */
 object FileSpace {
-    data class Item(val uri: Uri, val name: String, val kind: FileRules.Kind, val bytes: Long, val lastOpened: Long?, /** the folder it's in, to put the copy next to it */ val parent: Uri?)
+    data class Item(val uri: Uri, val name: String, val kind: FileRules.Kind, val bytes: Long, val lastOpened: Long?, /** the folder it's in, to put the copy next to it */ val parent: Uri?, /** the added folder it was found under (null: Tenzy's own) */ val tree: Uri? = null)
     data class Made(val item: Item, val copy: File, val after: Long, val note: String, val keep: Boolean = true) { val saving get() = maxOf(0L, item.bytes - after) }
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("filespace", 0)
@@ -74,7 +74,7 @@ object FileSpace {
                         val id = c.getString(0) ?: continue; val n = c.getString(1) ?: continue
                         if (n.startsWith(".")) continue
                         if (c.getString(2) == DocumentsContract.Document.MIME_TYPE_DIR) walk(id, depth + 1)
-                        else FileRules.kind(n.substringAfterLast('.', ""), c.getLong(3), c.getLong(4), now)?.let { k -> out += Item(DocumentsContract.buildDocumentUriUsingTree(tree, id), n, k, c.getLong(3), c.getLong(4), here) }
+                        else FileRules.kind(n.substringAfterLast('.', ""), c.getLong(3), c.getLong(4), now)?.let { k -> out += Item(DocumentsContract.buildDocumentUriUsingTree(tree, id), n, k, c.getLong(3), c.getLong(4), here, tree) }
                     }
                 }
             }
@@ -116,13 +116,20 @@ object FileSpace {
             }
             FileRules.Kind.AUDIO -> {
                 val out = File(dir, "out-${System.nanoTime()}.m4a")
+                // Speech gets one channel at 64 kbit/s, as on the iPhone; music keeps stereo at 160.
+                val (ch, rate) = audioShape(ctx, it.uri)
+                val speech = FileRules.isSpeech(ch, rate, it.name)
                 val ok = com.handytools.app.tools.power.VideoJob.run(ctx, listOf(it.uri), out, { p -> progress(p) }) { l ->
-                    com.handytools.app.tools.power.VideoJob.builder(ctx).setAudioMimeType(androidx.media3.common.MimeTypes.AUDIO_AAC).addListener(l).build()
-                        .also { t -> t.start(androidx.media3.transformer.EditedMediaItem.Builder(androidx.media3.common.MediaItem.fromUri(it.uri)).setRemoveVideo(true).build(), out.absolutePath) }
+                    val mix = androidx.media3.common.audio.ChannelMixingAudioProcessor().apply {
+                        if (speech && ch == 2) putChannelMixingMatrix(androidx.media3.common.audio.ChannelMixingMatrix.create(2, 1)) }
+                    val item = androidx.media3.transformer.EditedMediaItem.Builder(androidx.media3.common.MediaItem.fromUri(it.uri)).setRemoveVideo(true)
+                        .apply { if (speech && ch == 2) setEffects(androidx.media3.transformer.Effects(listOf(mix), emptyList())) }.build()
+                    com.handytools.app.tools.power.VideoJob.builder(ctx).setAudioMimeType(androidx.media3.common.MimeTypes.AUDIO_AAC).setEncoderFactory(Rated(ctx, if (speech) SPEECH_BPS else MUSIC_BPS)).addListener(l).build()
+                        .also { t -> t.start(item, out.absolutePath) }
                 } == null
                 if (!ok || out.length() == 0L) { out.delete(); why = "That recording couldn't be made smaller."; return null }
                 if (kotlin.math.abs(seconds(ctx, Uri.fromFile(out)) - seconds(ctx, it.uri)) >= 0.5) { out.delete(); why = "The copy came out a different length."; return null }
-                return done(it, out, "Same length")
+                return done(it, out, if (speech) "Voice · same length" else "Same length")
             }
         }
     }
@@ -168,8 +175,48 @@ object FileSpace {
             ctx.contentResolver.openInputStream(it.uri)!!.use { i -> f.outputStream().use { o -> i.copyTo(o) } }
             if (f.length() != it.bytes) { f.delete(); null } else f
         }.getOrNull() ?: return false
-        com.handytools.app.tools.bin.AppBin.keep(ctx, "result", it.name, null, files = listOf(held))
+        // Where it came from goes with it, so Put back returns it to that folder under its own name.
+        val home = org.json.JSONObject().put("name", it.name).put("parent", it.parent?.toString()).put("tree", it.tree?.toString())
+        com.handytools.app.tools.bin.AppBin.keep(ctx, "folderfile", it.name, null, files = listOf(held), whole = home)
         return runCatching { if (it.uri.scheme == "file") File(it.uri.path!!).delete() else DocumentsContract.deleteDocument(ctx.contentResolver, it.uri) }.getOrDefault(false)
+    }
+
+    const val SPEECH_BPS = 64_000
+    const val MUSIC_BPS = 160_000
+
+    /** The recording's channels and sample rate, as its file says. */
+    fun audioShape(ctx: Context, u: Uri): Pair<Int, Int> = runCatching {
+        val x = android.media.MediaExtractor(); try { x.setDataSource(ctx, u, null)
+            val f = (0 until x.trackCount).map { x.getTrackFormat(it) }.first { it.getString(android.media.MediaFormat.KEY_MIME).orEmpty().startsWith("audio/") }
+            f.getInteger(android.media.MediaFormat.KEY_CHANNEL_COUNT) to f.getInteger(android.media.MediaFormat.KEY_SAMPLE_RATE) } finally { x.release() }
+    }.getOrDefault(2 to 44_100)
+
+    /** The phone's own encoders, the sound asked for at [bps]. */
+    private class Rated(ctx: Context, val bps: Int) : androidx.media3.transformer.Codec.EncoderFactory by androidx.media3.transformer.DefaultEncoderFactory.Builder(ctx).setEnableFallback(true).build() {
+        private val base = androidx.media3.transformer.DefaultEncoderFactory.Builder(ctx).setEnableFallback(true).build()
+        override fun createForAudioEncoding(format: androidx.media3.common.Format): androidx.media3.transformer.Codec =
+            base.createForAudioEncoding(format.buildUpon().setAverageBitrate(bps).setPeakBitrate(bps).build())
+    }
+
+    enum class Back { DONE, NO_ACCESS, FAILED }
+
+    /** Put back from Recently deleted into the folder it came from ([into]: a folder the person just picked again). Never into Tenzy's files instead. */
+    fun putBack(ctx: Context, item: org.json.JSONObject, kept: File, into: Uri? = null): Back {
+        val name = item.optString("name").ifEmpty { kept.name.substringAfter('-') }
+        val parent = item.optString("parent").takeIf { it.isNotEmpty() && it != "null" }?.let(Uri::parse)
+        val tree = item.optString("tree").takeIf { it.isNotEmpty() && it != "null" }?.let(Uri::parse)
+        if (into == null && parent?.scheme == "file") return runCatching { val d = File(File(parent.path!!), name); if (d.exists()) Back.FAILED else { kept.copyTo(d); Back.DONE } }.getOrDefault(Back.FAILED)
+        val granted = ctx.contentResolver.persistedUriPermissions.filter { it.isWritePermission }.map { it.uri }
+        val (t, dir) = when {
+            into != null -> into to DocumentsContract.buildDocumentUriUsingTree(into, DocumentsContract.getTreeDocumentId(into))
+            tree != null && tree in granted && parent != null -> tree to parent
+            else -> return Back.NO_ACCESS
+        }
+        val ok = runCatching {
+            val u = DocumentsContract.createDocument(ctx.contentResolver, dir, mime(name.substringAfterLast('.')), name)!!
+            ctx.contentResolver.openOutputStream(u)!!.use { o -> kept.inputStream().use { it.copyTo(o) } }
+        }.isSuccess
+        return if (ok) Back.DONE else if (t !in granted && into == null) Back.NO_ACCESS else Back.FAILED
     }
 
     private fun mime(ext: String) = when (ext.lowercase()) { "pdf" -> "application/pdf"; "m4a" -> "audio/mp4"; else -> "video/mp4" }

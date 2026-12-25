@@ -34,6 +34,20 @@ fun RecentlyDeletedScreen() {
     val tick by AppBin.changed.collectAsState()
     val entries = remember(tick) { AppBin.all(ctx) }
     var note by remember { mutableStateOf<String?>(null) }
+    val asking by AppBin.needsFolder.collectAsState()
+    // One only: the folder a file came from, picked again when Tenzy lost access to it.
+    val folder = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree()) { u ->
+        val e = AppBin.needsFolder.value; AppBin.needsFolder.value = null
+        if (u != null && e != null && com.handytools.app.tools.reclaim.FileSpace.add(ctx, u))
+            note = if (AppBin.restore(ctx, e, u)) I18n.t("%@ is back.").replace("%@", e.title) else I18n.t("That one couldn't be put back. It's still here — try again.")
+    }
+    asking?.let { e ->
+        androidx.compose.material3.AlertDialog(onDismissRequest = { AppBin.needsFolder.value = null },
+            title = { Text(I18n.t("Pick its folder again")) },
+            text = { Text(I18n.f("Tenzy can't reach the folder %@ came from any more. Pick that folder, or another, and it goes back there.", e.title)) },
+            confirmButton = { TextButton({ folder.launch(null) }, Modifier.testTag("bin-pick-folder")) { Text(I18n.t("Pick the folder")) } },
+            dismissButton = { TextButton({ AppBin.needsFolder.value = null }) { Text(I18n.t("Cancel")) } })
+    }
     Column(
         Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter).testTag("recently-deleted"),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)
