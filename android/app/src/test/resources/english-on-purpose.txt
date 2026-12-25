@@ -396,3 +396,5 @@ Tenzy %@\n%@ %@ · Android %@
 %@, keep only the %@ %@ seconds of the video
 Download/Tenzy
 I asked Tenzy: %@\n\nWhat it can't do yet: 
+You pick the one app tool that best does what a person asked. Answer with the number only.
+They asked: %@\n\nTools:\n
