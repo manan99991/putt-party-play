@@ -8,3 +8,17 @@ Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' sta
 <unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : Failed to get background assertion for target app with pid 8877: No failure details provided
 Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (16.317 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:45: error: -[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes] : XCTAssertLessThan failed: ("28811") is not less than ("1800") - home: the main thread was blocked 28811 ms (bar 1800 ms) — a freeze; stalls: 28811 ms at 28815, 2092 ms at 30949, 2552 ms at 33546, 21400 ms at 55141, 1105 ms at 56289, 318 ms at 56704, 223 ms at 57187, 2597 ms at 61837, 4632 ms at 67160, 2438 ms at 69705, 2990 ms at 73242, 778 ms at 74766, 1974 ms at 77202, 2940 ms at 80722, 156 ms at 80961, 9983 ms at 91272; Mac load 2.2, 3.2, 3.8
+Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' failed (106.739 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:48: error: -[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes] : XCTAssertLessThan failed: ("26308") is not less than ("1800") - category-phone: the main thread was blocked 26308 ms (bar 1800 ms) — a freeze; stalls: 26308 ms at 26312, 17728 ms at 44081, 3971 ms at 48108, 433 ms at 48716, 4120 ms at 52877, 376 ms at 53297, 170 ms at 53505, 260 ms at 53902, 468 ms at 54405, 382 ms at 54819, 25654 ms at 81800, 259 ms at 83174, 177 ms at 83987, 274 ms at 84629, 154 ms at 84989, 317 ms at 85587, 22384 ms at 108981, 157 ms at 110103, 1019 ms at 111176; Mac load 2.6, 2.9, 3.6
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' failed (136.812 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' started.
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' failed (118.017 seconds).
+Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' started.
+<unknown>:0: error: -[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' failed (128.938 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' started.
+Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' passed (165.062 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' started.

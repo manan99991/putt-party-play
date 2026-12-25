@@ -1,40 +1,40 @@
-    t =     4.63s Open com.tenzy.toolkit
-    t =     4.63s     Launch com.tenzy.toolkit
-2026-12-24 20:57:25.668 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-24 20:57:25.670 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: no debugger version
-<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : Application 'com.tenzy.toolkit' does not have a process ID
-    t =   228.46s Tear Down
-Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (228.643 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' started.
-    t =     0.00s Start Test at 2026-12-24 21:01:08.783
-    t =     0.24s Set Up
-    t =     0.27s         Checking existence of `Alert (First Match)`
-    t =     1.16s         Open com.tenzy.toolkit
-    t =     1.16s             Launch com.tenzy.toolkit
-2026-12-24 21:01:09.977 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-24 21:01:09.977 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: no debugger version
-<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
-    t =   166.53s Tear Down
-Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' failed (167.172 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' started.
-    t =     0.00s Start Test at 2026-12-24 21:03:55.967
-    t =     0.24s Set Up
-    t =     0.26s                 Checking existence of `Alert (First Match)`
-    t =     1.46s                 Open com.tenzy.toolkit
-    t =     1.47s                     Launch com.tenzy.toolkit
-2026-12-24 21:03:57.568 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-24 21:03:57.569 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: no debugger version
-<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : Failed to get background assertion for target app with pid 8877: No failure details provided
-    t =    16.10s Tear Down
-Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (16.317 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' started.
-    t =     0.00s Start Test at 2026-12-24 21:04:12.287
-    t =     0.12s Set Up
-    t =     0.13s                         Checking existence of `Alert (First Match)`
-    t =     0.45s                         Open com.tenzy.toolkit
-    t =     0.45s                             Launch com.tenzy.toolkit
-    t =     0.45s                                 Terminate com.tenzy.toolkit:8877
-2026-12-24 21:04:13.887 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-24 21:04:13.887 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    38.53s                                 Setting up automation session
-    t =    39.31s                                 Wait for com.tenzy.toolkit to idle
+    t =    87.39s                                                     App event loop idle notification not received, will attempt to continue.
+    t =   131.38s                                         Waiting 30.0s for Button (First Match) to exist
+    t =   132.45s                                             Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   132.52s                                                 Checking existence of `Button (First Match)`
+    t =   134.97s                                         Tap Button (First Match)
+    t =   134.99s                                             Wait for com.tenzy.toolkit to idle
+    t =   136.65s                                             Find the Button (First Match)
+    t =   136.89s                                             Check for interrupting elements affecting "sheet-repeats-Expenses 2026-12" Button
+    t =   137.43s                                             Synthesize event
+    t =   138.63s                                             Wait for com.tenzy.toolkit to idle
+    t =   139.27s                                         Waiting 10.0s for Button (First Match) to exist
+    t =   140.34s                                             Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   140.39s                                                 Checking existence of `Button (First Match)`
+    t =   141.84s                                         Checking existence of `"sheet-repeats-Expenses 2026-12" Button`
+    t =   142.20s                                         Tap Button (First Match)
+    t =   142.20s                                             Wait for com.tenzy.toolkit to idle
+    t =   142.20s                                             Find the Button (First Match)
+    t =   142.26s                                             Check for interrupting elements affecting "sheet-putback-Expenses 2026-12" Button
+    t =   142.69s                                             Synthesize event
+    t =   143.66s                                             Wait for com.tenzy.toolkit to idle
+    t =   144.72s                                         Waiting 10.0s for "sheet-repeats-Expenses 2026-12" Button to exist
+    t =   145.80s                                             Checking `Expect predicate `existsNoRetry == 1` for object "sheet-repeats-Expenses 2026-12" Button`
+    t =   145.85s                                                 Checking existence of `"sheet-repeats-Expenses 2026-12" Button`
+    t =   147.23s                                                 Capturing element debug description
+    t =   149.73s                                                     Requesting snapshot of accessibility hierarchy for app with pid 10837
+    t =   155.39s                                                     Requesting snapshot of accessibility hierarchy for app with pid 10837
+    t =   155.42s                                                     Requesting snapshot of accessibility hierarchy for app with pid 10837
+    t =   155.42s                                                     Requesting snapshot of accessibility hierarchy for app with pid 10837
+    t =   155.45s                                             Checking existence of `"sheet-repeats-Expenses 2026-12" Button`
+    t =   162.40s Tear Down
+Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' passed (165.062 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' started.
+    t =     0.01s Start Test at 2026-12-24 21:15:08.047
+    t =     0.20s Set Up
+    t =     0.21s                                         Checking existence of `Alert (First Match)`
+    t =     0.60s                                         Open com.tenzy.toolkit
+    t =     0.60s                                             Launch com.tenzy.toolkit
+    t =     0.60s                                                 Terminate com.tenzy.toolkit:10837
+2026-12-24 21:15:10.766 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 21:15:10.767 xcodebuild[8625:7299241] [MT] IDELaunchParametersSnapshot: no debugger version
