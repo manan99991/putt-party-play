@@ -68,6 +68,7 @@ def keeptype(t,st):
         if FT[2] and FT[2].search(t[max(0,m.start()-30):m.end()+30]): return True
         if FT[3] and FT[3].search(clause(t,m,True)): return True
     return not FT[1].search(t)
+GONE=rx(r"\b(?:taken out|take out|out|off|remov\w*|strip\w*|delet\w*|erase\w*|wipe\w*|gone|quita\w*|quitad[ao]|elimina\w*|borra\w*|enl[eè]v\w*|supprim\w*|retir\w*|togli\w*|rimuov\w*|cancella\w*|tira\w*|remov\w*|apag\w*|entfern\w*|l[oö]sch\w*|weg|hata\w*|nikal\w*)\b|消|削除|取って|删|去掉|हटा")
 def keepsame(t,st):
     if keeptype(t,st): return 'format'
     "a planned step would change something the words say must stay the same"
@@ -78,6 +79,7 @@ def keepsame(t,st):
             if steps&set(st) and rx.search(w): return name
     for name,ex in EXTRA:
         for m in ex.finditer(t):
+            if GONE.search(clause(t,m,True)): continue
             w=t[max(0,m.start()-WIN):m.end()+WIN]
             for n,steps,rx in TOP:
                 if n==name and steps&set(st) and rx.search(w): return name
@@ -109,24 +111,43 @@ def hit(a,b):
     return n>=4 and a.isascii() and b.isascii() and a[:n]==b[:n]
 MORE=rx(r"^\s*(?:\S+\s+){0,4}?(?:mais|m[aá]s|plus|pi[uù]|more|mehr|zyada|z[iy]ada)\b")
 LOSS=rx(r"\b(?:without (?:losing|any loss)|sin perder|sans perdre|senza perdere|sem perder|ohne (?:\w+ )?(?:verlust|zu verlieren)|bina (?:quality )?kharab)")
+ONLY=rx(r"\b(?:keep|leave|deja|laisse|lascia|deixa|behalte|lass|rakh\w*|garde|tieni|mant[eé]n)\s+(?:\w+\s+)?(?:only|just|solo|s[oó]lo|seulement|uniquement|nur|soltanto|apenas|s[oó]|sirf|bas)\b|\b(?:only|just|solo|s[oó]lo|seulement|nur|soltanto|apenas|sirf|bas)\b.{0,60}\b(?:keep|deja|garde|tieni|behalt\w*|mant[eé]n|deixa|rakh\w*)\b")
+ORIG=rx(r"\b(?:keep|save|leave|deja|guarda|garde|conserve|tieni|mant[eé]n|behalte|rakh\w*)\s+(?:the\s+|my\s+|los\s+|las\s+|les\s+|gli\s+|os\s+|as\s+|die\s+)?(?:originals?|original files?|copies|copy|backups?|originales|originaux|originali|originais|originale)\b")
 def harmless(t,m):
-    "a negation that is not forbidding anything: 'deixa mais lento' (make it slower), 'without losing quality'"
+    "a negation that is not forbidding anything: 'deixa mais lento' (make it slower), 'without losing quality', 'keep only pages 3-5', 'keep the originals'"
     if MORE.match(t[m.end():]) and re.match(r"d[eé]ix|d[eé]j|laiss|lasci",m.group(0)): return True
+    if ONLY.search(t) and re.match(r"keep|leave|deja|laiss|lasci|deix|behalt|lass|rakh|garde|tieni|mant",m.group(0)): return True
+    if ORIG.match(t,m.start()): return True
     return bool(LOSS.match(t,m.start()))
+def weigh(w,st):
+    "how strongly the clause talks about planned steps (p) and about steps not in the plan (u); a word shared by k steps counts 1/k"
+    near=set(toks(w)); hits={x:[a for a in near if any(hit(a,b) for b in W)] for x,W in WORDS.items()}
+    k={}
+    for x,As in hits.items():
+        for a in As: k[a]=k.get(a,0)+1
+    p=u=0.0; ux=None
+    for x in st:
+        if x not in hits: p=max(p,sum(1 for nm,ss,r in TOP if x in ss and r.search(w)))
+    for x,As in hits.items():
+        n=sum(1.0/k[a] for a in As)
+        if x in st: p=max(p,n+sum(1 for nm,ss,r in TOP if x in ss and r.search(w)))
+        elif n>u: u=n; ux=x
+    return p,u,ux
 def absent(t,m,st):
-    "the negation's clause talks only about something the plan does not do ('don't translate it' while writing out a recording)"
+    "the negation's clause talks more about something the plan does not do ('not aloud' while translating). A tie counts as about the plan, so it asks."
     w=clause(t,m,bool(BACK.search(m.group(0))))
-    if not any(rx.search(w) and not (ss&set(st)) for n,ss,rx in TOP) or any(rx.search(w) and (ss&set(st)) for n,ss,rx in TOP): return False
-    near=set(toks(w))
-    return not any(any(hit(a,b) for a in near for b in WORDS.get(x,())) for x in st)
+    if FT[0] is not None and len({norm(x.group(0)) for x in FT[0].finditer(t)})>=2 and FT[0].search(w): return True
+    p,u,ux=weigh(w,st)
+    if any(ux in ss and set(st)&ss for nm,ss,r in TOP): return False   # a sibling of a planned step (videoShrink vs pdfShrink): about the plan
+    return u>=1 and p<=0.5
 def blocked(text,steps):
     "the planned steps the words forbid (for the question page's first choice: the plan without them)"
     t=' '.join(text.lower().split()); st=[s for s in steps if s and s!='none']; out=[]
     if keeptype(t,st): out+=[x for x in st if x in FTSTEPS]
     hits=[(m,None,None) for m in SAME.finditer(t) if not LIKE.match(t,m.start())]
-    hits+=[(m,None,name) for name,ex in EXTRA for m in ex.finditer(t)]
+    hits+=[(m,None,name) for name,ex in EXTRA for m in ex.finditer(t) if not GONE.search(clause(t,m,True))]
     own=set().union(*[S.get(x,set()) for x in st]) if st else set()
-    hits+=[(m,bool(BACK.search(m.group(0))),None) for m in _n.finditer(t) if not harmless(t,m) and not any(key(t,m).startswith(k) for k in own)]
+    hits+=[(m,bool(BACK.search(m.group(0))),None) for m in _n.finditer(t) if not harmless(t,m) and not absent(t,m,st) and not any(key(t,m).startswith(k) for k in own)]
     twotypes=FT[0] is not None and len({norm(x.group(0)) for x in FT[0].finditer(t)})>=2
     for m,back,only in hits:
         w=clause(t,m,True if back is None else (back or bool(BACK.search(m.group(0)))))

@@ -57,6 +57,8 @@ enum SafetyGate {
         }
         for (name, ex) in extra {
             for m in ex.matches(in: t as String, range: NSRange(location: 0, length: t.length)) {
+                let cl = clause(t, m.range, true)
+                if found(gone, cl) { continue }
                 let a = max(0, m.range.location - 30), z = min(t.length, m.range.location + m.range.length + 30)
                 let w = t.substring(with: NSRange(location: a, length: z - a))
                 for (n, steps, rx) in topics where n == name && st.contains(where: { steps.contains($0) }) {
@@ -93,6 +95,7 @@ enum SafetyGate {
     static let tw = try! NSRegularExpression(pattern: #"[\u3040-\u30ff\u4e00-\u9fff]+|[\w\u0900-\u097f]+"#)
     static let cjk = try! NSRegularExpression(pattern: #"^[\u3040-\u30ff\u4e00-\u9fff]"#)
     static var words: [String: Set<String>] = [:]
+    static var wordOrder: [String] = []   // file order, so ties break the same way as on Android
 
     /// step-words.txt: "step<TAB>word" lines.
     static func loadWords(_ text: String) {
@@ -102,6 +105,8 @@ enum SafetyGate {
             if p.count == 2 { o[String(p[0]), default: []].insert(String(p[1])) }
         }
         words = o
+        var seen = Set<String>(); wordOrder = []
+        for l in text.split(separator: "\n") { let p = l.split(separator: "\t", maxSplits: 1); if p.count == 2, seen.insert(String(p[0])).inserted { wordOrder.append(String(p[0])) } }
     }
     static func isAscii(_ x: String) -> Bool { x.unicodeScalars.allSatisfy { $0.value < 128 } }
     static func toks(_ s: String) -> [String] {
@@ -131,19 +136,44 @@ enum SafetyGate {
     static let loss = try! NSRegularExpression(pattern: #"\b(?:without (?:losing|any loss)|sin perder|sans perdre|senza perdere|sem perder|ohne (?:\w+ )?(?:verlust|zu verlieren)|bina (?:quality )?kharab)"#, options: [.useUnicodeWordBoundaries])
     static let leaveMake = try! NSRegularExpression(pattern: #"^(?:d[eé]ix|d[eé]j|laiss|lasci)"#)
     static func found(_ rx: NSRegularExpression, _ s: String) -> Bool { rx.firstMatch(in: s, range: NSRange(location: 0, length: (s as NSString).length)) != nil }
-    /// a negation that forbids nothing: "deixa mais lento" (make it slower), "without losing quality"
+    static let only = try! NSRegularExpression(pattern: #"(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:keep|leave|deja|laisse|lascia|deixa|behalte|lass|rakh[\w\u0900-\u097f]*|garde|tieni|mant[eé]n)\s+(?:[\w\u0900-\u097f]+\s+)?(?:only|just|solo|s[oó]lo|seulement|uniquement|nur|soltanto|apenas|s[oó]|sirf|bas)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))|(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:only|just|solo|s[oó]lo|seulement|nur|soltanto|apenas|sirf|bas)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f])).{0,60}(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:keep|deja|garde|tieni|behalt[\w\u0900-\u097f]*|mant[eé]n|deixa|rakh[\w\u0900-\u097f]*)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))"#)
+    static let orig = try! NSRegularExpression(pattern: #"(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:keep|save|leave|deja|guarda|garde|conserve|tieni|mant[eé]n|behalte|rakh[\w\u0900-\u097f]*)\s+(?:the\s+|my\s+|los\s+|las\s+|les\s+|gli\s+|os\s+|as\s+|die\s+)?(?:originals?|original files?|copies|copy|backups?|originales|originaux|originali|originais|originale)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))"#)
+    static let gone = try! NSRegularExpression(pattern: #"(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:taken out|take out|out|off|remov[\w\u0900-\u097f]*|strip[\w\u0900-\u097f]*|delet[\w\u0900-\u097f]*|erase[\w\u0900-\u097f]*|wipe[\w\u0900-\u097f]*|gone|quita[\w\u0900-\u097f]*|quitad[ao]|elimina[\w\u0900-\u097f]*|borra[\w\u0900-\u097f]*|enl[eè]v[\w\u0900-\u097f]*|supprim[\w\u0900-\u097f]*|retir[\w\u0900-\u097f]*|togli[\w\u0900-\u097f]*|rimuov[\w\u0900-\u097f]*|cancella[\w\u0900-\u097f]*|tira[\w\u0900-\u097f]*|remov[\w\u0900-\u097f]*|apag[\w\u0900-\u097f]*|entfern[\w\u0900-\u097f]*|l[oö]sch[\w\u0900-\u097f]*|weg|hata[\w\u0900-\u097f]*|nikal[\w\u0900-\u097f]*)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))|消|削除|取って|删|去掉|हटा"#)
+    static let keepv = try! NSRegularExpression(pattern: #"^(?:keep|leave|deja|laiss|lasci|deix|behalt|lass|rakh|garde|tieni|mant)"#)
+    static func anchored(_ rx: NSRegularExpression, _ t: NSString, _ at: Int) -> Bool {
+        rx.firstMatch(in: t as String, options: .anchored, range: NSRange(location: at, length: t.length - at)) != nil
+    }
+    /// a negation that forbids nothing: "deixa mais lento", "without losing quality", "keep only pages 3-5", "keep the originals"
     static func harmless(_ t: NSString, _ r: NSRange) -> Bool {
         let rest = t.substring(from: r.location + r.length), g = t.substring(with: r)
         if found(more, rest) && found(leaveMake, g) { return true }
-        return loss.firstMatch(in: t as String, options: .anchored, range: NSRange(location: r.location, length: t.length - r.location)) != nil
+        if found(only, t as String) && found(keepv, g) { return true }
+        if anchored(orig, t, r.location) { return true }
+        return anchored(loss, t, r.location)
     }
-    /// the negation's clause talks only about something the plan does not do
+    /// how strongly the clause talks about planned steps (p) and about steps not in the plan (u); a word shared by k steps counts 1/k
+    static func weigh(_ w: String, _ st: [String]) -> (Double, Double, String?) {
+        let near = Set(toks(w))
+        var hits: [(String, [String])] = []
+        for x in wordOrder { let W = words[x] ?? []; hits.append((x, near.filter { a in W.contains(where: { b in hit(a, b) }) })) }
+        var k: [String: Int] = [:]
+        for (_, As) in hits { for a in As { k[a, default: 0] += 1 } }
+        func topicHits(_ x: String) -> Int { topics.filter { $0.1.contains(x) && found($0.2, w) }.count }
+        var p = 0.0, u = 0.0; var ux: String? = nil
+        for x in st where words[x] == nil { p = max(p, Double(topicHits(x))) }
+        for (x, As) in hits {
+            let n = As.reduce(0.0) { $0 + 1.0 / Double(k[$1]!) }
+            if st.contains(x) { p = max(p, n + Double(topicHits(x))) } else if n > u { u = n; ux = x }
+        }
+        return (p, u, ux)
+    }
+    /// the negation's clause talks more about something the plan does not do. A tie counts as about the plan, so it asks.
     static func absent(_ t: NSString, _ r: NSRange, _ st: [String]) -> Bool {
         let g = t.substring(with: r), w = clause(t, r, found(back, g))
-        if !topics.contains(where: { found($0.2, w) && !st.contains(where: $0.1.contains) }) { return false }
-        if topics.contains(where: { found($0.2, w) && st.contains(where: $0.1.contains) }) { return false }
-        let near = Set(toks(w))
-        return !st.contains(where: { x in near.contains(where: { a in (words[x] ?? []).contains(where: { b in hit(a, b) }) }) })
+        if twoTypes(t), let ty = ftTypes, found(ty, w) { return true }
+        let (p, u, ux) = weigh(w, st)
+        if let x = ux, topics.contains(where: { $0.1.contains(x) && st.contains(where: $0.1.contains) }) { return false }
+        return u >= 1 && p <= 0.5
     }
     static func twoTypes(_ t: NSString) -> Bool {
         guard let ty = ftTypes else { return false }
@@ -161,11 +191,11 @@ enum SafetyGate {
                 if like.firstMatch(in: t as String, options: .anchored, range: NSRange(location: m.range.location, length: t.length - m.range.location)) == nil { hits.append((m.range, nil, nil)) }
             }
         }
-        for (name, ex) in extra { for m in ex.matches(in: t as String, range: all) { hits.append((m.range, nil, name)) } }
+        for (name, ex) in extra { for m in ex.matches(in: t as String, range: all) where !found(gone, clause(t, m.range, true)) { hits.append((m.range, nil, name)) } }
         let mine = st.flatMap { own[$0] ?? [] }
         for m in neg.matches(in: t as String, range: all) {
             let k = key(t, m.range)
-            if !harmless(t, m.range) && !mine.contains(where: { k.hasPrefix($0) }) {
+            if !harmless(t, m.range) && !absent(t, m.range, st) && !mine.contains(where: { k.hasPrefix($0) }) {
                 let g = t.substring(with: m.range)
                 hits.append((m.range, back.firstMatch(in: g, range: NSRange(location: 0, length: (g as NSString).length)) != nil, nil))
             }

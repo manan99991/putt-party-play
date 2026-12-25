@@ -1,0 +1,20 @@
+summarise this article, not out loud	summarize	0
+keep just the first page of this pdf	pdfPages	0
+keep only the audio from this clip	videoAudio	0
+make this smaller but keep the original too	shrinkImage	0
+email the photo with the gps removed	stripLocation+>email	0
+make a gif, not a video	videoGif	0
+put them in a pdf, not a zip	photoPdf	0
+leave only the last 10 seconds	videoTrim	0
+resume este texto, no en voz alta	summarize	0
+garde seulement la première page	pdfPages	0
+behalte nur die ersten zwei seiten	pdfPages	0
+read it out loud, don't translate it	readAloud+translate	1
+make it smaller, don't take the location off	shrinkImage+stripLocation	1
+keep the original size, just make a pdf	photoPdf+shrinkImage	1
+email it but leave the gps in	>email+stripLocation	1
+trim it, don't make it a gif	videoTrim+videoGif	1
+summarise it but don't read it aloud	summarize+readAloud	1
+make it vertical, keep all of it	videoVertical+videoTrim	1
+haz el pdf pero no lo comprimas	photoPdf+pdfShrink	1
+mach es kleiner, aber den ort nicht löschen	shrinkImage+stripLocation	1
