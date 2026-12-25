@@ -138,4 +138,10 @@ jobs:
           bash ../.github/publish-small.sh bughunt-ios-json bughunt-ios.json || true
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: bughunt-ios-findings, path: "ios/bughunt-ios.*\nios/shots\nios/*.log", retention-days: 14 }
+        with:
+          name: bughunt-ios-findings
+          retention-days: 14
+          path: |
+            ios/bughunt-ios.*
+            ios/shots
+            ios/*.log
