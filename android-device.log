@@ -1,65 +1,51 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.HollowOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.WowPortOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.HollowOnDeviceTest:
-INSTRUMENTATION_STATUS: test=theStretchIsFoundAndWholeFilesAreNot
+com.handytools.app.WowPortOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aSmallerFrameKeepsItsSound
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HollowOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.WowPortOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theStretchIsFoundAndWholeFilesAreNot
+INSTRUMENTATION_STATUS: test=aSmallerFrameKeepsItsSound
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HollowOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.WowPortOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=everyGifSaysWhatIsMissing
+INSTRUMENTATION_STATUS: test=redactRemovesTheHiddenTextAndTheFilesOwnDetails
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HollowOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.WowPortOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyGifSaysWhatIsMissing
+INSTRUMENTATION_STATUS: test=redactRemovesTheHiddenTextAndTheFilesOwnDetails
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HollowOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.WowPortOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=everyRecordingToolSaysWhatIsMissing
+INSTRUMENTATION_STATUS: test=animateWritesTheWordsOnTheirPhotoOnly
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HollowOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.WowPortOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=3
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyRecordingToolSaysWhatIsMissing
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HollowOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aToolSomeoneBuiltSaysItToo
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HollowOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aToolSomeoneBuiltSaysItToo
+INSTRUMENTATION_STATUS: test=animateWritesTheWordsOnTheirPhotoOnly
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,050.025
+Time: 23.451
 
-OK (4 tests)
+OK (3 tests)
 
 
 INSTRUMENTATION_CODE: -1
