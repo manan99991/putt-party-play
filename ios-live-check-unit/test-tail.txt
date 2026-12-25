@@ -1,40 +1,40 @@
-2026-12-24 20:10:08.719368-0600 HandyTools[96212:7211433] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-24 20:10:08.723601-0600 HandyTools[96212:7211433] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:10:08.723639-0600 HandyTools[96212:7211433] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:10:08.726337-0600 HandyTools[96212:7211433] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:10:08.726372-0600 HandyTools[96212:7211433] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:10:08.730709-0600 HandyTools[96212:7212967] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:10:08.730745-0600 HandyTools[96212:7212967] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:10:08.730810-0600 HandyTools[96212:7212967] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:10:08.730868-0600 HandyTools[96212:7212967] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-Test Case '-[HandyToolsTests.HiddenPartTests testACutIsAsSharpAndKeepsDatePlaceAndSound]' passed (48.531 seconds).
-Test Case '-[HandyToolsTests.HiddenPartTests testACutThatCanOnlyBeCopiedSaysSo]' started.
-DIAG| AVAssetExportPresetPassthrough kept a cut-off part, said on the page
-DIAG| AVAssetExportPresetPassthrough kept a cut-off part, said on the page
-2026-12-24 20:10:08.981373-0600 HandyTools[96212:7211511] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
-2026-12-24 20:10:08.981488-0600 HandyTools[96212:7211511] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
-2026-12-24 20:10:08.981638-0600 HandyTools[96212:7211511] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
-DIAG| AVAssetExportPresetPassthrough kept a cut-off part, said on the page
-Test Case '-[HandyToolsTests.HiddenPartTests testACutThatCanOnlyBeCopiedSaysSo]' passed (0.177 seconds).
-Test Case '-[HandyToolsTests.HiddenPartTests testCuttingATenMinuteFilm]' started.
-2026-12-24 20:13:20.651741-0600 HandyTools[96212:7211434] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-24 20:13:20.652412-0600 HandyTools[96212:7211434] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-24 20:13:20.699288-0600 HandyTools[96212:7211434] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-24 20:13:20.699333-0600 HandyTools[96212:7211434] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-24 20:13:20.736768-0600 HandyTools[96212:7211434] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-24 20:13:20.738160-0600 HandyTools[96212:7211434] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-24 20:13:20.738214-0600 HandyTools[96212:7211434] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-24 20:13:20.738242-0600 HandyTools[96212:7211434] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-24 20:13:20.855813-0600 HandyTools[96212:7211434] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:13:20.855875-0600 HandyTools[96212:7211434] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:13:20.859501-0600 HandyTools[96212:7211434] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:13:20.859535-0600 HandyTools[96212:7211434] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:13:20.950535-0600 HandyTools[96212:7211434] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:13:20.950589-0600 HandyTools[96212:7211434] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:13:20.964881-0600 HandyTools[96212:7217080] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:13:20.964925-0600 HandyTools[96212:7217080] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:13:20.965562-0600 HandyTools[96212:7217080] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:13:20.965592-0600 HandyTools[96212:7217080] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:13:20.965716-0600 HandyTools[96212:7217080] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:13:20.965775-0600 HandyTools[96212:7217080] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-24 20:13:43.345040-0600 HandyTools[96212:7211434] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-24 20:35:07.330649-0600 HandyTools[96212:7251747] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4110
+unrecognised property keyunrecognised property key2026-12-24 20:35:07.367139-0600 HandyTools[96212:7253176] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-24 20:35:07.367186-0600 HandyTools[96212:7253176] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-24 20:35:07.367211-0600 HandyTools[96212:7253176] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-24 20:35:07.367226-0600 HandyTools[96212:7253176] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-24 20:35:07.372112-0600 HandyTools[96212:7253176] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.372144-0600 HandyTools[96212:7253176] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.374930-0600 HandyTools[96212:7253176] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.374974-0600 HandyTools[96212:7253176] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.383397-0600 HandyTools[96212:7253205] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.383445-0600 HandyTools[96212:7253205] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.383498-0600 HandyTools[96212:7253205] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.383547-0600 HandyTools[96212:7253205] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+unrecognised property keyunrecognised property key2026-12-24 20:35:07.406734-0600 HandyTools[96212:7253169] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-24 20:35:07.406771-0600 HandyTools[96212:7253169] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-24 20:35:07.406795-0600 HandyTools[96212:7253169] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-24 20:35:07.406810-0600 HandyTools[96212:7253169] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-24 20:35:07.411199-0600 HandyTools[96212:7253169] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.411238-0600 HandyTools[96212:7253169] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.414000-0600 HandyTools[96212:7253169] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.414043-0600 HandyTools[96212:7253169] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.417948-0600 HandyTools[96212:7253178] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.417984-0600 HandyTools[96212:7253178] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.418077-0600 HandyTools[96212:7253178] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.418129-0600 HandyTools[96212:7253178] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+AUDIT| CUT smp-redfilm-hevc, Trim: shown red 0 green 42 blue 0 tone 0.00 s of 1.40 s; everything in the file red 0 green 42 blue 0 tone 0.00 s
+unrecognised property keyunrecognised property keyunrecognised property keyunrecognised property key2026-12-24 20:35:07.435361-0600 HandyTools[96212:7253176] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-24 20:35:07.435395-0600 HandyTools[96212:7253176] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-24 20:35:07.435420-0600 HandyTools[96212:7253176] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-24 20:35:07.435437-0600 HandyTools[96212:7253176] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-24 20:35:07.457525-0600 HandyTools[96212:7253176] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.457573-0600 HandyTools[96212:7253176] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.460257-0600 HandyTools[96212:7253176] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.460286-0600 HandyTools[96212:7253176] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.464391-0600 HandyTools[96212:7253205] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.464425-0600 HandyTools[96212:7253205] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.464476-0600 HandyTools[96212:7253205] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.464529-0600 HandyTools[96212:7253205] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-24 20:35:07.476938-0600 HandyTools[96212:7253175] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8158
+unrecognised property keyunrecognised property key
