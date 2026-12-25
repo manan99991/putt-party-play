@@ -1,133 +1,79 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.LastPictureOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.LastPictureOnDeviceTest:
-INSTRUMENTATION_STATUS: test=nothingIsLostAtTheEnd
+com.handytools.app.KeepsakeOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aCopyCutOffHalfWayNeverReplacesTheOriginal
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.LastPictureOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=nothingIsLostAtTheEnd
+INSTRUMENTATION_STATUS: test=aCopyCutOffHalfWayNeverReplacesTheOriginal
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.DamagedVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.DamagedVideoOnDeviceTest:
-INSTRUMENTATION_STATUS: test=damagedVideosGiveTheBestThereIsOrSaySo
+INSTRUMENTATION_STATUS: test=aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.DamagedVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[noisy.mp4 Trim: nothing made and nothing said, noisy.mp4 To MP4: nothing made and nothing said, noisy.mp4 Trim, step: nothing made and nothing said, noisy.mp4 To MP4, step: nothing made and nothing said]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.DamagedVideoOnDeviceTest.damagedVideosGiveTheBestThereIsOrSaySo(DamagedVideoOnDeviceTest.kt:43)
-
-INSTRUMENTATION_STATUS: stream=
-Error in damagedVideosGiveTheBestThereIsOrSaySo(com.handytools.app.DamagedVideoOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[noisy.mp4 Trim: nothing made and nothing said, noisy.mp4 To MP4: nothing made and nothing said, noisy.mp4 Trim, step: nothing made and nothing said, noisy.mp4 To MP4, step: nothing made and nothing said]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.DamagedVideoOnDeviceTest.damagedVideosGiveTheBestThereIsOrSaySo(DamagedVideoOnDeviceTest.kt:43)
-
-INSTRUMENTATION_STATUS: test=damagedVideosGiveTheBestThereIsOrSaySo
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aVideoKeepsItsDayPlaceAndColorsOrIsLeftAlone
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.HiddenPartOnDeviceTest:
-INSTRUMENTATION_STATUS: test=asItWasUntilNow
+INSTRUMENTATION_STATUS: test=aPhotoKeepsEveryDetailOrIsLeftAlone
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=asItWasUntilNow
+INSTRUMENTATION_STATUS: test=aPhotoKeepsEveryDetailOrIsLeftAlone
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=whatOurTrimCutsIsGone
+INSTRUMENTATION_STATUS: test=aHiddenPlaceIsNoticed
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=whatOurTrimCutsIsGone
+INSTRUMENTATION_STATUS: test=aHiddenPlaceIsNoticed
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=whatAnotherAppHidIsGone
+INSTRUMENTATION_STATUS: test=aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.KeepsakeOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=whatAnotherAppHidIsGone
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=whereItWasFilmedStaysOut
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=whereItWasFilmedStaysOut
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theCheckItselfSeesTheHiddenPart
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=7
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theCheckItselfSeesTheHiddenPart
+INSTRUMENTATION_STATUS: test=aPhotoMadeSafeToShareLosesItsPlaceWithAndWithoutThePermission
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 7,506.14
-There was 1 failure:
-1) damagedVideosGiveTheBestThereIsOrSaySo(com.handytools.app.DamagedVideoOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[noisy.mp4 Trim: nothing made and nothing said, noisy.mp4 To MP4: nothing made and nothing said, noisy.mp4 Trim, step: nothing made and nothing said, noisy.mp4 To MP4, step: nothing made and nothing said]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.DamagedVideoOnDeviceTest.damagedVideosGiveTheBestThereIsOrSaySo(DamagedVideoOnDeviceTest.kt:43)
+Time: 134.64
 
-FAILURES!!!
-Tests run: 7,  Failures: 1
+OK (5 tests)
 
 
 INSTRUMENTATION_CODE: -1
