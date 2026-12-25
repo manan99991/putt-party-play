@@ -44,7 +44,7 @@ class WowPortOnDeviceTest {
             for (k in 0 until 2) {
                 val p = PDPage(PDRectangle.LETTER); d.addPage(p)
                 PDPageContentStream(d, p).use { cs ->
-                    cs.beginText(); cs.setFont(PDType1Font.HELVETICA_BOLD, 28f); cs.newLineAtOffset(72f, 650f); cs.showText("Tenant Zebulon 4111222233334444"); cs.endText()
+                    cs.beginText(); cs.setFont(PDType1Font.HELVETICA_BOLD, 28f); cs.newLineAtOffset(72f, 650f); cs.showText(if (k == 0) "Tenant Zebulon 4111222233334444" else "Nothing hidden on this page"); cs.endText()
                     cs.beginText(); cs.setFont(PDType1Font.HELVETICA_BOLD, 28f); cs.newLineAtOffset(72f, 120f); cs.showText("Visible footer page ${k + 1}"); cs.endText()
                 }
             }
