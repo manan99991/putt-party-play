@@ -111,9 +111,9 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/test
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798192505787.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798193189009.json
 
-BUILD SUCCESSFUL in 4m 50s
+BUILD SUCCESSFUL in 4m 38s
 26 actionable tasks: 26 executed
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -141,20 +141,23 @@ Daemon will be stopped at the end of the build
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets
 > Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
 > Task :app:compressDebugAssets
 > Task :app:mergeDebugJniLibFolders
-> Task :app:checkDebugDuplicateClasses
-> Task :app:mergeDebugNativeLibs
+
 > Task :app:kspDebugKotlin
+e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
+    1. Kotlin compile daemon is ready
+
 > Task :app:mergeExtDexDebug
 > Task :app:mergeLibDexDebug
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
-
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeDebugNativeLibs
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
 
 > Task :app:compileDebugKotlin
 w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/ui/SettingsScreen.kt:163:37 'val Icons.Outlined.HelpOutline: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.HelpOutline.
@@ -168,9 +171,9 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798192797356.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798193467331.json
 
-BUILD SUCCESSFUL in 2m 27s
+BUILD SUCCESSFUL in 2m 26s
 38 actionable tasks: 23 executed, 15 up-to-date
 === keystore sanity ===
 upload.jks bytes: 2694 (expect ~2694)
@@ -210,23 +213,23 @@ Daemon will be stopped at the end of the build
 
 > Task :app:processReleaseManifest
 > Task :app:javaPreCompileRelease
-> Task :app:processReleaseManifestForPackage
-> Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseJniLibFolders
-> Task :app:mergeReleaseResources
+> Task :app:processReleaseManifestForPackage
 > Task :app:writeReleaseAppMetadata
 > Task :app:collectReleaseDependencies
 > Task :app:configureReleaseDependencies
-> Task :app:parseReleaseIntegrityConfig
 > Task :app:validateSigningRelease
+> Task :app:parseReleaseIntegrityConfig
+> Task :app:mergeReleaseResources
 > Task :app:mergeReleaseNativeLibs
-> Task :app:processReleaseResources
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
 
+> Task :app:processReleaseResources
 > Task :app:extractReleaseNativeSymbolTables
 > Task :app:kspReleaseKotlin
 > Task :app:compileReleaseKotlin
@@ -301,3 +304,66 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main
 > Task :app:generateReleaseLintVitalReportModel
 > Task :app:minifyReleaseWithR8
 > Task :app:lintVitalAnalyzeRelease
+
+> Task :app:minifyReleaseWithR8
+WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
+WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
+WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
+WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
+WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
+WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
+WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
+WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
+WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
+WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
+
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:buildReleasePreBundle
+> Task :app:compileReleaseArtProfile
+> Task :app:packageReleaseBundle
+> Task :app:signReleaseBundle
+> Task :app:produceReleaseBundleIdeListingFile
+> Task :app:createReleaseBundleListingFileRedirect
+> Task :app:bundleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798193613919.json
+
+BUILD SUCCESSFUL in 7m 29s
+50 actionable tasks: 50 executed
+== release permissions
+   android.permission.ACCESS_COARSE_LOCATION
+   android.permission.ACCESS_FINE_LOCATION
+   android.permission.ACCESS_MEDIA_LOCATION
+   android.permission.ACCESS_NETWORK_STATE
+   android.permission.ACCESS_WIFI_STATE
+   android.permission.CAMERA
+   android.permission.CHANGE_WIFI_STATE
+   android.permission.FOREGROUND_SERVICE
+   android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK
+   android.permission.FOREGROUND_SERVICE_MICROPHONE
+   android.permission.INTERNET
+   android.permission.NFC
+   android.permission.POST_NOTIFICATIONS
+   android.permission.READ_CONTACTS
+   android.permission.READ_EXTERNAL_STORAGE
+   android.permission.READ_MEDIA_IMAGES
+   android.permission.READ_MEDIA_VIDEO
+   android.permission.RECEIVE_BOOT_COMPLETED
+   android.permission.RECORD_AUDIO
+   android.permission.SET_WALLPAPER
+   android.permission.VIBRATE
+   android.permission.WRITE_CONTACTS
+   android.permission.WRITE_EXTERNAL_STORAGE
+   com.android.vending.BILLING
+   com.google.android.apps.aicore.service.BIND_SERVICE
+   com.tenzy.toolkit.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+== foreground services
+   com.handytools.app.tools.power.RestService mediaPlayback|microphone
+   com.handytools.app.tools.findphone.FindPhoneService microphone
+== target SDK 36
+OK: no ads, no advertising ID, nothing undeclared
+OK: Medicine Reminders, Mood Diary and Sleep Sounds are in the bundle (2 code files) and its manifest, and the store text, privacy page and console guide say the same
+  public static final boolean DEBUG = false;
+  public static final int VERSION_CODE = 653;
+  public static final boolean INTERNAL_UNLOCK = true;
+OK: Pro opens with a subscription, or on one phone for 14 days with the reviewers' code
