@@ -27,13 +27,20 @@ final class ShrinkKeepsTests: XCTestCase {
         return [kCGImageAuxiliaryDataInfoData: d, kCGImageAuxiliaryDataInfoDataDescription: [kCGImagePropertyWidth: w, kCGImagePropertyHeight: h, kCGImagePropertyBytesPerRow: w * bytes, kCGImagePropertyPixelFormat: format] as [CFString: Any],
                 kCGImageAuxiliaryDataInfoMetadata: CGImageMetadataCreateMutable()] as CFDictionary
     }
-    static func jpeg(_ cg: CGImage, extras: Bool = false, live: String? = nil) -> Data {
+    /// With the HDR map and the depth when this machine can write both, else whichever one it can; the test says which.
+    static func richest(_ cg: CGImage) -> Data {
+        for (h, d) in [(true, true), (true, false), (false, true)] { let x = jpeg(cg, hdrMap: h, depthMap: d); if !x.isEmpty { return x } }
+        return Data()
+    }
+    static func jpeg(_ cg: CGImage, extras: Bool = false, live: String? = nil, hdrMap: Bool? = nil, depthMap: Bool? = nil) -> Data {
         let out = NSMutableData(), dst = CGImageDestinationCreateWithData(out, UTType.jpeg.identifier as CFString, 1, nil)!
         var p: [CFString: Any] = [kCGImageDestinationLossyCompressionQuality: 1.0, kCGImagePropertyExifDictionary: [kCGImagePropertyExifDateTimeOriginal: "2021:07:04 10:20:30"]]
         if let live { p[kCGImagePropertyMakerAppleDictionary] = ["17": live] }
         CGImageDestinationAddImage(dst, cg, p as CFDictionary)
-        if extras { CGImageDestinationAddAuxiliaryDataInfo(dst, hdr, aux(kCVPixelFormatType_OneComponent8, 1)); CGImageDestinationAddAuxiliaryDataInfo(dst, depth, aux(kCVPixelFormatType_DisparityFloat16, 2)) }
-        XCTAssertTrue(CGImageDestinationFinalize(dst)); return out as Data
+        if hdrMap ?? extras { CGImageDestinationAddAuxiliaryDataInfo(dst, hdr, aux(kCVPixelFormatType_OneComponent8, 1)) }
+        if depthMap ?? extras { CGImageDestinationAddAuxiliaryDataInfo(dst, depth, aux(kCVPixelFormatType_DisparityFloat16, 2)) }
+        guard CGImageDestinationFinalize(dst) else { print("DIAG|shrink this machine can't write hdr \(hdrMap ?? extras) depth \(depthMap ?? extras) into a JPEG"); return Data() }
+        return out as Data
     }
     static func has(_ d: Data, _ type: CFString) -> Bool { CGImageSourceCreateWithData(d as CFData, nil).flatMap { CGImageSourceCopyAuxiliaryDataInfoAtIndex($0, 0, type) } != nil }
 
@@ -78,9 +85,9 @@ final class ShrinkKeepsTests: XCTestCase {
     // MARK: What must hold
 
     func testAShrunkPhotoKeepsItsHDRAndDepth() async throws {
-        let d = Self.jpeg(Self.picture(1), extras: true)
+        let d = Self.richest(Self.picture(1))
         print("DIAG|shrink original \(d.count) bytes, hdr \(Self.has(d, Self.hdr)), depth \(Self.has(d, Self.depth))")
-        try XCTSkipUnless(Self.has(d, Self.hdr) || Self.has(d, Self.depth), "this Mac can't write HDR or depth into a JPEG")
+        try XCTSkipUnless(!d.isEmpty && (Self.has(d, Self.hdr) || Self.has(d, Self.depth)), "this Mac can't write HDR or depth into a JPEG")
         let a = try await Self.add(d), fresh = await PhotoFetch.data(a)?.0, got = try XCTUnwrap(fresh)
         print("DIAG|shrink from the library: hdr \(Self.has(got, Self.hdr)), depth \(Self.has(got, Self.depth))")
         guard let m = await Shrinker.photo(Shrinker.Candidate(asset: a, bytes: d.count)) else { print("DIAG|shrink left alone"); return }   // leaving it as it is loses nothing
