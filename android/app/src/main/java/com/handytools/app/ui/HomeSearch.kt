@@ -69,10 +69,10 @@ object HomeSearch {
         val a = if (sentence && !com.handytools.app.tools.builder.Ask.quick.get()) com.handytools.app.tools.builder.SafetyLimits.without { com.handytools.app.tools.builder.Ask.understand(raw, flows) } else null
         val out: List<Hit> = if (a?.best != null) {
             val picks = (listOfNotNull(a.best) + a.others).filter { it.kind != com.handytools.app.tools.builder.Ask.Kind.STEPS }
-            val bar = (picks.firstOrNull()?.score ?: 0.0) * 0.5
+            val bar = (picks.firstOrNull()?.score ?: 0.0) * 0.6
             val firm = picks.filterIndexed { i, p -> i == 0 || p.score >= bar }.mapNotNull { p -> if (p.kind == com.handytools.app.tools.builder.Ask.Kind.FLOW) byId[p.id]?.let { Hit.Flow(it) } else byRoute[p.id]?.let { Hit.Tool(it) } }
             val planned = when (val sd = a.said) { is com.handytools.app.tools.builder.Describe.Said.Plan -> sd.chain.steps.map { it.block }.toSet(); else -> emptySet() }
-            val same = if (planned.isEmpty()) emptyList() else flows.filter { f -> f.steps.isNotEmpty() && f.steps.all { it.block in planned } }.map { Hit.Flow(it) }
+            val same = if (planned.isEmpty()) emptyList() else flows.filter { f -> f.steps.size >= 2 && f.steps.map { it.block }.toSet() == planned }.map { Hit.Flow(it) }
             (firm + same).ifEmpty { ranked.take(1) }
         } else {
             val lead = if (sentence) tools.take(1).map { Hit.Tool(it) } else emptyList()
