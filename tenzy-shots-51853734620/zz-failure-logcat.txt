@@ -1,0 +1,295 @@
+12-25 22:06:15.148 I/MediaProvider( 1646): Invalidating LocalCallingIdentity cache for package com.tenzy.toolkit. Reason: op android:read_external_storage
+12-25 22:06:15.182 V/BackupManagerService(  494): [UserID:0] restoreAtInstall pkg=com.tenzy.toolkit token=1 restoreSet=0
+12-25 22:06:15.149 I/MediaProvider( 1646): Invalidating LocalCallingIdentity cache for package com.tenzy.toolkit. Reason: op android:read_external_storage
+12-25 22:06:15.206 I/MediaProvider( 1646): Invalidating LocalCallingIdentity cache for package com.tenzy.toolkit. Reason: op android:read_external_storage
+12-25 22:06:15.206 I/MediaProvider( 1646): Invalidating LocalCallingIdentity cache for package com.tenzy.toolkit. Reason: op android:read_external_storage
+12-25 22:06:15.306 I/MediaProvider( 1646): Invalidating LocalCallingIdentity cache for package com.tenzy.toolkit. Reason: package android.intent.action.PACKAGE_ADDED
+12-25 22:06:15.313 I/GsaVoiceInteractionSrv( 1697): O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) }
+12-25 22:06:15.358 V/AvrcpMediaPlayerList(  686): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-25 22:06:15.358 D/AvrcpMediaPlayerList(  686): Name of package changed: com.tenzy.toolkit
+12-25 22:06:15.418 I/ChromeSync( 1404): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-25 22:06:15.449 I/ChromeSync( 1404): [Persistence,AffiliationManager] One of affiliation or grouping data for android://QYQSG7s0nITCyca7PagWrEYe_ta0vs-5bV0CevMyCI5rgh6g-ElmpS93l6u0zIQyMNqR-kmIBq7xTCdtuMixdA==@com.tenzy.toolkit/ was not found. Marking affiliation data as stale...
+12-25 22:06:15.567 W/GCM     ( 1158): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-25 22:06:15.568 W/GCM     ( 1158): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-25 22:06:16.138 V/BackupManagerService(  494): [UserID:0] restoreAtInstall pkg=com.tenzy.toolkit.test token=2 restoreSet=0
+12-25 22:06:16.203 I/MediaProvider( 1646): Invalidating LocalCallingIdentity cache for package com.tenzy.toolkit.test. Reason: package android.intent.action.PACKAGE_ADDED
+12-25 22:06:16.211 I/GsaVoiceInteractionSrv( 1697): O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) }
+12-25 22:06:16.215 V/AvrcpMediaPlayerList(  686): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-25 22:06:16.216 D/AvrcpMediaPlayerList(  686): Name of package changed: com.tenzy.toolkit.test
+12-25 22:06:16.231 I/ChromeSync( 1404): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-25 22:06:16.231 I/FontsPackageChangeOp( 1404): Package com.tenzy.toolkit.test has no metadata
+12-25 22:06:16.239 W/GCM     ( 1158): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-25 22:06:16.239 W/GCM     ( 1158): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-25 22:06:16.241 I/ChromeSync( 1404): [Persistence,AffiliationManager] One of affiliation or grouping data for android://QYQSG7s0nITCyca7PagWrEYe_ta0vs-5bV0CevMyCI5rgh6g-ElmpS93l6u0zIQyMNqR-kmIBq7xTCdtuMixdA==@com.tenzy.toolkit.test/ was not found. Marking affiliation data as stale...
+12-25 22:06:17.397 D/AndroidRuntime( 5302): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:06:17.407 I/AndroidRuntime( 5302): Using default boot image
+12-25 22:06:17.407 I/AndroidRuntime( 5302): Leaving lock profiling enabled
+12-25 22:06:17.665 D/AndroidRuntime( 5302): Calling main entry com.android.commands.am.Am
+12-25 22:06:17.673 I/ActivityManager(  494): Force stopping com.tenzy.toolkit appid=10167 user=0: start instr
+12-25 22:06:17.691 I/ActivityManager(  494): Start proc 5316:com.tenzy.toolkit/u0a167 for added application com.tenzy.toolkit
+12-25 22:06:17.767 W/ActivityThread( 5316): Package uses different ABI(s) than its instrumentation: package[com.tenzy.toolkit]: x86_64, null instrumentation[com.tenzy.toolkit.test]: null, null
+12-25 22:06:17.775 I/chatty  ( 5316): uid=10167(com.tenzy.toolkit) identical 1 line
+12-25 22:06:20.336 I/chatty  ( 5316): uid=10167(com.tenzy.toolkit) identical 2 lines
+12-25 22:06:20.395 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-25 22:06:20.396 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-25 22:06:20.396 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-25 22:06:20.396 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 22:06:20.396 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-25 22:06:20.396 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-25 22:06:20.491 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-25 22:06:20.492 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-25 22:06:20.492 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-25 22:06:20.492 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 22:06:20.492 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-25 22:06:20.492 W/BroadcastQueue(  494): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tenzy.toolkit.test flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-25 22:06:22.442 I/AndroidJUnitRunner( 5316): newApplication com.handytools.app.HandyApp
+12-25 22:06:22.681 I/TestRunner( 5316): run started: 11 tests
+12-25 22:06:22.686 I/TestRunner( 5316): started: contactsFindsFiltersAndMergesMadeUpPeople(com.handytools.app.BuilderParityScreensTest)
+12-25 22:06:22.779 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.tenzy.toolkit/androidx.activity.ComponentActivity} from uid 10167
+12-25 22:06:23.256 I/TetheringManager( 5316): registerTetheringEventCallback:com.tenzy.toolkit
+12-25 22:06:23.869 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/androidx.activity.ComponentActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:06:23.882 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/androidx.activity.ComponentActivity: +1s90ms
+12-25 22:06:23.966 V/AvrcpMediaPlayerList(  686): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 22:06:23.966 D/AvrcpMediaPlayerList(  686): Name of package changed: com.google.android.gms
+12-25 22:06:24.631 I/m.tenzy.toolki( 5316): Compiler allocated 5522KB to compile void com.handytools.app.ui.PowerToolKt.PowerToolPage-cE-mTA8(java.lang.String, java.util.List, int, kotlin.jvm.functions.Function1, java.util.List, androidx.compose.ui.graphics.Color, boolean, kotlin.jvm.functions.Function3, androidx.compose.runtime.Composer, int, int)
+12-25 22:06:25.458 I/m.tenzy.toolki( 5316): JIT allocated 66KB for compiled code of void com.handytools.app.tools.contacts.ContactsScreenKt$ContactsScreen$2.invoke(androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-25 22:06:25.458 I/m.tenzy.toolki( 5316): Compiler allocated 9035KB to compile void com.handytools.app.tools.contacts.ContactsScreenKt$ContactsScreen$2.invoke(androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-25 22:06:25.505 I/m.tenzy.toolki( 5316): JIT allocated 52KB for compiled code of void com.handytools.app.tools.contacts.ContactsScreenKt$ContactsScreen$2.invoke(androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-25 22:06:25.505 I/m.tenzy.toolki( 5316): Compiler allocated 8792KB to compile void com.handytools.app.tools.contacts.ContactsScreenKt$ContactsScreen$2.invoke(androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-25 22:06:30.019 D/ProfileInstaller( 5316): Installing profile for com.tenzy.toolkit
+12-25 22:06:30.384 I/PackageDexOptimizer(  494): Running dexopt (dexoptNeeded=1) on: /data/app/~~0mVejxFHtl5kmQcYZ-9zqw==/com.tenzy.toolkit.test-th5cmsoqEPwPlwcXcKExfg==/base.apk pkg=com.tenzy.toolkit.test isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~0mVejxFHtl5kmQcYZ-9zqw==/com.tenzy.toolkit.test-th5cmsoqEPwPlwcXcKExfg==/oat classLoaderContext=PCL[]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}#PCL[/system/framework/android.test.runner.jar]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}}}
+12-25 22:06:30.394 V/installd(  423): DexInv: --- BEGIN '/data/app/~~0mVejxFHtl5kmQcYZ-9zqw==/com.tenzy.toolkit.test-th5cmsoqEPwPlwcXcKExfg==/base.apk' ---
+12-25 22:06:30.697 I/AndroidIME( 1421): AbstractIme.onActivate():84 LatinIme.onActivate() : EditorInfo = Package = com.tenzy.toolkit : Type = Text : Learning = Enable : Suggestion = Show : AutoCorrection = Enable : Microphone = Show : NoPersonalizedLearning = Disable : AutoStartVoiceInput = Disable, IncognitoMode = false
+12-25 22:06:31.731 I/dex2oat32( 5496): /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~0mVejxFHtl5kmQcYZ-9zqw==/com.tenzy.toolkit.test-th5cmsoqEPwPlwcXcKExfg== --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}#PCL[/system/framework/android.test.runner.jar]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}}} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-25 22:06:35.555 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 22:06:35.590 I/ActivityManager(  494): Start proc 5548:com.tenzy.toolkit.test/u0a168 for pre-top-activity {com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity}
+12-25 22:06:36.585 I/AppsFilter(  494): interaction: PackageSetting{fe442eb com.tenzy.toolkit/10167} -> PackageSetting{d564848 com.google.android.gm/10133} BLOCKED
+12-25 22:06:36.585 I/AppsFilter(  494): interaction: PackageSetting{772e6e1 com.tenzy.toolkit.test/10168} -> PackageSetting{d564848 com.google.android.gm/10133} BLOCKED
+12-25 22:06:36.594 V/AvrcpMediaPlayerList(  686): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 22:06:36.594 D/AvrcpMediaPlayerList(  686): Name of package changed: com.google.android.gm
+12-25 22:06:37.075 E/TestRunner( 5316): failed: contactsFindsFiltersAndMergesMadeUpPeople(com.handytools.app.BuilderParityScreensTest)
+12-25 22:06:37.095 E/TestRunner( 5316): ----- begin exception -----
+12-25 22:06:37.095 E/TestRunner( 5316): java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:92)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:77)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at com.handytools.app.BuilderParityScreensTest.contactsFindsFiltersAndMergesMadeUpPeople(BuilderParityScreensTest.kt:179)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:272)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:271)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.withDisposableContent(ComposeUiTest.android.kt:505)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1$1.invoke(ComposeUiTest.android.kt:333)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withComposeIdlingResource(ComposeUiTest.android.kt:385)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withComposeIdlingResource(ComposeUiTest.android.kt:219)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt:332)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withWindowRecomposer(ComposeUiTest.android.kt:359)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withWindowRecomposer(ComposeUiTest.android.kt:219)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1.invoke(ComposeUiTest.android.kt:331)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withTestCoroutines(ComposeUiTest.android.kt:372)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withTestCoroutines(ComposeUiTest.android.kt:219)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1.invoke(ComposeUiTest.android.kt:330)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.EspressoLink.withStrategy(EspressoLink.android.kt:66)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt:329)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.IdlingResourceRegistry.withRegistry(IdlingResourceRegistry.jvm.kt:155)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1.invoke(ComposeUiTest.android.kt:328)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.ComposeRootRegistry.withRegistry(ComposeRootRegistry.android.kt:146)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:327)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:271)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-25 22:06:37.095 E/TestRunner( 5316): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2205)
+12-25 22:06:37.095 E/TestRunner( 5316): ----- end exception -----
+12-25 22:06:37.097 I/TestRunner( 5316): finished: contactsFindsFiltersAndMergesMadeUpPeople(com.handytools.app.BuilderParityScreensTest)
+12-25 22:06:37.100 I/TestRunner( 5316): started: seeAndReadReadsTextRightThere(com.handytools.app.BuilderParityScreensTest)
+12-25 22:06:37.242 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.tenzy.toolkit/androidx.activity.ComponentActivity} from uid 10167
+12-25 22:06:37.253 W/ActivityTaskManager(  494): Duplicate finish request for r=ActivityRecord{92513d2 u0 com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t10 f}}
+12-25 22:06:37.736 I/AppsFilter(  494): interaction: PackageSetting{fe442eb com.tenzy.toolkit/10167} -> PackageSetting{cc4ae2b com.google.android.tts/10130} BLOCKED
+12-25 22:06:37.749 I/m.tenzy.toolki( 5316): Compiler allocated 5072KB to compile void com.handytools.app.ui.PowerToolKt.PowerToolPage-cE-mTA8(java.lang.String, java.util.List, int, kotlin.jvm.functions.Function1, java.util.List, androidx.compose.ui.graphics.Color, boolean, kotlin.jvm.functions.Function3, androidx.compose.runtime.Composer, int, int)
+12-25 22:06:37.767 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit.test/0/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:06:37.736 I/AppsFilter(  494): interaction: PackageSetting{fe442eb com.tenzy.toolkit/10167} -> PackageSetting{cc4ae2b com.google.android.tts/10130} BLOCKED
+12-25 22:06:37.773 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +1s524ms
+12-25 22:06:37.810 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/androidx.activity.ComponentActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:06:37.810 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/androidx.activity.ComponentActivity: +325ms
+12-25 22:06:38.366 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 22:06:39.178 I/TestRunner( 5316): finished: seeAndReadReadsTextRightThere(com.handytools.app.BuilderParityScreensTest)
+12-25 22:06:39.179 I/TestRunner( 5316): started: textStudioDoesEveryJobWithoutThePhonesAi(com.handytools.app.BuilderParityScreensTest)
+12-25 22:06:39.263 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.tenzy.toolkit/androidx.activity.ComponentActivity} from uid 10167
+12-25 22:06:39.541 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/androidx.activity.ComponentActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:06:39.542 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/androidx.activity.ComponentActivity: +269ms
+12-25 22:06:40.514 I/AndroidIME( 1421): AbstractIme.onActivate():84 LatinIme.onActivate() : EditorInfo = Package = com.tenzy.toolkit : Type = Text : Learning = Enable : Suggestion = Show : AutoCorrection = Enable : Microphone = Show : NoPersonalizedLearning = Disable : AutoStartVoiceInput = Disable, IncognitoMode = false
+12-25 22:06:40.589 I/ConversationToQueryExtension( 1421): ConversationToQueryExtension.isEnabledForHostApp():252 Conv2Query not enabled due to current app [com.tenzy.toolkit] not in whitelist
+12-25 22:06:40.917 W/dex2oat32( 5496): Verification of void com.handytools.app.ComposableSingletons$PartialsOnDeviceTestKt$lambda-24$1.<init>() took 295.342ms (13.54 bytecodes/s) (784B approximate peak alloc)
+12-25 22:06:40.949 W/dex2oat32( 5496): Verification of void com.handytools.app.ComposableSingletons$PartialsOnDeviceTestKt$lambda-14$1.invoke(androidx.compose.runtime.Composer, int) took 330.437ms (169.47 bytecodes/s) (1672B approximate peak alloc)
+12-25 22:06:41.106 W/dex2oat32( 5496): Verification of kotlin.Unit com.handytools.app.CutoutGoogleTest$itArrivesAndCutsOutACat$1.invokeSuspend$lambda$2(kotlin.jvm.internal.Ref$IntRef, float) took 102.314ms (469.14 bytecodes/s) (1224B approximate peak alloc)
+12-25 22:06:41.425 W/dex2oat32( 5496): Verification of void com.handytools.app.InvoicesOnDeviceTest.start() took 119.085ms (92.37 bytecodes/s) (880B approximate peak alloc)
+12-25 22:06:41.453 W/dex2oat32( 5496): Verification of void com.handytools.app.JobsKeepOnDeviceTest.convertGoesOnWhenItsPageIsClosed() took 126.876ms (2151.69 bytecodes/s) (3816B approximate peak alloc)
+12-25 22:06:41.470 I/iorapd  (  424): Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.tenzy.toolkit.test/0/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity/raw_traces/1798236401448436305.perfetto_trace.pb
+12-25 22:06:42.002 I/BPARITY ( 5316): BPARITY|textstudio fix: Hey priya, I'm gonna send the slides tomorrow. Can't make the call, sorry!!
+12-25 22:06:42.119 W/GooglePlayServicesUtil( 5316): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-25 22:06:42.120 W/GooglePlayServicesUtil( 5316): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-25 22:06:42.690 V/installd(  423): DexInv: --- END '/data/app/~~0mVejxFHtl5kmQcYZ-9zqw==/com.tenzy.toolkit.test-th5cmsoqEPwPlwcXcKExfg==/base.apk' (success) ---
+12-25 22:06:42.994 I/PackageDexOptimizer(  494): Running dexopt (dexoptNeeded=1) on: /data/app/~~dJathGWg7VUVQq0LXrtT0w==/com.tenzy.toolkit-l4HIKRXWEbG1MesELL473Q==/base.apk pkg=com.tenzy.toolkit isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~dJathGWg7VUVQq0LXrtT0w==/com.tenzy.toolkit-l4HIKRXWEbG1MesELL473Q==/oat classLoaderContext=PCL[]{}
+12-25 22:06:42.995 V/installd(  423): DexInv: --- BEGIN '/data/app/~~dJathGWg7VUVQq0LXrtT0w==/com.tenzy.toolkit-l4HIKRXWEbG1MesELL473Q==/base.apk' ---
+12-25 22:06:43.003 I/dex2oat32( 5632): /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~dJathGWg7VUVQq0LXrtT0w==/com.tenzy.toolkit-l4HIKRXWEbG1MesELL473Q== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-25 22:06:43.170 W/GooglePlayServicesUtil( 5316): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-25 22:06:43.179 W/GooglePlayServicesUtil( 5316): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-25 22:06:43.261 I/BPARITY ( 5316): BPARITY|textstudio formal: Hello priya, I am going to send the slides tomorrow. Cannot make the call, I apologize.
+12-25 22:06:45.228 W/GooglePlayServicesUtil( 5316): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-25 22:06:45.228 W/GooglePlayServicesUtil( 5316): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-25 22:06:45.732 I/BPARITY ( 5316): BPARITY|textstudio reply: Hi Priya, /  / About “Could you send the Q3 slides by Friday?”: yes, happy to! /  / Thanks
+12-25 22:06:46.672 W/GooglePlayServicesUtil( 5316): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-25 22:06:46.704 W/GooglePlayServicesUtil( 5316): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-25 22:06:47.095 I/BPARITY ( 5316): BPARITY|textstudio subjects: Regarding: Budget review friday / Question about budget review friday / Budget review friday by Friday / Follow-up: budget review friday / Quick note on budget review friday
+12-25 22:06:47.105 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 22:06:49.038 I/TestRunner( 5316): finished: textStudioDoesEveryJobWithoutThePhonesAi(com.handytools.app.BuilderParityScreensTest)
+12-25 22:06:49.040 I/TestRunner( 5316): started: planMyDayHandsAWorryToThinkItThrough(com.handytools.app.BuilderParityScreensTest)
+12-25 22:06:49.093 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.tenzy.toolkit/androidx.activity.ComponentActivity} from uid 10167
+12-25 22:06:49.521 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/androidx.activity.ComponentActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:06:49.583 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/androidx.activity.ComponentActivity: +427ms
+12-25 22:06:51.011 I/m.tenzy.toolki( 5316): Compiler allocated 5262KB to compile void com.handytools.app.ui.PowerToolKt.PowerToolPage-cE-mTA8(java.lang.String, java.util.List, int, kotlin.jvm.functions.Function1, java.util.List, androidx.compose.ui.graphics.Color, boolean, kotlin.jvm.functions.Function3, androidx.compose.runtime.Composer, int, int)
+12-25 22:06:51.342 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 22:06:51.651 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit.test/0/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:06:51.655 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +307ms
+12-25 22:06:51.794 I/TestRunner( 5316): finished: planMyDayHandsAWorryToThinkItThrough(com.handytools.app.BuilderParityScreensTest)
+12-25 22:06:51.796 I/TestRunner( 5316): started: thePostFinishCardMakesTheVideoReadyAndShowsIt(com.handytools.app.BuilderParityScreensTest)
+12-25 22:06:51.963 W/ActivityTaskManager(  494): Duplicate finish request for r=ActivityRecord{57c1196 u0 com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t16 f}}
+12-25 22:06:51.963 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.tenzy.toolkit/androidx.activity.ComponentActivity} from uid 10167
+12-25 22:06:52.370 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/androidx.activity.ComponentActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:06:52.375 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/androidx.activity.ComponentActivity: +399ms
+12-25 22:06:52.661 V/AvrcpMediaPlayerList(  686): onActiveSessionsChanged: number of controllers: 0
+12-25 22:06:57.945 I/MediaFocusControl(  494): requestAudioFocus() from uid/pid 10167/5316 clientId=android.media.AudioManager@f6b4f8e callingPack=com.tenzy.toolkit req=1 flags=0x0 sdk=36
+12-25 22:06:58.039 D/MediaPlayerNative( 5316): getMetadata
+12-25 22:06:58.288 W/dex2oat32( 5632): Verification of kotlin.Unit com.handytools.app.tools.contacts.ContactsScreenKt$PlanDialog$4.invoke$lambda$22$lambda$4$lambda$3(android.content.Context, androidx.compose.runtime.MutableState) took 146.475ms (409.62 bytecodes/s) (1600B approximate peak alloc)
+12-25 22:06:58.443 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.contacts.ContactsScreenKt.Results(com.handytools.app.tools.contacts.Finding, java.util.List, java.util.Map, java.util.Map, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int) took 163.833ms (26056.93 bytecodes/s) (84960B approximate peak alloc)
+12-25 22:06:58.619 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.billsplit.BillSplitScreenKt$BillSplitScreen$1$7.invoke(androidx.compose.runtime.Composer, int) took 119.764ms (27453.98 bytecodes/s) (52552B approximate peak alloc)
+12-25 22:06:58.632 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.parksign.ComposableSingletons$ParkSignScreenKt.<clinit>() took 106.551ms (328.48 bytecodes/s) (1208B approximate peak alloc)
+12-25 22:06:58.823 W/dex2oat32( 5632): Verification of com.handytools.app.tools.parksign.ParkSign$Answer com.handytools.app.tools.parksign.ParkSign.answer(java.lang.String, java.time.LocalDateTime) took 188.588ms (4554.89 bytecodes/s) (15456B approximate peak alloc)
+12-25 22:06:58.839 W/MediaPlayerNative( 5316): info/warning (3, 0)
+12-25 22:06:59.019 W/dex2oat32( 5632): Verification of java.lang.Object com.handytools.app.data.NotifDao_Impl.clear(kotlin.coroutines.Continuation) took 116.899ms (111.21 bytecodes/s) (1048B approximate peak alloc)
+12-25 22:06:59.070 W/dex2oat32( 5632): Verification of void com.handytools.app.data.NotifDao_Impl$5.<init>(com.handytools.app.data.NotifDao_Impl, com.handytools.app.data.NotifEntry) took 232.493ms (34.41 bytecodes/s) (840B approximate peak alloc)
+12-25 22:06:59.097 I/AndroidIME( 1421): AbstractIme.onActivate():84 LatinIme.onActivate() : EditorInfo = Package = com.tenzy.toolkit : Type = Text : Learning = Enable : Suggestion = Show : AutoCorrection = Enable : Microphone = Show : NoPersonalizedLearning = Disable : AutoStartVoiceInput = Disable, IncognitoMode = false
+12-25 22:06:59.197 I/ConversationToQueryExtension( 1421): ConversationToQueryExtension.isEnabledForHostApp():252 Conv2Query not enabled due to current app [com.tenzy.toolkit] not in whitelist
+12-25 22:06:59.369 I/BPARITY ( 5316): BPARITY|post card ok
+12-25 22:06:59.427 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 22:06:59.931 W/dex2oat32( 5632): Verification of java.lang.String com.handytools.app.tools.Hollow.say(android.content.Context, java.util.List, boolean) took 148.657ms (3168.36 bytecodes/s) (11432B approximate peak alloc)
+12-25 22:07:00.057 W/dex2oat32( 5632): Verification of java.lang.Object com.handytools.app.tools.CountedDays$$ExternalSyntheticLambda4.invoke(java.lang.Object) took 986.312ms (11.15 bytecodes/s) (1000B approximate peak alloc)
+12-25 22:07:00.189 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.KeepGoing.end$lambda$4(kotlin.Pair) took 257.854ms (147.37 bytecodes/s) (1424B approximate peak alloc)
+12-25 22:07:00.254 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.KeptPageKt.ReadyLine(androidx.compose.ui.Modifier, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int) took 103.088ms (9360.87 bytecodes/s) (20080B approximate peak alloc)
+12-25 22:07:00.325 W/dex2oat32( 5632): Verification of java.lang.Object com.handytools.app.tools.LongSpeech$make$4$1.invokeSuspend(java.lang.Object) took 134.566ms (832.30 bytecodes/s) (2632B approximate peak alloc)
+12-25 22:07:00.489 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.PickLineKt.PickLineBar(androidx.compose.runtime.Composer, int) took 100.993ms (12911.70 bytecodes/s) (25056B approximate peak alloc)
+12-25 22:07:00.534 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.Trouble.setPicked(java.util.List) took 120.847ms (66.20 bytecodes/s) (856B approximate peak alloc)
+12-25 22:07:00.683 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.measure.MeasureScreenKt$MeasureScreen$3.invoke(androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int) took 101.830ms (27712.70 bytecodes/s) (45672B approximate peak alloc)
+12-25 22:07:00.721 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.measure.ArMeasure.<clinit>() took 161.835ms (80.33 bytecodes/s) (944B approximate peak alloc)
+12-25 22:07:00.882 V/MediaPlayer( 5316): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:07:00.882 V/MediaPlayer( 5316): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:07:00.882 V/MediaPlayer( 5316): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:07:00.882 V/MediaPlayer( 5316): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:07:01.002 I/TestRunner( 5316): finished: thePostFinishCardMakesTheVideoReadyAndShowsIt(com.handytools.app.BuilderParityScreensTest)
+12-25 22:07:01.055 I/TestRunner( 5316): started: measureWithoutArOffersTheRulerAndAPhoto(com.handytools.app.ParityScreensTest)
+12-25 22:07:01.079 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.tenzy.toolkit/androidx.activity.ComponentActivity} from uid 10167
+12-25 22:07:01.208 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.diary.DayDiaryScreenKt.DiaryCalendar(androidx.compose.runtime.Composer, int) took 132.901ms (34265.86 bytecodes/s) (93616B approximate peak alloc)
+12-25 22:07:01.413 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/androidx.activity.ComponentActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:07:01.414 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/androidx.activity.ComponentActivity: +333ms
+12-25 22:07:01.563 W/dex2oat32( 5632): Verification of java.lang.String com.handytools.app.tools.diary.DiaryMore.text(java.util.List, kotlin.jvm.functions.Function1) took 290.841ms (237.24 bytecodes/s) (1824B approximate peak alloc)
+12-25 22:07:01.799 I/m.tenzy.toolki( 5316): Compiler allocated 5066KB to compile void com.handytools.app.ui.PowerToolKt.PowerToolPage-cE-mTA8(java.lang.String, java.util.List, int, kotlin.jvm.functions.Function1, java.util.List, androidx.compose.ui.graphics.Color, boolean, kotlin.jvm.functions.Function3, androidx.compose.runtime.Composer, int, int)
+12-25 22:07:02.112 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 22:07:02.188 W/dex2oat32( 5632): Verification of kotlin.Unit com.handytools.app.tools.pdf.PdfProtectScreenKt$PdfProtectScreen$2$3$3.$r8$lambda$9vnB_J8VCJMWHBZwIjOLwUmT4Eg(androidx.compose.runtime.MutableState, boolean) took 172.342ms (29.01 bytecodes/s) (728B approximate peak alloc)
+12-25 22:07:02.495 W/dex2oat32( 5632): Verification of java.lang.Object com.handytools.app.tools.sticker.StickerMakerScreenKt$StickerMakerScreen$addToWhatsApp$1.invokeSuspend(java.lang.Object) took 189.819ms (2781.59 bytecodes/s) (10256B approximate peak alloc)
+12-25 22:07:02.831 W/dex2oat32( 5632): Verification of void com.handytools.app.ui.HomeScreenKt.HomeScreen(kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int) took 254.828ms (18043.50 bytecodes/s) (115024B approximate peak alloc)
+12-25 22:07:02.837 W/dex2oat32( 5632): Verification of void com.handytools.app.ui.HomeTabsScreenKt.HomeTabsScreen(kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int) took 252.708ms (46591.26 bytecodes/s) (299352B approximate peak alloc)
+12-25 22:07:02.924 I/TestRunner( 5316): finished: measureWithoutArOffersTheRulerAndAPhoto(com.handytools.app.ParityScreensTest)
+12-25 22:07:02.926 I/TestRunner( 5316): started: aWrittenTimePinsItsStep(com.handytools.app.ParityScreensTest)
+12-25 22:07:02.996 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.tenzy.toolkit/androidx.activity.ComponentActivity} from uid 10167
+12-25 22:07:03.221 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.builder.BuilderSheetsKt$SheetsScreen$1$2$2.invoke(androidx.compose.runtime.Composer, int) took 163.728ms (16869.41 bytecodes/s) (44104B approximate peak alloc)
+12-25 22:07:03.346 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/androidx.activity.ComponentActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:07:03.346 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/androidx.activity.ComponentActivity: +343ms
+12-25 22:07:03.548 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.builder.BuilderScreenKt.BuilderScreen(androidx.compose.runtime.Composer, int) took 495.627ms (22541.14 bytecodes/s) (247936B approximate peak alloc)
+12-25 22:07:03.608 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 22:07:03.751 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.builder.BuilderScreenKt.ChainRunScreen(com.handytools.app.tools.builder.Chain, android.net.Uri, com.handytools.app.tools.builder.Kind, java.lang.String, java.util.List, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int) took 164.375ms (63208.95 bytecodes/s) (266336B approximate peak alloc)
+12-25 22:07:03.830 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit.test/0/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:07:03.830 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +163ms
+12-25 22:07:03.885 I/TestRunner( 5316): finished: aWrittenTimePinsItsStep(com.handytools.app.ParityScreensTest)
+12-25 22:07:03.963 I/TestRunner( 5316): started: audioLabTunesGeneratesAndEjects(com.handytools.app.ParityScreensTest)
+12-25 22:07:04.026 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.tenzy.toolkit/androidx.activity.ComponentActivity} from uid 10167
+12-25 22:07:04.058 W/ActivityTaskManager(  494): Duplicate finish request for r=ActivityRecord{af4742a u0 com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t22 f}}
+12-25 22:07:04.161 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.builder.PlanPageKt.WhichWay(com.handytools.app.tools.builder.Describe$Said$Ask, java.lang.String, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int) took 271.331ms (6998.83 bytecodes/s) (41032B approximate peak alloc)
+12-25 22:07:04.420 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/androidx.activity.ComponentActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:07:04.421 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/androidx.activity.ComponentActivity: +393ms
+12-25 22:07:04.515 W/dex2oat32( 5632): Verification of java.lang.Object com.handytools.app.tools.power.BillDue.scan$app_debug(android.content.Context, java.util.List, com.handytools.app.tools.power.DocScanFilter, java.time.LocalDate, kotlin.coroutines.Continuation) took 296.870ms (1226.12 bytecodes/s) (7896B approximate peak alloc)
+12-25 22:07:05.270 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.power.RestAudio.play(android.content.Context, com.handytools.app.tools.power.NoiseSynth$Mix) took 135.469ms (1099.88 bytecodes/s) (3216B approximate peak alloc)
+12-25 22:07:05.312 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.power.RestService.show() took 101.323ms (5112.34 bytecodes/s) (9944B approximate peak alloc)
+12-25 22:07:05.465 W/dex2oat32( 5632): Verification of java.lang.Object com.handytools.app.tools.power.SafetyToolScreenKt$ResultCard$1$1.invokeSuspend(java.lang.Object) took 132.273ms (2903.07 bytecodes/s) (7272B approximate peak alloc)
+12-25 22:07:05.693 W/dex2oat32( 5632): Verification of java.lang.Object com.handytools.app.tools.power.SafetyToolScreenKt$SafetyToolScreen$msgPicker$1$1$1.invokeSuspend(java.lang.Object) took 190.977ms (649.29 bytecodes/s) (3024B approximate peak alloc)
+12-25 22:07:05.706 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.power.TranslateToolScreenKt$TranslateToolScreen$8$12.invoke(androidx.compose.runtime.Composer, int) took 148.242ms (6988.53 bytecodes/s) (17032B approximate peak alloc)
+12-25 22:07:06.463 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.menu.MenuScreenKt$DishRow$1.invoke(androidx.compose.runtime.Composer, int) took 138.437ms (20406.36 bytecodes/s) (51096B approximate peak alloc)
+12-25 22:07:06.865 W/dex2oat32( 5632): Verification of void com.handytools.app.tools.invoice.QuickInvoiceScreenKt$QuickInvoiceScreen$3.invoke(androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int) took 367.258ms (31765.13 bytecodes/s) (236376B approximate peak alloc)
+12-25 22:07:08.063 I/AppsFilter(  494): interaction: PackageSetting{fe442eb com.tenzy.toolkit/10167} -> PackageSetting{23833d com.google.android.googlequicksearchbox/10123} BLOCKED
+12-25 22:07:08.063 I/AppsFilter(  494): interaction: PackageSetting{772e6e1 com.tenzy.toolkit.test/10168} -> PackageSetting{23833d com.google.android.googlequicksearchbox/10123} BLOCKED
+12-25 22:07:08.118 V/AvrcpMediaPlayerList(  686): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 22:07:08.118 D/AvrcpMediaPlayerList(  686): Name of package changed: com.google.android.googlequicksearchbox
+12-25 22:07:08.368 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 22:07:09.224 I/TestRunner( 5316): finished: audioLabTunesGeneratesAndEjects(com.handytools.app.ParityScreensTest)
+12-25 22:07:09.227 I/TestRunner( 5316): started: measuringFromAPhotoWithACardInIt(com.handytools.app.ParityScreensTest)
+12-25 22:07:09.238 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.tenzy.toolkit/androidx.activity.ComponentActivity} from uid 10167
+12-25 22:07:09.733 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/androidx.activity.ComponentActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:07:09.734 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/androidx.activity.ComponentActivity: +492ms
+12-25 22:07:11.517 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 22:07:12.146 I/TestRunner( 5316): finished: measuringFromAPhotoWithACardInIt(com.handytools.app.ParityScreensTest)
+12-25 22:07:12.148 I/TestRunner( 5316): started: planMyDayTurnsADumpIntoATimedPlanAndKeepsUp(com.handytools.app.ParityScreensTest)
+12-25 22:07:12.173 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.tenzy.toolkit/androidx.activity.ComponentActivity} from uid 10167
+12-25 22:07:12.243 W/ActivityTaskManager(  494): Duplicate finish request for r=ActivityRecord{dfa1013 u0 com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t26 f}}
+12-25 22:07:12.689 I/chatty  ( 5632): uid=50167(com.tenzy.toolkit) /apex/com.android.art/bin/dex2oat32 identical 1 line
+12-25 22:07:12.879 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/androidx.activity.ComponentActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:07:12.880 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/androidx.activity.ComponentActivity: +478ms
+12-25 22:07:17.579 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 22:07:18.771 I/TestRunner( 5316): finished: planMyDayTurnsADumpIntoATimedPlanAndKeepsUp(com.handytools.app.ParityScreensTest)
+12-25 22:07:18.781 I/TestRunner( 5316): started: seeReadMagnifiesInYellowOnBlack(com.handytools.app.ParityScreensTest)
+12-25 22:07:18.804 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.tenzy.toolkit/androidx.activity.ComponentActivity} from uid 10167
+12-25 22:07:19.211 D/ArtManagerInternalImpl(  494): /data/misc/iorapd/com.tenzy.toolkit/3/androidx.activity.ComponentActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:07:19.211 I/ActivityTaskManager(  494): Displayed com.tenzy.toolkit/androidx.activity.ComponentActivity: +384ms
+12-25 22:07:19.556 I/AppsFilter(  494): interaction: PackageSetting{fe442eb com.tenzy.toolkit/10167} -> PackageSetting{cc4ae2b com.google.android.tts/10130} BLOCKED
+12-25 22:07:19.730 I/m.tenzy.toolki( 5316): Compiler allocated 5262KB to compile void com.handytools.app.ui.PowerToolKt.PowerToolPage-cE-mTA8(java.lang.String, java.util.List, int, kotlin.jvm.functions.Function1, java.util.List, androidx.compose.ui.graphics.Color, boolean, kotlin.jvm.functions.Function3, androidx.compose.runtime.Composer, int, int)
+12-25 22:07:21.496 V/installd(  423): DexInv: --- END '/data/app/~~dJathGWg7VUVQq0LXrtT0w==/com.tenzy.toolkit-l4HIKRXWEbG1MesELL473Q==/base.apk' (success) ---
+12-25 22:07:21.984 I/BackgroundDexOptService(  494): Pinning optimized code {com.tenzy.toolkit.test, android, com.tenzy.toolkit}
+12-25 22:07:21.985 D/IorapForwardingService(  494): onPackagesUpdated: com.tenzy.toolkit.test
+12-25 22:07:21.993 D/IorapForwardingService(  494): onPackagesUpdated: com.tenzy.toolkit
+12-25 22:07:26.030 I/CameraService(  416): CameraService::connect call (PID -1 "com.tenzy.toolkit", camera ID 1) for HAL version default and Camera API version 2
+12-25 22:07:26.032 I/Camera2ClientBase(  416): Camera 1: Opened. Client: com.tenzy.toolkit (PID 5316, UID 10167)
+12-25 22:07:19.569 I/AppsFilter(  494): interaction: PackageSetting{fe442eb com.tenzy.toolkit/10167} -> PackageSetting{cc4ae2b com.google.android.tts/10130} BLOCKED
+12-25 22:07:29.792 I/ActivityTaskManager(  494): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 22:07:31.073 I/TestRunner( 5316): finished: seeReadMagnifiesInYellowOnBlack(com.handytools.app.ParityScreensTest)
+12-25 22:07:31.075 I/TestRunner( 5316): run finished: 11 tests, 1 failed, 0 ignored
+12-25 22:07:31.086 I/ActivityManager(  494): Force stopping com.tenzy.toolkit appid=10167 user=0: finished inst
+12-25 22:07:31.086 I/ActivityManager(  494): Killing 5316:com.tenzy.toolkit/u0a167 (adj 0): stop com.tenzy.toolkit due to finished inst
+12-25 22:07:31.110 I/AndroidRuntime( 5302): VM exiting with result code 0.
+12-25 22:07:31.294 I/Camera2ClientBase(  416): Closed Camera 1. Client was: com.tenzy.toolkit (PID 5316, UID 10167)
