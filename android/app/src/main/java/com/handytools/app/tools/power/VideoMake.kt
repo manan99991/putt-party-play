@@ -37,21 +37,33 @@ object VideoMake {
                 b.build().also { it.start(item, out.absolutePath) }
             }
             if (why != null) android.util.Log.w("VideoMake", why)
-            ok = why == null && out.length() > 0L
-        } finally { if (!ok) out.delete() }
+            // Finished is not enough: it has to hold a picture (a damaged file could "finish" as an empty one).
+            ok = why == null && VideoRescue.usable(ctx, out)
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e
+        } catch (e: Throwable) { android.util.Log.w("VideoMake", e) } finally { if (!ok) out.delete() }
         return out.takeIf { ok }
     }
+    /** What the last job wants said along with its result (a damaged file saved in part). Read once. */
+    @Volatile private var said: String? = null
+    fun takeNote(): String? = said.also { said = null }
+    /** The full re-make failed: everything that can be read is copied out as it is. */
+    private fun rescue(ctx: Context, uri: Uri, sound: Boolean, from: Long = 0L, to: Long = Long.MAX_VALUE): File? =
+        VideoRescue.copyOut(ctx, uri, sound, from, to)?.let { (f, s) -> said = VideoRescue.note(s); f }
     private fun item(ctx: Context, uri: Uri, effects: List<Effect> = emptyList()) = EditedMediaItem.Builder(Hidden.film(ctx, uri)).setEffects(Effects(emptyList(), effects))
 
     /** Under [target] bytes, or as near as this phone gets, and never bigger than it was. */
     suspend fun shrink(ctx: Context, uri: Uri, target: Long, progress: (Float) -> Unit): Smaller.Video? = Smaller.video(ctx, uri, target) { n, h, rate ->
         export(ctx, item(ctx, uri, if (h > 0) listOf(Presentation.createForHeight(h)) else emptyList()).build(), { progress(if (n == 0) it * 0.9f else 0.9f + 0.05f * (n - 1 + it)) }, rate)
     }
-    suspend fun mp4(ctx: Context, uri: Uri, progress: (Float) -> Unit) = export(ctx, item(ctx, uri).build(), progress)
-    suspend fun mute(ctx: Context, uri: Uri, progress: (Float) -> Unit) = export(ctx, item(ctx, uri).setRemoveAudio(true).build(), progress)
+    suspend fun mp4(ctx: Context, uri: Uri, progress: (Float) -> Unit): File? { said = null; return runCatching { export(ctx, item(ctx, uri).build(), progress) }.getOrNull() ?: rescue(ctx, uri, sound = true) }
+    suspend fun mute(ctx: Context, uri: Uri, progress: (Float) -> Unit): File? { said = null; return runCatching { export(ctx, item(ctx, uri).setRemoveAudio(true).build(), progress) }.getOrNull() ?: rescue(ctx, uri, sound = false) }
     suspend fun trim(ctx: Context, uri: Uri, from: Long, to: Long, progress: (Float) -> Unit): File? {
-        val clip = MediaItem.Builder().setUri(uri).setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(from).setEndPositionMs(Hidden.end(ctx, uri, to)).build()).build()
-        return export(ctx, EditedMediaItem.Builder(clip).build(), progress)
+        said = null
+        val made = runCatching {
+            val clip = MediaItem.Builder().setUri(uri).setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(from).setEndPositionMs(Hidden.end(ctx, uri, to)).build()).build()
+            export(ctx, EditedMediaItem.Builder(clip).build(), progress)
+        }.getOrNull()
+        return made ?: rescue(ctx, uri, sound = true, from, to)
     }
     /** [rate] times as fast (0.5 is slow motion): see [Pace]. */
     suspend fun speed(ctx: Context, uri: Uri, rate: Double, progress: (Float) -> Unit) = Pace.make(ctx, uri, rate, progress)

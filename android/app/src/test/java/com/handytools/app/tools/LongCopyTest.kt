@@ -1,6 +1,7 @@
 package com.handytools.app.tools
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.nio.file.Files
 
@@ -14,7 +15,7 @@ class LongCopyTest {
     }
 
     @Test fun aLongTextIsCopiedWholeAsAFile() {
-        assert(hourOfTalk.length > LongCopy.FITS)
+        assertTrue(hourOfTalk.length > LongCopy.FITS)
         assertEquals(LongCopy.Way.FILE, LongCopy.way(hourOfTalk))
         val dir = Files.createTempDirectory("copy").toFile()
         val f = LongCopy.write(dir, hourOfTalk)
@@ -24,5 +25,5 @@ class LongCopyTest {
     }
 
     /** What fits in one clipboard message: two bytes a character, well under Android's 1 MB. */
-    @Test fun whatGoesAsTextAlwaysFits() = assert(LongCopy.FITS * 2 < 1_000_000 / 2)
+    @Test fun whatGoesAsTextAlwaysFits() = assertTrue(LongCopy.FITS * 2 < 1_000_000 / 2)
 }
