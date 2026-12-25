@@ -1,0 +1,156 @@
+name: Android bug hunt
+# The automatic bug hunt (25 Dec, Manan: find whole classes of bugs before he does). Nightly (dispatched by main's
+# bughunt-nightly.yml) and on demand. On an emulator (Android 14):
+#   1 file matrix  — every corpus file through the reader, Open with and Share; what the page says
+#   2 requests     — the 1,243-request Ask set + Manan's own through Home search and Describe it (plain JVM test)
+#   3 crawl        — every screen before/after keyboard, mic, Share sheet, background, turning; again dark + biggest text
+#   4 monkey       — random events per tool; crash, ANR or a >2 s freeze (over 120 skipped frames)
+# Out: bughunt-android.log on ci-logs (the short list) + an artifact with screenshots.
+on:
+  push:
+    branches: [tenzy-bughunt-android]
+    paths: [".github/workflows/bughunt-android.yml", ".github/tools/bughunt/**", ".github/bughunt-android.trigger"]
+  workflow_dispatch:
+    inputs:
+      monkey_events: { description: "random events per tool", default: "400" }
+      sweeps: { description: "files,requests,crawl,monkey", default: "files,requests,crawl,monkey" }
+permissions: { contents: write }
+concurrency: { group: bughunt-android, cancel-in-progress: true }
+env:
+  SWEEPS: ${{ inputs.sweeps || 'files,requests,crawl,monkey' }}
+  EVENTS: ${{ inputs.monkey_events || '400' }}
+  PKG: com.tenzy.toolkit
+jobs:
+  requests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      - name: Requests through search and Describe
+        working-directory: android
+        run: |
+          set +e
+          for t in 1 2 3; do gradle --no-daemon -q help >/dev/null 2>&1 && break; sleep 30; done
+          BUGHUNT=1 gradle --no-daemon testDebugUnitTest --tests 'com.handytools.app.ui.BugHuntRequestsTest' --warning-mode none 2>&1 | tail -30
+          cat app/build/test-results/testDebugUnitTest/*BugHunt*.xml 2>/dev/null | grep -aoE "BUGHUNT\|[^<]*" > ../requests.log
+          grep -c FAIL ../requests.log; grep SUM ../requests.log
+          exit 0
+      - uses: actions/upload-artifact@v4
+        with: { name: bughunt-android-requests, path: requests.log, retention-days: 3 }
+
+  device:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; df -h / | tail -1
+      - name: Make the corpus into the test build
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg p7zip-full libreoffice-writer libreoffice-calc >/dev/null
+          pip install -q pillow pillow-heif tifffile numpy python-pptx
+          python3 .github/tools/bughunt/make-corpus.py corpus --huge-mb 600
+          A=android/app/src/androidTest/assets/bughunt; mkdir -p $A; cp corpus/manifest.tsv $A/
+          for f in $(cut -f1 corpus/manifest.tsv); do case $f in huge-*) ;; *) cp "corpus/$f" $A/;; esac; done; du -sh $A
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      - name: Build the app + its on-device tests
+        working-directory: android
+        run: |
+          for t in 1 2 3; do gradle --no-daemon -q help >/dev/null 2>&1 && break; sleep 30; done
+          gradle --no-daemon -Pkotlin.incremental=false assembleDebug assembleDebugAndroidTest -PinternalUnlock=true --warning-mode none 2>&1 | grep -E "^e: |BUILD" ; test -f app/build/outputs/apk/debug/app-debug.apk
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Boot the emulator, install
+        run: |
+          export ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"; echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"; echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          I="system-images;android-34;google_apis;x86_64"; yes | sdkmanager "$I" >/dev/null 2>&1
+          echo no | avdmanager create avd --force --name dev --package "$I" --device pixel_6 | tail -1
+          nohup emulator -avd dev -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -memory 4096 > emulator.log 2>&1 &
+          timeout 180 adb wait-for-device
+          for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 5; done; sleep 30
+          adb logcat -G 16M; for s in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $s 0; done
+          O=android/app/build/outputs/apk; adb install -r -g $O/debug/app-debug.apk; adb install -r -g $O/androidTest/debug/app-debug-androidTest.apk
+      - name: 1 Files
+        if: contains(env.SWEEPS, 'files')
+        timeout-minutes: 90
+        run: |
+          adb logcat -c
+          timeout 85m adb shell am instrument -w -e bughunt 1 -e class com.handytools.app.BugHuntOnDeviceTest#everyCorpusFileOpensHonestly $PKG.test/androidx.test.runner.AndroidJUnitRunner | tail -5
+          adb logcat -d | grep -aoE "BUGHUNT\|.*" > files.log; grep -c FAIL files.log || true
+      - name: 3 Crawl (light) then (dark, biggest text)
+        if: contains(env.SWEEPS, 'crawl')
+        timeout-minutes: 120
+        run: |
+          for p in light dark-bigtext; do
+            if [ $p = dark-bigtext ]; then adb shell cmd uimode night yes; adb shell settings put system font_scale 2.0; fi
+            for n in 1 2 3 4; do adb logcat -c
+              timeout 25m adb shell am instrument -w -e bughunt 1 -e pass $p -e class com.handytools.app.BugHuntOnDeviceTest#crawl$n $PKG.test/androidx.test.runner.AndroidJUnitRunner | tail -3
+              adb logcat -d | grep -aoE "BUGHUNT\|.*" >> crawl.log
+              adb logcat -d | grep -aE "FATAL EXCEPTION|AndroidRuntime: (Process|java\.|kotlin\.|Caused)" | head -8 | sed "s/^/BUGHUNT|FAIL|crash|$p crawl$n|/" >> crawl.log
+            done
+          done
+          adb shell cmd uimode night no; adb shell settings put system font_scale 1.0; grep -c FAIL crawl.log || true
+      - name: 4 Monkey
+        if: contains(env.SWEEPS, 'monkey')
+        timeout-minutes: 120
+        run: |
+          mkdir -p shots
+          ROUTES=$(grep -ohE 'HTool\("[a-z0-9]+"' -r android/app/src/main/java | sed 's/HTool("//;s/"//' | sort -u)
+          for r in $ROUTES; do
+            adb logcat -c
+            adb shell am start -W -n $PKG/com.handytools.app.MainActivity --es route $r >/dev/null 2>&1; sleep 2
+            timeout 240 adb shell monkey -p $PKG --throttle 120 --pct-syskeys 0 --pct-appswitch 0 --ignore-security-exceptions -s $RANDOM -v $EVENTS > monkey-$r.txt 2>&1
+            L=$(adb logcat -d)
+            echo "BUGHUNT|MONKEY|$r|$(grep -c ':Sending' monkey-$r.txt) events"
+            if echo "$L" | grep -qE "FATAL EXCEPTION|Process: $PKG"; then
+              W=$(echo "$L" | grep -A3 -E "FATAL EXCEPTION" | grep -aoE "(java|kotlin|android)\.[A-Za-z.]+(Exception|Error)[^\r]{0,120}" | head -1)
+              adb exec-out screencap -p > shots/monkey-$r-crash.png; echo "BUGHUNT|FAIL|crash|monkey · $r|crashed: $W|shot=monkey-$r-crash.png"
+            fi
+            if echo "$L" | grep -qE "ANR in $PKG"; then adb exec-out screencap -p > shots/monkey-$r-anr.png; echo "BUGHUNT|FAIL|anr|monkey · $r|app not responding: $(echo "$L" | grep -m1 -A1 'ANR in' | tail -1 | cut -c1-120)|shot=monkey-$r-anr.png"; fi
+            F=$(echo "$L" | grep -aoE "Skipped [0-9]+ frames" | awk '{print $2}' | sort -n | tail -1)
+            [ -n "$F" ] && [ "$F" -gt 120 ] && echo "BUGHUNT|FAIL|freeze|monkey · $r|the screen froze ~$((F*16/1000)) s ($F frames skipped)"
+            adb shell am force-stop $PKG
+          done | tee monkey.log | grep -E "FAIL" | head -60
+      - name: The short list
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          adb pull /sdcard/Android/data/$PKG/files/bughunt shots/ 2>/dev/null || true
+          python3 .github/tools/bughunt/report.py bughunt-android.md files.log crawl.log monkey.log
+          { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID (requests are in bughunt-android-requests)"; cat bughunt-android.md; echo; echo "## every file"; grep -ahoE "BUGHUNT\|FILE\|.*" files.log | sort -u; } > bughunt-android.log
+          cat bughunt-android.md >> "$GITHUB_STEP_SUMMARY"
+          bash .github/tools/bughunt/publish-small.sh bughunt-android bughunt-android.log || true
+          bash .github/tools/bughunt/publish-small.sh bughunt-android-json bughunt-android.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bughunt-android-findings
+          retention-days: 14
+          path: |
+            bughunt-android.*
+            shots
+            *.log
+
+  report-requests:
+    needs: [requests]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github/tools/bughunt }
+      - uses: actions/download-artifact@v4
+        with: { name: bughunt-android-requests }
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          python3 .github/tools/bughunt/report.py bughunt-android-requests.md requests.log
+          cat bughunt-android-requests.md >> "$GITHUB_STEP_SUMMARY"
+          bash .github/tools/bughunt/publish-small.sh bughunt-android-requests bughunt-android-requests.md || true
+          bash .github/tools/bughunt/publish-small.sh bughunt-android-requests-json bughunt-android-requests.json || true
