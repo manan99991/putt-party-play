@@ -1,1 +1,1 @@
-HandyToolsTests/PlanKeepTests HandyToolsTests/SameFaultTests HandyToolsTests/SafetyGateTests HandyToolsTests/DescribeTests HandyToolsTests/DescribeFrenchCutTests
+HandyToolsTests/WowEverydayTests HandyToolsUITests/SendSheetTests HandyToolsUITests/ShareButtonTests
