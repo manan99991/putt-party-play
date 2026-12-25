@@ -93,7 +93,7 @@ SCORE|newwish|w92|unclear|tool-fitit,tool-video|false|||make this a 3d model|unc
 SCORE|newwish|w93|unclear|chain-receipt-run,tool-warranty|false||||unclear -|hmm
 SCORE|newwish|w94|unclear|tool-pdfsign,tool-pdfconvert|false||||unclear -|help
 SCORE|newwish|w95|do|tool-scan|true||||do photo-to-pdf,scan|haz un pdf
-SCORE|newwish|w96|do|word,tool-pdfconvert,tool-textstudio|false||||do pdfconvert|convertir en word
+SCORE|newwish|w96|do|tool-pdfconvert,word,tool-textstudio|false||||do pdfconvert|convertir en word
 SCORE|newwish|w97|do|tool-translate,tool-menu|true|readText+translate|||do translate,photo-translate|übersetzen
 SCORE|newwish|w98|do|tool-fitit,tool-video|true||||do fitit,video-email|plus petit
 SCORE|newwish|w99|unclear|tool-billsplit,chain-receipt-run|false||||do billsplit|partager l'addition
@@ -103,7 +103,7 @@ SCORE|newwish|x2|do|tool-pdfpages,tool-pdfsign,tool-pdfconvert|true||||do pdfpag
 SCORE|newwish|x3|do|tool-meetingnotes,tool-audioedit,tool-audioconvert|false||||do audioedit|make this recording play quicker
 SCORE|newwish|x4|do|tool-scan|true||||do scan|turn my screenshots into a single pdf
 SCORE|newwish|x5|do|tool-fitit|true||||do fitit|the gif is too big, make it smaller
-SCORE|newwish|x6|do|tool-pdfannotate,tool-pdfpages,tool-pdfprotect|false||||do pdfannotate|add our logo on all the pages
+SCORE|newwish|x6|do|tool-pdfpages,tool-pdfannotate,tool-pdfprotect|false||||do pdfannotate|add our logo on all the pages
 SCORE|newwish|x7|do|voices|true||||do voices|make me sound like a robot
 SCORE|newwish|x8|do|tool-ringtone|true||||do ringtone|turn this into a ringtone
 SCORE|newwish|x9|do|tool-scan|true||||do scan|print it on a4 pages
@@ -113,6 +113,10 @@ SCORE|newwish|x12|do|tool-textstudio|true||||do textstudio|sum it up in five poi
 SCORE|newwish|x13|do|tool-textstudio,tool-celebrate|true|readText+rewrite|||do textstudio|rewrite this so it sounds professional
 SCORE|newwish|x14|do|tool-studio|true||||do studio|make the colours really pop
 SCORE|newwish|x15|do|tool-identify|true||||do identify|what kind of insect is this
+SCORE|newwish|x16|do|tool-collage|true||||do collage|mach bitte eine Collage aus den Bildern
+SCORE|newwish|x17|do|tool-collage|true||||do collage|quero uma colagem com estas fotos
+SCORE|newwish|x18|do|tool-pdfpages|true||||do pdfpages|the second page is sideways, rotate it
+SCORE|newwish|x19|do|tool-video|true||||do video|my video is sideways, turn it
 SCORE|withfile|f0|do|tool-billsplit,chain-receipt-run|true||||@billsplit|we were 4, who pays what
 SCORE|withfile|f1|do|tool-billsplit,tool-scan|false||||@billsplit|how much each for 4
 SCORE|withfile|f2|do|tool-warranty|true||||@receipts|keep it, the tv is under warranty
