@@ -117,6 +117,9 @@ def run(api, log=print):
         nb = next((x for x in bl if x['attributes'].get('processingState') == 'VALID'), None)
         if not nb:
             st = ', '.join(x['attributes'].get('processingState', '?') for x in bl) or 'not uploaded'
+            rec, _ = api.get('/v1/builds', {'filter[app]': APP, 'sort': '-uploadedDate', 'limit': 6}), None
+            for x in (rec or {}).get('data', []):
+                a = x['attributes']; log(f"  recent build {a.get('version')} {a.get('processingState')} {a.get('uploadedDate')}")
             raise Fail(f'build {EXPECT_BUILD} is not ready in App Store Connect ({st}); run again once Apple has processed it')
         if nb['attributes'].get('usesNonExemptEncryption') is None:
             api.write('PATCH', f'/v1/builds/{nb["id"]}', {'data': {'type': 'builds', 'id': nb['id'],
