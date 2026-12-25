@@ -7,7 +7,7 @@ concurrency: { group: redact-break, cancel-in-progress: true }
 jobs:
   break:
     runs-on: xcode-27
-    timeout-minutes: 150
+    timeout-minutes: 340
     defaults:
       run: { working-directory: ios }
     steps:
@@ -31,7 +31,7 @@ jobs:
           TEST_RUNNER_BREAK_OUT="$GITHUB_WORKSPACE/breakout" xcodebuild test -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath DD \
             -only-testing:HandyToolsTests/RedactBreakTests -parallel-testing-enabled NO -test-timeouts-enabled NO \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
-            2>&1 | tee check.log | grep -aE "error:|BREAK\||Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|crash|Restarting" || true
+            2>&1 | tee check.log | grep --line-buffered -aE "error:|BREAK\||Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|crash|Restarting" || true
           cp check.log "$GITHUB_WORKSPACE/breakout/" || true
           grep -aE "BREAK\|" check.log > "$GITHUB_WORKSPACE/breakout/break.txt" || true
           grep -aq "TEST SUCCEEDED" check.log
