@@ -61,7 +61,7 @@ final class LogicTests: XCTestCase {
         var o = g; for y in 0..<w { for x in 0..<w { var s = 0, n = 0; for dy in -blur...blur { for dx in -blur...blur { let yy = y + dy, xx = x + dx; if yy >= 0, yy < w, xx >= 0, xx < w { s += Int(g[yy * w + xx]); n += 1 } } }; o[y * w + x] = UInt8(s / n) } }
         return o
     }
-    private func small(_ g: [UInt8], _ w: Int = 512) -> [UInt8] { let k = w / ShotLook.side; return (0..<(ShotLook.side * ShotLook.side)).map { i in g[(i / ShotLook.side) * k * w + (i % ShotLook.side) * k] } }
+    private func small(_ g: [UInt8], _ w: Int = 512) -> [UInt8] { ShotLook.small(g, w: w, h: w) }
     func testSharpIsNeverBlurryAndBlurredIs() {
         let sharp = ShotLook.sharpness(picture(1), w: 512, h: 512), soft = ShotLook.sharpness(picture(1, blur: 6), w: 512, h: 512)
         XCTAssertFalse(ShotLook.isBlurry(sharp), "\(String(describing: sharp))"); XCTAssertTrue(ShotLook.isBlurry(soft), "\(String(describing: soft))")
@@ -73,6 +73,11 @@ final class LogicTests: XCTestCase {
         func s(_ id: String, _ t: Double, _ g: [UInt8], _ q: Double = 1, fav: Bool = false) -> ShotLook.Shot { .init(id: id, time: t, small: g, wide: 1.5, sharp: q, favourite: fav) }
         let sets = ShotLook.sets([s("1", 0, a), s("2", 20, moved, 2), s("3", 200, a), s("4", 230, other), s("5", 1000, other), s("6", 1010, other)], copies: ["6"])
         XCTAssertEqual(sets.map { $0.map(\.id) }, [["1", "2"]], "too far apart, another place, or an exact copy")
+        XCTAssertEqual(ShotLook.small([UInt8](repeating: 9, count: 100 * 60), w: 100, h: 60), [UInt8](repeating: 9, count: 48 * 48)); XCTAssertTrue(ShotLook.small([], w: 0, h: 0).isEmpty)
+        // A 5% zoom and a small move, as a second shot from the same spot: still alike.
+        let big = picture(2), w = 512, k = 486, o = 10; var crop = [UInt8](repeating: 0, count: w * w)
+        for y in 0..<w { for x in 0..<w { crop[y * w + x] = big[(o + y * k / w) * w + o + x * k / w] } }
+        XCTAssertGreaterThanOrEqual(ShotLook.alike(small(big), small(crop)), ShotLook.similarOver)
         XCTAssertEqual(ShotLook.best(sets[0]).id, "2"); XCTAssertEqual(ShotLook.best([s("x", 0, a, 3), s("y", 1, a, 1, fav: true)]).id, "y")
     }
 }
