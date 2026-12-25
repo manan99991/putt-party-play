@@ -261,8 +261,10 @@ import Photos
             let found = await SmartPapers.gather(in: window, skip: made, progress: reporter())
             papers = found + papers; persistPapers()
         case .dayCollage:
-            if let r = await SmartCollage.make(in: window, progress: reporter()) {
+            let used = Set(collages.flatMap(\.ids)).union(AppGroup.defaults.stringArray(forKey: "smartcollage.used") ?? [])
+            if let r = await SmartCollage.make(in: window, skip: used, progress: reporter()) {
                 collages.removeAll { $0.id == r.id }; collages.insert(r, at: 0); saveCollages()
+                AppGroup.defaults.set(Array(used.union(r.ids)).suffix(5000), forKey: "smartcollage.used")
             }
             progress = (1, "Done")
         case .readyToPost:
@@ -282,10 +284,36 @@ import Photos
             progress = (1, "Done")
         default: break
         }
-        // Stopped halfway: the next run looks at the same stretch again.
+        // "Do it for me": finish the job, then say where it went. Only what this run made is touched.
+        if !test, !Task.isCancelled, plan(k).auto == true, k.canAuto { await finish(k) }
+        // Stopped halfway: the next run looks at the same stretch again. The mark moves only once the result is saved.
         if !test, !Task.isCancelled { AppGroup.defaults.set(now.timeIntervalSince1970, forKey: lastKey(k)) }
         await SmartRunAlerts.ready(k, count: waitingCount(k))
     }
+
+    /// What "Do it for me" finished on its last run, said in the one alert ("11 expenses added to your sheet").
+    @Published private(set) var finished: [SmartRuns.Kind: Int] = [:]
+    func finish(_ k: SmartRuns.Kind) async {
+        switch k {
+        case .receipts:
+            let ready = receipts.filter(\.ready).count
+            if ready > 0 { let r = addReady(); finished[k] = r.added }
+        case .dayCollage:
+            var n = 0
+            for c in collages where !c.saved { if await saveCollage(c.id) { n += 1 } }
+            if n > 0 { finished[k] = n }
+        case .weekFilm:
+            var n = 0
+            for f in films where !f.saved { if await saveFilm(f.id) { n += 1 } }
+            if n > 0 { finished[k] = n }
+        case .readyToPost:
+            var n = 0
+            for p in posts where !p.saved { if await savePost(p.id) != nil { n += 1 } }
+            if n > 0 { finished[k] = n }
+        default: break
+        }
+    }
+    func takeFinished() -> [SmartRuns.Kind: Int] { let f = finished; finished = [:]; return f }
 
     /// Runs whichever autoruns are due — on opening Tenzy and from the background task.
     func runDue() async {
@@ -612,15 +640,29 @@ enum SmartRunAlerts {
     }
 
     /// The one alert for what's ready, or nil when nothing is. Pure, so it's tested.
-    static func digest(_ ready: [(SmartRuns.Kind, Int)]) -> UNMutableNotificationContent? {
+    /// What "Do it for me" finished, and where it is now.
+    static func doneLine(_ k: SmartRuns.Kind, _ n: Int) -> String {
+        func c(_ one: String, _ many: String) -> String { "\(n) \(L(n == 1 ? one : many))" }
+        switch k {
+        case .receipts: return c("expense added to your sheet", "expenses added to your sheet")
+        case .dayCollage: return L("your collage is saved in Photos")
+        case .weekFilm: return L("your week's film is saved in Photos")
+        case .readyToPost: return c("clip saved in Photos", "clips saved in Photos")
+        default: return line(k, n)
+        }
+    }
+
+    static func digest(_ ready: [(SmartRuns.Kind, Int)], done: [SmartRuns.Kind: Int] = [:]) -> UNMutableNotificationContent? {
         let r = ready.filter { $0.1 > 0 }
-        guard !r.isEmpty else { return nil }
+        let d = SmartRunStore.built.compactMap { k in done[k].flatMap { $0 > 0 ? (k, $0) : nil } }
+        guard !r.isEmpty || !d.isEmpty else { return nil }
         let c = UNMutableNotificationContent()
-        c.title = r.count == 1 ? L(r[0].0.title) : L("Your autoruns are done")
-        c.body = r.map { line($0.0, $0.1) }.joined(separator: " · ")
+        c.title = r.count + d.count == 1 ? L((r.first ?? d.first!).0.title) : L("Today's sweep is done")
+        c.body = (d.map { doneLine($0.0, $0.1) } + r.map { line($0.0, $0.1) }).joined(separator: " · ")
         c.sound = .default
         c.threadIdentifier = "autoruns"
-        c.userInfo = ["open": r.count == 1 ? page(r[0].0) : "autorunresults"]
+        let all = d.map(\.0) + r.map(\.0)
+        c.userInfo = ["open": all.count == 1 ? page(all[0]) : "autorunresults"]
         return c
     }
 
@@ -634,8 +676,10 @@ enum SmartRunAlerts {
         let store = SmartRunStore.shared
         let ready = SmartRunStore.built.filter { store.plan($0).on }.map { ($0, store.waitingCount($0)) }
         let away = UIApplication.shared.applicationState != .active
-        guard away, let c = digest(ready) else { return }
-        let fresh = ready.map { "\($0.0.rawValue)=\($0.1)" }.joined(separator: ",")
+        guard away else { return }
+        let done = store.takeFinished()
+        guard let c = digest(ready, done: done) else { return }
+        let fresh = ready.map { "\($0.0.rawValue)=\($0.1)" }.joined(separator: ",") + "|" + done.map { "\($0.key.rawValue)=\($0.value)" }.sorted().joined(separator: ",")
         let d = UserDefaults.standard
         guard d.string(forKey: "autoruns.told") != fresh else { return }   // the same results are never told twice
         d.set(fresh, forKey: "autoruns.told")

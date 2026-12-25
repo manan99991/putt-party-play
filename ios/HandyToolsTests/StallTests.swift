@@ -193,3 +193,23 @@ final class AutorunAlertTapTests: XCTestCase {
         XCTAssertEqual(SmartRunAlerts.page(.dayCollage), "smartcollage")
     }
 }
+
+/// 25 Dec (Manan): one note for the whole sweep, saying what was done and where it is.
+final class SweepNoteTests: XCTestCase {
+    func testOneNoteSaysWhatWasDoneAndWhatWaits() {
+        let c = SmartRunAlerts.digest([(.dayCollage, 0), (.heavyVideos, 3)], done: [.receipts: 11, .dayCollage: 1])
+        XCTAssertEqual(c?.title, "Today's sweep is done")
+        XCTAssertEqual(c?.body, "11 expenses added to your sheet · your collage is saved in Photos · 3 videos can be smaller")
+        XCTAssertEqual(c?.userInfo["open"] as? String, "autorunresults")
+        XCTAssertEqual(SmartRunAlerts.digest([], done: [.receipts: 2])?.userInfo["open"] as? String, "smartreceipts", "one result opens it")
+        XCTAssertNil(SmartRunAlerts.digest([(.receipts, 0)], done: [:]))
+    }
+    func testAutoIsKeptWithThePlan() throws {
+        var p = SmartRuns.Plan(); p.on = true; p.auto = true
+        let back = try JSONDecoder().decode(SmartRuns.Plan.self, from: JSONEncoder().encode(p))
+        XCTAssertEqual(back.auto, true)
+        let old = try JSONDecoder().decode(SmartRuns.Plan.self, from: Data(#"{"on":true,"twice":false,"hour":20,"minute":0}"#.utf8))
+        XCTAssertNil(old.auto, "a plan saved before this still loads, as Let me look first")
+        XCTAssertTrue(SmartRuns.Kind.receipts.canAuto); XCTAssertFalse(SmartRuns.Kind.heavyVideos.canAuto, "originals are never replaced on their own")
+    }
+}

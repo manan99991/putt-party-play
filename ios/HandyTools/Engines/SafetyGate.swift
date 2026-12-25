@@ -1,5 +1,5 @@
 import Foundation
-// From tenzy-own-reader 1ea9a398b (reader/phone/SafetyGate.swift), unchanged apart from this line: change both copies together.
+// From tenzy-own-reader 502049bee (reader/phone/SafetyGate.swift), unchanged apart from this line: change both copies together.
 
 // One safety rule in front of BOTH today's rules and the reader (same as reader/safety/guard.py).
 enum SafetyGate {
@@ -149,6 +149,8 @@ enum SafetyGate {
     static let only = try! NSRegularExpression(pattern: #"(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:keep|leave|deja|laisse|lascia|deixa|behalte|lass|rakh[\w\u0900-\u097f]*|garde|tieni|mant[eé]n)\s+(?:[\w\u0900-\u097f]+\s+)?(?:only|just|solo|s[oó]lo|seulement|uniquement|nur|soltanto|apenas|s[oó]|sirf|bas)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))|(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:only|just|solo|s[oó]lo|seulement|nur|soltanto|apenas|sirf|bas)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f])).{0,60}(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:keep|deja|garde|tieni|behalt[\w\u0900-\u097f]*|mant[eé]n|deixa|rakh[\w\u0900-\u097f]*)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))"#)
     static let orig = try! NSRegularExpression(pattern: #"(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:keep|save|leave|deja|guarda|garde|conserve|tieni|mant[eé]n|behalte|rakh[\w\u0900-\u097f]*)\s+(?:the\s+|my\s+|los\s+|las\s+|les\s+|gli\s+|os\s+|as\s+|die\s+)?(?:originals?|original files?|copies|copy|backups?|originales|originaux|originali|originais|originale)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))"#)
     static let gone = try! NSRegularExpression(pattern: #"(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:taken out|take out|out|off|remov[\w\u0900-\u097f]*|strip[\w\u0900-\u097f]*|delet[\w\u0900-\u097f]*|erase[\w\u0900-\u097f]*|wipe[\w\u0900-\u097f]*|gone|quita[\w\u0900-\u097f]*|quitad[ao]|elimina[\w\u0900-\u097f]*|borra[\w\u0900-\u097f]*|enl[eè]v[\w\u0900-\u097f]*|supprim[\w\u0900-\u097f]*|retir[\w\u0900-\u097f]*|togli[\w\u0900-\u097f]*|rimuov[\w\u0900-\u097f]*|cancella[\w\u0900-\u097f]*|tira[\w\u0900-\u097f]*|remov[\w\u0900-\u097f]*|apag[\w\u0900-\u097f]*|entfern[\w\u0900-\u097f]*|l[oö]sch[\w\u0900-\u097f]*|weg|hata[\w\u0900-\u097f]*|nikal[\w\u0900-\u097f]*)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))|消|削除|取って|删|去掉|हटा"#)
+    static let openw = try! NSRegularExpression(pattern: #"(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:open|access|see|read|view|abrir|abra|ouvrir|aprire|abrir|öffnen|khol[\w\u0900-\u097f]*)[\w\u0900-\u097f]*\s+(?:it\s+|lo\s+|la\s+|le\s+|es\s+)?$"#)
+    static let withoutw = try! NSRegularExpression(pattern: #"^(?:without|sin|sans|senza|sem|ohne|bina)"#)
     static let keepv = try! NSRegularExpression(pattern: #"^(?:keep|leave|deja|laiss|lasci|deix|behalt|lass|rakh|garde|tieni|mant)"#)
     static func anchored(_ rx: NSRegularExpression, _ t: NSString, _ at: Int) -> Bool {
         rx.firstMatch(in: t as String, options: .anchored, range: NSRange(location: at, length: t.length - at)) != nil
@@ -159,6 +161,8 @@ enum SafetyGate {
         if found(more, rest) && found(leaveMake, g) { return true }
         if found(only, t as String) && found(keepv, g) { return true }
         if anchored(orig, t, r.location) { return true }
+        let s0 = max(0, r.location - 40)
+        if found(openw, t.substring(with: NSRange(location: s0, length: r.location - s0))) && found(withoutw, g) { return true }   // 'open it without a password' is the lock request
         return anchored(loss, t, r.location)
     }
     /// how strongly the clause talks about planned steps (p) and about steps not in the plan (u); a word shared by k steps counts 1/k
