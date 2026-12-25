@@ -338,7 +338,7 @@ private fun AddTyped(onAdd: (List<Entry>) -> Unit) {
         if (new.any { it.reminds == true }) { if (Permissions.canPostNotifications(ctx)) PlannerStore.alerts(ctx) else if (Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS) else off = true }
     }
     OutlinedTextField(typing, { v -> if (v.endsWith("\n") && !v.trim().contains('\n')) { typing = v.trim(); add() } else typing = v }, Modifier.fillMaxWidth().testTag("planner-add"),
-        placeholder = { Text(t("Add: call the dentist Friday 3pm")) }, maxLines = 5)
+        placeholder = { Text(t("Add: call Sam Friday 3pm")) }, maxLines = 5)
     if (typing.isNotBlank()) HSecondaryButton("Add", Modifier.fillMaxWidth().testTag("planner-add-go")) { add() }
     if (off) TextButton({ runCatching { ctx.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }) {
         Text(t("Notifications are off for Tenzy — open Settings"), color = HandyColors.Accent)
