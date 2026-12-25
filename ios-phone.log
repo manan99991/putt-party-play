@@ -1,9 +1,17 @@
 PHONE| certificate import exit 0 
 PHONE| temporary certificate made: yes (exit 0), signing identities in the job's keychain: 1
 PHONE| a paired iPhone is connected
-PHONE| build exit 65
-** TEST BUILD FAILED **
-error: Build input file cannot be found: '(path) Profiles/(id).mobileprovision'. Did you forget to declare this file as an output of a script phase or custom build rule which produces it? (in target 'HandyTools' from project 'HandyTools')
+PHONE| temporary profile made: yes
+PHONE| build exit 0
+PHONE| test exit 65
+Test Case '-[HandyToolsTests.AutorunAlertTapTests testOneAlertOpensWhatItMade]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.HiddenPartTests testAClipThatWasCutAlreadyNeverShowsTheRest]' passed (12.632 seconds).
+Test Case '-[HandyToolsTests.HiddenPartTests testACutIsAsSharpAndKeepsDatePlaceAndSound]' passed (7.698 seconds).
+Test Case '-[HandyToolsTests.HiddenPartTests testACutThatCanOnlyBeCopiedSaysSo]' passed (0.138 seconds).
+Test Case '-[HandyToolsTests.HiddenPartTests testCuttingATenMinuteFilm]' passed (88.339 seconds).
+Test Case '-[HandyToolsTests.HiddenPartTests testEveryCutLeavesNothingBehind]' passed (4.323 seconds).
+PHONE| removed com.tenzy.toolkit.devtest
 PHONE| test apps left on the phone: 0
+PHONE| temporary profile: PROFILE DELETED
 PHONE| temporary certificate: REVOKED
 PHONE| keychain list put back, throwaway keychain deleted
