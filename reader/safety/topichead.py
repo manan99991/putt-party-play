@@ -36,7 +36,7 @@ def cache(D):
     for g in gen.LANGS:
         for i,ws in gen.L[g]['neg'].items():
             for w in ws: X.append(w); Y.append(tops([i]))
-    R=hand(); torch.save({'g':states(L,X),'gy':Y,'h':states(L,[r[1] for r in R]),'lim':L.scores([r[1] for r in R])},C); print(len(X),len(R))
+    R=hand(); torch.save({'g':states(L,X),'gy':Y,'h':states(L,[r[1] for r in R]),'lim':torch.tensor(L.scores([r[1] for r in R]))},C); print(len(X),len(R))
 class Head(nn.Module):
     def __init__(s,d=256,k=K):
         super().__init__(); s.q=nn.Parameter(torch.randn(k,d)*.02); s.key=nn.Linear(d,d); s.w=nn.Parameter(torch.randn(k,d)*.02); s.b=nn.Parameter(torch.full((k,),-3.)); s.ln=nn.LayerNorm(d)
