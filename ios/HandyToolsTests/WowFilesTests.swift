@@ -34,7 +34,7 @@ final class WowFilesTests: XCTestCase {
         XCTAssertEqual(now, was, accuracy: 0.5); XCTAssertLessThan(made.after, it.bytes / 3); print("DIAG|files audio \(it.bytes) -> \(made.after), \(now) s")
     }
     func testAVideoWithSoundAndTheOriginalIsRecoverable() async throws {
-        let dir = folder(), clip = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "clip", withExtension: "mov")), u = dir.appendingPathComponent("Party.mov")
+        let dir = folder(), made0 = await SampleAssets.movie(seconds: 20, size: CGSize(width: 1920, height: 1080), withSound: true), clip = try XCTUnwrap(made0), u = dir.appendingPathComponent("Party.mov")
         try FileManager.default.copyItem(at: clip, to: u)
         let it = item(u, .video), m = await FileSpace.shrink(it, roots: [FileSpace.own, dir])
         print("DIAG|files video \(it.bytes) -> \(m?.after ?? 0), \(m == nil ? FileSpace.why + " / " + SmallerVideo.why : m!.note)")

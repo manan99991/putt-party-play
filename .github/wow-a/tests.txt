@@ -7,3 +7,4 @@ HandyToolsTests/WowDailyTests
 HandyToolsTests/WowShowTests
 HandyToolsTests/ShrinkKeepsTests/testALivePhotoIsNeverOfferedAsAStill
 HandyToolsTests/SpeedTests
+HandyToolsTests/ShrinkKeepsTests/testTheSmallerCopyStaysInItsAlbums

@@ -216,8 +216,9 @@ final class WowPhotoTests: XCTestCase {
         let out = await SmallerVideo.make(u, .same), f = await SmallerVideo.facts(AVURLAsset(url: try XCTUnwrap(out))); XCTAssertEqual(f?.hdr, true, "the HDR is gone")
     }
     func testTheSoundIsCopiedAsItIs() async throws {
-        let clip = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "clip", withExtension: "mov")), was = AVURLAsset(url: clip)
-        guard let a = try await was.loadTracks(withMediaType: .audio).first else { throw XCTSkip("the clip has no sound") }
+        // Made here, with sound: the bundled clip.mov can't be decoded on the simulator (-11821).
+        let made0 = await SampleAssets.movie(seconds: 4, size: CGSize(width: 1280, height: 720), withSound: true), clip = try XCTUnwrap(made0), was = AVURLAsset(url: clip)
+        let a = try XCTUnwrap(try await was.loadTracks(withMediaType: .audio).first, "the made film has no sound")
         let out = await SmallerVideo.make(clip, .same); print("DIAG|sound copy: \(out == nil ? "none, " + SmallerVideo.why : "made, sound \(SmallerVideo.sound) \(SmallerVideo.why)")")
         let b = try await AVURLAsset(url: try XCTUnwrap(out, SmallerVideo.why)).loadTracks(withMediaType: .audio).first, t = try XCTUnwrap(b)
         let (x, y) = (try await a.load(.formatDescriptions).first!, try await t.load(.formatDescriptions).first!)
@@ -226,7 +227,7 @@ final class WowPhotoTests: XCTestCase {
     }
     /// A second sound track (spatial sound, another language) has no place in the copy, so there is no copy.
     func testAVideoWithTwoSoundsIsLeftAlone() async throws {
-        let clip = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "clip", withExtension: "mov")), one = AVURLAsset(url: clip), c = AVMutableComposition(), all = CMTimeRange(start: .zero, duration: try await one.load(.duration))
+        let made0 = await SampleAssets.movie(seconds: 3, withSound: true), clip = try XCTUnwrap(made0), one = AVURLAsset(url: clip), c = AVMutableComposition(), all = CMTimeRange(start: .zero, duration: try await one.load(.duration))
         guard let a = try await one.loadTracks(withMediaType: .audio).first, let v = try await one.loadTracks(withMediaType: .video).first else { throw XCTSkip("the clip has no sound") }
         try c.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)?.insertTimeRange(all, of: v, at: .zero)
         for _ in 0..<2 { try c.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid)?.insertTimeRange(all, of: a, at: .zero) }

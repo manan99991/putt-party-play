@@ -104,23 +104,16 @@ final class ShrinkKeepsTests: XCTestCase {
         guard offered, let m = await Shrinker.photo(Shrinker.Candidate(asset: a, bytes: Shrinker.bytes(a))) else { return }
         XCTFail("a Live Photo is offered as a still (\(m.before) -> \(m.after)): its motion would be deleted with the original")
     }
-    /// iPhone asks before it deletes, and nobody answers here: what counts is where the new copy went.
+    /// Where the new copy goes: its album and its date. (The delete that follows asks the person, and nobody can answer on a test machine,
+    /// so the copy step is checked by itself.)
     func testTheSmallerCopyStaysInItsAlbums() async throws {
         let name = "Lake \(Int.random(in: 1000...9999))", a = try await Self.add(Self.jpeg(Self.picture(3)), album: name)
         XCTAssertEqual(Self.albums(a), [name])
         let shrunk = await Shrinker.photo(Shrinker.Candidate(asset: a, bytes: Shrinker.bytes(a))), m = try XCTUnwrap(shrunk, "nothing was made")
-        let before = PHAsset.fetchAssets(with: .image, options: nil).count, started = Date()
-        Task { @MainActor in _ = await Shrinker.keep([m]) }
-        var new: PHAsset?
-        for _ in 0..<60 {
-            try await Task.sleep(nanoseconds: 500_000_000)
-            guard PHAsset.fetchAssets(with: .image, options: nil).count > before else { continue }
-            PHAsset.fetchAssets(with: .image, options: nil).enumerateObjects { x, _, _ in if x.localIdentifier != a.localIdentifier, x.pixelWidth == 3000, Shrinker.uti(x) == UTType.heic.identifier { new = x } }
-            if new != nil { break }
-        }
-        let copy = try XCTUnwrap(new, "the smaller copy never reached Photos (\(Int(Date().timeIntervalSince(started))) s)")
-        print("DIAG|shrink the copy is in albums \(Self.albums(copy)), the original in \(Self.albums(a)); date \(String(describing: copy.creationDate)) against \(String(describing: a.creationDate))")
-        XCTAssertEqual(Self.albums(copy), [name], "the smaller copy left its album")
-        XCTAssertEqual(copy.creationDate, a.creationDate)
+        let ids = await Shrinker.copyIn([(m.id, m.file)]), id = try XCTUnwrap(ids?.first, "Photos took no copy")
+        let copy = try XCTUnwrap(PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject)
+        print("DIAG|shrink the copy is in albums \(Self.albums(copy)); date \(String(describing: copy.creationDate)) against \(String(describing: a.creationDate))")
+        XCTAssertEqual(Self.albums(copy), [name], "the smaller copy left its album"); XCTAssertEqual(copy.creationDate, a.creationDate)
+        XCTAssertEqual(Shrinker.uti(copy), UTType.heic.identifier)
     }
 }
