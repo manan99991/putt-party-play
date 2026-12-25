@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testPauseAndJumpAnswerWhileItPlays]' failed (13.852 seconds).
-Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testPictureAndSoundBothStream]' started.
-Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testPictureAndSoundBothStream]' passed (0.392 seconds).
-Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testViewingNeverTriggersAConvert]' started.
-Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testViewingNeverTriggersAConvert]' passed (0.384 seconds).
-Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testVobStartsPlayingWithoutAFullTranscodeFirst]' started.
-Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testVobStartsPlayingWithoutAFullTranscodeFirst]' passed (0.139 seconds).
-Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testWmvStartsPlayingOnTheFly]' started.
-Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testWmvStartsPlayingOnTheFly]' passed (0.065 seconds).
-Test Case '-[HandyToolsTests.LegacyVideoLandingTests testOldVideoExtensionsAreVideoKind]' started.
-Test Case '-[HandyToolsTests.LegacyVideoLandingTests testOldVideoExtensionsAreVideoKind]' passed (0.018 seconds).
-Test Case '-[HandyToolsTests.LegacyVideoLandingTests testReadingWorksOffTheMainThread]' started.
-Test Case '-[HandyToolsTests.LegacyVideoLandingTests testReadingWorksOffTheMainThread]' passed (1.509 seconds).
-Test Case '-[HandyToolsTests.LegacyVideoLandingTests testUnreadableVobLandsOnNotYetNotABlankPlayer]' started.
-Test Case '-[HandyToolsTests.LegacyVideoLandingTests testUnreadableVobLandsOnNotYetNotABlankPlayer]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.LegacyVideoTests testADVDFileIsOfferedAsConvertibleNotABlankPlayer]' started.
-Test Case '-[HandyToolsTests.LegacyVideoTests testADVDFileIsOfferedAsConvertibleNotABlankPlayer]' passed (0.092 seconds).
-Test Case '-[HandyToolsTests.LegacyVideoTests testCancellingStopsAndLeavesNoHalfFile]' started.
-Test Case '-[HandyToolsTests.LegacyVideoTests testCancellingStopsAndLeavesNoHalfFile]' passed (2.371 seconds).
-Test Case '-[HandyToolsTests.LegacyVideoTests testTheVOBBecomesAPlayableMP4WithPictureAndSound]' started.
-Test Case '-[HandyToolsTests.LegacyVideoTests testTheVOBBecomesAPlayableMP4WithPictureAndSound]' passed (4.476 seconds).
-Test Case '-[HandyToolsTests.LockedPhoneTests testAPlannerItemIsRecoverable]' started.
-Test Case '-[HandyToolsTests.LockedPhoneTests testAPlannerItemIsRecoverable]' passed (1.807 seconds).
-Test Case '-[HandyToolsTests.LockedPhoneTests testInvoicesSurviveAnOvernightRun]' started.
-Test Case '-[HandyToolsTests.LockedPhoneTests testInvoicesSurviveAnOvernightRun]' passed (0.841 seconds).
-Test Case '-[HandyToolsTests.LockedPhoneTests testTakenOnTheLockScreenIsNotLostAndNoMedicineIs]' started.
-Test Case '-[HandyToolsTests.LockedPhoneTests testTakenOnTheLockScreenIsNotLostAndNoMedicineIs]' passed (0.437 seconds).
-Test Case '-[HandyToolsTests.LostScreenTests testThePictureIsTheScreensSizeWithTheCardOnIt]' started.
-Test Case '-[HandyToolsTests.LostScreenTests testThePictureIsTheScreensSizeWithTheCardOnIt]' passed (0.194 seconds).
-Test Case '-[HandyToolsTests.MIDIRenderTests testItBecomesAnAudioFileOfTheRightLength]' started.
-Test Case '-[HandyToolsTests.MIDIRenderTests testItBecomesAnAudioFileOfTheRightLength]' passed (0.194 seconds).
-Test Case '-[HandyToolsTests.MIDIRenderTests testNotesKeepTheirTiming]' started.
-Test Case '-[HandyToolsTests.MIDIRenderTests testNotesKeepTheirTiming]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.MIDIRenderTests testSilenceIsNotAResult]' started.
-Test Case '-[HandyToolsTests.MIDIRenderTests testSilenceIsNotAResult]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.MRZTests testAWrongCheckDigitIsNeverUsed]' started.
-Test Case '-[HandyToolsTests.MRZTests testAWrongCheckDigitIsNeverUsed]' passed (0.017 seconds).
-Test Case '-[HandyToolsTests.MRZTests testCameraMistakesAreForgiven]' started.
-Test Case '-[HandyToolsTests.MRZTests testCameraMistakesAreForgiven]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.MRZTests testCheckDigit]' started.
-Test Case '-[HandyToolsTests.MRZTests testCheckDigit]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.MRZTests testIDCardSpecimen]' started.
-Test Case '-[HandyToolsTests.MRZTests testIDCardSpecimen]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.MRZTests testPassportSpecimen]' started.
-Test Case '-[HandyToolsTests.MRZTests testPassportSpecimen]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.ManyReceiptsTests testAMixIsGroupedByKind]' started.
-Test Case '-[HandyToolsTests.ManyReceiptsTests testAMixIsGroupedByKind]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.ManyReceiptsTests testASilentReaderIsNotCalledNoReceipts]' started.
-2026-12-24 20:44:35.578080-0600 HandyTools[96212:7271899] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-24 20:44:35.579651-0600 HandyTools[96212:7271899] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-24 20:44:38.862219-0600 HandyTools[96212:7272506] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-24 20:44:38.862662-0600 HandyTools[96212:7272506] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-Test Case '-[HandyToolsTests.ManyReceiptsTests testASilentReaderIsNotCalledNoReceipts]' passed (31.631 seconds).
-Test Case '-[HandyToolsTests.ManyReceiptsTests testEveryKindOfPictureIsAPhoto]' started.
-Test Case '-[HandyToolsTests.ManyReceiptsTests testEveryKindOfPictureIsAPhoto]' passed (0.765 seconds).
-Test Case '-[HandyToolsTests.ManyReceiptsTests testFromFilesOrOpenInToAnExcelFile]' started.
-2026-12-24 20:44:58.414909-0600 HandyTools[96212:7273219] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-24 20:44:58.436139-0600 HandyTools[96212:7273219] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-Test Case '-[HandyToolsTests.ManyReceiptsTests testFromFilesOrOpenInToAnExcelFile]' passed (26.527 seconds).
-Test Case '-[HandyToolsTests.ManyReceiptsTests testFromThePhotoPickerToAnExcelFile]' started.
+Test Case '-[HandyToolsTests.EngineTests testReturnWindowIsReadOffTheReceipt]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRingtoneClampsToThirtySecondsAndCutsFromStart]' started.
+Test Case '-[HandyToolsTests.EngineTests testRingtoneClampsToThirtySecondsAndCutsFromStart]' passed (0.624 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRingtoneStartsOnTheBestPartAndReadsTheSong]' started.
+Test Case '-[HandyToolsTests.EngineTests testRingtoneStartsOnTheBestPartAndReadsTheSong]' passed (0.043 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoomMathWhatToBuyAndSavedMeasurements]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoomMathWhatToBuyAndSavedMeasurements]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanLinksPlacesAndOrders]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanLinksPlacesAndOrders]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanNeverGuessesANameAndStaysGraceful]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanNeverGuessesANameAndStaysGraceful]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanRoutesEmailAndCallTasksToTheRightApp]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanRoutesEmailAndCallTasksToTheRightApp]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSalePriceAndSplitTheBill]' started.
+Test Case '-[HandyToolsTests.EngineTests testSalePriceAndSplitTheBill]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSavedSignatureRoundTrips]' started.
+Test Case '-[HandyToolsTests.EngineTests testSavedSignatureRoundTrips]' passed (0.075 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScamAnalyzerCatchesClassicsAndClearsNormalText]' started.
+Test Case '-[HandyToolsTests.EngineTests testScamAnalyzerCatchesClassicsAndClearsNormalText]' passed (0.019 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanCleanupProducesDocumentLooks]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanCleanupProducesDocumentLooks]' passed (0.057 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanNonSearchablePDFHasNoText]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanNonSearchablePDFHasNoText]' passed (0.020 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanPDFIsSearchableAndKeepsPageCount]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanPDFIsSearchableAndKeepsPageCount]' passed (1.973 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanPDFUnderLimitKeepsTextLayer]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanPDFUnderLimitKeepsTextLayer]' passed (4.088 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanRotationKeepsStampsAndInkInPlace]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanRotationKeepsStampsAndInkInPlace]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' passed (0.013 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSceneComposerSpeaksConcretely]' started.
+Test Case '-[HandyToolsTests.EngineTests testSceneComposerSpeaksConcretely]' passed (0.137 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScrubberBlocksPixelsAndDropsMetadata]' started.
+Test Case '-[HandyToolsTests.EngineTests testScrubberBlocksPixelsAndDropsMetadata]' passed (0.039 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScrubberClassifiesPersonalTextForAutoHiding]' started.
+Test Case '-[HandyToolsTests.EngineTests testScrubberClassifiesPersonalTextForAutoHiding]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSearchRanksTheObviousToolFirst]' started.
+Test Case '-[HandyToolsTests.EngineTests testSearchRanksTheObviousToolFirst]' passed (0.449 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSensorMathConversions]' started.
+Test Case '-[HandyToolsTests.EngineTests testSensorMathConversions]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testShutterLabelNeverTrapsOnInvalidExposure]' started.
+Test Case '-[HandyToolsTests.EngineTests testShutterLabelNeverTrapsOnInvalidExposure]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSignPDFStampsAndKeepsOriginalText]' started.
+Test Case '-[HandyToolsTests.EngineTests testSignPDFStampsAndKeepsOriginalText]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeParserHandlesMultipacksAndJunk]' started.
+Test Case '-[HandyToolsTests.EngineTests testSizeParserHandlesMultipacksAndJunk]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' started.
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' passed (5.297 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageLandsUnderLimit]' started.
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageLandsUnderLimit]' passed (1.787 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetPDFLandsUnderLimit]' started.
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetPDFLandsUnderLimit]' passed (2.420 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetVideoLandsUnderLimit]' started.
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetVideoLandsUnderLimit]' passed (1.529 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSmartAlertsFireOnlyWhenTrueAndOnceADay]' started.
+Test Case '-[HandyToolsTests.EngineTests testSmartAlertsFireOnlyWhenTrueAndOnceADay]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSortedFindsWaysToActAndRemindsBeforeTheDate]' started.
+Test Case '-[HandyToolsTests.EngineTests testSortedFindsWaysToActAndRemindsBeforeTheDate]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSoundboardEveryVoiceProducesPlayableWAV]' started.

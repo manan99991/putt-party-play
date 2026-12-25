@@ -1,40 +1,40 @@
-2026-12-24 20:44:38.862219-0600 HandyTools[96212:7272506] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-24 20:44:38.862662-0600 HandyTools[96212:7272506] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-DIAG| many receipts: 2 of 2, other 0, unread 0, twice 0
-Test Case '-[HandyToolsTests.ManyReceiptsTests testASilentReaderIsNotCalledNoReceipts]' passed (31.631 seconds).
-Test Case '-[HandyToolsTests.ManyReceiptsTests testEveryKindOfPictureIsAPhoto]' started.
-unrecognised property key2026-12-24 20:44:39.708177-0600 HandyTools[96212:7105092] [HandyTools] createThumbnailAtIndex:2642: *** ERROR: kCGImageSourceThumbnailMaxPixelSize: 2048 is larger than image-dimension: 900x1500
-2026-12-24 20:44:39.739878-0600 HandyTools[96212:7105092] unrecognised property key ClientPID
-Test Case '-[HandyToolsTests.ManyReceiptsTests testEveryKindOfPictureIsAPhoto]' passed (0.765 seconds).
-Test Case '-[HandyToolsTests.ManyReceiptsTests testFromFilesOrOpenInToAnExcelFile]' started.
-2026-12-24 20:44:42.124598-0600 HandyTools[96212:7105092] [] CVPixelBufferCreate returned err -6680. width 78, height 102, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:44:42.124886-0600 HandyTools[96212:7105092] [] CVPixelBufferCreate returned err -6680. width 78, height 102, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:44:42.434599-0600 HandyTools[96212:7105092] [] CVPixelBufferCreate returned err -6680. width 620, height 820, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:44:42.546955-0600 HandyTools[96212:7273068] [] CVPixelBufferCreate returned err -6680. width 155, height 205, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:44:42.547094-0600 HandyTools[96212:7273068] [] CVPixelBufferCreate returned err -6680. width 155, height 205, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-DIAG| papers: photo 620x820, read 620x820, 16 lines, 1 receipt
-2026-12-24 20:44:52.373895-0600 HandyTools[96212:7273447] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-24 20:44:52.409241-0600 HandyTools[96212:7273447] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-24 20:44:52.410581-0600 HandyTools[96212:7273447] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-24 20:44:52.439902-0600 HandyTools[96212:7273447] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-)}
-2026-12-24 20:44:52.493117-0600 HandyTools[96212:7272448] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-24 20:44:52.493315-0600 HandyTools[96212:7272448] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-24 20:44:52.493547-0600 HandyTools[96212:7272448] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-24 20:44:52.494118-0600 HandyTools[96212:7272448] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-)}
-2026-12-24 20:44:54.893327-0600 HandyTools[96212:7273219] [IPC] Passing along InferenceError::hostFailed::InferenceError::inferenceFailed::Encountered an unknown special token: com.apple.fm.language.safety_guardrail. in response to ExecuteRequest
-2026-12-24 20:44:58.414909-0600 HandyTools[96212:7273219] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-24 20:44:58.436139-0600 HandyTools[96212:7273219] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-DIAG| papers: photo 620x820, read 620x820, 17 lines, 1 receipt
-DIAG| papers: photo 620x820, read 620x820, 17 lines, 1 receipt
-DIAG| papers: photo 620x820, read 620x820, 16 lines, 1 receipt
-DIAG| many receipts: 4 of 4, other 0, unread 0, twice 0
-Test Case '-[HandyToolsTests.ManyReceiptsTests testFromFilesOrOpenInToAnExcelFile]' passed (26.527 seconds).
-Test Case '-[HandyToolsTests.ManyReceiptsTests testFromThePhotoPickerToAnExcelFile]' started.
-2026-12-24 20:45:06.330841-0600 HandyTools[96212:7273939] [] CVPixelBufferCreate returned err -6680. width 155, height 205, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-24 20:45:06.330950-0600 HandyTools[96212:7273939] [] CVPixelBufferCreate returned err -6680. width 155, height 205, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-DIAG| papers: photo 620x820, read 620x820, 16 lines, 1 receipt
-DIAG| papers: photo 620x820, read 620x820, 17 lines, 1 receipt
+2026-12-25 08:21:10.458816-0600 HandyTools[20970:981607] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 08:21:10.465190-0600 HandyTools[20970:980068] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 08:21:10.584183-0600 HandyTools[20970:981607] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 08:21:10.584576-0600 HandyTools[20970:981607] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 08:21:10.584612-0600 HandyTools[20970:981607] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 08:21:10.590795-0600 HandyTools[20970:982134] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 08:21:10.683415-0600 HandyTools[20970:982122] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 08:21:10.683790-0600 HandyTools[20970:982122] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 08:21:10.683828-0600 HandyTools[20970:982122] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 08:21:10.689852-0600 HandyTools[20970:981587] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetVideoLandsUnderLimit]' passed (1.529 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSmartAlertsFireOnlyWhenTrueAndOnceADay]' started.
+Test Case '-[HandyToolsTests.EngineTests testSmartAlertsFireOnlyWhenTrueAndOnceADay]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSortedFindsWaysToActAndRemindsBeforeTheDate]' started.
+Test Case '-[HandyToolsTests.EngineTests testSortedFindsWaysToActAndRemindsBeforeTheDate]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSoundboardEveryVoiceProducesPlayableWAV]' started.
+2026-12-25 08:21:10.776629-0600 HandyTools[20970:982122] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:10.776690-0600 HandyTools[20970:982122] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:10.798240-0600 HandyTools[20970:982134] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:10.798291-0600 HandyTools[20970:982134] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:10.823990-0600 HandyTools[20970:981614] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:10.824040-0600 HandyTools[20970:981614] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:10.847013-0600 HandyTools[20970:982122] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:10.847057-0600 HandyTools[20970:982122] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:10.901714-0600 HandyTools[20970:981614] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:10.901748-0600 HandyTools[20970:981614] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:10.933119-0600 HandyTools[20970:981614] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:10.933170-0600 HandyTools[20970:981614] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:10.969542-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:10.969586-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:11.028892-0600 HandyTools[20970:982122] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:11.028934-0600 HandyTools[20970:982122] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:11.062796-0600 HandyTools[20970:981372] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:11.062838-0600 HandyTools[20970:981372] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:11.133084-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:11.133127-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:11.197567-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:11.197615-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:11.219533-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:21:11.219580-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
