@@ -25,7 +25,7 @@ class SafetyReaderOnDeviceTest {
         val mem = (Debug.getNativeHeapAllocatedSize() + Runtime.getRuntime().let { it.totalMemory() - it.freeMemory() } - heap0) / 1_000_000
         val words = listOf("shrink this video but keep the sound", "make it a pdf and don't email it", "remove the background, leave the colours alone", "turn my receipt into a row")
         val t1 = System.nanoTime(); words.forEach { Describe.read(it) }; val ms = (System.nanoTime() - t1) / 1e6 / words.size
-        Log.i("READER", "READER|device|load ${SafetyReader.loadMs} ms|memory about $mem MB|Describe with the reader %.0f ms a sentence|hook ${SafetyLimits.check != null}".format(ms))
+        Log.i("READER", "NEWWORK|reader|device load ${SafetyReader.loadMs} ms|memory about $mem MB|Describe with the reader %.0f ms a sentence|hook ${SafetyLimits.check != null}".format(ms))
         assertTrue("first load took ${SafetyReader.loadMs} ms", SafetyReader.loadMs < 15_000)
         assertTrue("a sentence took $ms ms", ms < 1_500)
     }
