@@ -81,6 +81,20 @@ class AskTest {
         assertEquals(emptyList<String>(), differ)
     }
 
+    /** Manan's own words (25 Dec, 1.2.71 showed "Watermark my ID" and "Hear the words in a photo"): the receipts-to-expense-sheet job first, and only
+     *  receipt / expense tools on the list. */
+    @Test fun receiptsFromTheLastDayIntoMyExcelSheet() {
+        val ask = "Build me an app that can scan my receipts in the last 24 hours, identify the expense and put them in my Excel sheet"
+        val receiptJobs = setOf("receipts", "scancsv", "f-receipt-run", "f-receipt-to-row", "f-table-to-sheet", "steps")
+        val a = Ask.understand(ask, flows = ChainTemplates.listed)
+        val steps = chain(a.said)?.steps?.map { it.block.id } ?: emptyList()
+        File("build").mkdirs(); File("build/ask-manan.txt").writeText("best ${a.best} others ${a.others} steps $steps\nsearch ${com.handytools.app.ui.HomeSearch.find(ask).take(6).map { it.key }}\n")
+        val first = a.best!!
+        assertTrue("first: $first steps $steps", first.id in receiptJobs || first.id.contains("receipt") || first.kind == Ask.Kind.STEPS && steps.any { it in setOf("pullReceipt", "expenseRow") })
+        val shown = com.handytools.app.ui.HomeSearch.find(ask).take(5).map { it.key }
+        assertTrue("search: $shown", shown.isNotEmpty() && shown.none { it.contains("watermark") || it.contains("id-") || it == "t-lens" })
+    }
+
     /** The phone's model only reorders the few tools found, never adds one. */
     @Test fun theModelOnlyReorders() = kotlinx.coroutines.runBlocking {
         AskJudge.standIn = { _, n -> if (n.size > 1) 1 else null }

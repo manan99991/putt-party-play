@@ -25,5 +25,5 @@ jobs:
           gradle --no-daemon testDebugUnitTest --tests 'com.handytools.app.tools.builder.AskTest' --tests 'com.handytools.app.tools.builder.SafetyReaderTest' --tests '*SafetyGate*' --warning-mode none -q > t.log 2>&1; r=$?
           grep -E "^e: |error:" t.log | head -20
           sed 's/^/ASK| /' app/build/ask-report.txt 2>/dev/null | head -400
-          sed 's/^/READER| /' app/build/reader-sum.txt 2>/dev/null; sed 's/^/REF| /' app/build/reader-ref.tsv 2>/dev/null; sed 's/^/WHY| /' app/build/ask-why.txt 2>/dev/null; sed 's/^/ASK| /' app/build/ask-agree.txt 2>/dev/null | head -100
+          sed 's/^/READER| /' app/build/reader-sum.txt 2>/dev/null; sed 's/^/REF| /' app/build/reader-ref.tsv 2>/dev/null; sed 's/^/MANAN| /' app/build/ask-manan.txt 2>/dev/null; sed 's/^/WHY| /' app/build/ask-why.txt 2>/dev/null; sed 's/^/ASK| /' app/build/ask-agree.txt 2>/dev/null | head -100
           exit $r

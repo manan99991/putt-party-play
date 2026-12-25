@@ -83,11 +83,13 @@ object Ask {
 
     // MARK: words in every language
 
+    private val U = if (System.getProperty("java.vm.name").orEmpty().contains("Dalvik", ignoreCase = true)) "" else "(?U)"
     private class Word(val lang: String, val rx: Regex, val en: String) { val ci by lazy { Regex(rx.pattern, RegexOption.IGNORE_CASE) } }
     private val lexicon: List<Word> by lazy {
         (Ask::class.java.getResourceAsStream("/tenzy/ask-words.tsv")?.bufferedReader()?.use { it.readText() } ?: "").lines().mapNotNull { l ->
             val f = l.split("\t"); if (f.size < 3 || f[1].isEmpty()) null
-            else Word(f[0], Regex(if (f[0] in setOf("ja", "zh", "hi", "polite")) "(?:${f[1]})" else "(?<![\\p{L}])(?:${f[1]})(?![\\p{L}])"), f[2])
+            // \\w must take "é" as a letter ("aparqué"), as on the iPhone: (?U) on a computer; Android's own engine does it already and refuses the flag.
+            else Word(f[0], Regex(U + if (f[0] in setOf("ja", "zh", "hi", "polite")) "(?:${f[1]})" else "(?<![\\p{L}])(?:${f[1]})(?![\\p{L}])"), f[2])
         }
     }
     /** The request as the rules read it: "please" and its kind dropped, the other languages read in English (PlanReader), and the words that carry a
@@ -102,7 +104,7 @@ object Ask {
             var o = " $request "
             for (w in lexicon) if (w.lang == "polite") o = w.ci.replace(o, " ")
             val kept = o.trim(' ', ',', '.', '!', '?', '、', '，', '\n', '\t')
-            return if (kept.isEmpty()) request else if (PlanReader.english(t) == t) kept else PlanReader.english(t)
+            return if (kept.isEmpty()) request else if (PlanReader.english(t) == t) spell(kept) else spell(PlanReader.english(t))
         }
         val base = PlanReader.english(t)
         return (base + " " + concepts(request)).trim()
@@ -117,10 +119,24 @@ object Ask {
         val lang = when { kana -> "ja"; deva -> "hi"; han -> "zh"; else -> lexicon.filter { it.lang !in setOf("ja", "zh", "hi", "polite") && it.rx.containsMatchIn(t) }
             .groupingBy { it.lang }.eachCount().let { n -> val top = n.values.maxOrNull() ?: 0
                 if (top >= 2 || top >= 1 && (PlanReader.english(t.trim()) != t.trim() || ENGLISH.none { " $it " in t })) listOf("es", "fr", "de", "it", "pt").firstOrNull { n[it] == top } else null } } ?: return ""
-        return lexicon.filter { it.lang == lang && it.rx.containsMatchIn(t) }.map { it.en }.distinct().joinToString(" ")
+        return lexicon.filter { it.lang == lang && it.en.isNotEmpty() && it.rx.containsMatchIn(t) }.map { it.en }.distinct().joinToString(" ")
     }
 
     private val ENGLISH = listOf("the", "my", "this", "to", "and", "of", "is", "it", "for", "from", "with")
+    /** Every word Tenzy knows a job by: what people say for each tool, and the tools' names. */
+    private val known: Set<String> by lazy {
+        (NearTools.said.values.flatten() + com.handytools.app.ui.SEARCHABLE.flatMap { listOf(it.name) + it.keywords })
+            .flatMap { it.lowercase().split(Regex("[^\\p{L}\\p{N}]+")) }.filter { it.length >= 4 }.toSet()
+    }
+    /** A slip of the fingers in a word Tenzy knows ("troch", "rnigtone", "vidoe") is read as that word, when only one word is that close.
+     *  Words it doesn't know stay as they are (names, places, passwords); a word in the person's own casing is kept. */
+    fun spell(text: String): String = text.split(" ").joinToString(" ") { w ->
+        val low = w.lowercase(); if (low.length < 4 || low in known || low.any { !it.isLetter() } || w != low) return@joinToString w
+        val slips = if (low.length <= 5) 1 else 2
+        val near = known.filter { kotlin.math.abs(it.length - low.length) <= slips }.map { it to MeaningSearch.distance(it, low) }.filter { it.second <= slips }
+        val best = near.minOfOrNull { it.second } ?: return@joinToString w
+        near.filter { it.second == best }.map { it.first }.singleOrNull() ?: w
+    }
     private val kept = LinkedHashMap<String, List<String>>()
     /** Tool routes in the order search shows them. */
     @Synchronized fun order(request: String): List<String> = kept.getOrPut(request) {
