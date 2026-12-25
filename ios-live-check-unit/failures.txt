@@ -1,6 +1,1 @@
-passed: 1360
-	 Executed 7 tests, with 2 failures (0 unexpected) in 0.238 (0.239) seconds
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ChainRunnerTests.swift:1249: error: -[HandyToolsTests.SmartDescribeTests testHalfARequestStillGetsTheWholeJob] : XCTAssertEqual failed: ("Optional("Colage")") is not equal to ("Optional("Photos into one collage")") - one word, misspelt, still finds its starter
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ChainRunnerTests.swift:1275: error: -[HandyToolsTests.SmartDescribeTests testItSaysWhenItIsOnlyAGuess] : XCTAssertEqual failed: ("Optional(true)") is not equal to ("Optional(false)")
-Test Case '-[HandyToolsTests.SmartDescribeTests testHalfARequestStillGetsTheWholeJob]' failed (0.185 seconds).
-Test Case '-[HandyToolsTests.SmartDescribeTests testItSaysWhenItIsOnlyAGuess]' failed (0.012 seconds).
+passed: 206
