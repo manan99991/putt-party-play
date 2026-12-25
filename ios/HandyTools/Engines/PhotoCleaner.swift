@@ -73,6 +73,19 @@ enum PhotoCleaner {
         return collect(PHAsset.fetchAssets(with: .image, options: o))
     }
 
+    enum VideoKind { case large, received, screen }
+    static func videos(_ k: VideoKind) -> [Item] { k == .screen ? screenRecordings() : videos(receivedOnly: k == .received) }
+    /// Made with iPhone's own screen recorder, known by the name it gives them ("RPReplay_Final…").
+    static func screenRecordings() -> [Item] {
+        let o = PHFetchOptions(); o.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
+        var out: [Item] = []
+        PHAsset.fetchAssets(with: .video, options: o).enumerateObjects { a, _, _ in
+            if isScreenRecording(PHAssetResource.assetResources(for: a).first?.originalFilename ?? "") { out.append(Item(asset: a, bytes: estimatedBytes(of: a))) }
+        }
+        return out
+    }
+    static func isScreenRecording(_ name: String) -> Bool { name.lowercased().hasPrefix("rpreplay") || name.lowercased().hasPrefix("screenrecording") }
+
     /// Videos worth clearing. `receivedOnly == false`: large videos (≥20 MB), any source — the big
     /// files. `receivedOnly == true`: videos that didn't come from this phone's camera (saved,
     /// downloaded or forwarded to you), any size down to ~1 MB, so you can clear what others sent.

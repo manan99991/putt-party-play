@@ -87,6 +87,8 @@ final class ShareModel: ObservableObject {
                 n += 1
                 if let u = await ShareModel.copyFile(p, type: UTType.pdf, to: dir, name: "in-\(n).pdf") { pdfs.append(u) }
             }
+            // iPhone gives a share sheet little memory. A long PDF goes to Tenzy itself, whole, instead of being cut off half way.
+            if pdfs.contains(where: DocEngine.needsTheApp) { others = pdfs; pdfs = []; phase = .files; return }
         }
         if photos.isEmpty && pdfs.isEmpty {
             for p in providers {

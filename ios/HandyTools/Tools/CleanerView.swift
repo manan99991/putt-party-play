@@ -12,6 +12,7 @@ struct CleanerView: View {
 
     @State private var cat: Cat = .screenshots
     @State private var quickSort = false
+    @State private var shots = false
     @State private var authorized = PhotoCleaner.authorized
     @State private var items: [PhotoCleaner.Item] = []     // screenshots / large videos (cheap, on-demand)
     @State private var selected: Set<String> = []
@@ -20,7 +21,7 @@ struct CleanerView: View {
     @State private var cellFrames: [String: CGRect] = [:]
     @State private var localScanning = false
     @State private var sortBySize = true                   // largest first — what you want when freeing space
-    @State private var receivedOnly = false                // videos tab: only videos not recorded on this phone
+    @State private var videoKind = PhotoCleaner.VideoKind.large
     @State private var busy = false
     @State private var note: String?
     @State private var extraRows: [PhotoCleaner.PlanRow] = []     // bursts, old screenshots, videos sent to you
@@ -113,6 +114,19 @@ struct CleanerView: View {
                     }.cardStyle(padding: HandySpacing.s12)
                 }.buttonStyle(.plain).accessibilityIdentifier("cleaner-quicksort")
                 .fullScreenCover(isPresented: $quickSort) { QuickSortView() }
+                Button { shots = true } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "square.on.square.dashed").font(.nunito(size: 24, weight: .semibold)).foregroundStyle(HandyColor.onAccent)
+                            .frame(width: 44, height: 44).background(RoundedRectangle(cornerRadius: 12).fill(HandyColor.accent))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L("Similar shots and blurry photos")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                            Text(L("See them large, side by side. You choose.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(2)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(HandyColor.textSecondary)
+                    }.cardStyle(padding: HandySpacing.s12)
+                }.buttonStyle(.plain).accessibilityIdentifier("cleaner-shots")
+                .fullScreenCover(isPresented: $shots) { NavigationStack { SimilarShotsView() } }
                 DisclosureGroup {
                     VStack(spacing: HandySpacing.s8) {
                         SmartAlertCard(kind: .screenshots)
@@ -125,11 +139,12 @@ struct CleanerView: View {
                     .onChange(of: cat) { _, _ in refreshForCat() }
 
                 if cat == .videos {
-                    Segments(L("Source"), selection: $receivedOnly) {
-                        Text(L("Large videos")).tag(false)
-                        Text(L("Received")).tag(true)
+                    Segments(L("Source"), selection: $videoKind) {
+                        Text(L("Large")).tag(PhotoCleaner.VideoKind.large)
+                        Text(L("Received")).tag(PhotoCleaner.VideoKind.received)
+                        Text(L("Screen recordings")).tag(PhotoCleaner.VideoKind.screen)
                     }
-                    .onChange(of: receivedOnly) { _, _ in selected = []; scanLocal() }
+                    .onChange(of: videoKind) { _, _ in selected = []; scanLocal() }
                     Text(L("Received = saved, downloaded or forwarded to you — not recorded on this phone."))
                         .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 }
@@ -410,7 +425,7 @@ struct CleanerView: View {
         if all.isEmpty {
             EmptyState(icon: "sparkles",
                        line: "Nothing to clean here",
-                       sub: cat == .duplicates ? checkedLine : cat == .videos ? (receivedOnly ? "No received or downloaded videos found." : "No large videos found.") : "No screenshots found.")
+                       sub: cat == .duplicates ? checkedLine : cat == .videos ? (videoKind == .received ? "No received or downloaded videos found." : videoKind == .screen ? "No screen recordings found." : "No large videos found.") : "No screenshots found.")
         } else {
             HStack {
                 Text(L("\(all.count) item\(all.count == 1 ? "" : "s") · about \(PhotoCleaner.format(totalBytes))"))
@@ -529,9 +544,9 @@ struct CleanerView: View {
         localScanning = true; items = []
         let c = cat
         Task {
-            let recv = receivedOnly
+            let kind = videoKind
             let found = await Task.detached(priority: .userInitiated) { () -> [PhotoCleaner.Item] in
-                c == .videos ? PhotoCleaner.videos(receivedOnly: recv) : PhotoCleaner.screenshots()
+                c == .videos ? PhotoCleaner.videos(kind) : PhotoCleaner.screenshots()
             }.value
             await MainActor.run {
                 guard cat == c else { return }

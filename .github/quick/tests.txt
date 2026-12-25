@@ -1,3 +1,11 @@
+HandyToolsTests/ReleaseCheckTests
+HandyToolsTests/SafetyGateTests
+HandyToolsTests/DescribeFrenchCutTests
+HandyToolsTests/HorizonSignTests
+HandyToolsTests/SmartCollageTests
+HandyToolsTests/AutomationGroupsTests
+HandyToolsTests/ReceiptSweepTests
+HandyToolsTests/RedactProofTests
 HandyToolsUITests/UiPassUITests/testFirstPart
 HandyToolsUITests/UiPassUITests/testSecondPart
 HandyToolsUITests/UiPassUITests/testThirdPart

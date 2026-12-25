@@ -1,0 +1,117 @@
+name: Real iPhone, test app
+# A separate test app (com.tenzy.toolkit.devtest) on the plugged-in iPhone: our tests, our files, then removed.
+# The public log holds pass/fail lines and counts only: no device name, id, serial, iOS build or readings.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/device-test/**']
+permissions: { contents: write }
+concurrency: { group: tenzy-mini, cancel-in-progress: false }
+jobs:
+  phone:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Throwaway keychain with a temporary development certificate
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+        run: |
+          set +x +e
+          # A background job can't open Manan's login keychain (errSecInternalComponent, 25 Dec). The job makes its own,
+          # with a random password, and a development certificate that the always-run step revokes again.
+          KC="$RUNNER_TEMP/tz-dev.keychain-db"; PW=$(openssl rand -hex 20); echo "::add-mask::$PW"
+          echo "TZ_KC=$KC" >> "$GITHUB_ENV"; echo "TZ_KCPW=$PW" >> "$GITHUB_ENV"
+          security list-keychains -d user | tr -d '"' | xargs > "$RUNNER_TEMP/tz-oldkc.txt"
+          security create-keychain -p "$PW" "$KC" && security set-keychain-settings -lut 7200 "$KC" && security unlock-keychain -p "$PW" "$KC"
+          # Only this keychain is searched while the job signs, so Xcode can't pick the login keychain's identity.
+          security list-keychains -d user -s "$KC" /Library/Keychains/System.keychain
+          CID=$(python3 "$GITHUB_WORKSPACE/.github/tools/devcert.py" make "$RUNNER_TEMP/tz-cert" 2> "$RUNNER_TEMP/tz-cert.log"); C=$?
+          echo "TZ_CERT=$CID" >> "$GITHUB_ENV"
+          [ -f "$RUNNER_TEMP/tz-cert/dev.p12" ] && security import "$RUNNER_TEMP/tz-cert/dev.p12" -k "$KC" -f pkcs12 -P "$(cat "$RUNNER_TEMP/tz-cert/p12pass")" -T /usr/bin/codesign -T /usr/bin/security >/dev/null 2> "$RUNNER_TEMP/tz-imp.log"; I=$?
+          # Apple's intermediate, so the identity is valid in this keychain alone.
+          curl -fsSL -o "$RUNNER_TEMP/tz-cert/wwdr.cer" https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer && security import "$RUNNER_TEMP/tz-cert/wwdr.cer" -k "$KC" >/dev/null 2>&1
+          echo "PHONE| certificate import exit $I $(head -c 160 "$RUNNER_TEMP/tz-imp.log" 2>/dev/null | tr '\n' ' ')" | tee -a "$GITHUB_WORKSPACE/phone.log"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$PW" "$KC" >/dev/null 2>&1
+          N=$(security find-identity -v -p codesigning "$KC" | grep -c "Apple Development")
+          echo "PHONE| temporary certificate made: $([ -n "$CID" ] && echo yes || echo no) (exit $C), signing identities in the job's keychain: $N" | tee -a "$GITHUB_WORKSPACE/phone.log"
+          [ -n "$CID" ] || grep -a "CERT|" "$RUNNER_TEMP/tz-cert.log" | cut -c1-300 | head -3 | sed 's/^/PHONE| /' | tee -a "$GITHUB_WORKSPACE/phone.log"
+      - name: Test app on the phone
+        working-directory: ios
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set +e +x
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          PUB="$GITHUB_WORKSPACE/phone.log"
+          J="$RUNNER_TEMP/tz-devs.json"
+          xcrun devicectl list devices --json-output "$J" >/dev/null 2>&1
+          read UDID CID < <(python3 -c "import json,sys;d=json.load(open(sys.argv[1]));x=next((x for x in d['result']['devices'] if x['hardwareProperties'].get('platform')=='iOS' and x['connectionProperties'].get('pairingState')=='paired'),None);print(x['hardwareProperties']['udid'],x['identifier']) if x else print('','')" "$J")
+          rm -f "$J"
+          [ -n "$UDID" ] || { echo "PHONE| no paired iPhone" >> "$PUB"; exit 0; }
+          echo "PHONE| a paired iPhone is connected" >> "$PUB"
+          KP="$RUNNER_TEMP/tz-key.p8"; (umask 077; printf '%s' "$ASC_KEY_P8_B64" | base64 -d > "$KP")
+          sed -i '' "s/YOUR_TEAM_ID/$TEAM_ID/g" project.yml HandyTools/Resources/Products.storekit
+          sed -i '' 's/com\.tenzy\.toolkit\.share/com.tenzy.toolkit.devtest.share/; s/com\.tenzy\.toolkit\.widget/com.tenzy.toolkit.devtest.widget/; s/PRODUCT_BUNDLE_IDENTIFIER: com\.tenzy\.toolkit$/PRODUCT_BUNDLE_IDENTIFIER: com.tenzy.toolkit.devtest/' project.yml
+          sed -i '' '/com.apple.security.application-groups/d; /com.apple.developer.weatherkit/d' project.yml
+          # The test app needs neither the share sheet nor the widget: they only add two more profiles to sign.
+          sed -i '' '/^      - target: ShareExtension$/d; /^      - target: StickyWidget$/d' project.yml
+          grep -rl 'bundleIdentifier: "com.tenzy.toolkit"' HandyToolsUITests | xargs sed -i '' 's/bundleIdentifier: "com.tenzy.toolkit"/bundleIdentifier: "com.tenzy.toolkit.devtest"/'
+          bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate >/dev/null 2>&1
+          # The profile is made here too (Xcode's own download wasn't found by the build): one phone, the test app only.
+          read PID PUUID PNAME < <(python3 "$GITHUB_WORKSPACE/.github/tools/devcert.py" profile "$RUNNER_TEMP/tz-cert" "$TZ_CERT" "$UDID" 2>> "$RUNNER_TEMP/tz-cert.log")
+          echo "TZ_PROFILE=$PID" >> "$GITHUB_ENV"; echo "TZ_PUUID=$PUUID" >> "$GITHUB_ENV"
+          for PD in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+            mkdir -p "$PD"; [ -n "$PUUID" ] && cp "$RUNNER_TEMP/tz-cert/dev.mobileprovision" "$PD/$PUUID.mobileprovision"
+          done
+          echo "PHONE| temporary profile made: $([ -n "$PUUID" ] && echo yes || echo no)" >> "$PUB"
+          [ -n "$PUUID" ] || grep -a "CERT|" "$RUNNER_TEMP/tz-cert.log" | cut -c1-300 | head -3 | sed 's/^/PHONE| /' >> "$PUB"
+          DD="$RUNNER_TEMP/tz-phone-dd"
+          AUTH=(-allowProvisioningUpdates -allowProvisioningDeviceRegistration -authenticationKeyPath "$KP" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath "$DD" \
+            CODE_SIGN_STYLE=Automatic DEVELOPMENT_TEAM="$TEAM_ID" OTHER_CODE_SIGN_FLAGS="--keychain $TZ_KC" "${AUTH[@]}" > "$RUNNER_TEMP/tz-build.log" 2>&1
+          B=$?; echo "PHONE| build exit $B" >> "$PUB"
+          [ $B -eq 0 ] || grep -aE "error:|errSec|Command [A-Za-z]+ failed|\*\* .*FAILED|unable to|not valid|expired|No (signing|profiles|Account)|requires a provisioning" "$RUNNER_TEMP/tz-build.log" | grep -avE "warning:|udid|serial|$UDID|$CID|$TEAM_ID|$ASC_KEY_ID|$ASC_ISSUER_ID" | sed -E 's/"[^"]*"/"(name)"/g; s/[0-9A-Fa-f]{8}-[0-9A-Fa-f-]{20,}/(id)/g; s#/Users/[^ ]*#(path)#g; s/\([A-Z0-9]{10}\)/(team)/g; s/Apple Development: [^)"]*/Apple Development: (name)/g' | sort -u | head -20 | cut -c1-240 >> "$PUB"
+          if [ $B -eq 0 ]; then
+            TESTS=$(tr ' ' '\n' < "$GITHUB_WORKSPACE/.github/device-test/tests.txt" | sed '/^$/d; s/^/-only-testing:/' | tr '\n' ' ')
+            xcodebuild test-without-building -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath "$DD" \
+              $TESTS "${AUTH[@]}" > "$RUNNER_TEMP/tz-test.log" 2>&1
+            echo "PHONE| test exit $?" >> "$PUB"
+            grep -aE "^Test Case .*(passed|failed)|Executed [0-9]+ tests|ALERTS\| .*(opened|shown)|MEM\| " "$RUNNER_TEMP/tz-test.log" | sed -E 's/[0-9A-F]{8}-[0-9A-F-]{20,}/(id)/g' | tail -200 >> "$PUB"
+            grep -aA8 "^Testing failed:" "$RUNNER_TEMP/tz-test.log" | grep -avE "$UDID|$CID" | sed -E 's/"[^"]*"/"(name)"/g; s#/Users/[^ ]*#(path)#g; s/[0-9A-Fa-f]{8}-[0-9A-Fa-f-]{20,}/(id)/g' | cut -c1-240 >> "$PUB"
+            grep -aE "Testing failed|Failing tests|crash|lost connection|Early unexpected exit|Restarting after|Locked|passcode|Test runner exited|timed out|did not finish" "$RUNNER_TEMP/tz-test.log" | grep -avE "$UDID|$CID" | sed -E 's/"[^"]*"/"(name)"/g; s#/Users/[^ ]*#(path)#g' | sort -u | head -15 | cut -c1-240 >> "$PUB"
+            grep -aE "error: -\[" "$RUNNER_TEMP/tz-test.log" | cut -c1-300 | sed -E 's/[0-9A-F]{8}-[0-9A-F-]{20,}/(id)/g' | head -30 >> "$PUB"
+          fi
+          for b in com.tenzy.toolkit.devtest com.tenzy.toolkit.HandyToolsUITests.xctrunner com.tenzy.toolkit.devtest.HandyToolsUITests.xctrunner; do
+            xcrun devicectl device uninstall app --device "$CID" "$b" >/dev/null 2>&1 && echo "PHONE| removed $b" >> "$PUB"
+          done
+          N=$(xcrun devicectl device info apps --device "$CID" 2>/dev/null | grep -c devtest); echo "PHONE| test apps left on the phone: $N" >> "$PUB"
+      - name: Revoke the temporary certificate, put the keychain list back, delete the throwaway keychain
+        if: always()
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+        run: |
+          set +x
+          if [ -n "$TZ_PROFILE" ]; then python3 "$GITHUB_WORKSPACE/.github/tools/devcert.py" unprofile "$TZ_PROFILE" 2>/dev/null | sed 's/^/PHONE| temporary profile: /' >> "$GITHUB_WORKSPACE/phone.log"; fi
+          [ -n "$TZ_PUUID" ] && rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/$TZ_PUUID.mobileprovision" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/$TZ_PUUID.mobileprovision"
+          if [ -n "$TZ_CERT" ]; then
+            python3 "$GITHUB_WORKSPACE/.github/tools/devcert.py" revoke "$TZ_CERT" 2>/dev/null | head -1 | sed 's/^/PHONE| temporary certificate: /' >> "$GITHUB_WORKSPACE/phone.log"
+          fi
+          [ -f "$RUNNER_TEMP/tz-oldkc.txt" ] && security list-keychains -d user -s $(cat "$RUNNER_TEMP/tz-oldkc.txt")
+          [ -n "$TZ_KC" ] && security delete-keychain "$TZ_KC" 2>/dev/null
+          rm -rf "$RUNNER_TEMP/tz-api.json" "$RUNNER_TEMP/tz-cert" "$RUNNER_TEMP/tz-cert.log" "$RUNNER_TEMP/tz-lane" "$RUNNER_TEMP/tz-oldkc.txt"
+          echo "PHONE| keychain list put back, throwaway keychain deleted" >> "$GITHUB_WORKSPACE/phone.log"
+      - name: Remove the key and build leftovers
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/tz-key.p8" "$RUNNER_TEMP/tz-phone-dd" "$RUNNER_TEMP/tz-build.log" "$RUNNER_TEMP/tz-test.log" "$RUNNER_TEMP/tz-devs.json"
+      - name: Publish pass/fail only
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash .github/publish-log.sh ios-phone phone.log || true

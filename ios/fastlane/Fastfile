@@ -138,6 +138,9 @@ platform :ios do
       }
     )
 
+    # The store build itself, checked before it goes up (Apple's 1.2.69 points): no CallKit anywhere, no location background
+    # mode, no tracking. A build that fails is never uploaded.
+    sh("rm -rf ../build/checked && mkdir -p ../build/checked && cd ../build/checked && unzip -q ../Tenzy.ipa && bash ../../../.github/tools/built-app.sh .")
     upload_to_testflight(api_key: key, skip_waiting_for_build_processing: true)
   end
 

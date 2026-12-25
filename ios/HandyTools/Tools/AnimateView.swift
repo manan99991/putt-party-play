@@ -40,6 +40,9 @@ struct AnimateView: View {
     private var musicPlayer: AVPlayer { get { musicPlayerHold.player } nonmutating set { musicPlayerHold.player = newValue } }
     @State private var note: String?
     @State private var stage = ""
+    @State private var chosen: Int?
+    @State private var runTask: Task<Void, Never>?
+    @State private var removed: (photo: UIImage, words: String, at: Int)?
 
     static let maxPhotos = 24
     private let cols = [GridItem(.flexible(), spacing: HandySpacing.s8), GridItem(.flexible(), spacing: HandySpacing.s8),
@@ -98,15 +101,25 @@ struct AnimateView: View {
             previewBox
             HandyFlow(spacing: HandySpacing.s8) {
                     ForEach(photos.indices, id: \.self) { i in
-                        Image(uiImage: photos[i]).resizable().scaledToFill()
-                            .frame(width: 52, height: 52)
-                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous)).contentShape(Rectangle())
+                        Button { chosen = chosen == i ? nil : i } label: {
+                            Image(uiImage: photos[i]).resizable().scaledToFill()
+                                .frame(width: 52, height: 52)
+                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous)).contentShape(Rectangle())
+                                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(chosen == i ? HandyColor.accent : .clear, lineWidth: 3))
+                                .overlay(alignment: .bottomTrailing) { if !word(i).isEmpty { Image(systemName: "textformat").font(.nunito(size: 10, weight: .bold)).foregroundStyle(.white).padding(3).background(.black.opacity(0.6), in: Circle()).padding(2) } }
+                        }.buttonStyle(.plain).accessibilityLabel("\(L("Photo")) \(i + 1)").accessibilityIdentifier("animate-photo-\(i)")
                     }
                     SmartPhotoButton(kind: .photo, max: Self.maxPhotos, picked: { imgs in adopt(imgs.prefix(Self.maxPhotos).map { $0.resized(maxDimension: 1440).normalizedUp() }) }) {
                         Image(systemName: "plus").frame(width: 52, height: 52)
                             .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                     }.accessibilityLabel(L("Change photos"))
                 }
+
+            if let c = chosen, photos.indices.contains(c) { photoCard(c) }
+            else if photos.count > 1 { Text(L("Tap a photo to move it or put words on it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let r = removed {
+                Button { photos.insert(r.photo, at: min(r.at, photos.count)); setWords { $0.insert(r.words, at: min(r.at, $0.count)) }; removed = nil; changedPhotos() } label: { Label(L("Put it back"), systemImage: "arrow.uturn.backward") }.compactButton()
+            }
 
             musicCard
 
@@ -127,8 +140,10 @@ struct AnimateView: View {
             Segments("", selection: $settings.framing) {
                 ForEach(Animate.Framing.allCases) { Text(L($0.title)).tag($0) }
             }
-            Segments("", selection: $settings.pace) {
-                ForEach(Animate.Pace.allCases) { Text(L($0.title)).tag($0) }
+            HStack(spacing: HandySpacing.s8) {
+                Text(L("Seconds a photo")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Slider(value: Binding(get: { settings.secondsEach ?? usual }, set: { settings.secondsEach = ($0 * 4).rounded() / 4 }), in: 0.5...8).tint(HandyColor.accent).accessibilityLabel(L("Seconds a photo")).accessibilityIdentifier("animate-seconds")
+                Text(String(format: "%.2g s", settings.secondsEach ?? usual)).font(HandyFont.caption).monospacedDigit().frame(width: 48, alignment: .trailing)
             }
 
             if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
@@ -136,8 +151,36 @@ struct AnimateView: View {
                 Label(L("Make video"), systemImage: "film.stack").frame(maxWidth: .infinity)
             }.primaryButton().disabled(working)
             if working { ToolProgressBar(value: progress, label: stage.isEmpty ? "Making your \(Int(settings.format.size.width))×\(Int(settings.format.size.height)) video…" : stage) }
+            if working { Button(L("Stop")) { runTask?.cancel() }.textButton().frame(maxWidth: .infinity) }
             Button(L("Start over")) { reset(); startAgain?() }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
         }
+    }
+
+    /// What the style would give each photo by itself.
+    private var usual: Double { var s = settings; s.secondsEach = nil; let t = Animate.timeline(count: max(1, photos.count), settings: s); return min(8, max(0.5, t.hold + t.trans)) }
+    private func word(_ i: Int) -> String { settings.words.indices.contains(i) ? settings.words[i] : "" }
+    private func setWords(_ change: (inout [String]) -> Void) {
+        var w = settings.words; while w.count < photos.count { w.append("") }
+        change(&w); settings.words = w.allSatisfy(\.isEmpty) ? [] : Array(w.prefix(photos.count))
+    }
+    private func changedPhotos() { resultURL = nil; if look == .original { schedulePreview() } else { styledPhotos = []; restyle() } }
+    private func move(_ i: Int, _ by: Int) {
+        let to = i + by; guard photos.indices.contains(to) else { return }
+        photos.swapAt(i, to); setWords { $0.swapAt(i, to) }; chosen = to; changedPhotos()
+    }
+    private func photoCard(_ i: Int) -> some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            HStack(spacing: HandySpacing.s8) {
+                Text("\(L("Photo")) \(i + 1) \(L("of")) \(photos.count)").font(HandyFont.bodyStrong)
+                Spacer()
+                Button { move(i, -1) } label: { Image(systemName: "arrow.left").frame(width: 32, height: 32) }.compactButton().disabled(i == 0).accessibilityLabel(L("Earlier")).accessibilityIdentifier("animate-earlier")
+                Button { move(i, 1) } label: { Image(systemName: "arrow.right").frame(width: 32, height: 32) }.compactButton().disabled(i == photos.count - 1).accessibilityLabel(L("Later")).accessibilityIdentifier("animate-later")
+                Button {
+                    removed = (photos[i], word(i), i); setWords { $0.remove(at: i) }; photos.remove(at: i); chosen = nil; changedPhotos()
+                } label: { Image(systemName: "trash").frame(width: 32, height: 32) }.compactButton().disabled(photos.count <= max(1, settings.style.minPhotos)).accessibilityLabel(L("Remove"))
+            }
+            TextField(L("Words on this photo (optional)"), text: Binding(get: { word(i) }, set: { v in setWords { $0[i] = String(v.prefix(120)) } })).textFieldStyle(.handy).accessibilityIdentifier("animate-words")
+        }.cardStyle(padding: HandySpacing.s12)
     }
 
     /// The song under the video: add one, hear it in the preview, change or remove it.
@@ -280,7 +323,7 @@ struct AnimateView: View {
                 loading = false
                 guard !imgs.isEmpty else { errorText = "Couldn't open those photos — try others."; return }
                 if imgs.count < items.count { errorText = "Some photos couldn't be opened." }
-                photos = imgs
+                photos = imgs; chosen = nil; removed = nil; settings.words = []
                 if !styleTouched || photos.count < settings.style.minPhotos {
                     settings.style = Animate.suggestedStyle(count: photos.count)
                 }
@@ -293,7 +336,7 @@ struct AnimateView: View {
     /// Use photos handed in from elsewhere (same as picking them here).
     private func adopt(_ imgs: [UIImage]) {
         guard !imgs.isEmpty else { return }
-        photos = imgs; errorText = nil; resultURL = nil
+        photos = imgs; errorText = nil; resultURL = nil; chosen = nil; removed = nil; settings.words = []
         if !styleTouched || photos.count < settings.style.minPhotos { settings.style = Animate.suggestedStyle(count: photos.count) }
         if look == .original { schedulePreview() } else { restyle() }
     }
@@ -333,10 +376,11 @@ struct AnimateView: View {
         previewTask?.cancel(); player.pause(); musicPlayer.pause()
         working = true; errorText = nil; progress = 0; note = nil; stage = ""
         let imgs = animPhotos, s = settings, song = music
-        Task {
-            var url = await Task.detached(priority: .userInitiated) {
+        runTask = Task {
+            var url = await offMain {
                 await Animate.render(imgs, settings: s) { p in Task { @MainActor in progress = p * (song == nil ? 1 : 0.92) } }
-            }.value
+            }
+            if Task.isCancelled { if let url { try? FileManager.default.removeItem(at: url) }; working = false; stage = ""; errorText = "Stopped."; schedulePreview(); return }
             if let silent = url, let song {
                 await MainActor.run { stage = "Adding your song…"; progress = 0.94 }
                 if let withSong = await MusicTrack.addMusic(song, to: silent) {

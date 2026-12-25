@@ -98,6 +98,7 @@ struct TenzyApp: App {
                         if !stubborn.isEmpty { await MainActor.run { NotificationCenter.default.post(name: .contactCameBack, object: ContactDelete.cameBackNote(stubborn)) } }
                     }
                 }
+                if p == .active, !Launch.uitest { Task { @MainActor in MedStore.shared.wake() } }
                 // Every time Tenzy comes to the front: check the "tell me when…" alerts, and book the next background check.
                 if p == .active, !Launch.uitest { Task { await Launch.settled(); await SmartAlerts.checkAll(); await DailyBrief.refresh(); await PageWatcher.checkAll() }; SmartAlerts.scheduleBackground() }
                 if p == .active, !Launch.uitest { Task { @MainActor in await Launch.settled(); await SmartRunStore.shared.runDue(); SmartRunWorker.scheduleBackground() } }
@@ -255,7 +256,7 @@ struct Tool: Identifiable {
     Tool(id: "menu",       name: "Menu Assistant",   blurb: "Read any menu in your language", icon: "fork.knife",                            page: 6, asset: "tool_translate", keywords: ["menu","restaurant","dish","food","order","allergy","allergies","vegetarian","vegan","gluten","halal","what to eat","abroad","travel","eat out"]),
     Tool(id: "cards",      name: "Business Cards",   blurb: "Business cards into contacts", icon: "person.crop.rectangle.stack.fill",          page: 6, asset: "tool_datagrab", keywords: ["business card","card","cards","contact","contacts","scan card","vcard","networking","conference","linkedin","add contact","name card"]),
     Tool(id: "pdfannotate", name: "Annotate",        blurb: "Highlight and draw on a PDF", icon: "highlighter",                        page: 4, asset: "tool_scan", keywords: ["annotate","annotation","highlight","highlighter","marker","markup","mark up","draw","drawing","pen","freehand","note","notes","comment","pdf"]),
-    Tool(id: "pdfconvert", name: "Convert",          blurb: "Turn a PDF into photos or text",         icon: "doc.richtext.fill",                          page: 4, asset: "tool_scan", keywords: ["convert","pdf to image","pdf to text","extract text","pages","image","images","jpg","jpeg","png","picture","export","copy text"]),
+    Tool(id: "pdfconvert", name: "Convert",          blurb: "Turn a PDF into Word, photos or text",         icon: "doc.richtext.fill",                          page: 4, asset: "tool_scan", keywords: ["convert","pdf to image","pdf to text","extract text","pages","image","images","jpg","jpeg","png","picture","export","copy text"]),
     Tool(id: "pdfpages",   name: "Organize Pages",   blurb: "Reorder, rotate or remove pages",   icon: "doc.on.doc.fill",                     page: 4, asset: "tool_scan", keywords: ["organize pages","reorder","rearrange","move pages","page order","rotate pages","turn pages","upside down","sideways","delete pages","remove pages","extract pages","drop a page","keep pages"]),
     Tool(id: "pdfsign",    name: "Sign",             blurb: "Sign a PDF with your finger",  icon: "signature",                           page: 4, asset: "tool_scan", keywords: ["sign","signature","signing","e-sign","esign","sign a document","initial","initials","contract","agreement","lease"]),
     Tool(id: "pdfprotect", name: "Protect",          blurb: "Lock a PDF with a password",  icon: "lock.doc.fill",                       page: 4, asset: "tool_scan", keywords: ["password","protect","lock","unlock","remove password","encrypt","secure","watermark","confidential","draft","private"]),
@@ -832,6 +833,7 @@ struct HomeView: View {
                 case "smartdrives": SmartDrivesReview()               // the drives an autorun found, waiting for a look
                 case "smartvideos": SmartVideosReview()               // smaller copies of heavy videos, waiting for a look
                 case "smartposts": SmartPostsReview()                 // today's best clips, ready to post
+                case "autorunresults": AutorunResultsView()          // several autoruns finished together: one tap to each
                 case "smartcollage": SmartCollageReview()             // the day's collage
                 case "smartcards": SmartCardsReview()                 // today's business cards, waiting for a look
                 case "smartpapers": SmartPapersReview()               // today's paper, made into searchable PDFs

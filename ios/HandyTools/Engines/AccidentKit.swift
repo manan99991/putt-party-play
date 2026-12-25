@@ -20,8 +20,9 @@ enum AccidentKit {
         var policy = ""
         var plate = ""
         var car = ""
-        var isEmpty: Bool { [name, licence, address, insurer, policy, plate, phone, car].allSatisfy { $0.isEmpty } }
-        var all: String { [name, licence, state, address, birth, phone, insurer, policy, plate, car].joined(separator: "\u{1}") }
+        var damage: Set<Spot>?
+        var isEmpty: Bool { [name, licence, address, insurer, policy, plate, phone, car].allSatisfy { $0.isEmpty } && damage == nil }
+        var all: String { [name, licence, state, address, birth, phone, insurer, policy, plate, car, AccidentKit.spots(damage)].joined(separator: "\u{1}") }
     }
 
     // MARK: licence barcode (AAMVA, on the back of every US and Canadian licence)
@@ -113,8 +114,11 @@ enum AccidentKit {
         var injuries = false
         var police = ""
         var photos: [UIImage] = []
+        /// The third car and any more.
+        var others: [Driver] = []
+        var sketch: UIImage?
         /// Something worth keeping or sending has been put in.
-        var isEmpty: Bool { other.isEmpty && photos.isEmpty && witness.isEmpty && notes.isEmpty && police.isEmpty && !injuries }
+        var isEmpty: Bool { other.isEmpty && photos.isEmpty && witness.isEmpty && notes.isEmpty && police.isEmpty && !injuries && sketch == nil && mine.damage == nil && others.allSatisfy(\.isEmpty) }
     }
 
     /// The report that came out: where it is, how many photos couldn't be put in, and whether it holds photos at all.
@@ -164,10 +168,11 @@ enum AccidentKit {
     static func facts(_ r: Report) -> [(heading: String?, lines: [String])] {
         func driver(_ title: String, _ d: Driver) -> (String?, [String]) {
             (L(title), [("Name", d.name), ("Phone", d.phone), ("Licence", [d.licence, d.state].filter { !$0.isEmpty }.joined(separator: " · ")), ("Address", d.address),
-                        ("Insurer", d.insurer), ("Policy", d.policy), ("Plate", d.plate), ("Car", d.car)].filter { !$0.1.isEmpty }.map { L($0.0) + ": " + $0.1 })
+                        ("Insurer", d.insurer), ("Policy", d.policy), ("Plate", d.plate), ("Car", d.car), ("Damage", spots(d.damage))].filter { !$0.1.isEmpty }.map { L($0.0) + ": " + $0.1 })
         }
         var out: [(String?, [String])] = []
         if !r.other.isEmpty { out.append(driver("Other driver", r.other)) }
+        for d in r.others where !d.isEmpty { out.append(driver("Another driver", d)) }
         if !r.mine.isEmpty { out.append(driver("Me", r.mine)) }
         var more = [L("Injuries") + ": " + L(r.injuries ? "Yes" : "None reported")]
         if !r.police.isEmpty { more.append(L("Police report number") + ": " + r.police) }
@@ -212,6 +217,12 @@ enum AccidentKit {
             if let t = f.heading { text(t, 14, .semibold) }
             for l in f.lines { text(l, 11) }
         }
+        if let s = r.sketch, s.size.width > 0 {
+            ctx.beginPage(); pages += 1; y = 48
+            text(L("Sketch"), 14, .semibold)
+            let k = min(516 / s.size.width, 640 / s.size.height), w = s.size.width * k, h = s.size.height * k, box = CGRect(x: 306 - w / 2, y: y + 6, width: w, height: h)
+            s.draw(in: box); UIColor.lightGray.setStroke(); UIBezierPath(rect: box).stroke()
+        }
         for (i, d) in photos.enumerated() {
             if i % 2 == 0 { ctx.beginPage(); pages += 1 }
             autoreleasepool {
@@ -235,7 +246,7 @@ struct AccidentDraft {
     let folder: URL
     static let standard = AccidentDraft(folder: FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Accident", isDirectory: true))
     private var previous: URL { folder.deletingLastPathComponent().appendingPathComponent(folder.lastPathComponent + "-before", isDirectory: true) }
-    private struct Saved: Codable { var when: Date; var place: String; var mine, other: AccidentKit.Driver; var witness, notes: String; var injuries: Bool; var police: String; var photos: [String] }
+    private struct Saved: Codable { var when: Date; var place: String; var mine, other: AccidentKit.Driver; var witness, notes: String; var injuries: Bool; var police: String; var photos: [String]; var others: [AccidentKit.Driver]?; var sketch: Bool? }
 
     /// `names` goes with `report.photos`: a photo is written once, under its own name.
     func save(_ r: AccidentKit.Report, names: [String]) {
@@ -245,13 +256,16 @@ struct AccidentDraft {
             let u = folder.appendingPathComponent(n)
             if !fm.fileExists(atPath: u.path) { autoreleasepool { try? p.jpegData(compressionQuality: 0.85)?.write(to: u, options: [.atomic, .completeFileProtection]) } }
         }
-        let s = Saved(when: r.when, place: r.place, mine: r.mine, other: r.other, witness: r.witness, notes: r.notes, injuries: r.injuries, police: r.police, photos: names)
+        let s = Saved(when: r.when, place: r.place, mine: r.mine, other: r.other, witness: r.witness, notes: r.notes, injuries: r.injuries, police: r.police, photos: names, others: r.others.isEmpty ? nil : r.others, sketch: r.sketch == nil ? nil : true)
+        let drawing = folder.appendingPathComponent("sketch.png")
+        if let d = r.sketch?.pngData() { try? d.write(to: drawing, options: [.atomic, .completeFileProtection]) } else { try? fm.removeItem(at: drawing) }
         try? JSONEncoder().encode(s).write(to: folder.appendingPathComponent("report.json"), options: [.atomic, .completeFileProtection])
         for f in (try? fm.contentsOfDirectory(atPath: folder.path)) ?? [] where f.hasSuffix(".jpg") && !names.contains(f) { try? fm.removeItem(at: folder.appendingPathComponent(f)) }
     }
     func load() -> (AccidentKit.Report, [String])? {
         guard let d = try? Data(contentsOf: folder.appendingPathComponent("report.json")), let s = try? JSONDecoder().decode(Saved.self, from: d) else { return nil }
-        var r = AccidentKit.Report(); r.when = s.when; r.place = s.place; r.mine = s.mine; r.other = s.other; r.witness = s.witness; r.notes = s.notes; r.injuries = s.injuries; r.police = s.police
+        var r = AccidentKit.Report(); r.when = s.when; r.place = s.place; r.mine = s.mine; r.other = s.other; r.witness = s.witness; r.notes = s.notes; r.injuries = s.injuries; r.police = s.police; r.others = s.others ?? []
+        if s.sketch == true { r.sketch = UIImage(contentsOfFile: folder.appendingPathComponent("sketch.png").path) }
         var names: [String] = []
         for n in s.photos { if let img = UIImage(contentsOfFile: folder.appendingPathComponent(n).path) { r.photos.append(img); names.append(n) } }
         return (r, names)

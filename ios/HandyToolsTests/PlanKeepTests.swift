@@ -7,8 +7,24 @@ import XCTest
 @MainActor final class PlanKeepTests: XCTestCase {
     override func tearDown() async throws { PlanModel.standIn = nil; PlanModel.seconds = (6, 6) }
     private struct No: Error {}
+    /// The safety rule may ask first (main, 25 Dec: kept on in 1.2.71). Its highlighted first choice must be the right plan:
+    /// that plan is what's checked. "Keep it as it is" first is never accepted here.
+    static var keptFirst: [String] = []
+    override func tearDown() {
+        XCTAssertEqual(Self.keptFirst, [], "the question put \"Keep it as it is\" first where a plan was asked for")
+        Self.keptFirst = []; super.tearDown()
+    }
+    private func first(_ r: Describe.Said, _ s: String = "") -> Describe.Plan? {
+        if case .plan(let p) = r { return p }
+        if case .ask(let q) = r, q.question == L("Check this before Tenzy goes on") {
+            // The neutral page (every step may be forbidden): the plan is one tap away, as "Yes: <plan>", next to "Keep it as it is".
+            if q.neutral { return q.plans?.0 }
+            return q.plans?.0 ?? q.doubt
+        }
+        return nil
+    }
     private func plan(_ s: String, line: UInt = #line) throws -> Describe.Plan {
-        if case .plan(let p) = Describe.read(s) { return p }
+        if let p = first(Describe.read(s), s) { return p }
         XCTFail("no plan for: \(s), but \(Describe.read(s))", line: line); throw No()
     }
     private func blocks(_ s: String, line: UInt = #line) throws -> [Block] { try plan(s, line: line).chain.steps.map(\.block) }
@@ -20,13 +36,13 @@ import XCTest
             ("make my receipt pdf smaller than 1 MB", .pdf), ("shrink my screen recording under 20 MB", .video), ("mute my screen recording", .video), ("turn my voice memo into a to do list", .audio), ("find the tasks in this photo of my notes", .image), ("make bullet points of this pdf", .pdf),
             ("turn this recording into a pdf", .audio), ("shrink this photo under 1 MB", .image), ("shrink this video under 10 MB", .video)]
         var bad: [String] = []
-        for (s, k) in want { guard case .plan(let p) = Describe.read(s) else { bad.append("\(s): \(Describe.read(s))"); continue }; if p.chain.startsWith != k { bad.append("\(s): starts from \(p.chain.startsWith?.label ?? "nothing")") } }
+        for (s, k) in want { guard let p = first(Describe.read(s), s) else { bad.append("\(s): \(Describe.read(s))"); continue }; if p.chain.startsWith != k { bad.append("\(s): starts from \(p.chain.startsWith?.label ?? "nothing")") } }
         XCTAssertEqual(bad, [])
     }
     /// Every list we have: whatever is named, no plan starts from anything else.
     func testNoPlanStartsFromSomethingElse() {
         var bad: [String] = []
-        for s in known() { if case .plan(let p) = Describe.read(s) { for f in PlanKeep.faults(s, p) { bad.append("\(s) → \(p.chain.steps.map(\.block.rawValue)): \(f)") } } }
+        for s in known() { if let p = first(Describe.read(s), s) { for f in PlanKeep.faults(s, p) { bad.append("\(s) → \(p.chain.steps.map(\.block.rawValue)): \(f)") } } }
         bad.forEach { print("AUDIT| fault: \($0)") }; XCTAssertEqual(bad.count, 0, "\(bad.count) plans the check itself refuses")
     }
     private func known() -> [String] { (PlannerCases.tester + PlannerCases.iphone + PlannerCases.everyday).map(\.ask) + PlannerCases.opposites.map(\.ask) }
@@ -58,7 +74,7 @@ import XCTest
             with(form(s.contains("video") ? ["videoMute"] : s.contains("png") ? ["convertImage=png"] : ["shrinkImage"], start: s.contains("video") ? "video" : "photo"))
             for r in [Describe.read(s), await PlanModel.said(s)] { guard case .ask(let q) = r, q.doubt != nil else { XCTFail("\(s): \(r)"); continue }; XCTAssertTrue(q.question.contains("You said"), q.question) }
         }
-        for s in ["shrink my photo without losing quality", "shrink my photo without making it blurry", "make my photo a png but don't shrink it", "don't forget to mute my video", "shrink my photo without ruining it", "rotate my video, don't change anything else"] { if case .ask(let q) = Describe.read(s) { XCTFail("\(s) asks: \(q.question)") } }
+        for s in ["shrink my photo without losing quality", "shrink my photo without making it blurry", "make my photo a png but don't shrink it", "don't forget to mute my video", "shrink my photo without ruining it", "rotate my video, don't change anything else"] { let r = Describe.read(s); if case .ask(let q) = r, first(r, s) == nil { XCTFail("\(s) asks: \(q.question)") } }
     }
 
     // MARK: d) sizes, lengths, speeds, languages
@@ -97,7 +113,7 @@ import XCTest
     func testNothingRunsThatThePlanDoesntShow() {
         let quiet: Set<String> = ["password", "flatten", "cc", "days", "open", "mark", "list"]; var bad: Set<String> = []
         for s in known() + ["write out my spanish voice memo", "play my video at 1.5x speed"] {
-            guard case .plan(let p) = Describe.read(s) else { continue }
+            guard let p = first(Describe.read(s), s) else { continue }
             for st in p.chain.steps { var usual = Describe.defaults(st.block); if st.block == .hideSensitive { usual["what"] = "numbers" }; for (k, v) in st.settings where !v.isEmpty && v != usual[k] && !quiet.contains(k) { var n = st; n.settings[k] = usual[k]; if Describe.say(n) == Describe.say(st) { bad.insert("\(st.block.rawValue).\(k)=\(v) (\(s))") } } }
         }
         XCTAssertEqual(bad.sorted(), [])
@@ -107,7 +123,7 @@ import XCTest
 
     private func with(_ f: PlanModel.Form?, wait: Double = 0) { PlanModel.standIn = ({ _ in if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }; return f }, nil) }
     private func form(_ s: [String], start: String = "photo", ending: String = "none", missing: [String] = []) -> PlanModel.Form { PlanModel.Form(start: start, steps: s.map { let p = $0.split(separator: "=", maxSplits: 1).map(String.init); return PlanModel.Step(step: p[0], value: p.count > 1 ? p[1] : "") }, missing: missing, ending: ending) }
-    private func built(_ s: Describe.Said) -> [Block] { if case .plan(let p) = s { return p.chain.steps.map(\.block) }; return [] }
+    private func built(_ s: Describe.Said) -> [Block] { first(s)?.chain.steps.map(\.block) ?? [] }
 
     func testAModelThatAgreesIsThePlan() async {
         with(form(["videoMute", "videoShrink=8 MB"], start: "video")); let r = await PlanModel.said("mute my video and get it under 8 MB"); XCTAssertEqual(built(r), [.videoMute, .videoShrink])

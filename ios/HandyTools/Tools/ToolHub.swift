@@ -11,8 +11,8 @@ struct ToolHub: View {
     static func jobs(_ hub: String) -> [Job] {
         switch hub {
         case "speechnotes": return [
-            Job(id: "voicenotes", title: "Talk and take notes", line: "Speak and watch the words appear. When you stop, you get a summary and the to-dos.", gets: "Notes kept on your phone, searchable and shareable"),
-            Job(id: "meetingnotes", title: "Notes from a meeting recording", line: "Pick a recording or a video of a meeting.", gets: "Who said what, a summary, a to-do list and a ready follow-up email"),
+            Job(id: "voicenotes", title: "Talk and take notes", line: "Speak and watch the words appear. When you stop, you get a summary and the to-dos.", gets: "Notes kept with their sound, searchable and shareable"),
+            Job(id: "meetingnotes", title: "Notes from a meeting recording", line: "Pick a recording or a video of a meeting.", gets: "A summary, a to-do list, a ready follow-up email, and every word to search and hear"),
         ]
         case "audiostudio": return [
             Job(id: "audioedit", title: "Trim and fade", line: "Keep just the part you want, fade it in and out, cut long silences.", gets: "A clean M4A or WAV you can hear before saving"),
@@ -33,16 +33,42 @@ struct ToolHub: View {
         }
     }
 
+    /// Audio Editor: a recording chosen here goes along to whichever job is opened, one after another.
+    @State private var file: URL?
     private var tool: Tool? { TOOLS.first { $0.id == id } }
 
     var body: some View {
         ToolPage(title: tool?.name ?? "", subtitle: L("What would you like to do?")) {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
-                ForEach(Self.jobs(id)) { j in ToolJobCard(job: j, big: true) }
+                if id == "audiostudio" { fileCard }
+                ForEach(Self.jobs(id)) { j in ToolJobCard(job: j, big: true, file: file) }
+                if id == "speechnotes" { SavedNotesList(kind: nil, most: 5) }
             }
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .handoff("audiostudio") { p in file = ToolHandoff.fileURL(p) }
+    }
+
+    private var fileCard: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            if let f = file {
+                HStack(spacing: HandySpacing.s8) {
+                    Image(systemName: "waveform").foregroundStyle(HandyColor.accent)
+                    Text(f.lastPathComponent).font(HandyFont.bodyStrong).lineLimit(1).truncationMode(.middle).accessibilityIdentifier("hub-file")
+                    Spacer()
+                    Button { file = nil } label: { Image(systemName: "xmark.circle.fill").font(.nunito(size: 22)).foregroundStyle(HandyColor.textSecondary) }.buttonStyle(.plain).accessibilityLabel(L("Remove"))
+                }
+                Text(L("Now pick a job. It opens with this recording.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            } else {
+                Text(L("Choose it once, use it in every job below.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                HStack(spacing: HandySpacing.s8) {
+                    PickAnyFileButton(accepts: [.audio, .movie, .mpeg4Movie]) { file = $0 }
+                    FromVideosButton { file = $0.first }
+                }
+            }
+        }
+        .cardStyle(padding: HandySpacing.s12)
     }
 }
 
@@ -50,8 +76,10 @@ struct ToolHub: View {
 struct ToolJobCard: View {
     let job: ToolHub.Job
     var big = false
+    var file: URL?
 
     var body: some View {
+        // The file is handed over as the page opens; without one the job asks for it as always.
         NavigationLink(value: job.id) {
             HStack(alignment: .top, spacing: HandySpacing.s12) {
                 ToolIconBadge(id: job.id, symbol: TOOLS.first { $0.id == job.id }?.icon ?? "wrench.and.screwdriver.fill", size: big ? 52 : 40)
@@ -74,6 +102,7 @@ struct ToolJobCard: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .simultaneousGesture(TapGesture().onEnded { if let file { ToolHandoff.shared.put(.video(file), for: job.id) } })
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("job-\(job.id)")
     }

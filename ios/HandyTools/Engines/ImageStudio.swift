@@ -330,7 +330,7 @@ enum ImageStudio {
     /// ~4096 px). All Core Image, on-device; heavy for large photos, so callers run it off the main thread.
     /// 10 Dec, Manan's iPhone: a dim dish on a white cloth came back "7% darker" — Apple's auto-tone exposes for the
     /// bright cloth. A fix never leaves a dim photo darker than it was; it lifts it toward a healthy middle.
-    static func enhance(_ image: UIImage, upscale: Bool, look: Look = .natural) -> UIImage? {
+    static func enhance(_ image: UIImage, upscale: Bool, look: Look = .natural, amount: Double = 1) -> UIImage? {
         guard let cg0 = image.normalizedUp().cgImage else { return nil }
         let ctx = CIContext()
         let source = CIImage(cgImage: cg0)
@@ -363,6 +363,8 @@ enum ImageStudio {
             if let m = CIFilter(name: "CIPhotoEffectTonal", parameters: [kCIInputImageKey: ci]), let out = m.outputImage { ci = out }
             if let c = CIFilter(name: "CIColorControls", parameters: [kCIInputImageKey: ci, kCIInputContrastKey: 1.12]), let out = c.outputImage { ci = out }
         }
+        // "How much": part of the way from the photo as it was to the finished one.
+        if amount < 0.99 { ci = ci.cropped(to: source.extent).applyingFilter("CIDissolveTransition", parameters: [kCIInputImageKey: source, kCIInputTargetImageKey: ci.cropped(to: source.extent), kCIInputTimeKey: max(0, amount)]) }
         // Filters such as the soft unsharp mask reach past the edges; the picture is cut back to its own frame.
         var frame = source.extent
         if upscale {

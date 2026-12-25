@@ -380,6 +380,28 @@ private struct EmergencyLightSheet: View {
     @State private var flasher: Task<Void, Never>?
     @State private var saved: CGFloat = UIScreen.main.brightness
     @State private var sound = true
+    /// Where I am, only after the button: numbers a rescuer can use, without internet.
+    @StateObject private var gps = GPSFeed()
+    @State private var locating = false
+
+    @ViewBuilder private var whereAmI: some View {
+        if let c = gps.coordinate, locating {
+            VStack(spacing: 6) {
+                Text(GeoFormat.decimal(c)).font(.system(size: 26, weight: .black, design: .monospaced)).minimumScaleFactor(0.6).lineLimit(1).textSelection(.enabled).accessibilityIdentifier("emergency-place")
+                Text(GeoFormat.dms(c)).font(.system(size: 14, weight: .semibold, design: .monospaced)).minimumScaleFactor(0.7).lineLimit(1)
+                if gps.accuracy >= 0 { Text(LF("within %@", GeoFormat.distance(gps.accuracy, metric: GeoFormat.regionUsesMetric))).font(HandyFont.caption) }
+                ShareButton(item: TorchExtras.helpMessage(c)) { Label(L("Send where I am"), systemImage: "location.fill").font(HandyFont.bodyStrong).padding(.horizontal, 20).padding(.vertical, 10).background(.black, in: Capsule()).foregroundStyle(.white) }
+            }
+            .padding(14).frame(maxWidth: .infinity).background(.white, in: RoundedRectangle(cornerRadius: 18, style: .continuous)).foregroundStyle(.black)
+        } else if gps.denied, locating {
+            Text(L("Location is off for Tenzy. Turn it on in Settings to see where you are.")).font(HandyFont.bodyStrong).multilineTextAlignment(.center).padding(12).background(.white, in: RoundedRectangle(cornerRadius: 14)).foregroundStyle(.black)
+        } else {
+            Button { locating = true; gps.start() } label: {
+                HStack { if locating { ProgressView().tint(.white) } else { Image(systemName: "location.fill") }; Text(L(locating ? "Finding where you are…" : "Show my location")) }
+                    .font(HandyFont.bodyStrong).padding(.horizontal, 20).padding(.vertical, 12).background(.black.opacity(0.75), in: Capsule()).foregroundStyle(.white)
+            }.accessibilityIdentifier("emergency-locate")
+        }
+    }
 
     var body: some View {
         ZStack {
@@ -388,6 +410,7 @@ private struct EmergencyLightSheet: View {
                 Text("SOS").font(.nunito(size: 96, weight: .black)).foregroundStyle(bright ? Color.red : Color.white)
                     .accessibilityLabel(L("Emergency light is on"))
                 Spacer()
+                whereAmI
                 if siren {
                     Button { sound.toggle(); if sound { player?.play() } else { player?.pause() } } label: {
                         Label(sound ? L("Mute siren") : L("Siren on"), systemImage: sound ? "speaker.slash.fill" : "speaker.wave.3.fill")
@@ -429,7 +452,7 @@ private struct EmergencyLightSheet: View {
     }
 
     private func end() {
-        flasher?.cancel(); flasher = nil
+        flasher?.cancel(); flasher = nil; gps.stop()
         player?.stop(); player = nil
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         torch.stop()

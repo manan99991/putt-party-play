@@ -185,10 +185,8 @@ enum Pitch {
         }
     }
     private func begin() {
-        let session = AVAudioSession.sharedInstance()
-        if MicCheck.onCall { MicCheck.announce(.onCall); return }
-        try? session.setCategory(.playAndRecord, options: [.defaultToSpeaker, .mixWithOthers])
-        try? session.setActive(true)
+        guard MicCheck.open(options: [.defaultToSpeaker, .mixWithOthers]) else { MicCheck.announce(.busy); return }
+        hush = MicCheck.Hush()
         let input = engine.inputNode
         let fmt = input.outputFormat(forBus: 0)
         guard fmt.sampleRate > 0 else { MicCheck.announce(MicCheck.diagnose()); return }
@@ -196,11 +194,12 @@ enum Pitch {
         input.installSendableTap(bufferSize: 4096, format: fmt) { [weak self] buf, _ in
             guard let ch = buf.floatChannelData?[0] else { return }
             let samples = Array(UnsafeBufferPointer(start: ch, count: Int(buf.frameLength)))
-            let r = Pitch.detect(samples, sampleRate: rate)
-            Task { @MainActor in self?.publish(r) }
+            let r = Pitch.detect(samples, sampleRate: rate), top = MicCheck.loudest(buf)
+            Task { @MainActor in guard let self else { return }; if self.hush.hears(top) { MicCheck.announce(.silent) }; self.publish(r) }
         }
-        try? engine.start()
+        do { try engine.start() } catch { input.removeTap(onBus: 0); MicCheck.announce(MicCheck.diagnose()) }
     }
+    private var hush = MicCheck.Hush()
     private func publish(_ r: (hz: Double, clarity: Double)?) {
         guard let r else { clarity = max(0, clarity - 0.2); return }
         smooth = smooth == 0 ? r.hz : (abs(r.hz - smooth) / smooth > 0.06 ? r.hz : smooth * 0.6 + r.hz * 0.4)

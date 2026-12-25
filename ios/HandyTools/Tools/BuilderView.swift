@@ -1333,7 +1333,7 @@ struct BuilderView: View {
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(L("Set once — Tenzy does it every day")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.8)
-                        Text(L("Receipts, papers, drives, backups and more")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+                        Text(L("Receipts, papers, photos, backups and more")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
                     }
                     Spacer(minLength: 0)
                     Image(systemName: "chevron.right").font(.nunito(size: 12, weight: .bold)).foregroundStyle(HandyColor.textSecondary)
@@ -3515,11 +3515,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         .pickLine(busy: busy)
         .onDisappear { if speech.running { speech.stop() }; if recorder.running { _ = recorder.stop() } }
         .onChange(of: recorder.interrupted) { _, cut in
-            // A call came in mid-recording: run the tool on what was recorded before it, and say so.
+            // A call or another app took the microphone: run the tool on what was recorded before it, and say so.
             guard cut else { return }
             if let url = recorder.stop(), let d = try? Data(contentsOf: url), d.count > 4000 {
-                go(.file(d, ext: "m4a")); message = "A call came in, so the recording stopped. Tenzy used what you said before it."
-            } else { message = "A call came in, so the recording stopped before anything was said. Try again when the call ends." }
+                go(.file(d, ext: "m4a")); message = MicCheck.cut
+            } else { message = "A call or another app took the microphone before anything was said. Try again when it's free." }
         }
         .onAppear {
             if !memeLoaded, let words = chain.steps.first(where: { $0.block == .meme })?.settings {
@@ -3673,6 +3673,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 }.frame(maxWidth: .infinity)
             }
                 .primaryButton().accessibilityIdentifier("run-record")
+            if recorder.running, recorder.silent { MicSilence() }
             Button { pickingPDF = true } label: { Label(L("Choose a recording"), systemImage: "waveform").frame(maxWidth: .infinity) }
                 .secondaryButton().disabled(recorder.running).accessibilityIdentifier("run-audio")
             Text(L(recorder.running ? "Recording… tap Stop when you're done." : "Record now, or pick a voice memo or any sound file. It never leaves this phone.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

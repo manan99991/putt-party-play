@@ -38,14 +38,7 @@ enum VideoPro {
     static func finish(_ img: CIImage, plan: Plan) -> CIImage {
         let e = img.extent
         var out = img
-        if let deg = plan.tilt {
-            let s = SceneSense.coverScale(degrees: deg, size: e.size)
-            let c = CGPoint(x: e.midX, y: e.midY)
-            out = out.clampedToExtent().transformed(by: CGAffineTransform(translationX: -c.x, y: -c.y)
-                .concatenating(CGAffineTransform(rotationAngle: CGFloat(-deg * Double.pi / 180)))
-                .concatenating(CGAffineTransform(scaleX: s, y: s))
-                .concatenating(CGAffineTransform(translationX: c.x, y: c.y))).cropped(to: e)
-        }
+        if let deg = plan.tilt { out = SceneSense.level(img, degrees: deg) }
         if let params = plan.params { out = PhotoBrain.apply(out, params) }
         return out.cropped(to: e)
     }

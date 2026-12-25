@@ -22,7 +22,9 @@ struct MeetingNotesView: View {
     @State private var phase = "Transcribing on your phone…"
     @State private var copied: String?
     @State private var remindersNote: String?
-    @State private var turns: [MeetingNotes.Turn] = []
+    @State private var lines: [NoteLine] = []
+    /// This meeting among the past ones.
+    @State private var keptID: UUID?
     @State private var people: [String] = []
     @State private var emailDraft = ""
     @State private var errorText: String?
@@ -35,16 +37,17 @@ struct MeetingNotesView: View {
 
     var body: some View {
         ToolPage(title: "Meeting Notes",
-                 subtitle: "Pick a meeting recording — get the turns, a summary, the to-dos and a follow-up email.",
+                 subtitle: "Pick a meeting recording — get a summary, the to-dos, a follow-up email, and every word to search and hear.",
                  working: working, holds: digest != nil) {
             HowTo("meetingnotes", [
                 "Pick a meeting recording — an audio file, or a video (its sound is used).",
                 "Tenzy transcribes it on your phone the moment you pick it; the recording is never uploaded.",
-                "Read the turns, summary, to-dos and the ready-made follow-up email, then copy or share.",
+                "Read the summary, to-dos and the ready-made follow-up email, then copy or share. It's kept under Past meetings.",
             ])
             VStack(spacing: HandySpacing.s16) {
                 if sourceURL == nil {
                     pickCard
+                    SavedNotesList(kind: .meeting)
                 } else {
                     workspace
                 }
@@ -134,9 +137,9 @@ struct MeetingNotesView: View {
                         .accessibilityIdentifier("meeting-reminders")
                     if let remindersNote { Text(L(remindersNote)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 }
-                if !turns.isEmpty { turnsSection }
                 emailSection
-                transcriptSection
+                AskTextCard(lines: lines.map(\.text), hint: "What was decided about the budget?")
+                turnsSection
                 TranslateWords(text: transcript)
                 if let n = aiNote { SayText(n).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
                 ShareButton(item: fullExport) {
@@ -184,29 +187,18 @@ struct MeetingNotesView: View {
     private var turnsSection: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             HStack {
-                Label(L("Turns"), systemImage: "person.wave.2").font(HandyFont.bodyStrong)
+                Label(L("What was said"), systemImage: "person.wave.2").font(HandyFont.bodyStrong)
                 Spacer()
-                copyButton(turns.map { "\(L("Turn")) \($0.index) · \(MeetingNotes.clock($0.start))\n\($0.text)" }.joined(separator: "\n\n"), id: "turns")
+                copyButton(NoteLine.script(lines), id: "turns")
             }
-            Text(L("Split where the talking pauses. On-device transcription can't tell voices apart, so turns are timed, not named."))
+            Text(L("Split where the talking pauses. Tap Who? to put a name to it, tap the time to hear it."))
                 .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
-            ScrollView {
-                VStack(alignment: .leading, spacing: HandySpacing.s8) {
-                    ForEach(turns) { t in
-                        HStack(alignment: .top, spacing: HandySpacing.s4) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("\(L("Turn")) \(t.index) · \(MeetingNotes.clock(t.start))")
-                                    .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).monospacedDigit()
-                                Text(MeetingDigest.clean(t.text)).font(HandyFont.body).frame(maxWidth: .infinity, alignment: .leading).textSelection(.enabled)
-                            }
-                            copyButton(MeetingDigest.clean(t.text), id: "turn-\(t.index)")
-                        }
-                    }
-                }
-            }
-            .frame(maxHeight: 220)
+            NoteLinesView(lines: $lines, sound: sourceURL, names: people)
         }
         .cardStyle(padding: HandySpacing.s12)
+        .onChange(of: lines) { _, l in
+            if var n = VoiceNoteStore.shared.items.first(where: { $0.id == keptID }) { n.lines = l; VoiceNoteStore.shared.put(n) }
+        }
     }
 
     private var emailSection: some View {
@@ -235,21 +227,6 @@ struct MeetingNotesView: View {
         .cardStyle(padding: HandySpacing.s12)
     }
 
-    private var transcriptSection: some View {
-        VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            HStack {
-                Label(L("Transcript"), systemImage: "text.alignleft").font(HandyFont.bodyStrong)
-                Spacer()
-                Button { Copier.copy(transcript) } label: { Image(systemName: "doc.on.doc").accessibilityLabel(L("Copy")) }.buttonStyle(.plain).foregroundStyle(HandyColor.accent)
-            }
-            ScrollView {
-                Text(transcript).font(HandyFont.body).frame(maxWidth: .infinity, alignment: .leading).textSelection(.enabled)
-            }
-            .frame(maxHeight: 200)
-        }
-        .cardStyle(padding: HandySpacing.s12)
-    }
-
     private var mailURL: URL? {
         var c = URLComponents(string: "mailto:")
         c?.queryItems = [URLQueryItem(name: "subject", value: emailSubject), URLQueryItem(name: "body", value: emailDraft)]
@@ -263,7 +240,7 @@ struct MeetingNotesView: View {
         if let d = digest, !d.decisions.isEmpty { s += "\nDecisions:\n" + d.decisions.map { "• " + $0 }.joined(separator: "\n") + "\n" }
         if !todos.isEmpty { s += "\nTo-dos:\n" + todos.map { "☐ " + $0 }.joined(separator: "\n") + "\n" }
         if !emailDraft.isEmpty { s += "\nFollow-up email:\nSubject: \(emailSubject)\n\n" + emailDraft + "\n" }
-        s += "\nTranscript:\n" + transcript
+        s += "\nTranscript:\n" + (lines.isEmpty ? transcript : NoteLine.script(lines))
         return s
     }
 
@@ -301,7 +278,8 @@ struct MeetingNotesView: View {
 
     @MainActor private func derive(from text: String, words: [MeetingNotes.Timed]) async {
         transcript = text
-        turns = MeetingNotes.turns(from: words)
+        lines = MeetingNotes.turns(from: words).map { NoteLine(at: $0.start, text: MeetingDigest.clean($0.text)) }.filter { !$0.text.isEmpty }
+        if lines.isEmpty { lines = TextTools.sentences(text).map { NoteLine(text: $0) } }
         people = MeetingNotes.people(in: text)
         // The best writer this phone has: Apple Intelligence reads the whole meeting part by part and merges it;
         // without it (or over the free daily limit), the stricter built-in engine.
@@ -324,8 +302,20 @@ struct MeetingNotesView: View {
         let mail = MeetingDigest.email(d, people: people, meeting: fileName)
         emailSubject = mail.subject
         emailDraft = mail.body
+        keepMeeting(d)
         working = false
         HandyHaptics.success()
+    }
+
+    /// Among the past meetings from now on, with its sound (of a video, only the sound).
+    private func keepMeeting(_ d: MeetingDigest.Result) {
+        let n = VoiceNote(title: fileName, text: NoteLine.text(lines), summary: [d.headline] + d.points + d.decisions, todos: d.actions.map(\.line), lines: lines, kind: .meeting)
+        VoiceNoteStore.shared.add(n); keptID = n.id
+        guard let u = sourceURL else { return }
+        Task { @MainActor in
+            guard let s = await SoundKeeper.keep(u) else { return }
+            if var k = VoiceNoteStore.shared.items.first(where: { $0.id == n.id }) { k.sound = s; VoiceNoteStore.shared.put(k) } else { try? FileManager.default.removeItem(at: SoundKeeper.url(s)) }
+        }
     }
 
     private static func bullets(_ s: String) -> [String] {
@@ -350,7 +340,7 @@ struct MeetingNotesView: View {
     }
 
     private func clearOutputs() {
-        transcript = ""; summary = []; todos = []; turns = []; people = []; digest = nil; emailSubject = ""
+        transcript = ""; summary = []; todos = []; lines = []; keptID = nil; people = []; digest = nil; emailSubject = ""
         phase = "Transcribing on your phone…"
         emailDraft = ""; errorText = nil; aiNote = nil; progress = 0
     }

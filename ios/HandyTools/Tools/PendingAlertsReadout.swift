@@ -9,6 +9,8 @@ struct PendingAlertsReadout: View {
     var body: some View {
         List {
             Text("ALERTS \(rows.count)").accessibilityIdentifier("alerts-count")
+            // Every name on one line: a long list only shows the rows on screen to a test.
+            Text(rows.map(\.id).joined(separator: ",")).font(.system(size: 2)).lineLimit(1).accessibilityIdentifier("alerts-ids")
             ForEach(rows, id: \.id) { r in
                 Text("\(r.id) | \(r.next) | \(r.title)").font(.caption2).accessibilityIdentifier("alert-row")
             }

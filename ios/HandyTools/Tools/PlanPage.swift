@@ -77,10 +77,19 @@ struct PlanPage: View {
     @ViewBuilder private func which(_ q: Describe.Ask) -> some View {
         // "What should happen to page 3?" comes with its number already in it.
         head(L(q.question))
+        if q.neutral {
+            // Neither is the default: the words may forbid every step of this plan (main, 25 Dec).
+            HStack(spacing: HandySpacing.s8) {
+                Button { if let p = q.plans?.0 { said = .plan(p) } } label: { Text(L(q.first.0)).frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("which-first")
+                Button { dismiss() } label: { Text(L(q.second.0)).frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("which-second")
+            }
+            back
+        } else {
         Button { if let p = q.doubt ?? q.plans?.0 { said = .plan(p) } else { pick(q.first.1) } } label: { Text(L(q.first.0)).frame(maxWidth: .infinity) }.primaryButton().accessibilityIdentifier("which-first")
         // "Say it another way" is there already.
         if q.doubt == nil { Button { if let p = q.plans { said = .plan(p.1) } else { pick(q.second.1) } } label: { Text(L(q.second.0)).frame(maxWidth: .infinity) }.primaryButton().accessibilityIdentifier("which-second") }
         back
+        }
     }
     private func pick(_ clearer: String) { words = clearer; said = Describe.read(clearer) }
 

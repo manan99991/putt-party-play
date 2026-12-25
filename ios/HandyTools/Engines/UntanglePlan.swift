@@ -70,7 +70,7 @@ enum UntanglePlan {
         var end: Date { start.addingTimeInterval(TimeInterval(totalMinutes * 60)) }
     }
 
-    struct Situation: Equatable {
+    struct Situation: Equatable, Codable {
         var unwell = false
         var lowEnergy = false
         var stuckInBed = false
@@ -78,7 +78,7 @@ enum UntanglePlan {
         var energy: Energy { lowEnergy || unwell ? .low : .normal }
     }
 
-    struct Plan: Equatable {
+    struct Plan: Equatable, Codable {
         var steps: [Step]
         var situation: Situation
         var detail: Detail
@@ -202,6 +202,7 @@ enum UntanglePlan {
                          why: "", feel: feel(for: k), substeps: substeps(for: k, unwell: sit.unwell), items: items(in: line))
             if k.needsTrip { s.tripMinutes = tripMinutes * 2 }
             s.fixedAt = clock(in: line, after: start)
+            if let m = length(in: line) { s.minutes = m }
             return s
         }
         // Not well → care comes first, and medicine becomes part of any trip out.
@@ -352,6 +353,29 @@ enum UntanglePlan {
         let from = min(now, plan.steps[i].start)
         retime(&plan, from: from)
     }
+    /// "45 min", "for an hour", "1h 30m", "2 hours" written in a line: how long it takes. A time of day isn't a length. Pure.
+    static func length(in line: String) -> Int? {
+        let l = line.lowercased(); func has(_ p: String) -> Bool { l.range(of: p, options: .regularExpression) != nil }
+        if has(#"\b(in|within|every) (an?|\d+) ?(h|hr|hour|m|min|minute)s?\b"#) { return nil }
+        if has(#"\bhalf an hour\b"#) { return 30 }; if has(#"\b(an|one) hour and a half\b"#) { return 90 }; if has(#"\b(for )?an hour\b"#) { return 60 }
+        guard let r = l.range(of: #"\b(\d+(?:[.,]5)?)\s?(?:h|hrs?|hours?)(?:\s?(?:and )?(\d{1,2})\s?(?:m|min|mins|minutes)?)?\b|\b(\d{1,3})\s?(?:m|min|mins|minutes)\b"#, options: .regularExpression) else { return nil }
+        let part = String(l[r]), nums = part.replacingOccurrences(of: ",", with: ".").split { !$0.isNumber && $0 != "." }.compactMap { Double($0) }
+        guard let a = nums.first else { return nil }
+        let m = part.range(of: #"\d\s?h"#, options: .regularExpression) != nil ? Int(a * 60 + (nums.count > 1 ? nums[1] : 0)) : Int(a)
+        return (1...720).contains(m) ? m : nil
+    }
+    /// How long a step takes, set by hand; what comes after moves along.
+    static func setLength(_ plan: inout Plan, _ id: UUID, _ minutes: Int) {
+        guard let i = plan.steps.firstIndex(where: { $0.id == id }) else { return }
+        plan.steps[i].minutes = min(720, max(5, minutes))
+        retime(&plan, from: plan.remaining.map(\.start).min() ?? plan.startAt)
+    }
+    /// Minutes with nothing planned before a step that has its own time.
+    static func free(before s: Step, in p: Plan) -> Int? {
+        guard let i = p.steps.firstIndex(where: { $0.id == s.id }), i > 0, p.steps[i].status != .skipped, let was = p.steps[..<i].last(where: { $0.status != .skipped && $0.status != .done }) else { return nil }
+        let m = Int(s.start.timeIntervalSince(was.end) / 60); return m >= 10 ? m : nil
+    }
+
     static func move(_ plan: inout Plan, from: IndexSet, to: Int, now: Date = Date()) {
         var s = plan.steps
         let moving = from.sorted().map { s[$0] }
@@ -451,5 +475,24 @@ enum UntanglePlan {
             for it in s.items { lines.append("     • \(it)") }
         }
         return lines.joined(separator: "\n")
+    }
+}
+
+extension UntanglePlan {
+    /// The plan as it stands, kept until its day is over: closing Tenzy no longer loses it.
+    private static var kept: URL { FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("plan-my-day.json") }
+    private struct Kept: Codable { var plan: Plan; var words: String }
+    static func keep(_ p: Plan?, words: String, at url: URL? = nil) {
+        guard let p else { try? FileManager.default.removeItem(at: url ?? kept); return }
+        try? FileManager.default.createDirectory(at: (url ?? kept).deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? JSONEncoder().encode(Kept(plan: p, words: words)).write(to: url ?? kept, options: .atomic)
+    }
+    static func last(_ now: Date = Date(), at url: URL? = nil) -> (plan: Plan, words: String)? {
+        guard let d = try? Data(contentsOf: url ?? kept), let k = try? JSONDecoder().decode(Kept.self, from: d), k.plan.finishAt > now.addingTimeInterval(-3 * 3600), !k.plan.remaining.isEmpty else { return nil }
+        return (k.plan, k.words)
+    }
+    /// What goes into the calendar: every step still to do, at its time. Rests stay out.
+    static func events(_ p: Plan) -> [(title: String, start: Date, end: Date, notes: String)] {
+        p.remaining.filter { !$0.isRest }.map { ($0.title, $0.start, $0.end, $0.items.map { "• " + $0 }.joined(separator: "\n")) }
     }
 }

@@ -37,6 +37,11 @@ struct PDFProtectView: View {
     @State private var progress = 0.0
     @State private var errorText: String?
     @State private var showFiles = false
+    /// More PDFs to be protected the same way, in the same go.
+    struct Extra: Identifiable, Sendable { let id = UUID(); let name: String; let data: Data }
+    @State private var extras: [Extra] = []
+    @State private var moreFiles = false
+    @State private var moreURLs: [URL] = []
     @State private var shownMark: String?
     @State private var burned = false
     @State private var blockedPrint = false
@@ -88,6 +93,7 @@ struct PDFProtectView: View {
                 markCard
                 lockCard
                 limitsCard
+                moreCard
                 summary
             }
             if let e = errorText {
@@ -224,6 +230,26 @@ struct PDFProtectView: View {
         }
     }
 
+    private var moreCard: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            ForEach(extras) { x in
+                HStack { Image(systemName: "doc.fill").foregroundStyle(HandyColor.accent); Text(x.name).font(HandyFont.body).lineLimit(1); Spacer()
+                    Button { extras.removeAll { $0.id == x.id } } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(HandyColor.textSecondary).frame(width: 40, height: 36) }.buttonStyle(.plain).accessibilityLabel(L("Remove")) }
+            }
+            Button { moreFiles = true } label: { Label(L("Do more PDFs the same way"), systemImage: "plus").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("protect-more")
+            if !extras.isEmpty { Text(LF("%d PDFs get the same password and watermark.", extras.count + 1)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+        }
+        .toolFilesMany(isPresented: $moreFiles, accepts: [.pdf]) { urls in
+            var bad: [String] = []
+            for u in urls {
+                let access = u.startAccessingSecurityScopedResource(); defer { if access { u.stopAccessingSecurityScopedResource() } }
+                let name = u.deletingPathExtension().lastPathComponent
+                if let d = try? Data(contentsOf: u), let doc = PDFDocument(data: d), !doc.isLocked, doc.pageCount > 0 { extras.append(Extra(name: name, data: d)) } else { bad.append(name) }
+            }
+            errorText = bad.isEmpty ? nil : LF("Couldn't open %@.", bad.joined(separator: ", "))
+        }
+    }
+
     /// One line saying exactly what the saved file will do.
     private var summary: some View {
         let parts = plan
@@ -314,7 +340,8 @@ struct PDFProtectView: View {
                     .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
             }
-            KeepShare(url, lead: .share, tool: "Protect a PDF")
+            if !moreURLs.isEmpty { Label(LF("%d PDFs protected, each one opened again to check.", moreURLs.count + 1), systemImage: "checkmark.circle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success).frame(maxWidth: .infinity, alignment: .leading) }
+            KeepShare(([url] + moreURLs).map(KeepItem.file), lead: .share, tool: "Protect a PDF")
             if let pw = lockedWith {
                 ShareButton(item: "\(L("Password for")) \(fileName).pdf: \(pw)") {
                     Label(L("Send the password separately"), systemImage: "key.horizontal").frame(maxWidth: .infinity)
@@ -382,7 +409,18 @@ struct PDFProtectView: View {
 
     private func reset() {
         sourceData = nil; preview = nil; sourceLocked = false; mode = .protect; livePreview = nil; check = nil
-        password = ""; confirm = ""; resultURL = nil; resultPreview = nil; errorText = nil
+        password = ""; confirm = ""; resultURL = nil; resultPreview = nil; errorText = nil; extras = []; moreURLs = []
+    }
+
+    /// The same protection on each file, each read back: one whose lock didn't take is never handed over as protected.
+    nonisolated static func same(_ files: [Extra], _ p: PDFSecure.Protection, progress: (Double) -> Void = { _ in }) -> [(name: String, url: URL?)] {
+        files.enumerated().map { i, f in
+            defer { progress(Double(i + 1) / Double(files.count)) }
+            guard !Task.isCancelled, let d = PDFSecure.apply(f.data, p), let c = PDFSecure.check(d, password: p.openPassword, watermark: p.watermark),
+                  p.openPassword.isEmpty || (!c.opensWithoutPassword && c.passwordOpens), c.pages == PDFDocument(data: f.data)?.pageCount else { return (f.name, nil) }
+            let u = ResultFile.spot("\(f.name) (protected).pdf")
+            return (f.name, (try? d.write(to: u)) != nil ? u : nil)
+        }
     }
 
     /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
@@ -399,10 +437,11 @@ struct PDFProtectView: View {
         working = true; errorText = nil; progress = 0
         let m = mode, pw = password, p = current
         let base = fileName.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
-        let suffix = m == .unlock ? "unlocked" : "protected"
+        let suffix = m == .unlock ? "unlocked" : "protected", others = m == .protect ? extras : [], all = Double(others.count + 1)
+        moreURLs = []
         runTask = Task { @MainActor in
             let out: URL? = await offMain {
-                let made = m == .unlock ? PDFSecure.unlock(data, password: pw) : PDFSecure.apply(data, p) { f in Task { @MainActor in progress = f } }
+                let made = m == .unlock ? PDFSecure.unlock(data, password: pw) : PDFSecure.apply(data, p) { f in Task { @MainActor in progress = f / all } }
                 guard let d = made, !Task.isCancelled else { return nil }
                 let url = FileManager.default.temporaryDirectory
                     .appendingPathComponent("\(base.isEmpty ? "Document" : String(base.prefix(50))) (\(suffix)).pdf")
@@ -431,6 +470,15 @@ struct PDFProtectView: View {
                 blockedPrint = !p.allowPrinting; blockedCopy = !p.allowCopying
                 resultNote = L(plan.isEmpty ? "Protected." : "Protected — checked on the saved file below.")
                 resultPreview = livePreview ?? preview
+            }
+            if !others.isEmpty {
+                working = true
+                let tell: @Sendable (Double) -> Void = { f in Task { @MainActor in progress = f } }
+                let done: [(name: String, url: URL?)] = await offMain { Self.same(others, p, progress: { f in tell((1 + f * Double(others.count)) / all) }) }
+                if Task.isCancelled { return }
+                working = false; moreURLs = done.compactMap(\.url)
+                let bad = done.filter { $0.url == nil }.map(\.name)
+                if !bad.isEmpty { resultNote = LF("These couldn't be protected, so don't send them yet: %@", bad.joined(separator: ", ")) }
             }
             resultURL = url
             HandyHaptics.success()

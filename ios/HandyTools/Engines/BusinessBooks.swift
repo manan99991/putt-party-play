@@ -178,6 +178,8 @@ enum PriceList {
         var price: Double
         /// "each", "per hour", "per sq ft" — optional.
         var unit: String = ""
+        /// "Repairs", "Drinks": the heading it stands under.
+        var group: String? = nil
         var label: String {
             unit.trimmingCharacters(in: .whitespaces).isEmpty ? name : "\(name) (\(unit.trimmingCharacters(in: .whitespaces)))"
         }
@@ -209,7 +211,14 @@ enum PriceList {
             y += text(Date().formatted(Date.FormatStyle(date: .long, time: .omitted).locale(locale)), m, font(11), grey) + 14
             let who = from.trimmingCharacters(in: .whitespacesAndNewlines)
             if !who.isEmpty { y += text(who, m, font(11.5), ink) + 20 }
-            for item in items where !item.name.trimmingCharacters(in: .whitespaces).isEmpty {
+            let named = items.filter { !$0.name.trimmingCharacters(in: .whitespaces).isEmpty }
+            for g in grouped(named) {
+            if !g.name.isEmpty {
+                // A heading never stands alone at the foot of a page.
+                if y + 60 > page.height - m - 30 { ctx.beginPage(); y = m }
+                y += 8; y += text(g.name, m, font(14, .bold), accent, width: page.width - 2 * m) + 8
+            }
+            for item in g.items {
                 let nameW = page.width - 2 * m - 130
                 let h = ceil((item.label as NSString).boundingRect(with: CGSize(width: nameW, height: 2000), options: [.usesLineFragmentOrigin], attributes: [.font: font(12.5)], context: nil).height)
                 if y + h > page.height - m - 30 { ctx.beginPage(); y = m }
@@ -218,6 +227,7 @@ enum PriceList {
                 y += max(h, 16) + 8
                 rule.setFill(); UIRectFill(CGRect(x: m, y: y - 4, width: page.width - 2 * m, height: 0.75))
                 y += 4
+            }
             }
             let n = note.trimmingCharacters(in: .whitespacesAndNewlines)
             if !n.isEmpty { y += 14; if y > page.height - m - 40 { ctx.beginPage(); y = m }; _ = text(n, m, font(11), grey) }
@@ -258,6 +268,17 @@ final class PriceListStore: ObservableObject {
         items.removeAll { $0.id == id }; save()
     }
     func restore(_ i: PriceList.Item) { if !items.contains(where: { $0.id == i.id }) { add(i) } }
+    /// All prices changed, or put back.
+    func replace(_ new: [PriceList.Item]) { items = new; save() }
+    /// From a spreadsheet: a known name gets the new price, unit and group, the rest is added.
+    func join(_ new: [PriceList.Item]) {
+        for n in new {
+            if let k = items.firstIndex(where: { $0.name.compare(n.name, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame && ($0.unit == n.unit || n.unit.isEmpty || $0.unit.isEmpty) }) {
+                items[k].price = n.price; if !n.unit.isEmpty { items[k].unit = n.unit }; if n.group != nil { items[k].group = n.group }
+            } else { items.append(n) }
+        }
+        save()
+    }
     func move(from: IndexSet, to: Int) { items.move(fromOffsets: from, toOffset: to); save() }
     private func save() {
         if file.locked { read() }

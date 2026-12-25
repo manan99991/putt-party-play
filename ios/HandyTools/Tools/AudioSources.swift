@@ -97,7 +97,8 @@ struct RecordOrSampleRow: View {
                 .disabled(making || rec.running)
                 .accessibilityIdentifier("audio-try-sample")
             }
-            if rec.interrupted { Text(L(MicCheck.text(.onCall))).font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
+            if rec.running, rec.silent { MicSilence() }
+            if rec.interrupted { Text(L(MicCheck.cut)).font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
             if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.amber).multilineTextAlignment(.center) }
         }
         .onDisappear { if rec.running { _ = rec.stop() } }
@@ -134,4 +135,12 @@ enum SpokenSample {
         return url
     }
     private final class Box { var file: AVAudioFile?; var wrote = false }
+}
+
+/// Said under a recording for as long as nothing at all comes in.
+struct MicSilence: View {
+    var body: some View {
+        Label(MicCheck.text(.silent), systemImage: "mic.slash.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber)
+            .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("mic-silent")
+    }
 }

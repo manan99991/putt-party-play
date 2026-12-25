@@ -6,7 +6,7 @@ import SwiftUI
 struct LiveCaptionsView: View {
     @StateObject private var speech = SpeechStream()
     @StateObject private var speaker = Speaker()
-    @StateObject private var notes = VoiceNoteStore()
+    @ObservedObject private var notes = VoiceNoteStore.shared
     @State private var keptID: UUID?
     @AppStorage("captions.size") private var fontSize = 28.0
     @State private var reply = ""

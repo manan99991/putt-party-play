@@ -199,25 +199,36 @@ final class HiddenPartTests: XCTestCase {
         try? FileManager.default.removeItem(at: long); try? FileManager.default.removeItem(at: u)
     }
 
-    /// Other ways to set the encoder, side by side: how like the original, how sharp the first pictures are, how big. The third picture of each is kept to be looked at.
-    func testTheFirstPicturesAfterACut() async throws {
-        defer { Respeed.trial = nil }
-        func q(_ v: Double) -> ([String: Any]) -> [String: Any] { { var s = $0; s[AVVideoAverageBitRateKey] = nil; s[AVVideoQualityKey] = v; return s } }
-        let ways: [(String, (([String: Any]) -> [String: Any])?)] = [("as it is", nil), ("twice the data", { var s = $0; s[AVVideoAverageBitRateKey] = (s[AVVideoAverageBitRateKey] as! Int) * 2; return s }), ("quality 0.7", q(0.7)), ("quality 0.8", q(0.8)), ("quality 0.9", q(0.9)),
-            ("both", { var s = $0; s[AVVideoQualityKey] = 0.85; return s })]
-        for n in ["smp-life", "smp-detail"] {
-            let f = try film(n, "mp4"), was = try await greys(f, from: 1.2, most: 60); var row: [UIImage] = [try await still(f, 1.2 + 2.0 / 30)]
-            for (name, way) in ways {
-                Respeed.trial = way; let out = await VideoEngine.trim(f, start: 1.2, end: 3.2); guard let out else { print("AUDIT| FIRST \(n) \(name): nothing made"); continue }
-                let now = try await greys(out); var db: [Double] = [], sharp: [Double] = []
-                for (a, b) in zip(was, now) { var e = 0.0; for i in stride(from: 0, to: a.count, by: 2) { let d = Double(a[i]) - Double(b[i]); e += d * d }; db.append(10 * log10(255 * 255 / max(0.01, e / Double(a.count / 2)))); sharp.append(edges(b, 1280) / edges(a, 1280)) }
-                print("AUDIT| FIRST \(n) \(name): likeness \(db.prefix(8).map { Int($0) }) then \(Int(db.dropFirst(8).reduce(0, +) / Double(max(1, db.count - 8)))) dB, sharpness \(sharp.prefix(8).map { Int($0 * 100) }) then \(Int(sharp.dropFirst(8).reduce(0, +) / Double(max(1, sharp.count - 8)) * 100))%, \((SizeTarget.fileSize(out) ?? 0) / 1000) KB")
-                row.append(try await still(out, 2.0 / 30))
-            }
-            let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1
-            let sheet = UIGraphicsImageRenderer(size: CGSize(width: 420 * row.count, height: 420), format: fmt).image { _ in for (k, i) in row.enumerated() { let c = i.cgImage!.cropping(to: CGRect(x: 480, y: 120, width: 400, height: 400))!; UIImage(cgImage: c).draw(in: CGRect(x: k * 420, y: 0, width: 400, height: 400)) } }
-            ToolOutputQualityTests.shot(sheet, "first-\(n)")
-        }
+    /// The first pictures after a cut on a filmed face: as sharp as the original's from the very first one. The third is kept to be looked at.
+    func testTheFirstPicturesAfterACutAreSharp() async throws {
+        let f = try film("smp-life", "mp4"), made = await VideoEngine.trim(f, start: 1.2, end: 3.2), out = try XCTUnwrap(made), was = try await greys(f, from: 1.2, most: 60), now = try await greys(out)
+        let sharp = zip(was, now).map { edges($1, 1280) / edges($0, 1280) }; print("AUDIT| FIRST a filmed face: sharpness of the first ones \(sharp.prefix(8).map { Int($0 * 100) })%, the least \(Int((sharp.min() ?? 0) * 100))%"); XCTAssertGreaterThan(sharp.min() ?? 0, 0.9)
+        ToolOutputQualityTests.shot(try await still(f, 1.2 + 2.0 / 30), "first-original"); ToolOutputQualityTests.shot(try await still(out, 2.0 / 30), "first-cut")
     }
     private func still(_ u: URL, _ t: Double) async throws -> UIImage { let g = AVAssetImageGenerator(asset: AVURLAsset(url: u)); g.requestedTimeToleranceBefore = .zero; g.requestedTimeToleranceAfter = CMTime(value: 1, timescale: 60); return UIImage(cgImage: try await g.image(at: CMTime(seconds: t + 0.005, preferredTimescale: 6000)).image) }
+
+    // MARK: where it was filmed
+
+    /// Films as a phone writes them, with the place and the phone in every spot there is: QuickTime text, metadata keys, a "loci" box, on the film and on each
+    /// track. What comes out is looked through byte by byte, not by what a player says. (24 Dec: on Android a .mov still had its place after To MP4.)
+    func testThePlaceNeverGoesAlong() async throws {
+        let sound = await VideoEngine.extractAudio(try film("smp-placed", "mp4"))
+        for (n, e) in [("smp-placed-everywhere", "mov"), ("smp-placed-plain", "mov"), ("smp-placed", "mp4"), ("smp-placed-too", "m4v")] {
+            let f = try film(n, e); func holds(_ u: URL) throws -> [String] { let d = try Data(contentsOf: u); return ["+52.5043", "013.4112", "ISO6709", "iPhone 17 Pro", "\u{00a9}xyz", "loci"].filter { w in d.range(of: w == "\u{00a9}xyz" ? Data([0xa9, 0x78, 0x79, 0x7a]) : Data(w.utf8)) != nil } }
+            XCTAssertFalse(try holds(f).isEmpty, "\(n) has no place in it")
+            var made: [(String, URL?)] = [("To MP4", await VideoEngine.toMP4(f)), ("sound off", await VideoEngine.mute(f)), ("to MOV", await VideoEngine.convertContainer(f, type: .mov, ext: "mov")), ("to M4V", await VideoEngine.convertContainer(f, type: .m4v, ext: "m4v")),
+                ("Trim from the start", await VideoEngine.trim(f, start: 0, end: 1)), ("Trim", await VideoEngine.trim(f, start: 0.4, end: 1.1)), ("2x", await Respeed.make(f, rate: 2)), ("half speed", await Respeed.make(f, rate: 0.5)), ("joined", await VideoJoin.join([f, f])), ("sound alone", await VideoEngine.extractAudio(f))]
+            if let sound { made.append(("other sound", await VideoEngine.layAudio(sound, under: f))) }
+            for (what, step) in [("Turn it", ChainStep(block: .videoRotate)), ("Remove the sound", ChainStep(block: .videoMute)), ("shrink", ChainStep(block: .videoShrink)), ("tall", ChainStep(block: .videoVertical)), ("safe to share", ChainStep(block: .stripLocation))] {
+                switch await ChainRunner.apply(step, to: .video(f)) { case .success(.video(let u)): made.append((what, u)); case .success(.file(let d, let x)): let u = FileManager.default.temporaryDirectory.appendingPathComponent("p-\(UUID().uuidString).\(x)"); try d.write(to: u); made.append((what, u)); default: print("AUDIT| PLACE \(n).\(e) \(what): not offered for a video") }
+            }
+            if let sound { made.append(("voice changed", await VideoEngine.replaceAudio(video: f, with: sound))) }
+            made.append(("slow moment", await VideoJoin.ramp(f, moment: 0.4...0.9, rate: 0.5))); made.append(("under 5 MB", await SizeTarget.video(url: f, targetBytes: 5_000_000))); made.append(("under 60 KB", await SizeTarget.videoBestEffort(url: f, targetBytes: 60_000)?.url)); made.append(("made again", await VideoEngine.transcodeH264(AVURLAsset(url: f))))
+            made.append(("sent on whole", await SendOn.make(f, plan: SendOn.Plan(pieces: [0...1000], targetBytes: nil, lines: []), duration: 1000, progress: { _ in }).first)); made.append(("sent in parts", await SendOn.make(f, plan: SendOn.Plan(pieces: [0.2...1], targetBytes: nil, lines: []), duration: 6, progress: { _ in }).first))
+            made.append(("square", try await VideoReframe.reframe(f, to: XCTUnwrap(VideoFormat.presets.first), fit: true)))
+            let before = try Data(contentsOf: f)
+            for (what, u) in made { guard let u else { XCTFail("\(n) \(what): nothing made"); continue }; let left = try holds(u); print("AUDIT| PLACE \(n).\(e) \(what): \(left.isEmpty ? "clean" : "STILL \(left)")"); XCTAssertTrue(left.isEmpty, "\(n).\(e) \(what) still has \(left)"); let secs = await VideoEngine.duration(u), open = what == "sound alone" ? true : await Respeed.whole(u); XCTAssertTrue(secs > 0.2 && open, "\(n).\(e) \(what) no longer opens") }
+            XCTAssertEqual(before, try Data(contentsOf: f), "the person's own film was changed")
+        }
+    }
 }
