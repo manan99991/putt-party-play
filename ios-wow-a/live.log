@@ -153,3 +153,85 @@ DIAG| pictures opened: 180 of ?, to the end
 DIAG| pictures opened: 180 of 180, to the end
 DIAG| pictures opened: 180 of 180, to the end
 DIAG| pictures opened: 180 of 180, to the end
+AUDIT| ODD sound ends early, 6.00 s: 0.60 s, 18 | 3.00 s, 180 | 12.00 s, 180 | 60.00 s, 180
+DIAG| pictures opened: 180 of ?, to the end
+DIAG| pictures opened: 180 of 180, to the end
+DIAG| pictures opened: 180 of 180, to the end
+DIAG| pictures opened: 180 of 180, to the end
+AUDIT| ODD a gap in the sound, 6.00 s: 0.60 s, 18 | 3.00 s, 180 | 12.00 s, 180 | 60.00 s, 180
+DIAG| pictures opened: 180 of ?, to the end
+DIAG| pictures opened: 180 of 180, to the end
+DIAG| pictures opened: 180 of 180, to the end
+DIAG| pictures opened: 180 of 180, to the end
+AUDIT| ODD a moment of sound, 6.00 s: 0.60 s, 18 | 3.00 s, 180 | 12.00 s, 180 | 60.00 s, 180
+DIAG| pictures opened: 181 of ?, to the end
+unrecognised property keyunrecognised property keyAUDIT| ODD picture starts late, 6.50 s: 0.65 s, 20 | 3.25 s, 181 | 13.00 s, 181 | 65.00 s, 181
+DIAG| pictures opened: 60 of ?, to the end
+DIAG| pictures opened: 60 of 60, to the end
+DIAG| pictures opened: 60 of 60, to the end
+DIAG| pictures opened: 60 of 60, to the end
+unrecognised property keyunrecognised property keyAUDIT| ODD silent, 2.00 s: 0.20 s, 6 | 1.00 s, 60 | 4.00 s, 60 | 20.00 s, 60
+unrecognised property keyunrecognised property keyDIAG| pictures opened: 480 of ?, to the end
+unrecognised property keyunrecognised property keyDIAG| pictures opened: 480 of 480, to the end
+unrecognised property keyunrecognised property keyAUDIT| ODD slow motion, 2.00 s: 0.20 s, 12 | 1.00 s, 60 | 4.00 s, 240 | 20.00 s, 480
+DIAG| pictures opened: 120 of ?, to the end
+DIAG| pictures opened: 120 of 120, to the end
+DIAG| pictures opened: 120 of 120, to the end
+unrecognised property keyunrecognised property keyAUDIT| ODD 60 sideways, 2.00 s: 0.20 s, 12 | 1.00 s, 60 | 4.00 s, 120 | 20.00 s, 120
+DIAG| pictures opened: 90 of ?, to the end
+DIAG| pictures opened: 90 of 90, to the end
+DIAG| pictures opened: 90 of 90, to the end
+DIAG| pictures opened: 90 of 90, to the end
+unrecognised property keyunrecognised property keyAUDIT| ODD Live Photo clip, 3.00 s: 0.30 s, 9 | 1.50 s, 90 | 6.00 s, 90 | 30.00 s, 90
+unrecognised property keyunrecognised property keyDIAG| pictures opened: 60 of ?, to the end
+DIAG| pictures opened: 60 of 60, to the end
+unrecognised property keyunrecognised property keyDIAG| pictures opened: 60 of 60, to the end
+unrecognised property keyunrecognised property keyDIAG| pictures opened: 60 of 60, to the end
+AUDIT| ODD HDR, 2.00 s: 0.20 s, 6 | 1.00 s, 60 | 4.00 s, 60 | 20.00 s, 60
+unrecognised property keyunrecognised property keyDIAG| pictures opened: 36 of ?, to the end
+AUDIT| ODD HDR, cut, 1.20 s: 0.12 s, 4 | 0.60 s, 36 | 2.40 s, 36 | 12.00 s, 36
+Test Case '-[HandyToolsTests.SpeedTests testOddButGoodVideosAreNeverRefused]' passed (184.639 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testOnlyOriginalsWithACopyInPhotosMayBeDeleted]' started.
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+Test Case '-[HandyToolsTests.SpeedTests testOnlyOriginalsWithACopyInPhotosMayBeDeleted]' started.
+2026-12-25 06:14:42.839226+0000 HandyTools[35148:336554] [Context] [PREFLIGHTING] context 0x11fe11740: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+AUDIT| ORIGINALS 4 videos, 3 saved, may go: 2
+Test Case '-[HandyToolsTests.SpeedTests testOnlyOriginalsWithACopyInPhotosMayBeDeleted]' passed (4.162 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testPortraitSilentSlowMotion]' started.
+AUDIT| SPEED 240 portrait silent 3× faster: 0.667 s of 0.667, 40 of 480 pictures, last 235, sound 0.00 jump 0.00
+AUDIT| SPEED 240 portrait silent 3× slower: 6.000 s of 6.000, 360 of 480 pictures, last 235, sound 0.00 jump 0.00
+Test Case '-[HandyToolsTests.SpeedTests testPortraitSilentSlowMotion]' passed (4.088 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testSilentClip]' started.
+DIAG| pictures opened: 60 of 60, to the end
+AUDIT| SPEED 30 silent 2× faster: 1.000 s of 1.000, 60 of 60 pictures, last 235, sound 0.00 jump 0.00
+AUDIT| SPEED 30 silent 10× faster: 0.200 s of 0.200, 6 of 60 pictures, last 235, sound 0.00 jump 0.00
+DIAG| pictures opened: 60 of 60, to the end
+AUDIT| SPEED 30 silent 2× slower: 4.000 s of 4.000, 60 of 60 pictures, last 235, sound 0.00 jump 0.00
+DIAG| pictures opened: 60 of 60, to the end
+AUDIT| SPEED 30 silent 10× slower: 20.000 s of 20.000, 60 of 60 pictures, last 235, sound 0.00 jump 0.00
+Test Case '-[HandyToolsTests.SpeedTests testSilentClip]' passed (1.205 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testSixtySideways]' started.
+AUDIT| SPEED 60 sideways 1.5× faster: 1.333 s of 1.333, 80 of 120 pictures, last 235, sound 1.33 jump 0.66
+AUDIT| SPEED 60 sideways 2× faster: 1.000 s of 1.000, 60 of 120 pictures, last 235, sound 1.00 jump 0.50
+AUDIT| SPEED 60 sideways 3× faster: 0.667 s of 0.667, 40 of 120 pictures, last 235, sound 0.67 jump 0.33
+AUDIT| SPEED 60 sideways 4× faster: 0.500 s of 0.500, 30 of 120 pictures, last 235, sound 0.50 jump 0.25
+AUDIT| SPEED 60 sideways 5× faster: 0.400 s of 0.400, 24 of 120 pictures, last 235, sound 0.40 jump 0.20
+AUDIT| SPEED 60 sideways 10× faster: 0.200 s of 0.200, 12 of 120 pictures, last 235, sound 0.20 jump 0.10
+DIAG| pictures opened: 120 of 120, to the end
+AUDIT| SPEED 60 sideways 1.5× slower: 3.000 s of 3.000, 120 of 120 pictures, last 235, sound 3.00 jump 1.50
+DIAG| pictures opened: 120 of 120, to the end
+AUDIT| SPEED 60 sideways 2× slower: 4.000 s of 4.000, 120 of 120 pictures, last 235, sound 4.00 jump 1.99
+DIAG| pictures opened: 120 of 120, to the end
+AUDIT| SPEED 60 sideways 3× slower: 6.000 s of 6.000, 120 of 120 pictures, last 235, sound 6.00 jump 2.98
+DIAG| pictures opened: 120 of 120, to the end
+AUDIT| SPEED 60 sideways 4× slower: 8.000 s of 8.000, 120 of 120 pictures, last 235, sound 8.00 jump 3.96
+DIAG| pictures opened: 120 of 120, to the end
+AUDIT| SPEED 60 sideways 5× slower: 10.000 s of 10.000, 120 of 120 pictures, last 235, sound 10.00 jump 4.98
+DIAG| pictures opened: 120 of 120, to the end
+AUDIT| SPEED 60 sideways 10× slower: 20.000 s of 20.000, 120 of 120 pictures, last 235, sound 20.00 jump 9.93
+Test Case '-[HandyToolsTests.SpeedTests testSixtySideways]' passed (5.248 seconds).
+Test Case '-[HandyToolsTests.SpeedTests testSlowMotionClip]' started.
+AUDIT| SPEED 240 HEVC 1.5× faster: 1.333 s of 1.333, 80 of 480 pictures, last 234, sound 1.33 jump 0.66
+AUDIT| SPEED 240 HEVC 2× faster: 1.000 s of 1.000, 60 of 480 pictures, last 234, sound 1.00 jump 0.50
+AUDIT| SPEED 240 HEVC 3× faster: 0.667 s of 0.667, 40 of 480 pictures, last 234, sound 0.66 jump 0.33
+AUDIT| SPEED 240 HEVC 4× faster: 0.500 s of 0.500, 30 of 480 pictures, last 234, sound 0.50 jump 0.25
