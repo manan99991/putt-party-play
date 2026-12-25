@@ -124,7 +124,7 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
             }
         }
         // The coming medicine alerts go in at every launch.
-        Task { @MainActor in MedStore.shared.wake(); AlertKeep.rebook() }
+        Task { @MainActor in AlertKeep.rebook(); try? await Task.sleep(nanoseconds: 300_000_000); MedStore.shared.wake() }
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,

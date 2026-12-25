@@ -60,7 +60,13 @@ enum MedSchedule {
     static let takenAction = "MED_TAKEN"
     static let snoozeAction = "MED_SNOOZE"
     /// Leave room under iPhone's 64 for Tenzy's other reminders.
-    static let budget = 56
+    /// At most 56; less when Tenzy's other switched-on alerts need the room (25 Dec: medicines must never take the
+    /// diary's or bedtime's place). Set by `MedStore.reschedule` from what is booked.
+    nonisolated(unsafe) static var budget = 56
+    static let most = 56
+    /// What medicines may use: iPhone's 64, less every other alert Tenzy has booked, less the ones switched on that may
+    /// be on their way in (diary, bedtime, monthly review), less one spare. Pure.
+    static func room(others: Int, switchedOn: Int) -> Int { max(8, min(most, 64 - others - switchedOn - 1)) }
     static let lookaheadDays = 60
 
     /// The clock times a med is due on any day it's due.
@@ -434,6 +440,18 @@ final class MedStore: ObservableObject {
 
     func reschedule() {
         if file.locked { return }      // a list that can't be read yet isn't an empty one: its reminders stay
+        UNUserNotificationCenter.current().getPendingNotificationRequests { pending in
+            let ids = Set(pending.map(\.identifier))
+            let others = ids.filter { !($0.hasPrefix("med-") && !$0.hasPrefix("med-snooze")) }
+            let d = UserDefaults.standard
+            let coming = [("daydiary.remind", DayDiary.reminderID), (MonthReviewNotify.onKey, MonthReviewNotify.reminderID), ("rest.bedtime.on", RestNight.id)]
+                .filter { d.bool(forKey: $0.0) && !others.contains($0.1) }.count
+            let room = MedSchedule.room(others: others.count, switchedOn: coming)
+            Task { @MainActor in MedSchedule.budget = room; self.bookNow() }
+        }
+    }
+
+    private func bookNow() {
         let r = MedSchedule.plans(meds)
         droppedAlerts = r.dropped
         laterFrom = r.later.first?.at
