@@ -20,7 +20,7 @@ def rx(p):
         o.append(c); i+=1
     return re.compile(''.join(o))
 H=os.path.dirname(os.path.abspath(__file__))
-NEG=r"(?:\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\w*|stop|skip|as it is|included|se queda\w*|nicht|kein\w*|ohne|lass\w*|behalt\w*|bleib\w*|nichts|sin|nunca|d[eé]ja\w*|d[eé]j[ae]lo\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\w*|ne|pas|sans|jamais|laisse\w*|garde\w*|non|senza|mai|niente|lascia\w*|tieni|não|nao|sem|deixa\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)"
+NEG=r"(?:\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\w*|stop|skip|as it is|included|se queda\w*|nicht|kein\w*|ohne|lass\w*|behalt\w*|bleib\w*|nichts|sin|nunca|d[eé]ja\w*|d[eé]j[ae]lo\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\w*|ne|pas|sans|jamais|laisse\w*|garde\w*|non|senza|mai|niente|lascia\w*|tieni|não|nao|sem|deixa\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|なくていい|なくても|なくて大丈夫|ないように|やめて|じゃなく|ではなく|変えず|まま|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)"
 _n=rx(NEG)
 CJ=re.compile(r"[\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff]")
 STOP={'the','it','this','that','my','a','an','to','das','den','die','der','es','el','la','le','les','lo','il','o','os','as','de','me','en','que','se','un','una','ein','eine','isso','esto','ça'}
@@ -146,11 +146,12 @@ def absent(t,m,st):
         w=' '.join(t[a:m.start()].split()[-3:])+' '+clause(t,m,False)   # Hindi puts the thing just before the 'not'
         wk=' '.join(clause(t,m,False).split()[:2]) if re.match(r"bina|बिना",m.group(0)) else ' '.join(t[a:m.start()].split()[-1:])+' '+' '.join(clause(t,m,False).split()[:1])
     elif m.group(0).isascii() and not re.match(r"mat\b|nahi|nahin|rehne|rakh|bina|rahe",m.group(0)) and toks(clause(t,m,False)): w=clause(t,m,False)   # 'keep the light': what follows is what it is about
+    if wk is None and CJ.match(m.group(0)): wk=t[max(0,m.start()-4):m.start()]   # Japanese and Chinese: the thing is just before the 'not'
     if wk is None: wk=' '.join(clause(t,m,False).split()[:3]) if m.group(0).isascii() else w
     if FT[0] is not None and len({norm(x.group(0)) for x in FT[0].finditer(t)})>=2 and FT[0].search(w): return True
     p,u,ux=weigh(w,st)
     ks=[(n,ss) for n,ss,r in KINDS if r.search(wk)]
-    if ks and p<0.25 and all(not (ss&set(st)) for n,ss in ks) and not any(r.search(w) and (ss&set(st)) for nm,ss,r in TOP): return True   # 'not a video' while making a pdf
+    if ks and (p<0.25 or re.match(r"じゃなく|ではなく",m.group(0))) and all(not (ss&set(st)) for n,ss in ks) and not any(r.search(w) and (ss&set(st)) for nm,ss,r in TOP): return True   # 'not a video' while making a pdf
     if any(ux in ss and set(st)&ss for nm,ss,r in TOP): return False   # a sibling of a planned step (videoShrink vs pdfShrink): about the plan
     return u>=1 and p<=0.5
 def blocked(text,steps):

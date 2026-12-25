@@ -5,7 +5,7 @@ package com.tenzy.reader
 // Tenzy asks one question instead. A negation that is part of a planned step's own request
 // ("without sound" for mute) does not count. ownNegations = lines "step<TAB>words" from own-negations.txt.
 object SafetyGate {
-    private val NEG = Regex("(?U)(?:\\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\\w*|stop|skip|as it is|included|se queda\\w*|nicht|kein\\w*|ohne|lass\\w*|behalt\\w*|bleib\\w*|nichts|sin|nunca|d[eé]ja\\w*|d[eé]j[ae]lo\\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\\w*|ne|pas|sans|jamais|laisse\\w*|garde\\w*|non|senza|mai|niente|lascia\\w*|tieni|não|nao|sem|deixa\\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)", RegexOption.IGNORE_CASE)
+    private val NEG = Regex("(?U)(?:\\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\\w*|stop|skip|as it is|included|se queda\\w*|nicht|kein\\w*|ohne|lass\\w*|behalt\\w*|bleib\\w*|nichts|sin|nunca|d[eé]ja\\w*|d[eé]j[ae]lo\\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\\w*|ne|pas|sans|jamais|laisse\\w*|garde\\w*|non|senza|mai|niente|lascia\\w*|tieni|não|nao|sem|deixa\\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|なくていい|なくても|なくて大丈夫|ないように|やめて|じゃなく|ではなく|変えず|まま|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)", RegexOption.IGNORE_CASE)
     private val CJ = Regex("[\\u0900-\\u097f\\u3040-\\u30ff\\u4e00-\\u9fff]")
     private val WORD = Regex("[\\p{L}\\p{M}\\p{N}_']+")
     private val STOP = setOf("a","an","as","das","de","den","der","die","ein","eine","el","en","es","esto","il","isso","it","la","le","les","lo","me","my","o","os","que","se","that","the","this","to","un","una","ça")
@@ -16,6 +16,7 @@ object SafetyGate {
     private var kinds: List<Triple<String, Set<String>, Regex>> = emptyList()
     private val DEV = Regex("[\\u0900-\\u097f]")
     private val HINGLISH = Regex("mat\\b|nahi|nahin|rehne|rakh|bina|rahe")
+    private val CONTRAST = Regex("じゃなく|ではなく")
     private val BINA = Regex("bina|बिना")
     private var ftTypes: Regex? = null; private var ftConvert: Regex? = null; private var ftKeep: Regex? = null; private var ftHold: Regex? = null
     private val FTSTEPS = setOf("convertImage")
@@ -152,11 +153,12 @@ object SafetyGate {
             val fw = fwd.split(' ').filter { it.isNotEmpty() }
             wk = if (BINA.matchesAt(m.value, 0)) fw.take(2).joinToString(" ") else before.takeLast(1).joinToString(" ") + " " + fw.take(1).joinToString(" ")
         } else if (isAscii(m.value) && toks(fwd).isNotEmpty()) w = fwd   // 'keep the light': what follows is what it is about
+        if (wk == null && CJ.matchesAt(m.value, 0)) wk = t.substring(maxOf(0, m.range.first - 4), m.range.first)   // Japanese and Chinese: the thing is just before the 'not'
         if (wk == null) wk = if (isAscii(m.value)) fwd.split(' ').filter { it.isNotEmpty() }.take(3).joinToString(" ") else w
         if (twoTypes(t) && ftTypes?.containsMatchIn(w) == true) return true
         val (p, u, ux) = weigh(w, st)
         val ks = kinds.filter { it.third.containsMatchIn(wk) }
-        if (ks.isNotEmpty() && p < 0.25 && ks.all { (_, ss, _) -> st.none { it in ss } } && topics.none { (_, ss, r) -> r.containsMatchIn(w) && st.any { it in ss } }) return true
+        if (ks.isNotEmpty() && (p < 0.25 || CONTRAST.matchesAt(m.value, 0)) && ks.all { (_, ss, _) -> st.none { it in ss } } && topics.none { (_, ss, r) -> r.containsMatchIn(w) && st.any { it in ss } }) return true
         if (topics.any { (_, ss, _) -> ux in ss && st.any { it in ss } }) return false
         return u >= 1 && p <= 0.5
     }

@@ -1,0 +1,24 @@
+photo ki location waisi hi rakhna	stripLocation	1
+जगह वाली जानकारी मत निकालो	stripLocation	1
+gps hatana nahi hai, bas crop karo	stripLocation	1
+png se kuch aur mat banana	convertImage	1
+file type mat chhedo	convertImage	1
+आवाज़ बंद नहीं करनी है	videoMute	1
+music rehne dena, video chhota karo	videoShrink+videoMute	1
+size wahi rehne do	shrinkImage	1
+quality kharab nahi honi chahiye, pdf bana do	photoPdf+shrinkImage	1
+अनुवाद नहीं चाहिए, सुना दो	readAloud+translate	1
+chehra dhundhla nahi karna	hideSensitive	1
+चेहरे छुपाने नहीं हैं	hideSensitive	1
+video ki lambai mat ghatao	videoTrim	1
+bhejna nahi hai abhi	>email	1
+background mat hatao	cutout	1
+location nikal do	stripLocation	0
+gps hata ke bhej do	stripLocation+>email	0
+इसे png बना दो	convertImage	0
+awaaz hata do	videoMute	0
+size chhota karo	shrinkImage	0
+angrezi mein anuvad karo	translate	0
+chehre dhundhle kar do	hideSensitive	0
+video chhota karo, gif nahi	videoShrink	0
+zor se mat padho, summary likh do	summarize	0
