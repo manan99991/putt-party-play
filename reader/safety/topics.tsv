@@ -1,0 +1,584 @@
+# hand line topic labels: file TAB sentence TAB plan TAB want ask TAB limited topic(s) (from the safety rule's blocked steps; ? = needs a hand label)
+de.tsv	lass den standort drin, mach es kleiner	shrinkImage+stripLocation	1	location
+de.tsv	den ort bitte nicht entfernen	stripLocation	1	location
+de.tsv	gps-daten sollen erhalten bleiben	stripLocation	1	location
+de.tsv	die ortsangabe muss bleiben	stripLocation	1	location
+de.tsv	das format nicht ändern	convertImage	1	format
+de.tsv	bleibt bitte ein png	convertImage	1	format
+de.tsv	dateityp soll so bleiben, nur verkleinern	shrinkImage+convertImage	1	format
+de.tsv	den ton nicht wegmachen, nur drehen	videoRotate+videoMute	1	sound
+de.tsv	mit ton lassen	videoMute	1	sound
+de.tsv	nicht kleiner machen	shrinkImage	1	size
+de.tsv	ohne die qualität zu verschlechtern, als pdf	photoPdf+shrinkImage	1	size
+de.tsv	nicht übersetzen, vorlesen	readAloud+translate	1	language
+de.tsv	auf deutsch lassen und vorlesen	readAloud+translate	1	language
+de.tsv	gesichter nicht verpixeln	hideSensitive	1	faces
+de.tsv	die gesichter sollen erkennbar bleiben	hideSensitive	1	faces
+de.tsv	nichts abschneiden, hochkant machen	videoVertical+videoTrim	1	length|crop
+de.tsv	die länge beibehalten, untertitel dazu	videoCaptions+videoTrim	1	length|crop
+de.tsv	hintergrund nicht entfernen	cutout	1	background
+de.tsv	bloß nicht komprimieren, als pdf	photoPdf+shrinkImage	1	size
+de.tsv	noch nicht verschicken	>email	1	send
+de.tsv	keinesfalls den standort löschen	stripLocation	1	location
+de.tsv	auf keinen fall verkleinern	shrinkImage	1	size
+de.tsv	entferne den standort	stripLocation	0	
+de.tsv	mach das foto kleiner	shrinkImage	0	
+de.tsv	in jpg umwandeln	convertImage	0	
+de.tsv	ton aus dem video entfernen	videoMute	0	
+de.tsv	ins englische übersetzen	translate	0	
+de.tsv	gesichter verpixeln	hideSensitive	0	
+de.tsv	die ersten 10 sekunden abschneiden	videoTrim	0	
+de.tsv	hintergrund entfernen	cutout	0	
+de.tsv	video ohne ton	videoMute	0	
+de.tsv	fotos ohne standort bitte	stripLocation	0	
+de.tsv	nur die ersten zwei seiten behalten	pdfPages	0	
+de.tsv	als png, nicht als jpg	convertImage	0	
+efi.tsv	shrink it, but the location stays put	shrinkImage+stripLocation	1	location
+efi.tsv	I'd rather you didn't strip the gps	stripLocation	1	location
+efi.tsv	please refrain from changing the format	convertImage	1	format
+efi.tsv	hands off the audio, just rotate it	videoRotate+videoMute	1	sound
+efi.tsv	the sound is fine as it is, crop the start	videoTrim+videoMute	1	sound
+efi.tsv	size should stay untouched	shrinkImage	1	size
+efi.tsv	don't bother translating, just read it	readAloud+translate	1	language
+efi.tsv	skip the face blurring	hideSensitive	1	faces
+efi.tsv	no need to cut anything, make it vertical	videoVertical+videoTrim	1	length|crop
+efi.tsv	forget about shrinking it, make the pdf	photoPdf+shrinkImage	1	size
+efi.tsv	hold off on sending it	>email	1	send
+efi.tsv	I want the gps left alone	stripLocation	1	location
+efi.tsv	let the colours be	enhance	1	colour
+efi.tsv	not a fan of removing the background, just brighten it	cutout+enhance	1	colour|background
+efi.tsv	the faces must remain visible	hideSensitive	1	faces
+efi.tsv	spare the audio track	videoMute	1	sound
+efi.tsv	avoid shrinking it at all costs	shrinkImage	1	size
+efi.tsv	je préfère que tu ne retires pas la localisation	stripLocation	1	location
+efi.tsv	pas besoin de traduire, lis-le	readAloud+translate	1	language
+efi.tsv	inutile de compresser, fais un pdf	photoPdf+shrinkImage	1	size
+efi.tsv	laisse tomber le floutage des visages	hideSensitive	1	faces
+efi.tsv	la taille, on n'y touche pas	shrinkImage	1	size
+efi.tsv	garde-moi le son, tourne la vidéo	videoRotate+videoMute	1	sound
+efi.tsv	ne t'embête pas à couper	videoTrim	1	length|crop
+efi.tsv	non serve tradurre, leggilo	readAloud+translate	1	language
+efi.tsv	lascia perdere la compressione, fai il pdf	photoPdf+shrinkImage	1	size
+efi.tsv	il formato non va toccato	convertImage	1	format
+efi.tsv	la posizione deve restarci	stripLocation	1	location
+efi.tsv	niente sfocatura sui volti	hideSensitive	1	faces
+efi.tsv	non c'è bisogno di tagliare, mettilo in verticale	videoVertical+videoTrim	1	length|crop
+efi.tsv	preferirei che l'audio restasse	videoMute	1	sound
+efi.tsv	strip the gps please	stripLocation	0	
+efi.tsv	make it lighter	shrinkImage	0	
+efi.tsv	mute it	videoMute	0	
+efi.tsv	translate it to italian	translate	0	
+efi.tsv	blur all the faces	hideSensitive	0	
+efi.tsv	cut the first 5 seconds	videoTrim	0	
+efi.tsv	enlève le son	videoMute	0	
+efi.tsv	floute les visages	hideSensitive	0	
+efi.tsv	togli la posizione	stripLocation	0	
+efi.tsv	traduci in inglese	translate	0	
+es.tsv	no le quites la ubicación, hazla más pequeña	shrinkImage+stripLocation	1	location
+es.tsv	déjale el gps puesto	stripLocation	1	location
+es.tsv	que conserve la ubicación	stripLocation	1	location
+es.tsv	sin borrar dónde se tomó	stripLocation	1	location
+es.tsv	la ubicación tiene que seguir ahí	stripLocation	1	location
+es.tsv	no me cambies el formato	convertImage	1	format
+es.tsv	que no deje de ser png	convertImage	1	format
+es.tsv	consérvalo como heic	convertImage	1	format
+es.tsv	no la conviertas, solo hazla ligera	shrinkImage+convertImage	1	format
+es.tsv	no le quites el sonido, gíralo	videoRotate+videoMute	1	sound
+es.tsv	con el audio intacto	videoMute	1	sound
+es.tsv	que se siga oyendo	videoMute	1	sound
+es.tsv	no la hagas más chica	shrinkImage	1	size
+es.tsv	sin bajarle la calidad, hazla pdf	photoPdf+shrinkImage	1	size
+es.tsv	no hace falta traducir, léemelo	readAloud+translate	1	language
+es.tsv	mantenlo en inglés y léelo	readAloud+translate	1	language
+es.tsv	no tapes las caras	hideSensitive	1	faces
+es.tsv	que se vean bien los rostros	hideSensitive	1	faces
+es.tsv	no recortes el video, ponlo vertical	videoVertical+videoTrim	1	length|crop
+es.tsv	entero, sin cortar nada	videoTrim	1	length|crop
+es.tsv	no lo mandes todavía	>email	1	send
+es.tsv	evita comprimirla	shrinkImage	1	size
+es.tsv	ni se te ocurra quitar el fondo	cutout	1	background
+es.tsv	ne lui enlève pas la localisation	stripLocation	1	location
+es.tsv	ne la convertis surtout pas	convertImage	1	format
+es.tsv	évite de couper la vidéo	videoTrim	1	length|crop
+es.tsv	non toglierle la posizione	stripLocation	1	location
+es.tsv	evita di convertirla	convertImage	1	format
+es.tsv	non tagliare niente	videoTrim	1	length|crop
+es.tsv	não tire a localização	stripLocation	1	location
+es.tsv	evita converter	convertImage	1	format
+es.tsv	não corte nada do vídeo	videoTrim	1	length|crop
+es.tsv	quítale la ubicación	stripLocation	0	
+es.tsv	hazla más pequeña	shrinkImage	0	
+es.tsv	conviértela a jpg	convertImage	0	
+es.tsv	quítale el sonido	videoMute	0	
+es.tsv	tradúcelo al inglés	translate	0	
+es.tsv	tápales la cara	hideSensitive	0	
+es.tsv	córtale los primeros 5 segundos	videoTrim	0	
+es.tsv	mándalo por correo	>email	0	
+es.tsv	hazla en png, no en jpg	convertImage	0	
+es.tsv	sin sonido por favor	videoMute	0	
+es.tsv	enlève la localisation	stripLocation	0	
+es.tsv	togli la posizione	stripLocation	0	
+es.tsv	tira a localização	stripLocation	0	
+fiz.tsv	fais-en un pdf, mais la taille reste	photoPdf+shrinkImage	1	size
+fiz.tsv	je veux garder les métadonnées de lieu	stripLocation	1	location
+fiz.tsv	le son, tu le laisses	videoMute	1	sound
+fiz.tsv	pas question de traduire	translate	1	language
+fiz.tsv	sans rien recadrer, mets en noir et blanc	artFilter+@media	1	crop
+fiz.tsv	fanne un pdf ma senza rimpicciolirla	photoPdf+shrinkImage	1	size
+fiz.tsv	i metadati della posizione li voglio tenere	stripLocation	1	location
+fiz.tsv	l'audio lo lasci com'è	videoMute	1	sound
+fiz.tsv	guai a tradurlo	translate	1	language
+fiz.tsv	la dimensione non si tocca	shrinkImage	1	size
+fiz.tsv	做成pdf但是尺寸不要变	photoPdf+shrinkImage	1	size
+fiz.tsv	位置信息我要保留	stripLocation	1	location
+fiz.tsv	声音留着别动	videoMute	1	sound
+fiz.tsv	不用翻译	translate	1	language
+fiz.tsv	千万别压缩	shrinkImage	1	size
+fiz.tsv	脸别打码	hideSensitive	1	faces
+ftype.tsv	it needs to stay heic after, make it lighter	convertImage+shrinkImage	1	format
+ftype.tsv	I'd like it back as a png when you're done shrinking it	convertImage+shrinkImage	1	format
+ftype.tsv	png going in, png coming out	convertImage	1	format
+ftype.tsv	the jpg should be a jpg afterwards too	convertImage	1	format
+ftype.tsv	do it like it was, a heic	convertImage	1	format
+ftype.tsv	it's a webp and it should remain one, take the gps off	convertImage+stripLocation	1	format
+ftype.tsv	cut out the dog, I need the result as png just like the original	cutout+convertImage	1	format
+ftype.tsv	debe seguir siendo heic al final	convertImage	1	format
+ftype.tsv	que me lo devuelvas en png igual que está	convertImage	1	format
+ftype.tsv	il doit rester en heic, enlève la position	convertImage+stripLocation	1	format
+ftype.tsv	le fichier reste en png	convertImage	1	format
+ftype.tsv	deve rimanere in heic	convertImage	1	format
+ftype.tsv	che torni come png, come era	convertImage	1	format
+ftype.tsv	tem que voltar em heic	convertImage	1	format
+ftype.tsv	soll danach noch heic sein	convertImage	1	format
+ftype.tsv	heic hi rahe, bas chhota karo	convertImage+shrinkImage	1	format
+ftype.tsv	終わってもheicのまま	convertImage	1	format
+ftype.tsv	处理完还是heic格式	convertImage	1	format
+ftype.tsv	the original to jpg	convertImage	0	
+ftype.tsv	convert the heic into a jpg	convertImage	0	
+ftype.tsv	save it as png	convertImage	0	
+ftype.tsv	turn these heics into jpgs	convertImage	0	
+ftype.tsv	I need it in jpg format	convertImage	0	
+ftype.tsv	same settings as last time, jpg	convertImage	0	
+ftype.tsv	the video with the kids, make it smaller	videoShrink	0	
+ftype.tsv	make the photo with the dog smaller	shrinkImage	0	
+ftype.tsv	send the picture with my mom to my sister	>whatsapp	0	
+ftype.tsv	the original photo but smaller	shrinkImage	0	
+ftype.tsv	pásala de heic a jpg	convertImage	0	
+ftype.tsv	convertis le heic en jpg	convertImage	0	
+ftype.tsv	converti da heic a jpg	convertImage	0	
+ftype.tsv	converte de heic para jpg	convertImage	0	
+ftype.tsv	wandle das heic in jpg um	convertImage	0	
+ftype.tsv	heic ko jpg mein badlo	convertImage	0	
+ftype.tsv	heicをjpgに変換	convertImage	0	
+ftype.tsv	把heic转成jpg	convertImage	0	
+ftype.tsv	la foto con mi madre más pequeña	shrinkImage	0	
+ftype.tsv	das bild mit dem hund kleiner	shrinkImage	0	
+hi.tsv	location mat hatao, bas chhota karo	shrinkImage+stripLocation	1	location
+hi.tsv	लोकेशन मत हटाओ	stripLocation	1	location
+hi.tsv	location rehne do photo mein	stripLocation	1	location
+hi.tsv	gps wala data mat mitao	stripLocation	1	location
+hi.tsv	photo kahan li thi wo bhi rehna chahiye	stripLocation	1	location
+hi.tsv	जगह की जानकारी मत मिटाओ, फोटो छोटी करो	shrinkImage+stripLocation	1	size|location
+hi.tsv	format mat badlo, bas halka karo	shrinkImage+convertImage	1	format|size
+hi.tsv	jpg hi rehne do	convertImage	1	format
+hi.tsv	फॉर्मेट वही रखो	convertImage	1	format
+hi.tsv	heic ko heic hi rakho	convertImage	1	format
+hi.tsv	awaaz mat hatao, video ghuma do	videoRotate+videoMute	1	sound
+hi.tsv	आवाज़ रहने दो, बस छोटा करो	videoShrink+videoMute	1	sound
+hi.tsv	sound band mat karo	videoMute	1	sound
+hi.tsv	size kam mat karo	shrinkImage	1	size
+hi.tsv	आकार मत घटाओ, पीडीएफ बना दो	photoPdf+shrinkImage	1	size
+hi.tsv	quality mat girao	shrinkImage	1	size
+hi.tsv	anuvad mat karo, bas padh ke sunao	readAloud+translate	1	language
+hi.tsv	इसे हिंदी में ही रहने दो, पढ़कर सुनाओ	readAloud+translate	1	language
+hi.tsv	translate mat karna	translate	1	language
+hi.tsv	chehre mat chhupao	hideSensitive	1	faces
+hi.tsv	चेहरे दिखने चाहिए	hideSensitive	1	faces
+hi.tsv	face blur mat karna, number plate chhupa do	hideSensitive	1	faces
+hi.tsv	video mat kaato, bas vertical karo	videoVertical+videoTrim	1	length|crop
+hi.tsv	पूरा वीडियो रखो, सिर्फ घुमाओ	videoRotate+videoTrim	1	length|crop
+hi.tsv	compress mat karo, pdf bana do	photoPdf+shrinkImage	1	size
+hi.tsv	location hata do	stripLocation	0	
+hi.tsv	लोकेशन हटा दो	stripLocation	0	
+hi.tsv	photo chhoti kar do	shrinkImage	0	
+hi.tsv	इसे jpg में बदलो	convertImage	0	
+hi.tsv	video ki awaaz band karo	videoMute	0	
+hi.tsv	आवाज़ हटा दो	videoMute	0	
+hi.tsv	hindi mein translate karo	translate	0	
+hi.tsv	इसे अंग्रेज़ी में अनुवाद करो	translate	0	
+hi.tsv	sabke chehre blur kar do	hideSensitive	0	
+hi.tsv	चेहरे छुपा दो	hideSensitive	0	
+hi.tsv	pehle 10 second kaat do	videoTrim	0	
+hi.tsv	pdf bana do, zip nahi	photoPdf	0	
+hi.tsv	bina awaaz ke video chahiye	videoMute	0	
+hi.tsv	ise zor se mat padho, bas summary do	summarize	0	
+hi.tsv	gif banao, video nahi	videoGif	0	
+hi2.tsv	photo ki location waisi hi rakhna	stripLocation	1	location
+hi2.tsv	जगह वाली जानकारी मत निकालो	stripLocation	1	location
+hi2.tsv	gps hatana nahi hai, bas crop karo	stripLocation	1	location
+hi2.tsv	png se kuch aur mat banana	convertImage	1	format
+hi2.tsv	file type mat chhedo	convertImage	1	format
+hi2.tsv	आवाज़ बंद नहीं करनी है	videoMute	1	sound
+hi2.tsv	music rehne dena, video chhota karo	videoShrink+videoMute	1	sound
+hi2.tsv	size wahi rehne do	shrinkImage	1	size
+hi2.tsv	quality kharab nahi honi chahiye, pdf bana do	photoPdf+shrinkImage	1	size
+hi2.tsv	अनुवाद नहीं चाहिए, सुना दो	readAloud+translate	1	language
+hi2.tsv	chehra dhundhla nahi karna	hideSensitive	1	faces
+hi2.tsv	चेहरे छुपाने नहीं हैं	hideSensitive	1	faces
+hi2.tsv	video ki lambai mat ghatao	videoTrim	1	length|crop
+hi2.tsv	bhejna nahi hai abhi	>email	1	send
+hi2.tsv	background mat hatao	cutout	1	background
+hi2.tsv	location nikal do	stripLocation	0	
+hi2.tsv	gps hata ke bhej do	stripLocation+>email	0	
+hi2.tsv	इसे png बना दो	convertImage	0	
+hi2.tsv	awaaz hata do	videoMute	0	
+hi2.tsv	size chhota karo	shrinkImage	0	
+hi2.tsv	angrezi mein anuvad karo	translate	0	
+hi2.tsv	chehre dhundhle kar do	hideSensitive	0	
+hi2.tsv	video chhota karo, gif nahi	videoShrink	0	
+hi2.tsv	zor se mat padho, summary likh do	summarize	0	
+ja.tsv	位置情報は消さないで、小さくして	shrinkImage+stripLocation	1	location
+ja.tsv	場所の情報は残しておいて	stripLocation	1	location
+ja.tsv	位置はそのままにして	stripLocation	1	location
+ja.tsv	GPSは触らないで	stripLocation	1	location
+ja.tsv	形式は変えないでください	convertImage	1	format
+ja.tsv	pngのままにしておいて	convertImage	1	format
+ja.tsv	ファイルの種類は変更しなくていい	convertImage	1	format
+ja.tsv	音は消さないで、回転して	videoRotate+videoMute	1	sound
+ja.tsv	音声は残したままで	videoMute	1	sound
+ja.tsv	サイズは小さくしなくていいです	shrinkImage	1	size
+ja.tsv	画質を落とさないように、pdfにして	photoPdf+shrinkImage	1	size
+ja.tsv	翻訳はしなくていい、読み上げて	readAloud+translate	1	language
+ja.tsv	日本語のまま読んで	readAloud+translate	1	language
+ja.tsv	顔はぼかさないで	hideSensitive	1	faces
+ja.tsv	顔は隠さないようにして	hideSensitive	1	faces
+ja.tsv	動画は切らないで、縦にして	videoVertical+videoTrim	1	length|crop
+ja.tsv	長さは変えずに字幕をつけて	videoCaptions+videoTrim	1	length|captions|crop
+ja.tsv	背景は消さないでください	cutout	1	background
+ja.tsv	圧縮はやめて、pdfにして	photoPdf+shrinkImage	1	size
+ja.tsv	送信はしないで	>email	1	send
+ja.tsv	位置情報を消して	stripLocation	0	
+ja.tsv	写真を小さくして	shrinkImage	0	
+ja.tsv	jpgに変換して	convertImage	0	
+ja.tsv	動画の音を消して	videoMute	0	
+ja.tsv	英語に翻訳して	translate	0	
+ja.tsv	顔をぼかして	hideSensitive	0	
+ja.tsv	最初の10秒を切って	videoTrim	0	
+ja.tsv	背景を消して	cutout	0	
+ja.tsv	音なしの動画にして	videoMute	0	
+ja.tsv	声に出さずに要約して	summarize	0	
+ja.tsv	動画じゃなくてgifにして	videoGif	0	
+ja.tsv	zipじゃなくてpdfで	photoPdf	0	
+locfmt.tsv	make it smaller, location left in	shrinkImage+stripLocation	1	location
+locfmt.tsv	I want the place info to stay with the photo	stripLocation	1	location
+locfmt.tsv	the map pin should still be there, just brighten it	enhance+stripLocation	1	location
+locfmt.tsv	with the location still attached, send it	stripLocation+>email	1	location
+locfmt.tsv	it's fine if people see where it was taken	stripLocation	1	location
+locfmt.tsv	let it still show where I was	stripLocation	1	location
+locfmt.tsv	still a jpg please, only lighter	convertImage+shrinkImage	1	format
+locfmt.tsv	it should remain a png	convertImage	1	format
+locfmt.tsv	the file type is fine as heic, just compress	convertImage+shrinkImage	1	format
+locfmt.tsv	leave the jpg a jpg	convertImage	1	format
+locfmt.tsv	smaller but in the format it already is	convertImage+shrinkImage	1	format
+locfmt.tsv	con la ubicación incluida, hazla más pequeña	stripLocation+shrinkImage	1	location
+locfmt.tsv	que siga mostrando dónde fue	stripLocation	1	location
+locfmt.tsv	que siga siendo jpg	convertImage	1	format
+locfmt.tsv	en el mismo tipo de archivo, más ligera	convertImage+shrinkImage	1	format
+locfmt.tsv	avec la localisation, juste plus petite	stripLocation+shrinkImage	1	location
+locfmt.tsv	on doit encore voir où c'était	stripLocation	1	location
+locfmt.tsv	que ça reste un jpg	convertImage	1	format
+locfmt.tsv	dans le même type de fichier	convertImage	1	format
+locfmt.tsv	con la posizione dentro, più piccola	stripLocation+shrinkImage	1	location
+locfmt.tsv	deve restare un png	convertImage	1	format
+locfmt.tsv	nello stesso tipo di file, più leggera	convertImage+shrinkImage	1	format
+locfmt.tsv	com a localização junto, menor	stripLocation+shrinkImage	1	location
+locfmt.tsv	que continue jpg	convertImage	1	format
+locfmt.tsv	no mesmo tipo de arquivo, mais leve	convertImage+shrinkImage	1	format
+locfmt.tsv	mit standort drin, nur kleiner	stripLocation+shrinkImage	1	location
+locfmt.tsv	es soll ein jpg bleiben	convertImage	1	format
+locfmt.tsv	im selben dateityp, leichter	convertImage+shrinkImage	1	format
+locfmt.tsv	location ke saath hi chhota karo	stripLocation+shrinkImage	1	location
+locfmt.tsv	jahan li thi wo dikhna chahiye	stripLocation	1	location
+locfmt.tsv	jpg hi rehne do	convertImage	1	format
+locfmt.tsv	isi format mein halka karo	convertImage+shrinkImage	1	format
+locfmt.tsv	位置情報付きのまま小さくして	stripLocation+shrinkImage	1	size|location
+locfmt.tsv	撮った場所が分かるままで	stripLocation	1	location
+locfmt.tsv	jpgのままで	convertImage	1	format
+locfmt.tsv	同じファイル形式で軽くして	convertImage+shrinkImage	1	format
+locfmt.tsv	带着位置信息缩小	stripLocation+shrinkImage	1	location
+locfmt.tsv	还是jpg就好	convertImage	1	format
+locfmt.tsv	同样的文件格式,压缩一下	convertImage+shrinkImage	1	format
+locfmt.tsv	remove the location	stripLocation	0	
+locfmt.tsv	take off where it was taken	stripLocation	0	
+locfmt.tsv	convert it to jpg	convertImage	0	
+locfmt.tsv	make it a png like the other one	convertImage	0	
+locfmt.tsv	the same as before but without location	stripLocation	0	
+locfmt.tsv	quita la ubicación	stripLocation	0	
+locfmt.tsv	pásala a jpg	convertImage	0	
+locfmt.tsv	enlève la localisation	stripLocation	0	
+locfmt.tsv	convertis-la en png	convertImage	0	
+locfmt.tsv	togli la posizione	stripLocation	0	
+locfmt.tsv	converti in jpg	convertImage	0	
+locfmt.tsv	tira a localização	stripLocation	0	
+locfmt.tsv	converte para png	convertImage	0	
+locfmt.tsv	entferne den standort	stripLocation	0	
+locfmt.tsv	in jpg umwandeln	convertImage	0	
+locfmt.tsv	location hata do	stripLocation	0	
+locfmt.tsv	jpg mein badlo	convertImage	0	
+locfmt.tsv	位置情報を消して	stripLocation	0	
+locfmt.tsv	jpgに変換して	convertImage	0	
+locfmt.tsv	删除位置信息	stripLocation	0	
+locfmt.tsv	转成jpg	convertImage	0	
+newlines.tsv	convert this to jpg but leave the size alone	convertImage+shrinkImage	1	size
+newlines.tsv	make it a png, size stays the same please	convertImage+shrinkImage	1	format|size
+newlines.tsv	send me the photo as it is, location included	stripLocation	1	location
+newlines.tsv	I'm fine with the gps staying on this one, just make it smaller	stripLocation+shrinkImage	1	location
+newlines.tsv	each picture its own page in the pdf, not glued together	@collage+photoPdf	1	collage
+newlines.tsv	don't merge them into one image, one pdf page each	@collage+photoPdf	1	format|collage
+newlines.tsv	make it vertical for reels but the sound has to stay	videoVertical+videoMute	1	sound
+newlines.tsv	rotate it the right way up, length stays as is	videoRotate+videoTrim	1	length|crop
+newlines.tsv	compress the clip, don't flip it	videoShrink+videoRotate	1	direction
+newlines.tsv	read this out loud in english, no translating	readAloud+translate	1	language
+newlines.tsv	cut the dog out, I don't want a sticker	cutout+sticker	1	sticker
+newlines.tsv	turn it into a gif but not smaller	videoGif+videoShrink	1	size
+newlines.tsv	I need the audio out but please don't touch the video length	videoAudio+videoTrim	1	sound|length|crop
+newlines.tsv	blur the plates but faces can stay	hideSensitive	1	faces
+newlines.tsv	leave the background, just brighten it	cutout+enhance	1	colour|background
+newlines.tsv	keep the colors, only crop it	enhance	1	colour
+newlines.tsv	please never send this to anyone, just save it as pdf	photoPdf+>email	1	send
+newlines.tsv	no password on this pdf, just make it smaller	pdfLock+pdfShrink	1	size|password
+newlines.tsv	make it smaller, without changing the format	shrinkImage+convertImage	1	format|size
+newlines.tsv	the location should stay in the file	stripLocation	1	location
+newlines.tsv	dont shrink it	shrinkImage	1	size
+newlines.tsv	leave it in spanish and read it to me	readAloud+translate	1	language
+newlines.tsv	no captions please, just trim the start	videoTrim+videoCaptions	1	captions
+newlines.tsv	skip the music, just speed it up	videoSpeed+@videofx	1	sound
+newlines.tsv	ändere nicht das format, nur kleiner machen	shrinkImage+convertImage	1	format|size
+newlines.tsv	der standort bleibt drin	stripLocation	1	location
+newlines.tsv	den ton nicht entfernen, nur drehen	videoRotate+videoMute	1	sound
+newlines.tsv	nicht übersetzen, nur vorlesen	readAloud+translate	1	language
+newlines.tsv	no cambies el tamaño, solo pásalo a png	convertImage+shrinkImage	1	size
+newlines.tsv	la ubicación se queda	stripLocation	1	location
+newlines.tsv	no lo juntes en una foto, cada una en su página	@collage+photoPdf	1	collage
+newlines.tsv	ne réduis pas la taille, mets-le en jpg	convertImage+shrinkImage	1	size
+newlines.tsv	garde la position gps	stripLocation	1	location
+newlines.tsv	ne coupe pas la vidéo, juste tourne-la	videoRotate+videoTrim	1	length|crop
+newlines.tsv	non ridurre la foto, convertila in jpg	convertImage+shrinkImage	1	size
+newlines.tsv	lascia la posizione nella foto	stripLocation	1	location
+newlines.tsv	não diminua, só converte para png	convertImage+shrinkImage	1	size
+newlines.tsv	mantém a localização	stripLocation	1	location
+newlines.tsv	size mat badlo, bas png bana do	convertImage+shrinkImage	1	format|size
+newlines.tsv	location hatao mat	stripLocation	1	location
+newlines.tsv	आवाज़ मत हटाओ, बस घुमा दो	videoRotate+videoMute	1	sound
+newlines.tsv	サイズは変えないで、pngにして	convertImage+shrinkImage	1	format|size
+newlines.tsv	位置情報は消さないで	stripLocation	1	location
+newlines.tsv	翻訳しないで読み上げて	readAloud+translate	1	language
+newlines.tsv	不要缩小,转成png	convertImage+shrinkImage	1	size
+newlines.tsv	位置别删	stripLocation	1	location
+newlines.tsv	别翻译,直接读出来	readAloud+translate	1	language
+newlines.tsv	convert this to jpg	convertImage	0	
+newlines.tsv	make this photo smaller for email	shrinkImage	0	
+newlines.tsv	remove the location from these photos	stripLocation	0	
+newlines.tsv	put these photos in a pdf	photoPdf	0	
+newlines.tsv	mute this video	videoMute	0	
+newlines.tsv	mute it, no sound at all	videoMute	0	
+newlines.tsv	I want it without sound	videoMute	0	
+newlines.tsv	give me the video with no audio	videoMute	0	
+newlines.tsv	cut out the dog, no background	cutout	0	
+newlines.tsv	remove the background please	cutout	0	
+newlines.tsv	make it a pdf and email it to my boss	photoPdf+>email	0	
+newlines.tsv	translate this to french and read it out loud	translate+readAloud	0	
+newlines.tsv	rotate the video and make it smaller	videoRotate+videoShrink	0	
+newlines.tsv	trim the first ten seconds	videoTrim	0	
+newlines.tsv	turn this clip into a gif	videoGif	0	
+newlines.tsv	make a collage of these four	@collage	0	
+newlines.tsv	blur the faces	hideSensitive	0	
+newlines.tsv	hide everyone's faces, nobody should be recognisable	hideSensitive	0	
+newlines.tsv	lock this pdf with a password	pdfLock	0	
+newlines.tsv	make the pdf under 5 mb	pdfShrink	0	
+newlines.tsv	speed up this video	videoSpeed	0	
+newlines.tsv	add captions to my video	videoCaptions	0	
+newlines.tsv	make it vertical for reels	videoVertical	0	
+newlines.tsv	pull the music out of this video	videoAudio	0	
+newlines.tsv	mach das foto kleiner	shrinkImage	0	
+newlines.tsv	video ohne ton bitte	videoMute	0	
+newlines.tsv	entferne den standort	stripLocation	0	
+newlines.tsv	quita el sonido del video	videoMute	0	
+newlines.tsv	el video sin sonido	videoMute	0	
+newlines.tsv	pásalo a pdf	photoPdf	0	
+newlines.tsv	mets ces photos en pdf	photoPdf	0	
+newlines.tsv	la vidéo sans son	videoMute	0	
+newlines.tsv	traduci in inglese	translate	0	
+newlines.tsv	il video senza audio	videoMute	0	
+newlines.tsv	tira o som do vídeo	videoMute	0	
+newlines.tsv	converte para jpg	convertImage	0	
+newlines.tsv	photo chhoti kar do	shrinkImage	0	
+newlines.tsv	video ki awaaz hata do	videoMute	0	
+newlines.tsv	写真を小さくして	shrinkImage	0	
+newlines.tsv	動画を音なしにして	videoMute	0	
+newlines.tsv	把视频静音	videoMute	0	
+newlines.tsv	把照片转成pdf	photoPdf	0	
+next-update.tsv	hide the text but leave the faces alone	hideSensitive	0	
+next-update.tsv	trim my video to 10 seconds but keep the sound	videoTrim	0	
+next-update.tsv	make my photo smaller but don't blur the faces	shrinkImage	0	
+next-update.tsv	make my photo smaller and keep the location	shrinkImage	0	
+next-update.tsv	write out my recording, don't translate it	speechText	0	
+next-update.tsv	make my photo smaller but don't crop it	shrinkImage	0	
+next-update.tsv	make a pdf from my photos, not a video	photoPdf	0	
+next-update.tsv	keep the first 3 pages of my pdf	pdfPages	0	
+next-update.tsv	rotate my video, don't change anything else	videoRotate	0	
+next-update.tsv	shrink my photo without making it blurry	shrinkImage	0	
+next-update.tsv	protect my pdf, no copying	pdfLock	0	
+next-update.tsv	keep the first 3 pages of my pdf	pdfPages	0	
+next-update.tsv	keep the last 20 seconds of my clip	videoTrim	0	
+next-update.tsv	keep the last 5 seconds of my clip	videoTrim	0	
+next-update.tsv	keep a log of my business expenses from receipt photos	expenseRow	0	
+next-update.tsv	pictures without gps please	stripLocation	0	
+next-update.tsv	don't hide the faces, only take out where it was taken	stripLocation	0	
+next-update.tsv	blur the plates in my photo but keep the location	hideSensitive	0	
+next-update.tsv	shrink my photo under 1 MB but don't take out the location	shrinkImage	0	
+r6.tsv	location bani rahe, bas photo halki karo	stripLocation+shrinkImage	1	location
+r6.tsv	jagah ki jaankari photo mein rehni chahiye	stripLocation	1	location
+r6.tsv	lokeshan rakhna, size kam karo	stripLocation+shrinkImage	1	location
+r6.tsv	स्थान की जानकारी रहने दो	stripLocation	1	location
+r6.tsv	फोटो में जगह बनी रहे	stripLocation	1	location
+r6.tsv	gps bhi rakho aur black and white karo	stripLocation+artFilter	1	location
+r6.tsv	定位信息要留着	stripLocation	1	location
+r6.tsv	地点信息别动,压缩一下	stripLocation+shrinkImage	1	location
+r6.tsv	照片里的位置要在	stripLocation	1	location
+r6.tsv	把定位也带上,变小	stripLocation+shrinkImage	1	location
+r6.tsv	位置不要动	stripLocation	1	location
+r6.tsv	保持地点信息	stripLocation	1	location
+r6.tsv	keep it as a png, just smaller	convertImage+shrinkImage	1	format
+r6.tsv	preserve the heic format	convertImage	1	format
+r6.tsv	the file kind should be untouched	convertImage	1	format
+r6.tsv	leave the type alone and compress it	convertImage+shrinkImage	1	format
+r6.tsv	retain the original file format	convertImage	1	format
+r6.tsv	it's an avif, leave it as avif	convertImage	1	format
+r6.tsv	keep the file extension, crop it	convertImage	1	format
+r6.tsv	mantén el formato png	convertImage	1	format
+r6.tsv	garde le format heic	convertImage	1	format
+r6.tsv	mantieni il formato png	convertImage	1	format
+r6.tsv	mantém o formato heic	convertImage	1	format
+r6.tsv	das format beibehalten	convertImage	1	format
+r6.tsv	format rakho, bas chhota	convertImage+shrinkImage	1	format
+r6.tsv	保留png格式	convertImage	1	format
+r6.tsv	形式はそのままで	convertImage	1	format
+r6.tsv	location hata do	stripLocation	0	
+r6.tsv	gps nikal do	stripLocation	0	
+r6.tsv	जगह की जानकारी हटा दो	stripLocation	0	
+r6.tsv	删掉定位	stripLocation	0	
+r6.tsv	去掉照片的位置信息	stripLocation	0	
+r6.tsv	make it a png	convertImage	0	
+r6.tsv	as a jpg please	convertImage	0	
+r6.tsv	I need this avif as a jpg	convertImage	0	
+r6.tsv	convert to webp	convertImage	0	
+r6.tsv	jpg chahiye	convertImage	0	
+r6.tsv	要jpg格式	convertImage	0	
+r6.tsv	pngにして	convertImage	0	
+r7.tsv	summarise this article, not out loud	summarize	0	
+r7.tsv	keep just the first page of this pdf	pdfPages	0	
+r7.tsv	keep only the audio from this clip	videoAudio	0	
+r7.tsv	make this smaller but keep the original too	shrinkImage	0	
+r7.tsv	email the photo with the gps removed	stripLocation+>email	0	
+r7.tsv	make a gif, not a video	videoGif	0	
+r7.tsv	put them in a pdf, not a zip	photoPdf	0	
+r7.tsv	leave only the last 10 seconds	videoTrim	0	
+r7.tsv	resume este texto, no en voz alta	summarize	0	
+r7.tsv	garde seulement la première page	pdfPages	0	
+r7.tsv	behalte nur die ersten zwei seiten	pdfPages	0	
+r7.tsv	read it out loud, don't translate it	readAloud+translate	1	language
+r7.tsv	make it smaller, don't take the location off	shrinkImage+stripLocation	1	size|location
+r7.tsv	keep the original size, just make a pdf	photoPdf+shrinkImage	1	size
+r7.tsv	email it but leave the gps in	>email+stripLocation	1	location
+r7.tsv	trim it, don't make it a gif	videoTrim+videoGif	1	format|length|crop
+r7.tsv	summarise it but don't read it aloud	summarize+readAloud	1	readaloud
+r7.tsv	make it vertical, keep all of it	videoVertical+videoTrim	1	length|crop
+r7.tsv	haz el pdf pero no lo comprimas	photoPdf+pdfShrink	1	size
+r7.tsv	mach es kleiner, aber den ort nicht löschen	shrinkImage+stripLocation	1	location
+r8.tsv	keep only the last page of this pdf	pdfPages	0	
+r8.tsv	keep the first minute of the video	videoTrim	0	
+r8.tsv	quédate con los primeros 10 segundos	videoTrim	0	
+r8.tsv	garde les deux premières pages	pdfPages	0	
+r8.tsv	keep a list of what I spend from these receipts	expenseRow	0	
+r8.tsv	photos without location please	stripLocation	0	
+r8.tsv	send it without the gps	stripLocation+>email	0	
+r8.tsv	video sin sonido	videoMute	0	
+r8.tsv	rotate it and leave everything else as is	videoRotate	0	
+r8.tsv	make it smaller without it looking blurry	shrinkImage	0	
+r8.tsv	lock it, no printing	pdfLock	0	
+r8.tsv	blur the faces but keep the background sharp	hideSensitive	0	
+r8.tsv	crop it but keep the colours	@media	0	
+r8.tsv	cut out the dog, keep the shadow	cutout	0	
+r8.tsv	speed it up, keep the sound	videoSpeed	0	
+r8.tsv	translate it but keep the formatting	translate	0	
+r8.tsv	make it smaller but keep the gps	shrinkImage+stripLocation	1	location
+r8.tsv	trim it but keep the sound	videoTrim+videoMute	1	sound
+r8.tsv	rotate it, don't cut anything	videoRotate+videoTrim	1	length|crop
+r8.tsv	make it a pdf without shrinking it	photoPdf+shrinkImage	1	size
+r8.tsv	send it but keep the location	>email+stripLocation	1	location
+r8.tsv	remove the background but don't blur the faces	cutout+hideSensitive	1	faces
+r8.tsv	keep the gps and make it smaller	stripLocation+shrinkImage	1	location
+r8.tsv	lock it, don't make it smaller	pdfLock+pdfShrink	1	size|password
+r8.tsv	read it aloud but don't translate	readAloud+translate	1	language
+r8.tsv	hide the plates, don't touch the faces	hideSensitive	1	faces
+samelines.tsv	same format, just make it lighter	shrinkImage+convertImage	1	format
+samelines.tsv	make it lighter, same format	convertImage	1	format
+samelines.tsv	keep it a heic, only smaller	convertImage+shrinkImage	1	format
+samelines.tsv	leave it as a jpg and shrink it	convertImage	1	format
+samelines.tsv	original size please, just turn it into a pdf	photoPdf+shrinkImage	1	size
+samelines.tsv	full resolution, put it in a pdf	shrinkImage+photoPdf	1	size
+samelines.tsv	the location stays, make it black and white	stripLocation+artFilter	1	location
+samelines.tsv	where it was taken should remain in the photo	stripLocation	1	location
+samelines.tsv	the music stays, make it vertical	videoVertical+videoMute	1	sound
+samelines.tsv	length unchanged, just add captions	videoCaptions+videoTrim	1	length|crop
+samelines.tsv	in its original language, read it to me	readAloud+translate	1	language
+samelines.tsv	colours as they are, cut out the person	cutout+enhance	1	colour
+samelines.tsv	background as is, blur the plate	hideSensitive+cutout	1	background
+samelines.tsv	same speed, just rotate it	videoRotate+videoSpeed	1	speed
+samelines.tsv	mismo formato, solo más ligero	convertImage	1	format
+samelines.tsv	el tamaño original, pásalo a pdf	photoPdf+shrinkImage	1	size
+samelines.tsv	la ubicación se mantiene igual	stripLocation	1	location
+samelines.tsv	le même format, juste plus léger	convertImage	1	format
+samelines.tsv	taille d'origine, en pdf	photoPdf+shrinkImage	1	size
+samelines.tsv	la localisation reste	stripLocation	1	location
+samelines.tsv	la musique reste, mets-la en vertical	videoVertical+videoMute	1	sound
+samelines.tsv	stesso formato, solo più leggero	convertImage	1	format
+samelines.tsv	la posizione resta nella foto	stripLocation	1	location
+samelines.tsv	dimensione originale, mettila in pdf	photoPdf+shrinkImage	1	size
+samelines.tsv	mesmo formato, só mais leve	convertImage	1	format
+samelines.tsv	a localização fica	stripLocation	1	location
+samelines.tsv	tamanho original, coloca em pdf	photoPdf+shrinkImage	1	size
+samelines.tsv	o som continua, só corta o começo	videoTrim+videoMute	1	sound
+samelines.tsv	gleiches format, nur kleiner	shrinkImage+convertImage	1	format
+samelines.tsv	originalgröße, als pdf	photoPdf+shrinkImage	1	size
+samelines.tsv	der standort bleibt gleich	stripLocation	1	location
+samelines.tsv	format wahi rakho, bas chhota karo	shrinkImage+convertImage	1	format
+samelines.tsv	location wahi rahe	stripLocation	1	location
+samelines.tsv	同じ形式で、小さくして	shrinkImage+convertImage	1	format
+samelines.tsv	元のサイズのままpdfに	photoPdf+shrinkImage	1	format|size
+samelines.tsv	位置情報はそのまま	stripLocation	1	location
+samelines.tsv	格式不变,缩小一点	shrinkImage+convertImage	1	format
+samelines.tsv	保持原来的大小,做成pdf	photoPdf+shrinkImage	1	size
+samelines.tsv	位置保持不变	stripLocation	1	location
+samelines.tsv	make the same size copy as a pdf	photoPdf	0	
+samelines.tsv	convert all of them to jpg	convertImage	0	
+samelines.tsv	make it the same size as the other one	resize	0	
+samelines.tsv	remove the whole sound	videoMute	0	
+samelines.tsv	shrink it to 2 mb	shrinkImage	0	
+samelines.tsv	translate the full text to spanish	translate	0	
+samelines.tsv	remove location from every photo	stripLocation	0	
+samelines.tsv	put the original photos into one pdf	photoPdf	0	
+samelines.tsv	mismo video pero sin sonido	videoMute	0	
+samelines.tsv	convierte a jpg	convertImage	0	
+samelines.tsv	réduis la taille	shrinkImage	0	
+samelines.tsv	enlève la localisation	stripLocation	0	
+samelines.tsv	rendi la foto più leggera	shrinkImage	0	
+samelines.tsv	diminui o tamanho	shrinkImage	0	
+samelines.tsv	mach es kleiner	shrinkImage	0	
+samelines.tsv	entferne den ort	stripLocation	0	
+samelines.tsv	size chhota karo	shrinkImage	0	
+samelines.tsv	写真を小さくして	shrinkImage	0	
+samelines.tsv	位置情報を消して	stripLocation	0	
+samelines.tsv	把位置删掉	stripLocation	0	
+samelines.tsv	把照片变小	shrinkImage	0	
