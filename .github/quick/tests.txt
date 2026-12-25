@@ -1,1 +1,1 @@
-HandyToolsTests/WowVideoTests/testWordsAreOnTheirOwnPhotoOnly HandyToolsTests/WowPhotoTests/testOnlyRealSetsAreFoundInALibrary
+HandyToolsTests/WowPhotoTests HandyToolsTests/WowVideoTests HandyToolsTests/ShrinkKeepsTests HandyToolsTests/WowFilesTests
