@@ -1,0 +1,23 @@
+name: Wow A logic on Linux
+# Group A's pure sums on a free Linux machine. Proves the sums only, never a finished file.
+on:
+  push:
+    branches: [tenzy-wow-a]
+    paths: ['.github/wow-a-linux/**']
+permissions: { contents: write }
+concurrency: { group: wow-a-linux, cancel-in-progress: true }
+jobs:
+  logic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: Test
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          P=.github/wow-a-linux; mkdir -p $P/Sources/Logic; cp $P/Shim.swift $P/Sources/Logic/
+          while read -r f; do cp "ios/HandyTools/$f" $P/Sources/Logic/; done < $P/files.txt
+          (cd $P && swift test 2>&1) | grep -vE "^\[[0-9]+/[0-9]+\] (Compiling|Emitting|Linking|Write|Build)" | tail -120 > linux.txt; r=${PIPESTATUS[0]}
+          cat linux.txt; bash .github/wow-a-pub.sh linux linux.txt || true
+          grep -q "with 0 failures" linux.txt

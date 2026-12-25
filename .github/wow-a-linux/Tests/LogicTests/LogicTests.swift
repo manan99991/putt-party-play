@@ -1,0 +1,78 @@
+import Foundation
+import XCTest
+@testable import Logic
+
+/// The same checks as the Mac's WowDailyTests, WowVideoTests and WowPhotoTests for these sums, on numbers made here.
+final class LogicTests: XCTestCase {
+    private var cal: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "UTC")!; c.firstWeekday = 2; return c }
+    private func day(_ y: Int, _ m: Int, _ d: Int) -> Date { cal.date(from: DateComponents(year: y, month: m, day: d))! }
+    private func folder() -> URL { let u = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true); try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true); return u }
+
+    // GPS Dashboard
+    func testClimbIgnoresTheWobble() {
+        let hill = (0...600).map { s in 500 + 60 * sin(Double(s) / 600 * .pi) + (s % 2 == 0 ? 1.5 : -1.5) }
+        XCTAssertEqual(TripSums.climb(hill), 60, accuracy: 8, "the GPS's wobble was counted as climbing")
+        XCTAssertEqual(TripSums.climb([0, 3, 0, 3, 0, 3]), 0); XCTAssertEqual(TripSums.climb([0, 10, 0, 10]), 20); XCTAssertEqual(TripSums.climb([]), 0)
+        XCTAssertEqual(TripSums.climb((0...100).map(Double.init)), 100); XCTAssertEqual(TripSums.climb((0...100).reversed().map(Double.init)), 0)
+        let long = TripSums.thinned(Array(0..<50_000)); XCTAssertEqual(long.count, 4000); XCTAssertEqual(long.first, 0); XCTAssertEqual(long.last, 49_999); XCTAssertEqual(TripSums.thinned([1, 2, 3]), [1, 2, 3])
+    }
+    // Search My Photos
+    func testTimesAreUnderstoodInNineLanguages() {
+        let now = cal.date(from: DateComponents(year: 2026, month: 12, day: 24, hour: 10))!
+        func r(_ q: String) -> (DateInterval?, String) { let x = WhenWords.read(q, now: now, calendar: cal); return (x.when, x.rest) }
+        for (q, rest) in [("beach last year", "beach"), ("playa el año pasado", "playa"), ("plage l'année dernière", "plage"), ("Strand letztes Jahr", "strand"), ("spiaggia l'anno scorso", "spiaggia"), ("praia ano passado", "praia"), ("पिछले साल समुद्र", "समुद्र"), ("去年の海", "の海"), ("去年的海滩", "的海滩")] {
+            let x = r(q); XCTAssertEqual(x.0?.start, day(2025, 1, 1), q); XCTAssertEqual(x.0?.end, day(2026, 1, 1), q); XCTAssertEqual(x.1, rest, q)
+        }
+        for q in ["invoice march 2024", "factura marzo 2024", "facture mars 2024", "Rechnung März 2024", "fattura marzo 2024", "fatura março 2024", "2024年3月 請求書"] { let x = r(q); XCTAssertEqual(x.0?.start, day(2024, 3, 1), q); XCTAssertEqual(x.0?.end, day(2024, 4, 1), q) }
+        XCTAssertEqual(r("yesterday").0?.start, day(2026, 12, 23)); XCTAssertEqual(r("december").0?.start, day(2026, 12, 1)); XCTAssertEqual(r("snow in november").0?.start, day(2026, 11, 1))
+        XCTAssertEqual(r("receipt 2023").0?.duration, 365 * 86_400)
+        for q in ["wifi password", "march of the penguins", "may I park here", "order 20234511", "room 2031"] { XCTAssertNil(r(q).0, q) }
+    }
+    // See & Read
+    func testReadingGoesOnWhereItStopped() {
+        let u = folder().appendingPathComponent("place.json"), text = (1...40).map { "Sentence number \($0) is here." }.joined(separator: " ")
+        ReadingPlace.save(ReadingPlace(text: text, sentence: 17, of: 40, date: Date()), u); XCTAssertEqual(ReadingPlace.load(u)?.sentence, 17); XCTAssertEqual(ReadingPlace.load(u)?.text, text)
+        ReadingPlace.save(ReadingPlace(text: "A short note.", sentence: 0, of: 1, date: Date()), u); XCTAssertEqual(ReadingPlace.load(u)?.sentence, 17, "a short note took the long text's place")
+        ReadingPlace.save(ReadingPlace(text: text, sentence: 39, of: 40, date: Date()), u); XCTAssertNil(ReadingPlace.load(u), "it was read to the end")
+    }
+    // File Opener
+    func testTheLastFilesComeBackAndTheOldestGo() throws {
+        RecentFiles.folder = folder()
+        let from = folder(); func file(_ n: String, _ size: Int) throws -> URL { let u = from.appendingPathComponent(n); try Data(repeating: 7, count: size).write(to: u); return u }
+        for i in 1...10 { RecentFiles.add(try file("doc \(i).txt", 100 + i), now: Date(timeIntervalSince1970: Double(i))) }
+        var l = RecentFiles.load(); XCTAssertEqual(l.map(\.name), (3...10).reversed().map { "doc \($0).txt" }); XCTAssertEqual(try Data(contentsOf: l[0].url).count, 110)
+        try FileManager.default.removeItem(at: from.appendingPathComponent("doc 10.txt")); XCTAssertEqual(try Data(contentsOf: l[0].url).count, 110, "it went with the person's own file")
+        RecentFiles.add(l[3].url); l = RecentFiles.load(); XCTAssertEqual(l[0].name, "doc 7.txt"); XCTAssertEqual(l.count, 8, "opening from the list made a copy")
+        RecentFiles.add(try file("doc 9.txt", 109)); XCTAssertEqual(RecentFiles.load().filter { $0.name == "doc 9.txt" }.count, 1)
+        let gone = l[1].url; XCTAssertFalse(RecentFiles.forget(l[1]).contains { $0.id == l[1].id }); XCTAssertFalse(FileManager.default.fileExists(atPath: gone.path))
+        let big = try file("big.mov", RecentFiles.each + 1); RecentFiles.add(big); XCTAssertFalse(RecentFiles.load().contains { $0.name == "big.mov" }, "over 60 MB")
+    }
+    // Beat Reel, Movie Trailer
+    func testTheShapes() {
+        XCTAssertEqual(ReelShape.tall.size, CGSize(width: 1080, height: 1920)); XCTAssertEqual(ReelShape.wide.size, CGSize(width: 1920, height: 1080))
+        XCTAssertEqual(ReelShape.fitting([CGSize(width: 16, height: 9), CGSize(width: 16, height: 9), CGSize(width: 9, height: 16)]), .wide)
+        XCTAssertEqual(ReelShape.fitting([CGSize(width: 16, height: 9), CGSize(width: 9, height: 16)]), .tall); XCTAssertEqual(ReelShape.fitting([]), .tall)
+    }
+    // Cleaner: Similar shots and Blurry
+    private func picture(_ seed: Int, shift: Int = 0, blur: Int = 0) -> [UInt8] {
+        let w = 512; var g = [UInt8](repeating: 0, count: w * w)
+        for y in 0..<w { for x in 0..<w { let a = (x + shift) / (16 + seed * 7), b = y / (12 + seed * 5); g[y * w + x] = UInt8(((a + b + seed) % 3) * 100) } }
+        guard blur > 0 else { return g }
+        var o = g; for y in 0..<w { for x in 0..<w { var s = 0, n = 0; for dy in -blur...blur { for dx in -blur...blur { let yy = y + dy, xx = x + dx; if yy >= 0, yy < w, xx >= 0, xx < w { s += Int(g[yy * w + xx]); n += 1 } } }; o[y * w + x] = UInt8(s / n) } }
+        return o
+    }
+    private func small(_ g: [UInt8], _ w: Int = 512) -> [UInt8] { let k = w / ShotLook.side; return (0..<(ShotLook.side * ShotLook.side)).map { i in g[(i / ShotLook.side) * k * w + (i % ShotLook.side) * k] } }
+    func testSharpIsNeverBlurryAndBlurredIs() {
+        let sharp = ShotLook.sharpness(picture(1), w: 512, h: 512), soft = ShotLook.sharpness(picture(1, blur: 6), w: 512, h: 512)
+        XCTAssertFalse(ShotLook.isBlurry(sharp), "\(String(describing: sharp))"); XCTAssertTrue(ShotLook.isBlurry(soft), "\(String(describing: soft))")
+        XCTAssertFalse(ShotLook.isBlurry(ShotLook.sharpness([UInt8](repeating: 128, count: 512 * 512), w: 512, h: 512)), "a plain wall isn't blurry")
+    }
+    func testAlikeAndSets() {
+        let a = small(picture(1)), moved = small(picture(1, shift: 8)), other = small(picture(4))
+        XCTAssertGreaterThanOrEqual(ShotLook.alike(a, moved), ShotLook.similarOver); XCTAssertLessThan(ShotLook.alike(a, other), ShotLook.similarOver)
+        func s(_ id: String, _ t: Double, _ g: [UInt8], _ q: Double = 1, fav: Bool = false) -> ShotLook.Shot { .init(id: id, time: t, small: g, wide: 1.5, sharp: q, favourite: fav) }
+        let sets = ShotLook.sets([s("1", 0, a), s("2", 20, moved, 2), s("3", 200, a), s("4", 230, other), s("5", 1000, other), s("6", 1010, other)], copies: ["6"])
+        XCTAssertEqual(sets.map { $0.map(\.id) }, [["1", "2"]], "too far apart, another place, or an exact copy")
+        XCTAssertEqual(ShotLook.best(sets[0]).id, "2"); XCTAssertEqual(ShotLook.best([s("x", 0, a, 3), s("y", 1, a, 1, fav: true)]).id, "y")
+    }
+}
