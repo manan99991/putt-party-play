@@ -1,2 +1,3 @@
-Build complete! (15.55s)
+/tmp/wish/Sources/lab/WhatIsIt.swift:165:25: error: cannot infer contextual base in reference to member 'camera'
+/tmp/wish/Sources/lab/WhatIsIt.swift:33:21: error: cannot find type 'PictureOrigin' in scope
 Building for debugging...

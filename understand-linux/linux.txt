@@ -489,4 +489,4 @@ SCORE|newphoto2|coco-plant-87742|plant|false|0.307|plant,animal|tool-identify,to
 SCORE|group|g-receipts|receipt|true|||5 given, 5 read, 3 receipts|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate
 SCORE|group|g-bills-mixed|receipt|true|||4 given, 4 read, 2 receipts|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate
 SCORE|group|g-other|-|false||mixed|4 given, 4 read, 1 receipts|tool-collage,tool-scan,tool-animate,tool-comicstrip,chain-photos-gif,tool-scrub
-SCORE|speed|360 pages, 2 ms each (debug build)
+SCORE|speed|360 pages, 1 ms each (debug build)
