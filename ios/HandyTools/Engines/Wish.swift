@@ -125,7 +125,9 @@ extension Wish {
         if Rx.of(#"^\W*(?:should|why|who|when|is it|are there|do i|does|what is|what are|how (?:do|does|many|much|long))\b"#).hit(s) { return Wish(want: .ask, jobs: tools) }
         // One or two words name a tool; a whole sentence asks for steps.
         if !tools.isEmpty, s.split(separator: " ").count <= 3 { return Wish(want: .open, jobs: tools) }
-        return Wish(want: tools.isEmpty ? .unclear : .build, jobs: tools)
+        // Never empty-handed: the two nearest tools, and the page asks for more.
+        let near = tools.isEmpty ? NearTools.ranked(words).prefix(2).map { "tool-" + $0.0 } : tools
+        return Wish(want: tools.isEmpty ? .unclear : .build, jobs: Array(near))
     }
 
     // MARK: which job
@@ -143,8 +145,9 @@ extension Wish {
 
     /// What people say for jobs on a thing they're holding, beside each tool's own sentences (NearTools.said). A few examples each: the scorer compares, it doesn't look up. None is a sentence of the test set (.github/what-lab/set/wishes.tsv).
     static let said: [String: [String]] = [
+        "tool-meme": ["write the date on the photo", "stamp the date on it", "put today's date in the corner"],
         "word": ["convert to word", "turn it into a word document", "docx", "a doc I can edit", "a word file I can type in", "microsoft word"],
-        "tool-scan": ["save as pdf", "a pdf of it", "pdf please"],
+        "tool-scan": ["save as pdf", "a pdf of it", "pdf please", "a pdf from these photos", "these pictures as one pdf", "a4 pages"],
         "tool-billsplit": ["divide it by 3 people", "split it evenly", "share the cost between us", "everyone's part", "what each of us pays", "each person's part"],
         "tool-warranty": ["when can I return it", "keep it for the guarantee"],
         "chain-receipt-run": ["log this expense", "add it to my spending"],
@@ -158,8 +161,8 @@ extension Wish {
         "chain-pdf-email": ["shrink and email it", "mail it smaller"],
         "tool-menu": ["dishes safe for my allergy"],
         "tool-cards": ["save the number", "keep this contact", "new contact"],
-        "tool-pdfform": ["fill it out", "type my answers on it", "complete the form"], "tool-pdfsign": ["sign here", "my signature on it"],
-        "tool-terms": ["any catch", "what does the small print mean"], "tool-pdfpages": ["keep the first page", "take out page 3", "drop the last page", "keep just the first page"],
+        "tool-pdfform": ["fill it out", "type my answers on it", "complete the form"], "tool-pdfsign": ["sign here", "my signature on it", "add the date", "date it", "put today's date on the page"],
+        "tool-terms": ["any catch", "what does the small print mean"], "tool-pdfpages": ["keep the first page", "take out page 3", "drop the last page", "keep just the first page", "pages in reverse order", "flip the page order", "put the last page first"],
         "tool-pdfprotect": ["lock it", "lock it with a code"], "tool-pdfsearchable": ["find words inside the scan", "search the text of a scan"], "tool-pdfredact": ["cover private parts"],
         "tool-parksign": ["how long can I stay", "am I allowed to stop here"], "tool-medreminder": ["tell me when the next pill is due", "dose times", "remind me when to take my pills"],
         "tool-shield": ["is it fake", "looks fake", "is it safe to answer"], "tool-vault": ["keep it private", "keep it where nobody sees it"],
@@ -168,12 +171,12 @@ extension Wish {
         "tool-fitit": ["make it smaller", "less megabytes", "small enough to send"],
         "tool-formatfix": ["change the format", "save as jpg", "another format", "jpeg please"],
         "chain-reel-captions": ["add subtitles", "words on the screen as they talk", "subtitles"], "tool-meetingnotes": ["who said what", "type up what they say"],
-        "tool-audioconvert": ["the audio only", "only the audio", "wav please"], "tool-video": ["trim it", "slow it down", "shorten the clip", "loop it"],
-        "tool-post": ["make it fit instagram", "for my reel", "ready for instagram"], "tool-ringtone": ["use it when people call"], "tool-audioclean": ["make the voice clearer", "you can't hear them well", "hiss in the background"],
-        "voices": ["change the voice", "deeper voice", "a deeper voice", "sound like someone else"], "chain-memo-to-notes": ["as text"],
+        "tool-audioconvert": ["the audio only", "only the audio", "wav please"], "tool-video": ["trim it", "slow it down", "shorten the clip", "loop it", "play it faster", "reverse it", "slow motion"],
+        "tool-post": ["make it fit instagram", "for my reel", "ready for instagram", "make a reel", "for my story"], "tool-ringtone": ["use it when people call"], "tool-audioclean": ["make the voice clearer", "you can't hear them well", "hiss in the background"],
+        "voices": ["change the voice", "deeper voice", "a deeper voice", "sound like someone else", "sound like a chipmunk", "a funny voice"], "chain-memo-to-notes": ["as text"],
         "tool-textstudio": ["fix the spelling", "answer them", "friendlier wording", "a shorter version"], "tool-translate": ["translate it", "in my language", "what language is it"],
         "chain-text-to-qr": ["a code people can scan"], "tool-qrwifi": ["scan the code"], "tool-planner": ["make a list of it", "to do list out of it"], "chain-whiteboard-email": ["send the tasks to my mail"],
-        "tool-animate": ["make it move", "make a video of it"], "tool-collage": ["put them together"], "tool-zipmaker": ["zip it"]]
+        "tool-animate": ["make it move", "make a video of it"], "tool-collage": ["put them together", "side by side", "put them in a grid", "several in one picture"], "tool-zipmaker": ["zip it"]]
 
     private struct Line { let id: String; let words: Set<String>; let pairs: Set<String> }
     private static func pairs(_ w: [String]) -> Set<String> { Set(zip(w, w.dropFirst()).map { $0 + " " + $1 }) }

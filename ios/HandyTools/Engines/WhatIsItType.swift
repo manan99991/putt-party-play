@@ -81,12 +81,13 @@ enum RealType: String, CaseIterable, Codable, Sendable {
         if b.count > 3, b[0] == 0xFF, b[1] & 0xE0 == 0xE0, b[1] & 0x06 != 0, b[2] & 0xF0 != 0xF0, b[2] & 0x0C != 0x0C { return Found(type: .audio, ext: "mp3") }
 
         // Papers
+        // A ZIP's mark is its first bytes; a PDF kept whole inside one must not make the box a PDF (24 Dec, the clean set).
+        if b.starts(with: [0x50, 0x4B, 3, 4]) || b.starts(with: [0x50, 0x4B, 5, 6]) { return box(b, ext, tail()) }
         if let at = find(Array("%PDF-".utf8), in: b.prefix(1024)), at < 1024 {
             let end = tail()
             if find(Array("/Encrypt".utf8), in: end[...]) != nil { return Found(type: .pdf, ext: "pdf", state: .locked) }
             return Found(type: .pdf, ext: "pdf", state: find(Array("startxref".utf8), in: end[...]) == nil && find(Array("%%EOF".utf8), in: end[...]) == nil ? .damaged : .fine)
         }
-        if b.starts(with: [0x50, 0x4B, 3, 4]) || b.starts(with: [0x50, 0x4B, 5, 6]) { return box(b, ext, tail()) }
         if b.starts(with: [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1]) { return oldOffice(ext, size, read) }
         if b.starts(with: [0x1F, 0x8B]) { return Found(type: .zip, ext: "gz") }
         if word(0, 3) == "BZh" { return Found(type: .zip, ext: "bz2") }
