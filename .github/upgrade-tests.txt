@@ -1,6 +1,5 @@
 # Tests for the tools being upgraded on this branch; ios-check.yml runs these first. One per line.
 HandyToolsTests/CustomRunsTests
-HandyToolsTests/DescribeTests
-HandyToolsTests/ChainRunnerTests
+HandyToolsTests/BriefWeatherTests
+HandyToolsTests/DescribeTests/testUnblurIsEnhanceAndColouringAnOldPhotoIsSaidHonestly
 HandyToolsTests/AlertOpensPageTests
-HandyToolsTests/BatchRunTests

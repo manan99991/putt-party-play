@@ -19,9 +19,11 @@ enum DailyBrief {
         var screenshots: Int?
         var screenshotLimit: Int?
         var freeGB: Double?
+        /// The day's forecast, when there is one: said first in the alert, with what to wear.
+        var weather: BriefWeather.Day?
         static func == (a: Facts, b: Facts) -> Bool {
             a.doses.map(\.name) == b.doses.map(\.name) && a.due.map(\.title) == b.due.map(\.title) && a.birthdays.map(\.name) == b.birthdays.map(\.name)
-                && a.screenshots == b.screenshots && a.freeGB == b.freeGB
+                && a.screenshots == b.screenshots && a.freeGB == b.freeGB && a.weather == b.weather
         }
     }
 
@@ -45,7 +47,9 @@ enum DailyBrief {
         else if let g = f.freeGB, g < 5 { lines.append("🧹 " + String(format: L("Only %@ GB free on your phone"), g.formatted(.number.precision(.fractionLength(1)).locale(loc)))) }
         var date = Date.FormatStyle(locale: loc).weekday(.wide).day().month(.abbreviated); date.timeZone = cal.timeZone
         let title = L("Your day") + " · " + day.formatted(date)
-        let body = lines.isEmpty ? L("Nothing pressing today. Tap for the weather and what to wear.") : lines.prefix(4).joined(separator: "\n")
+        let body: String
+        if let w = f.weather { body = ([BriefWeather.line(w, locale: loc)] + lines.prefix(3)).joined(separator: "\n") }
+        else { body = lines.isEmpty ? L("Nothing pressing today. Tap for the weather and what to wear.") : lines.prefix(4).joined(separator: "\n") }
         return (title, body, lines)
     }
 
@@ -120,8 +124,11 @@ enum DailyBrief {
         let others = await center.pendingNotificationRequests().filter { !ids.contains($0.identifier) }.count
         let days = mornings(after: now, hour: hour, minute: minute).prefix(max(1, min(ahead, 60 - others)))
         var made: [UNNotificationRequest] = []
+        // The coming days' weather, fetched now so each morning's alert carries it and fires on time with no network.
+        let forecast = await BriefWeather.forecast(days: ahead)
         for (n, fire) in days.enumerated() {
-            let m = morning(n, facts: await gather(for: fire), for: fire)
+            var f = await gather(for: fire); f.weather = forecast?[Calendar.current.startOfDay(for: fire)]
+            let m = morning(n, facts: f, for: fire)
             let c = UNMutableNotificationContent()
             c.title = m.title; c.body = m.body; c.sound = .default
             c.userInfo = ["open": "brief"]
@@ -137,7 +144,8 @@ enum DailyBrief {
     /// Today's brief, right now — what tomorrow morning will look like.
     @MainActor static func testRun() async {
         let now = Date()
-        let m = compose(await gather(for: now), for: now)
+        var f = await gather(for: now); f.weather = await BriefWeather.forecast(days: 1)?[Calendar.current.startOfDay(for: now)]
+        let m = compose(f, for: now)
         let c = UNMutableNotificationContent()
         c.title = L("Test") + " · " + m.title; c.body = m.body; c.sound = .default
         c.userInfo = ["open": "brief"]
