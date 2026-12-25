@@ -1,369 +1,131 @@
-SPLIT 19:13:49 run 1 of 7, 79 min left, load { 278.52 327.36 239.84 }
+SPLIT 01:15:38 run 1 of 7, 80 min left, load { 258.46 308.19 216.36 }
 Test Case '-[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EngineTests.swift:3563: error: -[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat] : XCTAssertEqual failed: ("JANE R.") is not equal to ("JANE")
-Test Case '-[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat]' failed (1.132 seconds).
-Test Suite 'EngineTests' failed at 2026-12-24 19:16:56.720.
-	 Executed 1 test, with 1 failure (0 unexpected) in 1.132 (1.142) seconds
+Test Case '-[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat]' passed (0.637 seconds).
+Test Suite 'EngineTests' passed at 2026-12-25 01:17:06.277.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.637 (0.651) seconds
 Test Case '-[HandyToolsTests.ParkSignTests testNoParkingDuringItsHours]' started.
-Test Case '-[HandyToolsTests.ParkSignTests testNoParkingDuringItsHours]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.ParkSignTests testNoParkingDuringItsHours]' passed (0.013 seconds).
 Test Case '-[HandyToolsTests.ParkSignTests testNoSignWordsSaySo]' started.
-Test Case '-[HandyToolsTests.ParkSignTests testNoSignWordsSaySo]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ParkSignTests testNoSignWordsSaySo]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.ParkSignTests testOvernightBanReachesIntoTheMorning]' started.
-Test Case '-[HandyToolsTests.ParkSignTests testOvernightBanReachesIntoTheMorning]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.ParkSignTests testOvernightBanReachesIntoTheMorning]' passed (0.003 seconds).
 Test Case '-[HandyToolsTests.ParkSignTests testPermitAndLoading]' started.
 Test Case '-[HandyToolsTests.ParkSignTests testPermitAndLoading]' passed (0.003 seconds).
 Test Case '-[HandyToolsTests.ParkSignTests testStackedSignsTheStrictestWins]' started.
-Test Case '-[HandyToolsTests.ParkSignTests testStackedSignsTheStrictestWins]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.ParkSignTests testStackedSignsTheStrictestWins]' passed (0.010 seconds).
 Test Case '-[HandyToolsTests.ParkSignTests testStreetCleaningOnItsDayOnly]' started.
 Test Case '-[HandyToolsTests.ParkSignTests testStreetCleaningOnItsDayOnly]' passed (0.004 seconds).
 Test Case '-[HandyToolsTests.ParkSignTests testTimeLimitGivesUntil]' started.
-Test Case '-[HandyToolsTests.ParkSignTests testTimeLimitGivesUntil]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ParkSignTests testTimeLimitGivesUntil]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.ParkSignTests testTimesAndDaysAreRead]' started.
-Test Case '-[HandyToolsTests.ParkSignTests testTimesAndDaysAreRead]' passed (0.006 seconds).
-Test Suite 'ParkSignTests' passed at 2026-12-24 19:16:56.774.
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.043 (0.053) seconds
+Test Case '-[HandyToolsTests.ParkSignTests testTimesAndDaysAreRead]' passed (0.007 seconds).
+Test Suite 'ParkSignTests' passed at 2026-12-25 01:17:08.923.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.043 (2.645) seconds
 Test Case '-[HandyToolsTests.SubFinderTests testAmountOnTheNextLine]' started.
-Test Case '-[HandyToolsTests.SubFinderTests testAmountOnTheNextLine]' passed (0.050 seconds).
+Test Case '-[HandyToolsTests.SubFinderTests testAmountOnTheNextLine]' passed (0.072 seconds).
 Test Case '-[HandyToolsTests.SubFinderTests testAmountsReadTheWayStatementsPrintThem]' started.
-Test Case '-[HandyToolsTests.SubFinderTests testAmountsReadTheWayStatementsPrintThem]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.SubFinderTests testAmountsReadTheWayStatementsPrintThem]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.SubFinderTests testAppleSubscriptionsOpenApplesOwnPage]' started.
-Test Case '-[HandyToolsTests.SubFinderTests testAppleSubscriptionsOpenApplesOwnPage]' passed (0.049 seconds).
+Test Case '-[HandyToolsTests.SubFinderTests testAppleSubscriptionsOpenApplesOwnPage]' passed (0.057 seconds).
 Test Case '-[HandyToolsTests.SubFinderTests testAReminderIsStillSetWhenItRenewsSoon]' started.
-Test Case '-[HandyToolsTests.SubFinderTests testAReminderIsStillSetWhenItRenewsSoon]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.SubFinderTests testAReminderIsStillSetWhenItRenewsSoon]' passed (8.288 seconds).
 Test Case '-[HandyToolsTests.SubFinderTests testKnownServicesAndRepeatChargesAreFound]' started.
 Test Case '-[HandyToolsTests.SubFinderTests testKnownServicesAndRepeatChargesAreFound]' passed (0.018 seconds).
 Test Case '-[HandyToolsTests.SubFinderTests testNetflixIsCountedOnceWithItsLatestCharge]' started.
-Test Case '-[HandyToolsTests.SubFinderTests testNetflixIsCountedOnceWithItsLatestCharge]' passed (0.024 seconds).
-Test Suite 'SubFinderTests' passed at 2026-12-24 19:16:56.932.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.149 (0.157) seconds
+Test Case '-[HandyToolsTests.SubFinderTests testNetflixIsCountedOnceWithItsLatestCharge]' passed (0.015 seconds).
+Test Suite 'SubFinderTests' passed at 2026-12-25 01:17:17.378.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 8.451 (8.455) seconds
 Test Case '-[HandyToolsTests.ThinkNumbersTests testCheckedFixesADecision]' started.
-Test Case '-[HandyToolsTests.ThinkNumbersTests testCheckedFixesADecision]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.ThinkNumbersTests testCheckedFixesADecision]' passed (10.910 seconds).
 Test Case '-[HandyToolsTests.ThinkNumbersTests testKeepsCurrencyAndSkipsLoans]' started.
-Test Case '-[HandyToolsTests.ThinkNumbersTests testKeepsCurrencyAndSkipsLoans]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ThinkNumbersTests testKeepsCurrencyAndSkipsLoans]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.ThinkNumbersTests testMilesAreNotMoney]' started.
-Test Case '-[HandyToolsTests.ThinkNumbersTests testMilesAreNotMoney]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ThinkNumbersTests testMilesAreNotMoney]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.ThinkNumbersTests testWorksOutTheCivicNumbers]' started.
-Test Case '-[HandyToolsTests.ThinkNumbersTests testWorksOutTheCivicNumbers]' passed (0.002 seconds).
-Test Suite 'ThinkNumbersTests' passed at 2026-12-24 19:16:56.954.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.019 (0.022) seconds
+Test Case '-[HandyToolsTests.ThinkNumbersTests testWorksOutTheCivicNumbers]' passed (0.001 seconds).
+Test Suite 'ThinkNumbersTests' passed at 2026-12-25 01:17:28.296.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 10.914 (10.918) seconds
 Test Case '-[HandyToolsTests.WowEverydayTests testABillThatComesBackPutsTheNextOneInTheList]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testABillThatComesBackPutsTheNextOneInTheList]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testABillThatComesBackPutsTheNextOneInTheList]' passed (0.014 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testAFactLeftOutIsPointedOut]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testAFactLeftOutIsPointedOut]' passed (0.094 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testAFactLeftOutIsPointedOut]' passed (0.144 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testAFolderGoesInAsAFolderAndPhotosKeepTheirKind]' started.
-2026-12-24 19:16:57.099281+0000 HandyTools[35866:102057] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105353d40> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105353d40> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-Test Case '-[HandyToolsTests.WowEverydayTests testAFolderGoesInAsAFolderAndPhotosKeepTheirKind]' passed (0.149 seconds).
+2026-12-25 01:17:29.667339+0000 HandyTools[36490:101806] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1090c2300> connection from pid 36490 on mach service named com.apple.mobileasset.autoasset) client is not entitle2026-12-25 01:17:29.905535+0000 HandyTools[36490:101050] [] CVPixelBufferCreate returned err -6680. width 640, height 480, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.WowEverydayTests testAFolderGoesInAsAFolderAndPhotosKeepTheirKind]' passed (3.226 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testAsNeededIsCountedAgainstThePersonsOwnLimits]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testAsNeededIsCountedAgainstThePersonsOwnLimits]' passed (0.045 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testAsNeededIsCountedAgainstThePersonsOwnLimits]' passed (0.072 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testAVideosPlaceIsTakenOutAndTheFilmStaysAsItIs]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testAVideosPlaceIsTakenOutAndTheFilmStaysAsItIs]' passed (1.909 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testAVideosPlaceIsTakenOutAndTheFilmStaysAsItIs]' passed (15.029 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testDosesAreKeptAsTheyWereTakenSkippedOrLeftOpen]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testDosesAreKeptAsTheyWereTakenSkippedOrLeftOpen]' passed (0.085 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testDosesAreKeptAsTheyWereTakenSkippedOrLeftOpen]' passed (0.087 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testMoneyIsReadTheWayItsPrinted]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testMoneyIsReadTheWayItsPrinted]' passed (0.200 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testMoneyIsReadTheWayItsPrinted]' passed (0.217 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testNamesNumbersAndAddressesAreTidied]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testNamesNumbersAndAddressesAreTidied]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testNamesNumbersAndAddressesAreTidied]' passed (0.006 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testSeveralPDFsGetTheSameLock]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testSeveralPDFsGetTheSameLock]' passed (0.138 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testSeveralPDFsGetTheSameLock]' passed (0.086 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testSlipsAnEverydaySpellCheckMisses]' started.
-2026-12-24 19:16:59.846902+0000 HandyTools[35866:102029] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053086e0> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053086e0> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-24 19:16:59.890473+0000 HandyTools[35866:102029] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105308780> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105308780> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-24 19:16:59.976470+0000 HandyTools[35866:102029] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105308b40> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105308b40> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-Test Case '-[HandyToolsTests.WowEverydayTests testSlipsAnEverydaySpellCheckMisses]' passed (1.568 seconds).
+2026-12-25 01:17:48.581747+0000 HandyTools[36490:101803] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1096aa760> connection from pid 36490 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1096aa760> connection from pid 36490 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-25 01:17:48.648414+0000 HandyTools[36490:101803] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1096aa8a0> connection from pid 36490 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1096aa8a0> connection from pid 36490 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-25 01:17:48.889119+0000 HandyTools[36490:101803] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1096aa760> connection from pid 36490 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1096aa760> connection from pid 36490 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+Test Case '-[HandyToolsTests.WowEverydayTests testSlipsAnEverydaySpellCheckMisses]' passed (1.323 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testTheDoctorsPDFSaysWhatWasTaken]' started.
-2026-12-24 19:17:01.197551+0000 HandyTools[35866:102029] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10530a3a0> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10530a3a0> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-24 19:17:01.322863+0000 HandyTools[35866:102025] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10530a580> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10530a580> connection from pid 35866 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-Test Case '-[HandyToolsTests.WowEverydayTests testTheDoctorsPDFSaysWhatWasTaken]' passed (0.174 seconds).
+2026-12-25 01:17:49.732429+0000 HandyTools[36490:103071] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1095752c0> connection from pid 36490 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1095752c0> connection from pid 36490 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+Test Case '-[HandyToolsTests.WowEverydayTests testTheDoctorsPDFSaysWhatWasTaken]' passed (0.128 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testTheLetterItselfIsKept]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testTheLetterItselfIsKept]' passed (0.057 seconds).
+2026-12-25 01:17:49.901460+0000 HandyTools[36490:103071] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NTest Case '-[HandyToolsTests.WowEverydayTests testTheLetterItselfIsKept]' passed (0.050 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testTheMergedCardIsShownAsItWillBe]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testTheMergedCardIsShownAsItWillBe]' passed (0.018 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTheMergedCardIsShownAsItWillBe]' passed (0.008 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testThePlaceIsTakenOutAndThePicturesOwnBytesStay]' started.
-unrecognised property keyTest Case '-[HandyToolsTests.WowEverydayTests testThePlaceIsTakenOutAndThePicturesOwnBytesStay]' passed (0.535 seconds).
+unrecognised property keyTest Case '-[HandyToolsTests.WowEverydayTests testThePlaceIsTakenOutAndThePicturesOwnBytesStay]' passed (0.555 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testTickingARepeatingBill]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testTickingARepeatingBill]' passed (0.100 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTickingARepeatingBill]' passed (0.027 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testTidyingARealContactAndPuttingItBack]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testTidyingARealContactAndPuttingItBack]' passed (0.778 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTidyingARealContactAndPuttingItBack]' passed (1.705 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testTooBigForEmailBecomesSeveralZipsWithEveryFile]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testTooBigForEmailBecomesSeveralZipsWithEveryFile]' passed (0.266 seconds).
+Test Case '-[HandyToolsTests.WowEverydayTests testTooBigForEmailBecomesSeveralZipsWithEveryFile]' passed (0.251 seconds).
 Test Case '-[HandyToolsTests.WowEverydayTests testWhatFixChangedIsShownAndCanBePutBack]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testWhatFixChangedIsShownAndCanBePutBack]' passed (0.006 seconds).
-Test Suite 'WowEverydayTests' passed at 2026-12-24 19:17:03.719.
-	 Executed 18 tests, with 0 failures (0 unexpected) in 6.139 (6.764) seconds
+Test Case '-[HandyToolsTests.WowEverydayTests testWhatFixChangedIsShownAndCanBePutBack]' passed (0.005 seconds).
+Test Suite 'WowEverydayTests' passed at 2026-12-25 01:17:52.768.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 22.932 (24.471) seconds
 Test Case '-[HandyToolsTests.WowLifeTests testADayKeepsItsShadeWordsAndDoings]' started.
-Test Case '-[HandyToolsTests.WowLifeTests testADayKeepsItsShadeWordsAndDoings]' passed (0.073 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testADayKeepsItsShadeWordsAndDoings]' passed (0.064 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testHowLongTheCarCanStay]' started.
-Test Case '-[HandyToolsTests.WowLifeTests testHowLongTheCarCanStay]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testHowLongTheCarCanStay]' passed (0.009 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testMoreEnglishWording]' started.
-Test Case '-[HandyToolsTests.WowLifeTests testMoreEnglishWording]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testMoreEnglishWording]' passed (0.011 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testOnlyAClearPatternIsSaid]' started.
-Test Case '-[HandyToolsTests.WowLifeTests testOnlyAClearPatternIsSaid]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testOnlyAClearPatternIsSaid]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testPricesGoUpAndComeBackRounded]' started.
-Test Case '-[HandyToolsTests.WowLifeTests testPricesGoUpAndComeBackRounded]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testPricesGoUpAndComeBackRounded]' passed (0.006 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testRhythmCurrencyAndARiseAreRead]' started.
-Test Case '-[HandyToolsTests.WowLifeTests testRhythmCurrencyAndARiseAreRead]' passed (0.030 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testRhythmCurrencyAndARiseAreRead]' passed (0.049 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testRhythms]' started.
-Test Case '-[HandyToolsTests.WowLifeTests testRhythms]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testRhythms]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testSignsInOtherLanguages]' started.
-Test Case '-[HandyToolsTests.WowLifeTests testSignsInOtherLanguages]' passed (0.228 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testSignsInOtherLanguages]' passed (0.019 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testTermsQuestionsAreAnsweredFromTheirOwnLines]' started.
-2026-12-24 19:17:04.099156+0000 HandyTools[35866:102057] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-24 19:17:04.198323+0000 HandyTools[35866:102029] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-24 19:17:04.207460+0000 HandyTools[35866:102029] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowLifeTests.swift:60: error: -[HandyToolsTests.WowLifeTests testTermsQuestionsAreAnsweredFromTheirOwnLines] : XCTAssertTrue failed - Can I get a refund?: []
-Test Case '-[HandyToolsTests.WowLifeTests testTermsQuestionsAreAnsweredFromTheirOwnLines]' failed (0.162 seconds).
+2026-12-25 01:17:53.367957+0000 HandyTools[36490:103071] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-25 01:17:54.336548+0000 HandyTools[36490:103098] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-25 01:17:54.513093+0000 HandyTools[36490:103071] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+Test Case '-[HandyToolsTests.WowLifeTests testTermsQuestionsAreAnsweredFromTheirOwnLines]' passed (1.214 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testTheNewCodesAndTheStepsAreKept]' started.
-Test Case '-[HandyToolsTests.WowLifeTests testTheNewCodesAndTheStepsAreKept]' passed (0.026 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheNewCodesAndTheStepsAreKept]' passed (0.223 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testThePDFShowsTheGroups]' started.
-Test Case '-[HandyToolsTests.WowLifeTests testThePDFShowsTheGroups]' passed (0.045 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testThePDFShowsTheGroups]' passed (0.024 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testTheReportHasEveryCarTheDamageAndTheSketch]' started.
-Test Case '-[HandyToolsTests.WowLifeTests testTheReportHasEveryCarTheDamageAndTheSketch]' passed (0.133 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheReportHasEveryCarTheDamageAndTheSketch]' passed (0.093 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testTheRightLetterToTheRightAddress]' started.
-Test Case '-[HandyToolsTests.WowLifeTests testTheRightLetterToTheRightAddress]' passed (0.020 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheRightLetterToTheRightAddress]' passed (0.014 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testTheSpreadsheetGoesOutAndComesBackTheSame]' started.
-Test Case '-[HandyToolsTests.WowLifeTests testTheSpreadsheetGoesOutAndComesBackTheSame]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheSpreadsheetGoesOutAndComesBackTheSame]' passed (0.004 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testTheWaiterCardIsWholeInEveryLanguage]' started.
-Test Case '-[HandyToolsTests.WowLifeTests testTheWaiterCardIsWholeInEveryLanguage]' passed (0.024 seconds).
+Test Case '-[HandyToolsTests.WowLifeTests testTheWaiterCardIsWholeInEveryLanguage]' passed (0.019 seconds).
 Test Case '-[HandyToolsTests.WowLifeTests testWhatWasTypedStaysAndANewStatementOnlyAdds]' started.
-Test Case '-[HandyToolsTests.WowLifeTests testWhatWasTypedStaysAndANewStatementOnlyAdds]' passed (0.017 seconds).
-Test Suite 'WowLifeTests' failed at 2026-12-24 19:17:04.570.
-	 Executed 16 tests, with 1 failure (0 unexpected) in 0.787 (0.851) seconds
+Test Case '-[HandyToolsTests.WowLifeTests testWhatWasTypedStaysAndANewStatementOnlyAdds]' passed (0.015 seconds).
+Test Suite 'WowLifeTests' passed at 2026-12-25 01:17:55.431.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 1.766 (2.663) seconds
 Test Case '-[HandyToolsTests.WowTalkTests testAddressesAndNumbersAreLookedAt]' started.
-Test Case '-[HandyToolsTests.WowTalkTests testAddressesAndNumbersAreLookedAt]' passed (0.055 seconds).
+Test Case '-[HandyToolsTests.WowTalkTests testAddressesAndNumbersAreLookedAt]' passed (0.069 seconds).
 Test Case '-[HandyToolsTests.WowTalkTests testAfterAScamTheFirstStepsComeFirst]' started.
-Test Case '-[HandyToolsTests.WowTalkTests testAfterAScamTheFirstStepsComeFirst]' passed (1.360 seconds).
-Test Case '-[HandyToolsTests.WowTalkTests testAnUnfinishedRecordingStillPlays]' started.
-Test Case '-[HandyToolsTests.WowTalkTests testAnUnfinishedRecordingStillPlays]' passed (0.285 seconds).
-Test Case '-[HandyToolsTests.WowTalkTests testAQuestionIsAnsweredWithTheRightLine]' started.
-Test Case '-[HandyToolsTests.WowTalkTests testAQuestionIsAnsweredWithTheRightLine]' passed (0.068 seconds).
-Test Case '-[HandyToolsTests.WowTalkTests testChangedWordsKeepTheirMomentAndName]' started.
-Test Case '-[HandyToolsTests.WowTalkTests testChangedWordsKeepTheirMomentAndName]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.WowTalkTests testEveryLineKnowsWhenItWasSaid]' started.
-Test Case '-[HandyToolsTests.WowTalkTests testEveryLineKnowsWhenItWasSaid]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.WowTalkTests testLengthsAreReadAndCanBeSet]' started.
-Test Case '-[HandyToolsTests.WowTalkTests testLengthsAreReadAndCanBeSet]' passed (0.041 seconds).
-Test Case '-[HandyToolsTests.WowTalkTests testOldNotesOpenAndADeletedOneComesBackWithItsSound]' started.
-Test Case '-[HandyToolsTests.WowTalkTests testOldNotesOpenAndADeletedOneComesBackWithItsSound]' passed (0.082 seconds).
-Test Case '-[HandyToolsTests.WowTalkTests testOnlyComingTimesRing]' started.
-Test Case '-[HandyToolsTests.WowTalkTests testOnlyComingTimesRing]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.WowTalkTests testSeveralScreenshotsReadAsOneTalk]' started.
-Test Case '-[HandyToolsTests.WowTalkTests testSeveralScreenshotsReadAsOneTalk]' passed (0.018 seconds).
-Test Case '-[HandyToolsTests.WowTalkTests testThePlanIsThereAgainUntilItsOver]' started.
-Test Case '-[HandyToolsTests.WowTalkTests testThePlanIsThereAgainUntilItsOver]' passed (0.043 seconds).
-Test Case '-[HandyToolsTests.WowTalkTests testTickingARepeatMovesItOn]' started.
-Test Case '-[HandyToolsTests.WowTalkTests testTickingARepeatMovesItOn]' passed (0.022 seconds).
-Test Case '-[HandyToolsTests.WowTalkTests testTwoStretchesOfSpeechAreOneRecordingThatOpensAnywhere]' started.
-Test Case '-[HandyToolsTests.WowTalkTests testTwoStretchesOfSpeechAreOneRecordingThatOpensAnywhere]' passed (1.464 seconds).
-Test Case '-[HandyToolsTests.WowTalkTests testTypedLinesGetTheirDayTimeAndRepeat]' started.
-Test Case '-[HandyToolsTests.WowTalkTests testTypedLinesGetTheirDayTimeAndRepeat]' passed (0.009 seconds).
-Test Case '-[HandyToolsTests.WowTalkTests testWhatIsntInItIsSaidToBeMissing]' started.
-Test Case '-[HandyToolsTests.WowTalkTests testWhatIsntInItIsSaidToBeMissing]' passed (0.027 seconds).
-Test Suite 'WowTalkTests' passed at 2026-12-24 19:17:08.125.
-	 Executed 15 tests, with 0 failures (0 unexpected) in 3.488 (3.554) seconds
-Test Case '-[HandyToolsTests.WowThinkTests testDates]' started.
-Test Case '-[HandyToolsTests.WowThinkTests testDates]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.WowThinkTests testDistressStillComesFirst]' started.
-Test Case '-[HandyToolsTests.WowThinkTests testDistressStillComesFirst]' passed (0.012 seconds).
-Test Case '-[HandyToolsTests.WowThinkTests testEverydayQuestionsAreAnsweredOnEveryPhone]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowThinkTests.swift:29: error: -[HandyToolsTests.WowThinkTests testEverydayQuestionsAreAnsweredOnEveryPhone] : XCTAssertFalse failed - Help me write an apology to my sister
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowThinkTests.swift:29: error: -[HandyToolsTests.WowThinkTests testEverydayQuestionsAreAnsweredOnEveryPhone] : XCTAssertTrue failed - Help me write an apology to my sister: question This one needs Apple Intelligence  Turn on Apple Intelligence in Settings if your iPhone supports it, then ask again. Explaining, rewording and planning something new need a language model. Tenzy uses
-Test Case '-[HandyToolsTests.WowThinkTests testEverydayQuestionsAreAnsweredOnEveryPhone]' failed (0.059 seconds).
-Test Case '-[HandyToolsTests.WowThinkTests testMoney]' started.
-Test Case '-[HandyToolsTests.WowThinkTests testMoney]' passed (0.009 seconds).
-Test Case '-[HandyToolsTests.WowThinkTests testOtherQuestionsAreLeftAlone]' started.
-Test Case '-[HandyToolsTests.WowThinkTests testOtherQuestionsAreLeftAlone]' passed (0.007 seconds).
-Test Suite 'WowThinkTests' failed at 2026-12-24 19:17:08.225.
-	 Executed 5 tests, with 2 failures (0 unexpected) in 0.094 (0.099) seconds
-	 Executed 73 tests, with 4 failures (0 unexpected) in 11.852 (12.648) seconds
-	 Executed 73 tests, with 4 failures (0 unexpected) in 11.852 (12.654) seconds
-** TEST EXECUTE FAILED **
-ROOM least free while it ran: 34 GB
-SPLIT 19:18:56 run 2 of 7, 74 min left, load { 331.04 399.03 304.90 }
-Test Case '-[HandyToolsTests.WowPDFTests testANameLeftOnAnotherPageIsPointedOut]' started.
-Test Case '-[HandyToolsTests.WowPDFTests testANameLeftOnAnotherPageIsPointedOut]' passed (14.672 seconds).
-Test Case '-[HandyToolsTests.WowPDFTests testATypedNameIsFoundOnEveryPageAndIsGoneAfterwards]' started.
-Test Case '-[HandyToolsTests.WowPDFTests testATypedNameIsFoundOnEveryPageAndIsGoneAfterwards]' passed (13.779 seconds).
-Test Case '-[HandyToolsTests.WowPDFTests testAWordHalfUnderABoxIsGoneWhole]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPDFTests.swift:187: error: -[HandyToolsTests.WowPDFTests testAWordHalfUnderABoxIsGoneWhole] : XCTAssertTrue failed - above and below: what can be seen should be found: Keys go on Monday
-Test Case '-[HandyToolsTests.WowPDFTests testAWordHalfUnderABoxIsGoneWhole]' failed (15.552 seconds).
-Test Case '-[HandyToolsTests.WowPDFTests testRedactLeavesNothingBehindAnywhereInTheFile]' started.
-Test Case '-[HandyToolsTests.WowPDFTests testRedactLeavesNothingBehindAnywhereInTheFile]' passed (8.220 seconds).
-Test Case '-[HandyToolsTests.WowPDFTests testShortNamesCountAsWholeWords]' started.
-Test Case '-[HandyToolsTests.WowPDFTests testShortNamesCountAsWholeWords]' passed (17.103 seconds).
-Test Case '-[HandyToolsTests.WowPDFTests testTheProofCatchesAFileThatOnlyCoversTheWords]' started.
-Test Case '-[HandyToolsTests.WowPDFTests testTheProofCatchesAFileThatOnlyCoversTheWords]' passed (1.476 seconds).
-Test Case '-[HandyToolsTests.WowPDFTests testTheTrapFileReallyHoldsEverythingItShould]' started.
-Test Case '-[HandyToolsTests.WowPDFTests testTheTrapFileReallyHoldsEverythingItShould]' passed (0.005 seconds).
-Test Suite 'WowPDFTests' failed at 2026-12-24 19:21:11.932.
-	 Executed 7 tests, with 1 failure (0 unexpected) in 70.807 (70.823) seconds
-	 Executed 7 tests, with 1 failure (0 unexpected) in 70.807 (70.824) seconds
-	 Executed 7 tests, with 1 failure (0 unexpected) in 70.807 (70.829) seconds
-** TEST EXECUTE FAILED **
-ROOM least free while it ran: 34 GB
-SPLIT 19:23:49 run 3 of 7, 69 min left, load { 317.12 390.01 330.17 }
-Test Case '-[HandyToolsTests.WowPDFTests testAnUntouchedPageCannotSmuggleTheNameAlong]' started.
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-PROOF| trap: a description of the page (XMP): done after 24 s
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-2026-12-24 19:25:06.591818+0000 HandyTools[47741:131018] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure, NSLocalizedFailureReason=timeout}
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-PROOF| trap: another program's notes: done after 45 s
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-PROOF| trap: a layer that is off: done after 67 s
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-PROOF| trap: invisible words: done after 87 s
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-PROOF| trap: white on white: done after 109 s
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-PROOF| trap: outside the cut: done after 129 s
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-PROOF| trap: outside the page: done after 149 s
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-PROOF| trap: under an old black box: done after 168 s
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-PROOF| trap: written over: done after 187 s
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-PROOF| trap: words said instead: done after 207 s
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-PROOF| trap: a drawing with a description: done after 227 s
-Test Case '-[HandyToolsTests.WowPDFTests testAnUntouchedPageCannotSmuggleTheNameAlong]' passed (227.251 seconds).
-Test Suite 'WowPDFTests' passed at 2026-12-24 19:28:23.871.
-	 Executed 1 test, with 0 failures (0 unexpected) in 227.251 (227.261) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 227.251 (227.263) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 227.251 (227.267) seconds
-** TEST EXECUTE SUCCEEDED **
-ROOM least free while it ran: 34 GB
-SPLIT 19:28:34 run 4 of 7, 65 min left, load { 167.77 279.79 297.79 }
-Test Case '-[HandyToolsTests.PDFPageTruthTests testRedactingATurnedPageHidesWhatWasUnderTheBox]' started.
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-2026-12-24 19:33:01.285828+0000 HandyTools[58469:157780] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure, NSLocalizedFailureReason=timeout}
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-Test Case '-[HandyToolsTests.PDFPageTruthTests testRedactingATurnedPageHidesWhatWasUnderTheBox]' passed (34.083 seconds).
-Test Suite 'PDFPageTruthTests' passed at 2026-12-24 19:33:05.304.
-	 Executed 1 test, with 0 failures (0 unexpected) in 34.083 (34.104) seconds
-Test Case '-[HandyToolsTests.RedactProofTests testFindsTheAccountNumberAndProvesItIsGone]' started.
-Test Case '-[HandyToolsTests.RedactProofTests testFindsTheAccountNumberAndProvesItIsGone]' passed (15.150 seconds).
-Test Suite 'RedactProofTests' passed at 2026-12-24 19:33:20.459.
-	 Executed 1 test, with 0 failures (0 unexpected) in 15.150 (15.152) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 49.233 (49.260) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 49.233 (49.262) seconds
-** TEST EXECUTE SUCCEEDED **
-ROOM least free while it ran: 34 GB
-SPLIT 19:33:24 run 5 of 7, 60 min left, load { 271.25 298.57 300.94 }
-Test Case '-[HandyToolsTests.WowPDFTests testAPDFBecomesAWordDocumentThatHoldsTogether]' started.
-PROOF| word cells ["Rental agreement@61,79,221x24", "The tenant@68,127,56x9", "pays the rent on the first day of every@136,128,218x12", "month@370,127,26x9", "and@408,127,14x9", "keeps the flat i@434,128,88x11", "n@60,145,7x9", "good order, and the landlord repairs what breaks within fourteen day@75,144,407x12", "s.@61,228,3x2", "• Keys: t@78,228,42x8", "wo s@131,228,24x7", "ets@61,252,17x9", "• Deposit & fees <@86,253,110x11", "500@71,328,20x8", "Month@97,327,149x9", "Rent@381,327,23x9", "Paid@66,356,29x7", "January 9@101,356,299x11", "50 yes@61,383,40x9", "February@107,384,287x11", "950 no@71,411,156x9", "March 975 yes@235,412,164x11"] grid -1 string Rental agreement⏎The tenant pays the rent on the first day of every month and keeps the flat in⏎good order, and the landlord repairs what breaks within fourteen days.⏎• Keys: two sets⏎• Deposit & fees < 500⏎Month Rent Paid⏎January 950 yes⏎
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPDFTests.swift:313: error: -[HandyToolsTests.WowPDFTests testAPDFBecomesAWordDocumentThatHoldsTogether] : XCTAssertEqual failed: ("0") is not equal to ("4") - the table's rows
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPDFTests.swift:313: error: -[HandyToolsTests.WowPDFTests testAPDFBecomesAWordDocumentThatHoldsTogether] : XCTAssertEqual failed: ("0") is not equal to ("12")
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-Test Case '-[HandyToolsTests.WowPDFTests testAPDFBecomesAWordDocumentThatHoldsTogether]' failed (32.795 seconds).
-Test Case '-[HandyToolsTests.WowPDFTests testMakingSearchableLeavesThePagesAlone]' started.
-Test Case '-[HandyToolsTests.WowPDFTests testMakingSearchableLeavesThePagesAlone]' passed (17.704 seconds).
-Test Case '-[HandyToolsTests.WowPDFTests testMarksGoInAndThePageStaysAsSharpAsItWas]' started.
-Test Case '-[HandyToolsTests.WowPDFTests testMarksGoInAndThePageStaysAsSharpAsItWas]' passed (4.948 seconds).
-Test Case '-[HandyToolsTests.WowPDFTests testTheListOfContentsAndLinksBetweenPagesStay]' started.
-PROOF| outline source nil wants nil
-PROOF| outline early: in file false root false - page nil
-PROOF| outline late: in file false root false - page nil
-PROOF| outline late no root title: in file true root true Chapter page nil
-<unknown>:0: error: -[HandyToolsTests.WowPDFTests testTheListOfContentsAndLinksBetweenPagesStay] : *** -[__NSDictionaryM __setObject:forKey:]: object cannot be nil (key: /First) (NSInvalidArgumentException)
-Test Case '-[HandyToolsTests.WowPDFTests testTheListOfContentsAndLinksBetweenPagesStay]' failed (0.223 seconds).
-Test Suite 'WowPDFTests' failed at 2026-12-24 19:34:57.007.
-	 Executed 4 tests, with 3 failures (1 unexpected) in 55.670 (55.693) seconds
-	 Executed 4 tests, with 3 failures (1 unexpected) in 55.670 (55.694) seconds
-	 Executed 4 tests, with 3 failures (1 unexpected) in 55.670 (55.696) seconds
-** TEST EXECUTE FAILED **
-ROOM least free while it ran: 34 GB
-SPLIT 19:36:06 run 6 of 7, 57 min left, load { 155.43 236.33 274.61 }
+Test Case '-[HandyToolsTests.WowT
