@@ -43,7 +43,7 @@ object WordRead {
                     // The line's letters again with their places, a space where a word ended, for the cells.
                     val chars = StringBuilder(); val ls = ArrayList<Float>(); val rs = ArrayList<Float>(); val hs = ArrayList<Float>(); var prev: TextPosition? = null
                     for (p in cur) { if (prev != null && p.xDirAdj - (prev.xDirAdj + prev.widthDirAdj) > p.widthOfSpace * 0.5f) { chars.append(' '); ls += 0f; rs += 0f; hs += 0f }
-                        p.unicode.forEach { c -> chars.append(c); ls += p.xDirAdj; rs += p.xDirAdj + p.widthDirAdj; hs += maxOf(p.heightDir, size * 0.7f) }; prev = p }
+                        (p.unicode ?: "").forEach { c -> chars.append(c); ls += p.xDirAdj; rs += p.xDirAdj + p.widthDirAdj; hs += maxOf(p.heightDir, size * 0.7f) }; prev = p }
                     out += WordFile.Line(t, l / pw, top / ph, (r - l) / pw, (bot - top).coerceAtLeast(1f) / ph, size, bold, WordFile.cells(chars.toString(), ls, rs, hs))
                 }
                 cur.clear(); text.clear()

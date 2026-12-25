@@ -235,7 +235,7 @@ fun PdfPagesScreen() {
                     Spacer(Modifier.size(8.dp))
                     androidx.compose.material3.OutlinedTextField(to, { to = it }, Modifier.fillMaxWidth().testTag("pdfpages-to"), singleLine = true, label = { Text(I18n.t("After page")) },
                         keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number)) } },
-                confirmButton = { androidx.compose.material3.TextButton({ val moved = PdfPages.moved(items, group, n!!); change(moved); val first = moved.indexOf(group.minOf { items[it] }).coerceAtLeast(0); picked = (first until first + group.size).toSet(); moving = false }, enabled = n != null) { Text(I18n.t("Move")) } },
+                confirmButton = { androidx.compose.material3.TextButton({ val moved = PdfPages.moved(items, group, n!!); val first = (n - group.count { it < n }).coerceIn(0, moved.size - group.size); change(moved); picked = (first until first + group.size).toSet(); moving = false }, enabled = n != null) { Text(I18n.t("Move")) } },
                 dismissButton = { androidx.compose.material3.TextButton({ moving = false }) { Text(I18n.t("Cancel")) } })
         }
         val r = result
