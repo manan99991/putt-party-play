@@ -1,0 +1,42 @@
+Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | Most loved | All helpers | {Add effects to a video} | Add effects to a video | Funny faces, music | {Find a lost phone} | Find a lost phone | Whistle, even on silent | {Free up space} | Free up space | Duplicates, big videos | Try something new | Morning summary | Your day in one note: doses, bills, birthdays | Try it | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+video/mp4 shared: 0
+## c-mp4 cut away.mov 8 s Convert to MP4} | Convert to MP4 | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share | {Save and trash the original} | Save and trash the original | {Use this as the source (e.g. trim, then shrink)} | Use this as the source (e.g. trim, then shrink) | Made on your phone — nothing is uploaded.
+['./cache/video-made/tenzy-186624738850.mp4']
+pulled c-mp4.mp4 126802
+video/mp4 shared: 0
+## c-mute cut away.mov 9 s g something recorded in a loud room. | {Remove the sound} | Remove the sound | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share | {Save and trash the original} | Save and trash the original | {Use this as the source (e.g. trim, then shrink)} | Use this as the source (e.g. trim, then shrink)
+['./cache/video-made/tenzy-225395318850.mp4']
+pulled c-mute.mp4 11970
+video/mp4 shared: 0
+## c-shrink cut away.mov 9 s ng to it | {Shrink, selected} | {Audio only} | {GIF} | {For social} | {Speed} | Must be under | {100 MB} | {25 MB} | {16 MB} | {10 MB} | {8 MB} | {5 MB} | {2 MB} | 0.08 | Your own limit, in MB | {Shrink under 0.08 MB} | Shrink under 0.08 MB | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share
+['./cache/video-made/tenzy-265847189073.mp4']
+pulled c-shrink.mp4 74384
+video/mp4 shared: 0
+NOT FOUND 5 s
+## c-trim cut away.mov 8 s ing to it | {Shrink} | {Trim, selected} | {To MP4} | {Mute} | {Audio only} | {GIF} | {For social} | {Speed} | Keep 0:06  (0:00 – 0:06) | 0.0{Range start} | 6.8{Range end} | Drag the ends to choose what stays. | {Trim it} | Trim it | {Choose a different video} | Choose a different video | Made on your phone — nothing is uploaded.
+[]
+video/mp4 shared: 0
+## h-mp4 heavy place.mov 5 s Convert to MP4} | Convert to MP4 | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share | {Save and trash the original} | Save and trash the original | {Use this as the source (e.g. trim, then shrink)} | Use this as the source (e.g. trim, then shrink) | Made on your phone — nothing is uploaded.
+['./cache/video-made/tenzy-352765091847.mp4']
+pulled h-mp4.mp4 30633996
+video/mp4 shared: 0
+## h-mute heavy place.mov 5 s ve the sound} | Remove the sound | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share | {Save and trash the original} | Save and trash the original | {Use this as the source (e.g. trim, then shrink)} | Use this as the source (e.g. trim, then shrink) | Made on your phone — nothing is uploaded.
+['./cache/video-made/tenzy-390656651732.mp4']
+pulled h-mute.mp4 30368183
+video/mp4 shared: 0
+## h-shrink heavy place.mov 28 s nder 25 MB} | Shrink under 25 MB | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share | {Save and trash the original} | Save and trash the original | {Use this as the source (e.g. trim, then shrink)} | Use this as the source (e.g. trim, then shrink) | Made on your phone — nothing is uploaded.
+['./cache/video-made/tenzy-428983507177.mp4']
+pulled h-shrink.mp4 21809642
+video/mp4 shared: 0
+## h-trim heavy place.mov 5 s  {Mute} | {Audio only} | {GIF} | {For social} | {Speed} | Keep 0:05  (0:08 – 0:13) | 8.5{Range start} | 13.5{Range end} | Drag the ends to choose what stays. | Or find the best part | {5 s, selected} | {15 s} | {Trim it} | Trim it | {Choose a different video} | Choose a different video | Made on your phone — nothing is uploaded.
+['./cache/funny/source-492084952101.mp4']
+pulled h-trim.mp4 30647169
+video/mp4 shared: 0
+Traceback (most recent call last):
+  File "/home/runner/work/putt-party-play/putt-party-play/.github/hands/hands.py", line 152, in main
+    try: exec(open(f'{IN}/{f}').read(),G)
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 109, in <module>
+NameError: name 'btn' is not defined. Did you mean: 'bin'?
+
+[459 s]
