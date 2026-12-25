@@ -151,3 +151,12 @@ Test Case '-[HandyToolsTests.WowPhotoTests testTurnMirrorAndFullSize]' passed (0
 	 Executed 11 tests, with 5 failures (0 unexpected) in 60.487 (60.523) seconds
 	 Executed 11 tests, with 5 failures (0 unexpected) in 60.487 (60.525) seconds
 ** TEST EXECUTE FAILED **
+== line 5: HandyToolsTests/ShrinkKeepsTests/testAShrunkPhotoKeepsItsHDRAndDepth (7cf3e04444ec8bf09c385e8f8f8496ac1cc8cfa2) 05:56:52
+Test Case '-[HandyToolsTests.ShrinkKeepsTests testAShrunkPhotoKeepsItsHDRAndDepth]' started.
+DIAG|shrink original 0 bytes, hdr false, depth false
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/ShrinkKeepsTests.swift:36: error: -[HandyToolsTests.ShrinkKeepsTests testAShrunkPhotoKeepsItsHDRAndDepth] : XCTAssertTrue failed
+Test Case '-[HandyToolsTests.ShrinkKeepsTests testAShrunkPhotoKeepsItsHDRAndDepth]' failed (1.806 seconds).
+	 Executed 1 test, with 1 test skipped and 1 failure (0 unexpected) in 1.806 (1.817) seconds
+	 Executed 1 test, with 1 test skipped and 1 failure (0 unexpected) in 1.806 (1.818) seconds
+	 Executed 1 test, with 1 test skipped and 1 failure (0 unexpected) in 1.806 (1.819) seconds
+** TEST EXECUTE FAILED **
