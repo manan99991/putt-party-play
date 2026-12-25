@@ -1,2 +1,1 @@
-  11:21   3.9 /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -resultBundlePath t.xcresult -xctestrun DD/Build/Products/HandyTools_iphonesimu
-  00:07   0.1 grep -iE xcode|swift|HandyTools|publish|git 
+  00:00   0.0 grep -iE xcode|swift|HandyTools|publish|git 

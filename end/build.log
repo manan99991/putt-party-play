@@ -1,31 +1,4 @@
 
-CopyPNGFile /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/pine-hardware.png /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/Fixtures/pine-hardware.png (in target 'H
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/Fixtures/pine-hardware.png /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesim
-libpng warning: Warning: Input PNG does not have an 8 bit input depth.  Please convert your PNG to 8-bit for optimal performance on iPhone OS.
-
-CopyPNGFile /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/mesa-tacos.png /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/Fixtures/mesa-tacos.png (in target 'HandyTo
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/Fixtures/mesa-tacos.png /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimula
-
-CopySwiftLibs /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest (in target 'HandyToolsUITests' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/HandyToolsUITests --scan-folder /Users/runner/work/putt-party-play/putt-party-pl
-Ignoring --strip-bitcode because --sign was not passed
-
-ExtractAppIntentsMetadata (in target 'HandyToolsUITests' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.3.47.0.oRbc19/Metal.xctoolchain --module-name HandyToolsUITe
-2026-12-25 07:23:49.644 appintentsmetadataprocessor[16412:46041] Starting App Intents metadata extraction
-2026-12-25 07:23:49.645 appintentsmetadataprocessor[16412:46041] warning: Metadata extraction skipped, no AppIntents.framework dependency found
-
-AppIntentsSSUTraining (in target 'HandyToolsUITests' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyTo
-2026-12-25 07:23:49.667 appintentsnltrainingprocessor[16413:46042] Parsing options for appintentsnltrainingprocessor
-2026-12-25 07:23:49.667 appintentsnltrainingprocessor[16413:46042] Starting AppIntents SSU YAML Generation
-2026-12-25 07:23:49.667 appintentsnltrainingprocessor[16413:46042] No AppShortcuts found - Skipping.
-
 MkDir /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app (in target 'HandyToolsUITests' from project 'HandyTools')
     cd /Users/runner/work/putt-party-play/putt-party-play/ios
     /bin/mkdir -p /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app
@@ -50,11 +23,38 @@ Touch /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/D
     cd /Users/runner/work/putt-party-play/putt-party-play/ios
     /usr/bin/touch -c /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest
 
-PruneExplicitPrecompiledModules /Users/runner/work/putt-party-play/putt-party-play/ios/DD/SDKExplicitPrecompiledModules
-
 PruneExplicitPrecompiledModules /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/putt-party-play/putt-party-play/ios/DD/SDKExplicitPrecompiledModules
 
 PruneExplicitPrecompiledModules /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Intermediates.noindex/ExplicitPrecompiledModules
 
-** TEST BUILD SUCCEEDED **
+** TEST BUILD FAILED **
 
+
+The following build commands failed:
+	SwiftCompile normal arm64 Compiling\ TuneGuideTests.swift,\ UnderstandTests.swift,\ UntangleFixedTimeTests.swift,\ UsualChoicesTests.swift,\ VaultExpiryTests.swift,\ VideoFXPlaybackTests.swift,\ VideoFXTagsTests.swift,\ VideoFXTests.swift,\ VideoFunTests.swift,\ VideoGuideTests.swift,\ VideoProTest
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/TuneGuideTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/UnderstandTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/UntangleFixedTimeTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/UsualChoicesTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VaultExpiryTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VideoFXPlaybackTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VideoFXTagsTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VideoFXTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VideoFunTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VideoGuideTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VideoProTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VideoSoundTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VoiceFXTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VoiceMemoTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VorbisAudioTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WindowPhotosTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WorldReceiptsTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowDailyTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowFilesTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowShowTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowVideoTests.swift (in target 'HandyToolsTests' from project 'HandyTools')
+	Building project HandyTools for testing with scheme HandyTools
+(24 failures)
