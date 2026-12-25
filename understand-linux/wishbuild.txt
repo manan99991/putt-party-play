@@ -1,2 +1,2 @@
-Build complete! (12.94s)
+Build complete! (12.40s)
 Building for debugging...
