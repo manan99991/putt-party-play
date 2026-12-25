@@ -221,7 +221,7 @@ SCORE|newmade|post2|poster|false|0.392|poster,parking-sign|chain-poster-to-event
 SCORE|newmade|post3|poster|false|0.486|poster|chain-poster-to-event,tool-identify,tool-pricecheck,chain-photo-words,tool-cards,tool-translate
 SCORE|newmade|post4|poster|false|0.699|poster|chain-poster-to-event,tool-identify,tool-cards,chain-photo-words,tool-pricecheck,tool-translate
 SCORE|newmade|post5|parking-sign|false|0.71|parking-sign|tool-parksign,tool-identify,chain-poster-to-event,chain-photo-words,tool-translate,tool-pricecheck
-SCORE|newmade|price1|ticket|false|0.485|ticket,price-tag|chain-poster-to-event,tool-pricecheck,tool-identify,chain-photo-words,chain-photo-listen,tool-scan
+SCORE|newmade|price1|price-tag|false|0.485|price-tag,ticket|tool-pricecheck,chain-poster-to-event,tool-identify,chain-photo-words,chain-photo-listen,tool-scan
 SCORE|newmade|price2|price-tag|true|0.975||tool-pricecheck,tool-identify,tool-translate,chain-photo-words
 SCORE|newmade|price3|price-tag|false|0.873|price-tag|tool-pricecheck,tool-identify,chain-poster-to-event,chain-photo-words,tool-cards,tool-scan
 SCORE|newmade|price4|price-tag|false|0.445|price-tag,product|tool-pricecheck,tool-identify,chain-poster-to-event,tool-cards,tool-scan,chain-photo-words
@@ -325,21 +325,21 @@ SCORE|newmade2|tk10|ticket|false|0.881|ticket|chain-poster-to-event,tool-qrwifi,
 SCORE|newmade2|tk11|ticket|true|0.951||chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab
 SCORE|newmade2|tk12|ticket|false|0.94|ticket|chain-poster-to-event,tool-identify,tool-qrwifi,chain-photo-words,tool-pricecheck,tool-scan
 SCORE|newmade2|tk13|ticket|true|0.954||chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab
-SCORE|newmade2|tk14|ticket|false|0.917|ticket|chain-poster-to-event,tool-identify,tool-pricecheck,chain-photo-words,tool-planner,tool-scan
+SCORE|newmade2|tk14|price-tag|false|0.917|price-tag,ticket|tool-pricecheck,chain-poster-to-event,tool-identify,chain-photo-words,tool-planner,tool-scan
 SCORE|newmade2|tk15|ticket|false|0.871|ticket|chain-poster-to-event,tool-qrwifi,tool-identify,chain-photo-words,tool-pricecheck,tool-scan
 SCORE|newmade2|tk16|ticket|false|0.946|ticket|chain-poster-to-event,tool-qrwifi,tool-identify,chain-photo-words,tool-pricecheck,tool-scan
 SCORE|newmade2|tk17|ticket|false|0.937|ticket|chain-poster-to-event,tool-identify,tool-qrwifi,chain-photo-words,tool-pricecheck,tool-scan
 SCORE|newmade2|tk18|ticket|true|0.954||chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab
-SCORE|newmade2|tk19|ticket|false|0.916|ticket|chain-poster-to-event,tool-identify,tool-pricecheck,chain-photo-words,tool-cards,tool-scan
+SCORE|newmade2|tk19|price-tag|false|0.916|price-tag,ticket|tool-pricecheck,chain-poster-to-event,tool-identify,chain-photo-words,tool-cards,tool-scan
 SCORE|newmade2|tk2|ticket|false|0.938|ticket|chain-poster-to-event,tool-identify,tool-qrwifi,chain-photo-words,tool-pricecheck,tool-scan
 SCORE|newmade2|tk20|ticket|false|0.881|ticket|chain-poster-to-event,tool-qrwifi,tool-identify,chain-photo-words,tool-pricecheck,tool-scan
 SCORE|newmade2|tk3|ticket|false|0.941|ticket|chain-poster-to-event,tool-identify,tool-qrwifi,chain-photo-words,tool-pricecheck,tool-scan
-SCORE|newmade2|tk4|ticket|false|0.903|ticket|chain-poster-to-event,tool-identify,tool-pricecheck,chain-photo-words,tool-cards,tool-scan
+SCORE|newmade2|tk4|price-tag|false|0.903|price-tag,ticket|tool-pricecheck,chain-poster-to-event,tool-identify,chain-photo-words,tool-cards,tool-scan
 SCORE|newmade2|tk5|ticket|false|0.892|ticket|chain-poster-to-event,tool-qrwifi,tool-identify,chain-photo-words,tool-pricecheck,tool-scan
 SCORE|newmade2|tk6|ticket|true|0.955||chain-poster-to-event,tool-scan,tool-vault,tool-qrwifi,chain-photo-words,tool-datagrab
 SCORE|newmade2|tk7|ticket|false|0.942|ticket|chain-poster-to-event,tool-identify,tool-qrwifi,chain-photo-words,tool-pricecheck,tool-scan
 SCORE|newmade2|tk8|ticket|false|0.939|ticket|chain-poster-to-event,tool-identify,tool-qrwifi,chain-photo-words,tool-pricecheck,tool-scan
-SCORE|newmade2|tk9|ticket|false|0.907|ticket|chain-poster-to-event,tool-identify,tool-pricecheck,chain-photo-words,tool-cards,tool-scan
+SCORE|newmade2|tk9|price-tag|false|0.907|price-tag,ticket|tool-pricecheck,chain-poster-to-event,tool-identify,chain-photo-words,tool-cards,tool-scan
 SCORE|newphoto2|coco-animal-108244|animal|true|0.999||tool-sticker,tool-identify,tool-studio,tool-meme,tool-animate,tool-collage
 SCORE|newphoto2|coco-animal-117374|animal|true|0.99||tool-sticker,tool-identify,tool-studio,tool-meme,tool-animate,tool-collage
 SCORE|newphoto2|coco-animal-119233|animal|true|0.903||tool-sticker,tool-identify,tool-studio,tool-meme,tool-animate,tool-collage
@@ -489,4 +489,4 @@ SCORE|newphoto2|coco-plant-87742|plant|false|0.307|plant,animal|tool-identify,to
 SCORE|group|g-receipts|receipt|true|||5 given, 5 read, 3 receipts|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate
 SCORE|group|g-bills-mixed|receipt|true|||4 given, 4 read, 2 receipts|chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate
 SCORE|group|g-other|-|false||mixed|4 given, 4 read, 1 receipts|tool-collage,tool-scan,tool-animate,tool-comicstrip,chain-photos-gif,tool-scrub
-SCORE|speed|360 pages, 1 ms each (debug build)
+SCORE|speed|360 pages, 2 ms each (debug build)
