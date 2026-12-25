@@ -1,230 +1,79 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SpaceOnDeviceTest:
-INSTRUMENTATION_STATUS: test=whyAFilm
+com.handytools.app.NoHealthOnDeviceTest:
+INSTRUMENTATION_STATUS: test=askingOnHomeSaysNotYetAndSetsNothing
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SpaceOnDeviceTest:
-INSTRUMENTATION_STATUS: test=whyAFilm
-INSTRUMENTATION_STATUS_CODE: -3
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aMixedBatchDeniedThenAllowed
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.aMixedBatchDeniedThenAllowed(SpaceOnDeviceTest.kt:60)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aMixedBatchDeniedThenAllowed(com.handytools.app.SpaceOnDeviceTest):
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.aMixedBatchDeniedThenAllowed(SpaceOnDeviceTest.kt:60)
-
-INSTRUMENTATION_STATUS: test=aMixedBatchDeniedThenAllowed
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aFilmIn1080
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: over 25 MB: 0
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:74)
-	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:93)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aFilmIn1080(com.handytools.app.SpaceOnDeviceTest):
-java.lang.AssertionError: over 25 MB: 0
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:74)
-	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:93)
-
-INSTRUMENTATION_STATUS: test=aFilmIn1080
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aFilmIn4k
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:96)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aFilmIn4k(com.handytools.app.SpaceOnDeviceTest):
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:96)
-
-INSTRUMENTATION_STATUS: test=aFilmIn4k
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theReminderForVideosOverOneGigabyte
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stack=java.util.NoSuchElementException
-	at com.handytools.app.SpaceOnDeviceTest.theReminderForVideosOverOneGigabyte(SpaceOnDeviceTest.kt:123)
-
-INSTRUMENTATION_STATUS: stream=
-Error in theReminderForVideosOverOneGigabyte(com.handytools.app.SpaceOnDeviceTest):
-java.util.NoSuchElementException
-	at com.handytools.app.SpaceOnDeviceTest.theReminderForVideosOverOneGigabyte(SpaceOnDeviceTest.kt:123)
-
-INSTRUMENTATION_STATUS: test=theReminderForVideosOverOneGigabyte
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=manyAtOnce
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Find the biggest
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.Hands.tap(Hands.kt:79)
-	at com.handytools.app.SpaceOnDeviceTest.find(SpaceOnDeviceTest.kt:53)
-	at com.handytools.app.SpaceOnDeviceTest.manyAtOnce(SpaceOnDeviceTest.kt:69)
-
-INSTRUMENTATION_STATUS: stream=
-Error in manyAtOnce(com.handytools.app.SpaceOnDeviceTest):
-java.lang.AssertionError: on the page: Find the biggest
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.Hands.tap(Hands.kt:79)
-	at com.handytools.app.SpaceOnDeviceTest.find(SpaceOnDeviceTest.kt:53)
-	at com.handytools.app.SpaceOnDeviceTest.manyAtOnce(SpaceOnDeviceTest.kt:69)
-
-INSTRUMENTATION_STATUS: test=manyAtOnce
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.KilledOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.KilledOnDeviceTest:
-INSTRUMENTATION_STATUS: test=a_before
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.KilledOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=a_before
+INSTRUMENTATION_STATUS: test=askingOnHomeSaysNotYetAndSetsNothing
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.KilledOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=b_after
+INSTRUMENTATION_STATUS: test=oldPagesOpenHomeAndNobodyElseSeesTheNotice
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.KilledOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=8
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Tenzy was closed in between
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.KilledOnDeviceTest.b_after(KilledOnDeviceTest.kt:47)
-
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=oldPagesOpenHomeAndNobodyElseSeesTheNotice
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-Error in b_after(com.handytools.app.KilledOnDeviceTest):
-java.lang.AssertionError: Tenzy was closed in between
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.KilledOnDeviceTest.b_after(KilledOnDeviceTest.kt:47)
-
-INSTRUMENTATION_STATUS: test=b_after
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=nothingOfTheirsIsRegistered
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=nothingOfTheirsIsRegistered
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=describeItSaysNotYet
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=describeItSaysNotYet
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=someoneWithMedicinesIsToldOnceAndKeepsTheirList
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=someoneWithMedicinesIsToldOnceAndKeepsTheirList
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 246.678
-There were 6 failures:
-1) aMixedBatchDeniedThenAllowed(com.handytools.app.SpaceOnDeviceTest)
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.aMixedBatchDeniedThenAllowed(SpaceOnDeviceTest.kt:60)
-2) aFilmIn1080(com.handytools.app.SpaceOnDeviceTest)
-java.lang.AssertionError: over 25 MB: 0
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:74)
-	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:93)
-3) aFilmIn4k(com.handytools.app.SpaceOnDeviceTest)
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:96)
-4) theReminderForVideosOverOneGigabyte(com.handytools.app.SpaceOnDeviceTest)
-java.util.NoSuchElementException
-	at com.handytools.app.SpaceOnDeviceTest.theReminderForVideosOverOneGigabyte(SpaceOnDeviceTest.kt:123)
-5) manyAtOnce(com.handytools.app.SpaceOnDeviceTest)
-java.lang.AssertionError: on the page: Find the biggest
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.Hands.tap(Hands.kt:79)
-	at com.handytools.app.SpaceOnDeviceTest.find(SpaceOnDeviceTest.kt:53)
-	at com.handytools.app.SpaceOnDeviceTest.manyAtOnce(SpaceOnDeviceTest.kt:69)
-6) b_after(com.handytools.app.KilledOnDeviceTest)
-java.lang.AssertionError: Tenzy was closed in between
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.KilledOnDeviceTest.b_after(KilledOnDeviceTest.kt:47)
+Time: 69.224
 
-FAILURES!!!
-Tests run: 7,  Failures: 6
+OK (5 tests)
 
 
 INSTRUMENTATION_CODE: -1
