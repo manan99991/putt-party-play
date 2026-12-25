@@ -5,6 +5,12 @@ PHONE| temporary profile made: yes
 PHONE| build exit 0
 PHONE| test exit 65
 Testing failed:
+	HandyTools encountered an error (Lost pending connection to the test runner before launch.)
+
+** TEST EXECUTE FAILED **
+
+Testing started
+Testing failed:
 PHONE| removed com.tenzy.toolkit.devtest
 PHONE| test apps left on the phone: 0
 PHONE| temporary profile: PROFILE DELETED
