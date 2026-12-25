@@ -24,8 +24,8 @@ object LongCopy {
     fun write(dir: File, text: String): File { dir.mkdirs(); val f = File(dir, "copied.txt"); f.writeText(text, Charsets.UTF_8); return f }
 
     /** Copies [text] whole. True when it's on the clipboard. */
-    fun copy(ctx: Context, label: CharSequence, text: CharSequence): Boolean {
-        val s = text.toString(); val cm = ctx.getSystemService(ClipboardManager::class.java) ?: return false
+    fun copy(ctx: Context, label: CharSequence?, text: CharSequence?): Boolean {
+        val s = text?.toString().orEmpty(); val cm = ctx.getSystemService(ClipboardManager::class.java) ?: return false
         if (way(s) == Way.TEXT && runCatching { cm.setPrimaryClip(ClipData.newPlainText(label, s)) }.isSuccess) return true
         return runCatching {
             val f = write(File(ctx.cacheDir, "copy"), s)
