@@ -1,6 +1,1 @@
-PHONE| a paired iPhone is connected
-PHONE| build exit 65
-(path) errSecInternalComponent
-** TEST BUILD FAILED **
-Command CodeSign failed with a nonzero exit code
-PHONE| test apps left on the phone: 0
+PHONE| keychain list put back, throwaway keychain deleted
