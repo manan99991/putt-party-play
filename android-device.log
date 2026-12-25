@@ -1,21 +1,21 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyReaderOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StickerManyOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SafetyReaderOnDeviceTest:
-INSTRUMENTATION_STATUS: test=loadsOffTheMainThreadFastAndSmall
+com.handytools.app.StickerManyOnDeviceTest:
+INSTRUMENTATION_STATUS: test=tenTimesWithoutTheTestTool
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SafetyReaderOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StickerManyOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=loadsOffTheMainThreadFastAndSmall
+INSTRUMENTATION_STATUS: test=tenTimesWithoutTheTestTool
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 5.702
+Time: 51.65
 
 OK (1 test)
 
