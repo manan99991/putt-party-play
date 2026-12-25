@@ -140,6 +140,16 @@ enum WhatIsIt {
             let sum = ranked.filter { totalled.contains($0.0) }.reduce(0) { $0 + $1.1 }
             if sum >= 0.3 { ranked = ranked.filter { totalled.contains($0.0) }.map { ($0.0, $0.1 / sum) } }
         }
+        // Dedicated detectors (26 Dec): a strength with a dose word is a medicine; a seat or gate with a date and a time, on a code, is a ticket;
+        // a currency price on a picture of few words is a price sign. Each only moves its kind to the front when the words already have it
+        // among the top three; the sure cut is unchanged, so a detector alone never states anything.
+        let texts = l.pieces.map(\.text), c = Joining.cues(texts, words: Double(l.words))
+        let medicine = c[0] > 0 && texts.joined(separator: " ").range(of: #"\d\s?(mg|mcg|ml)\b"#, options: [.regularExpression, .caseInsensitive]) != nil
+        let ticket = c[1] > 0 && (qr || bar || !l.codes.isEmpty)
+        let price = c[3] > 0 && !medicine && !ticket
+        for (on, k) in [(medicine, Subject.medicineLabel), (ticket, .ticket), (price, .priceTag)] where on && ranked.first.map({ $0.1 < cut($0.0) }) == true {
+            if let i = ranked.prefix(3).firstIndex(where: { $0.0 == k }), i > 0 { let e = ranked.remove(at: i); ranked.insert((e.0, min(max(e.1, ranked[0].1), cut(e.0) - 0.01)), at: 0) }
+        }
         settle(ranked, &a)
         // A phone screen is never "surely" anything from its words alone (25 Dec, second clean set: every text-heavy app screen came out a sure "chat").
         // Only real proof says it: the scam check, boxes to fill in, or numbers that add up to the printed total.
