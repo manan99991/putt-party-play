@@ -455,7 +455,7 @@ fun searchTools(raw: String): List<HTool> {
     val byId = SEARCHABLE.associateBy { it.route }
     // A sentence: the one understanding Describe uses leads (Ask), so search and Describe name the same tool first (same as the iPhone).
     if (MeaningSearch.core(com.handytools.app.tools.builder.PlanReader.english(raw)).size >= 2) {
-        val lead = com.handytools.app.tools.builder.Ask.order(raw).mapNotNull { byId[it] }
+        val lead = com.handytools.app.tools.builder.Ask.order(raw).take(1).mapNotNull { byId[it] }
         if (lead.isNotEmpty()) return (lead + hits.mapNotNull { byId[it.id] } + letters).distinctBy { it.route }
     }
     if (hits.isEmpty()) return letters
