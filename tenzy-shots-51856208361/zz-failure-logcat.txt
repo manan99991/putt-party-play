@@ -1,0 +1,400 @@
+12-25 22:32:48.103 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit.test/0/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:32:48.156 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +125ms
+12-25 22:32:48.224 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@dd2534a in: STOPPED
+12-25 22:32:48.225 V/ActivityScenario( 5355): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@dd2534a
+12-25 22:32:48.324 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@dd2534a in: DESTROYED
+12-25 22:32:51.555 I/TestRunner( 5355): finished: gestures(com.handytools.app.ShellOnDeviceTest)
+12-25 22:32:51.556 I/TestRunner( 5355): started: picturesAndVideosAskFirst(com.handytools.app.TapsOnDeviceTest)
+12-25 22:32:51.566 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:32:51.576 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ed78dae in: PRE_ON_CREATE
+12-25 22:32:51.579 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ed78dae in: CREATED
+12-25 22:32:51.580 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ed78dae in: STARTED
+12-25 22:32:51.580 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ed78dae in: RESUMED
+12-25 22:32:51.758 W/GooglePlayServicesUtil( 5355): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-25 22:32:51.871 I/m.tenzy.toolki( 5355): Compiler allocated 5249KB to compile void com.handytools.app.ui.PowerToolKt.PowerToolPage-cE-mTA8(java.lang.String, java.util.List, int, kotlin.jvm.functions.Function1, java.util.List, androidx.compose.ui.graphics.Color, boolean, kotlin.jvm.functions.Function3, androidx.compose.runtime.Composer, int, int)
+12-25 22:32:51.929 I/m.tenzy.toolki( 5355): Compiler allocated 5053KB to compile void com.handytools.app.ui.PowerToolKt.PowerToolPage-cE-mTA8(java.lang.String, java.util.List, int, kotlin.jvm.functions.Function1, java.util.List, androidx.compose.ui.graphics.Color, boolean, kotlin.jvm.functions.Function3, androidx.compose.runtime.Composer, int, int)
+12-25 22:32:52.042 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:32:52.043 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +475ms
+12-25 22:32:52.065 I/chatty  ( 5355): uid=10167(com.tenzy.toolkit) identical 1 line
+12-25 22:32:52.135 I/CameraService(  420): CameraService::connect call (PID -1 "com.tenzy.toolkit", camera ID 1) for HAL version default and Camera API version 2
+12-25 22:32:52.146 I/Camera2ClientBase(  420): Camera 1: Opened. Client: com.tenzy.toolkit (PID 5355, UID 10167)
+12-25 22:32:52.555 I/chatty  ( 5355): uid=10167(com.tenzy.toolkit) identical 1 line
+12-25 22:32:54.103 W/GooglePlayServicesUtil( 5355): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-25 22:33:01.189 I/NEWWORK ( 5355): NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+12-25 22:33:05.328 I/NEWWORK ( 5355): NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+12-25 22:33:20.034 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ed78dae in: PAUSED
+12-25 22:33:20.351 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ed78dae in: STOPPED
+12-25 22:33:20.430 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ed78dae in: DESTROYED
+12-25 22:33:21.468 I/NEWWORK ( 5355): NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+12-25 22:33:21.569 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:33:21.579 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d52d23 in: PRE_ON_CREATE
+12-25 22:33:21.601 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d52d23 in: CREATED
+12-25 22:33:21.604 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d52d23 in: STARTED
+12-25 22:33:21.604 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d52d23 in: RESUMED
+12-25 22:33:22.148 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:33:22.187 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +396ms
+12-25 22:33:25.662 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d52d23 in: PAUSED
+12-25 22:33:25.720 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d52d23 in: RESUMED
+12-25 22:33:26.093 I/Camera2ClientBase(  420): Closed Camera 1. Client was: com.tenzy.toolkit (PID 5355, UID 10167)
+12-25 22:33:42.950 I/NEWWORK ( 5355): NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+12-25 22:35:03.647 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d52d23 in: PAUSED
+12-25 22:35:03.978 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d52d23 in: STOPPED
+12-25 22:35:04.002 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d52d23 in: DESTROYED
+12-25 22:35:05.166 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:35:05.175 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2469d4f in: PRE_ON_CREATE
+12-25 22:35:05.188 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2469d4f in: CREATED
+12-25 22:35:05.204 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2469d4f in: STARTED
+12-25 22:35:05.205 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2469d4f in: RESUMED
+12-25 22:35:05.568 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:35:05.569 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +391ms
+12-25 22:35:08.412 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2469d4f in: PAUSED
+12-25 22:35:08.413 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2469d4f in: RESUMED
+12-25 22:35:08.826 I/MediaFocusControl(  498): requestAudioFocus() from uid/pid 10167/5355 clientId=android.media.AudioManager@4859787 callingPack=com.tenzy.toolkit req=1 flags=0x0 sdk=36
+12-25 22:35:09.031 D/MediaPlayerNative( 5355): getMetadata
+12-25 22:35:09.306 W/MediaPlayerNative( 5355): info/warning (3, 0)
+12-25 22:35:11.930 W/NotificationService(  498): Toast already killed. pkg=com.tenzy.toolkit token=android.os.BinderProxy@c199d2b
+12-25 22:35:14.682 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:35:14.682 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:35:14.682 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:35:14.682 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:35:26.884 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2469d4f in: PAUSED
+12-25 22:35:27.188 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2469d4f in: STOPPED
+12-25 22:35:27.282 D/DefaultCodec( 5355):       at com.handytools.app.tools.power.VideoJob$OneAtATime.getOutputBufferInfo(Unknown Source:2)
+12-25 22:35:27.323 W/TransformerInternal( 5355): 	at com.handytools.app.tools.power.VideoJob$OneAtATime.getOutputBufferInfo(Unknown Source:2)
+12-25 22:35:27.325 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2469d4f in: DESTROYED
+12-25 22:35:28.385 I/NEWWORK ( 5355): NEWWORK| asks before leaving: [procam, measure, videofx]
+12-25 22:35:29.444 I/TestRunner( 5355): finished: picturesAndVideosAskFirst(com.handytools.app.TapsOnDeviceTest)
+12-25 22:35:29.445 I/TestRunner( 5355): started: stopInTheReadyToPostCard(com.handytools.app.TapsOnDeviceTest)
+12-25 22:35:29.453 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:35:33.739 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@79bdb75 in: PRE_ON_CREATE
+12-25 22:35:33.815 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@79bdb75 in: CREATED
+12-25 22:35:33.818 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@79bdb75 in: STARTED
+12-25 22:35:33.820 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@79bdb75 in: RESUMED
+12-25 22:35:34.378 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:35:34.381 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +884ms
+12-25 22:35:37.172 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@79bdb75 in: PAUSED
+12-25 22:35:37.232 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@79bdb75 in: RESUMED
+12-25 22:36:55.075 I/MediaFocusControl(  498): requestAudioFocus() from uid/pid 10167/5355 clientId=android.media.AudioManager@941864e callingPack=com.tenzy.toolkit req=1 flags=0x0 sdk=36
+12-25 22:36:55.229 D/MediaPlayerNative( 5355): getMetadata
+12-25 22:36:55.680 W/MediaPlayerNative( 5355): info/warning (3, 0)
+12-25 22:36:56.943 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@79bdb75 in: PAUSED
+12-25 22:36:57.339 I/TestRunner( 5355): finished: stopInTheReadyToPostCard(com.handytools.app.TapsOnDeviceTest)
+12-25 22:36:57.360 I/MonitoringInstr( 5355): Finishing activity: com.handytools.app.MainActivity@79bdb75
+12-25 22:36:57.745 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:36:57.745 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:36:57.745 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:36:57.745 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:36:57.759 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@79bdb75 in: STOPPED
+12-25 22:36:57.804 I/TestRunner( 5355): started: startAgainOnSignFormAndMarkUp(com.handytools.app.TapsOnDeviceTest)
+12-25 22:36:57.810 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@79bdb75 in: DESTROYED
+12-25 22:36:57.992 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:37:02.093 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f4bc1a4 in: PRE_ON_CREATE
+12-25 22:37:02.097 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f4bc1a4 in: CREATED
+12-25 22:37:02.100 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f4bc1a4 in: STARTED
+12-25 22:37:02.102 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f4bc1a4 in: RESUMED
+12-25 22:37:02.677 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:37:02.681 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +743ms
+12-25 22:37:04.056 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f4bc1a4 in: PAUSED
+12-25 22:37:04.057 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f4bc1a4 in: RESUMED
+12-25 22:37:40.639 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:37:40.672 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f4bc1a4 in: PAUSED
+12-25 22:37:40.680 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6663824 in: PRE_ON_CREATE
+12-25 22:37:40.697 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6663824 in: CREATED
+12-25 22:37:40.699 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6663824 in: STARTED
+12-25 22:37:40.699 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6663824 in: RESUMED
+12-25 22:37:41.203 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +564ms
+12-25 22:37:41.244 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f4bc1a4 in: STOPPED
+12-25 22:37:41.248 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f4bc1a4 in: DESTROYED
+12-25 22:37:43.930 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6663824 in: PAUSED
+12-25 22:37:43.931 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6663824 in: RESUMED
+12-25 22:38:10.420 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:38:10.438 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6663824 in: PAUSED
+12-25 22:38:10.443 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d26576a in: PRE_ON_CREATE
+12-25 22:38:10.447 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d26576a in: CREATED
+12-25 22:38:10.448 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d26576a in: STARTED
+12-25 22:38:10.448 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d26576a in: RESUMED
+12-25 22:38:10.865 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +444ms
+12-25 22:38:10.890 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6663824 in: STOPPED
+12-25 22:38:10.897 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6663824 in: DESTROYED
+12-25 22:38:13.699 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d26576a in: PAUSED
+12-25 22:38:13.699 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d26576a in: RESUMED
+12-25 22:38:14.676 I/chatty  ( 5355): uid=10167(com.tenzy.toolkit) identical 2 lines
+12-25 22:38:46.984 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d26576a in: PAUSED
+12-25 22:38:47.024 I/TestRunner( 5355): finished: startAgainOnSignFormAndMarkUp(com.handytools.app.TapsOnDeviceTest)
+12-25 22:38:47.035 I/MonitoringInstr( 5355): Finishing activity: com.handytools.app.MainActivity@d26576a
+12-25 22:38:47.292 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d26576a in: STOPPED
+12-25 22:38:47.297 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@d26576a in: DESTROYED
+12-25 22:38:47.359 I/TestRunner( 5355): started: stopInMakeItTall(com.handytools.app.TapsOnDeviceTest)
+12-25 22:38:47.410 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:38:52.130 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@1065601 in: PRE_ON_CREATE
+12-25 22:38:52.186 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@1065601 in: CREATED
+12-25 22:38:52.198 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@1065601 in: STARTED
+12-25 22:38:52.198 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@1065601 in: RESUMED
+12-25 22:38:52.876 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:38:52.877 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +836ms
+12-25 22:38:53.889 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@1065601 in: PAUSED
+12-25 22:38:53.891 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@1065601 in: RESUMED
+12-25 22:38:54.160 I/MediaFocusControl(  498): requestAudioFocus() from uid/pid 10167/5355 clientId=android.media.AudioManager@aa9d35 callingPack=com.tenzy.toolkit req=1 flags=0x0 sdk=36
+12-25 22:38:54.444 D/MediaPlayerNative( 5355): getMetadata
+12-25 22:38:54.908 W/MediaPlayerNative( 5355): info/warning (3, 0)
+12-25 22:38:57.392 W/NotificationService(  498): Toast already killed. pkg=com.tenzy.toolkit token=android.os.BinderProxy@e852a0f
+12-25 22:39:00.215 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:39:00.216 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:39:00.216 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:39:00.216 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:39:03.342 I/InputDispatcher(  498): a3ef8ae com.tenzy.toolkit/com.handytools.app.MainActivity (server) spent 2008ms processing MotionEvent(deviceId=-1, source=0x00001002, displayId=0, action=MOVE, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=1.0, yPrecision=1.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (14.0, 1500.0)]), policyFlags=0x6b000000
+12-25 22:39:25.353 I/MediaFocusControl(  498): requestAudioFocus() from uid/pid 10167/5355 clientId=android.media.AudioManager@aa9d35 callingPack=com.tenzy.toolkit req=1 flags=0x0 sdk=36
+12-25 22:39:25.514 D/MediaPlayerNative( 5355): getMetadata
+12-25 22:39:25.871 W/MediaPlayerNative( 5355): info/warning (3, 0)
+12-25 22:41:42.475 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:41:42.475 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:41:42.475 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:41:42.475 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:41:42.495 I/MediaFocusControl(  498): requestAudioFocus() from uid/pid 10167/5355 clientId=android.media.AudioManager@aa9d35 callingPack=com.tenzy.toolkit req=1 flags=0x0 sdk=36
+12-25 22:41:42.747 D/MediaPlayerNative( 5355): getMetadata
+12-25 22:41:43.226 W/MediaPlayerNative( 5355): info/warning (3, 0)
+12-25 22:42:11.929 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@1065601 in: PAUSED
+12-25 22:42:12.389 I/TestRunner( 5355): finished: stopInMakeItTall(com.handytools.app.TapsOnDeviceTest)
+12-25 22:42:12.558 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:42:12.559 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:42:12.559 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:42:12.559 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:42:12.560 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@1065601 in: STOPPED
+12-25 22:42:12.561 I/MonitoringInstr( 5355): Finishing activity: com.handytools.app.MainActivity@1065601
+12-25 22:42:12.565 I/ActivityTaskManager(  498): Activity reported stop, but no longer stopping: ActivityRecord{9d83eb2 u0 com.tenzy.toolkit/com.handytools.app.MainActivity t226 f}}
+12-25 22:42:12.566 I/TestRunner( 5355): started: theVaultAsksFirst(com.handytools.app.TapsOnDeviceTest)
+12-25 22:42:12.596 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@1065601 in: DESTROYED
+12-25 22:42:12.901 D/AndroidRuntime( 8666): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:42:12.908 I/AndroidRuntime( 8666): Using default boot image
+12-25 22:42:12.908 I/AndroidRuntime( 8666): Leaving lock profiling enabled
+12-25 22:42:13.067 D/AndroidRuntime( 8666): Calling main entry com.android.commands.locksettings.LockSettingsCmd
+12-25 22:42:13.407 D/AndroidRuntime( 8666): Shutting down VM
+12-25 22:42:13.821 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:42:17.085 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@c427e36 in: PRE_ON_CREATE
+12-25 22:42:17.148 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@c427e36 in: CREATED
+12-25 22:42:17.158 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@c427e36 in: STARTED
+12-25 22:42:17.159 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@c427e36 in: RESUMED
+12-25 22:42:17.827 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:42:17.827 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +828ms
+12-25 22:42:18.813 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@c427e36 in: PAUSED
+12-25 22:42:22.240 D/AndroidRuntime( 8738): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:42:22.242 I/AndroidRuntime( 8738): Using default boot image
+12-25 22:42:22.242 I/AndroidRuntime( 8738): Leaving lock profiling enabled
+12-25 22:42:22.380 D/AndroidRuntime( 8738): Calling main entry com.android.commands.input.Input
+12-25 22:42:22.502 D/AndroidRuntime( 8738): Shutting down VM
+12-25 22:42:22.992 D/AndroidRuntime( 8752): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:42:22.994 I/AndroidRuntime( 8752): Using default boot image
+12-25 22:42:22.996 I/AndroidRuntime( 8752): Leaving lock profiling enabled
+12-25 22:42:23.068 D/AndroidRuntime( 8752): Calling main entry com.android.commands.input.Input
+12-25 22:42:23.071 D/AndroidRuntime( 8752): Shutting down VM
+12-25 22:42:23.685 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@c427e36 in: RESUMED
+12-25 22:42:33.598 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@c427e36 in: PAUSED
+12-25 22:42:34.230 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@c427e36 in: STOPPED
+12-25 22:42:34.252 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@c427e36 in: DESTROYED
+12-25 22:42:35.115 I/NEWWORK ( 5355): NEWWORK| asks before leaving: [vault]
+12-25 22:42:35.150 D/AndroidRuntime( 8778): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:42:35.151 I/AndroidRuntime( 8778): Using default boot image
+12-25 22:42:35.151 I/AndroidRuntime( 8778): Leaving lock profiling enabled
+12-25 22:42:35.195 D/AndroidRuntime( 8778): Calling main entry com.android.commands.locksettings.LockSettingsCmd
+12-25 22:42:35.316 D/AndroidRuntime( 8778): Shutting down VM
+12-25 22:42:36.791 I/TestRunner( 5355): finished: theVaultAsksFirst(com.handytools.app.TapsOnDeviceTest)
+12-25 22:42:36.792 I/TestRunner( 5355): started: recordingsAskFirst(com.handytools.app.TapsOnDeviceTest)
+12-25 22:42:37.632 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:42:41.008 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ccd93be in: PRE_ON_CREATE
+12-25 22:42:41.042 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ccd93be in: CREATED
+12-25 22:42:41.044 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ccd93be in: STARTED
+12-25 22:42:41.045 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ccd93be in: RESUMED
+12-25 22:42:41.927 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:42:41.929 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +1s123ms
+12-25 22:42:42.858 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ccd93be in: PAUSED
+12-25 22:42:42.858 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ccd93be in: RESUMED
+12-25 22:42:43.060 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:42:43.060 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:42:48.344 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ccd93be in: PAUSED
+12-25 22:42:48.504 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ccd93be in: STOPPED
+12-25 22:42:48.542 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:42:48.542 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:42:48.580 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@ccd93be in: DESTROYED
+12-25 22:42:50.664 I/chatty  ( 5355): uid=10167(com.tenzy.toolkit) identical 1 line
+12-25 22:42:50.672 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:42:50.680 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6e49319 in: PRE_ON_CREATE
+12-25 22:42:50.691 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6e49319 in: CREATED
+12-25 22:42:50.699 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6e49319 in: STARTED
+12-25 22:42:50.704 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6e49319 in: RESUMED
+12-25 22:42:51.091 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:42:51.095 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +407ms
+12-25 22:42:53.935 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6e49319 in: PAUSED
+12-25 22:42:53.935 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6e49319 in: RESUMED
+12-25 22:43:03.501 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6e49319 in: PAUSED
+12-25 22:43:03.951 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6e49319 in: STOPPED
+12-25 22:43:04.003 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6e49319 in: DESTROYED
+12-25 22:43:05.794 I/chatty  ( 5355): uid=10167(com.tenzy.toolkit) identical 1 line
+12-25 22:43:05.794 I/chatty  ( 5355): uid=10167(com.tenzy.toolkit) identical 1 line
+12-25 22:43:05.800 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:43:05.809 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@887cb66 in: PRE_ON_CREATE
+12-25 22:43:05.813 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@887cb66 in: CREATED
+12-25 22:43:05.814 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@887cb66 in: STARTED
+12-25 22:43:05.814 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@887cb66 in: RESUMED
+12-25 22:43:06.231 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:43:06.231 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +428ms
+12-25 22:43:06.336 I/chatty  ( 5355): uid=10167(com.tenzy.toolkit) identical 4 lines
+12-25 22:43:09.055 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@887cb66 in: PAUSED
+12-25 22:43:09.056 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@887cb66 in: RESUMED
+12-25 22:43:17.099 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@887cb66 in: PAUSED
+12-25 22:43:17.468 V/AvrcpMediaPlayerList(  690): onActiveSessionsChanged: number of controllers: 0
+12-25 22:43:17.513 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@887cb66 in: STOPPED
+12-25 22:43:17.528 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@887cb66 in: DESTROYED
+12-25 22:43:19.346 I/chatty  ( 5355): uid=10167(com.tenzy.toolkit) identical 1 line
+12-25 22:43:19.346 I/chatty  ( 5355): uid=10167(com.tenzy.toolkit) identical 1 line
+12-25 22:43:19.352 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:43:19.359 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6b8d580 in: PRE_ON_CREATE
+12-25 22:43:19.365 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6b8d580 in: CREATED
+12-25 22:43:19.390 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6b8d580 in: STARTED
+12-25 22:43:19.391 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6b8d580 in: RESUMED
+12-25 22:43:19.773 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:43:19.774 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +418ms
+12-25 22:43:43.962 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6b8d580 in: PAUSED
+12-25 22:43:43.964 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6b8d580 in: RESUMED
+12-25 22:43:54.181 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6b8d580 in: PAUSED
+12-25 22:43:54.469 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6b8d580 in: STOPPED
+12-25 22:43:54.508 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@6b8d580 in: DESTROYED
+12-25 22:43:55.722 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:43:55.750 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@8e7cdc0 in: PRE_ON_CREATE
+12-25 22:43:55.757 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@8e7cdc0 in: CREATED
+12-25 22:43:55.759 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@8e7cdc0 in: STARTED
+12-25 22:43:55.759 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@8e7cdc0 in: RESUMED
+12-25 22:43:56.119 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:43:56.120 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +391ms
+12-25 22:43:59.847 W/GooglePlayServicesUtil( 5355): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-25 22:43:59.882 W/GooglePlayServicesUtil( 5355): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-25 22:44:05.369 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@8e7cdc0 in: PAUSED
+12-25 22:44:06.134 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@8e7cdc0 in: STOPPED
+12-25 22:44:06.145 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@8e7cdc0 in: DESTROYED
+12-25 22:44:06.922 I/NEWWORK ( 5355): NEWWORK| asks before leaving: [voice, audiomix, audioedit, audiotags, meetingnotes]
+12-25 22:44:06.969 I/TestRunner( 5355): finished: recordingsAskFirst(com.handytools.app.TapsOnDeviceTest)
+12-25 22:44:06.970 I/TestRunner( 5355): started: listsAndPapersAskFirst(com.handytools.app.TapsOnDeviceTest)
+12-25 22:44:06.980 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:44:11.976 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@b053979 in: PRE_ON_CREATE
+12-25 22:44:11.994 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@b053979 in: CREATED
+12-25 22:44:11.997 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@b053979 in: STARTED
+12-25 22:44:11.997 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@b053979 in: RESUMED
+12-25 22:44:12.163 I/m.tenzy.toolki( 5355): Compiler allocated 4398KB to compile void com.handytools.app.tools.power.PriceCheckToolScreenKt.ComparePanel(androidx.compose.runtime.Composer, int)
+12-25 22:44:12.434 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:44:12.457 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +482ms
+12-25 22:44:19.127 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@b053979 in: PAUSED
+12-25 22:44:19.453 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@b053979 in: STOPPED
+12-25 22:44:19.496 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@b053979 in: DESTROYED
+12-25 22:44:20.646 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:44:20.676 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@27e1ccc in: PRE_ON_CREATE
+12-25 22:44:20.684 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@27e1ccc in: CREATED
+12-25 22:44:20.686 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@27e1ccc in: STARTED
+12-25 22:44:20.687 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@27e1ccc in: RESUMED
+12-25 22:44:20.987 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:44:20.990 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +334ms
+12-25 22:44:27.196 I/chatty  ( 5355): uid=10167(com.tenzy.toolkit) identical 2 lines
+12-25 22:44:29.848 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@27e1ccc in: PAUSED
+12-25 22:44:30.188 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@27e1ccc in: STOPPED
+12-25 22:44:30.240 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@27e1ccc in: DESTROYED
+12-25 22:44:31.401 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:44:31.410 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@42d08c4 in: PRE_ON_CREATE
+12-25 22:44:31.444 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@42d08c4 in: CREATED
+12-25 22:44:31.446 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@42d08c4 in: STARTED
+12-25 22:44:31.446 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@42d08c4 in: RESUMED
+12-25 22:44:31.797 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:44:31.807 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +395ms
+12-25 22:44:44.549 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:44:44.567 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@42d08c4 in: PAUSED
+12-25 22:44:44.598 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@4b4d7a2 in: PRE_ON_CREATE
+12-25 22:44:44.612 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@4b4d7a2 in: CREATED
+12-25 22:44:44.617 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@4b4d7a2 in: STARTED
+12-25 22:44:44.617 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@4b4d7a2 in: RESUMED
+12-25 22:44:44.917 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +368ms
+12-25 22:44:44.942 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@42d08c4 in: STOPPED
+12-25 22:44:44.947 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@42d08c4 in: DESTROYED
+12-25 22:44:47.817 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@4b4d7a2 in: PAUSED
+12-25 22:44:47.927 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@4b4d7a2 in: RESUMED
+12-25 22:44:50.359 I/chatty  ( 5355): uid=10167(com.tenzy.toolkit) identical 5 lines
+12-25 22:44:51.306 W/NotificationService(  498): Toast already killed. pkg=com.tenzy.toolkit token=android.os.BinderProxy@36702b2
+12-25 22:44:57.319 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:44:57.340 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@4b4d7a2 in: PAUSED
+12-25 22:44:57.354 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@61da178 in: PRE_ON_CREATE
+12-25 22:44:57.365 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@61da178 in: CREATED
+12-25 22:44:57.366 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@61da178 in: STARTED
+12-25 22:44:57.378 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@61da178 in: RESUMED
+12-25 22:44:57.781 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +462ms
+12-25 22:44:58.459 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@4b4d7a2 in: STOPPED
+12-25 22:44:58.471 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@4b4d7a2 in: DESTROYED
+12-25 22:45:13.149 I/ActivityTaskManager(  498): START u0 {act=android.intent.action.SEND_MULTIPLE typ=image/jpeg flg=0x10008001 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity clip={image/jpeg {...}{...}} (has extras)} from uid 10167
+12-25 22:45:13.166 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@61da178 in: PAUSED
+12-25 22:45:13.191 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2ef5119 in: PRE_ON_CREATE
+12-25 22:45:13.206 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2ef5119 in: CREATED
+12-25 22:45:13.224 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2ef5119 in: STARTED
+12-25 22:45:13.225 I/PlayCore( 5355): UID: [10167]  PID: [5355] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-25 22:45:13.225 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2ef5119 in: RESUMED
+12-25 22:45:13.546 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +397ms
+12-25 22:45:13.689 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@61da178 in: STOPPED
+12-25 22:45:13.695 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@61da178 in: DESTROYED
+12-25 22:45:14.038 I/m.tenzy.toolki( 5355): JIT allocated 64KB for compiled code of void com.handytools.app.tools.power.ManyFilesKt.ManyFiles(java.util.List, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int)
+12-25 22:45:14.039 I/m.tenzy.toolki( 5355): Compiler allocated 8288KB to compile void com.handytools.app.tools.power.ManyFilesKt.ManyFiles(java.util.List, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int)
+12-25 22:45:25.390 I/NEWWORK ( 5355): NEWWORK|reading 2 files took 11.5 s, 5.8 s each
+12-25 22:45:33.674 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2ef5119 in: PAUSED
+12-25 22:45:33.953 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2ef5119 in: STOPPED
+12-25 22:45:34.047 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2ef5119 in: DESTROYED
+12-25 22:45:35.256 I/NEWWORK ( 5355): NEWWORK| asks before leaving: [pricecheck, pricewatch, wallet, claimpack, shared receipts]
+12-25 22:45:36.292 I/TestRunner( 5355): finished: listsAndPapersAskFirst(com.handytools.app.TapsOnDeviceTest)
+12-25 22:45:36.293 I/TestRunner( 5355): started: stopInTheGifMaker(com.handytools.app.TapsOnDeviceTest)
+12-25 22:45:36.318 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:45:40.360 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2df1cc8 in: PRE_ON_CREATE
+12-25 22:45:40.420 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2df1cc8 in: CREATED
+12-25 22:45:40.422 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2df1cc8 in: STARTED
+12-25 22:45:40.422 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2df1cc8 in: RESUMED
+12-25 22:45:40.915 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:45:40.922 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +627ms
+12-25 22:45:44.772 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2df1cc8 in: PAUSED
+12-25 22:45:44.837 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2df1cc8 in: RESUMED
+12-25 22:45:48.274 W/NotificationService(  498): Toast already killed. pkg=com.tenzy.toolkit token=android.os.BinderProxy@f1d8026
+12-25 22:46:00.081 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2df1cc8 in: PAUSED
+12-25 22:46:00.208 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2df1cc8 in: RESUMED
+12-25 22:46:03.406 W/NotificationService(  498): Toast already killed. pkg=com.tenzy.toolkit token=android.os.BinderProxy@a26033f
+12-25 22:46:25.031 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2df1cc8 in: PAUSED
+12-25 22:46:25.579 I/TestRunner( 5355): finished: stopInTheGifMaker(com.handytools.app.TapsOnDeviceTest)
+12-25 22:46:25.638 I/MonitoringInstr( 5355): Finishing activity: com.handytools.app.MainActivity@2df1cc8
+12-25 22:46:25.644 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2df1cc8 in: STOPPED
+12-25 22:46:25.685 I/TestRunner( 5355): started: stopWhilePuttingOnACover(com.handytools.app.TapsOnDeviceTest)
+12-25 22:46:25.708 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@2df1cc8 in: DESTROYED
+12-25 22:46:25.857 I/ActivityTaskManager(  498): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 22:46:30.055 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f259c53 in: PRE_ON_CREATE
+12-25 22:46:30.069 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f259c53 in: CREATED
+12-25 22:46:30.073 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f259c53 in: STARTED
+12-25 22:46:30.073 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f259c53 in: RESUMED
+12-25 22:46:30.527 D/ArtManagerInternalImpl(  498): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 22:46:30.528 I/ActivityTaskManager(  498): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +412ms
+12-25 22:46:31.566 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f259c53 in: PAUSED
+12-25 22:46:31.748 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f259c53 in: RESUMED
+12-25 22:46:32.801 W/ByMatcher( 5355): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@16fe1e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(53, 1550 - 1027, 1627); packageName: com.tenzy.toolkit; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-25 22:46:32.898 W/ByMatcher( 5355): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@16fe1e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(53, 1550 - 1027, 1627); packageName: com.tenzy.toolkit; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-25 22:46:35.168 W/NotificationService(  498): Toast already killed. pkg=com.tenzy.toolkit token=android.os.BinderProxy@7cb1f11
+12-25 22:47:34.073 I/MediaFocusControl(  498): requestAudioFocus() from uid/pid 10167/5355 clientId=android.media.AudioManager@94b8c66 callingPack=com.tenzy.toolkit req=1 flags=0x0 sdk=36
+12-25 22:47:34.251 D/MediaPlayerNative( 5355): getMetadata
+12-25 22:47:34.685 W/MediaPlayerNative( 5355): info/warning (3, 0)
+12-25 22:48:29.319 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:48:29.319 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:48:29.319 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:48:29.319 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:48:29.410 I/MediaFocusControl(  498): requestAudioFocus() from uid/pid 10167/5355 clientId=android.media.AudioManager@94b8c66 callingPack=com.tenzy.toolkit req=1 flags=0x0 sdk=36
+12-25 22:48:29.457 D/MediaPlayerNative( 5355): getMetadata
+12-25 22:48:29.891 W/MediaPlayerNative( 5355): info/warning (3, 0)
+12-25 22:48:31.105 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f259c53 in: PAUSED
+12-25 22:48:31.652 I/TestRunner( 5355): finished: stopWhilePuttingOnACover(com.handytools.app.TapsOnDeviceTest)
+12-25 22:48:31.885 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:48:31.885 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:48:31.887 V/MediaPlayer( 5355): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 22:48:31.887 V/MediaPlayer( 5355): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 22:48:32.062 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f259c53 in: STOPPED
+12-25 22:48:32.063 I/MonitoringInstr( 5355): Finishing activity: com.handytools.app.MainActivity@f259c53
+12-25 22:48:32.096 I/TestRunner( 5355): run finished: 26 tests, 1 failed, 0 ignored
+12-25 22:48:32.104 I/ActivityTaskManager(  498): Activity reported stop, but no longer stopping: ActivityRecord{d462f73 u0 com.tenzy.toolkit/com.handytools.app.MainActivity t237 f}}
+12-25 22:48:32.142 D/LifecycleMonitor( 5355): Lifecycle status change: com.handytools.app.MainActivity@f259c53 in: DESTROYED
+12-25 22:48:32.209 I/ActivityManager(  498): Force stopping com.tenzy.toolkit appid=10167 user=0: finished inst
+12-25 22:48:32.209 I/ActivityManager(  498): Killing 5355:com.tenzy.toolkit/u0a167 (adj 0): stop com.tenzy.toolkit due to finished inst
+12-25 22:48:32.235 I/AndroidRuntime( 5337): VM exiting with result code 0.
