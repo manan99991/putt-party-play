@@ -23,7 +23,7 @@ SCORE|newwish|w22|do|tool-parksign|true||||do parksign|can I park here now
 SCORE|newwish|w23|do|tool-medreminder|true||||do medreminder|remind me to take it
 SCORE|newwish|w24|do|tool-medreminder|true||||do medreminder|set up my doses
 SCORE|newwish|w25|do|tool-shield|true||||do shield|is this real
-SCORE|newwish|w26|unclear|tool-shield,chain-photo-words,tool-scrub|false|||should I trust this|do shield|should I trust this
+SCORE|newwish|w26|unclear|tool-shield,chain-photo-words|false||||do shield|should I trust this
 SCORE|newwish|w27|do|tool-studio|true||||do studio,cutout-photo,photo-cutout,sticker|remove the background
 SCORE|newwish|w28|do|tool-studio,chain-passport-photo|true||||do studio,passport-photo|make a passport picture
 SCORE|newwish|w29|do|tool-scrub,chain-hide-sensitive,tool-faceemoji|true||||do scrub,emoji-faces,faceemoji|hide her face
@@ -57,13 +57,13 @@ SCORE|newwish|w56|do|tool-video,tool-audioedit|false||||do video|cut the first 1
 SCORE|newwish|w57|do|tool-post,chain-video-post|true||||do post,video-post|put this on tiktok
 SCORE|newwish|w58|do|tool-video|true||||do formatfix|convert the video
 SCORE|newwish|w59|do|tool-meetingnotes,tool-audiomix|false||||do meetingnotes,memo-to-notes|write this down
-SCORE|newwish|w60|unclear|chain-memo-to-notes,tool-meetingnotes,tool-audioclean|false|||what were the action points|do meetingnotes|what were the action points
+SCORE|newwish|w60|unclear|chain-memo-to-notes,tool-meetingnotes|false||||do meetingnotes|what were the action points
 SCORE|newwish|w61|do|tool-ringtone|true||||do ringtone|make it my ringtone
 SCORE|newwish|w62|do|tool-audioclean|true||||do audioclean|too much noise
 SCORE|newwish|w63|do|tool-audioconvert|true||||do audioconvert|turn it into mp3
 SCORE|newwish|w64|do|voices|true||||do soundboard,voices,voice-robot|make me sound like a robot
 SCORE|newwish|w65|do|tool-textstudio|true||||do textstudio,rewrite|write a reply
-SCORE|newwish|w66|unclear|tool-textstudio,tool-translate,chain-tidy-text|false|||make it sound nicer|do textstudio,rewrite|make it sound nicer
+SCORE|newwish|w66|unclear|tool-textstudio,tool-translate|false||||do textstudio,rewrite|make it sound nicer
 SCORE|newwish|w67|do|tool-textstudio|true||||do textstudio,short-summary,rewrite|shorter
 SCORE|newwish|w68|do|tool-translate|true||||do translate|translate to german
 SCORE|newwish|w69|do|chain-text-to-qr,chain-contact-qr|true||||do qrwifi,link-to-qr|make a qr code
@@ -87,23 +87,23 @@ SCORE|newwish|w86|build||true||||build -|every time I screenshot a receipt add i
 SCORE|newwish|w87|build||true||||build -|build me something that turns voice memos into spanish text
 SCORE|newwish|w88|build||true||||build -|I want a helper for scanning homework to pdf under 1 MB
 SCORE|newwish|w89|build||true||||build -|remind me to water the plants every sunday
-SCORE|newwish|w90|unclear|tool-studio,tool-scrub,tool-fitit|false|||print it|unclear cannot|print it
+SCORE|newwish|w90|unclear|tool-terms,tool-datagrab|false|||print it|unclear cannot|print it
 SCORE|newwish|w91|do|tool-textstudio|true||||unclear cannot|order a pizza
-SCORE|newwish|w92|unclear|tool-fitit,tool-video,tool-celebrate|false|||make this a 3d model|unclear cannot|make this a 3d model
-SCORE|newwish|w93|unclear|chain-receipt-run,tool-warranty,chain-return-by|false||||unclear -|hmm
-SCORE|newwish|w94|unclear|tool-pdfsign,tool-pdfconvert,chain-pdf-summary|false||||unclear -|help
+SCORE|newwish|w92|unclear|tool-fitit,tool-video|false|||make this a 3d model|unclear cannot|make this a 3d model
+SCORE|newwish|w93|unclear|chain-receipt-run,tool-warranty|false||||unclear -|hmm
+SCORE|newwish|w94|unclear|tool-pdfsign,tool-pdfconvert|false||||unclear -|help
 SCORE|newwish|w95|do|tool-scan|true||||do photo-to-pdf,scan|haz un pdf
 SCORE|newwish|w96|do|word,tool-pdfconvert,tool-textstudio|false||||do pdfconvert|convertir en word
 SCORE|newwish|w97|do|tool-translate,tool-menu|true|readText+translate|||do translate,photo-translate|übersetzen
 SCORE|newwish|w98|do|tool-fitit,tool-video,tool-audiocompress|true||||do fitit,video-email|plus petit
-SCORE|newwish|w99|unclear|tool-billsplit,chain-receipt-run,tool-warranty|false|||partager l'addition|do billsplit|partager l'addition
-SCORE|newwish|w100|unclear|tool-billsplit,chain-receipt-run,tool-warranty|false||||do billsplit|割り勘
+SCORE|newwish|w99|unclear|tool-billsplit,chain-receipt-run|false||||do billsplit|partager l'addition
+SCORE|newwish|w100|unclear|tool-billsplit,chain-receipt-run|false||||do billsplit|割り勘
 SCORE|withfile|f0|do|tool-billsplit,chain-receipt-run|true||||@billsplit|we were 4, who pays what
 SCORE|withfile|f1|do|tool-billsplit,tool-scan|false||||@billsplit|how much each for 4
 SCORE|withfile|f2|do|tool-warranty|true||||@receipts|keep it, the tv is under warranty
 SCORE|withfile|f3|do|chain-return-by|false||||returnBy|last day to bring it back?
-SCORE|withfile|f4|unclear|chain-receipt-run,tool-warranty,chain-return-by|false|||how much was that|pullReceipt|how much was that
-SCORE|withfile|f5|unclear|chain-receipt-run,tool-warranty,chain-return-by|false|||total please|@receipts|pullReceipt|total please
+SCORE|withfile|f4|unclear|chain-receipt-run,tool-warranty|false||||pullReceipt|how much was that
+SCORE|withfile|f5|unclear|chain-receipt-run,tool-warranty|false||||@receipts|pullReceipt|total please
 SCORE|withfile|f6|do|tool-scenes,tool-thinking|false||||@menu|i'm vegan
 SCORE|withfile|f7|do|tool-translate,tool-menu|true|readText+translate+readAloud|||@menu|translate|translate+readAloud|read this to me in english
 SCORE|withfile|f8|do|tool-pdfsign|false||||@terms|is this ok to sign
@@ -111,14 +111,14 @@ SCORE|withfile|f9|do|tool-terms|true||||@terms|what's the catch
 SCORE|withfile|f10|do|tool-pdfsign|true||||@pdfsign|sign here please
 SCORE|withfile|f11|do|word|true||||pdfText|@pdfconvert|convert this file into doc
 SCORE|withfile|f12|do|tool-pdfsearchable|true||||@pdfsearchable|let me search in it
-SCORE|withfile|f13|unclear|tool-pdfsign,tool-pdfconvert,chain-pdf-summary|false|||half the size|pdfShrink|half the size
+SCORE|withfile|f13|unclear|tool-pdfsign,tool-pdfconvert|false||||pdfShrink|half the size
 SCORE|withfile|f14|do|tool-pdfpages|true||||pdfPages|page 3 only
 SCORE|withfile|f15|do|tool-pdfform,tool-textstudio|true||||@pdfform|i want to write my answers in it
 SCORE|withfile|f16|do|tool-pdfprotect,tool-vault|true||||@pdfprotect|stop asking me for the password
 SCORE|withfile|f17|do|tool-pdfconvert|true||||@pdfconvert|jpgs please
 SCORE|withfile|f18|do|tool-studio,chain-passport-photo|true||||passportPhoto|for my passport
 SCORE|withfile|f19|do|tool-vault|false||||hideSensitive|emojiFaces|nobody should know it's me
-SCORE|withfile|f20|unclear|tool-identify,tool-studio,tool-sticker|false|||it has yellow leaves, what is it|identify|@fixit|it has yellow leaves, what is it
+SCORE|withfile|f20|unclear|tool-identify,tool-studio|false||||identify|@fixit|it has yellow leaves, what is it
 SCORE|withfile|f21|do|tool-fitit|true||||shrinkImage|too heavy for the form, 200 kb max
 SCORE|withfile|f22|do|tool-studio,tool-planner,tool-celebrate|false||||cutout|@media|white behind it for my shop
 SCORE|withfile|f23|do|tool-shield,chain-photo-words,tool-textstudio|false||||scamCheck|did my bank really write that
@@ -150,15 +150,15 @@ SCORE|withfile|f48|do|tool-animate,tool-celebrate|true||||@animate|film with a s
 SCORE|withfile|f49|do|tool-scan,tool-billsplit|false||||@billsplit|split it for 3
 SCORE|withfile|f50|do|tool-menu,tool-translate|true||||@menu|read this menu
 SCORE|withfile|f51|do|tool-warranty,chain-receipt-to-row|true|readText+expenseRow+addToList|||@receipts|expenseRow|addToList|add this receipt to my expenses
-SCORE|withfile|f52|unclear|tool-pdfsign,tool-pdfconvert,chain-pdf-summary|false||||pdfShrink|kleiner
-SCORE|withfile|f53|unclear|chain-photo-listen,tool-scan,tool-translate|false|||was wollen die von mir|summarize|actionItems|@terms|@sorted|was wollen die von mir
-SCORE|withfile|f54|unclear|tool-studio,tool-sticker,tool-scrub|false|||sin fondo|cutout|sin fondo
+SCORE|withfile|f52|unclear|tool-pdfsign,tool-pdfconvert|false||||pdfShrink|kleiner
+SCORE|withfile|f53|unclear|chain-photo-listen,tool-scan|false||||summarize|actionItems|@terms|@sorted|was wollen die von mir
+SCORE|withfile|f54|unclear|tool-studio,tool-sticker|false||||cutout|sin fondo
 SCORE|withfile|f55|do|tool-video|true||||videoTrim|más corto, 10 segundos
 SCORE|withfile|f56|do|tool-translate|false||||translate|en español
 SCORE|withfile|f57|do|chain-receipt-run,tool-warranty,chain-receipt-to-row|false||||@receipts|expenseRow|addToList|mets-le avec mes dépenses
-SCORE|withfile|f58|unclear|chain-memo-to-notes,tool-meetingnotes,tool-audioclean|false|||par écrit|speechText|par écrit
+SCORE|withfile|f58|unclear|chain-memo-to-notes,tool-meetingnotes|false||||speechText|par écrit
 SCORE|withfile|f59|do|tool-scrub|true||||stripLocation|日付と場所を消して
-SCORE|withfile|f60|unclear|tool-fitit,tool-video,tool-celebrate|false||||videoMute|静かにして
-SCORE|withfile|f61|unclear|tool-pdfsign,tool-pdfconvert,chain-pdf-summary|false||||summarize|太长了，讲重点
+SCORE|withfile|f60|unclear|tool-fitit,tool-video|false||||videoMute|静かにして
+SCORE|withfile|f61|unclear|tool-pdfsign,tool-pdfconvert|false||||summarize|太长了，讲重点
 SCORE|withfile|f62|do|tool-translate,tool-menu|true|readText+translate|||translate|翻译
-SCORE|withfile|f63|unclear|tool-sorted,tool-scan,chain-receipt-run|false||||@sorted|calendarEvent|pullReceipt|कब तक भरना है
+SCORE|withfile|f63|unclear|tool-sorted,tool-scan|false||||@sorted|calendarEvent|pullReceipt|कब तक भरना है
