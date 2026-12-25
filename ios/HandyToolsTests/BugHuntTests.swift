@@ -141,4 +141,40 @@ final class BugHuntTests: XCTestCase {
         print("BUGHUNT|SUM|requests|\(n) asks · \(irrelevant) show an irrelevant tool · \(missed) miss the right one · Describe misses \(describeMiss)")
         XCTAssertEqual(irrelevant + missed, 0, "request findings — see BUGHUNT|FAIL lines")
     }
+
+    // MARK: 3. is the answer right? (output audit on real photos)
+
+    /// 25 Dec, Manan: What is this? called a woman in a sari "Plant 82%" with "About this breed"; trees came back "plant, search the web";
+    /// Copy a table offered photos with no table. Real Commons photos by label (fetch-real.py); every answer printed, wrong ones flagged.
+    func testRealPhotosGetTheRightAnswer() async throws {
+        try onlyInHunt()
+        guard let root = env["BUGHUNT_REAL"] else { throw XCTSkip("no real photos") }
+        let dir = URL(fileURLWithPath: root)
+        let rows = try String(contentsOf: dir.appendingPathComponent("real.tsv"), encoding: .utf8).split(separator: "\n").map { $0.split(separator: "\t").map(String.init) }
+        let generic: Set<String> = ["plant", "tree", "flower", "foliage", "vegetation", "leaf", "grass", "shrub", "houseplant", "flowerpot", "branch", "nature", "outdoor", "sky"]
+        var bad = 0
+        for r in rows where r.count >= 2 {
+            let (file, label) = (r[0], r[1])
+            guard let img = UIImage(contentsOfFile: dir.appendingPathComponent(file).path) else { continue }
+            let t0 = Date(), o = await Identifier.identify(img), took = Date().timeIntervalSince(t0)
+            let top = o.guesses.first, name = top?.label.lowercased() ?? "", steps = Identifier.steps(top?.label ?? "", text: o.text, barcode: o.barcode).map(\.title)
+            let seen = await PhotoFinder.look(at: img, modified: 0, screenshot: false, sharper: { _ in nil })
+            let tableScore = seen.map { PhotoFinder.score($0, for: .document) } ?? 0
+            print("BUGHUNT|AUDIT|\(label)|\(file)|subject=\(o.subject) cat=\(o.category) guesses=\(o.guesses.prefix(3).map { "\($0.label) \(Int($0.confidence * 100))%" }.joined(separator: ", ")) steps=\(steps) note=\(o.sceneNote != nil) table=\(String(format: "%.1f", tableScore)) \(String(format: "%.1fs", took))")
+            var why: [String] = []
+            if label.hasPrefix("person"), o.subject != .people, [.plant, .animal, .food].contains(o.category) { why.append("a photo of a person was called “\(top?.label ?? "")” (\(o.category))") }
+            if ["tree", "houseplant", "flower"].contains(label) {
+                if top == nil || generic.contains(name) { why.append("no real name — answer was “\(top?.label ?? "nothing")”") }
+                if o.category != .plant { why.append("not treated as a plant (\(o.category))") }
+            }
+            if ["dog", "cat"].contains(label), o.subject != .animal { why.append("not recognised as a \(label) (\(top?.label ?? "nothing"))") }
+            if label == "food", o.category != .food { why.append("food not recognised (\(top?.label ?? "nothing"), \(o.category))") }
+            if steps.contains("About this breed"), o.category != .animal { why.append("“About this breed” offered for \(top?.label ?? "")") }
+            if label == "no-table", tableScore >= PhotoFinder.threshold { why.append(String(format: "Copy a table would suggest this photo (score %.1f) but it has no table", tableScore)) }
+            if label == "table", tableScore < PhotoFinder.threshold { why.append(String(format: "Copy a table wouldn't suggest this table (score %.1f)", tableScore)) }
+            if took > 6 { why.append(String(format: "took %.0f s", took)) }
+            for w in why { fail("wrong-answer", "What is this? / \(label) \(file)", w); bad += 1 }
+        }
+        XCTAssertEqual(bad, 0, "\(bad) wrong answers — see BUGHUNT|FAIL lines")
+    }
 }
