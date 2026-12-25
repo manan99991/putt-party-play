@@ -1,3 +1,23 @@
 PHONE| a paired iPhone is connected
 PHONE| build exit 65
+    |                                                                              `- warning: 'error' was deprecated in iOS 18.0: Use export(to:as:) async throws instead [#DeprecatedDeclaration]
+    |                          `- warning: capture of 'p' with non-Sendable type 'NSItemProvider' in a '@Sendable' closure; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+    |                          `- warning: capture of 'p' with non-Sendable type 'NSItemProvider' in an isolated closure; this is an error in the Swift 6 language mode
+    builtin-productPackagingUtility (path) Profiles/(id).mobileprovision -o (path)
+    builtin-SwiftPerFileCompile OpusError.swift
+    Provisioning Profile: "iOS Team Provisioning Profile: *"
+    Signing Identity:     "Apple Development: Manan Shah (Y4958VPM75)"
+(path) warning: 'error' was deprecated in iOS 18.0: Use export(to:as:) async throws instead [#DeprecatedDeclaration]
+(path) warning: capture of 'p' with non-Sendable type 'NSItemProvider' in a '@Sendable' closure; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+(path) warning: capture of 'p' with non-Sendable type 'NSItemProvider' in an isolated closure; this is an error in the Swift 6 language mode
+** TEST BUILD FAILED **
+281 |         else if !Task.isCancelled, ok == nil || StuckFile.unreadable(session.error) { StuckFile.say(StuckFile.source(session.asset, part: Double(session.progress))) }
+Command CodeSign failed with a nonzero exit code
+GatherProvisioningInputs
+ProcessProductPackaging (path) Profiles/(id).mobileprovision (path) (in target 'ShareExtension' from project 'HandyTools')
+ProcessProductPackaging (path) Profiles/(id).mobileprovision (path) (in target 'StickyWidget' from project 'HandyTools')
+SwiftCompile normal arm64 (path) (in target 'SwiftOGG' from project 'SwiftOGG')
+SwiftCompile normal arm64 Compiling\ OpusError.swift (path) (in target 'SwiftOGG' from project 'SwiftOGG')
+SwiftDriverJobDiscovery normal arm64 Compiling OpusError.swift (in target 'SwiftOGG' from project 'SwiftOGG')
+The following build commands failed:
 PHONE| test apps left on the phone: 0
