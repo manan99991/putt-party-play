@@ -15,6 +15,8 @@ object RxLabel {
         val pattern: Pattern = Pattern.DAILY, val times: List<TimeOfDay> = emptyList(), val everyHours: Int? = null,
         val firstHour: Int = 8, val lastHour: Int = 22, val weekly: Boolean = false, val days: Int? = null,
         val supply: Int? = null, val perDose: Int? = null,
+        /** Doses a day at most, as printed. */
+        val most: Int? = null,
     )
 
     private val NUMBER_WORDS = mapOf("one" to 1.0, "two" to 2.0, "three" to 3.0, "four" to 4.0, "five" to 5.0, "six" to 6.0, "half" to 0.5,
@@ -83,7 +85,13 @@ object RxLabel {
         val supply = if (perDose == null) null else (first("(?:\\bqty\\b\\.?:?\\s*|(?<!rx)#)(\\d{1,4})\\b(?!\\s*(?:ml|g|inhaler|bottle|tube))", lowAll)
             ?: first("\\bquantity:?\\s*(\\d{1,4})\\b", lowAll))?.groupValues?.get(1)?.toIntOrNull()
         val base = Reading(med, dose, note, directions, asNeeded, days = days, supply = supply, perDose = perDose)
-        if (asNeeded) return base
+        if (asNeeded) {
+            val gap = first("\\bevery (\\d+)(?: to \\d+)? hours?\\b", s)?.groupValues?.get(1)?.toIntOrNull()
+            // "Do not exceed 3 tablets in 24 hours", "maximum 4 a day": only when it counts what one dose counts.
+            val most = first("\\b(?:not (?:exceed|more than|take more than)|no more than|max(?:imum)?(?: of)?)\\s+(\\d+)\\s*(?:[a-z]+\\s*)?(?:in|per|a|every|each)\\s*(?:24 ?h(?:ou)?rs?|day|24 hour)", " $lowAll ")
+                ?.groupValues?.get(1)?.toIntOrNull()?.takeIf { it > 0 }?.let { n -> maxOf(1, n / maxOf(1, perDose ?: 1)) }
+            return base.copy(everyHours = gap, most = most)
+        }
 
         val every = first("\\bevery (\\d+)(?: to \\d+)? hours?\\b", s)?.groupValues?.get(1)?.toIntOrNull()
         val countMatch = first("\\b(once|twice|thrice|one|two|three|four|five|six|\\d) (?:times? )?(?:a |per |each )?(day|daily)\\b", s)
@@ -112,16 +120,16 @@ object RxLabel {
         }
     }
 
-    /** The medicine as Medicine Reminders keeps it, starting [start]. "As needed" is saved paused (no fixed reminders). */
+    /** The medicine as Medicine Reminders keeps it, starting [start]. "As needed" has no reminders; the hours the label asks between two are kept. */
     fun med(r: Reading, start: Long = System.currentTimeMillis(), id: String? = null): Med {
         val day = MedLogic.startOfDay(start)
         val noteText = listOfNotNull(r.note.takeIf { it.isNotEmpty() }?.let { it.take(1).uppercase() + it.drop(1) }, "Label: ${r.directions}").joinToString(". ")
         val weekday = Calendar.getInstance().apply { timeInMillis = start }.get(Calendar.DAY_OF_WEEK)
-        var m = Med(name = r.name, dose = r.dose, note = noteText, pattern = r.pattern, start = day, paused = r.asNeeded,
+        var m = Med(name = r.name, dose = r.dose, note = noteText, pattern = if (r.asNeeded) Pattern.AS_NEEDED else r.pattern, start = day, gapHours = if (r.asNeeded) r.everyHours else null, maxADay = if (r.asNeeded) r.most else null,
             end = r.days?.takeIf { it > 0 }?.let { d -> Calendar.getInstance().apply { timeInMillis = day; add(Calendar.DAY_OF_YEAR, d - 1) }.timeInMillis })
         if (id != null) m = m.copy(id = id)
         if (r.times.isNotEmpty()) m = m.copy(times = r.times)
-        r.everyHours?.let { m = m.copy(everyHours = it, firstHour = r.firstHour, lastHour = r.lastHour) }
+        if (!r.asNeeded) r.everyHours?.let { m = m.copy(everyHours = it, firstHour = r.firstHour, lastHour = r.lastHour) }
         if (r.weekly) m = m.copy(weekdays = setOf(weekday))
         val s = r.supply; val p = r.perDose
         if (s != null && p != null) m = m.copy(supply = s, perDose = p, refillAt = maxOf(p, minOf(7 * p, s / 4)))

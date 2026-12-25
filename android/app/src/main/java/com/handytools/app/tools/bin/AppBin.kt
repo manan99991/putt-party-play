@@ -78,7 +78,10 @@ object AppBin {
     }
 
     /** Puts it back where it was, files first. The entry goes only when that worked. */
-    fun restore(ctx: Context, e: Entry): Boolean {
+    /** A file whose folder Tenzy can't reach any more: the page asks for the folder again. */
+    val needsFolder = MutableStateFlow<Entry?>(null)
+
+    fun restore(ctx: Context, e: Entry, into: android.net.Uri? = null): Boolean {
         val dir = File(root(ctx), e.id)
         // Contacts come back through the phone's own Contacts app: it opens the saved card and the person taps Import.
         if (e.kind == "contacts") {
@@ -89,6 +92,15 @@ object AppBin {
                     .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
             }.isSuccess
             return ok   // kept in the bin until 30 days, in case the import is cancelled
+        }
+        // A file from a folder of the person's goes back to that folder; without access to it any more, the folder is asked for again.
+        if (e.kind == "folderfile") {
+            val kept = dir.listFiles()?.firstOrNull() ?: return false
+            when (com.handytools.app.tools.reclaim.FileSpace.putBack(ctx, JSONObject(e.item), kept, into)) {
+                com.handytools.app.tools.reclaim.FileSpace.Back.DONE -> { dir.deleteRecursively(); save(ctx, all(ctx, purge = false).filter { it.id != e.id }); changed.value++; return true }
+                com.handytools.app.tools.reclaim.FileSpace.Back.NO_ACCESS -> { needsFolder.value = e; return false }
+                else -> return false
+            }
         }
         if (e.kind == "reminder") {
             if (runCatching { com.handytools.app.tools.builder.OwnReminders.putBack(ctx, JSONObject(e.item)) }.isFailure) return false
@@ -122,7 +134,7 @@ object AppBin {
 
     fun label(kind: String): String = when (kind) {
         "tool" -> "Helper"; "result" -> "Result"; "voiceNote" -> "Voice note"; "receipt" -> "Receipt"; "letter" -> "Letter"
-        "invoice" -> "Invoice"; "sheet" -> "Sheet"; "contacts" -> "Contacts"; "reminder" -> "Reminder"; "translation" -> "Translation"; else -> "Item"
+        "invoice" -> "Invoice"; "sheet" -> "Sheet"; "contacts" -> "Contacts"; "folderfile" -> "File"; "reminder" -> "Reminder"; "translation" -> "Translation"; else -> "Item"
     }
 
     private fun save(ctx: Context, list: List<Entry>) {

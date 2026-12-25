@@ -177,7 +177,7 @@ object TextWork {
 
     enum class Action(val title: String, val needsAI: Boolean) {
         FIX("Fix", false), REWRITE("Rewrite", true), SHORTEN("Shorten", false), EXPAND("Expand", true), BULLETS("Bullets", false),
-        SUMMARIZE("Summarize", false), REPLY("Reply", true), SUBJECT("Subject line", true)
+        SUMMARIZE("Summarize", false), REPLY("Reply", true), SUBJECT("Subject line", true), YOURS("Your way", true)
     }
     val tones = listOf("Clearer", "Friendlier", "More formal", "More casual", "Confident", "Apologetic", "Neutral")
     val answers = listOf("Yes", "Yes, but later", "No, sorry", "Ask for details", "Thank them")
@@ -191,10 +191,12 @@ object TextWork {
         Action.SUMMARIZE -> "Summarize this"
         Action.REPLY -> "Draft a " + tone.lowercase() + " reply"
         Action.SUBJECT -> "Suggest subject lines"
+        Action.YOURS -> "Do it my way"
     }
 
     /** What the phone's AI is asked for each job (the iPhone's instructions, word for word). */
-    fun instructions(a: Action, tone: String, answer: String): String = when (a) {
+    fun instructions(a: Action, tone: String, answer: String, wish: String = ""): String = when (a) {
+        Action.YOURS -> "Rewrite the user's text the way they ask: \"${wish.trim()}\". Keep every fact, name, number and date; invent nothing. Return only the finished text."
         Action.FIX -> "Correct spelling, grammar and punctuation. Keep the author's words, tone and formatting. Return only the corrected text."
         Action.REWRITE -> "Rewrite the text to be ${tone.lowercase()} while keeping its meaning and the author's voice. Return only the rewritten text."
         Action.SHORTEN -> "Cut the text to about half its length without losing any fact, name, number or request. Return only the shorter text."

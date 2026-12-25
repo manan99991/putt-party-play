@@ -94,12 +94,13 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.io.File
 
-private val TABS = listOf("Shrink", "Remove bg", "Redact", "Passport", "Strip location", "Convert", "Product photo", "Profile picture", "Fix a photo")
+private val TABS = listOf("Shrink", "Remove bg", "Redact", "Passport", "Strip location", "Convert", "Product photo", "Profile picture", "Fix a photo", "Crop")
 /** "What's it for?", asked of a photo first, in the iPhone's words: the job, what comes of it, and the tab that does it. */
 private val PHOTO_JOBS = listOf(
     Triple("Product photo for a listing", "On pure white, centered, square — sized for Amazon, eBay, Etsy or Marketplace", 6),
     Triple("Profile picture", "Your face centered for the round crop every app uses", 7),
     Triple("Fix a dark or dull photo", "Brighter, clearer, sharper — see exactly what changed", 8),
+    Triple("Crop, turn or straighten", "Any shape, level, full quality", 9),
     Triple("Passport or ID photo", "Measured to your country's rules, ready to print", 3),
     Triple("Cut out the subject", "The background removed, or a new one behind", 1),
     Triple("Make it smaller", "Under the size you choose, still sharp", 0),
@@ -691,9 +692,9 @@ fun MediaToolScreen() {
                 NoteText(com.handytools.app.I18n.t("The copy forgets where and when it was taken."))
                 if (hasVideo) NoteText(com.handytools.app.I18n.t("This is for photos. Choose one above."))
             }
-            in 6..8 -> {
+            in 6..9 -> {
                 // Photo Studio's jobs (the iPhone's): before → after with what changed, then Save or Share.
-                PhotoJobPanel(tab - 6, photo?.bitmap, photo?.name ?: "photo") { result = it; resultTransparent = false; resultDims = it?.let { b -> "${b.width}×${b.height}" } }
+                PhotoJobPanel(tab - 6, photo?.bitmap, photo?.name ?: "photo", photoUri) { result = it; resultTransparent = false; resultDims = it?.let { b -> "${b.width}×${b.height}" } }
                 if (hasVideo && !hasPhoto) NoteText(com.handytools.app.I18n.t("That one needs a photo — tap Choose photo above."))
             }
             else -> {

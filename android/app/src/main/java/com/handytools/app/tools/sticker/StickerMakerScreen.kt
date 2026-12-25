@@ -111,12 +111,56 @@ object StickerSession {
     /** Its page is on the screen. */
     internal var seen = 0
     private var turn = 0
+    /** From a video: the subject cut out of every frame of two seconds. "As filmed" plays them; the drawn moves work on the first one. */
+    var clip by mutableStateOf<List<Bitmap>>(emptyList())
+    var clipUri by mutableStateOf<Uri?>(null)
+    var clipLength by mutableStateOf(0.0)
+    var clipStart by mutableStateOf(0.0)
+    var clipProgress by mutableStateOf(0f)
+    private var clipJob: kotlinx.coroutines.Job? = null
+
+    /** A video was picked: find its busiest two seconds, then cut them out. */
+    fun video(ctx: Context, uri: Uri) {
+        if (cutting) return
+        val app = ctx.applicationContext
+        turn++; subjects = emptyList(); clip = emptyList(); error = null; note = null; again = emptyList(); ideas = emptyList()
+        clipUri = uri; cutting = true; cutDone = 0; cutTotal = VideoSticker.SHOTS; cutStarted = System.currentTimeMillis(); clipProgress = 0f
+        clipJob = scope.launch {
+            val len = VideoSticker.length(app, uri)
+            val at = VideoSticker.busiest(app, uri, len)
+            withContext(Dispatchers.Main) { clipLength = len; clipStart = at; cutting = false }
+            cutClip(app)
+        }
+    }
+
+    /** The subject out of every frame of the chosen two seconds. */
+    fun cutClip(ctx: Context) {
+        val u = clipUri ?: return
+        val app = ctx.applicationContext
+        clipJob?.takeIf { cutting }?.cancel()
+        cutting = true; cutDone = 0; cutTotal = VideoSticker.SHOTS; cutStarted = System.currentTimeMillis(); error = null; clipProgress = 0f
+        val at = clipStart
+        clipJob = scope.launch {
+            val made = VideoSticker.cuts(app, u, at, progress = { p -> scope.launch(Dispatchers.Main) { clipProgress = p; cutDone = (p * VideoSticker.SHOTS).toInt() } })
+            val look = made?.firstOrNull()?.let { StickerCut.look(it) }
+            withContext(Dispatchers.Main) {
+                cutting = false
+                if (made == null) { if (clip.isEmpty()) clipUri = null; error = VideoSticker.NONE; tell(app, "Didn't finish. Open it to see why."); return@withContext }
+                clip = made; subjects = listOf(made[0])
+                look?.let { labels = it.first; ideas = StickerLogic.ideas(it.first, it.second) }
+                tell(app, "Your stickers are ready.")
+            }
+        }
+    }
+
+    fun stopClip() { clipJob?.cancel(); cutting = false; if (clip.isEmpty()) clipUri = null }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     fun cut(ctx: Context, uris: List<Uri>) {
         if (cutting || uris.isEmpty()) return
         val app = ctx.applicationContext; val me = ++turn
         cutting = true; coming = false; before = null; cutDone = 0; cutTotal = uris.size; cutStarted = System.currentTimeMillis(); error = null; note = null; again = emptyList()
+        clip = emptyList(); clipUri = null
         scope.launch {
             val found = arrayOfNulls<Bitmap>(uris.size); val later = ArrayList<Int>()
             var unreadable = 0; var rough = false
@@ -179,7 +223,7 @@ object StickerSession {
         if (!DoneNotice.away() && seen == 0) { com.handytools.app.tools.KeptPages.readyAt = System.currentTimeMillis(); com.handytools.app.tools.KeptPages.ready = "sticker" }
     }
 
-    fun reset() { if (!cutting) { turn++; coming = false; before = null; subjects = emptyList(); error = null; note = null; again = emptyList(); ideas = emptyList() } }
+    fun reset() { if (!cutting) { turn++; clip = emptyList(); clipUri = null; coming = false; before = null; subjects = emptyList(); error = null; note = null; again = emptyList(); ideas = emptyList() } }
 }
 
 /** A see-through checkerboard, so the sticker's clear background reads as clear. */
@@ -205,6 +249,8 @@ private fun Playing(frames: List<Bitmap>, modifier: Modifier, label: String) {
     LaunchedEffect(frames) { while (frames.isNotEmpty()) { delay(62); i = (i + 1) % frames.size } }
     frames.getOrNull(i)?.let { Image(it.asImageBitmap(), label, modifier, contentScale = ContentScale.Fit) }
 }
+
+private fun clock(sec: Double): String { val t = sec.toInt(); return "%d:%02d".format(t / 60, t % 60) }
 
 private fun cacheFile(ctx: Context, name: String, bytes: ByteArray): File =
     File(File(ctx.cacheDir, "stickers").apply { mkdirs() }, name).also { it.writeBytes(bytes) }
@@ -243,6 +289,13 @@ fun StickerMakerScreen() {
     var message by remember { mutableStateOf<String?>(null) }
     var sheet by remember { mutableStateOf<Pair<File, Bitmap>?>(null) }
     var waResult by remember { mutableStateOf<String?>(null) }
+    var asFilmed by remember { mutableStateOf(false) }
+    // Each sticker its own words.
+    var ownWords by remember { mutableStateOf(false) }
+    val each = remember { mutableStateMapOf<Int, String>() }
+    fun styled(i: Int): Style = if (ownWords) style.copy(caption = each[i] ?: "") else style
+    val words = if (ownWords) each[current] ?: "" else style.caption
+    fun setWords(v: String) { val w = StickerLogic.caption(v); if (ownWords) each[current] = w else style = style.copy(caption = w) }
 
     fun resetActions() { saved = false; copied = false; message = null; waResult = null }
     val picker = com.handytools.app.tools.rememberManyPhotos(12) { uris: List<Uri> ->
@@ -250,6 +303,11 @@ fun StickerMakerScreen() {
     }
     val camera = rememberCamera { u -> current = 0; preview = null; resetActions(); s.cut(ctx, listOf(u)) }
     fun pick() = picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    // A moving sticker is made from one video at a time; a video handed over from another app comes in here too.
+    val videoPicker = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.VIDEO), busy = { s.cutting }) { u ->
+        if (u != null) { current = 0; preview = null; resetActions(); ownWords = false; each.clear(); s.video(ctx, u) }
+    }
+    LaunchedEffect(s.clip) { if (s.clip.isNotEmpty()) { asFilmed = true; animated = true } else asFilmed = false }
     val wa = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         waResult = if (r.resultCode == android.app.Activity.RESULT_OK) t("Added to WhatsApp. Find them under the sticker button in any chat.")
         else r.data?.getStringExtra("validation_error")?.let { t("WhatsApp didn't take the pack. Try again, or use Share.") }
@@ -264,23 +322,25 @@ fun StickerMakerScreen() {
 
     LaunchedEffect(s.before) { if (s.before != null) resetActions() }          // "Saved" was about the rough one
     // The big preview (after a short pause while fine-tuning), and the ten styles drawn on this photo.
-    LaunchedEffect(subjects, current, style) {
+    LaunchedEffect(subjects, current, style, ownWords, each[current]) {
         val subj = subjects.getOrNull(current) ?: return@LaunchedEffect
         delay(120)
-        preview = withContext(Dispatchers.Default) { StickerStudio.render(subj, style, 700) }
+        val st = styled(current)
+        preview = withContext(Dispatchers.Default) { StickerStudio.render(subj, st, 700) }
     }
-    LaunchedEffect(subjects, current, style.caption) {
+    LaunchedEffect(subjects, current, words) {
         val subj = subjects.getOrNull(current) ?: return@LaunchedEffect
         thumbs.clear()
         for (p in StickerLogic.presets) {
-            val made = withContext(Dispatchers.Default) { StickerStudio.render(subj, p.style.copy(caption = style.caption), 180) }
+            val made = withContext(Dispatchers.Default) { StickerStudio.render(subj, p.style.copy(caption = words), 180) }
             if (made != null) thumbs[p.id] = made
         }
     }
-    LaunchedEffect(preview, motion, animated) {
+    LaunchedEffect(preview, motion, animated, asFilmed) {
         val still = preview ?: return@LaunchedEffect
         if (!animated) return@LaunchedEffect
-        moving = withContext(Dispatchers.Default) { StickerMotion.frames(still, motion) }
+        val film = if (asFilmed) s.clip else emptyList(); val st = styled(current)
+        moving = withContext(Dispatchers.Default) { if (film.isEmpty()) StickerMotion.frames(still, motion) else VideoSticker.frames(film, st) }
     }
     LaunchedEffect(preview, animated) {
         val still = preview ?: return@LaunchedEffect
@@ -291,7 +351,9 @@ fun StickerMakerScreen() {
     }
 
     /** Every sticker in the pack at full size (1024) in the chosen style. */
-    suspend fun pack(): List<Bitmap> = withContext(Dispatchers.Default) { subjects.mapNotNull { StickerStudio.render(it, style, 1024) } }
+    suspend fun pack(): List<Bitmap> { val st = subjects.indices.map { styled(it) }; return withContext(Dispatchers.Default) { subjects.mapIndexedNotNull { i, b -> StickerStudio.render(b, st[i], 1024) } } }
+    /** The moving sticker's GIF: 0.09 s a frame as filmed, the drawn moves' own pace otherwise. */
+    fun gifOf(frames: List<Bitmap>): ByteArray? = if (asFilmed) VideoSticker.gif(frames) else StickerMotion.gif(frames)
 
     fun work(label: String, block: suspend () -> Unit) {
         if (working) return
@@ -304,11 +366,11 @@ fun StickerMakerScreen() {
         val plan = StickerLogic.packPlan(subjects.size, chosen)
         val made = withContext(Dispatchers.Default) {
             plan.mapNotNull { (i, preset) ->
-                val st = if (preset < 0) style else StickerLogic.presets[preset].style.copy(caption = style.caption)
+                val st = if (preset < 0) styled(i) else StickerLogic.presets[preset].style.copy(caption = styled(i).caption)
                 StickerStudio.render(subjects[i], st, 512)
             }
         }
-        val emo = List(made.size) { StickerLogic.emojis(style.caption, s.labels) }
+        val emo = plan.map { (i, _) -> StickerLogic.emojis(styled(i).caption, s.labels) }.take(made.size)
         val name = t("Tenzy stickers") + " " + java.text.SimpleDateFormat("d MMM", java.util.Locale.getDefault()).format(java.util.Date())
         // Animated: every sticker moves the way the preview does, in a pack of animated stickers (as on the iPhone).
         val id = if (animated) withContext(Dispatchers.Default) {
@@ -326,10 +388,13 @@ fun StickerMakerScreen() {
                     Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text("✂️", fontSize = 52.sp)
                         if (s.coming) com.handytools.app.tools.cutout.CutoutComingCard(rough = false)
-                        if (s.cutting) WorkProgress("Cutting out your stickers…", s.cutDone, s.cutTotal, s.cutStarted)
-                        else {
+                        if (s.cutting) {
+                            WorkProgress("Cutting out your stickers…", s.cutDone, s.cutTotal, s.cutStarted)
+                            if (s.clipUri != null) HSecondaryButton("Stop", Modifier.fillMaxWidth().testTag("sticker-stop")) { s.stopClip() }
+                        } else {
                             HPrimaryButton("Choose photos", Modifier.fillMaxWidth().testTag("sticker-pick")) { pick() }
                             HSecondaryButton("Take a photo", Modifier.fillMaxWidth().testTag("tool-camera")) { camera() }
+                            HSecondaryButton("From a video", Modifier.fillMaxWidth().testTag("sticker-video")) { videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
                         }
                         s.note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
                         s.error?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("sticker-error")) }
@@ -343,7 +408,7 @@ fun StickerMakerScreen() {
             Box(Modifier.fillMaxWidth().height(300.dp).clip(RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
                 Checker(Modifier.fillMaxSize())
                 when {
-                    animated && moving.isNotEmpty() -> Playing(moving, Modifier.fillMaxSize().padding(8.dp).testTag("sticker-preview"), t("Animated sticker") + ": " + t(motion.title))
+                    animated && moving.isNotEmpty() -> Playing(moving, Modifier.fillMaxSize().padding(8.dp).testTag("sticker-preview"), t("Animated sticker") + ": " + t(if (asFilmed) "As filmed" else motion.title))
                     !animated && preview != null -> Image(preview!!.asImageBitmap(), t("Your sticker"), Modifier.fillMaxSize().padding(12.dp).testTag("sticker-preview"), contentScale = ContentScale.Fit)
                     // The cut-out itself, while its style is being drawn.
                     else -> Image(subjects.first().asImageBitmap(), t("Your sticker"), Modifier.fillMaxSize().padding(12.dp), contentScale = ContentScale.Fit)
@@ -362,11 +427,26 @@ fun StickerMakerScreen() {
 
             if (animated) {
                 Text(t("Move"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onBackground)
-                Motion.values().toList().chunked(3).forEach { row ->
+                (listOf<Motion?>(null).filter { s.clip.isNotEmpty() } + Motion.values().toList()).chunked(3).forEach { row ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        row.forEach { m ->
-                            val on = m == motion
-                            Column(Modifier.weight(1f).clickable { motion = m; resetActions() }.testTag("motion-${m.id}")
+                        row.forEach { mm ->
+                            if (mm == null) {
+                                // The video's own movement.
+                                Column(Modifier.weight(1f).clickable { asFilmed = true; resetActions() }.testTag("motion-filmed").semantics { contentDescription = t("As filmed") },
+                                    horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Box(Modifier.fillMaxWidth().height(84.dp).clip(RoundedCornerShape(12.dp))
+                                        .border(if (asFilmed) 3.dp else 1.dp, if (asFilmed) HandyColors.Accent else Handy.palette.border, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
+                                        Checker(Modifier.fillMaxSize())
+                                        Playing(s.clip, Modifier.fillMaxSize().padding(4.dp), t("As filmed"))
+                                    }
+                                    Text(t("As filmed"), fontSize = 12.sp, maxLines = 1, fontWeight = if (asFilmed) FontWeight.Bold else FontWeight.Normal,
+                                        color = if (asFilmed) HandyColors.Accent else MaterialTheme.colorScheme.onBackground)
+                                }
+                                return@forEach
+                            }
+                            val m: Motion = mm
+                            val on = m == motion && !asFilmed
+                            Column(Modifier.weight(1f).clickable { asFilmed = false; motion = m; resetActions() }.testTag("motion-${m.id}")
                                 .semantics { contentDescription = t(m.title) }, horizontalAlignment = Alignment.CenterHorizontally) {
                                 Box(Modifier.fillMaxWidth().height(84.dp).clip(RoundedCornerShape(12.dp))
                                     .border(if (on) 3.dp else 1.dp, if (on) HandyColors.Accent else Handy.palette.border, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
@@ -383,6 +463,17 @@ fun StickerMakerScreen() {
                 }
             }
 
+            if (s.clip.isNotEmpty() && s.clipLength > VideoSticker.SECONDS + 0.2) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(t("The moment"), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                    androidx.compose.material3.Slider(s.clipStart.toFloat(), { s.clipStart = it.toDouble() }, Modifier.weight(1f).testTag("sticker-moment").semantics { contentDescription = t("The moment") },
+                        enabled = !s.cutting, valueRange = 0f..maxOf(0.1f, (s.clipLength - VideoSticker.SECONDS).toFloat()), onValueChangeFinished = { resetActions(); s.cutClip(ctx) })
+                    Text(clock(s.clipStart), fontSize = 12.sp)
+                }
+                if (s.cutting) WorkProgress("Cutting out your stickers…", s.cutDone, s.cutTotal, s.cutStarted)
+            }
+            s.error?.takeIf { s.clip.isNotEmpty() }?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+
             if (subjects.size > 1) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     subjects.forEachIndexed { i, b ->
@@ -395,6 +486,10 @@ fun StickerMakerScreen() {
                     }
                 }
                 Text(t("Your style applies to the whole pack."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                Row(Modifier.fillMaxWidth().testTag("sticker-own-words"), verticalAlignment = Alignment.CenterVertically) {
+                    Text(t("Own words on each sticker"), Modifier.weight(1f), fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)
+                    androidx.compose.material3.Switch(ownWords, { on -> if (on) subjects.indices.forEach { if (each[it] == null) each[it] = style.caption }; ownWords = on; resetActions() })
+                }
             }
 
             Text(t("Style"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onBackground)
@@ -418,12 +513,12 @@ fun StickerMakerScreen() {
                 }
             }
 
-            OutlinedTextField(style.caption, { style = style.copy(caption = StickerLogic.caption(it)); resetActions() }, Modifier.fillMaxWidth().testTag("sticker-words"),
+            OutlinedTextField(words, { setWords(it); resetActions() }, Modifier.fillMaxWidth().testTag("sticker-words"),
                 label = { Text(t("Words on it (optional)")) }, placeholder = { Text(t("e.g. LOL, Yay, Miss you")) }, singleLine = true)
             if (s.ideas.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 s.ideas.forEach { w ->
                     val said = t(w)
-                    HChip(said, style.caption == said) { style = style.copy(caption = if (style.caption == said) "" else said); resetActions() }
+                    HChip(said, words == said) { setWords(if (words == said) "" else said); resetActions() }
                 }
             }
 
@@ -478,7 +573,7 @@ fun StickerMakerScreen() {
             } else {
                 HPrimaryButton("Share animated sticker", Modifier.fillMaxWidth().testTag("sticker-share-animated"), enabled = !working && moving.isNotEmpty()) {
                     work("Making your animated sticker…") {
-                        val gif = withContext(Dispatchers.Default) { StickerMotion.gif(moving) }
+                        val gif = withContext(Dispatchers.Default) { gifOf(moving) }
                         if (gif == null) message = t("Couldn't make the animated sticker. Try another move.")
                         else Share.file(ctx, cacheFile(ctx, "Sticker.gif", gif), "image/gif")
                     }
@@ -486,16 +581,19 @@ fun StickerMakerScreen() {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HSecondaryButton(if (copied) "Copied" else "Copy", Modifier.weight(1f), enabled = !working && moving.isNotEmpty()) {
                         work("Making your animated sticker…") {
-                            val gif = withContext(Dispatchers.Default) { StickerMotion.gif(moving) }
+                            val gif = withContext(Dispatchers.Default) { gifOf(moving) }
                             copied = gif != null && copyToClipboard(ctx, cacheFile(ctx, "Sticker.gif", gif))
                             message = if (copied) t("Copied — paste it into any chat") else t("Couldn't make the animated sticker. Try another move.")
                         }
                     }
                     HSecondaryButton(if (saved) "Saved" else if (subjects.size > 1) t("Save all") + " (${subjects.size})" else "Save to gallery", Modifier.weight(1f), enabled = !working && !saved && moving.isNotEmpty()) {
-                        val m = motion
+                        val m = motion; val film = if (asFilmed) moving else emptyList()
                         work("Making your animated stickers…") {
-                            val made = pack()
-                            val ok = withContext(Dispatchers.Default) {
+                            val made = if (film.isEmpty()) pack() else emptyList()
+                            val ok = if (film.isNotEmpty()) withContext(Dispatchers.Default) {
+                                val g = VideoSticker.gif(film)
+                                g != null && MediaEngine.saveToGallery(ctx, "Tenzy sticker ${System.currentTimeMillis()}.gif", "image/gif", MediaEngine.Kind.IMAGE, g) != null
+                            } else withContext(Dispatchers.Default) {
                                 made.mapIndexed { i, b ->
                                     val g = StickerMotion.gif(StickerMotion.frames(b, m)) ?: return@mapIndexed false
                                     MediaEngine.saveToGallery(ctx, "Tenzy sticker ${System.currentTimeMillis()}-$i.gif", "image/gif", MediaEngine.Kind.IMAGE, g) != null

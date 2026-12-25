@@ -205,6 +205,12 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                 Spacer(Modifier.height(14.dp))
                 HPrimaryButton(I18n.t(when (kind) { ShrinkKind.BOTH -> "Find the biggest photos & videos"; ShrinkKind.VIDEOS -> "Find big videos"; ShrinkKind.PHOTOS -> "Find big photos" }),
                     Modifier.fillMaxWidth().testTag("${kind.tag}-find")) { askAndScan() }
+                if (kind == ShrinkKind.BOTH) {
+                    var files by remember { mutableStateOf(false) }
+                    Spacer(Modifier.height(8.dp))
+                    HSecondaryButton(I18n.t("Files too: PDFs, recordings, videos in folders"), Modifier.fillMaxWidth().testTag("reclaim-files")) { files = true }
+                    if (files) FileSpacePage { files = false }
+                }
                 if (kind != ShrinkKind.BOTH) Spacer(Modifier.height(8.dp))
                 if (kind != ShrinkKind.BOTH) HSecondaryButton(I18n.t("Free up space in bulk (photos + videos)"), Modifier.fillMaxWidth()) { openTool?.invoke("reclaim") }
             }

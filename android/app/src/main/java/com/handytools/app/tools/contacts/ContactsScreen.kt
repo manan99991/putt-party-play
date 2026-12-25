@@ -121,6 +121,8 @@ fun ContactsScreen() {
     var showTransfer by remember { mutableStateOf(false) }
     var pendingMerge by remember { mutableStateOf<List<List<ContactRec>>?>(null) }
     var opened by remember { mutableStateOf<Person?>(null) }
+    var tidyNames by remember { mutableStateOf(false) }
+    var preview by remember { mutableStateOf<List<ContactRec>?>(null) }
 
     fun reload() {
         if (!allowed) return
@@ -228,7 +230,7 @@ fun ContactsScreen() {
                                 val sub = (rec.numbers + rec.emails).take(2).joinToString(" · ")
                                 if (sub.isNotEmpty()) Text(com.handytools.app.I18n.t(sub), fontSize = 12.sp, color = Handy.palette.textSecondary)
                             }
-                            HSecondaryButton(t("Merge") + " ${g.size} " + t("into one"), Modifier.fillMaxWidth(), enabled = !busy) { pendingMerge = listOf(g) }
+                            HSecondaryButton(t("See the merged card"), Modifier.fillMaxWidth().testTag("merge-see"), enabled = !busy) { preview = g }
                         }
                     }
                 }
@@ -238,6 +240,16 @@ fun ContactsScreen() {
                 if (noName.isNotEmpty()) TidyRow(t("No name at all"), noName.size) { finding = Finding(setOf(Filter.NO_FIRST, Filter.NO_LAST)) }
                 if (empty.isNotEmpty()) TidyRow(t("Empty — nothing saved"), empty.size) { finding = Finding(setOf(Filter.NO_PHONE, Filter.NO_EMAIL, Filter.NO_ADDRESS)) }
             } else if (loading) WorkProgress("Reading your contacts…")
+            HCard(Modifier.fillMaxWidth().testTag("tidy-names"), onClick = { tidyNames = true }) {
+                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("Aa", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = HandyColors.Accent); Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(t("Tidy names and numbers"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+                        Text(t("Names in capitals, mistyped emails, numbers saved twice."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                    }
+                    Text("›", fontSize = 22.sp, color = Handy.palette.textSecondary)
+                }
+            }
             HCard(Modifier.fillMaxWidth().testTag("move-contacts"), onClick = { showTransfer = true }) {
                 Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("⇄", fontSize = 24.sp, color = HandyColors.Accent); Spacer(Modifier.width(12.dp))
@@ -272,6 +284,17 @@ fun ContactsScreen() {
                 }
             }) { Text(if (gs.size == 1) t("Merge") else t("Merge all")) } },
             dismissButton = { TextButton({ pendingMerge = null }) { Text(t("Cancel")) } })
+    }
+    if (tidyNames) ContactsTidyPage(onClose = { tidyNames = false }, changed = { reload() })
+    preview?.let { g ->
+        val ids = g.map { it.contactId.toString() }.toSet()
+        MergePreviewPage(people.filter { it.id in ids }, g.size, onClose = { preview = null }) { name ->
+            busy = true
+            scope.launch {
+                val ok = withContext(Dispatchers.IO) { runCatching { ContactsEngine.merge(ctx, g); MergeLook.settle(ctx, g.flatMap { it.rawIds }, name) }.isSuccess }
+                busy = false; note = if (ok) t("Merged.") else t("Couldn't merge those contacts."); reload()
+            }
+        }
     }
     if (showTransfer) ContactsTransferDialog(onDismiss = { showTransfer = false }, onChanged = { reload() })
     opened?.let { p -> PersonDialog(p, groups) { opened = null; reload() } }
