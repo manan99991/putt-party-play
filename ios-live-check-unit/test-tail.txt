@@ -1,40 +1,40 @@
-2026-12-25 11:25:07.342847-0600 HandyTools[63892:1318871] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:07.465373-0600 HandyTools[63892:1318871] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:07.555942-0600 HandyTools[63892:1320122] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:08.912312-0600 HandyTools[63892:1323639] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:09.084690-0600 HandyTools[63892:1323700] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:09.263361-0600 HandyTools[63892:1320122] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:09.336326-0600 HandyTools[63892:1320122] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:09.478714-0600 HandyTools[63892:1323700] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:09.511286-0600 HandyTools[63892:1319711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:09.630679-0600 HandyTools[63892:1319711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:09.748473-0600 HandyTools[63892:1320122] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:09.894350-0600 HandyTools[63892:1323639] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:09.980945-0600 HandyTools[63892:1319711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:10.357879-0600 HandyTools[63892:1323639] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:10.401004-0600 HandyTools[63892:1323639] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:10.438008-0600 HandyTools[63892:1323639] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:10.533003-0600 HandyTools[63892:1319711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:10.636855-0600 HandyTools[63892:1319711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:10.672609-0600 HandyTools[63892:1318871] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:10.806219-0600 HandyTools[63892:1318871] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:11.160572-0600 HandyTools[63892:1318871] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:11.310221-0600 HandyTools[63892:1323700] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:11.760301-0600 HandyTools[63892:1320122] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:11.794837-0600 HandyTools[63892:1319711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:12.030214-0600 HandyTools[63892:1319711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:12.184272-0600 HandyTools[63892:1319711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:12.616578-0600 HandyTools[63892:1319711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:12.644587-0600 HandyTools[63892:1319711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:12.686899-0600 HandyTools[63892:1319711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:12.813958-0600 HandyTools[63892:1323700] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:14.997583-0600 HandyTools[63892:1319711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:15.031090-0600 HandyTools[63892:1323639] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:15.227447-0600 HandyTools[63892:1326183] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:15.334815-0600 HandyTools[63892:1326183] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:15.382856-0600 HandyTools[63892:1326183] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:15.490251-0600 HandyTools[63892:1323700] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:15.745086-0600 HandyTools[63892:1319711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:15.802268-0600 HandyTools[63892:1320122] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:16.306607-0600 HandyTools[63892:1320122] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-25 11:25:21.661690-0600 HandyTools[63892:1319711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.PlanCompleteTests testNothingIsInvented]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.PlanCompleteTests testTheWordsOwnSettingsAreUsed]' started.
+Test Case '-[HandyToolsTests.PlanCompleteTests testTheWordsOwnSettingsAreUsed]' passed (0.021 seconds).
+Test Case '-[HandyToolsTests.PlanCompleteTests testWhatCantBeDoneIsSaid]' started.
+Test Case '-[HandyToolsTests.PlanCompleteTests testWhatCantBeDoneIsSaid]' passed (0.117 seconds).
+Test Suite 'PlanCompleteTests' passed at 2026-12-25 11:33:47.069.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.216 (0.216) seconds
+Test Suite 'PlanKeepTests' started at 2026-12-25 11:33:47.070.
+Test Case '-[HandyToolsTests.PlanKeepTests testALockedPDFObeysEveryWord]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testALockedPDFObeysEveryWord]' passed (0.169 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testAModelSuggestsWhatTheRulesCouldntPlace]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testAModelSuggestsWhatTheRulesCouldntPlace]' passed (0.037 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testAModelThatAgreesIsThePlan]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testAModelThatAgreesIsThePlan]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testAModelThatDoesTheOppositeIsCaught]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testAModelThatDoesTheOppositeIsCaught]' passed (0.023 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testAnUnclearDontIsAskedAboutAndNeverBuilt]' passed (0.162 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testAPartAStepDoesIsAStep]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testAPartAStepDoesIsAStep]' passed (0.043 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testASlowOrSilentModelLeavesTheRules]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testASlowOrSilentModelLeavesTheRules]' passed (0.033 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testAWrongAnswerIsNeverBuilt]' passed (0.192 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testEveryValueSaidIsInThePlanOrMissing]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testEveryValueSaidIsInThePlanOrMissing]' passed (0.249 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testItStartsWithWhatWasNamed]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testItStartsWithWhatWasNamed]' passed (0.135 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testNoPlanStartsFromSomethingElse]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testNoPlanStartsFromSomethingElse]' passed (8.284 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testNothingIsSentUnasked]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testNothingIsSentUnasked]' passed (0.120 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testNothingReadFromPapersOrPhotosMayLeaveThePhone]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testNothingReadFromPapersOrPhotosMayLeaveThePhone]' passed (1.858 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testNothingRunsThatThePlanDoesntShow]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testNothingRunsThatThePlanDoesntShow]' passed (7.743 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testPicturesBecomeTheSameFilesAsInTheirOwnTools]' started.
+Test Case '-[HandyToolsTests.PlanKeepTests testPicturesBecomeTheSameFilesAsInTheirOwnTools]' passed (12.145 seconds).
+Test Case '-[HandyToolsTests.PlanKeepTests testStepsLeaveNothingOut]' started.
+2026-12-25 11:34:19.501299-0600 HandyTools[63892:1339066] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
