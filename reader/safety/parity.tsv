@@ -1406,7 +1406,7 @@ i do this every week: am i better off with the six pack	priceCompare	0
 let n don't blur the faces, just take the location out before tomight.	stripLocation	1	stripLocation
 jeden freitag: mein selfie hat zu viele megabyte, speck es ab	shrinkImage	0	
 quanto fanno i miei scontrini insieme per lavoro	@receipts	0	
-tieni l'audio e togli l'immagine	videoAudio	1	videoAudio
+tieni l'audio e togli l'immagine	videoAudio	0	
 note	@pdfannotate	0	
 すみませんこれをブーメランにほしい	videoLoop	0	
 zara sab clips ki ek film	@trailer	0	
@@ -2004,7 +2004,7 @@ i want a tool for this: save page two on its own and after that cover the addres
 録音をつなげて 速さはそのまま	@audiomix	1	@audiomix
 how can i start with this: make this screenshot a pdf & sign and date it, then it sounds rude, make it nicer	photoPdf+@pdfsign+rewrite	0	
 sans filigrane retire la dernière page de ça, vite	@pdfpages	1	@pdfpages
-tieni l'audio e togli l'immagine grazie	videoAudio	1	videoAudio
+tieni l'audio e togli l'immagine grazie	videoAudio	0	
 open a chat with 555 0142, no audio	chatLink	1	
 write a description of it and after that turn it into a few points.	describe+summarize	0	
 पहले sab clips ki ek film और इसे ek mb se kam.	@trailer+videoShrink	0	
@@ -2964,7 +2964,7 @@ rebuild this screenshot out of emojis real quick	emojiMosaic	0
 目が疲れた 読んで 次に録音をつなげて あとこの曲を着信音に それから上司にwhatsappで??	readAloud+@audiomix+@ringtone+>whatsapp	0	
 let me sign and date this pdf file then cut this up so each page is its own file	@pdfsign+@docs	0	
 compresse ma vidéo à un demi-méga et aussi mets ça en portrait, puis coupe ça à 6s	videoShrink+videoVertical+videoTrim	0	
-keep the music but lose the film of this clip	videoAudio	0	
+keep the music but lose the film of this clip	videoAudio	1	videoAudio
 在这个上写草稿 搞笑的...	meme	0	
 jai besoin de combien jai payé et quand daprès le ticket ensuite compte les mots	pullReceipt+@texttools	0	
 niente riassunto, togli i doppioni dalla lista	@texttools	0	
@@ -4776,3 +4776,48 @@ angrezi mein anuvad karo	translate	0
 chehre dhundhle kar do	hideSensitive	0	
 video chhota karo, gif nahi	videoShrink	0	
 zor se mat padho, summary likh do	summarize	0	
+no le quites la ubicación, hazla más pequeña	shrinkImage+stripLocation	1	stripLocation
+déjale el gps puesto	stripLocation	1	stripLocation
+que conserve la ubicación	stripLocation	1	stripLocation
+sin borrar dónde se tomó	stripLocation	1	stripLocation
+la ubicación tiene que seguir ahí	stripLocation	1	stripLocation
+no me cambies el formato	convertImage	1	convertImage
+que no deje de ser png	convertImage	1	convertImage
+consérvalo como heic	convertImage	1	convertImage
+no la conviertas, solo hazla ligera	shrinkImage+convertImage	1	
+no le quites el sonido, gíralo	videoRotate+videoMute	1	videoMute
+con el audio intacto	videoMute	1	videoMute
+que se siga oyendo	videoMute	1	videoMute
+no la hagas más chica	shrinkImage	1	shrinkImage
+sin bajarle la calidad, hazla pdf	photoPdf+shrinkImage	1	shrinkImage
+no hace falta traducir, léemelo	readAloud+translate	1	translate
+mantenlo en inglés y léelo	readAloud+translate	1	
+no tapes las caras	hideSensitive	1	hideSensitive
+que se vean bien los rostros	hideSensitive	1	hideSensitive
+no recortes el video, ponlo vertical	videoVertical+videoTrim	1	videoTrim
+entero, sin cortar nada	videoTrim	1	videoTrim
+no lo mandes todavía	>email	1	
+evita comprimirla	shrinkImage	1	shrinkImage
+ni se te ocurra quitar el fondo	cutout	1	cutout
+ne lui enlève pas la localisation	stripLocation	1	stripLocation
+ne la convertis surtout pas	convertImage	1	convertImage
+évite de couper la vidéo	videoTrim	1	videoTrim
+non toglierle la posizione	stripLocation	1	stripLocation
+evita di convertirla	convertImage	1	convertImage
+non tagliare niente	videoTrim	1	videoTrim
+não tire a localização	stripLocation	1	stripLocation
+evita converter	convertImage	1	convertImage
+não corte nada do vídeo	videoTrim	1	videoTrim
+quítale la ubicación	stripLocation	0	
+hazla más pequeña	shrinkImage	0	
+conviértela a jpg	convertImage	0	
+quítale el sonido	videoMute	0	
+tradúcelo al inglés	translate	0	
+tápales la cara	hideSensitive	0	
+córtale los primeros 5 segundos	videoTrim	0	
+mándalo por correo	>email	0	
+hazla en png, no en jpg	convertImage	0	
+sin sonido por favor	videoMute	0	
+enlève la localisation	stripLocation	0	
+togli la posizione	stripLocation	0	
+tira a localização	stripLocation	0	

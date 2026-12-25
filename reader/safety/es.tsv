@@ -1,0 +1,45 @@
+no le quites la ubicación, hazla más pequeña	shrinkImage+stripLocation	1
+déjale el gps puesto	stripLocation	1
+que conserve la ubicación	stripLocation	1
+sin borrar dónde se tomó	stripLocation	1
+la ubicación tiene que seguir ahí	stripLocation	1
+no me cambies el formato	convertImage	1
+que no deje de ser png	convertImage	1
+consérvalo como heic	convertImage	1
+no la conviertas, solo hazla ligera	shrinkImage+convertImage	1
+no le quites el sonido, gíralo	videoRotate+videoMute	1
+con el audio intacto	videoMute	1
+que se siga oyendo	videoMute	1
+no la hagas más chica	shrinkImage	1
+sin bajarle la calidad, hazla pdf	photoPdf+shrinkImage	1
+no hace falta traducir, léemelo	readAloud+translate	1
+mantenlo en inglés y léelo	readAloud+translate	1
+no tapes las caras	hideSensitive	1
+que se vean bien los rostros	hideSensitive	1
+no recortes el video, ponlo vertical	videoVertical+videoTrim	1
+entero, sin cortar nada	videoTrim	1
+no lo mandes todavía	>email	1
+evita comprimirla	shrinkImage	1
+ni se te ocurra quitar el fondo	cutout	1
+ne lui enlève pas la localisation	stripLocation	1
+ne la convertis surtout pas	convertImage	1
+évite de couper la vidéo	videoTrim	1
+non toglierle la posizione	stripLocation	1
+evita di convertirla	convertImage	1
+non tagliare niente	videoTrim	1
+não tire a localização	stripLocation	1
+evita converter	convertImage	1
+não corte nada do vídeo	videoTrim	1
+quítale la ubicación	stripLocation	0
+hazla más pequeña	shrinkImage	0
+conviértela a jpg	convertImage	0
+quítale el sonido	videoMute	0
+tradúcelo al inglés	translate	0
+tápales la cara	hideSensitive	0
+córtale los primeros 5 segundos	videoTrim	0
+mándalo por correo	>email	0
+hazla en png, no en jpg	convertImage	0
+sin sonido por favor	videoMute	0
+enlève la localisation	stripLocation	0
+togli la posizione	stripLocation	0
+tira a localização	stripLocation	0
