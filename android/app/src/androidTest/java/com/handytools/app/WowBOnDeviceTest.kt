@@ -100,13 +100,16 @@ class WowBOnDeviceTest {
         assertEquals(listOf("Hello there.", "We start at nine!", "Bring the plans?"), l.map { it.text })
         assertEquals(0.0, l[0].at!!, 0.01); assertTrue(l.zipWithNext().all { (a, b) -> a.at!! < b.at!! }); assertTrue(l.last().at!! < 30.0)
         val long = NoteLine.spread((1..40).joinToString(" ") { "word$it" }, 20.0)
-        assertEquals(listOf(18, 18, 4), long.map { it.text.split(" ").size }); assertEquals(listOf(0.0, 9.0, 18.0), long.map { it.at })
+        assertEquals(listOf(18, 18, 4), long.map { it.text.split(" ").size })
+        // Each line's moment is where it starts in the words, by letters: the words before it over all the words.
+        val total = long.sumOf { it.text.length }.toDouble(); var before = 0
+        assertEquals(long.map { l -> (Math.round(20.0 * before / total * 10) / 10.0).also { before += l.text.length } }, long.map { it.at })
         assertEquals(listOf(null), NoteLine.spread("No length here", 0.0).map { it.at })
     }
 
     /** A kept note: its sound, its timed lines and names come back after closing; the sound plays from a line at 2× and is sent as an .m4a. */
     @Test fun aKeptNoteKeepsItsSoundLinesAndNamesAndPlaysFromALine() {
-        val src = asset("files/sound.m4a"); val ms = com.handytools.app.tools.power.VoiceAudio.durationMs(src); assertTrue("test sound has a length", ms > 1500)
+        val src = asset("tools-b/nodate.m4a"); val ms = com.handytools.app.tools.power.VoiceAudio.durationMs(src); assertTrue("test sound has a length", ms > 1500)
         val lines = listOf(NoteLine(0.0, "Call Anna today."), NoteLine(ms / 2000.0, "Then buy milk.", "Sam"))
         val n = com.handytools.app.tools.power.VoiceNotes.add(ctx, src, "Call Anna today. Then buy milk.", ms, lines = lines)
         try {
@@ -132,7 +135,7 @@ class WowBOnDeviceTest {
 
     /** The note's page: tap a line to hear it, change the words (moments kept), and it's all there when the page is opened again. */
     @Test fun theNotePageChangesTheWordsAndKeepsThem() {
-        val src = asset("files/sound.m4a"); val ms = com.handytools.app.tools.power.VoiceAudio.durationMs(src)
+        val src = asset("tools-b/nodate.m4a"); val ms = com.handytools.app.tools.power.VoiceAudio.durationMs(src)
         val n = com.handytools.app.tools.power.VoiceNotes.add(ctx, src, "We meet on friday at tree.\nBring the plans.", ms, "Team", kind = "meeting",
             lines = listOf(NoteLine(0.0, "We meet on friday at tree.", "Sam"), NoteLine(1.0, "Bring the plans.")))
         try {
