@@ -41,6 +41,7 @@ object HealthTools {
     @Suppress("UNUSED_PARAMETER") fun boot(ctx: Context) {}
 
     @Suppress("UNUSED_PARAMETER") fun rearm(ctx: Context) {}
+    @Suppress("UNUSED_PARAMETER") fun book(ctx: Context, gone: Boolean = false) {}
 
     data class Running(val title: String, val line: String, val route: String)
     @Suppress("UNUSED_PARAMETER") fun running(ctx: Context): Running? = null

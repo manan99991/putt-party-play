@@ -156,9 +156,9 @@ fun VideoHubScreen(initialUri: Uri? = null) {
                     VMode.SHRINK -> VideoMake.shrink(ctx, v, under, tell)?.let {
                         VResult(it.file, "video/mp4", MediaEngine.Kind.VIDEO, note = if (it.same) Smaller.ALREADY else if (it.file.length() <= under) null else "Smallest we could make it on this phone.", whole = true, replaces = true)
                     }
-                    VMode.TRIM -> VideoMake.trim(ctx, v, (trimStart * 1000).toLong(), (trimEnd * 1000).toLong(), tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
-                    VMode.CONVERT -> VideoMake.mp4(ctx, v, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO, whole = true) }
-                    VMode.MUTE -> VideoMake.mute(ctx, v, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
+                    VMode.TRIM -> VideoMake.trim(ctx, v, (trimStart * 1000).toLong(), (trimEnd * 1000).toLong(), tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO, note = VideoMake.takeNote()) }
+                    VMode.CONVERT -> VideoMake.mp4(ctx, v, tell)?.let { VideoMake.takeNote().let { n -> VResult(it, "video/mp4", MediaEngine.Kind.VIDEO, note = n, whole = n == null) } }
+                    VMode.MUTE -> VideoMake.mute(ctx, v, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO, note = VideoMake.takeNote()) }
                     VMode.SPEED -> VideoMake.speed(ctx, v, rate, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO, note = Pace.silent(ctx, v, rate)) }
                     VMode.AUDIO -> VideoSteps.audio(ctx, v)?.let {
                         val out = File(ctx.cacheDir, "Tenzy-audio-${System.currentTimeMillis()}.m4a"); out.writeBytes(it)
@@ -169,7 +169,8 @@ fun VideoHubScreen(initialUri: Uri? = null) {
                 }
             }
             working = false
-            if (r == null) { status = com.handytools.app.tools.PhoneRoom.why(ctx, failText(m)); return@long }
+            // A damaged file is said to be damaged, in plain words, not "try again".
+            if (r == null) { status = com.handytools.app.tools.PhoneRoom.why(ctx, withContext(Dispatchers.IO) { runCatching { com.handytools.app.tools.DamagedFile.why(ctx, v, ctx.contentResolver.getType(v) ?: "video/mp4", "") }.getOrNull() }?.let { I18n.t(it) } ?: failText(m)); return@long }
             Usage.use(ctx, "video", Limits.FREE_VIDEO_PER_DAY)
             result = r; status = r.note
             HandyHaptics.success(ctx)

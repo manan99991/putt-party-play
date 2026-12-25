@@ -421,8 +421,7 @@ private fun open(ctx: Context, url: String) {
 }
 
 private fun copy(ctx: Context, text: String) {
-    val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    cm.setPrimaryClip(ClipData.newPlainText("Tenzy", text))
+    com.handytools.app.tools.LongCopy.copy(ctx, "Tenzy", text)
     Toast.makeText(ctx, I18n.t("Copied"), Toast.LENGTH_SHORT).show()
 }
 

@@ -80,7 +80,7 @@ fun OldMedicinesScreen() {
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 HSecondaryButton("Copy", Modifier.weight(1f).testTag("oldmeds-copy")) {
-                    (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Tenzy", OldMedicines.text(list))); note = "Copied."
+                    com.handytools.app.tools.LongCopy.copy(ctx, "Tenzy", OldMedicines.text(list)); note = "Copied."
                 }
                 HSecondaryButton("Save as a file", Modifier.weight(1f).testTag("oldmeds-save")) { runCatching { save.launch("Medicine list.txt") }.onFailure { note = "Couldn't save it there. Use Share instead." } }
             }

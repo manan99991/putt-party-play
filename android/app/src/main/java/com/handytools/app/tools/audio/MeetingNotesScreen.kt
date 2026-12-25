@@ -117,7 +117,7 @@ fun MeetingNotesScreen() {
 }
 
 private fun copy(ctx: Context, text: String) {
-    (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)?.setPrimaryClip(ClipData.newPlainText("Tenzy", text))
+    com.handytools.app.tools.LongCopy.copy(ctx, "Tenzy", text)
 }
 
 @Composable

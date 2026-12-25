@@ -76,7 +76,7 @@ object Describe {
             // Nothing is built past a "don't" that has no place, or on a size that couldn't be read.
             var dont = PlanDont.settle(ask, c, cannot); dont.ask?.let { if (!answered) return PlanDont.question(ask, it); dont = PlanDont.Settled(null, (dont.not + "“$it”").distinct()) }
             PlanDont.size(ask, c)?.let { if (!answered) return PlanDont.sizeQuestion(ask, it, c); dont = PlanDont.Settled(null, dont.not + "“$it”") }
-            val plan = Said.Plan(c, answered || a.sure && dont.not.isEmpty() && PlanFill.unexplained(plain, c, PlanDont.parts(ask)).isEmpty(), dont.not, a.elsewhere?.route, a.unlocks, near.filter { it != a.elsewhere?.route }.take(2), PlanFill.more(ask, c, a.cannot.filterNot { PlanHeld.has(it, c) || PlanHeld.source(it, plain, c) } + named.filter(PlanNamed::offers).map { "“$it”" }))
+            val plan = Said.Plan(c, answered || a.sure && dont.not.isEmpty() && PlanFill.unexplained(plain, c, PlanDont.parts(ask)).isEmpty(), dont.not, a.elsewhere?.route, a.unlocks, colouring(dont.not, near).filter { it != a.elsewhere?.route }.take(2), PlanFill.more(ask, c, a.cannot.filterNot { PlanHeld.has(it, c) || PlanHeld.source(it, plain, c) } + named.filter(PlanNamed::offers).map { "“$it”" }))
             // The meaning search is a second opinion: when it's clear about another tool, that comes first and the steps are one tap away.
             // Steps that do every part of it are what was asked for.
             if (!a.sure || a.cannot.any { !PlanHeld.has(it, c) && !PlanHeld.source(it, plain, c) }) NearTools.rather(ask, c)?.let { r -> return Said.Own(r, emptyList(), near.filter { it != r }.take(2), plan) }
@@ -94,9 +94,12 @@ object Describe {
         return PlanFill.settings(ask, Chain(java.util.UUID.randomUUID().toString(), "", listOf(Step(b, defaults(b))))).let { it.copy(name = ChainPlanner.named(it)) }
     }
     /** Nothing was read from the words: the nearest tools, and the step whose own examples come closest. Never steps for something else altogether. */
+    internal fun colouring(cannot: List<String>, near: List<String>): List<String> =
+        if (cannot.any { "color to a black and white" in it }) (listOf("media") + near.filter { it !in setOf("cleanup", "myphone", "videofx", "colorvision") }).distinct() else near
     private fun none(ask: String, cannot: List<String>, near: List<String>): Said.None {
         val steps = if (PlanReader.outside(PlannerWords.tidy(PlanReader.english(ask))) || PlanSaid.hear(PlannerWords.tidy(PlanReader.english(ask)), ask).missing.isNotEmpty()) null else PlanFill.closest(ask)
-        return Said.None(cannot, near.take(3), steps?.let { c -> Said.Plan(c, false, cannot, null, false, emptyList(), PlanFill.more(ask, c, cannot)) })
+        // Colouring an old photo isn't clearing out old photos or the phone's age: the photo tools are what come nearest (iPhone: Photo Studio).
+        return Said.None(cannot, colouring(cannot, near).take(3), steps?.let { c -> Said.Plan(c, false, cannot, null, false, emptyList(), PlanFill.more(ask, c, cannot)) })
     }
 
     /** Words nobody said aren't written on their picture: the plan asks for them. Both sides of a card go on one page as they are. */
