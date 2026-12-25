@@ -95,9 +95,15 @@ class OwnPlan(private val reader: OwnReader, say: List<String>) {
      * unless the safety rule has any doubt about it (then the page stays neutral); null means show the page as before.
      * sure = true only when the words are quiet (SafetyGate.quiet) and the reader is at least ACT sure: then it may go ahead.
      */
+    /** The learned check on the sentence alone (no file marks, as it was trained): does it limit or forbid something? */
+    fun limits(words: String): Boolean = reader.read(words.lowercase(java.util.Locale.ROOT).takeIf { it.length == words.length } ?: words).limits >= reader.limitsAt
+    /** The gate for the next update: ask when the word lists OR the learned check fire. */
+    fun ask(words: String, steps: List<String>): Boolean = SafetyGate.shouldAsk(words, steps) || limits(words)
     fun firstChoice(words: String, rules: List<List<String>>, kind: String? = null, count: String = "1", shows: List<String> = emptyList()): Settled? {
         val b = rules.firstOrNull()
-        if (b != null && b != listOf("?") && b != NONE && !SafetyGate.shouldAsk(words, b)) return null
+        val fired = limits(words)
+        if (b != null && b != listOf("?") && b != NONE && !SafetyGate.shouldAsk(words, b) && !fired) return null
+        if (fired) return null   // the learned check fired: the neutral page, nothing highlighted
         val h = reader.read(words.lowercase(java.util.Locale.ROOT).takeIf { it.length == words.length } ?: words, kind, count, shows)
         val a = h.steps.first().filter { it != "none" }
         if (a.isEmpty() || SafetyGate.shouldAsk(words, a) || SafetyGate.touches(words, a)) return null   // any doubt about the reader's plan: the neutral page, nothing highlighted

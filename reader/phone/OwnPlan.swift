@@ -173,8 +173,12 @@ extension Wish {
     /// unless the safety rule has any doubt about it (then the page stays neutral). It never acts on its own; nil means show the page as before.
     static let act = 0.9
     /// May the reader's plan go ahead by itself? Only when the words give the safety rule nothing to weigh and it is sure.
-    static func readerActs(_ words: String, _ steps: [String], chance: Double) -> Bool { SafetyGate.quiet(words, steps) && chance >= act }
-    static func firstChoice(_ words: String, rulesSteps: [String]?, rulesAsk: Bool, heard: Heard) -> [String]? {
+    /// limitsFired: OwnReader's learned check on the sentence alone (heard.limits >= reader.limitsAt, read with no file marks).
+    static func readerActs(_ words: String, _ steps: [String], chance: Double, limitsFired: Bool) -> Bool { !limitsFired && SafetyGate.quiet(words, steps) && chance >= act }
+    /// The gate for the next update: ask when the word lists OR the learned check fire.
+    static func ask(_ words: String, _ steps: [String], limitsFired: Bool) -> Bool { limitsFired || SafetyGate.shouldAsk(words, steps) }
+    static func firstChoice(_ words: String, rulesSteps: [String]?, rulesAsk: Bool, heard: Heard, limitsFired: Bool) -> [String]? {
+        if limitsFired { return nil }   // the learned check fired: the neutral page, nothing highlighted
         if let b = rulesSteps, !rulesAsk, b != ["none"], !SafetyGate.shouldAsk(words, b) { return nil }
         guard let a = heard.plans.first?.filter({ $0 != "none" }), !a.isEmpty else { return nil }
         return SafetyGate.shouldAsk(words, a) || SafetyGate.touches(words, a) ? nil : a   // any doubt about the reader's plan: the neutral page, nothing highlighted

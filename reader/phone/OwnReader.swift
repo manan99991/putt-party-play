@@ -11,6 +11,8 @@ final class OwnReader: @unchecked Sendable {
         var scores: [(id: String, score: Float)] = [], values: [(kind: String, range: Range<Int>)] = []
         /// Every step over the line in the best plan, with how sure each one is.
         var chances: [String: Double] = [:]
+        /// The learned "this sentence limits or forbids something" score (safety/limits.txt); 0 when no head is loaded.
+        var limits = 0.0
     }
     private static let unk = 3, heads = 4
     private static let fetch: Set<String> = ["readText", "pdfText", "speechText", "videoAudio", "pageText", "cleanText", "@fileviewer"]
@@ -123,7 +125,22 @@ final class OwnReader: @unchecked Sendable {
         out.steps = plans(on, off, order); out.chance = sure(on, off, out.steps.first ?? []); out.mustNot = (0..<I).filter { off[$0] > 0 }.map { items[$0] }
         out.scores = routes.indices.sorted { route[$0] > route[$1] }.map { (routes[$0], route[$0]) }
         for s in out.steps.first ?? [] { if let i = items.firstIndex(of: s) { out.chances[s] = Double(1 / (1 + exp(-on[i]))) } }
+        out.limits = limits(g, off)
         return out
+    }
+    private var lim: [Double] = [], limB = 0.0
+    private(set) var limitsAt = 1.0
+    /// Loads safety/limits.txt: the threshold and bias, then mean, spread and weight for each of the 260 numbers.
+    func loadLimits(_ text: String) {
+        let rows = text.split(separator: "\n").filter { !$0.hasPrefix("#") && !$0.isEmpty }.map { $0.split(separator: "\t").map { Double($0) ?? 0 } }
+        guard let first = rows.first, first.count >= 2 else { return }
+        limitsAt = first[0]; limB = first[1]; lim = rows.dropFirst().flatMap { $0.prefix(3) }
+    }
+    private func limits(_ g: [Float], _ off: [Float]) -> Double {
+        if lim.isEmpty { return 0 }
+        let top = off.sorted(by: >); var x = g.map(Double.init); x.append(Double(top[0])); x += top.prefix(3).map(Double.init)
+        var z = limB; for i in x.indices { z += lim[3 * i + 2] * (x[i] - lim[3 * i]) / lim[3 * i + 1] }
+        return 1 / (1 + exp(-z))
     }
     /// How likely the whole plan is: every step in it and every step left out.
     private func sure(_ on: [Float], _ off: [Float], _ steps: [String]) -> Double { var s = 0.0; for i in on.indices { let x = off[i] > 0 ? -9 : Double(on[i]); s += log(1 / (1 + exp(steps.contains(items[i]) ? -x : x)) + 1e-9) }; return exp(s) }
