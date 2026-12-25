@@ -37,10 +37,12 @@ object Describe {
             val choices = ArrayList<Pair<String, Said.Plan?>>()
             // Today's rules already left out what the words ruled out: the plan stands as it is, no question.
             if (off.isEmpty() || gone.isEmpty()) return r
+            // Every step named as ruled out is the request itself ("write out my recording, don't translate it" names the writing out): the words
+            // asked for it, so it isn't what they ruled out. The plan stands.
+            if (rest.steps.isEmpty() && rest.finish == null && !rest.collage && !rest.gif) return r
             run {
                 // First, what the words asked for: the plan without what they ruled out. Nothing runs from here; the plan page comes next.
-                if (rest.steps.isEmpty() && rest.finish == null && !rest.collage && !rest.gif) choices += I18n.t("Keep it as it is") to null
-                else if (rest.problem() == null) choices += I18n.f("Leave out: %@", gone.joinToString(", ")) to Said.Plan(rest.copy(name = ChainPlanner.named(rest)), false, r.not, r.elsewhere, r.unlocks, r.near, r.more)
+                if (rest.problem() == null) choices += I18n.f("Leave out: %@", gone.joinToString(", ")) to Said.Plan(rest.copy(name = ChainPlanner.named(rest)), false, r.not, r.elsewhere, r.unlocks, r.near, r.more)
                 choices += I18n.f("Do it all, also: %@", gone.joinToString(", ")) to r
             }
             return Said.Ask(I18n.t("Check this before Tenzy goes on"), choices.first().first to ask0, plans = choices)
