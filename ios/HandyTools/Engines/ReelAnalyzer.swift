@@ -43,7 +43,8 @@ enum ReelAnalyzer {
         let up = CGRect(origin: .zero, size: n).applying(tr)
         let size = CGSize(width: abs(up.width), height: abs(up.height))
         // A still made into a clip (a photo) has no movement: one look is enough, and it's marked as a photo.
-        let photo = url.lastPathComponent.hasPrefix("photo-") || (d <= 3.05 && audio == nil && fps <= 31 && await isStill(a, d))
+        var photo = url.lastPathComponent.hasPrefix("photo-")
+        if !photo, d <= 3.05, audio == nil, fps <= 31 { photo = await isStill(a, d) }
         var looks = await frames(a, length: d, photo: photo, progress: progress)
         if let audio, !photo { mergeLoudness(await loudness(a, audio, length: d), into: &looks) }
         var things: [String] = []

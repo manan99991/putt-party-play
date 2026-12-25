@@ -234,7 +234,8 @@ final class ReelEngineTests: XCTestCase {
             XCTAssertEqual(n, CGSize(width: 1080, height: 1920), "\(st.id): not full size")
             let fps = try await vt.load(.nominalFrameRate)
             XCTAssertEqual(Double(fps), Double(e.plan.fps), accuracy: 2, "\(st.id): frame rate")
-            XCTAssertFalse(try await asset.loadTracks(withMediaType: .audio).isEmpty, "\(st.id): no sound")
+            let au = try await asset.loadTracks(withMediaType: .audio)
+            XCTAssertFalse(au.isEmpty, "\(st.id): no sound")
 
             // The middle of every shot (away from transitions and titles).
             let shots = e.plan.shots
@@ -293,7 +294,8 @@ final class ReelEngineTests: XCTestCase {
         let asset = AVURLAsset(url: out)
         let d = try await asset.load(.duration).seconds
         XCTAssertEqual(d, ps.last!.end, accuracy: 0.4, "\(name): length")
-        XCTAssertFalse(try await asset.loadTracks(withMediaType: .audio).isEmpty, "\(name): no sound")
+        let au = try await asset.loadTracks(withMediaType: .audio)
+        XCTAssertFalse(au.isEmpty, "\(name): no sound")
         // A card is black with bright words; every shot part shows the clips, never black, never washed out.
         let card = try XCTUnwrap(ps.first { $0.kind == .card })
         let cp = try await frames(out, at: [card.start + card.length / 2])[0]
