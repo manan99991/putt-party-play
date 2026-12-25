@@ -44,6 +44,30 @@ Everything compiles, app and tests, with the release merged up to 92557e55e. Onl
 - WowShowTests: 5 passed (among them a finished square Beat Reel cut on the person's own song, beat read back at 0.5 s); then it stuck in Apple's language reader under Put Me In's own-scene check. Fixed in a4262e426 with a 3-second limit; not yet re-run.
 - Every other group has not run. No tool is fully proven with its finished file yet, and no page has been looked at.
 
+## Next: bulk space saving beyond Photos (planned, not built)
+
+Asked for 25 Dec. Starts only after Shrink Videos makes its copy of a video with sound again. iPhone first; Android (af3446a62ea743481) follows once the iPhone version is proven with finished files.
+
+**Where it looks.** Free up space gets a fourth choice, "Files", beside All, Videos and Photos. It looks in Tenzy's own files (results, kept work, recordings) and in folders the person picks in Files ("Add a folder", remembered with the system's bookmark, so it is asked once). An app can't look through the whole phone, so it says so in one line: "Tenzy can only look in folders you add."
+
+**What it finds,** biggest first, each with the space it would free:
+- Videos in those folders: the same three strengths as Shrink Videos (Same picture, Smaller, Smallest), the same HEVC copy, the same frame-by-frame check.
+- PDFs over 2 MB: SizeTarget.pdf, pages kept as text where they are text; shown only when the copy is at least 20% and 300 KB smaller.
+- Voice recordings and audio over 5 MB: AAC at the bitrate the audio needs (speech 64 kbit/s mono, music 160 kbit/s stereo), same length checked.
+- Old downloads: files not opened for 90 days or more. These are only shown, never shrunk or removed by themselves; the person ticks what goes.
+
+**How it works, the same rules as Photos.**
+- Nothing is ticked that wasn't looked at.
+- Every copy is made and checked first: same length, same page count, picture match for videos. A copy that fails the check isn't offered, and it says why.
+- Each item is previewed before anything changes: play both, open both PDFs side by side, hear both.
+- Live progress with the time left, Stop, carries on in the background, notifies when done (only once the person has left the app).
+- The copy is saved next to the original under the same name. The original goes to Files' own Recently Deleted (FileManager.trashItem); where a folder has no Recently Deleted, it goes to Tenzy's Recently deleted (AppBin), 30 days. The note about this has a "don't show this for a month" box.
+- Swipe to select many. All nine languages.
+
+**How it will be proven.** Real files with known answers: a 40 MB video with sound, a 12 MB scanned PDF, a 30-minute voice memo, an old download. The finished copies are read back for length, pages, picture match and size; the originals are checked to be in Recently Deleted. The pure parts (what counts as big, old, worth it) also run on Linux.
+
+**For Android:** the same four kinds and limits. Folders come from the system folder picker (persisted URI permission), originals go to the system trash where the folder supports it, else to Tenzy's bin.
+
 ## What was added, exactly (for Android)
 
 The words are English keys; the other eight languages are in `ios/HandyTools/translations.json`.
