@@ -1,11 +1,60 @@
 Building for debugging...
 [Constructing description]
-[Pre-planning 1 / 95]
+[Planning 1 / 95]
 [Planning deferred tasks]
 [27 / 49] Logic
-error: SwiftCompile normal x86_64 failed with a nonzero exit code. Command line:     cd /home/runner/work/putt-party-play/putt-party-play/.github
-/home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/FunnySums.swift:15:5: [1;31merror: [1;39mexpected expression in container literal[0;0m
-Failed frontend command:
-/usr/share/swift/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/FunnySums.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/ReadingPlace.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/RecentFiles.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/ReelPlan.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/ReelShape.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/Shim.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/ShotLook.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/TrailerPlan.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/TripSums.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/WhenWords.swift -target x86_64-unknown-linux-gnu -disable-objc-interop -I /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Products/Debug-linux-x86_64 -module-cache-path /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/ModuleCache.noindex -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 5 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -external-plugin-path /usr/share/swift/usr/lib/swift/host/plugins/testing\#/usr/share/swift/usr/bin/swift-plugin-server -validate-clang-modules-once -clang-build-session-file /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /home/runner/work/putt-party-play/putt-party-play/.github -enable-anonymous-context-mangled-names -file-compilation-dir /home/runner/work/putt-party-play/putt-party-play/.github -Xcc -fno-omit-frame-pointer -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Products/Debug-linux-x86_64/include -Xcc -I/home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/DerivedSources-normal/x86_64 -Xcc -I/home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/DerivedSources/x86_64 -Xcc -I/home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name Logic -package-name wow_a_linux -const-gather-protocols-file /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/Objects-normal/x86_64/Logic_const_extract_protocols.json -in-process-plugin-server-path /usr/share/swift/usr/lib/swift/host/libSwiftInProcPluginServer.so -plugin-path /usr/share/swift/usr/lib/swift/host/plugins -plugin-path /usr/share/swift/usr/local/lib/swift/host/plugins -emit-module-doc-path /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/Objects-normal/x86_64/Modules/Logic.swiftdoc -emit-module-source-info-path /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/Objects-normal/x86_64/Modules/Logic.swiftsourceinfo -emit-objc-header-path /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/Objects-normal/x86_64/Logic-Swift.h -serialize-diagnostics-path /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/Objects-normal/x86_64/Logic-primary-emit-module.dia -emit-dependencies-path /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/Objects-normal/x86_64/Logic-primary-emit-module.d -parse-as-library -o /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/Objects-normal/x86_64/Modules/Logic.swiftmodule
-error: Build failed
-error: fatalError
+[32 / 54] Logic
+[33 / 54] Logic
+[44 / 60] Logic
+[49 / 60] LogicTests-product
+[53 / 61] LogicTests-product
+[57 / 64] LogicTests-test-runner
+[61 / 64] LogicTests-test-runner
+[65 / 65] LogicTests-test-runner
+Build complete! (13.60 secs)
+Test Suite 'All tests' started at 2026-12-25 04:24:49.736
+Test Suite 'Debug-linux-x86_64.xctest' started at 2026-12-25 04:24:49.799
+Test Suite 'LogicTests' started at 2026-12-25 04:24:49.799
+Test Case 'LogicTests.testAlikeAndSets' started at 2026-12-25 04:24:49.799
+Test Case 'LogicTests.testAlikeAndSets' passed (0.096 seconds)
+Test Case 'LogicTests.testClimbIgnoresTheWobble' started at 2026-12-25 04:24:49.895
+Test Case 'LogicTests.testClimbIgnoresTheWobble' passed (0.107 seconds)
+Test Case 'LogicTests.testReadingGoesOnWhereItStopped' started at 2026-12-25 04:24:50.002
+Test Case 'LogicTests.testReadingGoesOnWhereItStopped' passed (0.002 seconds)
+Test Case 'LogicTests.testSharpIsNeverBlurryAndBlurredIs' started at 2026-12-25 04:24:50.004
+Test Case 'LogicTests.testSharpIsNeverBlurryAndBlurredIs' passed (0.528 seconds)
+Test Case 'LogicTests.testTheLastFilesComeBackAndTheOldestGo' started at 2026-12-25 04:24:50.533
+Test Case 'LogicTests.testTheLastFilesComeBackAndTheOldestGo' passed (0.363 seconds)
+Test Case 'LogicTests.testTheShapes' started at 2026-12-25 04:24:50.896
+Test Case 'LogicTests.testTheShapes' passed (0.0 seconds)
+Test Case 'LogicTests.testTimesAreUnderstoodInNineLanguages' started at 2026-12-25 04:24:50.896
+Test Case 'LogicTests.testTimesAreUnderstoodInNineLanguages' passed (0.727 seconds)
+Test Suite 'LogicTests' passed at 2026-12-25 04:24:51.623
+	 Executed 7 tests, with 0 failures (0 unexpected) in 1.823 (1.823) seconds
+Test Suite 'ShowLogicTests' started at 2026-12-25 04:24:51.623
+Test Case 'ShowLogicTests.testAnotherJokeGoesWhereItsLoudAndFree' started at 2026-12-25 04:24:51.623
+Test Case 'ShowLogicTests.testAnotherJokeGoesWhereItsLoudAndFree' passed (0.001 seconds)
+Test Case 'ShowLogicTests.testCardsFadeInGrowAndTheTitleFlashesHardest' started at 2026-12-25 04:24:51.623
+Test Case 'ShowLogicTests.testCardsFadeInGrowAndTheTitleFlashesHardest' passed (0.0 seconds)
+Test Case 'ShowLogicTests.testCutsFollowAnyBeat' started at 2026-12-25 04:24:51.623
+Test Case 'ShowLogicTests.testCutsFollowAnyBeat' passed (0.0 seconds)
+Test Case 'ShowLogicTests.testJokeTimes' started at 2026-12-25 04:24:51.623
+Test Case 'ShowLogicTests.testJokeTimes' passed (0.0 seconds)
+Test Case 'ShowLogicTests.testTheCutsFillEveryMomentAndTheSlowShotsAreSlow' started at 2026-12-25 04:24:51.624
+Test Case 'ShowLogicTests.testTheCutsFillEveryMomentAndTheSlowShotsAreSlow' passed (0.0 seconds)
+Test Case 'ShowLogicTests.testTheMomentIsTheLaughAndTheLooksArriveOnTime' started at 2026-12-25 04:24:51.624
+Test Case 'ShowLogicTests.testTheMomentIsTheLaughAndTheLooksArriveOnTime' passed (0.0 seconds)
+Test Case 'ShowLogicTests.testThePlanCutsOnTheBeat' started at 2026-12-25 04:24:51.624
+Test Case 'ShowLogicTests.testThePlanCutsOnTheBeat' passed (0.0 seconds)
+Test Case 'ShowLogicTests.testTheShapeIsWholeBarsWithItsCardsAndHits' started at 2026-12-25 04:24:51.624
+Test Case 'ShowLogicTests.testTheShapeIsWholeBarsWithItsCardsAndHits' passed (0.0 seconds)
+Test Suite 'ShowLogicTests' passed at 2026-12-25 04:24:51.624
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-12-25 04:24:51.624
+	 Executed 15 tests, with 0 failures (0 unexpected) in 1.825 (1.825) seconds
+Test Suite 'All tests' passed at 2026-12-25 04:24:51.624
+	 Executed 15 tests, with 0 failures (0 unexpected) in 1.825 (1.825) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.4.3 (ba0861fb203553c)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
