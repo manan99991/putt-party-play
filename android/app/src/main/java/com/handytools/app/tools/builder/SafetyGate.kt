@@ -5,6 +5,11 @@ package com.handytools.app.tools.builder
 // Tenzy asks one question instead. A negation that is part of a planned step's own request
 // ("without sound" for mute) does not count. ownNegations = lines "step<TAB>words" from own-negations.txt.
 object SafetyGate {
+    /** Android's own pattern engine already reads letters and word edges in every script, and refuses Java's (?U) flag outright (the rule
+     *  crashed on the phone). On a plain computer (the tests) the flag stays, so both read the same. */
+    private val DALVIK = System.getProperty("java.vm.name").orEmpty().contains("Dalvik", ignoreCase = true)
+    private fun rx(p: String, vararg o: RegexOption) = Regex(if (DALVIK) p.replace("(?U)", "") else p, o.toSet())
+
     @Volatile private var loaded = false
     /** The lists ship inside the app (and the plain tests), so they're there without anything being set up first. */
     private fun ready() {
@@ -21,7 +26,7 @@ object SafetyGate {
     fun ids(c: Chain): List<String> = (when { c.collage -> listOf("@collage"); c.gif -> listOf("@gifmaker"); else -> emptyList() }) + c.steps.map { it.block.id } +
         listOfNotNull(when (c.finish?.kind) { "mail" -> ">email"; "message" -> ">message"; "whatsapp" -> ">whatsapp"; else -> null })
 
-    private val NEG = Regex("(?U)(?:\\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\\w*|stop|skip|as it is|included|se queda\\w*|nicht|kein\\w*|ohne|lass\\w*|evit\\w*|[ée]vit\\w*|ni se te ocurra|ni se le ocurra|guai a|behalt\\w*|bleib\\w*|nichts|sin|nunca|d[eé]ja\\w*|d[eé]j[ae]lo\\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\\w*|ne|pas|sans|jamais|laisse\\w*|garde\\w*|non|senza|mai|niente|lascia\\w*|tieni|não|nao|sem|deixa\\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|なくていい|なくても|なくて大丈夫|ないように|やめて|じゃなく|ではなく|変えず|まま|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)", RegexOption.IGNORE_CASE)
+    private val NEG = rx("(?U)(?:\\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\\w*|stop|skip|as it is|included|se queda\\w*|nicht|kein\\w*|ohne|lass\\w*|evit\\w*|[ée]vit\\w*|ni se te ocurra|ni se le ocurra|guai a|behalt\\w*|bleib\\w*|nichts|sin|nunca|d[eé]ja\\w*|d[eé]j[ae]lo\\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\\w*|ne|pas|sans|jamais|laisse\\w*|garde\\w*|non|senza|mai|niente|lascia\\w*|tieni|não|nao|sem|deixa\\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|なくていい|なくても|なくて大丈夫|ないように|やめて|じゃなく|ではなく|変えず|まま|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)", RegexOption.IGNORE_CASE)
     private val CJ = Regex("[\\u0900-\\u097f\\u3040-\\u30ff\\u4e00-\\u9fff]")
     private val WORD = Regex("[\\p{L}\\p{M}\\p{N}_']+")
     private val STOP = setOf("a","an","as","das","de","den","der","die","ein","eine","el","en","es","esto","il","isso","it","la","le","les","lo","me","my","o","os","que","se","that","the","this","to","un","una","ça")
@@ -51,7 +56,7 @@ object SafetyGate {
         }
         return ftConvert?.containsMatchIn(t) != true
     }
-    private val LIKE = Regex("(?U)\\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\\w*)\\s+\\w+\\s+(?:as|que|como|come|wie)\\b")
+    private val LIKE = rx("(?U)\\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\\w*)\\s+\\w+\\s+(?:as|que|como|come|wie)\\b")
 
     /** same.tsv: "same<TAB>regex" and "topic<TAB>step|step<TAB>regex" lines. */
     fun loadSame(text: String) {
@@ -59,7 +64,7 @@ object SafetyGate {
         for (l in text.lines()) {
             if (l.startsWith("#") || l.isBlank()) continue
             val f = l.split('\t')
-            if (f[0] == "ftype:types") ftTypes = Regex("(?U)" + f[1]) else if (f[0] == "ftype:convert") ftConvert = Regex("(?U)" + f[1]) else if (f[0] == "ftype:keep") ftKeep = Regex("(?U)" + f[1]) else if (f[0] == "ftype:hold") ftHold = Regex("(?U)" + f[1]) else if (f[0] == "same") same = Regex("(?U)" + f[1]) else if (f[0].startsWith("kind:")) kk += Triple(f[0].substring(5), f[1].split('|').toSet(), Regex("(?U)" + f[2])) else if (f[0].startsWith("same:")) e += f[0].substring(5) to Regex("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), Regex("(?U)" + f[2]))
+            if (f[0] == "ftype:types") ftTypes = rx("(?U)" + f[1]) else if (f[0] == "ftype:convert") ftConvert = rx("(?U)" + f[1]) else if (f[0] == "ftype:keep") ftKeep = rx("(?U)" + f[1]) else if (f[0] == "ftype:hold") ftHold = rx("(?U)" + f[1]) else if (f[0] == "same") same = rx("(?U)" + f[1]) else if (f[0].startsWith("kind:")) kk += Triple(f[0].substring(5), f[1].split('|').toSet(), rx("(?U)" + f[2])) else if (f[0].startsWith("same:")) e += f[0].substring(5) to rx("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), rx("(?U)" + f[2]))
         }
         topics = t; extra = e; kinds = kk
     }
@@ -96,9 +101,9 @@ object SafetyGate {
         return k.joinToString(" ")
     }
 
-    private val CUT = Regex("(?U)[,，、。;；!?！？:]|\\b(?:then|and then|after that|also|but|and|luego|después|pero|y|depois|mas|e|ensuite|puis|mais|et|dann|danach|aber|und|poi|quindi|ma|phir|aur|lekin|par)\\b|そして|それから|でも|然后|但是|但|再|फिर|और|लेकिन")
-    private val BACK = Regex("(?U)(?:[\\u0900-\\u097f\\u3040-\\u30ff\\u4e00-\\u9fff]|\\bmat\\b|\\bnahi\\w*|\\brehne\\b|\\bkeep|\\bleave|\\bstay|bleib|lass|behalt|garde|d[eé]j|lascia|deixa|mant[eé]|reste|resta|fica|queda|stays?\\b|remain|sigue|continua|tal cual|tel quel|as it is|as is)")
-    private val TW = Regex("(?U)[\\u3040-\\u30ff\\u4e00-\\u9fff]+|[\\w\\u0900-\\u097f]+")
+    private val CUT = rx("(?U)[,，、。;；!?！？:]|\\b(?:then|and then|after that|also|but|and|luego|después|pero|y|depois|mas|e|ensuite|puis|mais|et|dann|danach|aber|und|poi|quindi|ma|phir|aur|lekin|par)\\b|そして|それから|でも|然后|但是|但|再|फिर|और|लेकिन")
+    private val BACK = rx("(?U)(?:[\\u0900-\\u097f\\u3040-\\u30ff\\u4e00-\\u9fff]|\\bmat\\b|\\bnahi\\w*|\\brehne\\b|\\bkeep|\\bleave|\\bstay|bleib|lass|behalt|garde|d[eé]j|lascia|deixa|mant[eé]|reste|resta|fica|queda|stays?\\b|remain|sigue|continua|tal cual|tel quel|as it is|as is)")
+    private val TW = rx("(?U)[\\u3040-\\u30ff\\u4e00-\\u9fff]+|[\\w\\u0900-\\u097f]+")
     private val CJK = Regex("[\\u3040-\\u30ff\\u4e00-\\u9fff]")
     private var words: Map<String, Set<String>> = emptyMap()
 
@@ -130,18 +135,21 @@ object SafetyGate {
         return (if (back) t.substring(a, m.range.first) else "") + " " + t.substring(m.range.last + 1, z)
     }
 
-    private val MORE = Regex("(?U)^\\s*(?:\\S+\\s+){0,4}?(?:mais|m[aá]s|plus|pi[uù]|more|mehr|zyada|z[iy]ada)\\b")
-    private val LOSS = Regex("(?U)\\b(?:without (?:losing|any loss)|sin perder|sans perdre|senza perdere|sem perder|ohne (?:\\w+ )?(?:verlust|zu verlieren)|bina (?:quality )?kharab)")
+    private val MORE = rx("(?U)^\\s*(?:\\S+\\s+){0,4}?(?:mais|m[aá]s|plus|pi[uù]|more|mehr|zyada|z[iy]ada)\\b")
+    private val LOSS = rx("(?U)\\b(?:without (?:losing|any loss)|sin perder|sans perdre|senza perdere|sem perder|ohne (?:\\w+ )?(?:verlust|zu verlieren)|bina (?:quality )?kharab)")
     private val LEAVEMAKE = Regex("d[eé]ix|d[eé]j|laiss|lasci")
-    private val ONLY = Regex("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:keep|leave|deja|laisse|lascia|deixa|behalte|lass|rakh[\\w\\u0900-\\u097f]*|garde|tieni|mant[eé]n)\\s+(?:[\\w\\u0900-\\u097f]+\\s+)?(?:only|just|solo|s[oó]lo|seulement|uniquement|nur|soltanto|apenas|s[oó]|sirf|bas)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))|(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:only|just|solo|s[oó]lo|seulement|nur|soltanto|apenas|sirf|bas)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f])).{0,60}(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:keep|deja|garde|tieni|behalt[\\w\\u0900-\\u097f]*|mant[eé]n|deixa|rakh[\\w\\u0900-\\u097f]*)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))")
-    private val ORIG = Regex("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:keep|save|leave|deja|guarda|garde|conserve|tieni|mant[eé]n|behalte|rakh[\\w\\u0900-\\u097f]*)\\s+(?:the\\s+|my\\s+|los\\s+|las\\s+|les\\s+|gli\\s+|os\\s+|as\\s+|die\\s+)?(?:originals?|original files?|copies|copy|backups?|originales|originaux|originali|originais|originale)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))")
-    private val GONE = Regex("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:taken out|take out|out|off|remov[\\w\\u0900-\\u097f]*|strip[\\w\\u0900-\\u097f]*|delet[\\w\\u0900-\\u097f]*|erase[\\w\\u0900-\\u097f]*|wipe[\\w\\u0900-\\u097f]*|gone|quita[\\w\\u0900-\\u097f]*|quitad[ao]|elimina[\\w\\u0900-\\u097f]*|borra[\\w\\u0900-\\u097f]*|enl[eè]v[\\w\\u0900-\\u097f]*|supprim[\\w\\u0900-\\u097f]*|retir[\\w\\u0900-\\u097f]*|togli[\\w\\u0900-\\u097f]*|rimuov[\\w\\u0900-\\u097f]*|cancella[\\w\\u0900-\\u097f]*|tira[\\w\\u0900-\\u097f]*|remov[\\w\\u0900-\\u097f]*|apag[\\w\\u0900-\\u097f]*|entfern[\\w\\u0900-\\u097f]*|l[oö]sch[\\w\\u0900-\\u097f]*|weg|hata[\\w\\u0900-\\u097f]*|nikal[\\w\\u0900-\\u097f]*)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))|消|削除|取って|删|去掉|हटा")
+    private val ONLY = rx("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:keep|leave|deja|laisse|lascia|deixa|behalte|lass|rakh[\\w\\u0900-\\u097f]*|garde|tieni|mant[eé]n)\\s+(?:[\\w\\u0900-\\u097f]+\\s+)?(?:only|just|solo|s[oó]lo|seulement|uniquement|nur|soltanto|apenas|s[oó]|sirf|bas)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))|(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:only|just|solo|s[oó]lo|seulement|nur|soltanto|apenas|sirf|bas)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f])).{0,60}(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:keep|deja|garde|tieni|behalt[\\w\\u0900-\\u097f]*|mant[eé]n|deixa|rakh[\\w\\u0900-\\u097f]*)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))")
+    private val ORIG = rx("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:keep|save|leave|deja|guarda|garde|conserve|tieni|mant[eé]n|behalte|rakh[\\w\\u0900-\\u097f]*)\\s+(?:the\\s+|my\\s+|los\\s+|las\\s+|les\\s+|gli\\s+|os\\s+|as\\s+|die\\s+)?(?:originals?|original files?|copies|copy|backups?|originales|originaux|originali|originais|originale)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))")
+    private val GONE = rx("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:taken out|take out|out|off|remov[\\w\\u0900-\\u097f]*|strip[\\w\\u0900-\\u097f]*|delet[\\w\\u0900-\\u097f]*|erase[\\w\\u0900-\\u097f]*|wipe[\\w\\u0900-\\u097f]*|gone|quita[\\w\\u0900-\\u097f]*|quitad[ao]|elimina[\\w\\u0900-\\u097f]*|borra[\\w\\u0900-\\u097f]*|enl[eè]v[\\w\\u0900-\\u097f]*|supprim[\\w\\u0900-\\u097f]*|retir[\\w\\u0900-\\u097f]*|togli[\\w\\u0900-\\u097f]*|rimuov[\\w\\u0900-\\u097f]*|cancella[\\w\\u0900-\\u097f]*|tira[\\w\\u0900-\\u097f]*|remov[\\w\\u0900-\\u097f]*|apag[\\w\\u0900-\\u097f]*|entfern[\\w\\u0900-\\u097f]*|l[oö]sch[\\w\\u0900-\\u097f]*|weg|hata[\\w\\u0900-\\u097f]*|nikal[\\w\\u0900-\\u097f]*)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))|消|削除|取って|删|去掉|हटा")
+    private val OPENW = rx("(?U)(?:(?<![\\w\\u0900-\\u097f])(?=[\\w\\u0900-\\u097f])|(?<=[\\w\\u0900-\\u097f])(?![\\w\\u0900-\\u097f]))(?:open|access|see|read|view|abrir|abra|ouvrir|aprire|abrir|öffnen|khol[\\w\\u0900-\\u097f]*)[\\w\\u0900-\\u097f]*\\s+(?:it\\s+|lo\\s+|la\\s+|le\\s+|es\\s+)?\$")
+    private val WITHOUTW = Regex("without|sin|sans|senza|sem|ohne|bina")
     private val KEEPV = Regex("keep|leave|deja|laiss|lasci|deix|behalt|lass|rakh|garde|tieni|mant")
     /** a negation that forbids nothing: "deixa mais lento", "without losing quality", "keep only pages 3-5", "keep the originals" */
     private fun harmless(t: String, m: MatchResult): Boolean {
         if (MORE.find(t.substring(m.range.last + 1)) != null && LEAVEMAKE.matchesAt(m.value, 0)) return true
         if (ONLY.containsMatchIn(t) && KEEPV.matchesAt(m.value, 0)) return true
         if (ORIG.matchesAt(t, m.range.first)) return true
+        if (OPENW.containsMatchIn(t.substring(maxOf(0, m.range.first - 40), m.range.first)) && WITHOUTW.matchesAt(m.value, 0)) return true   // 'open it without a password' is the lock request
         return LOSS.matchesAt(t, m.range.first)
     }
     /** how strongly the clause talks about planned steps (p) and about steps not in the plan (u); a word shared by k steps counts 1/k */

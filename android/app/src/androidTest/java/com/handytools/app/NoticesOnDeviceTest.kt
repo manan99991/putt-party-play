@@ -80,9 +80,10 @@ class NoticesOnDeviceTest {
         val wrong = ArrayList<String>()
         for ((k, made, shows) in cases()) {
             nm.cancelAll(); h.ui.pressHome(); Thread.sleep(1500)   // Android drops posts that come too fast one after another
+            SmartRuns.Kind.entries.forEach { AutorunMade.seen(ctx, it) }
             Autoruns.ready(ctx, k, made)
-            var n = nm.activeNotifications.firstOrNull { it.id == id(k) }
-            for (t in 0 until 10) { if (n != null) break; Thread.sleep(500); n = nm.activeNotifications.firstOrNull { it.id == id(k) } }
+            var n = nm.activeNotifications.firstOrNull { it.id == Autoruns.DIGEST }
+            for (t in 0 until 10) { if (n != null) break; Thread.sleep(500); n = nm.activeNotifications.firstOrNull { it.id == Autoruns.DIGEST } }
             if (n == null) { wrong += "${k.id}: no notification"; continue }
             val said = n.notification.extras.getCharSequence(Notification.EXTRA_TEXT).toString(); log("${k.id}: '$said'")
             if (!tapInShade(said)) { n.notification.contentIntent.send(); log("${k.id}: not found in the shade, its tap sent directly") }
@@ -94,19 +95,40 @@ class NoticesOnDeviceTest {
         assertEquals(emptyList<String>(), wrong)
     }
 
-    @Test fun severalArePutTogetherAndMedicineNever() {
-        val c = cases()
-        c.take(3).forEach { (k, made, _) -> Autoruns.ready(ctx, k, made) }
-        Thread.sleep(1500)
-        val summary = nm.activeNotifications.filter { it.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0 }
-        log("summaries: ${summary.map { it.notification.extras.getCharSequence(Notification.EXTRA_TITLE) }}")
-        assertEquals(1, summary.size); assertEquals("3 autoruns finished", summary.single().notification.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
-        assertTrue("each in the group", c.take(3).all { (k, _, _) -> nm.activeNotifications.single { it.id == id(k) }.notification.group == "tenzy.autoruns" })
-        // One seen and gone: the summary says 2; one left: no summary.
+    @Test fun severalAreOneSummaryAndOpenTheList() {
+        SmartRuns.Kind.entries.forEach { AutorunMade.seen(ctx, it) }
+        val c = cases(); c.take(3).forEach { (k, made, _) -> Autoruns.ready(ctx, k, made); Thread.sleep(400) }
+        Thread.sleep(1200)
+        val mine = nm.activeNotifications.filter { it.notification.channelId == "autoruns" }
+        val text = mine.singleOrNull()?.notification?.extras?.getCharSequence(Notification.EXTRA_TEXT).toString(); log("summary: ${mine.size} '$text'")
+        assertEquals("one notification for all of them", 1, mine.size); assertTrue(text, text.startsWith("Today's sweep is done:") && text.count { it == '·' } == 2)
+        if (!tapInShade("Today's sweep is done")) mine.single().notification.contentIntent.send()
+        assertTrue("the list of today's results", h.until(15, "Ready for you")); h.shot("notice-ready-list")
+        // One looked at: the summary keeps the other two.
         Autoruns.quiet(ctx, c[0].first); Thread.sleep(800)
-        assertEquals("2 autoruns finished", nm.activeNotifications.single { it.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0 }.notification.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
-        Autoruns.quiet(ctx, c[1].first); Thread.sleep(800)
-        assertTrue("one alone needs no summary", nm.activeNotifications.none { it.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0 })
+        assertEquals(1, nm.activeNotifications.count { it.notification.extras.getCharSequence(Notification.EXTRA_TEXT).toString().count { ch -> ch == '·' } == 1 })
+    }
+
+    /** Only what's new, every time: the same receipts twice add nothing the second time, two new ones add exactly two, and Auto really puts them in the sheet. */
+    @Test fun onlyNewItemsAndAutoReallySaves() {
+        val k = SmartRuns.Kind.RECEIPTS; AutorunMade.setAuto(ctx, k, true)
+        val sheet = PaperFinds.expenseSheet(ctx); sheet.delete()
+        fun rows() = if (sheet.exists()) sheet.readLines().count { it.isNotBlank() } else 0
+        fun r(n: Int) = PaperFinds.Receipt("content://media/external/images/media/${8000 + n}", "Shop $n", "${10 + n}.50", System.currentTimeMillis() - n * 86_400_000L, dated = true, looks = 1_000L + n)
+        fun run(rs: List<PaperFinds.Receipt>) { rs.forEach { x -> ReceiptsWaiting.update(ctx) { it.offered(x) } }; val w = ReceiptsWaiting.load(ctx).waiting.size; if (w > 0) Autoruns.ready(ctx, k, AutorunMade.Made.Receipts(w)) }
+        run(listOf(r(1), r(2))); val first = rows(); log("receipts: first run, sheet has $first lines")
+        run(listOf(r(1), r(2))); val again = rows(); log("receipts: same two again, sheet has $again lines")
+        run(listOf(r(3), r(4))); val more = rows(); log("receipts: two new, sheet has $more lines")
+        assertTrue("the first two went in: $first", first >= 2); assertEquals("the same two again add nothing", first, again); assertEquals("two new add exactly two", again + 2, more)
+        assertTrue(nm.activeNotifications.any { it.notification.extras.getCharSequence("android.bigText").toString().contains("added to your expense sheet") })
+        // A collage photo is never used twice: what made one is marked once the result is saved.
+        val ck = SmartRuns.Kind.DAY_COLLAGE; AutorunMade.setAuto(ctx, ck, true)
+        val before = h.ctx.contentResolver.query(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, arrayOf("_id"), "_display_name LIKE 'Collage %'", null, null)?.use { it.count } ?: 0
+        Autoruns.ready(ctx, ck, AutorunMade.Made.Collage(file(ck, "c.jpg", ::jpeg), 2, listOf("content://p/1", "content://p/2")))
+        val after = h.ctx.contentResolver.query(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, arrayOf("_id"), "_display_name LIKE 'Collage %'", null, null)?.use { it.count } ?: 0
+        log("collage: in the gallery before $before, after $after; marked ${AutorunMade.handled(ctx, ck)}")
+        assertEquals("saved to the gallery itself", before + 1, after); assertTrue(AutorunMade.handled(ctx, ck).containsAll(listOf("content://p/1", "content://p/2")))
+        AutorunMade.setAuto(ctx, k, false); AutorunMade.setAuto(ctx, ck, false)
     }
 
     /** The other notifications: each tapped, and where it lands written down with a picture. None may land on Home or on a page that has nothing to do with it. */

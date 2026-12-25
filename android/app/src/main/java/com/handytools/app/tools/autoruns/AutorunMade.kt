@@ -14,7 +14,7 @@ import java.io.File
  */
 object AutorunMade {
     sealed class Made {
-        data class Collage(val file: File, val count: Int) : Made()
+        data class Collage(val file: File, val count: Int, val from: List<String> = emptyList()) : Made()
         data class Film(val file: File) : Made()
         data class Clips(val made: List<Pair<ReadyToPost.Clip, File>>) : Made()
         data class Smaller(val ready: List<HeavyVideos.Smaller>, val left: List<Pair<HeavyVideos.Item, String>>) : Made()
@@ -29,6 +29,74 @@ object AutorunMade {
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("autorun_made", 0)
 
+    // ---- Only what's new: the items each runner has dealt with, kept until long after they could come round again ----
+    private fun handledKey(k: SmartRuns.Kind) = "handled." + k.id
+    fun handled(ctx: Context, k: SmartRuns.Kind): Set<String> = prefs(ctx).getStringSet(handledKey(k), emptySet()).orEmpty()
+    /** Called only once the result is saved: a run that failed halfway leaves its items for the next one. */
+    fun dealt(ctx: Context, k: SmartRuns.Kind, ids: Collection<String>) { if (ids.isEmpty()) return
+        prefs(ctx).edit().putStringSet(handledKey(k), (handled(ctx, k) + ids).toList().takeLast(20_000).toSet()).commit() }
+    /** The ids a result was made from, to be marked dealt with when it's saved. */
+    fun sources(m: Made): List<String> = when (m) {
+        is Made.Collage -> m.from; is Made.Film -> emptyList(); is Made.Clips -> m.made.map { it.first.uri.toString() }
+        is Made.Smaller -> m.ready.map { it.item.uri.toString() } + m.left.map { it.first.uri.toString() }
+        is Made.Pdfs -> m.docs.flatMap { it.pages }; is Made.Cards -> m.cards.map { it.photo }; is Made.Notes -> m.notes.map { it.memo.id }
+        is Made.Tidy, is Made.Backup, is Made.Receipts -> emptyList()
+    }
+
+    // ---- Review or Auto, chosen per runner ----
+    fun auto(ctx: Context, k: SmartRuns.Kind) = prefs(ctx).getBoolean("auto." + k.id, false)
+    fun setAuto(ctx: Context, k: SmartRuns.Kind, on: Boolean) { prefs(ctx).edit().putBoolean("auto." + k.id, on).apply() }
+    /** Which runners can finish the job by themselves, and where the result goes. */
+    val autoCan = setOf(SmartRuns.Kind.DAY_COLLAGE, SmartRuns.Kind.WEEK_FILM, SmartRuns.Kind.READY_TO_POST, SmartRuns.Kind.RECEIPTS, SmartRuns.Kind.PAPER_PDFS, SmartRuns.Kind.HEAVY_VIDEOS)
+
+    /** Auto: the job finished for the person. Says where it went, or null when nothing could be saved (the result then waits in Tenzy). Originals are never touched. */
+    fun finish(ctx: Context, m: Made): String? = runCatching { when (m) {
+        is Made.Collage -> com.handytools.app.tools.power.MediaEngine.saveToGallery(ctx, "Collage " + System.currentTimeMillis() + ".jpg", "image/jpeg", com.handytools.app.tools.power.MediaEngine.Kind.IMAGE, file = m.file)?.let { I18n.t("saved to your photos") }
+        is Made.Film -> ReadyToPost.saveVideo(ctx, m.file, "My week " + System.currentTimeMillis() + ".mp4", System.currentTimeMillis())?.let { I18n.t("saved to your videos") }
+        is Made.Clips -> m.made.count { (c, f) -> ReadyToPost.saveVideo(ctx, f, c.name.substringBeforeLast('.') + " (ready to post).mp4", c.created) != null }.takeIf { it > 0 }?.let { I18n.t("saved to your videos") }
+        is Made.Smaller -> m.ready.count { HeavyVideos.save(ctx, it) != null }.takeIf { it > 0 }?.let { I18n.t("smaller copies saved to your videos; the originals are untouched") }
+        is Made.Pdfs -> m.docs.count { d -> toDownloads(ctx, d.file) }.takeIf { it > 0 }?.let { I18n.t("saved to Downloads") }
+        is Made.Receipts -> {
+            val w = ReceiptsWaiting.load(ctx).waiting.filter { !it.check && it.total.isNotBlank() && it.dateMs != null }
+            if (w.isEmpty()) null else { val r = PaperFinds.addToSheet(ctx, w); ReceiptsWaiting.update(ctx) { it.dealt(w) }; if (r.rows > 0) I18n.t("added to your expense sheet") else null }
+        }
+        else -> null
+    } }.getOrNull()
+
+    /** A file into Downloads/Tenzy, read back to be sure it's whole. Android 10 and later only (no permission needed there). */
+    private fun toDownloads(ctx: Context, f: File): Boolean {
+        if (android.os.Build.VERSION.SDK_INT < 29) return false
+        val cr = ctx.contentResolver
+        val v = android.content.ContentValues().apply { put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, f.name); put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "application/pdf")
+            put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, "Download/Tenzy") }
+        val u = cr.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, v) ?: return false
+        val ok = runCatching { cr.openOutputStream(u)!!.use { o -> f.inputStream().use { it.copyTo(o) } }; cr.openInputStream(u)!!.use { it.readBytes().size.toLong() } == f.length() }.getOrDefault(false)
+        if (!ok) runCatching { cr.delete(u, null, null) }
+        return ok
+    }
+
+    // ---- One summary a day for every runner ----
+    /** What each runner made today and where it is, for the one summary. */
+    fun today(ctx: Context): List<Triple<SmartRuns.Kind, String, String?>> = SmartRuns.Kind.entries.mapNotNull { k ->
+        val p = prefs(ctx); if (p.getString("day." + k.id, null) != java.time.LocalDate.now().toString()) return@mapNotNull null
+        Triple(k, p.getString("short." + k.id, null) ?: return@mapNotNull null, p.getString("where." + k.id, null)) }
+    fun note(ctx: Context, k: SmartRuns.Kind, short: String, where: String?) {
+        prefs(ctx).edit().putString("day." + k.id, java.time.LocalDate.now().toString()).putString("short." + k.id, short).apply { if (where != null) putString("where." + k.id, where) else remove("where." + k.id) }.commit() }
+    fun seen(ctx: Context, k: SmartRuns.Kind) { prefs(ctx).edit().remove("day." + k.id).apply() }
+    /** A few words for the summary: "11 expenses added", "12 photos in your collage". */
+    fun short(m: Made, done: Boolean): String = when (m) {
+        is Made.Collage -> I18n.fmt("%d photos in your collage", m.count)
+        is Made.Film -> I18n.t("your week as a film")
+        is Made.Clips -> I18n.fmt("%d clips ready to post", m.made.size)
+        is Made.Smaller -> I18n.fmt(if (done) "%d videos made smaller" else "%d videos can be smaller", m.ready.size)
+        is Made.Pdfs -> I18n.fmt("%d new PDFs", m.docs.size)
+        is Made.Cards -> I18n.fmt("%d business cards", m.cards.size)
+        is Made.Notes -> I18n.fmt("%d voice memos written up", m.notes.size)
+        is Made.Tidy -> I18n.fmt("%@ to tidy", HeavyVideos.human(m.groups.sumOf { it.bytes }))
+        is Made.Backup -> I18n.fmt("%d contacts gone since last week", m.result.gone.size)
+        is Made.Receipts -> I18n.fmt(if (done) "%d expenses added" else "%d receipts to add", m.waiting)
+    }
+
     /** A run's files are kept apart from the cache, so the phone tidying its cache doesn't lose them before they're seen. */
     fun room(ctx: Context, k: SmartRuns.Kind): File = File(ctx.filesDir, "autoruns/${k.id}").apply { mkdirs() }
     private fun keep(ctx: Context, k: SmartRuns.Kind, f: File): File {
@@ -42,19 +110,21 @@ object AutorunMade {
         val window = Autoruns.windowFor(ctx, k, now)
         return when (k) {
             SmartRuns.Kind.DAY_COLLAGE -> {
-                val picks = SmartRuns.collagePicks(PhotoDays.read(ctx, PhotoDays.find(ctx, window)))
-                if (picks.size < 2) null else PhotoDays.collage(ctx, picks.map { Uri.parse(it.id) })?.let { Made.Collage(keep(ctx, k, it), picks.size) }
+                // A photo that was in a collage already is never used again.
+                val used = handled(ctx, k)
+                val picks = SmartRuns.collagePicks(PhotoDays.read(ctx, PhotoDays.find(ctx, window).filter { it.uri.toString() !in used }))
+                if (picks.size < 2) null else PhotoDays.collage(ctx, picks.map { Uri.parse(it.id) })?.let { Made.Collage(keep(ctx, k, it), picks.size, picks.map { p -> p.id }) }
             }
             SmartRuns.Kind.WEEK_FILM -> WeekFilm.make(ctx, Autoruns.weekWindow(now), {}) {}?.let { Made.Film(keep(ctx, k, it)) }
-            SmartRuns.Kind.READY_TO_POST -> ReadyToPost.find(ctx, window).mapNotNull { c -> ReadyToPost.make(ctx, c.uri)?.let { c to keep(ctx, k, it) } }.takeIf { it.isNotEmpty() }?.let { Made.Clips(it) }
+            SmartRuns.Kind.READY_TO_POST -> ReadyToPost.find(ctx, window).filter { it.uri.toString() !in handled(ctx, k) }.mapNotNull { c -> ReadyToPost.make(ctx, c.uri)?.let { c to keep(ctx, k, it) } }.takeIf { it.isNotEmpty() }?.let { Made.Clips(it) }
             SmartRuns.Kind.HEAVY_VIDEOS -> {
                 val ready = ArrayList<HeavyVideos.Smaller>(); val left = ArrayList<Pair<HeavyVideos.Item, String>>()
-                HeavyVideos.find(ctx, window).forEach { item -> var why = ""; HeavyVideos.prepare(ctx, item, {}) { why = it }?.let { ready += it.copy(file = keep(ctx, k, it.file)) } ?: run { left += item to why } }
+                HeavyVideos.find(ctx, window).filter { it.uri.toString() !in handled(ctx, k) }.forEach { item -> var why = ""; HeavyVideos.prepare(ctx, item, {}) { why = it }?.let { ready += it.copy(file = keep(ctx, k, it.file)) } ?: run { left += item to why } }
                 if (ready.isEmpty() && left.isEmpty()) null else Made.Smaller(ready, left)
             }
-            SmartRuns.Kind.PAPER_PDFS -> PaperPdfs.make(ctx, window).takeIf { it.isNotEmpty() }?.let { d -> Made.Pdfs(d.map { it.copy(file = keep(ctx, k, it.file)) }) }
-            SmartRuns.Kind.BUSINESS_CARDS -> PaperFinds.read(ctx, window).second.takeIf { it.isNotEmpty() }?.let { Made.Cards(it) }
-            SmartRuns.Kind.VOICE_NOTES -> if (VoiceNotes.folder(ctx) == null) null else VoiceNotes.make(ctx, window).takeIf { it.isNotEmpty() }?.let { Made.Notes(it) }
+            SmartRuns.Kind.PAPER_PDFS -> PaperPdfs.make(ctx, window).filter { d -> d.pages.none { it in handled(ctx, k) } }.takeIf { it.isNotEmpty() }?.let { d -> Made.Pdfs(d.map { it.copy(file = keep(ctx, k, it.file)) }) }
+            SmartRuns.Kind.BUSINESS_CARDS -> PaperFinds.read(ctx, window).second.filter { it.photo !in handled(ctx, k) }.takeIf { it.isNotEmpty() }?.let { Made.Cards(it) }
+            SmartRuns.Kind.VOICE_NOTES -> if (VoiceNotes.folder(ctx) == null) null else VoiceNotes.make(ctx, window).filter { it.memo.id !in handled(ctx, k) }.takeIf { it.isNotEmpty() }?.let { Made.Notes(it) }
             SmartRuns.Kind.TIDY_PHOTOS -> TidyPhotos.scan(ctx, now).takeIf { it.isNotEmpty() }?.let { Made.Tidy(it) }
             SmartRuns.Kind.CONTACTS_BACKUP -> ContactsBackup.make(ctx, now)?.takeIf { it.gone.isNotEmpty() }?.let { Made.Backup(it) }
             SmartRuns.Kind.RECEIPTS -> { PaperFinds.gatherReceipts(ctx, now); ReceiptsWaiting.load(ctx).waiting.size.takeIf { it > 0 }?.let { Made.Receipts(it) } }
@@ -88,7 +158,7 @@ object AutorunMade {
     private fun item(o: JSONObject) = HeavyVideos.Item(Uri.parse(o.getString("uri")), o.getString("name"), o.getLong("bytes"), o.getDouble("seconds"), o.getInt("w"), o.getInt("h"), o.getLong("created"))
 
     internal fun write(m: Made): JSONObject = when (m) {
-        is Made.Collage -> JSONObject().put("t", "collage").put("file", m.file.path).put("count", m.count)
+        is Made.Collage -> JSONObject().put("t", "collage").put("file", m.file.path).put("count", m.count).put("from", arr(m.from))
         is Made.Film -> JSONObject().put("t", "film").put("file", m.file.path)
         is Made.Clips -> JSONObject().put("t", "clips").put("made", JSONArray().apply { m.made.forEach { (c, f) -> put(JSONObject().put("uri", c.uri.toString()).put("name", c.name).put("seconds", c.seconds).put("created", c.created).put("file", f.path)) } })
         is Made.Smaller -> JSONObject().put("t", "smaller")
@@ -107,7 +177,7 @@ object AutorunMade {
     }
 
     internal fun read(o: JSONObject): Made? = when (o.getString("t")) {
-        "collage" -> Made.Collage(File(o.getString("file")), o.getInt("count"))
+        "collage" -> Made.Collage(File(o.getString("file")), o.getInt("count"), strings(o.optJSONArray("from")))
         "film" -> Made.Film(File(o.getString("file")))
         "clips" -> Made.Clips(list(o.optJSONArray("made")) { c -> ReadyToPost.Clip(Uri.parse(c.getString("uri")), c.getString("name"), c.getDouble("seconds"), c.getLong("created")) to File(c.getString("file")) })
         "smaller" -> Made.Smaller(list(o.optJSONArray("ready")) { s -> HeavyVideos.Smaller(item(s.getJSONObject("item")), File(s.getString("file")), s.getLong("bytes"), s.getDouble("db")) },

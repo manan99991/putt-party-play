@@ -96,6 +96,20 @@ fun AutorunsScreen() {
         Text(I18n.t("Small jobs done for you each day"),
             style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
         Spacer(Modifier.height(HandyTokens.Space12))
+        // Ready for you: today's results, each one tap from what was made.
+        val ready = remember(running) { AutorunMade.today(ctx).filter { AutorunMade.load(ctx, it.first) != null } }
+        if (ready.isNotEmpty()) {
+            Text(I18n.t("Ready for you"), Modifier.padding(bottom = HandyTokens.Space8), style = MaterialTheme.typography.titleSmall, color = Handy.palette.textSecondary)
+            ready.forEach { (k, short, where) ->
+                HCard(Modifier.fillMaxWidth().testTag("ready-${k.id}"), onClick = { fromNotice = true; running = k }) {
+                    Column(Modifier.padding(HandyTokens.Space12)) {
+                        Text(I18n.t(k.title), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(listOfNotNull(short, where).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2)
+                    }
+                }
+                Spacer(Modifier.height(HandyTokens.Space8))
+            }
+        }
         SmartRuns.Section.entries.forEach { section ->
             val kinds = Autoruns.here(ctx).filter { it.section == section }
             if (kinds.isEmpty()) return@forEach
@@ -148,6 +162,14 @@ private fun AutorunCard(k: SmartRuns.Kind, expanded: Boolean, onToggle: () -> Un
                 if (k.weekly) {
                     val names = listOf("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
                     ChipRow { (1..7).forEach { d -> HChip(I18n.t(names[d - 1]), plan.weekday == d) { set(plan.copy(weekday = d)) } } }
+                }
+                if (k in AutorunMade.autoCan) {
+                    // Review: made and waiting for a look. Auto: finished for you (rows added, picture or video saved, PDF in Downloads); originals are never touched.
+                    var auto by remember { mutableStateOf(AutorunMade.auto(ctx, k)) }
+                    ChipRow {
+                        HChip(I18n.t("Let me look first"), !auto) { auto = false; AutorunMade.setAuto(ctx, k, false) }
+                        HChip(I18n.t("Do it for me"), auto) { auto = true; AutorunMade.setAuto(ctx, k, true) }
+                    }
                 }
                 HSecondaryButton(I18n.t("Test run"), Modifier.fillMaxWidth().testTag("autorun-${k.id}-test")) { onTest() }
             }

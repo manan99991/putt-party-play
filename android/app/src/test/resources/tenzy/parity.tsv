@@ -4821,3 +4821,6 @@ sin sonido por favor	videoMute	0
 enlève la localisation	stripLocation	0	
 togli la posizione	stripLocation	0	
 tira a localização	stripLocation	0	
+lock my pdf so nobody can open it without a password	pdfLock	0	
+put a password so no one can open it without it	pdfLock	1	
+make a pdf without a password	photoPdf+pdfLock	1	pdfLock
