@@ -225,7 +225,7 @@ final class RedactBreakTests: XCTestCase {
         let (d0, b) = Self.typed([{ _ in Self.filler(); return [Self.put("ANNOTSECRET", CGPoint(x: 50, y: 200))] }])
         let doc = PDFDocument(data: d0)!, p = doc.page(at: 0)!
         // Inside the box: a free-text note. Elsewhere: a sticky note, a highlight with the word in its note, a stamp.
-        let ft = PDFAnnotation(bounds: CGRect(x: 50, y: H - 225, width: 120, height: 22), forType: .freeText, withProperties: nil)
+        let ft = PDFAnnotation(bounds: CGRect(x: 50, y: Self.H - 225, width: 120, height: 22), forType: .freeText, withProperties: nil)
         ft.contents = "ANNOTSECRET again"; ft.font = UIFont.systemFont(ofSize: 10); p.addAnnotation(ft)
         let note = PDFAnnotation(bounds: CGRect(x: 500, y: 600, width: 20, height: 20), forType: .text, withProperties: nil)
         note.contents = "remember ANNOTSECRET"; note.userName = "ANNOTSECRET author"; p.addAnnotation(note)
@@ -236,14 +236,14 @@ final class RedactBreakTests: XCTestCase {
     func case16Forms() -> Case {
         let (d0, b0) = Self.typed([{ _ in Self.filler(); Self.put("Full name", CGPoint(x: 50, y: 180)); return [] }])
         let doc = PDFDocument(data: d0)!, p = doc.page(at: 0)!
-        let r = CGRect(x: 50, y: H - 230, width: 220, height: 24)
+        let r = CGRect(x: 50, y: Self.H - 230, width: 220, height: 24)
         let w = PDFAnnotation(bounds: r, forType: .widget, withProperties: nil)
-        w.widgetFieldType = .text; w.fieldName = "FORMSECRET99_field"; w.widgetStringValue = "FORMSECRET99"; w.font = UIFont.systemFont(ofSize: 14)
+        w.widgetFieldType = PDFAnnotationWidgetSubtype.text; w.fieldName = "FORMSECRET99_field"; w.widgetStringValue = "FORMSECRET99"; w.font = UIFont.systemFont(ofSize: 14)
         p.addAnnotation(w)
         let w2 = PDFAnnotation(bounds: CGRect(x: 50, y: 100, width: 220, height: 24), forType: .widget, withProperties: nil)
         w2.widgetFieldType = .text; w2.fieldName = "other"; w2.widgetStringValue = "copy FORMSECRET99"; w2.font = UIFont.systemFont(ofSize: 14)
         p.addAnnotation(w2)
-        var boxes = b0; boxes[0] = [Self.norm(CGRect(x: 46, y: 206, width: 228, height: 30)), Self.norm(CGRect(x: 46, y: H - 128, width: 228, height: 32))]
+        var boxes = b0; boxes[0] = [Self.norm(CGRect(x: 46, y: 206, width: 228, height: 30)), Self.norm(CGRect(x: 46, y: Self.H - 128, width: 228, height: 32))]
         return Case(name: "16 form fields (value + name)", data: doc.dataRepresentation()!, boxes: boxes, secrets: ["FORMSECRET99"])
     }
     func case17OutlineMetaLinks() -> Case {
@@ -254,9 +254,9 @@ final class RedactBreakTests: XCTestCase {
             { _ in Self.put("A plain second page with an ordinary link", CGPoint(x: 50, y: 200)); return [] }
         ], info: info)
         let doc = PDFDocument(data: d0)!
-        let l1 = PDFAnnotation(bounds: CGRect(x: 50, y: H - 216, width: 100, height: 16), forType: .link, withProperties: nil); l1.url = URL(string: "https://example.com/u/LINKSECRET")
+        let l1 = PDFAnnotation(bounds: CGRect(x: 50, y: Self.H - 216, width: 100, height: 16), forType: .link, withProperties: nil); l1.url = URL(string: "https://example.com/u/LINKSECRET")
         doc.page(at: 0)!.addAnnotation(l1)
-        let l2 = PDFAnnotation(bounds: CGRect(x: 50, y: H - 216, width: 200, height: 16), forType: .link, withProperties: nil); l2.url = URL(string: "mailto:linksecret@example.com")
+        let l2 = PDFAnnotation(bounds: CGRect(x: 50, y: Self.H - 216, width: 200, height: 16), forType: .link, withProperties: nil); l2.url = URL(string: "mailto:linksecret@example.com")
         doc.page(at: 1)!.addAnnotation(l2)
         let root = PDFOutline(), o = PDFOutline(); o.label = "Chapter: LINKSECRET"; o.destination = PDFDestination(page: doc.page(at: 0)!, at: .zero)
         root.insertChild(o, at: 0); doc.outlineRoot = root
@@ -290,7 +290,7 @@ final class RedactBreakTests: XCTestCase {
     func case22CropBox() -> Case {
         let (d0, _) = Self.typed([{ _ in Self.filler(); Self.put("CROPSECRET", CGPoint(x: 120, y: 300)); return [] }])
         let doc = PDFDocument(data: d0)!, p = doc.page(at: 0)!
-        p.setBounds(CGRect(x: 40, y: 40, width: W - 100, height: H - 90), for: .cropBox)
+        p.setBounds(CGRect(x: 40, y: 40, width: Self.W - 100, height: Self.H - 90), for: .cropBox)
         let d = doc.dataRepresentation()!
         return Case(name: "22 offset crop box", data: d, boxes: Self.boxesOf("CROPSECRET", in: d), secrets: ["CROPSECRET"])
     }
