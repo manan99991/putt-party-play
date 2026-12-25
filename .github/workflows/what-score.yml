@@ -41,6 +41,12 @@ jobs:
       - run: mkdir -p set && { cp looks/*.jsonl set/ || cp made/made.jsonl set/; } && cp -r made/files .github/what-lab/set/*.tsv made/bill1.jpg made/bill2.jpg made/form1.jpg made/scam1.png made/menu1.jpg made/rec[123].jpg set/
       # Five real receipts (CORD, CC BY 4.0) for the page's picture of several at once.
       - run: python3 -m venv v && v/bin/pip -q install pyarrow huggingface_hub pillow && v/bin/python .github/what-lab/fetch.py set/receipts receipts || true
+      # A small folder laid out like the tester's, from my own made things, so the clean-set test is known to run.
+      - run: |
+          mkdir -p clean/files && cp made/bill1.jpg made/rec[123].jpg made/menu1.jpg made/scam1.png made/files/words.pdf made/files/clip.mp4 made/files/plan.docx made/files/half.pdf made/files/phone.amr clean/files/
+          cp made/made.jsonl clean/photos.jsonl
+          printf 'g1\trec1.jpg\trec2.jpg\trec3.jpg\tbill1.jpg\ng2\trec1.jpg\tmenu1.jpg\trec2.jpg\n' > clean/groups.tsv
+          printf 's1\tbill1.jpg\twhat does each of us owe\ns2\twords.pdf\tturn it into word\ns3\t-\twhere are my receipts\n' > clean/sentences.tsv
       - run: xcodebuild -downloadComponent MetalToolchain || true
       - name: Build
         working-directory: ios
@@ -54,8 +60,8 @@ jobs:
         working-directory: ios
         run: |
           D=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) for x in d[k] if x['name'] in ('iPhone 17','iPhone 16','iPhone 18')][-1])")
-          TEST_RUNNER_WHATSET="$GITHUB_WORKSPACE/set" perl -e 'alarm 3900; exec @ARGV' xcodebuild test-without-building -test-timeouts-enabled YES -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 1500 -xctestrun $(ls DD/Build/Products/*.xctestrun | head -1) -destination "id=$D" $(sed 's/^/-only-testing:/' ../.github/what-lab/score/tests.txt) > test.log 2>&1 || true
-          tail -c 3000 test.log > ../tail.txt; { grep -E "^SCORE\||OPEN\||SHOW\||Test Case.*(passed|failed)|error:|Executed|\*\* TEST" test.log; } > ../score.txt; tail -3 ../score.txt
+          TEST_RUNNER_WHATSET="$GITHUB_WORKSPACE/set" TEST_RUNNER_WHATCLEAN="$GITHUB_WORKSPACE/clean" perl -e 'alarm 3900; exec @ARGV' xcodebuild test-without-building -test-timeouts-enabled YES -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 1500 -xctestrun $(ls DD/Build/Products/*.xctestrun | head -1) -destination "id=$D" $(sed 's/^/-only-testing:/' ../.github/what-lab/score/tests.txt) > test.log 2>&1 || true
+          tail -c 3000 test.log > ../tail.txt; { grep -E "^SCORE\||CLEAN\||OPEN\||SHOW\||Test Case.*(passed|failed)|error:|Executed|\*\* TEST" test.log; } > ../score.txt; tail -3 ../score.txt
           # Where it stopped, if the app closed: the reason and the top of the stack that did it.
           python3 - > ../crash.txt <<'P' || true
           import glob, json, os
