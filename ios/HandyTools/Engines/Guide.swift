@@ -338,7 +338,7 @@ enum Guide {
         "audioclean": ("Clean up its sound", "Less background noise and hum, an even volume — as a sound file"),
         "audioedit": ("Trim its sound, cut the silences", "Just the audio, trimmed and faded the way you like"),
         "audiocompress": ("Shrink its sound to email it", "Just the audio, small enough for any email"),
-        "meetingnotes": ("Notes from a video call or talk", "Who said what, a summary and the to-dos"),
+        "meetingnotes": ("Notes from a video call or talk", "A summary, the to-dos, and every word to hear again"),
         "audiomix": ("Join videos or change their speed", "One video, or faster / slower with natural voices"),
         "celebrate": ("Make it stunning", "A whole vibe in one tap, or looks, light, motion, sparkle, words and any festival — as subtle or as wild as you like"),
         "beatreel": ("Cut it to the beat", "Your clips cut on the beat of music Tenzy makes"),

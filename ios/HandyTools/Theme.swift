@@ -158,8 +158,8 @@ enum HandySpacing {
     static let gutter: CGFloat = 20
     static let touchTarget: CGFloat = 48
     static let primaryButtonHeight: CGFloat = 52
-    static let compactButtonHeight: CGFloat = 40
-    static let chipHeight: CGFloat = 36
+    static let compactButtonHeight: CGFloat = 44
+    static let chipHeight: CGFloat = 44
     static let adReservedHeight: CGFloat = 60
 }
 
@@ -302,8 +302,9 @@ struct HandyPrimaryButtonStyle: ButtonStyle {
 struct HandyFieldStyle: TextFieldStyle {
     func _body(configuration: TextField<Self._Label>) -> some View {
         configuration
-            .foregroundStyle(HandyColor.textPrimary)
-            .padding(.horizontal, 12).padding(.vertical, 10)
+            // The hint in an empty box was drawn at the system's faintest level, hard to read on the dark pages.
+            .foregroundStyle(HandyColor.textPrimary, HandyColor.textSecondary, HandyColor.textSecondary)
+            .padding(.horizontal, 12).padding(.vertical, 10).frame(minHeight: 44)
             .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
     }
@@ -351,7 +352,23 @@ struct HandyCompactButtonStyle: ButtonStyle {
             .padding(.horizontal, HandySpacing.s16)
             .frame(minHeight: HandySpacing.compactButtonHeight)
             .background(configuration.isPressed ? HandyColor.accentPressed : HandyColor.accent, in: Capsule())
-            .contentShape(Rectangle().inset(by: -2))      // drawn 40 pt high, touched 44
+            .contentShape(Capsule())
+    }
+}
+
+/** The same size, quiet: for a row of several actions, so only the page's one main button is bright (25 Dec). */
+struct HandyQuietCompactButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.nunito(size: 14, weight: .semibold))
+            .foregroundStyle(HandyColor.textPrimary)
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+            .padding(.horizontal, HandySpacing.s16)
+            .frame(minHeight: HandySpacing.compactButtonHeight)
+            .background(HandyColor.surface.opacity(configuration.isPressed ? 0.95 : 0.7), in: Capsule())
+            .overlay(Capsule().stroke(HandyColor.border, lineWidth: 1))
+            .contentShape(Capsule())
     }
 }
 
@@ -526,6 +543,7 @@ extension View {
     func secondaryButton() -> some View { buttonStyle(HandySecondaryButtonStyle()) }
     func textButton() -> some View { buttonStyle(HandyTextButtonStyle()) }
     func compactButton() -> some View { buttonStyle(HandyCompactButtonStyle()) }
+    func quietCompactButton() -> some View { buttonStyle(HandyQuietCompactButtonStyle()) }
 }
 
 /// Collapsible "How to use" helper pinned at the top of a tool: a few plain steps so someone opening
@@ -549,8 +567,8 @@ struct HowTo: View {
                     Text(L("How to use")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                     Spacer()
                     Image(systemName: open ? "chevron.up" : "chevron.down").font(.nunito(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
-                }.contentShape(Rectangle())
-            }.buttonStyle(.plain)
+                }.frame(minHeight: 44).contentShape(Rectangle())
+            }.buttonStyle(.plain).padding(.vertical, -11)
             if open {
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
                     ForEach(Array(steps.enumerated()), id: \.offset) { i, s in

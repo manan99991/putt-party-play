@@ -58,7 +58,7 @@ enum BuilderIntro {
         BigJob(id: "untangle", name: "Plan my day around how I feel", line: "Say everything on your plate; get steps, rests and check-ins.", icon: "scribble.variable"),
         BigJob(id: "medreminder", name: "Remind me to take my medicine", line: "Each dose on time, with Taken and Snooze on the alert.", icon: "pills.fill"),
         BigJob(id: "daydiary", name: "Keep a private diary of my days", line: "Good or bad in one tap, say why, look back by month.", icon: "heart.text.square"),
-        BigJob(id: "meetingnotes", name: "Turn a meeting into notes and to-dos", line: "Who said what, the to-dos, and an email ready to send.", icon: "person.wave.2.fill"),
+        BigJob(id: "meetingnotes", name: "Turn a meeting into notes and to-dos", line: "A summary, the to-dos, and an email ready to send.", icon: "person.wave.2.fill"),
         BigJob(id: "sticker", name: "Make a pack of stickers from my photos", line: "Looks, outlines and a printable sheet.", icon: "scissors"),
         BigJob(id: "warranty", name: "Keep receipts and warranties in one place", line: "Never miss a return date or a warranty.", icon: "shippingbox.fill"),
         BigJob(id: "cleaner", name: "Free up space on my phone", line: "Duplicates, big videos and old screenshots, reviewed first.", icon: "sparkles"),

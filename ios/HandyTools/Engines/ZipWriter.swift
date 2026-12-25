@@ -64,12 +64,12 @@ enum ZipWriter {
 
     /// The same archive written straight to a file, a piece at a time: a 1 GB video goes in without ever being in memory
     /// (21 Dec: the whole of every file was, twice, which closes the app). nil when it worked.
-    static func write(_ files: [(name: String, url: URL)], to out: URL, progress: ((Double) -> Void)? = nil) -> Failure? {
+    static func write(_ files: [(name: String, url: URL)], to out: URL, folders: Bool = false, progress: ((Double) -> Void)? = nil) -> Failure? {
         guard !files.isEmpty else { return .empty }
         let sizes = files.map { ((try? FileManager.default.attributesOfItem(atPath: $0.url.path)[.size]) as? NSNumber)?.intValue ?? 0 }
         let total = sizes.reduce(0, +)
         guard files.count < 65_535, total < maxTotalBytes else { return .tooBig }
-        let names = uniqueNames(files.map(\.name)), (time, date) = dosStamp(Date())
+        let names = folders ? uniquePaths(files.map(\.name)) : uniqueNames(files.map(\.name)), (time, date) = dosStamp(Date())
         guard FileManager.default.createFile(atPath: out.path, contents: nil), let to = try? FileHandle(forWritingTo: out) else { return .cannotWrite }
         defer { try? to.close() }
         var central = Data(), offset = 0, done = 0
@@ -152,6 +152,19 @@ enum ZipWriter {
             while seen.contains(name.lowercased()) {
                 name = ext.isEmpty ? "\(stem) (\(n))" : "\(stem) (\(n)).\(ext)"; n += 1
             }
+            seen.insert(name.lowercased())
+            return name
+        }
+    }
+
+    /// The same with folders kept: "Trip/a.jpg" stays in Trip. Nothing can point outside the zip.
+    static func uniquePaths(_ raw: [String]) -> [String] {
+        var seen = Set<String>()
+        return raw.map { r in
+            let bits = r.split(separator: "/").map { $0.replacingOccurrences(of: "\\", with: "-").trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty && $0 != "." && $0 != ".." }
+            let dir = bits.dropLast().map { $0 + "/" }.joined(), base = bits.last ?? "file", ext = (base as NSString).pathExtension, stem = (base as NSString).deletingPathExtension
+            var name = dir + base, n = 2
+            while seen.contains(name.lowercased()) { name = dir + (ext.isEmpty ? "\(stem) (\(n))" : "\(stem) (\(n)).\(ext)"); n += 1 }
             seen.insert(name.lowercased())
             return name
         }

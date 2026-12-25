@@ -49,7 +49,7 @@ import UIKit
 
     /// What each page calls its finished file, and how it's named in My stuff › Results (as its own Save and Share do).
     static let results: [String: (tool: String, name: String, ext: String)] = [
-        "PDFConvertView.imageURLs": ("Convert a PDF", "", ""), "PDFConvertView.textURL": ("Convert a PDF", "", ""), "FormatFixView.outputs": ("Format Fixer", "", ""),
+        "PDFConvertView.imageURLs": ("Convert a PDF", "", ""), "PDFConvertView.textURL": ("Convert a PDF", "", ""), "PDFConvertView.wordURL": ("Convert a PDF", "", ""), "FormatFixView.outputs": ("Format Fixer", "", ""),
         "AudioConvertView.batchDone": ("Convert audio", "", ""), "AudioConvertView.resultURL": ("Convert audio", "", ""), "AudioCompressView.resultURL": ("Shrink audio", "", ""),
         "AudioEditView.resultURL": ("Edit audio", "", ""), "AudioCleanView.resultURL": ("Clean up audio", "", ""), "StitchView.resultPNG": ("Long screenshot", "Long screenshot", "png"),
         "PDFAnnotateView.result": ("Annotate a PDF", L("Annotated PDF"), "pdf"), "PDFFormView.resultURL": ("Fill a form", "", ""), "PDFPagesView.splitURLs": ("Organize PDF pages", "", ""),

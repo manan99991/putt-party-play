@@ -49,9 +49,20 @@ struct HeardWords: Equatable {
         return s.trimmingCharacters(in: .whitespaces)
     }
 
-    @Published private var said = HeardWords()
+    @Published private var said = HeardWords() { didSet { times.saw(said, at: max(0, clock - 0.8), exact: exactStart); exactStart = nil } }
     var live: String { get { said.live } set { said.live = newValue } }                     // current segment, updating as you speak
     var committed: [String] { get { said.committed } set { said.committed = newValue } }    // finished segments
+    /// When each finished stretch began, counted over all stretches of this recording.
+    private var times = SpokenTimes()
+    private var exactStart: Double?
+    private var before: TimeInterval = 0
+    private var clock: Double { RecordingClock.seconds(since: startedAt, before: recorded, now: Date()) }
+    var lines: [NoteLine] { times.lines(committed) + (live.isEmpty ? [] : [NoteLine(at: clock, text: live)]) }
+    /// Set by a page that keeps the sound with the words. The file (in SoundKeeper.folder) grows as it's spoken.
+    var keepsSound = false
+    private(set) var soundName: String?
+    nonisolated(unsafe) private var keeper: SoundKeeper?     // written by the realtime audio tap
+
     /// Stopped, and the recogniser still owes the last words: some give everything they heard only once the sound has ended.
     @Published private(set) var closing = false
     private var closeTimer: Task<Void, Never>?
@@ -168,11 +179,25 @@ struct HeardWords: Equatable {
                     try? session.setActive(false, options: .notifyOthersOnDeactivation); return
                 }
             }
+            if self.keepsSound {
+                let base = self.soundName ?? UUID().uuidString + ".aac"
+                let to = self.soundName == nil ? base : "next-" + base
+                self.keeper = SoundKeeper(SoundKeeper.url(to), format: format)
+                if self.keeper != nil { self.soundName = base }
+            }
+            self.before = self.recorded
+            if self.keepsSound {
+                let base = self.soundName ?? UUID().uuidString + ".aac"
+                self.keeper = SoundKeeper(SoundKeeper.url(self.soundName == nil ? base : "next-" + base), format: format)
+                if self.keeper != nil { self.soundName = base }
+            }
+            self.before = self.recorded
             if !self.tapInstalled {
                 input.installSendableTap(bufferSize: 2048, format: format) { [weak self] buffer, _ in
                     guard let self else { return }
                     let top = MicCheck.loudest(buffer)
                     Task { @MainActor in self.level(top) }
+                    self.keeper?.write(buffer)
                     if let feed = self.feed, let c = self.converter, let t = self.target {
                         if let out = SpeechStream.convert(buffer, with: c, to: t) { feed.yield(AnalyzerInput(buffer: out)) }
                     } else {
@@ -184,7 +209,7 @@ struct HeardWords: Equatable {
             self.engine.prepare()
             do { try self.engine.start() } catch {
                 self.errorText = MicCheck.text(MicCheck.diagnose())
-                self.endTranscriber()
+                self.endTranscriber(); self.endSound()
                 return
             }
             self.running = true; self.startedAt = Date()
@@ -239,7 +264,7 @@ struct HeardWords: Equatable {
                     await MainActor.run {
                         guard let self, self.generation == gen else { return }
                         // The words so far are replaced as the transcriber firms them up.
-                        if final { self.said.finished(text) } else if !self.closing { self.live = text }
+                        if final { self.exactStart = self.before + max(0, r.range.start.seconds); self.said.finished(text) } else if !self.closing { self.live = text }
                     }
                 }
             } catch {}
@@ -248,6 +273,11 @@ struct HeardWords: Equatable {
         return true
     }
 
+    private func endSound() {
+        guard let k = keeper else { return }
+        keeper = nil; k.close()
+        if let base = soundName { SoundKeeper.add(k.url, to: SoundKeeper.url(base)) }
+    }
     private func endTranscriber() {
         feed?.finish(); feed = nil; converter = nil; target = nil
         if let a = analyzer { Task { try? await a.finalizeAndFinishThroughEndOfInput() } }
@@ -334,6 +364,7 @@ struct HeardWords: Equatable {
         request?.endAudio(); request = nil
         if engine.isRunning { engine.stop() }
         if tapInstalled { engine.inputNode.removeTap(onBus: 0); tapInstalled = false }
+        endSound()
         running = false
         recorded = RecordingClock.seconds(since: startedAt, before: recorded, now: Date()); startedAt = nil
         if owed {
@@ -351,5 +382,5 @@ struct HeardWords: Equatable {
     /// Stops for good, the words as they are: they have just been used.
     func stopNow() { stop(); endClosing() }
 
-    func clear() { endClosing(); committed = []; live = ""; recorded = 0; if running { startedAt = Date() } }
+    func clear() { endClosing(); committed = []; live = ""; recorded = 0; times = SpokenTimes(); soundName = nil; if running { startedAt = Date() } }
 }

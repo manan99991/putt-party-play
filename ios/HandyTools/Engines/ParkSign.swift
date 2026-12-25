@@ -6,8 +6,10 @@ import Foundation
 enum ParkSign {
 
     enum Kind: Equatable {
-        case noStopping, noStanding, noParking, towAway, cleaning, loading, permit(String?), limit(Int)
-        var banned: Bool { switch self { case .noStopping, .noStanding, .noParking, .towAway, .cleaning: return true; default: return false } }
+        case noStopping, noStanding, noParking, towAway, cleaning, loading, permit(String?), limit(Int), reserved(String), paid
+        var banned: Bool { switch self { case .noStopping, .noStanding, .noParking, .towAway, .cleaning, .reserved: return true; default: return false } }
+        /// A limit and a meter stand on one sign.
+        var shares: Bool { switch self { case .limit, .paid: return true; default: return false } }
         var words: String {
             switch self {
             case .noStopping: return "No stopping"
@@ -16,6 +18,8 @@ enum ParkSign {
             case .towAway: return "Tow-away zone"
             case .cleaning: return "Street cleaning: no parking"
             case .loading: return "Loading only"
+            case .reserved(let w): return w
+            case .paid: return "Pay to park"
             case .permit(let z): return z.map { "Permit holders only (zone \($0))" } ?? "Permit holders only"
             case .limit(let m): return m % 60 == 0 ? "\(m / 60)-hour parking" : "\(m)-minute parking"
             }
@@ -56,6 +60,8 @@ enum ParkSign {
         var detail: String
         var limitMinutes: Int?
         var rules: [Rule]
+        /// Parking has to be paid for at that time.
+        var paid = false
     }
 
     // MARK: reading the sign
@@ -110,7 +116,7 @@ enum ParkSign {
         var u = s.uppercased().replacingOccurrences(of: ".", with: "")
         u = u.replacingOccurrences(of: "NOON", with: "12PM").replacingOccurrences(of: "MIDNIGHT", with: "12AM")
         let p = #"(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?\s*(?:-|–|TO|THRU)\s*(\d{1,2})(?::(\d{2}))?\s*(AM|PM)"#
-        guard let re = try? NSRegularExpression(pattern: p), let m = re.firstMatch(in: u, range: NSRange(u.startIndex..., in: u)) else { return nil }
+        guard let re = try? NSRegularExpression(pattern: p), let m = re.firstMatch(in: u, range: NSRange(u.startIndex..., in: u)) else { return hours24(in: s) }
         func g(_ i: Int) -> String? { Range(m.range(at: i), in: u).map { String(u[$0]) } }
         guard let h1 = g(1).flatMap(Int.init), let h2 = g(4).flatMap(Int.init), let mer2 = g(6), h1 <= 12, h2 <= 12 else { return nil }
         let m1 = g(2).flatMap(Int.init) ?? 0, m2 = g(5).flatMap(Int.init) ?? 0
@@ -126,6 +132,8 @@ enum ParkSign {
     static func kind(in s: String) -> Kind? {
         let u = s.uppercased()
         if u.contains("TOW") { return .towAway }
+        if let r = reserved.first(where: { u.range(of: $0.0, options: .regularExpression) != nil }) { return .reserved(r.1) }
+        if u.range(of: "^(PAY |METERED|PAID PARKING|PARKING METER)", options: .regularExpression) != nil { return .paid }
         if u.contains("NO STOPPING") || u.contains("NO STOP ") { return .noStopping }
         if u.contains("NO STANDING") { return .noStanding }
         if u.contains("STREET CLEANING") || u.contains("STREET SWEEPING") || u.contains("STREET CLEAN") { return .cleaning }
@@ -143,11 +151,13 @@ enum ParkSign {
         return nil
     }
 
+    static let reserved = [("DISABLED|HANDICAP|BLUE BADGE", "Disabled badge holders only"), ("FIRE LANE", "Fire lane: no parking"), ("BUS (STOP|ZONE)", "Buses only"), ("TAXI", "Taxis only"), ("ELECTRIC VEHICLE|EV CHARGING|EV ONLY", "Electric cars charging only"), ("VALET", "Valet only")]
+
     /// Splits the sign into its rules: each starts at a rule word ("NO PARKING", "2 HOUR", "TOW-AWAY"…) and keeps
     /// the times and days written after it, up to the next rule word.
     static func rules(in text: String) -> [Rule] {
-        let u = text.uppercased().replacingOccurrences(of: "\n", with: " ")
-        let starts = #"(TOW[- ]?AWAY|NO STOPPING|NO STANDING|NO PARKING|STREET (?:CLEANING|SWEEPING)|LOADING ZONE|COMMERCIAL VEHICLES ONLY|PERMIT (?:PARKING|ONLY|HOLDERS)|\d{1,3}\s*(?:HOUR|HR|MINUTE|MIN)S?\s*PARKING)"#
+        let u = plainEnglish(text).replacingOccurrences(of: "\n", with: " ")
+        let starts = #"(\b(?:DISABLED|HANDICAP\w*) (?:PARKING|PERMIT|PLACARD|BADGE)|BLUE BADGE|FIRE LANE|BUS (?:STOP|ZONE)|TAXI (?:STAND|ZONE|RANK)S?|ELECTRIC VEHICLES?|EV CHARGING|EV ONLY|VALET|PAY (?:AT|BY|HERE|TO)|METERED PARKING|PAID PARKING|PARKING METERS?|(?:MAX(?:IMUM)?(?: STAY)?|LIMIT|PARKING)\s*:?\s*\d{1,3}\s*(?:HOUR|HR|MINUTE|MIN)S?\b|TOW[- ]?AWAY|NO STOPPING|NO STANDING|NO PARKING|STREET (?:CLEANING|SWEEPING)|LOADING ZONE|COMMERCIAL VEHICLES ONLY|PERMIT (?:PARKING|ONLY|HOLDERS)|\d{1,3}\s*(?:HOUR|HR|MINUTE|MIN)S?\s*(?:FREE )?(?:PARKING|LIMIT|METERS?|MAX))"#
         guard let re = try? NSRegularExpression(pattern: starts) else { return [] }
         let ms = re.matches(in: u, range: NSRange(u.startIndex..., in: u))
         var out: [Rule] = []
@@ -165,9 +175,13 @@ enum ParkSign {
             }
             if let c = carry, k.banned { k = c == .towAway ? .towAway : k }
             carry = nil
+            // "TOW-AWAY ZONE" or "STREET CLEANING" with no times of its own, below a ban: it says what happens then or why, not another rule.
+            if k == .towAway || k == .cleaning, bare, out.last?.kind.banned == true { continue }
             var rule = Rule(kind: k)
             if let h = hours(in: chunk) { rule.start = h.0; rule.end = h.1 }
             if let d = days(in: chunk) { rule.days = d }
+            // "2 HOUR PARKING 9AM-6PM · PAY AT METER": the times are said once, for both.
+            if bare, let l = out.last, l.kind.shares, k.shares { rule.days = l.days; rule.start = l.start; rule.end = l.end }
             out.append(rule)
         }
         if let c = carry { out.append(Rule(kind: c)) }
@@ -194,6 +208,7 @@ enum ParkSign {
         if let l = active.first(where: { $0.kind == .loading }) {
             return Answer(verdict: .loadingOnly, headline: "Only for loading", detail: l.plain + ".", rules: rs)
         }
+        let paid = active.contains { $0.kind == .paid }
         // Allowed now: how long until something forbids it, and any time limit.
         var limit: Int?
         var cut: Date?
@@ -212,9 +227,9 @@ enum ParkSign {
                 else if m == 60 { why = "Up to 1 hour" }
                 else { why = "Up to \(m / 60) hours" }
             }
-            return Answer(verdict: .yesUntil(c), headline: "Yes, until " + clock(at: c, cal: cal), detail: why + ".", limitMinutes: limit, rules: rs)
+            return Answer(verdict: .yesUntil(c), headline: "Yes, until " + clock(at: c, cal: cal), detail: why + ".", limitMinutes: limit, rules: rs, paid: paid)
         }
-        return Answer(verdict: .yes, headline: "Yes, you can park", detail: "None of these rules apply right now.", rules: rs)
+        return Answer(verdict: .yes, headline: "Yes, you can park", detail: paid ? "Pay to park." : "None of these rules apply right now.", rules: rs, paid: paid)
     }
 
     static func isPermit(_ k: Kind) -> Bool { if case .permit = k { return true }; return false }

@@ -21,7 +21,7 @@ struct TimeOfDay: Codable, Hashable, Comparable {
 }
 
 struct Med: Identifiable, Codable, Equatable {
-    enum Pattern: String, Codable, CaseIterable { case daily, weekdays, everyHours }
+    enum Pattern: String, Codable, CaseIterable { case daily, weekdays, everyHours, asNeeded }
 
     var id = UUID()
     var name: String = ""
@@ -46,6 +46,12 @@ struct Med: Identifiable, Codable, Equatable {
     var supply: Int?
     var perDose: Int?
     var refillAt: Int?
+    /// "As needed" only: what the label says, typed or read by the person. Tenzy counts, it never works a dose out.
+    var gapHours: Int?
+    var maxADay: Int?
+
+    /// The times it's due, without the words around them. Changed times say nothing about the days before.
+    var timing: [String] { [pattern.rawValue, "\(times.sorted().map { [$0.hour, $0.minute] })", "\(weekdays.sorted())", "\(everyHours) \(firstHour) \(lastHour)"] }
 }
 
 struct DoseLog: Codable, Identifiable, Equatable {
@@ -53,6 +59,7 @@ struct DoseLog: Codable, Identifiable, Equatable {
     var medID: UUID
     var scheduled: Date
     var taken: Date?
+    var skipped: Bool?        // left out on purpose: not taken, and not forgotten either
 }
 
 enum MedSchedule {
@@ -72,6 +79,7 @@ enum MedSchedule {
     /// The clock times a med is due on any day it's due.
     static func clockTimes(_ m: Med) -> [TimeOfDay] {
         switch m.pattern {
+        case .asNeeded: return []
         case .daily, .weekdays:
             return Array(Set(m.times)).sorted()
         case .everyHours:
@@ -264,6 +272,10 @@ enum MedSchedule {
         let timeText = times.count <= 4 ? times.joined(separator: ", ") : LF("%d times a day", times.count)
         var s: String
         switch m.pattern {
+        case .asNeeded:
+            s = L("When you need it")
+            if let g = m.gapHours { s += " · " + LF("at least %d hours apart", g) }
+            if let n = m.maxADay { s += " · " + LF("at most %d a day", n) }
         case .daily: s = LF("Every day at %@", timeText)
         case .everyHours: s = LF("Every %1$d hours: %2$@", m.everyHours, timeText)
         case .weekdays:
@@ -376,7 +388,9 @@ final class MedStore: ObservableObject {
     }
 
     func save(_ m: Med) {
-        var m = m; if m.added == nil, !meds.contains(where: { $0.id == m.id }) { m.added = Date() }
+        var m = m; let was = meds.first { $0.id == m.id }
+        // New, or due at other times from now on: the days before aren't judged by the new times (24 Dec: a dose moved from 8 to 9 made the whole week look missed).
+        if was == nil ? m.added == nil : was?.timing != m.timing { m.added = Date() }
         if let i = meds.firstIndex(where: { $0.id == m.id }) { meds[i] = m } else { meds.append(m) }
         persist(); reschedule()
     }
@@ -397,7 +411,20 @@ final class MedStore: ObservableObject {
         log.contains { $0.medID == m.id && abs($0.scheduled.timeIntervalSince(at)) < 60 && $0.taken != nil }
     }
 
-    func setTaken(_ m: Med, at: Date, _ taken: Bool) {
+    func isSkipped(_ m: Med, at: Date) -> Bool { log.contains { $0.medID == m.id && abs($0.scheduled.timeIntervalSince(at)) < 60 && $0.skipped == true } }
+    /// Left out on purpose. The count stays, nothing nags, and it doesn't show as missed.
+    func skip(_ m: Med, at: Date, _ on: Bool) {
+        if isTaken(m, at: at) { setTaken(m, at: at, false) }
+        log.removeAll { $0.medID == m.id && abs($0.scheduled.timeIntervalSince(at)) < 60 }
+        if on { log.append(DoseLog(medID: m.id, scheduled: at, taken: nil, skipped: true)); MedCare.cancel(m.id, dose: at) }
+        persist()
+    }
+
+    // "As needed": each one is written down when it's taken.
+    func took(_ m: Med, at: Date = Date()) { setTaken(m, at: at, true, when: at) }
+    func taken(_ m: Med) -> [Date] { log.filter { $0.medID == m.id }.compactMap(\.taken).sorted() }
+
+    func setTaken(_ m: Med, at: Date, _ taken: Bool, when: Date = Date()) {
         // Count pills only when the logged state really changes (a second tap on Taken doesn't take two).
         if isTaken(m, at: at) != taken, let i = meds.firstIndex(where: { $0.id == m.id }), meds[i].supply != nil {
             let before = meds[i]
@@ -408,8 +435,8 @@ final class MedStore: ObservableObject {
             }
         }
         log.removeAll { $0.medID == m.id && abs($0.scheduled.timeIntervalSince(at)) < 60 }
-        if taken { log.append(DoseLog(medID: m.id, scheduled: at, taken: Date())); MedCare.cancel(m.id, dose: at) }
-        let cutoff = Calendar.current.date(byAdding: .day, value: -60, to: Date()) ?? Date()
+        if taken { log.append(DoseLog(medID: m.id, scheduled: at, taken: when)); MedCare.cancel(m.id, dose: at) }
+        let cutoff = Calendar.current.date(byAdding: .day, value: -400, to: Date()) ?? Date()      // a year to look back on, and to show a doctor
         log.removeAll { $0.scheduled < cutoff }
         persist()
     }
@@ -433,7 +460,7 @@ final class MedStore: ObservableObject {
         var due = 0, taken = 0
         for back in 0..<7 {
             guard let day = cal.date(byAdding: .day, value: -back, to: now) else { continue }
-            for m in meds { for at in MedSchedule.doses(m, on: day) where at <= now && (m.counts(at) || isTaken(m, at: at)) { due += 1; if isTaken(m, at: at) { taken += 1 } } }
+            for m in meds { for at in MedSchedule.doses(m, on: day) where at <= now && !isSkipped(m, at: at) && (m.counts(at) || isTaken(m, at: at)) { due += 1; if isTaken(m, at: at) { taken += 1 } } }
         }
         return (taken, due)
     }
@@ -479,7 +506,7 @@ final class MedStore: ObservableObject {
         var out: [String] = []
         for back in (0..<7).reversed() {
             guard let day = cal.date(byAdding: .day, value: -back, to: now) else { continue }
-            for m in meds { for at in MedSchedule.doses(m, on: day) where at <= now.addingTimeInterval(-3600) && m.counts(at) && !isTaken(m, at: at) {
+            for m in meds { for at in MedSchedule.doses(m, on: day) where at <= now.addingTimeInterval(-3600) && m.counts(at) && !isTaken(m, at: at) && !isSkipped(m, at: at) {
                 out.append("\(m.name) \(at.formatted(Date.FormatStyle(locale: Localizer.shared.locale).weekday(.abbreviated))) \(at.saidTime)")
             } }
         }

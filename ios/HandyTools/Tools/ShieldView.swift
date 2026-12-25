@@ -8,7 +8,7 @@ import Photos
 struct ShieldView: View {
     @State private var text = ""
     @State private var report: ScamAnalyzer.Report?
-    @State private var photoItem: PhotosPickerItem?
+    @State private var picks: [PhotosPickerItem] = []
     @State private var busy = false
     @State private var errorText: String?
     @State private var checked = ""   // the text the shown verdict is about
@@ -16,7 +16,7 @@ struct ShieldView: View {
     var body: some View {
         ToolPage(title: "Scam Check", subtitle: "Paste a message or drop in a screenshot. See exactly why it's a scam — or why it's fine.", working: busy) {
             HowTo("shield", [
-                "Paste a suspicious text, email or DM.",
+                "Paste a suspicious text, email or DM, or pick all the screenshots of the talk.",
                 "It flags scam signs — pressure, odd links, money asks — and explains them.",
                 "When in doubt, do not tap links; verify with the company directly.",
             ])
@@ -30,13 +30,13 @@ struct ShieldView: View {
                 // row pushed the whole page off the right edge). One lime button on the page: Check it.
                 HStack(spacing: 10) {
                     // 11 Dec deep pass: the usual case is "I just screenshotted a weird text" — one tap checks it.
-                    Button { Task { await newest() } } label: { Label(L("Newest screenshot"), systemImage: "camera.viewfinder").lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: .infinity) }
+                    Button { Task { await newest() } } label: { Label(L("Newest screenshot"), systemImage: "camera.viewfinder").lineLimit(1).minimumScaleFactor(0.7).padding(.horizontal, HandySpacing.s8).frame(maxWidth: .infinity) }
                         .secondaryButton().accessibilityIdentifier("shield-newest")
-                    LinePhotosPicker(selection: $photoItem, matching: .images) { Label(L("Choose"), systemImage: "photo").lineLimit(1).frame(maxWidth: .infinity) }.secondaryButton()
+                    PhotosPicker(selection: $picks, maxSelectionCount: 10, selectionBehavior: .ordered, matching: .images) { Label(L("Choose"), systemImage: "photo").lineLimit(1).frame(maxWidth: .infinity) }.secondaryButton()
                 }
                 // A scam letter on paper, or a PDF that came by email, can be checked too (13 Dec).
-                PictureIn(title: "Choose", id: "shield", maxCount: 1, pickToo: false) { imgs in
-                    if let img = imgs.first { busy = true; Task { await read(img) } }
+                PictureIn(title: "Choose", id: "shield", maxCount: 10, pickToo: false) { imgs in
+                    busy = true; Task { await read(imgs) }
                 }
                 HStack(spacing: HandySpacing.s8) {
                     // Paste a copied message (text) or a copied screenshot (image): text runs the check; an image is
@@ -54,15 +54,17 @@ struct ShieldView: View {
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
         .onAppear { if Launch.sample, text.isEmpty { text = "URGENT: Your account will be suspended within 24 hours. Verify your identity at http://paypal.secure-login.top/verify and pay the fee in Apple gift cards. Do not tell anyone."; analyze() } }
-        .onChange(of: photoItem) { _, item in
-            guard let item else { return }
-            busy = true
+        .onChange(of: picks) { _, items in
+            guard !items.isEmpty else { return }
+            picks = []; busy = true
             Task {
-                if let d = await item.loadData(), let img = BigPhoto.open(d) { await read(img) } else { await MainActor.run { busy = false } }
+                var imgs: [UIImage] = []
+                for i in items { if let d = await i.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) { imgs.append(img) } }
+                if imgs.isEmpty { busy = false; errorText = "Those pictures couldn't be opened. Try again, or paste the text." } else { await read(imgs) }
             }
         }
         // A screenshot handed over from Home ("Check it before you reply") is read and checked straight away.
-        .handoffEach("shield") { img in busy = true; Task { await read(img) } }
+        .handoffPhotos("shield") { imgs in busy = true; Task { await read(imgs) } }
     }
 
     /// The newest screenshot in Photos, read and checked.
@@ -75,8 +77,10 @@ struct ShieldView: View {
     }
 
     /// The words in a screenshot (the phone's status bar left out), then the check.
-    private func read(_ img: UIImage) async {
-        let s = await Task.detached(priority: .userInitiated) { ChainText.readDocument(img).map(\.text).joined(separator: "\n") }.value
+    private func read(_ img: UIImage) async { await read([img]) }
+    /// Several screenshots of one talk are read as one, in the order they were picked.
+    private func read(_ imgs: [UIImage]) async {
+        let s = await Task.detached(priority: .userInitiated) { ScamAnalyzer.joined(imgs.map { ChainText.readDocument($0).map(\.text) }) }.value
         await MainActor.run { text = s; busy = false; if s.isEmpty { errorText = "Couldn't read text in that screenshot." } else { analyze() } }
     }
 
@@ -121,6 +125,7 @@ struct ScamVerdictCard: View {
     @State private var aiBusy = false
     /// The AI couldn't weigh in (declined, timed out): the rules' verdict stands and nothing red is shown.
     @State private var aiQuiet = false
+    @State private var happened: Set<ScamAnalyzer.Already> = []
 
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
@@ -189,6 +194,15 @@ struct ScamVerdictCard: View {
                     }
                 }
             }
+            if !r.senders.isEmpty {
+                Text(L("Who it's from")).font(HandyFont.bodyStrong)
+                ForEach(r.senders) { s in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(s.value).font(.system(.body, design: .monospaced)).foregroundStyle(s.bad ? HandyColor.danger : HandyColor.textPrimary)
+                        Text(s.note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
             Divider()
             Text(L("What to do")).font(HandyFont.bodyStrong)
             ForEach(adviceList(r), id: \.self) { a in HStack(alignment: .top, spacing: 6) { Text(L("•")); Text(a) }.font(HandyFont.body) }
@@ -207,7 +221,23 @@ struct ScamVerdictCard: View {
             }
             ShareButton(item: shareText(r)) { Label(L("Share this check with someone"), systemImage: "square.and.arrow.up") }.textButton()
         }.cardStyle()
-        if combinedVerdict(r) != .lowRisk { reportCard(r) }
+        if combinedVerdict(r) != .lowRisk { alreadyCard; reportCard(r) }
+    }
+
+    /// It already happened: the first things to do, in order.
+    private var alreadyCard: some View {
+        let steps = ScamAnalyzer.after(Array(happened))
+        return VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Text(L("Did something happen already?")).font(HandyFont.bodyStrong)
+            HandyFlow(spacing: HandySpacing.s8) {
+                ForEach(ScamAnalyzer.Already.allCases) { a in HChip(text: a.title, selected: happened.contains(a)) { if happened.contains(a) { happened.remove(a) } else { happened.insert(a) } }.accessibilityIdentifier("already-\(a.rawValue)") }
+            }
+            ForEach(Array(steps.enumerated()), id: \.offset) { i, s in HStack(alignment: .top, spacing: 6) { Text("\(i + 1).").monospacedDigit(); Text(L(s)).fixedSize(horizontal: false, vertical: true) }.font(HandyFont.body) }
+            if !steps.isEmpty {
+                ShareButton(item: steps.enumerated().map { "\($0 + 1). \(L($1))" }.joined(separator: "\n")) { Label(L("Share these steps"), systemImage: "square.and.arrow.up") }.textButton()
+                Text(L("General steps, not legal advice.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            }
+        }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
     }
 
     /// Report it where it counts, block it, and warn the people it'll go to next. Nothing is sent without you.
@@ -217,8 +247,9 @@ struct ScamVerdictCard: View {
             Label(L("Report and block it"), systemImage: "hand.raised.fill").font(HandyFont.bodyStrong)
             if ["US", "GB", "CA", "IE"].contains(region), let u = ShieldView.forwardURL(text) {
                 Button { UIApplication.shared.open(u) } label: {
-                    Label(L("Forward it to 7726 (free) — your carrier blocks the sender"), systemImage: "arrowshape.turn.up.right.fill").frame(maxWidth: .infinity)
+                    Label(L("Forward it to 7726 (free)"), systemImage: "arrowshape.turn.up.right.fill").frame(maxWidth: .infinity)
                 }.secondaryButton().accessibilityIdentifier("shield-7726")
+                Text(L("Your carrier then blocks the sender.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
             if let site = ShieldView.officialReport(region) {
                 Link(destination: site.url) { Label("\(L("Report it to")) \(site.name)", systemImage: "building.columns").frame(maxWidth: .infinity) }.secondaryButton()
@@ -226,8 +257,9 @@ struct ScamVerdictCard: View {
             Text(L("To block it: open the message, tap the sender's name at the top, then Block Caller. Then delete the message."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             ShareButton(item: ShieldView.warning(text, findings: r.findings.map(\.title))) {
-                Label(L("Warn my family — they may get the same one"), systemImage: "person.2.wave.2.fill").frame(maxWidth: .infinity)
+                Label(L("Warn my family"), systemImage: "person.2.wave.2.fill").frame(maxWidth: .infinity)
             }.primaryButton()
+            Text(L("They may get the same one.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }.cardStyle(padding: HandySpacing.s12)
     }
 

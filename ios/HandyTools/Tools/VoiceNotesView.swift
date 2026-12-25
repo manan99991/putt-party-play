@@ -5,15 +5,15 @@ import SwiftUI
 struct VoiceNotesView: View {
     @EnvironmentObject var store: StoreManager
     @StateObject private var speech = SpeechStream()
-    @StateObject private var notes = VoiceNoteStore()
+    @ObservedObject private var notes = VoiceNoteStore.shared
     @State private var summary: [String] = []
     @State private var todos: [String] = []
     @State private var working = false
-    @State private var query = ""
     @State private var showLanguages = false
     @State private var note: String?
     /// The note these words are kept in, from the first sentence on.
     @State private var keptID: UUID?
+    @AppStorage("tenzy.voicenotes.sound") private var withSound = true
 
     private var overQuota: Bool { !Usage.hasRoom("audio", limit: Limits.freeAudioPerDay) }
 
@@ -48,6 +48,7 @@ struct VoiceNotesView: View {
                 if !store.isPremium { QuotaChip(name: "audio", limit: Limits.freeAudioPerDay).environmentObject(store) }
                 if overQuota && !speech.running { LimitReachedBanner(message: "You've used today's \(Limits.freeAudioPerDay) free recordings.") }
                 if let e = speech.errorText { LimitNote(e) }
+                Toggle(L("Keep the sound with the words"), isOn: $withSound).font(HandyFont.body).tint(HandyColor.accent).disabled(speech.running)
             }
 
             if !speech.transcript.isEmpty && !speech.running {
@@ -70,23 +71,7 @@ struct VoiceNotesView: View {
                 }
             }
 
-            if !notes.items.isEmpty {
-                VStack(alignment: .leading, spacing: HandySpacing.s8) {
-                    HStack { Text(L("Saved notes")).font(HandyFont.bodyStrong); Spacer(); Text("\(notes.items.count)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
-                    TextField(L("Search notes"), text: $query).padding(HandySpacing.s8).background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-                    ForEach(notes.items.filter { query.isEmpty || $0.text.localizedCaseInsensitiveContains(query) || $0.title.localizedCaseInsensitiveContains(query) }) { n in
-                        VStack(alignment: .leading, spacing: 4) {
-                            HStack { Text(n.title).font(HandyFont.bodyStrong).lineLimit(1); Spacer(); Text(n.date.formatted(date: .abbreviated, time: .shortened)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
-                            Text(n.summary.isEmpty ? n.text : n.summary.joined(separator: " · ")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(3)
-                            HStack(spacing: HandySpacing.s8) {
-                                ShareButton(item: n.export) { Label(L("Share"), systemImage: "square.and.arrow.up") }.textButton()
-                                Button(role: .destructive) { notes.delete(n) } label: { Label(L("Delete"), systemImage: "trash") }.textButton()
-                                Spacer()
-                            }
-                        }.cardStyle(padding: HandySpacing.s12)
-                    }
-                }
-            }
+            SavedNotesList(kind: .voice)
             Text(L(speech.onDevice ? "Transcribed on your phone; the recording is never uploaded." : "This phone can't write out that language by itself. Pick another one.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
         .keepsWords(speech, in: notes, id: $keptID)
@@ -116,6 +101,7 @@ struct VoiceNotesView: View {
             summary = []; todos = []
         } else {
             guard Usage.hasRoom("audio", limit: Limits.freeAudioPerDay) else { return }
+            speech.keepsSound = withSound
             speech.start()
         }
     }
@@ -151,7 +137,7 @@ struct VoiceNotesView: View {
     private func save() {
         let title = (summary.first ?? TextTools.sentences(speech.transcript).first ?? "Voice note").prefix(60)
         var n = notes.items.first { $0.id == keptID } ?? VoiceNote(title: "", text: "", summary: [], todos: [])
-        n.title = String(title); n.text = speech.transcript; n.summary = summary; n.todos = todos
+        n.title = String(title); n.text = speech.transcript; n.lines = speech.lines; n.sound = speech.soundName; n.summary = summary; n.todos = todos
         notes.put(n); keptID = n.id
         HandyHaptics.success()
     }
@@ -164,7 +150,12 @@ private struct KeepWords: ViewModifier {
     let notes: VoiceNoteStore
     @Binding var id: UUID?
     var title: String?
-    private func keep() { let words = speech.transcript; if words.isEmpty { id = nil } else { id = notes.keep(words, id: id, title: title) } }
+    private func keep() {
+        // Nothing understood, but there is sound: the recording is kept all the same.
+        if speech.transcript.isEmpty, !speech.running, !speech.closing, let s = speech.soundName, speech.recorded >= 3 {
+            id = notes.keep(L("No words were heard. The sound is here."), id: id, title: L("Recording"), sound: s); return
+        }
+        let words = speech.transcript; if words.isEmpty { id = nil } else { id = notes.keep(words, id: id, title: title, lines: speech.lines, sound: speech.soundName) } }
     func body(content: Content) -> some View {
         content
             .onChange(of: speech.committed) { _, _ in keep() }
@@ -174,7 +165,7 @@ private struct KeepWords: ViewModifier {
                 speech.stop(); keep()
                 // The last words can arrive a moment after the stop.
                 let s = speech, n = notes, was = id, name = title
-                Task { @MainActor in try? await Task.sleep(for: .seconds(2)); if !s.transcript.isEmpty { _ = n.keep(s.transcript, id: was, title: name) } }
+                Task { @MainActor in try? await Task.sleep(for: .seconds(2)); if !s.transcript.isEmpty { _ = n.keep(s.transcript, id: was, title: name, lines: s.lines, sound: s.soundName) } }
             }
     }
 }
@@ -183,11 +174,24 @@ extension View {
 }
 
 struct VoiceNote: Identifiable, Codable {
+    enum Kind: String, Codable { case voice, meeting }
     var id = UUID(); var date = Date(); var title: String; var text: String; var summary: [String]; var todos: [String]
-    var export: String { "\(title)\n\(date.formatted())\n\n\(text)" + (summary.isEmpty ? "" : "\n\nSummary:\n" + summary.map { "• " + $0 }.joined(separator: "\n")) + (todos.isEmpty ? "" : "\n\nTo-dos:\n" + todos.map { "☐ " + $0 }.joined(separator: "\n")) }
+    /// With the moment each was said; nil in notes made before 24 Dec.
+    var lines: [NoteLine]?
+    /// The recording's file name in SoundKeeper.folder.
+    var sound: String?
+    var kind: Kind?
+    var export: String {
+        let words = lines.map { l in l.contains { $0.who != nil } || kind == .meeting ? NoteLine.script(l) : NoteLine.text(l) } ?? text
+        return "\(title)\n\(date.formatted())\n\n\(words)" + (summary.isEmpty ? "" : "\n\n" + L("Summary") + ":\n" + summary.map { "• " + $0 }.joined(separator: "\n")) + (todos.isEmpty ? "" : "\n\n" + L("To-dos") + ":\n" + todos.map { "☐ " + $0 }.joined(separator: "\n"))
+    }
+    /// Every line, for a note from before the moments were kept too.
+    var allLines: [NoteLine] { lines ?? text.components(separatedBy: "\n").filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }.map { NoteLine(text: $0) } }
 }
 
 @MainActor final class VoiceNoteStore: ObservableObject {
+    /// One list for every page: two copies would write over each other.
+    static let shared = VoiceNoteStore()
     @Published var items: [VoiceNote] = VoiceNoteStore.load()
     nonisolated private static var url: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("voice-notes.json") }
     nonisolated private static func load() -> [VoiceNote] { (try? SafeList.decode([VoiceNote].self, from: Data(contentsOf: url))) ?? [] }
@@ -196,14 +200,27 @@ struct VoiceNote: Identifiable, Codable {
     /// The note in its place, or as a new one.
     func put(_ n: VoiceNote) { if let i = items.firstIndex(where: { $0.id == n.id }) { items[i] = n; persist() } else { add(n) } }
     /// Words as they're spoken. The first call makes the note, the next ones add to it. Returns its id.
-    func keep(_ words: String, id: UUID?, title: String? = nil) -> UUID? {
+    func keep(_ words: String, id: UUID?, title: String? = nil, lines: [NoteLine]? = nil, sound: String? = nil) -> UUID? {
         let t = words.trimmingCharacters(in: .whitespacesAndNewlines); guard t.count > 2 else { return id }
         var n = items.first { $0.id == id } ?? VoiceNote(title: "", text: "", summary: [], todos: [])
-        guard n.text != t else { return n.id }
-        n.text = t; if n.summary.isEmpty { n.title = title ?? String((TextTools.sentences(t).first ?? L("Voice note")).prefix(60)) }
+        guard n.text != t || n.sound != sound else { return n.id }
+        n.text = t; n.lines = lines; n.sound = sound
+        if n.summary.isEmpty { n.title = title ?? String((TextTools.sentences(t).first ?? L("Voice note")).prefix(60)) }
         put(n); return n.id
     }
-    func delete(_ n: VoiceNote) { AppBin.keep(.voiceNote, title: n.title, item: n); items.removeAll { $0.id == n.id }; persist() }
+    func delete(_ n: VoiceNote) { AppBin.keep(.voiceNote, title: n.title, item: n, files: n.sound.map { [SoundKeeper.url($0)] } ?? []); items.removeAll { $0.id == n.id }; persist() }
+    /// How much room the kept sound takes.
+    var soundBytes: Int64 { items.compactMap(\.sound).reduce(0) { $0 + (((try? FileManager.default.attributesOfItem(atPath: SoundKeeper.url($1).path))?[.size] as? Int64) ?? 0) } }
+    /// All the sound goes to Recently deleted; every word stays.
+    func clearSound() {
+        for i in items.indices { if let s = items[i].sound { AppBin.keep(.voiceNote, title: items[i].title, item: items[i], files: [SoundKeeper.url(s)]); items[i].sound = nil } }
+        persist()
+    }
     /// From Recently deleted.
-    func restore(_ n: VoiceNote) { if !items.contains(where: { $0.id == n.id }) { items.append(n); items.sort { $0.date > $1.date }; persist() } }
+    func restore(_ n: VoiceNote) {
+        let onDisk = Self.load(); if onDisk.count != items.count { items = onDisk }
+        // Only its sound had been cleared: it goes back to its note.
+        if let i = items.firstIndex(where: { $0.id == n.id }), items[i].sound == nil, n.sound != nil { items[i].sound = n.sound; persist(); return }
+        if !items.contains(where: { $0.id == n.id }) { items.append(n); items.sort { $0.date > $1.date }; persist() }
+    }
 }

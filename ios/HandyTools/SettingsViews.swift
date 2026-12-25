@@ -551,7 +551,7 @@ struct PrivacyView: View {
                 Block("Stays on your phone", check: true, [
                     "Photos, videos, PDFs and files you open in a tool, and the results — until you save or share them yourself",
                     "Scans, extracted text, receipts, warranties and invoices you make",
-                    "Voice notes and what is said in them, only when you tap record",
+                    "Voice notes and meetings: the words and the sound, only what you record or pick. You can clear the sound any time",
                     "What Memory indexes from your photos — the index is built and kept on this iPhone",
                     "Vault items — encrypted with a key only your Face ID or passcode can release",
                     "Your saved tools, clips, notes and settings",

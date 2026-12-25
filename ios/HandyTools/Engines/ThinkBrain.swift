@@ -131,7 +131,7 @@ enum ThinkBrain {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if has(t, #"(how does (this|it|that) (sound|come across|read|land)|what does (this|she|he|it|that|they) (mean|really mean)|is (this|it|that) (rude|ok|okay|passive|mean|too much|harsh)|(is|are) (he|she|they|my \w+) (mad|upset|angry|annoyed|annoyed with me)|read between the lines|what'?s the tone|judge (this|the tone))"#)
             || has(t, #"\b(he|she|they|my (boss|manager|partner|wife|husband|friend|mum|mom|dad|landlord|client)) (said|wrote|texted|replied|messaged|sent)\b.{0,20}[:\"“]"#) { return .judge }
-        if has(t, #"^(please\s+)?(re-?word|rewrite|rephrase|reply to|respond to|make (this|it) (sound|more|less|shorter|nicer|polite)|fix (this|my) (message|email|text)|write (a|an|me a) (message|email|text|note|reply))"#)
+        if has(t, #"^(please\s+)?(help me\s+)?(re-?word|rewrite|rephrase|reply to|respond to|make (this|it) (sound|more|less|shorter|nicer|polite)|fix (this|my) (message|email|text)|(write|draft) (a|an|me a|me an|my) (message|email|text|note|reply|apology|thank ?you|complaint|resignation|condolence))"#)
             || has(t, #"^(hi|hey|hello|dear)\b.{25,}"#) { return .message }
         if isPlaces(t) { return .places }
         if has(t, #"^how long (will|does|would|should|do|might)|\bhow long (it|this|that) (will|would)? ?take|\bestimate (how long|the time)|\bhow much time\b"#) { return .estimate }
@@ -351,8 +351,10 @@ enum ThinkBrain {
                             "If you're in immediate danger, call your local emergency number."])],
                           support: support(region: region))
         }
+        if let a = ThinkExact.answer(text, now: now) { return a }
         if let plan = starterPlan(text) { return plan }
         let k = kind(of: text)
+        if let a = ThinkExact.ready(text, kind: k) { return a }
         switch k {
         case .worry:
             let found = themesIn(text)
@@ -746,6 +748,8 @@ enum ThinkBrain {
             guard !t.isEmpty else { return }
             defer { keep() }
             if ThinkBrain.needsSupport(t) { turns.append(Turn(asked: t, answer: ThinkBrain.builtIn(t))); return }
+            // One right answer: worked out, never guessed.
+            if let a = ThinkExact.answer(t) { turns.append(Turn(asked: t, answer: a)); return }
             whyNoModel = nil; Self.lastFailure = nil
             let all = (turns.map(\.asked) + [t]).joined(separator: ", ")
             if let a = await askModel(t) { turns.append(Turn(asked: t, answer: ThinkBrain.checked(a, asked: all))); return }

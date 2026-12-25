@@ -6,14 +6,17 @@ import UniformTypeIdentifiers
 /// scanned PDF, so even a photographed document yields real, selectable text. You preview the page (or
 /// the extracted text) before you ever Save or Share, and everything lands in the share sheet. On device.
 struct PDFConvertView: View {
-    enum Mode: String, CaseIterable, Hashable { case images, text
-        var title: String { self == .images ? "Images" : "Text" } }
+    enum Mode: String, CaseIterable, Hashable { case images, word, text
+        var title: String { ["images": "Images", "word": "Word", "text": "Text"][rawValue]! } }
 
     @Kept("PDFConvertView.sourceData") private var sourceData: Data?
     @Kept("PDFConvertView.pages") private var pages = PageImages(images: [])
     @Kept("PDFConvertView.fileName") private var fileName = "Document"
     @Kept("PDFConvertView.mode") private var mode: Mode = .images
     @Kept("PDFConvertView.asPNG") private var asPNG = false
+    @Kept("PDFConvertView.long") private var long = false
+    @Kept("PDFConvertView.wordURL") private var wordURL: URL?
+    @Kept("PDFConvertView.wordCount") private var wordCount = 0
     @Kept("PDFConvertView.page") private var page = 0
     @Kept("PDFConvertView.imageURLs") private var imageURLs: [URL] = []
     @Kept("PDFConvertView.textURL") private var textURL: URL?
@@ -33,13 +36,13 @@ struct PDFConvertView: View {
 
     var body: some View {
         ToolPage(title: "Convert PDF",
-                 subtitle: "Turn a PDF into pictures — all pages or just the ones you need, sized for email, sharing or print — or pull its text out. On your phone.",
+                 subtitle: "Turn a PDF into pictures, a Word document or plain text. All pages, or the ones you need.",
                  working: working) {
             VStack(spacing: HandySpacing.s16) {
                 HowTo("pdfconvert", [
                     "Choose a PDF — from Files, Mail or Downloads.",
                     "Images: pick all pages or a range, and the size (email, sharing or print). Save straight to Photos.",
-                    "Text: pulls the words out — even from a scan — to copy or save as a .txt.",
+                    "Word: a document you can change, with its headings, lists and tables. Text: just the words. Both work on scans too.",
                 ])
                 if pages.isEmpty {
                     pickCard
@@ -62,7 +65,7 @@ struct PDFConvertView: View {
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
             Image(systemName: "doc.on.doc").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
-            Text(L("Choose a PDF, then turn it into images or text."))
+            Text(L("Choose a PDF, then turn it into pictures, Word or text."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
@@ -85,9 +88,14 @@ struct PDFConvertView: View {
             if pages.count > 1 { pager }
             preview
 
+            pageChoice
             if mode == .images {
                 imageOptions
+                if chosenPages.count > 1 { Toggle(L("All in one long picture"), isOn: $long).tint(HandyColor.accent).font(HandyFont.body).accessibilityIdentifier("convert-long") }
                 Toggle(L("PNG (lossless, larger)"), isOn: $asPNG).tint(HandyColor.accent).font(HandyFont.body)
+            } else if mode == .word, wordURL == nil {
+                Text(L("You get the words, headings, lists and tables. Pictures and the exact layout stay in the PDF.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
             }
 
             if let e = errorText {
@@ -99,40 +107,52 @@ struct PDFConvertView: View {
                 resultImages.accessibilityElement(children: .contain).accessibilityIdentifier("convert-result")
             } else if mode == .text && !extractedText.isEmpty {
                 resultText
+            } else if mode == .word, let u = wordURL {
+                resultWord(u)
             } else {
                 Button { run() } label: {
-                    Label(mode == .images ? L("Convert to images") : L("Extract text"),
+                    Label(L(mode == .images ? "Convert to images" : mode == .word ? "Make a Word document" : "Extract text"),
                           systemImage: "arrow.right.doc.on.clipboard").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(working).accessibilityIdentifier("convert-run")
             }
 
-            if working { ToolProgressBar(value: progress > 0 ? progress : nil, label: mode == .images ? "Rendering pages…" : "Reading the text…"); StopJob { stop() } }
+            if working { ToolProgressBar(value: progress > 0 ? progress : nil, label: mode == .images ? "Rendering pages…" : mode == .word ? "Writing your document…" : "Reading the text…"); StopJob { stop() } }
 
             Button(L("Choose a different PDF")) { reset() }.textButton().font(HandyFont.caption)
         }
     }
 
-    private var imageOptions: some View {
+    private var chosenPages: [Int] { DocEngine.pageIndexes(all: allPages, current: page, from: fromPage, to: toPage, count: pages.count) }
+
+    /// Which pages: for pictures, Word and text alike.
+    private var pageChoice: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             if pages.count > 1 {
                 HandyFlow(spacing: HandySpacing.s8) {
-                    HChip(text: L("All pages"), selected: allPages) { allPages = true; imageURLs = [] }
-                    HChip(text: L("This page"), selected: !allPages && fromPage == page + 1 && toPage == page + 1) { allPages = false; fromPage = page + 1; toPage = page + 1; imageURLs = [] }
-                    HChip(text: L("Choose pages"), selected: !allPages && !(fromPage == page + 1 && toPage == page + 1)) { allPages = false; fromPage = 1; toPage = pages.count; imageURLs = [] }
+                    HChip(text: L("All pages"), selected: allPages) { allPages = true; clearResults() }
+                    HChip(text: L("This page"), selected: !allPages && fromPage == page + 1 && toPage == page + 1) { allPages = false; fromPage = page + 1; toPage = page + 1; clearResults() }
+                    HChip(text: L("Choose pages"), selected: !allPages && !(fromPage == page + 1 && toPage == page + 1)) { allPages = false; fromPage = 1; toPage = pages.count; clearResults() }
                 }
                 if !allPages {
                     Stepper("\(L("From page")) \(fromPage)", value: $fromPage, in: 1...pages.count).font(HandyFont.caption)
                     Stepper("\(L("To page")) \(toPage)", value: $toPage, in: 1...pages.count).font(HandyFont.caption)
                 }
             }
+        }
+        .onChange(of: fromPage) { _, _ in clearResults() }
+        .onChange(of: toPage) { _, _ in clearResults() }
+    }
+
+    private var imageOptions: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(DocEngine.imageSizes, id: \.width) { sz in
                     HChip(text: L(sz.label), selected: width == sz.width) { width = sz.width; imageURLs = [] }
                 }
             }
         }
-        .onChange(of: fromPage) { _, _ in imageURLs = [] }
-        .onChange(of: toPage) { _, _ in imageURLs = [] }
+        .onChange(of: long) { _, _ in imageURLs = [] }
+        .onChange(of: asPNG) { _, _ in imageURLs = [] }
     }
 
     private var pager: some View {
@@ -163,6 +183,18 @@ struct PDFConvertView: View {
             Button(L("Convert again")) { imageURLs = [] }.textButton().font(HandyFont.caption)
         }
         .cardStyle(padding: HandySpacing.s12)
+    }
+
+    private func resultWord(_ u: URL) -> some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Label(LF("Your Word document is ready: %d words.", wordCount), systemImage: "checkmark.circle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success)
+            QuickLookPreview(url: u).frame(height: 380)
+                .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
+            Text(L("Opens in Word, Pages and Google Docs.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            KeepShare(u, tool: "Convert a PDF")
+        }
+        .cardStyle(padding: HandySpacing.s12).accessibilityElement(children: .contain).accessibilityIdentifier("convert-word")
     }
 
     private var resultText: some View {
@@ -228,7 +260,7 @@ struct PDFConvertView: View {
     }
 
     private func clearResults() {
-        imageURLs = []; extractedText = ""; textURL = nil; errorText = nil; savedNote = nil
+        imageURLs = []; extractedText = ""; textURL = nil; errorText = nil; savedNote = nil; wordURL = nil; tableRows = []; tableNote = nil
     }
 
     /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
@@ -237,16 +269,25 @@ struct PDFConvertView: View {
     private func run() {
         guard let data = sourceData else { return }
         working = true; errorText = nil; progress = 0
-        let png = asPNG, name = safeName(fileName), m = mode, w = width
-        let picked = DocEngine.pageIndexes(all: allPages, current: page, from: fromPage, to: toPage, count: pages.count)
+        let png = asPNG, name = safeName(fileName), m = mode, w = width, tall = long
+        let picked = chosenPages
         let tell: @Sendable (Double) -> Void = { p in Task { @MainActor in progress = p } }
         runTask = Task.detached(priority: .userInitiated) {
-            if m == .images {
-                let datas = DocEngine.pdfToImages(data, png: png, maxWidth: w, only: picked, progress: tell)
+            if m == .word {
+                let made = WordFile.make(data, only: picked, progress: tell)
+                let u = ResultFile.spot("\(name).docx"), ok = made.map { (try? $0.data.write(to: u)) != nil } ?? false
+                await MainActor.run {
+                    if Task.isCancelled { return }
+                    working = false
+                    if ok, let made { wordCount = made.words; wordURL = u; HandyHaptics.success() } else { errorText = "No readable words were found on these pages, so there is nothing to put in a Word document." }
+                }
+            } else if m == .images {
+                let one = tall && picked.count > 1
+                let datas = one ? DocEngine.longPictures(data, png: png, width: w, only: picked, progress: tell) : DocEngine.pdfToImages(data, png: png, maxWidth: w, only: picked, progress: tell)
                 var urls: [URL] = []
                 let home = ResultFile.spot("pages").deletingLastPathComponent()
                 for (i, d) in datas.enumerated() {
-                    let url = home.appendingPathComponent("\(name)-\((picked.indices.contains(i) ? picked[i] : i) + 1).\(png ? "png" : "jpg")")
+                    let url = home.appendingPathComponent(one ? "\(name)-long\(datas.count > 1 ? "-\(i + 1)" : "").\(png ? "png" : "jpg")" : "\(name)-\((picked.indices.contains(i) ? picked[i] : i) + 1).\(png ? "png" : "jpg")")
                     if (try? d.write(to: url)) != nil { urls.append(url) }
                 }
                 let out = urls
@@ -257,7 +298,7 @@ struct PDFConvertView: View {
                     else { imageURLs = out; HandyHaptics.success() }
                 }
             } else {
-                let text = DocEngine.pdfText(data, progress: tell)
+                let text = DocEngine.pdfText(data, only: picked, progress: tell)
                 var url: URL?
                 if !text.isEmpty {
                     let u = ResultFile.spot("\(name).txt")

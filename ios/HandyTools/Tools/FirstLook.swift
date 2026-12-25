@@ -8,12 +8,12 @@ enum ToolGuide {
     static let all: [String: Lines] = [
         "studio": .init(can: "Pick a photo and choose a job: fix it, cut it out, resize it or make a passport photo.", cannot: "It can't bring back detail that was never in the photo."),
         "cards": .init(can: "Photograph cards, or pick up to 30. Check each one, then save it to Contacts.", cannot: "Fancy lettering can be misread, so look before you save."),
-        "pdfannotate": .init(can: "Open a PDF, then highlight or draw on it with your finger.", cannot: "It can't change the words already printed there."),
+        "pdfannotate": .init(can: "Open a PDF, then mark words, draw, point or write on it.", cannot: "It can't change the words already printed there."),
         "pdfsign": .init(can: "Draw your signature once, then put it on any PDF.", cannot: "It isn't a certified digital signature, which some offices ask for."),
         "pdfprotect": .init(can: "Add a password or a watermark to a PDF, or take a password off.", cannot: "It can't open a PDF if you don't know its password."),
-        "pdfsearchable": .init(can: "Makes the words in a scanned PDF searchable and copyable. It looks the same.", cannot: "Very faint or handwritten words may be missed."),
+        "pdfsearchable": .init(can: "Makes the words in a scanned PDF searchable and copyable. The pages stay as they are.", cannot: "Very faint or handwritten words may be missed."),
         "pdfform": .init(can: "Tap a box in a PDF form and type.", cannot: "It can't send the form in for you."),
-        "pdfredact": .init(can: "Cover words in a PDF and they are removed for good, not just hidden.", cannot: "It can't be undone in the new copy. Your original stays as it was."),
+        "pdfredact": .init(can: "Type a name or draw a box, and it is taken out of the PDF for good.", cannot: "It can't be undone in the new copy. Your original stays as it was."),
         "zipmaker": .init(can: "Puts many photos and files into one file to send.", cannot: "Photos and videos hardly get smaller by zipping alone."),
         "celebrate": .init(can: "Pick a video or photo, then add places, faces, music and looks. You see it before you save.", cannot: "Long videos take a while to save. You can leave, and Tenzy tells you when it's done."),
         "post": .init(can: "Makes one video the right shape and size for each app you post to.", cannot: "The last tap to post is always yours, in that app."),
@@ -60,8 +60,8 @@ struct FirstLook: View {
                     Text(L("What it does")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                     Spacer()
                     Image(systemName: open ? "chevron.up" : "chevron.down").font(.nunito(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
-                }.contentShape(Rectangle())
-            }.buttonStyle(.plain).accessibilityIdentifier("first-look")
+                }.frame(minHeight: 44).contentShape(Rectangle())
+            }.buttonStyle(.plain).padding(.vertical, -11).accessibilityIdentifier("first-look")
             if open {
                 row("checkmark.circle.fill", HandyColor.success, lines.can)
                 row("info.circle.fill", HandyColor.amber, lines.cannot)
