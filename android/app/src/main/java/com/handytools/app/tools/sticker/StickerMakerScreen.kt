@@ -303,7 +303,8 @@ fun StickerMakerScreen() {
     }
     val camera = rememberCamera { u -> current = 0; preview = null; resetActions(); s.cut(ctx, listOf(u)) }
     fun pick() = picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-    val videoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u ->
+    // A moving sticker is made from one video at a time; a video handed over from another app comes in here too.
+    val videoPicker = com.handytools.app.tools.rememberLinePhotos(setOf(com.handytools.app.tools.builder.Kind.VIDEO), busy = { s.cutting }) { u ->
         if (u != null) { current = 0; preview = null; resetActions(); ownWords = false; each.clear(); s.video(ctx, u) }
     }
     LaunchedEffect(s.clip) { if (s.clip.isNotEmpty()) { asFilmed = true; animated = true } else asFilmed = false }

@@ -28,12 +28,12 @@ object MedStore {
     } ?: (emptyList<Med>() to emptyList())
 
     private fun saved(ctx: Context): JSONObject? = runCatching { JSONObject(file(ctx).readText()) }.getOrNull()
-    private fun dose(o: JSONObject) = DoseLog(o.getString("med"), o.getLong("at"), if (o.has("taken")) o.getLong("taken") else null)
+    private fun dose(o: JSONObject) = DoseLog(o.getString("med"), o.getLong("at"), if (o.has("taken")) o.getLong("taken") else null, o.optBoolean("skipped"))
 
     fun save(ctx: Context, meds: List<Med>, log: List<DoseLog>) {
-        val cutoff = System.currentTimeMillis() - 60 * MedLogic.DAY
+        val cutoff = System.currentTimeMillis() - 400 * MedLogic.DAY       // a year to look back on, and to show a doctor
         val o = JSONObject().put("meds", MedCodec.toJson(meds, keepIds = true)).put("log", JSONArray().apply {
-            log.filter { it.scheduled >= cutoff }.forEach { put(JSONObject().put("med", it.medId).put("at", it.scheduled).apply { it.taken?.let { t -> put("taken", t) } }) }
+            log.filter { it.scheduled >= cutoff }.forEach { put(JSONObject().put("med", it.medId).put("at", it.scheduled).apply { it.taken?.let { t -> put("taken", t) }; if (it.skipped) put("skipped", true) }) }
         })
         val f = file(ctx); val was = saved(ctx)
         o.put("meds", SavedList.keeping(was?.optJSONArray("meds")?.toString(), o.getJSONArray("meds"), MedCodec::med))
@@ -45,7 +45,26 @@ object MedStore {
     fun isTaken(log: List<DoseLog>, m: Med, at: Long) = log.any { it.medId == m.id && Math.abs(it.scheduled - at) < 60_000 && it.taken != null }
 
     /** Log or un-log a dose; counts pills only when the state really changes, and posts the refill alert once. */
-    fun setTaken(ctx: Context, medId: String, at: Long, taken: Boolean) {
+    fun isSkipped(log: List<DoseLog>, m: Med, at: Long) = log.any { it.medId == m.id && Math.abs(it.scheduled - at) < 60_000 && it.skipped }
+
+    /** Left out on purpose. The count stays, nothing nags, and it doesn't show as missed. */
+    fun skip(ctx: Context, medId: String, at: Long, on: Boolean) {
+        val (meds0, _) = load(ctx); val m = meds0.firstOrNull { it.id == medId } ?: return
+        if (isTaken(load(ctx).second, m, at)) setTaken(ctx, medId, at, false)
+        val (meds, log) = load(ctx)
+        save(ctx, meds, log.filterNot { it.medId == medId && Math.abs(it.scheduled - at) < 60_000 } + (if (on) listOf(DoseLog(medId, at, null, skipped = true)) else emptyList()))
+        if (on) MedAlarms.dismiss(ctx, medId, at)
+    }
+
+    /** "As needed": each one is written down when it's taken. */
+    fun took(ctx: Context, medId: String, at: Long = System.currentTimeMillis()) = setTaken(ctx, medId, at, true, at)
+    fun taken(log: List<DoseLog>, m: Med): List<Long> = log.filter { it.medId == m.id }.mapNotNull { it.taken }.sorted()
+
+    /** A medicine saved: new, or due at other times from now on, it counts from now (a dose moved from 8 to 9 made the whole week look missed). */
+    fun saved(old: Med?, new: Med, now: Long = System.currentTimeMillis()): Med =
+        if (old == null) (if (new.start == MedLogic.startOfDay(now)) new.copy(start = now) else new) else if (old.timing != new.timing) new.copy(start = now) else new
+
+    fun setTaken(ctx: Context, medId: String, at: Long, taken: Boolean, `when`: Long = System.currentTimeMillis()) {
         var (meds, log) = load(ctx)
         val m = meds.firstOrNull { it.id == medId } ?: return
         if (isTaken(log, m, at) != taken && m.supply != null) {
@@ -54,7 +73,7 @@ object MedStore {
             if (MedLogic.crossedRefill(m, after)) MedAlarms.postRefill(ctx, after)
         }
         log = log.filterNot { it.medId == medId && Math.abs(it.scheduled - at) < 60_000 } +
-            (if (taken) listOf(DoseLog(medId, at, System.currentTimeMillis())) else emptyList())
+            (if (taken) listOf(DoseLog(medId, at, `when`)) else emptyList())
         save(ctx, meds, log)
         if (taken) MedAlarms.dismiss(ctx, medId, at)
     }
@@ -66,7 +85,7 @@ object MedStore {
         for (back in 6 downTo 0) {
             val day = now - back * MedLogic.DAY
             meds.forEach { m -> MedLogic.doses(m, day).filter { it <= now }.forEach { at ->
-                if (!MedLogic.counts(m, at) && !isTaken(log, m, at)) return@forEach
+                if (isSkipped(log, m, at) || (!MedLogic.counts(m, at) && !isTaken(log, m, at))) return@forEach
                 due++
                 if (isTaken(log, m, at)) taken++ else if (at <= now - 3_600_000) missed += "${m.name} ${fmt.format(java.util.Date(at))}"
             } }
@@ -95,6 +114,7 @@ object MedCodec {
                 m.end?.let { put("end", toApple(it)) }; m.followUp?.let { put("followUp", toApple(it)) }
                 put("followUpNote", m.followUpNote); put("paused", if (keepIds) m.paused else false)
                 m.supply?.let { put("supply", it) }; m.perDose?.let { put("perDose", it) }; m.refillAt?.let { put("refillAt", it) }
+                m.gapHours?.let { put("gapHours", it) }; m.maxADay?.let { put("maxADay", it) }
             })
         }
     }
@@ -115,6 +135,7 @@ object MedCodec {
             followUpNote = o.optString("followUpNote", com.handytools.app.I18n.t("Refill or check in with your doctor")), paused = o.optBoolean("paused"),
             supply = if (o.has("supply")) o.getInt("supply") else null, perDose = if (o.has("perDose")) o.getInt("perDose") else null,
             refillAt = if (o.has("refillAt")) o.getInt("refillAt") else null,
+            gapHours = if (o.has("gapHours")) o.getInt("gapHours") else null, maxADay = if (o.has("maxADay")) o.getInt("maxADay") else null,
         )
     }
 

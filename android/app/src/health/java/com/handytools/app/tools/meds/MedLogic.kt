@@ -10,7 +10,7 @@ import java.util.UUID
  * optional end date and follow-up, and an optional pill count with a refill alert. Pure, so it's JVM-tested with the
  * same cases as the iPhone. A reminder tool, not medical advice: it never suggests a dose.
  */
-enum class Pattern(val key: String) { DAILY("daily"), WEEKDAYS("weekdays"), EVERY_HOURS("everyHours");
+enum class Pattern(val key: String) { DAILY("daily"), WEEKDAYS("weekdays"), EVERY_HOURS("everyHours"), AS_NEEDED("asNeeded");
     companion object { fun of(k: String) = values().firstOrNull { it.key == k } ?: DAILY }
 }
 
@@ -33,9 +33,16 @@ data class Med(
     val supply: Int? = null,
     val perDose: Int? = null,
     val refillAt: Int? = null,
-)
+    /** "As needed" only: what the label says, typed or read by the person. Tenzy counts, it never works a dose out. */
+    val gapHours: Int? = null,
+    val maxADay: Int? = null,
+) {
+    /** The times it's due, without the words around them. Changed times say nothing about the days before. */
+    val timing: List<String> get() = listOf(pattern.key, times.sorted().joinToString { "${it.hour}:${it.minute}" }, weekdays.sorted().toString(), "$everyHours $firstHour $lastHour")
+}
 
-data class DoseLog(val medId: String, val scheduled: Long, val taken: Long?)
+/** [skipped]: left out on purpose: not taken, and not forgotten either. */
+data class DoseLog(val medId: String, val scheduled: Long, val taken: Long?, val skipped: Boolean = false)
 
 object MedLogic {
     const val DAY = 86_400_000L
@@ -58,6 +65,7 @@ object MedLogic {
             val last = if (m.lastHour >= m.firstHour) m.lastHour else m.firstHour
             (m.firstHour..last step step).map { TimeOfDay(it % 24, 0) }
         }
+        Pattern.AS_NEEDED -> emptyList()
     }
 
     fun isDue(m: Med, day: Long): Boolean {
@@ -147,6 +155,8 @@ object MedLogic {
             Pattern.DAILY -> com.handytools.app.I18n.f("Every day at %@", timeText)
             Pattern.EVERY_HOURS -> "Every ${m.everyHours} h, $timeText"
             Pattern.WEEKDAYS -> listOf(2, 3, 4, 5, 6, 7, 1).filter { it in m.weekdays }.joinToString(", ") { dayNames.getValue(it) } + " at $timeText"
+            Pattern.AS_NEEDED -> com.handytools.app.I18n.t("When you need it") +
+                (m.gapHours?.let { " · " + com.handytools.app.I18n.fmt("at least %d hours apart", it) } ?: "") + (m.maxADay?.let { " · " + com.handytools.app.I18n.fmt("at most %d a day", it) } ?: "")
         }
         m.supply?.let { left -> s += " · $left left" + (daysLeft(m)?.let { " (about $it d)" } ?: "") }
         return s

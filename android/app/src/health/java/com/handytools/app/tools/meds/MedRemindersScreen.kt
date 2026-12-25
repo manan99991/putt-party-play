@@ -29,6 +29,11 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import com.handytools.app.ui.HandyColors
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -74,10 +79,15 @@ fun MedRemindersScreen() {
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
     LaunchedEffect(Unit) { MedAlarms.sync(ctx) }
 
+    var history by remember { mutableStateOf(false) }
+    var early by remember { mutableStateOf<Pair<Med, String>?>(null) }
+    var menuFor by remember { mutableStateOf<Long?>(null) }
     val e = editing
+    if (history) { MedHistoryPage(onClose = { history = false; reload() }); return }
     if (e != null) {
         MedEditor(e, is24, onSave = { m ->
-            val list = if (meds.any { it.id == m.id }) meds.map { if (it.id == m.id) m else it } else meds + (if (m.start == MedLogic.startOfDay(System.currentTimeMillis())) m.copy(start = System.currentTimeMillis()) else m)   // counted from now, not from this morning
+            val old = meds.firstOrNull { it.id == m.id }; val kept = MedStore.saved(old, m)      // counted from now, not from this morning
+            val list = if (old != null) meds.map { if (it.id == m.id) kept else it } else meds + kept
             MedStore.save(ctx, list, log); reload(); editing = null
             if (!allowed && Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS)
         }, onDelete = { m ->
@@ -117,15 +127,15 @@ fun MedRemindersScreen() {
         Text(I18n.t("Today"), fontWeight = FontWeight.SemiBold, fontSize = 17.sp, color = MaterialTheme.colorScheme.onBackground)
         if (today.isEmpty()) Text(I18n.t("Nothing due today."), fontSize = 13.sp, color = Handy.palette.textSecondary)
         today.forEach { (m, at) ->
-            val taken = MedStore.isTaken(log, m, at)
-            val late = !taken && at < now - 3_600_000 && MedLogic.counts(m, at)
+            val taken = MedStore.isTaken(log, m, at); val skipped = MedStore.isSkipped(log, m, at)
+            val late = !taken && !skipped && at < now - 3_600_000 && MedLogic.counts(m, at)
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable {
                     MedStore.setTaken(ctx, m.id, at, !taken); reload(); if (!taken) HandyHaptics.success(ctx)
                 }.testTag("med-dose").padding(vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(if (taken) "✓" else "○", fontSize = 20.sp, color = if (taken) MaterialTheme.colorScheme.primary else Handy.palette.textSecondary,
+                Text(if (taken) "✓" else if (skipped) "–" else "○", fontSize = 20.sp, color = if (taken) MaterialTheme.colorScheme.primary else Handy.palette.textSecondary,
                     modifier = Modifier.width(32.dp))
                 Column(Modifier.weight(1f)) {
                     Text(m.name, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
@@ -134,11 +144,59 @@ fun MedRemindersScreen() {
                 Column(horizontalAlignment = Alignment.End) {
                     Text(timeLabel(at, is24), color = MaterialTheme.colorScheme.onBackground)
                     if (late) Text(I18n.t("Missed?"), fontSize = 12.sp, color = Color(0xFFE53935))
+                    if (skipped) Text(I18n.t("Skipped"), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                }
+                Box {
+                    Text("⋯", fontSize = 22.sp, color = Handy.palette.textSecondary, modifier = Modifier.clickable { menuFor = at }.padding(horizontal = 12.dp, vertical = 8.dp)
+                        .testTag("med-more").semantics { contentDescription = I18n.t("More") + ", " + m.name })
+                    androidx.compose.material3.DropdownMenu(menuFor == at, { menuFor = null }) {
+                        androidx.compose.material3.DropdownMenuItem({ Text(I18n.t("Taken at another time")) }, {
+                            menuFor = null
+                            val c = Calendar.getInstance().apply { timeInMillis = minOf(at, System.currentTimeMillis()) }
+                            TimePickerDialog(ctx, { _, h, min ->
+                                val t = Calendar.getInstance().apply { timeInMillis = at; set(Calendar.HOUR_OF_DAY, h); set(Calendar.MINUTE, min); set(Calendar.SECOND, 0) }.timeInMillis
+                                MedStore.setTaken(ctx, m.id, at, true, minOf(t, System.currentTimeMillis())); reload(); HandyHaptics.success(ctx)
+                            }, c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), is24).show()
+                        }, Modifier.testTag("med-taken-at"))
+                        androidx.compose.material3.DropdownMenuItem({ Text(I18n.t(if (skipped) "Not skipped" else "Skip this one")) }, { menuFor = null; MedStore.skip(ctx, m.id, at, !skipped); reload() }, Modifier.testTag("med-skip"))
+                    }
                 }
             }
         }
         val (wTaken, wDue, _) = MedStore.week(meds, log)
         if (wDue > 0) Text(I18n.t("This week") + ": $wTaken / $wDue", fontSize = 13.sp, color = Handy.palette.textSecondary)
+
+        // Medicines taken only when needed: how long ago the last one was, and one tap to write down the next.
+        val needed = meds.filter { it.pattern == Pattern.AS_NEEDED && !it.paused }
+        if (needed.isNotEmpty()) {
+            var tick by remember { mutableStateOf(0L) }
+            LaunchedEffect(Unit) { while (true) { tick = System.currentTimeMillis(); kotlinx.coroutines.delay(60_000) } }
+            Spacer(Modifier.size(18.dp))
+            Text(I18n.t("When you need it"), fontWeight = FontWeight.SemiBold, fontSize = 17.sp, color = MaterialTheme.colorScheme.onBackground)
+            needed.forEach { m ->
+                val all = MedStore.taken(log, m); val t0 = maxOf(tick, now)
+                val todayN = all.count { MedLogic.startOfDay(it) == MedLogic.startOfDay(t0) }
+                Row(Modifier.fillMaxWidth().padding(vertical = 8.dp).testTag("med-needed"), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(m.name, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+                        Text(all.lastOrNull()?.let { I18n.fmt("Last one %1\$@ ago, at %2\$@", MedReport.since(it, t0), timeLabel(it, is24)) } ?: I18n.t("None written down yet"), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                        if (todayN > 0) Text(I18n.fmt("%d today", todayN), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                        MedReport.early(m, all, t0) { timeLabel(it, is24) }?.let { Text(it, fontSize = 11.sp, color = HandyColors.Amber) }
+                    }
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        HSecondaryButton("I took one", Modifier.testTag("med-took")) {
+                            val why = MedReport.early(m, all) { timeLabel(it, is24) }
+                            if (why != null) early = m to why else { MedStore.took(ctx, m.id); reload(); HandyHaptics.success(ctx) }
+                        }
+                        all.lastOrNull()?.takeIf { System.currentTimeMillis() - it < 3_600_000 }?.let { last ->
+                            TextButton({ MedStore.setTaken(ctx, m.id, last, false); reload() }) { Text(I18n.t("Undo"), fontSize = 12.sp) }
+                        }
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.size(12.dp))
+        HSecondaryButton("Look back, or show your doctor", Modifier.fillMaxWidth().testTag("med-history")) { history = true }
 
         // Your medicines
         Spacer(Modifier.size(18.dp))
@@ -154,6 +212,12 @@ fun MedRemindersScreen() {
             }
         }
 
+        early?.let { (m, why) ->
+            androidx.compose.material3.AlertDialog(onDismissRequest = { early = null }, title = { Text(why) },
+                text = { Text(I18n.t("Tenzy only counts what you typed in. If you're unsure, ask your doctor or pharmacist.")) },
+                confirmButton = { TextButton({ MedStore.took(ctx, m.id); early = null; reload(); HandyHaptics.success(ctx) }) { Text(I18n.t("I took it anyway, write it down")) } },
+                dismissButton = { TextButton({ early = null }) { Text(I18n.t("Not now")) } })
+        }
         Spacer(Modifier.size(18.dp))
         Caregiver(meds, log, is24, onImport = { added -> MedStore.save(ctx, meds + added, log); reload() })
 
@@ -215,6 +279,20 @@ private fun Caregiver(meds: List<Med>, log: List<DoseLog>, is24: Boolean, onImpo
         else { onImport(found); note = I18n.t("Added") + ": " + found.joinToString(", ") { it.name } }
     }
     note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary) }
+}
+
+/** A limit from the label, off until the person turns it on: a switch, then minus and plus. */
+@Composable
+private fun Limit(title: String, said: String, value: Int?, range: IntRange, set: (Int?) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(I18n.t(title), color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
+        Switch(checked = value != null, onCheckedChange = { set(if (it) 4 else null) })
+    }
+    if (value != null) Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(I18n.fmt(said, value), color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
+        TextButton({ set((value - 1).coerceIn(range)) }) { Text("−", fontSize = 20.sp) }
+        TextButton({ set((value + 1).coerceIn(range)) }) { Text("+", fontSize = 20.sp) }
+    }
 }
 
 @Composable
@@ -290,6 +368,7 @@ private fun MedEditor(start: Med, is24: Boolean, onSave: (Med) -> Unit, onDelete
             Chip("Some days", m.pattern == Pattern.WEEKDAYS) { m = m.copy(pattern = Pattern.WEEKDAYS) }
             Chip("Every few hours", m.pattern == Pattern.EVERY_HOURS) { m = m.copy(pattern = Pattern.EVERY_HOURS) }
         }
+        Row(Modifier.padding(top = 6.dp)) { Chip("When I need it", m.pattern == Pattern.AS_NEEDED) { m = m.copy(pattern = Pattern.AS_NEEDED) } }
         Spacer(Modifier.size(8.dp))
         if (m.pattern == Pattern.WEEKDAYS) {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -299,7 +378,11 @@ private fun MedEditor(start: Med, is24: Boolean, onSave: (Med) -> Unit, onDelete
             }
             Spacer(Modifier.size(8.dp))
         }
-        if (m.pattern == Pattern.EVERY_HOURS) {
+        if (m.pattern == Pattern.AS_NEEDED) {
+            Text(I18n.t("No alerts. You tap when you take one, and Tenzy shows how long ago that was."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+            Limit("Hours between two, from the label", "At least %d hours", m.gapHours, 1..72) { m = m.copy(gapHours = it) }
+            Limit("Most in a day, from the label", "At most %d", m.maxADay, 1..24) { m = m.copy(maxADay = it) }
+        } else if (m.pattern == Pattern.EVERY_HOURS) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(4, 6, 8, 12).forEach { h -> Chip("Every $h h", m.everyHours == h) { m = m.copy(everyHours = h) } }
             }
