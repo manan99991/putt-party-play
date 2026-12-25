@@ -1,50 +1,27 @@
-|false|||
-SCORE|newwish|f35|do|tool-audioconvert|true|||
-SCORE|newwish|f36|do|tool-fitit,tool-post,tool-audiocompress|false|||
-SCORE|newwish|f37|do|tool-meetingnotes|true|||
-SCORE|newwish|f38|do|tool-meetingnotes,tool-audioclean|true|||
-SCORE|newwish|f39|do|tool-ringtone,tool-meetingnotes|false|||
-SCORE|newwish|f40|do|tool-audiocompress|false|||
-SCORE|newwish|f41|do|tool-untangle|false|||
-SCORE|newwish|f42|do|tool-translate|false|||
-SCORE|newwish|f43|do|tool-sorted|true|||
-SCORE|newwish|f44|do|tool-shield|true|||
-SCORE|newwish|f45|do|tool-textstudio|true|||
-SCORE|newwish|f46|do|chain-text-to-qr|true|||
-SCORE|newwish|f47|do|tool-medreminder|false|||
-SCORE|newwish|f48|do|tool-animate,tool-celebrate|true|||
-SCORE|newwish|f49|do|tool-scan,tool-billsplit|false|||
-SCORE|newwish|f50|do|tool-menu,tool-translate|true|||
-SCORE|newwish|f51|do|tool-warranty,chain-receipt-to-row|true|readText+expenseRow+addToList||
-SCORE|newwish|f52|unclear|tool-pdfsign,tool-pdfconvert,chain-pdf-summary|false|||
-SCORE|newwish|f53|unclear|chain-photo-listen,tool-scan,tool-translate|false|||was wollen die von mir
-SCORE|newwish|f54|unclear|tool-studio,tool-sticker,tool-scrub|false|||sin fondo
-SCORE|newwish|f55|do|tool-video|true|||
-SCORE|newwish|f56|do|tool-translate|false|||
-SCORE|newwish|f57|do|chain-receipt-run,tool-warranty,chain-receipt-to-row|false|||
-SCORE|newwish|f58|unclear|chain-memo-to-notes,tool-meetingnotes,tool-audioclean|false|||par écrit
-SCORE|newwish|f59|do|tool-scrub|true|||
-SCORE|newwish|f60|unclear|tool-fitit,tool-video,tool-celebrate|false|||
-SCORE|newwish|f61|unclear|tool-pdfsign,tool-pdfconvert,chain-pdf-summary|false|||
-SCORE|newwish|f62|do|tool-translate,tool-menu|true|readText+translate||
-SCORE|newwish|f63|unclear|tool-sorted,tool-scan,chain-receipt-run|false|||
-Test Case '-[HandyToolsTests.WhatIsItScoreTests testWhatTheyWant]' passed (5.082 seconds).
-Test Suite 'WhatIsItScoreTests' passed at 2026-12-25 00:25:59.240.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 201.271 (201.279) seconds
-Test Suite 'HandyToolsTests.xctest' passed at 2026-12-25 00:25:59.241.
-	 Executed 10 tests, with 0 failures (0 unexpected) in 882.883 (882.928) seconds
-Test Suite 'Selected tests' passed at 2026-12-25 00:25:59.241.
-	 Executed 10 tests, with 0 failures (0 unexpected) in 882.883 (882.929) seconds
-2026-12-25 00:26:56.128 xcodebuild[20014:53929] [MT] IDETestOperationsObserverDebug: 1577.661 elapsed -- Testing started completed.
-2026-12-25 00:26:56.129 xcodebuild[20014:53929] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-25 00:26:56.129 xcodebuild[20014:53929] [MT] IDETestOperationsObserverDebug: 1577.661 sec, +1577.661 sec -- end
+h 154, height 212, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+DIAG| papers: photo 1240x1700, read 1240x1700, 21 lines, 1 receipt
+DIAG| papers: photo 775x717, read 775x717, 20 lines, 1 receipt
+DIAG| many receipts: 2 of 3, other 1, unread 0, twice 0
+CLEAN|group|g2|photo|fine|receipt|true|0.667||receipts-row,chain-receipt-run,tool-warranty,chain-return-by,tool-scan,tool-datagrab,tool-translate|2 receipts, 1 other photo
+CLEAN|sentence|s1|do|tool-billsplit|true|||
+CLEAN|sentence|s2|do|word,tool-pdfconvert|true|||
+2026-12-25 01:10:10.375292+0000 HandyTools[18840:72397] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x109a3f5c0> connection from pid 18840 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x109a3f5c0> connection from pid 18840 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-25 01:10:10.377564+0000 HandyTools[18840:72686] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x109a3f5c0> connection from pid 18840 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x109a3f5c0> connection from pid 18840 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+CLEAN|sentence|s3|find||false|||
+Test Case '-[HandyToolsTests.WhatIsItCleanTests testTheCleanSet]' passed (36.390 seconds).
+Test Suite 'WhatIsItCleanTests' passed at 2026-12-25 01:10:10.445.
+	 Executed 1 test, with 0 failures (0 unexpected) in 36.390 (36.397) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-25 01:10:10.446.
+	 Executed 1 test, with 0 failures (0 unexpected) in 36.390 (36.398) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 01:10:10.446.
+	 Executed 1 test, with 0 failures (0 unexpected) in 36.390 (36.401) seconds
+2026-12-25 01:11:13.835 xcodebuild[18167:49663] [MT] IDETestOperationsObserverDebug: 532.409 elapsed -- Testing started completed.
+2026-12-25 01:11:13.836 xcodebuild[18167:49663] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 01:11:13.836 xcodebuild[18167:49663] [MT] IDETestOperationsObserverDebug: 532.409 sec, +532.409 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-atjcgpbsxgpsfpghcciqvpeutzwr/Logs/Test/Test-HandyTools-2026.12.25_00-00-38-+0000.xcresult
+	/Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-awihjudwpmmfxofcpgvgebgkbkbi/Logs/Test/Test-HandyTools-2026.12.25_01-02-21-+0000.xcresult
 
-Failing tests:
-	WhatIsItPageTests.testHowMuchMemoryLookingTakes()
-
-** TEST EXECUTE FAILED **
+** TEST EXECUTE SUCCEEDED **
 
 Testing started
