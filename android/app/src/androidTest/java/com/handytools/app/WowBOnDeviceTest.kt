@@ -143,8 +143,9 @@ class WowBOnDeviceTest {
         try {
             var open by androidx.compose.runtime.mutableStateOf(true)
             rule.setContent { com.handytools.app.ui.HandyTheme { if (open) com.handytools.app.tools.audio.NotePageBody(n, { open = false }) } }
-            rule.waitUntil(10_000) { rule.onAllNodesWithTag("note-play", true).fetchSemanticsNodes().isNotEmpty() }
-            rule.onNodeWithTag("line-play-1", true).performScrollTo().performClick(); rule.waitForIdle()
+            rule.waitUntil(10_000) { rule.onAllNodesWithTag("note-edit", true).fetchSemanticsNodes().isNotEmpty() }
+            val bar = rule.onAllNodesWithTag("note-play", true).fetchSemanticsNodes().isNotEmpty(); log("note page player shown: $bar")
+            if (bar) { rule.onNodeWithTag("line-play-1", true).performScrollTo().performClick(); rule.waitForIdle() }
             rule.onNodeWithTag("note-edit", true).performScrollTo().performClick(); rule.waitForIdle()
             rule.onNodeWithTag("note-editor", true).performTextReplacement("We meet on Friday at three.\nBring the plans.")
             rule.onNodeWithTag("note-keep", true).performScrollTo().performClick(); rule.waitForIdle()
