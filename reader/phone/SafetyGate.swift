@@ -39,18 +39,19 @@ enum SafetyGate {
 
     /// same.tsv: "same<TAB>regex" and "topic<TAB>step|step<TAB>regex" lines.
     static func loadSame(_ text: String) {
-        var t: [(String, Set<String>, NSRegularExpression)] = []; var e: [(String, NSRegularExpression)] = []; var kk: [(String, Set<String>, NSRegularExpression)] = []; var rm: [String: Set<String>] = [:]
+        var t: [(String, Set<String>, NSRegularExpression)] = []; var e: [(String, NSRegularExpression)] = []; var kk: [(String, Set<String>, NSRegularExpression)] = []; var rm: [String: Set<String>] = [:]; var rv: [String: NSRegularExpression] = [:]
         for l in text.split(separator: "\n") {
             if l.hasPrefix("#") || l.trimmingCharacters(in: .whitespaces).isEmpty { continue }
             let f = l.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             guard let rx = try? NSRegularExpression(pattern: f.last!) else { continue }
-            if f[0] == "ftype:types" { ftTypes = rx } else if f[0] == "ftype:convert" { ftConvert = rx } else if f[0] == "ftype:keep" { ftKeep = rx } else if f[0] == "ftype:hold" { ftHold = rx } else if f[0] == "same" { same = rx } else if f[0].hasPrefix("remove:") && f.count == 2 { rm[String(f[0].dropFirst(7))] = Set(f[1].split(separator: "|").map(String.init)); continue } else if f[0].hasPrefix("kind:") && f.count == 3 { kk.append((String(f[0].dropFirst(5)), Set(f[1].split(separator: "|").map(String.init)), rx)) } else if f[0].hasPrefix("same:") { e.append((String(f[0].dropFirst(5)), rx)) } else if f.count == 3 { t.append((f[0], Set(f[1].split(separator: "|").map(String.init)), rx)) }
+            if f[0] == "ftype:types" { ftTypes = rx } else if f[0] == "ftype:convert" { ftConvert = rx } else if f[0] == "ftype:keep" { ftKeep = rx } else if f[0] == "ftype:hold" { ftHold = rx } else if f[0] == "same" { same = rx } else if f[0].hasPrefix("reverse:") && f.count == 2 { rv[String(f[0].dropFirst(8))] = rx; continue } else if f[0].hasPrefix("remove:") && f.count == 2 { rm[String(f[0].dropFirst(7))] = Set(f[1].split(separator: "|").map(String.init)); continue } else if f[0].hasPrefix("kind:") && f.count == 3 { kk.append((String(f[0].dropFirst(5)), Set(f[1].split(separator: "|").map(String.init)), rx)) } else if f[0].hasPrefix("same:") { e.append((String(f[0].dropFirst(5)), rx)) } else if f.count == 3 { t.append((f[0], Set(f[1].split(separator: "|").map(String.init)), rx)) }
         }
-        topics = t; extra = e; kinds = kk; removeMap = rm
+        topics = t; extra = e; kinds = kk; removeMap = rm; reverseMap = rv
     }
 
     /// a planned step would change something the words say must stay the same
     static func keepSame(_ t: NSString, _ st: [String]) -> String? {
+        if !reversed(t, st).isEmpty { return "reverse" }
         if keepType(t, st) { return "format" }
         guard let s = same else { return nil }
         for m in s.matches(in: t as String, range: NSRange(location: 0, length: t.length)) {
@@ -160,6 +161,9 @@ enum SafetyGate {
     static let article = try! NSRegularExpression(pattern: #"^(?:the|my|any|its|their|la|le|les|el|los|las|il|lo|gli|o|a|os|as|der|die|das|den|dem|du|de|del|des|sua|su|son|sa|ses|seu|sua)\s+"#)
     static let narrowv = try! NSRegularExpression(pattern: #"^(?:leave|keep|lass|deja|laisse|lascia|deixa|garde|mant|rakh|behalt)"#)
     static var removeMap: [String: Set<String>] = [:]
+    static var reverseMap: [String: NSRegularExpression] = [:]
+    /// a planned step that does the opposite of what the words ask ('take the password off' with a lock step)
+    static func reversed(_ t: NSString, _ st: [String]) -> [String] { st.filter { x in reverseMap[x].map { found($0, t as String) } ?? false } }
     static let keepv = try! NSRegularExpression(pattern: #"^(?:keep|leave|deja|laiss|lasci|deix|behalt|lass|rakh|garde|tieni|mant)"#)
     static func anchored(_ rx: NSRegularExpression, _ t: NSString, _ at: Int) -> Bool {
         rx.firstMatch(in: t as String, options: .anchored, range: NSRange(location: at, length: t.length - at)) != nil
@@ -247,7 +251,9 @@ enum SafetyGate {
     static func blocked(_ text: String, _ steps: [String]) -> [String] {
         let t = text.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " ") as NSString
         let st = steps.filter { !$0.isEmpty && $0 != "none" }
-        var out: [String] = st.filter { ftSteps.contains($0) && keepType(t, st) }; var hits: [(NSRange, Bool?, String?)] = []
+        var out: [String] = st.filter { ftSteps.contains($0) && keepType(t, st) }
+        for x in reversed(t, st) where !out.contains(x) { out.append(x) }
+        var hits: [(NSRange, Bool?, String?)] = []
         let all = NSRange(location: 0, length: t.length)
         if let s = same {
             for m in s.matches(in: t as String, range: all) {

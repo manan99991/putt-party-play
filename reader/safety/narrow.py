@@ -1,6 +1,6 @@
 """python safety/narrow.py model-folder rules.tsv answers.tsv : the reader in its narrow role. Counts only, never a sentence.
 Today's rules act as before with the safety rule in front. Only where they would not act (no plan, their own question, or the
-safety rule asks) is the reader's plan offered as the first choice on the question page, with any blocked steps taken out.
+safety rule asks) is the reader's plan offered as the first choice on the question page, unless the safety rule has any doubt about it (then the page stays neutral).
 It never acts on its own."""
 import sys,os,collections; sys.dont_write_bytecode=True; H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,H)
 import score,both; from safety import guard
@@ -9,8 +9,7 @@ r={l.split('\t')[0]:l.rstrip('\n').split('\t')[1].split('|') for l in open(sys.a
 C=collections.defaultdict(lambda:[0]*7)
 def offer(t):
     o=B.read(t); mine=score.plans(*o[2:5]); a=[x for x in mine[0] if x!='none'] or ['none']
-    if a!=['none'] and guard.ask(t,a):
-        b=set(guard.blocked(t,a)); a=[x for x in a if x not in b] or ['none']
+    if a!=['none'] and guard.ask(t,a): return ['none']   # the safety rule has doubts about the reader's plan: neutral page, nothing highlighted
     return a
 for l in open(sys.argv[3],encoding='utf-8'):
     a,k,no,s=l.rstrip('\n').split('\t'); pl=[x.split('+') for x in r.get(a,['none'])]; st=pl[0]; g=score.lang(s,a)

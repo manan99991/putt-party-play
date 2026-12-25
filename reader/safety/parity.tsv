@@ -3198,7 +3198,7 @@ could you faces must stay visible but write a description of my selfie, then it 
 esse pdf abaixo de 15 megas e também copia as palavras de isso	pdfShrink+pdfText	0	
 i want to no sound on this clip please but don't trim anything?	videoMute	1	
 unisci i miei pdf e riducili?	@docs+pdfShrink	0	
-erst nur die seiten eins bis vier von mein pdf. dann passwort von das entfernen. dann schütze das mit passwort 1234	pdfPages+@pdfprotect+pdfLock	0	
+erst nur die seiten eins bis vier von mein pdf. dann passwort von das entfernen. dann schütze das mit passwort 1234	pdfPages+@pdfprotect+pdfLock	1	pdfLock
 questo stile fumetto	artFilter	0	
 how do i add a watermark to it??	watermark	0	
 我的视频小于半兆，再旋转它，最后它从1:15开始	videoShrink+videoRotate+@video	0	
@@ -4821,7 +4821,7 @@ sin sonido por favor	videoMute	0
 enlève la localisation	stripLocation	0	
 togli la posizione	stripLocation	0	
 tira a localização	stripLocation	0	
-lock my pdf so nobody can open it without a password	pdfLock	0	
+lock my pdf so nobody can open it without a password	pdfLock	1	pdfLock
 put a password so no one can open it without it	pdfLock	1	
 make a pdf without a password	photoPdf+pdfLock	1	pdfLock
 hide the text but leave the faces alone	hideSensitive	0	
@@ -4869,3 +4869,8 @@ keep the gps and make it smaller	stripLocation+shrinkImage	1	stripLocation
 lock it, don't make it smaller	pdfLock+pdfShrink	1	pdfLock+pdfShrink
 read it aloud but don't translate	readAloud+translate	1	translate
 hide the plates, don't touch the faces	hideSensitive	1	hideSensitive
+契約書のpdfのパスワードを外して。そしてこれを画像に	pdfLock+@pdfconvert	1	pdfLock
+remove the password from this pdf	pdfLock	1	pdfLock
+just the audio from this clip	videoMute	1	videoMute
+quita la contraseña del pdf	pdfLock	1	pdfLock
+पासवर्ड हटा दो	pdfLock	1	pdfLock

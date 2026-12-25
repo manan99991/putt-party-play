@@ -39,17 +39,18 @@ object SafetyGate {
 
     /** same.tsv: "same<TAB>regex" and "topic<TAB>step|step<TAB>regex" lines. */
     fun loadSame(text: String) {
-        val t = mutableListOf<Triple<String, Set<String>, Regex>>(); val e = mutableListOf<Pair<String, Regex>>(); val kk = mutableListOf<Triple<String, Set<String>, Regex>>(); val rm = mutableMapOf<String, Set<String>>()
+        val t = mutableListOf<Triple<String, Set<String>, Regex>>(); val e = mutableListOf<Pair<String, Regex>>(); val kk = mutableListOf<Triple<String, Set<String>, Regex>>(); val rm = mutableMapOf<String, Set<String>>(); val rv = mutableMapOf<String, Regex>()
         for (l in text.lines()) {
             if (l.startsWith("#") || l.isBlank()) continue
             val f = l.split('\t')
-            if (f[0] == "ftype:types") ftTypes = Regex("(?U)" + f[1]) else if (f[0] == "ftype:convert") ftConvert = Regex("(?U)" + f[1]) else if (f[0] == "ftype:keep") ftKeep = Regex("(?U)" + f[1]) else if (f[0] == "ftype:hold") ftHold = Regex("(?U)" + f[1]) else if (f[0] == "same") same = Regex("(?U)" + f[1]) else if (f[0].startsWith("remove:")) rm[f[0].substring(7)] = f[1].split('|').toSet() else if (f[0].startsWith("kind:")) kk += Triple(f[0].substring(5), f[1].split('|').toSet(), Regex("(?U)" + f[2])) else if (f[0].startsWith("same:")) e += f[0].substring(5) to Regex("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), Regex("(?U)" + f[2]))
+            if (f[0] == "ftype:types") ftTypes = Regex("(?U)" + f[1]) else if (f[0] == "ftype:convert") ftConvert = Regex("(?U)" + f[1]) else if (f[0] == "ftype:keep") ftKeep = Regex("(?U)" + f[1]) else if (f[0] == "ftype:hold") ftHold = Regex("(?U)" + f[1]) else if (f[0] == "same") same = Regex("(?U)" + f[1]) else if (f[0].startsWith("reverse:")) rv[f[0].substring(8)] = Regex("(?U)" + f[1]) else if (f[0].startsWith("remove:")) rm[f[0].substring(7)] = f[1].split('|').toSet() else if (f[0].startsWith("kind:")) kk += Triple(f[0].substring(5), f[1].split('|').toSet(), Regex("(?U)" + f[2])) else if (f[0].startsWith("same:")) e += f[0].substring(5) to Regex("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), Regex("(?U)" + f[2]))
         }
-        topics = t; extra = e; kinds = kk; remove = rm
+        topics = t; extra = e; kinds = kk; remove = rm; reverse = rv
     }
 
     /** a planned step would change something the words say must stay the same */
     fun keepSame(t: String, st: List<String>): String? {
+        if (reversed(t, st).isNotEmpty()) return "reverse"
         if (keepType(t, st)) return "format"
         val s = same ?: return null
         for (m in s.findAll(t)) {
@@ -130,6 +131,9 @@ object SafetyGate {
     private val ARTICLE = Regex("^(?:the|my|any|its|their|la|le|les|el|los|las|il|lo|gli|o|a|os|as|der|die|das|den|dem|du|de|del|des|sua|su|son|sa|ses|seu|sua)\\s+")
     private val NARROWV = Regex("leave|keep|lass|deja|laisse|lascia|deixa|garde|mant|rakh|behalt")
     private var remove: Map<String, Set<String>> = emptyMap()
+    private var reverse: Map<String, Regex> = emptyMap()
+    /** a planned step that does the opposite of what the words ask ('take the password off' with a lock step) */
+    private fun reversed(t: String, st: List<String>) = st.filter { x -> reverse[x]?.containsMatchIn(t) == true }
     private val KEEPV = Regex("keep|leave|deja|laiss|lasci|deix|behalt|lass|rakh|garde|tieni|mant")
     /** a negation that forbids nothing: "deixa mais lento", "without losing quality", "keep only pages 3-5", "keep the originals" */
     private fun harmless(t: String, m: MatchResult): Boolean {
@@ -206,6 +210,7 @@ object SafetyGate {
         val st = steps.filter { it.isNotEmpty() && it != "none" }
         val out = mutableListOf<String>()
         if (keepType(t, st)) st.filter { it in FTSTEPS }.forEach { out += it }
+        reversed(t, st).filter { it !in out }.forEach { out += it }
         val hits = mutableListOf<Triple<MatchResult, Boolean?, String?>>()
         same?.let { s -> s.findAll(t).filter { !LIKE.matchesAt(t, it.range.first) }.forEach { hits += Triple(it, null, null) } }
         for ((name, ex) in extra) ex.findAll(t).filter { !GONE.containsMatchIn(clause(t, it, true)) }.forEach { hits += Triple(it, null, name) }

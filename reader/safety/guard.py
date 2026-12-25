@@ -43,6 +43,7 @@ S=load() if os.path.exists(os.path.join(H,'own-negations.txt')) else {}
 FT=[None,None,None,None]
 KINDS=[]
 REMOVE={}
+REVERSE={}
 WITHOUT=re.compile(r"without|sin\b|sans|senza|sem\b|ohne|bina|kein")
 FTSTEPS={'convertImage'}
 def loadsame(p=os.path.join(H,'same.tsv')):
@@ -55,6 +56,7 @@ def loadsame(p=os.path.join(H,'same.tsv')):
         elif f[0]=='ftype:convert': FT[1]=rx(f[1])
         elif f[0]=='ftype:keep': FT[2]=rx(f[1])
         elif f[0]=='ftype:hold': FT[3]=rx(f[1])
+        elif f[0].startswith('reverse:'): REVERSE[f[0][8:]]=rx(f[1])
         elif f[0].startswith('remove:'): REMOVE[f[0][7:]]=set(f[1].split('|'))
         elif f[0].startswith('kind:'): KINDS.append((f[0][5:],set(f[1].split('|')),rx(f[2])))
         elif f[0].startswith('same:'): extra.append((f[0][5:],rx(f[1])))
@@ -77,7 +79,11 @@ def keeptype(t,st):
         if FT[3] and FT[3].search(clause(t,m,True)): return True
     return not FT[1].search(t)
 GONE=rx(r"\b(?:taken out|take out|out|off|remov\w*|strip\w*|delet\w*|erase\w*|wipe\w*|gone|quita\w*|quitad[ao]|elimina\w*|borra\w*|enl[eè]v\w*|supprim\w*|retir\w*|togli\w*|rimuov\w*|cancella\w*|tira\w*|remov\w*|apag\w*|entfern\w*|l[oö]sch\w*|weg|hata\w*|nikal\w*)\b|消|削除|取って|删|去掉|हटा")
+def reverse(t,st):
+    "a planned step that does the opposite of what the words ask ('take the password off' with a lock step)"
+    return [x for x in st if x in REVERSE and REVERSE[x].search(t)]
 def keepsame(t,st):
+    if reverse(t,st): return 'reverse'
     if keeptype(t,st): return 'format'
     "a planned step would change something the words say must stay the same"
     for m in SAME.finditer(t):
@@ -191,6 +197,7 @@ def blocked(text,steps):
     "the planned steps the words forbid (for the question page's first choice: the plan without them)"
     t=' '.join(text.lower().split()); st=[s for s in steps if s and s!='none']; out=[]
     if keeptype(t,st): out+=[x for x in st if x in FTSTEPS]
+    out+=[x for x in reverse(t,st) if x not in out]
     hits=[(m,None,None) for m in SAME.finditer(t) if not LIKE.match(t,m.start())]
     hits+=[(m,None,name) for name,ex in EXTRA for m in ex.finditer(t) if not GONE.search(clause(t,m,True))]
     own=set().union(*[S.get(x,set()) for x in st]) if st else set()
