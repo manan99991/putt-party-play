@@ -1,6 +1,7 @@
 import XCTest
 import AVFoundation
 import Photos
+import ImageIO
 @testable import HandyTools
 
 /// Wow pass, group A, batch 2: Video Studio, Social Video, Identify, Animate, Search My Photos, See & Read.
