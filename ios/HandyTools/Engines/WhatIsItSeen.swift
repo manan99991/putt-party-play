@@ -25,7 +25,15 @@ extension WhatIsItEyes {
     static func see(_ g: Given) async -> Seen {
         let found = await OffPool.run { type(of: g) }
         if g.count > 1 { return await several(g.all) }
-        return await see(g.payload, found)
+        var seen = await see(g.payload, found)
+        // The on-phone model's look, where this iPhone has it, at a photo the engine wasn't sure about.
+        if !seen.answer.sure, seen.answer.type == .photo, WhatIsItAI.available {
+            let img: UIImage? = { switch g.payload { case .image(let i): return i; case .file(let d, _): return UIImage.downsampled(d, maxDimension: 1024); default: return nil } }()
+            if let img { seen.answer = await WhatIsItAI.judge(seen.answer, image: img, words: seen.text) }
+        }
+        // Clues from outside the picture and what this person taught: they change which guesses come first, never "sure".
+        WhatIsItHints.apply(&seen.answer, name: g.name, taught: WhatIsItHints.taught())
+        return seen
     }
 
     /// Several photos: the first, the middle and the last are looked at at once, for an early guess.

@@ -288,13 +288,24 @@ struct Joining: Sendable {
         kinds = f.kinds; groups = f.groups.map { ($0[0], Array($0.dropFirst())) }; w = f.w; a = f.a
     }
     static let shared: Joining? = WhatIsItModel.file("json").flatMap(Joining.init)
-    static let base = ["one", "body", "few", "none", "cover", "tall", "face", "faces", "pet", "qr", "bar", "screen", "wide"]
+    static let base = ["one", "body", "few", "none", "cover", "tall", "face", "faces", "pet", "qr", "bar", "screen", "wide", "dose", "seat", "money", "tag"]
+    // Layout cues (26 Dec): the same patterns as cues() in .github/what-lab/train/fit.py; keep both in step.
+    private static let dose = try! NSRegularExpression(pattern: #"\b\d+(?:[.,]\d+)?\s?(?:mg|mcg|ml|iu)\b|\b(?:tablets?|capsules?|comprim[eé]s?|comprimidos?|compresse|tabletten|kapseln|dosage|dose)\b|錠|カプセル|片"#, options: .caseInsensitive)
+    private static let seat = try! NSRegularExpression(pattern: #"\b(?:seat|row|gate|platform|sitz|reihe|fila|asiento|rang|posto|coach|car|wagen|voiture)\s*:?\s*\w{1,4}\b|座|席"#, options: .caseInsensitive)
+    private static let date = try! NSRegularExpression(pattern: #"\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b"#), time = try! NSRegularExpression(pattern: #"\b\d{1,2}[:h]\d{2}\b"#)
+    private static let money = try! NSRegularExpression(pattern: #"[$€£¥₹]\s?\d|\d(?:[.,]\d{2})?\s?(?:[$€£¥₹]|eur|usd|kr|zł|円|元)(?!\w)"#, options: .caseInsensitive)
+    static func cues(_ texts: [String], words: Double) -> [Double] {
+        let t = texts.joined(separator: "\n"), r = NSRange(t.startIndex..., in: t)
+        func hit(_ x: NSRegularExpression) -> Bool { x.firstMatch(in: t, range: r) != nil }
+        let m: Double = hit(money) ? 1 : 0
+        return [hit(dose) ? 1 : 0, hit(seat) || (hit(date) && hit(time)) ? 1 : 0, m, words <= 15 ? m : 0]
+    }
 
     func marks(_ l: WhatIsIt.Look, qr: Bool, bar: Bool) -> [Double] {
         let n = Double(l.words), cover = l.pieces.reduce(0) { $0 + $1.w * $1.h }, tall = l.pieces.map(\.h).max() ?? 0
         let square = l.codes.filter { $0.kind.contains("QR") || $0.kind.contains("Aztec") }.map(\.area).max() ?? 0, any = l.codes.map(\.area).max() ?? 0
         let b: [Double] = [1, min(1, log1p(n) / 5), n < 6 ? 1 : 0, n == 0 ? 1 : 0, min(1, cover / 0.3), min(1, tall / 0.2), min(1, 5 * (l.faces.max() ?? 0).squareRoot()), l.faces.isEmpty ? 0 : 1, l.animals.isEmpty ? 0 : 1,
-                           min(1, 3 * square.squareRoot()) + (qr ? 0.3 : 0), bar ? min(1, 3 * any.squareRoot()) : 0, l.screenshot ? 1 : 0, l.width > l.height ? 1 : 0]
+                           min(1, 3 * square.squareRoot()) + (qr ? 0.3 : 0), bar ? min(1, 3 * any.squareRoot()) : 0, l.screenshot ? 1 : 0, l.width > l.height ? 1 : 0] + Self.cues(l.pieces.map(\.text), words: n)
         return b + groups.map { g in g.labels.map { l.labels[$0] ?? 0 }.max() ?? 0 }
     }
 

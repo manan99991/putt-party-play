@@ -142,7 +142,7 @@ enum WhatIsItJobs {
         }
     }
     /// What "Not right?" offers for a photo or PDF: the kinds with jobs of their own, everyday ones first.
-    static let choices: [Subject] = [.receipt, .restaurantBill, .bill, .invoice, .form, .contract, .letter, .table, .menu, .businessCard, .poster, .ticket, .whiteboard, .list, .handwriting, .timetable, .bookPage, .homework, .recipe, .medicineLabel, .foodLabel, .priceTag, .parkingSign, .chat, .email, .scamLike, .error, .qr, .id, .statement, .person, .animal, .plant, .product, .plainPhoto]
+    static let choices: [Subject] = [.receipt, .restaurantBill, .bill, .invoice, .form, .contract, .letter, .table, .menu, .businessCard, .poster, .ticket, .whiteboard, .list, .handwriting, .timetable, .bookPage, .homework, .recipe, .medicineLabel, .foodLabel, .priceTag, .parkingSign, .chat, .email, .scamLike, .error, .qr, .id, .statement, .person, .animal, .plant, .food, .place, .product, .plainPhoto]
 
     /// "A photo", "A PDF": the plain type, always true.
     static func plain(_ a: WhatIsIt.Answer) -> String {

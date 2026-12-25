@@ -540,6 +540,17 @@ struct DiagnosticsView: View {
 
 // MARK: - Privacy
 
+/// Clears what the "What is it?" card learned from this person's own answers (26 Dec).
+struct ForgetTaught: View {
+    @State private var has = WhatIsItHints.hasTaught
+    var body: some View {
+        if has {
+            Button { WhatIsItHints.forget(); has = false; HandyHaptics.success() } label: { Label(L("Forget what I taught it"), systemImage: "arrow.counterclockwise").frame(maxWidth: .infinity) }
+                .secondaryButton().accessibilityIdentifier("forget-taught")
+        }
+    }
+}
+
 struct PrivacyView: View {
     var body: some View {
         ScrollView {
@@ -555,7 +566,9 @@ struct PrivacyView: View {
                     "What Memory indexes from your photos — the index is built and kept on this iPhone",
                     "Vault items — encrypted with a key only your Face ID or passcode can release",
                     "Your saved tools, clips, notes and settings",
+                    "What you told Tenzy a file was, so it guesses better next time",
                 ], note: "Deleting the app deletes it from your phone. If iCloud Backup is on, a copy can be in your own Apple account. We can't see any of it.")
+                ForgetTaught()
                 Block("Never collected", check: true, [
                     "Your name, email, or any account — there isn't one",
                     "Analytics, tracking of what you do inside the app, or crash reports — Tenzy has none",

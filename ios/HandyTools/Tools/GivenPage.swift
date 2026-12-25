@@ -74,11 +74,7 @@ enum PageFont {
 
 /// Which kinds were put right by hand, counted on this phone only: never what was in them, never sent.
 enum WhatIsItMemory {
-    static func learned(_ now: WhatIsIt.Subject, was: WhatIsIt.Subject?) {
-        guard now != was else { return }
-        var d = UserDefaults.standard.dictionary(forKey: "whatisit.corrected") as? [String: Int] ?? [:]; d["\(was?.rawValue ?? "none")>\(now.rawValue)", default: 0] += 1
-        UserDefaults.standard.set(d, forKey: "whatisit.corrected")
-    }
+    static func learned(_ now: WhatIsIt.Subject, was: WhatIsIt.Subject?) { WhatIsItHints.learned(now, was: was) }
 }
 
 /// The card at the top: a picture, "This looks like a restaurant bill", its facts, and a way to put it right.
@@ -108,7 +104,13 @@ struct WhatItIsCard: View {
         if a.sure, let s = a.subject, ![.plainPhoto, .object, .writing].contains(s) { return LF("This looks like %@", L(WhatIsItJobs.called(s))) }
         return L(WhatIsItJobs.plain(a))
     }
-    private var guesses: [WhatIsIt.Subject] { answer.sure || extra > 0 ? [] : Array(answer.maybe.prefix(2)) }
+    private var guesses: [WhatIsIt.Subject] {
+        guard !answer.sure, extra == 0 else { return [] }
+        // Unsure: one quick question with the two likeliest, never a guess stated (26 Dec).
+        var two: [WhatIsIt.Subject] = []
+        for s in answer.maybe + answer.likely where ![.writing, .plainPhoto, .object].contains(s) && !two.contains(s) && WhatIsItJobs.choices.contains(s) { two.append(s) }
+        return Array(two.prefix(2))
+    }
     private var correctable: Bool { [.photo, .pdf].contains(answer.type) && answer.state == .fine && extra == 0 }
 
     var body: some View {
