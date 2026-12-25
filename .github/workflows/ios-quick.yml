@@ -9,7 +9,7 @@ permissions: { contents: write }
 concurrency: { group: ui-pass, cancel-in-progress: true }
 jobs:
   quick:
-    runs-on: [self-hosted, tenzy-mac]
+    runs-on: xcode-27
     timeout-minutes: 230
     defaults: { run: { working-directory: ios } }
     steps:
