@@ -103,6 +103,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
     }
     val found = remember { mutableStateListOf<Pair<ShrinkEngine.Item, Boolean>>() }
     val picked = remember { mutableStateListOf<Uri>() }
+    var strength by remember { mutableStateOf(com.handytools.app.tools.shrink.VideoStrength.SAME) }
     var reclaimed by remember { mutableStateOf(0L) }
     var note by remember { mutableStateOf<String?>(null) }
     var pendingKeep by remember { mutableStateOf<List<Pair<ShrinkEngine.Made, Boolean>>>(emptyList()) }
@@ -159,7 +160,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
     fun run() {
         val chosen = found.filter { it.first.uri in picked }
         if (Build.VERSION.SDK_INT >= 33) notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS)
-        job.start(ctx, chosen)
+        job.start(ctx, chosen, strength)
         stage = "working"
     }
 
@@ -225,6 +226,19 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                             }
                         }
                     } }
+                    // How much smaller, for videos: three strengths, what each means, and about how big they'll be (the iPhone's StrengthPicker).
+                    val pickedVideos = found.filter { it.second && it.first.uri in picked }
+                    if (pickedVideos.isNotEmpty()) {
+                        Spacer(Modifier.height(8.dp))
+                        Text(I18n.t("How much smaller"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().testTag("shrink-strength")) {
+                            val all = com.handytools.app.tools.shrink.VideoStrength.entries
+                            all.forEachIndexed { k, v -> SegmentedButton(strength == v, { strength = v }, SegmentedButtonDefaults.itemShape(k, all.size)) { Text(I18n.t(v.title), maxLines = 1) } }
+                        }
+                        val b = pickedVideos.sumOf { it.first.bytes }
+                        Text("${I18n.t(strength.line)} ${ShrinkEngine.human(b)} → ${I18n.t("about")} ${ShrinkEngine.human(strength.about(b))}",
+                            style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    }
                     Spacer(Modifier.height(10.dp))
                     HPrimaryButton("${I18n.t("Shrink")} ${picked.size}", Modifier.fillMaxWidth().testTag("${kind.tag}-run"), enabled = picked.isNotEmpty()) { run() }
                 }
