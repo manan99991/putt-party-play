@@ -1,1 +1,10 @@
 Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' started.
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (228.643 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' started.
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' failed (167.172 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' started.
+<unknown>:0: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : Failed to get background assertion for target app with pid 8877: No failure details provided
+Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (16.317 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' started.
