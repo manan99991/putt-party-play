@@ -13,6 +13,7 @@ jobs:
       - run: |
           DEV="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"; export DEVELOPER_DIR="$DEV"
           xcrun devicectl list devices 2>&1 | sed 's/^/DEVICE| /' || true
+          xcrun xctrace list devices 2>&1 | sed 's/^/TRACE| /' || true
           xcrun devicectl list devices --json-output /tmp/tenzy-devs.json >/dev/null 2>&1 || true
           python3 - <<'P' || true
           import json
