@@ -1,7 +1,7 @@
-    rules: 11.813796006960557 ms a sentence
-BUILD SUCCESSFUL in 4m 41s
-    rules: reader and planner 56.854759351508115 ms a sentence
-BUILD SUCCESSFUL in 1m 50s
+    rules: 16.07244551276102 ms a sentence
+BUILD SUCCESSFUL in 5m 49s
+    rules: reader and planner 66.56482705104409 ms a sentence
+BUILD SUCCESSFUL in 2m 12s
 
 == today's rules
          of  right   tap  wrong  opposite right+order
