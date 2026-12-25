@@ -8,7 +8,12 @@ L = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/set/' + (sys.a
 def save(b, d):
     im = Image.open(io.BytesIO(b)).convert('RGB'); im.thumbnail((1600, 1600)); im.save(f"{out}/{d['id']}.jpg", quality=88)
 def find(d): return [x for x in fs.find('datasets/' + d['set']) if x.endswith('/' + d['name'])][0]
+import urllib.request
 for d in L:
+    if 'url' in d:
+        try: save(urllib.request.urlopen(urllib.request.Request(d['url'], headers={'User-Agent': 'lab-fetch/1.0'}), timeout=60).read(), d)
+        except Exception as e: print('missed', d['id'], e)
+        continue
     if 'row' in d: by[(d['set'], d['file'], d['group'])].append(d)
     elif d['name'].endswith('.pdf'):
         import pypdfium2

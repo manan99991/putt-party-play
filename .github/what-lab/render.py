@@ -155,7 +155,7 @@ def cases(folder, names='[abc].txt'):
 
 if __name__ == '__main__':
     OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
-    C = cases(os.path.dirname(os.path.abspath(__file__)) + '/set')
+    C = cases(os.path.dirname(os.path.abspath(__file__)) + '/set', sys.argv[2] if len(sys.argv) > 2 else '[abc].txt')
     for c in C:
         rnd = random.Random(int(hashlib.sha256(c['id'].encode()).hexdigest()[:8], 16))
         im = photo(paper(c['layout'], c['lang'], c['lines'], rnd), c['cond'], rnd, c['layout'])

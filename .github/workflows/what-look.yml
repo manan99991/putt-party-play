@@ -9,21 +9,21 @@ permissions: { contents: write }
 concurrency: { group: understand-look, cancel-in-progress: true }
 jobs:
   look:
-    runs-on: macos-15-intel   # the arm Macs are full today; the readers are the same
+    runs-on: macos-15-intel
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: .github, fetch-depth: 1 }
       - uses: actions/checkout@v4
         with: { ref: understand-testset, path: made, fetch-depth: 1 }
-      - run: python3 -m venv v && v/bin/pip -q install pyarrow huggingface_hub pillow pypdfium2 && v/bin/python .github/what-lab/fetch.py real practice
+      - run: python3 -m venv v && v/bin/pip -q install pyarrow huggingface_hub pillow pypdfium2 && v/bin/python .github/what-lab/fetch.py open2 open2
       - run: |
-          swiftc -O .github/what-lab/look.swift -o look && ./look real real.jsonl && wc -l *.jsonl
+          swiftc -O .github/what-lab/look.swift -o look && ./look open2 real.jsonl && ./look made/made2 made2.jsonl && wc -l *.jsonl
           OSSL=$( [ -x /opt/homebrew/opt/openssl@3/bin/openssl ] && echo /opt/homebrew/opt/openssl@3/bin/openssl || ls /usr/local/opt/openssl@3/bin/openssl 2>/dev/null || echo openssl ); mkdir -p give
-          tar czf look.tgz real.jsonl; $OSSL rand -hex 32 > pass
+          tar czf look.tgz real.jsonl made2.jsonl; $OSSL rand -hex 32 > pass
           $OSSL enc -aes-256-cbc -pbkdf2 -iter 100000 -md sha256 -in look.tgz -out give/look.enc -pass file:pass
           $OSSL pkeyutl -encrypt -pubin -inkey .github/what-lab/look.pub -pkeyopt rsa_padding_mode:oaep -in pass -out give/look.pass
       - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: bash .github/publish-log.sh understand-look give
       - if: always()
-        run: rm -rf real real.jsonl look.tgz pass
+        run: rm -rf open2 real.jsonl made2.jsonl look.tgz pass
