@@ -947,7 +947,7 @@ INSTRUMENTATION_STATUS: test=reclaimScreenComposesAndShowsItsEntryOnDevice
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 2,081.516
+Time: 3,394.522
 
 OK (67 tests)
 
