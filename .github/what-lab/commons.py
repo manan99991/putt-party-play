@@ -8,9 +8,9 @@ API = 'https://commons.wikimedia.org/w/api.php'
 KINDS = {  # roots: the walk goes two levels into subcategories
  'parking-sign': ['No parking signs', 'Parking signs', 'Road signs in Indonesia', 'Road signs in South Korea', 'Road signs in Japan', 'Road signs in Germany', 'Road signs in Spain', 'Road signs in France', 'Road works signs', 'Tow-away zone signs', 'Parking signs in the United States'],
  'price-tag': ['Price tags', 'Price signs', 'Price lists', 'Prices in shops', 'Sale signs'],
- 'medicine-label': ['Medicine packaging', 'Pill boxes', 'Blister packs', 'Drug packaging', 'Medicine boxes', 'Package inserts'],
+ 'medicine-label': ['Medicine packaging', 'Pill boxes', 'Blister packs', 'Drug packaging', 'Medicine boxes', 'Package inserts', 'Pharmaceutical packaging', 'Medicine bottles', 'Pills in packaging', 'Tablets (medicine)', 'Over-the-counter drugs', 'Drug labels', 'Pharmaceutical products by brand'],
  'ticket': ['Bus tickets', 'Railway tickets', 'Lottery tickets', 'Cinema tickets', 'Concert tickets', 'Boarding passes', 'Tram tickets', 'Metro tickets', 'Admission tickets'],
- 'menu': ['Restaurant menus', 'Menus', 'Menu boards', 'Cafe menus', 'Menus in Japan', 'Menus in France', 'Menus in Germany'],
+ 'menu': ['Restaurant menus', 'Menus', 'Menu boards', 'Cafe menus', 'Menus in Japan', 'Menus in France', 'Menus in Germany', 'Menus in the United States', 'Menus in Italy', 'Menus in Spain', 'Menus in China', 'Menus in Taiwan', 'Menus in Hong Kong', 'Menus in the United Kingdom', 'Menus in Thailand', 'Food menus', 'Price lists of restaurants', 'Chalkboard menus'],
  'business-card': ['Business cards', 'Visiting cards'],
  'screen': ['Screenshots of Android software', 'Screenshots of iOS software', 'Screenshots of mobile phones', 'Android screenshots'],
 }
@@ -39,6 +39,8 @@ def get(params):
         except Exception: time.sleep(5)
     return {}
 out = []; per = int(os.environ.get('PER', '14')); seen = set()
+only = [k for k in os.environ.get('ONLY', '').split(',') if k]
+if only: KINDS = {k: v for k, v in KINDS.items() if k in only}
 def walk(roots, depth=2):
     q = [(c, 0) for c in roots]; done = set()
     while q:

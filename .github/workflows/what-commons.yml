@@ -12,6 +12,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: .github, fetch-depth: 1 }
-      - run: PER=300 python3 .github/what-lab/commons.py cm 2>&1 | tail -20
+      - run: ONLY=medicine-label,menu PER=400 python3 .github/what-lab/commons.py cm 2>&1 | tail -20
       - uses: actions/upload-artifact@v4
         with: { name: commons, path: cm, retention-days: 7 }
