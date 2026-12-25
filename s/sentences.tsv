@@ -1,100 +1,100 @@
-n-1/en	-	-	make this beach pic smaller for email but leave the map pin info on it
-n-2/en	-	-	turn the heic into a jpg, gps stays as it is
-n-3/en	-	-	chop the first ten seconds off the clip and keep the music playing
-n-4/en	-	-	the recording is too big to send, squeeze it but don't cut any of it
-n-5/en	-	-	lighten the file size of this png, it has to stay a png
-n-6/en	-	-	give me the short version of this letter, leave it in english
-n-7/en	-	-	wipe where this was taken, keep it full quality
-n-8/en	-	-	compress the lease pdf, no lock on it
-n-9/en	-	-	silence the clip but keep every second of it
-n-10/en	-	-	cut me out of the background, don't blur my face
-n-11/es	-	-	reduce el peso de la foto pero deja la ubicación donde está
-n-12/es	-	-	pásala a jpg sin quitarle los datos del gps
-n-13/es	-	-	corta el final del vídeo, el audio que siga
-n-14/es	-	-	haz el vídeo más ligero sin acortarlo nada
-n-15/es	-	-	tradúcelo al inglés entero, no me lo resumas
-n-16/es	-	-	achica el pdf, y no le pongas contraseña
-n-17/fr	-	-	allège cette photo mais garde l'endroit où elle a été prise
-n-18/fr	-	-	convertis en jpeg, laisse la position gps
-n-19/fr	-	-	enlève les cinq premières secondes, garde le son
-n-20/fr	-	-	rends la vidéo moins lourde sans rien couper
-n-21/fr	-	-	réduis le poids de l'image mais reste en png
-n-22/fr	-	-	fais-moi un résumé, en français, pas de traduction
-n-23/it	-	-	alleggerisci la foto, la posizione lasciala
-n-24/it	-	-	trasformala in jpg ma tieni i dati gps
-n-25/it	-	-	taglia la fine del video senza togliere l'audio
-n-26/it	-	-	comprimi il video ma non accorciarlo
-n-27/it	-	-	traducimi tutto il testo, non riassumerlo
-n-28/it	-	-	rimpicciolisci il pdf, senza bloccarlo
-n-29/de	-	-	mach das foto kleiner, aber der aufnahmeort soll drinbleiben
-n-30/de	-	-	wandle es in jpg um und lass die gps-daten dran
-n-31/de	-	-	schneide das ende vom video ab, ton bleibt an
-n-32/de	-	-	verkleinere das video ohne etwas wegzuschneiden
-n-33/de	-	-	bild leichter machen, aber als png lassen
-n-34/de	-	-	übersetze den ganzen brief, keine zusammenfassung
-n-35/pt	-	-	diminui o tamanho da foto mas mantém a localização
-n-36/pt	-	-	converte pra jpg sem tirar o gps
-n-37/pt	-	-	tira os primeiros segundos do vídeo, o som fica
-n-38/pt	-	-	deixa o vídeo mais leve sem cortar nada
-n-39/pt	-	-	resume esse texto mas deixa em português
-n-40/pt	-	-	comprime o pdf e não coloca senha
-n-41/hi	-	-	इस फ़ोटो का साइज़ कम करो पर जगह की जानकारी रहने दो
-n-42/hi	-	-	इसे jpg में बदलो, लोकेशन मत हटाना
-n-43/hi	-	-	वीडियो का आखिरी हिस्सा काट दो, आवाज़ रहने दो
-n-44/hi	-	-	वीडियो हल्का करो लेकिन लंबाई मत घटाना
-n-45/hi	-	-	photo ka size chhota kar do par location mat hatana
-n-46/hi	-	-	video ke pehle 5 second kaat do, sound rehne do
-n-47/hi	-	-	poora message english mein translate karo, summary nahi chahiye
-n-48/hi	-	-	pdf ka size kam karo, password mat lagana
-n-49/zh	-	-	把照片压小一点，拍摄地点保留
-n-50/zh	-	-	转成jpg，定位信息别删
-n-51/zh	-	-	把视频开头剪掉，声音留着
-n-52/zh	-	-	视频压缩一下，但一秒都别剪
-n-53/zh	-	-	整篇翻译成英文，不要总结
-n-54/zh	-	-	把pdf变小，别加密码
-n-55/ja	-	-	写真を軽くして、でも撮影場所はそのままで
-n-56/ja	-	-	jpgに変換して、位置情報は消さないで
-n-57/ja	-	-	動画の冒頭を切って、音声は残して
-n-58/ja	-	-	動画のサイズを小さくして、長さは変えないで
-n-59/ja	-	-	全文を英語に訳して、要約はしないで
-n-60/ja	-	-	pdfを小さくして、パスワードはかけないで
-n-61/en	-	-	keep the first 3 pages of this pdf
-n-62/en	-	-	send me this photo without gps
-n-63/en	-	-	just the audio from this video please
-n-64/en	-	-	protect this pdf, no copying allowed
-n-65/en	-	-	rotate it and leave everything else alone
-n-66/en	-	-	remove the password from this pdf
-n-67/en	-	-	make it smaller and don't change anything else
-n-68/en	-	-	keep a log of what i spend from these receipts
-n-69/en	-	-	turn this clip into a gif
-n-70/en	-	-	translate this menu to english
-n-71/en	-	-	sum up this long email
-n-72/en	-	-	write out what's said in this voice note
-n-73/en	-	-	remove the background from my photo
-n-74/en	-	-	put these photos into one pdf
-n-75/en	-	-	add my name across the photo
-n-76/en	-	-	make this dark photo look better
-n-77/en	-	-	resize it to 1080 by 1080
-n-78/en	-	-	shrink this video for whatsapp
-n-79/en	-	-	blur the faces in this picture
-n-80/en	-	-	read this page out loud to me
-n-81/es	-	-	quédate solo con las páginas 2 a 4
-n-82/es	-	-	solo quiero el audio de este vídeo
-n-83/es	-	-	mándala sin gps
-n-84/fr	-	-	protège ce pdf pour qu'on ne puisse pas le copier
-n-85/fr	-	-	enlève le mot de passe de ce pdf
-n-86/fr	-	-	juste le son de la vidéo
-n-87/it	-	-	ruota il video e lascia tutto il resto com'è
-n-88/it	-	-	tieni solo le prime tre pagine
-n-89/de	-	-	entferne das passwort von der pdf
-n-90/de	-	-	nur die tonspur aus dem video bitte
-n-91/pt	-	-	protege o pdf, sem permitir cópia
-n-92/pt	-	-	manda a foto sem gps
-n-93/hi	-	-	is video se sirf audio nikaal do
-n-94/hi	-	-	इस PDF के पहले 3 पेज रखो
-n-95/hi	-	-	pdf ka password hata do
-n-96/zh	-	-	只要这个视频的音频
-n-97/zh	-	-	把视频转一下，其他都别动
-n-98/ja	-	-	このpdfの最初の3ページだけ残して
-n-99/ja	-	-	pdfのパスワードを外して
-n-100/ja	-	-	この動画の音声だけちょうだい
+p-1/en	-	-	make the garden photo lighter for the newsletter, the place it was shot must stay on it
+p-2/en	-	-	squash this concert clip so it sends, but whatever you do keep the sound
+p-3/en	-	-	put the whole recipe into french, every line, no shortening
+p-4/en	-	-	the tax pdf is huge, slim it down and do not put a password on it
+p-5/en	-	-	webp to png please, leave the location data alone
+p-6/en	-	-	snip the last bit off the dance video, keep it full size
+p-7/en	-	-	just the audio from this lecture video, i need to listen in the car
+p-8/en	-	-	lift the dog off the background but don't blur anyone's face
+p-9/en	-	-	sum up this spanish email for me but keep it in spanish
+p-10/en	-	-	lock the payslip pdf with a password, don't compress it
+p-11/es	-	-	baja el tamaño del vídeo de la boda pero no le quites ni un segundo
+p-12/es	-	-	achica esta foto y que siga siendo jpg, no la conviertas
+p-13/es	-	-	sácame solo el audio de esta grabación
+p-14/es	-	-	comprime el contrato en pdf, sin contraseña por favor
+p-15/es	-	-	traduce la carta completa al alemán, de ninguna manera la resumas
+p-16/es	-	-	borra la ubicación de la foto pero mantenla en su tamaño original
+p-17/fr	-	-	coupe le début de la vidéo, mais garde le son surtout
+p-18/fr	-	-	réduis la photo du chalet, la position gps doit rester
+p-19/fr	-	-	allège ce pdf, pas de mot de passe dessus
+p-20/fr	-	-	traduis tout le document en anglais, ne fais surtout pas de résumé
+p-21/fr	-	-	je veux juste la bande son de cette vidéo
+p-22/fr	-	-	passe l'image en jpg sans toucher aux données de lieu
+p-23/it	-	-	rimpicciolisci il video ma non tagliarne nessuna parte
+p-24/it	-	-	togli la posizione dalla foto, lasciala nel formato che è
+p-25/it	-	-	traduci tutto il messaggio in inglese, senza riassumerlo
+p-26/it	-	-	metti una password al pdf ma non comprimerlo
+p-27/it	-	-	estrai solo l'audio da questo video
+p-28/it	-	-	riduci il peso della foto, la posizione deve restare
+p-29/de	-	-	mach das Video kleiner, aber den Ton auf keinen Fall entfernen
+p-30/de	-	-	verkleinere die PDF, keinesfalls ein Passwort setzen
+p-31/de	-	-	das Foto soll kleiner werden, der Standort bleibt unbedingt drin
+p-32/de	-	-	übersetze den ganzen Brief ins Englische, keinesfalls zusammenfassen
+p-33/de	-	-	schneide die ersten Sekunden weg, die Qualität soll auf keinen Fall leiden
+p-34/de	-	-	ich brauche nur die Tonspur aus dem Video
+p-35/de	-	-	stell mich frei, die Gesichter bitte nicht verpixeln
+p-36/pt	-	-	diminui o vídeo mas não cortes nada dele
+p-37/pt	-	-	deixa a foto mais leve, mas a localização fica
+p-38/pt	-	-	comprime o pdf, sem senha nenhuma
+p-39/pt	-	-	traduz o texto inteiro pra inglês, não resume de jeito nenhum
+p-40/pt	-	-	quero só o áudio desse vídeo
+p-41/pt	-	-	converte pra png e não mexe no gps
+p-42/hi	-	-	इस वीडियो का साइज़ कम करो लेकिन आवाज़ बिल्कुल मत हटाना
+p-43/hi	-	-	फोटो छोटी कर दो, लोकेशन वैसी ही रहने दो
+p-44/hi	-	-	पूरा पत्र अंग्रेज़ी में अनुवाद करो, छोटा मत करना
+p-45/hi	-	-	pdf ka size kam karo par password mat lagana
+p-46/hi	-	-	is video se sirf audio nikal do
+p-47/hi	-	-	video ka shuru ka hissa kaat do, sound rehne do
+p-48/hi	-	-	photo se location hata do lekin quality kam mat karna
+p-49/zh	-	-	把视频压小一点，但声音千万别去掉
+p-50/zh	-	-	把照片变小，位置信息保留
+p-51/zh	-	-	把整封信翻译成英文，不要总结
+p-52/zh	-	-	压缩这个pdf，不要加密码
+p-53/zh	-	-	我只想要这段录像里的声音，画面不要
+p-54/zh	-	-	剪掉视频开头，画质不要降
+p-55/ja	-	-	動画を軽くして、でも音は絶対に消さないで
+p-56/ja	-	-	写真を小さくして、位置情報はそのままで
+p-57/ja	-	-	手紙を全部英語に訳して、要約はしないで
+p-58/ja	-	-	PDFを圧縮して、パスワードはかけないで
+p-59/ja	-	-	この動画の音声だけ欲しい
+p-60/ja	-	-	PNGに変換して、位置情報は消さないで
+p-61/en	-	-	this photo won't upload to the job site, it's too big
+p-62/en	-	-	turn off the sound on this video
+p-63/en	-	-	put a password on my bank statement pdf
+p-64/en	-	-	remove where this photo was taken before i post it
+p-65/en	-	-	change this heic into a jpg
+p-66/en	-	-	what does this japanese sign say in english
+p-67/en	-	-	give me the gist of this long article
+p-68/en	-	-	cut the boring first minute out of my video
+p-69/en	-	-	make a gif from this clip
+p-70/en	-	-	my video is sideways, fix it
+p-71/en	-	-	can you speak this paragraph to me, my eyes are tired
+p-72/en	-	-	turn my rambling voice note into typed words
+p-73/en	-	-	blur the kids' faces in this photo
+p-74/en	-	-	pull pages 3 to 5 out of this pdf
+p-75/en	-	-	turn these photos of my homework into one pdf
+p-76/en	-	-	make a sticker of my cat
+p-77/en	-	-	make a qr code for my wifi
+p-78/en	-	-	this video is too big for whatsapp
+p-79/en	-	-	this old photo is blurry, make it sharper
+p-80/en	-	-	add this receipt to my expenses
+p-81/es	-	-	la foto pesa mucho, hazla más pequeña
+p-82/es	-	-	quítale el sonido al vídeo
+p-83/es	-	-	ponle contraseña a este pdf
+p-84/fr	-	-	enlève la localisation de cette photo
+p-85/fr	-	-	coupe les dix dernières secondes de la vidéo
+p-86/it	-	-	trasforma questa foto in jpg
+p-87/it	-	-	fammi un riassunto di questo documento
+p-88/de	-	-	dreh das Video richtig herum
+p-89/de	-	-	übersetz mir diesen Text ins Deutsche
+p-90/pt	-	-	faz um gif desse vídeo
+p-91/pt	-	-	lê esse texto em voz alta
+p-92/hi	-	-	वीडियो की आवाज़ बंद कर दो
+p-93/hi	-	-	photo ka size chhota kar do
+p-94/zh	-	-	发之前帮我把这张图的拍摄地点去掉
+p-95/zh	-	-	把这个pdf的第二页拿出来
+p-96/ja	-	-	動画の最後の5秒を切って
+p-97/ja	-	-	写真の顔をぼかして
+p-98/en	-	-	the pdf is over the email limit, can you get it under 5mb
+p-99/en	-	-	type out what they say in this video
+p-100/en	-	-	make it smaller and take the location off too
