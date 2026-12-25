@@ -14,7 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
-      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      # The newest released Xcode: a Release Candidate sorted last and its tests never reached the simulator (25 Dec).
+      - run: X=$(ls -d /Applications/Xcode*.app | grep -viE "beta|release_candidate|_rc" | sort -V | tail -1); X=${X:-$(ls -d /Applications/Xcode*.app | sort -V | tail -1)}; echo "DEVELOPER_DIR=$X/Contents/Developer" >> "$GITHUB_ENV"; echo "using $X"
       - run: xcodebuild -downloadComponent MetalToolchain || true
       - run: bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools -derivedDataPath DD
       - name: Which simulator

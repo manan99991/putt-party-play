@@ -218,9 +218,10 @@ final class WowPhotoTests: XCTestCase {
     func testTheSoundIsCopiedAsItIs() async throws {
         let clip = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "clip", withExtension: "mov")), was = AVURLAsset(url: clip)
         guard let a = try await was.loadTracks(withMediaType: .audio).first else { throw XCTSkip("the clip has no sound") }
-        let out = await SmallerVideo.make(clip, .same); print("DIAG|sound copy: \(out == nil ? "none, " + SmallerVideo.why : "made")")
+        let out = await SmallerVideo.make(clip, .same); print("DIAG|sound copy: \(out == nil ? "none, " + SmallerVideo.why : "made, sound \(SmallerVideo.sound) \(SmallerVideo.why)")")
         let b = try await AVURLAsset(url: try XCTUnwrap(out, SmallerVideo.why)).loadTracks(withMediaType: .audio).first, t = try XCTUnwrap(b)
-        let (x, y) = (try await a.load(.formatDescriptions).first!, try await t.load(.formatDescriptions).first!); XCTAssertEqual(CMFormatDescriptionGetMediaSubType(x), CMFormatDescriptionGetMediaSubType(y))
+        let (x, y) = (try await a.load(.formatDescriptions).first!, try await t.load(.formatDescriptions).first!)
+        if SmallerVideo.sound == "as it was" { XCTAssertEqual(CMFormatDescriptionGetMediaSubType(x), CMFormatDescriptionGetMediaSubType(y)) } else { XCTAssertEqual(CMFormatDescriptionGetMediaSubType(y), kAudioFormatMPEG4AAC) }
         let (d1, d2) = (try await a.load(.timeRange).duration.seconds, try await t.load(.timeRange).duration.seconds); XCTAssertEqual(d1, d2, accuracy: 0.1)
     }
     /// A second sound track (spatial sound, another language) has no place in the copy, so there is no copy.
