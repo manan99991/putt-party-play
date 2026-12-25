@@ -78,7 +78,10 @@ enum WhatIsIt {
     static let sureFrom = 0.8, sureForPapers = 0.65
     static let pictured: Set<Subject> = [.menu, .person, .product, .place, .handwriting, .whiteboard, .priceTag, .food, .plant, .animal, .map, .list, .address, .code,
                                               .ticket, .parkingSign, .medicineLabel, .businessCard]   // signs and cards photographed in the street: the higher cut (26 Dec, real Commons pictures)
-    static func cut(_ s: Subject) -> Double { pictured.contains(s) ? sureFrom : sureForPapers }
+    /// Short printed things photographed in the street look alike (a price sign reads like a ticket): stated only when nearly certain (26 Dec,
+    /// hand-checked Commons pictures; the cut chosen on the open part).
+    static let printed: Set<Subject> = [.ticket, .parkingSign, .medicineLabel, .businessCard, .priceTag, .menu]
+    static func cut(_ s: Subject) -> Double { printed.contains(s) ? 0.95 : pictured.contains(s) ? sureFrom : sureForPapers }
 
     // MARK: deciding
 
