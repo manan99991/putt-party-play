@@ -2,39 +2,10 @@ Building for debugging...
 [Constructing description]
 [Pre-planning 1 / 95]
 [Planning deferred tasks]
-[32 / 54] Logic
-[33 / 54] Logic
-[41 / 58] Logic
-[48 / 59] LogicTests-product
-[52 / 60] LogicTests-product
-[56 / 63] LogicTests-test-runner
-[60 / 63] LogicTests-test-runner
-[64 / 64] LogicTests-test-runner
-Build complete! (10.03 secs)
-Test Suite 'All tests' started at 2026-12-25 04:15:55.086
-Test Suite 'Debug-linux-x86_64.xctest' started at 2026-12-25 04:15:55.145
-Test Suite 'LogicTests' started at 2026-12-25 04:15:55.145
-Test Case 'LogicTests.testAlikeAndSets' started at 2026-12-25 04:15:55.145
-Test Case 'LogicTests.testAlikeAndSets' passed (0.071 seconds)
-Test Case 'LogicTests.testClimbIgnoresTheWobble' started at 2026-12-25 04:15:55.215
-Test Case 'LogicTests.testClimbIgnoresTheWobble' passed (0.006 seconds)
-Test Case 'LogicTests.testReadingGoesOnWhereItStopped' started at 2026-12-25 04:15:55.221
-Test Case 'LogicTests.testReadingGoesOnWhereItStopped' passed (0.103 seconds)
-Test Case 'LogicTests.testSharpIsNeverBlurryAndBlurredIs' started at 2026-12-25 04:15:55.324
-Test Case 'LogicTests.testSharpIsNeverBlurryAndBlurredIs' passed (0.401 seconds)
-Test Case 'LogicTests.testTheLastFilesComeBackAndTheOldestGo' started at 2026-12-25 04:15:55.724
-Test Case 'LogicTests.testTheLastFilesComeBackAndTheOldestGo' passed (0.399 seconds)
-Test Case 'LogicTests.testTheShapes' started at 2026-12-25 04:15:56.124
-Test Case 'LogicTests.testTheShapes' passed (0.0 seconds)
-Test Case 'LogicTests.testTimesAreUnderstoodInNineLanguages' started at 2026-12-25 04:15:56.124
-Test Case 'LogicTests.testTimesAreUnderstoodInNineLanguages' passed (0.826 seconds)
-Test Suite 'LogicTests' passed at 2026-12-25 04:15:56.950
-	 Executed 7 tests, with 0 failures (0 unexpected) in 1.805 (1.805) seconds
-Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-12-25 04:15:56.950
-	 Executed 7 tests, with 0 failures (0 unexpected) in 1.805 (1.805) seconds
-Test Suite 'All tests' passed at 2026-12-25 04:15:56.950
-	 Executed 7 tests, with 0 failures (0 unexpected) in 1.805 (1.805) seconds
-◇ Test run started.
-↳ Testing Library Version: 6.4.3 (ba0861fb203553c)
-↳ Target Platform: x86_64-unknown-linux-gnu
-✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+[27 / 49] Logic
+error: SwiftCompile normal x86_64 failed with a nonzero exit code. Command line:     cd /home/runner/work/putt-party-play/putt-party-play/.github
+/home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/FunnySums.swift:15:5: [1;31merror: [1;39mexpected expression in container literal[0;0m
+Failed frontend command:
+/usr/share/swift/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/FunnySums.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/ReadingPlace.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/RecentFiles.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/ReelPlan.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/ReelShape.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/Shim.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/ShotLook.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/TrailerPlan.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/TripSums.swift /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/Sources/Logic/WhenWords.swift -target x86_64-unknown-linux-gnu -disable-objc-interop -I /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Products/Debug-linux-x86_64 -module-cache-path /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/ModuleCache.noindex -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 5 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -external-plugin-path /usr/share/swift/usr/lib/swift/host/plugins/testing\#/usr/share/swift/usr/bin/swift-plugin-server -validate-clang-modules-once -clang-build-session-file /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /home/runner/work/putt-party-play/putt-party-play/.github -enable-anonymous-context-mangled-names -file-compilation-dir /home/runner/work/putt-party-play/putt-party-play/.github -Xcc -fno-omit-frame-pointer -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Products/Debug-linux-x86_64/include -Xcc -I/home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/DerivedSources-normal/x86_64 -Xcc -I/home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/DerivedSources/x86_64 -Xcc -I/home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name Logic -package-name wow_a_linux -const-gather-protocols-file /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/Objects-normal/x86_64/Logic_const_extract_protocols.json -in-process-plugin-server-path /usr/share/swift/usr/lib/swift/host/libSwiftInProcPluginServer.so -plugin-path /usr/share/swift/usr/lib/swift/host/plugins -plugin-path /usr/share/swift/usr/local/lib/swift/host/plugins -emit-module-doc-path /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/Objects-normal/x86_64/Modules/Logic.swiftdoc -emit-module-source-info-path /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/Objects-normal/x86_64/Modules/Logic.swiftsourceinfo -emit-objc-header-path /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/Objects-normal/x86_64/Logic-Swift.h -serialize-diagnostics-path /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/Objects-normal/x86_64/Logic-primary-emit-module.dia -emit-dependencies-path /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/Objects-normal/x86_64/Logic-primary-emit-module.d -parse-as-library -o /home/runner/work/putt-party-play/putt-party-play/.github/wow-a-linux/.build/out/Intermediates.noindex/Logic.build/Debug-linux-x86_64/Logic-t.build/Objects-normal/x86_64/Modules/Logic.swiftmodule
+error: Build failed
+error: fatalError
