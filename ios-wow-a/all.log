@@ -160,3 +160,11 @@ Test Case '-[HandyToolsTests.ShrinkKeepsTests testAShrunkPhotoKeepsItsHDRAndDept
 	 Executed 1 test, with 1 test skipped and 1 failure (0 unexpected) in 1.806 (1.818) seconds
 	 Executed 1 test, with 1 test skipped and 1 failure (0 unexpected) in 1.806 (1.819) seconds
 ** TEST EXECUTE FAILED **
+== line 6: HandyToolsTests/ShrinkKeepsTests/testALivePhotoIsNeverOfferedAsAStill (7cf3e04444ec8bf09c385e8f8f8496ac1cc8cfa2) 05:58:13
+Test Case '-[HandyToolsTests.ShrinkKeepsTests testALivePhotoIsNeverOfferedAsAStill]' started.
+DIAG|shrink live true, kinds [1, 9]
+Test Case '-[HandyToolsTests.ShrinkKeepsTests testALivePhotoIsNeverOfferedAsAStill]' passed (3.626 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 3.626 (3.646) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 3.626 (3.646) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 3.626 (3.647) seconds
+** TEST EXECUTE SUCCEEDED **
