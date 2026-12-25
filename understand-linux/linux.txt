@@ -90,6 +90,7 @@ SCORE|newfile|z25-pdfs-stored.zip|zip|zip|fine
 SCORE|newfile|z25-mixed.zip|zip|zip|fine
 SCORE|newfile|z25-real.docx|word|docx|fine
 SCORE|newfile|z25-word-named-zip.zip|word|docx|fine
+SCORE|newfile|z26-mp4-named.webm|video|mp4|damaged
 SCORE|newtext|t1|address|true|0.98|
 SCORE|newtext|t2|address|false|0.6|address
 SCORE|newtext|t3|writing|false|0.7|
