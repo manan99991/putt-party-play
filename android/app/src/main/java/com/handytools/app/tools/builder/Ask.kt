@@ -32,6 +32,11 @@ object Ask {
             is Describe.Said.Ask -> planned = false
             is Describe.Said.None -> said.near.forEachIndexed { i, n -> if (n in tools) add(n, Kind.TOOL, i, W_RULES * 0.6) }
         }
+        val words = concepts(request0)
+        if (words.isNotEmpty()) {
+            NearTools.ranked(words).take(6).forEachIndexed { i, r -> if (r.first in tools && r.second >= 0.3) add(r.first, Kind.TOOL, i, W_NEAR) }
+            hits(words, flows).take(6).forEachIndexed { i, h -> if (h.kind == MeaningSearch.Kind.TOOL && h.id in tools) add(h.id, Kind.TOOL, i, W_WORDS) }
+        }
         NearTools.ranked(request).take(6).forEachIndexed { i, r -> if (r.first in tools && r.second >= 0.3) add(r.first, Kind.TOOL, i, W_NEAR) }
         hits(PlanReader.english(request), flows).take(6).forEachIndexed { i, h ->
             if (h.kind == MeaningSearch.Kind.TOOL && h.id !in tools) return@forEachIndexed
@@ -70,15 +75,20 @@ object Ask {
         for (w in lexicon) if (w.lang == "polite") t = w.rx.replace(t, " ")
         t = t.replace(Regex("^[\\s,.!?、，]+"), " ").trim()
         if (t.isEmpty()) return request
-        val han = t.any { it in '\u4E00'..'\u9FFF' }; val kana = t.any { it in '\u3040'..'\u30FF' }; val deva = t.any { it in '\u0900'..'\u097F' }
-        val lang = when { kana -> "ja"; deva -> "hi"; han -> "zh"; else -> lexicon.filter { it.lang !in setOf("ja", "zh", "hi", "polite") && it.rx.containsMatchIn(" $t ") }
-            .groupingBy { it.lang }.eachCount().let { n -> val top = n.values.maxOrNull() ?: 0
-                // Ties go to the first in this order, as on the iPhone.
-                if (top >= 2 || top >= 1 && PlanReader.english(t) != t) listOf("es", "fr", "de", "it", "pt").firstOrNull { n[it] == top } else null } }
         val base = PlanReader.english(t)
-        if (lang == null) return base
-        val add = lexicon.filter { it.lang == lang && it.rx.containsMatchIn(" $t ") }.map { it.en }.distinct()
-        return (base + " " + add.joinToString(" ")).trim()
+        return (base + " " + concepts(request)).trim()
+    }
+    /** Only the English words for what the request names, in a language other than English (empty in English): the sentences and words are matched
+     *  on these too, so a sentence half read into English still finds its tool. */
+    fun concepts(request: String): String {
+        var t = " " + request.lowercase().replace("\u2019", "'") + " "
+        for (w in lexicon) if (w.lang == "polite") t = w.rx.replace(t, " ")
+        t = " " + t.trim() + " "
+        val han = t.any { it in '\u4E00'..'\u9FFF' }; val kana = t.any { it in '\u3040'..'\u30FF' }; val deva = t.any { it in '\u0900'..'\u097F' }
+        val lang = when { kana -> "ja"; deva -> "hi"; han -> "zh"; else -> lexicon.filter { it.lang !in setOf("ja", "zh", "hi", "polite") && it.rx.containsMatchIn(t) }
+            .groupingBy { it.lang }.eachCount().let { n -> val top = n.values.maxOrNull() ?: 0
+                if (top >= 2 || top >= 1 && PlanReader.english(t.trim()) != t.trim()) listOf("es", "fr", "de", "it", "pt").firstOrNull { n[it] == top } else null } } ?: return ""
+        return lexicon.filter { it.lang == lang && it.rx.containsMatchIn(t) }.map { it.en }.distinct().joinToString(" ")
     }
 
     private val kept = LinkedHashMap<String, List<String>>()

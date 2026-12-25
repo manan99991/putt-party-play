@@ -1,16 +1,31 @@
-polite	could you please	
-polite	can you please	
-polite	would you please	
-polite	please	
-polite	kindly	
-polite	por favor	
-polite	s'il (?:te|vous) pla[iî]t	
-polite	bitte	
-polite	per favore	
-polite	kripya	
+polite	\bi(?:'ve| have) been meaning to [a-z ]{0,40}?(?:for ages|for a while|forever)	
+polite	\b(?:and |but )?i'm not (?:very |that )?good with (?:phones|tech|technology|computers)	
+polite	\bif that makes sense	
+polite	\b(?:but )?basically	
+polite	^ *so 	
+polite	^ *um+ 	
+polite	^ *uh+ 	
+polite	\bhey tenzy,?	
+polite	^ *ok(?:ay)? so 	
+polite	\bi (?:want|need|would like|'d like) to 	
+polite	\bhelp me 	
+polite	\bcan you 	
+polite	\bcould you 	
+polite	\bwould you 	
+polite	\bcould you please	
+polite	\bcan you please	
+polite	\bwould you please	
+polite	\bplease	
+polite	\bkindly	
+polite	\bpor favor	
+polite	\bs'il (?:te|vous) pla[iî]t	
+polite	\bbitte	
+polite	\bper favore	
+polite	\bkripya	
 polite	कृपया	
 polite	お願い(?:します)?、?	
 polite	请	
+es	encend\w*|enciende	turn on
 es	v[ií]deos?|clips?	video
 es	fotos?|im[aá]gen(?:es)?|fotograf[ií]as?	photo
 es	pdfs?	pdf
@@ -82,6 +97,7 @@ es	med\w* (?:esta|la) habitaci[oó]n|medir	measure
 es	gif	gif
 es	p[aá]gina	page
 es	borr\w*|elimin\w*|quit\w*	remove
+fr	allum\w*	turn on
 fr	vid[eé]os?|clips?	video
 fr	photos?|images?	photo
 fr	pdfs?	pdf
@@ -153,6 +169,7 @@ fr	choisir|options	decide options
 fr	mesur\w*	measure
 fr	supprim\w*|enl[eè]v\w*	remove
 fr	page	page
+de	einschalt\w*|anmachen|an machen	turn on
 de	videos?|clips?	video
 de	fotos?|bilder?|foto\w*	photo
 de	pdfs?	pdf
@@ -225,6 +242,7 @@ de	ausmessen|messen	measure
 de	entfern\w*|l[oö]sch\w*	remove
 de	seite	page
 de	gif	gif
+it	accend\w*	turn on
 it	video|clip	video
 it	foto|immagin\w*	photo
 it	pdf	pdf
@@ -297,6 +315,7 @@ it	misur\w*	measure
 it	elimin\w*|togli\w*|rimuov\w*	remove
 it	pagina	page
 it	gif	gif
+pt	lig\w*|acend\w*	turn on
 pt	v[ií]deos?|clipes?	video
 pt	fotos?|imagens?	photo
 pt	pdfs?	pdf
@@ -368,6 +387,7 @@ pt	med\w*	measure
 pt	apag\w*|remov\w*|tir\w*	remove
 pt	p[aá]gina	page
 pt	gif	gif
+hi	जलाओ|चालू	turn on
 hi	वीडियो	video
 hi	फोटो|फ़ोटो|तस्वीर	photo
 hi	पीडीएफ|pdf	pdf
@@ -435,6 +455,7 @@ hi	नापो|मापो	measure
 hi	हटाओ	remove
 hi	पेज	page
 hi	gif	gif
+ja	つけて	turn on
 ja	動画|ビデオ	video
 ja	写真|画像	photo
 ja	pdf	pdf
@@ -505,6 +526,7 @@ ja	測って	measure
 ja	削除|消して	remove
 ja	ページ	page
 ja	gif	gif
+zh	打开	turn on
 zh	视频	video
 zh	照片|图片	photo
 zh	pdf	pdf
