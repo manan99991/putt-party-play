@@ -11,17 +11,17 @@ final class MedicineAlertTests: XCTestCase {
     }
     private func fires(_ p: MedSchedule.Plan) -> Date { p.at ?? cal.nextDate(after: now, matching: p.components, matchingPolicy: .nextTime)! }
     /// Each medicine's first alert is its true next dose, and nothing goes over iPhone's limit.
-    private func check(_ meds: [Med], _ what: String, line: UInt = #line) {
+    private func check(_ meds: [Med], _ what: String, early: TimeInterval = 0, line: UInt = #line) {
         let r = MedSchedule.plans(meds, now: now, cal: cal); XCTAssertLessThanOrEqual(r.plans.count, MedSchedule.budget, what, line: line); XCTAssertEqual(Set(r.plans.map(\.id)).count, r.plans.count, "\(what): two alerts under one name", line: line)
         for m in meds {
             var d = now, want: Date?; while want == nil, d < now.addingTimeInterval(500 * 86_400) { want = MedSchedule.doses(m, on: d, cal: cal).first { $0 > now }; d = cal.date(byAdding: .day, value: 1, to: d)! }
-            let got = r.plans.filter { $0.id != "med-more" && ($0.medID == m.id || $0.also.contains(m.id)) }.map(fires).min(); XCTAssertEqual(got, want, "\(what): \(m.name)", line: line)
+            let got = r.plans.filter { $0.id != "med-more" && ($0.medID == m.id || $0.also.contains(m.id)) }.map(fires).min(); if early == 0 { XCTAssertEqual(got, want, "\(what): \(m.name)", line: line) } else if let got, let want { XCTAssertTrue(got <= want && want.timeIntervalSince(got) < early, "\(what): \(m.name) \(got) for \(want)", line: line) } else { XCTFail("\(what): \(m.name) has no alert", line: line) }
         }
         print("AUDIT| MEDS \(what): \(r.plans.count) alerts for \(meds.count) medicines, \(r.dropped) later")
     }
     func testTheNextDoseIsAlwaysIn() {
         check([med("weekly", [8], weekdays: [3])], "one a week"); check([med("later", [8], from: 40)], "starts in forty days"); check([med("far", [8], from: 200, days: 5)], "starts in two hundred days"); check([med("far weekly", [8], from: 90, weekdays: [1])], "weekly, from March")
-        check([med("course", [8, 20], days: 90)], "a ninety-day course"); check((0..<30).map { med("m\($0)", [7, 12, 18, 22], minute: $0) }, "thirty medicines, four times a day, all at other minutes")
+        check([med("course", [8, 20], days: 90)], "a ninety-day course"); check((0..<30).map { med("m\($0)", [7, 12, 18, 22], minute: $0) }, "thirty medicines, four times a day, all at other minutes", early: 3600)
         check((0..<30).map { med("c\($0)", [7, 12, 18, 22], days: 10 + $0) }, "thirty courses"); check((0..<12).map { med("w\($0)", [8, 20], weekdays: [2, 4, 6]) } + [med("late", [9], from: 100)] + (0..<10).map { med("d\($0)", [8, 14, 20], days: 30) }, "all kinds together")
     }
     func testAGapIsNeverSilent() throws {

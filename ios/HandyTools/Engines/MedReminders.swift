@@ -154,6 +154,10 @@ enum MedSchedule {
         // More than there's room for: medicines due at the same moment share one alert, that names them all.
         if all.count > budget { all = together(all) }
         // The ones iPhone repeats by itself go first, then every medicine's next dose, then the rest, soonest first.
+        // Still too many repeating ones (dozens of medicines, each at its own minute): those close together ring once, at the first of them, with every time said. Early by
+        // less than the stretch, but none is ever left out.
+        let owed = Set(all.filter { !$0.repeats }.map(\.medID)).count + all.filter { $0.id.hasSuffix("-follow") }.count
+        for width in [60, 180, 360, 720] where all.filter(\.repeats).count + min(owed, budget / 2) > budget - 1 { all = near(all, width) }
         let repeats = all.filter(\.repeats), once = all.filter { !$0.repeats }.sorted { ($0.at ?? now) < ($1.at ?? now) }
         var had: Set<UUID> = [], next: [Plan] = [], rest: [Plan] = []
         for p in once { if p.id.hasSuffix("-follow") || !Set([p.medID] + p.also).isSubset(of: had) { next.append(p); had.formUnion([p.medID] + p.also) } else { rest.append(p) } }
@@ -183,6 +187,21 @@ enum MedSchedule {
             let g = groups[key]!; guard g.count > 1, let f = g.first else { return g[0] }
             let names = g.map { p in p.title.replacingOccurrences(of: LF("Time for %@", ""), with: "") + (p.body.isEmpty ? "" : " (\(p.body))") }
             return Plan(id: f.id + "-all", medID: f.medID, title: LF("Time for %d medicines", g.count), body: names.joined(separator: ", "), components: f.components, repeats: f.repeats, at: f.at, also: g.dropFirst().map(\.medID))
+        }
+    }
+
+    private static func near(_ all: [Plan], _ width: Int) -> [Plan] {
+        var order: [String] = [], groups: [String: [Plan]] = [:]
+        for p in all.filter(\.repeats) {
+            let c = p.components, key = "\(c.weekday ?? 0) \(((c.hour ?? 0) * 60 + (c.minute ?? 0)) / width)"
+            if groups[key] == nil { order.append(key) }; groups[key, default: []].append(p)
+        }
+        func clock(_ p: Plan) -> Int { (p.components.hour ?? 0) * 60 + (p.components.minute ?? 0) }
+        return all.filter { !$0.repeats } + order.map { key in
+            let g = groups[key]!.sorted { clock($0) < clock($1) }; guard g.count > 1, let f = g.first else { return g[0] }
+            let lines = g.map { p in "\(TimeOfDay(hour: p.components.hour ?? 0, minute: p.components.minute ?? 0).label) \(p.also.isEmpty ? p.title.replacingOccurrences(of: LF("Time for %@", ""), with: "") : p.body)" }
+            let ids = g.flatMap { [$0.medID] + $0.also }
+            return Plan(id: f.id + "-near", medID: f.medID, title: LF("Time for %d medicines", Set(ids).count), body: lines.joined(separator: ", "), components: f.components, repeats: true, at: nil, also: Array(Set(ids).subtracting([f.medID])))
         }
     }
 
