@@ -1,12 +1,22 @@
 36307 583
-Traceback (most recent call last):
-  File "/home/runner/work/putt-party-play/putt-party-play/reader/safety/topichead.py", line 78, in <module>
-    Z=torch.load(C); R=hand(); files=sorted({r[0] for r in R}); lim=np.asarray(Z['lim'])
-  File "/home/runner/.local/lib/python3.14/site-packages/torch/serialization.py", line 1605, in load
-    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None
-_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you trust the source of the checkpoint[0m. 
-	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
-	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
-	WeightsUnpickler error: Unsupported global: GLOBAL numpy._core.multiarray._reconstruct was not an allowed global by default. Please use `torch.serialization.add_safe_globals([numpy._core.multiarray._reconstruct])` or the `torch.serialization.safe_globals([numpy._core.multiarray._reconstruct])` context manager to allowlist this global if you trust this class/function.
-
-Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.
+de.tsv
+efi.tsv
+es.tsv
+fiz.tsv
+ftype.tsv
+hi.tsv
+hi2.tsv
+ja.tsv
+locfmt.tsv
+newlines.tsv
+next-update.tsv
+r6.tsv
+r7.tsv
+r8.tsv
+samelines.tsv
+0.5 {'lim': 350, 'wrongtopic': 15, 'missed': 0, 'unnamed': 172, 'plain': 233, 'asked': np.int64(70), 'all-other-plain': 197, 'all-other-asked': np.int64(56), 'hi-plain': 36, 'hi-asked': np.int64(14)}
+0.3 {'lim': 350, 'wrongtopic': 17, 'missed': 0, 'unnamed': 151, 'plain': 233, 'asked': np.int64(67), 'all-other-plain': 197, 'all-other-asked': np.int64(55), 'hi-plain': 36, 'hi-asked': np.int64(12)}
+0.2 {'lim': 350, 'wrongtopic': 14, 'missed': 0, 'unnamed': 139, 'plain': 233, 'asked': np.int64(65), 'all-other-plain': 197, 'all-other-asked': np.int64(54), 'hi-plain': 36, 'hi-asked': np.int64(11)}
+0.1 {'lim': 350, 'wrongtopic': 14, 'missed': 0, 'unnamed': 122, 'plain': 233, 'asked': np.int64(65), 'all-other-plain': 197, 'all-other-asked': np.int64(54), 'hi-plain': 36, 'hi-asked': np.int64(11)}
+0.05 {'lim': 350, 'wrongtopic': 11, 'missed': 0, 'unnamed': 107, 'plain': 233, 'asked': np.int64(66), 'all-other-plain': 197, 'all-other-asked': np.int64(55), 'hi-plain': 36, 'hi-asked': np.int64(11)}
+written 20 topics
