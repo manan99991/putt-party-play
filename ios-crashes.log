@@ -1,0 +1,94 @@
+CRASH| TestFlight crash submissions: 2 (status 200)
+CRASH| submission 2026-11-20T21:40:39.535Z build ? IOS
+CRASH|   Version:             1.2.65 (1795209761)
+CRASH|   Code Type:           ARM-64 (Native)
+CRASH|   Exception Type:  EXC_BAD_ACCESS (SIGSEGV)
+CRASH|   Exception Codes: 0x0000000000000002, 0x000000016cfd3f0c
+CRASH|   Termination Reason: SIGNAL 11 Segmentation fault: 11
+CRASH|   Triggered by Thread:  0
+CRASH|   Thread 0 Crashed:
+CRASH|   0   SwiftUICore                   	0x00000001a4adf89c static Image.Resolved._makeView(view:inputs:) + 108 (:-1)
+CRASH|   1   SwiftUICore                   	0x00000001a49cc940 specialized static View.makeDebuggableView(view:inputs:) + 36 (:-1)
+CRASH|   2   SwiftUICore                   	0x00000001a49cc940 closure #2 in static ModifiedContent<>._makeView(view:inputs:) + 320 (:-1)
+CRASH|   3   SwiftUI                       	0x00000001a6ead964 static AccessibilityImageModifier.makeAccessibilityViewModifier(modifier:inputs:body:) + 44 (:-1)
+CRASH|   4   SwiftUI                       	0x00000001a6ead964 protocol witness for static AccessibilityViewModifier.makeAccessibilityViewModifier(modifier:inputs:body:) in conformance AccessibilityImageModifier + 44 (:-1)
+CRASH|   5   SwiftUI                       	0x00000001a6ead964 specialized static AccessibilityViewModifier._makeView(modifier:inputs:body:) + 876 (:-1)
+CRASH|   6   SwiftUI                       	0x00000001a6eae4c0 protocol witness for static ViewModifier._makeView(modifier:inputs:body:) in conformance AccessibilityImageModifier + 60 (:-1)
+CRASH|   7   SwiftUICore                   	0x00000001a49cd6a8 specialized static ViewModifier.makeDebuggableView(modifier:inputs:body:) + 60 (:-1)
+CRASH|   8   SwiftUICore                   	0x00000001a49cd6a8 static ModifiedContent<>._makeView(view:inputs:) + 392 (:-1)
+CRASH|   9   SwiftUICore                   	0x00000001a4ae1318 specialized static View.makeDebuggableView(view:inputs:) + 40 (:-1)
+CRASH|   10  SwiftUICore                   	0x00000001a4ae1318 static Image.makeImageViewChild<A>(_:image:options:inputs:outputs:) + 920 (:-1)
+CRASH|   11  SwiftUICore                   	0x00000001a4ae0ccc static Image.makeImageAttributes(view:inputs:) + 788 (:-1)
+CRASH|   12  SwiftUICore                   	0x00000001a4ae0eb0 static Image._makeView(view:inputs:) + 120 (:-1)
+CRASH|   13  SwiftUICore                   	0x00000001a49d38ac specialized static View.makeDebuggableView(view:inputs:) + 32 (:-1)
+CRASH|   14  SwiftUICore                   	0x00000001a49d38ac project #1 <A>(_:) in TypedUnaryViewGenerator.makeView(inputs:) + 212 (:-1)
+CRASH|   15  SwiftUICore                   	0x00000001a49d39d0 TypedUnaryViewGenerator.makeView(inputs:) + 108 (:-1)
+CRASH|   16  SwiftUICore                   	0x00000001a49d39d0 protocol witness for UnaryViewGenerator.makeView(inputs:) in conformance TypedUnaryViewGenerator + 144 (:-1)
+CRASH|   17  SwiftUICore                   	0x00000001a49d34a4 closure #1 in UnaryElements.makeElements(from:inputs:body:) + 228 (:-1)
+CRASH|   18  SwiftUICore                   	0x00000001a49d25b0 <deduplicated_symbol> + 68 (:-1)
+CRASH|   19  SwiftUICore                   	0x00000001a4a4f584 specialized static UnaryLayout<>.makeViewImpl(modifier:inputs:body:) + 860 (:-1)
+CRASH|   20  SwiftUICore                   	0x00000001a4a4e340 <deduplicated_symbol> + 60
+CRASH|   21  SwiftUICore                   	0x00000001a49d2aa4 specialized static ViewModifier.makeDebuggableView(modifier:inputs:body:) + 56 (:-1)
+CRASH|   22  SwiftUICore                   	0x00000001a49d2aa4 specialized project #1 <A>(_:) in closure #1 in closure #1 in closure #1 in ModifiedElements.makeElements(from:inputs:body:) + 340 (:-1)
+CRASH|   23  SwiftUICore                   	0x00000001a49d5690 closure #1 in closure #1 in closure #1 in ModifiedElements.makeElements(from:inputs:body:) + 244 (:-1)
+CRASH|   24  SwiftUICore                   	0x00000001a535f6f4 closure #2 in static Layout.makeStaticView(root:inputs:properties:dynamicProperties:list:) + 388 (:-1)
+CRASH|   25  SwiftUICore                   	0x00000001a49d370c thunk for @callee_guaranteed (@in_guaranteed _ViewInputs, @guaranteed @escaping @callee_guaranteed (@in_guaranteed _ViewInputs) -> (@out _ViewOutputs)) -> (@out _View
+CRASH|   26  SwiftUICore                   	0x00000001a49d1f54 closure #1 in closure #1 in _ViewList_Elements.makeAllElements(inputs:body:) + 80 (:-1)
+CRASH|   27  SwiftUICore                   	0x00000001a49d57b0 thunk for @callee_guaranteed (@in_guaranteed _ViewInputs, @guaranteed @escaping @callee_guaranteed (@in_guaranteed _ViewInputs) -> (@out _ViewOutputs)) -> (@out _View
+CRASH|   28  SwiftUICore                   	0x00000001a49d57b0 partial apply for thunk for @callee_guaranteed (@in_guaranteed _ViewInputs, @guaranteed @escaping @callee_guaranteed (@in_guaranteed _ViewInputs) -> (@out _ViewOutput
+CRASH|   29  SwiftUICore                   	0x00000001a49d54f4 closure #1 in closure #1 in ModifiedElements.makeElements(from:inputs:body:) + 260 (:-1)
+CRASH|   30  SwiftUICore                   	0x00000001a49d5238 partial apply for closure #1 in closure #1 in ModifiedElements.makeElements(from:inputs:body:) + 36 (:-1)
+CRASH|   31  SwiftUICore                   	0x00000001a49d1ed0 UnaryElements.makeElements(from:inputs:body:) + 372 (:-1)
+CRASH|   32  SwiftUICore                   	0x00000001a49d5384 closure #1 in ModifiedElements.makeElements(from:inputs:body:) + 120 (:-1)
+CRASH|   33  SwiftUICore                   	0x00000001a49d5384 ModifiedElements.makeElements(from:inputs:body:) + 204 (:-1)
+CRASH|   34  SwiftUICore                   	0x00000001a49d5384 protocol witness for _ViewList_Elements.makeElements(from:inputs:body:) in conformance ModifiedElements + 260 (:-1)
+CRASH|   35  SwiftUICore                   	0x00000001a49d9958 MergedElements.makeElements(from:inputs:body:) + 280 (:-1)
+CRASH|   36  SwiftUICore                   	0x00000001a49d9c1c protocol witness for _ViewList_Elements.makeElements(from:inputs:body:) in conformance MergedElements + 32 (:-1)
+CRASH|   37  SwiftUICore                   	0x00000001a4e9e964 specialized closure #1 in _ViewList_Elements.makeAllElements(inputs:body:) + 120 (:-1)
+CRASH|   38  SwiftUICore                   	0x00000001a4e9e964 specialized _ViewList_Elements.makeAllElements(inputs:body:) + 168 (:-1)
+CRASH| submission 2026-10-19T03:30:18.429Z build ? IOS
+CRASH|   Version:             1.2.2 (1792379109)
+CRASH|   Code Type:           ARM-64 (Native)
+CRASH|   Exception Type:  EXC_BREAKPOINT (SIGTRAP)
+CRASH|   Exception Codes: 0x0000000000000001, 0x00000001044e4ee8
+CRASH|   Triggered by Thread:  0
+CRASH|   Thread 0 Crashed:
+CRASH|   0   HandyTools                    	0x00000001044e4ee8 Swift runtime failure: Double value cannot be converted to Int because it is either infinite or NaN + 0 (/<compiler-generated>:0)
+CRASH|   1   HandyTools                    	0x00000001044e4ee8 specialized static ProImage.shutterLabel(_:) + 408 (ProCamera.swift:241)
+CRASH|   2   HandyTools                    	0x00000001044e7f44 static ProImage.shutterLabel(_:) + 4 (/<compiler-generated>:0)
+CRASH|   3   HandyTools                    	0x00000001044e7f44 ProCameraView.readout.getter + 464 (ProCameraView.swift:97)
+CRASH|   4   HandyTools                    	0x00000001044e79c0 closure #1 in closure #2 in closure #1 in closure #1 in ProCameraView.body.getter + 928 (ProCameraView.swift:48)
+CRASH|   5   HandyTools                    	0x00000001044e7008 specialized closure #1 in HStack.init(alignment:spacing:content:) + 8 (/<compiler-generated>:0)
+CRASH|   6   HandyTools                    	0x00000001044e7008 specialized _VariadicView.Tree.init(_:content:) + 44 (/<compiler-generated>:0)
+CRASH|   7   HandyTools                    	0x00000001044e7008 specialized HStack.init(alignment:spacing:content:) + 56 (ProCameraView.swift:45)
+CRASH|   8   HandyTools                    	0x00000001044e7008 closure #2 in closure #1 in closure #1 in ProCameraView.body.getter + 468
+CRASH|   9   HandyTools                    	0x00000001044e6a04 specialized closure #1 in VStack.init(alignment:spacing:content:) + 8 (/<compiler-generated>:0)
+CRASH|   10  HandyTools                    	0x00000001044e6a04 specialized _VariadicView.Tree.init(_:content:) + 36 (/<compiler-generated>:0)
+CRASH|   11  HandyTools                    	0x00000001044e6a04 specialized VStack.init(alignment:spacing:content:) + 48 (ProCameraView.swift:44)
+CRASH|   12  HandyTools                    	0x00000001044e6a04 closure #1 in closure #1 in ProCameraView.body.getter + 392
+CRASH|   13  HandyTools                    	0x00000001044e5a58 specialized closure #1 in ZStack.init(alignment:content:) + 8 (/<compiler-generated>:0)
+CRASH|   14  HandyTools                    	0x00000001044e5a58 specialized _VariadicView.Tree.init(_:content:) + 36 (/<compiler-generated>:0)
+CRASH|   15  HandyTools                    	0x00000001044e5a58 specialized ZStack.init(alignment:content:) + 40 (ProCameraView.swift:34)
+CRASH|   16  HandyTools                    	0x00000001044e5a58 closure #1 in ProCameraView.body.getter + 1244
+CRASH|   17  HandyTools                    	0x00000001043de5c0 closure #1 in closure #1 in closure #1 in ToolPage.body.getter + 876 (App.swift:484)
+CRASH|   18  SwiftUICore                   	0x00000001958dd434 <deduplicated_symbol> + 28
+CRASH|   19  SwiftUICore                   	0x0000000195854c24 _VariadicView.Tree.init(_:content:) + 188 (:-1)
+CRASH|   20  SwiftUICore                   	0x00000001958ddf48 VStack.init(alignment:spacing:content:) + 88 (:-1)
+CRASH|   21  HandyTools                    	0x00000001043de0c8 closure #1 in closure #1 in ToolPage.body.getter + 604 (App.swift:481)
+CRASH|   22  SwiftUI                       	0x0000000197de6fe4 ScrollView.init(_:showsIndicators:content:) + 140 (:-1)
+CRASH|   23  HandyTools                    	0x00000001043ddc98 ScrollView.init(_:content:) + 36 (/<compiler-generated>:0)
+CRASH|   24  HandyTools                    	0x00000001043ddc98 closure #1 in ToolPage.body.getter + 756
+CRASH|   25  HandyTools                    	0x00000001043ddc98 0x1043bc000 + 138392 (App.swift:480)
+CRASH|   26  SwiftUICore                   	0x00000001958dd434 <deduplicated_symbol> + 28
+CRASH|   27  SwiftUICore                   	0x0000000195854c24 _VariadicView.Tree.init(_:content:) + 188 (:-1)
+CRASH|   28  SwiftUICore                   	0x00000001958ddf48 VStack.init(alignment:spacing:content:) + 88 (:-1)
+CRASH|   29  HandyTools                    	0x00000001043dd75c ToolPage.body.getter + 1088 (App.swift:479)
+CRASH|   30  HandyTools                    	0x00000001043de8a4 protocol witness for View.body.getter in conformance ToolPage<A> + 40 (/<compiler-generated>:0)
+CRASH|   31  SwiftUICore                   	0x0000000195839ce4 closure #1 in closure #1 in ViewBodyAccessor.updateBody(of:changed:) + 48 (:-1)
+CRASH|   32  SwiftUICore                   	0x0000000195839ce4 specialized closure #1 in closure #1 in BodyAccessor.setBody(_:) + 48 (:-1)
+CRASH|   33  SwiftUICore                   	0x0000000195839ce4 specialized static AGGraphRef.withoutUpdate<A>(_:) + 56 (:-1)
+CRASH|   34  SwiftUICore                   	0x0000000195839ce4 specialized closure #1 in BodyAccessor.setBody(_:) + 56 (:-1)
+CRASH|   35  SwiftUICore                   	0x0000000195839ce4 specialized BodyAccessor.setBody(_:) + 56 (:-1)
+CRASH|   36  SwiftUICore                   	0x0000000195839ce4 closure #1 in ViewBodyAccessor.updateBody(of:changed:) + 1708 (:-1)
+CRASH|   37  SwiftUICore                   	0x000000019582e824 specialized static MainActor.assumeIsolatedUnsafe<A>(radar:_:) + 20 (:-1)
+CRASH|   38  SwiftUICore                   	0x000000019582e824 ViewBodyAccessor.updateBody(of:changed:) + 348 (:-1)
