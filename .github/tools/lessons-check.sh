@@ -15,4 +15,8 @@ if grep -rnE 'allowsBackgroundLocationUpdates\s*=\s*true' ios/HandyTools | grep 
 if grep -nE 'UNCalendarNotificationTrigger' ios/HandyTools/Engines/SmartRunsLive.swift | grep -q .; then say "autoruns book alerts ahead again"; bad=1; fi
 # 2: the five foreign simulated phones are refused
 for u in 73472400 6CF32CC0 0198F645 226C8FDE 718660B5; do grep -q "$u" .github/tools/ours.sh || { say "ours.sh no longer refuses $u"; bad=1; }; done
+# 24: the old blue "t" artwork never comes back (25 Dec: 1.2.71's launch screen still showed it)
+if [ -f .github/tools/old-art.sha256 ]; then
+  while IFS= read -r f; do h=$( (sha256sum "$f" 2>/dev/null || shasum -a 256 "$f") | cut -c1-64); grep -qx "$h" .github/tools/old-art.sha256 && { say "old Tenzy artwork in $f"; bad=1; }; done < <(find ios -name "*.png" -not -path "*/ToolArt/*" -not -name "bg_*" 2>/dev/null)
+fi
 [ $bad -eq 0 ] && say "all lessons hold" || exit 1

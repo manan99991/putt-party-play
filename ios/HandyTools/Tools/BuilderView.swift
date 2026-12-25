@@ -1926,7 +1926,9 @@ struct BuilderView: View {
     /// Receipts or expenses asked about: only receipt and expense jobs are offered (25 Dec: "scan my receipts… into my
     /// Excel sheet" offered Watermark my ID and Hear the words in a photo).
     nonisolated static func aboutReceipts(_ q: String) -> Bool {
-        q.range(of: #"(?i)\b(receipts?|expenses?|reimburs\w*|recibos?|gastos?|re[çc]us?|d[ée]penses?|quittungen?|belege?|ausgaben|ricevut\w+|spese|despesas?)\b|रसीद|खर्च|レシート|領収書|経費|收据|发票|报销|支出"#, options: .regularExpression) != nil
+        q.range(of: #"(?i)\b(receipts?|expenses?|reimburs\w*|recibos?|gastos?|re[çc]us?|d[ée]penses?|quittungen?|belege?|ausgaben|ricevut\w+|spese|despesas?)\b"#, options: .regularExpression) != nil
+            // Hindi joins a vowel sign onto the last letter ("रसीदें"), so these are looked for code unit by code unit.
+            || ["रसीद", "खर्च", "レシート", "領収書", "経費", "收据", "发票", "报销", "支出"].contains { (q as NSString).range(of: $0, options: .literal).location != NSNotFound }
     }
     @MainActor static func receiptJob(_ h: MeaningSearch.Hit, flows: [Chain]) -> Bool {
         let words: String
