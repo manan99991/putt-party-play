@@ -22,4 +22,13 @@ class ZipperTest {
         assertFalse(Zipper.emailNote(30_000_000, hasPhotos = false)!!.contains("photos"))
         assertNull(Zipper.emailNote(24_000_000, hasPhotos = true))
     }
+
+    /** 24 Dec (iPhone Group B): folders keep their place in the zip; several zips for email, 18 MB each, every file in one. */
+    @Test fun foldersAndPartsForEmail() {
+        assertEquals(listOf("Trip/day 1/a.jpg", "Trip/day 1/a (2).jpg", "b.txt"), Zipper.uniqueNames(listOf("Trip/day 1/a.jpg", "Trip/day 1/a.jpg", "../b.txt")))
+        val mb = 1_000_000L
+        assertEquals(listOf(listOf(0, 1, 3), listOf(2), listOf(4)), Zipper.parts(listOf(8 * mb, 9 * mb, 12 * mb, 1 * mb, 40 * mb)))
+        val all = Zipper.parts(List(30) { 5 * mb }).flatten().sorted(); assertEquals((0 until 30).toList(), all)
+        assertTrue(Zipper.placeEditable("IMG_1.JPG")); assertFalse("HEIC can't be changed without making it again", Zipper.placeEditable("IMG_1.heic"))
+    }
 }
