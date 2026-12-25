@@ -13,6 +13,31 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - name: Throwaway keychain with a temporary development certificate
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+        run: |
+          set +x
+          # A background job can't open Manan's login keychain (errSecInternalComponent, 25 Dec). The job makes its own,
+          # with a random password, and a development certificate that the always-run step revokes again.
+          KC="$RUNNER_TEMP/tz-dev.keychain-db"; PW=$(openssl rand -hex 20); echo "::add-mask::$PW"
+          echo "TZ_KC=$KC" >> "$GITHUB_ENV"; echo "TZ_KCPW=$PW" >> "$GITHUB_ENV"
+          security list-keychains -d user | tr -d '"' | xargs > "$RUNNER_TEMP/tz-oldkc.txt"
+          security create-keychain -p "$PW" "$KC" && security set-keychain-settings -lut 7200 "$KC" && security unlock-keychain -p "$PW" "$KC"
+          # Only this keychain is searched while the job signs, so Xcode can't pick the login keychain's identity.
+          security list-keychains -d user -s "$KC"
+          (umask 077; python3 -c "import json,os,base64;print(json.dumps({'key_id':os.environ['ASC_KEY_ID'],'issuer_id':os.environ['ASC_ISSUER_ID'],'key':base64.b64decode(os.environ['ASC_KEY_P8_B64']).decode(),'in_house':False}))" > "$RUNNER_TEMP/tz-api.json")
+          mkdir -p "$RUNNER_TEMP/tz-cert"
+          cd "$RUNNER_TEMP" && FASTLANE_HIDE_CHANGELOG=1 FASTLANE_SKIP_UPDATE_CHECK=1 fastlane run get_certificates development:true force:true \
+            api_key_path:"$RUNNER_TEMP/tz-api.json" keychain_path:"$KC" keychain_password:"$PW" output_path:"$RUNNER_TEMP/tz-cert" > "$RUNNER_TEMP/tz-cert.log" 2>&1
+          C=$?; CID=$(ls "$RUNNER_TEMP/tz-cert"/*.cer 2>/dev/null | head -1 | xargs -I{} basename {} .cer)
+          echo "TZ_CERT=$CID" >> "$GITHUB_ENV"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$PW" "$KC" >/dev/null 2>&1
+          N=$(security find-identity -v -p codesigning "$KC" | grep -c "Apple Development")
+          echo "PHONE| temporary certificate made: $([ -n "$CID" ] && echo yes || echo no) (fastlane exit $C), signing identities in the job's keychain: $N" | tee -a "$GITHUB_WORKSPACE/phone.log"
+          [ -n "$CID" ] || grep -aiE "error|could not|forbidden|maximum|limit" "$RUNNER_TEMP/tz-cert.log" | grep -avE "key|token|issuer" | cut -c1-200 | head -5 | sed 's/^/PHONE| /' | tee -a "$GITHUB_WORKSPACE/phone.log"
       - name: Test app on the phone
         working-directory: ios
         env:
@@ -23,7 +48,7 @@ jobs:
         run: |
           set +e +x
           export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
-          PUB="$GITHUB_WORKSPACE/phone.log"; : > "$PUB"
+          PUB="$GITHUB_WORKSPACE/phone.log"
           J="$RUNNER_TEMP/tz-devs.json"
           xcrun devicectl list devices --json-output "$J" >/dev/null 2>&1
           read UDID CID < <(python3 -c "import json,sys;d=json.load(open(sys.argv[1]));x=next((x for x in d['result']['devices'] if x['hardwareProperties'].get('platform')=='iOS' and x['connectionProperties'].get('pairingState')=='paired'),None);print(x['hardwareProperties']['udid'],x['identifier']) if x else print('','')" "$J")
@@ -39,7 +64,7 @@ jobs:
           DD="$RUNNER_TEMP/tz-phone-dd"
           AUTH=(-allowProvisioningUpdates -allowProvisioningDeviceRegistration -authenticationKeyPath "$KP" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
           xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath "$DD" \
-            CODE_SIGN_STYLE=Automatic DEVELOPMENT_TEAM="$TEAM_ID" "${AUTH[@]}" > "$RUNNER_TEMP/tz-build.log" 2>&1
+            CODE_SIGN_STYLE=Automatic DEVELOPMENT_TEAM="$TEAM_ID" OTHER_CODE_SIGN_FLAGS="--keychain $TZ_KC" "${AUTH[@]}" > "$RUNNER_TEMP/tz-build.log" 2>&1
           B=$?; echo "PHONE| build exit $B" >> "$PUB"
           [ $B -eq 0 ] || grep -aE "error:|errSec|Command [A-Za-z]+ failed|\*\* .*FAILED|unable to|not valid|expired|keychain" "$RUNNER_TEMP/tz-build.log" | grep -avE "warning:|Identity|Profile|Development|Team|udid|serial|$UDID|$CID|$TEAM_ID|$ASC_KEY_ID|$ASC_ISSUER_ID" | sed -E 's/[0-9A-Fa-f]{8}-[0-9A-Fa-f-]{20,}/(id)/g; s#/Users/[^ ]*#(path)#g; s/\([A-Z0-9]{10}\)/(team)/g' | sort -u | head -20 | cut -c1-220 >> "$PUB"
           if [ $B -eq 0 ]; then
@@ -54,6 +79,25 @@ jobs:
             xcrun devicectl device uninstall app --device "$CID" "$b" >/dev/null 2>&1 && echo "PHONE| removed $b" >> "$PUB"
           done
           N=$(xcrun devicectl device info apps --device "$CID" 2>/dev/null | grep -c devtest); echo "PHONE| test apps left on the phone: $N" >> "$PUB"
+      - name: Revoke the temporary certificate, put the keychain list back, delete the throwaway keychain
+        if: always()
+        run: |
+          set +x
+          if [ -n "$TZ_CERT" ] && [ -f "$RUNNER_TEMP/tz-api.json" ]; then
+            mkdir -p "$RUNNER_TEMP/tz-lane/fastlane"
+            cat > "$RUNNER_TEMP/tz-lane/fastlane/Fastfile" <<'RB'
+          lane :revoke do |o|
+            Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.from_json_file(o[:api])
+            c = Spaceship::ConnectAPI::Certificate.all.find { |x| x.id == o[:id] }
+            if c then c.delete!; UI.message("REVOKED") else UI.message("NOT FOUND") end
+          end
+          RB
+            (cd "$RUNNER_TEMP/tz-lane" && FASTLANE_HIDE_CHANGELOG=1 FASTLANE_SKIP_UPDATE_CHECK=1 fastlane revoke api:"$RUNNER_TEMP/tz-api.json" id:"$TZ_CERT" 2>&1 | grep -aoE "REVOKED|NOT FOUND" | head -1 | sed 's/^/PHONE| temporary certificate: /' >> "$GITHUB_WORKSPACE/phone.log")
+          fi
+          [ -f "$RUNNER_TEMP/tz-oldkc.txt" ] && security list-keychains -d user -s $(cat "$RUNNER_TEMP/tz-oldkc.txt")
+          [ -n "$TZ_KC" ] && security delete-keychain "$TZ_KC" 2>/dev/null
+          rm -rf "$RUNNER_TEMP/tz-api.json" "$RUNNER_TEMP/tz-cert" "$RUNNER_TEMP/tz-cert.log" "$RUNNER_TEMP/tz-lane" "$RUNNER_TEMP/tz-oldkc.txt"
+          echo "PHONE| keychain list put back, throwaway keychain deleted" >> "$GITHUB_WORKSPACE/phone.log"
       - name: Remove the key and build leftovers
         if: always()
         run: rm -rf "$RUNNER_TEMP/tz-key.p8" "$RUNNER_TEMP/tz-phone-dd" "$RUNNER_TEMP/tz-build.log" "$RUNNER_TEMP/tz-test.log" "$RUNNER_TEMP/tz-devs.json"
