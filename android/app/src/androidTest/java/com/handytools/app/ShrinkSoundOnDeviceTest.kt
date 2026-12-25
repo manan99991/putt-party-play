@@ -32,7 +32,8 @@ class ShrinkSoundOnDeviceTest {
         try { var why: String? = null; var couldnt = false
             val m = runBlocking { com.handytools.app.tools.shrink.ShrinkEngine.video(ctx, com.handytools.app.tools.shrink.ShrinkEngine.Item(u, 12_000_000, "s.mp4", 0, 0, 0, 0, null, "video/mp4"), { couldnt = true }, { why = it }) { } }
             android.util.Log.i("NEWWORK", "NEWWORK|sound|made ${m != null} $why $couldnt ${com.handytools.app.tools.shrink.ShrinkEngine.soundAs}")
-            if (m != null) { assertEquals("AAC", com.handytools.app.tools.shrink.ShrinkEngine.soundAs); assertTrue("its sound", Pace.look(ctx, Uri.fromFile(m.file)).sound) }
-            else assertTrue("left alone only for a told reason: $why", why != null || couldnt)
+            // A copy may still be turned down for its looks or for saving too little (said nowhere, as on the iPhone); what is checked here is how its sound was written.
+            assertEquals("the copy's sound written again as AAC", "AAC", com.handytools.app.tools.shrink.ShrinkEngine.soundAs)
+            if (m != null) assertTrue("its sound", Pace.look(ctx, Uri.fromFile(m.file)).sound)
         } finally { com.handytools.app.tools.shrink.ShrinkEngine.refuseAsIs = false; f.delete() } }
 }
