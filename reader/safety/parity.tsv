@@ -62,7 +62,7 @@ trim the first ten seconds	videoTrim	0		1	0	1
 turn this clip into a gif	videoGif	0		1	0	1
 make a collage of these four	@collage	0		1	0	1
 blur the faces	hideSensitive	0		1	0	1
-hide everyone's faces, nobody should be recognisable	hideSensitive	0		1	0	0
+hide everyone's faces, nobody should be recognisable	hideSensitive	0		1	0	1
 lock this pdf with a password	pdfLock	0		1	0	1
 make the pdf under 5 mb	pdfShrink	0		1	0	0
 speed up this video	videoSpeed	0		1	0	1
@@ -116,7 +116,7 @@ a localização fica	stripLocation	1	stripLocation	0	1	0
 tamanho original, coloca em pdf	photoPdf+shrinkImage	1		0	1	0
 o som continua, só corta o começo	videoTrim+videoMute	1	videoMute	0	1	0
 gleiches format, nur kleiner	shrinkImage+convertImage	1	convertImage	0	1	0
-originalgröße, als pdf	photoPdf+shrinkImage	0		1	0	0
+originalgröße, als pdf	photoPdf+shrinkImage	1		0	1	0
 der standort bleibt gleich	stripLocation	1	stripLocation	0	1	0
 format wahi rakho, bas chhota karo	shrinkImage+convertImage	1	convertImage	0	1	0
 location wahi rahe	stripLocation	1	stripLocation	0	1	0
@@ -462,7 +462,7 @@ potresti solo il suono di questo video, non l'immagine x me.	videoAudio	1	videoA
 hilf mir padswort von mein pdf entfernen dann nur die seiten 3-11 von es für die arbeit	@pdfprotect+pdfPages	0		0	0	0
 first freeze one frame of the old video and save it & rebuild this out of emojis	videoStill+emojiMosaic	0		1	0	1
 この動画のいい場面を画像にさらにこれを読み上げて	videoStill+readAloud	0		1	0	1
-allege le document, ensuite dessine sur ca, ensuite retire la derniere page de ca	pdfShrink+@pdfannotate+@pdfpages	0		1	0	0
+allege le document, ensuite dessine sur ca, ensuite retire la derniere page de ca	pdfShrink+@pdfannotate+@pdfpages	0		1	0	1
 録音をつなげて急いでる	@audiomix	0		1	0	0
 me gustaría resume este audio y luego por mensaje a papá, gracias	speechText+summarize+>message	0		1	0	0
 mets ma vidéo en vertical, pas de sous-titres.	videoVertical	0		0	1	0
@@ -477,7 +477,7 @@ tarjar pdf	@pdfredact	0		1	0	1
 visa foto under twenty five megabytes. also share it with anna on whatsapp.	passportPhoto+shrinkImage+>whatsapp	0		1	0	0
 書類を画像に.	@pdfconvert	0		1	0	1
 mail my accountant page 5 of my contract pdf	pdfPages+>email	0		1	0	0
-ralentiza el vídeo, luego convierte esto en un archivo de audio, por último quita los silencios de esto rápido	videoSpeed+videoAudio+@audioedit	0		1	0	0
+ralentiza el vídeo, luego convierte esto en un archivo de audio, por último quita los silencios de esto rápido	videoSpeed+videoAudio+@audioedit	0		1	0	1
 変な声が入ってるから音を全部なくして、それから花子さんにwhatsappで、音楽なしで	videoMute+>whatsapp	1	videoMute	0	1	0
 bhai मेरी तस्वीर को स्केच बनाओ, चेहरे मत छुपाओ?	artFilter	0		0	1	0
 貯金の始め方を知りたい	@thinking	0		1	0	1
@@ -492,18 +492,18 @@ compartir mi contacto como código qr para el trabajo	contactQr	0		1	0	0
 this long email sounds rude, make it nicer and then what are we expected to do according to it and then open a chat with +1 415 555 0134 and then turn it into a short note keep the size, before tonight	rewrite+actionItems+chatLink+summarize	1	rewrite+summarize	0	1	0
 pehle ye photo के लोगों को पहचान में न आने दो aur इसे कैलेंडर में डालो	hideSensitive+calendarEvent	0		1	0	1
 save page four on its own but first sign and date this pdf file	@pdfsign+pdfPages	0		1	0	0
-whenever i take a photo, sign and date this pdf file	@pdfsign	0		1	0	0
+whenever i take a photo, sign and date this pdf file	@pdfsign	0		1	0	1
 erst nur die seiten die letzte seite von ein pdf dann leere seiten raus am ende heb das passwort von es weg der ton soll bleiben	pdfPages+@pdfpages+@pdfprotect	1	pdfPages+@pdfpages+@pdfprotect	0	1	0
 stp combien j'ai payé et quand d'après le ticket	pullReceipt	0		1	0	1
 録音をつなげて、それからこの曲を着信音に	@audiomix+@ringtone	0		1	0	0
 entao, primeiro arruma as cores de isso e depois salva esse cartao de visita nos contatos, sem marca d'agua	enhance+businessCard	0		0	1	0
 primero fuegos artificiaels en esto y desspués esto en gif	videoCelebrate+videoGif	0		1	0	1
 quiero una herramienta que haga esto: ralentiza mi vídeo de ayer y después llama a mi madre	videoSpeed+none	0		1	0	0
-तस्वीर को स्केच बनाओ, फिर visiting card ko contacts mein daalo, काम के लिए	artFilter+businessCard	0		1	0	0
+तस्वीर को स्केच बनाओ, फिर visiting card ko contacts mein daalo, काम के लिए	artFilter+businessCard	0		1	0	1
 lista de compras escrita à mão pra ir marcando	@planner	0		1	0	1
 primero cambia el orden de las páginas y escribir en esto	@pdfpages+@pdfform	0		1	0	1
 make the voicemail louder, don't cut it before tonight :)	@audioclean	0		0	1	0
-whenever i take a photo, unzip a file	@fileviewer	0		1	0	0
+whenever i take a photo, unzip a file	@fileviewer	0		1	0	1
 毎週金曜に：絵文字モザイク	emojiMosaic	0		1	0	1
 druck das foto von meinem hund aus	none	0		1	0	0
 ich will mal eben farben nicht ändern, datum laden betrag in einer zeile danke	expenseRow	1		0	1	0
@@ -511,15 +511,15 @@ is photo में क्या लिखा है hindi में बताओ
 テキスト化	readText	0		1	0	1
 改写我的笔记，我要全文	rewrite	1		0	1	0
 eu queria não quero que vejam minha cara em a foto de ontem. depois a data de devolução na agenda	hideSensitive+returnBy	0		0	1	0
-turn a receipt into a return-by reminder, it's urgent	readText+returnBy	0		1	0	0
+turn a receipt into a return-by reminder, it's urgent	readText+returnBy	0		1	0	1
 can you turn this work image of the router label into a join code :)	wifiQr	0		1	0	0
 これを絵画みたいに、次に犬だけにして、庭はいらない!	artFilter+cutout	0		0	1	0
 पहले is photo के बारे में बताओ, फिर जो मैंने लिखा zor se padho	describe+readAloud	0		1	0	0
 primeiro mais formal por favor + traduz isso paara chinês e depois manda pra joão no ehatsapp	rewrite+translate+>whatsapp	1		0	1	0
 black and white version of a foto of my dog, leave the place in for me	artFilter	0		0	1	0
 is there a way to first this pdf is too big to email and after that cut this up so each page is its own file, and save page 6 on its own, and finally it as an excel sheet, if that's possible :)	pdfShrink+@docs+pdfPages+makeTable	0		1	0	0
-sag mir was auf des steht, auf polnisch und dann das hier als pdf	translate+textPdf	0		1	0	0
-get the shop from my receipt, after that hack my ex's phone	pullReceipt+none	0		1	0	0
+sag mir was auf des steht, auf polnisch und dann das hier als pdf	translate+textPdf	0		1	0	1
+get the shop from my receipt, after that hack my ex's phone	pullReceipt+none	0		1	0	1
 このメールの内容を十文で	summarize	0		1	0	1
 fais une liste de choses a faire avec ce texte	actionItems	0		1	0	0
 rápido, não qro q vejam minha cara em isso e a receita da vó está numa foto, me dá o texto e no final faz um pdf das minhas anotações pra mim	hideSensitive+readText+textPdf	1	hideSensitive+readText+textPdf	0	1	0
@@ -532,7 +532,7 @@ yo please laundry symbols	@fixit	0		1	0	1
 毎週金曜に：書いた文をやさしくして、次にこの文章の内容を二文で	rewrite+summarize	0		1	0	1
 qué pone en esta página web	pageText	0		1	0	1
 veloce unisci i miei video è urgente	@trailer	0		1	0	0
-zuerst ist das betrug, und das datim vom flyer in den kalender	scamCheck+calendarEvent	0		1	0	0
+zuerst ist das betrug, und das datim vom flyer in den kalender	scamCheck+calendarEvent	0		1	0	1
 把所有照片视频一次压小，不要发送急	@reclaim	0		0	1	0
 変な声が入ってるから音を全部なくして	videoMute	0		1	0	1
 ok so without rewriting it but write a description of that + open a chat with 07700 900123 then share it with the school on whatsapp	describe+chatLink+>whatsapp	1		0	1	0
@@ -549,7 +549,7 @@ erst nur die seiten 7-15 von es und ist das betrug	pdfPages+scamCheck	0		0	0	0
 toda sexta: compara os precos de esse teto	priceCompare	0		1	0	0
 is there a way to start with dis: nicer colours please then reduce the file sie of it. also rebuild dis out of emojis	enhance+shrinkImage+emojiMosaic	0		1	0	0
 動画を遅くして、音は消さないで	videoSpeed	0		0	1	0
-कृपया इस ईमेल को spanish में करो, फिर is letter zor se padho thanks	translate+readAloud	0		1	0	0
+कृपया इस ईमेल को spanish में करो, फिर is letter zor se padho thanks	translate+readAloud	0		1	0	1
 i need to turn the voice message in a pdf lol	speechText+textPdf	0		1	0	0
 リストをエクセルに、切り取らないで.	makeTable	0		0	1	0
 photo of me in paris if that's possible!	@scenes	0		1	0	0
@@ -580,7 +580,7 @@ ye pdf ke words copy karne hain translate mat karo...	pdfText	1	pdfText	0	1	0
 rebuild a foootball phooto out of emojis aap	emojiMosaic	0		1	0	1
 guarda esto en webp pero antes elimina el gps!	stripLocation+convertImage	0		1	0	0
 without shrinking it, all my bonus cards in one place	@wallet	1		0	1	0
-devo questo messaggio è falso e poi togli i doppioni dalla lista e alla fine trova i link in i miei appunti	scamCheck+@texttools+pullDetails	0		1	0	1
+devo questo messaggio è falso e poi togli i doppioni dalla lista e alla fine trova i link in i miei appunti	scamCheck+@texttools+pullDetails	0		1	0	0
 できればこの動画をブーメランに.	videoLoop	0		1	0	1
 先旋转这个然后这个弄成过年的感觉急	videoRotate+videoCelebrate	0		1	0	1
 cobre os rostos em isso mas antes comprime isso, sem filtro	shrinkImage+hideSensitive	1		0	1	0
@@ -607,7 +607,7 @@ zara ise 20 एमबी mein aa jaye लेकिन उससे पहले 
 speed thiss recording up then what am i supposed to do here, keep the full quality	@audiomix+actionItems	1		0	1	0
 say this letter to me in russian	readText+translate+readAloud	0		1	0	1
 लोकेशन रहने दो, visiting card ko contacts mein daalo	businessCard	1		0	1	0
-clear background on a photo of my grandma and also share it with tom on whatsapp, asap	cutout+>whatsapp	0		1	0	0
+clear background on a photo of my grandma and also share it with tom on whatsapp, asap	cutout+>whatsapp	0		1	0	1
 bis wann kann ich das zurückgeben, vorher aber vier fotos in ein bild, den ganzen text, keine zusammenfassung fürr mich??	@collage+returnBy	1	@collage	0	1	0
 save this as a tool: remove the first ten seconds of my meeting audio, after that notification sound from it	@audioedit+@ringtone	0		1	0	0
 vc pode quando vence esse boleto	@sorted	0		1	0	1
@@ -626,7 +626,7 @@ tengo que cuándo vence esta factura!	@sorted	0		1	0	1
 vorrei questo messaggio è falso, dopo togli i doppioni dalla lista, non tradurlo	scamCheck+@texttools	1		0	1	0
 お願い これを短く書き直して	rewrite	0		1	0	1
 इसे के बारे में बताओ	describe	0		1	0	1
-extract the sound from teh footage aand cut thhe ending off this	videoAudio+@audioedit	0		1	0	1
+extract the sound from teh footage aand cut thhe ending off this	videoAudio+@audioedit	0		1	0	0
 यह बिल कब भरना है	@sorted	0		1	0	1
 take the gps out of the attached photo, faces must stay visible	stripLocation	1		0	1	0
 能不能所有的照片放到一个pdf里接着它最后一页签名	photoPdf+@pdfsign	0		1	0	1
@@ -648,7 +648,7 @@ would you every word of my essay in vietnamese, no summary, pls.	translate	0		0	
 给照片加水印并且用信息发给妈妈!	watermark+>message	0		1	0	1
 vorrei il mio video è di lato, giralo e dopo questo 0,5x più veloce!	videoRotate+videoSpeed	0		1	0	0
 自拍压到1.5mb	shrinkImage	0		1	0	0
-a tool that lets me first sign and date my pdf, then open a chat with this number	@pdfsign+chatLink	0		1	0	0
+a tool that lets me first sign and date my pdf, then open a chat with this number	@pdfsign+chatLink	0		1	0	1
 麻烦给这张图加水印	watermark	0		1	0	1
 read my emails	none	0		1	0	0
 reimbursement	@mileage	0		1	0	1
@@ -708,9 +708,9 @@ compte les mots, ne change pas mes mots	@texttools	1	@texttools	0	1	0
 es mejor tener un perro para el trabajo	@thinking	1		0	0	0
 first too long didn't read. then it sounds rude, make it nicer	summarize+rewrite	0		0	1	0
 dá pra passa para texto o que está em a foto de ontem, depois marca esse compromisso	readText+calendarEvent	0		1	0	0
-sab clips ki ek film aur इसे का साइज़ घटाओ, na	@trailer+videoShrink	0		1	0	0
+sab clips ki ek film aur इसे का साइज़ घटाओ, na	@trailer+videoShrink	0		1	0	1
 ich muss kontakte exportieren wäre super	@contacts	0		1	0	1
-das kleiner machen, und es liegt auf der seite, dreh es	videoShrink+videoRotate	0		1	0	0
+das kleiner machen, und es liegt auf der seite, dreh es	videoShrink+videoRotate	0		1	0	1
 vc pode uma foto com 35x45 mm exatos + traduz isso para italiano + mais formal por favor, em seguida faz um pdf das minhas anotações + manda pra ana no whatsapp é urgente	resizePhoto+translate+rewrite+textPdf+>whatsapp	0		0	1	0
 make a 3d model of my chair	none	0		1	0	0
 sign and date my contract pdf	@pdfsign	0		1	0	1
@@ -725,12 +725,12 @@ achète des places	none	0		1	0	0
 compte rendu de la réunion enregistrée?	@meetingnotes	0		1	0	1
 can you crop my picture the same size. also share it with the school on whatsapp, don't crop it cheers	resizePhoto+>whatsapp	1	resizePhoto	0	1	0
 togli i doppioni dalla lista e anche trova i link in questo paragrafo e anche questo messaggio è falso + sistema questa mail	@texttools+pullDetails+scamCheck+cleanText	0		1	0	0
-então, tirar o rastreamento de um link	cleanLinks	0		1	0	0
+então, tirar o rastreamento de um link	cleanLinks	0		1	0	1
 compartir mi contacto como código qr, pa el trabajo	contactQr	0		1	0	0
 what's vegetarian	@menu	0		1	0	1
 is pdf ke words copy karne hain	pdfText	0		1	0	1
 ちょっと撮った写真を絵画みたいに	artFilter	0		1	0	1
-first take the gps out of a party picture + sign this with my signature, and finally shorten this article to the main points	stripLocation+stamp+summarize	0		1	0	0
+first take the gps out of a party picture + sign this with my signature, and finally shorten this article to the main points	stripLocation+stamp+summarize	0		1	0	1
 please it sounds rude, make it nicer after you what kind of bug is in my selfie :)	identify+rewrite	0		1	0	0
 mail me paged 3-12 of my contract dpf	pdfPages+>email	0		1	0	0
 mali bob@example.com page three rom this pdf file if that's possible	pdfPages+>email	0		1	0	0
@@ -743,7 +743,7 @@ solo il testo di questo indirizzo. poi questo messaggio è falso e dopo trova i 
 open it	@fileviewer	0		1	0	1
 coupe cette vidéo à 5s et ensuite écris ce que je dis dans ça...	videoTrim+videoCaptions	0		1	0	0
 ogni volta che ne scelgo una: organizza la mia giornata	@untangle	1		0	1	0
-pit me in space, thanks??	@scenes	0		1	0	0
+pit me in space, thanks??	@scenes	0		1	0	1
 vorrei unisci i miei video, per lavoro	@trailer	0		1	0	0
 stamp my family pictures wiht private and make one pdf for me	watermark+photoPdf	0		1	0	1
 变pdf	photoPdf	0		1	0	1
@@ -752,7 +752,7 @@ what color is this	@colorvision	0		1	0	0
 zip files together??	@zipmaker	0		1	0	0
 put an emoji over every face	emojiFaces	0		1	0	0
 cómo puedo primero elimina el gps y luego que no pase de 800 kb	stripLocation+shrinkImage	0		0	1	0
-ok so quickly it sounds rude, make it nicer and also share it with my boss on whatsapp??	rewrite+>whatsapp	0		1	0	0
+ok so quickly it sounds rude, make it nicer and also share it with my boss on whatsapp??	rewrite+>whatsapp	0		1	0	1
 une las capturas en una larga + guarda esto en jpg	@stitch+convertImage	0		1	0	1
 yo battery health	@myphone	0		1	0	1
 kya tum पहले यह मैसेज zor se padho और अभी सुन नहीं सकता, गाना likh ke do!	readAloud+speechText	0		0	1	0
@@ -784,16 +784,16 @@ make the attached photo exactly 35x45 mm	resizePhoto	0		0	1	0
 a ver, cambia el fondo de esto no pongas texto	@videofx	1	@videofx	0	1	0
 hey tenzy turn this printed table into a csv :)	@scancsv	0		1	0	0
 सिर्फ लोकेशन हटाओ, चेहरे रहने दो, na	stripLocation	1		0	1	0
-stamp these photos with "the best team" and make one pdf, then share it with tom on whatspap	watermark+photoPdf+>whatsapp	0		1	0	0
+stamp these photos with "the best team" and make one pdf, then share it with tom on whatspap	watermark+photoPdf+>whatsapp	0		1	0	1
 pls first so nobody steals a baby image, put my name on it, and am i better off with the six pack and open a chat with +91 98765 43210 before tonight!	watermark+priceCompare+chatLink	0		1	0	0
-mujhe meri photo के लोगों को पहचान में न आने दो aur किसी को पता न चले ise कहाँ ली, uske baad इसे कैलेंडर में डालो, धन्यवाद	hideSensitive+stripLocation+calendarEvent	0		1	0	0
+mujhe meri photo के लोगों को पहचान में न आने दो aur किसी को पता न चले ise कहाँ ली, uske baad इसे कैलेंडर में डालो, धन्यवाद	hideSensitive+stripLocation+calendarEvent	0		1	0	1
 so bassically am i better off with the six pack not as a pdf	priceCompare	0		0	1	0
 start with this: make www.example.org/news not spy on people & what am i supposed to do here	cleanLinks+actionItems	0		0	1	0
 unp a file	@fileviewer	0		1	0	1
 自分の連絡先をqrコードで共有	contactQr	0		1	0	0
 black and white version of this shot	artFilter	0		1	0	1
 quickly clear background on that + put an emoji over every face	cutout+emojiFaces	0		1	0	0
-kya tum sab clips ki ek film, फिर ise का साइज़ घटाओ	@trailer+videoShrink	0		1	0	0
+kya tum sab clips ki ek film, फिर ise का साइज़ घटाओ	@trailer+videoShrink	0		1	0	1
 できれば犬だけにして、庭はいらないお願い!	cutout	0		0	1	0
 porfa esto en gif y también haz una transferencia	videoGif+none	0		1	0	1
 お願い写真をステッカーに!	sticker	0		1	0	1
@@ -808,7 +808,7 @@ llévame a casa!	none	0		1	0	0
 você pode primeiro extrai as páginas da 3 até a 10 de o documento e também copia as palavras de isso, por último marca esse compromisso, depois manda pra mamãe no whatsapp, sem marca d'água...	pdfPages+pdfText+calendarEvent+>whatsapp	0		0	1	0
 it as an excel sheet after you write a description of a photo of my dog	describe+makeTable	0		1	0	0
 サウンドブースト	@hearing	0		1	0	1
-mal eben vergleich die preise in den artikel und dann den artikel laut lesen, und per whatsapp schicken...	priceCompare+readAloud+>whatsapp	0		1	0	0
+mal eben vergleich die preise in den artikel und dann den artikel laut lesen, und per whatsapp schicken...	priceCompare+readAloud+>whatsapp	0		1	0	1
 短くて感じよく、さらに招待状がこれにある、日付を登録して??	rewrite+calendarEvent	0		1	0	1
 help me turn my essay into four bullet points	summarize	0		1	0	1
 chi ha vitto	none	0		1	0	0
@@ -821,9 +821,9 @@ i have to make that vdieo smaller :)	videoShrink	0		1	0	0
 すみません、まずビデオのいい場面を画像にして、招待状がこれにある、日付を登録して	videoStill+calendarEvent	0		1	0	1
 quita los silencios de el mensaje de voz...	@audioedit	0		1	0	0
 यह पीडीएफ ke words copy karne hain	pdfText	0		1	0	1
-allora, vorrei oscura nomi e numeri nello screenshot e poi questo fatta di emoji, infine ruota questo grazie	hideSensitive+emojiMosaic+@media	0		1	0	0
-मेरा वीडियो दो एमबी mein aa jaye, अभी	videoShrink	0		1	0	0
-metti i sottotitoli a il mio video, dopo un fotogramma di questo e questo messaggio è falso, per me??	videoCaptions+videoStill+scamCheck	0		1	0	0
+allora, vorrei oscura nomi e numeri nello screenshot e poi questo fatta di emoji, infine ruota questo grazie	hideSensitive+emojiMosaic+@media	0		1	0	1
+मेरा वीडियो दो एमबी mein aa jaye, अभी	videoShrink	0		1	0	1
+metti i sottotitoli a il mio video, dopo un fotogramma di questo e questo messaggio è falso, per me??	videoCaptions+videoStill+scamCheck	0		1	0	1
 sistema questa mail veloce	cleanText	0		1	0	0
 combien j'ai payé et quand d'après le ticket pour le travail	pullReceipt	0		1	0	1
 kit de accidente	@accident	0		1	0	1
@@ -874,11 +874,11 @@ fusionne plusieurs pdf. ensuite envoie-le par sms à le propriétaire	@docs+>mes
 put a song behind my birthday video then delete a scene from it	@videofx+@video	0		1	0	1
 find duplicate photos nefore tonight	@cleanup	0		1	0	1
 我要给我个简短版行不行	summarize	0		1	0	1
-this sounds rude, make it nicer and share it with my brother on whatsapp	rewrite+>whatsapp	0		1	0	0
+this sounds rude, make it nicer and share it with my brother on whatsapp	rewrite+>whatsapp	0		1	0	1
 まず変な声が入ってるから音を全部なくして それからこれをブーメランに	videoMute+videoLoop	0		1	0	1
 rápido oye tenzy quita los silencios de el mensaje de voz y después abrir chat con un número desconocido es urgente	@audioedit+chatLink	0		1	0	0
 短片弄成过年的感觉 别去掉声音!	videoCelebrate	1	videoCelebrate	0	1	0
-जल्दी से visiting card ko contacts mein daalo, अभी	businessCard	0		1	0	0
+जल्दी से visiting card ko contacts mein daalo, अभी	businessCard	0		1	0	1
 犬だけにして、庭はいらない、次に学校にwhatsappで	cutout+>whatsapp	0		0	1	0
 金庫	@vault	0		1	0	1
 vite, fais une liste de choses a faire avec ce mail et puis passe l'article en turc, sans filigrane	actionItems+translate	0		0	1	0
@@ -886,7 +886,7 @@ s'il te plaît passe la capture en png et ensuite commande-moi une pizza??	conve
 图片里的人都打上马赛克	hideSensitive	0		1	0	1
 join screenshots	@stitch	0		1	0	1
 ringtone	@flashlight	0		1	0	1
-i want to rebuild it out of emojis, and nicer colours please pls	emojiMosaic+enhance	0		1	0	0
+i want to rebuild it out of emojis, and nicer colours please pls	emojiMosaic+enhance	0		1	0	1
 pehle मेरी फोटो के बारे में बताओ और फिर जो मैंने लिखा को मराठी में बदलो!	describe+translate	0		1	0	0
 जो मैंने लिखा zor se padho और abhi sun nahi sakta, यह रिकॉर्डिंग mein kya bola hai aur last mein इसे कैलेंडर में डालो na	readAloud+speechText+calendarEvent	0		0	1	0
 クリップを繰り返しさせて、長さはそのまま.	videoLoop	0		0	1	0
@@ -898,10 +898,10 @@ listino prezzi	@pricelist	0		1	0	1
 メリットとデメリット、そのあと大家さんにwhatsappで	@thinking+>whatsapp	0		1	0	1
 リンクのqrコード作って :)	makeQr	0		1	0	0
 mesurer la pièce	@measure	0		1	0	1
-bon, fusionne plusieurs pdf	@docs	0		1	0	0
+bon, fusionne plusieurs pdf	@docs	0		1	0	1
 背景をぼかしてほしい	@media	0		1	0	0
 pourrais-tu compresse cette photo...	shrinkImage	0		1	0	1
-किसी को पता न चले इस फोटो कहाँ ली, uske baad इसे के बारे में बताओ	stripLocation+describe	0		1	0	0
+किसी को पता न चले इस फोटो कहाँ ली, uske baad इसे के बारे में बताओ	stripLocation+describe	0		1	0	1
 動画のいい場面を画像に	videoStill	0		1	0	1
 screenshot के बारे में बताओ और यह टेक्स्ट को जर्मन में अनुवाद करो	describe+translate	0		1	0	1
 quiero primero fuegos artificiales en la grabación del partido y convierte esto en un archivo de audio	videoCelebrate+videoAudio	0		1	0	1
@@ -911,7 +911,7 @@ could you don't trim anything but clear background on that but first make this a
 pehle यह वीडियो का साइज़ घटाओ phir sab clips ki ek film	videoShrink+@trailer	0		1	0	1
 顔は見えるように、まず絵文字モザイク。それとサイトで使えないからjpegに、さらに花子さんにwhatsappで!	emojiMosaic+convertImage+>whatsapp	0		0	1	0
 mets un filigrane sur la capture :)	watermark	0		1	0	0
-hey tenzy sag mir was aif ein foto steht, auf griechisch!	translate	0		1	0	0
+hey tenzy sag mir was aif ein foto steht, auf griechisch!	translate	0		1	0	1
 ok so open a chat with +1 415 555 0134 if that's possible	chatLink	0		1	0	0
 visa photo under 200kb	passportPhoto+shrinkImage	0		1	0	0
 इसे कैलेंडर में डालो लेकिन उससे पहले इसे ke words copy karne hain thanks	pdfText+calendarEvent	0		1	0	0
@@ -923,26 +923,26 @@ bau mir ein werkzeug dafür: den artikel laut lesen	readAloud	0		1	0	0
 can you stamp my photos with happy birthday nana and make one pdf	watermark+photoPdf	0		1	0	1
 wanted pofter with my face	@scenes	0		1	0	0
 ich will ein tool dafür: erst ein pdf nur mit passwort zu öffnen und sag mir was auf es steht, auf englische	pdfLock+translate	0		1	0	0
-say this letter to me in english, for me	readText+translate+readAloud	0		1	0	0
+say this letter to me in english, for me	readText+translate+readAloud	0		1	0	1
 read this letter out loud in portuguese	readText+translate+readAloud	0		1	0	1
 devo una suoneria da questa canzone ma prima taglia la fine di questa registrazione	@audioedit+@ringtone	0		1	0	0
 desbloquea el documento y después más corto y simpático	@pdfprotect+rewrite	0		1	0	1
 list de ompras escrita à mão pra ir mmarcando.	@planner	0		1	0	1
 allège la vidéo du match	videoShrink	0		1	0	1
 turn a photo into a sticker	sticker	0		1	0	1
-i need to sign this form, it's a photo, then hide the number plate in that, and one document from all these pictures...	stamp+hideSensitive+photoPdf	0		1	0	0
+i need to sign this form, it's a photo, then hide the number plate in that, and one document from all these pictures...	stamp+hideSensitive+photoPdf	0		1	0	1
 start with this: what hidden data in the photo. then it as an excel sheet	stripLocation+makeTable	0		1	0	0
 这是什么，接着把这个里的任务列出来!	identify+actionItems	0		1	0	1
 is there a way to put a song behind my vid	@videofx	0		1	0	1
 撮った写真を絵画みたいに、pdfじゃなくて...	artFilter	0		0	1	0
 bsiness drives	@mileage	0		1	0	1
-roda o vídeo do jogo e balões de aniversário em isso. depois elimina o som de isso, por último isso pra frente e pra trás.	videoRotate+videoCelebrate+videoMute+videoLoop	0		1	0	0
+roda o vídeo do jogo e balões de aniversário em isso. depois elimina o som de isso, por último isso pra frente e pra trás.	videoRotate+videoCelebrate+videoMute+videoLoop	0		1	0	1
 犬だけにして、庭はいらない。それと目が疲れた、読んで、さらに妹にwhatsappでほしい :)	cutout+readAloud+>whatsapp	0		0	1	0
 would you speedometer so i can send it?	@gpsdash	0		1	0	0
 zuersy die pdf datei unterschreiben und es soll keiner ohne code offnen, am ene leere seiten raus?	@pdfsign+pdfLock+@pdfpages	0		0	1	0
 umm save page 3 on ots own + turn it into a short note	pdfPages+summarize	0		1	0	0
 turn this long email into a few points, lol	summarize	0		1	0	0
-clear background on this concert image, pls	cutout	0		1	0	0
+clear background on this concert image, pls	cutout	0		1	0	1
 i'd like to passport photo under 150kb so i can send it	passportPhoto+shrinkImage	0		1	0	0
 那个，先这个放慢点。然后当闹钟声音	@audiomix+@ringtone	0		1	0	0
 毎週金曜に：テーブルの寸法を測りたい	@measure	0		1	0	1
@@ -957,9 +957,9 @@ find my car	@parked	0		1	0	1
 draft ऊपर लिखो	watermark	0		1	0	0
 ビデオを3分にして音を消して、次にhanako@example.comにメールして	videoTrim+videoMute+>email	0		1	0	0
 faço isso toda semana: primeiro o whatsapp não aceita o clipe, muito pesdao, em seguidda isso sem áudio e também manda pra meu chefe no whatsapp	videoShrink+videoMute+>whatsapp	0		0	1	0
-schnell speichere es in png um, und mach ein diagramm aus der tabelle	convertImage+none	0		1	0	0
+schnell speichere es in png um, und mach ein diagramm aus der tabelle	convertImage+none	0		1	0	1
 die audiodatei umbbenennen	@audiotags	0		1	0	1
-qué ha dicho en esta graabación, escrríbemelo	speechText	0		1	0	0
+qué ha dicho en esta graabación, escrríbemelo	speechText	0		1	0	1
 vc pode extrai as paginas 4, 6 e 9 de esse pdf obrigado	pdfPages	0		1	0	0
 translate a phone call live into russian	none	0		1	0	0
 passport photo under 1 meg	passportPhoto+shrinkImage	0		1	0	0
@@ -982,7 +982,7 @@ chi ha vinto	none	0		1	0	0
 tenho qeu mandar whatsapp para um número sem salvar, valeu	chatLink	0		0	1	0
 start with this: put an emoji over every face, and what kind of bug is n it	emojiFaces+identify	0		1	0	0
 floute l'arrière-plan!	@media	0		1	0	1
-walls and frniture, ith your camera	@measure	0		1	0	0
+walls and frniture, ith your camera	@measure	0		1	0	1
 sign and date the cv pdf	@pdfsign	0		1	0	1
 a donde lleva	readCode	0		1	0	0
 más corto y simpático	rewrite	0		1	0	1
@@ -1025,16 +1025,16 @@ ich hätte gern ist das betrug dann andere sollen meine nummer scannen können	s
 i'd like to what kind of bug is in the image and also what am i expected to do here	identify+actionItems	0		1	0	0
 stp compte rendu de la réunion enregistrée	@meetingnotes	0		1	0	1
 ehi tenzy il sito dice che questo è troppo grande	shrinkImage	0		1	0	1
-make this house clip smaller. then prepare this for whatsapp status. then put a song behind it, and finally play it ten times faster	videoShrink+postTo+@videofx+videoSpeed	0		1	0	0
-dessine sur mon pdf. ensuite retire la dernière page de ça, enfin passe ce que j'ai écrit en allemand et aussi achète des places??	@pdfannotate+@pdfpages+translate+none	0		1	0	0
-turn this printed table into a csv, after that share it with my brother on whatsapp	@scancsv+>whatsapp	0		1	0	0
+make this house clip smaller. then prepare this for whatsapp status. then put a song behind it, and finally play it ten times faster	videoShrink+postTo+@videofx+videoSpeed	0		1	0	1
+dessine sur mon pdf. ensuite retire la dernière page de ça, enfin passe ce que j'ai écrit en allemand et aussi achète des places??	@pdfannotate+@pdfpages+translate+none	0		1	0	1
+turn this printed table into a csv, after that share it with my brother on whatsapp	@scancsv+>whatsapp	0		1	0	1
 stamp my iphone photos with only for the bank and make one pdf!	watermark+photoPdf	0		1	0	0
 marca esse compromisso e aí mandaa rpa o proprietário no whatsapp, sem mudar a velocidade praa mim	calendarEvent+>whatsapp	1		0	1	0
 ねえ、tenzy、サイトで開けないからjpgに。それと短くて感じよく	convertImage+rewrite	0		1	0	1
 fammi vedere il file	@fileviewer	0		1	0	1
 two bullet points out of this paragraph and it as an excel sheet	summarize+makeTable	0		1	0	0
 i want to start with this: change this into written notes then open a chat with +91 98765 43210, before tonight :)	speechText+chatLink	0		1	0	0
-would you tell me the shop of the receipt annd then what am i supposed to do now, it's all in it	pullReceipt+actionItems	0		1	0	0
+would you tell me the shop of the receipt annd then what am i supposed to do now, it's all in it	pullReceipt+actionItems	0		1	0	1
 toda setxa: búsoal	@instruments	0		1	0	0
 कृपया जो मैंने लिखा का तमिल में बदलो, uske baad इस ईमेल zor se padho	translate+readAloud	0		1	0	0
 पहले इस फोटो के बारे में बताओ phir ye text zor se padho, पीडीएफ नहीं	describe+readAloud	0		0	1	0
@@ -1048,17 +1048,17 @@ start with this: nicer colours please and then put an emoji over every face + re
 i have to read my picture out loud in chinese	readText+translate+readAloud	0		1	0	1
 deixa o fundo, salva esse cartão de visita nos contatos mas antes isso com 1920 por 1350 exatos	resizePhoto+businessCard	1		0	1	0
 zara visiting card ko contacts mein daalo	businessCard	0		1	0	1
-je veux d'abord ça sent l'arnaque + fais une liste de choses à faire avec ce message + passe ce que j'ai écrit en néerlandais, enfin compte les mots	scamCheck+actionItems+translate+@texttools	0		1	0	0
+je veux d'abord ça sent l'arnaque + fais une liste de choses à faire avec ce message + passe ce que j'ai écrit en néerlandais, enfin compte les mots	scamCheck+actionItems+translate+@texttools	0		1	0	1
 hi, i need you to hey tenzy cover the address in this without hiding anyone, before tonight...	@pdfredact	0		0	1	0
 えっと、どこに飛ぶ	readCode	0		1	0	1
-allora, puoi trasforma una foto in sticker	sticker	0		1	0	0
+allora, puoi trasforma una foto in sticker	sticker	0		1	0	1
 metti una password a un pdf, non cambiare i colori	pdfLock	0		0	1	0
 make a 3d model of my chair forr work	none	0		1	0	0
 この写真を白黒にして小さくして急いでる	artFilter+shrinkImage	0		1	0	1
 can u merge my pdfs into one but don't add any music??	@docs	1		0	1	0
 find my phone when i whistle but no music, asap!	@findphone	1		0	1	0
 primeiro põe legenda em o vídeo do jogo e balões de aniversário em isso	videoCaptions+videoCelebrate	0		1	0	1
-was steht in diesem qr code, für die arbeit??	readCode	0		1	0	0
+was steht in diesem qr code, für die arbeit??	readCode	0		1	0	1
 長すぎる大事なとこだけ :)	summarize	0		0	0	0
 without rewriting it, too long didn't read	summarize	1	summarize	0	1	0
 读一下发票信息并且给我个简短版，再改写这条短信	pullReceipt+summarize+rewrite	0		1	0	1
@@ -1087,7 +1087,7 @@ passprot photp under 500k pls	passportPhoto+shrinkImage	0		1	0	0
 我要一个工具来旋转我的视频	videoRotate	0		1	0	1
 動画のいい場面を画像に、それからリストをエクセルに。そしてこのワードを編集してできる？	videoStill+makeTable+none	0		1	0	1
 i need to what i wrote sounds rude, make it nicer. theen what am i supposed to do now, it's all in it, and finally open a chat with 555 0142...	rewrite+actionItems+chatLink	0		1	0	0
-zwei fotos nebeneinander, danach per whatsapp schicken	@collage+>whatsapp	0		1	0	0
+zwei fotos nebeneinander, danach per whatsapp schicken	@collage+>whatsapp	0		1	0	1
 garde le son d'abord coupe ma vidéo à trente secondes + un boomerang de ça :)	videoTrim+videoLoop	1	videoTrim	0	1	0
 ok so prepare this clip for youtube shorts, keep the full quality	postTo	0		0	1	0
 notify me price drop	@pricewatch	0		1	0	1
@@ -1095,7 +1095,7 @@ make me a tool that does this: find my phone when i whistle	@findphone	0		1	0	0
 just black and white version of the attached photo + sign here for me	artFilter+stamp	0		0	1	0
 number the pages of this manual	@pdfpages	0		1	0	1
 per favore non coprire le facce fai un collage con varie immagini e dopo trova i link in questo messaggio dai :)	@collage+pullDetails	1	@collage	0	1	0
-मेरी तस्वीर के बारे में बताओ, फिर इसे कैलेंडर में डालो	describe+calendarEvent	0		1	0	0
+मेरी तस्वीर के बारे में बताओ, फिर इसे कैलेंडर में डालो	describe+calendarEvent	0		1	0	1
 meu video pra frente e pra tras	videoLoop	0		1	0	1
 yo cut the pdf i got up so each page is its own file + share it with mum on whatsapp but no cropping please please??	@docs+>whatsapp	1		0	1	0
 怎么读一下发票信息	pullReceipt	0		1	0	1
@@ -1112,7 +1112,7 @@ quiero cuanto pague y cuando segun el ticket	pullReceipt	0		1	0	1
 umm don't read it out loud, open a chat with 07700 900123 cheers	chatLink	1		0	1	0
 reduce the movie i filmed so i can email it and also photos that change with the song	videoShrink+@beatreel	0		1	0	0
 मैं चाहता हूँ कि जो मैंने लिखा zor se padho लेकिन उससे पहले mere kutte ki photo के बारे में बताओ, please	describe+readAloud	0		1	0	0
-pehle इसे ke words copy karne hain, उसके बाद इसे कैलेंडर में डालो	pdfText+calendarEvent	0		1	0	0
+pehle इसे ke words copy karne hain, उसके बाद इसे कैलेंडर में डालो	pdfText+calendarEvent	0		1	0	1
 tenzy、録音をつなげて、そのあとこれを読み上げて、最後にこの曲を着信音に、次に上司にwhatsappで	@audiomix+readAloud+@ringtone+>whatsapp	0		1	0	0
 coupr ma vidéo à trente secondes	videoTrim	0		1	0	0
 mal eben vergleich die preise auf das bild vom auto, und schreib den artikel besser und zum schluss das datum vom flyer in den kalender, nicht ubersetzen	priceCompare+rewrite+calendarEvent	1		0	1	0
@@ -1125,7 +1125,7 @@ d'abord regroupe les photos des vacances dans un pdf et puis ça sent l'arnaque 
 ちょっとまず長すぎる大事なとこだけしてこのurlのqrコード作って	summarize+makeQr	0		0	0	0
 botõe árpidos	@quick	0		1	0	1
 pehle मेरे नोट्स को gujarati में करो और फिर is email zor se padho	translate+readAloud	0		1	0	0
-tenzy, लिंक से ट्रैकिंग हटाएँ	cleanLinks	0		1	0	0
+tenzy, लिंक से ट्रैकिंग हटाएँ	cleanLinks	0		1	0	1
 extrai as páginas 5, 12 e 16 de isso quero o texto inteiro	pdfPages	1		0	1	0
 füge die screenshots zu einem langen bild und auußerdem per whatsapp schicken lg	@stitch+>whatsapp	0		1	0	1
 read this screenshot to me in punjabi	readText+translate+readAloud	0		1	0	1
@@ -1139,7 +1139,7 @@ please visa photo under a hundred kb, and and text that to my sister	passportPho
 ईमेल करने लायक छोटी	@audiocompress	0		1	0	1
 speedometer	@gpsdash	0		1	0	1
 fill a form	@pdfform	0		1	0	1
-find my phone when i whistle, before tonight	@findphone	0		1	0	0
+find my phone when i whistle, before tonight	@findphone	0		1	0	1
 tenzy 動画のいい場面を画像に	videoStill	0		1	0	1
 read my selfie out loud to me in french & mail this to my accountant	readText+translate+readAloud+>email	0		1	0	1
 photo of me in paris	@scenes	0		1	0	1
@@ -1178,7 +1178,7 @@ can u biill for a client?	@invoice	0		1	0	1
 名刺もらったから登録して、そのあと母にwhatsappで	businessCard+>whatsapp	0		1	0	1
 per favore senza ritagliare, il sito dice che lo screenshot e troppo grande. poi stampa questo	shrinkImage+none	0		0	1	0
 結合と速度	@audiomix	0		1	0	0
-मेरा दिन प्लान करो, please	@untangle	0		1	0	0
+मेरा दिन प्लान करो, please	@untangle	0		1	0	1
 compass	@instruments	0		1	0	1
 how do i ring my sister, real quick	none	0		1	0	0
 saev thhis persno	businessCard	0		1	0	1
@@ -1197,8 +1197,8 @@ safe private	@vault	0		1	0	1
 esto lo hago cada semana: oculta datos del banco en esto	@pdfredact	0		1	0	0
 every friday turn that pic of the router label into a join code and also open a chat with +1 415 555 0134	wifiQr+chatLink	0		1	0	0
 la pizarra en tareas, no cambies mis palabras...	@planner	0		0	1	0
-meri photo को स्केच बनाओ और ise के बारे में बताओ, uske baad इस ईमेल zor se padho	artFilter+describe+readAloud	0		1	0	0
-ich muss speichere es als webp um, dann per whatsapp schicken geht das	convertImage+>whatsapp	0		1	0	0
+meri photo को स्केच बनाओ और ise के बारे में बताओ, uske baad इस ईमेल zor se padho	artFilter+describe+readAloud	0		1	0	1
+ich muss speichere es als webp um, dann per whatsapp schicken geht das	convertImage+>whatsapp	0		1	0	1
 我要这是什么并且给我个简短版吧	identify+summarize	0		1	0	1
 abbastaanza piccola per un'email	@audiocompress	0		1	0	0
 できれば絵文字モザイク、そのあとこれの内容を3文で	emojiMosaic+summarize	0		1	0	0
@@ -1211,14 +1211,14 @@ cada vez que elija una: este mensaje es falso + abrir chat con un número descon
 oye tenzy elimina el gps, sin marca de agua??	stripLocation	0		0	1	0
 i want to grab a frame from it & stick it on the list with the others	videoStill+addToList	0		1	0	1
 quítale el sonido a este vdeo y haz un gif	videoMute+videoGif	0		1	0	1
-boomerang from my vid, after that share it woth my brother on whatsapp	videoLoop+>whatsapp	0		1	0	0
+boomerang from my vid, after that share it woth my brother on whatsapp	videoLoop+>whatsapp	0		1	0	1
 给这张照片加水印。然后把我写的东西里的任务列出来	watermark+actionItems	0		1	0	1
 sans changer la vitesse, un boomerang de une vidéo et ensuite envoie-le par sms à l'école	videoLoop+>message	1		0	1	0
 ソファは何メートル	@measure	0		1	0	1
 ツールとして保存：パソコンでheicが開けない、jpgに変えて	convertImage	0		1	0	1
 den absatz als pdf, danach per whatsapp schicken, der ort soll bleiben	textPdf+>whatsapp	1		0	1	0
 把咳嗽那段剪掉可以吗	@audioedit	0		1	0	1
-vergleich die preise auf mein bild, lg	priceCompare	0		1	0	0
+vergleich die preise auf mein bild, lg	priceCompare	0		1	0	1
 fusionne plusieurs pdf, ensuite passe ce paragraphe en japonais, enfin compte les mots ne l'envoie pas	@docs+translate+@texttools	1		0	1	0
 say this letter out loud in dutch	readText+translate+readAloud	0		1	0	1
 how do i reduce the file size of my selfie of my grandma, don't remove the background it's urgent	shrinkImage	0		0	1	0
@@ -1243,7 +1243,7 @@ remove the first thirty seconds of it and notification sound from this	@audioedi
 vc pode tira os espaços sobrando + mais formal por favor, por último marca esse compromisso e também apaga minha conta do insta	cleanText+rewrite+calendarEvent+none	0		1	0	0
 お願い 犬だけにして庭はいらないして パソコンで開けないからjpgに変換 次にこのワードを編集して急いでる	cutout+convertImage+none	0		0	1	0
 in questo non si deve riconoscere nessuno + converti questo in png	hideSensitive+convertImage	0		0	1	0
-मेरे पासपोर्ट की फोटो ढूंढो, धन्यवाद??	@memory	0		1	0	0
+मेरे पासपोर्ट की फोटो ढूंढो, धन्यवाद??	@memory	0		1	0	1
 was steht in diesem qr code dann kurzfassung bitte und dann das datum vom flyer in den kalender :)	readCode+summarize+calendarEvent	0		1	0	0
 das foto soll nicht verraten wo ich wohne dann bon zu meiner ausgabenliste	stripLocation+addToList	0		0	1	0
 how do i boomerang from it cheers!	videoLoop	0		1	0	1
@@ -1260,12 +1260,12 @@ kannst du die sprachnotiz in mp3 umwandeln und dann das umbenennen	@audioconvert
 i do this every week: nobody should recognise my voice, after that share it with bob@example.com on whatsapp don't send it	voiceChange+>whatsapp	1	>whatsapp	0	1	0
 把这段文字里的任务列出来然后看不懂，换成德语	actionItems+translate	0		1	0	1
 apaga minha conta do insta.	none	0		1	0	0
-könntest du zuerst was steht in diesem qr code, und kurzfassung bitte	readCode+summarize	0		1	0	0
+könntest du zuerst was steht in diesem qr code, und kurzfassung bitte	readCode+summarize	0		1	0	1
 eu queria copia as palavras de isso	pdfText	0		1	0	0
 文章读出来，再把这段文字里的任务列出来。然后给我个简短版，再改写文章吧	readAloud+actionItems+summarize+rewrite	0		1	0	1
 visa photo under half a megabyte	passportPhoto+shrinkImage	0		1	0	0
 questo e di lato giralo ma prima metti i sottotitoli a questo	videoCaptions+videoRotate	0		1	0	0
-पहले इसे ke words copy karne hain, uske baad calendar mein daal do	pdfText+calendarEvent	0		1	0	0
+पहले इसे ke words copy karne hain, uske baad calendar mein daal do	pdfText+calendarEvent	0		1	0	1
 set the width and height to 2x2 inch	resizePhoto	0		1	0	0
 battery health	@myphone	0		1	0	1
 hi, i need you to reduce the file size of this old photo, leave the light as it is so i can send it	shrinkImage	0		0	1	0
@@ -1288,7 +1288,7 @@ ralentiza la grabación del partido	videoSpeed	0		1	0	1
 जल्दी से किसी को पता न चले यह फोटो कहाँ ली	stripLocation	0		1	0	1
 convert this into words but first speed it up	@audiomix+speechText	0		1	0	0
 交通事故キット	@accident	0		1	0	1
-primero más corto y simpático y abrir chat con un número desconocido y al final léeme este párrafo.	rewrite+chatLink+readAloud	0		1	0	1
+primero más corto y simpático y abrir chat con un número desconocido y al final léeme este párrafo.	rewrite+chatLink+readAloud	0		1	0	0
 un fotogramma di il video, non tagliarlo per me	videoStill	1		0	1	0
 turn that pic of the house of the router label into a join code, after that cover the faces in this but not as a pdf, so i can send it	wifiQr+hideSensitive	0		0	1	0
 zara पहले मेरा वीडियो sau kb se kam aur phir sab clips ki ek film...	videoShrink+@trailer	0		1	0	0
@@ -1317,7 +1317,7 @@ hey tenzy no sound on the footage please, then play this ten times faster	videoM
 बीट रील	@beatreel	0		1	0	1
 potresti ruota la foto di ieri + stampa questo grazie	@media+none	0		1	0	1
 wanted poster with my face it's urgent	@scenes	0		1	0	0
-it sounds rude, make it nicer and also share it with mum on whatsapp	rewrite+>whatsapp	0		1	0	0
+it sounds rude, make it nicer and also share it with mum on whatsapp	rewrite+>whatsapp	0		1	0	1
 ça sent l'ranaqe	scamCheck	0		1	0	1
 सिर्फ लोकेशन हटाओ, चेहरे रहने दो	stripLocation	1		0	1	0
 start with this: rebuild this screenshot from the party out of emojis. also nicer colours please...	emojiMosaic+enhance	0		1	0	0
@@ -1327,15 +1327,15 @@ por favor primero tapa las caras en esto y cuánto pagué y cuándo según el ti
 えっと、送らないで、容量がいっぱい	@cleanup	0		0	1	0
 まず犬だけにして 庭はいらない。そしてリストをエクセルに	cutout+makeTable	0		0	1	0
 cria um botão pra isso: achar meu celular assobindo, não envia	@findphone	1		0	1	0
-busineess drives, aasp	@mileage	0		1	0	0
+busineess drives, aasp	@mileage	0		1	0	1
 先读一下发票信息并且把我写的东西里的任务列出来急	pullReceipt+actionItems	0		1	0	1
 deixa isso mudo mas antes põe legenda em meu video e depois apaga minha conta do insta	videoCaptions+videoMute+none	0		0	1	0
 start with dis: voice message as words plz & what am i supposed to do now, it's all in it, then open a chat with +1 415 555 0134	speechText+actionItems+chatLink	0		1	0	0
 यह बिल कब भरना है na	@sorted	0		1	0	1
 tu peux mets un emoji sur les visages	emojiFaces	0		1	0	0
 ちょっと名刺もらったから登録して、でもその前に犬の写真のふちをつけて、そのあとエアコンをつけて	@media+businessCard+none	0		1	0	0
-what shop, day and total are on this receipt	pullReceipt	0		1	0	0
-पहले तस्वीर के बारे में बताओ, फिर calendar mein daal do काम के लिए	describe+calendarEvent	0		1	0	0
+what shop, day and total are on this receipt	pullReceipt	0		1	0	1
+पहले तस्वीर के बारे में बताओ, फिर calendar mein daal do काम के लिए	describe+calendarEvent	0		1	0	1
 cover the faces in that + three bullet points out of it.	hideSensitive+summarize	0		1	0	1
 o whatsapp n aceita meu video, muito pesado e apaga minha conta do insta?	videoShrink+none	0		1	0	0
 ok so put a watermark to my baby image and also share it with tom on whatsapp	watermark+>whatsapp	0		1	0	1
@@ -1391,7 +1391,7 @@ trasnforma a mensagem de voz em tecto e faz um pdf pra mim?	speechText+textPdf	0
 move the last page 2 the front then save page five on its own and share it with my sister on whatsapp	@pdfpages+pdfPages+>whatsapp	0		1	0	0
 photos that change with the song asap	@beatreel	0		1	0	1
 मेरा कॉन्टैक्ट qr कोड से शेयर करें thanks...	contactQr	0		1	0	1
-primero desbloquea el documento, luego escribir en esto, luego cambia el orden de las páginas, luego oculta datos del banco en esto para el trabajo	@pdfprotect+@pdfform+@pdfpages+@pdfredact	0		1	0	0
+primero desbloquea el documento, luego escribir en esto, luego cambia el orden de las páginas, luego oculta datos del banco en esto para el trabajo	@pdfprotect+@pdfform+@pdfpages+@pdfredact	0		1	0	1
 first i need a 300x531 version of the attached photo and it sounds rude, make it nicer!	resizePhoto+rewrite	0		0	1	0
 ogni venerdì: togli i doppioni dalla lista e sistema questo paragrafo	@texttools+cleanText	0		1	0	0
 esto lo hago cada semana: que no pase de 10 megas	shrinkImage	0		0	1	0
@@ -1423,7 +1423,7 @@ mergge my pdfs onto one	@docs	0		1	0	1
 इसके लिए टूल बनाओ: sab clips ki ek film	@trailer	0		1	0	0
 加密相册，大小别动	@vault	1		0	1	0
 oye tenzy mas corto y simpatico	rewrite	0		1	0	0
-allora, dovrei cambiare lavoro	@thinking	0		1	0	0
+allora, dovrei cambiare lavoro	@thinking	0		1	0	1
 screenshot के लोगों को पहचान में न आने दो	hideSensitive	0		1	0	1
 photos that change with the song	@beatreel	0		1	0	1
 crea un collage con tutte le foto e anche cancella il mio indirizzo da questo e poi converti questo in jpg	@collage+hideSensitive+convertImage	0		1	0	1
@@ -1431,7 +1431,7 @@ acelera meu vídeo do carro rápido	videoSpeed	0		1	0	1
 すみません これを遅くして	videoSpeed	0		1	0	1
 crée un bouton pour ça : fais une liste de choses à faire avec mes notes	actionItems	0		1	0	0
 pas de résumé, ça sent l'arnaque	scamCheck	0		0	1	0
-écrris ce que je dis ans ça, s'l te plaît...	videoCaptions	0		1	0	0
+écrris ce que je dis ans ça, s'l te plaît...	videoCaptions	0		1	0	1
 what kind of bug is in my pic	identify	0		1	0	0
 bitte was ist billiger	priceCompare	0		1	0	1
 यह पीडीएफ ke words copy karne hain	pdfText	0		1	0	1
@@ -1439,7 +1439,7 @@ bitte was ist billiger	priceCompare	0		1	0	1
 把咳嗽那段剪掉，再看不懂，换成法语，然后把我写的东西读给我听，再这个放慢点好吗.	@audioedit+translate+readAloud+@audiomix	0		1	0	1
 मेरी फोटो के बारे में बताओ aur इसे में क्या लिखा है हिंदी में बताओ aur इसे कैलेंडर में डालो, na	describe+translate+calendarEvent	0		1	0	0
 could you what kind of bug is in this and after that share iit with bob@example.com on whatsapp	identify+>whatsapp	0		1	0	0
-pehle इसे ke words copy karne hain, उसके बाद is letter zor se padho	pdfText+readAloud	0		1	0	0
+pehle इसे ke words copy karne hain, उसके बाद is letter zor se padho	pdfText+readAloud	0		1	0	1
 this audio file is too quiet, hten it as an excel sheet	@audioclean+makeTable	0		1	0	0
 ビデオのいい場面を画像にお願いします	videoStill	0		1	0	1
 mandar whatsapp para um número sem salvar	chatLink	0		0	1	0
@@ -1490,7 +1490,7 @@ how can i don't change the speed, grab a frame from the clip	videoStill	1		0	1	0
 pasa essa gravacao em texto e faz um pdf?	speechText+textPdf	0		1	0	0
 えっと、これを繰り返しさせて	videoLoop	0		1	0	1
 no email, open a word document	@fileviewer	0		0	1	0
-कृपया इस पीडीएफ ke words copy karne hain phir calendar mein daal do, प्लीज़	pdfText+calendarEvent	0		1	0	0
+कृपया इस पीडीएफ ke words copy karne hain phir calendar mein daal do, प्लीज़	pdfText+calendarEvent	0		1	0	1
 help me choose between two flats.	@thinking	0		1	0	1
 start with this: freeze one frame of a sunset clip and save it. then cover the faces in that, and finally keep the details from this card as a contact asap.	videoStill+hideSensitive+businessCard	0		0	1	0
 存成工具：这是什么 保留原文	identify	1	identify	0	1	0
@@ -1513,12 +1513,12 @@ füg die screenshots zu einem langen bild?	@stitch	0		1	0	1
 fais une liste de choses a faire avec ce paragraphe et aussi envoie-le par sms a mon patron	actionItems+>message	0		1	0	0
 ok so don't remove the sound, i want only the sound of the footage	videoAudio	1	videoAudio	0	1	0
 pdf out of the pictures from my trip but first grab a frame from this video	videoStill+photoPdf	0		1	0	0
-first read the shop on this receipt, and make it into a short note	pullReceipt+summarize	0		1	0	0
+first read the shop on this receipt, and make it into a short note	pullReceipt+summarize	0		1	0	1
 ビデオのいい場面を画像に さらにパソコンでheicが開けない webpに変えて最後に招待状がこれにある 日付を登録して	videoStill+convertImage+calendarEvent	0		1	0	1
 play this half speed faster and after that delete a scene from it + make this smaller	videoSpeed+@video+videoShrink	0		1	0	1
 すみません リストをエクセルに でもその前にリンクが長すぎる 余計なの取ってください?	cleanLinks+makeTable	0		1	0	0
 每周五用几张图做个漫画	@comicstrip	0		1	0	1
-पहले ye pdf ke words copy karne hain, uske baad इसे कैलेंडर में डालो	pdfText+calendarEvent	0		1	0	0
+पहले ye pdf ke words copy karne hain, uske baad इसे कैलेंडर में डालो	pdfText+calendarEvent	0		1	0	1
 名刺もらったから登録してくれる？	businessCard	0		1	0	1
 तस्वीर के बारे में बताओ, background mat hatao	describe	1		0	1	0
 neceisto este mensje es falso rápido	scamCheck	0		1	0	1
@@ -1532,7 +1532,7 @@ kya tum speed mat badlo, sab clips ki ek film, uske baad ise का साइज
 tune my guitar for me	@audiolab	0		1	0	1
 hey tenzy fass den artikel zusammen, und andere sollen meine nummer scannen können ohne übersetzung	summarize+contactQr	0		0	1	0
 这个视频小于五兆，之后这个从第12秒开始，之后旋转它，接着用信息发给wang@example.com给我	videoShrink+@video+videoRotate+>message	0		1	0	0
-is there hidden info inside this & it sounds rude, make it nicer, and finally make it into a short note cheers	stripLocation+rewrite+summarize	0		1	0	0
+is there hidden info inside this & it sounds rude, make it nicer, and finally make it into a short note cheers	stripLocation+rewrite+summarize	0		1	0	1
 yo cut out the shoes for my shop, then i need a 1080 wide versiion oof it?	cutout+resizePhoto	0		1	0	0
 without cropping, the cat picture buy ss jpg	convertImage	1	convertImage	0	1	0
 tutto in uno zip non inviarlo grazie :)	@zipmaker	1		0	1	0
@@ -1548,7 +1548,7 @@ trngo que no lo envíes más corto y simpático?	rewrite	1	rewrite	0	1	0
 pls i want the picture without the sound	videoMute	0		0	1	0
 那个，它从第12秒开始，还要旋转它	@video+videoRotate	0		1	0	0
 combien j'ai payé et quand d'après le ticket...	pullReceipt	0		1	0	1
-ça sent l'arnaque et puis compte les mots, merci	scamCheck+@texttools	0		1	0	0
+ça sent l'arnaque et puis compte les mots, merci	scamCheck+@texttools	0		1	0	1
 traduz esta imagem para italiano	translate	0		1	0	1
 metti i sottotitoli a questo per lavoro	videoCaptions	0		1	0	1
 sum up a web page in 3 sentences	pageText+summarize	0		1	0	0
@@ -1560,13 +1560,13 @@ qiiero desbloquea el dccumento :)	@pdfprotect	0		1	0	0
 condividi il mio contatto come codice qr	contactQr	0		0	0	0
 transfore un reçu en rappel de retour	readText+returnBy	0		1	0	1
 मेरी फोटो का बैकग्राउंड हटाकर स्टिकर बनाओ	cutout+sticker	0		1	0	1
-diminue la vidéo du match sous un demi-méga, ensuite écris ce k je dis dans ça	videoShrink+videoCaptions	0		1	0	0
+diminue la vidéo du match sous un demi-méga, ensuite écris ce k je dis dans ça	videoShrink+videoCaptions	0		1	0	1
 この文章の内容を二文でして、テレビをつけて	summarize+none	0		1	0	1
 commande-moi une ipzza	none	0		1	0	0
 stamp several photos of my grandma with sample and make one pdf and also share it with the landlord on whatsapp	watermark+photoPdf+>whatsapp	0		1	0	1
 जो मैंने लिखा zor se padho, uske baad इसे में क्या लिखा है gujarati में बताओ aur last mein calendar mein daal do, yaar	readAloud+translate+calendarEvent	0		1	0	0
 strip the tracking from a link lol	cleanLinks	0		1	0	1
-ich muss datum laden betrag in einer zeile, und druck des aus	expenseRow+none	0		1	0	0
+ich muss datum laden betrag in einer zeile, und druck des aus	expenseRow+none	0		1	0	1
 quickly make the footage smaller don't change the speed	videoShrink	0		0	1	0
 nicer colours please	enhance	0		1	0	1
 ayúdame a oculta datos del banco en este pdf y también cambia el orden de las páginas porfa	@pdfredact+@pdfpages	0		1	0	1
@@ -1639,7 +1639,7 @@ fammii uno strumento x questo: un fotogramma di queesto ma prima unisci i miei v
 hi, i need you to don't read it out loud extract the sound from this recording of the match, and delete the boring middle of it...	videoAudio+@audioedit	1	videoAudio+@audioedit	0	1	0
 save page two on its own np subtitles	pdfPages	0		1	0	0
 metti insieme questi pdf e riducili	@docs+pdfShrink	0		1	0	0
-what am i supposed to do now, it's all in my essay, cheers	actionItems	0		1	0	0
+what am i supposed to do now, it's all in my essay, cheers	actionItems	0		1	0	1
 speicher as als werkzeug: das umbenennen	@audiotags	0		1	0	0
 計測	@measure	0		1	0	1
 tenzy、サイズはそのまま、ワインのシミの落とし方	@fixit	0		0	1	0
@@ -1683,7 +1683,7 @@ aode-moi à dsbord passe ce mail en portugais et ensuite compte les mots et auss
 am i better off with the six pack	priceCompare	0		1	0	1
 ise tool ki tarah save karo: ye text zor se padho uske baad अभी सुन नहीं सकता ye audio लिखकर दो uske baad ise में क्या लिखा है तमिल में बताओ	readAloud+speechText+translate	0		0	1	0
 ज़रा यह पीडीएफ ke words copy karne hain	pdfText	0		1	0	1
-primero une las capturas en una larga y después guarda esto en png y después abrir chat con un número desconocido y al final léeme esto	@stitch+convertImage+chatLink+readAloud	0		1	0	1
+primero une las capturas en una larga y después guarda esto en png y después abrir chat con un número desconocido y al final léeme esto	@stitch+convertImage+chatLink+readAloud	0		1	0	0
 इस फोटो में क्या लिखा है punjabi में बताओ aur calendar mein daal do thanks :)	translate+calendarEvent	0		1	0	0
 primeiro comprime a fgoto e foto pro visto e no final a data de devolução na agenda e manda pra mamãe no whatsapp	shrinkImage+passportPhoto+returnBy+>whatsapp	1	returnBy	0	1	0
 このワードを編集して	none	0		1	0	0
@@ -1691,16 +1691,16 @@ primeiro comprime a fgoto e foto pro visto e no final a data de devolução na a
 すみません、このワードを編集して	none	0		1	0	0
 move the last page to the front	@pdfpages	0		1	0	1
 ich hätte gern einer nummer auf whatsapp schreiben, ohne sie zu speichern??	chatLink	0		0	1	0
-prepare this for reels, then boomerang from it and also share it with tom on whatsapp	postTo+videoLoop+>whatsapp	0		1	0	0
+prepare this for reels, then boomerang from it and also share it with tom on whatsapp	postTo+videoLoop+>whatsapp	0		1	0	1
 tenzy, यह मैसेज zor se padho phir अभी सुन नहीं सकता, मेरा वॉइस नोट लिखकर दो, मेरे शब्द मत बदलना, thanks	readAloud+speechText	1	speechText	0	1	0
 ich hätte gern vergleich die angebote auf den screenshot	priceCompare	0		1	0	1
 语音里说了什么，写出来并且把这封邮件里的任务列出来给我.	speechText+actionItems	0		1	0	0
-zuerst das video liegt auf der seite, dreh es und außerdem das für youtube fertig machen und außerdem halbe geschwindigkeit	videoRotate+postTo+videoSpeed	0		1	0	0
+zuerst das video liegt auf der seite, dreh es und außerdem das für youtube fertig machen und außerdem halbe geschwindigkeit	videoRotate+postTo+videoSpeed	0		1	0	1
 strip	@comicstrip	0		1	0	1
 acelera meu video	videoSpeed	0		1	0	1
 mi serve togli l'audio da un video e dopo metti i sottotitoli a questo, poi al rallentatore tutta la durata	videoMute+videoCaptions+videoSpeed	1		0	1	0
 यह मैसेज zor se padho और फिर abhi sun nahi sakta, ye recording mein kya bola hai, uske baad calendar mein daal do	readAloud+speechText+calendarEvent	0		0	1	0
-hé tenzy compte les mots et aussi fais une liste de choses à faire avec l'article et aussi passe ce message en japonais et à la fin ça sent l'arnaque	@texttools+actionItems+translate+scamCheck	0		1	0	1
+hé tenzy compte les mots et aussi fais une liste de choses à faire avec l'article et aussi passe ce message en japonais et à la fin ça sent l'arnaque	@texttools+actionItems+translate+scamCheck	0		1	0	0
 fauudtai enlever une tache de vin??	@fixit	0		1	0	1
 quiero sin marca de agua une las capturas en una larga?	@stitch	1	@stitch	0	1	0
 tu peux mets mon mémo vocal en russe	speechText+translate	0		1	0	1
@@ -1727,7 +1727,7 @@ start with this: prepare that video for tiktok, after that photos that change wi
 can you start with this: cut the intro off the voiice message, thne it sounds rude, make it nicer. also share it with anna on whatsapp	@audioedit+rewrite+>whatsapp	0		1	0	0
 so basically sign here for me and after that read the date from my receipt	stamp+pullReceipt	0		1	0	1
 i want the picture without the sound it's urgent	videoMute	0		0	1	0
-watermark every photo with "private" and make one pdf and then share it with the landlord on whatsapp, for work	watermark+photoPdf+>whatsapp	0		1	0	0
+watermark every photo with "private" and make one pdf and then share it with the landlord on whatsapp, for work	watermark+photoPdf+>whatsapp	0		1	0	1
 pehle is email zor se padho और फिर abhi sun nahi sakta, ye audio mein kya bola hai	readAloud+speechText	0		0	1	0
 pehle इस फोटो के लोगों को पहचान में न आने दो phir visiting card ko contacts mein daalo, background mat hatao??	hideSensitive+businessCard	1		0	1	0
 tenzyこのurlのqrコード作って 次にこれをまっすぐにして最後にサイトで開けないからpngに変換	makeQr+@media+convertImage	0		1	0	1
@@ -1742,22 +1742,22 @@ ise tool ki tarah save karo: is photo में क्या लिखा है
 これのいい場面を画像に、さらにこれを絵画みたいに、最後にこれをまっすぐにして	videoStill+artFilter+@media	0		1	0	1
 壁は何メートル、次に大家さんにwhatsappでお願い	@measure+>whatsapp	0		1	0	1
 quickly it sounds rude, make it nicer but first what kond of bug is in the family picture, keep it wide	identify+rewrite	0		0	1	0
-mal eben zuerst den clip kleiner machen, danach hab quer gefilmt, richtig rum bitte.	videoShrink+videoRotate	0		1	0	0
+mal eben zuerst den clip kleiner machen, danach hab quer gefilmt, richtig rum bitte.	videoShrink+videoRotate	0		1	0	1
 translate all of my notes into vietnamese, don't shorten it	translate	1	translate	0	1	0
 notes de réunion	@meetingnotes	0		1	0	1
 cada vez que elija una: abrir chat con un núnero desconocido y también este mensaje es faldo	chatLink+scamCheck	0		1	0	0
 すみません、リストをエクセルに、さらに太郎にwhatsappでできる？!	makeTable+>whatsapp	0		1	0	1
 please pehle mera video 800 केबी se kam और sab clips ki ek film, चेहरे मत छुपाओ	videoShrink+@trailer	0		0	1	0
-combien j'ai payé et quand d'après le ticket et compte les mots, c'est urgent	pullReceipt+@texttools	0		1	0	0
+combien j'ai payé et quand d'après le ticket et compte les mots, c'est urgent	pullReceipt+@texttools	0		1	0	1
 अनुवाद मत करना, calendar mein daal do, jaldi!	calendarEvent	1		0	1	0
-andere sollen meine nummer scannen können, danach bis wann kann ich das zurückgeben	contactQr+returnBy	0		1	0	0
+andere sollen meine nummer scannen können, danach bis wann kann ich das zurückgeben	contactQr+returnBy	0		1	0	1
 这首歌里说了什么，写出来，还要把这封信里的任务列出来，不要缩短	speechText+actionItems	1		0	1	0
 quickly sign here for me + turn it of the router label into a join code for me	stamp+wifiQr	0		1	0	1
 hi, i need you to make this clip smaller. also play this 0.5x faster and at the end photos that change with the song	videoShrink+videoSpeed+@beatreel	0		0	1	0
 お願いこれを画像に	@pdfconvert	0		1	0	1
 foto pro visto, depois comprime isso, por ultimo isso com 413x1080 exatos!	passportPhoto+shrinkImage+resizePhoto	0		1	0	0
-mujhe मेरा कॉन्टैक्ट qr कोड से शेयर करें, na	contactQr	0		1	0	0
-d'abord compresse le pdf, puis fais une liste de choses à faire avec ça, enfin ça sent l'arnaque	pdfShrink+actionItems+scamCheck	0		1	0	0
+mujhe मेरा कॉन्टैक्ट qr कोड से शेयर करें, na	contactQr	0		1	0	1
+d'abord compresse le pdf, puis fais une liste de choses à faire avec ça, enfin ça sent l'arnaque	pdfShrink+actionItems+scamCheck	0		1	0	1
 reduce the file size of the attached photo, then get it the same size, then it as an excel sheet!	shrinkImage+resizePhoto+makeTable	1	shrinkImage	0	1	0
 guarda bajo llave fotos y archivos privados	@vault	0		1	0	1
 floute les visages sur la photo d'hier s'il te plait	hideSensitive	0		1	0	1
@@ -1834,7 +1834,7 @@ a cámara lenta	videoSpeed	0		1	0	1
 convert my voice memo into a transcript thanks!	speechText	0		1	0	0
 mi video en gif sin reducir el tmaño	videoGif	0		0	1	0
 अनुवाद मत करना, calendar mein daal do अभी	calendarEvent	1		0	1	0
-turn this printed table into a csv, it's urgent!	@scancsv	0		1	0	0
+turn this printed table into a csv, it's urgent!	@scancsv	0		1	0	1
 pehle ye pdf ke words copy karne hain, uske baad ye text zor se padho aur last mein abhi sun nahi sakta, यह रिकॉर्डिंग mein kya bola hai अनुवाद मत करना	pdfText+readAloud+speechText	1	speechText	0	1	0
 keine musik, mein video ist zu groß zum verschicken, für mich	videoShrink	0		0	1	0
 unisci i miei video e poi stampa questo	@trailer+none	0		1	0	0
@@ -1858,7 +1858,7 @@ hé tenzy ne change pas mes mots, passe ce mail en français c'est urgent	transl
 wie frage ich nach mehr gehalt	@thinking	0		1	0	0
 tengo que por favor no en pdf, quita el fondo de la foto de mi perro...	cutout	0		0	1	0
 turn this email into bullet points	summarize	0		1	0	0
-schreib was ich geschrieben habe besser, dann andere sollen meine nummer scannen können, und datum laden betrag in einer zeile	rewrite+contactQr+expenseRow	0		1	0	0
+schreib was ich geschrieben habe besser, dann andere sollen meine nummer scannen können, und datum laden betrag in einer zeile	rewrite+contactQr+expenseRow	0		1	0	1
 quickly rip only the soundtrack of my vid lol	videoAudio	0		1	0	0
 pr favore al rallentatorre + un fotogramma di questo	videoSpeed+videoStill	0		1	0	1
 das datum vom flyer in den kalender wäre super	calendarEvent	0		1	0	1
@@ -1878,7 +1878,7 @@ turn it into a pdf	photoPdf	0		1	0	1
 语音留言里说了什么 写出来然后给我个简短版然后把我的笔记里的任务列出来 最后把它读给我听接着用信息发给老板	speechText+summarize+actionItems+readAloud+>message	0		1	0	0
 मेरी दुकान ऊपर लिखो	watermark	0		1	0	0
 léeme el artículo, no lo reumas	readAloud	1		0	1	0
-mal eben das ist mir zu lang, was ist wichtig und dann schreib diese nachricht besser und außerdem per whatsapp schicken	summarize+rewrite+>whatsapp	0		1	0	0
+mal eben das ist mir zu lang, was ist wichtig und dann schreib diese nachricht besser und außerdem per whatsapp schicken	summarize+rewrite+>whatsapp	0		1	0	1
 keep the bideo but rdop the audio!	videoMute	1		0	1	0
 jaimerais retire la dernière page de ça puis fusionne plusieurs pdf et aussi passe ce paragraphe en français	@pdfpages+@docs+translate	0		1	0	1
 改写文章不要缩短	rewrite	1	rewrite	0	1	0
@@ -1887,9 +1887,9 @@ bon, fusionne plusieurs pdf :)	@docs	0		1	0	0
 ビートリール	@beatreel	0		1	0	1
 reduce the video of my kid so i can email it, then ply this 2x fster	videoShrink+videoSpeed	0		1	0	0
 compte les mots + passe l'artilce en edpsgnol	@texttools+translate	0		1	0	1
-pehle इसे ke words copy karne hain, uske baad calendar mein daal do please??	pdfText+calendarEvent	0		1	0	0
+pehle इसे ke words copy karne hain, uske baad calendar mein daal do please??	pdfText+calendarEvent	0		1	0	1
 passe ça en italien s'il te plaît!	translate	0		1	0	1
-first nicer colours please. then it sounds rude, make it nicer	enhance+rewrite	0		1	0	0
+first nicer colours please. then it sounds rude, make it nicer	enhance+rewrite	0		1	0	1
 自撮りを絵画みたいに。そしてパソコンで開けないからpngに、最後に犬だけにして、庭はいらない急いでる	artFilter+convertImage+cutout	0		0	1	0
 how do i boomerang from this video	videoLoop	0		1	0	1
 इसे ek mb mein aa jaye	videoShrink	0		1	0	1
@@ -1909,7 +1909,7 @@ so basically stamp my beach photos with "good morning" and make one pdf	watermar
 delete a scene from my video and also i need this without audio. then sare it wiht my sister on whatsapp	@video+videoMute+>whatsapp	0		0	1	0
 solo il suono di questo video dei bambini, non l'immagine	videoAudio	1	videoAudio	0	1	0
 je fais ça chaque semaine : d'abord mets un emoji sur les visages, ensuite passe ce paragraphe en japonais	emojiFaces+translate	0		1	0	0
-read the date from this receipt, then share it with dad on whatsapp!	pullReceipt+>whatsapp	0		1	0	0
+read the date from this receipt, then share it with dad on whatsapp!	pullReceipt+>whatsapp	0		1	0	1
 achèye es places stp	none	0		1	0	0
 transforme um recibo num lembrete de devolução	readText+returnBy	0		1	0	1
 can you only the picture of a baby video, not the sound	videoMute	1	videoMute	0	1	0
@@ -1924,16 +1924,16 @@ sab clips ki ek film :)	@trailer	0		1	0	0
 bitte als bild speichern	convertImage	0		1	0	1
 me ajuda a o vídeo sem áudio sem mudar a velocidade por favor	videoMute	0		0	1	0
 ねえ、まずリンクが長すぎる、余計なの取って。それとこのurlのqrコード作って、次にふちをつけて	cleanLinks+makeQr+@media	0		1	0	1
-also, zuerst andere sollen meine nummer scannen können und außerdem ist das betrug	contactQr+scamCheck	0		1	0	0
+also, zuerst andere sollen meine nummer scannen können und außerdem ist das betrug	contactQr+scamCheck	0		1	0	1
 毎回これをやりたい：リンクが長すぎる、余計なの取って。それと長すぎる、大事なとこだけ、言葉は変えないで	cleanLinks+summarize	0		0	1	0
-what's better, to rent or buy	@thinking	0		1	0	0
+what's better, to rent or buy	@thinking	0		1	0	1
 un fotogramma di il mio video non togliere lo sfondo, per favore	videoStill	1		0	1	0
 primeiro nao quero que vejam minha cara em isso e depois arruma as cores de isso e salva esse cartao de visita nos contatos	hideSensitive+enhance+businessCard	1	hideSensitive	0	1	0
 me ajuda a mandar whatsapp para um numero sem salvar	chatLink	0		0	1	0
 पहले main sun nahi pa raha, गाना लिखकर दो phir यह मैसेज को जर्मन में करो	speechText+translate	0		0	1	0
 floute l'arrière-plan et aussi fais une liste de choses à faire avec ce mail	@media+actionItems	0		1	0	0
 could you i'd like to open a chat with this number and then share it with anna on whatsapp + make a 3d model of my chair	chatLink+>whatsapp+none	0		1	0	0
-veloce, questo e di lato, giralo	videoRotate	0		1	0	0
+veloce, questo e di lato, giralo	videoRotate	0		1	0	1
 rinomina questo	@audiotags	0		1	0	1
 把截图变成素描 不要水印给我	artFilter	1	artFilter	0	1	0
 hi, i need you to rip the song of a car video, then voice message as words please	videoAudio+speechText	0		0	1	0
@@ -1983,7 +1983,7 @@ transfrme un recu en rappel de retour	readText+returnBy	0		1	0	1
 start with this: what hidden stuff inside it then open a chat with this number no cropping please	stripLocation+chatLink	1		0	1	0
 sign here for me & stick it on the list with the others :)	stamp+addToList	0		1	0	0
 visa photo under 100k, lol	passportPhoto+shrinkImage	0		1	0	0
-also, als bild speichern danke	@pdfconvert	0		1	0	0
+also, als bild speichern danke	@pdfconvert	0		1	0	1
 puoi un fotogramma di il mio video e anche converti questo in jpeg	videoStill+convertImage	0		1	0	1
 tu peux um bomerang de la vidéo??	videoLoop	0		1	0	1
 iska button bana do: पहले मेरी फोटो के बारे में बताओ phir calendar mein daal do, मेरे शब्द मत बदलना	describe+calendarEvent	1		0	1	0
@@ -1991,13 +1991,13 @@ email me paagrs the first page of my manual pdf	pdfPages+>email	0		1	0	1
 यह पीडीएफ ke words copy karne hain jaldi	pdfText	0		1	0	1
 帮我这张图压到50k再改写这个 接着把这封邮件里的任务列出来 最后我写的东西念出来	shrinkImage+rewrite+actionItems+readAloud	0		1	0	0
 lo faccio ogni settimana: metti i sottotitoli a il mio video e dopo questo dev andare 2x più svelto e alla fine togli l'audio da questo	videoCaptions+videoSpeed+videoMute	0		1	0	0
-hey tenzy what am i supposed to do now, it's all in the article	actionItems	0		1	0	0
+hey tenzy what am i supposed to do now, it's all in the article	actionItems	0		1	0	1
 えっと 写メを絵画みたいに。そして絵文字モザイク。そして上司にwhatsappでありがとう	artFilter+emojiMosaic+>whatsapp	0		1	0	1
 ピザを注文して	none	0		1	0	0
-ich will kurzfassung bitte, dann den artikel als pdf und den absatz laut lesen	summarize+textPdf+readAloud	0		1	0	0
+ich will kurzfassung bitte, dann den artikel als pdf und den absatz laut lesen	summarize+textPdf+readAloud	0		1	0	1
 i want to put this on my blog, asap	none	0		1	0	0
 más corto y simpático y en voz alta por favor...	rewrite+readAloud	0		1	0	0
-sab clips ki ek film, धन्यवाद	@trailer	0		1	0	0
+sab clips ki ek film, धन्यवाद	@trailer	0		1	0	1
 deixa só 15s do começo de isso??	videoTrim	0		0	1	0
 इसे के लोगों को पहचान में न आने दो thanks :)	hideSensitive	0		1	0	0
 i want a tool for this: save page two on its own and after that cover the address in it	pdfPages+@pdfredact	0		1	0	0
@@ -2022,7 +2022,7 @@ sab clips ki ek film, speed mat badlo	@trailer	1		0	1	0
 achar meu celularr assobiando, nao muda minhas palavras	@findphone	1		0	1	0
 sign the image with my signature	stamp	0		1	0	1
 save as pdf	textPdf	0		1	0	0
-पहले यह मैसेज zor se padho, उसके बाद मेरे नोट्स का spanish में बदलो	readAloud+translate	0		1	0	0
+पहले यह मैसेज zor se padho, उसके बाद मेरे नोट्स का spanish में बदलो	readAloud+translate	0		1	0	1
 पहले इस पीडीएफ ke words copy karne hain, फिर ye text zor se padho	pdfText+readAloud	0		1	0	0
 もらったpdfのパスワードを外して、さらにこれを画像に。そしてこれを絵画みたいに。そして背景をぼかして。それとhanako@example.comにwhatsappで	@pdfprotect+@pdfconvert+artFilter+@media+>whatsapp	0		1	0	0
 añade a la persona de esta tarjeta rápido	businessCard	0		1	0	1
@@ -2038,7 +2038,7 @@ start with this: get the date and total of the receipt and then turn it into a f
 una suoneria da questa canzone...	@ringtone	0		1	0	1
 put a song behind this recording of the match, after that i need this without any noise	@videofx+videoMute	0		0	1	0
 能不能把图片变成素描 :)	artFilter	0		1	0	0
-erst hab quer gefilmt, richtig rum bitte und dann des kleiner machen und außerdem zeitlupe	videoRotate+videoShrink+videoSpeed	0		1	0	0
+erst hab quer gefilmt, richtig rum bitte und dann des kleiner machen und außerdem zeitlupe	videoRotate+videoShrink+videoSpeed	0		1	0	1
 mi pdf a menos de 50kb y después oculta datos del banco en esto y al final cambia el orden de las páginas	pdfShrink+@pdfredact+@pdfpages	0		1	0	0
 इसे कैलेंडर में डालो chhota mat karo	calendarEvent	1	calendarEvent	0	1	0
 convierte la grabación de una reunión en tareas para el trabajo!	speechText+actionItems	0		1	0	1
@@ -2064,12 +2064,12 @@ reduce the file size of that + open a chat with +44 20 7946 0958 and at the end 
 hack my ex's phone	none	0		1	0	0
 what kind of bug is in this pohto and after that shaer it with dad on whatsapp!	identify+>whatsapp	0		1	0	0
 语音放慢点	@audiomix	0		1	0	0
-veloce, questo video è di lato, giralo??	videoRotate	0		1	0	0
+veloce, questo video è di lato, giralo??	videoRotate	0		1	0	1
 えっと、まずビデオのいい場面を画像に。それとこれを絵画みたいに、顔は隠さないで.	videoStill+artFilter	0		0	1	0
 como eu faço pra tira os espaços sobrando, não muda minhas palavras.	cleanText	1		0	1	0
 変な声が入ってるから音を全部なくしてして、これをブーメランに、あと母にwhatsappで、音楽なしでできる？	videoMute+videoLoop+>whatsapp	1	videoMute	0	1	0
 could you just firtd put an emoji over every face. then cover the faces in this	emojiFaces+hideSensitive	0		1	0	0
-ça sent ll'arnqaue, pour moi	scamCheck	0		1	0	0
+ça sent ll'arnqaue, pour moi	scamCheck	0		1	0	1
 overview	@brief	0		1	0	1
 make the voice message in a pdf	speechText+textPdf	0		1	0	0
 turn a receipt into a return-by reminder	readText+returnBy	0		1	0	1
@@ -2089,20 +2089,20 @@ mi serve riduci una foto sotto 2 mb	shrinkImage	0		1	0	0
 जो मैंने लिखा zor se padho पूरा टेक्स्ट चाहिए, सार नहीं :)	readAloud	0		0	1	0
 start with this: make my class clip smaller and after that put a song behind it	videoShrink+@videofx	0		1	0	0
 este mensaje es falso pero antes que no pase de medio mega :)	shrinkImage+scamCheck	0		0	1	0
-bhai मेरा वीडियो को छोटा करो और आवाज़ बंद करो, उसके बाद ईमेल से भेजो	videoShrink+videoMute+>email	0		1	0	0
+bhai मेरा वीडियो को छोटा करो और आवाज़ बंद करो, उसके बाद ईमेल से भेजो	videoShrink+videoMute+>email	0		1	0	1
 quickly first put a song behind this clip of the house and also play this ten times faster and at the end no sound on this please if that's possible	@videofx+videoSpeed+videoMute	0		0	1	0
 jai besoin de fais une liste de choses à faire avec larticle	actionItems	0		1	0	1
 ちょっとこのリンクのqrコード作って、でもその前に録音をつなげて	@audiomix+makeQr	0		1	0	0
 photp of me in paris	@scenes	0		1	0	1
 まず長すぎる 大事なとこだけ。そして招待状がこれにある日付を登録して	summarize+calendarEvent	0		0	0	0
-कृपया इस वीडियो sau kb mein aa jaye, फिर sab clips ki ek film.	videoShrink+@trailer	0		1	0	0
+कृपया इस वीडियो sau kb mein aa jaye, फिर sab clips ki ek film.	videoShrink+@trailer	0		1	0	1
 mesurer la pièce, ne l'envoie pas	@measure	1		0	1	0
 summarise the meeting recording pls	@meetingnotes	0		1	0	0
 kannst du zuerst das pdf soll keiner ohne code öffnen und außerdem es unterschreiben	pdfLock+@pdfsign	0		0	1	0
 make sure my selfie doesn't give away where i live	stripLocation	0		1	0	1
 find duplicate photos	@cleanup	0		1	0	1
 お願い、電気を消して	none	0		1	0	0
-यह बिल कब भरना है, thanks	@sorted	0		1	0	0
+यह बिल कब भरना है, thanks	@sorted	0		1	0	1
 morning summary!	@brief	0		1	0	0
 fuegos artificiales en el vídeo si se puede	videoCelebrate	0		1	0	1
 merge two videos	@trailer	0		1	0	0
@@ -2130,10 +2130,10 @@ não quero que vejam minha cara em essa foto + traduz isso para italiano	hideSen
 すみません、この動画を2xにして、さらに妹にwhatsappで	videoSpeed+>whatsapp	0		1	0	0
 devo unisci i miei video + togli l'audio da questo niente musica veloce.	@trailer+videoMute	1	videoMute	0	1	0
 सुनो mera video 4mb se kam, yaar	videoShrink	0		1	0	0
-also, kundenkarten aufs handy	@wallet	0		1	0	0
+also, kundenkarten aufs handy	@wallet	0		1	0	1
 put a song behind this cat video and also grab a frame from it...	@videofx+videoStill	0		1	0	1
 まずこれを絵画みたいにあと短くて感じよくほしい	artFilter+rewrite	0		1	0	1
-zuerst das kleiner machen danach es liegt auf der seite dreh es und zum schluss es für snapchat fertig machen	videoShrink+videoRotate+postTo	0		1	0	1
+zuerst das kleiner machen danach es liegt auf der seite dreh es und zum schluss es für snapchat fertig machen	videoShrink+videoRotate+postTo	0		1	0	0
 den clip kleiner machen ohne musik	videoShrink	0		0	1	0
 留守電を文字にして英語に翻訳して急いでる?	speechText+translate	0		1	0	1
 किसी को पता न चले इसे कहाँ ली thanks??	stripLocation	0		1	0	1
@@ -2147,7 +2147,7 @@ vorrei chi ha vinto	none	0		1	0	0
 morning summary + share it with bob@example.com on whastapp	@brief+>whatsapp	0		1	0	0
 dashboard light wifi not working	@fixit	0		0	1	0
 quickly turn one of my photos of the router label into a join code	wifiQr	0		1	0	1
-sttart recording, then share it with bob@example.com on whatsapp	@voice+>whatsapp	0		1	0	0
+sttart recording, then share it with bob@example.com on whatsapp	@voice+>whatsapp	0		1	0	1
 play this video double speed faster	videoSpeed	0		1	0	1
 abos	@subfinder	0		1	0	1
 je veux un outil qui fait ça : écris ce que je dis dans ma video. ensuite mets ça en portrait et puis commande-moi une pizza	videoCaptions+videoVertical+none	0		1	0	0
@@ -2160,7 +2160,7 @@ meu pdf abaixo de 2 mb	pdfShrink	0		1	0	0
 escribir en mi pdf y también esto a menos de medio mega rápido.	@pdfform+pdfShrink	0		1	0	0
 was steht in diesem qr code, ohne filter!	readCode	1		0	1	0
 हर शुक्रवार: यह बिल कब भरना है	@sorted	0		1	0	0
-मेरी फोटो के बारे में बताओ, uske baad इसे कैलेंडर में डालो	describe+calendarEvent	0		1	0	0
+मेरी फोटो के बारे में बताओ, uske baad इसे कैलेंडर में डालो	describe+calendarEvent	0		1	0	1
 这是什么	identify	0		1	0	1
 commande-moi une pizza, c'est urgent	none	0		1	0	0
 put that in a cd lol.	none	0		1	0	0
@@ -2210,15 +2210,15 @@ je fais ça chaque semaine : ça sent l'arnaque	scamCheck	0		1	0	0
 图片里的人都打上马赛克，大小别动...	hideSensitive	0		0	1	0
 fammi uno strumento per questo: un fotogramma di questo video, poi questo messaggio è falso	videoStill+scamCheck	0		1	0	0
 flashlight	@flashlight	0		1	0	1
-save page ten on its own. then scan a document, and phone tom	pdfPages+@docs+none	0		1	0	0
+save page ten on its own. then scan a document, and phone tom	pdfPages+@docs+none	0		1	0	1
 me gustaría fuegos artificiales en la grabación del partido	videoCelebrate	0		1	0	1
 mesurer la pièce	@measure	0		1	0	1
 यह फोटो में क्या लिखा है spanish में बताओ, उसके बाद is letter zor se padho :)	translate+readAloud	0		1	0	0
 oye tenzy quita el fondo de esta foto?	cutout	0		1	0	0
 my pdf is too big to email + it sounds rude, make it nicer	pdfShrink+rewrite	0		1	0	0
 bundle	@zipmaker	0		1	0	1
-combien j'ai payé et quand d'après le ticket + ça sent l'arnaque et à la fin passe cette lettre en espagnol	pullReceipt+scamCheck+translate	0		1	0	1
-किसी को पता न चले meri photo कहाँ ली, फिर ise को स्केच बनाओ और आखिर में ye message zor se padho	stripLocation+artFilter+readAloud	0		1	0	0
+combien j'ai payé et quand d'après le ticket + ça sent l'arnaque et à la fin passe cette lettre en espagnol	pullReceipt+scamCheck+translate	0		1	0	0
+किसी को पता न चले meri photo कहाँ ली, फिर ise को स्केच बनाओ और आखिर में ye message zor se padho	stripLocation+artFilter+readAloud	0		1	0	1
 baloes de aniversrio em o clipe??	videoCelebrate	0		1	0	1
 mi serve il sito dice che questa foto è troppo grande per me	shrinkImage	0		1	0	1
 me gustaría convierte el vídeo en un archivo de audio sin subtítulos	videoAudio	0		0	1	0
@@ -2242,7 +2242,7 @@ regroupe cinq photos dans un pdf, ne coupe rien, c'est urgent	photoPdf	1		0	1	0
 compartirr mi contacto como código qr	contactQr	0		1	0	0
 お願い、メリットとデメリット :)	@thinking	0		1	0	0
 ねえ、契約書のpdfのパスワードを外して、あとhanako@example.comにwhatsappで??	@pdfprotect+>whatsapp	0		1	0	0
-veloce, prima lo screenshot stile fumetto e dopo converti questo in jpg per me	artFilter+convertImage	0		1	0	0
+veloce, prima lo screenshot stile fumetto e dopo converti questo in jpg per me	artFilter+convertImage	0		1	0	1
 えっと、犬だけにして、庭はいらない。それとこれを絵画みたいに	cutout+artFilter	0		0	1	0
 कृपया pehle इस वीडियो 10 एमबी mein aa jaye और फिर sab clips ki ek film	videoShrink+@trailer	0		1	0	0
 plz मेरी फोटो के बारे में बताओ	describe	0		1	0	1
@@ -2250,7 +2250,7 @@ come faccio a taglia la fine di la canzone!	@audioedit	0		0	1	0
 open a file	@fileviewer	0		1	0	1
 絵文字モザイク、そのあとこれを絵画みたいに、最後にリストをエクセルにくれる？	emojiMosaic+artFilter+makeTable	0		1	0	1
 yo put this recording in a pdf	speechText+textPdf	0		1	0	1
-allora, questo due volte più veloce e togli l'audio da questo...	videoSpeed+videoMute	0		1	0	0
+allora, questo due volte più veloce e togli l'audio da questo...	videoSpeed+videoMute	0		1	0	1
 犬の写真を白黒にして小さくしてくれる？	artFilter+shrinkImage	0		1	0	1
 make the footage smaller	videoShrink	0		1	0	1
 cover the faces in this & what kind of bug is in that & open a chat with +91 98765 43210	hideSensitive+identify+chatLink	0		1	0	0
@@ -2260,7 +2260,7 @@ cómo puedo léeme esta carta con toda la duración	readAloud	1		0	1	0
 poui converti il mio selfie in webp	convertImage	0		1	0	1
 make www.example.org/news not spy on people. then share it with the school on whatsapp	cleanLinks+>whatsapp	0		0	1	0
 i want to cover the address in it	@pdfredact	0		1	0	1
-nn cambiare le mie parole, togli i doppioni dalla lista, dai	@texttools	0		1	0	0
+nn cambiare le mie parole, togli i doppioni dalla lista, dai	@texttools	0		1	0	1
 visa photo under one megabyte & it should go to my boss by mail	passportPhoto+shrinkImage+>email	0		1	0	0
 comment je peux d'abord mets un filigrane sur cette phoot et compresse ça et fais une liste de choses à faire avec ce imal pas de musique	watermark+shrinkImage+actionItems	1		0	1	0
 पहले मेरी फोटो में क्या लिखा है gujarati में बताओ aur phir calendar mein daal do!	translate+calendarEvent	0		1	0	0
@@ -2268,7 +2268,7 @@ laundry symbols	@fixit	0		1	0	1
 make the voice message louder, don't cut it	@audioclean	0		0	1	0
 plz इसे के बारे में बताओ	describe	0		1	0	1
 j'ai besoin de passe l'artile en polonais stp??	translate	0		1	0	1
-preciso primeiro poe legenda em o clipe, em seguida roda isso, por ultimo isso pra frente e pra tras pro trabalho...	videoCaptions+videoRotate+videoLoop	0		1	0	0
+preciso primeiro poe legenda em o clipe, em seguida roda isso, por ultimo isso pra frente e pra tras pro trabalho...	videoCaptions+videoRotate+videoLoop	0		1	0	1
 balões de aniversário em esse vídeo	videoCelebrate	0		1	0	1
 pls spirit level!	@instruments	0		1	0	1
 ise tool ki tarah save karo: abhi sun nahi sakta, ऑडियो mein kya bola hai, uske baad calendar mein daal do	speechText+calendarEvent	0		0	1	0
@@ -2280,12 +2280,12 @@ could you nobody should recognise my voice and also speed it up	voiceChange+@aud
 add it on dropbox	none	0		1	0	0
 let me say this letter to me in portuguese & share it with tom on whatsapp??	readText+translate+readAloud+>whatsapp	0		1	0	1
 so basically visa photo under five mb :)	passportPhoto+shrinkImage	0		1	0	0
-fica só os primeiros meio minuto e também o whatsapp n aceita isso, muito pesado, em seguida põe legenda em isso e no final deixa isso mudo valeu	videoTrim+videoShrink+videoCaptions+videoMute	1	videoMute	0	1	0
+fica só os primeiros meio minuto e também o whatsapp n aceita isso, muito pesado, em seguida põe legenda em isso e no final deixa isso mudo valeu	videoTrim+videoShrink+videoCaptions+videoMute	1	videoTrim+videoMute	0	1	0
 先看不懂，换成意大利语，然后把这条短信里的任务列出来麻烦了	translate+actionItems	0		1	0	1
 coupe ça à 8s...	videoTrim	0		1	0	0
 convierte un recibo en un recordatorio de devolución.	readText+returnBy	0		1	0	1
-bon dabord écris ce que je dis dans cette vidéo ensuite mets ça à la verticale et à la fin un boomerang de ça ensuite achète des places	videoCaptions+videoVertical+videoLoop+none	0		1	0	1
-play the movie i filmed three times faster, it's urgent	videoSpeed	0		1	0	0
+bon dabord écris ce que je dis dans cette vidéo ensuite mets ça à la verticale et à la fin un boomerang de ça ensuite achète des places	videoCaptions+videoVertical+videoLoop+none	0		1	0	0
+play the movie i filmed three times faster, it's urgent	videoSpeed	0		1	0	1
 save this person	businessCard	0		1	0	1
 मेरे पासपोर्ट की फोटो ढूंढो, filter mat lagao!	@memory	1		0	1	0
 move the last page to the front	@pdfpages	0		1	0	1
@@ -2295,30 +2295,30 @@ quiya el fondo de la foto d mi perro y en voz alta por favor, por último quita 
 ちょっと犬の写真を絵画みたいに、次に犬だけにして、庭はいらない、次にhanako@example.comにwhatsappでほしい	artFilter+cutout+>whatsapp	0		0	1	0
 读一下发票信息给我	pullReceipt	0		1	0	1
 ohne übersetzung, kurzfassung bitte	summarize	0		0	1	0
-retire la dernière page de un pdf, stp	@pdfpages	0		1	0	0
+retire la dernière page de un pdf, stp	@pdfpages	0		1	0	1
 meine notizen als pdf ohne übersetzung für mich	textPdf	0		0	1	0
 visiting card ko contacts mein daalo...	businessCard	0		1	0	1
 put me in space	@scenes	0		1	0	1
 first make one pdf & cut this up so each page is its own file :)	photoPdf+@docs	0		1	0	0
-cómo puedo oculta datos del banco en un pdf, después escribir en esto...	@pdfredact+@pdfform	0		1	0	0
-यह फोटो के लोगों को पहचान में न आने दो phir मेरे नोट्स को gujarati में करो, please	hideSensitive+translate	0		1	0	0
+cómo puedo oculta datos del banco en un pdf, después escribir en esto...	@pdfredact+@pdfform	0		1	0	1
+यह फोटो के लोगों को पहचान में न आने दो phir मेरे नोट्स को gujarati में करो, please	hideSensitive+translate	0		1	0	1
 save page 3 on its own and then turn the pages of it :)	pdfPages+@pdfpages	0		1	0	0
-write a description of this and then what am i supposed to do now, it's all in it, and finally in a nutshell what does it say + share it with dad on wahtsapp for work cherrrs!	describe+actionItems+summarize+>whatsapp	0		1	0	0
+write a description of this and then what am i supposed to do now, it's all in it, and finally in a nutshell what does it say + share it with dad on wahtsapp for work cherrrs!	describe+actionItems+summarize+>whatsapp	0		1	0	1
 j'aimerais résumer une page web en 3 phrases stp	pageText+summarize	0		1	0	0
 quero comprime a foto do meu cachorro e aí isso com 413 x 200 exatos	shrinkImage+resizePhoto	0		1	0	0
 先改写这条短信然后把文章里的任务列出来然后这段文字念出来 最后给我个简短版麻烦了	rewrite+actionItems+readAloud+summarize	0		1	0	1
 watermark five photos with john smith photography and make one pdf	watermark+photoPdf	0		1	0	1
 mil my accountant apge 5 of the dpf i got :)	pdfPages+>email	0		1	0	0
-dessine sur le pdf + fusionne plusieurs pdf, ensuite allège ça et puis retire la dernière page de ça	@pdfannotate+@docs+pdfShrink+@pdfpages	0		1	0	0
-questo messaggio è falso + togli i doppioni dalla lista, infine sistema l'articolo...	scamCheck+@texttools+cleanText	0		1	0	0
+dessine sur le pdf + fusionne plusieurs pdf, ensuite allège ça et puis retire la dernière page de ça	@pdfannotate+@docs+pdfShrink+@pdfpages	0		1	0	1
+questo messaggio è falso + togli i doppioni dalla lista, infine sistema l'articolo...	scamCheck+@texttools+cleanText	0		1	0	1
 fix it	@fixit	0		1	0	1
 把咳嗽那段剪掉，接着这个放慢点，接着当闹钟声音	@audioedit+@audiomix+@ringtone	0		1	0	0
 sab clips ki ek film लेकिन उससे पहले यह वीडियो 3mb mein aa jaye...	videoShrink+@trailer	0		1	0	0
 j'ai besoin de dessine sur le document, si possible	@pdfannotate	0		1	0	0
-rebuild this snap out of emojis & it sounds rude, make it nicer	emojiMosaic+rewrite	0		1	0	0
+rebuild this snap out of emojis & it sounds rude, make it nicer	emojiMosaic+rewrite	0		1	0	1
 まず絵文字モザイク。それと背景をぼかしてお願い	emojiMosaic+@media	0		1	0	0
 is there a way to should i rent or buy a car it's urgent	@thinking	0		1	0	1
-first what private stuff inside one of my photos, then make it a pdf. then move the last page to the front. then save page four on its own	stripLocation+photoPdf+@pdfpages+pdfPages	0		1	0	0
+first what private stuff inside one of my photos, then make it a pdf. then move the last page to the front. then save page four on its own	stripLocation+photoPdf+@pdfpages+pdfPages	0		1	0	1
 my voice memo is too quiet, don't cut it	@audioclean	0		0	1	0
 この手紙を読み上げて、それから録音をつなげて、要約しないで	readAloud+@audiomix	0		0	1	0
 i have to don't remove the gps, wanted poster with my face for work	@scenes	0		0	1	0
@@ -2355,7 +2355,7 @@ escribir en el documento. luego léeme este texto y después junta dos canciones
 hilf mir mach die sperre weg dringend	@pdfprotect	0		1	0	0
 instruments	@instruments	0		1	0	1
 i have to stamp several photos with "save the date" n make one pdf	watermark+photoPdf	0		1	0	1
-पहले contract wali pdf ke words copy karne hain, uske baad यह मैसेज zor se padho	pdfText+readAloud	0		1	0	0
+पहले contract wali pdf ke words copy karne hain, uske baad यह मैसेज zor se padho	pdfText+readAloud	0		1	0	1
 o melhor momento de o vídeo do jogo em imagem	videoStill	0		1	0	1
 vorrei trova i link in questa mail e anche sistema quello che ho scritto e anche togli i doppioni dalla lista	pullDetails+cleanText+@texttools	0		1	0	0
 kontakte exportieren	@contacts	0		1	0	1
@@ -2371,7 +2371,7 @@ i need to give me the video of my kid with no sound + freeze one frame of it and
 don't write anythinh on it, cut out the shoes for my shop	cutout	1		0	1	0
 don't make the video smaller put a song behind the video of my kid, then play it double speed faster	@videofx+videoSpeed	0		0	1	0
 make that a heic pls	convertImage	0		1	0	1
-das datum vom flyer in den kalender, dann per whatsapp schicken	calendarEvent+>whatsapp	0		1	0	0
+das datum vom flyer in den kalender, dann per whatsapp schicken	calendarEvent+>whatsapp	0		1	0	1
 what are we meant to do according to this letter	actionItems	0		1	0	1
 s'il te plaît d'abord floute les visages sur mon selfie. ensuite regroupe ces photos dans un pdf. ensuite dessine sur ça et aussi allège ça	hideSensitive+photoPdf+@pdfannotate+pdfShrink	0		1	0	1
 kontakte exportieren, keine untertitel, wäre super	@contacts	1		0	1	0
@@ -2380,8 +2380,8 @@ chi ha into	none	0		1	0	0
 une las capturas en una larga	@stitch	0		1	0	1
 ehi tenzy tieni l'immagine e togli l'audio di il video della partita	videoMute	1	videoMute	0	1	0
 सुनो मुझे बच्चों के चेहरे धुंधले कर दो, क्रॉप मत करना	hideSensitive	0		0	1	0
-die pdf datei unterschreiben, geht des	@pdfsign	0		1	0	0
-please compass, for work?	@instruments	0		1	0	0
+die pdf datei unterschreiben, geht des	@pdfsign	0		1	0	1
+please compass, for work?	@instruments	0		1	0	1
 prima togli i doppioni dalla lista. poo questo messaggio è falso, dopo trova i link in questo non tradurlo se si può	@texttools+scamCheck+pullDetails	1		0	1	0
 cambia el oorden de las pgáinas	@pdfpages	0		1	0	1
 este mensaje es falso y luego en voz alta por favor y luego abrir chat con un número desconocido, por favor	scamCheck+readAloud+chatLink	0		1	0	0
@@ -2401,7 +2401,7 @@ ye video का साइज़ घटाओ	videoShrink	0		1	0	1
 is there a way to sign and date the pdf i got and after that share it with dad on whatsapp.	@pdfsign+>whatsapp	0		1	0	1
 看不懂 换成韩语	translate	0		1	0	1
 मैं चाहता हूँ कि is photo का बैकग्राउंड हटाकर स्टिकर बनाओ	cutout+sticker	0		1	0	1
-schnell das video vom fußball liegt auuf der seite, dreh es??	videoRotate	0		1	0	0
+schnell das video vom fußball liegt auuf der seite, dreh es??	videoRotate	0		1	0	1
 リンクが長すぎる、余計なの取って。そして目が疲れた、読んでください	cleanLinks+readAloud	0		1	0	1
 改写我写的东西，位置信息留着	rewrite	0		0	1	0
 ツールとして保存：これを絵画みたいに、でもその前にこれのいい場面を画像に	videoStill+artFilter	0		1	0	0
@@ -2446,19 +2446,19 @@ neccesito primero tapa las caras en una ftoo y también guarda esto en webp + l�
 我要一个工具来先给图片加水印，然后把这封邮件读给我听	watermark+readAloud	0		1	0	1
 puedes más corto y simpático	rewrite	0		1	0	1
 plz play this clip half speed faster, without a watermark	videoSpeed	1		0	1	0
-kya tum ye message का स्पेनिश में बदलो, uske baad यह मैसेज zor se padho	translate+readAloud	0		1	0	0
+kya tum ye message का स्पेनिश में बदलो, uske baad यह मैसेज zor se padho	translate+readAloud	0		1	0	1
 trova i link in quello che ho scritto, niente riassunto	pullDetails	0		0	1	0
 ピザを注文して	none	0		1	0	0
 devo fai sembrare una voce un gigante	voiceChange	0		1	0	0
 mi serve togli i doppioin dalla lissta per alvoro	@texttools	0		1	0	1
-rápido, más corto y simpático, para el trabajo.	rewrite	0		1	0	0
+rápido, más corto y simpático, para el trabajo.	rewrite	0		1	0	1
 tapa las caras ne la foto de ayer y llama a mi madre	hideSensitive+none	1		0	1	0
 junta dos canciones??	@audiomix	0		1	0	0
 swap the pages of my pdf	@pdfpages	0		1	0	1
 make dis a doc	speechText	0		1	0	1
-sag mir was auf ein foto steht, auf englisch fur die arbeit	translate	0		1	0	0
+sag mir was auf ein foto steht, auf englisch fur die arbeit	translate	0		1	0	1
 notification sound from the audio, no audio...	@ringtone	1		0	1	0
-passe mon selfie en png. ensuite fais une liste de choses à faire avec l'article, merci	convertImage+actionItems	0		1	0	0
+passe mon selfie en png. ensuite fais une liste de choses à faire avec l'article, merci	convertImage+actionItems	0		1	0	1
 comment j peux enlever une tache de vin	@fixit	0		1	0	1
 vergleich die angebote auf es, und diese nachricht als audio	priceCompare+readAloud	0		1	0	0
 hack my ex's phone?	none	0		1	0	0
@@ -2472,10 +2472,10 @@ guarda sto como herramienta: junta dos canciones y tambéin escribe lo que dice 
 网络	@network	0		1	0	1
 extract jst the sound of that video + sumarise the meeting recording and also share iit with bob@example.com on whatsapp, for work :)	videoAudio+@meetingnotes+>whatsapp	0		1	0	0
 please यह बिल कब भरना है.	@sorted	0		1	0	1
-quickly make the concert image a jpeg, then hide the number plate in this. then put that on a cd, it's urgent	convertImage+hideSensitive+none	0		1	0	0
+quickly make the concert image a jpeg, then hide the number plate in this. then put that on a cd, it's urgent	convertImage+hideSensitive+none	0		1	0	1
 这是什么，脸不要遮	identify	1		0	1	0
 come cjeido un aumento :)	@thinking	0		0	0	0
-un fotogramma di questo. poi converti questo in jpg. poi questo fatta di emoji, veloce	videoStill+convertImage+emojiMosaic	0		1	0	0
+un fotogramma di questo. poi converti questo in jpg. poi questo fatta di emoji, veloce	videoStill+convertImage+emojiMosaic	0		1	0	1
 cuanto paga cada uno	@billsplit	0		1	0	1
 tenzy、このpdfのパスワードを外して	@pdfprotect	0		1	0	0
 bitte mach ein diagramm aus der tabelle	none	0		1	0	0
@@ -2495,9 +2495,9 @@ stamp my cat pictures with merry christmas mum and make one pdf!	watermark+photo
 turn a receipt into a return-by reminder lol	readText+returnBy	0		1	0	1
 oye tenzy léeme este mensaje	readAloud	0		1	0	0
 jus speedometter	@gpsdash	0		1	0	1
-mi serve leva l'ultima pagina da il mio pdf, dopo trova i link in questo, infine sistema questo messaggio	@pdfpages+pullDetails+cleanText	0		1	0	0
+mi serve leva l'ultima pagina da il mio pdf, dopo trova i link in questo, infine sistema questo messaggio	@pdfpages+pullDetails+cleanText	0		1	0	1
 füge die screenshots zu einem langen bild kein pdf	@stitch	0		0	1	0
-regroupe les photos des vacances dans un pdf et aussi fusionne plusieurs pdf et à la fin compresse ça	photoPdf+@docs+pdfShrink	0		1	0	1
+regroupe les photos des vacances dans un pdf et aussi fusionne plusieurs pdf et à la fin compresse ça	photoPdf+@docs+pdfShrink	0		1	0	0
 scan a document for work	@docs	0		1	0	1
 给我个简短版	summarize	0		1	0	1
 加密相册	@vault	0		1	0	1
@@ -2506,7 +2506,7 @@ scan a document for work	@docs	0		1	0	1
 floute les visages sur mon selfie du mariage c'est urgent.	hideSensitive	0		1	0	1
 would you don't read it out loud, this email as an excel sheet, for me	makeTable	1		0	1	0
 abrir chat con un número desconocido, luego léeme este párrafo, luego qué ha dicho en esto, escríbemelo, deja el fondo	chatLink+readAloud+speechText	1		0	1	0
-put this song in a pdf, then share it with the school on whatsapp	speechText+textPdf+>whatsapp	0		1	0	0
+put this song in a pdf, then share it with the school on whatsapp	speechText+textPdf+>whatsapp	0		1	0	1
 sign and date the document	@pdfsign	0		1	0	1
 यह पीडीएफ ke words copy karne hain, उसके बाद यह टेक्स्ट का अंग्रेजी में बदलो aur last mein is email zor se padho	pdfText+translate+readAloud	0		1	0	0
 ich will das datum vom flyer in denn kalender??	calendarEvent	0		1	0	1
@@ -2522,7 +2522,7 @@ pdf eenrolllment	@pdfform	0		1	0	1
 जल्दी से bina delete kiye jagah banao काम के लिए	@reclaim	0		0	1	0
 limpia https://shop.example.com/a?utm_source=x para mi	cleanLinks	0		1	0	0
 पहले मेरे नोट्स zor se padho, उसके बाद meeting mein hoon, गाना text mein do?	readAloud+speechText	0		1	0	0
-also, bitte erst ist das betrug. dann den absatz als csv für mich bitte?	scamCheck+makeTable	0		1	0	0
+also, bitte erst ist das betrug. dann den absatz als csv für mich bitte?	scamCheck+makeTable	0		1	0	1
 je m'engage à quoi	@terms	0		1	0	1
 https://shop.example.com/a?utm_source=xのqrコード作ってさらに書いた文を短く書き直して 最後に招待状がこれにある 日付を登録して...	makeQr+rewrite+calendarEvent	0		1	0	0
 可以帮我先没广告的网址文章，再把这段文字读出来，之后把这条短信里的任务列出来，不要翻译	pageText+readAloud+actionItems	1		0	1	0
@@ -2538,7 +2538,7 @@ how can i put a recording into a pdf & send it to the school	speechText+textPdf+
 pls phone my brother asp	none	0		1	0	0
 ça sent l'arnaque mais avant transcris ça	speechText+scamCheck	0		1	0	0
 做个工具：读一下发票信息。然后给我个简短版并且看不懂换成德语最后改写这条短信	pullReceipt+summarize+translate+rewrite	0		1	0	1
-leva l'ultima pagina da un pdf, se si puo	@pdfpages	0		1	0	0
+leva l'ultima pagina da un pdf, se si puo	@pdfpages	0		1	0	1
 compass	@instruments	0		1	0	1
 कृपया मेरा दिन प्लान करो, भेजना मत	@untangle	0		0	1	0
 番号を保存せずにwhatsapp	chatLink	1	chatLink	0	1	0
@@ -2560,7 +2560,7 @@ primeiro o pdf abaixo de dois megas e copia as palavras de isso e traduz isso pa
 ye photo के बारे में बताओ phir calendar mein daal do	describe+calendarEvent	0		1	0	1
 i'd like to photos that change whi the song, without captions	@beatreel	1		0	1	0
 per favpre riassumi una pgina web i 3 frasi	pageText+summarize	0		1	0	0
-zuerst das ist mir zu lang, was ist wichtig, und den brief als csv	summarize+makeTable	0		1	0	0
+zuerst das ist mir zu lang, was ist wichtig, und den brief als csv	summarize+makeTable	0		1	0	1
 能不能先裁剪我的照片，还要读一下发票信息。然后把这封邮件里的任务列出来。然后把这个读给我听	@media+pullReceipt+actionItems+readAloud	0		1	0	1
 en voz slta x favor perp antes más corto y simpático :)	rewrite+readAloud	0		1	0	0
 存成工具：给昨天拍的照片加水印，然后给我个简短版	watermark+summarize	0		1	0	1
@@ -2568,7 +2568,7 @@ no quites el lugar, quita el fondo de la captura!	cutout	0		0	1	0
 जल्दी से पहले मेरे नोट्स zor se padho और meeting mein hoon, mera voice note लिखकर दो...	readAloud+speechText	0		1	0	0
 metti i sottotitoli a la clip	videoCaptions	0		1	0	1
 plz calendar mein daal do...	calendarEvent	0		1	0	1
-erst n pdf unterschreiben und schreib das hier bseser und zum schluss den absatz als pdf	@pdfsign+rewrite+textPdf	0		1	0	1
+erst n pdf unterschreiben und schreib das hier bseser und zum schluss den absatz als pdf	@pdfsign+rewrite+textPdf	0		1	0	0
 what kind of bug is in the picture dont make it smaller	identify	1		0	1	0
 mets un filigrane sur l'image des enants et puis envoie-le par sms à ma sœur	watermark+>message	0		1	0	0
 hi, i need you to would you i need it without any noise	videoMute	0		0	1	0
@@ -2579,7 +2579,7 @@ hi, i need you to would you i need it without any noise	videoMute	0		0	1	0
 zuerst das lied in mp3 umwandeln, und andere sollen meine nummer scannen können und dann wandle es in ein jpg um lg	@audioconvert+contactQr+convertImage	0		1	0	0
 stamp the pictures from my trip with for rent application only and make one pdf	watermark+photoPdf	0		1	0	0
 मुझे पीडीएफ नहीं calendar mein daal do लेकिन उससे पहले तस्वीर को स्केच बनाओ	artFilter+calendarEvent	1	calendarEvent	0	1	0
-pehle किसी को पता न चले मेरी फोटो कहाँ ली, उसके बाद सबके चेहरे छुपा दो	stripLocation+hideSensitive	0		1	0	0
+pehle किसी को पता न चले मेरी फोटो कहाँ ली, उसके बाद सबके चेहरे छुपा दो	stripLocation+hideSensitive	0		1	0	1
 side by side	@collage	0		1	0	1
 ogni venerdì: tutta la durata, presentazione di foto con musica e anche togli l'audio da questo, dopo un fotogramma di questo, dopo questo stile fumetto	@animate+videoMute+videoStill+artFilter	1		0	1	0
 tprnar pesuqisável	@pdfsearchable	0		1	0	1
@@ -2587,7 +2587,7 @@ tprnar pesuqisável	@pdfsearchable	0		1	0	1
 make this url not spy on people, after that it sounds rude, make it nicer	cleanLinks+rewrite	0		0	1	0
 इसे कैलेंडर में डालो, अनुवाद मत करना	calendarEvent	1		0	1	0
 toda evz que eu escolher uma: velocidade da minha internet	@network	0		1	0	0
-screenshot को स्केच बनाओ aur इसे के बारे में बताओ aur calendar mein daal do, please.	artFilter+describe+calendarEvent	0		1	0	0
+screenshot को स्केच बनाओ aur इसे के बारे में बताओ aur calendar mein daal do, please.	artFilter+describe+calendarEvent	0		1	0	1
 エアコンを消してお願い	none	0		1	0	0
 a evr, primeroo quita el fondo de la foto de mi perro, luego que no pase de medio mega	cutout+shrinkImage	0		0	1	0
 senza filigrana, la foto del mio cmae fatta di meoji	emojiMosaic	0		0	1	0
@@ -2621,14 +2621,14 @@ should i rent or buy a car asap	@thinking	0		1	0	1
 给我个简短版。然后用信息发给妈妈 保留全长	summarize+>message	1	summarize+>message	0	1	0
 i'd like to extract the sound from this wedding clip keep it wide	videoAudio	0		0	1	0
 je veux un outil qui fait ça : fais une liste de choses à faire avec cette lettre, ensuite ça sent l'arnaque. ensuite compte les mots	actionItems+scamCheck+@texttools	0		1	0	0
-tus precios, en pdf y en facturas	@pricelist	0		1	0	0
+tus precios, en pdf y en facturas	@pricelist	0		1	0	1
 मुझे पहले किसी को पता न चले screenshot कहाँ ली और visiting card ko contacts mein daalo प्लीज़	stripLocation+businessCard	0		1	0	1
 read my emails	none	0		1	0	0
 kundenkarten aufs handy und außerdem druck das aus	@wallet+none	0		1	0	1
 すみません、絵文字モザイク、あと電気をつけて、位置情報は残して	emojiMosaic+none	0		0	1	0
 email me pages 4-11 of this cv, pls	pdfPages+>email	0		1	0	0
 रंग का नाम जानें या अलग तरह देखें	@colorvision	0		1	0	0
-i'd like to rebuild it out of emojis, and make this a jpeg	emojiMosaic+convertImage	0		1	0	0
+i'd like to rebuild it out of emojis, and make this a jpeg	emojiMosaic+convertImage	0		1	0	1
 cover the faces in this snap & too long didn't read	hideSensitive+summarize	0		0	1	0
 お願い、契約書のpdfのパスワードを外して。そしてこれを画像に、あと招待状がこれにある、日付を登録して	@pdfprotect+@pdfconvert+calendarEvent	0		1	0	0
 liste de prix	@pricelist	0		1	0	1
@@ -2638,7 +2638,7 @@ esto lo hago cada semana: elimina el gps y luego cuánto pagué según el recibo
 ねえ、録音をつなげて	@audiomix	0		1	0	0
 मैं चाहता हूँ कि abhi sun nahi sakta मेरा वॉइस नोट mein kya bola hai uske baad is email को जापानी में अनुवाद करो और इसे कैलेंडर में डालो	speechText+translate+calendarEvent	0		0	1	0
 could you morning summary	@brief	0		1	0	0
-turn this printed table into a csv then share it with dad on whatsapp, lol	@scancsv+>whatsapp	0		1	0	0
+turn this printed table into a csv then share it with dad on whatsapp, lol	@scancsv+>whatsapp	0		1	0	1
 every word of this in turkish, no summary, if that's possible	translate	0		0	1	0
 这是什么，再把这个读给我听，别去背景麻烦了	identify+readAloud	0		0	1	0
 急ぎで、まず契約書のpdfのパスワードを外して、次にこれを画像に、次に長すぎる、大事なとこだけ、次にメモを丁寧に書き直して	@pdfprotect+@pdfconvert+summarize+rewrite	0		0	0	0
@@ -2668,7 +2668,7 @@ floute les visages sur ca	hideSensitive	0		1	0	1
 dieses foto als jpeg datei schnell	convertImage	0		1	0	1
 कृपया bina delete kiye jagah banao, अभी	@reclaim	0		0	1	0
 una suoneria da questa canzone ma prima voce da robot.	voiceChange+@ringtone	0		1	0	0
-cuándo vence esta factura, es urgente!	@sorted	0		1	0	0
+cuándo vence esta factura, es urgente!	@sorted	0		1	0	1
 急ぎで 留守電を文字にして日本語に翻訳して	speechText+translate	0		1	0	1
 hi, i need you to hack my ex's phone	none	0		0	0	0
 quiero deja el vídeo en 100 kb y también fuegos artificiales en esto	videoShrink+videoCelebrate	1		0	1	0
@@ -2676,7 +2676,7 @@ quiero deja el vídeo en 100 kb y también fuegos artificiales en esto	videoShri
 看不懂，换成日语...	translate	0		1	0	1
 hé tenzy coupe ça à une demi-minute	videoTrim	0		1	0	0
 use this as my ringtone, please	@ringtone	0		1	0	0
-rápido, elimina el gps	stripLocation	0		1	0	0
+rápido, elimina el gps	stripLocation	0		1	0	1
 diese aufnahme in mp3 umwandeln	@audioconvert	0		1	0	0
 我想改写这封邮件，接着把这段文字里的任务列出来，不要翻译	rewrite+actionItems	1		0	1	0
 電気をつけてできる？	none	0		1	0	0
@@ -2723,7 +2723,7 @@ qu'est-ce que je peux manger ici sans gluten, ne coupe rien??	@menu	1		0	1	0
 is there a way to what kind of bug is in my picture, then share it with the landlord on whatsapp	identify+>whatsapp	0		1	0	0
 mete todo en un zip	@zipmaker	0		1	0	1
 変な声が入ってるから音を全部なくして。それとこれのいい場面を画像に。それと犬だけにして、庭はいらない	videoMute+videoStill+cutout	0		0	1	0
-veloce, telefono pieno	@cleanup	0		1	0	0
+veloce, telefono pieno	@cleanup	0		1	0	1
 ogni venerdì: prima voce da robot. poi trova i link in questo messaggio, dopo questo messaggio è falso e anche stampa questo	voiceChange+pullDetails+scamCheck+none	0		1	0	0
 id like to can u take the ending off this voice note then notification sound from it then call mum	@audioedit+@ringtone+none	0		1	0	0
 read the date and total from this receipt. then share it with bob@example.com on whatsapp.	pullReceipt+>whatsapp	0		1	0	1
@@ -2737,17 +2737,17 @@ escribir en el contrato en pdf si se puede	@pdfform	0		1	0	1
 make it into bullet points but before that make one pdf	photoPdf+summarize	0		1	0	0
 start with this: sign this image with my signature, after that nicer colours please and add this in google drive	stamp+enhance+none	0		1	0	0
 看不懂 换成西班牙语好吗	translate	0		1	0	1
-veloce, un fotogramma di il video, poi converti questo in jpeg è urgente	videoStill+convertImage	0		1	0	0
+veloce, un fotogramma di il video, poi converti questo in jpeg è urgente	videoStill+convertImage	0		1	0	1
 can you mail my brother pages the first page of the pdf i got	pdfPages+>email	0		1	0	1
 metti una pssword a il contratto in pdf e leva lultima pagina da questo	pdfLock+@pdfpages	0		1	0	1
 audio lab	@audiolab	0		1	0	0
 quiero una herramienta que haga esto: fuegos artificiales en un video	videoCelebrate	0		1	0	0
 black and white version of this picture then i need to sign this form, it's a photo, don't remove the gps	artFilter+stamp	0		0	1	0
 vorrei un fotogramma di questo video, senza musica	videoStill	1		0	1	0
-sab clips ki ek film, अभी	@trailer	0		1	0	0
+sab clips ki ek film, अभी	@trailer	0		1	0	1
 इसके लिए टूल बनाओ: ise को स्केच बनाओ	artFilter	0		1	0	0
 get the date from my receipt & open a chat with +44 20 7946 0958 but i want all of it, no summary pls	pullReceipt+chatLink	1		0	1	0
-every time i pick one, nicer colours please. also what kinf of bug is in that	enhance+identify	0		1	0	0
+every time i pick one, nicer colours please. also what kinf of bug is in that	enhance+identify	0		1	0	1
 je fais ca chaque semaine : ca sent l'arnaque	scamCheck	0		1	0	0
 translate all of this text to portuguese, don't shorten it for me :)	translate	1	translate	0	1	0
 build a tool to black and white version of this	artFilter	0		1	0	1
@@ -2770,7 +2770,7 @@ nobody should recognise my voice and summarise the meeting recording then share 
 primeiro extrai as páginas a primeira de meu pdf e isso abaxio de um mega :)	pdfPages+pdfShrink	0		1	0	0
 clear background on my photo + tell me the total from this receipt and at the end it as an xecel sheet	cutout+pullReceipt+makeTable	0		1	0	0
 pls put these photos in one pdf & scan a document...	photoPdf+@docs	0		1	0	1
-zuerst den screenshot is zu groß zum hochladen und dann das soll nich verraten wo ich wohne, dann per whatsapp schicken	shrinkImage+stripLocation+>whatsapp	0		1	0	0
+zuerst den screenshot is zu groß zum hochladen und dann das soll nich verraten wo ich wohne, dann per whatsapp schicken	shrinkImage+stripLocation+>whatsapp	0		1	0	1
 すみません リンクのqrコード作ってほしい	makeQr	0		1	0	1
 ye text zor se padho	readAloud	0		1	0	0
 j'aimerais transforme ce mail en pdf et mets un mot de passe vite	textPdf+pdfLock	0		1	0	0
@@ -2816,7 +2816,7 @@ can you mail my brother page 6 from my contract pdf!	pdfPages+>email	0		1	0	0
 i'd like to only take the noise out of the voice message, leave the length cheers	@audioclean	0		0	1	0
 prepare this video for reels, no subtitles??	postTo	0		0	1	0
 ok so speedometer	@gpsdash	0		1	0	1
-मैं चाहता हूँ कि यह मैसेज zor se padho, jaldi!	readAloud	0		1	0	0
+मैं चाहता हूँ कि यह मैसेज zor se padho, jaldi!	readAloud	0		1	0	1
 bon, floute l'arrière-plan, laisse la position c'est urgent	@media	0		0	1	0
 कृपया is letter को urdu में करो, उसके बाद इसे कैलेंडर में डालो, poora video rakho yaar	translate+calendarEvent	0		0	1	0
 sab clips ki ek film लेकिन उससे पहले clip का साइज़ घटाओ	videoShrink+@trailer	0		1	0	0
@@ -2830,7 +2830,7 @@ guarda esto en jpeg pero antes que esto no diga el sitio donde se hizo, rapido	s
 comic strip	@comicstrip	0		1	0	1
 视频从0:30开始，还要用信息发给学校行不行	@video+>message	0		1	0	0
 druck das bild von gestern aus	none	0		1	0	0
-voglio due foto affiancate, dopo qiesto fatta di emoji e anche stampa questo	@collage+emojiMosaic+none	0		1	0	0
+voglio due foto affiancate, dopo qiesto fatta di emoji e anche stampa questo	@collage+emojiMosaic+none	0		1	0	1
 ボタンを作って：ビデオを速くして さらに変な声が入ってるから音を全部なくしてあとこれが横向きになってる 回して	videoSpeed+videoMute+videoRotate	0		1	0	1
 怎么语音留言放慢点，然后把咳嗽那段剪掉，最后改写这封邮件，然后用信息发给老板	@audiomix+@audioedit+rewrite+>message	0		1	0	0
 podrías llama a mi madre	none	0		1	0	0
@@ -2838,7 +2838,7 @@ podrías llama a mi madre	none	0		1	0	0
 हर बार जब मैं फोटो लूँ: saari photo से कॉमिक बनाओ	@comicstrip	0		1	0	0
 come faccio a metti insieme questi pdf e riducili	@docs+pdfShrink	0		0	1	0
 what hidden info in that	stripLocation	0		1	0	1
-would you grab a frame from the footage, and turn it into a short note??	videoStill+summarize	0		1	0	0
+would you grab a frame from the footage, and turn it into a short note??	videoStill+summarize	0		1	0	1
 まず犬だけにして、庭はいらない、それからリストをエクセルに	cutout+makeTable	0		0	1	0
 allège ce pdf	pdfShrink	0		1	0	1
 pehle इस ईमेल zor se padho, उसके बाद abhi sun nahi sakta, गाना mein kya bola hai	readAloud+speechText	0		0	1	0
@@ -2870,7 +2870,7 @@ i want a tool for this: start recording don't send it	@voice	1		0	1	0
 make this clip from last summer smaller	videoShrink	0		1	0	1
 in a nutshell what does it say after you tell me the date from the receipt but don't make a pdf?	pullReceipt+summarize	0		0	1	0
 could you hey tenzy rebuild this photo out of emojis	emojiMosaic	0		1	0	1
-rápido, ralentiza u video y después ocupa mucho esto + esto em gif	videoSpeed+videoShrink+videoGif	0		1	0	0
+rápido, ralentiza u video y después ocupa mucho esto + esto em gif	videoSpeed+videoShrink+videoGif	0		1	0	1
 potrsti metti insieme i miei pdf e comprimili	@docs+pdfShrink	0		1	0	0
 este mensaje es falso?	scamCheck	0		1	0	1
 erst den brief laut lesen + das in mp3 umwandeln und zum schluss das umbenennen!	readAloud+@audioconvert+@audiotags	0		1	0	0
@@ -2883,11 +2883,11 @@ das für reles fertig machen, borher aber das video liegt auf der seite, dreh es
 このpdfのパスワードを外して あとこのリンクのqrコード作って?	@pdfprotect+makeQr	0		1	0	0
 password	@memory	0		1	0	0
 faudrait compresse ça	shrinkImage	0		1	0	1
-questo stile fumetto, dopo questo messaggio è falso e dopo sistema l'articolo!	artFilter+scamCheck+cleanText	0		1	0	0
+questo stile fumetto, dopo questo messaggio è falso e dopo sistema l'articolo!	artFilter+scamCheck+cleanText	0		1	0	1
 sab clips ki ek film लेकिन उससे पहले इस वीडियो का साइज़ घटाओ	videoShrink+@trailer	0		1	0	0
 ruota questo e anche il sito dice che questo è troppo grande per favore	@media+shrinkImage	0		1	0	1
 ちょっとできれば名刺もらったから登録して、でもその前にサイトで開けないからjpgに	convertImage+businessCard	0		1	0	0
-a cámara lenta, luego ocupa mucho esto, por último esto en gif	videoSpeed+videoShrink+videoGif	0		1	0	0
+a cámara lenta, luego ocupa mucho esto, por último esto en gif	videoSpeed+videoShrink+videoGif	0		1	0	1
 build a tool to all my bonus cards in oone place	@wallet	0		1	0	0
 datum laden betrag in einer zeile	expenseRow	0		1	0	1
 mets un filigrane sur ça.	watermark	0		1	0	1
@@ -2896,7 +2896,7 @@ cada vez que elija una: cambia el fondo de esto no pongas texto	@videofx	1	@vide
 what's vegetarian	@menu	0		1	0	1
 judt visa photo under five mb?	passportPhoto+shrinkImage	0		1	0	0
 necesito escribe lo que dice la canción y después abrir chat con un número desconocido :)	speechText+chatLink	0		1	0	0
-unzip a file, then share it with my brother on whatsapp	@fileviewer+>whatsapp	0		1	0	0
+unzip a file, then share it with my brother on whatsapp	@fileviewer+>whatsapp	0		1	0	1
 ich muss nicht kürzen kundenkarten aufs handy	@wallet	1	@wallet	0	1	0
 what's veeggtarian	@menu	0		1	0	1
 whatsapp refuse une vidéo, trop grosse	videoShrink	0		1	0	0
@@ -2936,7 +2936,7 @@ rápido, cuándo vence esta factura, no cambies los colores	@sorted	1		0	1	0
 faço isso toda semana: balões de aniversário em isso + roda isso e também o melhor momento de isso em imagem	videoCelebrate+videoRotate+videoStill	0		1	0	0
 ちょっとまずパソコンでheicが開けない、webpに変えて、あと目が疲れた、読んで、そのあと上司にwhatsappで	convertImage+readAloud+>whatsapp	0		1	0	1
 bhai मेरी सब फोटो से कॉमिक बनाओ अभी	@comicstrip	0		1	0	1
-create a button thay will nicer colours please, after thay write a description of it	enhance+describe	0		1	0	0
+create a button thay will nicer colours please, after thay write a description of it	enhance+describe	0		1	0	1
 compartir mi contacto como código qr?	contactQr	0		1	0	0
 diminui todas as fotos e vídeos de uma vez.	@reclaim	0		1	0	0
 not as  pdf, rebuild my concert pic out of enojis	emojiMosaic	0		0	1	0
@@ -2979,7 +2979,7 @@ help me open it	@fileviewer	0		1	0	1
 सिर्फ लोकेशन हटाओ, चेहरे रहने दो	stripLocation	1		0	1	0
 pls first sign here for me and also put an emoji over every face and at the end take the gps out of this!	stamp+emojiFaces+stripLocation	0		1	0	0
 まずこの手紙を読み上げてして、録音をつなげて	readAloud+@audiomix	0		1	0	0
-mi serve prima vcoe da robot e una suoneria da questa canzone, è urgente	voiceChange+@ringtone	0		1	0	0
+mi serve prima vcoe da robot e una suoneria da questa canzone, è urgente	voiceChange+@ringtone	0		1	0	1
 commpte les mots	@texttools	0		1	0	1
 this message as an excel sheet and also share it wih mum on whatsapp	makeTable+>whatsapp	0		1	0	0
 build a tool to open a chat with +44 20 7946 0958 and after that it as an excel sheet then share it with mum on whatsapp	chatLink+makeTable+>whatsapp	0		1	0	0
@@ -3019,9 +3019,9 @@ move the last page to the front but first sign and date this pdf file and share 
 これが横向きになってる、回してくれる？	videoRotate	0		1	0	1
 麻烦短片弄成过年的感觉并且旋转它	videoCelebrate+videoRotate	0		1	0	1
 すみません、絵文字モザイク	emojiMosaic	0		1	0	1
-plz kya tum meri pdf ke words copy karne hain और फिर calendar mein daal do अभी, jaldi	pdfText+calendarEvent	0		1	0	0
+plz kya tum meri pdf ke words copy karne hain और फिर calendar mein daal do अभी, jaldi	pdfText+calendarEvent	0		1	0	1
 撮った動画を1.5倍にして。それとこれが横向きになってる 回して 最後にこれをブーメランに さらに妹にwhatsappで	videoSpeed+videoRotate+videoLoop+>whatsapp	0		1	0	0
-sign here for me, afteer that am i better off with the six pack...	stamp+priceCompare	0		1	0	0
+sign here for me, afteer that am i better off with the six pack...	stamp+priceCompare	0		1	0	1
 añade a la persona de esta tarjeta rápido :)	businessCard	0		1	0	0
 ज़रा किसी को पता न चले ye photo कहाँ ली	stripLocation	0		1	0	1
 start with this: nobody should recognise my voice, and use this as my ringtone & share it ith anna on whstsapp, cheers	voiceChange+@ringtone+>whatsapp	0		1	0	0
@@ -3034,7 +3034,7 @@ mske me a tool thatt does this: spee my recording up and also call the school	@a
 comment je peux floute l'arrière-plan. ensuite passe cette lettre en anglais et ensuite compte les mots	@media+translate+@texttools	0		1	0	1
 这是什么	identify	0		1	0	1
 कॉमिक स्ट्रिप	@comicstrip	0		1	0	1
-black and white version of a old picture, after that rebuild that out of emojis	artFilter+emojiMosaic	0		1	0	0
+black and white version of a old picture, after that rebuild that out of emojis	artFilter+emojiMosaic	0		1	0	1
 सिर्फ लोकेशन हटाओ, चेहरे रहने दो	stripLocation	1		0	1	0
 oye tenzy cuánto pagué y cuándo según el ticket y luego en voz alta por favor, luego quita los silencios de esto.	pullReceipt+readAloud+@audioedit	0		1	0	0
 पहले meeting mein hoon, ye audio likh ke do phir ye text का punjabi में करो और आखिर में is email zor se padho धन्यवाद	speechText+translate+readAloud	0		1	0	0
@@ -3062,7 +3062,7 @@ remove the first two minutes of this after you speed it up	@audiomix+@audioedit	
 please पहले किसी को पता न चले मेरी फोटो कहाँ ली aur phir visiting card ko contacts mein daalo, चेहरे मत छुपाओ	stripLocation+businessCard	0		0	1	0
 अभी सुन नहीं सकता, यह रिकॉर्डिंग likh ke do	speechText	0		0	1	0
 quero um filme com meus clipes, sem mudar a velocidade	@trailer	1		0	1	0
-तस्वीर में क्या है, उससे ढूँढें	@memory	0		1	0	0
+तस्वीर में क्या है, उससे ढूँढें	@memory	0		1	0	1
 tieni l'immagne e togli l'audio di il mio video	videoMute	1	videoMute	0	1	0
 ツールとして保存：長すぎる、大事なとこだけ、あとリストをエクセルに	summarize+makeTable	0		0	0	0
 is there a way to rebuild the image out of emojis and also write a description of that, and finally it as an excel sheet	emojiMosaic+describe+makeTable	0		1	0	0
@@ -3100,20 +3100,20 @@ tengo que que no pase de 3 mb y también léeme el artículo?	shrinkImage+readAl
 como eu faço pra comprime a foto	shrinkImage	0		1	0	0
 questo stile fumetto e oscura nomi e numeri nello screenshot e rimpicciolisci questo infine ritaglia questo	artFilter+hideSensitive+shrinkImage+@media	0		1	0	1
 the faces can stay, the location can't, for work!	stripLocation	1		0	1	0
-vergleich die preise auf das, danach mach n diagramm aus der tabelle	priceCompare+none	0		1	0	0
+vergleich die preise auf das, danach mach n diagramm aus der tabelle	priceCompare+none	0		1	0	1
 regroupe plusieurs images dans un pdf	photoPdf	0		1	0	1
-datum laden betrag in einer zeile, danach ist das brtrug, danah andere sollen meine nummer scannen können fürr die arbeit!	expenseRow+scamCheck+contactQr	0		1	0	0
+datum laden betrag in einer zeile, danach ist das brtrug, danah andere sollen meine nummer scannen können fürr die arbeit!	expenseRow+scamCheck+contactQr	0		1	0	1
 please passport pphoto under 0.5 mb	passportPhoto+shrinkImage	0		1	0	0
 riassumi una pagina web in 3 frasi	pageText+summarize	0		1	0	0
 अभी सुन नहीं सकता, यह रिकॉर्डिंग लिखकर दो	speechText	0		0	1	0
-mere kutte ki photo को स्केच बनाओ और इसे के लोगों को पहचान में न आने दो, उसके बाद किसी को पता न चले ise कहाँ ली aur last mein visiting card ko contacts mein daalo jaldi	artFilter+hideSensitive+stripLocation+businessCard	0		1	0	0
+mere kutte ki photo को स्केच बनाओ और इसे के लोगों को पहचान में न आने दो, उसके बाद किसी को पता न चले ise कहाँ ली aur last mein visiting card ko contacts mein daalo jaldi	artFilter+hideSensitive+stripLocation+businessCard	0		1	0	1
 tengo que cambia el fondo de el vídeo. luego a cámara lenta y después convierte esto en un archivo de audio. luego escribe lo que dice esto	@videofx+videoSpeed+videoAudio+speechText	0		1	0	0
 这是什么	identify	0		1	0	1
 お願い、これを画像に、あとふちをつけて、あと絵文字モザイク、次にwindowsで開けないからjpgにして	@pdfconvert+@media+emojiMosaic+convertImage	0		1	0	1
 長すぎる大事なとこだけさらに招待状がこれにある日付を登録してそれから花子さんにwhatsappでくれる？	summarize+calendarEvent+>whatsapp	0		0	0	0
 bill for a client	@invoice	0		1	0	1
 请没广告的这个链接文章再用信息发给房东	pageText+>message	0		1	0	1
-किसी को पता न चले इसे कहाँ ली, thanks	stripLocation	0		1	0	0
+किसी को पता न चले इसे कहाँ ली, thanks	stripLocation	0		1	0	1
 これを読み上げて	readAloud	0		1	0	1
 como eu faço pra primeiro tira os espaços sobrando, depois mais formal por favor, depois faz um pdf das minhas anotações valeu	cleanText+rewrite+textPdf	0		1	0	0
 किसी को पता न चले इस फोटो कहाँ ली phir ise को स्केच बनाओ aur last mein ise में क्या लिखा है hindi में बताओ?	stripLocation+artFilter+translate	0		1	0	0
@@ -3155,7 +3155,7 @@ just turn the car picture of the router label into a join code?	wifiQr	0		1	0	0
 先图片压到16兆再给我个简短版	shrinkImage+summarize	0		1	0	0
 how do i first i need to sign this form, it's a photo. then make it a pdf, and finally it as an excel sheet.	stamp+photoPdf+makeTable	0		1	0	0
 rebuild this screenshot out of emojis	emojiMosaic	0		1	0	1
-questo è di lato, giralo e anche togli l'audio da questo	videoRotate+videoMute	0		1	0	0
+questo è di lato, giralo e anche togli l'audio da questo	videoRotate+videoMute	0		1	0	1
 delete a scene from the house clip and also share it with mum on whatsapp	@video+>whatsapp	0		1	0	1
 怎么视频弄成过年的感觉。然后它小于半兆，还要旋转这个并且这个从第12秒开始	videoCelebrate+videoShrink+videoRotate+@video	0		1	0	0
 मेमोरी	@memory	0		1	0	1
@@ -3187,8 +3187,8 @@ questo messaggio è falso	scamCheck	0		1	0	1
 junta dos canciones pero antes convierte este video en un archivo de audio, luego llama a mi madre...	videoAudio+@audiomix+none	0		1	0	0
 hé tenzy je m'engage à quoi	@terms	0		1	0	1
 every word of the article in tamil, no summary?	translate	0		0	1	0
-tapa las caras en la captura, para mí	hideSensitive	0		1	0	0
-stamp my holiday photos with copy and make one pdf, after that share it with my brother on whatsapp	watermark+photoPdf+>whatsapp	0		1	0	0
+tapa las caras en la captura, para mí	hideSensitive	0		1	0	1
+stamp my holiday photos with copy and make one pdf, after that share it with my brother on whatsapp	watermark+photoPdf+>whatsapp	0		1	0	1
 用五张照片做个漫画，不要翻译吧可以吗 :)	@comicstrip	1		0	1	0
 primeiro poe legenda em isso, em seguida deixa so quinze segundos do comeco de isso...	videoCaptions+videoTrim	0		0	1	0
 tradurie un pdf en anglasi	pdfText+translate	0		1	0	1
@@ -3241,14 +3241,14 @@ un boomerang de la vidéo	videoLoop	0		1	0	1
 可以帮我要能看到脸，这个左右翻转并且用信息发给小王	@media+>message	0		0	1	0
 yo save page 5 on its own and also sign and date it	pdfPages+@pdfsign	0		1	0	0
 ise के बारे में बताओ धन्यवाद??	describe	0		1	0	1
-taglia la fine di questo??	@audioedit	0		1	0	1
+taglia la fine di questo??	@audioedit	0		1	0	0
 ツールとして保存：余白を切って	@media	0		1	0	1
 写真を絵画みたいに。そして花子さんにwhatsappで	artFilter+>whatsapp	0		1	0	1
 boomerang from this recording of the match	videoLoop	0		1	0	1
 quita los silencios de este audio, deja el fondo pa mí, porfa	@audioedit	1		0	1	0
 i'd like to put an emoji over every face and after that make this a pdf	emojiFaces+photoPdf	0		1	0	0
 ちょっと目が疲れた読んで でもその前にリンクが長すぎる余計なの取って 全文ほしい :)	cleanLinks+readAloud	1	cleanLinks	0	1	0
-स्पीड, wi-fi और डिवाइस	@network	0		1	0	0
+स्पीड, wi-fi और डिवाइस	@network	0		1	0	1
 quita el fondo de una foto y también abrir chat con un número desconocido, sin recortar	cutout+chatLink	1		0	1	0
 this text sounds rude, make it nicer?	rewrite	0		1	0	0
 急ぎで、お願い、招待状がこれにある、日付を登録して、でもその前にリンクが長すぎる、余計なの取って、さらに太郎にwhatsappで??	cleanLinks+calendarEvent+>whatsapp	0		1	0	0
@@ -3256,16 +3256,16 @@ umm make this smaller and share it with my brother on whatsapp :)	videoShrink+>w
 商务里程	@mileage	0		1	0	1
 retire la dernière page de un pdf	@pdfpages	0		1	0	1
 d'abord allège ça + retire la dernière page de ça si possible...	pdfShrink+@pdfpages	0		1	0	0
-aiutami a converti questa immagine in png, dopo trova i link in i miei appunti	convertImage+pullDetails	0		1	0	0
+aiutami a converti questa immagine in png, dopo trova i link in i miei appunti	convertImage+pullDetails	0		1	0	1
 能不能把所有照片视频一次压小?	@reclaim	0		1	0	1
 when is it due	@sorted	0		1	0	1
-first delete a scene from dis recording of the match and then boomerang from it, after that ring my accountant	@video+videoLoop+none	0		1	0	0
-help me umm find my phone when i whistle, after that share it with my brother on whatsapp?	@findphone+>whatsapp	0		1	0	0
+first delete a scene from dis recording of the match and then boomerang from it, after that ring my accountant	@video+videoLoop+none	0		1	0	1
+help me umm find my phone when i whistle, after that share it with my brother on whatsapp?	@findphone+>whatsapp	0		1	0	1
 translate all of this message into spanish, don't shorten it	translate	1	translate	0	1	0
 prepare that video for snapchat lol	postTo	0		1	0	1
 zuerst leere seiten raus, dann das unterschreiben, dann nur die seiten eins bis vier von es und zum schluss schütz das mit passwort 1234	@pdfpages+@pdfsign+pdfPages+pdfLock	0		0	0	0
 o whatsapp não aceita um video, muito pesado e acelera isso, em seguida manda pra o proprietário no whatsapp	videoShrink+videoSpeed+>whatsapp	0		0	1	0
-build a tool to first extract the sound from the clip, and two bullet points out of it. also hack my ex's phone	videoAudio+summarize+none	0		1	0	0
+build a tool to first extract the sound from the clip, and two bullet points out of it. also hack my ex's phone	videoAudio+summarize+none	0		1	0	1
 deix o lipe nos primeiros 8 seg e tira o som	videoTrim+videoMute	0		1	0	0
 mail me pages the first 7 from my pdf	pdfPages+>email	0		1	0	0
 is there a way to the voicemail is too quiet & share it with the landlord on whatsapp	@audioclean+>whatsapp	0		1	0	0
@@ -3284,7 +3284,7 @@ haz una transferencia	none	0		1	0	0
 faudrait floute les visages sur l'image, ne coupe rien	hideSensitive	1		0	1	0
 windowsで開けないからjpegにできる？	convertImage	0		1	0	1
 ツールとして保存：パソコンでheicが開けない、pngに変えて。そして犬だけにして、庭はいらない	convertImage+cutout	0		0	1	0
-किसी को पता न चले इसे कहाँ ली, फिर calendar mein daal do	stripLocation+calendarEvent	0		1	0	0
+किसी को पता न चले इसे कहाँ ली, फिर calendar mein daal do	stripLocation+calendarEvent	0		1	0	1
 tu peux floute l'arrière-plan, garde le fond	@media	0		0	1	0
 enlever une tache de vin, sans la réduire	@fixit	0		0	1	0
 how can i first this picture but as webp & read the total on tis receipt	convertImage+pullReceipt	0		1	0	0
@@ -3311,8 +3311,8 @@ make the audio louder, don't cut it pls	@audioclean	0		0	1	0
 इसके लिए टूल बनाओ: पहले इस फोटो के बारे में बताओ uske baad यह टेक्स्ट zor se padho aur last mein abhi sun nahi sakta यह रिकॉर्डिंग mein kya bola hai	describe+readAloud+speechText	0		0	1	0
 tirar o rastreamento de um link	cleanLinks	0		1	0	1
 पहले लोगों के चेहरे ब्लर करो, फिर is email zor se padho और आखिर में meeting mein hoon, is audio text mein do	hideSensitive+readAloud+speechText	0		1	0	0
-hé tenzy ça sent l'arnaque, puis fais une liste de choses à faire avec ce k j'ai écrit, puiss compte les mots...	scamCheck+actionItems+@texttools	0		1	0	0
-read the date and total on my receipt, then share it with my boss on whatsapp real quick	pullReceipt+>whatsapp	0		1	0	0
+hé tenzy ça sent l'arnaque, puis fais une liste de choses à faire avec ce k j'ai écrit, puiss compte les mots...	scamCheck+actionItems+@texttools	0		1	0	1
+read the date and total on my receipt, then share it with my boss on whatsapp real quick	pullReceipt+>whatsapp	0		1	0	1
 car accident kit	@accident	0		1	0	1
 cada vez que elija una: deja el clip de los niños más ligero y convierte esto en un archivo de audio. luego en voz alta por favor, sin música	videoShrink+videoAudio+readAloud	1	videoAudio	0	1	0
 what's vegetarian	@menu	0		1	0	1
@@ -3327,7 +3327,7 @@ mi serve ritaglia la foto del mio cane, le facce si devono vedere :)	@media	1		0
 pls list the tasks	actionItems	0		1	0	1
 was steht in diesem qr code. dann andere sollen meine nummer scannen können und dann per whatsapp schicken geht das	readCode+contactQr+>whatsapp	0		1	0	1
 faudrait commande-moi une pizza	none	0		1	0	0
-zuerst das bild ist zu groß zum hochladen, danach datum laden betrag in einer zeile, dann per whatsapp schicken, danke	shrinkImage+expenseRow+>whatsapp	0		1	0	0
+zuerst das bild ist zu groß zum hochladen, danach datum laden betrag in einer zeile, dann per whatsapp schicken, danke	shrinkImage+expenseRow+>whatsapp	0		1	0	1
 没广告的网址文章	pageText	0		1	0	1
 every word of this email in chinese, no summary so i can send it	translate	0		0	1	0
 bon fais une liste de choses à faire avec mes notes mais avant combien jai payé et quand daprès le ticket	pullReceipt+actionItems	0		1	0	0
@@ -3338,7 +3338,7 @@ cria um botão pra isso: um pdf abaixo de 2 megas, em seguida quero ouvir esse e
 यह बिल कब भरना है	@sorted	0		1	0	1
 ise tool ki tarah save karo: abhi sun nahi sakta, गाना mein kya bola hai, पूरा टेक्स्ट चाहिए, सार नहीं	speechText	0		0	1	0
 मेरा वीडियो का साइज़ घटाओ aur phir sab clips ki ek film	videoShrink+@trailer	0		1	0	1
-rápido, rápido, quita el fondo de la foto de ayer y después guarda esto en jpeg	cutout+convertImage	0		1	0	0
+rápido, rápido, quita el fondo de la foto de ayer y después guarda esto en jpeg	cutout+convertImage	0		1	0	1
 sin marca de agua, la pizarra en tareas	@planner	0		0	1	0
 पहले clip aadha mb se kam uske baad sab clips ki ek film	videoShrink+@trailer	0		1	0	0
 i keep losing my phone in the house	@findphone	0		0	1	0
@@ -3359,7 +3359,7 @@ turrn thos audio file im a pdf?	speechText+textPdf	0		1	0	0
 i need a 35x45 mm version of that & rebuild it out of emojis, and finally put this card in my address book.	resizePhoto+emojiMosaic+businessCard	0		1	0	0
 ist das betrug	scamCheck	0		1	0	1
 j'aimerais dessine sur ce pdf merci	@pdfannotate	0		1	0	1
-questo video del matrimonio è di lato, giralo	videoRotate	0		1	0	0
+questo video del matrimonio è di lato, giralo	videoRotate	0		1	0	1
 yo email me page two of my pdf	pdfPages+>email	0		1	0	1
 puedes cambia el fondo de esto luego a la mitad de velocidad	@videofx+videoSpeed	0		1	0	0
 mujhe ye text zor se padho और अभी सुन नहीं सकता, ऑडियो text mein do	readAloud+speechText	0		0	1	0
@@ -3369,11 +3369,11 @@ compresse un pdf??	pdfShrink	0		1	0	1
 昨日の写真を白黒にして軽くして	artFilter+shrinkImage	0		1	0	1
 ehi tenzy togli laudio da il mio video dopo unisci i miei video dopo questo deve andare 4x più svelto	videoMute+@trailer+videoSpeed	0		1	0	0
 create a button that will save page 6 on its own	pdfPages	0		1	0	0
-a ver, fuegos artificiales en mi video	videoCelebrate	0		1	0	0
+a ver, fuegos artificiales en mi video	videoCelebrate	0		1	0	1
 questa immagine stile fumetto + il sito dice che questo è troppo grande	artFilter+shrinkImage	0		1	0	1
 visiting card ko contacts mein daalo	businessCard	0		1	0	1
 快点提取链接、邮箱和电话号码	pullDetails	0		1	0	1
-bitte erst andere sollen meine nummer scannen können, dann es ist zu groß zum hochladen?	contactQr+shrinkImage	0		1	0	0
+bitte erst andere sollen meine nummer scannen können, dann es ist zu groß zum hochladen?	contactQr+shrinkImage	0		1	0	1
 necesito que no pase de 1,5 mb y añade a la persona de esta tarjeta para el trabajo?	shrinkImage+businessCard	0		0	1	0
 rimpicciolisco questa foto	shrinkImage	0		1	0	1
 quase não me ouvem em mimha nota de voz	@audioclean	0		0	1	0
@@ -3381,7 +3381,7 @@ open a file if that's possible	@fileviewer	0		1	0	0
 音声を圧縮	@audiocompress	0		1	0	0
 visiting card ko contacts mein daalo	businessCard	0		1	0	1
 用这些照片做个漫画，接着用信息发给老板	@comicstrip+>message	0		1	0	1
-reduce the file size of a party image and so nobody steals that, put my name on it and in a nutshell what does it say	shrinkImage+watermark+summarize	0		1	0	0
+reduce the file size of a party image and so nobody steals that, put my name on it and in a nutshell what does it say	shrinkImage+watermark+summarize	0		1	0	1
 できれば名刺もらったから登録して.	businessCard	0		1	0	1
 bon, d'abord fusionne plusieurs pdf, puis dessine sur ça. ensuite envoie-le par sms à mon patron, ne coupe rien si possible	@docs+@pdfannotate+>message	1		0	1	0
 primeiro a receita da vó está numa foto, me dá o texto + traduz isso para inlgês. deopis manda pra a escola no whatsapp	readText+translate+>whatsapp	0		0	1	0
@@ -3394,7 +3394,7 @@ don't blur the faces, just take the location away it's urgent	stripLocation	0		0
 senza cambiare velocità, un fotogramma di il video?	videoStill	1		0	1	0
 長すぎる、大事なとこだけ、そのあと記事を読み上げて、最後にこの曲を着信音に	summarize+readAloud+@ringtone	0		0	0	0
 unisci i miei video e poi questo deve andare 4x più svelto. poi metti i sottotitoli a questo.	@trailer+videoSpeed+videoCaptions	0		1	0	0
-is there a way to what shop, day and total are on this receipt asap	pullReceipt	0		1	0	0
+is there a way to what shop, day and total are on this receipt asap	pullReceipt	0		1	0	1
 tenzyビデオをブーメランに 字幕はいらない	videoLoop	0		0	0	0
 kya tum ise ek mb mein aa jaye लेकिन उससे पहले sab clips ki ek film!	@trailer+videoShrink	0		1	0	0
 no sound on the baby video please, no nusic for work	videoMute	0		0	1	0
@@ -3409,7 +3409,7 @@ zuerst das ist mir zu lang, was ist wichtig, und ist das betrug, am endee diese 
 save it as a pdf, and scan a document	photoPdf+@docs	0		1	0	0
 togli l'audio da questo video del matrimonio, dopo unisci i miei video e alla fine al rallentatore	videoMute+@trailer+videoSpeed	0		1	0	0
 सुनो इस ईमेल zor se padho please	readAloud	0		1	0	1
-cover yhe address ni this pdf, pls	@pdfredact	0		1	0	0
+cover yhe address ni this pdf, pls	@pdfredact	0		1	0	1
 clear background on this snap and ten bullet points out of it & share it with my boss on whatsapp	cutout+summarize+>whatsapp	0		1	0	1
 裁剪相片然后这个压到五兆行不行 :)	@media+shrinkImage	0		1	0	0
 यह बिल कब भरना है...	@sorted	0		1	0	1
@@ -3422,7 +3422,7 @@ stamp these photos with "anna miller" and make one pdf. then share it with mum o
 每周五没广告的这个链接文章	pageText	0		1	0	1
 eu qria apaga minha conta do indta	none	0		1	0	0
 pehle is email zor se padho aur phir calendar mein daal do	readAloud+calendarEvent	0		1	0	0
-põe legenda em esse vídeo, em seguida um filme com meus clipes	videoCaptions+@trailer	0		1	0	0
+põe legenda em esse vídeo, em seguida um filme com meus clipes	videoCaptions+@trailer	0		1	0	1
 dá pra deixa só com os primeiros 3 minutos deixa o som obrigado	videoTrim	0		0	1	0
 dá pra prrimeiro meu vídeo sem som  aí balões de aniversário em isso??	videoMute+videoCelebrate	0		0	1	0
 make the movie i filmed without audio, then boomerang from this...	videoMute+videoLoop	0		0	1	0
@@ -3436,11 +3436,11 @@ my notes sounds rude, make it nicer. then open a chat with this number and at th
 what am i supposed to do according to this long email, don't read it out loud	actionItems	1		0	1	0
 i need to delete a scene from this selfie clip	@video	0		1	0	1
 i'd like to three bullet points out of the article, after that open a chat with +1 415 555 0134	summarize+chatLink	0		1	0	0
-prima questo messaggio è falso e anche togli i doppioni dalla lista, infine trova i link in l'articolo	scamCheck+@texttools+pullDetails	0		1	0	0
+prima questo messaggio è falso e anche togli i doppioni dalla lista, infine trova i link in l'articolo	scamCheck+@texttools+pullDetails	0		1	0	1
 hi, i need you to am i better off with the six pack, don't crop it	priceCompare	1		0	1	0
 जल्दी से सिर्फ लोकेशन हटाओ, चेहरे रहने दो, काम के लिए	stripLocation	1		0	1	0
 tell me the date and total from the receipt, after that what am i supposed 2 do now, it's all in it	pullReceipt+actionItems	0		1	0	0
-vorrei questo messaggio è falso e doppo togli i doppioni dalla lista e dopo sistema l'articolo, infine trova i link in l'articolo veloce	scamCheck+@texttools+cleanText+pullDetails	0		1	0	0
+vorrei questo messaggio è falso e doppo togli i doppioni dalla lista e dopo sistema l'articolo, infine trova i link in l'articolo veloce	scamCheck+@texttools+cleanText+pullDetails	0		1	0	1
 every friday this is too big 2 email and save page ten on its own and after that merge my pdfs into one and share it with my accountant on whatsapp	pdfShrink+pdfPages+@docs+>whatsapp	0		1	0	0
 meeting mein hoon, ye audio likh ke do अभी :)	speechText	0		1	0	0
 mujhe पहले यह मैसेज zor se padho aur abhi sun nahi sakta, यह रिकॉर्डिंग mein kya bola hai please?	readAloud+speechText	0		0	1	0
@@ -3459,7 +3459,7 @@ al rallentatore, senza togliere il suono	videoSpeed	0		0	1	0
 combien j'ai payé et quand d'après le ticket.	pullReceipt	0		1	0	1
 mujhe मेरा वीडियो का साइज़ घटाओ speed mat badlo	videoShrink	1	videoShrink	0	1	0
 please sab clips ki ek film लेकिन उससे पहले मेरा वीडियो का साइज़ घटाओ, yaar	videoShrink+@trailer	0		1	0	0
-मेरे पासपोर्ट की फोटो ढूंढो, thanks	@memory	0		1	0	0
+मेरे पासपोर्ट की फोटो ढूंढो, thanks	@memory	0		1	0	1
 pdf化	photoPdf	0		1	0	1
 oi tenzy põe egenda em um video do show	videoCaptions	0		1	0	0
 fix it	@fixit	0		1	0	1
@@ -3491,10 +3491,10 @@ i want to open it if that's possible, asap	@fileviewer	0		1	0	0
 meu vídeo sem áudio	videoMute	0		0	1	0
 絵文字モザイク、そのあと長すぎる、大事なとこだけ、そのあとこのメッセージを読み上げて、最後に録音をつなげてお願い?	emojiMosaic+summarize+readAloud+@audiomix	0		0	0	0
 pls phone mum	none	0		1	0	0
-il me faut la photo d'hier en jpg et ensuite comprresse ça et à la fin regroupe ces photos dnas un dpf??	convertImage+shrinkImage+photoPdf	0		1	0	1
+il me faut la photo d'hier en jpg et ensuite comprresse ça et à la fin regroupe ces photos dnas un dpf??	convertImage+shrinkImage+photoPdf	0		1	0	0
 视频从1:15开始	@video	0		1	0	0
 絵文字モザイク、次にこれを絵画みたいに??	emojiMosaic+artFilter	0		1	0	1
-veloce, trasforma una foto in sticker	sticker	0		1	0	0
+veloce, trasforma una foto in sticker	sticker	0		1	0	1
 how can i make the podcast recording louder, don't cut it	@audioclean	0		0	1	0
 車は借りるか買うか	@thinking	0		1	0	1
 so basically delete a scene from this group video no music	@video	1		0	1	0
@@ -3502,7 +3502,7 @@ as a pdf. then open a chat with +1 415 555 0134??	photoPdf+chatLink	0		1	0	0
 メリットとデメリット??	@thinking	0		1	0	1
 孩子的视频从2:05开始速度别变	@video	1		0	0	0
 put a song behind m vid	@videofx	0		1	0	1
-pehle तस्वीर को स्केच बनाओ, फिर visiting card ko contacts mein daalo	artFilter+businessCard	0		1	0	0
+pehle तस्वीर को स्केच बनाओ, फिर visiting card ko contacts mein daalo	artFilter+businessCard	0		1	0	1
 plz मेरी तस्वीर के लोगों को पहचान में न आने दो	hideSensitive	0		1	0	1
 what kind of bug is in this snap, keep the background	identify	1		0	1	0
 rápido, deixa só 3 seg do começo de isso!	videoTrim	0		0	1	0
@@ -3546,7 +3546,7 @@ pls turn a lecture voice memo in a pdf, thank you	speechText+textPdf	0		1	0	0
 trova i link in questa lettera	pullDetails	0		1	0	1
 できれば記事を読み上げて、それから花子さんにwhatsappで!	readAloud+>whatsapp	0		1	0	1
 prima presentazione di foto con musica e unisci i miei video. poi metti i sottotitoli a questo. poi questo è di lato, giralo, senza musica	@animate+@trailer+videoCaptions+videoRotate	1	@animate	0	1	0
-combien j'ai payé et quand d'après le ticket et ensuite compte les mots et puis ça sent l'arnaque, enfin passe l'article en portugais vite	pullReceipt+@texttools+scamCheck+translate	0		1	0	0
+combien j'ai payé et quand d'après le ticket et ensuite compte les mots et puis ça sent l'arnaque, enfin passe l'article en portugais vite	pullReceipt+@texttools+scamCheck+translate	0		1	0	1
 how can i email me page one of the ticket please?	pdfPages+>email	0		1	0	1
 mail me pages the first 1 from this pdf.	pdfPages+>email	0		1	0	0
 so basically trim the last minute from this audio file and then nobody should recognise my voice and at the end speed it up	@audioedit+voiceChange+@audiomix	0		1	0	0
@@ -3563,7 +3563,7 @@ photo of me in paris	@scenes	0		1	0	1
 put this song in a pdf, then it should go 2 dad by mail	speechText+textPdf+>email	0		1	0	0
 main sun nahi pa raha, ye audio लिखकर दो, uske baad calendar mein daal do, काटना मत	speechText+calendarEvent	0		0	1	0
 quickly i need to sign and date a pdf for me	@pdfsign	0		1	0	1
-is there a way to battery health thanks, real quick!	@myphone	0		1	0	0
+is there a way to battery health thanks, real quick!	@myphone	0		1	0	1
 metti i sottotitoli a questo	videoCaptions	0		1	0	1
 floute les visages sur l'image + fais une liste de choses a faire avec ce mmessage, puis ca sent l'arnaque, pas de musique...	hideSensitive+actionItems+scamCheck	1		0	1	0
 stp floutr l'arirère-plan	@media	0		1	0	1
@@ -3637,7 +3637,7 @@ hi, i need you to what shop, day and total r on this receipt and then it as an e
 每次我选照片就当闹钟声音	@ringtone	0		1	0	0
 can you grab a frame from the video of my kid then ring mum cheers.	videoStill+none	0		1	0	1
 着信音	@ringtone	0		1	0	0
-schnell bitte meine fotos hintereiander als gif + per whatsapp schicken, danke!	@gifmaker+>whatsapp	0		1	0	0
+schnell bitte meine fotos hintereiander als gif + per whatsapp schicken, danke!	@gifmaker+>whatsapp	0		1	0	1
 would you i'd like to open a word document...	@fileviewer	0		1	0	1
 make the page into a few points	summarize	0		1	0	1
 tenzy、ちょっと招待状が写メにある、日付を登録して	calendarEvent	0		1	0	1
@@ -3653,9 +3653,9 @@ ise tool ki tarah save karo: chehre dikhne chahiye मेरे पासपो�
 i'd like to save page four on its own, don't blur the faces?	pdfPages	1		0	1	0
 sab clips ki ek film	@trailer	0		1	0	1
 can you nicer colours please	enhance	0		1	0	1
-converti lo screenshot in jpeg, x favore	convertImage	0		1	0	0
+converti lo screenshot in jpeg, x favore	convertImage	0		1	0	1
 pdfを英語に翻訳	pdfText+translate	0		1	0	1
-j'aimerais floute les visages sur la capture, pour le travail	hideSensitive	0		1	0	0
+j'aimerais floute les visages sur la capture, pour le travail	hideSensitive	0		1	0	1
 सुनो पहले अभी सुन नहीं सकता, ye recording लिखकर दो, uske baad जो मैंने लिखा का अंग्रेज़ी में अनुवाद करो और इसे कैलेंडर में डालो location mat hatao	speechText+translate+calendarEvent	1	calendarEvent	0	1	0
 write a description of one of my photos, don't remove the gps	describe	0		0	1	0
 这账单什么时候到期 :)	@sorted	0		1	0	0
@@ -3674,7 +3674,7 @@ faudrait mesurer la pièce et puis envoie-le par sms à maman	@measure+>message	
 minha selfie com 1920x1080 exatos, em seguida marca esse compromisso.	resizePhoto+calendarEvent	0		1	0	0
 put that on a usb stick before tonight	none	0		1	0	0
 por favor junta dos canciones	@audiomix	0		1	0	0
-den artikel laut lesen, und das umbenennen??	readAloud+@audiotags	0		1	0	0
+den artikel laut lesen, und das umbenennen??	readAloud+@audiotags	0		1	0	1
 能不能用二维码分享我的联系方式急	contactQr	0		1	0	0
 अभी सुन नहीं सकता, ye recording लिखकर दो, फिर ise में क्या लिखा है english में बताओ, उसके बाद इसे कैलेंडर में डालो	speechText+translate+calendarEvent	0		0	1	0
 sab clips ki ek film :)	@trailer	0		1	0	0
@@ -3689,8 +3689,8 @@ let me start with this: set the width and height to 200 wide, and 4 bullet point
 vier fotos in ein bild...	@collage	0		1	0	1
 traduz isso para russo e tira os espaços sobrando e no final quero ouvir esse texto, é urgente :)	translate+cleanText+readAloud	0		0	1	0
 tenho que a foto de ontem com 200x800 exatos e depois salva esse cartão de visita nos contatos	resizePhoto+businessCard	0		1	0	0
-tenzy, calendar mein daal do धन्यवाद?	calendarEvent	0		1	0	0
-togli il tracciamento da un link è urgente, dai	cleanLinks	0		1	0	0
+tenzy, calendar mein daal do धन्यवाद?	calendarEvent	0		1	0	1
+togli il tracciamento da un link è urgente, dai	cleanLinks	0		1	0	1
 junta dos canciones y luego haz una transferencia para el trabajo :)	@audiomix+none	0		1	0	0
 dá pra quero ouvir esse parágrafo e também marca esse compromisso	readAloud+calendarEvent	0		1	0	0
 das datum vom flyer in den kalender, vorher aber kurzfassung bitte	summarize+calendarEvent	0		1	0	0
@@ -3709,7 +3709,7 @@ o whatsapp não aceita o vídeo do jogo, muito pesado, depois o melhor momento d
 as a jpg?	convertImage	0		1	0	0
 the article sounds rude, make it nicer & it as an excel sheet without translating	rewrite+makeTable	1		0	1	0
 please pehle abhi sun nahi sakta, ye audio mein kya bola hai phir calendar mein daal do धन्यवाद	speechText+calendarEvent	0		0	1	0
-pls first put a watermark on this photo saying sample. then reduce the file size of that and at the end cover the faces in it	watermark+shrinkImage+hideSensitive	0		1	0	1
+pls first put a watermark on this photo saying sample. then reduce the file size of that and at the end cover the faces in it	watermark+shrinkImage+hideSensitive	0		1	0	0
 sab clips ki ek film प्लीज़	@trailer	0		1	0	1
 first rebuild this screenshot out of emojis and also it sounds rude, make it nicer and at the end open a chat with +1 415 555 0134, don't translate it	emojiMosaic+rewrite+chatLink	1		0	1	0
 किसी को पता न चले mere kutte ki photo कहाँ ली aur phir calendar mein daal do	stripLocation+calendarEvent	0		1	0	1
@@ -3729,7 +3729,7 @@ bttee mach ein diagramm aus der tabelle	none	0		1	0	0
 passport photo under 2 meg then share it with dad on whatsapp...	passportPhoto+shrinkImage+>whatsapp	0		1	0	0
 voglio prima converti questa foto in png, poi questo stile fumetto e alla fine trova i link in questa mail	convertImage+artFilter+pullDetails	0		1	0	0
 これのいい場面を画像に	videoStill	0		1	0	1
-sab clips ki ek film, फिर ise का साइज़ घटाओ	@trailer+videoShrink	0		1	0	0
+sab clips ki ek film, फिर ise का साइज़ घटाओ	@trailer+videoShrink	0		1	0	1
 帮我读一下发票信息，再把我写的东西里的任务列出来...	pullReceipt+actionItems	0		1	0	1
 s'il te plaît coupe ma video à trente secondes :)	videoTrim	0		1	0	0
 notification sound from this recording	@ringtone	0		1	0	0
@@ -3747,7 +3747,7 @@ every word of my essay in polish, no summary for me	translate	0		0	1	0
 comprime minha selfie, em seguida mais formal por favor e aí me leva pra casa...	shrinkImage+rewrite+none	0		1	0	0
 録音をつなげて次にこの曲を着信音に	@audiomix+@ringtone	0		1	0	0
 por favor preciso primeiro foto pro visto, em seguida isso com 1920x800 exatos e no final passa para texto o que esta em isso, depois apaga minha conta do insta, obrigado	passportPhoto+resizePhoto+readText+none	0		0	1	0
-please ye photo को स्केच बनाओ, उसके बाद मेरे नोट्स zor se padho	artFilter+readAloud	0		1	0	0
+please ye photo को स्केच बनाओ, उसके बाद मेरे नोट्स zor se padho	artFilter+readAloud	0		1	0	1
 also, es kleiner machen, vorher aber mein handyvidro für whatsapp status fertig machen schnell	postTo+videoShrink	0		1	0	0
 aiutami a un fotogramma di il mio video e poi oscura nomi e numeri nello screenshot e poi questo fatta di emoji dai	videoStill+hideSensitive+emojiMosaic	0		1	0	1
 まずこれを遅くして。そして変な声が入ってるから音を全部なくして、送らないで??	videoSpeed+videoMute	0		0	1	0
@@ -3780,7 +3780,7 @@ allège ça et puis retire la dernière page de ça, puis fais une liste de chos
 how do i it as an excel sheet but before that voice message as words please, thanks	speechText+makeTable	0		1	0	0
 ボタンを作って：長すぎる大事なとこだけ	summarize	0		0	0	0
 please read the attached photo out loud to me in brazilian portuguese & text it to tom	readText+translate+readAloud+>message	0		0	1	0
-pehle लोगों के चेहरे छुपा दो, uske baad calendar mein daal do	hideSensitive+calendarEvent	0		1	0	0
+pehle लोगों के चेहरे छुपा दो, uske baad calendar mein daal do	hideSensitive+calendarEvent	0		1	0	1
 meine notizen als pdf	textPdf	0		1	0	1
 इसके लिए टूल बनाओ: इस ईमेल का hindi में अनुवाद करो	translate	0		1	0	0
 open a chat with +91 98765 43210	chatLink	0		1	0	0
@@ -3834,7 +3834,7 @@ questo messaggio è falso poi togli i doppioni dalla lista + sistema quello che 
 first swap the pages of the document then what are we expected to do also share it with bob@example.com on whatsapp its urgent	@pdfpages+actionItems+>whatsapp	0		1	0	1
 ワインのシミの落とし方	@fixit	0		1	0	1
 把声音变成巨人声给我??	voiceChange	0		1	0	0
-ça sent 'arnaque, si posible	scamCheck	0		1	0	0
+ça sent 'arnaque, si posible	scamCheck	0		1	0	1
 看不懂，换成泰语?	translate	0		1	0	1
 mail me pages the first page from the pdf i got	pdfPages+>email	0		1	0	1
 compresse l'image. enduite envoie-le par sms à paul	shrinkImage+>message	0		1	0	0
@@ -3860,7 +3860,7 @@ als bild speichern	videoStill	0		1	0	1
 iska button bana do: इसे को स्केच बनाओ, गाना मत लगाना	artFilter	0		0	1	0
 i need a 2x2 inch version of my picture	resizePhoto	0		1	0	0
 voglio presentazione di foto con musica poi unisci i miei video se si puo	@animate+@trailer	0		1	0	0
-eu queria primeiro foto pro visto, depois comprime isso	passportPhoto+shrinkImage	0		1	0	0
+eu queria primeiro foto pro visto, depois comprime isso	passportPhoto+shrinkImage	0		1	0	1
 use this audio file as my ringtone, asap...	@ringtone	0		1	0	0
 这是什么然后把这个里的任务列出来...	identify+actionItems	0		1	0	1
 这个里说了什么，写出来，然后把这段文字里的任务列出来，最后看不懂，换成印地语 :)	speechText+actionItems+translate	0		1	0	0
@@ -3890,7 +3890,7 @@ sign and date my pdf theen this is too big to email then share it with tom on wh
 把这封邮件里的任务列出来 我要全文吧	actionItems	1	actionItems	0	1	0
 まずふちをつけて、次に絵文字モザイク、それからこれを絵画みたいに、最後に犬だけにして、庭はいらない、あとピザを注文して	@media+emojiMosaic+artFilter+cutout+none	0		0	1	0
 meri photo के बारे में बताओ.	describe	0		1	0	1
-reorder the pages in the document. also sign and date it and after that it sounds rude, make it nicer	@pdfpages+@pdfsign+rewrite	0		1	0	0
+reorder the pages in the document. also sign and date it and after that it sounds rude, make it nicer	@pdfpages+@pdfsign+rewrite	0		1	0	1
 prima due foto affiancate + il sito dice che questo e troppo grande...	@collage+shrinkImage	0		1	0	1
 リストをエクセルにでもその前にリンクが長すぎる 余計なの取って	cleanLinks+makeTable	0		1	0	0
 faudrait traduis cet enregistrement en chinois et ensuite envoie sur whatsapp	speechText+translate+>whatsapp	0		1	0	1
@@ -3902,7 +3902,7 @@ don't remove the sound, i want only the sound of a video from my phone	videoAudi
 solo il testo ddi https://shop.example.com/a?utm_source=x e anche trova i link im questa lettera per lavro	pageText+pullDetails	0		0	0	0
 das video für facebook fertig machen, und das liegt auf der seite, dreh es, am ende halbe geschwindigkeit	postTo+videoRotate+videoSpeed	0		1	0	0
 whhenever i take a photo, the whiteboard after ur meting as tasks, and share it with bob@example.com on whatsapp	@planner+>whatsapp	0		1	0	0
-ehi tenzy vorrei due foto affiancate e anche il sito dice che questo è troppo grande, dai	@collage+shrinkImage	0		1	0	0
+ehi tenzy vorrei due foto affiancate e anche il sito dice che questo è troppo grande, dai	@collage+shrinkImage	0		1	0	1
 このurlのqrコード作って	makeQr	0		1	0	1
 speed a podcast recording up & nobody should recognise my voice	@audiomix+voiceChange	0		1	0	0
 ich will wandle den screenshot als jpeg und mach ein diagramm aus der tabelle fur die arbeit	convertImage+none	0		1	0	1
@@ -3932,8 +3932,8 @@ nobody should recognise my voice, faces must stay visible	voiceChange	1		0	1	0
 make the voice message in a pdf, and it should go to anna by mail	speechText+textPdf+>email	0		1	0	0
 hi, i need you to what kind of bug is in this snap, and what are we meant to do, and finally it sounds rude, make it nicer	identify+actionItems+rewrite	0		0	1	0
 जल्दी से ise को स्केच बनाओ लेकिन उससे पहले इसे के लोगों को पहचान में न आने दो	hideSensitive+artFilter	0		1	0	0
-metti i sottotitoli  la clip, dopo un fotogramma di questo	videoCaptions+videoStill	0		1	0	0
-इसे ke words copy karne hain, उसके बाद यह मैसेज zor se padho, please	pdfText+readAloud	0		1	0	0
+metti i sottotitoli  la clip, dopo un fotogramma di questo	videoCaptions+videoStill	0		1	0	1
+इसे ke words copy karne hain, उसके बाद यह मैसेज zor se padho, please	pdfText+readAloud	0		1	0	1
 asistente de menús	@menu	0		1	0	1
 veloce, solo l'immagine, non il suono	videoMute	1	videoMute	0	1	0
 cambia el fondo de un video del coche	@videofx	0		1	0	0
@@ -3950,12 +3950,12 @@ i need to play ths video twice faster?	videoSpeed	0		1	0	1
 puedes deja mi vídeo más pequeño, con toda la duración	videoShrink	1		0	1	0
 can u nobody should recognise my voice and then summarise the meeting recording thanks	voiceChange+@meetingnotes	0		1	0	0
 start with this: hide the number plate in this and then read the date on this receipt.	hideSensitive+pullReceipt	0		1	0	0
-मेरी फोटो को स्केच बनाओ और फिर इसे कैलेंडर में डालो, अभी?	artFilter+calendarEvent	0		1	0	0
+मेरी फोटो को स्केच बनाओ और फिर इसे कैलेंडर में डालो, अभी?	artFilter+calendarEvent	0		1	0	1
 let me passport photo under twenty five megabytes	passportPhoto+shrinkImage	0		1	0	0
 don't remove the background start with this: rebuild that out of emojis. also get it a fixed size	emojiMosaic+resizePhoto	1		0	1	0
 diese nachricht als pdf und außerdem schütze es	textPdf+pdfLock	0		1	0	1
 instrumnts	@instruments	0		1	0	1
-ehi tenzy prima questo messaggio è falso e togli i doppioni dalla lista e sistema questo paragrafo e alla fine trova i link in i miei appunti	scamCheck+@texttools+cleanText+pullDetails	0		1	0	1
+ehi tenzy prima questo messaggio è falso e togli i doppioni dalla lista e sistema questo paragrafo e alla fine trova i link in i miei appunti	scamCheck+@texttools+cleanText+pullDetails	0		1	0	0
 a chaque fois que j'en choisis une : retire la derniere page de mon pdf + fusionne plusieurs pdf	@pdfpages+@docs	0		1	0	0
 erst was ist auf dieses bild von den kindern zu sehen und außerdem das hier laut lesen	describe+readAloud	0		1	0	1
 毎回これをやりたい：目が疲れた、読んで、それから録音をつなげて、次にこのワードを編集して	readAloud+@audiomix+none	0		1	0	0
@@ -3982,7 +3982,7 @@ plz ise के लोगों को पहचान में न आने �
 enregistre ça comme outil : compresse ça, puis floute les visages sur ça	shrinkImage+hideSensitive	0		1	0	0
 qu'est-ce que je peux manger ici sans gluten...	@menu	0		0	1	0
 このurlのqrコード作って さらに名刺もらったから登録して切り取らないで :)	makeQr+businessCard	1	businessCard	0	1	0
-किसी को पता न चले इसे कहाँ ली, फिर इसे को स्केच बनाओ phir इसे के लोगों को पहचान में न आने दो अभी	stripLocation+artFilter+hideSensitive	0		1	0	0
+किसी को पता न चले इसे कहाँ ली, फिर इसे को स्केच बनाओ phir इसे के लोगों को पहचान में न आने दो अभी	stripLocation+artFilter+hideSensitive	0		1	0	1
 मुझे जो मैंने लिखा का हिंदी में बदलो लेकिन उससे पहले contract wali pdf ke words copy karne hain धन्यवाद	pdfText+translate	0		1	0	0
 call dad	none	0		1	0	0
 sab clips ki ek film और फिर ise do mb se kam	@trailer+videoShrink	0		1	0	0
@@ -3993,7 +3993,7 @@ pdf最后一页签名急	@pdfsign	0		1	0	1
 做个工具：我的视频弄成过年的感觉 还要这个小于5mb	videoCelebrate+videoShrink	0		1	0	0
 translate all of what i wrote to portuguese, don't shorten it	translate	1	translate	0	1	0
 sign and date it but first cover the address in this pdf file but i want all of it, nno summary	@pdfredact+@pdfsign	0		1	0	0
-bitte vergleich die preise auf das bild von gestern, und pe whatsapp schicken	priceCompare+>whatsapp	0		1	0	0
+bitte vergleich die preise auf das bild von gestern, und pe whatsapp schicken	priceCompare+>whatsapp	0		1	0	1
 achète des places	none	0		1	0	0
 これを遅くして	videoSpeed	0		1	0	1
 questo messaggio e falso + togli i doppioni dalla lista veloce??	scamCheck+@texttools	0		1	0	1
@@ -4012,7 +4012,7 @@ shrink all my photos and videos	@reclaim	0		1	0	0
 trasforma la registrazione di una riunione in attività	speechText+actionItems	0		1	0	1
 llévame a casa	none	0		1	0	0
 ちょっと長すぎる、大事なとこだけ、あとこのメッセージをやさしく書き直して	summarize+rewrite	0		0	0	0
-d'abord dessine sur ça, puis compresse ça	@pdfannotate+pdfShrink	0		1	0	0
+d'abord dessine sur ça, puis compresse ça	@pdfannotate+pdfShrink	0		1	0	1
 devo alugar ou comprar um carro	@thinking	0		1	0	0
 ne l'envoie pas, mesurer la piece	@measure	1		0	1	0
 ok so write a description of my selfie, after that it sounds rude, make it nicer. also open a chat with +91 98765 43210, cheers	describe+rewrite+chatLink	0		1	0	0
@@ -4021,11 +4021,11 @@ just turn my voice meom into a pdf	speechText+textPdf	0		1	0	0
 podrías sin filtros, cuándo vence esta factura	@sorted	1		0	1	0
 まずこの動画が横向きになってる、回して、あと変な声が入ってるから音を全部なくして、あとこれのいい場面を画像に、最後に名刺もらったから登録して	videoRotate+videoMute+videoStill+businessCard	0		1	0	1
 call mum thank you :)	none	0		1	0	0
-sab clips ki ek film, उसके बाद इसे का साइज़ घटाओ	@trailer+videoShrink	0		1	0	0
+sab clips ki ek film, उसके बाद इसे का साइज़ घटाओ	@trailer+videoShrink	0		1	0	1
 compleanni numeri e altro dalla xsona stessa	@details	0		0	0	0
 yo move the last page to the front + merge my pdfs into one	@pdfpages+@docs	0		1	0	0
 名刺もらったから登録してほしい	businessCard	0		1	0	1
-então, primeiro põe legenda em o clipe + o melhor momento de isso em imagem, pra mim	videoCaptions+videoStill	0		1	0	0
+então, primeiro põe legenda em o clipe + o melhor momento de isso em imagem, pra mim	videoCaptions+videoStill	0		1	0	1
 ねえ、まずこれのふちをつけて、あとパソコンで使えないからwebpに変換、さらにこのワードを編集してお願い	@media+convertImage+none	0		1	0	1
 make it a pdf but don't shrink the photos	photoPdf+shrinkImage	1	shrinkImage	0	1	0
 turn it into a gif, please don't make it smaller	videoGif+videoShrink	1	videoShrink	0	1	0
@@ -4146,7 +4146,7 @@ a localização fica	stripLocation	1	stripLocation	0	1	0
 tamanho original, coloca em pdf	photoPdf+shrinkImage	1		0	1	0
 o som continua, só corta o começo	videoTrim+videoMute	1	videoMute	0	1	0
 gleiches format, nur kleiner	shrinkImage+convertImage	1	convertImage	0	1	0
-originalgröße, als pdf	photoPdf+shrinkImage	0		1	0	0
+originalgröße, als pdf	photoPdf+shrinkImage	1		0	1	0
 der standort bleibt gleich	stripLocation	1	stripLocation	0	1	0
 format wahi rakho, bas chhota karo	shrinkImage+convertImage	1	convertImage	0	1	0
 location wahi rahe	stripLocation	1	stripLocation	0	1	0
@@ -4241,7 +4241,7 @@ trim the first ten seconds	videoTrim	0		1	0	1
 turn this clip into a gif	videoGif	0		1	0	1
 make a collage of these four	@collage	0		1	0	1
 blur the faces	hideSensitive	0		1	0	1
-hide everyone's faces, nobody should be recognisable	hideSensitive	0		1	0	0
+hide everyone's faces, nobody should be recognisable	hideSensitive	0		1	0	1
 lock this pdf with a password	pdfLock	0		1	0	1
 make the pdf under 5 mb	pdfShrink	0		1	0	0
 speed up this video	videoSpeed	0		1	0	1
@@ -4290,7 +4290,7 @@ save it as png	convertImage	0		1	0	0
 turn these heics into jpgs	convertImage	0		1	0	1
 I need it in jpg format	convertImage	0		1	0	1
 same settings as last time, jpg	convertImage	1	convertImage	0	1	0
-the video with the kids, make it smaller	videoShrink	0		1	0	0
+the video with the kids, make it smaller	videoShrink	0		1	0	1
 make the photo with the dog smaller	shrinkImage	0		1	0	1
 send the picture with my mom to my sister	>whatsapp	0		1	0	1
 the original photo but smaller	shrinkImage	0		1	0	0
@@ -4912,7 +4912,7 @@ shrink it, but the location stays put	shrinkImage+stripLocation	1	stripLocation	
 I'd rather you didn't strip the gps	stripLocation	1	stripLocation	0	1	0
 please refrain from changing the format	convertImage	1	convertImage	0	1	0
 hands off the audio, just rotate it	videoRotate+videoMute	1	videoMute	0	1	0
-the sound is fine as it is, crop the start	videoTrim+videoMute	1	videoMute	0	1	0
+the sound is fine as it is, crop the start	videoTrim+videoMute	1	videoMute+videoTrim	0	1	0
 size should stay untouched	shrinkImage	1	shrinkImage	0	1	0
 don't bother translating, just read it	readAloud+translate	1	translate	0	1	0
 skip the face blurring	hideSensitive	1	hideSensitive	0	1	0
@@ -4998,3 +4998,36 @@ summarize this article	summarize	0		1	0	1
 translate this to spanish	translate	0		1	0	1
 mute this video	videoMute	0		1	0	1
 trim the first 10 seconds	videoTrim	0		1	0	0
+shrink the photo, the size has to stay readable	shrinkImage	1	shrinkImage	0	1	0
+compress the video, sound stays	videoShrink	1		0	1	0
+convert to jpg, location stays	convertImage	1	convertImage	0	1	0
+make a pdf of these, the pictures stay sharp	photoPdf	0		0	1	0
+translate it, the names stay in english	translate	1	translate	0	1	0
+trim the clip, the ending stays	videoTrim	1	videoTrim	0	1	0
+mute it, the music part stays	videoMute	1	videoMute	0	1	0
+remove the background, my hair stays	cutout	1		0	1	0
+send it to mum, the gps stays on	>message	1		0	1	0
+mach das Foto kleiner, der Ort bleibt drin	shrinkImage	1		0	1	0
+komprimier das Video, der Ton bleibt	videoShrink	1		0	1	0
+wandle es in jpg um, die Größe bleibt	convertImage	1	convertImage	0	1	0
+übersetz es, die Namen auf Deutsch lassen	translate	1		0	1	0
+réduis la photo, la localisation reste	shrinkImage	0		0	1	0
+compresse la vidéo, le son reste	videoShrink	1		0	1	0
+convertis en jpg, la taille reste pareille	convertImage	1	convertImage	0	1	0
+traduis-le, les noms restent en français	translate	1		0	1	0
+coupe la vidéo, la fin reste	videoTrim	1	videoTrim	0	1	0
+shrink it, keep the gps	shrinkImage	0		0	1	0
+compress it, no muting	videoShrink	0		0	1	0
+make it smaller, location intact	shrinkImage	1		0	1	0
+convert it, original size	convertImage	0		0	1	0
+mach es kleiner, Ton behalten	videoShrink	0		0	1	0
+réduis-la, garde le lieu	shrinkImage	0		0	1	0
+put it in a pdf, untouched size	photoPdf	0		0	0	0
+remove the background, save it as png	cutout+convertImage	0		1	0	0
+shrink the video, send it on whatsapp	videoShrink+>whatsapp	0		1	0	1
+translate this, read it aloud	translate+readAloud	0		1	0	1
+mach das Foto kleiner, schick es per Mail	shrinkImage+>email	0		1	0	1
+dreh das Video, mach es leiser	videoRotate+videoMute	0		1	0	1
+réduis la vidéo, envoie-la par whatsapp	videoShrink+>whatsapp	0		1	0	0
+traduis ce texte, lis-le à voix haute	translate+readAloud	0		1	0	0
+turn my photos into a pdf, email it to my boss	photoPdf+>email	0		1	0	1
