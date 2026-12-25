@@ -53,6 +53,14 @@ jobs:
           grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: " build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
           grep -q "TEST BUILD SUCCEEDED" build.log
           ls DD/Build/Products/*.xctestrun
+      - name: How busy the mini is (reads only)
+        run: |
+          echo "BUSY| load $(sysctl -n vm.loadavg) | cores $(sysctl -n hw.ncpu) | $(df -h / | tail -1 | awk '{print $4" free"}')"
+          sysctl -n vm.swapusage | sed 's/^/BUSY| swap /'; memory_pressure -Q 2>/dev/null | tail -1 | sed 's/^/BUSY| /'
+          pmset -g therm 2>/dev/null | grep -iE "limit|level" | sed 's/^/BUSY| heat /' || true
+          echo "BUSY| booted simulators: $(xcrun simctl list devices booted 2>/dev/null | grep -c Booted)"
+          ps -Ao pcpu,pmem,comm -r | head -12 | awk '{n=split($3,a,"/"); printf "BUSY| %5s%% cpu %5s%% mem %s\n",$1,$2,a[n]}'
+          ps -Ao comm | grep -ciE "xcodebuild|xctest" | sed 's/^/BUSY| xcodebuild or test processes: /'
       - name: What is really in the built app
         run: bash ../.github/tools/built-app.sh DD/Build/Products
       - name: Boot a clean simulator (once, reused by both test runs)
