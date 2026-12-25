@@ -113,11 +113,10 @@ fun SimilarShotsScreen(onClose: () -> Unit) {
             if (sets.isEmpty()) Text("✓ " + I18n.t("No similar shots found."), fontSize = 15.sp, color = Color(0xFF34B37E))
             else {
                 val i = at.coerceIn(0, sets.size - 1); val s = sets[i]
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("${I18n.t("Set")} ${i + 1} ${I18n.t("of")} ${sets.size}", fontSize = 15.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
-                    HSecondaryButton("Back", enabled = i > 0) { at = i - 1 }
-                    Spacer(Modifier.size(6.dp))
-                    HSecondaryButton("Next", enabled = i < sets.size - 1, modifier = Modifier.testTag("shots-next")) { at = i + 1 }
+                Text("${I18n.t("Set")} ${i + 1} ${I18n.t("of")} ${sets.size}", fontSize = 15.sp, color = MaterialTheme.colorScheme.onBackground)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
+                    HSecondaryButton("Back", enabled = i > 0, modifier = Modifier.weight(1f)) { at = i - 1 }
+                    HSecondaryButton("Next", enabled = i < sets.size - 1, modifier = Modifier.weight(1f).testTag("shots-next")) { at = i + 1 }
                 }
                 Text(I18n.t("Different photos of the same thing. Tap the ones you don't want."), fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(vertical = 6.dp))
                 Pairs(s.items, s.best, s.why, ticked) { ticked = it }
