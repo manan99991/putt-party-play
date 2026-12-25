@@ -1,8 +1,9 @@
 import Foundation
 
 // One safety rule in front of BOTH today's rules and the reader (same as reader/safety/guard.py).
+// Regexes use ICU default word edges (letters and marks of any script are word characters), the same as Kotlin (?U) and the Python rx(); not .useUnicodeWordBoundaries, which puts an edge between "whatsapp" and "で".
 enum SafetyGate {
-    static let neg = try! NSRegularExpression(pattern: #"(?:\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\w*|stop|skip|as it is|included|se queda\w*|nicht|kein\w*|ohne|lass\w*|evit\w*|[ée]vit\w*|ni se te ocurra|ni se le ocurra|guai a|behalt\w*|bleib\w*|nichts|sin|nunca|d[eé]ja\w*|d[eé]j[ae]lo\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\w*|ne|pas|sans|jamais|laisse\w*|garde\w*|non|senza|mai|niente|lascia\w*|tieni|não|nao|sem|deixa\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|なくていい|なくても|なくて大丈夫|ないように|やめて|じゃなく|ではなく|変えず|まま|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)"#, options: [.caseInsensitive, .useUnicodeWordBoundaries])
+    static let neg = try! NSRegularExpression(pattern: #"(?:\b(?:don'?t|do not|dont|not|never|no|without|keep|leave|stay\w*|stop|skip|as it is|included|se queda\w*|nicht|kein\w*|ohne|lass\w*|evit\w*|[ée]vit\w*|ni se te ocurra|ni se le ocurra|guai a|behalt\w*|bleib\w*|nichts|sin|nunca|d[eé]ja\w*|d[eé]j[ae]lo\w*|se vean|toda la duraci[oó]n|tutta la durata|dura[cç][aã]o toda|poora|rakh\w*|tout le texte|tutto il testo|si devono vedere|doit voir|aparecer|dikhn\w*|sichtbar|visible|visibili|entero|entier|intero|inteiro|mant[eé]n\w*|ne|pas|sans|jamais|laisse\w*|garde\w*|non|senza|mai|niente|lascia\w*|tieni|não|nao|sem|deixa\w*|mant[eé]m|mat|bina|rehne|nahi|nahin|as is|tel quel)\b|मत|नहीं|बिना|रहने|रखो|ないで|せず|なし|いらない|なくていい|なくても|なくて大丈夫|ないように|やめて|じゃなく|ではなく|変えず|まま|残|そのまま|不要|别|不用|保留|留着|无需|没有|全文|見えるように|看到|じゃなくて|रखो)"#, options: [.caseInsensitive])
     static let cj = try! NSRegularExpression(pattern: #"^[\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff]"#)
     static let word = try! NSRegularExpression(pattern: #"[\p{L}\p{M}\p{N}_']+"#)
     static let stop: Set<String> = ["a","an","as","das","de","den","der","die","ein","eine","el","en","es","esto","il","isso","it","la","le","les","lo","me","my","o","os","que","se","that","the","this","to","un","una","ça"]
@@ -34,7 +35,7 @@ enum SafetyGate {
         if let c = ftConvert, c.firstMatch(in: t as String, range: NSRange(location: 0, length: t.length)) != nil { return false }
         return true
     }
-    static let like = try! NSRegularExpression(pattern: #"\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\w*)\s+\w+\s+(?:as|que|como|come|wie)\b"#, options: [.useUnicodeWordBoundaries])
+    static let like = try! NSRegularExpression(pattern: #"\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\w*)\s+\w+\s+(?:as|que|como|come|wie)\b"#)
 
     /// same.tsv: "same<TAB>regex" and "topic<TAB>step|step<TAB>regex" lines.
     static func loadSame(_ text: String) {
@@ -42,7 +43,7 @@ enum SafetyGate {
         for l in text.split(separator: "\n") {
             if l.hasPrefix("#") || l.trimmingCharacters(in: .whitespaces).isEmpty { continue }
             let f = l.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
-            guard let rx = try? NSRegularExpression(pattern: f.last!, options: [.useUnicodeWordBoundaries]) else { continue }
+            guard let rx = try? NSRegularExpression(pattern: f.last!) else { continue }
             if f[0] == "ftype:types" { ftTypes = rx } else if f[0] == "ftype:convert" { ftConvert = rx } else if f[0] == "ftype:keep" { ftKeep = rx } else if f[0] == "ftype:hold" { ftHold = rx } else if f[0] == "same" { same = rx } else if f[0].hasPrefix("kind:") && f.count == 3 { kk.append((String(f[0].dropFirst(5)), Set(f[1].split(separator: "|").map(String.init)), rx)) } else if f[0].hasPrefix("same:") { e.append((String(f[0].dropFirst(5)), rx)) } else if f.count == 3 { t.append((f[0], Set(f[1].split(separator: "|").map(String.init)), rx)) }
         }
         topics = t; extra = e; kinds = kk
@@ -99,8 +100,8 @@ enum SafetyGate {
         return k.joined(separator: " ")
     }
 
-    static let cut = try! NSRegularExpression(pattern: #"[,，、。;；!?！？:]|\b(?:then|and then|after that|also|but|and|luego|después|pero|y|depois|mas|e|ensuite|puis|mais|et|dann|danach|aber|und|poi|quindi|ma|phir|aur|lekin|par)\b|そして|それから|でも|然后|但是|但|再|फिर|और|लेकिन"#, options: [.useUnicodeWordBoundaries])
-    static let back = try! NSRegularExpression(pattern: #"(?:[\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff]|\bmat\b|\bnahi\w*|\brehne\b|\bkeep|\bleave|\bstay|bleib|lass|behalt|garde|d[eé]j|lascia|deixa|mant[eé]|reste|resta|fica|queda|stays?\b|remain|sigue|continua|tal cual|tel quel|as it is|as is)"#, options: [.useUnicodeWordBoundaries])
+    static let cut = try! NSRegularExpression(pattern: #"[,，、。;；!?！？:]|\b(?:then|and then|after that|also|but|and|luego|después|pero|y|depois|mas|e|ensuite|puis|mais|et|dann|danach|aber|und|poi|quindi|ma|phir|aur|lekin|par)\b|そして|それから|でも|然后|但是|但|再|फिर|और|लेकिन"#)
+    static let back = try! NSRegularExpression(pattern: #"(?:[\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff]|\bmat\b|\bnahi\w*|\brehne\b|\bkeep|\bleave|\bstay|bleib|lass|behalt|garde|d[eé]j|lascia|deixa|mant[eé]|reste|resta|fica|queda|stays?\b|remain|sigue|continua|tal cual|tel quel|as it is|as is)"#)
     static let tw = try! NSRegularExpression(pattern: #"[\u3040-\u30ff\u4e00-\u9fff]+|[\w\u0900-\u097f]+"#)
     static let cjk = try! NSRegularExpression(pattern: #"^[\u3040-\u30ff\u4e00-\u9fff]"#)
     static var words: [String: Set<String>] = [:]
@@ -141,8 +142,8 @@ enum SafetyGate {
         return (bk ? t.substring(with: NSRange(location: a, length: r.location - a)) : "") + " " + t.substring(with: NSRange(location: e, length: z - e))
     }
 
-    static let more = try! NSRegularExpression(pattern: #"^\s*(?:\S+\s+){0,4}?(?:mais|m[aá]s|plus|pi[uù]|more|mehr|zyada|z[iy]ada)\b"#, options: [.useUnicodeWordBoundaries])
-    static let loss = try! NSRegularExpression(pattern: #"\b(?:without (?:losing|any loss)|sin perder|sans perdre|senza perdere|sem perder|ohne (?:\w+ )?(?:verlust|zu verlieren)|bina (?:quality )?kharab)"#, options: [.useUnicodeWordBoundaries])
+    static let more = try! NSRegularExpression(pattern: #"^\s*(?:\S+\s+){0,4}?(?:mais|m[aá]s|plus|pi[uù]|more|mehr|zyada|z[iy]ada)\b"#)
+    static let loss = try! NSRegularExpression(pattern: #"\b(?:without (?:losing|any loss)|sin perder|sans perdre|senza perdere|sem perder|ohne (?:\w+ )?(?:verlust|zu verlieren)|bina (?:quality )?kharab)"#)
     static let leaveMake = try! NSRegularExpression(pattern: #"^(?:d[eé]ix|d[eé]j|laiss|lasci)"#)
     static func found(_ rx: NSRegularExpression, _ s: String) -> Bool { rx.firstMatch(in: s, range: NSRange(location: 0, length: (s as NSString).length)) != nil }
     static let only = try! NSRegularExpression(pattern: #"(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:keep|leave|deja|laisse|lascia|deixa|behalte|lass|rakh[\w\u0900-\u097f]*|garde|tieni|mant[eé]n)\s+(?:[\w\u0900-\u097f]+\s+)?(?:only|just|solo|s[oó]lo|seulement|uniquement|nur|soltanto|apenas|s[oó]|sirf|bas)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))|(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:only|just|solo|s[oó]lo|seulement|nur|soltanto|apenas|sirf|bas)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f])).{0,60}(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))(?:keep|deja|garde|tieni|behalt[\w\u0900-\u097f]*|mant[eé]n|deixa|rakh[\w\u0900-\u097f]*)(?:(?<![\w\u0900-\u097f])(?=[\w\u0900-\u097f])|(?<=[\w\u0900-\u097f])(?![\w\u0900-\u097f]))"#)
