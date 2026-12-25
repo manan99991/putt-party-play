@@ -98,3 +98,18 @@ w97		photo	letter	übersetzen	do	translate,photo-translate
 w98	!	video	none	plus petit	do	fitit,video-email
 w99		photo	restaurant-bill	partager l'addition	do	billsplit
 w100	!	photo	restaurant-bill	割り勘	do	billsplit
+x1	!	photo	plain-photo	stick all these pictures into one collage	do	collage
+x2	!	pdf	writing	put the pages backwards	do	pdfpages
+x3	!	audio	speech	make this recording play quicker	do	audioedit
+x4	!	photo	writing	turn my screenshots into a single pdf	do	scan
+x5	!	photo	plain-photo	the gif is too big, make it smaller	do	fitit
+x6	!	pdf	writing	add our logo on all the pages	do	pdfannotate
+x7	!	audio	speech	make me sound like a robot	do	voices
+x8	!	audio	speech	turn this into a ringtone	do	ringtone
+x9	!	photo	writing	print it on a4 pages	do	scan
+x10	!	photo	email	is this e-mail a scam?	do	shield
+x11	!	photo	poster	get me on the wifi from this sign	do	qrwifi
+x12	!	photo	writing	sum it up in five points	do	textstudio
+x13	!	photo	writing	rewrite this so it sounds professional	do	textstudio
+x14	!	photo	plain-photo	make the colours really pop	do	studio
+x15	!	photo	animal	what kind of insect is this	do	identify

@@ -150,7 +150,8 @@ extension Wish {
     static let said: [String: [String]] = [
         "tool-meme": ["write the date on the photo", "stamp the date on it", "put today's date in the corner"],
         "word": ["convert to word", "turn it into a word document", "docx", "a doc I can edit", "a word file I can type in", "microsoft word"],
-        "tool-scan": ["save as pdf", "a pdf of it", "pdf please", "a pdf from these photos", "these pictures as one pdf", "a4 pages"],
+        "tool-audioedit": ["speed up the recording", "make the recording faster", "play it faster", "speed up the audio"], "tool-pdfannotate": ["logo on every page", "put my logo on each page", "stamp every page"],
+        "tool-scan": ["save as pdf", "a pdf of it", "pdf please", "a pdf from these photos", "these pictures as one pdf", "a4 pages", "just a pdf, no compressing", "pdf without compressing", "screenshots into a pdf", "turn the screenshots into one pdf", "make it a4", "a4 size", "print size pages"],
         "tool-billsplit": ["divide it by 3 people", "split it evenly", "share the cost between us", "everyone's part", "what each of us pays", "each person's part"],
         "tool-warranty": ["when can I return it", "keep it for the guarantee"],
         "chain-receipt-run": ["log this expense", "add it to my spending"],
@@ -165,21 +166,21 @@ extension Wish {
         "tool-menu": ["dishes safe for my allergy"],
         "tool-cards": ["save the number", "keep this contact", "new contact"],
         "tool-pdfform": ["fill it out", "type my answers on it", "complete the form"], "tool-pdfsign": ["sign here", "my signature on it", "add the date", "date it", "put today's date on the page"],
-        "tool-terms": ["any catch", "what does the small print mean"], "tool-pdfpages": ["keep the first page", "take out page 3", "drop the last page", "keep just the first page", "pages in reverse order", "flip the page order", "put the last page first"],
+        "tool-terms": ["any catch", "what does the small print mean"], "tool-pdfpages": ["keep the first page", "take out page 3", "drop the last page", "keep just the first page", "pages in reverse order", "flip the page order", "put the last page first", "reverse the pages", "reverse the page order", "last page first", "put the pages in the other order", "flip the order of the pages"],
         "tool-pdfprotect": ["lock it", "lock it with a code"], "tool-pdfsearchable": ["find words inside the scan", "search the text of a scan"], "tool-pdfredact": ["cover private parts"],
         "tool-parksign": ["how long can I stay", "am I allowed to stop here"], "tool-medreminder": ["tell me when the next pill is due", "dose times", "remind me when to take my pills"],
-        "tool-shield": ["is it fake", "looks fake", "is it safe to answer"], "tool-vault": ["keep it private", "keep it where nobody sees it"],
+        "tool-shield": ["is it fake", "looks fake", "is it safe to answer", "is this email a scam", "scam email", "is this a scam", "phishing"], "tool-vault": ["keep it private", "keep it where nobody sees it"],
         "tool-scrub": ["hide my address", "cover the face", "location off"], "tool-sticker": [],
-        "tool-studio": ["cut the background away", "brighter", "nicer"], "tool-identify": ["tell me the name of it"],
-        "tool-fitit": ["make it smaller", "less megabytes", "small enough to send"],
+        "tool-studio": ["cut the background away", "brighter", "nicer", "make the colours pop", "make the colors pop", "more vivid colours", "punchier colours"], "tool-identify": ["tell me the name of it", "what is this bug", "what insect is this", "what kind of bug is it", "what is this"],
+        "tool-fitit": ["make it smaller", "less megabytes", "small enough to send", "make the gif smaller", "shrink the gif", "keep the original and send a smaller copy", "a smaller copy to send"],
         "tool-formatfix": ["change the format", "save as jpg", "another format", "jpeg please"],
         "chain-reel-captions": ["add subtitles", "words on the screen as they talk", "subtitles"], "tool-meetingnotes": ["who said what", "type up what they say"],
         "tool-audioconvert": ["the audio only", "only the audio", "wav please"], "tool-video": ["trim it", "slow it down", "shorten the clip", "loop it", "play it faster", "reverse it", "slow motion"],
-        "tool-post": ["make it fit instagram", "for my reel", "ready for instagram", "make a reel", "for my story"], "tool-ringtone": ["use it when people call"], "tool-audioclean": ["make the voice clearer", "you can't hear them well", "hiss in the background"],
-        "voices": ["change the voice", "deeper voice", "a deeper voice", "sound like someone else", "sound like a chipmunk", "a funny voice"], "chain-memo-to-notes": ["as text"],
-        "tool-textstudio": ["fix the spelling", "answer them", "friendlier wording", "a shorter version"], "tool-translate": ["translate it", "in my language", "what language is it"],
-        "chain-text-to-qr": ["a code people can scan"], "tool-qrwifi": ["scan the code"], "tool-planner": ["make a list of it", "to do list out of it"], "chain-whiteboard-email": ["send the tasks to my mail"],
-        "tool-animate": ["make it move", "make a video of it"], "tool-collage": ["put them together", "side by side", "put them in a grid", "several in one picture"], "tool-zipmaker": ["zip it"]]
+        "tool-post": ["make it fit instagram", "for my reel", "ready for instagram", "make a reel", "for my story"], "tool-ringtone": ["use it when people call", "make it my ringtone", "ringtone from this", "set as ringtone"], "tool-audioclean": ["make the voice clearer", "you can't hear them well", "hiss in the background"],
+        "voices": ["change the voice", "deeper voice", "a deeper voice", "sound like someone else", "sound like a chipmunk", "a funny voice", "change my voice", "make my voice deeper", "robot voice", "change the voice in the recording", "make me sound like a robot"], "chain-memo-to-notes": ["as text"],
+        "tool-textstudio": ["fix the spelling", "answer them", "friendlier wording", "a shorter version", "make it more professional", "rewrite it more professional", "sound more professional", "summary in 5 points", "five bullet points", "summarise it in points"], "tool-translate": ["translate it", "in my language", "what language is it"],
+        "chain-text-to-qr": ["a code people can scan"], "tool-qrwifi": ["scan the code", "wifi password from the sign", "join the wifi on this sign", "connect to this wifi"], "tool-planner": ["make a list of it", "to do list out of it"], "chain-whiteboard-email": ["send the tasks to my mail"],
+        "tool-animate": ["make it move", "make a video of it"], "tool-collage": ["put them together", "side by side", "put them in a grid", "several in one picture", "make a collage", "a collage of these", "collage", "one picture of all of them", "combine the photos into one"], "tool-zipmaker": ["zip it"]]
 
     private struct Line { let id: String; let words: Set<String>; let pairs: Set<String> }
     private static func pairs(_ w: [String]) -> Set<String> { Set(zip(w, w.dropFirst()).map { $0 + " " + $1 }) }

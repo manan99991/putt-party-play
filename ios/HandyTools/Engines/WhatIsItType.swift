@@ -154,6 +154,31 @@ enum RealType: String, CaseIterable, Codable, Sendable {
         func has(_ s: String) -> Bool { find(Array(s.utf8), in: names[...]) != nil }
         let whole = find([0x50, 0x4B, 5, 6], in: tail[...]) != nil
         var f: Found
+        // The box's own list of contents, when its end is here: judged by the names at its top, never by a file kept inside it (25 Dec, a zip of
+        // Word papers was called a Word file).
+        var list: [String] = []
+        var i = 0
+        while i + 46 <= tail.count {
+            if tail[i] == 0x50, tail[i + 1] == 0x4B, tail[i + 2] == 1, tail[i + 3] == 2 {
+                let n = Int(tail[i + 28]) | Int(tail[i + 29]) << 8, e = Int(tail[i + 30]) | Int(tail[i + 31]) << 8, c = Int(tail[i + 32]) | Int(tail[i + 33]) << 8
+                if i + 46 + n <= tail.count { list.append(String(decoding: tail[(i + 46)..<(i + 46 + n)], as: UTF8.self)) }
+                i += 46 + n + e + c
+            } else { i += 1 }
+        }
+        if whole, !list.isEmpty {
+            func top(_ p: String) -> Bool { list.contains { $0.hasPrefix(p) } }
+            let office = list.contains("[Content_Types].xml") || (top("_rels/") && (top("word/") || top("xl/") || top("ppt/")))
+            if office, top("word/") { f = Found(type: .word, ext: "docx") } else if office, top("xl/") { f = Found(type: .sheet, ext: "xlsx") } else if office, top("ppt/") { f = Found(type: .slides, ext: "pptx") }
+            else if list.contains("META-INF/container.xml"), list.contains("mimetype") { f = Found(type: .book, ext: "epub") }
+            else if list.contains("mimetype"), list.contains("content.xml"), has("opendocument.text") { f = Found(type: .word, ext: "odt") }
+            else if list.contains("mimetype"), list.contains("content.xml"), has("opendocument.spreadsheet") { f = Found(type: .sheet, ext: "ods") }
+            else if list.contains("mimetype"), list.contains("content.xml"), has("opendocument.presentation") { f = Found(type: .slides, ext: "odp") }
+            else if list.contains("Index/Document.iwa") || list.contains("index.apxl") || top("Index/") { f = named(["pages", "numbers", "key"].contains(ext) ? ext : "pages") }
+            else if list.contains("AndroidManifest.xml") { f = Found(type: .zip, ext: "apk") }
+            else { f = Found(type: .zip, ext: ["cbz", "zipx"].contains(ext) ? ext : "zip") }
+            if b.count > 7, b[6] & 1 == 1 { f.state = .locked }
+            return f
+        }
         if has("word/") { f = Found(type: .word, ext: "docx") } else if has("xl/") { f = Found(type: .sheet, ext: "xlsx") } else if has("ppt/") { f = Found(type: .slides, ext: "pptx") }
         else if has("application/epub") || has("META-INF/container.xml") { f = Found(type: .book, ext: "epub") }
         else if has("opendocument.text") { f = Found(type: .word, ext: "odt") } else if has("opendocument.spreadsheet") { f = Found(type: .sheet, ext: "ods") } else if has("opendocument.presentation") { f = Found(type: .slides, ext: "odp") }

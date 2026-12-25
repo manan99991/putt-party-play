@@ -137,6 +137,15 @@ enum WhatIsIt {
             if sum >= 0.3 { ranked = ranked.filter { totalled.contains($0.0) }.map { ($0.0, $0.1 / sum) } }
         }
         settle(ranked, &a)
+        // A phone screen is never "surely" anything from its words alone (25 Dec, second clean set: every text-heavy app screen came out a sure "chat").
+        // Only real proof says it: the scam check, boxes to fill in, or numbers that add up to the printed total.
+        if l.screenshot, a.sure, !(l.scam || l.fields >= 3 || (l.adds && a.subject.map(totalled.contains) == true)) {
+            a.sure = false
+            a.maybe = Array(ranked.dropFirst().map(\.0).filter { ![.writing, .plainPhoto, .object].contains($0) }.prefix(2))
+        }
+        // "An animal" only when Apple saw one (its cat and dog finder, or its picture label "animal") (25 Dec: blank paper, night scenes and a blender were called animals, sure).
+        if a.subject == .animal, (l.animals.max() ?? 0) < 0.5, (l.labels["animal"] ?? 0) < 0.2 { a.sure = false }
+        if a.subject == .food, (["food", "baked_goods", "fruit", "vegetable", "dessert", "meal"].map { l.labels[$0] ?? 0 }.max() ?? 0) < 0.2 { a.sure = false }
         a.hasWords = l.words >= 6; a.hasCode = qr
         if l.type == .slides { a.subject = .slides; a.sure = true; a.chance = 1 }
         if (l.labels["handwriting"] ?? 0) > 0.6, a.subject != .handwriting { a.marks.append(.handwriting) }
