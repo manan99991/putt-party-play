@@ -14,9 +14,16 @@ import java.io.File
  * build/ask-report.txt (the CI prints it as ASK| lines).
  */
 class AskTest {
-    /** held: never tuned on (the honest number). The list is qa/ask/cases.tsv -> AskCasesData.kt (python3 qa/ask/gen.py), the iPhone's too. */
-    data class Case(val held: Boolean, val style: String, val lang: String, val ask: String, val want: String)
-    private val all = AskCasesData.all
+    data class Case(val style: String, val lang: String, val held: Boolean, val ask: String, val want: String)
+    private val all: List<Case> = File(listOf("src/test/resources/ask-cases.tsv", "app/src/test/resources/ask-cases.tsv").first { File(it).exists() }).readLines()
+        .filter { it.isNotBlank() }.map { val f = it.split("\t"); Case(f[0], f[1], f[2] == "held", f[3], f[4]) }
+    /** Routes Android calls the iPhone's tools by. */
+    private val android = mapOf("scan" to "docs", "studio" to "media", "scrub" to "scrubber", "formatfix" to "converter", "qrwifi" to "codes", "warranty" to "receipts",
+        "cleaner" to "cleanup|storage", "seeread" to "lens", "voicenotes" to "voice", "gpsdash" to "parked", "shield" to "safety", "celebrate" to "videofx",
+        "datagrab" to "scancsv", "textstudio" to "texttools", "light" to "flashlight", "video" to "gifmaker")
+    private fun wanted(w: String) = w.split("|").flatMap { p -> listOf(p) + (android[p]?.split("|") ?: emptyList()) }.toSet()
+    /** The saved tools a person might have made, each one step. */
+    private val custom: List<Chain> = all.filter { it.style == "custom" }.mapIndexed { i, c -> Chain("mine-$i", c.want.drop(1), listOf(Step(Block.READ_TEXT))) }
     private fun chain(s: Describe.Said): Chain? = when (s) {
         is Describe.Said.Plan -> s.chain; is Describe.Said.Own -> s.steps?.chain; is Describe.Said.None -> s.maybe?.chain; is Describe.Said.Ask -> null
     }
@@ -37,25 +44,19 @@ class AskTest {
         return (when { best.kind == Ask.Kind.STEPS -> "wrong steps"; best.kind == Ask.Kind.FLOW -> "saved tool not asked for"; tools.isEmpty() -> "tool, steps wanted"; else -> "wrong tool" }) to what
     }
 
-    private fun missKind(c: Case): String {
-        val a = Ask.understand(c.ask)
-        return when (a.best?.kind) { null -> "nothing"; Ask.Kind.STEPS -> "steps-miss"; Ask.Kind.FLOW -> "flow"; else -> "wrong-tool" }
-    }
     @Test fun rightToolOrSteps() {
-        val by = HashMap<String, IntArray>()
+        val by = sortedMapOf<String, IntArray>(); val kinds = sortedMapOf<String, Int>(); val lines = mutableListOf<String>()
         for (c in all) {
-            val (ok, got) = right(c)
-            val set = if (c.held) "held" else "train"
-            for (k in listOf("style:" + c.style, "lang:" + c.lang, "all", set, "$set/lang:${c.lang}", "$set/style:${c.style}")) { val v = by.getOrPut(k) { IntArray(2) }; v[1]++; if (ok) v[0]++ }
-            if (!ok) { val m = missKind(c); by.getOrPut("miss:$m") { IntArray(2) }.let { it[0]++; it[1]++ }; println("ASK| wrong: [$set/${c.style}/${c.lang}/$m] ${c.ask} -> $got, wanted ${c.want}") }
+            val (m, what) = miss(c)
+            for (k in listOf("all", "split:" + (if (c.held) "held" else "open"), "style:" + c.style, "lang:" + c.lang)) { val v = by.getOrPut(k) { IntArray(2) }; v[1]++; if (m == null) v[0]++ }
+            if (m != null) { kinds[m] = (kinds[m] ?: 0) + 1; lines += "miss [$m] [${c.style}/${c.lang}${if (c.held) "/held" else ""}] ${c.ask} -> $what, wanted ${c.want}" }
         }
-        by.toSortedMap().forEach { (k, v) -> println("ASK| $k: ${v[0]}/${v[1]} = ${Math.round(v[0] * 100.0 / v[1])}%") }
-        // The gate stays where the engine was tuned (the first 110); the held-out number is reported, 95% is the goal.
-        val first = all.take(110); val en = first.filter { it.lang == "en" }
-        val enRight = en.count { right(it).first }; val allRight = first.count { right(it).first }
-        assertTrue("English $enRight/${en.size}", enRight >= en.size * 0.85)
-        assertTrue("All $allRight/${first.size}", allRight >= first.size * 0.75)
+        val report = by.map { (k, v) -> "$k: ${v[0]}/${v[1]} = ${"%.1f".format(v[0] * 100.0 / v[1])}%" } + kinds.map { (k, n) -> "misses of kind '$k': $n" } + lines
+        File("build").mkdirs(); File("build/ask-report.txt").writeText(report.joinToString("\n") + "\n"); report.forEach { println("ASK| $it") }
+        val a = by["all"]!!
+        assertTrue("all ${a[0]}/${a[1]} under 95%", a[0] >= a[1] * 0.95)
     }
+
     @Test fun searchAndDescribeAgree() {
         val differ = mutableListOf<String>(); var n = 0
         for (c in all) {
