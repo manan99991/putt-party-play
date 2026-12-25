@@ -216,7 +216,7 @@ fun TextStudioScreen() {
         scope.launch {
             try {
                 if (ai) {
-                    val must = if (keeping.isEmpty()) "" else " These must stay in, exactly as written: ${keeping.joinToString("; ")}."
+                    val must = if (keeping.isEmpty()) "" else " " + "These must stay in, exactly as written: ${keeping.joinToString("; ")}."
                     val got = OnDeviceAI.ask(TextWork.instructions(a, tn, ans, w) + must, input, 45_000)?.trim()
                     if (!got.isNullOrEmpty()) { made(got, a, input); return@launch }
                     note = t("The phone's AI was busy — used the built-in engine instead.")

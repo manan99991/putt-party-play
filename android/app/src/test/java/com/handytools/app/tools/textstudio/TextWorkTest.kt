@@ -47,7 +47,7 @@ class TextWorkTest {
         assertTrue(TextWork.instructions(TextWork.Action.REPLY, "Friendlier", "No, sorry").contains("polite no"))
         assertTrue(TextWork.instructions(TextWork.Action.REWRITE, "More formal", "").contains("more formal"))
         assertEquals("Draft a friendlier reply", TextWork.label(TextWork.Action.REPLY, "Friendlier"))
-        assertEquals(listOf(TextWork.Action.REWRITE, TextWork.Action.EXPAND, TextWork.Action.REPLY, TextWork.Action.SUBJECT), TextWork.Action.values().filter { it.needsAI })
+        assertEquals(listOf(TextWork.Action.REWRITE, TextWork.Action.EXPAND, TextWork.Action.REPLY, TextWork.Action.SUBJECT, TextWork.Action.YOURS), TextWork.Action.values().filter { it.needsAI })
     }
 
     @Test fun addressesAreNeverFixed() {

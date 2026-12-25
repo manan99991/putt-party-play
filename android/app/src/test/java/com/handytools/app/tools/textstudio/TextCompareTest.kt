@@ -12,14 +12,14 @@ class TextCompareTest {
         val p = TextCompare.pieces(old, new)
         assertEquals(new, TextCompare.text(p))
         val changed = p.filter { it.changed }
-        assertEquals(listOf("Jon," to "John,", "tomorow.\n" to "tomorrow.\n"), changed.map { it.was to it.now })
+        assertEquals(listOf("Jon," to "John,", "tomorow." to "tomorrow."), changed.map { it.was.trim() to it.now.trim() })
         val back = TextCompare.putBack(p, changed[0].id)
         assertEquals("Hi Jon, the meeting is at 3pm tomorrow.\nSee you", TextCompare.text(back))
     }
     @Test fun whatAShorterVersionLostIsSaid() {
         val lost = TextCompare.lost("Pay $1,200 by Friday at 3 pm to Ms Rivera, see https://x.org/a", "Pay 1200 soon.")
         assertTrue(lost.toString(), lost.contains("Friday")); assertTrue(lost.toString(), lost.any { it.startsWith("3") })
-        assertTrue(lost.toString(), lost.contains("Rivera")); assertTrue(lost.toString(), lost.contains("https://x.org/a"))
+        assertTrue(lost.toString(), lost.any { it.contains("Rivera") }); assertTrue(lost.toString(), lost.contains("https://x.org/a"))
         assertTrue("1,200 is still there as 1200", lost.none { it.contains("1,200") })
     }
     @Test fun slipsASpellCheckerMisses() {

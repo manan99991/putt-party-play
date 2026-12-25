@@ -343,6 +343,8 @@ Quick note on
 # tools/textstudio/TextWork.kt
 Correct spelling, grammar and punctuation. Keep the author's words, tone and formatting. Return only the corrected text.
 Rewrite the text to be %@ while keeping its meaning and the author's voice. Return only the rewritten text.
+Rewrite the user's text the way they ask: "%@". Keep every fact, name, number and date; invent nothing. Return only the finished text.
+These must stay in, exactly as written: %@.
 Cut the text to about half its length without losing any fact, name, number or request. Return only the shorter text.
 Expand the text into a fuller, well-structured version with natural transitions — no filler, no invented facts. Return only the text.
 Turn the text into concise bullet points, one idea each, in the original order. Return only the bullets.
