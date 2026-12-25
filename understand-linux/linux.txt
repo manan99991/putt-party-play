@@ -82,8 +82,8 @@ SCORE|newfile|half.docx|word|docx|damaged
 SCORE|newfile|nothing.pdf|pdf|pdf|empty
 SCORE|newfile|nothing.jpg|photo|jpg|empty
 SCORE|newfile|nothing|other||empty
-SCORE|newfile|z25-words-stored.zip|word|docx|fine
-SCORE|newfile|z25-one-word-stored.zip|word|docx|fine
+SCORE|newfile|z25-words-stored.zip|zip|zip|fine
+SCORE|newfile|z25-one-word-stored.zip|zip|zip|fine
 SCORE|newfile|z25-words-packed.zip|zip|zip|fine
 SCORE|newfile|z25-one-word-packed.zip|zip|zip|fine
 SCORE|newfile|z25-pdfs-stored.zip|zip|zip|fine
