@@ -19,6 +19,8 @@ object DamagedFile {
     /** 25 Dec: noise inside the pictures passes every quick look; only decoding them through finds it. */
     const val INSIDE = "This video is damaged inside its pictures, so nothing could be saved from it. Try another copy of it."
     const val FROM = "This video is damaged from %@ on. Here's what could be saved: everything before it."
+    /** Said when nothing at all could be made: never promise a saved part that isn't there. */
+    const val FROM_NONE = "This video is damaged from %@ on, so nothing could be made from it. Try another copy of it."
     private val ZIPPED = setOf("xlsx", "docx", "pptx", "zip", "epub", "ods", "odt")
 
     /** What is wrong with [u], in words for the page; null when it can be used. */
@@ -84,7 +86,7 @@ object DamagedFile {
         why(ctx, u, mime, "")?.let { return it }
         if (!mime.startsWith("video/")) return null
         val at = breaksAt(ctx, u) ?: return null
-        return if (at >= 1_000L) com.handytools.app.I18n.f(FROM, clock(at)) else com.handytools.app.I18n.t(INSIDE)
+        return if (at >= 1_000L) com.handytools.app.I18n.f(FROM_NONE, clock(at)) else com.handytools.app.I18n.t(INSIDE)
     }
 
     fun clock(ms: Long): String { val t = ms / 1000; return if (t >= 3600) "%d:%02d:%02d".format(t / 3600, t / 60 % 60, t % 60) else "%d:%02d".format(t / 60, t % 60) }
