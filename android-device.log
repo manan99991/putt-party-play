@@ -10,24 +10,9 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.NoticesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[bills: shows 'Bill' false, home false]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.NoticesOnDeviceTest.theOthersOpenTheirOwnPage(NoticesOnDeviceTest.kt:132)
-
-INSTRUMENTATION_STATUS: stream=
-Error in theOthersOpenTheirOwnPage(com.handytools.app.NoticesOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[bills: shows 'Bill' false, home false]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.NoticesOnDeviceTest.theOthersOpenTheirOwnPage(NoticesOnDeviceTest.kt:132)
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=theOthersOpenTheirOwnPage
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.NoticesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -39,24 +24,9 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.NoticesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=10
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[readyToPost: no notification, receipts: no notification]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.NoticesOnDeviceTest.eachNotificationOpensItsResult(NoticesOnDeviceTest.kt:93)
-
-INSTRUMENTATION_STATUS: stream=
-Error in eachNotificationOpensItsResult(com.handytools.app.NoticesOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[readyToPost: no notification, receipts: no notification]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.NoticesOnDeviceTest.eachNotificationOpensItsResult(NoticesOnDeviceTest.kt:93)
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=eachNotificationOpensItsResult
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.NoticesOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -172,25 +142,9 @@ INSTRUMENTATION_STATUS: test=farOffStaysSet
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 639.014
-There were 2 failures:
-1) theOthersOpenTheirOwnPage(com.handytools.app.NoticesOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[bills: shows 'Bill' false, home false]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.NoticesOnDeviceTest.theOthersOpenTheirOwnPage(NoticesOnDeviceTest.kt:132)
-2) eachNotificationOpensItsResult(com.handytools.app.NoticesOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[readyToPost: no notification, receipts: no notification]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.NoticesOnDeviceTest.eachNotificationOpensItsResult(NoticesOnDeviceTest.kt:93)
+Time: 694.139
 
-FAILURES!!!
-Tests run: 10,  Failures: 2
+OK (10 tests)
 
 
 INSTRUMENTATION_CODE: -1
