@@ -254,7 +254,7 @@ pdfPages	behalte nur
 pdfPages	garde la page
 pdfPages	garde les pages
 pdfPages	keep just
-pdfPages	keep only
+pdfPages	keep page
 pdfPages	keep pages
 pdfPages	tieni la pagina
 pdfPages	tieni le pagine
@@ -342,6 +342,7 @@ stripLocation	without the location
 stripLocation	らないように
 stripLocation	レないように
 stripLocation	点别
+summarize	didn't read
 summarize	don't have
 translate	don't speak
 translate	dont speak
@@ -352,6 +353,7 @@ translate	non lo capisco
 translate	não entendo
 translate	pas mets
 translate	में मत
+videoAudio	audio रखो
 videoAudio	awaaz रखो
 videoAudio	garde juste
 videoAudio	garde l'audio
@@ -360,7 +362,6 @@ videoAudio	garde le son
 videoAudio	garde seulement
 videoAudio	keep only
 videoAudio	keep the audio
-videoAudio	keep the song
 videoAudio	keep the sound
 videoAudio	kein bild
 videoAudio	nahi chahiye
@@ -372,11 +373,14 @@ videoAudio	pas l'image
 videoAudio	rakho se
 videoAudio	rakho इस
 videoAudio	rakho स
+videoAudio	tieni il suono
 videoAudio	tieni l'audio
+videoAudio	tieni la musica
 videoAudio	tieni solo
 videoAudio	tieni soltanto
 videoAudio	without watching
 videoAudio	आवाज़ रखो
+videoAudio	ऑडियो रखो
 videoAudio	गाना रखो
 videoAudio	はいらない
 videoAudio	不要
@@ -436,7 +440,6 @@ videoRotate	garden video
 videoShrink	deixa com
 videoShrink	deixa mais
 videoShrink	deixa o vídeo
-videoShrink	deja en
 videoShrink	deja es muy
 videoShrink	deja más
 videoShrink	deja por
@@ -467,7 +470,9 @@ videoTrim	keep of
 videoTrim	keep only
 videoTrim	keep the end
 videoTrim	keep the first
+videoTrim	keep the last
 videoTrim	lascia solo
+videoTrim	leave just
 videoTrim	leave of
 videoTrim	leave only
 videoTrim	ne doit

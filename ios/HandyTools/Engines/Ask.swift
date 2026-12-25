@@ -33,9 +33,10 @@ enum Ask {
     private static let W_RULES = 3.0, W_NEAR = 1.6, W_WORDS = 1.0, K = 2.0
 
     /// What Tenzy can do for `request`. `docs`: what search knows of each tool and flow; `related`: the phone's word model.
-    @MainActor static func understand(_ request: String, flows: [Chain] = [], related: (String) -> [(String, Double)] = { _ in [] }) -> Answer {
+    /// `offered`: only these tools count (the jobs that suit a file in hand, for "What now?"); nil weighs every tool.
+    @MainActor static func understand(_ request: String, flows: [Chain] = [], offered: Set<String>? = nil, related: (String) -> [(String, Double)] = { _ in [] }) -> Answer {
         let said = Describe.read(request)
-        let tools = Set(TOOLS.map(\.id))
+        let tools = Set(TOOLS.map(\.id)).intersection(offered ?? Set(TOOLS.map(\.id)))
         var score: [String: Double] = [:], kind: [String: Pick.Kind] = [:]
         func add(_ id: String, _ k: Pick.Kind, _ rank: Int, _ w: Double) {
             score[id, default: 0] += w / (K + Double(rank)); if kind[id] == nil { kind[id] = k }
@@ -58,6 +59,7 @@ enum Ask {
         for (i, r) in NearTools.ranked(request).prefix(6).enumerated() where tools.contains(r.0) && r.1 >= 0.3 { add(r.0, .tool, i, W_NEAR) }
         // 3. words and meaning, over tools and flows
         for (i, h) in hits(PlanReader.english(request), flows: flows, related: related).prefix(6).enumerated() {
+            if h.kind == .tool, !tools.contains(h.id) { continue }
             add(h.id, h.kind == .tool ? .tool : .flow, i, W_WORDS)
         }
         var picks = score.map { Pick(id: $0.key, kind: kind[$0.key] ?? .tool, score: $0.value) }
