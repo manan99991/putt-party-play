@@ -27,6 +27,6 @@ jobs:
             tar -xzf "$K" -C "$W/kit"; cd "$W/kit"; export APP_STORE_CONNECT_PRIVATE_KEY="$(printf '%s' "$KEY_B64" | base64 -d)"; [ "$MODE" = dry ] && D=--dry-run || D=
             echo "=== submit"; cp "$GITHUB_WORKSPACE/zz/asc-submit.py" tools/app-ci/; EXPECT_BUILD=2612250340 APP_VERSION=1.0 python3 tools/app-ci/asc-submit.py $D; echo "exit $?"
           } > "$W/log/out.txt" 2>&1
-          grep -viE 'BEGIN|PRIVATE KEY' "$W/log/out.txt" > "$W/log/clean.txt"; T=$(mktemp -d); git -C "$T" init -q -b zz-store-log; cp "$W/log/clean.txt" "$T/out.txt"
+          grep -viE 'BEGIN|PRIVATE KEY' "$W/log/out.txt" > "$W/log/clean.txt";  cat "$W/log/clean.txt"; T=$(mktemp -d); git -C "$T" init -q -b zz-store-log; cp "$W/log/clean.txt" "$T/out.txt"
           git -C "$T" -c user.name=hub-bot -c user.email=bot@example.com add -A; git -C "$T" -c user.name=hub-bot -c user.email=bot@example.com commit -qm "store $MODE"
           git -C "$T" push -q -f "https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git" zz-store-log; rm -rf "$T" "$W"
