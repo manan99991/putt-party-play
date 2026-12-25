@@ -77,7 +77,9 @@ object OldMedicines {
     /** What the removed tools could have armed: the class each alarm went to, its action and its number. */
     private fun fixedAlarms() = listOf(
         Triple("${P}diary.DiaryReceiver", "com.tenzy.diary.ASK", 7760), Triple("${P}diary.DiaryReceiver", "com.tenzy.diary.MONTH", 7770),
-        Triple("${P}power.BedtimeReceiver", "com.tenzy.rest.BEDTIME", 7363))
+        Triple("${P}power.BedtimeReceiver", "com.tenzy.rest.BEDTIME", 7363),
+        // Each evening alarm's twin, that rings on a phone lying still.
+        Triple("${P}diary.DiaryReceiver", "com.tenzy.diary.ASK", 7768), Triple("${P}power.BedtimeReceiver", "com.tenzy.rest.BEDTIME", 7366))
 
     /** An alarm an earlier version armed, if it's still there. The class is gone, so it's found by name. */
     fun oldAlarm(ctx: Context, cls: String, action: String, code: Int): PendingIntent? = PendingIntent.getBroadcast(
