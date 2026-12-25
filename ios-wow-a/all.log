@@ -87,3 +87,4 @@ Test Case '-[HandyToolsTests.WowVideoTests testWordsAreOnTheirOwnPhotoOnly]' fai
 	 Executed 13 tests, with 3 failures (0 unexpected) in 92.088 (92.112) seconds
 	 Executed 13 tests, with 3 failures (0 unexpected) in 92.088 (92.114) seconds
 ** TEST EXECUTE FAILED **
+== line 4: HandyToolsTests/WowPhotoTests (7cf3e04444ec8bf09c385e8f8f8496ac1cc8cfa2) 05:47:53

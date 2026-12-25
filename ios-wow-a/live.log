@@ -1,0 +1,13 @@
+Test Case '-[HandyToolsTests.WowPhotoTests testABadFileInABatchIsSaid]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testABadFileInABatchIsSaid]' passed (0.018 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testADragMovesThePictureWithTheFinger]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testADragMovesThePictureWithTheFinger]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testAFixedPhotoKeepsItsDateAndPlace]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testAFixedPhotoKeepsItsDateAndPlace]' passed (2.433 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testAFrameWithNothingFoundBorrowsAndNothingAtAllIsSaid]' started.
+Test Case '-[HandyToolsTests.WowPhotoTests testAFrameWithNothingFoundBorrowsAndNothingAtAllIsSaid]' passed (3.344 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testALeaningPhotoIsLevelled]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:54: error: -[HandyToolsTests.WowPhotoTests testALeaningPhotoIsLevelled] : XCTAssertEqualWithAccuracy failed: ("3.999999969014533") is not equal to ("-4.0") +/- ("1.0")
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:58: error: -[HandyToolsTests.WowPhotoTests testALeaningPhotoIsLevelled] : XCTAssertLessThan failed: ("200") is not less than ("24") - still leaning: 450 against 650
+Test Case '-[HandyToolsTests.WowPhotoTests testALeaningPhotoIsLevelled]' failed (0.274 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testAnHDRVideoStaysHDR]' started.
