@@ -1,0 +1,34 @@
+=== submit
+version 1.0: WAITING_FOR_REVIEW · build 2612250340
+purchases: 26 in-app purchases, 2 subscriptions, 1 group(s)
+  zz_gold_1000: WAITING_FOR_REVIEW
+  zz_gems_1400: WAITING_FOR_REVIEW
+  zz_gems_110: WAITING_FOR_REVIEW
+  zz_gold_12000: WAITING_FOR_REVIEW
+  zz_gems_20: WAITING_FOR_REVIEW
+  zz_gems_240: WAITING_FOR_REVIEW
+  zz_gold_26000: WAITING_FOR_REVIEW
+  zz_gold_5500: WAITING_FOR_REVIEW
+  zz_gems_520: WAITING_FOR_REVIEW
+  zz_gold_70000: WAITING_FOR_REVIEW
+  zz_heroes_all: WAITING_FOR_REVIEW
+  zz_all_worlds_7: WAITING_FOR_REVIEW
+  zz_hero_kettle: WAITING_FOR_REVIEW
+  zz_hero_disco: WAITING_FOR_REVIEW
+  zz_pack_helpers: WAITING_FOR_REVIEW
+  zz_pack_powers: WAITING_FOR_REVIEW
+  zz_starter: WAITING_FOR_REVIEW
+  zz_hero_nan: WAITING_FOR_REVIEW
+  zz_hero_duvet: WAITING_FOR_REVIEW
+  zz_world_10: WAITING_FOR_REVIEW
+  zz_world_4: WAITING_FOR_REVIEW
+  zz_world_5: WAITING_FOR_REVIEW
+  zz_world_6: WAITING_FOR_REVIEW
+  zz_world_7: WAITING_FOR_REVIEW
+  zz_world_8: WAITING_FOR_REVIEW
+  zz_world_9: WAITING_FOR_REVIEW
+  group NightWatch: WAITING_FOR_REVIEW
+  zz_plus_monthly: WAITING_FOR_REVIEW
+  zz_plus_yearly: WAITING_FOR_REVIEW
+version 1.0 is WAITING_FOR_REVIEW and every purchase is already with App Review. Nothing to do.
+exit 0
