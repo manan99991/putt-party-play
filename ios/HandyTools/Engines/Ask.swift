@@ -34,7 +34,8 @@ enum Ask {
 
     /// What Tenzy can do for `request`. `docs`: what search knows of each tool and flow; `related`: the phone's word model.
     /// `offered`: only these tools count (the jobs that suit a file in hand, for "What now?"); nil weighs every tool.
-    @MainActor static func understand(_ request: String, flows: [Chain] = [], offered: Set<String>? = nil, related: (String) -> [(String, Double)] = { _ in [] }) -> Answer {
+    @MainActor static func understand(_ request0: String, flows: [Chain] = [], offered: Set<String>? = nil, related: (String) -> [(String, Double)] = { _ in [] }) -> Answer {
+        let request = english(request0)
         let said = Describe.read(request)
         let tools = Set(TOOLS.map(\.id)).intersection(offered ?? Set(TOOLS.map(\.id)))
         var score: [String: Double] = [:], kind: [String: Pick.Kind] = [:]
@@ -55,6 +56,12 @@ enum Ask {
         case .none(_, let near, _):
             for (i, n) in near.enumerated() where tools.contains(n) { add(n, .tool, i, W_RULES * 0.6) }
         }
+        // In another language, the named things alone are matched too.
+        let words = concepts(request0)
+        if !words.isEmpty {
+            for (i, r) in NearTools.ranked(words).prefix(6).enumerated() where tools.contains(r.0) && r.1 >= 0.3 { add(r.0, .tool, i, W_NEAR) }
+            for (i, h) in hits(words, flows: flows, related: related).prefix(6).enumerated() where h.kind == .tool && tools.contains(h.id) { add(h.id, .tool, i, W_WORDS) }
+        }
         // 2. what people say for each tool
         for (i, r) in NearTools.ranked(request).prefix(6).enumerated() where tools.contains(r.0) && r.1 >= 0.3 { add(r.0, .tool, i, W_NEAR) }
         // 3. words and meaning, over tools and flows
@@ -67,10 +74,11 @@ enum Ask {
         // Steps that do every part of it are what was asked for; a tool the rules named for sure still comes first.
         if planned {
             let s = Pick(id: "steps", kind: .steps, score: (picks.first?.score ?? 0) + 0.01)
-            if case .plan(let p) = said, !p.sure, let top = picks.first, top.score >= W_NEAR / K { picks.insert(s, at: 1) } else { picks.insert(s, at: 0) }
+            // Steps that do it are what was asked for, sure or not: the tools stay one tap away under them.
+            if case .plan(let p) = said, !p.not.isEmpty, !p.sure, let top = picks.first, top.score >= W_NEAR / K { picks.insert(s, at: 1) } else { picks.insert(s, at: 0) }
         }
         // A saved tool called by its name ("run my receipt to sheet") is what was asked for.
-        let low = request.lowercased()
+        let low = request0.lowercased()
         if let f = flows.filter({ $0.name.count >= 3 && low.contains($0.name.lowercased()) }).max(by: { $0.name.count < $1.name.count }) {
             picks.removeAll { $0.id == f.id }; picks.insert(Pick(id: f.id, kind: .flow, score: (picks.first?.score ?? 0) + 1), at: 0)
         }
@@ -78,6 +86,53 @@ enum Ask {
         let top = picks.first?.score ?? 0
         picks = picks.filter { $0.kind == .steps || $0.score >= top * 0.2 }
         return Answer(best: picks.first, others: Array(picks.dropFirst().prefix(3)), said: said)
+    }
+
+    // MARK: words in every language
+
+    private struct Word { let lang: String; let rx: NSRegularExpression; let en: String }
+    private static let SCRIPTS: Set<String> = ["ja", "zh", "hi", "polite"]
+    private static let lexicon: [Word] = {
+        guard let u = Bundle.main.url(forResource: "ask-words", withExtension: "tsv") ?? Bundle(for: BundleMark.self).url(forResource: "ask-words", withExtension: "tsv"),
+              let t = try? String(contentsOf: u, encoding: .utf8) else { return [] }
+        return t.split(separator: "\n").compactMap { l in
+            let f = l.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            guard f.count >= 3, !f[1].isEmpty else { return nil }
+            let p = SCRIPTS.contains(f[0]) ? "(?:\(f[1]))" : "(?<![\\p{L}])(?:\(f[1]))(?![\\p{L}])"
+            return (try? NSRegularExpression(pattern: p, options: [.caseInsensitive])).map { Word(lang: f[0], rx: $0, en: f[2]) }
+        }
+    }()
+    private final class BundleMark {}
+    private static func has(_ w: Word, _ t: String) -> Bool { w.rx.firstMatch(in: t, range: NSRange(t.startIndex..., in: t)) != nil }
+    /// The request as the rules read it: "please" and its kind dropped, the other languages read in English (PlanReader), and the words that carry a
+    /// job in that language (ask-words.tsv: video, background, shrink… in all nine) added in English, so nothing said is lost. Same as Android.
+    private static func polite(_ request: String) -> String {
+        var t = " " + request.lowercased().replacingOccurrences(of: "\u{2019}", with: "'") + " "
+        for w in lexicon where w.lang == "polite" { t = w.rx.stringByReplacingMatches(in: t, range: NSRange(t.startIndex..., in: t), withTemplate: " ") }
+        return t.trimmingCharacters(in: CharacterSet(charactersIn: " ,.!?、，\n\t"))
+    }
+    static func english(_ request: String) -> String {
+        let t = polite(request)
+        if t.isEmpty { return request }
+        return (PlanReader.english(t) + " " + concepts(request)).trimmingCharacters(in: .whitespaces)
+    }
+    /// Only the English words for what the request names, in a language other than English (empty in English): the sentences and words are matched
+    /// on these too, so a sentence half read into English still finds its tool. Same as Android.
+    static func concepts(_ request: String) -> String {
+        let t = polite(request), padded = " \(t) ", sc = t.unicodeScalars
+        let kana = sc.contains { (0x3040...0x30FF).contains($0.value) }, deva = sc.contains { (0x0900...0x097F).contains($0.value) }, han = sc.contains { (0x4E00...0x9FFF).contains($0.value) }
+        var lang: String? = kana ? "ja" : deva ? "hi" : han ? "zh" : nil
+        if lang == nil {
+            var n: [String: Int] = [:]
+            for w in lexicon where !SCRIPTS.contains(w.lang) && has(w, padded) { n[w.lang, default: 0] += 1 }
+            // Ties go to the first in this order, as on Android.
+            let top = n.values.max() ?? 0
+            if top >= 2 || top >= 1 && PlanReader.english(t) != t { lang = ["es", "fr", "de", "it", "pt"].first { n[$0] == top } }
+        }
+        guard let lang else { return "" }
+        var seen = Set<String>(), add: [String] = []
+        for w in lexicon where w.lang == lang && has(w, padded) && seen.insert(w.en).inserted { add.append(w.en) }
+        return add.joined(separator: " ")
     }
 
     /// The tool ids in the order search shows them, best by meaning first.
