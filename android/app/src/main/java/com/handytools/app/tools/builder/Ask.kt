@@ -18,7 +18,8 @@ object Ask {
     private const val W_RULES = 3.0; private const val W_NEAR = 1.6; private const val W_WORDS = 1.0; private const val K = 2.0
 
     /** `offered`: only these tools count (the jobs for a file in hand, "What now?"); null weighs every tool. */
-    fun understand(request: String, flows: List<Chain> = emptyList(), offered: Set<String>? = null): Answer {
+    fun understand(request0: String, flows: List<Chain> = emptyList(), offered: Set<String>? = null): Answer {
+        val request = english(request0)
         val said = Describe.read(request)
         val all = SEARCHABLE.map { it.route }.toSet()
         val tools = offered?.let { all intersect it } ?: all
@@ -40,16 +41,42 @@ object Ask {
         if (planned) {
             val s = Pick("steps", Kind.STEPS, (picks.firstOrNull()?.score ?: 0.0) + 0.01)
             val p = said as Describe.Said.Plan
-            if (!p.sure && (picks.firstOrNull()?.score ?: 0.0) >= W_NEAR / K) picks.add(1, s) else picks.add(0, s)
+            // Steps that do it are what was asked for, sure or not: the tools stay one tap away under them.
+            if (p.not.isNotEmpty() && !p.sure && (picks.firstOrNull()?.score ?: 0.0) >= W_NEAR / K) picks.add(1, s) else picks.add(0, s)
         }
         // A saved tool called by its name ("run my receipt to sheet") is what was asked for.
-        val low = request.lowercase()
+        val low = request0.lowercase()
         flows.filter { it.name.length >= 3 && low.contains(it.name.lowercase()) }.maxByOrNull { it.name.length }?.let { f ->
             picks.removeAll { it.id == f.id }; picks.add(0, Pick(f.id, Kind.FLOW, (picks.firstOrNull()?.score ?: 0.0) + 1.0))
         }
         val top = picks.firstOrNull()?.score ?: 0.0
         val kept = picks.filter { it.kind == Kind.STEPS || it.score >= top * 0.2 }
         return Answer(kept.firstOrNull(), kept.drop(1).take(3), said)
+    }
+
+    // MARK: words in every language
+
+    private class Word(val lang: String, val rx: Regex, val en: String)
+    private val lexicon: List<Word> by lazy {
+        (Ask::class.java.getResourceAsStream("/tenzy/ask-words.tsv")?.bufferedReader()?.use { it.readText() } ?: "").lines().mapNotNull { l ->
+            val f = l.split("\t"); if (f.size < 3 || f[1].isEmpty()) null
+            else Word(f[0], Regex(if (f[0] in setOf("ja", "zh", "hi", "polite")) "(?:${f[1]})" else "(?<![\\p{L}])(?:${f[1]})(?![\\p{L}])"), f[2])
+        }
+    }
+    /** The request as the rules read it: "please" and its kind dropped, the other languages read in English (PlanReader), and the words that carry a
+     *  job in that language (ask-words.tsv: video, background, shrink… in all nine) added in English, so nothing said is lost. */
+    fun english(request: String): String {
+        var t = " " + request.lowercase().replace("\u2019", "'") + " "
+        for (w in lexicon) if (w.lang == "polite") t = w.rx.replace(t, " ")
+        t = t.replace(Regex("^[\\s,.!?、，]+"), " ").trim()
+        if (t.isEmpty()) return request
+        val han = t.any { it in '\u4E00'..'\u9FFF' }; val kana = t.any { it in '\u3040'..'\u30FF' }; val deva = t.any { it in '\u0900'..'\u097F' }
+        val lang = when { kana -> "ja"; deva -> "hi"; han -> "zh"; else -> lexicon.filter { it.lang !in setOf("ja", "zh", "hi", "polite") && it.rx.containsMatchIn(" $t ") }
+            .groupingBy { it.lang }.eachCount().maxByOrNull { it.value }?.takeIf { it.value >= 1 && PlanReader.english(t) != t || it.value >= 2 }?.key }
+        val base = PlanReader.english(t)
+        if (lang == null) return base
+        val add = lexicon.filter { it.lang == lang && it.rx.containsMatchIn(" $t ") }.map { it.en }.distinct()
+        return (base + " " + add.joinToString(" ")).trim()
     }
 
     private val kept = LinkedHashMap<String, List<String>>()
