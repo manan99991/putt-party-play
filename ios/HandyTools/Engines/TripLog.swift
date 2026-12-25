@@ -9,9 +9,14 @@ struct SavedDrive: Codable, Equatable, Identifiable {
 
     /// Climb: metres gained, counted only once a rise is more than the GPS's own wobble.
     static func climb(_ heights: [Double]) -> Double {
+        // A rise counts from the lowest point to the highest before a real fall (6 m or more), so a wobble of a few metres either way adds nothing.
         guard var low = heights.first else { return 0 }
-        var sum = 0.0
-        for h in heights { if h - low >= 6 { sum += h - low; low = h } else if h < low { low = h } }
+        var high = low, sum = 0.0
+        for h in heights {
+            if h > high { high = h }
+            if high - h >= 6 { if high - low >= 6 { sum += high - low }; low = h; high = h } else if h < low, high == low { low = h; high = h }
+        }
+        if high - low >= 6 { sum += high - low }
         return sum
     }
     /// Fewer points on a long road, the shape kept: no more than `most`, ends always in.
