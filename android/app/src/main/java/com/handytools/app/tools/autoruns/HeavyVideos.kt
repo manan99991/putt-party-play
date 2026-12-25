@@ -116,7 +116,7 @@ object HeavyVideos {
     }
 
     /** [uri] encoded again at [bitrate] in [mime] (sound kept as it is), into the cache. null if the phone couldn't. */
-    suspend fun encode(ctx: Context, uri: Uri, bitrate: Int, mime: String, progress: (Double) -> Unit = {}, constant: Boolean = false, /** A smaller frame height ("Smallest"), or null for the same size. */ height: Int? = null): File? {
+    suspend fun encode(ctx: Context, uri: Uri, bitrate: Int, mime: String, progress: (Double) -> Unit = {}, constant: Boolean = false, /** Smaller frame sides by this factor ("Smallest"), or null for the same size. */ scale: Float? = null): File? {
         val out = File(File(ctx.cacheDir, "autoruns").also { it.mkdirs() }, "smaller-${System.nanoTime()}.mp4")
         val ok = com.handytools.app.tools.power.VideoJob.run(ctx, listOf(uri), out, { progress(it.toDouble()) }) { l ->
             val enc = DefaultEncoderFactory.Builder(ctx)
