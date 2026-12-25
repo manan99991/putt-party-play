@@ -1,0 +1,400 @@
+12-25 21:50:46.747 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@70a9d26
+12-25 21:50:46.853 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@70a9d26 in: DESTROYED
+12-25 21:50:46.891 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:50:46.895 W/ActivityTaskManager(  501): Duplicate finish request for r=ActivityRecord{86941aa u0 com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t818 f}}
+12-25 21:50:46.982 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@285f932 in: PRE_ON_CREATE
+12-25 21:50:47.013 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@285f932 in: CREATED
+12-25 21:50:47.013 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@285f932
+12-25 21:50:47.015 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@285f932 in: STARTED
+12-25 21:50:47.015 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@285f932
+12-25 21:50:47.015 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@285f932 in: RESUMED
+12-25 21:50:47.015 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@285f932
+12-25 21:50:47.356 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:50:47.359 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +437ms
+12-25 21:50:48.965 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:50:48.977 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@285f932 in: PAUSED
+12-25 21:50:48.977 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@285f932
+12-25 21:50:49.279 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@285f932 in: STOPPED
+12-25 21:50:49.279 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@285f932
+12-25 21:50:49.344 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@285f932 in: DESTROYED
+12-25 21:50:49.359 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:50:49.476 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e61b23d in: PRE_ON_CREATE
+12-25 21:50:49.486 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e61b23d in: CREATED
+12-25 21:50:49.486 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@e61b23d
+12-25 21:50:49.487 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e61b23d in: STARTED
+12-25 21:50:49.487 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@e61b23d
+12-25 21:50:49.487 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e61b23d in: RESUMED
+12-25 21:50:49.487 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@e61b23d
+12-25 21:50:49.915 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:50:49.923 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +542ms
+12-25 21:50:51.534 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:50:51.539 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e61b23d in: PAUSED
+12-25 21:50:51.539 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@e61b23d
+12-25 21:50:51.678 E/AppOps  (  501): Operation not started: uid=10167 pkg=com.tenzy.toolkit(null) op=MONITOR_LOCATION
+12-25 21:50:51.915 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e61b23d in: STOPPED
+12-25 21:50:51.916 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@e61b23d
+12-25 21:50:51.996 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e61b23d in: DESTROYED
+12-25 21:50:52.022 I/NEWWORK ( 5373): NEWWORK|pages|3b|photographed 114 of 114, not opened: []
+12-25 21:50:51.678 E/AppOps  (  501): Operation not started: uid=10167 pkg=com.tenzy.toolkit(null) op=MONITOR_LOCATION
+12-25 21:50:52.363 V/AvrcpMediaPlayerList(  708): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 21:50:52.363 D/AvrcpMediaPlayerList(  708): Name of package changed: android
+12-25 21:50:58.627 I/TestRunner( 5373): finished: a3Buttons(com.handytools.app.PagesOnDeviceTest)
+12-25 21:50:58.628 I/TestRunner( 5373): started: gestures(com.handytools.app.PagesOnDeviceTest)
+12-25 21:51:04.713 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:04.945 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@804b7c3 in: PRE_ON_CREATE
+12-25 21:51:04.960 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@804b7c3 in: CREATED
+12-25 21:51:04.960 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@804b7c3
+12-25 21:51:04.961 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@804b7c3 in: STARTED
+12-25 21:51:04.961 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@804b7c3
+12-25 21:51:04.962 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@804b7c3 in: RESUMED
+12-25 21:51:04.962 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@804b7c3
+12-25 21:51:05.631 I/Camera2ClientBase(  433): Closed Camera 1. Client was: com.tenzy.toolkit (PID 5373, UID 10167)
+12-25 21:51:05.745 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:05.749 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +1s30ms
+12-25 21:51:07.395 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:07.407 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@804b7c3 in: PAUSED
+12-25 21:51:07.407 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@804b7c3
+12-25 21:51:07.806 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@804b7c3 in: STOPPED
+12-25 21:51:07.806 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@804b7c3
+12-25 21:51:07.899 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@804b7c3 in: DESTROYED
+12-25 21:51:07.990 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:08.116 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7f078e7 in: PRE_ON_CREATE
+12-25 21:51:08.300 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7f078e7 in: CREATED
+12-25 21:51:08.300 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@7f078e7
+12-25 21:51:08.301 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7f078e7 in: STARTED
+12-25 21:51:08.301 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@7f078e7
+12-25 21:51:08.301 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7f078e7 in: RESUMED
+12-25 21:51:08.301 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@7f078e7
+12-25 21:51:08.755 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:08.757 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +727ms
+12-25 21:51:10.376 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:10.380 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7f078e7 in: PAUSED
+12-25 21:51:10.380 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@7f078e7
+12-25 21:51:10.595 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7f078e7 in: STOPPED
+12-25 21:51:10.595 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@7f078e7
+12-25 21:51:10.705 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7f078e7 in: DESTROYED
+12-25 21:51:10.786 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:10.953 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7aaaeb4 in: PRE_ON_CREATE
+12-25 21:51:11.005 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7aaaeb4 in: CREATED
+12-25 21:51:11.005 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@7aaaeb4
+12-25 21:51:11.005 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7aaaeb4 in: STARTED
+12-25 21:51:11.005 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@7aaaeb4
+12-25 21:51:11.009 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7aaaeb4 in: RESUMED
+12-25 21:51:11.009 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@7aaaeb4
+12-25 21:51:11.555 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:11.556 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +717ms
+12-25 21:51:13.128 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:13.134 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7aaaeb4 in: PAUSED
+12-25 21:51:13.135 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@7aaaeb4
+12-25 21:51:13.292 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit.test/0/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:13.293 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +153ms
+12-25 21:51:13.346 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7aaaeb4 in: STOPPED
+12-25 21:51:13.346 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@7aaaeb4
+12-25 21:51:13.502 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7aaaeb4 in: DESTROYED
+12-25 21:51:13.746 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:13.868 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@baaba15 in: PRE_ON_CREATE
+12-25 21:51:13.876 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@baaba15 in: CREATED
+12-25 21:51:13.876 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@baaba15
+12-25 21:51:13.877 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@baaba15 in: STARTED
+12-25 21:51:13.877 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@baaba15
+12-25 21:51:13.877 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@baaba15 in: RESUMED
+12-25 21:51:13.877 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@baaba15
+12-25 21:51:14.273 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:14.294 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +524ms
+12-25 21:51:15.886 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:15.891 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@baaba15 in: PAUSED
+12-25 21:51:15.891 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@baaba15
+12-25 21:51:16.253 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@baaba15 in: STOPPED
+12-25 21:51:16.253 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@baaba15
+12-25 21:51:16.308 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@baaba15 in: DESTROYED
+12-25 21:51:16.347 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:16.376 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@d896c3e in: PRE_ON_CREATE
+12-25 21:51:16.406 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@d896c3e in: CREATED
+12-25 21:51:16.406 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@d896c3e
+12-25 21:51:16.411 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@d896c3e in: STARTED
+12-25 21:51:16.411 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@d896c3e
+12-25 21:51:16.411 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@d896c3e in: RESUMED
+12-25 21:51:16.412 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@d896c3e
+12-25 21:51:16.780 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:16.785 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +431ms
+12-25 21:51:18.394 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:18.399 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@d896c3e in: PAUSED
+12-25 21:51:18.399 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@d896c3e
+12-25 21:51:18.723 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@d896c3e in: STOPPED
+12-25 21:51:18.723 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@d896c3e
+12-25 21:51:18.735 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@d896c3e in: DESTROYED
+12-25 21:51:18.861 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:18.924 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@2284288 in: PRE_ON_CREATE
+12-25 21:51:18.987 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@2284288 in: CREATED
+12-25 21:51:18.988 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@2284288
+12-25 21:51:18.988 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@2284288 in: STARTED
+12-25 21:51:18.988 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@2284288
+12-25 21:51:18.989 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@2284288 in: RESUMED
+12-25 21:51:18.989 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@2284288
+12-25 21:51:19.615 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:19.632 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +740ms
+12-25 21:51:22.361 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:22.366 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@2284288 in: PAUSED
+12-25 21:51:22.366 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@2284288
+12-25 21:51:22.957 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@2284288 in: STOPPED
+12-25 21:51:22.957 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@2284288
+12-25 21:51:22.988 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@2284288 in: DESTROYED
+12-25 21:51:22.994 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:23.084 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@277367 in: PRE_ON_CREATE
+12-25 21:51:23.110 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@277367 in: CREATED
+12-25 21:51:23.110 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@277367
+12-25 21:51:23.115 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@277367 in: STARTED
+12-25 21:51:23.115 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@277367
+12-25 21:51:23.115 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@277367 in: RESUMED
+12-25 21:51:23.116 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@277367
+12-25 21:51:23.661 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:23.661 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +660ms
+12-25 21:51:25.303 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:25.310 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@277367 in: PAUSED
+12-25 21:51:25.310 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@277367
+12-25 21:51:25.703 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@277367 in: STOPPED
+12-25 21:51:25.703 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@277367
+12-25 21:51:25.724 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@277367 in: DESTROYED
+12-25 21:51:25.730 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:25.744 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@3a57730 in: PRE_ON_CREATE
+12-25 21:51:25.759 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@3a57730 in: CREATED
+12-25 21:51:25.759 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@3a57730
+12-25 21:51:25.760 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@3a57730 in: STARTED
+12-25 21:51:25.760 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@3a57730
+12-25 21:51:25.760 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@3a57730 in: RESUMED
+12-25 21:51:25.760 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@3a57730
+12-25 21:51:26.294 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:26.295 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +560ms
+12-25 21:51:27.971 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:27.977 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@3a57730 in: PAUSED
+12-25 21:51:27.977 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@3a57730
+12-25 21:51:28.089 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit.test/0/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:28.094 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +117ms
+12-25 21:51:28.180 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@3a57730 in: STOPPED
+12-25 21:51:28.180 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@3a57730
+12-25 21:51:28.251 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@3a57730 in: DESTROYED
+12-25 21:51:28.327 W/ActivityTaskManager(  501): Duplicate finish request for r=ActivityRecord{6c15150 u0 com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t838 f}}
+12-25 21:51:28.327 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:28.385 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7349119 in: PRE_ON_CREATE
+12-25 21:51:28.412 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7349119 in: CREATED
+12-25 21:51:28.413 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@7349119
+12-25 21:51:28.413 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7349119 in: STARTED
+12-25 21:51:28.413 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@7349119
+12-25 21:51:28.414 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7349119 in: RESUMED
+12-25 21:51:28.414 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@7349119
+12-25 21:51:28.765 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:28.775 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +434ms
+12-25 21:51:30.387 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:30.393 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7349119 in: PAUSED
+12-25 21:51:30.393 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@7349119
+12-25 21:51:30.570 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit.test/0/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:30.590 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +177ms
+12-25 21:51:30.727 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7349119 in: STOPPED
+12-25 21:51:30.727 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@7349119
+12-25 21:51:30.787 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@7349119 in: DESTROYED
+12-25 21:51:30.865 W/ActivityTaskManager(  501): Duplicate finish request for r=ActivityRecord{24c1e7e u0 com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t840 f}}
+12-25 21:51:30.865 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:30.935 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@a211a28 in: PRE_ON_CREATE
+12-25 21:51:30.940 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@a211a28 in: CREATED
+12-25 21:51:30.940 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@a211a28
+12-25 21:51:30.941 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@a211a28 in: STARTED
+12-25 21:51:30.941 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@a211a28
+12-25 21:51:30.941 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@a211a28 in: RESUMED
+12-25 21:51:30.941 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@a211a28
+12-25 21:51:31.158 I/AppsFilter(  501): interaction: PackageSetting{b1a1c59 com.tenzy.toolkit/10167} -> PackageSetting{6e84e40 com.google.android.tts/10129} BLOCKED
+12-25 21:51:31.421 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:31.422 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +499ms
+12-25 21:51:31.158 I/AppsFilter(  501): interaction: PackageSetting{b1a1c59 com.tenzy.toolkit/10167} -> PackageSetting{6e84e40 com.google.android.tts/10129} BLOCKED
+12-25 21:51:32.983 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:32.994 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@a211a28 in: PAUSED
+12-25 21:51:32.994 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@a211a28
+12-25 21:51:33.148 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@a211a28 in: STOPPED
+12-25 21:51:33.148 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@a211a28
+12-25 21:51:33.226 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@a211a28 in: DESTROYED
+12-25 21:51:33.264 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:33.353 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@efc48d1 in: PRE_ON_CREATE
+12-25 21:51:33.360 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@efc48d1 in: CREATED
+12-25 21:51:33.360 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@efc48d1
+12-25 21:51:33.361 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@efc48d1 in: STARTED
+12-25 21:51:33.361 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@efc48d1
+12-25 21:51:33.361 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@efc48d1 in: RESUMED
+12-25 21:51:33.361 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@efc48d1
+12-25 21:51:33.799 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:33.805 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +513ms
+12-25 21:51:35.452 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:35.458 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@efc48d1 in: PAUSED
+12-25 21:51:35.458 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@efc48d1
+12-25 21:51:35.917 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@efc48d1 in: STOPPED
+12-25 21:51:35.917 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@efc48d1
+12-25 21:51:35.947 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@efc48d1 in: DESTROYED
+12-25 21:51:36.009 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:36.031 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@30e8425 in: PRE_ON_CREATE
+12-25 21:51:36.035 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@30e8425 in: CREATED
+12-25 21:51:36.035 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@30e8425
+12-25 21:51:36.035 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@30e8425 in: STARTED
+12-25 21:51:36.036 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@30e8425
+12-25 21:51:36.036 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@30e8425 in: RESUMED
+12-25 21:51:36.036 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@30e8425
+12-25 21:51:36.562 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:36.563 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +550ms
+12-25 21:51:38.168 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:38.172 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@30e8425 in: PAUSED
+12-25 21:51:38.172 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@30e8425
+12-25 21:51:38.325 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit.test/0/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:38.391 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@30e8425 in: STOPPED
+12-25 21:51:38.391 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@30e8425
+12-25 21:51:38.394 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +155ms
+12-25 21:51:38.512 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@30e8425 in: DESTROYED
+12-25 21:51:38.539 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:38.589 W/ActivityTaskManager(  501): Duplicate finish request for r=ActivityRecord{dedc982 u0 com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t846 f}}
+12-25 21:51:38.630 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@dd3fb37 in: PRE_ON_CREATE
+12-25 21:51:38.635 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@dd3fb37 in: CREATED
+12-25 21:51:38.635 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@dd3fb37
+12-25 21:51:38.635 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@dd3fb37 in: STARTED
+12-25 21:51:38.635 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@dd3fb37
+12-25 21:51:38.636 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@dd3fb37 in: RESUMED
+12-25 21:51:38.636 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@dd3fb37
+12-25 21:51:38.922 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:38.922 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +370ms
+12-25 21:51:40.550 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:40.554 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@dd3fb37 in: PAUSED
+12-25 21:51:40.555 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@dd3fb37
+12-25 21:51:40.893 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@dd3fb37 in: STOPPED
+12-25 21:51:40.893 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@dd3fb37
+12-25 21:51:40.947 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@dd3fb37 in: DESTROYED
+12-25 21:51:41.009 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:41.082 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@c6c376 in: PRE_ON_CREATE
+12-25 21:51:41.108 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@c6c376 in: CREATED
+12-25 21:51:41.108 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@c6c376
+12-25 21:51:41.112 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@c6c376 in: STARTED
+12-25 21:51:41.112 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@c6c376
+12-25 21:51:41.112 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@c6c376 in: RESUMED
+12-25 21:51:41.112 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@c6c376
+12-25 21:51:41.273 I/AppsFilter(  501): interaction: PackageSetting{b1a1c59 com.tenzy.toolkit/10167} -> PackageSetting{6e84e40 com.google.android.tts/10129} BLOCKED
+12-25 21:51:41.606 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:41.607 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +498ms
+12-25 21:51:41.273 I/AppsFilter(  501): interaction: PackageSetting{b1a1c59 com.tenzy.toolkit/10167} -> PackageSetting{6e84e40 com.google.android.tts/10129} BLOCKED
+12-25 21:51:43.191 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:43.194 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@c6c376 in: PAUSED
+12-25 21:51:43.194 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@c6c376
+12-25 21:51:43.344 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@c6c376 in: STOPPED
+12-25 21:51:43.344 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@c6c376
+12-25 21:51:43.384 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@c6c376 in: DESTROYED
+12-25 21:51:43.406 W/ActivityTaskManager(  501): Duplicate finish request for r=ActivityRecord{6cbef53 u0 com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t850 f}}
+12-25 21:51:43.407 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:43.464 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@2e40674 in: PRE_ON_CREATE
+12-25 21:51:43.496 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@2e40674 in: CREATED
+12-25 21:51:43.496 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@2e40674
+12-25 21:51:43.499 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@2e40674 in: STARTED
+12-25 21:51:43.499 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@2e40674
+12-25 21:51:43.502 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@2e40674 in: RESUMED
+12-25 21:51:43.502 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@2e40674
+12-25 21:51:43.822 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:43.823 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +398ms
+12-25 21:51:45.448 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:45.465 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@2e40674 in: PAUSED
+12-25 21:51:45.465 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@2e40674
+12-25 21:51:45.746 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@2e40674 in: STOPPED
+12-25 21:51:45.746 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@2e40674
+12-25 21:51:45.788 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@2e40674 in: DESTROYED
+12-25 21:51:45.864 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:45.928 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e8ab6e7 in: PRE_ON_CREATE
+12-25 21:51:45.958 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e8ab6e7 in: CREATED
+12-25 21:51:45.958 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@e8ab6e7
+12-25 21:51:45.960 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e8ab6e7 in: STARTED
+12-25 21:51:45.960 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@e8ab6e7
+12-25 21:51:45.960 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e8ab6e7 in: RESUMED
+12-25 21:51:45.960 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@e8ab6e7
+12-25 21:51:46.363 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:46.363 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +497ms
+12-25 21:51:48.001 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:48.008 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e8ab6e7 in: PAUSED
+12-25 21:51:48.008 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@e8ab6e7
+12-25 21:51:48.121 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit.test/0/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:48.122 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +113ms
+12-25 21:51:48.242 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e8ab6e7 in: STOPPED
+12-25 21:51:48.242 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@e8ab6e7
+12-25 21:51:48.295 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e8ab6e7 in: DESTROYED
+12-25 21:51:48.469 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:48.480 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@719432f in: PRE_ON_CREATE
+12-25 21:51:48.496 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@719432f in: CREATED
+12-25 21:51:48.496 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@719432f
+12-25 21:51:48.505 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@719432f in: STARTED
+12-25 21:51:48.505 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@719432f
+12-25 21:51:48.505 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@719432f in: RESUMED
+12-25 21:51:48.505 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@719432f
+12-25 21:51:48.984 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:48.984 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +513ms
+12-25 21:51:50.628 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:50.643 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@719432f in: PAUSED
+12-25 21:51:50.643 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@719432f
+12-25 21:51:51.073 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@719432f in: STOPPED
+12-25 21:51:51.073 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@719432f
+12-25 21:51:51.091 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@719432f in: DESTROYED
+12-25 21:51:51.227 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:51.248 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@5dad6be in: PRE_ON_CREATE
+12-25 21:51:51.322 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@5dad6be in: CREATED
+12-25 21:51:51.322 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@5dad6be
+12-25 21:51:51.327 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@5dad6be in: STARTED
+12-25 21:51:51.327 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@5dad6be
+12-25 21:51:51.327 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@5dad6be in: RESUMED
+12-25 21:51:51.327 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@5dad6be
+12-25 21:51:51.754 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:51.756 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +526ms
+12-25 21:51:51.762 I/chatty  ( 5373): uid=10167(com.tenzy.toolkit) identical 1 line
+12-25 21:51:51.871 I/CameraService(  433): CameraService::connect call (PID -1 "com.tenzy.toolkit", camera ID 1) for HAL version default and Camera API version 2
+12-25 21:51:51.872 I/Camera2ClientBase(  433): Camera 1: Opened. Client: com.tenzy.toolkit (PID 5373, UID 10167)
+12-25 21:51:54.175 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:54.450 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@5dad6be in: PAUSED
+12-25 21:51:54.450 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@5dad6be
+12-25 21:51:54.759 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit.test/0/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:54.760 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +564ms
+12-25 21:51:55.116 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@5dad6be in: STOPPED
+12-25 21:51:55.142 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@5dad6be
+12-25 21:51:55.263 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@5dad6be in: DESTROYED
+12-25 21:51:55.378 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:55.396 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@5e4a831 in: PRE_ON_CREATE
+12-25 21:51:55.468 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@5e4a831 in: CREATED
+12-25 21:51:55.468 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@5e4a831
+12-25 21:51:55.471 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@5e4a831 in: STARTED
+12-25 21:51:55.471 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@5e4a831
+12-25 21:51:55.471 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@5e4a831 in: RESUMED
+12-25 21:51:55.471 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@5e4a831
+12-25 21:51:55.851 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:55.852 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +469ms
+12-25 21:51:55.881 I/CameraService(  433): CameraService::connect call (PID -1 "com.tenzy.toolkit", camera ID 1) for HAL version default and Camera API version 2
+12-25 21:51:55.881 I/Camera2ClientBase(  433): Camera 1: Opened. Client: com.tenzy.toolkit (PID 5373, UID 10167)
+12-25 21:51:56.769 W/GooglePlayServicesUtil( 5373): Google Play services out of date for com.tenzy.toolkit.  Requires 203400000 but found 201817023
+12-25 21:51:57.980 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:51:57.987 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@5e4a831 in: PAUSED
+12-25 21:51:57.987 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@5e4a831
+12-25 21:51:58.899 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@5e4a831 in: STOPPED
+12-25 21:51:58.899 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@5e4a831
+12-25 21:51:59.123 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@5e4a831 in: DESTROYED
+12-25 21:51:59.252 I/ActivityTaskManager(  501): START u0 {flg=0x10008000 cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras)} from uid 10167
+12-25 21:51:59.264 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e29bfb6 in: PRE_ON_CREATE
+12-25 21:51:59.332 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e29bfb6 in: CREATED
+12-25 21:51:59.332 V/ActivityScenario( 5373): Update currentActivityStage to CREATED, currentActivity=com.handytools.app.MainActivity@e29bfb6
+12-25 21:51:59.333 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e29bfb6 in: STARTED
+12-25 21:51:59.333 V/ActivityScenario( 5373): Update currentActivityStage to STARTED, currentActivity=com.handytools.app.MainActivity@e29bfb6
+12-25 21:51:59.333 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e29bfb6 in: RESUMED
+12-25 21:51:59.333 V/ActivityScenario( 5373): Update currentActivityStage to RESUMED, currentActivity=com.handytools.app.MainActivity@e29bfb6
+12-25 21:51:59.669 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit/3/com.handytools.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:51:59.669 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit/com.handytools.app.MainActivity: +404ms
+12-25 21:52:01.271 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10167
+12-25 21:52:01.276 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e29bfb6 in: PAUSED
+12-25 21:52:01.276 V/ActivityScenario( 5373): Update currentActivityStage to PAUSED, currentActivity=com.handytools.app.MainActivity@e29bfb6
+12-25 21:52:01.405 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.tenzy.toolkit.test/0/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-25 21:52:01.406 I/ActivityTaskManager(  501): Displayed com.tenzy.toolkit.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +133ms
+12-25 21:52:01.473 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e29bfb6 in: STOPPED
+12-25 21:52:01.483 V/ActivityScenario( 5373): Update currentActivityStage to STOPPED, currentActivity=com.handytools.app.MainActivity@e29bfb6
+12-25 21:52:01.493 D/LifecycleMonitor( 5373): Lifecycle status change: com.handytools.app.MainActivity@e29bfb6 in: DESTROYED
+12-25 21:52:01.494 I/NEWWORK ( 5373): NEWWORK|pages|gest|photographed 20 of 20, not opened: []
+12-25 21:52:06.475 I/chatty  ( 5517): uid=10168(com.tenzy.toolkit.test) FinalizerDaemon identical 2 lines
+12-25 21:52:07.992 I/TestRunner( 5373): finished: gestures(com.handytools.app.PagesOnDeviceTest)
+12-25 21:52:07.993 I/TestRunner( 5373): run finished: 6 tests, 1 failed, 0 ignored
+12-25 21:52:08.006 I/ActivityManager(  501): Force stopping com.tenzy.toolkit appid=10167 user=0: finished inst
+12-25 21:52:08.007 I/ActivityManager(  501): Killing 5373:com.tenzy.toolkit/u0a167 (adj 0): stop com.tenzy.toolkit due to finished inst
+12-25 21:52:08.049 I/AndroidRuntime( 5347): VM exiting with result code 0.
+12-25 21:52:08.107 I/Camera2ClientBase(  433): Closed Camera 1. Client was: com.tenzy.toolkit (PID 5373, UID 10167)
+12-25 21:52:08.107 I/Camera2ClientBase(  433): Closed Camera 1. Client was: com.tenzy.toolkit (PID 5373, UID 10167)
