@@ -8,13 +8,6 @@ import Vision
 /// crickets, air horns, a boing, or a ba-dum-tss at the end. The moment is found for you (the loudest laugh or shout)
 /// and can be moved. Every sound is Tenzy's own (Synth); everything is made on the phone.
 enum FunnyMoment {
-        Kind(id: "scratch", name: "Record scratch", emoji: "💿", line: "Freeze! \"Yep. That's me.\"", sound: "scratch", freeze: 2.6, words: "Yep. That's me."),
-        Kind(id: "dramatic", name: "Dramatic zoom", emoji: "😱", line: "Zooms in on a face — dun dun dun", sound: "sting", freeze: 0, words: ""),
-        Kind(id: "crickets", name: "Awkward silence", emoji: "🦗", line: "Everything stops. Crickets.", sound: "crickets", freeze: 2.4, words: "…"),
-        Kind(id: "horn", name: "Air horns", emoji: "📯", line: "Horns, a flash and a shake", sound: "horn", freeze: 0, words: ""),
-        Kind(id: "boing", name: "Boing", emoji: "🪀", line: "The picture bounces like a spring", sound: "boing", freeze: 0, words: ""),
-        Kind(id: "rimshot", name: "Ba-dum-tss", emoji: "🥁", line: "The ending freezes on a drum hit", sound: "rimshot", freeze: 1.8, words: ""),
-    ]
 
     // MARK: where
 
