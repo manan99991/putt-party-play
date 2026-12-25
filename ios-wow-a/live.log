@@ -16,3 +16,12 @@ Test Case '-[HandyToolsTests.WowPhotoTests testAScreenRecordingIsKnownByItsName]
 Test Case '-[HandyToolsTests.WowPhotoTests testAScreenRecordingIsKnownByItsName]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.WowPhotoTests testASmallerVideoIsTheSameVideo]' started.
 unrecognised property keyunrecognised property keyDIAG|save same 12622425 -> 8790692, (1280.0, 720.0), 30.0 fps, hevc true, 48.88854934108126 dB
+unrecognised property keyunrecognised property keyDIAG|save smaller 12622425 -> 6727072, (1280.0, 720.0), 30.0 fps, hevc true, 48.519230350949655 dB
+unrecognised property keyunrecognised property keyDIAG|save smallest 12622425 -> 4403594, (1280.0, 720.0), 30.0 fps, hevc true, 48.27343671416845 dB
+Test Case '-[HandyToolsTests.WowPhotoTests testASmallerVideoIsTheSameVideo]' passed (201.499 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:147: error: -[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot] : XCTAssertGreaterThanOrEqual failed: ("0.8166536688804626") is less than ("0.88") - billboard-tokyo-wide
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:147: error: -[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot] : XCTAssertGreaterThanOrEqual failed: ("0.8452628254890442") is less than ("0.88") - billboard-newyork-wide
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowPhotoTests.swift:147: error: -[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot] : XCTAssertGreaterThanOrEqual failed: ("0.8730505108833313") is less than ("0.88") - scene-magazine-wide
+Test Case '-[HandyToolsTests.WowPhotoTests testASmallMoveIsSimilarAndAnotherPlaceIsNot]' failed (9.060 seconds).
+Test Case '-[HandyToolsTests.WowPhotoTests testAVideoBecomesAMovingSticker]' started.
