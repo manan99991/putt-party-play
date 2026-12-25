@@ -267,7 +267,7 @@ enum SceneSense {
     /// choice (a dutch angle) to keep. Pure.
     static func shouldStraighten(degrees: Double) -> Bool { (0.4...8).contains(abs(degrees)) }
 
-    /// The crooked horizon, in degrees (+ = turn clockwise to fix), from Vision; nil when there's no clear one.
+    /// The crooked horizon, in degrees (Vision's own sign; `level` turns it back), from Vision; nil when there's no clear one.
     static func horizon(_ img: CIImage) -> Double? {
         let k = 768 / max(img.extent.width, img.extent.height)
         let small = img.transformed(by: CGAffineTransform(scaleX: min(1, k), y: min(1, k)))
@@ -284,7 +284,9 @@ enum SceneSense {
         let s = coverScale(degrees: deg, size: e.size)
         let c = CGPoint(x: e.midX, y: e.midY)
         return img.clampedToExtent().transformed(by: CGAffineTransform(translationX: -c.x, y: -c.y)
-            .concatenating(CGAffineTransform(rotationAngle: CGFloat(-deg * .pi / 180)))
+            // Vision's angle is the horizon's own lean, counter-clockwise positive in Core Image's space, so the turn that
+            // levels it is the SAME sign (25 Dec: with -deg a 5° lean came out at 10°, measured on 5° each way).
+            .concatenating(CGAffineTransform(rotationAngle: CGFloat(deg * .pi / 180)))
             .concatenating(CGAffineTransform(scaleX: s, y: s))
             .concatenating(CGAffineTransform(translationX: c.x, y: c.y))).cropped(to: e)
     }
