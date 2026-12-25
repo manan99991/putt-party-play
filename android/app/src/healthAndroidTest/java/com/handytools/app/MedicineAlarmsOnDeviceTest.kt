@@ -92,7 +92,8 @@ class MedicineAlarmsOnDeviceTest {
         repeat(3) { i -> com.handytools.app.tools.notice.Notices.post(ctx, com.handytools.app.tools.notice.Notices.Kind.AUTORUNS, 900 + i,
             androidx.core.app.NotificationCompat.Builder(ctx, "autoruns").setSmallIcon(R.drawable.ic_notif).setContentTitle("Run $i"), "autoruns") }
         MedAlarms.postDose(ctx, m, System.currentTimeMillis())
-        val dose = nm.activeNotifications.single { it.notification.extras.getCharSequence("android.title").toString().contains("Own Pill") }
+        assertTrue("the dose alert comes: ${titles()}", until(10_000) { titles().any { "Own Pill" in it } })
+        val dose = nm.activeNotifications.first { it.notification.extras.getCharSequence("android.title").toString().contains("Own Pill") }
         assertEquals(null, dose.notification.group); assertTrue("the others are put together", nm.activeNotifications.any { it.notification.group == "tenzy.autoruns" && it.notification.flags and android.app.Notification.FLAG_GROUP_SUMMARY != 0 })
     }
 

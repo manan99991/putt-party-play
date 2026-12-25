@@ -44,7 +44,7 @@ object Notices {
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
         val mine = runCatching { nm.activeNotifications.filter { it.notification.group == kind.group && it.notification.flags and Notification.FLAG_GROUP_SUMMARY == 0 } }.getOrDefault(emptyList())
         val sid = kind.group.hashCode()
-        if (mine.size < 2) { if (mine.isEmpty()) nm.cancel(sid); return }
+        if (mine.size < 2) { nm.cancel(sid); return }
         val lines = mine.sortedByDescending { it.postTime }.map { s -> s.notification.extras.let { e -> listOfNotNull(e.getCharSequence(Notification.EXTRA_TITLE), e.getCharSequence(Notification.EXTRA_TEXT)).joinToString(": ") } }
         val title = I18n.fmt(kind.many, mine.size)
         val style = NotificationCompat.InboxStyle().setBigContentTitle(title).also { st -> lines.take(6).forEach { st.addLine(it) }; if (lines.size > 6) st.setSummaryText(I18n.fmt("and %d more", lines.size - 6)) }

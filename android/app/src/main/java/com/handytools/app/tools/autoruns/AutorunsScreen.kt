@@ -856,7 +856,7 @@ private fun VoiceNotesRun(given: AutorunMade.Made.Notes?, onClose: () -> Unit) {
         HTextButton(I18n.t("‹ Back")) { job?.cancel(); onClose() }
         Text(I18n.t(k.title), style = MaterialTheme.typography.headlineSmall)
         Text(I18n.t("Heard on your phone — nothing was sent anywhere."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-        if (folder == null) {
+        if (folder == null && given == null) {
             Text(I18n.t("First choose the folder your voice memos are saved in."), color = Handy.palette.textSecondary)
             HPrimaryButton(I18n.t("Choose the folder your memos go in…"), Modifier.fillMaxWidth()) { pick.launch(null) }
             return@Column

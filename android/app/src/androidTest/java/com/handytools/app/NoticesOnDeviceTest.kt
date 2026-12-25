@@ -107,4 +107,28 @@ class NoticesOnDeviceTest {
         Autoruns.quiet(ctx, c[1].first); Thread.sleep(800)
         assertTrue("one alone needs no summary", nm.activeNotifications.none { it.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0 })
     }
+
+    /** The other notifications: each tapped, and where it lands written down with a picture. None may land on Home or on a page that has nothing to do with it. */
+    @Test fun theOthersOpenTheirOwnPage() {
+        val tool = com.handytools.app.tools.builder.ChainTemplates.all.first().copy(id = "notice-tool", name = "Notice Test Tool")
+        com.handytools.app.tools.builder.ChainStore.save(ctx, listOf(tool))
+        val wrong = ArrayList<String>()
+        val cases = listOf<Triple<String, () -> Unit, String>>(
+            Triple("tool reminder", { com.handytools.app.tools.builder.ToolReminders.post(ctx, 4242, "Notice Test Tool", "Time to run this tool. Tap to open it.", "notice-tool", null) }, "Notice Test Tool"),
+            Triple("morning summary", { com.handytools.app.tools.brief.MorningSummary.post(ctx, test = true) }, "Morning"),
+            Triple("bills", { com.handytools.app.tools.power.BillReminder.post(ctx, "Electric bill due", "Due in 3 days", true) }, "Bill"),
+            Triple("receipts", { com.handytools.app.tools.receipts.ReceiptStore.post(ctx, test = true) }, "receipt"),
+            Triple("shrink", { com.handytools.app.tools.shrink.ShrinkReminder.post(ctx, 12, 10, true) }, "smaller"))
+        for ((name, post, shows) in cases) {
+            nm.cancelAll(); h.ui.pressHome(); Thread.sleep(800); post(); Thread.sleep(800)
+            val n = nm.activeNotifications.firstOrNull { it.notification.flags and Notification.FLAG_GROUP_SUMMARY == 0 }
+            if (n == null) { wrong += "$name: no notification"; continue }
+            val said = (n.notification.extras.getCharSequence(Notification.EXTRA_TITLE) ?: n.notification.extras.getCharSequence(Notification.EXTRA_TEXT)).toString()
+            if (!tapInShade(said)) n.notification.contentIntent.send()
+            val ok = h.until(15, shows); val home = h.says("What do you need?"); h.shot("notice-other-${name.replace(' ', '-')}")
+            log("$name: '$said' -> page shows '$shows' $ok, home $home")
+            if (!ok || home) wrong += "$name: shows '$shows' $ok, home $home"
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
 }
