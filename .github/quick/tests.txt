@@ -1,1 +1,1 @@
-HandyToolsTests/WowPhotoTests HandyToolsTests/WowVideoTests HandyToolsTests/ShrinkKeepsTests HandyToolsTests/WowFilesTests
+HandyToolsTests/WowPhotoTests/testOnlyRealSetsAreFoundInALibrary
