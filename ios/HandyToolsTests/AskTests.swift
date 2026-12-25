@@ -1,75 +1,83 @@
 import XCTest
 @testable import HandyTools
 
-/// Realistic requests (terse, polite, rambling, spoken, typos, eight other languages) checked against the one understanding path (Ask):
-/// the right tool, or steps that do the job. Search and Describe must name the same tool first. Accuracy is printed (ASK| lines) per style
-/// and language. The same list as Android's AskTest.kt.
-struct AskCases {
-    /// held: never tuned on (the honest number). The list itself is qa/ask/cases.tsv -> AskCasesData.swift (python3 qa/ask/gen.py).
-    struct Case { let held: Bool; let style: String; let lang: String; let ask: String; let want: String }
-}
-
+/// ask-cases.tsv (made by .github/ask-lab/intents.py, the same file as Android's AskTest): 1243 realistic requests in nine languages, terse / polite /
+/// rambling / spoken / typos / saved tools' names, 30% held out. Right = the first answer is a wanted tool, the steps lined up hold a wanted step,
+/// or the saved tool named. Search and Describe must name the same first tool. Numbers print as ASK| lines.
 @MainActor final class AskTests: XCTestCase {
+    struct Case { let style: String, lang: String, held: Bool, ask: String, want: String }
+    private lazy var all: [Case] = {
+        guard let u = Bundle(for: Self.self).url(forResource: "ask-cases", withExtension: "tsv"), let t = try? String(contentsOf: u, encoding: .utf8) else { XCTFail("ask-cases.tsv not in the tests"); return [] }
+        return t.split(separator: "\n").map { $0.split(separator: "\t", omittingEmptySubsequences: false).map(String.init) }.filter { $0.count >= 5 }
+            .map { Case(style: $0[0], lang: $0[1], held: $0[2] == "held", ask: $0[3], want: $0[4]) }
+    }()
+    private lazy var custom: [Chain] = all.filter { $0.style == "custom" }.enumerated().map { i, c in Chain(id: "mine-\(i)", name: String(c.want.dropFirst()), steps: [ChainStep(block: .readText)]) }
     private func chain(_ s: Describe.Said) -> Chain? {
         switch s {
         case .plan(let p): return p.chain
-        case .ask(let q): return (q.doubt ?? q.plans?.0)?.chain
+        case .ask: return nil
         case .own(_, _, _, let steps): return steps?.chain
         case .none(_, _, let maybe): return maybe?.chain
         }
     }
-    /// Right when the first answer is one of the wanted tools, or the steps lined up hold a wanted step.
-    private func right(_ c: AskCases.Case) -> (Bool, String) {
-        let a = Ask.understand(c.ask)
-        let wants = c.want.split(separator: "|").map(String.init)
-        let tools = Set(wants.filter { !$0.hasPrefix("+") }), steps = Set(wants.filter { $0.hasPrefix("+") }.map { String($0.dropFirst()) })
+    private func miss(_ c: Case) -> (String?, String) {
+        let a = Ask.understand(c.ask, flows: custom)
         let got = chain(a.said)?.steps.map(\.block.rawValue) ?? []
+        let what = "\(a.best.map { "\($0.kind):\($0.id)" } ?? "-") steps=\(got) others=\(a.others.map(\.id))"
+        if c.want.hasPrefix("@") { let id = custom.first { $0.name == String(c.want.dropFirst()) }?.id; return (a.best?.id == id ? nil : "custom tool not first", what) }
+        let w = c.want.split(separator: "|").map(String.init)
+        let tools = Set(w.filter { !$0.hasPrefix("+") }), steps = Set(w.filter { $0.hasPrefix("+") }.map { String($0.dropFirst()) })
+        guard let best = a.best else { return ("no answer", what) }
         let ok: Bool
-        switch a.best?.kind {
-        case .steps?: ok = !steps.isDisjoint(with: got) || (a.topTool.map(tools.contains) ?? false)
-        case .tool?: ok = tools.contains(a.best!.id) || (!steps.isEmpty && !steps.isDisjoint(with: got) && a.others.contains { $0.kind == .steps })
-        default: ok = false
+        switch best.kind {
+        case .steps: ok = !steps.isDisjoint(with: got) || a.topTool.map { tools.contains($0) } == true
+        case .tool: ok = tools.contains(best.id)
+        case .flow: ok = false
         }
-        return (ok, "\(a.best?.id ?? "-") steps=\(got) others=\(a.others.map(\.id))")
-    }
-
-    /// What kind of miss: nothing offered, the wrong tool, or steps without the part that was asked for.
-    private func missKind(_ c: AskCases.Case) -> String {
-        let a = Ask.understand(c.ask)
-        switch a.best?.kind { case nil: return "nothing"; case .steps?: return "steps-miss"; case .flow?: return "flow"; default: return "wrong-tool" }
+        if ok { return (nil, what) }
+        return (best.kind == .steps ? "wrong steps" : best.kind == .flow ? "saved tool not asked for" : tools.isEmpty ? "tool, steps wanted" : "wrong tool", what)
     }
 
     func testRightToolOrSteps() {
-        var by: [String: (Int, Int)] = [:], wrong: [String] = []
-        for c in AskCases.all {
-            let (ok, got) = right(c)
-            let set = c.held ? "held" : "train"
-            for k in ["style:" + c.style, "lang:" + c.lang, "all", set, set + "/lang:" + c.lang, set + "/style:" + c.style] {
-                var v = by[k] ?? (0, 0); v.1 += 1; if ok { v.0 += 1 }; by[k] = v
-            }
-            if !ok { let m = missKind(c); var v = by["miss:" + m] ?? (0, 0); v.0 += 1; v.1 += 1; by["miss:" + m] = v; wrong.append("[\(set)/\(c.style)/\(c.lang)/\(m)] \(c.ask) -> \(got), wanted \(c.want)") }
+        var by: [String: (Int, Int)] = [:], kinds: [String: Int] = [:], lines: [String] = []
+        for c in all {
+            let (m, what) = miss(c)
+            for k in ["all", "split:" + (c.held ? "held" : "open"), "style:" + c.style, "lang:" + c.lang] { var v = by[k] ?? (0, 0); v.1 += 1; if m == nil { v.0 += 1 }; by[k] = v }
+            if let m { kinds[m, default: 0] += 1; lines.append("miss [\(m)] [\(c.style)/\(c.lang)\(c.held ? "/held" : "")] \(c.ask) -> \(what), wanted \(c.want)") }
         }
-        for (k, v) in by.sorted(by: { $0.key < $1.key }) { print("ASK| \(k): \(v.0)/\(v.1) = \(Int((Double(v.0) / Double(v.1) * 100).rounded()))%") }
-        wrong.forEach { print("ASK| wrong: \($0)") }
-        // The gate stays where the engine was tuned (the first 110, all train); the held-out number is reported, the 95% bar is the goal.
-        let first = AskCases.all.prefix(110), en = first.filter { $0.lang == "en" }
-        let enRight = en.filter { right($0).0 }.count, allRight = first.filter { right($0).0 }.count
-        XCTAssertGreaterThanOrEqual(Double(enRight) / Double(en.count), 0.85, "English: \(enRight)/\(en.count)")
-        XCTAssertGreaterThanOrEqual(Double(allRight) / Double(first.count), 0.75, "All: \(allRight)/\(first.count)")
+        for (k, v) in by.sorted(by: { $0.key < $1.key }) { print("ASK| \(k): \(v.0)/\(v.1) = \(String(format: "%.1f", Double(v.0) * 100 / Double(v.1)))%") }
+        for (k, n) in kinds.sorted(by: { $0.key < $1.key }) { print("ASK| misses of kind '\(k)': \(n)") }
+        lines.prefix(300).forEach { print("ASK| \($0)") }
+        let a = by["all"] ?? (0, 1)
+        XCTAssertGreaterThanOrEqual(Double(a.0) / Double(a.1), 0.95, "all \(a.0)/\(a.1)")
     }
 
-    /// Search and Describe name the same tool first, for every request where Describe's first answer is a tool.
     func testSearchAndDescribeAgree() {
         var differ: [String] = [], n = 0
-        for c in AskCases.all where MeaningSearch.core(PlanReader.english(c.ask)).count >= 2 {
+        for c in all where c.style != "custom" && MeaningSearch.core(PlanReader.english(c.ask)).count >= 2 {
             guard let t = Ask.understand(c.ask).topTool else { continue }
             n += 1
             let s = searchTools(c.ask).first?.id
             if s != t { differ.append("\(c.ask): search \(s ?? "-"), describe \(t)") }
         }
         print("ASK| agree: \(n - differ.count)/\(n)")
-        differ.forEach { print("ASK| differ: \($0)") }
+        differ.prefix(100).forEach { print("ASK| differ: \($0)") }
         XCTAssertEqual(differ, [])
+    }
+
+    /// The phone's model only reorders the few tools found, never adds one, and the rules' own tool stays first.
+    func testTheModelOnlyReorders() async {
+        Ask.standIn = { _, names in names.count > 1 ? 1 : nil }
+        defer { Ask.standIn = nil }
+        let r = await Ask.judge("x", ["video", "studio", "scan"])
+        XCTAssertEqual(r, ["studio", "video", "scan"])
+        Ask.standIn = { _, _ in 7 }
+        let same = await Ask.judge("x", ["video", "studio"])
+        XCTAssertEqual(same, ["video", "studio"])
+        Ask.standIn = { _, _ in 1 }
+        if case .own(let id, _, let near, _) = await Ask.judged("x", .own("video", not: [], near: ["studio", "scan"], steps: nil)) {
+            XCTAssertEqual(id, "video"); XCTAssertEqual(near, ["scan", "studio"])
+        } else { XCTFail("not a tool") }
     }
 
     func testTellDeveloperMail() {

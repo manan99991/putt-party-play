@@ -69,6 +69,11 @@ enum Ask {
             let s = Pick(id: "steps", kind: .steps, score: (picks.first?.score ?? 0) + 0.01)
             if case .plan(let p) = said, !p.sure, let top = picks.first, top.score >= W_NEAR / K { picks.insert(s, at: 1) } else { picks.insert(s, at: 0) }
         }
+        // A saved tool called by its name ("run my receipt to sheet") is what was asked for.
+        let low = request.lowercased()
+        if let f = flows.filter({ $0.name.count >= 3 && low.contains($0.name.lowercased()) }).max(by: { $0.name.count < $1.name.count }) {
+            picks.removeAll { $0.id == f.id }; picks.insert(Pick(id: f.id, kind: .flow, score: (picks.first?.score ?? 0) + 1), at: 0)
+        }
         // Nothing far weaker than the best is a suggestion.
         let top = picks.first?.score ?? 0
         picks = picks.filter { $0.kind == .steps || $0.score >= top * 0.2 }
@@ -102,5 +107,42 @@ enum Ask {
         let body = "I asked Tenzy: \(asked)\n\nWhat it can't do yet: \(missing.isEmpty ? "(the whole request)" : missing.joined(separator: ", "))\n\nTenzy iOS \(version)"
         c.queryItems = [URLQueryItem(name: "subject", value: "Tenzy: please add this"), URLQueryItem(name: "body", value: body)]
         return c.url
+    }
+}
+
+// MARK: the phone's own model as an extra judge
+
+extension Ask {
+    /// On a phone with Apple Intelligence, the model looks at the few tools Tenzy found and says which fits the words best. It only reorders those few
+    /// (it never adds a tool, and never overrules a tool the rules are sure of); on any other phone, or when it's slow or unsure, today's order stays.
+    /// `standIn` lets tests play the model.
+    nonisolated(unsafe) static var standIn: ((String, [String]) async -> Int?)?
+    static func judge(_ request: String, _ ids: [String]) async -> [String] {
+        guard ids.count >= 2 else { return ids }
+        let names = await MainActor.run { ids.map { id in TOOLS.first { $0.id == id }.map { "\(HomeShelves.jobName(id) ?? $0.name): \($0.blurb)" } ?? id } }
+        let pick: Int?
+        if let s = standIn { pick = await s(request, names) }
+        else {
+            #if canImport(FoundationModels)
+            guard AIEngine.isAvailable else { return ids }
+            let list = names.enumerated().map { "\($0.offset + 1). \($0.element)" }.joined(separator: "\n")
+            let said: String? = await AIEngine.ask(4) { try? await AIEngine.run(instructions: "You pick the one app tool that best does what a person asked. Answer with the number only.", prompt: "They asked: \(request)\n\nTools:\n\(list)\n\nNumber:", timeout: 4) }
+            pick = said.flatMap { s in s.first(where: \.isNumber).flatMap { Int(String($0)) } }.map { $0 - 1 }
+            #else
+            return ids
+            #endif
+        }
+        guard let p = pick, ids.indices.contains(p), p != 0 else { return ids }
+        var out = ids; let t = out.remove(at: p); out.insert(t, at: 0); return out
+    }
+    /// What Describe shows, with the model's view of the alternatives: the nearest tools are put in its order; a tool the rules named stays first.
+    static func judged(_ request: String, _ said: Describe.Said) async -> Describe.Said {
+        switch said {
+        case .own(let id, let not, let near, let steps) where near.count >= 2:
+            return .own(id, not: not, near: await judge(request, near), steps: steps)
+        case .none(let cannot, let near, let maybe) where near.count >= 2:
+            return .none(cannot: cannot, near: await judge(request, near), maybe: maybe)
+        default: return said
+        }
     }
 }

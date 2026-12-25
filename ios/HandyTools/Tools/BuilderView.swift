@@ -2030,7 +2030,7 @@ struct BuilderView: View {
         planning = true; askFocused = false
         let request = ask
         Task {
-            let said = await PlanModel.said(request)
+            let said = await Ask.judged(request, await PlanModel.said(request))
             await MainActor.run { planning = false; planned = Planned(ask: request, said: said) }
         }
     }

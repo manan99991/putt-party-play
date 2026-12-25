@@ -68,11 +68,17 @@ enum Describe {
         guard SafetyRules.on else { return .plan(plan) }
         SafetyRules.ready()
         let steps = ids(plan.chain)
-        guard SafetyGate.shouldAsk(said, steps) else { return .plan(plan) }
+        // The full next-update gate (OwnPlan.ask on tenzy-safety-next): the word lists, or the learned "limits or forbids" check when it's on board.
+        let limits = SafetyLimits.fired(said)
+        guard SafetyGate.shouldAsk(said, steps) || limits else { return .plan(plan) }
         let bad = SafetyGate.blocked(said, steps)
         let name = L(plan.chain.name.isEmpty ? "these steps" : plan.chain.name)
         let q = L("Check this before Tenzy goes on")
-        if bad.isEmpty { return .ask(Ask(question: q, first: (LF("Yes: %@", name), said), second: ("Say it another way", said), doubt: plan)) }
+        // A not/keep/without word near a planned step's topic (SafetyGate.touches), or the learned check: nothing is highlighted.
+        if bad.isEmpty {
+            if limits || SafetyGate.touches(said, steps) { return .ask(Ask(question: q, first: (LF("Yes: %@", name), said), second: ("Keep it as it is", said), plans: (plan, plan), neutral: true)) }
+            return .ask(Ask(question: q, first: (LF("Yes: %@", name), said), second: ("Say it another way", said), doubt: plan))
+        }
         let named = bad.compactMap { b in Block(rawValue: b).map { L($0.title) } ?? (b == ">email" ? L("Email it") : b == ">message" ? L("Send it as a message") : nil) }.joined(separator: ", ")
         var without = plan
         without.chain.steps.removeAll { bad.contains($0.block.rawValue) }
@@ -327,4 +333,11 @@ enum Describe {
 extension Chain {
     /// What comes out of the last step.
     var ends: ChainKind? { steps.isEmpty ? nil : steps.reduce(startsWith ?? .image) { k, s in s.gives(from: k) ?? s.block.gives } }
+}
+
+/// The learned "limits or forbids something" check (tenzy-safety-next 2a9bd1fe9, OwnPlan.ask = word lists OR this). It needs the from-zero reader's
+/// numbers; until they ship in the app `check` is nil and only the word lists decide. Set `check` where the reader is loaded.
+enum SafetyLimits {
+    nonisolated(unsafe) static var check: ((String) -> Bool)?
+    static func fired(_ words: String) -> Bool { check?(words) ?? false }
 }
