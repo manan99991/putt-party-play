@@ -2,8 +2,8 @@ PHONE| certificate import exit 0
 PHONE| temporary certificate made: yes (exit 0), signing identities in the job's keychain: 1
 PHONE| a paired iPhone is connected
 PHONE| build exit 65
-    OTHER_CODE_SIGN_FLAGS = --keychain (path)
 ** TEST BUILD FAILED **
+error: Build input file cannot be found: '(path) Profiles/(id).mobileprovision'. Did you forget to declare this file as an output of a script phase or custom build rule which produces it? (in target 'ShareExtension' from project 'HandyTools
 PHONE| test apps left on the phone: 0
 PHONE| temporary certificate: REVOKED
 PHONE| keychain list put back, throwaway keychain deleted
