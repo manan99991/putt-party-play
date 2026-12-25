@@ -24,6 +24,15 @@ object Describe {
 
     /** [answered]: this is what somebody picked on a question, so nothing more is asked: the plan comes next, with what has no place in it said there. */
     fun read(ask0: String, answered: Boolean = false, without: String? = null): Said {
+        val r = rules(ask0, answered, without)
+        // The words say what not to do ("don't", "without", "keep", in any of the nine languages), and that isn't part of a step's own request:
+        // a plan could do the very thing that was ruled out, so it's asked first. What is picked here is read as an answer.
+        if (!answered && without == null && r is Said.Plan && SafetyGate.shouldAsk(ask0, SafetyGate.ids(r.chain)))
+            return Said.Ask(I18n.t("Check this before Tenzy goes on"), I18n.f("Yes: %@", r.chain.name.ifBlank { I18n.t("show me the steps") }) to ask0)
+        return r
+    }
+
+    private fun rules(ask0: String, answered: Boolean, without: String?): Said {
         val ask = PlanSpeed.plain(PlanNumbers.digits(ask0))
         if (without != null) return when (val r = read(ask, answered = true)) {
             is Said.Plan -> Said.Plan(r.chain, r.sure, (r.not + "“$without”").distinct(), r.elsewhere, r.unlocks, r.near, r.more); is Said.Own -> Said.Own(r.route, (r.not + "“$without”").distinct(), r.near, r.steps); else -> r }
