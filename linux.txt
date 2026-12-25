@@ -5,56 +5,60 @@ Building for debugging...
 [27 / 49] Logic
 [32 / 54] Logic
 [33 / 54] Logic
-[43 / 60] LogicTests-product
-[49 / 60] LogicTests-product
-[53 / 61] LogicTests-product
-[55 / 62] LogicTests-test-runner
-[57 / 64] LogicTests-test-runner
-[61 / 64] LogicTests-test-runner
-[65 / 65] LogicTests-test-runner
-Build complete! (11.79 secs)
-Test Suite 'All tests' started at 2026-12-25 06:05:57.585
-Test Suite 'Debug-linux-x86_64.xctest' started at 2026-12-25 06:05:57.677
-Test Suite 'LogicTests' started at 2026-12-25 06:05:57.677
-Test Case 'LogicTests.testAlikeAndSets' started at 2026-12-25 06:05:57.677
-Test Case 'LogicTests.testAlikeAndSets' passed (0.51 seconds)
-Test Case 'LogicTests.testClimbIgnoresTheWobble' started at 2026-12-25 06:05:58.187
-Test Case 'LogicTests.testClimbIgnoresTheWobble' passed (0.007 seconds)
-Test Case 'LogicTests.testReadingGoesOnWhereItStopped' started at 2026-12-25 06:05:58.194
+[43 / 61] LogicTests-product
+[50 / 61] LogicTests-product
+[54 / 62] LogicTests-product
+[58 / 65] LogicTests-test-runner
+[62 / 65] LogicTests-test-runner
+[66 / 66] LogicTests-test-runner
+Build complete! (11.50 secs)
+Test Suite 'All tests' started at 2026-12-25 08:09:43.330
+Test Suite 'Debug-linux-x86_64.xctest' started at 2026-12-25 08:09:43.357
+Test Suite 'FileRulesTests' started at 2026-12-25 08:09:43.357
+Test Case 'FileRulesTests.testWhatCounts' started at 2026-12-25 08:09:43.357
+Test Case 'FileRulesTests.testWhatCounts' passed (0.002 seconds)
+Test Suite 'FileRulesTests' passed at 2026-12-25 08:09:43.358
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'LogicTests' started at 2026-12-25 08:09:43.358
+Test Case 'LogicTests.testAlikeAndSets' started at 2026-12-25 08:09:43.358
+Test Case 'LogicTests.testAlikeAndSets' passed (0.611 seconds)
+Test Case 'LogicTests.testClimbIgnoresTheWobble' started at 2026-12-25 08:09:43.969
+Test Case 'LogicTests.testClimbIgnoresTheWobble' passed (0.107 seconds)
+Test Case 'LogicTests.testReadingGoesOnWhereItStopped' started at 2026-12-25 08:09:44.076
 Test Case 'LogicTests.testReadingGoesOnWhereItStopped' passed (0.002 seconds)
-Test Case 'LogicTests.testSharpIsNeverBlurryAndBlurredIs' started at 2026-12-25 06:05:58.196
-Test Case 'LogicTests.testSharpIsNeverBlurryAndBlurredIs' passed (0.636 seconds)
-Test Case 'LogicTests.testTheLastFilesComeBackAndTheOldestGo' started at 2026-12-25 06:05:58.832
-Test Case 'LogicTests.testTheLastFilesComeBackAndTheOldestGo' passed (0.401 seconds)
-Test Case 'LogicTests.testTheShapes' started at 2026-12-25 06:05:59.234
-Test Case 'LogicTests.testTheShapes' passed (0.1 seconds)
-Test Case 'LogicTests.testTimesAreUnderstoodInNineLanguages' started at 2026-12-25 06:05:59.334
-Test Case 'LogicTests.testTimesAreUnderstoodInNineLanguages' passed (0.988 seconds)
-Test Suite 'LogicTests' passed at 2026-12-25 06:06:00.322
-	 Executed 7 tests, with 0 failures (0 unexpected) in 2.645 (2.645) seconds
-Test Suite 'ShowLogicTests' started at 2026-12-25 06:06:00.322
-Test Case 'ShowLogicTests.testAnotherJokeGoesWhereItsLoudAndFree' started at 2026-12-25 06:06:00.322
-Test Case 'ShowLogicTests.testAnotherJokeGoesWhereItsLoudAndFree' passed (0.0 seconds)
-Test Case 'ShowLogicTests.testCardsFadeInGrowAndTheTitleFlashesHardest' started at 2026-12-25 06:06:00.323
-Test Case 'ShowLogicTests.testCardsFadeInGrowAndTheTitleFlashesHardest' passed (0.0 seconds)
-Test Case 'ShowLogicTests.testCutsFollowAnyBeat' started at 2026-12-25 06:06:00.323
+Test Case 'LogicTests.testSharpIsNeverBlurryAndBlurredIs' started at 2026-12-25 08:09:44.079
+Test Case 'LogicTests.testSharpIsNeverBlurryAndBlurredIs' passed (0.728 seconds)
+Test Case 'LogicTests.testTheLastFilesComeBackAndTheOldestGo' started at 2026-12-25 08:09:44.806
+Test Case 'LogicTests.testTheLastFilesComeBackAndTheOldestGo' passed (0.412 seconds)
+Test Case 'LogicTests.testTheShapes' started at 2026-12-25 08:09:45.219
+Test Case 'LogicTests.testTheShapes' passed (0.0 seconds)
+Test Case 'LogicTests.testTimesAreUnderstoodInNineLanguages' started at 2026-12-25 08:09:45.219
+Test Case 'LogicTests.testTimesAreUnderstoodInNineLanguages' passed (1.029 seconds)
+Test Suite 'LogicTests' passed at 2026-12-25 08:09:46.248
+	 Executed 7 tests, with 0 failures (0 unexpected) in 2.889 (2.889) seconds
+Test Suite 'ShowLogicTests' started at 2026-12-25 08:09:46.248
+Test Case 'ShowLogicTests.testAnotherJokeGoesWhereItsLoudAndFree' started at 2026-12-25 08:09:46.248
+Test Case 'ShowLogicTests.testAnotherJokeGoesWhereItsLoudAndFree' passed (0.001 seconds)
+Test Case 'ShowLogicTests.testCardsFadeInGrowAndTheTitleFlashesHardest' started at 2026-12-25 08:09:46.249
+Test Case 'ShowLogicTests.testCardsFadeInGrowAndTheTitleFlashesHardest' passed (0.1 seconds)
+Test Case 'ShowLogicTests.testCutsFollowAnyBeat' started at 2026-12-25 08:09:46.349
 Test Case 'ShowLogicTests.testCutsFollowAnyBeat' passed (0.0 seconds)
-Test Case 'ShowLogicTests.testJokeTimes' started at 2026-12-25 06:06:00.323
+Test Case 'ShowLogicTests.testJokeTimes' started at 2026-12-25 08:09:46.349
 Test Case 'ShowLogicTests.testJokeTimes' passed (0.0 seconds)
-Test Case 'ShowLogicTests.testTheCutsFillEveryMomentAndTheSlowShotsAreSlow' started at 2026-12-25 06:06:00.323
+Test Case 'ShowLogicTests.testTheCutsFillEveryMomentAndTheSlowShotsAreSlow' started at 2026-12-25 08:09:46.349
 Test Case 'ShowLogicTests.testTheCutsFillEveryMomentAndTheSlowShotsAreSlow' passed (0.0 seconds)
-Test Case 'ShowLogicTests.testTheMomentIsTheLaughAndTheLooksArriveOnTime' started at 2026-12-25 06:06:00.323
+Test Case 'ShowLogicTests.testTheMomentIsTheLaughAndTheLooksArriveOnTime' started at 2026-12-25 08:09:46.350
 Test Case 'ShowLogicTests.testTheMomentIsTheLaughAndTheLooksArriveOnTime' passed (0.0 seconds)
-Test Case 'ShowLogicTests.testThePlanCutsOnTheBeat' started at 2026-12-25 06:06:00.324
+Test Case 'ShowLogicTests.testThePlanCutsOnTheBeat' started at 2026-12-25 08:09:46.350
 Test Case 'ShowLogicTests.testThePlanCutsOnTheBeat' passed (0.0 seconds)
-Test Case 'ShowLogicTests.testTheShapeIsWholeBarsWithItsCardsAndHits' started at 2026-12-25 06:06:00.324
+Test Case 'ShowLogicTests.testTheShapeIsWholeBarsWithItsCardsAndHits' started at 2026-12-25 08:09:46.350
 Test Case 'ShowLogicTests.testTheShapeIsWholeBarsWithItsCardsAndHits' passed (0.0 seconds)
-Test Suite 'ShowLogicTests' passed at 2026-12-25 06:06:00.324
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
-Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-12-25 06:06:00.324
-	 Executed 15 tests, with 0 failures (0 unexpected) in 2.647 (2.647) seconds
-Test Suite 'All tests' passed at 2026-12-25 06:06:00.324
-	 Executed 15 tests, with 0 failures (0 unexpected) in 2.647 (2.647) seconds
+Test Suite 'ShowLogicTests' passed at 2026-12-25 08:09:46.350
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.102 (0.102) seconds
+Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-12-25 08:09:46.350
+	 Executed 16 tests, with 0 failures (0 unexpected) in 2.993 (2.993) seconds
+Test Suite 'All tests' passed at 2026-12-25 08:09:46.350
+	 Executed 16 tests, with 0 failures (0 unexpected) in 2.993 (2.993) seconds
 ◇ Test run started.
 ↳ Testing Library Version: 6.4.3 (ba0861fb203553c)
 ↳ Target Platform: x86_64-unknown-linux-gnu
