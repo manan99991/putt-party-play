@@ -98,7 +98,7 @@ class WowPortOnDeviceTest {
         val made = runBlocking { com.handytools.app.tools.autoruns.HeavyVideos.encode(ctx, u, 800_000, "video/avc", scale = 0.5f) }
         assertNotNull("made", made)
         fun dims(p: String) = MediaMetadataRetriever().run { try { setDataSource(p); extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)!!.toInt() to extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)!!.toInt() } finally { release() } }
-        val (w0, h0) = dims(f.path); val (w1, h1) = dims(made!!.path); log("frame $w0x$h0 -> $w1x$h1, sound before ${before.sound}")
+        val (w0, h0) = dims(f.path); val (w1, h1) = dims(made!!.path); log("frame ${w0}x$h0 -> ${w1}x$h1, sound before ${before.sound}")
         assertTrue("half the size", kotlin.math.abs(w1 - w0 / 2) <= 2 && kotlin.math.abs(h1 - h0 / 2) <= 2)
         if (before.sound) assertTrue("sound kept", com.handytools.app.tools.power.Pace.look(ctx, Uri.fromFile(made)).sound)
     }
