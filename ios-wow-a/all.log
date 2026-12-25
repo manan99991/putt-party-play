@@ -561,3 +561,21 @@ Test Case '-[HandyToolsTests.SpeedTests testThirtyPicturesASecond]' passed (5.71
 	 Executed 2 tests, with 0 failures (0 unexpected) in 5.725 (5.741) seconds
 	 Executed 2 tests, with 0 failures (0 unexpected) in 5.725 (5.742) seconds
 ** TEST EXECUTE FAILED **
+== line 12: HandyToolsTests/StudioTests HandyToolsTests/StickerMotionTests (7cf3e04444ec8bf09c385e8f8f8496ac1cc8cfa2) 06:19:47
+Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveLoopsWithNoSeam]' started.
+Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveLoopsWithNoSeam]' passed (0.013 seconds).
+Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveMovesStaysInsideAndKeepsCornersClear]' started.
+Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveMovesStaysInsideAndKeepsCornersClear]' passed (7.701 seconds).
+Test Case '-[HandyToolsTests.StickerMotionTests testFilesPlayAsLoops]' started.
+Test Case '-[HandyToolsTests.StickerMotionTests testFilesPlayAsLoops]' passed (0.423 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 8.138 (8.157) seconds
+Test Case '-[HandyToolsTests.StudioTests testListingPhotoIsSquareWhiteAndFilledToTheMarketsRule]' started.
+Test Case '-[HandyToolsTests.StudioTests testListingPhotoIsSquareWhiteAndFilledToTheMarketsRule]' passed (0.755 seconds).
+Test Case '-[HandyToolsTests.StudioTests testOpaqueBoundsFindsTheProduct]' started.
+Test Case '-[HandyToolsTests.StudioTests testOpaqueBoundsFindsTheProduct]' passed (0.048 seconds).
+Test Case '-[HandyToolsTests.StudioTests testWhatChangedIsMeasured]' started.
+Test Case '-[HandyToolsTests.StudioTests testWhatChangedIsMeasured]' passed (0.011 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.814 (0.818) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 8.952 (8.978) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 8.952 (8.986) seconds
+** TEST EXECUTE SUCCEEDED **
