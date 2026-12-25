@@ -1,40 +1,40 @@
-	 Executed 18 tests, with 1 failure (0 unexpected) in 1.246 (1.249) seconds
-Test Suite 'WowFilesTests' started at 2026-12-25 09:07:48.724.
-Test Case '-[HandyToolsTests.WowFilesTests testARecordingKeepsItsLength]' started.
-2026-12-25 09:07:48.801830-0600 HandyTools[20970:969445] [Invalid Configuration] Bound preference ShrinkHeightKey tried to update multiple times per frame.
-2026-12-25 09:07:48.979950-0600 HandyTools[20970:1065600] [default] CSU exception: Failed to create espresso context.
-DIAG|files audio 5292044 bytes
-2026-12-25 09:07:49.101292-0600 HandyTools[20970:1062485] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 09:07:49.101340-0600 HandyTools[20970:1062485] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 09:07:49.101377-0600 HandyTools[20970:1062485] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 09:07:49.101397-0600 HandyTools[20970:1062485] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 09:07:49.102069-0600 HandyTools[20970:1062485] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 09:07:49.102125-0600 HandyTools[20970:1062485] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 09:07:49.102801-0600 HandyTools[20970:1065613] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 09:07:49.102837-0600 HandyTools[20970:1065613] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-DIAG|files audio 5292044 -> 211107, 59.99891156462585 s
-Test Case '-[HandyToolsTests.WowFilesTests testARecordingKeepsItsLength]' passed (0.456 seconds).
-Test Case '-[HandyToolsTests.WowFilesTests testAScannedPDFKeepsEveryPageAndGetsSmaller]' started.
-DIAG|files pdf 889854 bytes
-2026-12-25 09:07:49.380941-0600 HandyTools[20970:1061850] [] CVPixelBufferCreate returned err -6680. width 1190, height 1684, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-25 09:07:49.411711-0600 HandyTools[20970:1061850] [] CVPixelBufferCreate returned err -6680. width 1190, height 1684, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-25 09:07:49.441517-0600 HandyTools[20970:1061850] [] CVPixelBufferCreate returned err -6680. width 1190, height 1684, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-25 09:07:49.471208-0600 HandyTools[20970:1061850] [] CVPixelBufferCreate returned err -6680. width 1190, height 1684, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-25 09:07:49.503752-0600 HandyTools[20970:1061850] [] CVPixelBufferCreate returned err -6680. width 1190, height 1684, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-25 09:07:49.532904-0600 HandyTools[20970:1061850] [] CVPixelBufferCreate returned err -6680. width 1190, height 1684, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-DIAG|files pdf 889854 -> 93660
-Test Case '-[HandyToolsTests.WowFilesTests testAScannedPDFKeepsEveryPageAndGetsSmaller]' passed (0.357 seconds).
-Test Case '-[HandyToolsTests.WowFilesTests testAVideoWithSoundAndTheOriginalIsRecoverable]' started.
-2026-12-25 09:07:49.538162-0600 HandyTools[20970:1061850] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 09:07:49.538631-0600 HandyTools[20970:1061850] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 09:07:52.963020-0600 HandyTools[20970:1065597] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 09:07:52.963072-0600 HandyTools[20970:1065597] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 09:07:52.968109-0600 HandyTools[20970:1065597] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 09:07:52.968144-0600 HandyTools[20970:1065597] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 09:07:52.968178-0600 HandyTools[20970:1065597] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-25 09:07:52.968203-0600 HandyTools[20970:1065597] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-25 09:07:52.969214-0600 HandyTools[20970:1065493] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 09:07:52.969266-0600 HandyTools[20970:1065493] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-unrecognised property keyunrecognised property key2026-12-25 09:07:53.054712-0600 HandyTools[20970:1065597] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 09:07:53.054757-0600 HandyTools[20970:1065597] [] (Fig) signalled err=-12900 at <>:1250
-unrecognised property keyunrecognised property key
+Test Case '-[HandyToolsTests.EngineTests testVaultCryptoRoundTripsAndRejectsTampering]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF]' started.
+2026-12-25 11:07:27.772932-0600 HandyTools[63892:1298487] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 11:07:27.773421-0600 HandyTools[63892:1298487] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 11:07:27.823122-0600 HandyTools[63892:1298493] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 11:07:27.823350-0600 HandyTools[63892:1298493] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 11:07:27.823844-0600 HandyTools[63892:1298493] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.823879-0600 HandyTools[63892:1298493] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.828173-0600 HandyTools[63892:1298484] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 11:07:27.884480-0600 HandyTools[63892:1299207] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
+2026-12-25 11:07:27.889338-0600 HandyTools[63892:1298497] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4110
+2026-12-25 11:07:27.890157-0600 HandyTools[63892:1298497] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4110
+2026-12-25 11:07:27.901082-0600 HandyTools[63892:1298277] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
+2026-12-25 11:07:27.901210-0600 HandyTools[63892:1298277] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
+2026-12-25 11:07:27.901336-0600 HandyTools[63892:1298277] [] <<<< FMDW_UserData >>>> signalled err=-12588 at <>:1205
+2026-12-25 11:07:27.904269-0600 HandyTools[63892:1298484] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.904301-0600 HandyTools[63892:1298484] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.937928-0600 HandyTools[63892:1298484] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.937972-0600 HandyTools[63892:1298484] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.943228-0600 HandyTools[63892:1298484] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.943261-0600 HandyTools[63892:1298484] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.948526-0600 HandyTools[63892:1298498] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.948568-0600 HandyTools[63892:1298498] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.953736-0600 HandyTools[63892:1299004] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.953771-0600 HandyTools[63892:1299004] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.958980-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.959016-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.964783-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.964824-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.970681-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.970718-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.976487-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-25 11:07:27.976527-0600 HandyTools[63892:1299044] [] (Fig) signalled err=-12900 at <>:1250
+<unknown>:0: warning: -[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+Test Case '-[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF]' passed (0.256 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVideoFormatFillAndFit]' started.
+Test Case '-[HandyToolsTests.EngineTests testVideoFormatFillAndFit]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVideoRecorderMakesARealMovieWithSound]' started.
+2026-12-25 11:07:28.086627-0600 HandyTools[63892:1299002] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-25 11:07:28.087375-0600 HandyTools[63892:1299002] [] (Fig) signalled err=-12900 at <>:2705

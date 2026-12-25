@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.WowDailyTests testASpokenClipIsCalledTalking]' started.
-Test Case '-[HandyToolsTests.WowDailyTests testASpokenClipIsCalledTalking]' skipped (60.089 seconds).
-Test Case '-[HandyToolsTests.WowDailyTests testNightsStandBesideEachOther]' started.
-Test Case '-[HandyToolsTests.WowDailyTests testNightsStandBesideEachOther]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.WowDailyTests testOwnMixesAreKeptOnceAndOldClipsStillOpen]' started.
-Test Case '-[HandyToolsTests.WowDailyTests testOwnMixesAreKeptOnceAndOldClipsStillOpen]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.WowDailyTests testTheEmojiIsAtFullSizeLeansAndGrows]' started.
-Test Case '-[HandyToolsTests.WowDailyTests testTheEmojiIsAtFullSizeLeansAndGrows]' passed (0.118 seconds).
-Test Case '-[HandyToolsTests.WowDailyTests testTheGPXIsReadByAnXMLReader]' started.
-Test Case '-[HandyToolsTests.WowDailyTests testTheGPXIsReadByAnXMLReader]' passed (0.028 seconds).
-Test Case '-[HandyToolsTests.WowDailyTests testTheHelpMessageHasNumbersAndALink]' started.
-Test Case '-[HandyToolsTests.WowDailyTests testTheHelpMessageHasNumbersAndALink]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.WowDailyTests testTheLastFilesComeBackAndTheOldestGo]' started.
-Test Case '-[HandyToolsTests.WowDailyTests testTheLastFilesComeBackAndTheOldestGo]' passed (0.012 seconds).
-Test Case '-[HandyToolsTests.WowDailyTests testTheReadersOwnLabelsAreKnown]' started.
-Test Case '-[HandyToolsTests.WowDailyTests testTheReadersOwnLabelsAreKnown]' passed (0.082 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testABillThatComesBackPutsTheNextOneInTheList]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testABillThatComesBackPutsTheNextOneInTheList]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testAFactLeftOutIsPointedOut]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/WowEverydayTests.swift:216: error: -[HandyToolsTests.WowEverydayTests testAFactLeftOutIsPointedOut] : XCTAssertTrue failed - ["Hi Ana"]
-Test Case '-[HandyToolsTests.WowEverydayTests testAFactLeftOutIsPointedOut]' failed (0.033 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testAFolderGoesInAsAFolderAndPhotosKeepTheirKind]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testAFolderGoesInAsAFolderAndPhotosKeepTheirKind]' passed (0.019 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testAsNeededIsCountedAgainstThePersonsOwnLimits]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testAsNeededIsCountedAgainstThePersonsOwnLimits]' passed (0.021 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testAVideosPlaceIsTakenOutAndTheFilmStaysAsItIs]' started.
-2026-12-25 09:07:48.040444-0600 HandyTools[20970:1062483] [error] CoreData: error: XPC: synchronousRemoteObjectProxyWithErrorHandler: store 'file:///Users/mananshah/Library/Developer/CoreSimulator/Devices/4532F19D-D0BE-41A3-A9C3-E6CEE53F3CE3/data/Media/PhotoData/Photos.sqlite' encountered error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003." UserInfo={NSDebugDescription=The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003.}
-CoreData: error: XPC: synchronousRemoteObjectProxyWithErrorHandler: store 'file:///Users/mananshah/Library/Developer/CoreSimulator/Devices/4532F19D-D0BE-41A3-A9C3-E6CEE53F3CE3/data/Media/PhotoData/Photos.sqlite' encountered error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003." UserInfo={NSDebugDescription=The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003.}
-Test Case '-[HandyToolsTests.WowEverydayTests testAVideosPlaceIsTakenOutAndTheFilmStaysAsItIs]' passed (0.504 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testDosesAreKeptAsTheyWereTakenSkippedOrLeftOpen]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testDosesAreKeptAsTheyWereTakenSkippedOrLeftOpen]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testMoneyIsReadTheWayItsPrinted]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testMoneyIsReadTheWayItsPrinted]' passed (0.020 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testNamesNumbersAndAddressesAreTidied]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testNamesNumbersAndAddressesAreTidied]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testSeveralPDFsGetTheSameLock]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testSeveralPDFsGetTheSameLock]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testSlipsAnEverydaySpellCheckMisses]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testSlipsAnEverydaySpellCheckMisses]' passed (0.033 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testTheDoctorsPDFSaysWhatWasTaken]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testTheDoctorsPDFSaysWhatWasTaken]' passed (0.014 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testTheLetterItselfIsKept]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testTheLetterItselfIsKept]' passed (0.009 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testTheMergedCardIsShownAsItWillBe]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testTheMergedCardIsShownAsItWillBe]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testThePlaceIsTakenOutAndThePicturesOwnBytesStay]' started.
-unrecognised property keyTest Case '-[HandyToolsTests.WowEverydayTests testThePlaceIsTakenOutAndThePicturesOwnBytesStay]' passed (0.169 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testTickingARepeatingBill]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testTickingARepeatingBill]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testTidyingARealContactAndPuttingItBack]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testTidyingARealContactAndPuttingItBack]' passed (0.274 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testTooBigForEmailBecomesSeveralZipsWithEveryFile]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testTooBigForEmailBecomesSeveralZipsWithEveryFile]' passed (0.123 seconds).
-Test Case '-[HandyToolsTests.WowEverydayTests testWhatFixChangedIsShownAndCanBePutBack]' started.
-Test Case '-[HandyToolsTests.WowEverydayTests testWhatFixChangedIsShownAndCanBePutBack]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.WowFilesTests testARecordingKeepsItsLength]' started.
-Test Case '-[HandyToolsTests.WowFilesTests testARecordingKeepsItsLength]' passed (0.456 seconds).
-Test Case '-[HandyToolsTests.WowFilesTests testAScannedPDFKeepsEveryPageAndGetsSmaller]' started.
-Test Case '-[HandyToolsTests.WowFilesTests testAScannedPDFKeepsEveryPageAndGetsSmaller]' passed (0.357 seconds).
-Test Case '-[HandyToolsTests.WowFilesTests testAVideoWithSoundAndTheOriginalIsRecoverable]' started.
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetPDFLandsUnderLimit]' passed (2.375 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetVideoLandsUnderLimit]' started.
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetVideoLandsUnderLimit]' passed (1.542 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSmartAlertsFireOnlyWhenTrueAndOnceADay]' started.
+Test Case '-[HandyToolsTests.EngineTests testSmartAlertsFireOnlyWhenTrueAndOnceADay]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSortedFindsWaysToActAndRemindsBeforeTheDate]' started.
+Test Case '-[HandyToolsTests.EngineTests testSortedFindsWaysToActAndRemindsBeforeTheDate]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSoundboardEveryVoiceProducesPlayableWAV]' started.
+Test Case '-[HandyToolsTests.EngineTests testSoundboardEveryVoiceProducesPlayableWAV]' passed (1.010 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSoundboardRejectsNonAudioGracefully]' started.
+Test Case '-[HandyToolsTests.EngineTests testSoundboardRejectsNonAudioGracefully]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSoundEventDetectorArmsHoldsAndStops]' started.
+Test Case '-[HandyToolsTests.EngineTests testSoundEventDetectorArmsHoldsAndStops]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSpellFixFollowsLanguage]' started.
+Test Case '-[HandyToolsTests.EngineTests testSpellFixFollowsLanguage]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.EngineTests testStickerStudioEveryPresetIsATrimmedSeeThroughSticker]' started.
+Test Case '-[HandyToolsTests.EngineTests testStickerStudioEveryPresetIsATrimmedSeeThroughSticker]' passed (1.044 seconds).
+Test Case '-[HandyToolsTests.EngineTests testStitchedScreenshotsAreUpright]' started.
+Test Case '-[HandyToolsTests.EngineTests testStitchedScreenshotsAreUpright]' passed (0.263 seconds).
+Test Case '-[HandyToolsTests.EngineTests testStitcherOrdersShuffledScreenshots]' started.
+Test Case '-[HandyToolsTests.EngineTests testStitcherOrdersShuffledScreenshots]' passed (0.205 seconds).
+Test Case '-[HandyToolsTests.EngineTests testStitcherRemovesOverlapAndKeepsChromeOnce]' started.
+Test Case '-[HandyToolsTests.EngineTests testStitcherRemovesOverlapAndKeepsChromeOnce]' passed (0.357 seconds).
+Test Case '-[HandyToolsTests.EngineTests testStudioEncodesEveryFormat]' started.
+Test Case '-[HandyToolsTests.EngineTests testStudioEncodesEveryFormat]' passed (0.093 seconds).
+Test Case '-[HandyToolsTests.EngineTests testStyledQRCodesStillScan]' started.
+Test Case '-[HandyToolsTests.EngineTests testStyledQRCodesStillScan]' passed (0.282 seconds).
+Test Case '-[HandyToolsTests.EngineTests testTextToolsFixSummarizeActionsStats]' started.
+Test Case '-[HandyToolsTests.EngineTests testTextToolsFixSummarizeActionsStats]' passed (0.027 seconds).
+Test Case '-[HandyToolsTests.EngineTests testThinkBoxDecidesJudgesAndRemembers]' started.
+Test Case '-[HandyToolsTests.EngineTests testThinkBoxDecidesJudgesAndRemembers]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.EngineTests testThinkBoxReadsWorriesAsWorriesNotTasks]' started.
+Test Case '-[HandyToolsTests.EngineTests testThinkBoxReadsWorriesAsWorriesNotTasks]' passed (0.013 seconds).
+Test Case '-[HandyToolsTests.EngineTests testThinkStepsAreRealActions]' started.
+Test Case '-[HandyToolsTests.EngineTests testThinkStepsAreRealActions]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testTranscriptionCoversTheWholeRecording]' started.
+Test Case '-[HandyToolsTests.EngineTests testTranscriptionCoversTheWholeRecording]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.EngineTests testTranscriptionProgressIsHonest]' started.
+Test Case '-[HandyToolsTests.EngineTests testTranscriptionProgressIsHonest]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.EngineTests testTranscriptionStitchKeepsEveryWindow]' started.
+Test Case '-[HandyToolsTests.EngineTests testTranscriptionStitchKeepsEveryWindow]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.EngineTests testTranscriptTidyRemovesFillersAndBuildsParagraphs]' started.
+Test Case '-[HandyToolsTests.EngineTests testTranscriptTidyRemovesFillersAndBuildsParagraphs]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testTripTrackerAccumulatesAndFiltersNoise]' started.
+Test Case '-[HandyToolsTests.EngineTests testTripTrackerAccumulatesAndFiltersNoise]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testTroyOunceForPreciousMetals]' started.
+Test Case '-[HandyToolsTests.EngineTests testTroyOunceForPreciousMetals]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testUnitPriceComparesAcrossDifferentUnits]' started.
+Test Case '-[HandyToolsTests.EngineTests testUnitPriceComparesAcrossDifferentUnits]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testUntanglePlanBecomesAPictureToShare]' started.
+Test Case '-[HandyToolsTests.EngineTests testUntanglePlanBecomesAPictureToShare]' passed (0.125 seconds).
+Test Case '-[HandyToolsTests.EngineTests testUntanglePlansAroundHowYouFeel]' started.
+Test Case '-[HandyToolsTests.EngineTests testUntanglePlansAroundHowYouFeel]' passed (0.034 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVaultCryptoRoundTripsAndRejectsTampering]' started.
+Test Case '-[HandyToolsTests.EngineTests testVaultCryptoRoundTripsAndRejectsTampering]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF]' started.
+Test Case '-[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF]' passed (0.256 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVideoFormatFillAndFit]' started.
+Test Case '-[HandyToolsTests.EngineTests testVideoFormatFillAndFit]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVideoRecorderMakesARealMovieWithSound]' started.
