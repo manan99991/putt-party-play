@@ -25,15 +25,18 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: .github/tools/bughunt }
+        with: { sparse-checkout: ".github" }
       - name: Tools to make the files
         run: |
-          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg p7zip-full libreoffice-writer libreoffice-calc >/dev/null
-          pip install -q pillow pillow-heif tifffile numpy python-pptx
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg p7zip-full libreoffice-writer libreoffice-calc fonts-noto-cjk fonts-noto-core >/dev/null
+          pip install -q pillow pillow-heif tifffile numpy python-pptx pyarrow
       - name: Make the corpus
         run: |
           python3 .github/tools/bughunt/make-corpus.py corpus --huge-mb 600
           python3 .github/tools/bughunt/fetch-real.py corpus-real 12 || true; mv corpus-real corpus/real
+          python3 .github/fetch-real-photos.py corpus/realset 12 || true
+          python3 .github/tools/bughunt/make-speech.py corpus/realset corpus || true
+          python3 .github/tools/bughunt/make-menus.py corpus || true
       - uses: actions/upload-artifact@v4
         with: { name: bughunt-corpus, path: corpus, retention-days: 3 }
 
@@ -95,13 +98,13 @@ jobs:
           echo "XCTESTRUN=$(ls $PWD/DD/Build/Products/*.xctestrun | head -1)" >> "$GITHUB_ENV"
       - name: 1+2 Files, requests, real-photo answers
         if: contains(env.SWEEPS, 'files') || contains(env.SWEEPS, 'requests')
-        timeout-minutes: 90
+        timeout-minutes: 150
         run: |
           set +e
           ONLY=""; case "$SWEEPS" in *files*) ONLY="$ONLY -only-testing:HandyToolsTests/BugHuntTests/testEveryCorpusFileOpensHonestly";; esac
-          case "$SWEEPS" in *audit*) ONLY="$ONLY -only-testing:HandyToolsTests/BugHuntTests/testRealPhotosGetTheRightAnswer";; esac
+          case "$SWEEPS" in *audit*) for t in BugHuntTests/testRealPhotosGetTheRightAnswer BugHuntTests/testMeetingNotesHearsEveryFormat BugHuntTests/testMenusInEveryLanguage RealPhotoAccuracyTests; do ONLY="$ONLY -only-testing:HandyToolsTests/$t"; done;; esac
           case "$SWEEPS" in *requests*) ONLY="$ONLY -only-testing:HandyToolsTests/BugHuntTests/testEveryRequestFindsOnlyRelevantTools";; esac
-          TEST_RUNNER_BUGHUNT=1 TEST_RUNNER_BUGHUNT_CORPUS="$PWD/corpus" TEST_RUNNER_BUGHUNT_REAL="$PWD/corpus/real" xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "id=$SIM_UDID" $ONLY 2>&1 | tee unit.log | grep -aE "BUGHUNT\|SUM|Executed|error: -" | tail -20
+          TEST_RUNNER_BUGHUNT=1 TEST_RUNNER_BUGHUNT_CORPUS="$PWD/corpus" TEST_RUNNER_BUGHUNT_REAL="$PWD/corpus/real" TEST_RUNNER_REAL_PHOTOS="$PWD/corpus/realset" xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "id=$SIM_UDID" $ONLY 2>&1 | tee unit.log | grep -aE "BUGHUNT\|SUM|Executed|error: -" | tail -20
           exit 0
       - name: 3 Crawl (light, normal text)
         if: contains(env.SWEEPS, 'crawl')

@@ -177,4 +177,71 @@ final class BugHuntTests: XCTestCase {
         }
         XCTAssertEqual(bad, 0, "\(bad) wrong answers — see BUGHUNT|FAIL lines")
     }
+
+    // MARK: 4. Meeting notes on real speech, every format and length
+
+    private static func words(_ s: String) -> [String] { s.lowercased().split { !$0.isLetter && !$0.isNumber && $0 != "'" }.map(String.init) }
+    /// Word error rate (edits / reference words).
+    static func wer(_ ref: [String], _ hyp: [String]) -> Double {
+        guard !ref.isEmpty else { return hyp.isEmpty ? 0 : 1 }
+        var prev = Array(0...hyp.count)
+        for i in 1...ref.count { var cur = [i] + Array(repeating: 0, count: hyp.count)
+            if !hyp.isEmpty { for j in 1...hyp.count { cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ref[i - 1] == hyp[j - 1] ? 0 : 1)) } }
+            prev = cur }
+        return Double(prev[hyp.count]) / Double(ref.count)
+    }
+
+    func testMeetingNotesHearsEveryFormat() async throws {
+        try onlyInHunt()
+        guard let root = env["BUGHUNT_REAL"] else { throw XCTSkip("no audio") }
+        let dir = URL(fileURLWithPath: root).deletingLastPathComponent().appendingPathComponent("speech")
+        let rows = try String(contentsOf: dir.appendingPathComponent("truth.tsv"), encoding: .utf8).split(separator: "\n").map { $0.split(separator: "\t", maxSplits: 2).map(String.init) }
+        var bad = 0
+        for r in rows where r.count == 3 {
+            let (file, secs, truth) = (r[0], Double(r[1]) ?? 0, r[2])
+            let t0 = Date()
+            let got = await MeetingNotes.transcribe(dir.appendingPathComponent(file), locale: Locale(identifier: "en-US"), progress: { _ in })
+            let took = Date().timeIntervalSince(t0)
+            var why: [String] = []
+            switch got {
+            case .failure(let p): why.append("failed: \(p)")
+            case .success(let res):
+                let e = Self.wer(Self.words(truth), Self.words(res.text))
+                print("BUGHUNT|AUDIT|meeting|\(file)|\(Int(secs))s audio, \(Int(took))s to transcribe, WER \(Int(e * 100))%, \(Self.words(res.text).count)/\(Self.words(truth).count) words · “\(res.text.prefix(120))”")
+                if res.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { why.append("no words at all") }
+                else if e > 0.25 { why.append("\(Int(e * 100))% of words wrong or missing") }
+            }
+            if took > max(60, secs * 1.5) { why.append("took \(Int(took)) s for \(Int(secs)) s of audio") }
+            for w in why { fail("wrong-answer", "Meeting notes / \(file)", w); bad += 1 }
+        }
+        XCTAssertEqual(bad, 0, "\(bad) meeting-notes findings")
+    }
+
+    // MARK: 5. Read a menu in Chinese, Japanese, Hindi, Spanish, English
+
+    func testMenusInEveryLanguage() async throws {
+        try onlyInHunt()
+        guard let root = env["BUGHUNT_REAL"] else { throw XCTSkip("no menus") }
+        let dir = URL(fileURLWithPath: root).deletingLastPathComponent().appendingPathComponent("menus")
+        let truth = try String(contentsOf: dir.appendingPathComponent("truth.tsv"), encoding: .utf8).split(separator: "\n").map { $0.split(separator: "\t").map(String.init) }
+        var bad = 0
+        for file in Set(truth.map { $0[0] }).sorted() {
+            guard let img = UIImage(contentsOfFile: dir.appendingPathComponent(file).path) else { continue }
+            let want = truth.filter { $0[0] == file }, t0 = Date()
+            let items = MenuReader.parse(MenuReader.lines(from: MenuReader.read(img))), took = Date().timeIntervalSince(t0)
+            func norm(_ s: String) -> String { s.lowercased().filter { !$0.isWhitespace } }
+            var found = 0, priced = 0
+            for w in want {
+                guard let it = items.first(where: { norm($0.name).contains(norm(w[2])) || norm(w[2]).contains(norm($0.name)) && $0.name.count >= 2 }) else { continue }
+                found += 1
+                let digits = w[3].filter(\.isNumber)
+                if it.priceText.filter(\.isNumber).hasPrefix(digits.prefix(2)) { priced += 1 }
+            }
+            print("BUGHUNT|AUDIT|menu|\(file)|\(found)/\(want.count) dishes, \(priced) with the right price, \(items.count) items read, \(String(format: "%.1f", took))s · \(items.prefix(4).map { "\($0.name) \($0.priceText)" }.joined(separator: " | "))")
+            if found < want.count * 8 / 10 { fail("wrong-answer", "Read a menu / \(file)", "found only \(found) of \(want.count) dishes"); bad += 1 }
+            if priced < found * 8 / 10 { fail("wrong-answer", "Read a menu / \(file)", "\(found - priced) dishes got the wrong price or none"); bad += 1 }
+            if took > 20 { fail("slow", "Read a menu / \(file)", "took \(Int(took)) s"); bad += 1 }
+        }
+        XCTAssertEqual(bad, 0, "\(bad) menu findings")
+    }
 }
