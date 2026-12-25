@@ -1,40 +1,40 @@
-2026-12-25 08:21:10.458816-0600 HandyTools[20970:981607] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 08:21:10.465190-0600 HandyTools[20970:980068] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 08:21:10.584183-0600 HandyTools[20970:981607] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 08:21:10.584576-0600 HandyTools[20970:981607] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 08:21:10.584612-0600 HandyTools[20970:981607] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 08:21:10.590795-0600 HandyTools[20970:982134] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 08:21:10.683415-0600 HandyTools[20970:982122] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-25 08:21:10.683790-0600 HandyTools[20970:982122] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 08:21:10.683828-0600 HandyTools[20970:982122] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-25 08:21:10.689852-0600 HandyTools[20970:981587] [] (Fig) signalled err=-12900 at <>:2705
-Test Case '-[HandyToolsTests.EngineTests testSizeTargetVideoLandsUnderLimit]' passed (1.529 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSmartAlertsFireOnlyWhenTrueAndOnceADay]' started.
-Test Case '-[HandyToolsTests.EngineTests testSmartAlertsFireOnlyWhenTrueAndOnceADay]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSortedFindsWaysToActAndRemindsBeforeTheDate]' started.
-Test Case '-[HandyToolsTests.EngineTests testSortedFindsWaysToActAndRemindsBeforeTheDate]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSoundboardEveryVoiceProducesPlayableWAV]' started.
-2026-12-25 08:21:10.776629-0600 HandyTools[20970:982122] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:10.776690-0600 HandyTools[20970:982122] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:10.798240-0600 HandyTools[20970:982134] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:10.798291-0600 HandyTools[20970:982134] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:10.823990-0600 HandyTools[20970:981614] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:10.824040-0600 HandyTools[20970:981614] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:10.847013-0600 HandyTools[20970:982122] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:10.847057-0600 HandyTools[20970:982122] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:10.901714-0600 HandyTools[20970:981614] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:10.901748-0600 HandyTools[20970:981614] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:10.933119-0600 HandyTools[20970:981614] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:10.933170-0600 HandyTools[20970:981614] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:10.969542-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:10.969586-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:11.028892-0600 HandyTools[20970:982122] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:11.028934-0600 HandyTools[20970:982122] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:11.062796-0600 HandyTools[20970:981372] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:11.062838-0600 HandyTools[20970:981372] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:11.133084-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:11.133127-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:11.197567-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:11.197615-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:11.219533-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-25 08:21:11.219580-0600 HandyTools[20970:980068] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:29:53.080038-0600 HandyTools[20970:991734] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+ENTRY|audioedit|video|damaged|PASS|0.108|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|audiocompress|video|good|PASS|0.182|
+2026-12-25 08:29:58.066431-0600 HandyTools[20970:991734] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+ENTRY|audiocompress|video|damaged|PASS|0.184|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+2026-12-25 08:30:02.233877-0600 HandyTools[20970:989546] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 08:30:02.233922-0600 HandyTools[20970:989546] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 08:30:02.233953-0600 HandyTools[20970:989546] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-25 08:30:02.233972-0600 HandyTools[20970:989546] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-25 08:30:02.238515-0600 HandyTools[20970:989546] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:30:02.238564-0600 HandyTools[20970:989546] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:30:02.241562-0600 HandyTools[20970:989546] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:30:02.241607-0600 HandyTools[20970:989546] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:30:02.246510-0600 HandyTools[20970:992222] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:30:02.246556-0600 HandyTools[20970:992222] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:30:02.246613-0600 HandyTools[20970:992222] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:30:02.246678-0600 HandyTools[20970:992222] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-25 08:30:02.249714-0600 HandyTools[20970:991659] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4577
+2026-12-25 08:30:02.256680-0600 HandyTools[20970:989557] [avae]            AVAEInternal.h:109   [AVAudioFile.mm:305:AVAudioFileImpl: (ExtAudioFileOpenURL((__bridge CFURLRef)fileURL, &_extAudioFile)): error 1954115647
+2026-12-25 08:30:02.263353-0600 HandyTools[20970:989557] [avae]            AVAEInternal.h:109   [AVAudioFile.mm:305:AVAudioFileImpl: (ExtAudioFileOpenURL((__bridge CFURLRef)fileURL, &_extAudioFile)): error 1954115647
+2026-12-25 08:30:02.265181-0600 HandyTools[20970:989557] [avae]            AVAEInternal.h:109   [AVAudioFile.mm:305:AVAudioFileImpl: (ExtAudioFileOpenURL((__bridge CFURLRef)fileURL, &_extAudioFile)): error 1954115647
+ENTRY|meetingnotes|video|good|PASS|0.105|
+2026-12-25 08:30:03.102970-0600 HandyTools[20970:992220] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+ENTRY|meetingnotes|video|damaged|PASS|0.103|
+ENTRY|fileviewer|file|good|PASS|0.381|
+ENTRY|fileviewer|file|damaged|PASS|0.369|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|zipmaker|file|good|PASS|0.084|
+ENTRY|zipmaker|file|damaged|PASS|0.084|
