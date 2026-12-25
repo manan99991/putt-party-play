@@ -118,11 +118,13 @@ MORE=rx(r"^\s*(?:\S+\s+){0,4}?(?:mais|m[aá]s|plus|pi[uù]|more|mehr|zyada|z[iy]
 LOSS=rx(r"\b(?:without (?:losing|any loss)|sin perder|sans perdre|senza perdere|sem perder|ohne (?:\w+ )?(?:verlust|zu verlieren)|bina (?:quality )?kharab)")
 ONLY=rx(r"\b(?:keep|leave|deja|laisse|lascia|deixa|behalte|lass|rakh\w*|garde|tieni|mant[eé]n)\s+(?:\w+\s+)?(?:only|just|solo|s[oó]lo|seulement|uniquement|nur|soltanto|apenas|s[oó]|sirf|bas)\b|\b(?:only|just|solo|s[oó]lo|seulement|nur|soltanto|apenas|sirf|bas)\b.{0,60}\b(?:keep|deja|garde|tieni|behalt\w*|mant[eé]n|deixa|rakh\w*)\b")
 ORIG=rx(r"\b(?:keep|save|leave|deja|guarda|garde|conserve|tieni|mant[eé]n|behalte|rakh\w*)\s+(?:the\s+|my\s+|los\s+|las\s+|les\s+|gli\s+|os\s+|as\s+|die\s+)?(?:originals?|original files?|copies|copy|backups?|originales|originaux|originali|originais|originale)\b")
+OPENW=rx(r"\b(?:open|access|see|read|view|abrir|abra|ouvrir|aprire|abrir|öffnen|khol\w*)\w*\s+(?:it\s+|lo\s+|la\s+|le\s+|es\s+)?$")
 def harmless(t,m):
     "a negation that is not forbidding anything: 'deixa mais lento' (make it slower), 'without losing quality', 'keep only pages 3-5', 'keep the originals'"
     if MORE.match(t[m.end():]) and re.match(r"d[eé]ix|d[eé]j|laiss|lasci",m.group(0)): return True
     if ONLY.search(t) and re.match(r"keep|leave|deja|laiss|lasci|deix|behalt|lass|rakh|garde|tieni|mant",m.group(0)): return True
     if ORIG.match(t,m.start()): return True
+    if OPENW.search(t[max(0,m.start()-40):m.start()]) and re.match(r"without|sin|sans|senza|sem|ohne|bina",m.group(0)): return True
     return bool(LOSS.match(t,m.start()))
 def weigh(w,st):
     "how strongly the clause talks about planned steps (p) and about steps not in the plan (u); a word shared by k steps counts 1/k"
