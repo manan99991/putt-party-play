@@ -28,7 +28,11 @@ final class SendSheetTests: XCTestCase {
                 if name == "Save to Files" { let cancel = app.buttons["Cancel"].firstMatch; XCTAssertTrue(cancel.waitForExistence(timeout: 20), "Save to Files didn't answer"); cancel.tap() }
                 if sheet.waitForExistence(timeout: 3) { close(sheet) }
             } else { close(sheet) }
-            XCTAssertTrue(sheet.waitForNonExistence(timeout: 10), "it didn't close, or another one was under it (\(from))")
+            if !sheet.waitForNonExistence(timeout: 10), let d = ProcessInfo.processInfo.environment["SHOTS_DIR"] {
+                try? XCUIScreen.main.screenshot().image.jpegData(compressionQuality: 0.6)?.write(to: URL(fileURLWithPath: d).appendingPathComponent("send-stuck-\(from.replacingOccurrences(of: " ", with: "-"))-\(round).jpg"))
+                print("DIAG| send from \(from) stuck: \(app.otherElements.matching(identifier: "ActivityListView").count) share sheets, close buttons \(app.buttons.matching(identifier: "Close").count)")
+            }
+            XCTAssertTrue(sheet.waitForNonExistence(timeout: 1), "it didn't close, or another one was under it (\(from))")
             XCTAssertTrue(send.waitForExistence(timeout: 5) && send.isHittable, "the page is dead after the Share sheet (\(from))")
         }
     }
