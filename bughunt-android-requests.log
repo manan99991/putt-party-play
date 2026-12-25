@@ -1,36 +1,8 @@
 # Bug hunt findings
 
-2044 findings in 3 classes.
+2044 findings in 4 classes.
 
 - requests|1228 asks · 791 show an irrelevant tool · 764 miss the right one · Describe misses 489
-
-## request-irrelevant (791)
-- **en/terse: cut the first ten seconds off my video** — top list shows f-video-boomerang, f-video-gif, t-media; wanted video
-- **en/polite: Could you please cut the first ten seconds off my video?** — top list shows f-video-boomerang, f-video-gif, t-media; wanted video
-- **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to cut the first ten seconds off my video, if that makes sense** — top list shows t-ringtone, t-media, t-untangle, t-quick; wanted video
-- **en/spoken: um hey tenzy, cut the first ten seconds off my video please** — top list shows t-media, t-untangle, t-shrinkvideos; wanted video
-- **en/terse: trim the start of this clip** — top list shows t-animate; wanted video
-- **en/polite: Could you please trim the start of this clip?** — top list shows t-animate; wanted video
-- **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to trim the start of this clip, if that makes sense** — top list shows t-ringtone, t-quick, t-post, t-planner; wanted video
-- **en/spoken: um hey tenzy, trim the start of this clip please** — top list shows t-docs, t-audioedit, t-audioclean; wanted video
-- **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to shorten my video, if that makes sense** — top list shows t-ringtone, t-untangle, t-quick, t-post; wanted video
-- **en/spoken: um hey tenzy, shorten my video please** — top list shows t-untangle, t-shrinkvideos; wanted video
-- **en/typo: cut the first ten sceonds off my video** — top list shows f-video-boomerang, f-video-gif, t-media; wanted video
-- **es/terse: recortar el principio de mi vídeo** — top list shows t-mileage, t-medreminder, t-instruments; wanted video
-- **es/polite: por favor, recortar el principio de mi vídeo** — top list shows t-mileage, t-accident, t-medreminder; wanted video
-- **fr/terse: couper le début de ma vidéo** — top list shows t-audioclean, t-trailer, t-audioedit; wanted video
-- **fr/polite: s'il te plaît, couper le début de ma vidéo** — top list shows t-textstudio, t-converter, t-animate; wanted video
-- **de/terse: den Anfang meines Videos abschneiden** — top list shows t-shrinkvideos, t-accident, t-identify, t-reclaim; wanted video
-- **de/polite: bitte den Anfang meines Videos abschneiden** — top list shows t-shrinkvideos, t-accident, t-identify, t-reclaim; wanted video
-- **it/terse: tagliare l'inizio del mio video** — top list shows t-shrinkvideos, t-animate; wanted video
-- **it/polite: per favore, tagliare l'inizio del mio video** — top list shows t-shrinkvideos, t-animate; wanted video
-- **pt/terse: cortar o início do meu vídeo** — top list shows t-docs, t-gpsdash, t-untangle, t-medreminder; wanted video
-- **pt/polite: por favor, cortar o início do meu vídeo** — top list shows t-docs, t-gpsdash, t-untangle, t-medreminder; wanted video
-- **en/terse: take the sound out of my video** — top list shows f-video-words, t-media; wanted video
-- **en/polite: Could you please take the sound out of my video?** — top list shows f-video-words, t-media; wanted video
-- **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to take the sound out of my video, if that makes sense** — top list shows t-ringtone, t-media, t-untangle, t-post; wanted video
-- **en/spoken: um hey tenzy, take the sound out of my video please** — top list shows t-untangle, t-media, t-shrinkvideos; wanted video
-- …and 766 more in findings.json
 
 ## request-miss (764)
 - **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to cut the first ten seconds off my video, if that makes sense** — no right tool in the top list (4 shown)
@@ -60,6 +32,34 @@
 - **zh/terse: 把视频静音** — no right tool in the top list (0 shown)
 - …and 739 more in findings.json
 
+## request-wrong-first (578)
+- **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to cut the first ten seconds off my video, if that makes sense** — top list shows t-ringtone, t-media, t-untangle, t-quick; wanted video|videofx|+videoTrim
+- **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to trim the start of this clip, if that makes sense** — top list shows t-ringtone, t-quick, t-post, t-planner; wanted video|videofx|+videoTrim
+- **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to shorten my video, if that makes sense** — top list shows t-ringtone, t-untangle, t-quick, t-post; wanted video|videofx|+videoTrim
+- **de/terse: den Anfang meines Videos abschneiden** — top list shows t-shrinkvideos, t-accident, t-identify, t-reclaim; wanted video|videofx|+videoTrim
+- **de/polite: bitte den Anfang meines Videos abschneiden** — top list shows t-shrinkvideos, t-accident, t-identify, t-reclaim; wanted video|videofx|+videoTrim
+- **pt/terse: cortar o início do meu vídeo** — top list shows t-docs, t-gpsdash, t-untangle, t-medreminder; wanted video|videofx|+videoTrim
+- **pt/polite: por favor, cortar o início do meu vídeo** — top list shows t-docs, t-gpsdash, t-untangle, t-medreminder; wanted video|videofx|+videoTrim
+- **en/terse: take the sound out of my video** — top list shows f-video-words, t-media; wanted video|videofx|+videoMute
+- **en/polite: Could you please take the sound out of my video?** — top list shows f-video-words, t-media; wanted video|videofx|+videoMute
+- **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to take the sound out of my video, if that makes sense** — top list shows t-ringtone, t-media, t-untangle, t-post; wanted video|videofx|+videoMute
+- **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to mute this clip, if that makes sense** — top list shows t-ringtone, t-quick, t-post, t-planner; wanted video|videofx|+videoMute
+- **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to remove the audio from a video, if that makes sense** — top list shows t-ringtone, t-audioconvert, t-quick, t-media; wanted video|videofx|+videoMute
+- **en/typo: take the suond out of my video** — top list shows f-video-words, t-media; wanted video|videofx|+videoMute
+- **es/terse: quitar el sonido del vídeo** — top list shows t-instruments, t-beatreel, t-untangle, t-myphone; wanted video|videofx|+videoMute
+- **es/polite: por favor, quitar el sonido del vídeo** — top list shows t-instruments, t-beatreel, t-untangle, t-myphone; wanted video|videofx|+videoMute
+- **pt/terse: tirar o som do vídeo** — top list shows t-docs, t-gpsdash, t-untangle, t-medreminder; wanted video|videofx|+videoMute
+- **pt/polite: por favor, tirar o som do vídeo** — top list shows t-docs, t-gpsdash, t-untangle, t-medreminder; wanted video|videofx|+videoMute
+- **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to make my video smaller to send on whatsapp, if that makes sense** — top list shows t-ringtone, t-quick, t-pdfconvert; wanted video|videofx|fitit|shrinkvideos|post|+videoShrink
+- **en/spoken: um hey tenzy, make my video smaller to send on whatsapp please** — top list shows t-ringtone, t-quick, t-contacts; wanted video|videofx|fitit|shrinkvideos|post|+videoShrink
+- **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to shrink this video, if that makes sense** — top list shows t-ringtone, t-media, t-quick; wanted video|videofx|fitit|shrinkvideos|post|+videoShrink
+- **en/rambling: so I've been meaning to sort this out for ages and I'm not very good with phones, but basically I want to compress a video, if that makes sense** — top list shows t-ringtone, t-quick, t-media; wanted video|videofx|fitit|shrinkvideos|post|+videoShrink
+- **es/terse: hacer mi vídeo más pequeño** — top list shows t-mileage, t-comicstrip, t-medreminder; wanted video|videofx|fitit|shrinkvideos|post|+videoShrink
+- **es/polite: por favor, hacer mi vídeo más pequeño** — top list shows t-mileage, t-comicstrip, t-medreminder; wanted video|videofx|fitit|shrinkvideos|post|+videoShrink
+- **pt/terse: diminuir o tamanho do vídeo** — top list shows t-docs, t-gpsdash, t-untangle, t-medreminder; wanted video|videofx|fitit|shrinkvideos|post|+videoShrink
+- **pt/polite: por favor, diminuir o tamanho do vídeo** — top list shows t-docs, t-gpsdash, t-untangle, t-medreminder; wanted video|videofx|fitit|shrinkvideos|post|+videoShrink
+- …and 553 more in findings.json
+
 ## describe-miss (489)
 - **en/terse: shorten my video** — Describe gave videoShrink
 - **en/polite: Could you please shorten my video?** — Describe gave videoShrink
@@ -87,3 +87,31 @@
 - **es/polite: por favor, mejorar la calidad de la foto** — Describe gave stripLocation+shrinkImage
 - **fr/terse: améliorer la qualité de la photo** — Describe gave stripLocation+shrinkImage
 - …and 464 more in findings.json
+
+## request-extra (213)
+- **en/terse: cut the first ten seconds off my video** — top list shows f-video-boomerang, f-video-gif, t-media; wanted video|videofx|+videoTrim
+- **en/polite: Could you please cut the first ten seconds off my video?** — top list shows f-video-boomerang, f-video-gif, t-media; wanted video|videofx|+videoTrim
+- **en/spoken: um hey tenzy, cut the first ten seconds off my video please** — top list shows t-media, t-untangle, t-shrinkvideos; wanted video|videofx|+videoTrim
+- **en/terse: trim the start of this clip** — top list shows t-animate; wanted video|videofx|+videoTrim
+- **en/polite: Could you please trim the start of this clip?** — top list shows t-animate; wanted video|videofx|+videoTrim
+- **en/spoken: um hey tenzy, trim the start of this clip please** — top list shows t-docs, t-audioedit, t-audioclean; wanted video|videofx|+videoTrim
+- **en/spoken: um hey tenzy, shorten my video please** — top list shows t-untangle, t-shrinkvideos; wanted video|videofx|+videoTrim
+- **en/typo: cut the first ten sceonds off my video** — top list shows f-video-boomerang, f-video-gif, t-media; wanted video|videofx|+videoTrim
+- **es/terse: recortar el principio de mi vídeo** — top list shows t-mileage, t-medreminder, t-instruments; wanted video|videofx|+videoTrim
+- **es/polite: por favor, recortar el principio de mi vídeo** — top list shows t-mileage, t-accident, t-medreminder; wanted video|videofx|+videoTrim
+- **fr/terse: couper le début de ma vidéo** — top list shows t-audioclean, t-trailer, t-audioedit; wanted video|videofx|+videoTrim
+- **fr/polite: s'il te plaît, couper le début de ma vidéo** — top list shows t-textstudio, t-converter, t-animate; wanted video|videofx|+videoTrim
+- **it/terse: tagliare l'inizio del mio video** — top list shows t-shrinkvideos, t-animate; wanted video|videofx|+videoTrim
+- **it/polite: per favore, tagliare l'inizio del mio video** — top list shows t-shrinkvideos, t-animate; wanted video|videofx|+videoTrim
+- **en/spoken: um hey tenzy, take the sound out of my video please** — top list shows t-untangle, t-media, t-shrinkvideos; wanted video|videofx|+videoMute
+- **en/spoken: um hey tenzy, mute this clip please** — top list shows t-docs, t-audioclean, t-brief; wanted video|videofx|+videoMute
+- **en/terse: remove the audio from a video** — top list shows t-audioclean, t-audioconvert; wanted video|videofx|+videoMute
+- **en/polite: Could you please remove the audio from a video?** — top list shows t-audioclean, t-audioconvert; wanted video|videofx|+videoMute
+- **fr/terse: enlever le son de la vidéo** — top list shows t-audioclean, t-audioedit, t-instruments; wanted video|videofx|+videoMute
+- **fr/polite: s'il te plaît, enlever le son de la vidéo** — top list shows t-audiolab, t-translate, t-cleanup; wanted video|videofx|+videoMute
+- **de/terse: den Ton aus dem Video entfernen** — top list shows t-ringtone, t-shrinkvideos, t-quick; wanted video|videofx|+videoMute
+- **de/polite: bitte den Ton aus dem Video entfernen** — top list shows t-ringtone, t-shrinkvideos, t-quick; wanted video|videofx|+videoMute
+- **it/terse: togliere l'audio dal video** — top list shows t-shrinkvideos, t-animate; wanted video|videofx|+videoMute
+- **it/polite: per favore, togliere l'audio dal video** — top list shows t-shrinkvideos, t-animate; wanted video|videofx|+videoMute
+- **en/terse: make my video smaller to send on whatsapp** — top list shows t-media; wanted video|videofx|fitit|shrinkvideos|post|+videoShrink
+- …and 188 more in findings.json
