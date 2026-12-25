@@ -37,8 +37,9 @@ object WordRead {
                 if (t.isNotEmpty() && cur.isNotEmpty()) {
                     val pw = cur[0].pageWidth.coerceAtLeast(1f); val ph = cur[0].pageHeight.coerceAtLeast(1f)
                     val l = cur.minOf { it.xDirAdj }; val r = cur.maxOf { it.xDirAdj + it.widthDirAdj }
-                    val top = cur.minOf { it.yDirAdj - it.heightDir }; val bot = cur.maxOf { it.yDirAdj }
                     val size = cur.map { it.fontSizeInPt }.sorted()[cur.size / 2]
+                    // The whole line's height, ascent to descent (a letter's own height is only the capitals'), as the iPhone's selection gives it.
+                    val top = cur.minOf { it.yDirAdj - maxOf(it.heightDir, it.fontSizeInPt * 0.75f) }; val bot = cur.maxOf { it.yDirAdj + it.fontSizeInPt * 0.22f }
                     val bold = cur.count { p -> p.font?.name?.let { n -> Regex("Bold|Black|Heavy|Semibold", RegexOption.IGNORE_CASE).containsMatchIn(n) } == true } > cur.size / 2
                     // The line's letters again with their places, a space where a word ended, for the cells.
                     val chars = StringBuilder(); val ls = ArrayList<Float>(); val rs = ArrayList<Float>(); val hs = ArrayList<Float>(); var prev: TextPosition? = null

@@ -94,9 +94,9 @@ class WowPort2OnDeviceTest {
         assertTrue(PdfPages.build(ctx, sources, items, out)); assertTrue(PdfPages.numbered(ctx, out, PdfPages.Numbers.OF_ALL))
         PDDocument.load(out).use { d -> assertEquals(6, d.numberOfPages); assertEquals(90, d.getPage(3).rotation) }
         val texts = (0 until 6).map { pageText(out, it) }; log("pages: $texts")
-        assertTrue(texts[0].startsWith("Charlie")); assertTrue(texts[1].startsWith("Alpha")); assertTrue(texts[2].startsWith("Alpha")); assertTrue(texts[3].startsWith("Bravo"))
-        texts.forEachIndexed { i, t -> assertTrue("page ${i + 1} is numbered", t.contains("${i + 1} / 6")) }
-        assertEquals("the blank page has only its number", "5 / 6", texts[4])
+        listOf("Charlie", "Alpha", "Alpha", "Bravo").forEachIndexed { i, w -> assertTrue("page ${i + 1} is $w: $texts", texts[i].contains("$w page")) }
+        texts.forEachIndexed { i, t -> assertTrue("page ${i + 1} is numbered: $texts", t.contains("${i + 1} / 6")) }
+        assertEquals("the blank page has only its number: $texts", "5 / 6", texts[4])
         val split = PdfPages.split(ctx, sources, items, "Doc", 4)
         assertEquals(listOf("Doc – pages 1-4.pdf", "Doc – pages 5-6.pdf"), split.map { it.name }); assertEquals(listOf(4, 2), split.map { com.handytools.app.tools.pdf.PdfCore.pageCount(it) })
     }
@@ -121,9 +121,9 @@ class WowPort2OnDeviceTest {
         val made = runBlocking { WordRead.make(ctx, src, null) }
         assertNotNull("a Word document was made", made)
         val back = WordFile.readBack(made!!.first); log("word: $back")
-        assertEquals("Quarterly Report", back.first())
-        assertTrue(back.any { it.startsWith("Sales rose") && it.endsWith("totals below.") })
-        assertTrue(back.contains("North")); assertTrue(back.contains("The second page has its own words."))
+        assertEquals("$back", "Quarterly Report", back.first())
+        assertTrue("the paragraph is one: $back", back.any { it.startsWith("Sales rose") && it.endsWith("totals below.") })
+        assertTrue("$back", back.contains("North")); assertTrue("$back", back.contains("The second page has its own words."))
         val xml = java.util.zip.ZipInputStream(made.first.inputStream()).use { z -> generateSequence { z.nextEntry }.first { it.name == "word/document.xml" }; z.readBytes().toString(Charsets.UTF_8) }
         assertTrue("a heading", xml.contains("Heading1")); assertTrue("a table", xml.contains("<w:tbl>")); assertTrue("a page break", xml.contains("w:type=\"page\""))
         // Only the chosen page counts.
