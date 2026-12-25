@@ -170,7 +170,7 @@ object BillReminder {
         val n = NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
             .setContentTitle((if (test) I18n.t("Test") + " · " else "") + title).setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body)).setContentIntent(open).setAutoCancel(true).build()
-        runCatching { nm.notify(NOTE_ID, n) }
+        runCatching { com.handytools.app.tools.notice.Notices.send(ctx, com.handytools.app.tools.notice.Notices.Kind.BILLS, CHANNEL, NOTE_ID, n) }
     }
 }
 

@@ -102,7 +102,7 @@ object ToolReminders {
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()
-        runCatching { nm.notify(key, n) }
+        runCatching { com.handytools.app.tools.notice.Notices.send(ctx, com.handytools.app.tools.notice.Notices.Kind.REMINDERS, CHANNEL, key, n) }
     }
 }
 

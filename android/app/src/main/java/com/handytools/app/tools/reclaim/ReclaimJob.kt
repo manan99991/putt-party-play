@@ -113,7 +113,7 @@ open class ShrinkRun(private val route: String, private val title: String, priva
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val note = NotificationCompat.Builder(ctx, "reclaim-done").setSmallIcon(R.drawable.ic_notif)
                 .setContentTitle(I18n.t(title)).setContentText(line).setContentIntent(pi).setAutoCancel(true).build()
-            nm.notify(noteId, note)
+            com.handytools.app.tools.notice.Notices.send(ctx, com.handytools.app.tools.notice.Notices.Kind.JOBS, "reclaim-done", noteId, note)
         }
     }
 }

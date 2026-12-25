@@ -83,10 +83,12 @@ fun AutorunsScreen() {
     val ctx = LocalContext.current
     var open by remember { mutableStateOf<SmartRuns.Kind?>(null) }
     var running by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<SmartRuns.Kind?>(null) }
+    // Opened from a notification that said its result is there: that result, as it was made.
+    var fromNotice by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     val tapped = Autoruns.pending
-    LaunchedEffect(tapped) { tapped?.let { id -> SmartRuns.Kind.of(id)?.let { running = it }; Autoruns.pending = null } }
+    LaunchedEffect(tapped) { tapped?.let { id -> SmartRuns.Kind.of(id)?.let { fromNotice = Autoruns.pendingReady; running = it }; Autoruns.pending = null; Autoruns.pendingReady = false } }
     val r = running
-    if (r != null) { AutorunRun(r) { running = null }; return }
+    if (r != null) { val made = remember(r, fromNotice) { if (fromNotice) AutorunMade.load(ctx, r) else null }; AutorunRun(r, made) { running = null; fromNotice = false }; return }
 
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter)) {
         BackArrow(Modifier.padding(top = HandyTokens.Space4))
@@ -155,19 +157,19 @@ private fun AutorunCard(k: SmartRuns.Kind, expanded: Boolean, onToggle: () -> Un
 
 /** One autorun's run: does the work with a live progress bar, then shows what it made. */
 @Composable
-fun AutorunRun(k: SmartRuns.Kind, onClose: () -> Unit) {
+fun AutorunRun(k: SmartRuns.Kind, made: AutorunMade.Made? = null, onClose: () -> Unit) {
     when (k) {
-        SmartRuns.Kind.HEAVY_VIDEOS -> HeavyVideosRun(onClose)
+        SmartRuns.Kind.HEAVY_VIDEOS -> HeavyVideosRun(made as? AutorunMade.Made.Smaller, onClose)
         SmartRuns.Kind.OVERDUE_INVOICES -> OverdueInvoicesRun(onClose)
-        SmartRuns.Kind.CONTACTS_BACKUP -> ContactsBackupRun(onClose)
-        SmartRuns.Kind.READY_TO_POST -> ReadyToPostRun(onClose)
-        SmartRuns.Kind.DAY_COLLAGE -> DayCollageRun(onClose)
-        SmartRuns.Kind.WEEK_FILM -> WeekFilmRun(onClose)
-        SmartRuns.Kind.TIDY_PHOTOS -> TidyPhotosRun(onClose)
-        SmartRuns.Kind.RECEIPTS -> ReceiptsRun(onClose)
-        SmartRuns.Kind.BUSINESS_CARDS -> PaperRun(k, onClose)
-        SmartRuns.Kind.PAPER_PDFS -> PaperPdfsRun(onClose)
-        SmartRuns.Kind.VOICE_NOTES -> VoiceNotesRun(onClose)
+        SmartRuns.Kind.CONTACTS_BACKUP -> ContactsBackupRun(made as? AutorunMade.Made.Backup, onClose)
+        SmartRuns.Kind.READY_TO_POST -> ReadyToPostRun(made as? AutorunMade.Made.Clips, onClose)
+        SmartRuns.Kind.DAY_COLLAGE -> DayCollageRun(made as? AutorunMade.Made.Collage, onClose)
+        SmartRuns.Kind.WEEK_FILM -> WeekFilmRun(made as? AutorunMade.Made.Film, onClose)
+        SmartRuns.Kind.TIDY_PHOTOS -> TidyPhotosRun(made as? AutorunMade.Made.Tidy, onClose)
+        SmartRuns.Kind.RECEIPTS -> ReceiptsRun(onClose, already = made is AutorunMade.Made.Receipts)
+        SmartRuns.Kind.BUSINESS_CARDS -> PaperRun(k, made as? AutorunMade.Made.Cards, onClose)
+        SmartRuns.Kind.PAPER_PDFS -> PaperPdfsRun(made as? AutorunMade.Made.Pdfs, onClose)
+        SmartRuns.Kind.VOICE_NOTES -> VoiceNotesRun(made as? AutorunMade.Made.Notes, onClose)
         else -> LaunchedEffect(k) { onClose() }
     }
 }
@@ -176,9 +178,9 @@ private fun canReadVideos(ctx: Context): Boolean = ContextCompat.checkSelfPermis
     if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_VIDEO else Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
 
 @Composable
-private fun HeavyVideosRun(onClose: () -> Unit) {
+private fun HeavyVideosRun(made: AutorunMade.Made.Smaller?, onClose: () -> Unit) {
     val ctx = LocalContext.current
-    var allowed by remember { mutableStateOf(canReadVideos(ctx)) }
+    var allowed by remember { mutableStateOf(made != null || canReadVideos(ctx)) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
     val run = SmallerRun; val ready = run.ready; val safe = run.safe; val left = run.left
     val delete = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
@@ -186,6 +188,7 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
     }
 
     LaunchedEffect(allowed) {
+        if (made != null) { run.show(made); return@LaunchedEffect }
         if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_VIDEO else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
         run.begin(ctx)
     }
@@ -296,14 +299,15 @@ private fun OverdueInvoicesRun(onClose: () -> Unit) {
 
 /** This week's copy of every contact, and anyone who's disappeared since the last one, one tap from coming back. */
 @Composable
-private fun ContactsBackupRun(onClose: () -> Unit) {
+private fun ContactsBackupRun(made: AutorunMade.Made.Backup?, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val k = SmartRuns.Kind.CONTACTS_BACKUP
-    var allowed by remember { mutableStateOf(ContactsBackup.canRead(ctx)) }
+    var allowed by remember { mutableStateOf(made != null || ContactsBackup.canRead(ctx)) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
-    var result by remember { mutableStateOf<ContactsBackup.Result?>(null) }
-    var working by remember { mutableStateOf(true) }
+    var result by remember { mutableStateOf(made?.result) }
+    var working by remember { mutableStateOf(made == null) }
     LaunchedEffect(allowed) {
+        if (made != null) return@LaunchedEffect
         if (!allowed) { ask.launch(Manifest.permission.READ_CONTACTS); working = false; return@LaunchedEffect }
         working = true
         result = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { ContactsBackup.make(ctx) }.getOrNull() }
@@ -353,19 +357,20 @@ private fun ContactsBackupRun(onClose: () -> Unit) {
 
 /** Today's best clips made tall with the look on: watch each, then save it to your videos or post it. */
 @Composable
-private fun ReadyToPostRun(onClose: () -> Unit) {
+private fun ReadyToPostRun(given: AutorunMade.Made.Clips?, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val k = SmartRuns.Kind.READY_TO_POST
-    var allowed by remember { mutableStateOf(canReadVideos(ctx)) }
+    var allowed by remember { mutableStateOf(canReadVideos(ctx) || given != null) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
     var stage by remember { mutableStateOf("") }
     var progress by remember { mutableStateOf(0.0) }
-    var finished by remember { mutableStateOf(false) }
-    val made = remember { mutableStateListOf<Pair<ReadyToPost.Clip, java.io.File>>() }
+    var finished by remember { mutableStateOf(given != null) }
+    val made = remember { mutableStateListOf<Pair<ReadyToPost.Clip, java.io.File>>().apply { given?.let { addAll(it.made) } } }
     val saved = remember { mutableStateListOf<String>() }
     var job by remember { mutableStateOf<Job?>(null) }
     LaunchedEffect(allowed) {
+        if (given != null) return@LaunchedEffect
         if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_VIDEO else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
         job = scope.launch {
             val now = System.currentTimeMillis()
@@ -426,11 +431,11 @@ private fun RunBar(progress: Double, onStop: () -> Unit) {
  */
 @Composable
 internal fun ReceiptsRun(onClose: () -> Unit, gather: suspend (Context, (Int, Int) -> Unit, () -> Unit) -> Int =
-        { c, progress, found -> PaperFinds.gatherReceipts(c, progress = progress, found = found) }) {
+        { c, progress, found -> PaperFinds.gatherReceipts(c, progress = progress, found = found) }, /** Read already, with no page open: they're shown as they are. */ already: Boolean = false) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val k = SmartRuns.Kind.RECEIPTS
-    var allowed by remember { mutableStateOf(canReadPhotos(ctx)) }
+    var allowed by remember { mutableStateOf(canReadPhotos(ctx) || already) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
     var state by remember { mutableStateOf(ReceiptsWaiting.load(ctx)) }
     var at by remember { mutableStateOf(0 to 0) }
@@ -445,6 +450,7 @@ internal fun ReceiptsRun(onClose: () -> Unit, gather: suspend (Context, (Int, In
     var folder by remember { mutableStateOf(PaperFinds.pdfFolder(ctx)) }
     val pickFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree -> tree?.let { PaperFinds.setPdfFolder(ctx, it); folder = it; turn++ } }
     LaunchedEffect(allowed, turn) {
+        if (already && turn == 0) return@LaunchedEffect
         if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
         job?.cancel()
         working = true; stopped = false; at = 0 to 0; missed = 0
@@ -534,20 +540,21 @@ internal fun ReceiptsRun(onClose: () -> Unit, gather: suspend (Context, (Int, In
 
 /** Today's best photos of people as one picture: see it, then save it or send it. */
 @Composable
-private fun DayCollageRun(onClose: () -> Unit) {
+private fun DayCollageRun(given: AutorunMade.Made.Collage?, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val k = SmartRuns.Kind.DAY_COLLAGE
-    var allowed by remember { mutableStateOf(canReadPhotos(ctx)) }
+    var allowed by remember { mutableStateOf(canReadPhotos(ctx) || given != null) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
     var stage by remember { mutableStateOf("") }
     var progress by remember { mutableStateOf(0.0) }
-    var finished by remember { mutableStateOf(false) }
-    var made by remember { mutableStateOf<java.io.File?>(null) }
-    var count by remember { mutableStateOf(0) }
+    var finished by remember { mutableStateOf(given != null) }
+    var made by remember { mutableStateOf(given?.file) }
+    var count by remember { mutableStateOf(given?.count ?: 0) }
     var saved by remember { mutableStateOf(false) }
     var job by remember { mutableStateOf<Job?>(null) }
     LaunchedEffect(allowed) {
+        if (given != null) return@LaunchedEffect
         if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
         job = scope.launch {
             val now = System.currentTimeMillis()
@@ -589,19 +596,20 @@ private fun DayCollageRun(onClose: () -> Unit) {
 
 /** The week's best moments as one short film to Tenzy's own music: watch it, then save it or share it. */
 @Composable
-private fun WeekFilmRun(onClose: () -> Unit) {
+private fun WeekFilmRun(given: AutorunMade.Made.Film?, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val k = SmartRuns.Kind.WEEK_FILM
-    var allowed by remember { mutableStateOf(canReadPhotos(ctx)) }
+    var allowed by remember { mutableStateOf(canReadPhotos(ctx) || given != null) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
     var stage by remember { mutableStateOf("") }
     var progress by remember { mutableStateOf(0.0) }
-    var finished by remember { mutableStateOf(false) }
-    var made by remember { mutableStateOf<java.io.File?>(null) }
+    var finished by remember { mutableStateOf(given != null) }
+    var made by remember { mutableStateOf(given?.file) }
     var saved by remember { mutableStateOf(false) }
     var job by remember { mutableStateOf<Job?>(null) }
     LaunchedEffect(allowed) {
+        if (given != null) return@LaunchedEffect
         if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
         job = scope.launch {
             val now = System.currentTimeMillis()
@@ -635,15 +643,15 @@ private fun WeekFilmRun(onClose: () -> Unit) {
 
 /** What could be tidied, grouped with what's kept and why; pick the groups, then the phone confirms the move to the bin. */
 @Composable
-private fun TidyPhotosRun(onClose: () -> Unit) {
+private fun TidyPhotosRun(given: AutorunMade.Made.Tidy?, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val k = SmartRuns.Kind.TIDY_PHOTOS
-    var allowed by remember { mutableStateOf(canReadPhotos(ctx)) }
+    var allowed by remember { mutableStateOf(canReadPhotos(ctx) || given != null) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
     var progress by remember { mutableStateOf(0.0) }
-    var groups by remember { mutableStateOf<List<TidyPhotos.Group>?>(null) }
-    val picked = remember { mutableStateListOf<String>() }
+    var groups by remember { mutableStateOf(given?.groups) }
+    val picked = remember { mutableStateListOf<String>().apply { given?.let { g -> addAll(g.groups.map { it.id }) } } }
     var done by remember { mutableStateOf<String?>(null) }
     var sure by remember { mutableStateOf(false) }
     var job by remember { mutableStateOf<Job?>(null) }
@@ -654,6 +662,7 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
         }
     }
     LaunchedEffect(allowed) {
+        if (given != null) return@LaunchedEffect
         if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
         job = scope.launch {
             val now = System.currentTimeMillis()
@@ -707,19 +716,20 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
 
 /** Today's receipts (into the expense sheet) or business cards (into Contacts), read and shown for a look first. */
 @Composable
-private fun PaperRun(k: SmartRuns.Kind, onClose: () -> Unit) {
+private fun PaperRun(k: SmartRuns.Kind, given: AutorunMade.Made.Cards?, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-    var allowed by remember { mutableStateOf(canReadPhotos(ctx)) }
+    var allowed by remember { mutableStateOf(canReadPhotos(ctx) || given != null) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
     val contacts = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { }
     var progress by remember { mutableStateOf(0.0) }
-    var found by remember { mutableStateOf<Pair<List<PaperFinds.Receipt>, List<PaperFinds.Card>>?>(null) }
+    var found by remember { mutableStateOf(given?.let { emptyList<PaperFinds.Receipt>() to it.cards }) }
     val left = remember { mutableStateListOf<String>() }      // photos the person left out
     var done by remember { mutableStateOf<String?>(null) }
     var job by remember { mutableStateOf<Job?>(null) }
     val window = remember { Autoruns.windowFor(ctx, k, System.currentTimeMillis()) }
     LaunchedEffect(allowed) {
+        if (given != null) return@LaunchedEffect
         if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
         if (!ContactsBackup.canRead(ctx)) contacts.launch(arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS))
         job = scope.launch {
@@ -769,16 +779,17 @@ private fun PaperRun(k: SmartRuns.Kind, onClose: () -> Unit) {
 
 /** Today's pages as searchable PDFs: each to look through, then save or send. */
 @Composable
-private fun PaperPdfsRun(onClose: () -> Unit) {
+private fun PaperPdfsRun(given: AutorunMade.Made.Pdfs?, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val k = SmartRuns.Kind.PAPER_PDFS
-    var allowed by remember { mutableStateOf(canReadPhotos(ctx)) }
+    var allowed by remember { mutableStateOf(canReadPhotos(ctx) || given != null) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok }
     var progress by remember { mutableStateOf(0.0) }
-    var docs by remember { mutableStateOf<List<PaperPdfs.Doc>?>(null) }
+    var docs by remember { mutableStateOf(given?.docs) }
     var job by remember { mutableStateOf<Job?>(null) }
     LaunchedEffect(allowed) {
+        if (given != null) return@LaunchedEffect
         if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
         job = scope.launch {
             val now = System.currentTimeMillis()
@@ -823,17 +834,17 @@ private fun PaperPdfsRun(onClose: () -> Unit) {
 
 /** Today's voice memos, each listened to on the phone and written up: what it's about, the details, the to-dos. */
 @Composable
-private fun VoiceNotesRun(onClose: () -> Unit) {
+private fun VoiceNotesRun(given: AutorunMade.Made.Notes?, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val k = SmartRuns.Kind.VOICE_NOTES
     var folder by remember { mutableStateOf(VoiceNotes.folder(ctx)) }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree -> tree?.let { VoiceNotes.setFolder(ctx, it); folder = it } }
     var progress by remember { mutableStateOf(0.0) }
-    var notes by remember { mutableStateOf<List<VoiceNotes.Note>?>(null) }
+    var notes by remember { mutableStateOf(given?.notes) }
     var job by remember { mutableStateOf<Job?>(null) }
     LaunchedEffect(folder) {
-        if (folder == null) return@LaunchedEffect
+        if (folder == null || given != null) return@LaunchedEffect
         job = scope.launch {
             val now = System.currentTimeMillis()
             notes = VoiceNotes.make(ctx, Autoruns.windowFor(ctx, k, now)) { p -> progress = p }

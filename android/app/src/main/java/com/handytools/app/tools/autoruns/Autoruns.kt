@@ -49,6 +49,8 @@ object Autoruns {
 
     /** Set when a notification is tapped; the page opens that autorun and clears it. */
     var pending by mutableStateOf<String?>(null)
+    /** The tapped notification said its result was there: open that, don't start again. */
+    var pendingReady = false
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -149,9 +151,7 @@ object Autoruns {
                 if (n < 20) null else I18n.fmt("%d screenshots are over a week old — tap to tidy them up.", n)
             }
             // The week's copy is made right here; a word only when someone has disappeared since the last one.
-            SmartRuns.Kind.CONTACTS_BACKUP -> ContactsBackup.make(ctx, now)?.gone?.size?.let { n ->
-                if (n == 0) null else ContactsBackup.notice(n)
-            }
+            SmartRuns.Kind.CONTACTS_BACKUP -> ContactsBackup.make(ctx, now)?.takeIf { it.gone.isNotEmpty() }?.let { r -> markRun(ctx, k, now); ready(ctx, k, AutorunMade.Made.Backup(r)); return }
             // Only when something is overdue (as on the iPhone).
             SmartRuns.Kind.OVERDUE_INVOICES -> OverdueInvoices.overdue(com.handytools.app.tools.invoice.InvoiceStore.load(ctx), now).size.let { n ->
                 if (n == 0) null else OverdueInvoices.notice(n)
@@ -161,8 +161,13 @@ object Autoruns {
         // The window is kept for the run the notification opens; nothing found still counts as a run.
         prefs(ctx).edit().putLong("ready.from." + k.id, window.first).putLong("ready.to." + k.id, window.last).apply()
         markRun(ctx, k, now)
-        if (news != null) notify(ctx, k, news)
+        if (news == null) return
+        // What can be made is made now, and told of once it's there; a tap then opens it. Only what needs nothing made says so at once.
+        if (k in AutorunWork.makes) AutorunWork.start(ctx, k, news) else notify(ctx, k, news)
     }
+
+    /** The result of [k] is there: its notification, which opens that result. */
+    fun ready(ctx: Context, k: SmartRuns.Kind, made: AutorunMade.Made) { AutorunMade.save(ctx, k, made); notify(ctx, k, AutorunMade.said(made), ready = true) }
 
     /** What the receipts reminder says, or null for nothing: none waiting and none unread, or already said today. Remembers that it was said. */
     fun receiptsNews(ctx: Context, waiting: Int, unread: Int, today: String): String? {
@@ -184,22 +189,22 @@ object Autoruns {
     }
 
     /** Nothing left to say: its alert goes. */
-    fun quiet(ctx: Context, k: SmartRuns.Kind) { ctx.getSystemService(NotificationManager::class.java)?.cancel(("autorun." + k.id).hashCode()) }
+    fun quiet(ctx: Context, k: SmartRuns.Kind) { ctx.getSystemService(NotificationManager::class.java)?.cancel(("autorun." + k.id).hashCode()); com.handytools.app.tools.notice.Notices.summarise(ctx, com.handytools.app.tools.notice.Notices.Kind.AUTORUNS, CHANNEL) }
 
     fun clearReady(ctx: Context, k: SmartRuns.Kind) { prefs(ctx).edit().remove("ready.from." + k.id).remove("ready.to." + k.id).apply() }
 
-    private fun notify(ctx: Context, k: SmartRuns.Kind, text: String) {
+    internal fun notify(ctx: Context, k: SmartRuns.Kind, text: String, ready: Boolean = false) {
         if (!Permissions.canPostNotifications(ctx)) return
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
         nm.createNotificationChannel(NotificationChannel(CHANNEL, I18n.t("Smart autoruns"), NotificationManager.IMPORTANCE_DEFAULT))
-        val intent = Intent(ctx, MainActivity::class.java).putExtra("route", "autoruns").putExtra("autorun", k.id)
+        val intent = Intent(ctx, MainActivity::class.java).putExtra("route", "autoruns").putExtra("autorun", k.id).putExtra("ready", ready)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val open = PendingIntent.getActivity(ctx, ("autorun." + k.id).hashCode(), intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val n = NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
             .setContentTitle(I18n.t(k.title)).setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
-            .setContentIntent(open).setAutoCancel(true).build()
-        runCatching { nm.notify(("autorun." + k.id).hashCode(), n) }
+            .setContentIntent(open).setAutoCancel(true)
+        com.handytools.app.tools.notice.Notices.post(ctx, com.handytools.app.tools.notice.Notices.Kind.AUTORUNS, ("autorun." + k.id).hashCode(), n, CHANNEL)
     }
 }
 

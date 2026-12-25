@@ -85,6 +85,17 @@ class MedicineAlarmsOnDeviceTest {
         HealthTools.boot(ctx); assertTrue(set().any { it.first == "far" }); MedAlarms.rang(ctx, MedAlarms.ACTION_DOSE, "near", set().first { it.first == "near" }.second); assertTrue(set().any { it.first == "far" })
     }
 
+    /** Among autoruns put together, a dose alert stays on its own: never folded under a summary. */
+    @Test fun aDoseIsNeverFoldedAway() {
+        nm.createNotificationChannel(android.app.NotificationChannel("autoruns", "Smart autoruns", NotificationManager.IMPORTANCE_DEFAULT))
+        val m = Med(id = "own", name = "Own Pill"); MedStore.save(ctx, listOf(m), emptyList())
+        repeat(3) { i -> com.handytools.app.tools.notice.Notices.post(ctx, com.handytools.app.tools.notice.Notices.Kind.AUTORUNS, 900 + i,
+            androidx.core.app.NotificationCompat.Builder(ctx, "autoruns").setSmallIcon(R.drawable.ic_notif).setContentTitle("Run $i"), "autoruns") }
+        MedAlarms.postDose(ctx, m, System.currentTimeMillis())
+        val dose = nm.activeNotifications.single { it.notification.extras.getCharSequence("android.title").toString().contains("Own Pill") }
+        assertEquals(null, dose.notification.group); assertTrue("the others are put together", nm.activeNotifications.any { it.notification.group == "tenzy.autoruns" && it.notification.flags and android.app.Notification.FLAG_GROUP_SUMMARY != 0 })
+    }
+
     @Test fun aSnoozeOutlivesARestart() {
         val at = MedLogic.startOfDay(System.currentTimeMillis())
         MedStore.save(ctx, listOf(Med(id = "zz", name = "Snooze Pill", times = listOf(clock(at)), start = at - MedLogic.DAY)), emptyList())

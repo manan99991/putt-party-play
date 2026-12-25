@@ -141,7 +141,7 @@ class KeptPage internal constructor(private val app: Context, val route: String)
             nm.createNotificationChannel(NotificationChannel("job-done", I18n.t("Finished jobs"), NotificationManager.IMPORTANCE_DEFAULT))
             val go = Intent(app, MainActivity::class.java).putExtra("route", route).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
             val pi = PendingIntent.getActivity(app, key.hashCode(), go, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-            nm.notify(key.hashCode(), NotificationCompat.Builder(app, "job-done").setSmallIcon(R.drawable.ic_notif)
+            com.handytools.app.tools.notice.Notices.send(app, com.handytools.app.tools.notice.Notices.Kind.JOBS, "job-done", key.hashCode(), NotificationCompat.Builder(app, "job-done").setSmallIcon(R.drawable.ic_notif)
                 .setContentTitle(KeptPages.name(route)).setContentText(I18n.t("It's finished. Tap to see it.")).setContentIntent(pi).setAutoCancel(true).build())
         }
     }

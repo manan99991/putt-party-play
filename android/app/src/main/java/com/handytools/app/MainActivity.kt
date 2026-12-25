@@ -139,7 +139,7 @@ class MainActivity : ComponentActivity() {
             com.handytools.app.tools.builder.ToolReminders.pendingPhoto = intent.getStringExtra("photo")?.let { android.net.Uri.parse(it) }?.takeIf { it.scheme == "content" }
             com.handytools.app.tools.builder.ToolReminders.pending = id
         }
-        intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
+        intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pendingReady = intent.getBooleanExtra("ready", false); com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
         importTool(intent)
         if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
         val routeExtra = landing(intent.getStringExtra("route"))
@@ -437,7 +437,7 @@ class MainActivity : ComponentActivity() {
             com.handytools.app.tools.builder.ToolReminders.pendingPhoto = intent.getStringExtra("photo")?.let { android.net.Uri.parse(it) }?.takeIf { it.scheme == "content" }
             com.handytools.app.tools.builder.ToolReminders.pending = id
         }
-        intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
+        intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pendingReady = intent.getBooleanExtra("ready", false); com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
         importTool(intent)
         if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
         val routeExtra = landing(intent.getStringExtra("route"))

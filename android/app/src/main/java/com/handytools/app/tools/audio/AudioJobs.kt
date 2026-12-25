@@ -107,7 +107,7 @@ object AudioJobs {
             val pi = PendingIntent.getActivity(ctx, tool.hashCode(), open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val n = NotificationCompat.Builder(ctx, "audio-done").setSmallIcon(R.drawable.ic_notif)
                 .setContentTitle(I18n.t(title)).setContentText(line).setContentIntent(pi).setAutoCancel(true).build()
-            nm.notify(7100 + (tool.hashCode() and 0xFF), n)
+            com.handytools.app.tools.notice.Notices.send(ctx, com.handytools.app.tools.notice.Notices.Kind.JOBS, "audio-done", 7100 + (tool.hashCode() and 0xFF), n)
         }
     }
 }
