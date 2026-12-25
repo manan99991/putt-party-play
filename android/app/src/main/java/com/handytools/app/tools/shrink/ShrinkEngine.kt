@@ -70,6 +70,10 @@ object ShrinkEngine {
     /** Whether a finished copy looks the same as its original, or only close (a video made smaller by design). Pure. */
     fun looksTheSame(db: Double) = db >= SAME_PICTURE_DB
 
+    /** How the last copy's sound was made: "as it was", or "AAC" when the original's couldn't be copied as it was. For the tests. */
+    @Volatile var soundAs = ""
+    /** For the tests: the sound can't be copied as it is, as on a film whose sound the phone's writer refuses. */
+    @Volatile internal var refuseAsIs = false
     /**
      * A genuinely smaller copy of a video at the same picture size and frame rate: aimed at about 55% of the original, and at 40%
      * when the first try saved too little (hard-to-compress footage overshoots). Checked at seven frames; one that is clearly
@@ -87,10 +91,16 @@ object ShrinkEngine {
             (0 until x.trackCount).any { t -> x.getTrackFormat(t).getString(android.media.MediaFormat.KEY_MIME) == MimeTypes.VIDEO_H265 } } finally { x.release() } }.getOrDefault(false) }
         val scale = shown?.let { (long, short) -> strength.height(long, short)?.let { h -> h.toFloat() / short } }
         val tries = strength.bitrates(it.bytes, it.durationMs / 1000.0, srcHevc)
+        val hadSound = withContext(Dispatchers.IO) { runCatching { com.handytools.app.tools.power.Pace.look(ctx, it.uri).sound }.getOrDefault(false) }
+        soundAs = ""
         for ((n, bitrate) in tries.withIndex()) {
             val from = if (n == 0) 0f else 0.9f; val span = if (n == 0) 0.9f else 0.09f
-            val made = com.handytools.app.tools.autoruns.HeavyVideos.encode(ctx, it.uri, bitrate, if (hevc) MimeTypes.VIDEO_H265 else MimeTypes.VIDEO_H264,
-                { p -> progress(from + span * p.toFloat()) }, scale = scale) ?: if (com.handytools.app.tools.Trouble.now) break else continue
+            // The sound copied as it is; if that can't be written, or comes out without its sound, written again as AAC (as on the iPhone, 25 Dec).
+            suspend fun make(aac: Boolean) = com.handytools.app.tools.autoruns.HeavyVideos.encode(ctx, it.uri, bitrate, if (hevc) MimeTypes.VIDEO_H265 else MimeTypes.VIDEO_H264,
+                { p -> progress(from + span * p.toFloat()) }, scale = scale, aac = aac)
+            var made = (if (refuseAsIs || soundAs == "AAC") null else make(false)) ?: if (com.handytools.app.tools.Trouble.now) break else null
+            if (made != null && hadSound && !com.handytools.app.tools.power.Pace.look(ctx, Uri.fromFile(made)).sound) { made.delete(); made = null }
+            if (made == null) { made = make(true) ?: if (com.handytools.app.tools.Trouble.now) break else continue; soundAs = "AAC" } else soundAs = "as it was"
             val out = File(outDir(ctx), "tenzy-${System.nanoTime()}.mp4")
             if (!made.renameTo(out)) { made.copyTo(out, overwrite = true); made.delete() }
             // A phone whose encoder stops below this size hands back a smaller picture: that isn't the same video.
