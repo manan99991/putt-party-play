@@ -21,7 +21,7 @@ OWN = {'till': 'share-tech-mono', 'hand': 'caveat', 'hand2': 'patrick-hand', 'ma
 
 
 def font(kind, size, lang):
-    if lang in ('ja', 'zh'): return ImageFont.truetype(CJK, size, index=0 if lang == 'ja' else 2)
+    if lang in ('ja', 'zh', 'ko'): return ImageFont.truetype(CJK, size, index={'ja': 0, 'ko': 1, 'zh': 2}[lang])
     if lang == 'hi': return ImageFont.truetype(HI, size)
     p = {'sans': SANS, 'bold': BOLD, 'serif': SERIF, 'mono': MONO}.get(kind) or FD + OWN[kind] + '-latin-400-normal.ttf'
     return ImageFont.truetype(p, size)
