@@ -267,3 +267,20 @@ object Searchable {
     fun hasText(text: String) = text.trim().length >= 20
     fun words(text: String) = text.split(Regex("\\s+")).count { it.isNotBlank() }
 }
+
+/** Annotate's marks sit on the line (the iPhone's 24 Dec Annotate): a sweep across words becomes one box per line, round just the
+ *  words it touched, top to bottom of the letters. With no words under it (a scan, a picture) the sweep stays as drawn. Pure. */
+object LineSnap {
+    fun snap(sweep: NRect, words: List<NRect>): List<NRect> {
+        val hit = words.filter { w -> val cy = (w.t + w.b) / 2; val half = (w.b - w.t) / 2
+            cy >= sweep.t - half && cy <= sweep.b + half && w.r > sweep.l && w.l < sweep.r }
+        if (hit.isEmpty()) return listOf(sweep)
+        // Words whose middles stand within half a letter of each other are one line.
+        val lines = ArrayList<MutableList<NRect>>()
+        for (w in hit.sortedBy { (it.t + it.b) / 2 }) {
+            val last = lines.lastOrNull()
+            if (last != null && kotlin.math.abs((w.t + w.b) / 2 - last.map { (it.t + it.b) / 2 }.average().toFloat()) < (w.b - w.t) * 0.5f) last += w else lines += mutableListOf(w)
+        }
+        return lines.map { l -> NRect(l.minOf { it.l }, l.minOf { it.t }, l.maxOf { it.r }, l.maxOf { it.b }) }
+    }
+}

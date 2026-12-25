@@ -37,6 +37,22 @@ sealed class Mark {
     data class Highlight(val rect: NRect, val color: Int) : Mark()
     /** A freehand line; [width] is a fraction of the page width. */
     data class Ink(val pts: List<Pair<Float, Float>>, val width: Float, val color: Int) : Mark()
+    /** A line under the words of [rect] ([strike]: through their middle). */
+    data class Line(val rect: NRect, val strike: Boolean, val width: Float, val color: Int) : Mark()
+    /** An arrow from (x1, y1) to (x2, y2), its head at the end. */
+    data class Arrow(val x1: Float, val y1: Float, val x2: Float, val y2: Float, val width: Float, val color: Int) : Mark()
+    /** An empty box round [rect]. */
+    data class Frame(val rect: NRect, val width: Float, val color: Int) : Mark()
+    /** Typed words, their top left at (x, y), [size] a fraction of the page width. Written as real text, so they can be searched. */
+    data class Words(val text: String, val x: Float, val y: Float, val size: Float, val color: Int) : Mark()
+}
+
+/** Where an arrow's head goes: the two ends of its barbs, [len] long, about 28° each side. Pure. */
+object ArrowHead {
+    fun barbs(x1: Float, y1: Float, x2: Float, y2: Float, len: Float): List<Pair<Float, Float>> {
+        val a = kotlin.math.atan2((y2 - y1).toDouble(), (x2 - x1).toDouble()); val s = Math.toRadians(28.0)
+        return listOf(a + Math.PI - s, a + Math.PI + s).map { t -> (x2 + len * kotlin.math.cos(t)).toFloat() to (y2 + len * kotlin.math.sin(t)).toFloat() }
+    }
 }
 
 /**
@@ -88,6 +104,30 @@ object PdfMarkup {
                             mark.pts.forEachIndexed { k, (x, y) -> if (k == 0) cs.moveTo(x * sw, (1 - y) * sh) else cs.lineTo(x * sw, (1 - y) * sh) }
                             cs.stroke()
                             cs.restoreGraphicsState()
+                        }
+                        is Mark.Line -> {
+                            cs.saveGraphicsState(); val c = rgb(mark.color); cs.setStrokingColor(c[0], c[1], c[2])
+                            cs.setLineWidth((mark.width * sw).coerceAtLeast(0.5f)); cs.setLineCapStyle(1)
+                            val y = if (mark.strike) (mark.rect.t + mark.rect.b) / 2 else mark.rect.b
+                            cs.moveTo(mark.rect.l * sw, (1 - y) * sh); cs.lineTo(mark.rect.r * sw, (1 - y) * sh); cs.stroke(); cs.restoreGraphicsState()
+                        }
+                        is Mark.Frame -> {
+                            cs.saveGraphicsState(); val c = rgb(mark.color); cs.setStrokingColor(c[0], c[1], c[2]); cs.setLineWidth((mark.width * sw).coerceAtLeast(0.5f)); cs.setLineJoinStyle(1)
+                            val p = PageMath.toShownPoints(mark.rect, sw, sh); cs.addRect(p[0], p[1], p[2], p[3]); cs.stroke(); cs.restoreGraphicsState()
+                        }
+                        is Mark.Arrow -> {
+                            cs.saveGraphicsState(); val c = rgb(mark.color); cs.setStrokingColor(c[0], c[1], c[2]); cs.setLineWidth((mark.width * sw).coerceAtLeast(0.5f)); cs.setLineCapStyle(1); cs.setLineJoinStyle(1)
+                            // In points, so the head keeps its angle on a page that isn't square.
+                            val ax = mark.x1 * sw; val ay = (1 - mark.y1) * sh; val bx = mark.x2 * sw; val by = (1 - mark.y2) * sh
+                            cs.moveTo(ax, ay); cs.lineTo(bx, by)
+                            ArrowHead.barbs(ax, ay, bx, by, maxOf(8f, mark.width * sw * 4f)).forEach { (x, y) -> cs.moveTo(bx, by); cs.lineTo(x, y) }
+                            cs.stroke(); cs.restoreGraphicsState()
+                        }
+                        is Mark.Words -> {
+                            val font = com.tom_roush.pdfbox.pdmodel.font.PDType1Font.HELVETICA; val size = (mark.size * sw).coerceAtLeast(4f); val c = rgb(mark.color)
+                            cs.beginText(); cs.setFont(font, size); cs.setNonStrokingColor(c[0], c[1], c[2])
+                            mark.text.lines().forEachIndexed { k, line -> if (k == 0) cs.newLineAtOffset(mark.x * sw, (1 - mark.y) * sh - size) else cs.newLineAtOffset(0f, -size * 1.2f); cs.showText(encodable(font, line)) }
+                            cs.endText()
                         }
                         is Mark.Picture -> {
                             val img = LosslessFactory.createFromImage(doc, mark.bmp)
