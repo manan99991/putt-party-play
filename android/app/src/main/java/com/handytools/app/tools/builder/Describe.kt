@@ -287,6 +287,9 @@ internal fun defaults(b: Block): Map<String, String> = when (b) {
 object SafetyLimits {
     @Volatile var check: ((String, List<String>) -> Boolean)? = null
     @Volatile var any: ((String) -> Boolean)? = null
-    fun fired(words: String, steps: List<String>): Boolean = runCatching { check?.invoke(words, steps) }.getOrNull() ?: false
-    fun anyFired(words: String): Boolean = runCatching { any?.invoke(words) }.getOrNull() ?: false
+    /** Search ranks tools and never asks anything: it reads without the reader (it would cost a tenth of a second a keystroke). */
+    private val off = ThreadLocal.withInitial { false }
+    fun <T> without(f: () -> T): T { val was = off.get(); off.set(true); try { return f() } finally { off.set(was) } }
+    fun fired(words: String, steps: List<String>): Boolean = if (off.get()) false else runCatching { check?.invoke(words, steps) }.getOrNull() ?: false
+    fun anyFired(words: String): Boolean = if (off.get()) false else runCatching { any?.invoke(words) }.getOrNull() ?: false
 }

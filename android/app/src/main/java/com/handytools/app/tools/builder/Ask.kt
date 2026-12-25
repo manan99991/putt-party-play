@@ -125,7 +125,7 @@ object Ask {
     /** Tool routes in the order search shows them. */
     @Synchronized fun order(request: String): List<String> = kept.getOrPut(request) {
         if (kept.size > 100) kept.clear()
-        val a = understand(request); (listOfNotNull(a.best) + a.others).filter { it.kind == Kind.TOOL }.map { it.id }
+        val a = SafetyLimits.without { understand(request) }; (listOfNotNull(a.best) + a.others).filter { it.kind == Kind.TOOL }.map { it.id }
     }
 
     fun hits(q: String, flows: List<Chain>): List<MeaningSearch.Hit> {

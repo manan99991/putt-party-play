@@ -259,7 +259,10 @@ fun BuilderScreen() {
         plan = null; question = null; maybe = null
         // The same understanding as search (Ask): the rules, with Ask's first tool in front when it put a tool first. An answer to the page's own
         // question is read by the rules as it was.
-        show(if (answered || without != null) Describe.read(ask, answered, without) else Ask.understand(ask).shown)
+        // Off the main thread: the reader's safety check takes a moment, and the page must never freeze.
+        val asked = ask
+        scope.launch { val s = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { if (answered || without != null) Describe.read(asked, answered, without) else Ask.understand(asked).shown }
+            if (ask == asked) show(s) }
     }
     // Said on Home's ask box: built here straight away.
     val openMineNow = BuilderHandoff.openMine

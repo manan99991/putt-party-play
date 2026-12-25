@@ -29,7 +29,9 @@ object SafetyReader {
         return r
     }
 
-    private fun heard(r: OwnReader, words: String) = r.read(words.lowercase(java.util.Locale.ROOT).takeIf { it.length == words.length } ?: words)
+    /** The last few sentences read: the gate asks twice about the same words (touches the plan? fired at all?). */
+    private val seen = object : LinkedHashMap<String, OwnReader.Heard>(16, 0.75f, true) { override fun removeEldestEntry(e: MutableMap.MutableEntry<String, OwnReader.Heard>?) = size > 8 }
+    private fun heard(r: OwnReader, words: String): OwnReader.Heard = synchronized(seen) { seen[words] } ?: r.read(words.lowercase(java.util.Locale.ROOT).takeIf { it.length == words.length } ?: words).also { h -> synchronized(seen) { seen[words] = h } }
 
     /** OwnPlan.limitedIn (tenzy-safety-next): what the learned check says is limited in this plan. Empty unless it fired and a limited step, or one
      *  sharing its topic, is planned; when it can't name what is limited, the topics the words mention name it, and with none the whole plan counts. */
