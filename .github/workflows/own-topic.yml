@@ -8,7 +8,7 @@ permissions: { contents: write }
 jobs:
   topic:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -18,7 +18,7 @@ jobs:
           cd reader; export PYTHONDONTWRITEBYTECODE=1
           python3 safety/topichead.py ../m cache 2>&1 | tail -3 | tee ../out/log.txt
           python3 safety/topichead.py ../m cv 2>&1 | tee -a ../out/log.txt
-          python3 safety/topichead.py ../m write 0.3 2>&1 | tee -a ../out/log.txt; cp safety/topics.txt /tmp/th-cvP.npy ../out/
+          python3 safety/topichead.py ../m write 0.3 2>&1 | tee -a ../out/log.txt; cp safety/topics.txt safety/topichead.pt /tmp/th-cvP.npy ../out/
       - if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PUBLISH_BRANCH: own-reader-out }
         run: bash .github/publish-log.sh topic out
