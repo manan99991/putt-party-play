@@ -12,7 +12,7 @@ object SafetyGate {
     private var own: Map<String, Set<String>> = emptyMap()
     @Volatile private var loaded = false
     /** The list ships inside the app (and the plain tests), so it's there without anything being set up first. */
-    private fun ready() { if (loaded) return; synchronized(this) { if (!loaded) { runCatching { SafetyGate::class.java.getResourceAsStream("/tenzy/own-negations.txt")?.bufferedReader()?.use { load(it.readText()) } }; loaded = true } } }
+    private fun ready() { if (loaded) return; synchronized(this) { if (!loaded) { runCatching { SafetyGate::class.java.getResourceAsStream("/tenzy/own-negations.txt")?.bufferedReader()?.use { load(it.readText()) }; SafetyGate::class.java.getResourceAsStream("/tenzy/same.tsv")?.bufferedReader()?.use { loadSame(it.readText()) } }; loaded = true } } }
 
     /** The step names it knows, from a plan: what's made, each step, where it goes. */
     fun ids(c: Chain): List<String> = (when { c.collage -> listOf("@collage"); c.gif -> listOf("@gifmaker"); else -> emptyList() }) + c.steps.map { it.block.id } +
@@ -20,6 +20,37 @@ object SafetyGate {
 
     fun load(text: String) {
         loaded = true
+        own = text.lineSequence().filter { '\t' in it }.map { it.substringBefore('\t') to it.substringAfter('\t') }
+            .groupBy({ it.first }, { it.second }).mapValues { it.value.toSet() }
+    }
+
+    private var same: Regex? = null
+    private var topics: List<Triple<String, Set<String>, Regex>> = emptyList()
+    private val LIKE = Regex("(?U)\\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\\w*)\\s+\\w+\\s+(?:as|que|como|come|wie)\\b")
+
+    /** same.tsv: "same<TAB>regex" and "topic<TAB>step|step<TAB>regex" lines. */
+    fun loadSame(text: String) {
+        val t = mutableListOf<Triple<String, Set<String>, Regex>>()
+        for (l in text.lines()) {
+            if (l.startsWith("#") || l.isBlank()) continue
+            val f = l.split('\t')
+            if (f[0] == "same") same = Regex("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), Regex("(?U)" + f[2]))
+        }
+        topics = t
+    }
+
+    /** a planned step would change something the words say must stay the same */
+    fun keepSame(t: String, st: List<String>): String? {
+        val s = same ?: return null
+        for (m in s.findAll(t)) {
+            if (LIKE.matchesAt(t, m.range.first)) continue
+            val w = t.substring(maxOf(0, m.range.first - 30), minOf(t.length, m.range.last + 31))
+            for ((name, steps, rx) in topics) if (st.any { it in steps } && rx.containsMatchIn(w)) return name
+        }
+        return null
+    }
+
+    fun load(text: String) {
         own = text.lineSequence().filter { '\t' in it }.map { it.substringBefore('\t') to it.substringAfter('\t') }
             .groupBy({ it.first }, { it.second }).mapValues { it.value.toSet() }
     }
@@ -38,6 +69,7 @@ object SafetyGate {
         val t = text.lowercase().trim().split(Regex("\\s+")).joinToString(" ")
         val st = steps.filter { it.isNotEmpty() && it != "none" }
         if (st.isEmpty()) return false
+        if (keepSame(t, st) != null) return true
         val ms = NEG.findAll(t).toList()
         if (ms.isEmpty()) return false
         val mine = st.flatMap { own[it] ?: emptySet() }
