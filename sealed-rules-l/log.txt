@@ -1,0 +1,2 @@
+    rules: 25.17077283 ms a sentence
+BUILD SUCCESSFUL in 3m 52s
