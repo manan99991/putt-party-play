@@ -91,7 +91,9 @@ struct Given: Identifiable {
     private static func read(file url: URL) -> Given? {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        let ext = url.pathExtension.lowercased()
+        // The bytes decide, not the name (26 Dec).
+        let named = url.pathExtension.lowercased(), real = RealType.of(url).ext
+        let ext = real.isEmpty || real == "txt" ? named : real
         let type = UTType(filenameExtension: ext)
         if ext == "pdf" || type?.conforms(to: .pdf) == true {
             return (try? Data(contentsOf: url)).map { Given(payload: .file($0, ext: "pdf"), label: "A PDF") }

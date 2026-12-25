@@ -101,7 +101,9 @@ enum FileLanding {
     }
     nonisolated private static func opened(_ url: URL) -> Given {
         let name = url.lastPathComponent
-        let ext = url.pathExtension.lowercased()
+        // The bytes decide what it is, never the name (26 Dec: a 35 MB MP4 named .webm was turned away as broken Matroska).
+        let named = url.pathExtension.lowercased(), real = RealType.of(url).ext
+        let ext = real.isEmpty || real == "txt" ? named : real
         // Old video (VOB, MPEG-2, WMV, Flash, Real, camcorder): a video page. Open converts it to an MP4 and plays it;
         // every video tool gets that MP4 first.
         if FileReaders.legacyVideoExts.contains(ext) {
@@ -115,7 +117,8 @@ enum FileLanding {
         if FileKind.of(ext: ext) == .archive || ["zipx", "tgz", "tbz", "tbz2", "txz", "cbz", "cbr", "cb7", "apk", "iso"].contains(ext) { return other(url) }
         // Matroska and WebM: Open plays them (moved into an MP4, or the web engine); the page is the generic one, since
         // the video tools need an MP4 first.
-        if ["mkv", "mk3d", "webm"].contains(ext) { return other(url) }
+        // The bytes decide, never the name: an MP4 renamed .webm is an MP4 (26 Dec).
+        if ["mkv", "mk3d", "webm"].contains(ext), RealType.of(url).ext != "mp4", RealType.of(url).ext != "mov" { return other(url) }
         if var g = Given.from(file: url) {
             g.name = name; g.source = url
             return g
