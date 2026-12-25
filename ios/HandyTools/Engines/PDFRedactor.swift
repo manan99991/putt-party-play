@@ -123,7 +123,9 @@ enum PDFRedactor {
                 ctx.draw(pic, in: media)
                 guard text else { return true }
                 ctx.saveGState(); ctx.translateBy(x: 0, y: size.height); ctx.scaleBy(x: 1, y: -1)
-                DocEngine.drawInvisible((read(img) ?? []).flatMap { left($0, boxes: mine, words: words) }, in: media, on: ctx)
+                // The page's own words that stand clear of every box can be seen, so they are written back even where the reader joined a bit of black to them.
+                let clear = Set(own(page).filter { share($0.box.insetBy(dx: -$0.box.height * 0.3, dy: 0), under: mine) == 0 }.map { RedactFinder.norm($0.text) }).subtracting(words)
+                DocEngine.drawInvisible((read(img) ?? []).flatMap { left($0, boxes: mine, words: words, clear: clear) }, in: media, on: ctx)
                 ctx.restoreGState()
                 return true
             }
@@ -139,12 +141,13 @@ enum PDFRedactor {
 
     /// What of a line read from the finished picture may be written down: not a word that touches black, nor a hidden word the reader made up
     /// from what sticks out beside it.
-    static func left(_ line: [DocEngine.OCRLine], boxes: [CGRect], words: Set<String>) -> [DocEngine.OCRLine] {
+    static func left(_ line: [DocEngine.OCRLine], boxes: [CGRect], words: Set<String>, clear: Set<String> = []) -> [DocEngine.OCRLine] {
         var out: [DocEngine.OCRLine] = [], run: [DocEngine.OCRLine] = []
         func end() { if !run.isEmpty { out.append(.init(text: run.map(\.text).joined(separator: " "), box: run.dropFirst().reduce(run[0].box) { $0.union($1.box) })) }; run = [] }
         for w in line {
             let n = RedactFinder.norm(w.text), near = boxes.contains { $0.insetBy(dx: -w.box.height * 1.5, dy: -w.box.height * 0.5).intersects(w.box) }
-            if share(w.box, under: boxes) > 0.02 || words.contains(where: { h in h.count >= 4 ? n.contains(h) : near && n == h }) || (near && n.count >= 2 && words.contains { $0.count > n.count && ($0.hasPrefix(n) || $0.hasSuffix(n)) }) { end() } else { run.append(w) }
+            let seen = clear.contains(n) && share(w.box, under: boxes) < 0.4
+            if !seen && share(w.box, under: boxes) > 0.02 || words.contains(where: { h in h.count >= 4 ? n.contains(h) : near && n == h }) || (near && n.count >= 2 && words.contains { $0.count > n.count && ($0.hasPrefix(n) || $0.hasSuffix(n)) }) { end() } else { run.append(w) }
         }
         end()
         return out

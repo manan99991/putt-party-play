@@ -396,7 +396,7 @@ final class WowShareMemoryTests: XCTestCase {
                         var seed = UInt32(n + 1); for _ in 0..<4000 { seed = seed &* 1664525 &+ 1013904223; UIColor(white: CGFloat(seed % 90 + 160) / 255, alpha: 1).setFill(); g.fill(CGRect(x: Int(seed >> 8) % 1654, y: Int(seed >> 12) % 2339, width: 6, height: 6)) }
                         for l in 0..<24 { ("Page \(n + 1) line \(l + 1) paid to Margaret Holloway" as NSString).draw(at: CGPoint(x: 150, y: 180 + l * 80), withAttributes: [.font: UIFont.systemFont(ofSize: 40), .foregroundColor: UIColor.black]) }
                     }
-                    if let j = img.jpegData(compressionQuality: 0.8), let small = UIImage(data: j) { small.draw(in: box) }
+                    if let j = img.jpegData(compressionQuality: 0.74), let small = UIImage(data: j) { small.draw(in: box) }
                 }
             }
         }
@@ -404,7 +404,7 @@ final class WowShareMemoryTests: XCTestCase {
     }
     func testLongPapersGoToTheAppAndTheLongestAllowedStaysSmall() async throws {
         let long = try scan(100), most = try scan(25); defer { try? FileManager.default.removeItem(at: long); try? FileManager.default.removeItem(at: most) }
-        XCTAssertTrue(DocEngine.needsTheApp(long), "100 scanned pages are handed to Tenzy"); XCTAssertFalse(DocEngine.needsTheApp(most))
+        XCTAssertTrue(DocEngine.needsTheApp(long), "100 scanned pages are handed to Tenzy"); XCTAssertLessThan(try Data(contentsOf: most).count, 15_000_000, "the test file must be just under the limit"); XCTAssertFalse(DocEngine.needsTheApp(most))
         // What the share sheet offers for a PDF, each on the longest it takes. (Blacking out isn't offered there; that is the next test.)
         let d = try Data(contentsOf: most)
         for (name, step) in [("under 5 MB", ChainStep(block: .pdfShrink, settings: ["mb": "5"])), ("the first page", ChainStep(block: .pdfPages, settings: ["pages": "1"])), ("the words", ChainStep(block: .pdfText)), ("a password", ChainStep(block: .pdfLock, settings: ["password": "correct horse 12"]))] {
