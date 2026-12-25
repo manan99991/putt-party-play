@@ -11,29 +11,23 @@ final class SafetyGateTests: XCTestCase {
 
     func testTheListsShipInTheApp() { XCTAssertTrue(SafetyRules.found, "the safety word lists aren't in the app") }
 
-    func testAskOrActMatchesTheCheckedSet() {
+    /// fix-a's parity set (tenzy-own-reader 632882b4e, made by the rule at 735a9a4a3; Kotlin matches every line):
+    /// sentence, plan, ask 0/1, blocked steps joined by +. The iPhone must match every line.
+    func testMatchesTheParitySetOnEveryLine() {
         SafetyRules.ready()
-        var wrong: [String] = []
-        let all = lines("safety-asklines")
+        var askWrong: [String] = [], blockWrong: [String] = []
+        let all = lines("safety-parity")
         for l in all {
-            let ask = SafetyGate.shouldAsk(l[0], l[1].split(separator: "+").map(String.init))
-            if ask != (l[2] == "1") { wrong.append("\(l[0]) [\(l[1])] want \(l[2])") }
+            let steps = l[1].split(separator: "+").map(String.init)
+            if SafetyGate.shouldAsk(l[0], steps) != (l[2] == "1") { askWrong.append("ASK \(l[0]) [\(l[1])] want \(l[2])") }
+            let want = l.count > 3 ? l[3].split(separator: "+").map(String.init).filter { !$0.isEmpty } : []
+            let got = SafetyGate.blocked(l[0], steps)
+            if Set(got) != Set(want) { blockWrong.append("BLOCK \(l[0]) [\(l[1])] got \(got.joined(separator: "+")) want \(want.joined(separator: "+"))") }
         }
-        print("SAFETY| ask-or-act \(all.count - wrong.count)/\(all.count)")
-        XCTAssertTrue(wrong.isEmpty, wrong.prefix(10).joined(separator: "\n"))
-    }
-
-    func testBlockedStepsMatchTheCheckedSet() {
-        SafetyRules.ready()
-        var wrong: [String] = []
-        let all = lines("safety-blocklines")
-        for l in all {
-            let got = Set(SafetyGate.blocked(l[0], l[1].split(separator: "+").map(String.init)))
-            let want = Set(l[2].split(separator: "+").map(String.init).filter { !$0.isEmpty && $0 != "-" })
-            if got != want { wrong.append("\(l[0]): got \(got.sorted()) want \(want.sorted())") }
-        }
-        print("SAFETY| blocked \(all.count - wrong.count)/\(all.count)")
-        XCTAssertTrue(wrong.isEmpty, wrong.prefix(10).joined(separator: "\n"))
+        print("SAFETY| parity: ask \(all.count - askWrong.count)/\(all.count), blocked \(all.count - blockWrong.count)/\(all.count)")
+        for w in (askWrong + blockWrong).prefix(40) { print("SAFETY| \(w)") }
+        XCTAssertEqual(all.count, 4778, "the parity set didn't load whole")
+        XCTAssertTrue(askWrong.isEmpty && blockWrong.isEmpty, (askWrong + blockWrong).prefix(10).joined(separator: "\n"))
     }
 
     /// Through Describe: the first choice is the plan without the forbidden step; nothing runs on its own.
