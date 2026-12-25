@@ -157,7 +157,8 @@ fun PdfAnnotateScreen() {
                             Box(Modifier.fillMaxSize().testTag("annotate-page").pointerInput(page, tool, color, thick, pageWords) {
                                 androidx.compose.foundation.gestures.awaitEachGesture {
                                     val down = awaitFirstDown()
-                                    fun fx(o: Offset) = (o.x / size.width).coerceIn(0f, 1f); fun fy(o: Offset) = (o.y / size.height).coerceIn(0f, 1f)
+                                    fun fx(o: Offset) = (o.x / size.width).coerceIn(0f, 1f)
+                                    fun fy(o: Offset) = (o.y / size.height).coerceIn(0f, 1f)
                                     val sx = fx(down.position); val sy = fy(down.position); val pts = mutableListOf(sx to sy); var two = false; var moved = false
                                     while (true) {
                                         val ev = awaitPointerEvent(); val ps = ev.changes.filter { it.pressed }
