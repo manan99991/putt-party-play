@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -64,6 +65,29 @@ object PdfConvert {
         }
     }
 
+    /** All the chosen pages as one long picture, top to bottom: up to 16,000 dots high, then a next one. */
+    fun longPictures(ctx: Context, src: File, base: String, only: List<Int>, width: Int, png: Boolean, onPage: (Int, Int) -> Unit = { _, _ -> }): List<File> {
+        val max = 16_000; val out = ArrayList<File>(); val strip = ArrayList<android.graphics.Bitmap>()
+        fun flush() {
+            if (strip.isEmpty()) return
+            val h = strip.sumOf { it.height }; val w = strip.maxOf { it.width }
+            val all = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888)
+            android.graphics.Canvas(all).apply { drawColor(android.graphics.Color.WHITE); var y = 0f; strip.forEach { b -> drawBitmap(b, (w - b.width) / 2f, y, null); y += b.height; b.recycle() } }
+            strip.clear(); out += PdfCore.out(ctx, "$base-long-${out.size + 1}." + if (png) "png" else "jpg").also { f -> f.outputStream().use { all.compress(if (png) android.graphics.Bitmap.CompressFormat.PNG else android.graphics.Bitmap.CompressFormat.JPEG, 92, it) } }
+            all.recycle()
+        }
+        only.forEachIndexed { k, i ->
+            onPage(k + 1, only.size)
+            val b = PdfCore.render(src, i, width) ?: return@forEachIndexed
+            if (strip.sumOf { it.height } + b.height > max) flush()
+            strip += b
+        }
+        flush()
+        // One picture: no number on its name.
+        if (out.size == 1) { val one = PdfCore.out(ctx, "$base-long." + if (png) "png" else "jpg"); if (out[0].renameTo(one)) out[0] = one }
+        return out
+    }
+
     /** The words of the [only] pages (all when null). Each page by itself: typed words as they are, a scanned page read. */
     suspend fun text(ctx: Context, src: File, only: List<Int>? = null, onPage: (Int, Int) -> Unit = { _, _ -> }): String {
         PdfCore.init(ctx)
@@ -117,6 +141,10 @@ fun PdfConvertScreen() {
     var png by page.keep("png") { mutableStateOf(false) }
     var tableNote by page.keep("tableNote") { mutableStateOf<String?>(null) }
     var tableRows by page.keep("tableRows") { mutableStateOf<List<List<String>>>(emptyList()) }
+    var long by page.keep("long") { mutableStateOf(false) }
+    var word by page.keep("word") { mutableStateOf<File?>(null) }
+    var wordCount by page.keep("wordCount") { mutableStateOf(0) }
+    var problem by page.keep("problem") { mutableStateOf<String?>(null) }
 
     var count by page.keep("count") { mutableStateOf(0) }
     androidx.compose.runtime.LaunchedEffect(src) { count = src?.let { withContext(Dispatchers.IO) { PdfCore.pageCount(it) } } ?: 0 }
@@ -125,17 +153,33 @@ fun PdfConvertScreen() {
     var outOf by page.keep("outOf") { mutableStateOf(0) }
     var started by page.keep("started") { mutableStateOf(0L) }
     page.hold {
-        if (images.isNotEmpty()) com.handytools.app.tools.KeptPage.Made(images) else text?.takeIf { it.isNotBlank() }?.let { com.handytools.app.tools.KeptPage.Made(emptyList(), it) }
+        if (word != null) com.handytools.app.tools.KeptPage.Made(listOf(word!!)) else if (images.isNotEmpty()) com.handytools.app.tools.KeptPage.Made(images) else text?.takeIf { it.isNotBlank() }?.let { com.handytools.app.tools.KeptPage.Made(emptyList(), it) }
     }
     fun begin(words: String) { progress = words; done = 0; outOf = 0; started = System.currentTimeMillis() }
     fun stop() { job?.cancel(); job = null; progress = null; tableNote = null }
-    fun fresh() { images = emptyList(); text = null; src = null; tableRows = emptyList(); tableNote = null; all = true; from = 1; to = 1 }
+    fun fresh() { word = null; problem = null; long = false; images = emptyList(); text = null; src = null; tableRows = emptyList(); tableNote = null; all = true; from = 1; to = 1 }
 
     PowerToolPage("pdfconvert", compactHeader = src != null) {
         val s = src
         when {
-            s == null -> PdfPicker("Choose a PDF to turn into photos or into text you can copy.") { uri ->
+            s == null -> PdfPicker("Choose a PDF, then turn it into pictures, Word or text.") { uri ->
                 scope.launch { src = withContext(Dispatchers.IO) { PdfCore.copyDrawn(ctx, uri) }; name = PdfCore.name(ctx, uri) }
+            }
+            word != null -> {
+                val w = word!!
+                val lines = remember(w) { runCatching { WordFile.readBack(w.readBytes()) }.getOrDefault(emptyList()) }
+                Text("✓ " + I18n.f("Your Word document is ready: %d words.", wordCount), color = androidx.compose.ui.graphics.Color(0xFF34B37E), fontSize = 14.sp, modifier = Modifier.testTag("convert-word"))
+                Spacer(Modifier.size(8.dp))
+                // What's in it, before it's saved or sent.
+                com.handytools.app.ui.HCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp).heightIn(max = 380.dp).verticalScroll(rememberScrollState()).testTag("convert-word-preview")) {
+                        lines.take(80).forEach { l -> Text(l, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(vertical = 2.dp)) }
+                    }
+                }
+                Spacer(Modifier.size(6.dp))
+                Text(I18n.t("Opens in Word, Pages and Google Docs."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                Spacer(Modifier.size(8.dp))
+                ResultCard(w, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", null, w.name, stays = true) { fresh() }
             }
             text != null -> {
                 Text(I18n.t("The text"), fontSize = 17.sp, color = MaterialTheme.colorScheme.onBackground)
@@ -200,6 +244,10 @@ fun PdfConvertScreen() {
                         androidx.compose.material3.TextButton({ if (to < count) to++ }) { Text("+", fontSize = 22.sp) }
                     }
                 }
+                if (PdfConvert.pages(count, all, from, to).size > 1) androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Text(I18n.t("All in one long picture"), Modifier.weight(1f), color = MaterialTheme.colorScheme.onBackground)
+                    androidx.compose.material3.Switch(long, { long = it }, Modifier.testTag("convert-long"))
+                }
                 com.handytools.app.ui.ChipRow { PdfConvert.sizes.forEach { (l, w) -> com.handytools.app.ui.HChip(l, width == w) { width = w } } }
                 androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     Text(I18n.t("PNG (lossless, larger)"), Modifier.weight(1f), color = MaterialTheme.colorScheme.onBackground)
@@ -213,10 +261,22 @@ fun PdfConvertScreen() {
                     begin("Making the photos…")
                     job = page.long {
                         val only = PdfConvert.pages(count, all, from, to)
-                        images = withContext(Dispatchers.IO) { PdfConvert.images(ctx, s, name, only, width, png) { i, n -> ensureActive(); done = i - 1; outOf = n } }
+                        images = withContext(Dispatchers.IO) { if (long && only.size > 1) PdfConvert.longPictures(ctx, s, name, only, width, png) { i, n -> ensureActive(); done = i - 1; outOf = n }
+                            else PdfConvert.images(ctx, s, name, only, width, png) { i, n -> ensureActive(); done = i - 1; outOf = n } }
                         progress = null
                     }
                 }
+                HSecondaryButton("Make a Word document", enabled = progress == null, modifier = Modifier.testTag("pdf-to-word")) {
+                    begin("Writing your document…"); problem = null
+                    job = page.long {
+                        val made = withContext(Dispatchers.IO) { WordRead.make(ctx, s, PdfConvert.pages(count, all, from, to)) { f -> done = (f * 100).toInt(); outOf = 100 } }
+                        progress = null
+                        if (made == null) problem = I18n.t("No readable words were found on these pages, so there is nothing to put in a Word document.")
+                        else { wordCount = made.second; word = PdfCore.out(ctx, "$name.docx").apply { writeBytes(made.first) } }
+                    }
+                }
+                Text(I18n.t("Word: a document you can change, with its headings, lists and tables. Text: just the words. Both work on scans too."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                problem?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("convert-problem")) }
                 HSecondaryButton("Turn into text", enabled = progress == null, modifier = Modifier.testTag("pdf-to-text")) {
                     begin("Reading…")
                     job = page.long {
