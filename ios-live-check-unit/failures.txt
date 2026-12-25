@@ -1,4 +1,4 @@
-passed: 516
+passed: 518
 	 Executed 5 tests, with 1 failure (0 unexpected) in 1189.069 (1189.128) seconds
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/EntryPointTests.swift:77: error: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : XCTAssertTrue failed - fitit showed nothing for a good image
 Test Case '-[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor]' failed (851.942 seconds).
