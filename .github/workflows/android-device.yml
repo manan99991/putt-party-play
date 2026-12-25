@@ -49,6 +49,10 @@ jobs:
           - { code: 398, sha: 23b663f8 }     # 1.0.19, internal testing
           # 1.0.19, then a build without the health tools (which says reminders have stopped), then this one: they must be back.
           - { code: 398, sha: 23b663f8, via: without }
+          - { code: 520, sha: c64fe2c7 }     # 1.0.24, internal testing now
+          # The phone restarted the moment the update is on, with a dose due meanwhile.
+          - { code: 280, sha: 3ad3d1dd, restart: "yes" }
+          - { code: 520, sha: c64fe2c7, restart: "yes" }
     steps:
       - uses: actions/checkout@v4
         with: { path: new, fetch-depth: 0, filter: "blob:none" }
@@ -97,10 +101,12 @@ jobs:
           O=android/app/build/outputs/apk
           adb install -g old/$O/debug/app-debug.apk; adb install -g old/$O/androidTest/debug/app-debug-androidTest.apk
           C=com.handytools.app.SeedOldVersion; [ "${{ matrix.code }}" -ge 280 ] && C=$C,com.handytools.app.SeedLaterVersion
-          adb shell am instrument -w -e class $C com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner | tee seed.log
+          # One dose falls due while the update is being put on. Tenzy itself is never opened until the last step.
+          NOW=$(adb shell date +%s | tr -d '\r'); DUE=$(( (NOW / 60 + 4) * 60 )); GAP=$(adb shell date -d @$DUE +%H:%M | tr -d '\r'); echo "a dose at $GAP"
+          adb shell am instrument -w -e gap $GAP -e class $C com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner | tee seed.log
           grep -q "^OK (" seed.log
           old() { adb shell dumpsys alarm | sed '/Past-due non-wakeup/,$d' | grep -E "^ *tag=.*(MedReceiver|DiaryReceiver|BedtimeReceiver|com\.tenzy\.(med|diary|rest)\.)" | sort | uniq -c || true; }
-          titles() { adb shell dumpsys notification --noredact | grep -A25 "NotificationRecord.*com.tenzy.toolkit" | grep -E "android.title" || true; }
+          titles() { adb shell dumpsys notification --noredact | grep -A70 "NotificationRecord.*com.tenzy.toolkit" | grep -E "android.title" || true; }
           # Android runs the "just updated" step when it gets round to it, so what should follow is waited for, up to two minutes.
           wait_for() { for i in $(seq 1 60); do "$@" && return 0; sleep 2; done; echo "::error::never happened: $*"; return 1; }
           none_left() { [ -z "$(old)" ]; }; some_set() { [ -n "$(old)" ]; }; told() { titles | grep -q "Medicine reminders have stopped"; }; untold() { ! told; }
@@ -110,10 +116,20 @@ jobs:
             wait_for none_left; wait_for told; echo "the build without them: alarms gone, and it said so"; titles
           fi
           adb shell dumpsys package com.tenzy.toolkit | grep -m1 versionCode
-          adb install -r -g new/$O/debug/app-debug.apk; adb install -r -g new/$O/androidTest/debug/app-debug-androidTest.apk
+          timeline() { for i in $(seq 1 $1); do echo "$(adb shell date +%T | tr -d '\r') alarms: $(old | tr -s ' ' | tr '\n' ';') told: $(titles | tr -s ' ' | tr '\n' ';')"; sleep 1; done; }
+          if [ "${{ matrix.code }}" -ge 280 ]; then while [ "$(adb shell date +%s | tr -d '\r')" -lt $((DUE - 2)) ]; do sleep 0.5; done; fi
+          date +%T; adb install -r -g new/$O/debug/app-debug.apk; echo "updated at $(adb shell date +%T)"
+          if [ "${{ matrix.restart }}" = yes ]; then
+            adb reboot; sleep 5; timeout 180 adb wait-for-device; for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break; sleep 2; done; echo "started again at $(adb shell date +%T)"
+          fi
+          if [ "${{ matrix.code }}" -ge 280 ]; then timeline 60; fi
+          adb install -r -g new/$O/androidTest/debug/app-debug-androidTest.apk
           adb shell dumpsys package com.tenzy.toolkit | grep -m1 versionCode
           if [ "${{ matrix.code }}" -ge 280 ]; then
-            wait_for some_set; wait_for untold; echo "after it (as many as before):"; old | tee after.log; diff before.log after.log
+            wait_for some_set; wait_for untold; echo "after it (every one still to come):"; old | tee after.log
+            while read -r n tag; do case "$tag" in *med.DOSE*) n=$((n - 1));; esac  # the one that fell due meanwhile has passed
+              have=$(grep -F "$tag" after.log | awk '{print $1}'); [ "${have:-0}" -ge "$n" ] || { echo "::error::fewer: $tag $n, now ${have:-0}"; exit 1; }; done < before.log
+            gap_told() { titles | grep -q "Gap Pill"; }; for k in 1 2 3 4 5; do gap_told && break; wait_for gap_told && break || true; done; gap_told || { adb shell dumpsys notification --noredact | grep -A70 "NotificationRecord.*com.tenzy" | head -90; exit 1; }; echo "the dose at $GAP was told of by $(adb shell date +%T):"; titles
           else sleep 20; none_left; untold; fi
           adb logcat -c
           adb shell am instrument -w -e from ${{ matrix.code }} -e class com.handytools.app.UpgradeOnDeviceTest com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner | tee up.log

@@ -103,7 +103,7 @@ class Upgrades25OnDeviceTest {
     private fun picks(vararg files: File) = object : ActivityResultRegistryOwner {
         override val activityResultRegistry = object : ActivityResultRegistry() {
             override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
-                val kind = contract.javaClass.simpleName; val all = files.map { Share.address(ctx, it) }
+                val kind = contract.javaClass.simpleName; log("the phone was asked for $kind"); val all = files.map { Share.address(ctx, it) }
                 when {
                     kind.contains("StartActivityForResult") -> dispatchResult(requestCode, ActivityResult(android.app.Activity.RESULT_OK, null))
                     kind.contains("RequestPermission") -> dispatchResult(requestCode, true)
@@ -310,7 +310,7 @@ class Upgrades25OnDeviceTest {
     private fun fills(scan: Boolean) {
         val form = flat(scan); assertTrue("the test's form must have no real fields", com.handytools.app.tools.pdf.PdfMarkup.fields(ctx, form).isEmpty())
         show(picks(form)) { com.handytools.app.tools.pdf.PdfFormScreen() }
-        tapText("Choose a PDF"); until(90_000) { there("form-go") }
+        tapText("Choose a PDF"); log("tapped"); try { until(90_000) { there("form-go") } } catch (e: Throwable) { Shots.save("form-stands"); Thread.getAllStackTraces().filter { "Dispatcher" in it.key.name }.forEach { (t, s) -> log("${t.name}: ${s.take(12).joinToString(" < ") { it.className.substringAfterLast('.') + "." + it.methodName + ":" + it.lineNumber }}") }; throw e }
         val blanks = runBlocking { com.handytools.app.tools.pdf.FormBlanks.read(form) }; val names = blanks.map { it.label.lowercase() }; log("blanks (scan $scan): $names")
         val me = mapOf("first name" to "Maria", "last name" to "Lindgren", "email" to "maria@example.com", "phone" to "312 555 0142", "address" to "48 Harbour Street")
         for (w in me.keys) assertTrue("$w wasn't found: $names", w in names)

@@ -85,7 +85,25 @@ object MedLogic {
             val day = addDays(startOfDay(now), offset)
             meds.filter { it.name.isNotBlank() }.forEach { m -> doses(m, day).filter { it > now }.forEach { out += m to it } }
         }
-        return out.sortedBy { it.second }.take(cap)
+        val soon = out.sortedBy { it.second }.take(cap)
+        // A weekly medicine, or one that starts later: its next dose is set however far off it is. Nothing else may ring before then to set it.
+        val far = meds.filter { m -> m.name.isNotBlank() && !m.paused && soon.none { it.first.id == m.id } }.mapNotNull { m -> next(m, now)?.let { m to it } }
+        return (soon + far).sortedBy { it.second }
+    }
+
+    /** The next dose after [now], looked for from the day it starts on. */
+    fun next(m: Med, now: Long): Long? { val from = maxOf(startOfDay(now), startOfDay(m.start)); return (0..8).firstNotNullOfOrNull { n -> doses(m, addDays(from, n)).firstOrNull { it > now } } }
+
+    /** One alarm that was set: for the dose at [dose], to ring at [due]. */
+    data class Alarm(val kind: String, val med: String, val dose: Long, val due: Long)
+    const val ON_ITS_WAY = 10 * 60_000L
+
+    /** Of the alarms whose time has passed without a sound: those Android may still bring in a moment, and those the person must be told about
+     *  now, one for each medicine. [gone]: the phone was off, or Tenzy was just updated, so none of them will come any more. */
+    fun passed(set: List<Alarm>, now: Long, gone: Boolean, wanted: (Alarm) -> Boolean): Pair<List<Alarm>, List<Alarm>> {
+        val past = set.filter { it.due <= now && wanted(it) }
+        val wait = if (gone) emptyList() else past.filter { now - it.due < ON_ITS_WAY }
+        return wait to (past - wait.toSet()).filter { now - it.due < DAY }.groupBy { it.med }.map { (_, l) -> l.maxBy { it.due } }
     }
 
     // ---- pill count ----

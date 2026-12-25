@@ -32,6 +32,8 @@ object VideoJob {
     internal val written = java.util.concurrent.atomic.AtomicLong()
     private class Counted(private val m: androidx.media3.muxer.Muxer) : androidx.media3.muxer.Muxer by m {
         override fun writeSampleData(trackToken: androidx.media3.muxer.Muxer.TrackToken, byteBuffer: java.nio.ByteBuffer, bufferInfo: android.media.MediaCodec.BufferInfo) { written.incrementAndGet(); m.writeSampleData(trackToken, byteBuffer, bufferInfo) }
+        /** Of what the original says about itself only its day goes along: never where it was filmed, or with what. */
+        override fun addMetadataEntry(metadataEntry: androidx.media3.common.Metadata.Entry) { if (metadataEntry is androidx.media3.container.Mp4TimestampData || metadataEntry is androidx.media3.container.Mp4OrientationData) m.addMetadataEntry(metadataEntry) }
     }
     private class Counts : androidx.media3.muxer.Muxer.Factory {
         private val f = androidx.media3.transformer.DefaultMuxer.Factory()

@@ -120,7 +120,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     fun load(uri: Uri) {
         source = uri; look = null; result = null; status = null; kept = null; strip = emptyList()
         scope.launch {
-            val d = withContext(Dispatchers.IO) { MediaEngine.videoDurationMs(ctx, uri) }
+            val d = withContext(Dispatchers.IO) { Hidden.of(ctx, uri)?.let { it.us / 1000 } ?: MediaEngine.videoDurationMs(ctx, uri) }
             val t = withContext(Dispatchers.IO) { MediaEngine.videoFrame(ctx, uri) }
             durationMs = d; sourceBytes = MediaEngine.sizeOf(ctx, uri); dims = withContext(Dispatchers.IO) { MediaEngine.videoDims(ctx, uri) }
             thumb = t; trimStart = 0f; trimEnd = (d / 1000f)

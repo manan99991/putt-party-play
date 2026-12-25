@@ -64,7 +64,7 @@ object Describe {
     private fun bySize(ask: String): Chain? {
         val plain = PlannerWords.tidy(PlanReader.english(ask)); if (plain == PlannerWords.tidy(ask) || PlanSaid.clauses(ask).size > 2) return null
         // The same for a length ("recorta mi video a un minuto").
-        if (PlanFill.sizes(ask).isEmpty()) return if (PlanProof.given(plain) != "video") null else PlanNumbers.settle(ask, Chain(java.util.UUID.randomUUID().toString(), "", listOf(Step(Block.VIDEO_TRIM, mapOf("side" to "first", "secs" to "0"))))).takeIf { it.steps[0].settings["secs"] != "0" && PlanNumbers.missing(ask, it, emptyList()).isEmpty() }?.let { it.copy(name = ChainPlanner.named(it)) }
+        if (PlanFill.sizes(ask).isEmpty()) return if (PlanProof.given(plain) != "video") null else PlanNumbers.settle(ask, Chain(java.util.UUID.randomUUID().toString(), "", listOf(Step(Block.VIDEO_TRIM, mapOf("side" to PlanNumbers.side(ask), "secs" to "0"))))).takeIf { it.steps[0].settings["secs"] != "0" && PlanNumbers.missing(ask, it, emptyList()).isEmpty() }?.let { it.copy(name = ChainPlanner.named(it)) }
         val b = when (PlanProof.given(plain)) { "photo" -> Block.SHRINK; "video" -> Block.VIDEO_SHRINK; "pdf" -> Block.PDF_SHRINK; else -> return null }
         return PlanFill.settings(ask, Chain(java.util.UUID.randomUUID().toString(), "", listOf(Step(b, defaults(b))))).let { it.copy(name = ChainPlanner.named(it)) }
     }
@@ -116,6 +116,7 @@ object Describe {
         val plain = PlannerWords.tidy(ask).trim() == s.trim() || s.trim().split(" ").size <= 4
         fun with(m: MatchResult, by: String) = s.replaceRange(m.range, " $by ").replace(Regex(" {2,}"), " ").trim()
         val pdf = has("pdfs?"); val video = has("videos?|clips?|movies?")
+        if (PlannerWords.tidy(ask).trim() != s.trim()) PlanNumbers.whichEnd(ask)?.let { return it }
         // A password: on or off.
         if (plain && pdf && has("passwords?") && !has("add|put|set|give|protect\\w*|lock\\w*|encrypt\\w*|secur\\w*|with|needs?|use|make|create|choose|change|remov\\w*|take|taking|off|without|no|unlock\\w*|open\\w*|rid|strip\\w*|delet\\w*|drop|lose|clear|forgot\\w*|know|stop|don't|doesn't|asks?|asking|enter|type|typing|crack|break|hide|send|share|zip|free"))
             Regex("""\b(?:(?:my|the|this|a|an|on|in|for|of|from) )*(?:pdfs? (?:files? )?(?:'s )?passwords?|passwords? (?:(?:on|in|for|of|from|to) )?(?:(?:my|the|this|a) )?pdfs?|passwords?)\b""").find(s)?.let { m ->

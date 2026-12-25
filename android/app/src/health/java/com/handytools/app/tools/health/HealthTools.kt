@@ -97,11 +97,11 @@ object HealthTools {
     }
 
     /** After a restart. (The diary and the bedtime nudge have receivers of their own.) */
-    fun boot(ctx: Context) = MedAlarms.sync(ctx)
+    fun boot(ctx: Context) = MedAlarms.sync(ctx, gone = true)
 
     /** Every alarm of theirs that's switched on, set again: after an update, and for anyone who had a build without them (which cancelled them). */
     fun rearm(ctx: Context) {
-        runCatching { MedAlarms.sync(ctx) }
+        runCatching { MedAlarms.sync(ctx, gone = true) }
         runCatching { com.handytools.app.tools.diary.DiaryStore.arm(ctx); com.handytools.app.tools.diary.DiaryStore.armMonth(ctx) }
         runCatching { com.handytools.app.tools.power.Bedtime.arm(ctx) }
     }

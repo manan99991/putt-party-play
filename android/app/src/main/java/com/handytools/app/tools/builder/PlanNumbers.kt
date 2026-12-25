@@ -32,14 +32,30 @@ internal object PlanNumbers {
         val from = t
         // "On one page" is how it's laid out, not a count.
         t = written.replace(t) { m -> val n = figures[m.groupValues[1].lowercase()]; if (n == null || n == "1" && Regex("""^ ?-?(?:${Of.PAGE.said})""").containsMatchIn(from.substring(m.range.last + 1).lowercase())) m.value else n }
-        return if (t.any { it in '\u4E00'..'\u9FFF' }) han.replace(t) { m -> hanNumber(m.groupValues[1]) ?: m.value } else t
+        t = if (t.any { it in '\u4E00'..'\u9FFF' }) han.replace(t) { m -> hanNumber(m.groupValues[1]) ?: m.value } else t
+        return if (ABOUT_FILM.containsMatchIn(t)) sided(t) else t
     }
+    private const val LAST = """[uú]ltim[oa]s?|derni[eè]re?s?|letzte[nrsm]?|ultim[ioae]|आख़िरी|आखिरी|आख़री|अंतिम"""
+    private const val FIRST = """primer[oa]?s?|premi[eè]re?s?|erste[nrsm]?|prim[ioae]|primeir[oa]s?|पहले|पहला|पहली|शुरुआती"""
+    private val SIDED by lazy { Regex("""(?i)(?<![\p{L}\p{M}])(?:($LAST)|($FIRST)) (\d+) ?(?:(${Of.SECOND.said})|(${Of.MINUTE.said}))(?![\p{L}\p{M}])|(?<![\p{L}\p{M}\d])(\d+) (?:($LAST)|($FIRST)) (?:(${Of.SECOND.said})|(${Of.MINUTE.said}))(?![\p{L}\p{M}])|(?:(最後|最后|末尾)|(最初|前|第|开头|開頭|開始))(?:の|的)? ?(\d+) ?(?:(秒間|秒钟|秒)|(分钟|分鐘|分間|分))""") }
+    /** Which end is meant, said the same way whatever the language: "la dernière 1 minute" is "last 1 minutes". The wrong end must never be kept. */
+    private fun sided(t: String) = SIDED.replace(t) { m -> val g = m.groupValues; val last = g[1] + g[7] + g[11] != ""; val n = g[3] + g[6] + g[13]; val seconds = g[4] + g[9] + g[14] != ""; " ${if (last) "last" else "first"} $n ${if (seconds) "seconds" else "minutes"} " }.replace(Regex(" {2,}"), " ").trim()
     private val MINUTE_ONE = Regex("""(?i)(?<![\p{L}\p{M}\d])(?:(first|last|opening|final|primer|[uú]ltimo|premi[eè]re|derni[eè]re|erste[nr]?|letzte[nr]?|primo|ultimo|primeiro) (?:full )?(minute|minuto)|(पहले|पहला|पहली|आख़िरी|आखिरी|अंतिम) मिनट)(?![\p{L}\p{M}])(?! (?:changes?|deals?|gifts?|plans?|tickets?|offers?|trip|holiday))""")
     private val AND_A_HALF = Regex("""(?i)\b(?:(\d{1,3}|an?|one|two|three|four|five) )?minutes? and a half\b|\b(\d{1,3}|an?|one|two|three|four|five) and a half minutes?\b""")
     private val BOTH by lazy { Regex("""(?i)(?<![\p{L}\d.:])(\d{1,3}) ?-?(?:${Of.MINUTE.said}) ?(?:(?:and|y|et|und|e|और) )?(\d{1,2}) ?-?(?:${Of.SECOND.said})?(?![\p{L}\p{M}\d])""") }
     private val ABOUT_A = Regex("""(?i)\b(only|just|to|down to|under|about|exactly|keep) (?:about |just |only )?an? (minute|second)\b(?! and)""")
     /** "1:30" is a length only where a length is meant: next to first, last, or how far. "At 1:30" is a time of day. */
     private val CLOCK = Regex("""(?i)\b(first|last|only|just|down to|up to|until|till|to|erste[n]?|letzte[n]?|primeros?|[uú]ltimos?|premi[eè]re?s?|derni[eè]re?s?|primi|ultimi|primeiros?) (\d{1,2}):([0-5]\d)(?!\d|:| ?[ap]\.?m)""")
+    private val CUTS = Regex("""(?i)(?<![\p{L}\p{M}])(?:re)?(?:cort[aáeo]\w*|quit[aáeo]\w*|elimin[aáeo]\w*|borr[aáeo]\w*|coup[eé]\w*|enl[eè]v\w*|retir\w*|supprim\w*|(?:ab|weg|raus)?schneid\w*|entfern\w*|l[oö]sch\w*|tagli\w*|togli\w*|rimuov\w*|remov\w*|tir[ae]\w*|apag\w*)|切|剪|删|去掉|カット|削除|काट|हटा""")
+    private val STAYS = Regex("""(?i)(?<![\p{L}\p{M}])(?:s[oó]lo|solamente|qu[eé]da\w*|d[eé]ja\w*|conserv\w*|mant[eé]n\w*|seulement|uniquement|gard\w*|nur|behalt\w*|soltanto|tieni\w*|tenere|apenas|somente|fique|only|just|keep\w*)(?![\p{L}\p{M}])|只|保留|留下|だけ|残|सिर्फ|केवल|रख""")
+    private val SIDE_SAID = Regex(""" (first|last) (\d+) (seconds|minutes) """)
+    /** "Coupe la dernière minute", "corta el último minuto": kept, or cut off? The verb means both, so it's asked, as in English. */
+    fun whichEnd(ask: String): Describe.Said.Ask? { if (!CUTS.containsMatchIn(ask) || STAYS.containsMatchIn(ask)) return null
+        val m = SIDE_SAID.find(" " + digits(ask) + " ") ?: return null; val (side, n, unit) = m.destructured; val start = side == "first"
+        if (PlanSaid.clauses(ask).size > 1) return null
+        return Describe.Said.Ask("Which part do you want to keep?", (if (start) "Keep only that start" else "Keep only that end") to "keep only the $side $n $unit of my video", (if (start) "Cut that start off" else "Cut that end off") to "cut the $side $n $unit off my video") }
+    /** The side of the film that was said, for a plan that starts with the other one. */
+    fun side(ask: String) = SIDE_SAID.find(" " + digits(ask) + " ")?.groupValues?.get(1) ?: "first"
     private val ABOUT_FILM = Regex("""(?i)videos?|vídeos?|vidéos?|clips?|films?|movies?|reels?|recordings?|grabaci|enregistr|aufnahm|registraz|grava[cç]|वीडियो|動画|ビデオ|视频|影片""")
     /** Lengths people say without a figure ("the first minute"), in two parts ("1 minute 30") or as a clock ("the first 1:30"). */
     private fun lengths(t0: String): String { if (!ABOUT_FILM.containsMatchIn(t0) && !Regex("""(?i)\bminut|मिनट""").containsMatchIn(t0)) return t0
