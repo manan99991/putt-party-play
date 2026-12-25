@@ -1,4 +1,6 @@
 {
+"your collage is ready": {"es": "tu collage está listo", "fr": "votre collage est prêt", "de": "deine Collage ist fertig", "it": "il tuo collage è pronto", "pt": "sua colagem está pronta", "hi": "आपका कोलाज तैयार है", "ja": "コラージュができました", "zh": "你的拼图做好了"},
+"your week's film is ready": {"es": "la película de tu semana está lista", "fr": "le film de votre semaine est prêt", "de": "dein Wochenfilm ist fertig", "it": "il film della tua settimana è pronto", "pt": "o filme da sua semana está pronto", "hi": "आपके हफ़्ते की फ़िल्म तैयार है", "ja": "今週のムービーができました", "zh": "你这一周的短片做好了"},
 "Snowy": {"es": "Nieve", "fr": "Neige", "de": "Schnee", "it": "Neve", "pt": "Neve", "hi": "बर्फ़", "ja": "雪", "zh": "有雪"},
 "Rainy": {"es": "Lluvia", "fr": "Pluie", "de": "Regen", "it": "Pioggia", "pt": "Chuva", "hi": "बारिश", "ja": "雨", "zh": "有雨"},
 "Windy": {"es": "Viento", "fr": "Vent", "de": "Windig", "it": "Vento", "pt": "Vento", "hi": "तेज़ हवा", "ja": "風が強い", "zh": "有风"},
