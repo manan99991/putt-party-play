@@ -83,6 +83,7 @@ jobs:
               $TESTS "${AUTH[@]}" > "$RUNNER_TEMP/tz-test.log" 2>&1
             echo "PHONE| test exit $?" >> "$PUB"
             grep -aE "^Test Case .*(passed|failed)|Executed [0-9]+ tests|ALERTS\| .*(opened|shown)|MEM\| " "$RUNNER_TEMP/tz-test.log" | sed -E 's/[0-9A-F]{8}-[0-9A-F-]{20,}/(id)/g' | tail -200 >> "$PUB"
+            grep -aE "Testing failed|Failing tests|crash|lost connection|Early unexpected exit|Restarting after|Locked|passcode|Test runner exited|timed out|did not finish" "$RUNNER_TEMP/tz-test.log" | grep -avE "$UDID|$CID" | sed -E 's/"[^"]*"/"(name)"/g; s#/Users/[^ ]*#(path)#g' | sort -u | head -15 | cut -c1-240 >> "$PUB"
             grep -aE "error: -\[" "$RUNNER_TEMP/tz-test.log" | cut -c1-300 | sed -E 's/[0-9A-F]{8}-[0-9A-F-]{20,}/(id)/g' | head -30 >> "$PUB"
           fi
           for b in com.tenzy.toolkit.devtest com.tenzy.toolkit.HandyToolsUITests.xctrunner com.tenzy.toolkit.devtest.HandyToolsUITests.xctrunner; do
