@@ -172,9 +172,11 @@ class BuilderParityScreensTest {
         val before = ContactsEngine.scan(ctx).duplicateGroups.filter { g -> g.any { it.name.contains(tag) } }
         assertEquals("one group: Marisel and Marisela", listOf(setOf("Marisel $tag", "Marisela $tag")), before.map { g -> g.map { it.name }.toSet() })
         rule.onAllNodesWithText("Marisela $tag", substring = true)[0].performScrollTo().assertIsDisplayed()
-        rule.onAllNodesWithText("Merge 2 into one").fetchSemanticsNodes().let { assertTrue("no merge button", it.isNotEmpty()) }
+        // Merging now goes through the merged card first (see it, pick the name), then its own Merge button.
+        rule.onAllNodesWithText("See the merged card").fetchSemanticsNodes().let { assertTrue("no merge button", it.isNotEmpty()) }
+        rule.onAllNodesWithText("See the merged card")[0].performScrollTo().performClick()
+        rule.waitUntil(10_000) { rule.onAllNodesWithText("Merge 2 into one").fetchSemanticsNodes().isNotEmpty() }
         rule.onAllNodesWithText("Merge 2 into one")[0].performScrollTo().performClick()
-        rule.onNode(hasText("Merge") and !hasText("Merge 2 into one")).performClick()
         rule.waitUntil(20_000) { ContactsEngine.scan(ctx).duplicateGroups.none { g -> g.any { it.name.contains(tag) } } }
         val zoes = ctx.contentResolver.query(ContactsContract.Contacts.CONTENT_URI, null, "${ContactsContract.Contacts.DISPLAY_NAME_PRIMARY} = ?", arrayOf("Zoe $tag"), null)!!.use { it.count }
         assertEquals("Zoe is still her own contact", 1, zoes)

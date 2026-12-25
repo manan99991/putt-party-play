@@ -179,8 +179,8 @@ fun SafetyToolScreen() {
     // Read a suspicious message straight out of a screenshot (OCR on-device), so you don't have to
     // retype it — then check it automatically.
     // 24 Dec: up to 10 screenshots of one talk, read as one: the lines one shot repeats from the last are there once.
-    val msgPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { uris: List<Uri> ->
-        if (uris.isEmpty()) return@rememberLauncherForActivityResult
+    val msgPicker = com.handytools.app.tools.rememberManyPhotos(10) { uris: List<Uri> ->
+        if (uris.isEmpty()) return@rememberManyPhotos
         msgBusy = true; msgNote = null
         scope.launch {
             val text = withContext(Dispatchers.IO) {
