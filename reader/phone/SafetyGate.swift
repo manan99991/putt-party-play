@@ -7,6 +7,35 @@ enum SafetyGate {
     static let word = try! NSRegularExpression(pattern: #"[\p{L}\p{M}\p{N}_']+"#)
     static let stop: Set<String> = ["a","an","as","das","de","den","der","die","ein","eine","el","en","es","esto","il","isso","it","la","le","les","lo","me","my","o","os","que","se","that","the","this","to","un","una","ça"]
     static var own: [String: Set<String>] = [:]
+    static var same: NSRegularExpression? = nil
+    static var topics: [(String, Set<String>, NSRegularExpression)] = []
+    static let like = try! NSRegularExpression(pattern: #"\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\w*)\s+\w+\s+(?:as|que|como|come|wie)\b"#, options: [.useUnicodeWordBoundaries])
+
+    /// same.tsv: "same<TAB>regex" and "topic<TAB>step|step<TAB>regex" lines.
+    static func loadSame(_ text: String) {
+        var t: [(String, Set<String>, NSRegularExpression)] = []
+        for l in text.split(separator: "\n") {
+            if l.hasPrefix("#") || l.trimmingCharacters(in: .whitespaces).isEmpty { continue }
+            let f = l.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            guard let rx = try? NSRegularExpression(pattern: f.last!, options: [.useUnicodeWordBoundaries]) else { continue }
+            if f[0] == "same" { same = rx } else if f.count == 3 { t.append((f[0], Set(f[1].split(separator: "|").map(String.init)), rx)) }
+        }
+        topics = t
+    }
+
+    /// a planned step would change something the words say must stay the same
+    static func keepSame(_ t: NSString, _ st: [String]) -> String? {
+        guard let s = same else { return nil }
+        for m in s.matches(in: t as String, range: NSRange(location: 0, length: t.length)) {
+            if like.firstMatch(in: t as String, options: .anchored, range: NSRange(location: m.range.location, length: t.length - m.range.location)) != nil { continue }
+            let a = max(0, m.range.location - 30), z = min(t.length, m.range.location + m.range.length + 30)
+            let w = t.substring(with: NSRange(location: a, length: z - a))
+            for (name, steps, rx) in topics where st.contains(where: { steps.contains($0) }) {
+                if rx.firstMatch(in: w, range: NSRange(location: 0, length: (w as NSString).length)) != nil { return name }
+            }
+        }
+        return nil
+    }
 
     static func load(_ text: String) {
         var o: [String: Set<String>] = [:]
@@ -34,6 +63,7 @@ enum SafetyGate {
         let t = text.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " ") as NSString
         let st = steps.filter { !$0.isEmpty && $0 != "none" }
         if st.isEmpty { return false }
+        if keepSame(t, st) != nil { return true }
         let ms = neg.matches(in: t as String, range: NSRange(location: 0, length: t.length))
         if ms.isEmpty { return false }
         let mine = st.flatMap { own[$0] ?? [] }

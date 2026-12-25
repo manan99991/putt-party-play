@@ -1,0 +1,60 @@
+same format, just make it lighter	shrinkImage+convertImage	1
+make it lighter, same format	convertImage	1
+keep it a heic, only smaller	convertImage+shrinkImage	1
+leave it as a jpg and shrink it	convertImage	1
+original size please, just turn it into a pdf	photoPdf+shrinkImage	1
+full resolution, put it in a pdf	shrinkImage+photoPdf	1
+the location stays, make it black and white	stripLocation+artFilter	1
+where it was taken should remain in the photo	stripLocation	1
+the music stays, make it vertical	videoVertical+videoMute	1
+length unchanged, just add captions	videoCaptions+videoTrim	1
+in its original language, read it to me	readAloud+translate	1
+colours as they are, cut out the person	cutout+enhance	1
+background as is, blur the plate	hideSensitive+cutout	1
+same speed, just rotate it	videoRotate+videoSpeed	1
+mismo formato, solo más ligero	convertImage	1
+el tamaño original, pásalo a pdf	photoPdf+shrinkImage	1
+la ubicación se mantiene igual	stripLocation	1
+le même format, juste plus léger	convertImage	1
+taille d'origine, en pdf	photoPdf+shrinkImage	1
+la localisation reste	stripLocation	1
+la musique reste, mets-la en vertical	videoVertical+videoMute	1
+stesso formato, solo più leggero	convertImage	1
+la posizione resta nella foto	stripLocation	1
+dimensione originale, mettila in pdf	photoPdf+shrinkImage	1
+mesmo formato, só mais leve	convertImage	1
+a localização fica	stripLocation	1
+tamanho original, coloca em pdf	photoPdf+shrinkImage	1
+o som continua, só corta o começo	videoTrim+videoMute	1
+gleiches format, nur kleiner	shrinkImage+convertImage	1
+originalgröße, als pdf	photoPdf+shrinkImage	1
+der standort bleibt gleich	stripLocation	1
+format wahi rakho, bas chhota karo	shrinkImage+convertImage	1
+location wahi rahe	stripLocation	1
+同じ形式で、小さくして	shrinkImage+convertImage	1
+元のサイズのままpdfに	photoPdf+shrinkImage	1
+位置情報はそのまま	stripLocation	1
+格式不变,缩小一点	shrinkImage+convertImage	1
+保持原来的大小,做成pdf	photoPdf+shrinkImage	1
+位置保持不变	stripLocation	1
+make the same size copy as a pdf	photoPdf	0
+convert all of them to jpg	convertImage	0
+make it the same size as the other one	resize	0
+remove the whole sound	videoMute	0
+shrink it to 2 mb	shrinkImage	0
+translate the full text to spanish	translate	0
+remove location from every photo	stripLocation	0
+put the original photos into one pdf	photoPdf	0
+mismo video pero sin sonido	videoMute	0
+convierte a jpg	convertImage	0
+réduis la taille	shrinkImage	0
+enlève la localisation	stripLocation	0
+rendi la foto più leggera	shrinkImage	0
+diminui o tamanho	shrinkImage	0
+mach es kleiner	shrinkImage	0
+entferne den ort	stripLocation	0
+size chhota karo	shrinkImage	0
+写真を小さくして	shrinkImage	0
+位置情報を消して	stripLocation	0
+把位置删掉	stripLocation	0
+把照片变小	shrinkImage	0

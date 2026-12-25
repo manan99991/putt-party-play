@@ -10,6 +10,31 @@ object SafetyGate {
     private val WORD = Regex("[\\p{L}\\p{M}\\p{N}_']+")
     private val STOP = setOf("a","an","as","das","de","den","der","die","ein","eine","el","en","es","esto","il","isso","it","la","le","les","lo","me","my","o","os","que","se","that","the","this","to","un","una","ça")
     private var own: Map<String, Set<String>> = emptyMap()
+    private var same: Regex? = null
+    private var topics: List<Triple<String, Set<String>, Regex>> = emptyList()
+    private val LIKE = Regex("(?U)\\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\\w*)\\s+\\w+\\s+(?:as|que|como|come|wie)\\b")
+
+    /** same.tsv: "same<TAB>regex" and "topic<TAB>step|step<TAB>regex" lines. */
+    fun loadSame(text: String) {
+        val t = mutableListOf<Triple<String, Set<String>, Regex>>()
+        for (l in text.lines()) {
+            if (l.startsWith("#") || l.isBlank()) continue
+            val f = l.split('\t')
+            if (f[0] == "same") same = Regex("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), Regex("(?U)" + f[2]))
+        }
+        topics = t
+    }
+
+    /** a planned step would change something the words say must stay the same */
+    fun keepSame(t: String, st: List<String>): String? {
+        val s = same ?: return null
+        for (m in s.findAll(t)) {
+            if (LIKE.matchesAt(t, m.range.first)) continue
+            val w = t.substring(maxOf(0, m.range.first - 30), minOf(t.length, m.range.last + 31))
+            for ((name, steps, rx) in topics) if (st.any { it in steps } && rx.containsMatchIn(w)) return name
+        }
+        return null
+    }
 
     fun load(text: String) {
         own = text.lineSequence().filter { '\t' in it }.map { it.substringBefore('\t') to it.substringAfter('\t') }
@@ -29,6 +54,7 @@ object SafetyGate {
         val t = text.lowercase().trim().split(Regex("\\s+")).joinToString(" ")
         val st = steps.filter { it.isNotEmpty() && it != "none" }
         if (st.isEmpty()) return false
+        if (keepSame(t, st) != null) return true
         val ms = NEG.findAll(t).toList()
         if (ms.isEmpty()) return false
         val mine = st.flatMap { own[it] ?: emptySet() }
