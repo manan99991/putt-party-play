@@ -1,4 +1,4 @@
-passed: 5
+passed: 8
 	 Executed 5 tests, with 1 failure (0 unexpected) in 295.108 (295.113) seconds
 	 Executed 6 tests, with 11 failures (0 unexpected) in 436.055 (436.081) seconds
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:45: error: -[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes] : XCTAssertLessThan failed: ("2190") is not less than ("1800") - home: the main thread was blocked 2190 ms (bar 1800 ms) — a freeze; stalls: 2190 ms at 2191, 285 ms at 2528, 152 ms at 6421; Mac load 287.8, 285.0, 245.6
