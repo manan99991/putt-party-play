@@ -1,6 +1,7 @@
-• Tap a notification and land on what it made: the collage, the film, the smaller videos, the bill
-• One summary a day for all your autoruns, with only what's new since the last run
-• Choose per autorun: look first, or let Tenzy finish it for you (sheet, photos, videos, Downloads)
-• Describe it checks with you when your words rule something out
-• Medicine, diary and bedtime reminders ring even on a phone left still
-• Free up space and Shrink videos: clearer strengths, and the page you left comes back after a settings change
+• Notes and meetings keep their sound: tap a line to hear that moment
+• Translate works out the language and keeps earlier translations
+• PDFs: make a Word file, mark pages with arrows, boxes and words, organize many pages at once
+• Medicine Reminders for as-needed doses, skips and late doses
+• Similar shots and blurry photos shown large, best one picked
+• Photo Studio crop, turn and straighten; stickers from a video
+• Describe it checks with you more carefully when your words rule something out
