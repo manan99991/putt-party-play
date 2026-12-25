@@ -29,3 +29,27 @@ Test Case '-[HandyToolsTests.WowDailyTests testTheReadersOwnLabelsAreKnown]' pas
 	 Executed 12 tests, with 0 failures (0 unexpected) in 4.539 (4.568) seconds
 ** TEST EXECUTE SUCCEEDED **
 == line 2: HandyToolsTests/WowShowTests (7cf3e04444ec8bf09c385e8f8f8496ac1cc8cfa2) 05:41:17
+Test Case '-[HandyToolsTests.WowShowTests testAMovedBubbleIsDrawnWhereItWasPut]' started.
+Test Case '-[HandyToolsTests.WowShowTests testAMovedBubbleIsDrawnWhereItWasPut]' passed (1.487 seconds).
+Test Case '-[HandyToolsTests.WowShowTests testAnotherJokeGoesWhereItsLoudAndFree]' started.
+Test Case '-[HandyToolsTests.WowShowTests testAnotherJokeGoesWhereItsLoudAndFree]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.WowShowTests testAReelToTheirOwnSongCutsOnItsBeat]' started.
+DIAG|reel own song (size: (1080.0, 1080.0), seconds: 8.808333333333334), beat 0.49999999999999933 from 0.0
+Test Case '-[HandyToolsTests.WowShowTests testAReelToTheirOwnSongCutsOnItsBeat]' passed (18.278 seconds).
+Test Case '-[HandyToolsTests.WowShowTests testAShortWideTrailer]' started.
+Test Case '-[HandyToolsTests.WowShowTests testAShortWideTrailer]' passed (57.057 seconds).
+Test Case '-[HandyToolsTests.WowShowTests testCutsFollowAnyBeat]' started.
+Test Case '-[HandyToolsTests.WowShowTests testCutsFollowAnyBeat]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.WowShowTests testOwnScenesAreLookedAtFirst]' started.
+Test Case '-[HandyToolsTests.WowShowTests testOwnScenesAreLookedAtFirst]' passed (3.008 seconds).
+Test Case '-[HandyToolsTests.WowShowTests testSixPanelsAndBubblesThatLeaveTheFaceAlone]' started.
+Test Case '-[HandyToolsTests.WowShowTests testSixPanelsAndBubblesThatLeaveTheFaceAlone]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.WowShowTests testTheCameraRow]' started.
+Test Case '-[HandyToolsTests.WowShowTests testTheCameraRow]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.WowShowTests testThreeJokesInOneVideo]' started.
+DIAG|jokes 13.0 s, holds 0.0 0.0
+Test Case '-[HandyToolsTests.WowShowTests testThreeJokesInOneVideo]' passed (20.158 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 100.015 (100.039) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 100.015 (100.041) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 100.015 (100.044) seconds
+** TEST EXECUTE SUCCEEDED **
