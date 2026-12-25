@@ -157,8 +157,13 @@ enum RealType: String, CaseIterable, Codable, Sendable {
         // The box's own list of contents, when its end is here: judged by the names at its top, never by a file kept inside it (25 Dec, a zip of
         // Word papers was called a Word file).
         var list: [String] = []
-        var i = 0
-        while i + 46 <= tail.count {
+        // Only the outer box's own list: it sits just before the last end record, whose size field says how long it is.
+        var i = tail.count, stop = 0
+        if let e = (0..<max(0, tail.count - 21)).reversed().first(where: { tail[$0] == 0x50 && tail[$0 + 1] == 0x4B && tail[$0 + 2] == 5 && tail[$0 + 3] == 6 }) {
+            let size = Int(tail[e + 12]) | Int(tail[e + 13]) << 8 | Int(tail[e + 14]) << 16 | Int(tail[e + 15]) << 24
+            if size <= e { i = e - size; stop = e }
+        }
+        while i + 46 <= stop {
             if tail[i] == 0x50, tail[i + 1] == 0x4B, tail[i + 2] == 1, tail[i + 3] == 2 {
                 let n = Int(tail[i + 28]) | Int(tail[i + 29]) << 8, e = Int(tail[i + 30]) | Int(tail[i + 31]) << 8, c = Int(tail[i + 32]) | Int(tail[i + 33]) << 8
                 if i + 46 + n <= tail.count { list.append(String(decoding: tail[(i + 46)..<(i + 46 + n)], as: UTF8.self)) }
