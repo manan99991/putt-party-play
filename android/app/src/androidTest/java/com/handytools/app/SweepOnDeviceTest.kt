@@ -64,7 +64,7 @@ class SweepOnDeviceTest {
         android.util.Log.i("NEWWORK", "NEWWORK| takes several: $seen; not: $out"); assertEquals(emptyList<String>(), out)
     }
     @Test fun severalPdfsAreAddedTogether() {
-        h.offer = listOf(pdf("one.pdf")); h.open("pdfpages"); h.tap("Choose a PDF"); assertTrue(h.until(30, "1 pages||1 page")); h.offer = listOf(pdf("two.pdf"), pdf("three.pdf")); h.tap("Add a PDF"); assertTrue("both came", h.until(30, "3 pages")); h.shot("pdf-several")
+        h.offer = listOf(pdf("one.pdf")); h.open("pdfpages"); h.tap("Choose a PDF"); assertTrue(h.until(30, "1 pages||1 page")); h.offer = listOf(pdf("two.pdf"), pdf("three.pdf")); h.tap("Add another PDF"); assertTrue("both came", h.until(30, "3 pages")); h.shot("pdf-several")
     }
     /** What the reader sees on the screen: only the page on top, none of the words of the page under it. */
     @Test fun nothingShowsThroughThePageOnTop() {
