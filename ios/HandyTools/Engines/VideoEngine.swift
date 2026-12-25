@@ -233,8 +233,10 @@ enum VideoEngine {
         // (Only tried where a copy can come out clean: on a ten-minute film a copy that is thrown away again is half a minute lost.)
         if await HiddenPart.canCopy(asset, from: start), let fast = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", range: range, metadata: said) { return fast }
         if Task.isCancelled { return nil }
+        let src = StuckFile.source(asset, part: 0)
+        if StuckFile.stuckLately(src) { return nil }      // it stood still once: named on the page, never tried twice more
         if let made = await afresh(asset, range: range, metadata: said, progress: progress) { return made }
-        guard !strict, !Task.isCancelled, let copy = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", range: range, metadata: said, anyway: true) else { return nil }
+        guard !strict, !Task.isCancelled, !StuckFile.stuckLately(src), let copy = await export(asset, preset: AVAssetExportPresetPassthrough, type: .mp4, ext: "mp4", range: range, metadata: said, anyway: true) else { return nil }
         return copy
     }
 

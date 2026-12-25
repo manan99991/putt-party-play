@@ -309,6 +309,13 @@ enum StuckFile {
     static func stalled(_ u: URL?) { guard let u else { return }; lock.lock(); stalls[u.lastPathComponent, default: []].append(Date()); lock.unlock() }
     /// It gave nothing for a minute, twice, just now: a third way of reading it would keep the person waiting over three minutes for the same. Trying
     /// again by hand starts afresh.
+    /// This file stood still in the last few minutes: a tool doesn't try it a second and third way (25 Dec: Trim tried three ways,
+    /// a minute each, and made the person wait 3.4 minutes on a file that gives nothing).
+    static func stuckLately(_ u: URL?) -> Bool {
+        guard let u else { return false }
+        lock.lock(); defer { lock.unlock() }
+        return (stalls[u.lastPathComponent] ?? []).contains { Date().timeIntervalSince($0) < 200 * Deadline.scale }
+    }
     static func spent(_ u: URL?) -> Bool {
         guard let u else { return false }
         lock.lock(); defer { lock.unlock() }
