@@ -41,7 +41,8 @@ final class SendSheetTests: XCTestCase {
     private func close(_ sheet: XCUIElement) {
         for _ in 0..<4 {
             let x = app.buttons["Close"].firstMatch
-            if x.exists && x.isHittable { x.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.04)).tap() }
+            // iOS 27 shows the sheet as a floating card with no X over a page that is itself a sheet: a person taps beside it.
+            if x.exists && x.isHittable { x.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.96)).tap() }
             if sheet.waitForNonExistence(timeout: 4) { return }
             app.swipeDown(velocity: .fast)
             if sheet.waitForNonExistence(timeout: 2) { return }
