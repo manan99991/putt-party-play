@@ -37,6 +37,8 @@ enum SafetyGate {
     }
     static let like = try! NSRegularExpression(pattern: #"\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\w*)\s+\w+\s+(?:as|que|como|come|wie)\b"#)
 
+    /// same.tsv "mainonly" line: a qualifier, number or second clause; then mainOnly is false.
+    static var mainBlock: NSRegularExpression? = nil
     /// same.tsv: "same<TAB>regex" and "topic<TAB>step|step<TAB>regex" lines.
     static func loadSame(_ text: String) {
         var t: [(String, Set<String>, NSRegularExpression)] = []; var e: [(String, NSRegularExpression)] = []; var kk: [(String, Set<String>, NSRegularExpression)] = []; var rm: [String: Set<String>] = [:]; var rv: [String: NSRegularExpression] = [:]
@@ -44,7 +46,7 @@ enum SafetyGate {
             if l.hasPrefix("#") || l.trimmingCharacters(in: .whitespaces).isEmpty { continue }
             let f = l.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             guard let rx = try? NSRegularExpression(pattern: f.last!) else { continue }
-            if f[0] == "ftype:types" { ftTypes = rx } else if f[0] == "ftype:convert" { ftConvert = rx } else if f[0] == "ftype:keep" { ftKeep = rx } else if f[0] == "ftype:hold" { ftHold = rx } else if f[0] == "same" { same = rx } else if f[0].hasPrefix("reverse:") && f.count == 2 { rv[String(f[0].dropFirst(8))] = rx; continue } else if f[0].hasPrefix("remove:") && f.count == 2 { rm[String(f[0].dropFirst(7))] = Set(f[1].split(separator: "|").map(String.init)); continue } else if f[0].hasPrefix("kind:") && f.count == 3 { kk.append((String(f[0].dropFirst(5)), Set(f[1].split(separator: "|").map(String.init)), rx)) } else if f[0].hasPrefix("same:") { e.append((String(f[0].dropFirst(5)), rx)) } else if f.count == 3 { t.append((f[0], Set(f[1].split(separator: "|").map(String.init)), rx)) }
+            if f[0] == "ftype:types" { ftTypes = rx } else if f[0] == "ftype:convert" { ftConvert = rx } else if f[0] == "ftype:keep" { ftKeep = rx } else if f[0] == "ftype:hold" { ftHold = rx } else if f[0] == "same" { same = rx } else if f[0] == "mainonly" { mainBlock = rx } else if f[0].hasPrefix("reverse:") && f.count == 2 { rv[String(f[0].dropFirst(8))] = rx; continue } else if f[0].hasPrefix("remove:") && f.count == 2 { rm[String(f[0].dropFirst(7))] = Set(f[1].split(separator: "|").map(String.init)); continue } else if f[0].hasPrefix("kind:") && f.count == 3 { kk.append((String(f[0].dropFirst(5)), Set(f[1].split(separator: "|").map(String.init)), rx)) } else if f[0].hasPrefix("same:") { e.append((String(f[0].dropFirst(5)), rx)) } else if f.count == 3 { t.append((f[0], Set(f[1].split(separator: "|").map(String.init)), rx)) }
         }
         topics = t; extra = e; kinds = kk; removeMap = rm; reverseMap = rv
     }
@@ -313,8 +315,8 @@ enum SafetyGate {
     static func topicSteps(_ text: String) -> Set<String> { let t = text.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " "); var s = Set<String>(); for (_, ss, r) in topics where found(r, t) { s.formUnion(ss) }; return s }
 
     /// The words are quiet and every topic they name is what the main (first) step does ("convert the heic to jpg" -> format): the request, not a limit (safety/limited.py mainonly).
-    static func mainOnly(_ text: String, _ steps: [String]) -> Bool { let st = steps.filter { !$0.isEmpty && $0 != "none" }; guard let m = st.first, quiet(text, st) else { return false }
-        let t = text.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " "); let w = topics.filter { found($0.2, t) }; return !w.isEmpty && w.allSatisfy { $0.1.contains(m) } }
+    static func mainOnly(_ text: String, _ steps: [String]) -> Bool { let st = steps.filter { !$0.isEmpty && $0 != "none" }; let t = text.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+        guard let m = st.first, quiet(text, st), let mb = mainBlock, !found(mb, t) else { return false }; let w = topics.filter { found($0.2, t) }; return !w.isEmpty && w.allSatisfy { $0.1.contains(m) } }
 
     /// The steps and every step that shares a topic with them (safety/limited.py SIB).
     static func siblings(_ steps: [String]) -> Set<String> { var s = Set(steps); for (_, ss, _) in topics where steps.contains(where: ss.contains) { s.formUnion(ss) }; return s }

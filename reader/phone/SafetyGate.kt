@@ -37,13 +37,15 @@ object SafetyGate {
     }
     private val LIKE = Regex("(?U)\\b(?:same|mismo|misma|m[eê]me|stesso|stessa|mesmo|mesma|gleich\\w*)\\s+\\w+\\s+(?:as|que|como|come|wie)\\b")
 
+    /** same.tsv "mainonly" line: a qualifier, number or second clause; then mainOnly is false. */
+    private var mainBlock: Regex? = null
     /** same.tsv: "same<TAB>regex" and "topic<TAB>step|step<TAB>regex" lines. */
     fun loadSame(text: String) {
         val t = mutableListOf<Triple<String, Set<String>, Regex>>(); val e = mutableListOf<Pair<String, Regex>>(); val kk = mutableListOf<Triple<String, Set<String>, Regex>>(); val rm = mutableMapOf<String, Set<String>>(); val rv = mutableMapOf<String, Regex>()
         for (l in text.lines()) {
             if (l.startsWith("#") || l.isBlank()) continue
             val f = l.split('\t')
-            if (f[0] == "ftype:types") ftTypes = Regex("(?U)" + f[1]) else if (f[0] == "ftype:convert") ftConvert = Regex("(?U)" + f[1]) else if (f[0] == "ftype:keep") ftKeep = Regex("(?U)" + f[1]) else if (f[0] == "ftype:hold") ftHold = Regex("(?U)" + f[1]) else if (f[0] == "same") same = Regex("(?U)" + f[1]) else if (f[0].startsWith("reverse:")) rv[f[0].substring(8)] = Regex("(?U)" + f[1]) else if (f[0].startsWith("remove:")) rm[f[0].substring(7)] = f[1].split('|').toSet() else if (f[0].startsWith("kind:")) kk += Triple(f[0].substring(5), f[1].split('|').toSet(), Regex("(?U)" + f[2])) else if (f[0].startsWith("same:")) e += f[0].substring(5) to Regex("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), Regex("(?U)" + f[2]))
+            if (f[0] == "ftype:types") ftTypes = Regex("(?U)" + f[1]) else if (f[0] == "ftype:convert") ftConvert = Regex("(?U)" + f[1]) else if (f[0] == "ftype:keep") ftKeep = Regex("(?U)" + f[1]) else if (f[0] == "ftype:hold") ftHold = Regex("(?U)" + f[1]) else if (f[0] == "same") same = Regex("(?U)" + f[1]) else if (f[0] == "mainonly") mainBlock = Regex("(?U)" + f[1]) else if (f[0].startsWith("reverse:")) rv[f[0].substring(8)] = Regex("(?U)" + f[1]) else if (f[0].startsWith("remove:")) rm[f[0].substring(7)] = f[1].split('|').toSet() else if (f[0].startsWith("kind:")) kk += Triple(f[0].substring(5), f[1].split('|').toSet(), Regex("(?U)" + f[2])) else if (f[0].startsWith("same:")) e += f[0].substring(5) to Regex("(?U)" + f[1]) else t += Triple(f[0], f[1].split('|').toSet(), Regex("(?U)" + f[2]))
         }
         topics = t; extra = e; kinds = kk; remove = rm; reverse = rv
     }
@@ -251,8 +253,8 @@ object SafetyGate {
     fun topicSteps(text: String): Set<String> { val t = text.lowercase().trim().split(Regex("\\s+")).joinToString(" "); return topics.filter { it.third.containsMatchIn(t) }.flatMap { it.second }.toSet() }
 
     /** The words are quiet and every topic they name is what the main (first) step does ("convert the heic to jpg" -> format): the request, not a limit (safety/limited.py mainonly). */
-    fun mainOnly(text: String, steps: List<String>): Boolean { val st = steps.filter { it.isNotEmpty() && it != "none" }; if (st.isEmpty() || !quiet(text, st)) return false
-        val t = text.lowercase().trim().split(Regex("\\s+")).joinToString(" "); val w = topics.filter { it.third.containsMatchIn(t) }; return w.isNotEmpty() && w.all { st[0] in it.second } }
+    fun mainOnly(text: String, steps: List<String>): Boolean { val st = steps.filter { it.isNotEmpty() && it != "none" }; val t = text.lowercase().trim().split(Regex("\\s+")).joinToString(" "); val mb = mainBlock
+        if (st.isEmpty() || !quiet(text, st) || mb == null || mb.containsMatchIn(t)) return false; val w = topics.filter { it.third.containsMatchIn(t) }; return w.isNotEmpty() && w.all { st[0] in it.second } }
 
     /** The steps and every step that shares a topic with them (safety/limited.py SIB). */
     fun siblings(steps: Collection<String>): Set<String> = steps.toSet() + topics.filter { (_, ss, _) -> steps.any { it in ss } }.flatMap { it.second }

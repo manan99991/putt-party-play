@@ -41,6 +41,7 @@ def load(p=os.path.join(H,'own-negations.txt')):
     return S
 S=load() if os.path.exists(os.path.join(H,'own-negations.txt')) else {}
 FT=[None,None,None,None]
+MAINBLOCK=[None]
 KINDS=[]
 REMOVE={}
 REVERSE={}
@@ -52,6 +53,7 @@ def loadsame(p=os.path.join(H,'same.tsv')):
         if l.startswith('#') or not l.strip(): continue
         f=l.rstrip('\n').split('\t')
         if f[0]=='same': same=rx(f[1])
+        elif f[0]=='mainonly': MAINBLOCK[0]=rx(f[1])
         elif f[0]=='ftype:types': FT[0]=rx(f[1])
         elif f[0]=='ftype:convert': FT[1]=rx(f[1])
         elif f[0]=='ftype:keep': FT[2]=rx(f[1])

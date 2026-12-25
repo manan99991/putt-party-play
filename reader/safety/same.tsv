@@ -38,3 +38,5 @@ kind:gif	videoGif	\b(?:gifs?)\b
 kind:pdf	photoPdf|pdfShrink|pdfLock|pdfPages|pdfText|@docs	\b(?:pdfs?)\b|पीडीएफ
 kind:aloud	readAloud	\b(?:aloud|out loud|loud|voz alta|haute voix|ad alta voce|em voz alta|vorlesen|laut|zor se|bol ke|bolkar)\b|ज़ोर से|बोलकर|声に出|読み上げ|朗读|读出来
 kind:word	pdfText|@docs	\b(?:word (?:file|document|doc)|docx|\.doc)\b
+#mainonly	words, numbers or punctuation that may qualify the main step: then a topic it names is never read as just the request (limited.py mainonly)
+mainonly	[0-9,;:]|\b(?:but|not|only|just|still|as|keep\w*|full|same|without|under|over|least|most|max\w*|min\w*|more|less|below|above|nothing|bit|little|slightly|while|except|unless|if|high\w*|low\w*|drastic\w*|too|enough|possible|pero|mais|ma|aber|lekin|par|solo|s[oó]lo|seulement|nur|sirf|bas|a[uú]n|encore|ancora|noch|ainda|menos|moins|meno|weniger|unter|[uü]ber|mindestens|h[oö]chstens|como|comme|come|wie|jaisa|poco|peu|po|bisschen|thoda|zyada|kam)\b|पर|लेकिन|सिर्फ|थोड़ा|だけ|少し|でも|但|只|一点
