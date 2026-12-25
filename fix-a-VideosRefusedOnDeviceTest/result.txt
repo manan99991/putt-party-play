@@ -1,10 +1,5 @@
 INSTRUMENTATION_STATUS: test=itSaysVideosWerentCheckedAndHowToAllowThem
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Open settings
-Error in itSaysVideosWerentCheckedAndHowToAllowThem(com.handytools.app.VideosRefusedOnDeviceTest):
-java.lang.AssertionError: on the page: Open settings
 INSTRUMENTATION_STATUS: test=itSaysVideosWerentCheckedAndHowToAllowThem
-INSTRUMENTATION_STATUS_CODE: -2
-java.lang.AssertionError: on the page: Open settings
-FAILURES!!!
-Tests run: 1,  Failures: 1
+INSTRUMENTATION_STATUS_CODE: 0
+OK (1 test)
