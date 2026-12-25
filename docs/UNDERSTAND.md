@@ -193,3 +193,37 @@ Tenzy can't do; values as places in the sentence: size, seconds, time, language,
 `.github/what-lab`: 326 real openly licensed photos (list and licences only; the job fetches them and deletes them), 138 made papers, 84 odd files, 36 texts, 100 sentences, each with
 its right answers written first and a part kept apart. Real and made are always given separately. `python3 train/train.py`, `train/fit.py`, `train/export.py` make the two
 resource files. Open pictures and practice photos tune; the apart part is only scored.
+
+## Android port brief: the five upgrades (26 Dec)
+
+Port against the head of `tenzy-understand`. Copy the model files as they are (`Resources/whatisit.bin`, `whatisit.json`).
+
+1. **On-device model** (`Engines/WhatIsItAI.swift`). On Android, use Gemini Nano through ML Kit GenAI where the phone has it.
+   - Give it the photo plus the words the camera read, and the list `WhatIsItJobs.choices`.
+   - It returns `{kind, sure}`.
+   - `merge` is pure; port it exactly:
+     - settle only when `sure`, the kind is the engine's first or second, it isn't a loose kind, and it isn't chat/e-mail/error on a screenshot;
+     - otherwise put the model's kind first among the two guesses.
+   - Without the model, nothing changes.
+2. **Clues** (`Engines/WhatIsItHints.swift`, pure).
+   - `fromName` reads words in the file's own name; phone names (IMG_, PXL_, Screenshot) say nothing.
+   - `PictureOrigin.of` uses the image's EXIF/TIFF: a "Screenshot" user comment means screenshot; camera make, lens, exposure or f-number means camera.
+   - Never read location fields.
+   - A screenshot counts as a screen. A camera photo doesn't top as chat, e-mail or error when a paper kind scores at least half as much.
+   - Android's share sheet doesn't reliably say which app sent a file either, so don't rely on it.
+3. **Detectors and layout cues.**
+   - `Joining.cues` (dose / seat-or-date+time / money / money-on-few-words) are four extra base marks, the same regexes as `cues()` in `train/fit.py`. The joining layer expects 17 base marks.
+   - In `paper()`: medicine (strength + dose word), ticket (seat or date+time, plus a code), price sign (money on 15 words or fewer). Each moves its kind first only when it's already in the top three, and never above the sure cut.
+4. **Learning.**
+   - Store "was>now" counts locally; nothing leaves the phone.
+   - Two corrections in one direction, and none back, put that kind first. It never makes an answer sure.
+   - Settings > Privacy has "Forget what I taught it".
+5. **One quick question.** When unsure, the card shows the two likeliest kinds (from `maybe`, then `likely`, skipping writing/photo/object) as buttons, plus "Other". Food and Place are choices.
+
+**Sure cuts:**
+- 0.95 for `printed` (ticket, parking sign, medicine label, business card, price tag, menu)
+- 0.8 for `pictured`
+- 0.65 for the rest
+- loose kinds are never stated
+
+**Tests to mirror:** `HandyToolsTests/WhatIsItHintsTests.swift`, plus `.github/what-lab/lab.swift` SCORE lines on the same read-outs.
