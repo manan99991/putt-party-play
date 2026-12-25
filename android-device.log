@@ -1,52 +1,182 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.CustomRunsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.CustomRunsOnDeviceTest:
-INSTRUMENTATION_STATUS: test=realPhotosThroughARealToolNewItemsOnly
+com.handytools.app.BuilderParityScreensTest:
+INSTRUMENTATION_STATUS: test=contactsFindsFiltersAndMergesMadeUpPeople
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.CustomRunsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=realPhotosThroughARealToolNewItemsOnly
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.DamagedVideoOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:92)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:77)
+	at com.handytools.app.BuilderParityScreensTest.contactsFindsFiltersAndMergesMadeUpPeople(BuilderParityScreensTest.kt:179)
+
+INSTRUMENTATION_STATUS: stream=
+Error in contactsFindsFiltersAndMergesMadeUpPeople(com.handytools.app.BuilderParityScreensTest):
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:92)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:77)
+	at com.handytools.app.BuilderParityScreensTest.contactsFindsFiltersAndMergesMadeUpPeople(BuilderParityScreensTest.kt:179)
+
+INSTRUMENTATION_STATUS: test=contactsFindsFiltersAndMergesMadeUpPeople
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.DamagedVideoOnDeviceTest:
-INSTRUMENTATION_STATUS: test=noiseInsideThePicturesIsNamedAndThePartBeforeItSaved
+INSTRUMENTATION_STATUS: test=seeAndReadReadsTextRightThere
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.DamagedVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=noiseInsideThePicturesIsNamedAndThePartBeforeItSaved
+INSTRUMENTATION_STATUS: test=seeAndReadReadsTextRightThere
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.DamagedVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=damagedVideosGiveTheBestThereIsOrSaySo
+INSTRUMENTATION_STATUS: test=textStudioDoesEveryJobWithoutThePhonesAi
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.DamagedVideoOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=11
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=damagedVideosGiveTheBestThereIsOrSaySo
+INSTRUMENTATION_STATUS: test=textStudioDoesEveryJobWithoutThePhonesAi
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=planMyDayHandsAWorryToThinkItThrough
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=planMyDayHandsAWorryToThinkItThrough
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=thePostFinishCardMakesTheVideoReadyAndShowsIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityScreensTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=thePostFinishCardMakesTheVideoReadyAndShowsIt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.ParityScreensTest:
+INSTRUMENTATION_STATUS: test=measureWithoutArOffersTheRulerAndAPhoto
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=measureWithoutArOffersTheRulerAndAPhoto
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aWrittenTimePinsItsStep
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aWrittenTimePinsItsStep
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=audioLabTunesGeneratesAndEjects
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=audioLabTunesGeneratesAndEjects
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=measuringFromAPhotoWithACardInIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=measuringFromAPhotoWithACardInIt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=planMyDayTurnsADumpIntoATimedPlanAndKeepsUp
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=planMyDayTurnsADumpIntoATimedPlanAndKeepsUp
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=seeReadMagnifiesInYellowOnBlack
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=seeReadMagnifiesInYellowOnBlack
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 6,008.908
+Time: 68.394
+There was 1 failure:
+1) contactsFindsFiltersAndMergesMadeUpPeople(com.handytools.app.BuilderParityScreensTest)
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:92)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:77)
+	at com.handytools.app.BuilderParityScreensTest.contactsFindsFiltersAndMergesMadeUpPeople(BuilderParityScreensTest.kt:179)
 
-OK (3 tests)
+FAILURES!!!
+Tests run: 11,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
