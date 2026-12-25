@@ -34,3 +34,39 @@ en       59     51     2      6         0          51   86%
 ja        2      2     0      0         0           2   100%
 zh        2      2     0      0         0           2   100%
 hi        1      1     0      0         0           1   100%
+Some weights of the model checkpoint at /home/runner/work/_temp/m were not used when initializing BertModel: ['pooler.dense.bias', 'pooler.dense.weight']
+e5 43.48765 M numbers 55561 pieces
+goes on after 20.0 minutes
+half numbers True
+20 min, step 2500, sentences 159584, loss 0.944
+24 min, step 3000, sentences 191504, loss 0.848
+28 min, step 3500, sentences 223408, loss 0.810
+33 min, step 4000, sentences 255328, loss 0.727
+37 min, step 4500, sentences 287232, loss 0.612
+stops at 40 min, step 4887, sentences 311952, loss 0.664
+reader.onnx 174.2 MB
+reader-int8.onnx 44.6 MB
+pieces.tsv 1.1 MB
+
+== sets 1 to 9, reader-int8.onnx
+         of  right   tap  wrong  opposite right+order
+all     360    332    12     16         0         332   92%
+en      282    254    12     16         0         254   90%
+es       20     20     0      0         0          20   100%
+de       19     19     0      0         0          19   100%
+fr       14     14     0      0         0          14   100%
+it        7      7     0      0         0           7   100%
+pt        6      6     0      0         0           6   100%
+ja        6      6     0      0         0           6   100%
+hi        3      3     0      0         0           3   100%
+zh        3      3     0      0         0           3   100%
+
+search words: first 68, in the first three 73, of 78
+
+== a file and a few words
+         of  right   tap  wrong  opposite right+order
+all      64     52     7      5         0          52   81%
+en       59     47     7      5         0          47   80%
+ja        2      2     0      0         0           2   100%
+zh        2      2     0      0         0           2   100%
+hi        1      1     0      0         0           1   100%
