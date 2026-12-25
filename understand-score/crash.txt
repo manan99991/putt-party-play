@@ -1,31 +1,68 @@
-SettingsSearchReindexService-2026-12-25-092535.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 46298} None
-   libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
-   libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
-   libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
-   libswiftXPC.dylib static XPCPeerRequirement.hasEntitlement(_:)  
-   SettingsSearchReindexService None  
-   XPCDistributed closure #2 in XPCSystem.Session.handleReceivedRequest(_:replyUsing:)  
-   XPCDistributed <deduplicated_symbol>  
-   XPCDistributed <deduplicated_symbol>  
-   XPCDistributed <deduplicated_symbol>  
-   libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
-intelligencetasksd-2026-12-25-092624.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 48425} None
-   libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
-   libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
-   libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
-   libswiftXPC.dylib static XPCPeerRequirement.hasEntitlement(_:)  
-   IntelligenceTasksEngine None  
-   IntelligenceTasksEngine None  
-   IntelligenceTasksEngine None  
-   IntelligenceTasksEngine None  
-   libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
-intelligencetasksd-2026-12-25-092906.ips {'codes': '0x0000000000000001, 0x00000001c1694914', 'rawCodes': [1, 7539869972], 'type': 'EXC_BREAKPOINT', 'signal': 'SIGTRAP'} {'flags': 0, 'code': 5, 'namespace': 'SIGNAL', 'indicator': 'Trace/BPT trap: 5', 'byProc': 'exc handler', 'byPid': 56429} None
-   libswiftCore.dylib _assertionFailure(_:_:file:line:flags:)  
-   libswiftXPC.dylib __XPC_INTERNAL_CRASH__(_:file:line:)  
-   libswiftXPC.dylib __XPC_API_MISUSE__(_:file:line:)  
-   libswiftXPC.dylib static XPCPeerRequirement.hasEntitlement(_:)  
-   IntelligenceTasksEngine None  
-   IntelligenceTasksEngine None  
-   IntelligenceTasksEngine None  
-   IntelligenceTasksEngine None  
-   libswift_Concurrency.dylib completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  
+nanoregistryd-2026-12-25-101836.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGKILL'} {'flags': 6, 'code': 4, 'namespace': 'LIBXPC', 'indicator': 'XPC_EXIT_REASON_SIGTERM_TIMEOUT'} None
+   libsystem_kernel.dylib mach_msg2_trap  
+   libsystem_kernel.dylib mach_msg2_internal  
+   libsystem_kernel.dylib mach_msg_overwrite  
+   libsystem_kernel.dylib mach_msg  
+   CoreFoundation __CFRunLoopServiceMachPort  
+   CoreFoundation __CFRunLoopRun  
+   CoreFoundation _CFRunLoopRunSpecificWithOptions  
+   Foundation -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  
+   Foundation -[NSRunLoop(NSRunLoop) run]  
+   nanoregistryd None  
+   dyld_sim start_sim  
+   dyld start  
+amsengagementd-2026-12-25-101840.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGKILL'} {'flags': 6, 'code': 4, 'namespace': 'LIBXPC', 'indicator': 'XPC_EXIT_REASON_SIGTERM_TIMEOUT'} None
+   libsystem_kernel.dylib __ulock_wait2  
+   libsystem_platform.dylib _os_unfair_lock_lock_slow  
+   libsystem_trace.dylib _os_trace_diagnosticd_pipe  
+   libsystem_trace.dylib _os_log_impl_stream  
+   libsystem_trace.dylib _os_log_impl_flatten_and_send  
+   libswiftos.dylib _swift_os_log  
+   libswiftos.dylib os_log(_:dso:log:type:_:)  
+   AppleMediaServices None  
+   AppleMediaServices None  
+   libdispatch.dylib _dispatch_client_callout  
+   libdispatch.dylib _dispatch_continuation_pop  
+   libdispatch.dylib _dispatch_source_invoke  
+   libdispatch.dylib _dispatch_main_queue_drain  
+   libdispatch.dylib _dispatch_main_queue_callback_4CF  
+   CoreFoundation __CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__  
+   CoreFoundation __CFRunLoopRun  
+   CoreFoundation _CFRunLoopRunSpecificWithOptions  
+   amsengagementd None  
+   amsengagementd None  
+   amsengagementd None  
+   amsengagementd None  
+   amsengagementd None  
+   dyld_sim start_sim  
+   dyld start  
+SafariBookmarksSyncAgent-2026-12-25-101840.000.ips {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGKILL'} {'flags': 6, 'code': 4, 'namespace': 'LIBXPC', 'indicator': 'XPC_EXIT_REASON_SIGTERM_TIMEOUT'} None
+   libsystem_kernel.dylib mach_msg2_trap  
+   libsystem_kernel.dylib mach_msg2_internal  
+   libsystem_kernel.dylib mach_msg_overwrite  
+   libsystem_kernel.dylib mach_msg  
+   libxpc.dylib _xpc_pipe_mach_msg  
+   libxpc.dylib _xpc_pipe_routine  
+   libxpc.dylib _xpc_interface_routine  
+   libxpc.dylib _xpc_look_up_endpoint  
+   libxpc.dylib xpc_pipe_create  
+   libsystem_trace.dylib _os_trace_diagnosticd_pipe  
+   libsystem_trace.dylib _os_log_impl_stream  
+   libsystem_trace.dylib _os_log_impl_flatten_and_send  
+   libsystem_trace.dylib _os_log  
+   libsystem_trace.dylib _os_log_impl  
+   ApplePushService -[APSConnection _deliverConnectionStatusChange:]  
+   ApplePushService __aps_connection_event_handler_block_invoke_2  
+   libdispatch.dylib _dispatch_call_block_and_release  
+   libdispatch.dylib _dispatch_client_callout  
+   libdispatch.dylib <deduplicated_symbol>  
+   libdispatch.dylib _dispatch_main_queue_drain  
+   libdispatch.dylib _dispatch_main_queue_callback_4CF  
+   CoreFoundation __CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__  
+   CoreFoundation __CFRunLoopRun  
+   CoreFoundation _CFRunLoopRunSpecificWithOptions  
+   CoreFoundation CFRunLoopRun  
+   SafariCore WBSRunLoopRunUntilTerminationSignal  
+   SafariBookmarksSyncAgent None  
+   dyld_sim start_sim  
+   dyld start  
