@@ -76,12 +76,20 @@ struct SubFinderView: View {
         .accessibilityIdentifier("subfinder-example")
     }
 
+    /// In parts: GitHub's Macs gave up type-checking it inside the view (25 Dec).
+    static func costLine(_ s: SubFinder.Sub) -> String {
+        let month: String = SubFinder.money(s.perMonth, s.currency) + " " + L("a month")
+        let year: String = SubFinder.money(s.perYear, s.currency) + " " + L("a year")
+        if s.rate == .monthly { return month + " · " + year }
+        let paid: String = SubFinder.money(s.amount, s.currency) + " " + L(s.rate.title).lowercased()
+        return paid + " · " + month + " · " + year
+    }
     private func row(_ s: SubFinder.Sub) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(s.name).font(HandyFont.bodyStrong)
-                    Text((s.rate == .monthly ? "" : SubFinder.money(s.amount, s.currency) + " " + L(s.rate.title).lowercased() + " · ") + SubFinder.money(s.perMonth, s.currency) + " " + L("a month") + " · " + SubFinder.money(s.perYear, s.currency) + " " + L("a year"))
+                    Text(Self.costLine(s))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     if let w = s.was, w != s.amount {
                         Text(String(format: L(s.amount > w ? "Went up from %@: %@ more a year" : "Went down from %@: %@ less a year"), SubFinder.money(w, s.currency), SubFinder.money(abs(s.amount - w) * s.rate.perYear, s.currency))).font(HandyFont.micro).foregroundStyle(s.amount > w ? HandyColor.danger : HandyColor.success).fixedSize(horizontal: false, vertical: true)
