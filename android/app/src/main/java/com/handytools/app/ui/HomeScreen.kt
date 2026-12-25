@@ -439,10 +439,11 @@ val ALL_TOOLS = (TOOLS + SCANSORT_TOOLS + MORE_TOOLS + EXTRA_TOOLS).map { com.ha
 
 /** Everything a user can search for and open directly — grid tiles plus the tools folded into the
  *  Scan & Sort and Everything-else groups. */
-val SEARCHABLE = (TOOLS + SCANSORT_TOOLS + MORE_TOOLS).map { com.handytools.app.tools.health.HealthTools.worded(it) }
+/** 25 Dec: the Flashlight is a real tool but was in none of these lists, so "turn on the torch" couldn't find it anywhere: it's searchable now. */
+val SEARCHABLE = (TOOLS + SCANSORT_TOOLS + MORE_TOOLS + EXTRA_TOOLS.filter { it.route == "flashlight" }).map { com.handytools.app.tools.health.HealthTools.worded(it) }
 
 /** Count of real, usable tools (excludes the two group-launcher tiles, which aren't themselves tools). */
-val TENZY_TOOL_COUNT = SEARCHABLE.count { it.route != "scansort" && it.route != "more" }
+val TENZY_TOOL_COUNT = (TOOLS + SCANSORT_TOOLS + MORE_TOOLS).count { it.route != "scansort" && it.route != "more" }
 
 /** Every search box ranks by meaning first (the iPhone's, 10 Dec): whole words, word families, typos. One plain word
  *  keeps the tuned letter ranking in front; the letter ranking also answers when meaning finds nothing. */
