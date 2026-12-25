@@ -39,8 +39,9 @@ object HomeSearch {
     private val autoruns = HTool("autoruns", "Smart autoruns", "Small jobs done for you each day", 0, 0, vicon = androidx.compose.material.icons.Icons.Outlined.AutoAwesome)
     private val autorun = Regex("""\bauto ?-?runs?\b|\bsmart runs?\b|\bautomat\w*|\bby itself\b""")
 
-    fun find(raw: String, mine: List<Chain> = emptyList(), limit: Int = 40): List<Hit> {
-        val found = search(raw, mine, limit)
+    fun find(raw: String, mine: List<Chain> = emptyList(), limit: Int = 40, quick: Boolean = false): List<Hit> {
+        val q = com.handytools.app.tools.builder.Ask.quick; val was = q.get(); q.set(quick)
+        val found = try { search(raw, mine, limit) } finally { q.set(was) }
         return if (autorun.containsMatchIn(raw.lowercase())) (listOf(Hit.Tool(autoruns)) + found).take(limit) else found
     }
 
@@ -65,7 +66,7 @@ object HomeSearch {
         // asks showed an unrelated tool in the top 4).
         val script = raw.any { it in '\u3040'..'\u30FF' || it in '\u4E00'..'\u9FFF' || it in '\u0900'..'\u097F' }
         val sentence = script || MeaningSearch.core(com.handytools.app.tools.builder.PlanReader.english(raw)).size >= 2
-        val a = if (sentence) com.handytools.app.tools.builder.SafetyLimits.without { com.handytools.app.tools.builder.Ask.understand(raw, flows) } else null
+        val a = if (sentence && !com.handytools.app.tools.builder.Ask.quick.get()) com.handytools.app.tools.builder.SafetyLimits.without { com.handytools.app.tools.builder.Ask.understand(raw, flows) } else null
         val out: List<Hit> = if (a?.best != null) {
             val picks = (listOfNotNull(a.best) + a.others).filter { it.kind != com.handytools.app.tools.builder.Ask.Kind.STEPS }
             val bar = (picks.firstOrNull()?.score ?: 0.0) * 0.5
@@ -79,4 +80,16 @@ object HomeSearch {
         }
         return out.distinctBy { it.key }.distinctBy { it.title.lowercase() }.take(limit)
     }
+}
+
+/** Home's list while typing (25 Dec: a keystroke took 1.6 s on an emulator): the quick list at once, then what Ask understood a moment after the
+ *  typing pauses, worked out off the main thread. */
+@androidx.compose.runtime.Composable
+fun rememberSearch(query: String, mine: List<Chain>): List<HomeSearch.Hit> {
+    val fast = androidx.compose.runtime.remember(query) { HomeSearch.find(query, mine, quick = true) }
+    val full = androidx.compose.runtime.produceState<List<HomeSearch.Hit>?>(null, query) {
+        value = null; kotlinx.coroutines.delay(220)
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { HomeSearch.find(query, mine) }
+    }
+    return full.value ?: fast
 }

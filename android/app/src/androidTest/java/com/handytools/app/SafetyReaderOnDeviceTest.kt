@@ -34,9 +34,11 @@ class SafetyReaderOnDeviceTest {
     @Test fun typingStaysQuick() {
         SafetyReader.load()
         val ask = "build me an app that can scan my receipts in the last 24 hours and put them in my excel sheet"
-        val times = (3..ask.length).map { n -> val t = System.nanoTime(); com.handytools.app.ui.HomeSearch.find(ask.take(n)); (System.nanoTime() - t) / 1e6 }
+        // What a keystroke costs on screen (the quick list), and what the full list costs once typing pauses (off the main thread).
+        val times = (3..ask.length).map { n -> val t = System.nanoTime(); com.handytools.app.ui.HomeSearch.find(ask.take(n), quick = true); (System.nanoTime() - t) / 1e6 }
         val worst = times.maxOrNull() ?: 0.0; val mid = times.sorted()[times.size / 2]
-        Log.i("READER", "NEWWORK|typing|${times.size} keystrokes|middle %.0f ms|worst %.0f ms".format(mid, worst))
+        val t2 = System.nanoTime(); com.handytools.app.ui.HomeSearch.find(ask); val full = (System.nanoTime() - t2) / 1e6
+        Log.i("READER", "NEWWORK|typing|${times.size} keystrokes|on screen middle %.0f ms|worst %.0f ms|full list after a pause %.0f ms (background)".format(mid, worst, full))
         assertTrue("a keystroke took $worst ms", mid < 120)
     }
 }

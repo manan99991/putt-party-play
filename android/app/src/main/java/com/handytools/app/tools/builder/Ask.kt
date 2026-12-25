@@ -143,8 +143,10 @@ object Ask {
         near.filter { it.second == best }.map { it.first }.singleOrNull() ?: w
     }
     private val kept = LinkedHashMap<String, List<String>>()
+    /** The quick first answer while typing skips Ask (the full one follows a moment later, off the main thread). */
+    val quick: ThreadLocal<Boolean> = ThreadLocal.withInitial { false }
     /** Tool routes in the order search shows them. */
-    @Synchronized fun order(request: String): List<String> = kept.getOrPut(request) {
+    @Synchronized fun order(request: String): List<String> = if (quick.get()) emptyList() else kept.getOrPut(request) {
         if (kept.size > 100) kept.clear()
         val a = SafetyLimits.without { understand(request) }; (listOfNotNull(a.best) + a.others).filter { it.kind == Kind.TOOL }.map { it.id }
     }
