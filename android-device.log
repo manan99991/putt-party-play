@@ -1,103 +1,178 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=12
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.HiddenPartOnDeviceTest:
-INSTRUMENTATION_STATUS: test=asItWasUntilNow
+com.handytools.app.MedicineAlarmsOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aSnoozeOutlivesARestart
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=12
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=asItWasUntilNow
+INSTRUMENTATION_STATUS: test=aSnoozeOutlivesARestart
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=12
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=whatOurTrimCutsIsGone
+INSTRUMENTATION_STATUS: test=aPhoneLyingStillStillRings
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=12
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=whatOurTrimCutsIsGone
+INSTRUMENTATION_STATUS: test=aPhoneLyingStillStillRings
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=12
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=whatAnotherAppHidIsGone
+INSTRUMENTATION_STATUS: test=laterMonthlyAndTwentyAtOnce
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=12
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=whatAnotherAppHidIsGone
+INSTRUMENTATION_STATUS: test=laterMonthlyAndTwentyAtOnce
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=12
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=whereItWasFilmedStaysOut
+INSTRUMENTATION_STATUS: test=onceAWeekKeepsComing
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[located.mp4, Shrink, page: nothing made, located-plain.mov, Shrink, page: nothing made, located-mdta.mov, Shrink, page: nothing made]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.HiddenPartOnDeviceTest.whereItWasFilmedStaysOut(HiddenPartOnDeviceTest.kt:101)
-
-INSTRUMENTATION_STATUS: stream=
-Error in whereItWasFilmedStaysOut(com.handytools.app.HiddenPartOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[located.mp4, Shrink, page: nothing made, located-plain.mov, Shrink, page: nothing made, located-mdta.mov, Shrink, page: nothing made]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.HiddenPartOnDeviceTest.whereItWasFilmedStaysOut(HiddenPartOnDeviceTest.kt:101)
-
-INSTRUMENTATION_STATUS: test=whereItWasFilmedStaysOut
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theCheckItselfSeesTheHiddenPart
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HiddenPartOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=12
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theCheckItselfSeesTheHiddenPart
+INSTRUMENTATION_STATUS: test=onceAWeekKeepsComing
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aDoseWhileThePhoneWasOffIsToldOfOnce
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aDoseWhileThePhoneWasOffIsToldOfOnce
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=farOffStaysSet
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.MedicineAlarmsOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=farOffStaysSet
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.HealthOnDeviceTest:
+INSTRUMENTATION_STATUS: test=everyWayInOpensThem
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=everyWayInOpensThem
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTestRunIsMarkedAsATest
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTestRunIsMarkedAsATest
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aDoseIsAnnouncedAndTakenCounts
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aDoseIsAnnouncedAndTakenCounts
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theyAreRegisteredWithThePhone
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theyAreRegisteredWithThePhone
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=nobodyWithMedicinesIsToldTheyStopped
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=nobodyWithMedicinesIsToldTheyStopped
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=someoneWhoWasToldTheyStoppedGetsThemBack
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=someoneWhoWasToldTheyStoppedGetsThemBack
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 560.621
-There was 1 failure:
-1) whereItWasFilmedStaysOut(com.handytools.app.HiddenPartOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[located.mp4, Shrink, page: nothing made, located-plain.mov, Shrink, page: nothing made, located-mdta.mov, Shrink, page: nothing made]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.HiddenPartOnDeviceTest.whereItWasFilmedStaysOut(HiddenPartOnDeviceTest.kt:101)
+Time: 398.221
 
-FAILURES!!!
-Tests run: 5,  Failures: 1
+OK (12 tests)
 
 
 INSTRUMENTATION_CODE: -1
